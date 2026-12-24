@@ -1,0 +1,245 @@
+calculation: mechanical/R-3003
+cases:
+- id: R-3003-V1
+  title: Slab beside a beam
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), 9.1.6, by hand.
+  inputs:
+    support: concrete
+    span:
+      value: 3.6
+      unit: m
+    bottom_steel:
+      value: 393.0
+      unit: mm**2/m
+    bar_diameter:
+      value: 8.0
+      unit: mm
+    given_spacing:
+      value: 200.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      top_steel:
+        value: 251.327412
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      spacing:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_length:
+        value: 900.0
+        unit: mm
+        rel_tol: 1.0e-06
+      given_steel:
+        value: 251.327412
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-3003-V2
+  title: Across the main direction, strong main bars
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), 9.1.6, by hand.
+  inputs:
+    support: concrete
+    span:
+      value: 3.0
+      unit: m
+    bottom_steel:
+      value: 250.0
+      unit: mm**2/m
+    bar_diameter:
+      value: 8.0
+      unit: mm
+    main_steel:
+      value: 1131.0
+      unit: mm**2/m
+    given_spacing:
+      value: 130.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      top_steel:
+        value: 377.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      spacing:
+        value: 133.330192
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_length:
+        value: 750.0
+        unit: mm
+        rel_tol: 1.0e-06
+      given_steel:
+        value: 386.657557
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 97.502297
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-3003-V3
+  title: Masonry wall
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), 9.1.6, by hand.
+  inputs:
+    support: masonry
+    span:
+      value: 3.5
+      unit: m
+    bottom_steel:
+      value: 900.0
+      unit: mm**2/m
+    bar_diameter:
+      value: 10.0
+      unit: mm
+    given_spacing:
+      value: 150.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      top_steel:
+        value: 300.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      spacing:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_length:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      given_steel:
+        value: 523.598776
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 57.2957795
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-3003-B1
+  title: Exactly 8 mm every 200 mm
+  kind: boundary
+  source: GB/T 50010-2010 (2024 edition), 9.1.6, by hand.
+  inputs:
+    support: concrete
+    span:
+      value: 3.6
+      unit: m
+    bottom_steel:
+      value: 0.0
+      unit: mm**2/m
+    bar_diameter:
+      value: 8.0
+      unit: mm
+    given_spacing:
+      value: 200.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      top_steel:
+        value: 251.327412
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      spacing:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_length:
+        value: 900.0
+        unit: mm
+        rel_tol: 1.0e-06
+      given_steel:
+        value: 251.327412
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-3003-B2
+  title: Too thin and too far apart
+  kind: boundary
+  source: GB/T 50010-2010 (2024 edition), 9.1.6, by hand.
+  inputs:
+    support: concrete
+    span:
+      value: 3.6
+      unit: m
+    bottom_steel:
+      value: 393.0
+      unit: mm**2/m
+    bar_diameter:
+      value: 6.0
+      unit: mm
+    given_spacing:
+      value: 250.0
+      unit: mm
+  expect:
+    warnings:
+    - bars_too_thin
+    - too_little_steel
+    - bars_too_far_apart
+    results:
+      top_steel:
+        value: 251.327412
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      spacing:
+        value: 112.5
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_length:
+        value: 900.0
+        unit: mm
+        rel_tol: 1.0e-06
+      given_steel:
+        value: 113.097336
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 222.222222
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-3003-R1
+  title: Main bars beside masonry
+  kind: reject
+  source: This rule is for concrete supports.
+  inputs:
+    support: masonry
+    span:
+      value: 3.0
+      unit: m
+    bottom_steel:
+      value: 250.0
+      unit: mm**2/m
+    bar_diameter:
+      value: 8.0
+      unit: mm
+    main_steel:
+      value: 1131.0
+      unit: mm**2/m
+  expect_error: invalid_value
+- id: R-3003-R2
+  title: No span
+  kind: reject
+  source: It is needed.
+  inputs:
+    support: concrete
+    bottom_steel:
+      value: 393.0
+      unit: mm**2/m
+    bar_diameter:
+      value: 8.0
+      unit: mm
+  expect_error: missing_input

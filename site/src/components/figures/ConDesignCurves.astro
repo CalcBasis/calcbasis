@@ -1,0 +1,15 @@
+---
+/** Three design curves of concrete and the block over the pressed zone. Slots: fcd, eu, lam. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 252" role="img" aria-label="Left: the parabola and the simple line, which both end level at the design strength. Right: the pressed zone of a section with the parabola and the block.">
+  <Defs />
+  <path d="M50 210 Q86 72 128 70 H210" stroke="#b93a0a" stroke-width="3" fill="none" /><path d="M50 210 L120 70 H210" stroke="#2f6f8f" stroke-width="2" stroke-dasharray="6 4" fill="none" /><path d="M50 216 V30" stroke="#14232b" stroke-width="1.5" marker-end="url(#ah)" /><path d="M44 210 H240" stroke="#14232b" stroke-width="1.5" marker-end="url(#ah)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M44 70 H122 M210 70 V216" stroke-dasharray="6 4" /></g>
+  <rect x="300" y="50" width="80" height="128" fill="#f3ddd3" stroke="#b93a0a" stroke-width="1.5" /><path d="M300 50 H380 V142 Q376 196 300 210 Z" fill="none" stroke="#2f6f8f" stroke-width="2" stroke-dasharray="6 4" /><path d="M300 36 V232" stroke="#14232b" stroke-width="2" /><path d="M288 210 H396" stroke="#14232b" stroke-width="1.4" stroke-dasharray="6 4" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M384 50 H416 M384 178 H416" /><line x1="406" y1="52" x2="406" y2="176" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.fcd} x={4} y={76} /><Sym s={l.eu} x={198} y={238} /><Sym s={l.lam} x={414} y={120} /></g><text x="60" y="28" text-anchor="start" font-size="13" fill="#3a4a52">stress</text><text x="256" y="204" text-anchor="end" font-size="13" fill="#3a4a52">strain</text><text x="346" y="30" text-anchor="middle" font-size="13" fill="#3a4a52">pressed zone</text><text x="346" y="238" text-anchor="middle" font-size="13" fill="#3a4a52">zero strain</text>
+</svg>

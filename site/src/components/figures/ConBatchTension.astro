@@ -1,0 +1,15 @@
+---
+/** Section with several tendons that are stressed one after the other. Slots: sc, e, An, one, all. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 232" role="img" aria-label="Left: a section with four tendons. Right: the stress of the first tendon falls each time a later one is stressed.">
+  <Defs />
+  <rect x="40" y="40" width="110" height="170" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M30 118 H166" stroke="#14232b" stroke-width="1.2" stroke-dasharray="6 4" /><circle cx="72" cy="156" r="12" fill="#ffffff" stroke="#14232b" stroke-width="1.5" /><circle cx="72" cy="186" r="12" fill="#ffffff" stroke="#14232b" stroke-width="1.5" /><circle cx="118" cy="156" r="12" fill="#ffffff" stroke="#14232b" stroke-width="1.5" /><circle cx="118" cy="186" r="12" fill="#ffffff" stroke="#14232b" stroke-width="1.5" /><text x="72" y="160" text-anchor="middle" font-size="12" fill="#2f6f8f">1</text><text x="118" y="160" text-anchor="middle" font-size="12" fill="#2f6f8f">2</text><text x="72" y="190" text-anchor="middle" font-size="12" fill="#2f6f8f">3</text><text x="118" y="190" text-anchor="middle" font-size="12" fill="#2f6f8f">4</text>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M154 171 H186" /><line x1="178" y1="120" x2="178" y2="169" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <path d="M240 206 V40" stroke="#14232b" stroke-width="1.5" marker-end="url(#ah)" /><path d="M234 200 H420" stroke="#14232b" stroke-width="1.5" marker-end="url(#ah)" /><path d="M240 70 H284 V94 H328 V118 H372 V142 H414" stroke="#2f6f8f" stroke-width="3" fill="none" /><path d="M236 70 H414" stroke="#14232b" stroke-width="1" stroke-dasharray="6 4" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M284 94 H316" /><line x1="306" y1="72" x2="306" y2="92" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="396" y1="72" x2="396" y2="140" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <text x="330" y="222" text-anchor="middle" font-size="13" fill="#3a4a52">batches stressed</text><g class="sym"><Sym s={l.An} x={84} y={86} /><Sym s={l.e} x={184} y={150} /><Sym s={l.sc} x={206} y={74} /><Sym s={l.one} x={314} y={88} /><Sym s={l.all} x={402} y={112} /></g>
+</svg>

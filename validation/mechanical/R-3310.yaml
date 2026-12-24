@@ -1,0 +1,813 @@
+calculation: mechanical/R-3310
+cases:
+- id: R-3310-V1
+  title: Inner column with studs, prestressed slab
+  kind: hand_calculation
+  source: Perimeters from the sides of the column, equations by hand from JGJ 92-2016, 5.3.18 to 5.3.24.
+  inputs:
+    force:
+      value: 1000.0
+      unit: kN
+    column_width:
+      value: 500.0
+      unit: mm
+    thickness:
+      value: 250.0
+      unit: mm
+    effective_depth:
+      value: 210.0
+      unit: mm
+    concrete: C40
+    place: inner
+    kind: studs
+    column_depth:
+      value: 500.0
+      unit: mm
+    prestress:
+      value: 1.5
+      unit: MPa
+    zone_length:
+      value: 600.0
+      unit: mm
+    stud_diameter:
+      value: 12.0
+      unit: mm
+    studs_per_ring:
+      value: 12.0
+      unit: '1'
+    ring_spacing:
+      value: 100.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      plain_capacity:
+        value: 937.5408
+        unit: kN
+        rel_tol: 1.0e-06
+      limit:
+        value: 1223.8128
+        unit: kN
+        rel_tol: 1.0e-06
+      perimeter:
+        value: 2840.0
+        unit: mm
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stud_share:
+        value: 820.815222
+        unit: kN
+        rel_tol: 1.0e-06
+      ring_area:
+        value: 1357.16803
+        unit: mm**2
+        rel_tol: 1.0e-06
+      head_area:
+        value: 1130.97336
+        unit: mm**2
+        rel_tol: 1.0e-06
+      largest_first_distance:
+        value: 73.5
+        unit: mm
+        rel_tol: 1.0e-06
+      outer_capacity:
+        value: 1954.3104
+        unit: kN
+        rel_tol: 1.0e-06
+      outer_perimeter:
+        value: 7640.0
+        unit: mm
+        rel_tol: 1.0e-06
+      capacity:
+        value: 1223.8128
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 81.7118435
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-3310-V2
+  title: Edge column, no prestress, strong studs count with 360 MPa
+  kind: hand_calculation
+  source: Perimeters from the sides of the column, equations by hand from JGJ 92-2016, 5.3.18 to 5.3.24.
+  inputs:
+    force:
+      value: 420.0
+      unit: kN
+    column_width:
+      value: 400.0
+      unit: mm
+    thickness:
+      value: 250.0
+      unit: mm
+    effective_depth:
+      value: 215.0
+      unit: mm
+    concrete: C30
+    place: edge
+    kind: studs
+    column_depth:
+      value: 600.0
+      unit: mm
+    zone_length:
+      value: 500.0
+      unit: mm
+    stud_strength:
+      value: 400.0
+      unit: MPa
+    stud_diameter:
+      value: 10.0
+      unit: mm
+    studs_per_ring:
+      value: 10.0
+      unit: '1'
+    ring_spacing:
+      value: 100.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      plain_capacity:
+        value: 436.88645
+        unit: kN
+        rel_tol: 1.0e-06
+      limit:
+        value: 748.9482
+        unit: kN
+        rel_tol: 1.0e-06
+      perimeter:
+        value: 2030.0
+        unit: mm
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stud_share:
+        value: 486.318543
+        unit: kN
+        rel_tol: 1.0e-06
+      ring_area:
+        value: 785.398163
+        unit: mm**2
+        rel_tol: 1.0e-06
+      head_area:
+        value: 785.398163
+        unit: mm**2
+        rel_tol: 1.0e-06
+      largest_first_distance:
+        value: 75.25
+        unit: mm
+        rel_tol: 1.0e-06
+      outer_capacity:
+        value: 780.692412
+        unit: kN
+        rel_tol: 1.0e-06
+      outer_perimeter:
+        value: 4030.0
+        unit: mm
+        rel_tol: 1.0e-06
+      capacity:
+        value: 748.9482
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 56.0786447
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-3310-V3
+  title: Shearhead at an inner column
+  kind: hand_calculation
+  source: Perimeters from the sides of the column, equations by hand from JGJ 92-2016, 5.3.18 to 5.3.24.
+  inputs:
+    force:
+      value: 950.0
+      unit: kN
+    column_width:
+      value: 500.0
+      unit: mm
+    thickness:
+      value: 250.0
+      unit: mm
+    effective_depth:
+      value: 210.0
+      unit: mm
+    concrete: C40
+    place: inner
+    kind: shearhead
+    column_depth:
+      value: 500.0
+      unit: mm
+    arm_height:
+      value: 120.0
+      unit: mm
+    arm_modulus:
+      value: 180000.0
+      unit: mm**3
+    arm_strength:
+      value: 215.0
+      unit: MPa
+    stiffness_ratio:
+      value: 0.25
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      plain_capacity:
+        value: 713.8908
+        unit: kN
+        rel_tol: 1.0e-06
+      limit:
+        value: 1223.8128
+        unit: kN
+        rel_tol: 1.0e-06
+      perimeter:
+        value: 2840.0
+        unit: mm
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      arm_length:
+        value: 955.918256
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_perimeter:
+        value: 4409.17108
+        unit: mm
+        rel_tol: 1.0e-06
+      root_moment:
+        value: 35.2069482
+        unit: kN*m
+        rel_tol: 1.0e-06
+      arm_utilization:
+        value: 90.9740264
+        unit: percent
+        rel_tol: 1.0e-06
+      least_web:
+        value: 1.71428571
+        unit: mm
+        rel_tol: 1.0e-06
+      capacity:
+        value: 1223.8128
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 77.6262513
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-3310-V4
+  title: Round column with studs
+  kind: hand_calculation
+  source: Perimeters from the sides of the column, equations by hand from JGJ 92-2016, 5.3.18 to 5.3.24.
+  inputs:
+    force:
+      value: 1200.0
+      unit: kN
+    column_width:
+      value: 600.0
+      unit: mm
+    thickness:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 260.0
+      unit: mm
+    concrete: C40
+    place: inner
+    kind: studs
+    shape: circle
+    prestress:
+      value: 2.0
+      unit: MPa
+    zone_length:
+      value: 700.0
+      unit: mm
+    stud_diameter:
+      value: 14.0
+      unit: mm
+    studs_per_ring:
+      value: 12.0
+      unit: '1'
+    ring_spacing:
+      value: 120.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      plain_capacity:
+        value: 1192.07482
+        unit: kN
+        rel_tol: 1.0e-06
+      limit:
+        value: 1441.44816
+        unit: kN
+        rel_tol: 1.0e-06
+      perimeter:
+        value: 2701.76968
+        unit: mm
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stud_share:
+        value: 1152.68804
+        unit: kN
+        rel_tol: 1.0e-06
+      ring_area:
+        value: 1847.25648
+        unit: mm**2
+        rel_tol: 1.0e-06
+      head_area:
+        value: 1539.3804
+        unit: mm**2
+        rel_tol: 1.0e-06
+      largest_first_distance:
+        value: 91.0
+        unit: mm
+        rel_tol: 1.0e-06
+      outer_capacity:
+        value: 2713.50287
+        unit: kN
+        rel_tol: 1.0e-06
+      outer_perimeter:
+        value: 7099.9994
+        unit: mm
+        rel_tol: 1.0e-06
+      capacity:
+        value: 1441.44816
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 83.2496119
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-3310-B1
+  title: 'Studs with a short zone: the slab punches outside'
+  kind: boundary
+  source: Perimeters from the sides of the column, equations by hand from JGJ 92-2016, 5.3.18 to 5.3.24.
+  inputs:
+    force:
+      value: 1215.0
+      unit: kN
+    column_width:
+      value: 500.0
+      unit: mm
+    thickness:
+      value: 250.0
+      unit: mm
+    effective_depth:
+      value: 210.0
+      unit: mm
+    concrete: C40
+    place: inner
+    kind: studs
+    column_depth:
+      value: 500.0
+      unit: mm
+    zone_length:
+      value: 315.0
+      unit: mm
+    stud_diameter:
+      value: 16.0
+      unit: mm
+    studs_per_ring:
+      value: 16.0
+      unit: '1'
+    ring_spacing:
+      value: 100.0
+      unit: mm
+  expect:
+    warnings:
+    - zone_too_short
+    results:
+      plain_capacity:
+        value: 713.8908
+        unit: kN
+        rel_tol: 1.0e-06
+      limit:
+        value: 1223.8128
+        unit: kN
+        rel_tol: 1.0e-06
+      perimeter:
+        value: 2840.0
+        unit: mm
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stud_share:
+        value: 1945.63608
+        unit: kN
+        rel_tol: 1.0e-06
+      ring_area:
+        value: 3216.99088
+        unit: mm**2
+        rel_tol: 1.0e-06
+      head_area:
+        value: 2010.6193
+        unit: mm**2
+        rel_tol: 1.0e-06
+      largest_first_distance:
+        value: 73.5
+        unit: mm
+        rel_tol: 1.0e-06
+      outer_capacity:
+        value: 1201.5486
+        unit: kN
+        rel_tol: 1.0e-06
+      outer_perimeter:
+        value: 5360.0
+        unit: mm
+        rel_tol: 1.0e-06
+      capacity:
+        value: 1201.5486
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 101.119505
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-3310-B2
+  title: Force above the limit of the slab, thin slab, wide rings
+  kind: boundary
+  source: Perimeters from the sides of the column, equations by hand from JGJ 92-2016, 5.3.18 to 5.3.24.
+  inputs:
+    force:
+      value: 300.0
+      unit: kN
+    column_width:
+      value: 400.0
+      unit: mm
+    thickness:
+      value: 140.0
+      unit: mm
+    effective_depth:
+      value: 110.0
+      unit: mm
+    concrete: C30
+    place: corner
+    kind: studs
+    column_depth:
+      value: 400.0
+      unit: mm
+    zone_length:
+      value: 100.0
+      unit: mm
+    stud_diameter:
+      value: 10.0
+      unit: mm
+    studs_per_ring:
+      value: 6.0
+      unit: '1'
+    ring_spacing:
+      value: 80.0
+      unit: mm
+  expect:
+    warnings:
+    - slab_too_thin
+    - thin_slab
+    - wide_rings
+    - short_zone
+    - zone_too_short
+    results:
+      plain_capacity:
+        value: 100.2001
+        unit: kN
+        rel_tol: 1.0e-06
+      limit:
+        value: 171.7716
+        unit: kN
+        rel_tol: 1.0e-06
+      perimeter:
+        value: 910.0
+        unit: mm
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stud_share:
+        value: 186.610604
+        unit: kN
+        rel_tol: 1.0e-06
+      ring_area:
+        value: 471.238898
+        unit: mm**2
+        rel_tol: 1.0e-06
+      head_area:
+        value: 785.398163
+        unit: mm**2
+        rel_tol: 1.0e-06
+      largest_first_distance:
+        value: 38.5
+        unit: mm
+        rel_tol: 1.0e-06
+      outer_capacity:
+        value: 121.67155
+        unit: kN
+        rel_tol: 1.0e-06
+      outer_perimeter:
+        value: 1110.0
+        unit: mm
+        rel_tol: 1.0e-06
+      capacity:
+        value: 121.67155
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 246.565446
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-3310-B3
+  title: Shearhead with soft and weak arms
+  kind: boundary
+  source: Perimeters from the sides of the column, equations by hand from JGJ 92-2016, 5.3.18 to 5.3.24.
+  inputs:
+    force:
+      value: 620.0
+      unit: kN
+    column_width:
+      value: 400.0
+      unit: mm
+    thickness:
+      value: 220.0
+      unit: mm
+    effective_depth:
+      value: 185.0
+      unit: mm
+    concrete: C30
+    place: inner
+    kind: shearhead
+    column_depth:
+      value: 400.0
+      unit: mm
+    arm_height:
+      value: 100.0
+      unit: mm
+    arm_modulus:
+      value: 30000.0
+      unit: mm**3
+    arm_strength:
+      value: 215.0
+      unit: MPa
+    stiffness_ratio:
+      value: 0.1
+      unit: '1'
+  expect:
+    warnings:
+    - arms_too_soft
+    - arms_too_weak
+    results:
+      plain_capacity:
+        value: 433.3329
+        unit: kN
+        rel_tol: 1.0e-06
+      limit:
+        value: 742.8564
+        unit: kN
+        rel_tol: 1.0e-06
+      perimeter:
+        value: 2340.0
+        unit: mm
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      arm_length:
+        value: 853.987283
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_perimeter:
+        value: 3906.00391
+        unit: mm
+        rel_tol: 1.0e-06
+      root_moment:
+        value: 12.8184014
+        unit: kN*m
+        rel_tol: 1.0e-06
+      arm_utilization:
+        value: 198.734906
+        unit: percent
+        rel_tol: 1.0e-06
+      least_web:
+        value: 1.42857143
+        unit: mm
+        rel_tol: 1.0e-06
+      capacity:
+        value: 742.8564
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 83.4616219
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-3310-B4
+  title: Too few studs
+  kind: boundary
+  source: Perimeters from the sides of the column, equations by hand from JGJ 92-2016, 5.3.18 to 5.3.24.
+  inputs:
+    force:
+      value: 900.0
+      unit: kN
+    column_width:
+      value: 500.0
+      unit: mm
+    thickness:
+      value: 250.0
+      unit: mm
+    effective_depth:
+      value: 210.0
+      unit: mm
+    concrete: C40
+    place: inner
+    kind: studs
+    column_depth:
+      value: 500.0
+      unit: mm
+    zone_length:
+      value: 800.0
+      unit: mm
+    stud_diameter:
+      value: 8.0
+      unit: mm
+    studs_per_ring:
+      value: 8.0
+      unit: '1'
+    ring_spacing:
+      value: 100.0
+      unit: mm
+  expect:
+    warnings:
+    - too_few_studs
+    results:
+      plain_capacity:
+        value: 713.8908
+        unit: kN
+        rel_tol: 1.0e-06
+      limit:
+        value: 1223.8128
+        unit: kN
+        rel_tol: 1.0e-06
+      perimeter:
+        value: 2840.0
+        unit: mm
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stud_share:
+        value: 243.20451
+        unit: kN
+        rel_tol: 1.0e-06
+      ring_area:
+        value: 402.12386
+        unit: mm**2
+        rel_tol: 1.0e-06
+      head_area:
+        value: 502.654825
+        unit: mm**2
+        rel_tol: 1.0e-06
+      largest_first_distance:
+        value: 73.5
+        unit: mm
+        rel_tol: 1.0e-06
+      outer_capacity:
+        value: 1689.2064
+        unit: kN
+        rel_tol: 1.0e-06
+      outer_perimeter:
+        value: 9240.0
+        unit: mm
+        rel_tol: 1.0e-06
+      capacity:
+        value: 753.12651
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 119.501835
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-3310-R1
+  title: Studs without a diameter
+  kind: reject
+  source: Studs need their size.
+  inputs:
+    force: &id001
+      value: 1000.0
+      unit: kN
+    column_width: &id002
+      value: 500.0
+      unit: mm
+    thickness: &id003
+      value: 250.0
+      unit: mm
+    effective_depth: &id004
+      value: 210.0
+      unit: mm
+    concrete: C40
+    place: inner
+    kind: studs
+    column_depth: &id005
+      value: 500.0
+      unit: mm
+    prestress:
+      value: 1.5
+      unit: MPa
+    zone_length: &id006
+      value: 600.0
+      unit: mm
+    studs_per_ring: &id007
+      value: 12.0
+      unit: '1'
+    ring_spacing: &id008
+      value: 100.0
+      unit: mm
+  expect_error: missing_input
+- id: R-3310-R2
+  title: Prestress of 5 MPa
+  kind: reject
+  source: The mean prestress ends at 3.5 MPa.
+  inputs:
+    force: *id001
+    column_width: *id002
+    thickness: *id003
+    effective_depth: *id004
+    concrete: C40
+    place: inner
+    kind: studs
+    column_depth: *id005
+    prestress:
+      value: 5.0
+      unit: MPa
+    zone_length: *id006
+    stud_diameter:
+      value: 12.0
+      unit: mm
+    studs_per_ring: *id007
+    ring_spacing: *id008
+  expect_error: out_of_scope
+- id: R-3310-R3
+  title: Shearhead at an edge column
+  kind: reject
+  source: The rules are for square inner columns.
+  inputs:
+    force: &id009
+      value: 950.0
+      unit: kN
+    column_width: &id010
+      value: 500.0
+      unit: mm
+    thickness: &id011
+      value: 250.0
+      unit: mm
+    effective_depth: &id012
+      value: 210.0
+      unit: mm
+    concrete: C40
+    place: edge
+    kind: shearhead
+    column_depth: &id013
+      value: 500.0
+      unit: mm
+    arm_height:
+      value: 120.0
+      unit: mm
+    arm_modulus: &id014
+      value: 180000.0
+      unit: mm**3
+    arm_strength: &id015
+      value: 215.0
+      unit: MPa
+    stiffness_ratio: &id016
+      value: 0.25
+      unit: '1'
+  expect_error: out_of_scope
+- id: R-3310-R4
+  title: Arm as high as the slab
+  kind: reject
+  source: The arms lie inside the slab.
+  inputs:
+    force: *id009
+    column_width: *id010
+    thickness: *id011
+    effective_depth: *id012
+    concrete: C40
+    place: inner
+    kind: shearhead
+    column_depth: *id013
+    arm_height:
+      value: 250.0
+      unit: mm
+    arm_modulus: *id014
+    arm_strength: *id015
+    stiffness_ratio: *id016
+  expect_error: invalid_value

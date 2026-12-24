@@ -1,0 +1,415 @@
+calculation: mechanical/R-5304
+cases:
+- id: R-5304-V1
+  title: Office building of twelve storeys, load like an earthquake
+  kind: hand_calculation
+  source: Differential equation of the slope solved again by Chebyshev collocation, sway by quadrature of the slope.
+  inputs:
+    load_shape: triangle
+    base_shear:
+      value: 3500.0
+      unit: kN
+    height:
+      value: 42.0
+      unit: m
+    wall_stiffness:
+      value: 120000000.0
+      unit: kN*m**2
+    frame_stiffness:
+      value: 300000.0
+      unit: kN
+    level:
+      value: 21.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      stiffness_number:
+        value: 2.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      wall_moment:
+        value: 53209.938
+        unit: kN*m
+        rel_tol: 1.0e-06
+      wall_moment_share:
+        value: 54.2958551
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_frame_shear:
+        value: 1322.83565
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_frame_place:
+        value: 24.5015487
+        unit: m
+        rel_tol: 0.0001
+      frame_share:
+        value: 37.7953042
+        unit: percent
+        rel_tol: 1.0e-06
+      sway:
+        value: 149.300207
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_drift:
+        value: 4.40945216
+        unit: mm/m
+        rel_tol: 1.0e-06
+      drift_ratio:
+        value: 226.785543
+        unit: '1'
+        rel_tol: 1.0e-06
+      top_wall_shear:
+        value: -1186.01458
+        unit: kN
+        rel_tol: 1.0e-06
+      frame_shear:
+        value: 1306.00517
+        unit: kN
+        rel_tol: 1.0e-06
+      wall_shear:
+        value: 1318.99483
+        unit: kN
+        rel_tol: 1.0e-06
+      wall_moment_level:
+        value: 4039.47522
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-5304-V2
+  title: Even load, beams fixed to the walls
+  kind: hand_calculation
+  source: Differential equation of the slope solved again by Chebyshev collocation, sway by quadrature of the slope.
+  inputs:
+    load_shape: uniform
+    base_shear:
+      value: 1800.0
+      unit: kN
+    height:
+      value: 60.0
+      unit: m
+    wall_stiffness:
+      value: 250000000.0
+      unit: kN*m**2
+    frame_stiffness:
+      value: 400000.0
+      unit: kN
+    beam_stiffness:
+      value: 200000.0
+      unit: kN
+    level:
+      value: 15.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      stiffness_number:
+        value: 2.93938769
+        unit: '1'
+        rel_tol: 1.0e-06
+      wall_moment:
+        value: 25356.0569
+        unit: kN*m
+        rel_tol: 1.0e-06
+      wall_moment_share:
+        value: 46.9556609
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_frame_shear:
+        value: 404.183312
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_frame_place:
+        value: 25.8223979
+        unit: m
+        rel_tol: 0.0001
+      frame_share:
+        value: 22.4546284
+        unit: percent
+        rel_tol: 1.0e-06
+      sway:
+        value: 47.7399052
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_drift:
+        value: 1.01045828
+        unit: mm/m
+        rel_tol: 1.0e-06
+      drift_ratio:
+        value: 989.649963
+        unit: '1'
+        rel_tol: 1.0e-06
+      top_wall_shear:
+        value: -279.368733
+        unit: kN
+        rel_tol: 1.0e-06
+      beam_restraint:
+        value: 202.091656
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      frame_shear:
+        value: 353.705827
+        unit: kN
+        rel_tol: 1.0e-06
+      wall_shear:
+        value: 996.294173
+        unit: kN
+        rel_tol: 1.0e-06
+      wall_moment_level:
+        value: 6549.04284
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-5304-V3
+  title: Force at the top
+  kind: hand_calculation
+  source: Differential equation of the slope solved again by Chebyshev collocation, sway by quadrature of the slope.
+  inputs:
+    load_shape: point
+    base_shear:
+      value: 500.0
+      unit: kN
+    height:
+      value: 30.0
+      unit: m
+    wall_stiffness:
+      value: 40000000.0
+      unit: kN*m**2
+    frame_stiffness:
+      value: 150000.0
+      unit: kN
+    level:
+      value: 20.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      stiffness_number:
+        value: 1.83711731
+        unit: '1'
+        rel_tol: 1.0e-06
+      wall_moment:
+        value: 7760.94434
+        unit: kN*m
+        rel_tol: 1.0e-06
+      wall_moment_share:
+        value: 51.7396289
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_frame_shear:
+        value: 344.664762
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_frame_place:
+        value: 30.0
+        unit: m
+        rel_tol: 0.0001
+      frame_share:
+        value: 68.9329525
+        unit: percent
+        rel_tol: 1.0e-06
+      sway:
+        value: 48.2603711
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_drift:
+        value: 2.29776508
+        unit: mm/m
+        rel_tol: 1.0e-06
+      drift_ratio:
+        value: 435.205499
+        unit: '1'
+        rel_tol: 1.0e-06
+      top_wall_shear:
+        value: 155.335238
+        unit: kN
+        rel_tol: 1.0e-06
+      frame_shear:
+        value: 314.617784
+        unit: kN
+        rel_tol: 1.0e-06
+      wall_shear:
+        value: 185.382216
+        unit: kN
+        rel_tol: 1.0e-06
+      wall_moment_level:
+        value: 1652.27357
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-5304-B1
+  title: 'Weak frames: the walls govern'
+  kind: boundary
+  source: Differential equation of the slope solved again by Chebyshev collocation, sway by quadrature of the slope.
+  inputs:
+    load_shape: triangle
+    base_shear:
+      value: 3500.0
+      unit: kN
+    height:
+      value: 42.0
+      unit: m
+    wall_stiffness:
+      value: 120000000.0
+      unit: kN*m**2
+    frame_stiffness:
+      value: 3000.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      stiffness_number:
+        value: 0.21
+        unit: '1'
+        rel_tol: 1.0e-06
+      wall_moment:
+        value: 96831.6797
+        unit: kN*m
+        rel_tol: 1.0e-06
+      wall_moment_share:
+        value: 98.8078364
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_frame_shear:
+        value: 37.8446318
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_frame_place:
+        value: 41.5442186
+        unit: m
+        rel_tol: 0.0001
+      frame_share:
+        value: 1.08127519
+        unit: percent
+        rel_tol: 1.0e-06
+      sway:
+        value: 389.440112
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_drift:
+        value: 12.6148773
+        unit: mm/m
+        rel_tol: 1.0e-06
+      drift_ratio:
+        value: 79.2714808
+        unit: '1'
+        rel_tol: 1.0e-06
+      top_wall_shear:
+        value: -37.8445991
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-5304-B2
+  title: 'Weak walls: the frames govern'
+  kind: boundary
+  source: Differential equation of the slope solved again by Chebyshev collocation, sway by quadrature of the slope.
+  inputs:
+    load_shape: uniform
+    base_shear:
+      value: 3500.0
+      unit: kN
+    height:
+      value: 42.0
+      unit: m
+    wall_stiffness:
+      value: 2000000.0
+      unit: kN*m**2
+    frame_stiffness:
+      value: 1200000.0
+      unit: kN
+    level:
+      value: 40.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      stiffness_number:
+        value: 32.5330601
+        unit: '1'
+        rel_tol: 1.0e-06
+      wall_moment:
+        value: 4379.59168
+        unit: kN*m
+        rel_tol: 1.0e-06
+      wall_moment_share:
+        value: 5.95862814
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_frame_shear:
+        value: 3017.78595
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_frame_place:
+        value: 4.49557424
+        unit: m
+        rel_tol: 0.0001
+      frame_share:
+        value: 86.2224556
+        unit: percent
+        rel_tol: 1.0e-06
+      sway:
+        value: 57.6003403
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_drift:
+        value: 2.51482162
+        unit: mm/m
+        rel_tol: 1.0e-06
+      drift_ratio:
+        value: 397.642517
+        unit: '1'
+        rel_tol: 1.0e-06
+      top_wall_shear:
+        value: -107.582871
+        unit: kN
+        rel_tol: 1.0e-06
+      frame_shear:
+        value: 189.51934
+        unit: kN
+        rel_tol: 1.0e-06
+      wall_shear:
+        value: -22.8526733
+        unit: kN
+        rel_tol: 1.0e-06
+      wall_moment_level:
+        value: -109.386215
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-5304-R1
+  title: Level above the top
+  kind: reject
+  source: The section must lie in the building.
+  inputs:
+    load_shape: triangle
+    base_shear:
+      value: 3500.0
+      unit: kN
+    height:
+      value: 42.0
+      unit: m
+    wall_stiffness:
+      value: 120000000.0
+      unit: kN*m**2
+    frame_stiffness:
+      value: 300000.0
+      unit: kN
+    level:
+      value: 45.0
+      unit: m
+  expect_error: invalid_value
+- id: R-5304-R2
+  title: Frames that do nothing
+  kind: reject
+  source: λ is below 0.05.
+  inputs:
+    load_shape: triangle
+    base_shear:
+      value: 3500.0
+      unit: kN
+    height:
+      value: 42.0
+      unit: m
+    wall_stiffness:
+      value: 120000000.0
+      unit: kN*m**2
+    frame_stiffness:
+      value: 100.0
+      unit: kN
+  expect_error: out_of_scope

@@ -1,0 +1,350 @@
+calculation: mechanical/R-7005
+cases:
+- id: R-7005-V1
+  title: Post-tensioned beam
+  kind: hand_calculation
+  source: (55 + 300·12/40)/(1 + 15·0.01) = 126.087 MPa.
+  inputs:
+    method: post_tensioned
+    concrete_stress:
+      value: 12.0
+      unit: MPa
+    release_cube_strength:
+      value: 40.0
+      unit: MPa
+    steel_ratio:
+      value: 1.0
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      loss:
+        value: 126.086957
+        unit: MPa
+        rel_tol: 1.0e-06
+      simple_loss:
+        value: 126.086957
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-7005-V2
+  title: Pretensioned slab with tendons at both faces
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024), 10.2.5.
+  inputs:
+    method: pretensioned
+    concrete_stress:
+      value: 8.0
+      unit: MPa
+    release_cube_strength:
+      value: 37.5
+      unit: MPa
+    steel_ratio:
+      value: 0.8
+      unit: percent
+    top_stress:
+      value: 2.0
+      unit: MPa
+    top_steel_ratio:
+      value: 0.2
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      simple_loss:
+        value: 118.333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      loss:
+        value: 118.333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      simple_loss_top:
+        value: 75.8576052
+        unit: MPa
+        rel_tol: 1.0e-06
+      loss_top:
+        value: 75.8576052
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-7005-V3
+  title: Dry air
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024), 10.2.5. 30 % more.
+  inputs:
+    method: post_tensioned
+    concrete_stress:
+      value: 9.0
+      unit: MPa
+    release_cube_strength:
+      value: 45.0
+      unit: MPa
+    steel_ratio:
+      value: 1.2
+      unit: percent
+    dry_air: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      simple_loss:
+        value: 126.694915
+        unit: MPa
+        rel_tol: 1.0e-06
+      loss:
+        value: 126.694915
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-7005-V4
+  title: Detailed formula
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024), K.0.1.
+  inputs:
+    method: post_tensioned
+    concrete_stress:
+      value: 10.0
+      unit: MPa
+    release_cube_strength:
+      value: 40.0
+      unit: MPa
+    steel_ratio:
+      value: 1.0
+      unit: percent
+    creep_coefficient:
+      value: 2.06
+      unit: '1'
+    shrinkage_strain:
+      value: 0.32
+      unit: mm/m
+    concrete_modulus:
+      value: 32500.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      simple_loss:
+        value: 113.043478
+        unit: MPa
+        rel_tol: 1.0e-06
+      loss:
+        value: 150.991304
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-7005-V5
+  title: Detailed formula in dry air after half a year
+  kind: hand_calculation
+  source: 'GB/T 50010-2010 (2024), K.0.1. K.0.2: 0.75.'
+  inputs:
+    method: pretensioned
+    concrete_stress:
+      value: 10.0
+      unit: MPa
+    release_cube_strength:
+      value: 40.0
+      unit: MPa
+    steel_ratio:
+      value: 1.0
+      unit: percent
+    dry_air: 'yes'
+    creep_coefficient:
+      value: 2.35
+      unit: '1'
+    shrinkage_strain:
+      value: 0.362
+      unit: mm/m
+    concrete_modulus:
+      value: 34500.0
+      unit: MPa
+    tendon_modulus:
+      value: 205000.0
+      unit: MPa
+    days:
+      value: 180.0
+      unit: day
+  expect:
+    no_warnings: true
+    results:
+      simple_loss:
+        value: 163.913043
+        unit: MPa
+        rel_tol: 1.0e-06
+      loss:
+        value: 225.955728
+        unit: MPa
+        rel_tol: 1.0e-06
+      time_factor:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      loss_so_far:
+        value: 169.466796
+        unit: MPa
+        rel_tol: 1.0e-06
+      loss_to_come:
+        value: 56.4889319
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-7005-V6
+  title: Between two days of the table
+  kind: hand_calculation
+  source: 'GB/T 50010-2010 (2024), 10.2.5. K.0.2: 0.60 + 0.15·30/90.'
+  inputs:
+    method: post_tensioned
+    concrete_stress:
+      value: 12.0
+      unit: MPa
+    release_cube_strength:
+      value: 40.0
+      unit: MPa
+    steel_ratio:
+      value: 1.0
+      unit: percent
+    days:
+      value: 120.0
+      unit: day
+  expect:
+    no_warnings: true
+    results:
+      simple_loss:
+        value: 126.086957
+        unit: MPa
+        rel_tol: 1.0e-06
+      loss:
+        value: 126.086957
+        unit: MPa
+        rel_tol: 1.0e-06
+      time_factor:
+        value: 0.65
+        unit: '1'
+        rel_tol: 1.0e-06
+      loss_so_far:
+        value: 81.9565217
+        unit: MPa
+        rel_tol: 1.0e-06
+      loss_to_come:
+        value: 44.1304348
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-7005-B1
+  title: Tension at the upper tendons
+  kind: boundary
+  source: GB/T 50010-2010 (2024), 10.2.5. Tension counts as zero.
+  inputs:
+    method: pretensioned
+    concrete_stress:
+      value: 10.0
+      unit: MPa
+    release_cube_strength:
+      value: 40.0
+      unit: MPa
+    steel_ratio:
+      value: 1.0
+      unit: percent
+    top_stress:
+      value: -1.5
+      unit: MPa
+    top_steel_ratio:
+      value: 0.2
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      simple_loss:
+        value: 126.086957
+        unit: MPa
+        rel_tol: 1.0e-06
+      loss:
+        value: 126.086957
+        unit: MPa
+        rel_tol: 1.0e-06
+      simple_loss_top:
+        value: 58.2524272
+        unit: MPa
+        rel_tol: 1.0e-06
+      loss_top:
+        value: 58.2524272
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-7005-B2
+  title: Concrete stress of half the cube strength
+  kind: boundary
+  source: GB/T 50010-2010 (2024), 10.2.5.
+  inputs:
+    method: post_tensioned
+    concrete_stress:
+      value: 20.0
+      unit: MPa
+    release_cube_strength:
+      value: 40.0
+      unit: MPa
+    steel_ratio:
+      value: 1.0
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      simple_loss:
+        value: 178.26087
+        unit: MPa
+        rel_tol: 1.0e-06
+      loss:
+        value: 178.26087
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-7005-R1
+  title: Concrete stress too high
+  kind: reject
+  source: σ_pc is at most 0.5·f'_cu.
+  inputs:
+    method: post_tensioned
+    concrete_stress:
+      value: 21.0
+      unit: MPa
+    release_cube_strength: &id001
+      value: 40.0
+      unit: MPa
+    steel_ratio: &id002
+      value: 1.0
+      unit: percent
+  expect_error: out_of_scope
+- id: R-7005-R2
+  title: Creep without shrinkage
+  kind: reject
+  source: The detailed formula needs both.
+  inputs:
+    method: post_tensioned
+    concrete_stress: &id003
+      value: 12.0
+      unit: MPa
+    release_cube_strength: *id001
+    steel_ratio: *id002
+    creep_coefficient:
+      value: 2.0
+      unit: '1'
+  expect_error: missing_input
+- id: R-7005-R3
+  title: Detailed formula without E_c
+  kind: reject
+  source: α_p needs it.
+  inputs:
+    method: post_tensioned
+    concrete_stress: *id003
+    release_cube_strength: *id001
+    steel_ratio: *id002
+    creep_coefficient:
+      value: 2.0
+      unit: '1'
+    shrinkage_strain:
+      value: 0.3
+      unit: mm/m
+  expect_error: missing_input
+- id: R-7005-R4
+  title: Concrete in tension
+  kind: reject
+  source: The main tendons press the concrete.
+  inputs:
+    method: post_tensioned
+    concrete_stress:
+      value: -1.0
+      unit: MPa
+    release_cube_strength: *id001
+    steel_ratio: *id002
+  expect_error: out_of_scope

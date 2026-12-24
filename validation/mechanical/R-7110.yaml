@@ -1,0 +1,484 @@
+calculation: mechanical/R-7110
+cases:
+- id: R-7110-V1
+  title: Seven-wire strand of 15.2 mm
+  kind: hand_calculation
+  source: 0.17·1100/2.39·15.2 = 1189.3 mm; 0.17·1320/1.89·15.2 = 1804.7 mm.
+  inputs:
+    tendon: seven_wire_strand
+    concrete: C50
+    diameter:
+      value: 15.2
+      unit: mm
+    effective_stress:
+      value: 1100.0
+      unit: MPa
+    release_cube_strength:
+      value: 40.0
+      unit: MPa
+    design_strength:
+      value: 1320.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      transfer_length:
+        value: 1189.2887
+        unit: mm
+        rel_tol: 1.0e-06
+      anchorage_length:
+        value: 1804.69841
+        unit: mm
+        rel_tol: 1.0e-06
+      release_tension:
+        value: 2.39
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-7110-V2
+  title: Section within the transfer length
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024), 10.1.9, 10.1.10 and 8.3.1.
+  inputs:
+    tendon: seven_wire_strand
+    concrete: C50
+    diameter:
+      value: 12.7
+      unit: mm
+    effective_stress:
+      value: 1050.0
+      unit: MPa
+    release_cube_strength:
+      value: 37.5
+      unit: MPa
+    design_strength:
+      value: 1320.0
+      unit: MPa
+    distance:
+      value: 500.0
+      unit: mm
+  expect:
+    warnings:
+    - inside_the_anchorage
+    results:
+      transfer_length:
+        value: 987.777778
+        unit: mm
+        rel_tol: 1.0e-06
+      transfer_end:
+        value: 987.777778
+        unit: mm
+        rel_tol: 1.0e-06
+      release_tension:
+        value: 2.295
+        unit: MPa
+        rel_tol: 1.0e-06
+      basic_length:
+        value: 1507.87302
+        unit: mm
+        rel_tol: 1.0e-06
+      anchorage_length:
+        value: 1507.87302
+        unit: mm
+        rel_tol: 1.0e-06
+      anchorage_end:
+        value: 1507.87302
+        unit: mm
+        rel_tol: 1.0e-06
+      stress_here:
+        value: 531.496063
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength_here:
+        value: 437.70264
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-7110-V3
+  title: Ribbed wire
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024), 10.1.9, 10.1.10 and 8.3.1.
+  inputs:
+    tendon: ribbed_wire
+    concrete: C40
+    diameter:
+      value: 7.0
+      unit: mm
+    effective_stress:
+      value: 1000.0
+      unit: MPa
+    release_cube_strength:
+      value: 33.0
+      unit: MPa
+    design_strength:
+      value: 1110.0
+      unit: MPa
+    distance:
+      value: 700.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      transfer_length:
+        value: 428.436911
+        unit: mm
+        rel_tol: 1.0e-06
+      transfer_end:
+        value: 428.436911
+        unit: mm
+        rel_tol: 1.0e-06
+      release_tension:
+        value: 2.124
+        unit: MPa
+        rel_tol: 1.0e-06
+      basic_length:
+        value: 590.701754
+        unit: mm
+        rel_tol: 1.0e-06
+      anchorage_length:
+        value: 590.701754
+        unit: mm
+        rel_tol: 1.0e-06
+      anchorage_end:
+        value: 590.701754
+        unit: mm
+        rel_tol: 1.0e-06
+      stress_here:
+        value: 1000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength_here:
+        value: 1110.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-7110-V4
+  title: Smooth wire with sudden release
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024), 10.1.9, 10.1.10 and 8.3.1.
+  inputs:
+    tendon: plain_wire
+    concrete: C40
+    diameter:
+      value: 5.0
+      unit: mm
+    effective_stress:
+      value: 900.0
+      unit: MPa
+    release_cube_strength:
+      value: 30.0
+      unit: MPa
+    design_strength:
+      value: 1110.0
+      unit: MPa
+    release: sudden
+    distance:
+      value: 300.0
+      unit: mm
+  expect:
+    warnings:
+    - inside_the_anchorage
+    results:
+      transfer_length:
+        value: 358.208955
+        unit: mm
+        rel_tol: 1.0e-06
+      transfer_end:
+        value: 447.761194
+        unit: mm
+        rel_tol: 1.0e-06
+      release_tension:
+        value: 2.01
+        unit: MPa
+        rel_tol: 1.0e-06
+      basic_length:
+        value: 519.298246
+        unit: mm
+        rel_tol: 1.0e-06
+      anchorage_length:
+        value: 519.298246
+        unit: mm
+        rel_tol: 1.0e-06
+      anchorage_end:
+        value: 608.850484
+        unit: mm
+        rel_tol: 1.0e-06
+      stress_here:
+        value: 528.75
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength_here:
+        value: 449.83209
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-7110-V5
+  title: Three-wire strand with a factor
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024), 10.1.9, 10.1.10 and 8.3.1.
+  inputs:
+    tendon: three_wire_strand
+    concrete: C60
+    diameter:
+      value: 10.8
+      unit: mm
+    effective_stress:
+      value: 1000.0
+      unit: MPa
+    release_cube_strength:
+      value: 45.0
+      unit: MPa
+    design_strength:
+      value: 1220.0
+      unit: MPa
+    anchorage_factor:
+      value: 0.7
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      transfer_length:
+        value: 688.446215
+        unit: mm
+        rel_tol: 1.0e-06
+      transfer_end:
+        value: 688.446215
+        unit: mm
+        rel_tol: 1.0e-06
+      release_tension:
+        value: 2.51
+        unit: MPa
+        rel_tol: 1.0e-06
+      basic_length:
+        value: 1033.41176
+        unit: mm
+        rel_tol: 1.0e-06
+      anchorage_length:
+        value: 723.388235
+        unit: mm
+        rel_tol: 1.0e-06
+      anchorage_end:
+        value: 723.388235
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-7110-B1
+  title: Concrete above C60
+  kind: boundary
+  source: GB/T 50010-2010 (2024), 10.1.9, 10.1.10 and 8.3.1. C60 counts.
+  inputs:
+    tendon: seven_wire_strand
+    concrete: C70
+    diameter:
+      value: 15.2
+      unit: mm
+    effective_stress:
+      value: 1100.0
+      unit: MPa
+    release_cube_strength:
+      value: 55.0
+      unit: MPa
+    design_strength:
+      value: 1390.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      transfer_length:
+        value: 1037.37226
+        unit: mm
+        rel_tol: 1.0e-06
+      transfer_end:
+        value: 1037.37226
+        unit: mm
+        rel_tol: 1.0e-06
+      release_tension:
+        value: 2.74
+        unit: MPa
+        rel_tol: 1.0e-06
+      basic_length:
+        value: 1760.66667
+        unit: mm
+        rel_tol: 1.0e-06
+      anchorage_length:
+        value: 1760.66667
+        unit: mm
+        rel_tol: 1.0e-06
+      anchorage_end:
+        value: 1760.66667
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-7110-B2
+  title: Sudden release of a strand
+  kind: boundary
+  source: GB/T 50010-2010 (2024), 10.1.9, 10.1.10 and 8.3.1. Only smooth wires lose l_tr/4.
+  inputs:
+    tendon: seven_wire_strand
+    concrete: C50
+    diameter:
+      value: 15.2
+      unit: mm
+    effective_stress:
+      value: 1100.0
+      unit: MPa
+    release_cube_strength:
+      value: 40.0
+      unit: MPa
+    design_strength:
+      value: 1320.0
+      unit: MPa
+    release: sudden
+  expect:
+    no_warnings: true
+    results:
+      transfer_length:
+        value: 1189.2887
+        unit: mm
+        rel_tol: 1.0e-06
+      transfer_end:
+        value: 1189.2887
+        unit: mm
+        rel_tol: 1.0e-06
+      release_tension:
+        value: 2.39
+        unit: MPa
+        rel_tol: 1.0e-06
+      basic_length:
+        value: 1804.69841
+        unit: mm
+        rel_tol: 1.0e-06
+      anchorage_length:
+        value: 1804.69841
+        unit: mm
+        rel_tol: 1.0e-06
+      anchorage_end:
+        value: 1804.69841
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-7110-B3
+  title: Very small factor
+  kind: boundary
+  source: GB/T 50010-2010 (2024), 10.1.9, 10.1.10 and 8.3.1. 0.6·l_ab counts.
+  inputs:
+    tendon: seven_wire_strand
+    concrete: C50
+    diameter:
+      value: 15.2
+      unit: mm
+    effective_stress:
+      value: 1100.0
+      unit: MPa
+    release_cube_strength:
+      value: 40.0
+      unit: MPa
+    design_strength:
+      value: 1320.0
+      unit: MPa
+    anchorage_factor:
+      value: 0.5
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      transfer_length:
+        value: 1189.2887
+        unit: mm
+        rel_tol: 1.0e-06
+      transfer_end:
+        value: 1189.2887
+        unit: mm
+        rel_tol: 1.0e-06
+      release_tension:
+        value: 2.39
+        unit: MPa
+        rel_tol: 1.0e-06
+      basic_length:
+        value: 1804.69841
+        unit: mm
+        rel_tol: 1.0e-06
+      anchorage_length:
+        value: 1082.81905
+        unit: mm
+        rel_tol: 1.0e-06
+      anchorage_end:
+        value: 1082.81905
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-7110-B4
+  title: Young concrete
+  kind: boundary
+  source: GB/T 50010-2010 (2024), 10.1.9, 10.1.10 and 8.3.1.
+  inputs:
+    tendon: ribbed_wire
+    concrete: C40
+    diameter:
+      value: 7.0
+      unit: mm
+    effective_stress:
+      value: 1000.0
+      unit: MPa
+    release_cube_strength:
+      value: 25.0
+      unit: MPa
+    design_strength:
+      value: 1110.0
+      unit: MPa
+  expect:
+    warnings:
+    - concrete_too_young
+    results:
+      transfer_length:
+        value: 511.235955
+        unit: mm
+        rel_tol: 1.0e-06
+      transfer_end:
+        value: 511.235955
+        unit: mm
+        rel_tol: 1.0e-06
+      release_tension:
+        value: 1.78
+        unit: MPa
+        rel_tol: 1.0e-06
+      basic_length:
+        value: 590.701754
+        unit: mm
+        rel_tol: 1.0e-06
+      anchorage_length:
+        value: 590.701754
+        unit: mm
+        rel_tol: 1.0e-06
+      anchorage_end:
+        value: 590.701754
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-7110-R1
+  title: Cube strength below the table
+  kind: reject
+  source: The table starts at C20.
+  inputs:
+    tendon: ribbed_wire
+    concrete: C40
+    diameter:
+      value: 7.0
+      unit: mm
+    effective_stress: &id001
+      value: 1000.0
+      unit: MPa
+    release_cube_strength:
+      value: 15.0
+      unit: MPa
+    design_strength: &id002
+      value: 1110.0
+      unit: MPa
+  expect_error: out_of_scope
+- id: R-7110-R2
+  title: No diameter
+  kind: reject
+  source: The length grows with it.
+  inputs:
+    tendon: ribbed_wire
+    concrete: C40
+    diameter:
+      value: 0.0
+      unit: mm
+    effective_stress: *id001
+    release_cube_strength:
+      value: 33.0
+      unit: MPa
+    design_strength: *id002
+  expect_error: out_of_scope

@@ -1,0 +1,431 @@
+calculation: mechanical/R-4109
+cases:
+- id: R-4109-V1
+  title: Column of 400 by 500 mm
+  kind: cross_check
+  source: Equilibrium of the section after GB/T 50010, 6.2.17, written out on its own.
+  inputs:
+    far_steel:
+      value: 1520.0
+      unit: mm**2
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    tension_cover:
+      value: 40.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+    force:
+      value: 1000.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      squash_load:
+        value: 3954.4
+        unit: kN
+        rel_tol: 1.0e-06
+      squash_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      balanced_force:
+        value: 1362.03294
+        unit: kN
+        rel_tol: 1.0e-06
+      balanced_moment:
+        value: 408.170196
+        unit: kN*m
+        rel_tol: 1.0e-06
+      balanced_depth:
+        value: 238.117647
+        unit: mm
+        rel_tol: 1.0e-06
+      whole_depth_force:
+        value: 3672.0448
+        unit: kN
+        rel_tol: 1.0e-06
+      whole_depth_moment:
+        value: 59.294592
+        unit: kN*m
+        rel_tol: 1.0e-06
+      bending_moment:
+        value: 229.824
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_at_force:
+        value: 392.411413
+        unit: kN*m
+        rel_tol: 1.0e-06
+      block_depth:
+        value: 174.825175
+        unit: mm
+        rel_tol: 1.0e-06
+      far_stress:
+        value: 360.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-4109-V2
+  title: Different bars
+  kind: cross_check
+  source: Equilibrium of the section after GB/T 50010, 6.2.17, written out on its own.
+  inputs:
+    far_steel:
+      value: 2454.0
+      unit: mm**2
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    tension_cover:
+      value: 45.0
+      unit: mm
+    concrete: C40
+    steel: HRB400
+    near_steel:
+      value: 1520.0
+      unit: mm**2
+    force:
+      value: 3000.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      squash_load:
+        value: 6014.64
+        unit: kN
+        rel_tol: 1.0e-06
+      squash_moment:
+        value: -85.7412
+        unit: kN*m
+        rel_tol: 1.0e-06
+      balanced_force:
+        value: 1858.68706
+        unit: kN
+        rel_tol: 1.0e-06
+      balanced_moment:
+        value: 707.996501
+        unit: kN*m
+        rel_tol: 1.0e-06
+      balanced_depth:
+        value: 287.294118
+        unit: mm
+        rel_tol: 1.0e-06
+      whole_depth_force:
+        value: 5552.3064
+        unit: kN
+        rel_tol: 1.0e-06
+      whole_depth_moment:
+        value: 32.153868
+        unit: kN*m
+        rel_tol: 1.0e-06
+      bending_moment:
+        value: 450.5544
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_at_force:
+        value: 554.465185
+        unit: kN*m
+        rel_tol: 1.0e-06
+      block_depth:
+        value: 366.132949
+        unit: mm
+        rel_tol: 1.0e-06
+      far_stress:
+        value: 140.365007
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-4109-V3
+  title: C60, HRB500, with an earthquake
+  kind: cross_check
+  source: Equilibrium of the section after GB/T 50010, 6.2.17, written out on its own.
+  inputs:
+    far_steel:
+      value: 3041.0
+      unit: mm**2
+    width:
+      value: 600.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    tension_cover:
+      value: 50.0
+      unit: mm
+    concrete: C60
+    steel: HRB500
+    seismic_factor:
+      value: 0.8
+      unit: '1'
+    force:
+      value: 2500.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      squash_load:
+        value: 15434.5875
+        unit: kN
+        rel_tol: 1.0e-06
+      squash_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      balanced_force:
+        value: 5162.36651
+        unit: kN
+        rel_tol: 1.0e-06
+      balanced_moment:
+        value: 1716.23562
+        unit: kN*m
+        rel_tol: 1.0e-06
+      balanced_depth:
+        value: 255.404651
+        unit: mm
+        rel_tol: 1.0e-06
+      whole_depth_force:
+        value: 14474.3917
+        unit: kN
+        rel_tol: 1.0e-06
+      whole_depth_moment:
+        value: 240.048937
+        unit: kN*m
+        rel_tol: 1.0e-06
+      bending_moment:
+        value: 826.771875
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_at_force:
+        value: 1422.16458
+        unit: kN*m
+        rel_tol: 1.0e-06
+      block_depth:
+        value: 123.685838
+        unit: mm
+        rel_tol: 1.0e-06
+      far_stress:
+        value: 435.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-4109-B1
+  title: No force
+  kind: boundary
+  source: Equilibrium of the section after GB/T 50010, 6.2.17, written out on its own.
+  inputs:
+    far_steel:
+      value: 1520.0
+      unit: mm**2
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    tension_cover:
+      value: 40.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+    force:
+      value: 0.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      squash_load:
+        value: 3954.4
+        unit: kN
+        rel_tol: 1.0e-06
+      squash_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      balanced_force:
+        value: 1362.03294
+        unit: kN
+        rel_tol: 1.0e-06
+      balanced_moment:
+        value: 408.170196
+        unit: kN*m
+        rel_tol: 1.0e-06
+      balanced_depth:
+        value: 238.117647
+        unit: mm
+        rel_tol: 1.0e-06
+      whole_depth_force:
+        value: 3672.0448
+        unit: kN
+        rel_tol: 1.0e-06
+      whole_depth_moment:
+        value: 59.294592
+        unit: kN*m
+        rel_tol: 1.0e-06
+      bending_moment:
+        value: 229.824
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_at_force:
+        value: 229.824
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-4109-B2
+  title: More far bars than the concrete can balance
+  kind: boundary
+  source: Equilibrium of the section after GB/T 50010, 6.2.17, written out on its own.
+  inputs:
+    far_steel:
+      value: 5000.0
+      unit: mm**2
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    tension_cover:
+      value: 40.0
+      unit: mm
+    concrete: C25
+    steel: HRB400
+    near_steel:
+      value: 1000.0
+      unit: mm**2
+  expect:
+    warnings:
+    - no_balance
+    results:
+      squash_load:
+        value: 3945.0
+        unit: kN
+        rel_tol: 1.0e-06
+      squash_moment:
+        value: -302.4
+        unit: kN*m
+        rel_tol: 1.0e-06
+      balanced_force:
+        value: -589.92
+        unit: kN
+        rel_tol: 1.0e-06
+      balanced_moment:
+        value: 564.910475
+        unit: kN*m
+        rel_tol: 1.0e-06
+      balanced_depth:
+        value: 238.117647
+        unit: mm
+        rel_tol: 1.0e-06
+      whole_depth_force:
+        value: 3016.2
+        unit: kN
+        rel_tol: 1.0e-06
+      whole_depth_moment:
+        value: -107.352
+        unit: kN*m
+        rel_tol: 1.0e-06
+      bending_moment:
+        value: 460.25079
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-4109-B3
+  title: Curve without a given force
+  kind: boundary
+  source: Equilibrium of the section after GB/T 50010, 6.2.17, written out on its own.
+  inputs:
+    far_steel:
+      value: 1964.0
+      unit: mm**2
+    width:
+      value: 500.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    tension_cover:
+      value: 45.0
+      unit: mm
+    concrete: C35
+    steel: HRB400
+  expect:
+    no_warnings: true
+    results:
+      squash_load:
+        value: 5589.08
+        unit: kN
+        rel_tol: 1.0e-06
+      squash_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      balanced_force:
+        value: 1966.67059
+        unit: kN
+        rel_tol: 1.0e-06
+      balanced_moment:
+        value: 549.949664
+        unit: kN*m
+        rel_tol: 1.0e-06
+      balanced_depth:
+        value: 235.529412
+        unit: mm
+        rel_tol: 1.0e-06
+      whole_depth_force:
+        value: 5234.61728
+        unit: kN
+        rel_tol: 1.0e-06
+      whole_depth_moment:
+        value: 72.6648576
+        unit: kN*m
+        rel_tol: 1.0e-06
+      bending_moment:
+        value: 289.8864
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-4109-R1
+  title: Force above the curve
+  kind: reject
+  source: The force is above N_0.
+  inputs:
+    far_steel:
+      value: 1520.0
+      unit: mm**2
+    force:
+      value: 9000.0
+      unit: kN
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    tension_cover:
+      value: 40.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+  expect_error: out_of_scope
+- id: R-4109-R2
+  title: Bars too deep
+  kind: reject
+  source: The near bars would not yield.
+  inputs:
+    far_steel:
+      value: 1520.0
+      unit: mm**2
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 300.0
+      unit: mm
+    tension_cover:
+      value: 70.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+  expect_error: out_of_scope

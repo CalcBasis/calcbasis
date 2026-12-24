@@ -1,0 +1,243 @@
+calculation: mechanical/R-4102
+cases:
+- id: R-4102-V1
+  title: Storey of a frame
+  kind: hand_calculation
+  source: GB/T 50010, Appendix B.
+  inputs:
+    system: frame
+    weight:
+      value: 42000.0
+      unit: kN
+    still_moment:
+      value: 60.0
+      unit: kN*m
+    sway_moment:
+      value: 180.0
+      unit: kN*m
+    storey_height:
+      value: 3.6
+      unit: m
+    stiffness:
+      value: 240000.0
+      unit: kN/m
+    drift:
+      value: 5.2
+      unit: mm
+    full_stiffness_ratio:
+      value: 1.6
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      factor:
+        value: 1.05109489
+        unit: '1'
+        rel_tol: 1.0e-06
+      weight_share:
+        value: 0.0486111111
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_moment:
+        value: 249.19708
+        unit: kN*m
+        rel_tol: 1.0e-06
+      drift_factor:
+        value: 1.03133393
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_drift:
+        value: 5.36293644
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-4102-V2
+  title: Building with walls
+  kind: hand_calculation
+  source: GB/T 50010, Appendix B.
+  inputs:
+    system: wall
+    weight:
+      value: 360000.0
+      unit: kN
+    still_moment:
+      value: 120.0
+      unit: kN*m
+    sway_moment:
+      value: 300.0
+      unit: kN*m
+    height:
+      value: 90.0
+      unit: m
+    bending_stiffness:
+      value: 5000000000.0
+      unit: kN*m**2
+  expect:
+    no_warnings: true
+    results:
+      factor:
+        value: 1.08890709
+        unit: '1'
+        rel_tol: 1.0e-06
+      weight_share:
+        value: 0.081648
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_moment:
+        value: 446.672126
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-4102-V3
+  title: Tall building with a drift
+  kind: hand_calculation
+  source: GB/T 50010, Appendix B.
+  inputs:
+    system: wall
+    weight:
+      value: 900000.0
+      unit: kN
+    still_moment:
+      value: 50.0
+      unit: kN*m
+    sway_moment:
+      value: 900.0
+      unit: kN*m
+    height:
+      value: 150.0
+      unit: m
+    bending_stiffness:
+      value: 30000000000.0
+      unit: kN*m**2
+    drift:
+      value: 1.8
+      unit: mm
+    full_stiffness_ratio:
+      value: 2.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      factor:
+        value: 1.10436223
+        unit: '1'
+        rel_tol: 1.0e-06
+      weight_share:
+        value: 0.0945
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_moment:
+        value: 1043.92601
+        unit: kN*m
+        rel_tol: 1.0e-06
+      drift_factor:
+        value: 1.04959328
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_drift:
+        value: 1.88926791
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-4102-B1
+  title: No sway moment
+  kind: boundary
+  source: GB/T 50010, Appendix B.
+  inputs:
+    system: frame
+    weight:
+      value: 30000.0
+      unit: kN
+    still_moment:
+      value: 80.0
+      unit: kN*m
+    sway_moment:
+      value: 0.0
+      unit: kN*m
+    storey_height:
+      value: 4.0
+      unit: m
+    stiffness:
+      value: 200000.0
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      factor:
+        value: 1.03896104
+        unit: '1'
+        rel_tol: 1.0e-06
+      weight_share:
+        value: 0.0375
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_moment:
+        value: 80.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-4102-B2
+  title: Very soft storey
+  kind: boundary
+  source: GB/T 50010, Appendix B.
+  inputs:
+    system: frame
+    weight:
+      value: 60000.0
+      unit: kN
+    still_moment:
+      value: 20.0
+      unit: kN*m
+    sway_moment:
+      value: 100.0
+      unit: kN*m
+    storey_height:
+      value: 3.0
+      unit: m
+    stiffness:
+      value: 70000.0
+      unit: kN/m
+  expect:
+    warnings:
+    - very_soft
+    results:
+      factor:
+        value: 1.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      weight_share:
+        value: 0.285714286
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_moment:
+        value: 160.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-4102-R1
+  title: Unstable storey
+  kind: reject
+  source: G is above D·H_0.
+  inputs:
+    system: frame
+    weight:
+      value: 50000.0
+      unit: kN
+    storey_height:
+      value: 3.0
+      unit: m
+    stiffness:
+      value: 15000.0
+      unit: kN/m
+  expect_error: out_of_scope
+- id: R-4102-R2
+  title: Values of the other system
+  kind: reject
+  source: A building with walls needs its height and bending stiffness.
+  inputs:
+    system: wall
+    weight:
+      value: 50000.0
+      unit: kN
+    storey_height:
+      value: 3.0
+      unit: m
+    stiffness:
+      value: 15000.0
+      unit: kN/m
+  expect_error: missing_input

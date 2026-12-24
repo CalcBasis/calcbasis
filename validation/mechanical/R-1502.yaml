@@ -1,0 +1,511 @@
+calculation: mechanical/R-1502
+cases:
+- id: R-1502-V1
+  title: Inner beam over the removed column
+  kind: hand_calculation
+  source: By hand from JGJ 3-2010, 3.12.3 to 3.12.6, with the characteristic strengths read from the tables of GB/T 50010.
+  inputs:
+    dead_moment:
+      value: 310.0
+      unit: kN*m
+    live_moment:
+      value: 90.0
+      unit: kN*m
+    dead_shear:
+      value: 170.0
+      unit: kN
+    live_shear:
+      value: 50.0
+      unit: kN
+    quasi_factor:
+      value: 0.5
+      unit: '1'
+    width:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 640.0
+      unit: mm
+    bars:
+      value: 2454.0
+      unit: mm**2
+    stirrups:
+      value: 157.0
+      unit: mm**2
+    stirrup_spacing:
+      value: 100.0
+      unit: mm
+    place: inner_beam
+    next_to_removed: 'yes'
+    concrete: C30
+    steel: HRB400
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 475.7
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_strength:
+        value: 660.443433
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_utilization:
+        value: 72.0273647
+        unit: percent
+        rel_tol: 1.0e-06
+      shear:
+        value: 261.3
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 672.064
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_utilization:
+        value: 38.8802257
+        unit: percent
+        rel_tol: 1.0e-06
+      dynamic_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      relief_factor:
+        value: 0.67
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 72.0273647
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-1502-V2
+  title: Edge beam with wind, HRB500 bars
+  kind: hand_calculation
+  source: By hand from JGJ 3-2010, 3.12.3 to 3.12.6, with the characteristic strengths read from the tables of GB/T 50010.
+  inputs:
+    dead_moment:
+      value: 150.0
+      unit: kN*m
+    live_moment:
+      value: 60.0
+      unit: kN*m
+    dead_shear:
+      value: 110.0
+      unit: kN
+    live_shear:
+      value: 40.0
+      unit: kN
+    quasi_factor:
+      value: 0.4
+      unit: '1'
+    width:
+      value: 350.0
+      unit: mm
+    effective_depth:
+      value: 590.0
+      unit: mm
+    bars:
+      value: 1964.0
+      unit: mm**2
+    stirrups:
+      value: 226.0
+      unit: mm**2
+    stirrup_spacing:
+      value: 150.0
+      unit: mm
+    place: other
+    next_to_removed: 'yes'
+    concrete: C40
+    steel: HRB500
+    wind_moment:
+      value: 80.0
+      unit: kN*m
+    wind_shear:
+      value: 30.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 364.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_strength:
+        value: 643.907503
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_utilization:
+        value: 56.5298585
+        unit: percent
+        rel_tol: 1.0e-06
+      shear:
+        value: 258.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 701.047833
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_utilization:
+        value: 36.8020537
+        unit: percent
+        rel_tol: 1.0e-06
+      dynamic_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      relief_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 56.5298585
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-1502-V3
+  title: Column that may not fail, side load on 700 mm
+  kind: hand_calculation
+  source: By hand from JGJ 3-2010, 3.12.3 to 3.12.6, with the characteristic strengths read from the tables of GB/T 50010.
+  inputs:
+    dead_moment:
+      value: 120.0
+      unit: kN*m
+    live_moment:
+      value: 40.0
+      unit: kN*m
+    dead_shear:
+      value: 60.0
+      unit: kN
+    live_shear:
+      value: 20.0
+      unit: kN
+    quasi_factor:
+      value: 0.5
+      unit: '1'
+    width:
+      value: 700.0
+      unit: mm
+    effective_depth:
+      value: 650.0
+      unit: mm
+    bars:
+      value: 2945.0
+      unit: mm**2
+    stirrups:
+      value: 314.0
+      unit: mm**2
+    stirrup_spacing:
+      value: 100.0
+      unit: mm
+    place: other
+    next_to_removed: 'no'
+    concrete: C50
+    steel: HRB400
+    wind_moment:
+      value: 50.0
+      unit: kN*m
+    wind_shear:
+      value: 25.0
+      unit: kN
+    face_width:
+      value: 700.0
+      unit: mm
+    member_height:
+      value: 4.2
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 150.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_strength:
+        value: 909.323936
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_utilization:
+        value: 16.4957716
+        unit: percent
+        rel_tol: 1.0e-06
+      shear:
+        value: 75.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 1657.24
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_utilization:
+        value: 4.52559678
+        unit: percent
+        rel_tol: 1.0e-06
+      dynamic_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      relief_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 16.4957716
+        unit: percent
+        rel_tol: 1.0e-06
+      side_load:
+        value: 56.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      side_moment:
+        value: 123.48
+        unit: kN*m
+        rel_tol: 1.0e-06
+      side_shear:
+        value: 117.6
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-1502-B1
+  title: 'Beam away from the removed member: no dynamic factor'
+  kind: boundary
+  source: By hand from JGJ 3-2010, 3.12.3 to 3.12.6, with the characteristic strengths read from the tables of GB/T 50010.
+  inputs:
+    dead_moment:
+      value: 310.0
+      unit: kN*m
+    live_moment:
+      value: 90.0
+      unit: kN*m
+    dead_shear:
+      value: 170.0
+      unit: kN
+    live_shear:
+      value: 50.0
+      unit: kN
+    quasi_factor:
+      value: 0.5
+      unit: '1'
+    width:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 640.0
+      unit: mm
+    bars:
+      value: 1473.0
+      unit: mm**2
+    stirrups:
+      value: 101.0
+      unit: mm**2
+    stirrup_spacing:
+      value: 200.0
+      unit: mm
+    place: inner_beam
+    next_to_removed: 'no'
+    concrete: C30
+    steel: HRB400
+    stirrup_steel: HPB300
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 237.85
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_strength:
+        value: 426.382201
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_utilization:
+        value: 55.7832853
+        unit: percent
+        rel_tol: 1.0e-06
+      shear:
+        value: 130.65
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 367.104
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_utilization:
+        value: 35.5893698
+        unit: percent
+        rel_tol: 1.0e-06
+      dynamic_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      relief_factor:
+        value: 0.67
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 55.7832853
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-1502-B2
+  title: Beam that fails after the loss
+  kind: boundary
+  source: By hand from JGJ 3-2010, 3.12.3 to 3.12.6, with the characteristic strengths read from the tables of GB/T 50010.
+  inputs:
+    dead_moment:
+      value: 310.0
+      unit: kN*m
+    live_moment:
+      value: 90.0
+      unit: kN*m
+    dead_shear:
+      value: 170.0
+      unit: kN
+    live_shear:
+      value: 50.0
+      unit: kN
+    quasi_factor:
+      value: 0.5
+      unit: '1'
+    width:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 640.0
+      unit: mm
+    bars:
+      value: 1473.0
+      unit: mm**2
+    stirrups:
+      value: 157.0
+      unit: mm**2
+    stirrup_spacing:
+      value: 100.0
+      unit: mm
+    place: other
+    next_to_removed: 'yes'
+    concrete: C30
+    steel: HRB400
+  expect:
+    warnings:
+    - too_weak
+    results:
+      moment:
+        value: 710.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_strength:
+        value: 426.382201
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_utilization:
+        value: 166.51727
+        unit: percent
+        rel_tol: 1.0e-06
+      shear:
+        value: 390.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 672.064
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_utilization:
+        value: 58.0301876
+        unit: percent
+        rel_tol: 1.0e-06
+      dynamic_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      relief_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 166.51727
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-1502-R1
+  title: Side load without the height
+  kind: reject
+  source: Both are needed.
+  inputs:
+    dead_moment: &id001
+      value: 310.0
+      unit: kN*m
+    live_moment: &id002
+      value: 90.0
+      unit: kN*m
+    dead_shear: &id003
+      value: 170.0
+      unit: kN
+    live_shear: &id004
+      value: 50.0
+      unit: kN
+    quasi_factor: &id005
+      value: 0.5
+      unit: '1'
+    width: &id006
+      value: 300.0
+      unit: mm
+    effective_depth: &id007
+      value: 640.0
+      unit: mm
+    bars: &id010
+      value: 1473.0
+      unit: mm**2
+    stirrups: &id008
+      value: 157.0
+      unit: mm**2
+    stirrup_spacing: &id009
+      value: 100.0
+      unit: mm
+    place: other
+    next_to_removed: 'yes'
+    concrete: C30
+    steel: HRB400
+    face_width:
+      value: 500.0
+      unit: mm
+  expect_error: missing_input
+- id: R-1502-R2
+  title: Too many bars
+  kind: reject
+  source: x = 9000·500/(20.1·300) = 746 mm.
+  inputs:
+    dead_moment: *id001
+    live_moment: *id002
+    dead_shear: *id003
+    live_shear: *id004
+    quasi_factor: *id005
+    width: *id006
+    effective_depth: *id007
+    bars:
+      value: 9000.0
+      unit: mm**2
+    stirrups: *id008
+    stirrup_spacing: *id009
+    place: other
+    next_to_removed: 'yes'
+    concrete: C30
+    steel: HRB400
+  expect_error: out_of_scope
+- id: R-1502-R3
+  title: Factor of the live load above 1
+  kind: reject
+  source: The factor is a part of the load.
+  inputs:
+    dead_moment: *id001
+    live_moment: *id002
+    dead_shear: *id003
+    live_shear: *id004
+    quasi_factor:
+      value: 1.2
+      unit: '1'
+    width: *id006
+    effective_depth: *id007
+    bars: *id010
+    stirrups: *id008
+    stirrup_spacing: *id009
+    place: other
+    next_to_removed: 'yes'
+    concrete: C30
+    steel: HRB400
+  expect_error: out_of_scope

@@ -1,0 +1,463 @@
+calculation: mechanical/R-7006
+cases:
+- id: R-7006-V1
+  title: Four batches at the centroid
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), 10.2.6. The batches are tensioned one after the other in the check.
+  inputs:
+    batch_area:
+      value: 840.0
+      unit: mm**2
+    control_stress:
+      value: 1302.0
+      unit: MPa
+    section_area:
+      value: 320000.0
+      unit: mm**2
+    batches: 4
+    batch: 1
+    concrete: C40
+    strength:
+      value: 1860.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      jack_stress:
+        value: 1363.5195
+        unit: MPa
+        rel_tol: 1.0e-06
+      first_raise:
+        value: 61.5195
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_loss:
+        value: 30.75975
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_loss_share:
+        value: 2.3625
+        unit: percent
+        rel_tol: 1.0e-06
+      stress_per_batch:
+        value: 3.41775
+        unit: MPa
+        rel_tol: 1.0e-06
+      modulus_ratio:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      batch_force:
+        value: 1093.68
+        unit: kN
+        rel_tol: 1.0e-06
+      raise:
+        value: 61.5195
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength_share:
+        value: 73.3075
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-7006-V2
+  title: Eccentric tendons, second batch
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), 10.2.6. The batches are tensioned one after the other in the check.
+  inputs:
+    batch_area:
+      value: 980.0
+      unit: mm**2
+    control_stress:
+      value: 1302.0
+      unit: MPa
+    section_area:
+      value: 280000.0
+      unit: mm**2
+    batches: 3
+    batch: 2
+    concrete: C50
+    first_loss:
+      value: 60.0
+      unit: MPa
+    inertia:
+      value: 19000000000.0
+      unit: mm**4
+    eccentricity:
+      value: 350.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      jack_stress:
+        value: 1370.92532
+        unit: MPa
+        rel_tol: 1.0e-06
+      first_raise:
+        value: 137.850632
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_loss:
+        value: 68.9253158
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_loss_share:
+        value: 5.29380306
+        unit: percent
+        rel_tol: 1.0e-06
+      stress_per_batch:
+        value: 12.1944789
+        unit: MPa
+        rel_tol: 1.0e-06
+      modulus_ratio:
+        value: 5.65217391
+        unit: '1'
+        rel_tol: 1.0e-06
+      batch_force:
+        value: 1217.16
+        unit: kN
+        rel_tol: 1.0e-06
+      raise:
+        value: 68.9253158
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-7006-V3
+  title: Wires with 205000 MPa
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), 10.2.6. The batches are tensioned one after the other in the check.
+  inputs:
+    batch_area:
+      value: 500.0
+      unit: mm**2
+    control_stress:
+      value: 1200.0
+      unit: MPa
+    section_area:
+      value: 250000.0
+      unit: mm**2
+    batches: 5
+    batch: 1
+    concrete: C40
+    first_loss:
+      value: 50.0
+      unit: MPa
+    tendon_modulus:
+      value: 205000.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      jack_stress:
+        value: 1258.03077
+        unit: MPa
+        rel_tol: 1.0e-06
+      first_raise:
+        value: 58.0307692
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_loss:
+        value: 29.0153846
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_loss_share:
+        value: 2.41794872
+        unit: percent
+        rel_tol: 1.0e-06
+      stress_per_batch:
+        value: 2.3
+        unit: MPa
+        rel_tol: 1.0e-06
+      modulus_ratio:
+        value: 6.30769231
+        unit: '1'
+        rel_tol: 1.0e-06
+      batch_force:
+        value: 575.0
+        unit: kN
+        rel_tol: 1.0e-06
+      raise:
+        value: 58.0307692
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-7006-V4
+  title: Wound ring of 2.4 m
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), 10.2.6. The batches are tensioned one after the other in the check.
+  inputs:
+    batch_area:
+      value: 300.0
+      unit: mm**2
+    control_stress:
+      value: 1100.0
+      unit: MPa
+    section_area:
+      value: 200000.0
+      unit: mm**2
+    batches: 2
+    batch: 1
+    concrete: C40
+    ring_diameter:
+      value: 2.4
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      jack_stress:
+        value: 1109.9
+        unit: MPa
+        rel_tol: 1.0e-06
+      first_raise:
+        value: 9.9
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_loss:
+        value: 4.95
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_loss_share:
+        value: 0.45
+        unit: percent
+        rel_tol: 1.0e-06
+      stress_per_batch:
+        value: 1.65
+        unit: MPa
+        rel_tol: 1.0e-06
+      modulus_ratio:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      batch_force:
+        value: 330.0
+        unit: kN
+        rel_tol: 1.0e-06
+      raise:
+        value: 9.9
+        unit: MPa
+        rel_tol: 1.0e-06
+      ring_loss:
+        value: 30.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-7006-B1
+  title: The last batch loses nothing
+  kind: boundary
+  source: GB/T 50010-2010 (2024 edition), 10.2.6. The batches are tensioned one after the other in the check.
+  inputs:
+    batch_area:
+      value: 980.0
+      unit: mm**2
+    control_stress:
+      value: 1302.0
+      unit: MPa
+    section_area:
+      value: 280000.0
+      unit: mm**2
+    batches: 3
+    batch: 3
+    concrete: C50
+  expect:
+    no_warnings: true
+    results:
+      jack_stress:
+        value: 1302.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      first_raise:
+        value: 51.513913
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_loss:
+        value: 25.7569565
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_loss_share:
+        value: 1.97826087
+        unit: percent
+        rel_tol: 1.0e-06
+      stress_per_batch:
+        value: 4.557
+        unit: MPa
+        rel_tol: 1.0e-06
+      modulus_ratio:
+        value: 5.65217391
+        unit: '1'
+        rel_tol: 1.0e-06
+      batch_force:
+        value: 1275.96
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-7006-B2
+  title: Ring of exactly 3 m
+  kind: boundary
+  source: GB/T 50010-2010 (2024 edition), 10.2.6. The batches are tensioned one after the other in the check.
+  inputs:
+    batch_area:
+      value: 300.0
+      unit: mm**2
+    control_stress:
+      value: 1100.0
+      unit: MPa
+    section_area:
+      value: 200000.0
+      unit: mm**2
+    batches: 2
+    batch: 1
+    concrete: C40
+    ring_diameter:
+      value: 3.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      jack_stress:
+        value: 1109.9
+        unit: MPa
+        rel_tol: 1.0e-06
+      first_raise:
+        value: 9.9
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_loss:
+        value: 4.95
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_loss_share:
+        value: 0.45
+        unit: percent
+        rel_tol: 1.0e-06
+      stress_per_batch:
+        value: 1.65
+        unit: MPa
+        rel_tol: 1.0e-06
+      modulus_ratio:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      batch_force:
+        value: 330.0
+        unit: kN
+        rel_tol: 1.0e-06
+      raise:
+        value: 9.9
+        unit: MPa
+        rel_tol: 1.0e-06
+      ring_loss:
+        value: 30.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-7006-B3
+  title: Raised stress above 0.80 of the strength
+  kind: boundary
+  source: GB/T 50010-2010 (2024 edition), 10.2.6. The batches are tensioned one after the other in the check.
+  inputs:
+    batch_area:
+      value: 980.0
+      unit: mm**2
+    control_stress:
+      value: 1395.0
+      unit: MPa
+    section_area:
+      value: 240000.0
+      unit: mm**2
+    batches: 8
+    batch: 1
+    concrete: C40
+    strength:
+      value: 1860.0
+      unit: MPa
+  expect:
+    warnings:
+    - jack_stress_too_high
+    results:
+      jack_stress:
+        value: 1634.2425
+        unit: MPa
+        rel_tol: 1.0e-06
+      first_raise:
+        value: 239.2425
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_loss:
+        value: 119.62125
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_loss_share:
+        value: 8.575
+        unit: percent
+        rel_tol: 1.0e-06
+      stress_per_batch:
+        value: 5.69625
+        unit: MPa
+        rel_tol: 1.0e-06
+      modulus_ratio:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      batch_force:
+        value: 1367.1
+        unit: kN
+        rel_tol: 1.0e-06
+      raise:
+        value: 239.2425
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength_share:
+        value: 87.8625
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-7006-R1
+  title: Batch above the number of batches
+  kind: reject
+  source: This cannot be.
+  inputs:
+    batch_area:
+      value: 840.0
+      unit: mm**2
+    control_stress:
+      value: 1302.0
+      unit: MPa
+    section_area:
+      value: 320000.0
+      unit: mm**2
+    batches: 4
+    batch: 5
+    concrete: C40
+  expect_error: invalid_value
+- id: R-7006-R2
+  title: Eccentric tendons without inertia
+  kind: reject
+  source: It is needed.
+  inputs:
+    batch_area:
+      value: 840.0
+      unit: mm**2
+    control_stress:
+      value: 1302.0
+      unit: MPa
+    section_area:
+      value: 320000.0
+      unit: mm**2
+    batches: 4
+    batch: 1
+    concrete: C40
+    eccentricity:
+      value: 300.0
+      unit: mm
+  expect_error: missing_input
+- id: R-7006-R3
+  title: One batch
+  kind: reject
+  source: There is no later one.
+  inputs:
+    batch_area:
+      value: 840.0
+      unit: mm**2
+    control_stress:
+      value: 1302.0
+      unit: MPa
+    section_area:
+      value: 320000.0
+      unit: mm**2
+    batches: 1
+    batch: 1
+    concrete: C40
+  expect_error: out_of_scope

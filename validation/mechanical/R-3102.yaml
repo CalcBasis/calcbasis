@@ -1,0 +1,322 @@
+calculation: mechanical/R-3102
+cases:
+- id: R-3102-V1
+  title: Square slab on simple supports
+  kind: published
+  source: 'Known result of Johansen: m = q·l²/24.'
+  inputs:
+    short_side:
+      value: 6.0
+      unit: m
+    long_side:
+      value: 6.0
+      unit: m
+    load:
+      value: 12.0
+      unit: kPa
+    moment_ratio:
+      value: 1.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      short_moment:
+        value: 18.0
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      long_moment:
+        value: 18.0
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      coefficient:
+        value: 0.0416666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      middle_line:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+- id: R-3102-V2
+  title: Inner panel, all edges held
+  kind: cross_check
+  source: Virtual work of the four parts, largest moment by a search over the place of all yield lines.
+  inputs:
+    short_side:
+      value: 4.5
+      unit: m
+    long_side:
+      value: 6.0
+      unit: m
+    long_edge: fixed
+    other_long_edge: fixed
+    short_edge: fixed
+    other_short_edge: fixed
+    load:
+      value: 11.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      short_moment:
+        value: 4.90073104
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      long_moment:
+        value: 2.75666121
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      failure_load:
+        value: 11.0
+        unit: kPa
+        rel_tol: 1.0e-05
+      coefficient:
+        value: 0.0220010372
+        unit: '1'
+        rel_tol: 1.0e-05
+      long_edge_moment:
+        value: 9.80146207
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      short_edge_moment:
+        value: 5.51332242
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+- id: R-3102-V3
+  title: Corner panel, two edges held
+  kind: cross_check
+  source: Virtual work of the four parts, largest moment by a search over the place of all yield lines.
+  inputs:
+    short_side:
+      value: 4.2
+      unit: m
+    long_side:
+      value: 5.4
+      unit: m
+    long_edge: fixed
+    short_edge: fixed
+    load:
+      value: 9.5
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      short_moment:
+        value: 5.6585074
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      long_moment:
+        value: 3.42304769
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      failure_load:
+        value: 9.5
+        unit: kPa
+        rel_tol: 1.0e-05
+      coefficient:
+        value: 0.0337660067
+        unit: '1'
+        rel_tol: 1.0e-05
+      long_edge_moment:
+        value: 11.3170148
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      short_edge_moment:
+        value: 6.84609537
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+- id: R-3102-V4
+  title: Load that a given slab carries
+  kind: cross_check
+  source: Virtual work of the four parts, largest moment by a search over the place of all yield lines.
+  inputs:
+    short_side:
+      value: 3.6
+      unit: m
+    long_side:
+      value: 6.0
+      unit: m
+    long_edge: fixed
+    other_long_edge: fixed
+    strength:
+      value: 8.0
+      unit: kN*m/m
+    moment_ratio:
+      value: 0.4
+      unit: '1'
+    edge_ratio:
+      value: 1.8
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      short_moment:
+        value: 8.0
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      long_moment:
+        value: 3.2
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      failure_load:
+        value: 17.9529387
+        unit: kPa
+        rel_tol: 1.0e-05
+      coefficient:
+        value: 0.034383449
+        unit: '1'
+        rel_tol: 1.0e-05
+      long_edge_moment:
+        value: 14.4
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+- id: R-3102-B1
+  title: Line in the middle turned by 90°
+  kind: boundary
+  source: Virtual work of the four parts, largest moment by a search over the place of all yield lines. Strong bars along the long side and held short edges turn the pattern.
+  inputs:
+    short_side:
+      value: 5.0
+      unit: m
+    long_side:
+      value: 5.4
+      unit: m
+    short_edge: fixed
+    other_short_edge: fixed
+    load:
+      value: 10.0
+      unit: kPa
+    moment_ratio:
+      value: 2.0
+      unit: '1'
+  expect:
+    results:
+      short_moment:
+        value: 3.6707983
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      long_moment:
+        value: 7.34159659
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      failure_load:
+        value: 10.0
+        unit: kPa
+        rel_tol: 1.0e-05
+      coefficient:
+        value: 0.0146831932
+        unit: '1'
+        rel_tol: 1.0e-05
+      short_edge_moment:
+        value: 14.6831932
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+- id: R-3102-B2
+  title: Long slab
+  kind: boundary
+  source: Virtual work of the four parts, largest moment by a search over the place of all yield lines.
+  inputs:
+    short_side:
+      value: 2.0
+      unit: m
+    long_side:
+      value: 7.0
+      unit: m
+    load:
+      value: 10.0
+      unit: kPa
+  expect:
+    warnings:
+    - one_way
+    results:
+      short_moment:
+        value: 4.55038346
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      long_moment:
+        value: 0.371459874
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      failure_load:
+        value: 10.0
+        unit: kPa
+        rel_tol: 1.0e-05
+      coefficient:
+        value: 0.113759586
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: R-3102-B3
+  title: Weak bars at the edges
+  kind: boundary
+  source: Virtual work of the four parts, largest moment by a search over the place of all yield lines.
+  inputs:
+    short_side:
+      value: 4.0
+      unit: m
+    long_side:
+      value: 5.0
+      unit: m
+    long_edge: fixed
+    other_long_edge: fixed
+    short_edge: fixed
+    other_short_edge: fixed
+    load:
+      value: 10.0
+      unit: kPa
+    edge_ratio:
+      value: 1.0
+      unit: '1'
+  expect:
+    warnings:
+    - edge_ratio
+    results:
+      short_moment:
+        value: 4.85222305
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      long_moment:
+        value: 3.10542275
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      failure_load:
+        value: 10.0
+        unit: kPa
+        rel_tol: 1.0e-05
+      coefficient:
+        value: 0.0303263941
+        unit: '1'
+        rel_tol: 1.0e-05
+      long_edge_moment:
+        value: 4.85222305
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      short_edge_moment:
+        value: 3.10542275
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+- id: R-3102-R1
+  title: Neither load nor strength
+  kind: reject
+  source: One of the two is needed.
+  inputs:
+    short_side:
+      value: 4.0
+      unit: m
+    long_side:
+      value: 5.0
+      unit: m
+  expect_error: missing_input
+- id: R-3102-R2
+  title: Sides swapped
+  kind: reject
+  source: long_side is below short_side.
+  inputs:
+    short_side:
+      value: 5.0
+      unit: m
+    long_side:
+      value: 4.0
+      unit: m
+    load:
+      value: 10.0
+      unit: kPa
+  expect_error: invalid_value

@@ -1,0 +1,13 @@
+---
+/** Joint of beams and columns in an earthquake. Slots: Mu, Ml, Sb. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 258" role="img" aria-label="Two beams and two columns meet. The beams turn the joint one way, the columns must hold it with more moment.">
+  <Defs />
+  <path d="M194 16 H246 V108 H410 V152 H246 V244 H194 V152 H30 V108 H194 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="250" y="109" width="26" height="42" fill="#f3ddd3" /><rect x="164" y="109" width="26" height="42" fill="#f3ddd3" />
+  <path d="M258 66 A 46 30 0 0 0 182 66" fill="none" stroke="#b93a0a" stroke-width="3" marker-end="url(#af)" /><path d="M182 196 A 46 30 0 0 0 258 196" fill="none" stroke="#b93a0a" stroke-width="3" marker-end="url(#af)" /><path d="M316 94 A 30 46 0 0 0 316 168" fill="none" stroke="#2f6f8f" stroke-width="3" marker-start="url(#ah)" /><path d="M124 168 A 30 46 0 0 0 124 94" fill="none" stroke="#2f6f8f" stroke-width="3" marker-start="url(#ah)" />
+  <g class="sym load"><Sym s={l.Mu} x={266} y={54} /><Sym s={l.Ml} x={266} y={226} /></g><g class="sym"><Sym s={l.Sb} x={326} y={86} /></g><text x="90" y="86" text-anchor="middle" font-size="13" fill="#3a4a52">beam</text><text x="150" y="34" text-anchor="middle" font-size="13" fill="#3a4a52">column</text>
+</svg>

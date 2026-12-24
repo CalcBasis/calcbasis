@@ -1,0 +1,324 @@
+calculation: mechanical/R-5410
+cases:
+- id: R-5410-V1
+  title: Bridge of 24 m
+  kind: hand_calculation
+  source: Hand calculation. JGJ 3-2010, 10.5.4, 4.3.15
+  inputs:
+    span:
+      value: 24.0
+      unit: m
+    gravity_load:
+      value: 60.0
+      unit: kN/m
+    displacement_1:
+      value: 280.0
+      unit: mm
+    displacement_2:
+      value: 240.0
+      unit: mm
+    bearing_length:
+      value: 500.0
+      unit: mm
+    acceleration: 0.20g
+    cross_displacement_1:
+      value: 250.0
+      unit: mm
+    cross_displacement_2:
+      value: 230.0
+      unit: mm
+    seat:
+      value: 1000.0
+      unit: mm
+  expect:
+    warnings:
+    - vertical_analysis
+    results:
+      slide:
+        value: 527.2
+        unit: mm
+        rel_tol: 1.0e-06
+      thermal_movement:
+        value: 7.2
+        unit: mm
+        rel_tol: 1.0e-06
+      seat_length:
+        value: 877.2
+        unit: mm
+        rel_tol: 1.0e-06
+      gap:
+        value: 527.2
+        unit: mm
+        rel_tol: 1.0e-06
+      cross_slide:
+        value: 480.0
+        unit: mm
+        rel_tol: 1.0e-06
+      vertical_factor:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      vertical_force:
+        value: 144.0
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_reaction:
+        value: 792.0
+        unit: kN
+        rel_tol: 1.0e-06
+      smallest_reaction:
+        value: 648.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 87.72
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-5410-V2
+  title: Short bridge, seat too short
+  kind: hand_calculation
+  source: Hand calculation. JGJ 3-2010, 10.5.4, 4.3.15
+  inputs:
+    span:
+      value: 10.0
+      unit: m
+    gravity_load:
+      value: 40.0
+      unit: kN/m
+    displacement_1:
+      value: 200.0
+      unit: mm
+    displacement_2:
+      value: 150.0
+      unit: mm
+    bearing_length:
+      value: 400.0
+      unit: mm
+    acceleration: 0.30g
+    temperature_change:
+      value: 40.0
+      unit: K
+    movement_share:
+      value: 0.5
+      unit: '1'
+    seat:
+      value: 600.0
+      unit: mm
+  expect:
+    warnings:
+    - seat_too_short
+    results:
+      slide:
+        value: 352.0
+        unit: mm
+        rel_tol: 1.0e-06
+      thermal_movement:
+        value: 2.0
+        unit: mm
+        rel_tol: 1.0e-06
+      seat_length:
+        value: 652.0
+        unit: mm
+        rel_tol: 1.0e-06
+      gap:
+        value: 352.0
+        unit: mm
+        rel_tol: 1.0e-06
+      cross_slide:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      vertical_factor:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      vertical_force:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_reaction:
+        value: 230.0
+        unit: kN
+        rel_tol: 1.0e-06
+      smallest_reaction:
+        value: 170.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 108.666667
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-5410-V3
+  title: Strongest earthquake
+  kind: hand_calculation
+  source: Hand calculation. JGJ 3-2010, 10.5.4, 4.3.15
+  inputs:
+    span:
+      value: 18.0
+      unit: m
+    gravity_load:
+      value: 45.0
+      unit: kN/m
+    displacement_1:
+      value: 420.0
+      unit: mm
+    displacement_2:
+      value: 380.0
+      unit: mm
+    bearing_length:
+      value: 600.0
+      unit: mm
+    acceleration: 0.40g
+    edge_distance:
+      value: 150.0
+      unit: mm
+  expect:
+    warnings:
+    - vertical_analysis
+    results:
+      slide:
+        value: 805.4
+        unit: mm
+        rel_tol: 1.0e-06
+      thermal_movement:
+        value: 5.4
+        unit: mm
+        rel_tol: 1.0e-06
+      seat_length:
+        value: 1255.4
+        unit: mm
+        rel_tol: 1.0e-06
+      gap:
+        value: 805.4
+        unit: mm
+        rel_tol: 1.0e-06
+      cross_slide:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      vertical_factor:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      vertical_force:
+        value: 162.0
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_reaction:
+        value: 486.0
+        unit: kN
+        rel_tol: 1.0e-06
+      smallest_reaction:
+        value: 324.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-5410-B1
+  title: Bridge of just 12 m, one tower stands still
+  kind: boundary
+  source: Hand calculation. JGJ 3-2010, 10.5.4, 4.3.15
+  inputs:
+    span:
+      value: 12.0
+      unit: m
+    gravity_load:
+      value: 30.0
+      unit: kN/m
+    displacement_1:
+      value: 150.0
+      unit: mm
+    displacement_2:
+      value: 0.0
+      unit: mm
+    bearing_length:
+      value: 300.0
+      unit: mm
+    acceleration: 0.15g
+    temperature_change:
+      value: 0.0
+      unit: K
+  expect:
+    no_warnings: true
+    results:
+      slide:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      thermal_movement:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      seat_length:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      gap:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      cross_slide:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      vertical_factor:
+        value: 0.08
+        unit: '1'
+        rel_tol: 1.0e-06
+      vertical_force:
+        value: 28.8
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_reaction:
+        value: 194.4
+        unit: kN
+        rel_tol: 1.0e-06
+      smallest_reaction:
+        value: 165.6
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-5410-R1
+  title: No movement of the second tower
+  kind: reject
+  source: It is needed.
+  inputs:
+    span: &id001
+      value: 24.0
+      unit: m
+    gravity_load: &id002
+      value: 60.0
+      unit: kN/m
+    displacement_1: &id004
+      value: 280.0
+      unit: mm
+    bearing_length: &id003
+      value: 500.0
+      unit: mm
+    acceleration: 0.20g
+  expect_error: missing_input
+- id: R-5410-R2
+  title: Negative movement
+  kind: reject
+  source: Give the size of the movement.
+  inputs:
+    span: *id001
+    gravity_load: *id002
+    displacement_1:
+      value: -10.0
+      unit: mm
+    displacement_2: &id005
+      value: 240.0
+      unit: mm
+    bearing_length: *id003
+    acceleration: 0.20g
+  expect_error: out_of_scope
+- id: R-5410-R3
+  title: Unknown acceleration
+  kind: reject
+  source: The table has four values.
+  inputs:
+    span: *id001
+    gravity_load: *id002
+    displacement_1: *id004
+    displacement_2: *id005
+    bearing_length: *id003
+    acceleration: 0.10g
+  expect_error: invalid_value

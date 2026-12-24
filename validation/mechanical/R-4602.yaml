@@ -1,0 +1,709 @@
+calculation: mechanical/R-4602
+cases:
+- id: R-4602-V1
+  title: Braced column in one curve
+  kind: hand_calculation
+  source: Worked in inches, pounds and psi. ACI 318-95, 10.11 to 10.13.
+  inputs:
+    axial_force:
+      value: 1500.0
+      unit: kN
+    small_moment:
+      value: 60.0
+      unit: kN*m
+    large_moment:
+      value: 90.0
+      unit: kN*m
+    clear_height:
+      value: 5.5
+      unit: m
+    height:
+      value: 400.0
+      unit: mm
+    concrete_strength:
+      value: 27.6
+      unit: MPa
+    frame: nonsway
+    width:
+      value: 400.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 45.8333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 13261.3463
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      critical_force:
+        value: 4326.75179
+        unit: kN
+        rel_tol: 1.0e-06
+      end_moment:
+        value: 90.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      slenderness_limit:
+        value: 26.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      braced_factor:
+        value: 1.61162508
+        unit: '1'
+        rel_tol: 1.0e-06
+      shape_factor:
+        value: 0.866666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_moment:
+        value: 40.86
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_moment:
+        value: 145.046258
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-4602-V2
+  title: Braced round column with steel in the stiffness and side loads
+  kind: hand_calculation
+  source: Worked in inches, pounds and psi. ACI 318-95, 10.11 to 10.13.
+  inputs:
+    axial_force:
+      value: 1200.0
+      unit: kN
+    small_moment:
+      value: 40.0
+      unit: kN*m
+    large_moment:
+      value: 80.0
+      unit: kN*m
+    clear_height:
+      value: 6.0
+      unit: m
+    height:
+      value: 450.0
+      unit: mm
+    concrete_strength:
+      value: 35.0
+      unit: MPa
+    frame: nonsway
+    length_factor:
+      value: 0.9
+      unit: '1'
+    sustained_ratio:
+      value: 0.4
+      unit: '1'
+    steel_inertia:
+      value: 60000000.0
+      unit: mm**4
+    shape: circular
+    side_load: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 48.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 16620.9484
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      critical_force:
+        value: 5625.58934
+        unit: kN
+        rel_tol: 1.0e-06
+      end_moment:
+        value: 80.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      slenderness_limit:
+        value: 28.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      braced_factor:
+        value: 1.39745733
+        unit: '1'
+        rel_tol: 1.0e-06
+      shape_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_moment:
+        value: 34.488
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_moment:
+        value: 111.796587
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-4602-V3
+  title: Sway column with a stability index
+  kind: hand_calculation
+  source: Worked in inches, pounds and psi. ACI 318-95, 10.11 to 10.13.
+  inputs:
+    axial_force:
+      value: 1400.0
+      unit: kN
+    small_moment:
+      value: 30.0
+      unit: kN*m
+    large_moment:
+      value: 50.0
+      unit: kN*m
+    clear_height:
+      value: 4.5
+      unit: m
+    height:
+      value: 450.0
+      unit: mm
+    concrete_strength:
+      value: 27.6
+      unit: MPa
+    frame: sway
+    width:
+      value: 450.0
+      unit: mm
+    length_factor:
+      value: 1.6
+      unit: '1'
+    sustained_ratio:
+      value: 0.0
+      unit: '1'
+    small_sway_moment:
+      value: 60.0
+      unit: kN*m
+    large_sway_moment:
+      value: 90.0
+      unit: kN*m
+    stability_index:
+      value: 0.15
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 53.3333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 33987.3801
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      critical_force:
+        value: 6470.71752
+        unit: kN
+        rel_tol: 1.0e-06
+      sway_factor:
+        value: 1.17647059
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_moment:
+        value: 155.882353
+        unit: kN*m
+        rel_tol: 1.0e-06
+      slenderness_limit:
+        value: 22.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_moment:
+        value: 155.882353
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-4602-V4
+  title: Sway column with the sums of the storey
+  kind: hand_calculation
+  source: Worked in inches, pounds and psi. ACI 318-95, 10.11 to 10.13.
+  inputs:
+    axial_force:
+      value: 1600.0
+      unit: kN
+    small_moment:
+      value: -20.0
+      unit: kN*m
+    large_moment:
+      value: 40.0
+      unit: kN*m
+    clear_height:
+      value: 5.0
+      unit: m
+    height:
+      value: 500.0
+      unit: mm
+    concrete_strength:
+      value: 35.0
+      unit: MPa
+    frame: sway
+    width:
+      value: 400.0
+      unit: mm
+    length_factor:
+      value: 1.8
+      unit: '1'
+    small_sway_moment:
+      value: 70.0
+      unit: kN*m
+    large_sway_moment:
+      value: 100.0
+      unit: kN*m
+    storey_load:
+      value: 20000.0
+      unit: kN
+    storey_critical:
+      value: 60000.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 60.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 29167.361
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      critical_force:
+        value: 3553.95449
+        unit: kN
+        rel_tol: 1.0e-06
+      sway_factor:
+        value: 1.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_moment:
+        value: 220.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      slenderness_limit:
+        value: 22.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_moment:
+        value: 220.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-4602-B1
+  title: 'Short column: no magnification'
+  kind: boundary
+  source: Worked in inches, pounds and psi. ACI 318-95, 10.11 to 10.13.
+  inputs:
+    axial_force:
+      value: 1500.0
+      unit: kN
+    small_moment:
+      value: -60.0
+      unit: kN*m
+    large_moment:
+      value: 90.0
+      unit: kN*m
+    clear_height:
+      value: 3.0
+      unit: m
+    height:
+      value: 400.0
+      unit: mm
+    concrete_strength:
+      value: 27.6
+      unit: MPa
+    frame: nonsway
+    width:
+      value: 400.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 25.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 13261.3463
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      critical_force:
+        value: 14542.6935
+        unit: kN
+        rel_tol: 1.0e-06
+      end_moment:
+        value: 90.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      slenderness_limit:
+        value: 40.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_moment:
+        value: 90.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-4602-B2
+  title: The least moment governs
+  kind: boundary
+  source: Worked in inches, pounds and psi. ACI 318-95, 10.11 to 10.13.
+  inputs:
+    axial_force:
+      value: 2000.0
+      unit: kN
+    small_moment:
+      value: 5.0
+      unit: kN*m
+    large_moment:
+      value: 10.0
+      unit: kN*m
+    clear_height:
+      value: 6.0
+      unit: m
+    height:
+      value: 400.0
+      unit: mm
+    concrete_strength:
+      value: 27.6
+      unit: MPa
+    frame: nonsway
+    width:
+      value: 400.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 13261.3463
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      critical_force:
+        value: 3635.67338
+        unit: kN
+        rel_tol: 1.0e-06
+      end_moment:
+        value: 10.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      slenderness_limit:
+        value: 28.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      braced_factor:
+        value: 3.00156713
+        unit: '1'
+        rel_tol: 1.0e-06
+      shape_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_moment:
+        value: 54.48
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_moment:
+        value: 163.525377
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-4602-B3
+  title: Slender sway column that also bends between its ends
+  kind: boundary
+  source: Worked in inches, pounds and psi. ACI 318-95, 10.11 to 10.13.
+  inputs:
+    axial_force:
+      value: 2500.0
+      unit: kN
+    small_moment:
+      value: 30.0
+      unit: kN*m
+    large_moment:
+      value: 50.0
+      unit: kN*m
+    clear_height:
+      value: 7.5
+      unit: m
+    height:
+      value: 400.0
+      unit: mm
+    concrete_strength:
+      value: 27.6
+      unit: MPa
+    frame: sway
+    width:
+      value: 500.0
+      unit: mm
+    length_factor:
+      value: 1.5
+      unit: '1'
+    sustained_ratio:
+      value: 0.0
+      unit: '1'
+    small_sway_moment:
+      value: 40.0
+      unit: kN*m
+    large_sway_moment:
+      value: 60.0
+      unit: kN*m
+    stability_index:
+      value: 0.2
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 93.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 26522.6926
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      critical_force:
+        value: 2068.29419
+        unit: kN
+        rel_tol: 1.0e-06
+      sway_factor:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_moment:
+        value: 125.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      slenderness_limit:
+        value: 22.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      braced_factor:
+        value: 3.01707819
+        unit: '1'
+        rel_tol: 1.0e-06
+      shape_factor:
+        value: 0.856
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_moment:
+        value: 68.1
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_moment:
+        value: 377.134774
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-4602-B4
+  title: Stocky sway column
+  kind: boundary
+  source: Worked in inches, pounds and psi. ACI 318-95, 10.11 to 10.13.
+  inputs:
+    axial_force:
+      value: 1000.0
+      unit: kN
+    small_moment:
+      value: 30.0
+      unit: kN*m
+    large_moment:
+      value: 50.0
+      unit: kN*m
+    clear_height:
+      value: 2.0
+      unit: m
+    height:
+      value: 500.0
+      unit: mm
+    concrete_strength:
+      value: 27.6
+      unit: MPa
+    frame: sway
+    width:
+      value: 500.0
+      unit: mm
+    length_factor:
+      value: 1.2
+      unit: '1'
+    small_sway_moment:
+      value: 40.0
+      unit: kN*m
+    large_sway_moment:
+      value: 60.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 16.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 32376.3337
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      critical_force:
+        value: 55475.9733
+        unit: kN
+        rel_tol: 1.0e-06
+      sway_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_moment:
+        value: 110.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      slenderness_limit:
+        value: 22.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_moment:
+        value: 110.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-4602-B5
+  title: 'Two curves: the shape factor stops at 0.4'
+  kind: boundary
+  source: Worked in inches, pounds and psi. ACI 318-95, 10.11 to 10.13.
+  inputs:
+    axial_force:
+      value: 1000.0
+      unit: kN
+    small_moment:
+      value: -90.0
+      unit: kN*m
+    large_moment:
+      value: 90.0
+      unit: kN*m
+    clear_height:
+      value: 6.0
+      unit: m
+    height:
+      value: 400.0
+      unit: mm
+    concrete_strength:
+      value: 27.6
+      unit: MPa
+    frame: nonsway
+    width:
+      value: 400.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 13261.3463
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      critical_force:
+        value: 3635.67338
+        unit: kN
+        rel_tol: 1.0e-06
+      end_moment:
+        value: 90.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      slenderness_limit:
+        value: 40.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      braced_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      shape_factor:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_moment:
+        value: 27.24
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_moment:
+        value: 90.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-4602-R1
+  title: Slenderness above 100
+  kind: reject
+  source: 15 m of a 400 mm column.
+  inputs:
+    axial_force:
+      value: 1500.0
+      unit: kN
+    small_moment: &id001
+      value: 60.0
+      unit: kN*m
+    large_moment: &id002
+      value: 90.0
+      unit: kN*m
+    clear_height:
+      value: 15.0
+      unit: m
+    height: &id003
+      value: 400.0
+      unit: mm
+    concrete_strength: &id004
+      value: 27.6
+      unit: MPa
+    frame: nonsway
+    width: &id005
+      value: 400.0
+      unit: mm
+  expect_error: out_of_scope
+- id: R-4602-R2
+  title: Buckling
+  kind: reject
+  source: The axial force is above the critical load.
+  inputs:
+    axial_force:
+      value: 9000.0
+      unit: kN
+    small_moment: *id001
+    large_moment: *id002
+    clear_height:
+      value: 9.0
+      unit: m
+    height: *id003
+    concrete_strength: *id004
+    frame: nonsway
+    width: *id005
+  expect_error: out_of_scope
+- id: R-4602-R3
+  title: Sway column without the data of its storey
+  kind: reject
+  source: Q or the two sums are needed.
+  inputs:
+    axial_force:
+      value: 1400.0
+      unit: kN
+    small_moment:
+      value: 30.0
+      unit: kN*m
+    large_moment:
+      value: 50.0
+      unit: kN*m
+    clear_height:
+      value: 4.5
+      unit: m
+    height:
+      value: 450.0
+      unit: mm
+    concrete_strength:
+      value: 27.6
+      unit: MPa
+    frame: sway
+    width:
+      value: 450.0
+      unit: mm
+    length_factor:
+      value: 1.6
+      unit: '1'
+    small_sway_moment:
+      value: 60.0
+      unit: kN*m
+    large_sway_moment:
+      value: 90.0
+      unit: kN*m
+  expect_error: missing_input

@@ -1,0 +1,661 @@
+calculation: mechanical/R-7011
+cases:
+- id: R-7011-V1
+  title: Strand in a duct with slip of the wedges
+  kind: hand_calculation
+  source: Slip length by a root search on the elongation. ACI 318-95, 18.5 and 18.6.
+  inputs:
+    jacking_stress:
+      value: 1450.0
+      unit: MPa
+    tendon_strength:
+      value: 1860.0
+      unit: MPa
+    tendon_yield:
+      value: 1674.0
+      unit: MPa
+    length:
+      value: 25.0
+      unit: m
+    angle:
+      value: 20.0
+      unit: deg
+    wobble:
+      value: 0.0033
+      unit: 1/m
+    friction:
+      value: 0.2
+      unit: '1'
+    anchor_slip:
+      value: 6.0
+      unit: mm
+    tendon_modulus:
+      value: 195000.0
+      unit: MPa
+    other_losses:
+      value: 180.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      slip_length:
+        value: 11.9491644
+        unit: m
+        rel_tol: 1.0e-06
+      slip_loss:
+        value: 195.829593
+        unit: MPa
+        rel_tol: 1.0e-06
+      friction_exponent:
+        value: 0.15231317
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_loss:
+        value: 204.856996
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_after_friction:
+        value: 1245.143
+        unit: MPa
+        rel_tol: 1.0e-06
+      jacking_limit:
+        value: 1488.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      anchor_stress:
+        value: 1254.17041
+        unit: MPa
+        rel_tol: 1.0e-06
+      anchor_limit:
+        value: 1302.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      highest_stress:
+        value: 1352.0852
+        unit: MPa
+        rel_tol: 1.0e-06
+      tendon_limit:
+        value: 1372.68
+        unit: MPa
+        rel_tol: 1.0e-06
+      section_stress:
+        value: 1245.143
+        unit: MPa
+        rel_tol: 1.0e-06
+      effective_stress:
+        value: 1065.143
+        unit: MPa
+        rel_tol: 1.0e-06
+      total_loss:
+        value: 26.5418618
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-7011-V2
+  title: Linear formula
+  kind: hand_calculation
+  source: Slip length by a root search on the elongation. ACI 318-95, 18.5 and 18.6.
+  inputs:
+    jacking_stress:
+      value: 1400.0
+      unit: MPa
+    tendon_strength:
+      value: 1860.0
+      unit: MPa
+    tendon_yield:
+      value: 1674.0
+      unit: MPa
+    length:
+      value: 12.0
+      unit: m
+    angle:
+      value: 10.0
+      unit: deg
+    wobble:
+      value: 0.0033
+      unit: 1/m
+    friction:
+      value: 0.2
+      unit: '1'
+    anchor_slip:
+      value: 6.0
+      unit: mm
+    tendon_modulus:
+      value: 195000.0
+      unit: MPa
+    other_losses:
+      value: 150.0
+      unit: MPa
+    method: linear
+  expect:
+    warnings:
+    - slip_reaches_section
+    results:
+      slip_length:
+        value: 12.0261536
+        unit: m
+        rel_tol: 1.0e-06
+      slip_loss:
+        value: 194.575928
+        unit: MPa
+        rel_tol: 1.0e-06
+      friction_exponent:
+        value: 0.074506585
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_loss:
+        value: 97.0763888
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_after_friction:
+        value: 1302.92361
+        unit: MPa
+        rel_tol: 1.0e-06
+      jacking_limit:
+        value: 1488.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      anchor_stress:
+        value: 1205.42407
+        unit: MPa
+        rel_tol: 1.0e-06
+      anchor_limit:
+        value: 1302.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      highest_stress:
+        value: 1302.71204
+        unit: MPa
+        rel_tol: 1.0e-06
+      tendon_limit:
+        value: 1372.68
+        unit: MPa
+        rel_tol: 1.0e-06
+      section_stress:
+        value: 1302.50046
+        unit: MPa
+        rel_tol: 1.0e-06
+      effective_stress:
+        value: 1152.50046
+        unit: MPa
+        rel_tol: 1.0e-06
+      total_loss:
+        value: 17.6785385
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-7011-V3
+  title: Long greased tendon
+  kind: hand_calculation
+  source: Slip length by a root search on the elongation. ACI 318-95, 18.5 and 18.6.
+  inputs:
+    jacking_stress:
+      value: 1440.0
+      unit: MPa
+    tendon_strength:
+      value: 1860.0
+      unit: MPa
+    tendon_yield:
+      value: 1674.0
+      unit: MPa
+    length:
+      value: 40.0
+      unit: m
+    angle:
+      value: 60.0
+      unit: deg
+    wobble:
+      value: 0.0046
+      unit: 1/m
+    friction:
+      value: 0.07
+      unit: '1'
+    anchor_slip:
+      value: 6.0
+      unit: mm
+    tendon_modulus:
+      value: 195000.0
+      unit: MPa
+    other_losses:
+      value: 120.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      slip_length:
+        value: 11.9689563
+        unit: m
+        rel_tol: 1.0e-06
+      slip_loss:
+        value: 195.505768
+        unit: MPa
+        rel_tol: 1.0e-06
+      friction_exponent:
+        value: 0.257303829
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_loss:
+        value: 326.68808
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_after_friction:
+        value: 1113.31192
+        unit: MPa
+        rel_tol: 1.0e-06
+      jacking_limit:
+        value: 1488.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      anchor_stress:
+        value: 1244.49423
+        unit: MPa
+        rel_tol: 1.0e-06
+      anchor_limit:
+        value: 1302.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      highest_stress:
+        value: 1342.24712
+        unit: MPa
+        rel_tol: 1.0e-06
+      tendon_limit:
+        value: 1372.68
+        unit: MPa
+        rel_tol: 1.0e-06
+      section_stress:
+        value: 1113.31192
+        unit: MPa
+        rel_tol: 1.0e-06
+      effective_stress:
+        value: 993.31192
+        unit: MPa
+        rel_tol: 1.0e-06
+      total_loss:
+        value: 31.0200055
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-7011-V4
+  title: Friction only
+  kind: hand_calculation
+  source: Slip length by a root search on the elongation. ACI 318-95, 18.5 and 18.6.
+  inputs:
+    jacking_stress:
+      value: 1290.0
+      unit: MPa
+    tendon_strength:
+      value: 1860.0
+      unit: MPa
+    tendon_yield:
+      value: 1581.0
+      unit: MPa
+    length:
+      value: 30.0
+      unit: m
+    angle:
+      value: 45.0
+      unit: deg
+    wobble:
+      value: 0.0049
+      unit: 1/m
+    friction:
+      value: 0.25
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      friction_exponent:
+        value: 0.343349541
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_loss:
+        value: 374.886633
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_after_friction:
+        value: 915.113367
+        unit: MPa
+        rel_tol: 1.0e-06
+      jacking_limit:
+        value: 1486.14
+        unit: MPa
+        rel_tol: 1.0e-06
+      anchor_stress:
+        value: 1290.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      anchor_limit:
+        value: 1302.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      highest_stress:
+        value: 1290.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      tendon_limit:
+        value: 1296.42
+        unit: MPa
+        rel_tol: 1.0e-06
+      section_stress:
+        value: 915.113367
+        unit: MPa
+        rel_tol: 1.0e-06
+      effective_stress:
+        value: 915.113367
+        unit: MPa
+        rel_tol: 1.0e-06
+      total_loss:
+        value: 29.0609793
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-7011-B1
+  title: Linear formula at its limit of 0.3
+  kind: boundary
+  source: Slip length by a root search on the elongation. ACI 318-95, 18.5 and 18.6.
+  inputs:
+    jacking_stress:
+      value: 1300.0
+      unit: MPa
+    tendon_strength:
+      value: 1860.0
+      unit: MPa
+    tendon_yield:
+      value: 1674.0
+      unit: MPa
+    length:
+      value: 30.0
+      unit: m
+    angle:
+      value: 57.2957795131
+      unit: deg
+    wobble:
+      value: 0.00333333333333
+      unit: 1/m
+    friction:
+      value: 0.2
+      unit: '1'
+    method: linear
+  expect:
+    no_warnings: true
+    results:
+      friction_exponent:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_loss:
+        value: 300.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_after_friction:
+        value: 1000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      jacking_limit:
+        value: 1488.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      anchor_stress:
+        value: 1300.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      anchor_limit:
+        value: 1302.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      highest_stress:
+        value: 1300.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      tendon_limit:
+        value: 1372.68
+        unit: MPa
+        rel_tol: 1.0e-06
+      section_stress:
+        value: 1000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      effective_stress:
+        value: 1000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      total_loss:
+        value: 23.0769231
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-7011-B2
+  title: Jacking stress above the limit
+  kind: boundary
+  source: Slip length by a root search on the elongation. ACI 318-95, 18.5 and 18.6.
+  inputs:
+    jacking_stress:
+      value: 1520.0
+      unit: MPa
+    tendon_strength:
+      value: 1860.0
+      unit: MPa
+    tendon_yield:
+      value: 1674.0
+      unit: MPa
+    length:
+      value: 25.0
+      unit: m
+    angle:
+      value: 20.0
+      unit: deg
+    wobble:
+      value: 0.0033
+      unit: 1/m
+    friction:
+      value: 0.2
+      unit: '1'
+    anchor_slip:
+      value: 6.0
+      unit: mm
+    tendon_modulus:
+      value: 195000.0
+      unit: MPa
+  expect:
+    warnings:
+    - jacking_too_high
+    results:
+      slip_length:
+        value: 11.6707762
+        unit: m
+        rel_tol: 1.0e-06
+      slip_loss:
+        value: 200.500802
+        unit: MPa
+        rel_tol: 1.0e-06
+      friction_exponent:
+        value: 0.15231317
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_loss:
+        value: 214.746644
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_after_friction:
+        value: 1305.25336
+        unit: MPa
+        rel_tol: 1.0e-06
+      jacking_limit:
+        value: 1488.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      anchor_stress:
+        value: 1319.4992
+        unit: MPa
+        rel_tol: 1.0e-06
+      anchor_limit:
+        value: 1302.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      highest_stress:
+        value: 1419.7496
+        unit: MPa
+        rel_tol: 1.0e-06
+      tendon_limit:
+        value: 1372.68
+        unit: MPa
+        rel_tol: 1.0e-06
+      section_stress:
+        value: 1305.25336
+        unit: MPa
+        rel_tol: 1.0e-06
+      effective_stress:
+        value: 1305.25336
+        unit: MPa
+        rel_tol: 1.0e-06
+      total_loss:
+        value: 14.1280687
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-7011-B3
+  title: No slip at the anchor counted
+  kind: boundary
+  source: Slip length by a root search on the elongation. ACI 318-95, 18.5 and 18.6.
+  inputs:
+    jacking_stress:
+      value: 1450.0
+      unit: MPa
+    tendon_strength:
+      value: 1860.0
+      unit: MPa
+    tendon_yield:
+      value: 1674.0
+      unit: MPa
+    length:
+      value: 25.0
+      unit: m
+    angle:
+      value: 20.0
+      unit: deg
+    wobble:
+      value: 0.0033
+      unit: 1/m
+    friction:
+      value: 0.2
+      unit: '1'
+  expect:
+    warnings:
+    - anchor_stress_too_high
+    - tendon_stress_too_high
+    results:
+      friction_exponent:
+        value: 0.15231317
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_loss:
+        value: 204.856996
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_after_friction:
+        value: 1245.143
+        unit: MPa
+        rel_tol: 1.0e-06
+      jacking_limit:
+        value: 1488.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      anchor_stress:
+        value: 1450.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      anchor_limit:
+        value: 1302.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      highest_stress:
+        value: 1450.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      tendon_limit:
+        value: 1372.68
+        unit: MPa
+        rel_tol: 1.0e-06
+      section_stress:
+        value: 1245.143
+        unit: MPa
+        rel_tol: 1.0e-06
+      effective_stress:
+        value: 1245.143
+        unit: MPa
+        rel_tol: 1.0e-06
+      total_loss:
+        value: 14.1280687
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-7011-R1
+  title: Linear formula with too much friction
+  kind: reject
+  source: The limit is 0.3.
+  inputs:
+    jacking_stress: &id001
+      value: 1450.0
+      unit: MPa
+    tendon_strength: &id002
+      value: 1860.0
+      unit: MPa
+    tendon_yield: &id003
+      value: 1674.0
+      unit: MPa
+    length: &id004
+      value: 25.0
+      unit: m
+    angle:
+      value: 180.0
+      unit: deg
+    wobble: &id009
+      value: 0.0033
+      unit: 1/m
+    friction: &id010
+      value: 0.2
+      unit: '1'
+    anchor_slip: &id005
+      value: 6.0
+      unit: mm
+    tendon_modulus: &id006
+      value: 195000.0
+      unit: MPa
+    other_losses: &id007
+      value: 180.0
+      unit: MPa
+    method: linear
+  expect_error: out_of_scope
+- id: R-7011-R2
+  title: Slip without friction
+  kind: reject
+  source: The slip then spreads over the whole tendon.
+  inputs:
+    jacking_stress: *id001
+    tendon_strength: *id002
+    tendon_yield: *id003
+    length: *id004
+    angle: &id008
+      value: 20.0
+      unit: deg
+    wobble:
+      value: 0.0
+      unit: 1/m
+    friction:
+      value: 0.0
+      unit: '1'
+    anchor_slip: *id005
+    tendon_modulus: *id006
+    other_losses: *id007
+  expect_error: out_of_scope
+- id: R-7011-R3
+  title: Yield above strength
+  kind: reject
+  source: This cannot be.
+  inputs:
+    jacking_stress: *id001
+    tendon_strength: *id002
+    tendon_yield:
+      value: 1900.0
+      unit: MPa
+    length: *id004
+    angle: *id008
+    wobble: *id009
+    friction: *id010
+    anchor_slip: *id005
+    tendon_modulus: *id006
+    other_losses: *id007
+  expect_error: invalid_value

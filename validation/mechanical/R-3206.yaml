@@ -1,0 +1,835 @@
+calculation: mechanical/R-3206
+cases:
+- id: R-3206-V1
+  title: Inner span of a flat plate
+  kind: hand_calculation
+  source: Tables of 13.6 read by hand and interpolated. ACI 318-95, 13.6.
+  inputs:
+    span:
+      value: 6.0
+      unit: m
+    cross_span:
+      value: 5.0
+      unit: m
+    column_width:
+      value: 400.0
+      unit: mm
+    dead_load:
+      value: 6.0
+      unit: kPa
+    live_load:
+      value: 3.0
+      unit: kPa
+    spans:
+      value: 4.0
+      unit: '1'
+    panel: inner
+  expect:
+    no_warnings: true
+    results:
+      static_moment:
+        value: 264.6
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_load:
+        value: 13.5
+        unit: kPa
+        rel_tol: 1.0e-06
+      clear_span:
+        value: 5.6
+        unit: m
+        rel_tol: 1.0e-06
+      inner_moment:
+        value: 171.99
+        unit: kN*m
+        rel_tol: 1.0e-06
+      span_moment:
+        value: 92.61
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_inner:
+        value: 128.9925
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_span:
+        value: 55.566
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_inner:
+        value: 42.9975
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_span:
+        value: 37.044
+        unit: kN*m
+        rel_tol: 1.0e-06
+      strip_width:
+        value: 2.5
+        unit: m
+        rel_tol: 1.0e-06
+      inner_share:
+        value: 75.0
+        unit: percent
+        rel_tol: 1.0e-06
+      span_share:
+        value: 60.0
+        unit: percent
+        rel_tol: 1.0e-06
+      beam_share:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      column_moment:
+        value: 27.9888
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-3206-V2
+  title: End span without beams
+  kind: hand_calculation
+  source: Tables of 13.6 read by hand and interpolated. ACI 318-95, 13.6.
+  inputs:
+    span:
+      value: 6.0
+      unit: m
+    cross_span:
+      value: 6.0
+      unit: m
+    column_width:
+      value: 500.0
+      unit: mm
+    dead_load:
+      value: 6.5
+      unit: kPa
+    live_load:
+      value: 4.0
+      unit: kPa
+    spans:
+      value: 3.0
+      unit: '1'
+    panel: no_edge_beam
+  expect:
+    no_warnings: true
+    results:
+      static_moment:
+        value: 360.73125
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_load:
+        value: 15.9
+        unit: kPa
+        rel_tol: 1.0e-06
+      clear_span:
+        value: 5.5
+        unit: m
+        rel_tol: 1.0e-06
+      inner_moment:
+        value: 252.511875
+        unit: kN*m
+        rel_tol: 1.0e-06
+      span_moment:
+        value: 187.58025
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_inner:
+        value: 189.383906
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_span:
+        value: 112.54815
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_inner:
+        value: 63.1279687
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_span:
+        value: 75.0321
+        unit: kN*m
+        rel_tol: 1.0e-06
+      strip_width:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+      inner_share:
+        value: 75.0
+        unit: percent
+        rel_tol: 1.0e-06
+      span_share:
+        value: 60.0
+        unit: percent
+        rel_tol: 1.0e-06
+      beam_share:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      column_moment:
+        value: 43.197
+        unit: kN*m
+        rel_tol: 1.0e-06
+      outer_moment:
+        value: 93.790125
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_outer:
+        value: 93.790125
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_outer:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      outer_share:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      edge_transfer:
+        value: 108.219375
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-3206-V3
+  title: End span with beams on all lines
+  kind: hand_calculation
+  source: Tables of 13.6 read by hand and interpolated. ACI 318-95, 13.6.
+  inputs:
+    span:
+      value: 7.0
+      unit: m
+    cross_span:
+      value: 5.6
+      unit: m
+    column_width:
+      value: 450.0
+      unit: mm
+    dead_load:
+      value: 5.0
+      unit: kPa
+    live_load:
+      value: 4.0
+      unit: kPa
+    spans:
+      value: 3.0
+      unit: '1'
+    panel: beams_on_all_lines
+    beam_ratio:
+      value: 0.8
+      unit: '1'
+    edge_torsion:
+      value: 1.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      static_moment:
+        value: 414.43815
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_load:
+        value: 13.8
+        unit: kPa
+        rel_tol: 1.0e-06
+      clear_span:
+        value: 6.55
+        unit: m
+        rel_tol: 1.0e-06
+      inner_moment:
+        value: 290.106705
+        unit: kN*m
+        rel_tol: 1.0e-06
+      span_moment:
+        value: 236.229745
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_inner:
+        value: 228.720126
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_span:
+        value: 173.487125
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_inner:
+        value: 61.3865788
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_span:
+        value: 62.7426204
+        unit: kN*m
+        rel_tol: 1.0e-06
+      strip_width:
+        value: 2.8
+        unit: m
+        rel_tol: 1.0e-06
+      inner_share:
+        value: 78.84
+        unit: percent
+        rel_tol: 1.0e-06
+      span_share:
+        value: 73.44
+        unit: percent
+        rel_tol: 1.0e-06
+      beam_share:
+        value: 54.4
+        unit: percent
+        rel_tol: 1.0e-06
+      column_moment:
+        value: 57.180452
+        unit: kN*m
+        rel_tol: 1.0e-06
+      outer_moment:
+        value: 66.310104
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_outer:
+        value: 60.6976168
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_outer:
+        value: 5.6124872
+        unit: kN*m
+        rel_tol: 1.0e-06
+      outer_share:
+        value: 91.536
+        unit: percent
+        rel_tol: 1.0e-06
+      edge_transfer:
+        value: 124.331445
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-3206-V4
+  title: End span with an edge beam only, long panel across
+  kind: hand_calculation
+  source: Tables of 13.6 read by hand and interpolated. ACI 318-95, 13.6.
+  inputs:
+    span:
+      value: 5.0
+      unit: m
+    cross_span:
+      value: 7.0
+      unit: m
+    column_width:
+      value: 400.0
+      unit: mm
+    dead_load:
+      value: 6.0
+      unit: kPa
+    live_load:
+      value: 2.5
+      unit: kPa
+    spans:
+      value: 5.0
+      unit: '1'
+    panel: edge_beam
+    edge_torsion:
+      value: 3.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      static_moment:
+        value: 234.21475
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_load:
+        value: 12.65
+        unit: kPa
+        rel_tol: 1.0e-06
+      clear_span:
+        value: 4.6
+        unit: m
+        rel_tol: 1.0e-06
+      inner_moment:
+        value: 163.950325
+        unit: kN*m
+        rel_tol: 1.0e-06
+      span_moment:
+        value: 117.107375
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_inner:
+        value: 122.962744
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_span:
+        value: 70.264425
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_inner:
+        value: 40.9875812
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_span:
+        value: 46.84295
+        unit: kN*m
+        rel_tol: 1.0e-06
+      strip_width:
+        value: 2.5
+        unit: m
+        rel_tol: 1.0e-06
+      inner_share:
+        value: 75.0
+        unit: percent
+        rel_tol: 1.0e-06
+      span_share:
+        value: 60.0
+        unit: percent
+        rel_tol: 1.0e-06
+      beam_share:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      column_moment:
+        value: 22.03285
+        unit: kN*m
+        rel_tol: 1.0e-06
+      outer_moment:
+        value: 70.264425
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_outer:
+        value: 52.6983187
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_outer:
+        value: 17.5661062
+        unit: kN*m
+        rel_tol: 1.0e-06
+      outer_share:
+        value: 75.0
+        unit: percent
+        rel_tol: 1.0e-06
+      edge_transfer:
+        value: 70.264425
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-3206-V5
+  title: Wall that holds the edge
+  kind: hand_calculation
+  source: Tables of 13.6 read by hand and interpolated. ACI 318-95, 13.6.
+  inputs:
+    span:
+      value: 6.0
+      unit: m
+    cross_span:
+      value: 8.0
+      unit: m
+    column_width:
+      value: 400.0
+      unit: mm
+    dead_load:
+      value: 6.0
+      unit: kPa
+    live_load:
+      value: 3.0
+      unit: kPa
+    spans:
+      value: 3.0
+      unit: '1'
+    panel: fully_restrained
+    beam_ratio:
+      value: 1.5
+      unit: '1'
+    edge_torsion:
+      value: 2.5
+      unit: '1'
+    dead_factor:
+      value: 1.2
+      unit: '1'
+    live_factor:
+      value: 1.6
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      static_moment:
+        value: 376.32
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_load:
+        value: 12.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      clear_span:
+        value: 5.6
+        unit: m
+        rel_tol: 1.0e-06
+      inner_moment:
+        value: 244.608
+        unit: kN*m
+        rel_tol: 1.0e-06
+      span_moment:
+        value: 131.712
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_inner:
+        value: 158.9952
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_span:
+        value: 85.6128
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_inner:
+        value: 85.6128
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_span:
+        value: 46.0992
+        unit: kN*m
+        rel_tol: 1.0e-06
+      strip_width:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+      inner_share:
+        value: 65.0
+        unit: percent
+        rel_tol: 1.0e-06
+      span_share:
+        value: 65.0
+        unit: percent
+        rel_tol: 1.0e-06
+      beam_share:
+        value: 85.0
+        unit: percent
+        rel_tol: 1.0e-06
+      column_moment:
+        value: 42.14784
+        unit: kN*m
+        rel_tol: 1.0e-06
+      outer_moment:
+        value: 244.608
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_outer:
+        value: 158.9952
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_outer:
+        value: 85.6128
+        unit: kN*m
+        rel_tol: 1.0e-06
+      outer_share:
+        value: 65.0
+        unit: percent
+        rel_tol: 1.0e-06
+      edge_transfer:
+        value: 112.896
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-3206-B1
+  title: Panel sides 1 to 2 with stiff beams
+  kind: boundary
+  source: Tables of 13.6 read by hand and interpolated. ACI 318-95, 13.6.
+  inputs:
+    span:
+      value: 8.0
+      unit: m
+    cross_span:
+      value: 4.0
+      unit: m
+    column_width:
+      value: 400.0
+      unit: mm
+    dead_load:
+      value: 6.0
+      unit: kPa
+    live_load:
+      value: 3.0
+      unit: kPa
+    spans:
+      value: 3.0
+      unit: '1'
+    panel: inner
+    beam_ratio:
+      value: 3.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      static_moment:
+        value: 389.88
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_load:
+        value: 13.5
+        unit: kPa
+        rel_tol: 1.0e-06
+      clear_span:
+        value: 7.6
+        unit: m
+        rel_tol: 1.0e-06
+      inner_moment:
+        value: 253.422
+        unit: kN*m
+        rel_tol: 1.0e-06
+      span_moment:
+        value: 136.458
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_inner:
+        value: 228.0798
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_span:
+        value: 122.8122
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_inner:
+        value: 25.3422
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_span:
+        value: 13.6458
+        unit: kN*m
+        rel_tol: 1.0e-06
+      strip_width:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+      inner_share:
+        value: 90.0
+        unit: percent
+        rel_tol: 1.0e-06
+      span_share:
+        value: 90.0
+        unit: percent
+        rel_tol: 1.0e-06
+      beam_share:
+        value: 85.0
+        unit: percent
+        rel_tol: 1.0e-06
+      column_moment:
+        value: 41.24064
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-3206-B2
+  title: 'Wide column: the clear span stays at 0.65'
+  kind: boundary
+  source: Tables of 13.6 read by hand and interpolated. ACI 318-95, 13.6.
+  inputs:
+    span:
+      value: 5.0
+      unit: m
+    cross_span:
+      value: 5.0
+      unit: m
+    column_width:
+      value: 2000.0
+      unit: mm
+    dead_load:
+      value: 6.0
+      unit: kPa
+    live_load:
+      value: 12.0
+      unit: kPa
+    spans:
+      value: 3.0
+      unit: '1'
+    panel: unrestrained
+  expect:
+    no_warnings: true
+    results:
+      static_moment:
+        value: 190.125
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_load:
+        value: 28.8
+        unit: kPa
+        rel_tol: 1.0e-06
+      clear_span:
+        value: 3.25
+        unit: m
+        rel_tol: 1.0e-06
+      inner_moment:
+        value: 142.59375
+        unit: kN*m
+        rel_tol: 1.0e-06
+      span_moment:
+        value: 119.77875
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_inner:
+        value: 106.945312
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_span:
+        value: 71.86725
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_inner:
+        value: 35.6484375
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_span:
+        value: 47.9115
+        unit: kN*m
+        rel_tol: 1.0e-06
+      strip_width:
+        value: 2.5
+        unit: m
+        rel_tol: 1.0e-06
+      inner_share:
+        value: 75.0
+        unit: percent
+        rel_tol: 1.0e-06
+      span_share:
+        value: 60.0
+        unit: percent
+        rel_tol: 1.0e-06
+      beam_share:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      column_moment:
+        value: 37.708125
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-3206-B3
+  title: Only two spans
+  kind: boundary
+  source: Tables of 13.6 read by hand and interpolated. ACI 318-95, 13.6.
+  inputs:
+    span:
+      value: 6.0
+      unit: m
+    cross_span:
+      value: 5.0
+      unit: m
+    column_width:
+      value: 400.0
+      unit: mm
+    dead_load:
+      value: 6.0
+      unit: kPa
+    live_load:
+      value: 3.0
+      unit: kPa
+    spans:
+      value: 2.0
+      unit: '1'
+    panel: no_edge_beam
+  expect:
+    warnings:
+    - too_few_spans
+    results:
+      static_moment:
+        value: 264.6
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_load:
+        value: 13.5
+        unit: kPa
+        rel_tol: 1.0e-06
+      clear_span:
+        value: 5.6
+        unit: m
+        rel_tol: 1.0e-06
+      inner_moment:
+        value: 185.22
+        unit: kN*m
+        rel_tol: 1.0e-06
+      span_moment:
+        value: 137.592
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_inner:
+        value: 138.915
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_span:
+        value: 82.5552
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_inner:
+        value: 46.305
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_span:
+        value: 55.0368
+        unit: kN*m
+        rel_tol: 1.0e-06
+      strip_width:
+        value: 2.5
+        unit: m
+        rel_tol: 1.0e-06
+      inner_share:
+        value: 75.0
+        unit: percent
+        rel_tol: 1.0e-06
+      span_share:
+        value: 60.0
+        unit: percent
+        rel_tol: 1.0e-06
+      beam_share:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      column_moment:
+        value: 27.9888
+        unit: kN*m
+        rel_tol: 1.0e-06
+      outer_moment:
+        value: 68.796
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_outer:
+        value: 68.796
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_outer:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      outer_share:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      edge_transfer:
+        value: 79.38
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-3206-R1
+  title: Too much live load
+  kind: reject
+  source: The limit is twice the dead load.
+  inputs:
+    span:
+      value: 6.0
+      unit: m
+    cross_span:
+      value: 5.0
+      unit: m
+    column_width: &id001
+      value: 400.0
+      unit: mm
+    dead_load: &id002
+      value: 6.0
+      unit: kPa
+    live_load:
+      value: 13.0
+      unit: kPa
+    spans: &id003
+      value: 4.0
+      unit: '1'
+    panel: inner
+  expect_error: out_of_scope
+- id: R-3206-R2
+  title: One-way panel
+  kind: reject
+  source: 9 m by 4 m carries in one direction.
+  inputs:
+    span:
+      value: 9.0
+      unit: m
+    cross_span:
+      value: 4.0
+      unit: m
+    column_width: *id001
+    dead_load: *id002
+    live_load:
+      value: 3.0
+      unit: kPa
+    spans: *id003
+    panel: inner
+  expect_error: out_of_scope

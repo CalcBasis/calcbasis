@@ -1,0 +1,609 @@
+calculation: mechanical/R-6204
+cases:
+- id: R-6204-V1
+  title: Corbel of a precast frame
+  kind: hand_calculation
+  source: Worked in inches, pounds and psi. ACI 318-95, 11.9. The bending steel is found by a root search.
+  inputs:
+    vertical_force:
+      value: 300.0
+      unit: kN
+    load_distance:
+      value: 100.0
+      unit: mm
+    width:
+      value: 350.0
+      unit: mm
+    height:
+      value: 450.0
+      unit: mm
+    effective_depth:
+      value: 400.0
+      unit: mm
+    concrete_strength:
+      value: 34.5
+      unit: MPa
+    yield_strength:
+      value: 414.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 45.7051695
+        unit: percent
+        rel_tol: 1.0e-06
+      main_steel:
+        value: 576.900806
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tie_steel:
+        value: 203.134086
+        unit: mm**2
+        rel_tol: 1.0e-06
+      friction_steel:
+        value: 609.402259
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bending_steel:
+        value: 237.460783
+        unit: mm**2
+        rel_tol: 1.0e-06
+      pull_steel:
+        value: 170.632633
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 467.021515
+        unit: mm**2
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 656.380894
+        unit: kN
+        rel_tol: 1.0e-06
+      moment:
+        value: 33.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tie_zone:
+        value: 266.666667
+        unit: mm
+        rel_tol: 1.0e-06
+      least_outer_depth:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      slope_ratio:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-6204-V2
+  title: 'Long corbel with a strong pull: bending governs'
+  kind: hand_calculation
+  source: Worked in inches, pounds and psi. ACI 318-95, 11.9. The bending steel is found by a root search.
+  inputs:
+    vertical_force:
+      value: 250.0
+      unit: kN
+    load_distance:
+      value: 280.0
+      unit: mm
+    width:
+      value: 350.0
+      unit: mm
+    height:
+      value: 450.0
+      unit: mm
+    effective_depth:
+      value: 400.0
+      unit: mm
+    concrete_strength:
+      value: 34.5
+      unit: MPa
+    yield_strength:
+      value: 414.0
+      unit: MPa
+    horizontal_force:
+      value: 120.0
+      unit: kN
+    steel_area:
+      value: 2000.0
+      unit: mm**2
+    tie_area:
+      value: 700.0
+      unit: mm**2
+    outer_depth:
+      value: 250.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 38.0876412
+        unit: percent
+        rel_tol: 1.0e-06
+      main_steel:
+        value: 897.17153
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tie_steel:
+        value: 277.953133
+        unit: mm**2
+        rel_tol: 1.0e-06
+      friction_steel:
+        value: 507.835216
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bending_steel:
+        value: 555.906265
+        unit: mm**2
+        rel_tol: 1.0e-06
+      pull_steel:
+        value: 341.265265
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 467.021515
+        unit: mm**2
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 656.380894
+        unit: kN
+        rel_tol: 1.0e-06
+      moment:
+        value: 76.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tie_zone:
+        value: 266.666667
+        unit: mm
+        rel_tol: 1.0e-06
+      least_outer_depth:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      slope_ratio:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-6204-V3
+  title: Lightweight concrete on a roughened joint
+  kind: hand_calculation
+  source: Worked in inches, pounds and psi. ACI 318-95, 11.9. The bending steel is found by a root search.
+  inputs:
+    vertical_force:
+      value: 200.0
+      unit: kN
+    load_distance:
+      value: 150.0
+      unit: mm
+    width:
+      value: 350.0
+      unit: mm
+    height:
+      value: 450.0
+      unit: mm
+    effective_depth:
+      value: 400.0
+      unit: mm
+    concrete_strength:
+      value: 27.6
+      unit: MPa
+    yield_strength:
+      value: 414.0
+      unit: MPa
+    surface: roughened
+    concrete_weight: sand_lightweight
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 35.0735113
+        unit: percent
+        rel_tol: 1.0e-06
+      main_steel:
+        value: 559.853474
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tie_steel:
+        value: 223.049193
+        unit: mm**2
+        rel_tol: 1.0e-06
+      friction_steel:
+        value: 669.147579
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bending_steel:
+        value: 230.866836
+        unit: mm**2
+        rel_tol: 1.0e-06
+      pull_steel:
+        value: 113.755088
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 373.617212
+        unit: mm**2
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 570.230902
+        unit: kN
+        rel_tol: 1.0e-06
+      moment:
+        value: 32.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tie_zone:
+        value: 266.666667
+        unit: mm
+        rel_tol: 1.0e-06
+      least_outer_depth:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      slope_ratio:
+        value: 0.375
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-6204-V4
+  title: Bars of 500 MPa count as 414 MPa
+  kind: hand_calculation
+  source: Worked in inches, pounds and psi. ACI 318-95, 11.9. The bending steel is found by a root search.
+  inputs:
+    vertical_force:
+      value: 300.0
+      unit: kN
+    load_distance:
+      value: 150.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 450.0
+      unit: mm
+    concrete_strength:
+      value: 41.4
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 35.5484651
+        unit: percent
+        rel_tol: 1.0e-06
+      main_steel:
+        value: 720.547481
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tie_steel:
+        value: 274.957424
+        unit: mm**2
+        rel_tol: 1.0e-06
+      friction_steel:
+        value: 609.402259
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bending_steel:
+        value: 306.412833
+        unit: mm**2
+        rel_tol: 1.0e-06
+      pull_steel:
+        value: 170.632633
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 720.547481
+        unit: mm**2
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 843.918293
+        unit: kN
+        rel_tol: 1.0e-06
+      moment:
+        value: 48.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tie_zone:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_outer_depth:
+        value: 225.0
+        unit: mm
+        rel_tol: 1.0e-06
+      slope_ratio:
+        value: 0.333333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-6204-B1
+  title: 'Small load: the least steel governs'
+  kind: boundary
+  source: Worked in inches, pounds and psi. ACI 318-95, 11.9. The bending steel is found by a root search.
+  inputs:
+    vertical_force:
+      value: 80.0
+      unit: kN
+    load_distance:
+      value: 100.0
+      unit: mm
+    width:
+      value: 350.0
+      unit: mm
+    height:
+      value: 450.0
+      unit: mm
+    effective_depth:
+      value: 400.0
+      unit: mm
+    concrete_strength:
+      value: 34.5
+      unit: MPa
+    yield_strength:
+      value: 414.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 12.1880452
+        unit: percent
+        rel_tol: 1.0e-06
+      main_steel:
+        value: 467.021515
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tie_steel:
+        value: 210.75974
+        unit: mm**2
+        rel_tol: 1.0e-06
+      friction_steel:
+        value: 162.507269
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bending_steel:
+        value: 62.7637674
+        unit: mm**2
+        rel_tol: 1.0e-06
+      pull_steel:
+        value: 45.5020354
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 467.021515
+        unit: mm**2
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 656.380894
+        unit: kN
+        rel_tol: 1.0e-06
+      moment:
+        value: 8.8
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tie_zone:
+        value: 266.666667
+        unit: mm
+        rel_tol: 1.0e-06
+      least_outer_depth:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      slope_ratio:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-6204-B2
+  title: Load at the full effective depth, low outer edge
+  kind: boundary
+  source: Worked in inches, pounds and psi. ACI 318-95, 11.9. The bending steel is found by a root search.
+  inputs:
+    vertical_force:
+      value: 150.0
+      unit: kN
+    load_distance:
+      value: 400.0
+      unit: mm
+    width:
+      value: 350.0
+      unit: mm
+    height:
+      value: 450.0
+      unit: mm
+    effective_depth:
+      value: 400.0
+      unit: mm
+    concrete_strength:
+      value: 34.5
+      unit: MPa
+    yield_strength:
+      value: 414.0
+      unit: MPa
+    outer_depth:
+      value: 150.0
+      unit: mm
+  expect:
+    warnings:
+    - outer_edge_too_thin
+    results:
+      utilization:
+        value: 22.8525847
+        unit: percent
+        rel_tol: 1.0e-06
+      main_steel:
+        value: 532.643949
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tie_steel:
+        value: 223.663816
+        unit: mm**2
+        rel_tol: 1.0e-06
+      friction_steel:
+        value: 304.70113
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bending_steel:
+        value: 447.327632
+        unit: mm**2
+        rel_tol: 1.0e-06
+      pull_steel:
+        value: 85.3163163
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 467.021515
+        unit: mm**2
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 656.380894
+        unit: kN
+        rel_tol: 1.0e-06
+      moment:
+        value: 61.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tie_zone:
+        value: 266.666667
+        unit: mm
+        rel_tol: 1.0e-06
+      least_outer_depth:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      slope_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-6204-B3
+  title: Corbel too small, pull below its least value
+  kind: boundary
+  source: Worked in inches, pounds and psi. ACI 318-95, 11.9. The bending steel is found by a root search.
+  inputs:
+    vertical_force:
+      value: 700.0
+      unit: kN
+    load_distance:
+      value: 100.0
+      unit: mm
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 400.0
+      unit: mm
+    effective_depth:
+      value: 350.0
+      unit: mm
+    concrete_strength:
+      value: 27.6
+      unit: MPa
+    yield_strength:
+      value: 414.0
+      unit: MPa
+    horizontal_force:
+      value: 50.0
+      unit: kN
+  expect:
+    warnings:
+    - corbel_too_small
+    - pull_raised
+    results:
+      utilization:
+        value: 142.193861
+        unit: percent
+        rel_tol: 1.0e-06
+      main_steel:
+        value: 1346.10188
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tie_steel:
+        value: 473.979535
+        unit: mm**2
+        rel_tol: 1.0e-06
+      friction_steel:
+        value: 1421.93861
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bending_steel:
+        value: 662.508822
+        unit: mm**2
+        rel_tol: 1.0e-06
+      pull_steel:
+        value: 398.142809
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 280.212909
+        unit: mm**2
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 492.285671
+        unit: kN
+        rel_tol: 1.0e-06
+      moment:
+        value: 77.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tie_zone:
+        value: 233.333333
+        unit: mm
+        rel_tol: 1.0e-06
+      least_outer_depth:
+        value: 175.0
+        unit: mm
+        rel_tol: 1.0e-06
+      slope_ratio:
+        value: 0.285714286
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-6204-R1
+  title: Load too far out
+  kind: reject
+  source: a must not be above d.
+  inputs:
+    vertical_force: &id001
+      value: 300.0
+      unit: kN
+    load_distance:
+      value: 450.0
+      unit: mm
+    width: &id002
+      value: 350.0
+      unit: mm
+    height: &id003
+      value: 450.0
+      unit: mm
+    effective_depth: &id004
+      value: 400.0
+      unit: mm
+    concrete_strength: &id005
+      value: 34.5
+      unit: MPa
+    yield_strength: &id006
+      value: 414.0
+      unit: MPa
+  expect_error: out_of_scope
+- id: R-6204-R2
+  title: Pull above the load
+  kind: reject
+  source: The rule ends there.
+  inputs:
+    vertical_force: *id001
+    load_distance:
+      value: 100.0
+      unit: mm
+    width: *id002
+    height: *id003
+    effective_depth: *id004
+    concrete_strength: *id005
+    yield_strength: *id006
+    horizontal_force:
+      value: 400.0
+      unit: kN
+  expect_error: out_of_scope

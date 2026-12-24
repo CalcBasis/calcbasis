@@ -1,0 +1,402 @@
+calculation: mechanical/R-1413
+cases:
+- id: R-1413-V1
+  title: Ten storeys, even wind
+  kind: hand_calculation
+  source: Integrals of the unit load method, worked out numerically.
+  inputs:
+    height:
+      value: 36.0
+      unit: m
+    storey_height:
+      value: 3.6
+      unit: m
+    storey_stiffness:
+      value: 60000.0
+      unit: kN/m
+    frame_width:
+      value: 15.0
+      unit: m
+    edge_column_area:
+      value: 360000.0
+      unit: mm**2
+    concrete_modulus:
+      value: 30000.0
+      unit: MPa
+    line_load:
+      value: 12.0
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      top_drift:
+        value: 38.0736
+        unit: mm
+        rel_tol: 1.0e-06
+      shear_drift:
+        value: 36.0
+        unit: mm
+        rel_tol: 1.0e-06
+      axial_drift:
+        value: 2.0736
+        unit: mm
+        rel_tol: 1.0e-06
+      axial_share:
+        value: 5.44629349
+        unit: percent
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 945.537065
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_shear:
+        value: 432.0
+        unit: kN
+        rel_tol: 1.0e-06
+      base_moment:
+        value: 7776.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_force:
+        value: 518.4
+        unit: kN
+        rel_tol: 1.0e-06
+      first_storey_drift:
+        value: 7.2
+        unit: mm
+        rel_tol: 1.0e-06
+      first_storey_ratio:
+        value: 500.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-1413-V2
+  title: Triangle load and a force at the top
+  kind: hand_calculation
+  source: Integrals of the unit load method, worked out numerically.
+  inputs:
+    height:
+      value: 45.0
+      unit: m
+    storey_height:
+      value: 3.0
+      unit: m
+    storey_stiffness:
+      value: 90000.0
+      unit: kN/m
+    frame_width:
+      value: 18.0
+      unit: m
+    edge_column_area:
+      value: 490000.0
+      unit: mm**2
+    concrete_modulus:
+      value: 32500.0
+      unit: MPa
+    load_shape: triangle
+    line_load:
+      value: 20.0
+      unit: kN/m
+    top_force:
+      value: 60.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      top_drift:
+        value: 63.6204867
+        unit: mm
+        rel_tol: 1.0e-06
+      shear_drift:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-06
+      axial_drift:
+        value: 3.62048666
+        unit: mm
+        rel_tol: 1.0e-06
+      axial_share:
+        value: 5.69075599
+        unit: percent
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 707.31933
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_shear:
+        value: 510.0
+        unit: kN
+        rel_tol: 1.0e-06
+      base_moment:
+        value: 16200.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_force:
+        value: 900.0
+        unit: kN
+        rel_tol: 1.0e-06
+      first_storey_drift:
+        value: 5.66666667
+        unit: mm
+        rel_tol: 1.0e-06
+      first_storey_ratio:
+        value: 529.411765
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-1413-V3
+  title: Only a force at the top
+  kind: hand_calculation
+  source: Integrals of the unit load method, worked out numerically.
+  inputs:
+    height:
+      value: 30.0
+      unit: m
+    storey_height:
+      value: 3.0
+      unit: m
+    storey_stiffness:
+      value: 45000.0
+      unit: kN/m
+    frame_width:
+      value: 12.0
+      unit: m
+    edge_column_area:
+      value: 250000.0
+      unit: mm**2
+    concrete_modulus:
+      value: 30000.0
+      unit: MPa
+    top_force:
+      value: 100.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      top_drift:
+        value: 23.8888889
+        unit: mm
+        rel_tol: 1.0e-06
+      shear_drift:
+        value: 22.2222222
+        unit: mm
+        rel_tol: 1.0e-06
+      axial_drift:
+        value: 1.66666667
+        unit: mm
+        rel_tol: 1.0e-06
+      axial_share:
+        value: 6.97674419
+        unit: percent
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 1255.81395
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_shear:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-06
+      base_moment:
+        value: 3000.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_force:
+        value: 250.0
+        unit: kN
+        rel_tol: 1.0e-06
+      first_storey_drift:
+        value: 2.22222222
+        unit: mm
+        rel_tol: 1.0e-06
+      first_storey_ratio:
+        value: 1350.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-1413-B1
+  title: 'Slim tall frame: the columns'' length change matters'
+  kind: boundary
+  source: Integrals of the unit load method, worked out numerically.
+  inputs:
+    height:
+      value: 90.0
+      unit: m
+    storey_height:
+      value: 3.0
+      unit: m
+    storey_stiffness:
+      value: 150000.0
+      unit: kN/m
+    frame_width:
+      value: 10.0
+      unit: m
+    edge_column_area:
+      value: 640000.0
+      unit: mm**2
+    concrete_modulus:
+      value: 34500.0
+      unit: MPa
+    line_load:
+      value: 15.0
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      top_drift:
+        value: 246.430027
+        unit: mm
+        rel_tol: 1.0e-06
+      shear_drift:
+        value: 135.0
+        unit: mm
+        rel_tol: 1.0e-06
+      axial_drift:
+        value: 111.430027
+        unit: mm
+        rel_tol: 1.0e-06
+      axial_share:
+        value: 45.2177149
+        unit: percent
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 365.215234
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_shear:
+        value: 1350.0
+        unit: kN
+        rel_tol: 1.0e-06
+      base_moment:
+        value: 60750.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_force:
+        value: 6075.0
+        unit: kN
+        rel_tol: 1.0e-06
+      first_storey_drift:
+        value: 9.0
+        unit: mm
+        rel_tol: 1.0e-06
+      first_storey_ratio:
+        value: 333.333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-1413-B2
+  title: One storey
+  kind: boundary
+  source: Integrals of the unit load method, worked out numerically.
+  inputs:
+    height:
+      value: 4.0
+      unit: m
+    storey_height:
+      value: 4.0
+      unit: m
+    storey_stiffness:
+      value: 20000.0
+      unit: kN/m
+    frame_width:
+      value: 6.0
+      unit: m
+    edge_column_area:
+      value: 160000.0
+      unit: mm**2
+    concrete_modulus:
+      value: 30000.0
+      unit: MPa
+    top_force:
+      value: 50.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      top_drift:
+        value: 2.51234568
+        unit: mm
+        rel_tol: 1.0e-06
+      shear_drift:
+        value: 2.5
+        unit: mm
+        rel_tol: 1.0e-06
+      axial_drift:
+        value: 0.012345679
+        unit: mm
+        rel_tol: 1.0e-06
+      axial_share:
+        value: 0.491400491
+        unit: percent
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 1592.13759
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_shear:
+        value: 50.0
+        unit: kN
+        rel_tol: 1.0e-06
+      base_moment:
+        value: 200.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_force:
+        value: 33.3333333
+        unit: kN
+        rel_tol: 1.0e-06
+      first_storey_drift:
+        value: 2.5
+        unit: mm
+        rel_tol: 1.0e-06
+      first_storey_ratio:
+        value: 1600.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-1413-R1
+  title: No load
+  kind: reject
+  source: A load is needed.
+  inputs:
+    height:
+      value: 36.0
+      unit: m
+    storey_height:
+      value: 3.6
+      unit: m
+    storey_stiffness:
+      value: 60000.0
+      unit: kN/m
+    frame_width:
+      value: 15.0
+      unit: m
+    edge_column_area:
+      value: 360000.0
+      unit: mm**2
+    concrete_modulus:
+      value: 30000.0
+      unit: MPa
+  expect_error: missing_input
+- id: R-1413-R2
+  title: Storey higher than the frame
+  kind: reject
+  source: height goes from base to roof.
+  inputs:
+    height:
+      value: 3.0
+      unit: m
+    storey_height:
+      value: 3.6
+      unit: m
+    storey_stiffness:
+      value: 60000.0
+      unit: kN/m
+    frame_width:
+      value: 15.0
+      unit: m
+    edge_column_area:
+      value: 360000.0
+      unit: mm**2
+    concrete_modulus:
+      value: 30000.0
+      unit: MPa
+    line_load:
+      value: 12.0
+      unit: kN/m
+  expect_error: invalid_value

@@ -1,0 +1,628 @@
+calculation: mechanical/R-4501
+cases:
+- id: R-4501-V1
+  title: Braced column of a frame
+  kind: hand_calculation
+  source: EN 1992-1-1, (5.13N) to (5.16).
+  inputs:
+    bracing: braced
+    height:
+      value: 400.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+    axial_force:
+      value: 1500.0
+      unit: kN
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    clear_height:
+      value: 3.5
+      unit: m
+    flexibility_1:
+      value: 0.3
+      unit: '1'
+    flexibility_2:
+      value: 0.4
+      unit: '1'
+  expect:
+    warnings:
+    - second_order_needed
+    results:
+      length_factor:
+        value: 0.717430054
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_length_used:
+        value: 2.51100519
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 21.7459428
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_limit:
+        value: 15.7451978
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 138.111589
+        unit: percent
+        rel_tol: 1.0e-06
+      relative_force:
+        value: 0.46875
+        unit: '1'
+        rel_tol: 1.0e-06
+      creep_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-4501-V2
+  title: Unbraced column of a frame
+  kind: hand_calculation
+  source: EN 1992-1-1, (5.13N) to (5.16).
+  inputs:
+    bracing: unbraced
+    height:
+      value: 500.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+    axial_force:
+      value: 1200.0
+      unit: kN
+    concrete_strength:
+      value: 35.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    clear_height:
+      value: 4.0
+      unit: m
+    flexibility_1:
+      value: 0.5
+      unit: '1'
+    flexibility_2:
+      value: 0.8
+      unit: '1'
+    creep_ratio:
+      value: 1.5
+      unit: '1'
+    steel_area:
+      value: 2513.0
+      unit: mm**2
+  expect:
+    warnings:
+    - second_order_needed
+    results:
+      length_factor:
+        value: 2.01913919
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_length_used:
+        value: 8.07655677
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 55.9560267
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_limit:
+        value: 25.7335121
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 217.444189
+        unit: percent
+        rel_tol: 1.0e-06
+      relative_force:
+        value: 0.257142857
+        unit: '1'
+        rel_tol: 1.0e-06
+      creep_factor:
+        value: 0.769230769
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_factor:
+        value: 1.21171815
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-4501-V3
+  title: Moments on opposite sides
+  kind: hand_calculation
+  source: EN 1992-1-1, (5.13N) to (5.16). C = 1.7 + 0.5.
+  inputs:
+    bracing: braced
+    height:
+      value: 300.0
+      unit: mm
+    width:
+      value: 300.0
+      unit: mm
+    axial_force:
+      value: 900.0
+      unit: kN
+    concrete_strength:
+      value: 40.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    clear_height:
+      value: 4.5
+      unit: m
+    flexibility_1:
+      value: 0.2
+      unit: '1'
+    flexibility_2:
+      value: 0.6
+      unit: '1'
+    creep_ratio:
+      value: 1.2
+      unit: '1'
+    steel_area:
+      value: 1257.0
+      unit: mm**2
+    moment_ratio:
+      value: -0.5
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      length_factor:
+        value: 0.716753977
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_length_used:
+        value: 3.2253929
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 37.2436291
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_limit:
+        value: 69.9055621
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 53.2770612
+        unit: percent
+        rel_tol: 1.0e-06
+      relative_force:
+        value: 0.375
+        unit: '1'
+        rel_tol: 1.0e-06
+      creep_factor:
+        value: 0.806451613
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_factor:
+        value: 1.20641402
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_factor:
+        value: 2.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-4501-V4
+  title: Round column with a known effective length
+  kind: hand_calculation
+  source: EN 1992-1-1, (5.13N) to (5.16). i = D/4.
+  inputs:
+    bracing: braced
+    shape: circular
+    height:
+      value: 400.0
+      unit: mm
+    axial_force:
+      value: 1800.0
+      unit: kN
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    effective_length:
+      value: 5.0
+      unit: m
+    moment_ratio:
+      value: 1.0
+      unit: '1'
+  expect:
+    warnings:
+    - second_order_needed
+    results:
+      effective_length_used:
+        value: 5.0
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_limit:
+        value: 12.738035
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 392.52522
+        unit: percent
+        rel_tol: 1.0e-06
+      relative_force:
+        value: 0.716197244
+        unit: '1'
+        rel_tol: 1.0e-06
+      creep_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-4501-V5
+  title: α_cc of 0.85 and bars of 400 MPa
+  kind: hand_calculation
+  source: EN 1992-1-1, (5.13N) to (5.16).
+  inputs:
+    bracing: braced
+    height:
+      value: 400.0
+      unit: mm
+    width:
+      value: 300.0
+      unit: mm
+    axial_force:
+      value: 1000.0
+      unit: kN
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 400.0
+      unit: MPa
+    clear_height:
+      value: 3.0
+      unit: m
+    flexibility_1:
+      value: 1.0
+      unit: '1'
+    flexibility_2:
+      value: 1.0
+      unit: '1'
+    steel_area:
+      value: 1608.0
+      unit: mm**2
+    moment_ratio:
+      value: 0.2
+      unit: '1'
+    long_term_factor:
+      value: 0.85
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      length_factor:
+        value: 0.844827586
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_length_used:
+        value: 2.53448276
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 21.9492645
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_limit:
+        value: 35.2562964
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 62.2562969
+        unit: percent
+        rel_tol: 1.0e-06
+      relative_force:
+        value: 0.588235294
+        unit: '1'
+        rel_tol: 1.0e-06
+      creep_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_factor:
+        value: 1.28763547
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-4501-B1
+  title: Hinges at both ends
+  kind: boundary
+  source: 'EN 1992-1-1, Figure 5.7 a: l_0 = l for very flexible ends.'
+  inputs:
+    bracing: braced
+    height:
+      value: 400.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+    axial_force:
+      value: 500.0
+      unit: kN
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    clear_height:
+      value: 4.0
+      unit: m
+    flexibility_1:
+      value: 1000000000.0
+      unit: '1'
+    flexibility_2:
+      value: 1000000000.0
+      unit: '1'
+  expect:
+    warnings:
+    - second_order_needed
+    results:
+      length_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_length_used:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: R-4501-B2
+  title: Rigid ends
+  kind: boundary
+  source: 'EN 1992-1-1, 5.8.3.2 (3): k is at least 0.1. l_0/l = 0.5·(1 + 0.1/0.55) = 0.5909.'
+  inputs:
+    bracing: braced
+    height:
+      value: 400.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+    axial_force:
+      value: 500.0
+      unit: kN
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    clear_height:
+      value: 4.0
+      unit: m
+    flexibility_1:
+      value: 0.0
+      unit: '1'
+    flexibility_2:
+      value: 0.0
+      unit: '1'
+  expect:
+    warnings:
+    - too_rigid
+    results:
+      length_factor:
+        value: 0.590909091
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_length_used:
+        value: 2.36363636
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 20.4696914
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_limit:
+        value: 27.2714825
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 75.0589607
+        unit: percent
+        rel_tol: 1.0e-06
+      relative_force:
+        value: 0.15625
+        unit: '1'
+        rel_tol: 1.0e-06
+      creep_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-4501-B3
+  title: Moment ratio of an unbraced column
+  kind: boundary
+  source: 'EN 1992-1-1, 5.8.3.1: r_m = 1 for unbraced members.'
+  inputs:
+    bracing: unbraced
+    height:
+      value: 600.0
+      unit: mm
+    width:
+      value: 600.0
+      unit: mm
+    axial_force:
+      value: 500.0
+      unit: kN
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    clear_height:
+      value: 3.0
+      unit: m
+    flexibility_1:
+      value: 0.2
+      unit: '1'
+    flexibility_2:
+      value: 0.2
+      unit: '1'
+    moment_ratio:
+      value: -1.0
+      unit: '1'
+  expect:
+    warnings:
+    - ratio_not_used
+    results:
+      length_factor:
+        value: 1.41421356
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_length_used:
+        value: 4.24264069
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 24.4948974
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_limit:
+        value: 40.9072238
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 59.8791488
+        unit: percent
+        rel_tol: 1.0e-06
+      relative_force:
+        value: 0.0694444444
+        unit: '1'
+        rel_tol: 1.0e-06
+      creep_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-4501-R1
+  title: No effective length and one end missing
+  kind: reject
+  source: Both ends and the height are needed.
+  inputs:
+    bracing: braced
+    height: &id001
+      value: 400.0
+      unit: mm
+    width: &id002
+      value: 400.0
+      unit: mm
+    axial_force: &id003
+      value: 1500.0
+      unit: kN
+    concrete_strength: &id004
+      value: 30.0
+      unit: MPa
+    yield_strength: &id005
+      value: 500.0
+      unit: MPa
+    clear_height: &id006
+      value: 3.5
+      unit: m
+    flexibility_1: &id007
+      value: 0.3
+      unit: '1'
+  expect_error: missing_input
+- id: R-4501-R2
+  title: Moment ratio above 1
+  kind: reject
+  source: The smaller moment stands on top.
+  inputs:
+    bracing: braced
+    height: *id001
+    width: *id002
+    axial_force: *id003
+    concrete_strength: *id004
+    yield_strength: *id005
+    clear_height: *id006
+    flexibility_1: *id007
+    flexibility_2: &id008
+      value: 0.4
+      unit: '1'
+    moment_ratio:
+      value: 1.5
+      unit: '1'
+  expect_error: invalid_value
+- id: R-4501-R3
+  title: Rectangle without a width
+  kind: reject
+  source: width is missing.
+  inputs:
+    bracing: braced
+    height: *id001
+    axial_force: *id003
+    concrete_strength: *id004
+    yield_strength: *id005
+    clear_height: *id006
+    flexibility_1: *id007
+    flexibility_2: *id008
+  expect_error: missing_input
+- id: R-4501-R4
+  title: Circle with a width
+  kind: reject
+  source: A circle has only a diameter.
+  inputs:
+    bracing: braced
+    height: *id001
+    width: *id002
+    axial_force: *id003
+    concrete_strength: *id004
+    yield_strength: *id005
+    clear_height: *id006
+    flexibility_1: *id007
+    flexibility_2: *id008
+    shape: circular
+  expect_error: invalid_value

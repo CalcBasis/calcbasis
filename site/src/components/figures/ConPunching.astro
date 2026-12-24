@@ -1,0 +1,14 @@
+---
+/** Punching of a column through a slab. Slots: F, h0, h, b, hc, um, lz, As. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 476 262" role="img" aria-label="Left: section through slab and column with the punching cone. Right: the slab from above with the critical perimeter around the column.">
+  <Defs />
+  <rect x="14" y="70" width="216" height="46" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="96" y="117" width="52" height="86" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M96 116 L50 70 H194 L148 116 Z" fill="#f3ddd3" /><path d="M96 116 L50 70 M148 116 L194 70" stroke="#b93a0a" stroke-width="2.5" stroke-dasharray="6 4" /><path d="M20 80 H224" stroke="#2f6f8f" stroke-width="3.5" />{l.As && <g><path d="M56 80 V110 M68 80 V110 M80 80 V110 M164 80 V110 M176 80 V110 M188 80 V110" stroke="#2f6f8f" stroke-width="2.5" /></g>}<line x1="122" y1="250" x2="122" y2="208" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><path d="M30 30 H214" stroke="#b93a0a" stroke-width="1.5" /><line x1="30" y1="30" x2="30" y2="66" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="76" y1="30" x2="76" y2="66" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="122" y1="30" x2="122" y2="66" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="168" y1="30" x2="168" y2="66" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="214" y1="30" x2="214" y2="66" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <rect x="262" y="58" width="164" height="150" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="296" y="85" width="96" height="96" fill="none" stroke="#b93a0a" stroke-width="2.5" stroke-dasharray="6 4" /><rect x="320" y="109" width="48" height="48" fill="#8fa0a8" stroke="#14232b" stroke-width="1.5" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M234 116 H250" /><path d="M224 80 H250" /><line x1="242" y1="82" x2="242" y2="114" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M320 105 V44 M368 105 V44" /><line x1="322" y1="50" x2="366" y2="50" marker-start="url(#ah)" marker-end="url(#ah)" />{l.hc && <g><path d="M372 109 H446 M372 157 H446" /><line x1="438" y1="111" x2="438" y2="155" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.lz && <g><path d="M148 120 V150 M188 118 V150" /><line x1="150" y1="142" x2="186" y2="142" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.h0} x={236} y={136} /><Sym s={l.b} x={338} y={40} /><Sym s={l.hc} x={446} y={138} /><Sym s={l.um} x={330} y={200} /><Sym s={l.lz} x={160} y={164} /><Sym s={l.As} x={40} y={136} /></g><g class="sym load"><Sym s={l.F} x={132} y={240} /></g>
+</svg>

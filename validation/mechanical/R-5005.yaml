@@ -1,0 +1,277 @@
+calculation: mechanical/R-5005
+cases:
+- id: R-5005-V1
+  title: Joint at the foot of a wall
+  kind: hand_calculation
+  source: JGJ 3, 7.2.12.
+  inputs:
+    shear:
+      value: 3500.0
+      unit: kN
+    bars:
+      value: 8000.0
+      unit: mm**2
+    force:
+      value: 3000.0
+      unit: kN
+    steel: HRB400
+    axial_kind: compression
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 4856.47059
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_steel:
+        value: 2662.03704
+        unit: mm**2
+        rel_tol: 1.0e-06
+      extra_needed:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      steel_share:
+        value: 2032.94118
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_share:
+        value: 2823.52941
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 72.0687984
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-5005-V2
+  title: Dowel bars added
+  kind: hand_calculation
+  source: JGJ 3, 7.2.12.
+  inputs:
+    shear:
+      value: 4000.0
+      unit: kN
+    bars:
+      value: 6000.0
+      unit: mm**2
+    force:
+      value: 2500.0
+      unit: kN
+    steel: HRB400
+    axial_kind: compression
+    extra_bars:
+      value: 3000.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 4640.0
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_steel:
+        value: 6481.48148
+        unit: mm**2
+        rel_tol: 1.0e-06
+      extra_needed:
+        value: 481.481481
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_share:
+        value: 2287.05882
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_share:
+        value: 2352.94118
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 86.2068966
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-5005-V3
+  title: HRB500 bars
+  kind: hand_calculation
+  source: JGJ 3, 7.2.12.
+  inputs:
+    shear:
+      value: 2000.0
+      unit: kN
+    bars:
+      value: 7000.0
+      unit: mm**2
+    force:
+      value: 500.0
+      unit: kN
+    steel: HRB500
+    axial_kind: compression
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 2620.0
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_steel:
+        value: 4980.84291
+        unit: mm**2
+        rel_tol: 1.0e-06
+      extra_needed:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      steel_share:
+        value: 2149.41176
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_share:
+        value: 470.588235
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 76.3358779
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-5005-B1
+  title: Wall in tension
+  kind: boundary
+  source: JGJ 3, 7.2.12.
+  inputs:
+    shear:
+      value: 1500.0
+      unit: kN
+    bars:
+      value: 8000.0
+      unit: mm**2
+    force:
+      value: 800.0
+      unit: kN
+    steel: HRB400
+    axial_kind: tension
+  expect:
+    warnings:
+    - joint_slides
+    results:
+      capacity:
+        value: 1280.0
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_steel:
+        value: 8865.74074
+        unit: mm**2
+        rel_tol: 1.0e-06
+      extra_needed:
+        value: 865.740741
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_share:
+        value: 2032.94118
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_share:
+        value: -752.941176
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 117.1875
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-5005-B2
+  title: Axial force alone is enough
+  kind: boundary
+  source: JGJ 3, 7.2.12.
+  inputs:
+    shear:
+      value: 1000.0
+      unit: kN
+    bars:
+      value: 4000.0
+      unit: mm**2
+    force:
+      value: 2000.0
+      unit: kN
+    steel: HRB400
+    axial_kind: compression
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 2898.82353
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_steel:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      extra_needed:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      steel_share:
+        value: 1016.47059
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_share:
+        value: 1882.35294
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 34.4967532
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-5005-B3
+  title: Tension above the strength of the bars
+  kind: boundary
+  source: JGJ 3, 7.2.12.
+  inputs:
+    shear:
+      value: 100.0
+      unit: kN
+    bars:
+      value: 1000.0
+      unit: mm**2
+    force:
+      value: 1000.0
+      unit: kN
+    steel: HRB400
+    axial_kind: tension
+  expect:
+    warnings:
+    - joint_slides
+    results:
+      capacity:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      needed_steel:
+        value: 4097.22222
+        unit: mm**2
+        rel_tol: 1.0e-06
+      extra_needed:
+        value: 3097.22222
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_share:
+        value: 254.117647
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_share:
+        value: -941.176471
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-5005-R1
+  title: Shear force of zero
+  kind: reject
+  source: The shear force must be positive.
+  inputs:
+    shear:
+      value: 0.0
+      unit: kN
+    bars:
+      value: 1000.0
+      unit: mm**2
+    force:
+      value: 0.0
+      unit: kN
+    steel: HRB400
+  expect_error: out_of_scope

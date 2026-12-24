@@ -1,0 +1,498 @@
+calculation: mechanical/R-5008
+cases:
+- id: R-5008-V1
+  title: Large eccentricity
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), 6.2.15 and 6.2.17. Steel from the moment equation, depth from the sum of the forces.
+  inputs:
+    concrete: C30
+    steel: HRB400
+    force:
+      value: 500.0
+      unit: kN/m
+    moment:
+      value: 90.0
+      unit: kN*m/m
+    thickness:
+      value: 250.0
+      unit: mm
+    storey_height:
+      value: 3.0
+      unit: m
+    cover:
+      value: 35.0
+      unit: mm
+    given_steel:
+      value: 1100.0
+      unit: mm**2/m
+  expect:
+    no_warnings: true
+    results:
+      face_steel:
+        value: 1014.15005
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 0.811320038
+        unit: percent
+        rel_tol: 1.0e-06
+      bending_steel:
+        value: 1014.15005
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      force_steel:
+        value: 0.0
+        unit: mm**2/m
+        abs_tol: 1.0e-09
+      design_moment:
+        value: 100.716923
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      moment_factor:
+        value: 1.11907692
+        unit: '1'
+        rel_tol: 1.0e-06
+      extra_eccentricity:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_ratio:
+        value: 0.13986014
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 92.1954589
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-5008-V2
+  title: Small eccentricity
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), 6.2.15 and 6.2.17. Steel from the moment equation, depth from the sum of the forces.
+  inputs:
+    concrete: C30
+    steel: HRB400
+    force:
+      value: 2300.0
+      unit: kN/m
+    moment:
+      value: 70.0
+      unit: kN*m/m
+    thickness:
+      value: 200.0
+      unit: mm
+    storey_height:
+      value: 2.8
+      unit: m
+    cover:
+      value: 30.0
+      unit: mm
+    given_steel:
+      value: 2500.0
+      unit: mm**2/m
+  expect:
+    no_warnings: true
+    results:
+      face_steel:
+        value: 2196.46472
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 2.19646472
+        unit: percent
+        rel_tol: 1.0e-06
+      bending_steel:
+        value: 2196.46472
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      force_steel:
+        value: 0.0
+        unit: mm**2/m
+        abs_tol: 1.0e-09
+      design_moment:
+        value: 92.1175862
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      moment_factor:
+        value: 1.31596552
+        unit: '1'
+        rel_tol: 1.0e-06
+      extra_eccentricity:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 14.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.92
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_ratio:
+        value: 0.804195804
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 87.8585888
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-5008-V3
+  title: Force alone governs, slender wall
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), 6.2.15 and 6.2.17. Steel from the moment equation, depth from the sum of the forces.
+  inputs:
+    concrete: C30
+    steel: HRB400
+    force:
+      value: 2200.0
+      unit: kN/m
+    moment:
+      value: 0.0
+      unit: kN*m/m
+    thickness:
+      value: 180.0
+      unit: mm
+    storey_height:
+      value: 3.24
+      unit: m
+    cover:
+      value: 30.0
+      unit: mm
+    given_steel:
+      value: 3000.0
+      unit: mm**2/m
+  expect:
+    no_warnings: true
+    results:
+      face_steel:
+        value: 616.434233
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 0.684926925
+        unit: percent
+        rel_tol: 1.0e-06
+      bending_steel:
+        value: 360.227971
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      force_steel:
+        value: 616.434233
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      design_moment:
+        value: 0.0
+        unit: kN*m/m
+        abs_tol: 1.0e-09
+      moment_factor:
+        value: 2.0935
+        unit: '1'
+        rel_tol: 1.0e-06
+      extra_eccentricity:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 18.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.81
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_ratio:
+        value: 0.854700855
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 20.5478078
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-5008-V4
+  title: C40, HRB500, half of the height
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), 6.2.15 and 6.2.17. Steel from the moment equation, depth from the sum of the forces.
+  inputs:
+    concrete: C40
+    steel: HRB500
+    force:
+      value: 1500.0
+      unit: kN/m
+    moment:
+      value: 150.0
+      unit: kN*m/m
+    thickness:
+      value: 250.0
+      unit: mm
+    storey_height:
+      value: 4.0
+      unit: m
+    cover:
+      value: 35.0
+      unit: mm
+    height_factor:
+      value: 0.75
+      unit: '1'
+    given_steel:
+      value: 2500.0
+      unit: mm**2/m
+  expect:
+    no_warnings: true
+    results:
+      face_steel:
+        value: 1036.65076
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 0.829320606
+        unit: percent
+        rel_tol: 1.0e-06
+      bending_steel:
+        value: 1036.65076
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      force_steel:
+        value: 0.0
+        unit: mm**2/m
+        abs_tol: 1.0e-09
+      design_moment:
+        value: 179.769231
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      moment_factor:
+        value: 1.19846154
+        unit: '1'
+        rel_tol: 1.0e-06
+      extra_eccentricity:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_ratio:
+        value: 0.314136126
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 41.4660303
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-5008-B1
+  title: No bars needed by strength
+  kind: boundary
+  source: GB/T 50010-2010 (2024 edition), 6.2.15 and 6.2.17. Steel from the moment equation, depth from the sum of the forces.
+  inputs:
+    concrete: C30
+    steel: HRB400
+    force:
+      value: 800.0
+      unit: kN/m
+    moment:
+      value: 10.0
+      unit: kN*m/m
+    thickness:
+      value: 250.0
+      unit: mm
+    storey_height:
+      value: 3.0
+      unit: m
+    cover:
+      value: 35.0
+      unit: mm
+  expect:
+    warnings:
+    - smallest_steel_enough
+    results:
+      face_steel:
+        value: 0.0
+        unit: mm**2/m
+        abs_tol: 1.0e-09
+      steel_ratio:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      bending_steel:
+        value: 0.0
+        unit: mm**2/m
+        abs_tol: 1.0e-09
+      force_steel:
+        value: 0.0
+        unit: mm**2/m
+        abs_tol: 1.0e-09
+      design_moment:
+        value: 17.3278107
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      moment_factor:
+        value: 1.73278107
+        unit: '1'
+        rel_tol: 1.0e-06
+      extra_eccentricity:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_ratio:
+        value: 0.223776224
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-5008-B2
+  title: Bars too few
+  kind: boundary
+  source: GB/T 50010-2010 (2024 edition), 6.2.15 and 6.2.17. Steel from the moment equation, depth from the sum of the forces.
+  inputs:
+    concrete: C30
+    steel: HRB400
+    force:
+      value: 500.0
+      unit: kN/m
+    moment:
+      value: 90.0
+      unit: kN*m/m
+    thickness:
+      value: 250.0
+      unit: mm
+    storey_height:
+      value: 3.0
+      unit: m
+    cover:
+      value: 35.0
+      unit: mm
+    given_steel:
+      value: 500.0
+      unit: mm**2/m
+  expect:
+    warnings:
+    - too_little_steel
+    results:
+      face_steel:
+        value: 1014.15005
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 0.811320038
+        unit: percent
+        rel_tol: 1.0e-06
+      bending_steel:
+        value: 1014.15005
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      force_steel:
+        value: 0.0
+        unit: mm**2/m
+        abs_tol: 1.0e-09
+      design_moment:
+        value: 100.716923
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      moment_factor:
+        value: 1.11907692
+        unit: '1'
+        rel_tol: 1.0e-06
+      extra_eccentricity:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_ratio:
+        value: 0.13986014
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 202.830009
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-5008-R1
+  title: Wall too slender
+  kind: reject
+  source: The table ends at 50.
+  inputs:
+    concrete: C30
+    steel: HRB400
+    force:
+      value: 500.0
+      unit: kN/m
+    moment:
+      value: 90.0
+      unit: kN*m/m
+    thickness:
+      value: 250.0
+      unit: mm
+    storey_height:
+      value: 13.0
+      unit: m
+    cover:
+      value: 35.0
+      unit: mm
+  expect_error: out_of_scope
+- id: R-5008-R2
+  title: Load far too large
+  kind: reject
+  source: No reasonable steel is enough.
+  inputs:
+    concrete: C30
+    steel: HRB400
+    force:
+      value: 8000.0
+      unit: kN/m
+    moment:
+      value: 90.0
+      unit: kN*m/m
+    thickness:
+      value: 250.0
+      unit: mm
+    storey_height:
+      value: 3.0
+      unit: m
+    cover:
+      value: 35.0
+      unit: mm
+  expect_error: out_of_scope
+- id: R-5008-R3
+  title: No force
+  kind: reject
+  source: It is needed.
+  inputs:
+    concrete: C30
+    steel: HRB400
+    moment:
+      value: 90.0
+      unit: kN*m/m
+    thickness:
+      value: 250.0
+      unit: mm
+    storey_height:
+      value: 3.0
+      unit: m
+    cover:
+      value: 35.0
+      unit: mm
+  expect_error: missing_input

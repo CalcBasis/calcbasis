@@ -1,0 +1,362 @@
+calculation: mechanical/R-3402
+cases:
+- id: R-3402-V1
+  title: Slab of 9 m by 8 m on simple edges
+  kind: hand_calculation
+  source: Ritz solution with polynomials of the real slab with its two stiffnesses, so without the change to an equal plain slab of JGJ/T 268-2012, C.0.2.
+  inputs:
+    span_along:
+      value: 9.0
+      unit: m
+    span_across:
+      value: 8.0
+      unit: m
+    load:
+      value: 12.0
+      unit: kPa
+    thickness:
+      value: 300.0
+      unit: mm
+    tube_diameter:
+      value: 200.0
+      unit: mm
+    rib:
+      value: 60.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      moment_along:
+        value: 36.0830657
+        unit: kN*m/m
+        rel_tol: 0.002
+      moment_across:
+        value: 39.1180254
+        unit: kN*m/m
+        rel_tol: 0.002
+      deflection:
+        value: 4.384518
+        unit: mm
+        rel_tol: 0.002
+      across_factor:
+        value: 0.89
+        unit: '1'
+        rel_tol: 1.0e-06
+      equal_span:
+        value: 8.23649588
+        unit: m
+        rel_tol: 1.0e-06
+      equal_poisson:
+        value: 0.188679623
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness_along:
+        value: 60594.8916
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-3402-V2
+  title: Inner panel, all edges fixed
+  kind: hand_calculation
+  source: Ritz solution with polynomials of the real slab with its two stiffnesses, so without the change to an equal plain slab of JGJ/T 268-2012, C.0.2.
+  inputs:
+    span_along:
+      value: 8.0
+      unit: m
+    span_across:
+      value: 9.6
+      unit: m
+    load:
+      value: 14.0
+      unit: kPa
+    thickness:
+      value: 350.0
+      unit: mm
+    tube_diameter:
+      value: 250.0
+      unit: mm
+    rib:
+      value: 70.0
+      unit: mm
+    edge_left: fixed
+    edge_right: fixed
+    edge_bottom: fixed
+    edge_top: fixed
+  expect:
+    no_warnings: true
+    results:
+      moment_along:
+        value: 26.6004803
+        unit: kN*m/m
+        rel_tol: 0.002
+      moment_across:
+        value: 16.1183284
+        unit: kN*m/m
+        rel_tol: 0.002
+      deflection:
+        value: 1.12842014
+        unit: mm
+        rel_tol: 0.002
+      across_factor:
+        value: 0.855714286
+        unit: '1'
+        rel_tol: 1.0e-06
+      equal_span:
+        value: 9.98134432
+        unit: m
+        rel_tol: 1.0e-06
+      equal_poisson:
+        value: 0.185009652
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness_along:
+        value: 92372.957
+        unit: kN*m
+        rel_tol: 1.0e-06
+      support_along:
+        value: 59.4449129
+        unit: kN*m/m
+        rel_tol: 0.002
+      support_across:
+        value: 46.3471692
+        unit: kN*m/m
+        rel_tol: 0.002
+- id: R-3402-V3
+  title: Edge panel with large tubes, three edges fixed
+  kind: hand_calculation
+  source: Ritz solution with polynomials of the real slab with its two stiffnesses, so without the change to an equal plain slab of JGJ/T 268-2012, C.0.2.
+  inputs:
+    span_along:
+      value: 7.2
+      unit: m
+    span_across:
+      value: 9.0
+      unit: m
+    load:
+      value: 13.0
+      unit: kPa
+    thickness:
+      value: 300.0
+      unit: mm
+    tube_diameter:
+      value: 240.0
+      unit: mm
+    rib:
+      value: 60.0
+      unit: mm
+    modulus:
+      value: 32.5
+      unit: GPa
+    edge_left: fixed
+    edge_right: fixed
+    edge_bottom: fixed
+  expect:
+    no_warnings: true
+    results:
+      moment_along:
+        value: 23.9055774
+        unit: kN*m/m
+        rel_tol: 0.002
+      moment_across:
+        value: 10.8893848
+        unit: kN*m/m
+        rel_tol: 0.002
+      deflection:
+        value: 1.33743278
+        unit: mm
+        rel_tol: 0.002
+      across_factor:
+        value: 0.77
+        unit: '1'
+        rel_tol: 1.0e-06
+      equal_span:
+        value: 9.60770872
+        unit: m
+        rel_tol: 1.0e-06
+      equal_poisson:
+        value: 0.175499288
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness_along:
+        value: 57244.9604
+        unit: kN*m
+        rel_tol: 1.0e-06
+      support_along:
+        value: 51.166366
+        unit: kN*m/m
+        rel_tol: 0.002
+      support_across:
+        value: 33.8068102
+        unit: kN*m/m
+        rel_tol: 0.002
+- id: R-3402-B1
+  title: Corner panel, tubes at the largest size of the table
+  kind: boundary
+  source: Ritz solution with polynomials of the real slab with its two stiffnesses, so without the change to an equal plain slab of JGJ/T 268-2012, C.0.2.
+  inputs:
+    span_along:
+      value: 10.0
+      unit: m
+    span_across:
+      value: 7.5
+      unit: m
+    load:
+      value: 12.0
+      unit: kPa
+    thickness:
+      value: 400.0
+      unit: mm
+    tube_diameter:
+      value: 320.0
+      unit: mm
+    rib:
+      value: 80.0
+      unit: mm
+    edge_right: fixed
+    edge_top: fixed
+  expect:
+    no_warnings: true
+    results:
+      moment_along:
+        value: 22.1426565
+        unit: kN*m/m
+        rel_tol: 0.002
+      moment_across:
+        value: 28.8897865
+        unit: kN*m/m
+        rel_tol: 0.002
+      deflection:
+        value: 1.26565707
+        unit: mm
+        rel_tol: 0.002
+      across_factor:
+        value: 0.77
+        unit: '1'
+        rel_tol: 1.0e-06
+      equal_span:
+        value: 8.00642394
+        unit: m
+        rel_tol: 1.0e-06
+      equal_poisson:
+        value: 0.175499288
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness_along:
+        value: 125253.931
+        unit: kN*m
+        rel_tol: 1.0e-06
+      support_along:
+        value: 59.2910568
+        unit: kN*m/m
+        rel_tol: 0.002
+      support_across:
+        value: 60.6538842
+        unit: kN*m/m
+        rel_tol: 0.002
+- id: R-3402-B2
+  title: 'Long slab: carries across the short side'
+  kind: boundary
+  source: Ritz solution with polynomials of the real slab with its two stiffnesses, so without the change to an equal plain slab of JGJ/T 268-2012, C.0.2.
+  inputs:
+    span_along:
+      value: 12.0
+      unit: m
+    span_across:
+      value: 5.0
+      unit: m
+    load:
+      value: 10.0
+      unit: kPa
+    thickness:
+      value: 250.0
+      unit: mm
+    tube_diameter:
+      value: 150.0
+      unit: mm
+    rib:
+      value: 50.0
+      unit: mm
+  expect:
+    warnings:
+    - long_slab
+    results:
+      moment_along:
+        value: 9.49414628
+        unit: kN*m/m
+        rel_tol: 0.002
+      moment_across:
+        value: 27.2863746
+        unit: kN*m/m
+        rel_tol: 0.002
+      deflection:
+        value: 2.04809192
+        unit: mm
+        rel_tol: 0.002
+      across_factor:
+        value: 0.93
+        unit: '1'
+        rel_tol: 1.0e-06
+      equal_span:
+        value: 5.09154126
+        unit: m
+        rel_tol: 1.0e-06
+      equal_poisson:
+        value: 0.192873015
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness_along:
+        value: 36700.1731
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-3402-R1
+  title: Side ratio above 3
+  kind: reject
+  source: A one-way slab.
+  inputs:
+    span_along:
+      value: 25.0
+      unit: m
+    span_across: &id001
+      value: 8.0
+      unit: m
+    load: &id002
+      value: 12.0
+      unit: kPa
+    thickness: &id003
+      value: 300.0
+      unit: mm
+    tube_diameter: &id006
+      value: 200.0
+      unit: mm
+    rib: &id004
+      value: 60.0
+      unit: mm
+  expect_error: out_of_scope
+- id: R-3402-R2
+  title: Tube too large
+  kind: reject
+  source: Table 4.2.2 ends at 0.8.
+  inputs:
+    span_along: &id005
+      value: 9.0
+      unit: m
+    span_across: *id001
+    load: *id002
+    thickness: *id003
+    tube_diameter:
+      value: 260.0
+      unit: mm
+    rib: *id004
+  expect_error: out_of_scope
+- id: R-3402-R3
+  title: Edge that does not exist
+  kind: reject
+  source: Only simple and fixed.
+  inputs:
+    span_along: *id005
+    span_across: *id001
+    load: *id002
+    thickness: *id003
+    tube_diameter: *id006
+    rib: *id004
+    edge_top: free
+  expect_error: invalid_value

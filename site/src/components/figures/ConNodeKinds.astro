@@ -1,0 +1,15 @@
+---
+/** Nodes of a strut-and-tie model. Slots: w. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 256" role="img" aria-label="Three nodes: struts alone, struts with one tie, and ties in two directions.">
+  <Defs />
+  <path d="M30 60 H110 L130 130 L70 170 L10 130 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M50 60 H90 L104 126 H36 Z" fill="#f3ddd3" /><line x1="70" y1="14" x2="70" y2="56" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="14" y1="190" x2="40" y2="142" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="126" y1="190" x2="100" y2="142" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M160 60 H280 V170 H160 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M196 170 H244 V128 H196 Z" fill="#f3ddd3" /><line x1="220" y1="216" x2="220" y2="174" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="276" y1="78" x2="246" y2="122" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><path d="M196 150 H292" stroke="#2f6f8f" stroke-width="5" /><path d="M292 150 H306" stroke="#2f6f8f" stroke-width="2.6" marker-end="url(#ah)" />
+  <path d="M320 40 H430 V170 H320 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M356 150 V104 H402 V150 Z" fill="#f3ddd3" /><line x1="428" y1="60" x2="404" y2="100" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><path d="M356 128 H338 M379 150 V186" stroke="#2f6f8f" stroke-width="5" /><path d="M338 128 H314 M379 186 V204" stroke="#2f6f8f" stroke-width="2.6" marker-end="url(#ah)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M196 176 V240 M244 176 V240" /><line x1="198" y1="232" x2="242" y2="232" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.w} x={252} y={238} /></g><text x="70" y="226" text-anchor="middle" font-size="13" fill="#3a4a52">struts only</text><text x="220" y="40" text-anchor="middle" font-size="13" fill="#3a4a52">one tie</text><text x="375" y="226" text-anchor="middle" font-size="13" fill="#3a4a52">more ties</text>
+</svg>

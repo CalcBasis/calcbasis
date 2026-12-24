@@ -1,0 +1,15 @@
+---
+/** Joint of a column with two beams whose bars pull the same way. Slots: T, C, V, Vj, h, d. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 272" role="img" aria-label="The bars above pull to one side and those below push the same way. The joint must carry the sum less the shear of the column.">
+  <Defs />
+  <path d="M170 20 H260 V84 H410 V174 H260 V238 H170 V174 H20 V84 H170 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="170" y="84" width="90" height="90" fill="#f3ddd3" stroke="#14232b" stroke-width="1" stroke-dasharray="6 4" />
+  <path d="M24 100 H406 M24 158 H406" stroke="#2f6f8f" stroke-width="4" fill="none" /><path d="M184 22 V236 M246 22 V236" stroke="#2f6f8f" stroke-width="2.5" fill="none" /><path d="M176 129 H254" stroke="#b93a0a" stroke-width="2.5" stroke-dasharray="6 4" />
+  <line x1="300" y1="100" x2="366" y2="100" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="130" y1="158" x2="64" y2="158" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="256" y1="44" x2="190" y2="44" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M170 242 V268 M260 242 V268" /><line x1="172" y1="260" x2="258" y2="260" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.T} x={326} y={122} /><Sym s={l.C} x={90} y={148} /><Sym s={l.V} x={268} y={40} /><Sym s={l.Vj} x={204} y={122} /><Sym s={l.h} x={210} y={254} /><Sym s={l.d} x={150} y={96} /></g>
+</svg>

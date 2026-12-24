@@ -1,0 +1,250 @@
+calculation: mechanical/R-2406
+cases:
+- id: R-2406-V1
+  title: Strip of one metre of a slab in an office
+  kind: cross_check
+  source: 'Root of the frequency equation of the beam by bisection. The static deflection under its own weight gives the same: f = 17.75/√(5·m·g·L⁴/(384·B)) with mm.'
+  inputs:
+    span:
+      value: 6.0
+      unit: m
+    stiffness:
+      value: 20000.0
+      unit: kN*m**2
+    mass:
+      value: 600.0
+      unit: kg/m
+    use: office
+    ends: simple
+  expect:
+    no_warnings: true
+    results:
+      frequency:
+        value: 7.96630168
+        unit: Hz
+        rel_tol: 1.0e-05
+      limit:
+        value: 4.0
+        unit: Hz
+        rel_tol: 1.0e-06
+      utilization:
+        value: 50.2115054
+        unit: percent
+        rel_tol: 1.0e-05
+      needed_stiffness:
+        value: 5042.39055
+        unit: kN*m**2
+        rel_tol: 1.0e-05
+- id: R-2406-V2
+  title: Held ends
+  kind: cross_check
+  source: Root of the frequency equation of the beam by bisection. cos x·cosh x = 1.
+  inputs:
+    span:
+      value: 8.0
+      unit: m
+    stiffness:
+      value: 15000.0
+      unit: kN*m**2
+    mass:
+      value: 650.0
+      unit: kg/m
+    use: home
+    ends: fixed
+  expect:
+    no_warnings: true
+    results:
+      frequency:
+        value: 8.45198801
+        unit: Hz
+        rel_tol: 1.0e-05
+      limit:
+        value: 5.0
+        unit: Hz
+        rel_tol: 1.0e-06
+      utilization:
+        value: 59.1576797
+        unit: percent
+        rel_tol: 1.0e-05
+      needed_stiffness:
+        value: 5249.44661
+        unit: kN*m**2
+        rel_tol: 1.0e-05
+- id: R-2406-V3
+  title: One end held, on yielding beams
+  kind: cross_check
+  source: Root of the frequency equation of the beam by bisection. tan x = tanh x; Dunkerley for the beams.
+  inputs:
+    span:
+      value: 9.0
+      unit: m
+    stiffness:
+      value: 30000.0
+      unit: kN*m**2
+    mass:
+      value: 700.0
+      unit: kg/m
+    use: public
+    ends: fixed_simple
+    support_frequency:
+      value: 6.0
+      unit: Hz
+  expect:
+    no_warnings: true
+    results:
+      frequency:
+        value: 4.33548932
+        unit: Hz
+        rel_tol: 1.0e-05
+      limit:
+        value: 3.0
+        unit: Hz
+        rel_tol: 1.0e-06
+      utilization:
+        value: 69.1963417
+        unit: percent
+        rel_tol: 1.0e-05
+      needed_stiffness:
+        value: 9152.5348
+        unit: kN*m**2
+        rel_tol: 1.0e-05
+- id: R-2406-V4
+  title: Cantilever
+  kind: cross_check
+  source: Root of the frequency equation of the beam by bisection. cos x·cosh x = −1.
+  inputs:
+    span:
+      value: 2.0
+      unit: m
+    stiffness:
+      value: 8000.0
+      unit: kN*m**2
+    mass:
+      value: 500.0
+      unit: kg/m
+    use: home
+    ends: cantilever
+  expect:
+    no_warnings: true
+    results:
+      frequency:
+        value: 17.6958278
+        unit: Hz
+        rel_tol: 1.0e-05
+      limit:
+        value: 5.0
+        unit: Hz
+        rel_tol: 1.0e-06
+      utilization:
+        value: 28.2552478
+        unit: percent
+        rel_tol: 1.0e-05
+      needed_stiffness:
+        value: 638.687222
+        unit: kN*m**2
+        rel_tol: 1.0e-05
+- id: R-2406-B1
+  title: Exactly at the limit
+  kind: boundary
+  source: B is chosen so that f = 4 Hz.
+  inputs:
+    span:
+      value: 10.0
+      unit: m
+    stiffness:
+      value: 38907.3345187
+      unit: kN*m**2
+    mass:
+      value: 600.0
+      unit: kg/m
+    use: office
+    ends: simple
+  expect:
+    no_warnings: true
+    results:
+      frequency:
+        value: 4.0
+        unit: Hz
+        rel_tol: 1.0e-05
+      limit:
+        value: 4.0
+        unit: Hz
+        rel_tol: 1.0e-06
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-05
+      needed_stiffness:
+        value: 38907.3345
+        unit: kN*m**2
+        rel_tol: 1.0e-05
+- id: R-2406-B2
+  title: Beams below the limit
+  kind: boundary
+  source: The beams alone have 2.5 Hz.
+  inputs:
+    span:
+      value: 8.0
+      unit: m
+    stiffness:
+      value: 60000.0
+      unit: kN*m**2
+    mass:
+      value: 600.0
+      unit: kg/m
+    use: public
+    ends: simple
+    support_frequency:
+      value: 2.5
+      unit: Hz
+  expect:
+    warnings:
+    - soft_support
+    - too_soft
+    results:
+      frequency:
+        value: 2.37960066
+        unit: Hz
+        rel_tol: 1.0e-05
+      limit:
+        value: 3.0
+        unit: Hz
+        rel_tol: 1.0e-06
+      utilization:
+        value: 126.071574
+        unit: percent
+        rel_tol: 1.0e-05
+- id: R-2406-R1
+  title: Span of zero
+  kind: reject
+  source: The span must be above zero.
+  inputs:
+    span:
+      value: 0.0
+      unit: m
+    stiffness:
+      value: 20000.0
+      unit: kN*m**2
+    mass:
+      value: 600.0
+      unit: kg/m
+    use: office
+    ends: simple
+  expect_error: out_of_scope
+- id: R-2406-R2
+  title: Load in place of mass
+  kind: reject
+  source: The mass is needed, in kg/m.
+  inputs:
+    span:
+      value: 6.0
+      unit: m
+    stiffness:
+      value: 20000.0
+      unit: kN*m**2
+    mass:
+      value: 6.0
+      unit: kN/m
+    use: office
+    ends: simple
+  expect_error: wrong_dimension

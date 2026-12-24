@@ -1,0 +1,628 @@
+calculation: mechanical/R-6603
+cases:
+- id: R-6603-V1
+  title: Thinner bars of the same grade
+  kind: hand_calculation
+  source: 'GB/T 50010, 4.2.8: the new bars carry at least the same force. 4·20² = 1600 against n·18².'
+  inputs:
+    old_count:
+      value: 4.0
+      unit: '1'
+    old_diameter:
+      value: 20.0
+      unit: mm
+    new_diameter:
+      value: 18.0
+      unit: mm
+    old_steel: HRB400
+    new_steel: HRB400
+  expect:
+    no_warnings: true
+    results:
+      needed_count:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      count_by_strength:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      old_area:
+        value: 1256.63706
+        unit: mm**2
+        rel_tol: 1.0e-06
+      old_force:
+        value: 452.389342
+        unit: kN
+        rel_tol: 1.0e-06
+      new_area:
+        value: 1272.34502
+        unit: mm**2
+        rel_tol: 1.0e-06
+      strength_ratio:
+        value: 1.0125
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-6603-V2
+  title: Stronger bars
+  kind: hand_calculation
+  source: 'GB/T 50010, 4.2.8: the new bars carry at least the same force. 4·25²·360 against n·22²·435.'
+  inputs:
+    old_count:
+      value: 4.0
+      unit: '1'
+    old_diameter:
+      value: 25.0
+      unit: mm
+    new_diameter:
+      value: 22.0
+      unit: mm
+    old_steel: HRB400
+    new_steel: HRB500
+  expect:
+    no_warnings: true
+    results:
+      needed_count:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      count_by_strength:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      old_area:
+        value: 1963.49541
+        unit: mm**2
+        rel_tol: 1.0e-06
+      old_force:
+        value: 706.858347
+        unit: kN
+        rel_tol: 1.0e-06
+      new_area:
+        value: 1900.66356
+        unit: mm**2
+        rel_tol: 1.0e-06
+      strength_ratio:
+        value: 1.16966667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-6603-V3
+  title: Stronger bars, where the cracks decide
+  kind: hand_calculation
+  source: 'GB/T 50010, 4.2.8: the new bars carry at least the same force. The cracks by 7.1.2, tried bar by bar.'
+  inputs:
+    old_count:
+      value: 6.0
+      unit: '1'
+    old_diameter:
+      value: 20.0
+      unit: mm
+    new_diameter:
+      value: 20.0
+      unit: mm
+    old_steel: HRB400
+    new_steel: HRB500
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 555.0
+      unit: mm
+    service_moment:
+      value: 150.0
+      unit: kN*m
+    side_cover:
+      value: 28.0
+      unit: mm
+    concrete: C30
+  expect:
+    no_warnings: true
+    results:
+      needed_count:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      count_by_strength:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      old_area:
+        value: 1884.95559
+        unit: mm**2
+        rel_tol: 1.0e-06
+      old_force:
+        value: 678.584013
+        unit: kN
+        rel_tol: 1.0e-06
+      new_area:
+        value: 1884.95559
+        unit: mm**2
+        rel_tol: 1.0e-06
+      strength_ratio:
+        value: 1.20833333
+        unit: '1'
+        rel_tol: 1.0e-06
+      count_by_crack:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      old_crack:
+        value: 0.143552577
+        unit: mm
+        rel_tol: 1.0e-06
+      new_crack:
+        value: 0.143552577
+        unit: mm
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 300.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-6603-V4
+  title: Wider cracks are allowed
+  kind: hand_calculation
+  source: 'GB/T 50010, 4.2.8: the new bars carry at least the same force. Up to 0.3 mm by the owner''s choice.'
+  inputs:
+    old_count:
+      value: 6.0
+      unit: '1'
+    old_diameter:
+      value: 20.0
+      unit: mm
+    new_diameter:
+      value: 20.0
+      unit: mm
+    old_steel: HRB400
+    new_steel: HRB500
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 555.0
+      unit: mm
+    service_moment:
+      value: 150.0
+      unit: kN*m
+    side_cover:
+      value: 28.0
+      unit: mm
+    concrete: C30
+    crack_limit:
+      value: 0.3
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      needed_count:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      count_by_strength:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      old_area:
+        value: 1884.95559
+        unit: mm**2
+        rel_tol: 1.0e-06
+      old_force:
+        value: 678.584013
+        unit: kN
+        rel_tol: 1.0e-06
+      new_area:
+        value: 1570.79633
+        unit: mm**2
+        rel_tol: 1.0e-06
+      strength_ratio:
+        value: 1.00694444
+        unit: '1'
+        rel_tol: 1.0e-06
+      count_by_crack:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      old_crack:
+        value: 0.143552577
+        unit: mm
+        rel_tol: 1.0e-06
+      new_crack:
+        value: 0.191031574
+        unit: mm
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 300.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-6603-V5
+  title: Slab, for each metre
+  kind: hand_calculation
+  source: 'GB/T 50010, 4.2.8: the new bars carry at least the same force.'
+  inputs:
+    old_count:
+      value: 6.66666666667
+      unit: '1'
+    old_diameter:
+      value: 12.0
+      unit: mm
+    new_diameter:
+      value: 10.0
+      unit: mm
+    old_steel: HRB400
+    new_steel: HRB400
+    width:
+      value: 1000.0
+      unit: mm
+    height:
+      value: 150.0
+      unit: mm
+    effective_depth:
+      value: 125.0
+      unit: mm
+    service_moment:
+      value: 20.0
+      unit: kN*m
+    side_cover:
+      value: 20.0
+      unit: mm
+    concrete: C30
+  expect:
+    no_warnings: true
+    results:
+      needed_count:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      count_by_strength:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      old_area:
+        value: 753.982237
+        unit: mm**2
+        rel_tol: 1.0e-06
+      old_force:
+        value: 271.433605
+        unit: kN
+        rel_tol: 1.0e-06
+      new_area:
+        value: 785.398163
+        unit: mm**2
+        rel_tol: 1.0e-06
+      strength_ratio:
+        value: 1.04166667
+        unit: '1'
+        rel_tol: 1.0e-06
+      count_by_crack:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      old_crack:
+        value: 0.175449624
+        unit: mm
+        rel_tol: 1.0e-06
+      new_crack:
+        value: 0.144334434
+        unit: mm
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 300.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-6603-B1
+  title: The same bars again
+  kind: boundary
+  source: Nothing changes.
+  inputs:
+    old_count:
+      value: 3.0
+      unit: '1'
+    old_diameter:
+      value: 20.0
+      unit: mm
+    new_diameter:
+      value: 20.0
+      unit: mm
+    old_steel: HRB400
+    new_steel: HRB400
+  expect:
+    no_warnings: true
+    results:
+      needed_count:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      count_by_strength:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      old_area:
+        value: 942.477796
+        unit: mm**2
+        rel_tol: 1.0e-06
+      old_force:
+        value: 339.292007
+        unit: kN
+        rel_tol: 1.0e-06
+      new_area:
+        value: 942.477796
+        unit: mm**2
+        rel_tol: 1.0e-06
+      strength_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-6603-B2
+  title: Too few bars chosen
+  kind: boundary
+  source: 'GB/T 50010, 4.2.8: the new bars carry at least the same force.'
+  inputs:
+    old_count:
+      value: 4.0
+      unit: '1'
+    old_diameter:
+      value: 20.0
+      unit: mm
+    new_diameter:
+      value: 18.0
+      unit: mm
+    old_steel: HRB400
+    new_steel: HRB400
+    new_count:
+      value: 4.0
+      unit: '1'
+  expect:
+    warnings:
+    - too_few_bars
+    results:
+      needed_count:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      count_by_strength:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      old_area:
+        value: 1256.63706
+        unit: mm**2
+        rel_tol: 1.0e-06
+      old_force:
+        value: 452.389342
+        unit: kN
+        rel_tol: 1.0e-06
+      new_area:
+        value: 1017.87602
+        unit: mm**2
+        rel_tol: 1.0e-06
+      strength_ratio:
+        value: 0.81
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-6603-B3
+  title: Plain bars for ribbed ones
+  kind: boundary
+  source: 'GB/T 50010, 4.2.8: the new bars carry at least the same force.'
+  inputs:
+    old_count:
+      value: 4.0
+      unit: '1'
+    old_diameter:
+      value: 16.0
+      unit: mm
+    new_diameter:
+      value: 20.0
+      unit: mm
+    old_steel: HRB400
+    new_steel: HPB300
+  expect:
+    warnings:
+    - plain_bars
+    results:
+      needed_count:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      count_by_strength:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      old_area:
+        value: 804.247719
+        unit: mm**2
+        rel_tol: 1.0e-06
+      old_force:
+        value: 289.529179
+        unit: kN
+        rel_tol: 1.0e-06
+      new_area:
+        value: 1256.63706
+        unit: mm**2
+        rel_tol: 1.0e-06
+      strength_ratio:
+        value: 1.171875
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-6603-B4
+  title: Thick bars
+  kind: boundary
+  source: 'GB/T 50010, 4.2.8: the new bars carry at least the same force.'
+  inputs:
+    old_count:
+      value: 6.0
+      unit: '1'
+    old_diameter:
+      value: 22.0
+      unit: mm
+    new_diameter:
+      value: 28.0
+      unit: mm
+    old_steel: HRB400
+    new_steel: HRB400
+  expect:
+    warnings:
+    - thick_bars
+    results:
+      needed_count:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      count_by_strength:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      old_area:
+        value: 2280.79627
+        unit: mm**2
+        rel_tol: 1.0e-06
+      old_force:
+        value: 821.086656
+        unit: kN
+        rel_tol: 1.0e-06
+      new_area:
+        value: 2463.00864
+        unit: mm**2
+        rel_tol: 1.0e-06
+      strength_ratio:
+        value: 1.07988981
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-6603-B5
+  title: Below the least steel of the beam
+  kind: boundary
+  source: 'GB/T 50010, 8.5.1: 0.20 % of 300·600.'
+  inputs:
+    old_count:
+      value: 2.0
+      unit: '1'
+    old_diameter:
+      value: 12.0
+      unit: mm
+    new_diameter:
+      value: 14.0
+      unit: mm
+    old_steel: HRB400
+    new_steel: HRB400
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    concrete: C30
+  expect:
+    warnings:
+    - below_least_steel
+    results:
+      needed_count:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      count_by_strength:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      old_area:
+        value: 226.194671
+        unit: mm**2
+        rel_tol: 1.0e-06
+      old_force:
+        value: 81.4300816
+        unit: kN
+        rel_tol: 1.0e-06
+      new_area:
+        value: 307.87608
+        unit: mm**2
+        rel_tol: 1.0e-06
+      strength_ratio:
+        value: 1.36111111
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 360.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-6603-R1
+  title: Only a part of the beam
+  kind: reject
+  source: The cracks need all of the data.
+  inputs:
+    old_count: &id001
+      value: 4.0
+      unit: '1'
+    old_diameter: &id002
+      value: 20.0
+      unit: mm
+    new_diameter: &id003
+      value: 18.0
+      unit: mm
+    old_steel: HRB400
+    new_steel: HRB400
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 555.0
+      unit: mm
+  expect_error: missing_input
+- id: R-6603-R2
+  title: Crack limit without a beam
+  kind: reject
+  source: There is nothing to compare.
+  inputs:
+    old_count: *id001
+    old_diameter: *id002
+    new_diameter: *id003
+    old_steel: HRB400
+    new_steel: HRB400
+    crack_limit:
+      value: 0.3
+      unit: mm
+  expect_error: missing_input
+- id: R-6603-R4
+  title: Cracks without the concrete
+  kind: reject
+  source: Its strength is needed.
+  inputs:
+    old_count: *id001
+    old_diameter: *id002
+    new_diameter: *id003
+    old_steel: HRB400
+    new_steel: HRB400
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 555.0
+      unit: mm
+    service_moment:
+      value: 150.0
+      unit: kN*m
+    side_cover:
+      value: 28.0
+      unit: mm
+  expect_error: missing_input
+- id: R-6603-R3
+  title: No bars planned
+  kind: reject
+  source: There is nothing to replace.
+  inputs:
+    old_count:
+      value: 0.0
+      unit: '1'
+    old_diameter: *id002
+    new_diameter: *id003
+    old_steel: HRB400
+    new_steel: HRB400
+  expect_error: out_of_scope

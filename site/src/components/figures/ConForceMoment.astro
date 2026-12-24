@@ -1,0 +1,13 @@
+---
+/** Strength curve of a column. Slots: N0, Nb, Mb, Mp, N, M. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 272" role="img" aria-label="Axial force upwards and moment to the right. The curve bulges out to the balanced point and comes back to the moment without a force.">
+  <Defs />
+  <path d="M90 236 V50 Q220 72 330 160 Q300 206 230 236 Z" fill="#f3ddd3" stroke="#b93a0a" stroke-width="1.5" /><path d="M90 50 Q220 72 330 160 Q300 206 230 236" fill="none" stroke="#b93a0a" stroke-width="3" /><path d="M90 242 V20" stroke="#14232b" stroke-width="1.5" marker-end="url(#ah)" /><path d="M84 236 H416" stroke="#14232b" stroke-width="1.5" marker-end="url(#ah)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M84 160 H330 M330 160 V242" stroke-dasharray="6 4" /></g><circle cx="330" cy="160" r="5.5" fill="#b4532f" /><circle cx="90" cy="50" r="5.5" fill="#b4532f" /><circle cx="230" cy="236" r="5.5" fill="#b4532f" />
+  <g class="sym"><Sym s={l.N0} x={33} y={56} /><Sym s={l.Nb} x={50} y={166} /><Sym s={l.Mb} x={316} y={262} /><Sym s={l.Mp} x={216} y={262} /></g><text x="120" y="26" text-anchor="middle" font-size="13" fill="#3a4a52">force</text><text x="394" y="226" text-anchor="middle" font-size="13" fill="#3a4a52">moment</text><text x="330" y="86" text-anchor="middle" font-size="13" fill="#3a4a52">concrete crushes first</text><text x="384" y="196" text-anchor="middle" font-size="13" fill="#3a4a52">bars yield first</text>
+</svg>

@@ -1,0 +1,534 @@
+calculation: mechanical/R-7601
+cases:
+- id: R-7601-V1
+  title: Rectangular beam, 1500 mm² of strand
+  kind: hand_calculation
+  source: EN 1992-1-1, 6.1 and 6.2.2. The pressed zone is summed up in strips and the neutral axis found from the balance of the forces.
+  inputs:
+    width:
+      value: 400.0
+      unit: mm
+    tendon_area:
+      value: 1500.0
+      unit: mm**2
+    tendon_depth:
+      value: 650.0
+      unit: mm
+    effective_stress:
+      value: 1100.0
+      unit: MPa
+    proof_strength:
+      value: 1640.0
+      unit: MPa
+    concrete_strength:
+      value: 40.0
+      unit: MPa
+    concrete_area:
+      value: 280000.0
+      unit: mm**2
+    second_moment:
+      value: 11433000000.0
+      unit: mm**4
+    first_moment:
+      value: 24500000.0
+      unit: mm**3
+    moment:
+      value: 950.0
+      unit: kN*m
+    shear:
+      value: 200.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      moment_strength:
+        value: 1175.94045
+        unit: kN*m
+        rel_tol: 0.0001
+      pressed_depth:
+        value: 250.679348
+        unit: mm
+        rel_tol: 0.0001
+      tendon_stress:
+        value: 1426.08696
+        unit: MPa
+        rel_tol: 0.0001
+      mean_compression:
+        value: 5.89285714
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_cracked:
+        value: 346.100065
+        unit: kN
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 0.576923077
+        unit: percent
+        rel_tol: 1.0e-06
+      shear_uncracked:
+        value: 655.457397
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_utilization:
+        value: 80.7864035
+        unit: percent
+        rel_tol: 0.0001
+      shear_utilization:
+        value: 57.7867561
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-7601-V2
+  title: T-beam with extra bars
+  kind: hand_calculation
+  source: EN 1992-1-1, 6.1 and 6.2.2. The pressed zone is summed up in strips and the neutral axis found from the balance of the forces.
+  inputs:
+    width:
+      value: 200.0
+      unit: mm
+    tendon_area:
+      value: 1800.0
+      unit: mm**2
+    tendon_depth:
+      value: 850.0
+      unit: mm
+    effective_stress:
+      value: 1050.0
+      unit: MPa
+    proof_strength:
+      value: 1640.0
+      unit: MPa
+    concrete_strength:
+      value: 45.0
+      unit: MPa
+    concrete_area:
+      value: 280000.0
+      unit: mm**2
+    flange_width:
+      value: 900.0
+      unit: mm
+    flange_thickness:
+      value: 150.0
+      unit: mm
+    bar_area:
+      value: 600.0
+      unit: mm**2
+    bar_depth:
+      value: 900.0
+      unit: mm
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    moment:
+      value: 1500.0
+      unit: kN*m
+    shear:
+      value: 230.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      moment_strength:
+        value: 2268.61046
+        unit: kN*m
+        rel_tol: 0.0001
+      pressed_depth:
+        value: 130.917874
+        unit: mm
+        rel_tol: 0.0001
+      tendon_stress:
+        value: 1426.08696
+        unit: MPa
+        rel_tol: 0.0001
+      mean_compression:
+        value: 6.75
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_cracked:
+        value: 277.026348
+        unit: kN
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 1.39130435
+        unit: percent
+        rel_tol: 1.0e-06
+      bar_stress:
+        value: 434.782609
+        unit: MPa
+        rel_tol: 0.0001
+      moment_utilization:
+        value: 66.1197692
+        unit: percent
+        rel_tol: 0.0001
+      shear_utilization:
+        value: 83.0245937
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-7601-V3
+  title: Unbonded tendons
+  kind: hand_calculation
+  source: EN 1992-1-1, 6.1 and 6.2.2. The pressed zone is summed up in strips and the neutral axis found from the balance of the forces.
+  inputs:
+    width:
+      value: 1000.0
+      unit: mm
+    tendon_area:
+      value: 600.0
+      unit: mm**2
+    tendon_depth:
+      value: 170.0
+      unit: mm
+    effective_stress:
+      value: 1100.0
+      unit: MPa
+    proof_strength:
+      value: 1640.0
+      unit: MPa
+    concrete_strength:
+      value: 35.0
+      unit: MPa
+    concrete_area:
+      value: 200000.0
+      unit: mm**2
+    bar_area:
+      value: 400.0
+      unit: mm**2
+    bar_depth:
+      value: 170.0
+      unit: mm
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    bond: unbonded
+    moment:
+      value: 120.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      moment_strength:
+        value: 134.842063
+        unit: kN*m
+        rel_tol: 0.0001
+      pressed_depth:
+        value: 47.8881988
+        unit: mm
+        rel_tol: 0.0001
+      tendon_stress:
+        value: 1200.0
+        unit: MPa
+        rel_tol: 0.0001
+      mean_compression:
+        value: 3.3
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_cracked:
+        value: 183.712543
+        unit: kN
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 0.235294118
+        unit: percent
+        rel_tol: 1.0e-06
+      bar_stress:
+        value: 434.782609
+        unit: MPa
+        rel_tol: 0.0001
+      moment_utilization:
+        value: 88.993002
+        unit: percent
+        rel_tol: 0.0001
+- id: R-7601-V4
+  title: High strength concrete, end of a pre-tensioned beam
+  kind: hand_calculation
+  source: EN 1992-1-1, 6.1 and 6.2.2. The pressed zone is summed up in strips and the neutral axis found from the balance of the forces.
+  inputs:
+    width:
+      value: 150.0
+      unit: mm
+    tendon_area:
+      value: 900.0
+      unit: mm**2
+    tendon_depth:
+      value: 600.0
+      unit: mm
+    effective_stress:
+      value: 1000.0
+      unit: MPa
+    proof_strength:
+      value: 1640.0
+      unit: MPa
+    concrete_strength:
+      value: 60.0
+      unit: MPa
+    concrete_area:
+      value: 160000.0
+      unit: mm**2
+    flange_width:
+      value: 400.0
+      unit: mm
+    flange_thickness:
+      value: 120.0
+      unit: mm
+    second_moment:
+      value: 8000000000.0
+      unit: mm**4
+    first_moment:
+      value: 16000000.0
+      unit: mm**3
+    transfer_share:
+      value: 0.5
+      unit: '1'
+    long_term_factor:
+      value: 0.85
+      unit: '1'
+    shear:
+      value: 140.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      moment_strength:
+        value: 706.33632
+        unit: kN*m
+        rel_tol: 0.0001
+      pressed_depth:
+        value: 128.181191
+        unit: mm
+        rel_tol: 0.0001
+      tendon_stress:
+        value: 1426.08696
+        unit: MPa
+        rel_tol: 0.0001
+      mean_compression:
+        value: 5.625
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_cracked:
+        value: 142.628769
+        unit: kN
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 1.0
+        unit: percent
+        rel_tol: 1.0e-06
+      shear_uncracked:
+        value: 235.33142
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_utilization:
+        value: 98.1569151
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-7601-B1
+  title: Much steel, the tendons do not yield
+  kind: boundary
+  source: EN 1992-1-1, 6.1 and 6.2.2. The pressed zone is summed up in strips and the neutral axis found from the balance of the forces.
+  inputs:
+    width:
+      value: 300.0
+      unit: mm
+    tendon_area:
+      value: 1300.0
+      unit: mm**2
+    tendon_depth:
+      value: 500.0
+      unit: mm
+    effective_stress:
+      value: 900.0
+      unit: MPa
+    proof_strength:
+      value: 1640.0
+      unit: MPa
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    concrete_area:
+      value: 180000.0
+      unit: mm**2
+  expect:
+    warnings:
+    - tendon_below_design_strength
+    results:
+      moment_strength:
+        value: 588.401244
+        unit: kN*m
+        rel_tol: 0.0001
+      pressed_depth:
+        value: 334.886197
+        unit: mm
+        rel_tol: 0.0001
+      tendon_stress:
+        value: 1236.50288
+        unit: MPa
+        rel_tol: 0.0001
+      mean_compression:
+        value: 6.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_cracked:
+        value: 177.050576
+        unit: kN
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 0.866666667
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-7601-B2
+  title: Overloaded in bending and shear
+  kind: boundary
+  source: EN 1992-1-1, 6.1 and 6.2.2. The pressed zone is summed up in strips and the neutral axis found from the balance of the forces.
+  inputs:
+    width:
+      value: 300.0
+      unit: mm
+    tendon_area:
+      value: 700.0
+      unit: mm**2
+    tendon_depth:
+      value: 500.0
+      unit: mm
+    effective_stress:
+      value: 1100.0
+      unit: MPa
+    proof_strength:
+      value: 1640.0
+      unit: MPa
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    concrete_area:
+      value: 180000.0
+      unit: mm**2
+    moment:
+      value: 450.0
+      unit: kN*m
+    shear:
+      value: 250.0
+      unit: kN
+  expect:
+    warnings:
+    - overloaded
+    - links_needed
+    results:
+      moment_strength:
+        value: 416.086704
+        unit: kN*m
+        rel_tol: 0.0001
+      pressed_depth:
+        value: 207.971014
+        unit: mm
+        rel_tol: 0.0001
+      tendon_stress:
+        value: 1426.08696
+        unit: MPa
+        rel_tol: 0.0001
+      mean_compression:
+        value: 4.27777778
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_cracked:
+        value: 160.820101
+        unit: kN
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 0.466666667
+        unit: percent
+        rel_tol: 1.0e-06
+      moment_utilization:
+        value: 108.150536
+        unit: percent
+        rel_tol: 0.0001
+      shear_utilization:
+        value: 155.453204
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-7601-R1
+  title: Bars without their depth
+  kind: reject
+  source: It is needed.
+  inputs:
+    width:
+      value: 400.0
+      unit: mm
+    tendon_area:
+      value: 1500.0
+      unit: mm**2
+    tendon_depth:
+      value: 650.0
+      unit: mm
+    effective_stress:
+      value: 1100.0
+      unit: MPa
+    proof_strength:
+      value: 1640.0
+      unit: MPa
+    concrete_strength:
+      value: 40.0
+      unit: MPa
+    concrete_area:
+      value: 300000.0
+      unit: mm**2
+    bar_area:
+      value: 500.0
+      unit: mm**2
+  expect_error: missing_input
+- id: R-7601-R2
+  title: Flange narrower than the web
+  kind: reject
+  source: This cannot be.
+  inputs:
+    width:
+      value: 400.0
+      unit: mm
+    tendon_area:
+      value: 1500.0
+      unit: mm**2
+    tendon_depth:
+      value: 650.0
+      unit: mm
+    effective_stress:
+      value: 1100.0
+      unit: MPa
+    proof_strength:
+      value: 1640.0
+      unit: MPa
+    concrete_strength:
+      value: 40.0
+      unit: MPa
+    concrete_area:
+      value: 300000.0
+      unit: mm**2
+    flange_width:
+      value: 300.0
+      unit: mm
+    flange_thickness:
+      value: 100.0
+      unit: mm
+  expect_error: invalid_value
+- id: R-7601-R3
+  title: Prestress above the proof stress
+  kind: reject
+  source: The losses are missing.
+  inputs:
+    width:
+      value: 400.0
+      unit: mm
+    tendon_area:
+      value: 1500.0
+      unit: mm**2
+    tendon_depth:
+      value: 650.0
+      unit: mm
+    effective_stress:
+      value: 1700.0
+      unit: MPa
+    proof_strength:
+      value: 1640.0
+      unit: MPa
+    concrete_strength:
+      value: 40.0
+      unit: MPa
+    concrete_area:
+      value: 300000.0
+      unit: mm**2
+  expect_error: invalid_value

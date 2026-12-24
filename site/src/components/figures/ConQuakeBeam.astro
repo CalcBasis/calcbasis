@@ -1,0 +1,14 @@
+---
+/** Frame beam bent by an earthquake. Slots: M1, M2, V, VG, l. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="A beam between two columns. The earthquake turns both ends the same way, and shear forces act at the ends.">
+  <Defs />
+  <path d="M30 30 H70 V94 H370 V30 H410 V210 H370 V142 H70 V210 H30 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="71" y="95" width="24" height="46" fill="#f3ddd3" /><rect x="345" y="95" width="24" height="46" fill="#f3ddd3" /><path d="M40 104 H400 M40 132 H400" stroke="#2f6f8f" stroke-width="3.5" />
+  <path d="M112 78 A 42 42 0 0 0 112 156" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><path d="M328 158 A 42 42 0 0 0 328 80" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="126" y1="196" x2="126" y2="150" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="314" y1="40" x2="314" y2="86" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />{l.VG && <g><path d="M180 52 H255" stroke="#b93a0a" stroke-width="1.5" /><line x1="180" y1="52" x2="180" y2="90" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="205" y1="52" x2="205" y2="90" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="230" y1="52" x2="230" y2="90" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="255" y1="52" x2="255" y2="90" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M70 214 V238 M370 214 V238" /><line x1="72" y1="230" x2="368" y2="230" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.l} x={214} y={222} /></g><g class="sym load"><Sym s={l.M1} x={104} y={66} /><Sym s={l.M2} x={310} y={178} /><Sym s={l.V} x={136} y={190} /><Sym s={l.VG} x={140} y={56} /></g>
+</svg>

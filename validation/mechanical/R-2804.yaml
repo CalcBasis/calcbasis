@@ -1,0 +1,457 @@
+calculation: mechanical/R-2804
+cases:
+- id: R-2804-V1
+  title: Beam between walls and columns
+  kind: hand_calculation
+  source: By hand. JGJ 3-2010, 3.10.3, 6.2.5, 6.3.2 and 6.3.5.
+  inputs:
+    concrete: C40
+    stirrup_steel: HRB400
+    end_moments:
+      value: 900.0
+      unit: kN*m
+    clear_span:
+      value: 6.4
+      unit: m
+    gravity_shear:
+      value: 110.0
+      unit: kN
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 700.0
+      unit: mm
+    stirrup_diameter:
+      value: 10.0
+      unit: mm
+    bar_diameter:
+      value: 25.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      shear_factor:
+        value: 1.56
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_shear:
+        value: 219.375
+        unit: kN
+        rel_tol: 1.0e-06
+      design_shear:
+        value: 329.375
+        unit: kN
+        rel_tol: 1.0e-06
+      dense_length:
+        value: 1400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_stirrup_ratio:
+        value: 0.15675
+        unit: percent
+        rel_tol: 1.0e-06
+      least_diameter:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stirrup_ratio:
+        value: 0.785398163
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2804-V2
+  title: Frame structure with real strengths
+  kind: hand_calculation
+  source: By hand. JGJ 3-2010, 3.10.3, 6.2.5, 6.3.2 and 6.3.5.
+  inputs:
+    concrete: C40
+    stirrup_steel: HRB400
+    end_moments:
+      value: 900.0
+      unit: kN*m
+    clear_span:
+      value: 6.4
+      unit: m
+    gravity_shear:
+      value: 110.0
+      unit: kN
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 700.0
+      unit: mm
+    stirrup_diameter:
+      value: 12.0
+      unit: mm
+    bar_diameter:
+      value: 25.0
+      unit: mm
+    strict: 'yes'
+    spacing:
+      value: 100.0
+      unit: mm
+    real_moments:
+      value: 1500.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      shear_factor:
+        value: 1.56
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_shear:
+        value: 219.375
+        unit: kN
+        rel_tol: 1.0e-06
+      real_shear:
+        value: 367.8125
+        unit: kN
+        rel_tol: 1.0e-06
+      design_shear:
+        value: 367.8125
+        unit: kN
+        rel_tol: 1.0e-06
+      dense_length:
+        value: 1400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_stirrup_ratio:
+        value: 0.15675
+        unit: percent
+        rel_tol: 1.0e-06
+      least_diameter:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stirrup_ratio:
+        value: 1.13097336
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2804-V3
+  title: Many bars and a small beam
+  kind: hand_calculation
+  source: By hand. JGJ 3-2010, 3.10.3, 6.2.5, 6.3.2 and 6.3.5.
+  inputs:
+    concrete: C35
+    stirrup_steel: HRB400
+    end_moments:
+      value: 300.0
+      unit: kN*m
+    clear_span:
+      value: 5.0
+      unit: m
+    gravity_shear:
+      value: 60.0
+      unit: kN
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 350.0
+      unit: mm
+    stirrup_diameter:
+      value: 12.0
+      unit: mm
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    legs:
+      value: 2.0
+      unit: '1'
+    top_ratio:
+      value: 2.2
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      shear_factor:
+        value: 1.56
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_shear:
+        value: 93.6
+        unit: kN
+        rel_tol: 1.0e-06
+      design_shear:
+        value: 153.6
+        unit: kN
+        rel_tol: 1.0e-06
+      dense_length:
+        value: 700.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 87.5
+        unit: mm
+        rel_tol: 1.0e-06
+      least_stirrup_ratio:
+        value: 0.143916667
+        unit: percent
+        rel_tol: 1.0e-06
+      least_diameter:
+        value: 12.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stirrup_ratio:
+        value: 0.861693985
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2804-B1
+  title: The load combination governs
+  kind: boundary
+  source: By hand. JGJ 3-2010, 3.10.3, 6.2.5, 6.3.2 and 6.3.5.
+  inputs:
+    concrete: C40
+    stirrup_steel: HRB400
+    end_moments:
+      value: 200.0
+      unit: kN*m
+    clear_span:
+      value: 7.0
+      unit: m
+    gravity_shear:
+      value: 100.0
+      unit: kN
+    width:
+      value: 350.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    stirrup_diameter:
+      value: 10.0
+      unit: mm
+    bar_diameter:
+      value: 22.0
+      unit: mm
+    combined_shear:
+      value: 250.0
+      unit: kN
+  expect:
+    warnings:
+    - combination_governs
+    results:
+      shear_factor:
+        value: 1.56
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_shear:
+        value: 44.5714286
+        unit: kN
+        rel_tol: 1.0e-06
+      design_shear:
+        value: 250.0
+        unit: kN
+        rel_tol: 1.0e-06
+      dense_length:
+        value: 1200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_stirrup_ratio:
+        value: 0.15675
+        unit: percent
+        rel_tol: 1.0e-06
+      least_diameter:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stirrup_ratio:
+        value: 0.897597901
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2804-B2
+  title: Stirrups too thin and too far apart
+  kind: boundary
+  source: By hand. JGJ 3-2010, 3.10.3, 6.2.5, 6.3.2 and 6.3.5.
+  inputs:
+    concrete: C40
+    stirrup_steel: HRB400
+    end_moments:
+      value: 900.0
+      unit: kN*m
+    clear_span:
+      value: 6.4
+      unit: m
+    gravity_shear:
+      value: 110.0
+      unit: kN
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 700.0
+      unit: mm
+    stirrup_diameter:
+      value: 8.0
+      unit: mm
+    bar_diameter:
+      value: 25.0
+      unit: mm
+    spacing:
+      value: 150.0
+      unit: mm
+  expect:
+    warnings:
+    - thin_stirrup
+    - spacing_too_large
+    results:
+      shear_factor:
+        value: 1.56
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_shear:
+        value: 219.375
+        unit: kN
+        rel_tol: 1.0e-06
+      design_shear:
+        value: 329.375
+        unit: kN
+        rel_tol: 1.0e-06
+      dense_length:
+        value: 1400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_stirrup_ratio:
+        value: 0.15675
+        unit: percent
+        rel_tol: 1.0e-06
+      least_diameter:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stirrup_ratio:
+        value: 0.335103216
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2804-B3
+  title: Small beam, 500 mm of dense stirrups
+  kind: boundary
+  source: By hand. JGJ 3-2010, 3.10.3, 6.2.5, 6.3.2 and 6.3.5.
+  inputs:
+    concrete: C30
+    stirrup_steel: HRB400
+    end_moments:
+      value: 100.0
+      unit: kN*m
+    clear_span:
+      value: 3.0
+      unit: m
+    gravity_shear:
+      value: 20.0
+      unit: kN
+    width:
+      value: 200.0
+      unit: mm
+    height:
+      value: 240.0
+      unit: mm
+    stirrup_diameter:
+      value: 10.0
+      unit: mm
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    legs:
+      value: 2.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      shear_factor:
+        value: 1.56
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_shear:
+        value: 52.0
+        unit: kN
+        rel_tol: 1.0e-06
+      design_shear:
+        value: 72.0
+        unit: kN
+        rel_tol: 1.0e-06
+      dense_length:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_stirrup_ratio:
+        value: 0.131083333
+        unit: percent
+        rel_tol: 1.0e-06
+      least_diameter:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stirrup_ratio:
+        value: 1.30899694
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2804-R1
+  title: Frame structure without real strengths
+  kind: reject
+  source: real_moments is needed.
+  inputs:
+    concrete: C40
+    stirrup_steel: HRB400
+    end_moments: &id001
+      value: 900.0
+      unit: kN*m
+    clear_span: &id002
+      value: 6.4
+      unit: m
+    gravity_shear: &id003
+      value: 110.0
+      unit: kN
+    width: &id004
+      value: 400.0
+      unit: mm
+    height: &id005
+      value: 700.0
+      unit: mm
+    stirrup_diameter: &id006
+      value: 10.0
+      unit: mm
+    bar_diameter: &id007
+      value: 25.0
+      unit: mm
+    strict: 'yes'
+  expect_error: missing_input
+- id: R-2804-R2
+  title: Too many bars at the end
+  kind: reject
+  source: 2.75 % is the most.
+  inputs:
+    concrete: C40
+    stirrup_steel: HRB400
+    end_moments: *id001
+    clear_span: *id002
+    gravity_shear: *id003
+    width: *id004
+    height: *id005
+    stirrup_diameter: *id006
+    bar_diameter: *id007
+    top_ratio:
+      value: 3.0
+      unit: percent
+  expect_error: out_of_scope

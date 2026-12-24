@@ -1,0 +1,521 @@
+calculation: mechanical/R-5302
+cases:
+- id: R-5302-V1
+  title: Sixteen storeys, load like an earthquake
+  kind: hand_calculation
+  source: Differential equation of the continuous medium solved again by Chebyshev collocation, sway by quadrature of the curvature. The gap of a cut beam gives its stiffness.
+  inputs:
+    load_shape: triangle
+    base_shear:
+      value: 1500.0
+      unit: kN
+    height:
+      value: 48.0
+      unit: m
+    storey_height:
+      value: 3.0
+      unit: m
+    axis_distance:
+      value: 6.5
+      unit: m
+    clear_span:
+      value: 1.5
+      unit: m
+    area_1:
+      value: 1000000.0
+      unit: mm**2
+    area_2:
+      value: 1250000.0
+      unit: mm**2
+    inertia_1:
+      value: 2083000000000.0
+      unit: mm**4
+    inertia_2:
+      value: 2604000000000.0
+      unit: mm**4
+    beam_inertia:
+      value: 5400000000.0
+      unit: mm**4
+    modulus:
+      value: 30000.0
+      unit: MPa
+    beam_area:
+      value: 120000.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      wall_force:
+        value: 5217.20391
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_1:
+        value: 6261.07695
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_2:
+        value: 7827.09764
+        unit: kN*m
+        rel_tol: 1.0e-06
+      beam_shear:
+        value: 481.622945
+        unit: kN
+        rel_tol: 1.0e-06
+      beam_moment:
+        value: 361.217208
+        unit: kN*m
+        rel_tol: 1.0e-06
+      beam_place:
+        value: 13.9165939
+        unit: m
+        rel_tol: 0.0001
+      sway:
+        value: 41.9945594
+        unit: mm
+        rel_tol: 1.0e-06
+      coupling:
+        value: 70.6496363
+        unit: percent
+        rel_tol: 1.0e-06
+      stiffness_number:
+        value: 9.6286656
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_moment:
+        value: 48000.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      beam_inertia_used:
+        value: 3139534880.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+- id: R-5302-V2
+  title: Even load, unequal walls, beams without shear deformation
+  kind: hand_calculation
+  source: Differential equation of the continuous medium solved again by Chebyshev collocation, sway by quadrature of the curvature. The gap of a cut beam gives its stiffness.
+  inputs:
+    load_shape: uniform
+    base_shear:
+      value: 900.0
+      unit: kN
+    height:
+      value: 60.0
+      unit: m
+    storey_height:
+      value: 3.0
+      unit: m
+    axis_distance:
+      value: 8.0
+      unit: m
+    clear_span:
+      value: 2.0
+      unit: m
+    area_1:
+      value: 800000.0
+      unit: mm**2
+    area_2:
+      value: 2000000.0
+      unit: mm**2
+    inertia_1:
+      value: 1067000000000.0
+      unit: mm**4
+    inertia_2:
+      value: 16670000000000.0
+      unit: mm**4
+    beam_inertia:
+      value: 3200000000.0
+      unit: mm**4
+    modulus:
+      value: 32500.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      wall_force:
+        value: 1600.70365
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_1:
+        value: 853.886995
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_2:
+        value: 13340.4838
+        unit: kN*m
+        rel_tol: 1.0e-06
+      beam_shear:
+        value: 117.054327
+        unit: kN
+        rel_tol: 1.0e-06
+      beam_moment:
+        value: 117.054327
+        unit: kN*m
+        rel_tol: 1.0e-06
+      beam_place:
+        value: 18.7618959
+        unit: m
+        rel_tol: 0.0001
+      sway:
+        value: 16.3586672
+        unit: mm
+        rel_tol: 1.0e-06
+      coupling:
+        value: 47.4282563
+        unit: percent
+        rel_tol: 1.0e-06
+      stiffness_number:
+        value: 5.55550831
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_moment:
+        value: 27000.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      beam_inertia_used:
+        value: 3200000000.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+- id: R-5302-V3
+  title: Force at the top
+  kind: hand_calculation
+  source: Differential equation of the continuous medium solved again by Chebyshev collocation, sway by quadrature of the curvature. The gap of a cut beam gives its stiffness.
+  inputs:
+    load_shape: point
+    base_shear:
+      value: 300.0
+      unit: kN
+    height:
+      value: 30.0
+      unit: m
+    storey_height:
+      value: 3.0
+      unit: m
+    axis_distance:
+      value: 5.0
+      unit: m
+    clear_span:
+      value: 1.2
+      unit: m
+    area_1:
+      value: 600000.0
+      unit: mm**2
+    area_2:
+      value: 600000.0
+      unit: mm**2
+    inertia_1:
+      value: 450000000000.0
+      unit: mm**4
+    inertia_2:
+      value: 450000000000.0
+      unit: mm**4
+    beam_inertia:
+      value: 1600000000.0
+      unit: mm**4
+    modulus:
+      value: 30000.0
+      unit: MPa
+    beam_area:
+      value: 90000.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      wall_force:
+        value: 1417.46889
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_1:
+        value: 956.32778
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_2:
+        value: 956.32778
+        unit: kN*m
+        rel_tol: 1.0e-06
+      beam_shear:
+        value: 160.647108
+        unit: kN
+        rel_tol: 1.0e-06
+      beam_moment:
+        value: 96.3882647
+        unit: kN*m
+        rel_tol: 1.0e-06
+      beam_place:
+        value: 30.0
+        unit: m
+        rel_tol: 0.0001
+      sway:
+        value: 14.0048385
+        unit: mm
+        rel_tol: 1.0e-06
+      coupling:
+        value: 78.7482716
+        unit: percent
+        rel_tol: 1.0e-06
+      stiffness_number:
+        value: 8.47318546
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_moment:
+        value: 9000.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      beam_inertia_used:
+        value: 1107692310.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+- id: R-5302-B1
+  title: 'Very stiff beams: nearly one wall'
+  kind: boundary
+  source: Differential equation of the continuous medium solved again by Chebyshev collocation, sway by quadrature of the curvature. The gap of a cut beam gives its stiffness.
+  inputs:
+    load_shape: triangle
+    base_shear:
+      value: 1500.0
+      unit: kN
+    height:
+      value: 48.0
+      unit: m
+    storey_height:
+      value: 3.0
+      unit: m
+    axis_distance:
+      value: 6.5
+      unit: m
+    clear_span:
+      value: 1.5
+      unit: m
+    area_1:
+      value: 1000000.0
+      unit: mm**2
+    area_2:
+      value: 1250000.0
+      unit: mm**2
+    inertia_1:
+      value: 2083000000000.0
+      unit: mm**4
+    inertia_2:
+      value: 2604000000000.0
+      unit: mm**4
+    beam_inertia:
+      value: 80000000000.0
+      unit: mm**4
+    modulus:
+      value: 30000.0
+      unit: MPa
+    beam_area:
+      value: 600000.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      wall_force:
+        value: 5820.10321
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_1:
+        value: 4519.46075
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_2:
+        value: 5649.86836
+        unit: kN*m
+        rel_tol: 1.0e-06
+      beam_shear:
+        value: 553.667151
+        unit: kN
+        rel_tol: 1.0e-06
+      beam_moment:
+        value: 415.250364
+        unit: kN*m
+        rel_tol: 1.0e-06
+      beam_place:
+        value: 7.75997182
+        unit: m
+        rel_tol: 0.0001
+      sway:
+        value: 36.8231613
+        unit: mm
+        rel_tol: 1.0e-06
+      coupling:
+        value: 78.8138977
+        unit: percent
+        rel_tol: 1.0e-06
+      stiffness_number:
+        value: 27.4583946
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_moment:
+        value: 48000.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      beam_inertia_used:
+        value: 25531914900.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+- id: R-5302-B2
+  title: 'Very soft beams: the walls act almost alone'
+  kind: boundary
+  source: Differential equation of the continuous medium solved again by Chebyshev collocation, sway by quadrature of the curvature. The gap of a cut beam gives its stiffness.
+  inputs:
+    load_shape: triangle
+    base_shear:
+      value: 1500.0
+      unit: kN
+    height:
+      value: 48.0
+      unit: m
+    storey_height:
+      value: 3.0
+      unit: m
+    axis_distance:
+      value: 6.5
+      unit: m
+    clear_span:
+      value: 1.5
+      unit: m
+    area_1:
+      value: 1000000.0
+      unit: mm**2
+    area_2:
+      value: 1250000.0
+      unit: mm**2
+    inertia_1:
+      value: 2083000000000.0
+      unit: mm**4
+    inertia_2:
+      value: 2604000000000.0
+      unit: mm**4
+    beam_inertia:
+      value: 15000000.0
+      unit: mm**4
+    modulus:
+      value: 30000.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      wall_force:
+        value: 639.426549
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_1:
+        value: 19485.0617
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_2:
+        value: 24358.6657
+        unit: kN*m
+        rel_tol: 1.0e-06
+      beam_shear:
+        value: 53.2925424
+        unit: kN
+        rel_tol: 1.0e-06
+      beam_moment:
+        value: 39.9694068
+        unit: kN*m
+        rel_tol: 1.0e-06
+      beam_place:
+        value: 43.4232257
+        unit: m
+        rel_tol: 0.0001
+      sway:
+        value: 189.749935
+        unit: mm
+        rel_tol: 1.0e-06
+      coupling:
+        value: 8.65890118
+        unit: percent
+        rel_tol: 1.0e-06
+      stiffness_number:
+        value: 0.665547532
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_moment:
+        value: 48000.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      beam_inertia_used:
+        value: 15000000.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+- id: R-5302-R1
+  title: Beams without any stiffness worth naming
+  kind: reject
+  source: α_H is below 0.05.
+  inputs:
+    load_shape: triangle
+    base_shear:
+      value: 1500.0
+      unit: kN
+    height:
+      value: 48.0
+      unit: m
+    storey_height:
+      value: 3.0
+      unit: m
+    axis_distance:
+      value: 6.5
+      unit: m
+    clear_span:
+      value: 1.5
+      unit: m
+    area_1:
+      value: 1000000.0
+      unit: mm**2
+    area_2:
+      value: 1250000.0
+      unit: mm**2
+    inertia_1:
+      value: 2083000000000.0
+      unit: mm**4
+    inertia_2:
+      value: 2604000000000.0
+      unit: mm**4
+    beam_inertia:
+      value: 5000.0
+      unit: mm**4
+    modulus:
+      value: 30000.0
+      unit: MPa
+  expect_error: out_of_scope
+- id: R-5302-R2
+  title: Clear span above the distance of the walls
+  kind: reject
+  source: This cannot be.
+  inputs:
+    load_shape: triangle
+    base_shear:
+      value: 1500.0
+      unit: kN
+    height:
+      value: 48.0
+      unit: m
+    storey_height:
+      value: 3.0
+      unit: m
+    axis_distance:
+      value: 6.5
+      unit: m
+    clear_span:
+      value: 7.0
+      unit: m
+    area_1:
+      value: 1000000.0
+      unit: mm**2
+    area_2:
+      value: 1250000.0
+      unit: mm**2
+    inertia_1:
+      value: 2083000000000.0
+      unit: mm**4
+    inertia_2:
+      value: 2604000000000.0
+      unit: mm**4
+    beam_inertia:
+      value: 5400000000.0
+      unit: mm**4
+    modulus:
+      value: 30000.0
+      unit: MPa
+  expect_error: invalid_value

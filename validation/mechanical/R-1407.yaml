@@ -1,0 +1,368 @@
+calculation: mechanical/R-1407
+cases:
+- id: R-1407-V1
+  title: Beam with four spans
+  kind: hand_calculation
+  source: IS 456:2000, Tables 12 and 13, coefficients read by hand.
+  inputs:
+    fixed_load:
+      value: 18.0
+      unit: kN/m
+    live_load:
+      value: 22.5
+      unit: kN/m
+    span:
+      value: 6.0
+      unit: m
+    spans:
+      value: 4.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      end_span_moment:
+        value: 135.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      first_support_moment:
+        value: -154.8
+        unit: kN*m
+        rel_tol: 1.0e-06
+      inner_span_moment:
+        value: 108.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      end_shear:
+        value: 103.95
+        unit: kN
+        rel_tol: 1.0e-06
+      first_support_shear_outer:
+        value: 145.8
+        unit: kN
+        rel_tol: 1.0e-06
+      first_support_shear_inner:
+        value: 140.4
+        unit: kN
+        rel_tol: 1.0e-06
+      inner_support_moment:
+        value: -144.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      inner_support_shear:
+        value: 135.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-1407-V2
+  title: Slab strip with three spans built into walls
+  kind: hand_calculation
+  source: IS 456:2000, Tables 12 and 13, coefficients read by hand. 22.5.2 for the ends.
+  inputs:
+    fixed_load:
+      value: 6.0
+      unit: kN/m
+    live_load:
+      value: 4.5
+      unit: kN/m
+    span:
+      value: 3.5
+      unit: m
+    spans:
+      value: 3.0
+      unit: '1'
+    end_support: masonry
+  expect:
+    no_warnings: true
+    results:
+      end_span_moment:
+        value: 11.6375
+        unit: kN*m
+        rel_tol: 1.0e-06
+      first_support_moment:
+        value: -13.475
+        unit: kN*m
+        rel_tol: 1.0e-06
+      inner_span_moment:
+        value: 9.1875
+        unit: kN*m
+        rel_tol: 1.0e-06
+      end_shear:
+        value: 17.325
+        unit: kN
+        rel_tol: 1.0e-06
+      first_support_shear_outer:
+        value: 22.05
+        unit: kN
+        rel_tol: 1.0e-06
+      first_support_shear_inner:
+        value: 21.0
+        unit: kN
+        rel_tol: 1.0e-06
+      end_support_moment:
+        value: -5.359375
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-1407-V3
+  title: Moment of an elastic analysis cut by a fifth
+  kind: hand_calculation
+  source: IS 456:2000, 37.1.1.
+  inputs:
+    fixed_load:
+      value: 20.0
+      unit: kN/m
+    live_load:
+      value: 15.0
+      unit: kN/m
+    span:
+      value: 5.0
+      unit: m
+    spans:
+      value: 5.0
+      unit: '1'
+    shortest_span:
+      value: 4.5
+      unit: m
+    elastic_moment:
+      value: 120.0
+      unit: kN*m
+    reduction:
+      value: 20.0
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      end_span_moment:
+        value: 79.1666667
+        unit: kN*m
+        rel_tol: 1.0e-06
+      first_support_moment:
+        value: -91.6666667
+        unit: kN*m
+        rel_tol: 1.0e-06
+      inner_span_moment:
+        value: 62.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      end_shear:
+        value: 73.75
+        unit: kN
+        rel_tol: 1.0e-06
+      first_support_shear_outer:
+        value: 105.0
+        unit: kN
+        rel_tol: 1.0e-06
+      first_support_shear_inner:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-06
+      inner_support_moment:
+        value: -83.3333333
+        unit: kN*m
+        rel_tol: 1.0e-06
+      inner_support_shear:
+        value: 95.0
+        unit: kN
+        rel_tol: 1.0e-06
+      reduced_moment:
+        value: 96.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      neutral_axis_limit:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-1407-V4
+  title: Round numbers
+  kind: hand_calculation
+  source: 'W·l with g = 10, q = 0, l = 12: 120, 144, 90 and 120 kN·m.'
+  inputs:
+    fixed_load:
+      value: 10.0
+      unit: kN/m
+    live_load:
+      value: 0.0
+      unit: kN/m
+    span:
+      value: 12.0
+      unit: m
+    spans:
+      value: 4.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      end_span_moment:
+        value: 120.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      first_support_moment:
+        value: -144.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      inner_span_moment:
+        value: 90.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      inner_support_moment:
+        value: -120.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      end_shear:
+        value: 48.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-1407-B1
+  title: Spans that differ by just 15 %
+  kind: boundary
+  source: IS 456:2000, Tables 12 and 13, coefficients read by hand.
+  inputs:
+    fixed_load:
+      value: 12.0
+      unit: kN/m
+    live_load:
+      value: 8.0
+      unit: kN/m
+    span:
+      value: 6.0
+      unit: m
+    spans:
+      value: 3.0
+      unit: '1'
+    shortest_span:
+      value: 5.1
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      end_span_moment:
+        value: 64.8
+        unit: kN*m
+        rel_tol: 1.0e-06
+      first_support_moment:
+        value: -75.2
+        unit: kN*m
+        rel_tol: 1.0e-06
+      inner_span_moment:
+        value: 51.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      end_shear:
+        value: 50.4
+        unit: kN
+        rel_tol: 1.0e-06
+      first_support_shear_outer:
+        value: 72.0
+        unit: kN
+        rel_tol: 1.0e-06
+      first_support_shear_inner:
+        value: 68.4
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-1407-B2
+  title: Tall frame at its limit of 10 %
+  kind: boundary
+  source: IS 456:2000, 37.1.1.
+  inputs:
+    fixed_load:
+      value: 12.0
+      unit: kN/m
+    live_load:
+      value: 8.0
+      unit: kN/m
+    span:
+      value: 6.0
+      unit: m
+    spans:
+      value: 3.0
+      unit: '1'
+    elastic_moment:
+      value: 80.0
+      unit: kN*m
+    reduction:
+      value: 10.0
+      unit: percent
+    tall_frame: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      end_span_moment:
+        value: 64.8
+        unit: kN*m
+        rel_tol: 1.0e-06
+      first_support_moment:
+        value: -75.2
+        unit: kN*m
+        rel_tol: 1.0e-06
+      inner_span_moment:
+        value: 51.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      end_shear:
+        value: 50.4
+        unit: kN
+        rel_tol: 1.0e-06
+      first_support_shear_outer:
+        value: 72.0
+        unit: kN
+        rel_tol: 1.0e-06
+      first_support_shear_inner:
+        value: 68.4
+        unit: kN
+        rel_tol: 1.0e-06
+      reduced_moment:
+        value: 72.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      neutral_axis_limit:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-1407-R1
+  title: Spans that differ too much
+  kind: reject
+  source: 5.0 m is below 0.85·6 m.
+  inputs:
+    fixed_load: &id001
+      value: 12.0
+      unit: kN/m
+    live_load: &id002
+      value: 8.0
+      unit: kN/m
+    span: &id003
+      value: 6.0
+      unit: m
+    spans: &id004
+      value: 3.0
+      unit: '1'
+    shortest_span:
+      value: 5.0
+      unit: m
+  expect_error: out_of_scope
+- id: R-1407-R2
+  title: Cut above 30 %
+  kind: reject
+  source: 37.1.1 allows 30 %.
+  inputs:
+    fixed_load: *id001
+    live_load: *id002
+    span: *id003
+    spans: *id004
+    elastic_moment:
+      value: 80.0
+      unit: kN*m
+    reduction:
+      value: 35.0
+      unit: percent
+  expect_error: out_of_scope
+- id: R-1407-R3
+  title: Cut without an elastic moment
+  kind: reject
+  source: The coefficients must not be shifted.
+  inputs:
+    fixed_load: *id001
+    live_load: *id002
+    span: *id003
+    spans: *id004
+    reduction:
+      value: 10.0
+      unit: percent
+  expect_error: missing_input

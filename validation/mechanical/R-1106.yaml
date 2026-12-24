@@ -1,0 +1,397 @@
+calculation: mechanical/R-1106
+cases:
+- id: R-1106-V1
+  title: New topping on an old slab
+  kind: hand_calculation
+  source: 'Both parts keep the same length and their forces are in balance: two equations, solved by hand.'
+  inputs:
+    restraint: older_part
+    shrinkage:
+      value: 0.3
+      unit: mm/m
+    elastic_modulus:
+      value: 30000.0
+      unit: MPa
+    tensile_strength:
+      value: 2.2
+      unit: MPa
+    creep_coefficient:
+      value: 2.0
+      unit: '1'
+    area:
+      value: 80000.0
+      unit: mm**2
+    holder_area:
+      value: 150000.0
+      unit: mm**2
+    holder_modulus:
+      value: 15000.0
+      unit: MPa
+  expect:
+    warnings:
+    - cracks
+    results:
+      stress:
+        value: 2.45454545
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 111.570248
+        unit: percent
+        rel_tol: 1.0e-06
+      restraint_used:
+        value: 0.709090909
+        unit: '1'
+        rel_tol: 1.0e-06
+      adjusted_modulus:
+        value: 11538.4615
+        unit: MPa
+        rel_tol: 1.0e-06
+      left_strain:
+        value: 0.0872727273
+        unit: mm/m
+        rel_tol: 1.0e-06
+      shrinkage_at_cracking:
+        value: 0.268888889
+        unit: mm/m
+        rel_tol: 1.0e-06
+      force:
+        value: 196.363636
+        unit: kN
+        rel_tol: 1.0e-06
+      holder_stress:
+        value: 1.30909091
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-1106-V2
+  title: Column with 1.5 % of bars
+  kind: hand_calculation
+  source: 'Both parts keep the same length and their forces are in balance: two equations, solved by hand.'
+  inputs:
+    restraint: own_bars
+    shrinkage:
+      value: 0.4
+      unit: mm/m
+    elastic_modulus:
+      value: 32000.0
+      unit: MPa
+    tensile_strength:
+      value: 2.6
+      unit: MPa
+    creep_coefficient:
+      value: 2.2
+      unit: '1'
+    area:
+      value: 160000.0
+      unit: mm**2
+    holder_area:
+      value: 2400.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 0.953326713
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 36.666412
+        unit: percent
+        rel_tol: 1.0e-06
+      restraint_used:
+        value: 0.205561072
+        unit: '1'
+        rel_tol: 1.0e-06
+      adjusted_modulus:
+        value: 11594.2029
+        unit: MPa
+        rel_tol: 1.0e-06
+      left_strain:
+        value: 0.317775571
+        unit: mm/m
+        rel_tol: 1.0e-06
+      shrinkage_at_cracking:
+        value: 1.09091667
+        unit: mm/m
+        rel_tol: 1.0e-06
+      force:
+        value: 152.532274
+        unit: kN
+        rel_tol: 1.0e-06
+      holder_stress:
+        value: 63.5551142
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-1106-V3
+  title: Wall with a known restraint
+  kind: hand_calculation
+  source: 'Both parts keep the same length and their forces are in balance: two equations, solved by hand.'
+  inputs:
+    restraint: share
+    shrinkage:
+      value: 0.35
+      unit: mm/m
+    elastic_modulus:
+      value: 30000.0
+      unit: MPa
+    tensile_strength:
+      value: 2.0
+      unit: MPa
+    creep_coefficient:
+      value: 1.5
+      unit: '1'
+    restraint_factor:
+      value: 0.5
+      unit: '1'
+  expect:
+    warnings:
+    - cracks
+    results:
+      stress:
+        value: 2.38636364
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 119.318182
+        unit: percent
+        rel_tol: 1.0e-06
+      restraint_used:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      adjusted_modulus:
+        value: 13636.3636
+        unit: MPa
+        rel_tol: 1.0e-06
+      left_strain:
+        value: 0.175
+        unit: mm/m
+        rel_tol: 1.0e-06
+      shrinkage_at_cracking:
+        value: 0.293333333
+        unit: mm/m
+        rel_tol: 1.0e-06
+- id: R-1106-V4
+  title: Old part that is very stiff
+  kind: hand_calculation
+  source: 'Both parts keep the same length and their forces are in balance: two equations, solved by hand.'
+  inputs:
+    restraint: older_part
+    shrinkage:
+      value: 0.3
+      unit: mm/m
+    elastic_modulus:
+      value: 28000.0
+      unit: MPa
+    tensile_strength:
+      value: 2.0
+      unit: MPa
+    creep_coefficient:
+      value: 1.0
+      unit: '1'
+    ageing_factor:
+      value: 0.7
+      unit: '1'
+    area:
+      value: 100000.0
+      unit: mm**2
+    holder_area:
+      value: 2000000.0
+      unit: mm**2
+    holder_modulus:
+      value: 28000.0
+      unit: MPa
+  expect:
+    warnings:
+    - cracks
+    results:
+      stress:
+        value: 4.8
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 240.0
+        unit: percent
+        rel_tol: 1.0e-06
+      restraint_used:
+        value: 0.971428571
+        unit: '1'
+        rel_tol: 1.0e-06
+      adjusted_modulus:
+        value: 16470.5882
+        unit: MPa
+        rel_tol: 1.0e-06
+      left_strain:
+        value: 0.00857142857
+        unit: mm/m
+        rel_tol: 1.0e-06
+      shrinkage_at_cracking:
+        value: 0.125
+        unit: mm/m
+        rel_tol: 1.0e-06
+      force:
+        value: 480.0
+        unit: kN
+        rel_tol: 1.0e-06
+      holder_stress:
+        value: 0.24
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-1106-B1
+  title: Free concrete
+  kind: boundary
+  source: 'Both parts keep the same length and their forces are in balance: two equations, solved by hand.'
+  inputs:
+    restraint: share
+    shrinkage:
+      value: 0.3
+      unit: mm/m
+    elastic_modulus:
+      value: 30000.0
+      unit: MPa
+    tensile_strength:
+      value: 2.0
+      unit: MPa
+    creep_coefficient:
+      value: 2.0
+      unit: '1'
+    restraint_factor:
+      value: 0.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      utilization:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      restraint_used:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      adjusted_modulus:
+        value: 11538.4615
+        unit: MPa
+        rel_tol: 1.0e-06
+      left_strain:
+        value: 0.3
+        unit: mm/m
+        rel_tol: 1.0e-06
+- id: R-1106-B2
+  title: Full restraint without creep
+  kind: boundary
+  source: 'Both parts keep the same length and their forces are in balance: two equations, solved by hand.'
+  inputs:
+    restraint: share
+    shrinkage:
+      value: 0.05
+      unit: mm/m
+    elastic_modulus:
+      value: 30000.0
+      unit: MPa
+    tensile_strength:
+      value: 2.0
+      unit: MPa
+    creep_coefficient:
+      value: 0.0
+      unit: '1'
+    restraint_factor:
+      value: 1.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 1.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 75.0
+        unit: percent
+        rel_tol: 1.0e-06
+      restraint_used:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      adjusted_modulus:
+        value: 30000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      left_strain:
+        value: 0.0
+        unit: mm/m
+        abs_tol: 1.0e-09
+      shrinkage_at_cracking:
+        value: 0.0666666667
+        unit: mm/m
+        rel_tol: 1.0e-06
+- id: R-1106-R1
+  title: Older part without its modulus
+  kind: reject
+  source: It is needed.
+  inputs:
+    restraint: older_part
+    shrinkage:
+      value: 0.3
+      unit: mm/m
+    elastic_modulus:
+      value: 30000.0
+      unit: MPa
+    tensile_strength:
+      value: 2.2
+      unit: MPa
+    creep_coefficient:
+      value: 2.0
+      unit: '1'
+    area:
+      value: 80000.0
+      unit: mm**2
+    holder_area:
+      value: 150000.0
+      unit: mm**2
+  expect_error: missing_input
+- id: R-1106-R2
+  title: Share without a value
+  kind: reject
+  source: restraint_factor is needed.
+  inputs:
+    restraint: share
+    shrinkage:
+      value: 0.3
+      unit: mm/m
+    elastic_modulus:
+      value: 30000.0
+      unit: MPa
+    tensile_strength:
+      value: 2.0
+      unit: MPa
+    creep_coefficient:
+      value: 2.0
+      unit: '1'
+  expect_error: missing_input
+- id: R-1106-R3
+  title: Restraint above 1
+  kind: reject
+  source: It is a share.
+  inputs:
+    restraint: share
+    shrinkage:
+      value: 0.3
+      unit: mm/m
+    elastic_modulus:
+      value: 30000.0
+      unit: MPa
+    tensile_strength:
+      value: 2.0
+      unit: MPa
+    creep_coefficient:
+      value: 2.0
+      unit: '1'
+    restraint_factor:
+      value: 1.5
+      unit: '1'
+  expect_error: out_of_scope

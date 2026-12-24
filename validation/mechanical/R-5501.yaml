@@ -1,0 +1,966 @@
+calculation: mechanical/R-5501
+cases:
+- id: R-5501-V1
+  title: Wall between two floors
+  kind: hand_calculation
+  source: EN 1992-1-1, 12.6.5 and 9.6 by hand.
+  inputs:
+    thickness:
+      value: 200.0
+      unit: mm
+    length:
+      value: 1000.0
+      unit: mm
+    clear_height:
+      value: 2.8
+      unit: m
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    held_edges: two
+    axial_force:
+      value: 900.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 2080.53333
+        unit: kN
+        rel_tol: 1.0e-06
+      eccentricity_factor:
+        value: 0.7802
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_height:
+        value: 2.8
+        unit: m
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 48.4974226
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_eccentricity:
+        value: 7.0
+        unit: mm
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 13.3333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      least_vertical:
+        value: 400.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      largest_vertical:
+        value: 8000.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_horizontal:
+        value: 200.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      vertical_spacing:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      horizontal_spacing:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 43.2581389
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-5501-V2
+  title: Held on four edges, long wall
+  kind: hand_calculation
+  source: 'EN 1992-1-1, 12.6.5 and 9.6 by hand. b/l_w = 1.5: β = 1/(1 + (1/1.5)²) = 0.692, Table 12.1: 0.69.'
+  inputs:
+    thickness:
+      value: 150.0
+      unit: mm
+    length:
+      value: 1000.0
+      unit: mm
+    clear_height:
+      value: 3.0
+      unit: m
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    held_edges: four
+    eccentricity:
+      value: 10.0
+      unit: mm
+    restraint_distance:
+      value: 4.5
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 1264.30769
+        unit: kN
+        rel_tol: 1.0e-06
+      eccentricity_factor:
+        value: 0.632153846
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_height:
+        value: 2.07692308
+        unit: m
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 0.692307692
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 47.9644839
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_eccentricity:
+        value: 15.1923077
+        unit: mm
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 13.3333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      least_vertical:
+        value: 300.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      largest_vertical:
+        value: 6000.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_horizontal:
+        value: 150.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      vertical_spacing:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      horizontal_spacing:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-5501-V3
+  title: Held on four edges, short wall
+  kind: hand_calculation
+  source: 'EN 1992-1-1, 12.6.5 and 9.6 by hand. b/l_w = 0.8: β = 0.40 as in Table 12.1.'
+  inputs:
+    thickness:
+      value: 150.0
+      unit: mm
+    length:
+      value: 2400.0
+      unit: mm
+    clear_height:
+      value: 3.0
+      unit: m
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    held_edges: four
+    restraint_distance:
+      value: 2.4
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 4485.12
+        unit: kN
+        rel_tol: 1.0e-06
+      eccentricity_factor:
+        value: 0.9344
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_height:
+        value: 1.2
+        unit: m
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 27.7128129
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_eccentricity:
+        value: 3.0
+        unit: mm
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 13.3333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      least_vertical:
+        value: 300.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      largest_vertical:
+        value: 6000.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_horizontal:
+        value: 150.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      vertical_spacing:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      horizontal_spacing:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-5501-V4
+  title: Held on three edges
+  kind: hand_calculation
+  source: 'EN 1992-1-1, 12.6.5 and 9.6 by hand. b/l_w = 0.6: β = 1/(1 + (1/1.8)²) = 0.764, Table 12.1: 0.76.'
+  inputs:
+    thickness:
+      value: 180.0
+      unit: mm
+    length:
+      value: 1800.0
+      unit: mm
+    clear_height:
+      value: 3.0
+      unit: m
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    held_edges: three
+    restraint_distance:
+      value: 1.8
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 4212.97811
+        unit: kN
+        rel_tol: 1.0e-06
+      eccentricity_factor:
+        value: 0.812688679
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_height:
+        value: 2.29245283
+        unit: m
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 0.764150943
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 44.1182753
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_eccentricity:
+        value: 5.73113208
+        unit: mm
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 16.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      least_vertical:
+        value: 360.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      largest_vertical:
+        value: 7200.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_horizontal:
+        value: 180.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      vertical_spacing:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      horizontal_spacing:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-5501-V5
+  title: Cast with the slabs, with steel
+  kind: hand_calculation
+  source: EN 1992-1-1, 12.6.5 and 9.6 by hand. β = 0.85, and 25 % of the upright bars.
+  inputs:
+    thickness:
+      value: 200.0
+      unit: mm
+    length:
+      value: 1000.0
+      unit: mm
+    clear_height:
+      value: 3.0
+      unit: m
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    held_edges: two
+    rigid_ends: 'yes'
+    vertical_steel:
+      value: 1000.0
+      unit: mm**2/m
+    axial_force:
+      value: 1200.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 2166.2
+        unit: kN
+        rel_tol: 1.0e-06
+      eccentricity_factor:
+        value: 0.812325
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_height:
+        value: 2.55
+        unit: m
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 44.1672956
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_eccentricity:
+        value: 6.375
+        unit: mm
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 13.3333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      least_vertical:
+        value: 400.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      largest_vertical:
+        value: 8000.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_horizontal:
+        value: 250.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      vertical_spacing:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      horizontal_spacing:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 55.3965469
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-5501-V6
+  title: Given imperfection and α_cc,pl = 1.0
+  kind: hand_calculation
+  source: EN 1992-1-1, 12.6.5 and 9.6 by hand.
+  inputs:
+    thickness:
+      value: 250.0
+      unit: mm
+    length:
+      value: 1000.0
+      unit: mm
+    clear_height:
+      value: 3.0
+      unit: m
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    held_edges: two
+    eccentricity:
+      value: 20.0
+      unit: mm
+    extra_eccentricity:
+      value: 10.0
+      unit: mm
+    plain_factor:
+      value: 1.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 2610.0
+        unit: kN
+        rel_tol: 1.0e-06
+      eccentricity_factor:
+        value: 0.6264
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_height:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 41.5692194
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_eccentricity:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 16.6666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      least_vertical:
+        value: 500.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      largest_vertical:
+        value: 10000.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_horizontal:
+        value: 250.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      vertical_spacing:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      horizontal_spacing:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-5501-B1
+  title: Slenderness at the limit
+  kind: boundary
+  source: EN 1992-1-1, 12.6.5 and 9.6 by hand. l_0/h_w = 25.
+  inputs:
+    thickness:
+      value: 120.0
+      unit: mm
+    length:
+      value: 1000.0
+      unit: mm
+    clear_height:
+      value: 3.0
+      unit: m
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    held_edges: two
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 796.0
+        unit: kN
+        rel_tol: 1.0e-06
+      eccentricity_factor:
+        value: 0.4975
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_height:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 86.6025404
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_eccentricity:
+        value: 7.5
+        unit: mm
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 13.3333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      least_vertical:
+        value: 240.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      largest_vertical:
+        value: 4800.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_horizontal:
+        value: 120.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      vertical_spacing:
+        value: 360.0
+        unit: mm
+        rel_tol: 1.0e-06
+      horizontal_spacing:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-5501-B2
+  title: Factor limited by the eccentricity
+  kind: boundary
+  source: EN 1992-1-1, 12.6.5 and 9.6 by hand. For a stout wall Φ = 1 − 2·e_tot/h_w.
+  inputs:
+    thickness:
+      value: 400.0
+      unit: mm
+    length:
+      value: 1000.0
+      unit: mm
+    clear_height:
+      value: 1.0
+      unit: m
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    held_edges: two
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 5266.66667
+        unit: kN
+        rel_tol: 1.0e-06
+      eccentricity_factor:
+        value: 0.9875
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_height:
+        value: 1.0
+        unit: m
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 8.66025404
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_eccentricity:
+        value: 2.5
+        unit: mm
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 13.3333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      least_vertical:
+        value: 800.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      largest_vertical:
+        value: 16000.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_horizontal:
+        value: 400.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      vertical_spacing:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      horizontal_spacing:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-5501-B3
+  title: Overloaded
+  kind: boundary
+  source: EN 1992-1-1, 12.6.5 and 9.6 by hand.
+  inputs:
+    thickness:
+      value: 200.0
+      unit: mm
+    length:
+      value: 1000.0
+      unit: mm
+    clear_height:
+      value: 2.8
+      unit: m
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    held_edges: two
+    axial_force:
+      value: 2500.0
+      unit: kN
+  expect:
+    warnings:
+    - too_weak
+    results:
+      capacity:
+        value: 2080.53333
+        unit: kN
+        rel_tol: 1.0e-06
+      eccentricity_factor:
+        value: 0.7802
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_height:
+        value: 2.8
+        unit: m
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 48.4974226
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_eccentricity:
+        value: 7.0
+        unit: mm
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 13.3333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      least_vertical:
+        value: 400.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      largest_vertical:
+        value: 8000.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_horizontal:
+        value: 200.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      vertical_spacing:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      horizontal_spacing:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 120.161497
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-5501-B4
+  title: Little steel
+  kind: boundary
+  source: EN 1992-1-1, 12.6.5 and 9.6 by hand.
+  inputs:
+    thickness:
+      value: 200.0
+      unit: mm
+    length:
+      value: 1000.0
+      unit: mm
+    clear_height:
+      value: 2.8
+      unit: m
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    held_edges: two
+    vertical_steel:
+      value: 300.0
+      unit: mm**2/m
+  expect:
+    warnings:
+    - little_steel
+    results:
+      capacity:
+        value: 2080.53333
+        unit: kN
+        rel_tol: 1.0e-06
+      eccentricity_factor:
+        value: 0.7802
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_height:
+        value: 2.8
+        unit: m
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 48.4974226
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_eccentricity:
+        value: 7.0
+        unit: mm
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 13.3333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      least_vertical:
+        value: 400.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      largest_vertical:
+        value: 8000.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_horizontal:
+        value: 200.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      vertical_spacing:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      horizontal_spacing:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-5501-B5
+  title: Much steel
+  kind: boundary
+  source: EN 1992-1-1, 12.6.5 and 9.6 by hand. 2.5 % of upright bars.
+  inputs:
+    thickness:
+      value: 200.0
+      unit: mm
+    length:
+      value: 1000.0
+      unit: mm
+    clear_height:
+      value: 2.8
+      unit: m
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    held_edges: two
+    vertical_steel:
+      value: 5000.0
+      unit: mm**2/m
+  expect:
+    warnings:
+    - links_needed
+    results:
+      capacity:
+        value: 2080.53333
+        unit: kN
+        rel_tol: 1.0e-06
+      eccentricity_factor:
+        value: 0.7802
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_height:
+        value: 2.8
+        unit: m
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 48.4974226
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_eccentricity:
+        value: 7.0
+        unit: mm
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 13.3333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      least_vertical:
+        value: 400.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      largest_vertical:
+        value: 8000.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_horizontal:
+        value: 1250.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      vertical_spacing:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      horizontal_spacing:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-5501-B6
+  title: Free at the top
+  kind: boundary
+  source: EN 1992-1-1, 12.6.5 and 9.6 by hand.
+  inputs:
+    thickness:
+      value: 300.0
+      unit: mm
+    length:
+      value: 1000.0
+      unit: mm
+    clear_height:
+      value: 2.5
+      unit: m
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    held_edges: cantilever
+  expect:
+    warnings:
+    - not_braced
+    results:
+      capacity:
+        value: 2846.66667
+        unit: kN
+        rel_tol: 1.0e-06
+      eccentricity_factor:
+        value: 0.711666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_height:
+        value: 5.0
+        unit: m
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 57.7350269
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_eccentricity:
+        value: 12.5
+        unit: mm
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 13.3333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      least_vertical:
+        value: 600.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      largest_vertical:
+        value: 12000.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_horizontal:
+        value: 300.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      vertical_spacing:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      horizontal_spacing:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-5501-R1
+  title: Too slender
+  kind: reject
+  source: l_0/h_w = 33.
+  inputs:
+    thickness:
+      value: 120.0
+      unit: mm
+    length:
+      value: 1000.0
+      unit: mm
+    clear_height:
+      value: 4.0
+      unit: m
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    held_edges: two
+  expect_error: out_of_scope
+- id: R-5501-R2
+  title: Four edges without the distance
+  kind: reject
+  source: The cross walls must be placed.
+  inputs:
+    thickness:
+      value: 150.0
+      unit: mm
+    length:
+      value: 1000.0
+      unit: mm
+    clear_height:
+      value: 3.0
+      unit: m
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    held_edges: four
+  expect_error: missing_input
+- id: R-5501-R3
+  title: Load outside the wall
+  kind: reject
+  source: e_0 = 110 mm in a wall of 200 mm.
+  inputs:
+    thickness:
+      value: 200.0
+      unit: mm
+    length:
+      value: 1000.0
+      unit: mm
+    clear_height:
+      value: 2.8
+      unit: m
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    held_edges: two
+    eccentricity:
+      value: 110.0
+      unit: mm
+  expect_error: out_of_scope
+- id: R-5501-R4
+  title: Rigid end at a free top
+  kind: reject
+  source: A cantilever has none.
+  inputs:
+    thickness:
+      value: 300.0
+      unit: mm
+    length:
+      value: 1000.0
+      unit: mm
+    clear_height:
+      value: 2.5
+      unit: m
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    held_edges: cantilever
+    rigid_ends: 'yes'
+  expect_error: invalid_value

@@ -1,0 +1,753 @@
+calculation: mechanical/R-2513
+cases:
+- id: R-2513-V1
+  title: Simple beam, short load
+  kind: hand_calculation
+  source: EN 1992-1-1, (7.18) to (7.21). Curvature times lever arm, summed along the beam in 200000 steps.
+  inputs:
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 450.0
+      unit: mm
+    steel_area:
+      value: 1473.0
+      unit: mm**2
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    span:
+      value: 6000.0
+      unit: mm
+    moment:
+      value: 100.0
+      unit: kN*m
+    beam: simple_even
+    duration: short
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 8.92091377
+        unit: mm
+        rel_tol: 1.0e-06
+      load_deflection:
+        value: 8.92091377
+        unit: mm
+        rel_tol: 1.0e-06
+      shrinkage_deflection:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      limit:
+        value: 24.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 37.170474
+        unit: percent
+        rel_tol: 1.0e-06
+      cracking_moment:
+        value: 41.0802619
+        unit: kN*m
+        rel_tol: 1.0e-06
+      cracked_share:
+        value: 0.831241209
+        unit: '1'
+        rel_tol: 1.0e-06
+      curvature:
+        value: 2.37891034
+        unit: '1'
+        rel_tol: 1.0e-06
+      uncracked_inertia:
+        value: 3410667300.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      cracked_inertia:
+        value: 1136083220.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      neutral_axis:
+        value: 136.856017
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_modulus:
+        value: 32836.568
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-2513-V2
+  title: With creep and shrinkage
+  kind: hand_calculation
+  source: EN 1992-1-1, (7.18) to (7.21). Curvature times lever arm, summed along the beam in 200000 steps.
+  inputs:
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 450.0
+      unit: mm
+    steel_area:
+      value: 1473.0
+      unit: mm**2
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    creep_coefficient:
+      value: 2.0
+      unit: '1'
+    span:
+      value: 6000.0
+      unit: mm
+    moment:
+      value: 90.0
+      unit: kN*m
+    beam: simple_even
+    shrinkage:
+      value: 0.4
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 15.9315037
+        unit: mm
+        rel_tol: 1.0e-06
+      load_deflection:
+        value: 11.6513637
+        unit: mm
+        rel_tol: 1.0e-06
+      shrinkage_deflection:
+        value: 4.28014
+        unit: mm
+        rel_tol: 1.0e-06
+      limit:
+        value: 24.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 66.3812654
+        unit: percent
+        rel_tol: 1.0e-06
+      cracking_moment:
+        value: 52.3613929
+        unit: kN*m
+        rel_tol: 1.0e-06
+      cracked_share:
+        value: 0.830758305
+        unit: '1'
+        rel_tol: 1.0e-06
+      curvature:
+        value: 4.05817254
+        unit: '1'
+        rel_tol: 1.0e-06
+      uncracked_inertia:
+        value: 3995102880.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      cracked_inertia:
+        value: 2476141620.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      neutral_axis:
+        value: 208.267
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_modulus:
+        value: 10945.5227
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-2513-V3
+  title: T-beam with a point load
+  kind: hand_calculation
+  source: EN 1992-1-1, (7.18) to (7.21). Curvature times lever arm, summed along the beam in 200000 steps.
+  inputs:
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 650.0
+      unit: mm
+    effective_depth:
+      value: 590.0
+      unit: mm
+    steel_area:
+      value: 2454.0
+      unit: mm**2
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    flange_width:
+      value: 1200.0
+      unit: mm
+    flange_thickness:
+      value: 120.0
+      unit: mm
+    creep_coefficient:
+      value: 2.0
+      unit: '1'
+    span:
+      value: 9000.0
+      unit: mm
+    moment:
+      value: 250.0
+      unit: kN*m
+    beam: simple_point
+    shrinkage:
+      value: 0.35
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 20.9901923
+        unit: mm
+        rel_tol: 1.0e-06
+      load_deflection:
+        value: 14.8659716
+        unit: mm
+        rel_tol: 1.0e-06
+      shrinkage_deflection:
+        value: 6.12422074
+        unit: mm
+        rel_tol: 1.0e-06
+      limit:
+        value: 36.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 58.3060897
+        unit: percent
+        rel_tol: 1.0e-06
+      cracking_moment:
+        value: 128.723174
+        unit: kN*m
+        rel_tol: 1.0e-06
+      cracked_share:
+        value: 0.867442756
+        unit: '1'
+        rel_tol: 1.0e-06
+      curvature:
+        value: 2.80722746
+        unit: '1'
+        rel_tol: 1.0e-06
+      uncracked_inertia:
+        value: 16680760400.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      cracked_inertia:
+        value: 9804107830.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      neutral_axis:
+        value: 182.723796
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_modulus:
+        value: 10945.5227
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-2513-V4
+  title: Cantilever with compression steel
+  kind: hand_calculation
+  source: EN 1992-1-1, (7.18) to (7.21). Curvature times lever arm, summed along the beam in 200000 steps.
+  inputs:
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 400.0
+      unit: mm
+    effective_depth:
+      value: 350.0
+      unit: mm
+    steel_area:
+      value: 1257.0
+      unit: mm**2
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    compression_steel:
+      value: 603.0
+      unit: mm**2
+    compression_cover:
+      value: 45.0
+      unit: mm
+    creep_coefficient:
+      value: 1.8
+      unit: '1'
+    span:
+      value: 2000.0
+      unit: mm
+    moment:
+      value: 80.0
+      unit: kN*m
+    beam: cantilever_even
+    shrinkage:
+      value: 0.4
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 6.88486411
+        unit: mm
+        rel_tol: 1.0e-06
+      load_deflection:
+        value: 5.03117181
+        unit: mm
+        rel_tol: 1.0e-06
+      shrinkage_deflection:
+        value: 1.8536923
+        unit: mm
+        rel_tol: 1.0e-06
+      limit:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 86.0608013
+        unit: percent
+        rel_tol: 1.0e-06
+      cracking_moment:
+        value: 34.6555992
+        unit: kN*m
+        rel_tol: 1.0e-06
+      cracked_share:
+        value: 0.90617105
+        unit: '1'
+        rel_tol: 1.0e-06
+      curvature:
+        value: 5.95801796
+        unit: '1'
+        rel_tol: 1.0e-06
+      uncracked_inertia:
+        value: 2271080180.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      cracked_inertia:
+        value: 1301569780.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      neutral_axis:
+        value: 148.629286
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_modulus:
+        value: 11727.3457
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-2513-V5
+  title: Cantilever with a load at its end
+  kind: hand_calculation
+  source: EN 1992-1-1, (7.18) to (7.21). Curvature times lever arm, summed along the beam in 200000 steps.
+  inputs:
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 400.0
+      unit: mm
+    effective_depth:
+      value: 350.0
+      unit: mm
+    steel_area:
+      value: 1257.0
+      unit: mm**2
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    creep_coefficient:
+      value: 1.8
+      unit: '1'
+    span:
+      value: 1800.0
+      unit: mm
+    moment:
+      value: 60.0
+      unit: kN*m
+    beam: cantilever_point
+    span_over_limit:
+      value: 200.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 4.39783183
+        unit: mm
+        rel_tol: 1.0e-06
+      load_deflection:
+        value: 4.39783183
+        unit: mm
+        rel_tol: 1.0e-06
+      shrinkage_deflection:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      limit:
+        value: 9.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 48.8647981
+        unit: percent
+        rel_tol: 1.0e-06
+      cracking_moment:
+        value: 32.2868102
+        unit: kN*m
+        rel_tol: 1.0e-06
+      cracked_share:
+        value: 0.855216929
+        unit: '1'
+        rel_tol: 1.0e-06
+      curvature:
+        value: 4.07206651
+        unit: '1'
+        rel_tol: 1.0e-06
+      uncracked_inertia:
+        value: 1988687230.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      cracked_inertia:
+        value: 1182700040.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      neutral_axis:
+        value: 163.332209
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_modulus:
+        value: 11727.3457
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-2513-B1
+  title: Moment below that of cracking
+  kind: boundary
+  source: EN 1992-1-1, (7.18) to (7.21). Curvature times lever arm, summed along the beam in 200000 steps.
+  inputs:
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 450.0
+      unit: mm
+    steel_area:
+      value: 1473.0
+      unit: mm**2
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    creep_coefficient:
+      value: 2.0
+      unit: '1'
+    span:
+      value: 6000.0
+      unit: mm
+    moment:
+      value: 30.0
+      unit: kN*m
+    beam: simple_even
+  expect:
+    warnings:
+    - not_cracked
+    results:
+      deflection:
+        value: 2.5726935
+        unit: mm
+        rel_tol: 1.0e-06
+      load_deflection:
+        value: 2.5726935
+        unit: mm
+        rel_tol: 1.0e-06
+      shrinkage_deflection:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      limit:
+        value: 24.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 10.7195563
+        unit: percent
+        rel_tol: 1.0e-06
+      cracking_moment:
+        value: 52.3613929
+        unit: kN*m
+        rel_tol: 1.0e-06
+      cracked_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      curvature:
+        value: 0.686051601
+        unit: '1'
+        rel_tol: 1.0e-06
+      uncracked_inertia:
+        value: 3995102880.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      cracked_inertia:
+        value: 2476141620.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      neutral_axis:
+        value: 208.267
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_modulus:
+        value: 10945.5227
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-2513-B2
+  title: Too much sag
+  kind: boundary
+  source: EN 1992-1-1, (7.18) to (7.21). Curvature times lever arm, summed along the beam in 200000 steps.
+  inputs:
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 450.0
+      unit: mm
+    effective_depth:
+      value: 400.0
+      unit: mm
+    steel_area:
+      value: 1473.0
+      unit: mm**2
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    creep_coefficient:
+      value: 2.5
+      unit: '1'
+    span:
+      value: 8000.0
+      unit: mm
+    moment:
+      value: 120.0
+      unit: kN*m
+    beam: simple_even
+    shrinkage:
+      value: 0.5
+      unit: '1'
+    span_over_limit:
+      value: 500.0
+      unit: '1'
+  expect:
+    warnings:
+    - too_much_sag
+    results:
+      deflection:
+        value: 52.1374189
+        unit: mm
+        rel_tol: 1.0e-06
+      load_deflection:
+        value: 40.536772
+        unit: mm
+        rel_tol: 1.0e-06
+      shrinkage_deflection:
+        value: 11.6006469
+        unit: mm
+        rel_tol: 1.0e-06
+      limit:
+        value: 16.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 325.858868
+        unit: percent
+        rel_tol: 1.0e-06
+      cracking_moment:
+        value: 45.3908507
+        unit: kN*m
+        rel_tol: 1.0e-06
+      cracked_share:
+        value: 0.928460787
+        unit: '1'
+        rel_tol: 1.0e-06
+      curvature:
+        value: 7.53059667
+        unit: '1'
+        rel_tol: 1.0e-06
+      uncracked_inertia:
+        value: 3028352160.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      cracked_inertia:
+        value: 2055182610.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      neutral_axis:
+        value: 203.050272
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_modulus:
+        value: 9381.87658
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-2513-B3
+  title: Equal steel at both edges
+  kind: boundary
+  source: 'EN 1992-1-1, (7.21): the uncracked section does not curl from shrinkage.'
+  inputs:
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 450.0
+      unit: mm
+    steel_area:
+      value: 1000.0
+      unit: mm**2
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    compression_steel:
+      value: 1000.0
+      unit: mm**2
+    compression_cover:
+      value: 50.0
+      unit: mm
+    span:
+      value: 6000.0
+      unit: mm
+    moment:
+      value: 20.0
+      unit: kN*m
+    beam: simple_even
+    shrinkage:
+      value: 0.4
+      unit: '1'
+  expect:
+    warnings:
+    - not_cracked
+    results:
+      deflection:
+        value: 0.646622241
+        unit: mm
+        rel_tol: 1.0e-06
+      load_deflection:
+        value: 0.646622241
+        unit: mm
+        rel_tol: 1.0e-06
+      shrinkage_deflection:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      limit:
+        value: 24.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 2.69425934
+        unit: percent
+        rel_tol: 1.0e-06
+      cracking_moment:
+        value: 40.9243334
+        unit: kN*m
+        rel_tol: 1.0e-06
+      cracked_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      curvature:
+        value: 0.172432598
+        unit: '1'
+        rel_tol: 1.0e-06
+      uncracked_inertia:
+        value: 3532261640.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      cracked_inertia:
+        value: 855464054.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      neutral_axis:
+        value: 108.873406
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_modulus:
+        value: 32836.568
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-2513-R1
+  title: Bars outside the beam
+  kind: reject
+  source: d is below h.
+  inputs:
+    width: &id001
+      value: 300.0
+      unit: mm
+    height: &id002
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 500.0
+      unit: mm
+    steel_area: &id003
+      value: 1473.0
+      unit: mm**2
+    concrete_strength: &id007
+      value: 30.0
+      unit: MPa
+    span: &id004
+      value: 6000.0
+      unit: mm
+    moment: &id005
+      value: 100.0
+      unit: kN*m
+    beam: simple_even
+  expect_error: invalid_value
+- id: R-2513-R2
+  title: Concrete too weak
+  kind: reject
+  source: EN 1992-1-1 starts at C12/15.
+  inputs:
+    width: *id001
+    height: *id002
+    effective_depth: &id006
+      value: 450.0
+      unit: mm
+    steel_area: *id003
+    concrete_strength:
+      value: 10.0
+      unit: MPa
+    span: *id004
+    moment: *id005
+    beam: simple_even
+  expect_error: out_of_scope
+- id: R-2513-R3
+  title: Flange narrower than the web
+  kind: reject
+  source: flange_width counts the web too.
+  inputs:
+    width: *id001
+    height: *id002
+    effective_depth: *id006
+    steel_area: *id003
+    concrete_strength: *id007
+    span: *id004
+    moment: *id005
+    beam: simple_even
+    flange_width:
+      value: 200.0
+      unit: mm
+    flange_thickness:
+      value: 100.0
+      unit: mm
+  expect_error: invalid_value

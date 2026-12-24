@@ -1,0 +1,15 @@
+---
+/** Stress of a bar over its strain, with a flat part, a rising part and a curved branch for loading back. Slots: fy, fu, ey, eh, eu, sb, ea. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 292" role="img" aria-label="Solid line: the first loading. Dashed line: the bar is pushed back after it was pulled, so it gets soft early.">
+  <Defs />
+  <path d="M150 156 V16" stroke="#14232b" stroke-width="1.5" marker-end="url(#ah)" /><path d="M144 150 H424" stroke="#14232b" stroke-width="1.5" marker-end="url(#ah)" /><path d="M150 150 V286 M150 150 H24" stroke="#14232b" stroke-width="1.5" />
+  <path d="M150 150 L168 78 H232 L396 40" stroke="#b93a0a" stroke-width="3" fill="none" /><path d="M268 70 L250 142 L242 150" stroke="#2f6f8f" stroke-width="2.5" fill="none" stroke-dasharray="6 4" /><path d="M242 150 C226 212 204 236 132 246 L40 262" stroke="#2f6f8f" stroke-width="2.5" fill="none" stroke-dasharray="6 4" />
+  <circle cx="168" cy="78" r="4" fill="#1c2b33" /><circle cx="232" cy="78" r="4" fill="#1c2b33" /><circle cx="396" cy="40" r="4" fill="#1c2b33" /><circle cx="242" cy="150" r="4" fill="#1c2b33" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M150 78 H164 M150 40 H390 M168 84 V150 M232 84 V150 M396 46 V150" stroke-dasharray="3 4" /></g>
+  <g class="sym"><Sym s={l.fy} x={112} y={82} /><Sym s={l.fu} x={112} y={44} /><Sym s={l.ey} x={158} y={170} /><Sym s={l.eh} x={206} y={170} /><Sym s={l.eu} x={384} y={170} /><Sym s={l.ea} x={246} y={172} /></g>
+</svg>

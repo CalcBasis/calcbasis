@@ -1,0 +1,395 @@
+calculation: mechanical/R-3601
+cases:
+- id: R-3601-V1
+  title: Stiff floor, unequal bays
+  kind: hand_calculation
+  source: GB/T 50011-2010 (2024 edition), 5.2.6; the stiff floor from the two equations of balance.
+  inputs:
+    shear:
+      value: 1200.0
+      unit: kN
+    first_bay:
+      value: 12.0
+      unit: m
+    second_bay:
+      value: 18.0
+      unit: m
+    first_stiffness:
+      value: 300.0
+      unit: kN/mm
+    middle_stiffness:
+      value: 200.0
+      unit: kN/mm
+    last_stiffness:
+      value: 400.0
+      unit: kN/mm
+    floor: rigid
+    floor_depth:
+      value: 15.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      first_force:
+        value: 436.363636
+        unit: kN
+        rel_tol: 1.0e-06
+      middle_force:
+        value: 272.727273
+        unit: kN
+        rel_tol: 1.0e-06
+      last_force:
+        value: 490.909091
+        unit: kN
+        rel_tol: 1.0e-06
+      floor_moment:
+        value: 3012.39669
+        unit: kN*m
+        rel_tol: 1.0e-07
+      middle_moment:
+        value: 2356.36364
+        unit: kN*m
+        rel_tol: 1.0e-06
+      floor_shear:
+        value: 490.909091
+        unit: kN
+        rel_tol: 1.0e-06
+      rigid_middle:
+        value: 272.727273
+        unit: kN
+        rel_tol: 1.0e-06
+      flexible_middle:
+        value: 600.0
+        unit: kN
+        rel_tol: 1.0e-06
+      stiffness_centre:
+        value: 16.0
+        unit: m
+        rel_tol: 1.0e-06
+      offset:
+        value: -1.0
+        unit: m
+        rel_tol: 1.0e-06
+      chord_force:
+        value: 223.140496
+        unit: kN
+        rel_tol: 1.0e-07
+- id: R-3601-V2
+  title: Soft floor
+  kind: hand_calculation
+  source: GB/T 50011-2010 (2024 edition), 5.2.6; the stiff floor from the two equations of balance.
+  inputs:
+    shear:
+      value: 800.0
+      unit: kN
+    first_bay:
+      value: 9.0
+      unit: m
+    second_bay:
+      value: 6.0
+      unit: m
+    first_stiffness:
+      value: 100.0
+      unit: kN/mm
+    middle_stiffness:
+      value: 100.0
+      unit: kN/mm
+    last_stiffness:
+      value: 250.0
+      unit: kN/mm
+    floor: flexible
+    floor_depth:
+      value: 9.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      first_force:
+        value: 240.0
+        unit: kN
+        rel_tol: 1.0e-06
+      middle_force:
+        value: 400.0
+        unit: kN
+        rel_tol: 1.0e-06
+      last_force:
+        value: 160.0
+        unit: kN
+        rel_tol: 1.0e-06
+      floor_moment:
+        value: 540.0
+        unit: kN*m
+        rel_tol: 1.0e-07
+      middle_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      floor_shear:
+        value: 240.0
+        unit: kN
+        rel_tol: 1.0e-06
+      rigid_middle:
+        value: 196.319018
+        unit: kN
+        rel_tol: 1.0e-06
+      flexible_middle:
+        value: 400.0
+        unit: kN
+        rel_tol: 1.0e-06
+      stiffness_centre:
+        value: 10.3333333
+        unit: m
+        rel_tol: 1.0e-06
+      offset:
+        value: -2.83333333
+        unit: m
+        rel_tol: 1.0e-06
+      chord_force:
+        value: 66.6666667
+        unit: kN
+        rel_tol: 1.0e-07
+- id: R-3601-V3
+  title: Half-stiff floor
+  kind: hand_calculation
+  source: GB/T 50011-2010 (2024 edition), 5.2.6; the stiff floor from the two equations of balance.
+  inputs:
+    shear:
+      value: 1500.0
+      unit: kN
+    first_bay:
+      value: 16.0
+      unit: m
+    second_bay:
+      value: 14.0
+      unit: m
+    first_stiffness:
+      value: 250.0
+      unit: kN/mm
+    middle_stiffness:
+      value: 700.0
+      unit: kN/mm
+    last_stiffness:
+      value: 300.0
+      unit: kN/mm
+    floor: semi_rigid
+  expect:
+    no_warnings: true
+    results:
+      first_force:
+        value: 378.62961
+        unit: kN
+        rel_tol: 1.0e-06
+      middle_force:
+        value: 795.793692
+        unit: kN
+        rel_tol: 1.0e-06
+      last_force:
+        value: 325.576698
+        unit: kN
+        rel_tol: 1.0e-06
+      floor_moment:
+        value: 1433.60382
+        unit: kN*m
+        rel_tol: 1.0e-07
+      middle_moment:
+        value: -341.926235
+        unit: kN*m
+        rel_tol: 1.0e-06
+      floor_shear:
+        value: 421.37039
+        unit: kN
+        rel_tol: 1.0e-06
+      rigid_middle:
+        value: 841.587384
+        unit: kN
+        rel_tol: 1.0e-06
+      flexible_middle:
+        value: 750.0
+        unit: kN
+        rel_tol: 1.0e-06
+      stiffness_centre:
+        value: 16.16
+        unit: m
+        rel_tol: 1.0e-06
+      offset:
+        value: -1.16
+        unit: m
+        rel_tol: 1.0e-06
+- id: R-3601-B1
+  title: Equal bays and equal end walls
+  kind: boundary
+  source: GB/T 50011-2010 (2024 edition), 5.2.6; the stiff floor from the two equations of balance.
+  inputs:
+    shear:
+      value: 1000.0
+      unit: kN
+    first_bay:
+      value: 10.0
+      unit: m
+    second_bay:
+      value: 10.0
+      unit: m
+    first_stiffness:
+      value: 200.0
+      unit: kN/mm
+    middle_stiffness:
+      value: 300.0
+      unit: kN/mm
+    last_stiffness:
+      value: 200.0
+      unit: kN/mm
+    floor: rigid
+  expect:
+    no_warnings: true
+    results:
+      first_force:
+        value: 285.714286
+        unit: kN
+        rel_tol: 1.0e-06
+      middle_force:
+        value: 428.571429
+        unit: kN
+        rel_tol: 1.0e-06
+      last_force:
+        value: 285.714286
+        unit: kN
+        rel_tol: 1.0e-06
+      floor_moment:
+        value: 816.326531
+        unit: kN*m
+        rel_tol: 1.0e-07
+      middle_moment:
+        value: 357.142857
+        unit: kN*m
+        rel_tol: 1.0e-06
+      floor_shear:
+        value: 285.714286
+        unit: kN
+        rel_tol: 1.0e-06
+      rigid_middle:
+        value: 428.571429
+        unit: kN
+        rel_tol: 1.0e-06
+      flexible_middle:
+        value: 500.0
+        unit: kN
+        rel_tol: 1.0e-06
+      stiffness_centre:
+        value: 10.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: R-3601-B2
+  title: One very stiff end wall
+  kind: boundary
+  source: GB/T 50011-2010 (2024 edition), 5.2.6; the stiff floor from the two equations of balance.
+  inputs:
+    shear:
+      value: 1000.0
+      unit: kN
+    first_bay:
+      value: 20.0
+      unit: m
+    second_bay:
+      value: 5.0
+      unit: m
+    first_stiffness:
+      value: 20.0
+      unit: kN/mm
+    middle_stiffness:
+      value: 900.0
+      unit: kN/mm
+    last_stiffness:
+      value: 50.0
+      unit: kN/mm
+    floor: rigid
+  expect:
+    warnings:
+    - wall_pulls_back
+    results:
+      first_force:
+        value: 336.592179
+        unit: kN
+        rel_tol: 1.0e-06
+      middle_force:
+        value: 817.039106
+        unit: kN
+        rel_tol: 1.0e-06
+      last_force:
+        value: -153.631285
+        unit: kN
+        rel_tol: 1.0e-06
+      floor_moment:
+        value: 1416.17869
+        unit: kN*m
+        rel_tol: 1.0e-07
+      middle_moment:
+        value: -1268.15642
+        unit: kN*m
+        rel_tol: 1.0e-06
+      floor_shear:
+        value: 463.407821
+        unit: kN
+        rel_tol: 1.0e-06
+      rigid_middle:
+        value: 817.039106
+        unit: kN
+        rel_tol: 1.0e-06
+      flexible_middle:
+        value: 500.0
+        unit: kN
+        rel_tol: 1.0e-06
+      stiffness_centre:
+        value: 19.8453608
+        unit: m
+        rel_tol: 1.0e-06
+      offset:
+        value: -7.34536082
+        unit: m
+        rel_tol: 1.0e-06
+- id: R-3601-R1
+  title: No bay
+  kind: reject
+  source: It must be above zero.
+  inputs:
+    shear:
+      value: 1000.0
+      unit: kN
+    first_bay:
+      value: 0.0
+      unit: m
+    second_bay:
+      value: 10.0
+      unit: m
+    first_stiffness:
+      value: 200.0
+      unit: kN/mm
+    middle_stiffness:
+      value: 300.0
+      unit: kN/mm
+    last_stiffness:
+      value: 200.0
+      unit: kN/mm
+    floor: rigid
+  expect_error: out_of_scope
+- id: R-3601-R2
+  title: No stiffness of the last wall
+  kind: reject
+  source: It is needed.
+  inputs:
+    shear:
+      value: 1000.0
+      unit: kN
+    first_bay:
+      value: 10.0
+      unit: m
+    second_bay:
+      value: 10.0
+      unit: m
+    first_stiffness:
+      value: 200.0
+      unit: kN/mm
+    middle_stiffness:
+      value: 300.0
+      unit: kN/mm
+    floor: rigid
+  expect_error: missing_input

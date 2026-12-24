@@ -1,0 +1,382 @@
+calculation: mechanical/R-2907
+cases:
+- id: R-2907-V1
+  title: Straight bars at a million cycles
+  kind: hand_calculation
+  source: EN 1992-1-1, 6.8.4 to 6.8.7. S-N curves worked out with logarithms.
+  inputs:
+    stress_range:
+      value: 110.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      curve_range:
+        value: 162.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      range_limit:
+        value: 141.304348
+        unit: MPa
+        rel_tol: 1.0e-06
+      steel_use:
+        value: 77.8461538
+        unit: percent
+        rel_tol: 1.0e-06
+      simple_limit:
+        value: 70.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      simple_check:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      utilization:
+        value: 77.8461538
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2907-V2
+  title: Bent bars, two million cycles, and concrete
+  kind: hand_calculation
+  source: EN 1992-1-1, 6.8.4 to 6.8.7. S-N curves worked out with logarithms.
+  inputs:
+    stress_range:
+      value: 60.0
+      unit: MPa
+    bar_kind: bent
+    bend_ratio:
+      value: 7.0
+      unit: '1'
+    cycles:
+      value: 2000000.0
+      unit: '1'
+    largest_pressure:
+      value: 8.0
+      unit: MPa
+    concrete_strength:
+      value: 35.0
+      unit: MPa
+    smallest_pressure:
+      value: 3.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      curve_range:
+        value: 80.0418689
+        unit: MPa
+        rel_tol: 1.0e-06
+      range_limit:
+        value: 69.6016251
+        unit: MPa
+        rel_tol: 1.0e-06
+      steel_use:
+        value: 86.2048837
+        unit: percent
+        rel_tol: 1.0e-06
+      simple_limit:
+        value: 70.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      simple_check:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      age_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      fatigue_strength:
+        value: 17.0566667
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_level:
+        value: 0.469024819
+        unit: '1'
+        rel_tol: 1.0e-06
+      level_limit:
+        value: 0.579147938
+        unit: '1'
+        rel_tol: 1.0e-06
+      concrete_use:
+        value: 80.9853214
+        unit: percent
+        rel_tol: 1.0e-06
+      million_check:
+        value: 0.808969668
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 86.2048837
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2907-V3
+  title: Welded mesh, few cycles
+  kind: hand_calculation
+  source: EN 1992-1-1, 6.8.4 to 6.8.7. S-N curves worked out with logarithms.
+  inputs:
+    stress_range:
+      value: 65.0
+      unit: MPa
+    bar_kind: welded
+    cycles:
+      value: 2000000.0
+      unit: '1'
+    load_factor:
+      value: 1.1
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      curve_range:
+        value: 100.033593
+        unit: MPa
+        rel_tol: 1.0e-06
+      range_limit:
+        value: 86.9857329
+        unit: MPa
+        rel_tol: 1.0e-06
+      steel_use:
+        value: 82.1973875
+        unit: percent
+        rel_tol: 1.0e-06
+      simple_limit:
+        value: 35.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      simple_check:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      utilization:
+        value: 82.1973875
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2907-V4
+  title: Concrete above C50, young, slow cement
+  kind: hand_calculation
+  source: EN 1992-1-1, 6.8.4 to 6.8.7. S-N curves worked out with logarithms.
+  inputs:
+    largest_pressure:
+      value: 9.0
+      unit: MPa
+    concrete_strength:
+      value: 60.0
+      unit: MPa
+    smallest_pressure:
+      value: 2.5
+      unit: MPa
+    first_age:
+      value: 14.0
+      unit: day
+    cement_class: slow
+  expect:
+    no_warnings: true
+    results:
+      age_factor:
+        value: 0.85436126
+        unit: '1'
+        rel_tol: 1.0e-06
+      fatigue_strength:
+        value: 22.076695
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_level:
+        value: 0.407669718
+        unit: '1'
+        rel_tol: 1.0e-06
+      level_limit:
+        value: 0.550958715
+        unit: '1'
+        rel_tol: 1.0e-06
+      concrete_use:
+        value: 73.9927887
+        unit: percent
+        rel_tol: 1.0e-06
+      million_check:
+        value: 0.773099449
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 73.9927887
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2907-B1
+  title: Couplers at the knee
+  kind: boundary
+  source: EN 1992-1-1, 6.8.4 to 6.8.7. S-N curves worked out with logarithms.
+  inputs:
+    stress_range:
+      value: 30.0
+      unit: MPa
+    bar_kind: coupler
+    cycles:
+      value: 10000000.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      curve_range:
+        value: 35.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      range_limit:
+        value: 30.4347826
+        unit: MPa
+        rel_tol: 1.0e-06
+      steel_use:
+        value: 98.5714286
+        unit: percent
+        rel_tol: 1.0e-06
+      simple_limit:
+        value: 35.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      simple_check:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 98.5714286
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2907-B2
+  title: 'Very few cycles: yield decides'
+  kind: boundary
+  source: EN 1992-1-1, 6.8.4 to 6.8.7. S-N curves worked out with logarithms.
+  inputs:
+    stress_range:
+      value: 330.0
+      unit: MPa
+    cycles:
+      value: 10000.0
+      unit: '1'
+    yield_strength:
+      value: 400.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      curve_range:
+        value: 408.181545
+        unit: MPa
+        rel_tol: 1.0e-06
+      range_limit:
+        value: 347.826087
+        unit: MPa
+        rel_tol: 1.0e-06
+      steel_use:
+        value: 94.875
+        unit: percent
+        rel_tol: 1.0e-06
+      simple_limit:
+        value: 70.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      simple_check:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      utilization:
+        value: 94.875
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2907-B3
+  title: Bars and concrete fail
+  kind: boundary
+  source: EN 1992-1-1, 6.8.4 to 6.8.7. S-N curves worked out with logarithms.
+  inputs:
+    stress_range:
+      value: 170.0
+      unit: MPa
+    largest_pressure:
+      value: 14.0
+      unit: MPa
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+  expect:
+    warnings:
+    - bars_fatigue
+    - concrete_fatigue
+    results:
+      curve_range:
+        value: 162.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      range_limit:
+        value: 141.304348
+        unit: MPa
+        rel_tol: 1.0e-06
+      steel_use:
+        value: 120.307692
+        unit: percent
+        rel_tol: 1.0e-06
+      simple_limit:
+        value: 70.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      simple_check:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      age_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      fatigue_strength:
+        value: 14.96
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_level:
+        value: 0.935828877
+        unit: '1'
+        rel_tol: 1.0e-06
+      level_limit:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      concrete_use:
+        value: 187.165775
+        unit: percent
+        rel_tol: 1.0e-06
+      million_check:
+        value: 1.36582888
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 136.582888
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2907-R1
+  title: Nothing to check
+  kind: reject
+  source: No stress given.
+  inputs:
+    bar_kind: straight
+  expect_error: missing_input
+- id: R-2907-R2
+  title: Bent bars without the mandrel
+  kind: reject
+  source: The curve depends on it.
+  inputs:
+    stress_range:
+      value: 60.0
+      unit: MPa
+    bar_kind: bent
+  expect_error: missing_input
+- id: R-2907-R3
+  title: Stresses swapped
+  kind: reject
+  source: The largest comes first.
+  inputs:
+    largest_pressure:
+      value: 8.0
+      unit: MPa
+    concrete_strength:
+      value: 35.0
+      unit: MPa
+    smallest_pressure:
+      value: 9.0
+      unit: MPa
+  expect_error: invalid_value

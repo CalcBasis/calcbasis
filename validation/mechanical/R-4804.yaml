@@ -1,0 +1,340 @@
+calculation: mechanical/R-4804
+cases:
+- id: R-4804-V1
+  title: Corbel of a workshop column
+  kind: hand_calculation
+  source: Moment about the bottom of the corbel. GB/T 50011-2010 (2024), 9.1.12
+  inputs:
+    gravity_force:
+      value: 400.0
+      unit: kN
+    seismic_pull:
+      value: 60.0
+      unit: kN
+    load_distance:
+      value: 250.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+    provided_area:
+      value: 1520.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      steel_area:
+        value: 783.56676
+        unit: mm**2
+        rel_tol: 1.0e-06
+      gravity_bars:
+        value: 583.56676
+        unit: mm**2
+        rel_tol: 1.0e-06
+      pull_bars:
+        value: 200.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      minimum_bars:
+        value: 480.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      used_distance:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+      gravity_ratio:
+        value: 0.260520875
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 51.5504447
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4804-V2
+  title: Large load
+  kind: hand_calculation
+  source: Moment about the bottom of the corbel. GB/T 50011-2010 (2024), 9.1.12
+  inputs:
+    gravity_force:
+      value: 900.0
+      unit: kN
+    seismic_pull:
+      value: 120.0
+      unit: kN
+    load_distance:
+      value: 400.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 700.0
+      unit: mm
+    effective_depth:
+      value: 650.0
+      unit: mm
+    concrete: C40
+    steel: HRB400
+  expect:
+    warnings:
+    - many_bars
+    results:
+      steel_area:
+        value: 2209.95475
+        unit: mm**2
+        rel_tol: 1.0e-06
+      gravity_bars:
+        value: 1809.95475
+        unit: mm**2
+        rel_tol: 1.0e-06
+      pull_bars:
+        value: 400.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      minimum_bars:
+        value: 598.5
+        unit: mm**2
+        rel_tol: 1.0e-06
+      used_distance:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      gravity_ratio:
+        value: 0.696136443
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4804-V3
+  title: Too many bars and too few on the drawing
+  kind: hand_calculation
+  source: Moment about the bottom of the corbel. GB/T 50011-2010 (2024), 9.1.12
+  inputs:
+    gravity_force:
+      value: 1000.0
+      unit: kN
+    seismic_pull:
+      value: 50.0
+      unit: kN
+    load_distance:
+      value: 450.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 550.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+    provided_area:
+      value: 2000.0
+      unit: mm**2
+  expect:
+    warnings:
+    - many_bars
+    - too_few_bars
+    results:
+      steel_area:
+        value: 2840.46346
+        unit: mm**2
+        rel_tol: 1.0e-06
+      gravity_bars:
+        value: 2673.79679
+        unit: mm**2
+        rel_tol: 1.0e-06
+      pull_bars:
+        value: 166.666667
+        unit: mm**2
+        rel_tol: 1.0e-06
+      minimum_bars:
+        value: 480.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      used_distance:
+        value: 450.0
+        unit: mm
+        rel_tol: 1.0e-06
+      gravity_ratio:
+        value: 1.21536218
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 142.023173
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4804-V4
+  title: 'Small load: least bars'
+  kind: hand_calculation
+  source: Moment about the bottom of the corbel. GB/T 50011-2010 (2024), 9.1.12
+  inputs:
+    gravity_force:
+      value: 80.0
+      unit: kN
+    seismic_pull:
+      value: 10.0
+      unit: kN
+    load_distance:
+      value: 100.0
+      unit: mm
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 450.0
+      unit: mm
+    effective_depth:
+      value: 410.0
+      unit: mm
+    concrete: C30
+    steel: HRB500
+    seismic_factor:
+      value: 0.75
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      steel_area:
+        value: 472.689655
+        unit: mm**2
+        rel_tol: 1.0e-06
+      gravity_bars:
+        value: 48.6815416
+        unit: mm**2
+        rel_tol: 1.0e-06
+      pull_bars:
+        value: 20.6896552
+        unit: mm**2
+        rel_tol: 1.0e-06
+      minimum_bars:
+        value: 452.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      used_distance:
+        value: 123.0
+        unit: mm
+        rel_tol: 1.0e-06
+      gravity_ratio:
+        value: 0.367479675
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4804-B1
+  title: Load right at 0.3 of the depth
+  kind: boundary
+  source: Moment about the bottom of the corbel. GB/T 50011-2010 (2024), 9.1.12
+  inputs:
+    gravity_force:
+      value: 400.0
+      unit: kN
+    seismic_pull:
+      value: 60.0
+      unit: kN
+    load_distance:
+      value: 168.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+  expect:
+    no_warnings: true
+    results:
+      steel_area:
+        value: 680.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      gravity_bars:
+        value: 392.156863
+        unit: mm**2
+        rel_tol: 1.0e-06
+      pull_bars:
+        value: 200.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      minimum_bars:
+        value: 480.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      used_distance:
+        value: 168.0
+        unit: mm
+        rel_tol: 1.0e-06
+      gravity_ratio:
+        value: 0.214285714
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4804-R1
+  title: Load far out
+  kind: reject
+  source: It is a cantilever beam.
+  inputs:
+    gravity_force: &id001
+      value: 400.0
+      unit: kN
+    seismic_pull: &id002
+      value: 60.0
+      unit: kN
+    load_distance:
+      value: 700.0
+      unit: mm
+    width: &id003
+      value: 400.0
+      unit: mm
+    height: &id004
+      value: 600.0
+      unit: mm
+    effective_depth: &id006
+      value: 560.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+  expect_error: out_of_scope
+- id: R-4804-R2
+  title: Bars above the corbel
+  kind: reject
+  source: The effective depth is above the height.
+  inputs:
+    gravity_force: *id001
+    seismic_pull: *id002
+    load_distance: &id005
+      value: 250.0
+      unit: mm
+    width: *id003
+    height: *id004
+    effective_depth:
+      value: 610.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+  expect_error: invalid_value
+- id: R-4804-R3
+  title: Unknown steel
+  kind: reject
+  source: Not in the table.
+  inputs:
+    gravity_force: *id001
+    seismic_pull: *id002
+    load_distance: *id005
+    width: *id003
+    height: *id004
+    effective_depth: *id006
+    concrete: C30
+    steel: Q235
+  expect_error: invalid_value

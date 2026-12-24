@@ -1,0 +1,308 @@
+calculation: mechanical/R-9008
+cases:
+- id: R-9008-V1
+  title: Star cell between two rows
+  kind: hand_calculation
+  source: Mean moment of the strip is zero, block depth found with scipy. GB 50077-2017, annex G
+  inputs:
+    pressure:
+      value: 60.0
+      unit: kPa
+    diameter:
+      value: 10.0
+      unit: m
+    thickness:
+      value: 250.0
+      unit: mm
+    half_angle:
+      value: 35.0
+      unit: deg
+    layout: two_rows
+    concrete: C30
+    steel: HRB400
+    point_angle:
+      value: 20.0
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      middle_moment:
+        value: 73.4804985
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      end_moment:
+        value: -144.21662
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      point_moment:
+        value: 0.885026612
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      middle_force:
+        value: 174.620449
+        unit: kN/m
+        rel_tol: 1.0e-06
+      end_force:
+        value: 217.097936
+        unit: kN/m
+        rel_tol: 1.0e-06
+      point_force:
+        value: 188.785419
+        unit: kN/m
+        rel_tol: 1.0e-06
+      largest_moment:
+        value: 144.21662
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      bending_bars:
+        value: 2196.92733
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: R-9008-V2
+  title: Three rows
+  kind: hand_calculation
+  source: Mean moment of the strip is zero, block depth found with scipy. GB 50077-2017, annex G
+  inputs:
+    pressure:
+      value: 35.0
+      unit: kPa
+    diameter:
+      value: 6.0
+      unit: m
+    thickness:
+      value: 250.0
+      unit: mm
+    half_angle:
+      value: 45.0
+      unit: deg
+    layout: three_rows
+    concrete: C30
+    steel: HRB400
+    point_angle:
+      value: 30.0
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      joint_moment:
+        value: 121.392578
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      joint_force:
+        value: -142.1875
+        unit: kN/m
+        rel_tol: 1.0e-06
+      end_shear:
+        value: 142.186136
+        unit: kN/m
+        rel_tol: 1.0e-06
+      joint_shear:
+        value: 142.1875
+        unit: kN/m
+        rel_tol: 1.0e-06
+      middle_moment:
+        value: -62.5625
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      end_moment:
+        value: 121.459678
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      point_moment:
+        value: 21.6125351
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      middle_force:
+        value: -201.081562
+        unit: kN/m
+        rel_tol: 1.0e-06
+      end_force:
+        value: -142.186136
+        unit: kN/m
+        rel_tol: 1.0e-06
+      point_force:
+        value: -174.141741
+        unit: kN/m
+        rel_tol: 1.0e-06
+      largest_moment:
+        value: 121.459678
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      bending_bars:
+        value: 1801.03971
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: R-9008-V3
+  title: Two rows, thin wall
+  kind: hand_calculation
+  source: Mean moment of the strip is zero, block depth found with scipy. GB 50077-2017, annex G
+  inputs:
+    pressure:
+      value: 40.0
+      unit: kPa
+    diameter:
+      value: 8.0
+      unit: m
+    thickness:
+      value: 200.0
+      unit: mm
+    half_angle:
+      value: 30.0
+      unit: deg
+    layout: two_rows
+    concrete: C40
+    steel: HRB400
+    bar_edge:
+      value: 35.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      middle_moment:
+        value: 20.1788933
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      end_moment:
+        value: -39.8042129
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      point_moment:
+        value: 20.1788933
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      middle_force:
+        value: 109.2
+        unit: kN/m
+        rel_tol: 1.0e-06
+      end_force:
+        value: 123.830026
+        unit: kN/m
+        rel_tol: 1.0e-06
+      point_force:
+        value: 109.2
+        unit: kN/m
+        rel_tol: 1.0e-06
+      largest_moment:
+        value: 39.8042129
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      bending_bars:
+        value: 697.925644
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: R-9008-B1
+  title: Widest arc
+  kind: boundary
+  source: Mean moment of the strip is zero, block depth found with scipy. GB 50077-2017, annex G
+  inputs:
+    pressure:
+      value: 60.0
+      unit: kPa
+    diameter:
+      value: 7.0
+      unit: m
+    thickness:
+      value: 250.0
+      unit: mm
+    half_angle:
+      value: 45.0
+      unit: deg
+    layout: two_rows
+    concrete: C30
+    steel: HRB400
+    point_angle:
+      value: 45.0
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      middle_moment:
+        value: 74.7382565
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      end_moment:
+        value: -144.859652
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      point_moment:
+        value: -144.859652
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      middle_force:
+        value: 85.6712665
+        unit: kN/m
+        rel_tol: 1.0e-06
+      end_force:
+        value: 146.25
+        unit: kN/m
+        rel_tol: 1.0e-06
+      point_force:
+        value: 146.25
+        unit: kN/m
+        rel_tol: 1.0e-06
+      largest_moment:
+        value: 144.859652
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      bending_bars:
+        value: 2208.48497
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: R-9008-R1
+  title: Point outside the arc
+  kind: reject
+  source: It lies beyond the joint.
+  inputs:
+    pressure: &id001
+      value: 60.0
+      unit: kPa
+    diameter: &id002
+      value: 10.0
+      unit: m
+    thickness: &id003
+      value: 250.0
+      unit: mm
+    half_angle: &id004
+      value: 35.0
+      unit: deg
+    layout: two_rows
+    concrete: C30
+    steel: HRB400
+    point_angle:
+      value: 40.0
+      unit: deg
+  expect_error: invalid_value
+- id: R-9008-R2
+  title: Wall too thin
+  kind: reject
+  source: The block gets too deep.
+  inputs:
+    pressure:
+      value: 50.0
+      unit: kPa
+    diameter:
+      value: 8.0
+      unit: m
+    thickness:
+      value: 100.0
+      unit: mm
+    half_angle:
+      value: 45.0
+      unit: deg
+    layout: three_rows
+    concrete: C30
+    steel: HRB400
+  expect_error: out_of_scope
+- id: R-9008-R3
+  title: Unknown layout
+  kind: reject
+  source: Two choices.
+  inputs:
+    pressure: *id001
+    diameter: *id002
+    thickness: *id003
+    half_angle: *id004
+    layout: one_row
+    concrete: C30
+    steel: HRB400
+  expect_error: invalid_value

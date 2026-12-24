@@ -1,0 +1,838 @@
+calculation: mechanical/R-6006
+cases:
+- id: R-6006-V1
+  title: Joint inside the frame
+  kind: hand_calculation
+  source: EN 1998-1, 5.5.2.3, 5.5.3.3 and 5.6.2.2 by hand.
+  inputs:
+    place: interior
+    top_steel:
+      value: 1256.0
+      unit: mm**2
+    bottom_steel:
+      value: 942.0
+      unit: mm**2
+    column_shear:
+      value: 200.0
+      unit: kN
+    axial_force:
+      value: 1500.0
+      unit: kN
+    beam_width:
+      value: 300.0
+      unit: mm
+    column_width:
+      value: 500.0
+      unit: mm
+    column_depth:
+      value: 500.0
+      unit: mm
+    column_bar_distance:
+      value: 410.0
+      unit: mm
+    beam_bar_distance:
+      value: 440.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      joint_shear:
+        value: 946.782609
+        unit: kN
+        rel_tol: 1.0e-06
+      strut_limit:
+        value: 1422.5523
+        unit: kN
+        rel_tol: 1.0e-06
+      strut_utilization:
+        value: 66.5552057
+        unit: percent
+        rel_tol: 1.0e-06
+      hoop_area:
+        value: 784.150028
+        unit: mm**2
+        rel_tol: 1.0e-06
+      hoops_by_stress:
+        value: 784.150028
+        unit: mm**2
+        rel_tol: 1.0e-06
+      hoops_by_tie:
+        value: 2004.576
+        unit: mm**2
+        rel_tol: 1.0e-06
+      upright_bars:
+        value: 487.123502
+        unit: mm**2
+        rel_tol: 1.0e-06
+      largest_bar:
+        value: 14.7512985
+        unit: mm
+        rel_tol: 1.0e-06
+      joint_width:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      axial_ratio:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-6006-V2
+  title: Joint at the edge
+  kind: hand_calculation
+  source: EN 1998-1, 5.5.2.3, 5.5.3.3 and 5.6.2.2 by hand. 80 % of the crushing limit; hoops with A_s2 alone.
+  inputs:
+    place: exterior
+    top_steel:
+      value: 1256.0
+      unit: mm**2
+    bottom_steel:
+      value: 942.0
+      unit: mm**2
+    column_shear:
+      value: 150.0
+      unit: kN
+    axial_force:
+      value: 900.0
+      unit: kN
+    beam_width:
+      value: 300.0
+      unit: mm
+    column_width:
+      value: 450.0
+      unit: mm
+    column_depth:
+      value: 450.0
+      unit: mm
+    column_bar_distance:
+      value: 360.0
+      unit: mm
+    beam_bar_distance:
+      value: 440.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    bar_diameter:
+      value: 14.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      joint_shear:
+        value: 505.304348
+        unit: kN
+        rel_tol: 1.0e-06
+      strut_limit:
+        value: 1041.48955
+        unit: kN
+        rel_tol: 1.0e-06
+      strut_utilization:
+        value: 48.5174667
+        unit: percent
+        rel_tol: 1.0e-06
+      hoop_area:
+        value: 148.860722
+        unit: mm**2
+        rel_tol: 1.0e-06
+      hoops_by_stress:
+        value: 148.860722
+        unit: mm**2
+        rel_tol: 1.0e-06
+      hoops_by_tie:
+        value: 929.44
+        unit: mm**2
+        rel_tol: 1.0e-06
+      upright_bars:
+        value: 81.1967573
+        unit: mm**2
+        rel_tol: 1.0e-06
+      largest_bar:
+        value: 22.0674667
+        unit: mm
+        rel_tol: 1.0e-06
+      joint_width:
+        value: 450.0
+        unit: mm
+        rel_tol: 1.0e-06
+      axial_ratio:
+        value: 0.222222222
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-6006-V3
+  title: Slim beam on a wide column
+  kind: hand_calculation
+  source: EN 1998-1, 5.5.2.3, 5.5.3.3 and 5.6.2.2 by hand. b_j = 250 + 300 = 550 mm.
+  inputs:
+    place: interior
+    top_steel:
+      value: 1500.0
+      unit: mm**2
+    bottom_steel:
+      value: 1000.0
+      unit: mm**2
+    column_shear:
+      value: 250.0
+      unit: kN
+    axial_force:
+      value: 3000.0
+      unit: kN
+    beam_width:
+      value: 250.0
+      unit: mm
+    column_width:
+      value: 800.0
+      unit: mm
+    column_depth:
+      value: 600.0
+      unit: mm
+    column_bar_distance:
+      value: 500.0
+      unit: mm
+    beam_bar_distance:
+      value: 540.0
+      unit: mm
+    concrete_strength:
+      value: 35.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    compression_share:
+      value: 0.5
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      joint_shear:
+        value: 1054.34783
+        unit: kN
+        rel_tol: 1.0e-06
+      strut_limit:
+        value: 2296.0705
+        unit: kN
+        rel_tol: 1.0e-06
+      strut_utilization:
+        value: 45.9196625
+        unit: percent
+        rel_tol: 1.0e-06
+      hoop_area:
+        value: 272.707524
+        unit: mm**2
+        rel_tol: 1.0e-06
+      hoops_by_stress:
+        value: 272.707524
+        unit: mm**2
+        rel_tol: 1.0e-06
+      hoops_by_tie:
+        value: 2357.14286
+        unit: mm**2
+        rel_tol: 1.0e-06
+      upright_bars:
+        value: 168.337978
+        unit: mm**2
+        rel_tol: 1.0e-06
+      largest_bar:
+        value: 24.4499087
+        unit: mm
+        rel_tol: 1.0e-06
+      joint_width:
+        value: 550.0
+        unit: mm
+        rel_tol: 1.0e-06
+      axial_ratio:
+        value: 0.267857143
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-6006-V4
+  title: Beam wider than the column
+  kind: hand_calculation
+  source: EN 1998-1, 5.5.2.3, 5.5.3.3 and 5.6.2.2 by hand. b_j = min(600, 400 + 250) = 600 mm.
+  inputs:
+    place: interior
+    top_steel:
+      value: 1000.0
+      unit: mm**2
+    bottom_steel:
+      value: 800.0
+      unit: mm**2
+    column_shear:
+      value: 150.0
+      unit: kN
+    axial_force:
+      value: 1200.0
+      unit: kN
+    beam_width:
+      value: 600.0
+      unit: mm
+    column_width:
+      value: 400.0
+      unit: mm
+    column_depth:
+      value: 500.0
+      unit: mm
+    column_bar_distance:
+      value: 410.0
+      unit: mm
+    beam_bar_distance:
+      value: 340.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    hoop_strength:
+      value: 400.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      joint_shear:
+        value: 789.130435
+        unit: kN
+        rel_tol: 1.0e-06
+      strut_limit:
+        value: 1707.06276
+        unit: kN
+        rel_tol: 1.0e-06
+      strut_utilization:
+        value: 46.2273828
+        unit: percent
+        rel_tol: 1.0e-06
+      hoop_area:
+        value: 28.1711341
+        unit: mm**2
+        rel_tol: 1.0e-06
+      hoops_by_stress:
+        value: 28.1711341
+        unit: mm**2
+        rel_tol: 1.0e-06
+      hoops_by_tie:
+        value: 2052.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      upright_bars:
+        value: 22.6473823
+        unit: mm**2
+        rel_tol: 1.0e-06
+      largest_bar:
+        value: 14.7512985
+        unit: mm
+        rel_tol: 1.0e-06
+      joint_width:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      axial_ratio:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-6006-V5
+  title: Class medium
+  kind: hand_calculation
+  source: EN 1998-1, 5.5.2.3, 5.5.3.3 and 5.6.2.2 by hand. γ_Rd = 1.0 and k_D = 2/3 for the bars.
+  inputs:
+    place: interior
+    top_steel:
+      value: 1256.0
+      unit: mm**2
+    bottom_steel:
+      value: 942.0
+      unit: mm**2
+    column_shear:
+      value: 200.0
+      unit: kN
+    axial_force:
+      value: 1500.0
+      unit: kN
+    beam_width:
+      value: 300.0
+      unit: mm
+    column_width:
+      value: 500.0
+      unit: mm
+    column_depth:
+      value: 500.0
+      unit: mm
+    column_bar_distance:
+      value: 410.0
+      unit: mm
+    beam_bar_distance:
+      value: 440.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    ductility: medium
+  expect:
+    warnings:
+    - check_not_required
+    results:
+      joint_shear:
+        value: 946.782609
+        unit: kN
+        rel_tol: 1.0e-06
+      strut_limit:
+        value: 1422.5523
+        unit: kN
+        rel_tol: 1.0e-06
+      strut_utilization:
+        value: 66.5552057
+        unit: percent
+        rel_tol: 1.0e-06
+      hoop_area:
+        value: 784.150028
+        unit: mm**2
+        rel_tol: 1.0e-06
+      hoops_by_stress:
+        value: 784.150028
+        unit: mm**2
+        rel_tol: 1.0e-06
+      hoops_by_tie:
+        value: 2004.576
+        unit: mm**2
+        rel_tol: 1.0e-06
+      upright_bars:
+        value: 487.123502
+        unit: mm**2
+        rel_tol: 1.0e-06
+      largest_bar:
+        value: 20.6518179
+        unit: mm
+        rel_tol: 1.0e-06
+      joint_width:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      axial_ratio:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-6006-B1
+  title: Joint too small
+  kind: boundary
+  source: EN 1998-1, 5.5.2.3, 5.5.3.3 and 5.6.2.2 by hand.
+  inputs:
+    place: interior
+    top_steel:
+      value: 3500.0
+      unit: mm**2
+    bottom_steel:
+      value: 2500.0
+      unit: mm**2
+    column_shear:
+      value: 300.0
+      unit: kN
+    axial_force:
+      value: 1500.0
+      unit: kN
+    beam_width:
+      value: 300.0
+      unit: mm
+    column_width:
+      value: 400.0
+      unit: mm
+    column_depth:
+      value: 400.0
+      unit: mm
+    column_bar_distance:
+      value: 310.0
+      unit: mm
+    beam_bar_distance:
+      value: 440.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    warnings:
+    - joint_too_small
+    results:
+      joint_shear:
+        value: 2830.43478
+        unit: kN
+        rel_tol: 1.0e-06
+      strut_limit:
+        value: 438.644632
+        unit: kN
+        rel_tol: 1.0e-06
+      strut_utilization:
+        value: 645.268304
+        unit: percent
+        rel_tol: 1.0e-06
+      hoop_area:
+        value: 4500.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      hoops_by_stress:
+        value: 19115.3003
+        unit: mm**2
+        rel_tol: 1.0e-06
+      hoops_by_tie:
+        value: 4500.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      upright_bars:
+        value: 2113.63636
+        unit: mm**2
+        rel_tol: 1.0e-06
+      largest_bar:
+        value: 13.0858293
+        unit: mm
+        rel_tol: 1.0e-06
+      joint_width:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      axial_ratio:
+        value: 0.46875
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-6006-B2
+  title: Beam bars too thick
+  kind: boundary
+  source: EN 1998-1, 5.5.2.3, 5.5.3.3 and 5.6.2.2 by hand.
+  inputs:
+    place: interior
+    top_steel:
+      value: 1256.0
+      unit: mm**2
+    bottom_steel:
+      value: 942.0
+      unit: mm**2
+    column_shear:
+      value: 200.0
+      unit: kN
+    axial_force:
+      value: 1500.0
+      unit: kN
+    beam_width:
+      value: 300.0
+      unit: mm
+    column_width:
+      value: 500.0
+      unit: mm
+    column_depth:
+      value: 500.0
+      unit: mm
+    column_bar_distance:
+      value: 410.0
+      unit: mm
+    beam_bar_distance:
+      value: 440.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    bar_diameter:
+      value: 25.0
+      unit: mm
+  expect:
+    warnings:
+    - bar_too_thick
+    results:
+      joint_shear:
+        value: 946.782609
+        unit: kN
+        rel_tol: 1.0e-06
+      strut_limit:
+        value: 1422.5523
+        unit: kN
+        rel_tol: 1.0e-06
+      strut_utilization:
+        value: 66.5552057
+        unit: percent
+        rel_tol: 1.0e-06
+      hoop_area:
+        value: 784.150028
+        unit: mm**2
+        rel_tol: 1.0e-06
+      hoops_by_stress:
+        value: 784.150028
+        unit: mm**2
+        rel_tol: 1.0e-06
+      hoops_by_tie:
+        value: 2004.576
+        unit: mm**2
+        rel_tol: 1.0e-06
+      upright_bars:
+        value: 487.123502
+        unit: mm**2
+        rel_tol: 1.0e-06
+      largest_bar:
+        value: 14.7512985
+        unit: mm
+        rel_tol: 1.0e-06
+      joint_width:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      axial_ratio:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-6006-B3
+  title: No axial force
+  kind: boundary
+  source: EN 1998-1, 5.5.2.3, 5.5.3.3 and 5.6.2.2 by hand.
+  inputs:
+    place: interior
+    top_steel:
+      value: 1256.0
+      unit: mm**2
+    bottom_steel:
+      value: 942.0
+      unit: mm**2
+    column_shear:
+      value: 200.0
+      unit: kN
+    axial_force:
+      value: 0.0
+      unit: kN
+    beam_width:
+      value: 300.0
+      unit: mm
+    column_width:
+      value: 500.0
+      unit: mm
+    column_depth:
+      value: 500.0
+      unit: mm
+    column_bar_distance:
+      value: 410.0
+      unit: mm
+    beam_bar_distance:
+      value: 440.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      joint_shear:
+        value: 946.782609
+        unit: kN
+        rel_tol: 1.0e-06
+      strut_limit:
+        value: 2164.8
+        unit: kN
+        rel_tol: 1.0e-06
+      strut_utilization:
+        value: 43.7353385
+        unit: percent
+        rel_tol: 1.0e-06
+      hoop_area:
+        value: 2637.6
+        unit: mm**2
+        rel_tol: 1.0e-06
+      hoops_by_stress:
+        value: 7300.9164
+        unit: mm**2
+        rel_tol: 1.0e-06
+      hoops_by_tie:
+        value: 2637.6
+        unit: mm**2
+        rel_tol: 1.0e-06
+      upright_bars:
+        value: 1638.50909
+        unit: mm**2
+        rel_tol: 1.0e-06
+      largest_bar:
+        value: 11.8962085
+        unit: mm
+        rel_tol: 1.0e-06
+      joint_width:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      axial_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: R-6006-B4
+  title: Little shear in a big joint
+  kind: boundary
+  source: EN 1998-1, 5.5.2.3, 5.5.3.3 and 5.6.2.2 by hand. The concrete alone holds it, so the first rule gives no hoops.
+  inputs:
+    place: interior
+    top_steel:
+      value: 500.0
+      unit: mm**2
+    bottom_steel:
+      value: 400.0
+      unit: mm**2
+    column_shear:
+      value: 150.0
+      unit: kN
+    axial_force:
+      value: 4000.0
+      unit: kN
+    beam_width:
+      value: 400.0
+      unit: mm
+    column_width:
+      value: 700.0
+      unit: mm
+    column_depth:
+      value: 700.0
+      unit: mm
+    column_bar_distance:
+      value: 600.0
+      unit: mm
+    beam_bar_distance:
+      value: 440.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      joint_shear:
+        value: 319.565217
+        unit: kN
+        rel_tol: 1.0e-06
+      strut_limit:
+        value: 2112.95978
+        unit: kN
+        rel_tol: 1.0e-06
+      strut_utilization:
+        value: 15.1240558
+        unit: percent
+        rel_tol: 1.0e-06
+      hoop_area:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      hoops_by_stress:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      hoops_by_tie:
+        value: 727.346939
+        unit: mm**2
+        rel_tol: 1.0e-06
+      upright_bars:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      largest_bar:
+        value: 22.0929586
+        unit: mm
+        rel_tol: 1.0e-06
+      joint_width:
+        value: 700.0
+        unit: mm
+        rel_tol: 1.0e-06
+      axial_ratio:
+        value: 0.408163265
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-6006-R1
+  title: Column bars outside the column
+  kind: reject
+  source: h_jc must be below h_c.
+  inputs:
+    place: interior
+    top_steel: &id001
+      value: 1256.0
+      unit: mm**2
+    bottom_steel: &id002
+      value: 942.0
+      unit: mm**2
+    column_shear: &id003
+      value: 200.0
+      unit: kN
+    axial_force: &id010
+      value: 1500.0
+      unit: kN
+    beam_width: &id004
+      value: 300.0
+      unit: mm
+    column_width: &id005
+      value: 500.0
+      unit: mm
+    column_depth: &id006
+      value: 500.0
+      unit: mm
+    column_bar_distance:
+      value: 520.0
+      unit: mm
+    beam_bar_distance: &id007
+      value: 440.0
+      unit: mm
+    concrete_strength: &id008
+      value: 30.0
+      unit: MPa
+    yield_strength: &id009
+      value: 500.0
+      unit: MPa
+  expect_error: invalid_value
+- id: R-6006-R2
+  title: Crushed by the axial force
+  kind: reject
+  source: ν_d = 0.6 is above η = 0.528.
+  inputs:
+    place: interior
+    top_steel: *id001
+    bottom_steel: *id002
+    column_shear: *id003
+    axial_force:
+      value: 3000.0
+      unit: kN
+    beam_width: *id004
+    column_width: *id005
+    column_depth: *id006
+    column_bar_distance: &id011
+      value: 410.0
+      unit: mm
+    beam_bar_distance: *id007
+    concrete_strength: *id008
+    yield_strength: *id009
+  expect_error: out_of_scope
+- id: R-6006-R3
+  title: Column shear above the bar force
+  kind: reject
+  source: Units are wrong.
+  inputs:
+    place: interior
+    top_steel: *id001
+    bottom_steel: *id002
+    column_shear:
+      value: 5000.0
+      unit: kN
+    axial_force: *id010
+    beam_width: *id004
+    column_width: *id005
+    column_depth: *id006
+    column_bar_distance: *id011
+    beam_bar_distance: *id007
+    concrete_strength: *id008
+    yield_strength: *id009
+  expect_error: invalid_value

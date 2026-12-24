@@ -1,0 +1,560 @@
+calculation: mechanical/R-3101
+cases:
+- id: R-3101-V1
+  title: Square slab with four simple edges
+  kind: hand_calculation
+  source: Thin plate theory by the method of Ritz with 225 polynomials, a different way than the series in the engine.
+  inputs:
+    span_a:
+      value: 4.0
+      unit: m
+    span_b:
+      value: 4.0
+      unit: m
+    thickness:
+      value: 120.0
+      unit: mm
+    dead_load:
+      value: 4.0
+      unit: kPa
+    live_load:
+      value: 2.0
+      unit: kPa
+    modulus:
+      value: 30000.0
+      unit: MPa
+    edge_left: simple
+    edge_right: simple
+    edge_bottom: simple
+    edge_top: simple
+    poisson:
+      value: 0.3
+      unit: '1'
+    pattern: 'no'
+  expect:
+    no_warnings: true
+    results:
+      moment_a:
+        value: 4.5970937
+        unit: kN*m/m
+        rel_tol: 0.001
+      moment_b:
+        value: 4.5970937
+        unit: kN*m/m
+        rel_tol: 0.001
+      deflection:
+        value: 1.31439678
+        unit: mm
+        rel_tol: 0.001
+      aspect_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      span_deflection:
+        value: 3043.2211
+        unit: '1'
+        rel_tol: 0.001
+- id: R-3101-V2
+  title: Square slab with four fixed edges
+  kind: hand_calculation
+  source: Thin plate theory by the method of Ritz with 225 polynomials, a different way than the series in the engine.
+  inputs:
+    span_a:
+      value: 4.0
+      unit: m
+    span_b:
+      value: 4.0
+      unit: m
+    thickness:
+      value: 120.0
+      unit: mm
+    dead_load:
+      value: 4.0
+      unit: kPa
+    live_load:
+      value: 2.0
+      unit: kPa
+    modulus:
+      value: 30000.0
+      unit: MPa
+    edge_left: fixed
+    edge_right: fixed
+    edge_bottom: fixed
+    edge_top: fixed
+    poisson:
+      value: 0.3
+      unit: '1'
+    pattern: 'no'
+  expect:
+    no_warnings: true
+    results:
+      moment_a:
+        value: 2.19888837
+        unit: kN*m/m
+        rel_tol: 0.001
+      moment_b:
+        value: 2.19888837
+        unit: kN*m/m
+        rel_tol: 0.001
+      deflection:
+        value: 0.409401026
+        unit: mm
+        rel_tol: 0.001
+      aspect_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      span_deflection:
+        value: 9770.37122
+        unit: '1'
+        rel_tol: 0.001
+      support_left:
+        value: 4.92844244
+        unit: kN*m/m
+        rel_tol: 0.002
+      support_right:
+        value: 4.9284353
+        unit: kN*m/m
+        rel_tol: 0.002
+      support_bottom:
+        value: 4.92844244
+        unit: kN*m/m
+        rel_tol: 0.002
+      support_top:
+        value: 4.9284353
+        unit: kN*m/m
+        rel_tol: 0.002
+- id: R-3101-V3
+  title: Inner panel with pattern load
+  kind: hand_calculation
+  source: Thin plate theory by the method of Ritz with 225 polynomials, a different way than the series in the engine.
+  inputs:
+    span_a:
+      value: 4.2
+      unit: m
+    span_b:
+      value: 5.4
+      unit: m
+    thickness:
+      value: 130.0
+      unit: mm
+    dead_load:
+      value: 4.8
+      unit: kPa
+    live_load:
+      value: 3.5
+      unit: kPa
+    modulus:
+      value: 30000.0
+      unit: MPa
+    edge_left: fixed
+    edge_right: fixed
+    edge_bottom: fixed
+    edge_top: fixed
+  expect:
+    no_warnings: true
+    results:
+      moment_a:
+        value: 5.59214814
+        unit: kN*m/m
+        rel_tol: 0.001
+      moment_b:
+        value: 3.62029861
+        unit: kN*m/m
+        rel_tol: 0.001
+      deflection:
+        value: 1.2707411
+        unit: mm
+        rel_tol: 0.001
+      aspect_ratio:
+        value: 1.28571429
+        unit: '1'
+        rel_tol: 1.0e-06
+      span_deflection:
+        value: 3305.15791
+        unit: '1'
+        rel_tol: 0.001
+      support_left:
+        value: 9.96918144
+        unit: kN*m/m
+        rel_tol: 0.002
+      support_right:
+        value: 9.96916722
+        unit: kN*m/m
+        rel_tol: 0.002
+      support_bottom:
+        value: 8.23161891
+        unit: kN*m/m
+        rel_tol: 0.002
+      support_top:
+        value: 8.23160626
+        unit: kN*m/m
+        rel_tol: 0.002
+- id: R-3101-V4
+  title: Corner panel
+  kind: hand_calculation
+  source: Thin plate theory by the method of Ritz with 225 polynomials, a different way than the series in the engine.
+  inputs:
+    span_a:
+      value: 4.5
+      unit: m
+    span_b:
+      value: 3.6
+      unit: m
+    thickness:
+      value: 110.0
+      unit: mm
+    dead_load:
+      value: 4.2
+      unit: kPa
+    live_load:
+      value: 2.5
+      unit: kPa
+    modulus:
+      value: 28000.0
+      unit: MPa
+    edge_left: fixed
+    edge_right: simple
+    edge_bottom: fixed
+    edge_top: simple
+  expect:
+    no_warnings: true
+    results:
+      moment_a:
+        value: 2.79040672
+        unit: kN*m/m
+        rel_tol: 0.001
+      moment_b:
+        value: 4.0348119
+        unit: kN*m/m
+        rel_tol: 0.001
+      deflection:
+        value: 1.29133119
+        unit: mm
+        rel_tol: 0.001
+      aspect_ratio:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      span_deflection:
+        value: 2787.82083
+        unit: '1'
+        rel_tol: 0.001
+      support_left:
+        value: 6.69396709
+        unit: kN*m/m
+        rel_tol: 0.002
+      support_bottom:
+        value: 7.80690605
+        unit: kN*m/m
+        rel_tol: 0.002
+- id: R-3101-V5
+  title: Edge panel, three edges fixed
+  kind: hand_calculation
+  source: Thin plate theory by the method of Ritz with 225 polynomials, a different way than the series in the engine.
+  inputs:
+    span_a:
+      value: 3.9
+      unit: m
+    span_b:
+      value: 6.0
+      unit: m
+    thickness:
+      value: 120.0
+      unit: mm
+    dead_load:
+      value: 4.5
+      unit: kPa
+    live_load:
+      value: 2.0
+      unit: kPa
+    modulus:
+      value: 30000.0
+      unit: MPa
+    edge_left: fixed
+    edge_right: fixed
+    edge_bottom: simple
+    edge_top: fixed
+  expect:
+    no_warnings: true
+    results:
+      moment_a:
+        value: 4.45286791
+        unit: kN*m/m
+        rel_tol: 0.001
+      moment_b:
+        value: 2.08104695
+        unit: kN*m/m
+        rel_tol: 0.001
+      deflection:
+        value: 1.08202277
+        unit: mm
+        rel_tol: 0.001
+      aspect_ratio:
+        value: 1.53846154
+        unit: '1'
+        rel_tol: 1.0e-06
+      span_deflection:
+        value: 3604.36037
+        unit: '1'
+        rel_tol: 0.001
+      support_left:
+        value: 7.93423968
+        unit: kN*m/m
+        rel_tol: 0.002
+      support_right:
+        value: 7.93422831
+        unit: kN*m/m
+        rel_tol: 0.002
+      support_top:
+        value: 5.65184126
+        unit: kN*m/m
+        rel_tol: 0.002
+- id: R-3101-V6
+  title: Two opposite edges fixed
+  kind: hand_calculation
+  source: Thin plate theory by the method of Ritz with 225 polynomials, a different way than the series in the engine.
+  inputs:
+    span_a:
+      value: 5.0
+      unit: m
+    span_b:
+      value: 4.0
+      unit: m
+    thickness:
+      value: 140.0
+      unit: mm
+    dead_load:
+      value: 5.0
+      unit: kPa
+    live_load:
+      value: 4.0
+      unit: kPa
+    modulus:
+      value: 30000.0
+      unit: MPa
+    edge_left: simple
+    edge_right: simple
+    edge_bottom: fixed
+    edge_top: fixed
+    pattern: 'no'
+  expect:
+    no_warnings: true
+    results:
+      moment_a:
+        value: 2.6886451
+        unit: kN*m/m
+        rel_tol: 0.001
+      moment_b:
+        value: 5.34938338
+        unit: kN*m/m
+        rel_tol: 0.001
+      deflection:
+        value: 0.735452632
+        unit: mm
+        rel_tol: 0.001
+      aspect_ratio:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      span_deflection:
+        value: 5438.8275
+        unit: '1'
+        rel_tol: 0.001
+      support_bottom:
+        value: 11.2662324
+        unit: kN*m/m
+        rel_tol: 0.002
+      support_top:
+        value: 11.2662162
+        unit: kN*m/m
+        rel_tol: 0.002
+- id: R-3101-B1
+  title: Side ratio of four
+  kind: boundary
+  source: Thin plate theory by the method of Ritz with 225 polynomials, a different way than the series in the engine.
+  inputs:
+    span_a:
+      value: 3.0
+      unit: m
+    span_b:
+      value: 12.0
+      unit: m
+    thickness:
+      value: 100.0
+      unit: mm
+    dead_load:
+      value: 3.7
+      unit: kPa
+    live_load:
+      value: 2.0
+      unit: kPa
+    modulus:
+      value: 30000.0
+      unit: MPa
+    edge_left: fixed
+    edge_right: fixed
+    edge_bottom: fixed
+    edge_top: fixed
+    pattern: 'no'
+  expect:
+    warnings:
+    - one_way
+    results:
+      moment_a:
+        value: 2.14403017
+        unit: kN*m/m
+        rel_tol: 0.001
+      moment_b:
+        value: 0.759858264
+        unit: kN*m/m
+        rel_tol: 0.001
+      deflection:
+        value: 0.462943883
+        unit: mm
+        rel_tol: 0.001
+      aspect_ratio:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      span_deflection:
+        value: 6480.26707
+        unit: '1'
+        rel_tol: 0.001
+      support_left:
+        value: 4.2951057
+        unit: kN*m/m
+        rel_tol: 0.002
+      support_right:
+        value: 4.29509946
+        unit: kN*m/m
+        rel_tol: 0.002
+      support_bottom:
+        value: 2.91872306
+        unit: kN*m/m
+        rel_tol: 0.002
+      support_top:
+        value: 2.91870937
+        unit: kN*m/m
+        rel_tol: 0.002
+- id: R-3101-B2
+  title: Thick slab
+  kind: boundary
+  source: Thin plate theory by the method of Ritz with 225 polynomials, a different way than the series in the engine.
+  inputs:
+    span_a:
+      value: 3.0
+      unit: m
+    span_b:
+      value: 3.0
+      unit: m
+    thickness:
+      value: 320.0
+      unit: mm
+    dead_load:
+      value: 9.0
+      unit: kPa
+    live_load:
+      value: 20.0
+      unit: kPa
+    modulus:
+      value: 30000.0
+      unit: MPa
+    edge_left: fixed
+    edge_right: simple
+    edge_bottom: simple
+    edge_top: simple
+    pattern: 'no'
+  expect:
+    warnings:
+    - thick_slab
+    results:
+      moment_a:
+        value: 10.1803244
+        unit: kN*m/m
+        rel_tol: 0.001
+      moment_b:
+        value: 8.29410001
+        unit: kN*m/m
+        rel_tol: 0.001
+      deflection:
+        value: 0.0786415275
+        unit: mm
+        rel_tol: 0.001
+      aspect_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      span_deflection:
+        value: 38147.7839
+        unit: '1'
+        rel_tol: 0.001
+      support_left:
+        value: 21.891962
+        unit: kN*m/m
+        rel_tol: 0.002
+- id: R-3101-R1
+  title: Side ratio above four
+  kind: reject
+  source: The slab is a one-way slab.
+  inputs:
+    span_a: &id001
+      value: 4.0
+      unit: m
+    span_b:
+      value: 17.0
+      unit: m
+    thickness: &id002
+      value: 120.0
+      unit: mm
+    dead_load: &id005
+      value: 4.0
+      unit: kPa
+    live_load: &id006
+      value: 2.0
+      unit: kPa
+    modulus: &id003
+      value: 30000.0
+      unit: MPa
+    edge_left: simple
+    edge_right: simple
+    edge_bottom: simple
+    edge_top: simple
+  expect_error: out_of_scope
+- id: R-3101-R2
+  title: No load
+  kind: reject
+  source: There is nothing to work out.
+  inputs:
+    span_a: *id001
+    span_b: &id004
+      value: 4.0
+      unit: m
+    thickness: *id002
+    dead_load:
+      value: 0.0
+      unit: kPa
+    live_load:
+      value: 0.0
+      unit: kPa
+    modulus: *id003
+    edge_left: simple
+    edge_right: simple
+    edge_bottom: simple
+    edge_top: simple
+  expect_error: invalid_value
+- id: R-3101-R3
+  title: Edge not given
+  kind: reject
+  source: Each edge must be named.
+  inputs:
+    span_a: *id001
+    span_b: *id004
+    thickness: *id002
+    dead_load: *id005
+    live_load: *id006
+    modulus: *id003
+    edge_left: simple
+    edge_right: simple
+    edge_bottom: simple
+  expect_error: missing_input

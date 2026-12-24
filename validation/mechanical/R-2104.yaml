@@ -1,0 +1,587 @@
+calculation: mechanical/R-2104
+cases:
+- id: R-2104-V1
+  title: Haunch of a cantilever, 10 degrees
+  kind: hand_calculation
+  source: Moment of the stirrups summed in 300 strips. GB/T 50010-2010 (2024 edition), 6.3.8.
+  inputs:
+    concrete: C30
+    steel: HRB400
+    stirrup_steel: HRB400
+    load_kind: general
+    shear:
+      value: 320.0
+      unit: kN
+    moment:
+      value: 260.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 600.0
+      unit: mm
+    steel_area:
+      value: 1900.0
+      unit: mm**2
+    stirrup_diameter:
+      value: 8.0
+      unit: mm
+    spacing:
+      value: 150.0
+      unit: mm
+    slope:
+      value: 10.0
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 82.8054054
+        unit: percent
+        rel_tol: 1.0e-06
+      capacity:
+        value: 386.448202
+        unit: kN
+        rel_tol: 1.0e-06
+      concrete_share:
+        value: 180.18
+        unit: kN
+        rel_tol: 1.0e-06
+      stirrup_share:
+        value: 144.764589
+        unit: kN
+        rel_tol: 1.0e-06
+      slope_share:
+        value: 61.5036121
+        unit: kN
+        rel_tol: 1.0e-06
+      level_capacity:
+        value: 324.944589
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 643.5
+        unit: kN
+        rel_tol: 1.0e-06
+      stirrup_ratio:
+        value: 0.223402144
+        unit: percent
+        rel_tol: 1.0e-06
+      least_stirrup_ratio:
+        value: 0.0953333333
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_steel:
+        value: 362.57587
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: R-2104-V2
+  title: Point load near the support
+  kind: hand_calculation
+  source: Moment of the stirrups summed in 300 strips. GB/T 50010-2010 (2024 edition), 6.3.8.
+  inputs:
+    concrete: C40
+    steel: HRB400
+    stirrup_steel: HRB400
+    load_kind: concentrated
+    shear:
+      value: 400.0
+      unit: kN
+    moment:
+      value: 300.0
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    effective_depth:
+      value: 700.0
+      unit: mm
+    steel_area:
+      value: 2500.0
+      unit: mm**2
+    stirrup_diameter:
+      value: 10.0
+      unit: mm
+    spacing:
+      value: 150.0
+      unit: mm
+    slope:
+      value: 8.0
+      unit: deg
+    shear_span:
+      value: 1400.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 82.9730548
+        unit: percent
+        rel_tol: 1.0e-06
+      capacity:
+        value: 482.084215
+        unit: kN
+        rel_tol: 1.0e-06
+      concrete_share:
+        value: 174.5625
+        unit: kN
+        rel_tol: 1.0e-06
+      stirrup_share:
+        value: 263.893783
+        unit: kN
+        rel_tol: 1.0e-06
+      slope_share:
+        value: 43.6279325
+        unit: kN
+        rel_tol: 1.0e-06
+      level_capacity:
+        value: 438.456283
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 835.625
+        unit: kN
+        rel_tol: 1.0e-06
+      stirrup_ratio:
+        value: 0.41887902
+        unit: percent
+        rel_tol: 1.0e-06
+      least_stirrup_ratio:
+        value: 0.114
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_steel:
+        value: 721.466538
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: R-2104-V3
+  title: Few bars, they yield
+  kind: hand_calculation
+  source: Moment of the stirrups summed in 300 strips. GB/T 50010-2010 (2024 edition), 6.3.8.
+  inputs:
+    concrete: C30
+    steel: HRB400
+    stirrup_steel: HRB400
+    load_kind: general
+    shear:
+      value: 300.0
+      unit: kN
+    moment:
+      value: 500.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 500.0
+      unit: mm
+    steel_area:
+      value: 600.0
+      unit: mm**2
+    stirrup_diameter:
+      value: 8.0
+      unit: mm
+    spacing:
+      value: 150.0
+      unit: mm
+    slope:
+      value: 20.0
+      unit: deg
+  expect:
+    warnings:
+    - bars_yield
+    results:
+      utilization:
+        value: 87.0414164
+        unit: percent
+        rel_tol: 1.0e-06
+      capacity:
+        value: 344.663509
+        unit: kN
+        rel_tol: 1.0e-06
+      concrete_share:
+        value: 150.15
+        unit: kN
+        rel_tol: 1.0e-06
+      stirrup_share:
+        value: 120.637158
+        unit: kN
+        rel_tol: 1.0e-06
+      slope_share:
+        value: 73.876351
+        unit: kN
+        rel_tol: 1.0e-06
+      level_capacity:
+        value: 270.787158
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 536.25
+        unit: kN
+        rel_tol: 1.0e-06
+      stirrup_ratio:
+        value: 0.223402144
+        unit: percent
+        rel_tol: 1.0e-06
+      least_stirrup_ratio:
+        value: 0.0953333333
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_steel:
+        value: 422.075828
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: R-2104-V4
+  title: Not enough stirrups
+  kind: hand_calculation
+  source: Moment of the stirrups summed in 300 strips. GB/T 50010-2010 (2024 edition), 6.3.8.
+  inputs:
+    concrete: C30
+    steel: HRB400
+    stirrup_steel: HRB400
+    load_kind: general
+    shear:
+      value: 500.0
+      unit: kN
+    moment:
+      value: 200.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 600.0
+      unit: mm
+    steel_area:
+      value: 1900.0
+      unit: mm**2
+    stirrup_diameter:
+      value: 8.0
+      unit: mm
+    spacing:
+      value: 200.0
+      unit: mm
+    slope:
+      value: 10.0
+      unit: deg
+  expect:
+    warnings:
+    - too_few_stirrups
+    results:
+      utilization:
+        value: 148.700503
+        unit: percent
+        rel_tol: 1.0e-06
+      capacity:
+        value: 336.246342
+        unit: kN
+        rel_tol: 1.0e-06
+      concrete_share:
+        value: 180.18
+        unit: kN
+        rel_tol: 1.0e-06
+      stirrup_share:
+        value: 108.573442
+        unit: kN
+        rel_tol: 1.0e-06
+      slope_share:
+        value: 47.4928997
+        unit: kN
+        rel_tol: 1.0e-06
+      level_capacity:
+        value: 288.753442
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 643.5
+        unit: kN
+        rel_tol: 1.0e-06
+      stirrup_ratio:
+        value: 0.167551608
+        unit: percent
+        rel_tol: 1.0e-06
+      least_stirrup_ratio:
+        value: 0.0953333333
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_steel:
+        value: 1260.77361
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: R-2104-B1
+  title: Level beam
+  kind: boundary
+  source: Moment of the stirrups summed in 300 strips. GB/T 50010-2010 (2024 edition), 6.3.8.
+  inputs:
+    concrete: C30
+    steel: HRB400
+    stirrup_steel: HRB400
+    load_kind: general
+    shear:
+      value: 250.0
+      unit: kN
+    moment:
+      value: 200.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 600.0
+      unit: mm
+    steel_area:
+      value: 1900.0
+      unit: mm**2
+    stirrup_diameter:
+      value: 8.0
+      unit: mm
+    spacing:
+      value: 150.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 76.9361941
+        unit: percent
+        rel_tol: 1.0e-06
+      capacity:
+        value: 324.944589
+        unit: kN
+        rel_tol: 1.0e-06
+      concrete_share:
+        value: 180.18
+        unit: kN
+        rel_tol: 1.0e-06
+      stirrup_share:
+        value: 144.764589
+        unit: kN
+        rel_tol: 1.0e-06
+      slope_share:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      level_capacity:
+        value: 324.944589
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 643.5
+        unit: kN
+        rel_tol: 1.0e-06
+      stirrup_ratio:
+        value: 0.223402144
+        unit: percent
+        rel_tol: 1.0e-06
+      least_stirrup_ratio:
+        value: 0.0953333333
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_steel:
+        value: 323.240741
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: R-2104-B2
+  title: No moment, the slope gives nothing
+  kind: boundary
+  source: Moment of the stirrups summed in 300 strips. GB/T 50010-2010 (2024 edition), 6.3.8.
+  inputs:
+    concrete: C30
+    steel: HRB400
+    stirrup_steel: HRB400
+    load_kind: general
+    shear:
+      value: 150.0
+      unit: kN
+    moment:
+      value: 0.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 600.0
+      unit: mm
+    steel_area:
+      value: 1900.0
+      unit: mm**2
+    stirrup_diameter:
+      value: 8.0
+      unit: mm
+    spacing:
+      value: 150.0
+      unit: mm
+    slope:
+      value: 10.0
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 46.1617164
+        unit: percent
+        rel_tol: 1.0e-06
+      capacity:
+        value: 324.944589
+        unit: kN
+        rel_tol: 1.0e-06
+      concrete_share:
+        value: 180.18
+        unit: kN
+        rel_tol: 1.0e-06
+      stirrup_share:
+        value: 144.764589
+        unit: kN
+        rel_tol: 1.0e-06
+      slope_share:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      level_capacity:
+        value: 324.944589
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 643.5
+        unit: kN
+        rel_tol: 1.0e-06
+      stirrup_ratio:
+        value: 0.223402144
+        unit: percent
+        rel_tol: 1.0e-06
+      least_stirrup_ratio:
+        value: 0.0953333333
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2104-B3
+  title: Section too small
+  kind: boundary
+  source: Moment of the stirrups summed in 300 strips. GB/T 50010-2010 (2024 edition), 6.3.8.
+  inputs:
+    concrete: C30
+    steel: HRB400
+    stirrup_steel: HRB400
+    load_kind: general
+    shear:
+      value: 700.0
+      unit: kN
+    moment:
+      value: 400.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 600.0
+      unit: mm
+    steel_area:
+      value: 3000.0
+      unit: mm**2
+    stirrup_diameter:
+      value: 12.0
+      unit: mm
+    spacing:
+      value: 100.0
+      unit: mm
+    slope:
+      value: 10.0
+      unit: deg
+  expect:
+    warnings:
+    - section_too_small
+    results:
+      utilization:
+        value: 108.780109
+        unit: percent
+        rel_tol: 1.0e-06
+      capacity:
+        value: 643.5
+        unit: kN
+        rel_tol: 1.0e-06
+      concrete_share:
+        value: 180.18
+        unit: kN
+        rel_tol: 1.0e-06
+      stirrup_share:
+        value: 488.580489
+        unit: kN
+        rel_tol: 1.0e-06
+      slope_share:
+        value: 77.1989859
+        unit: kN
+        rel_tol: 1.0e-06
+      level_capacity:
+        value: 643.5
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 643.5
+        unit: kN
+        rel_tol: 1.0e-06
+      stirrup_ratio:
+        value: 0.753982237
+        unit: percent
+        rel_tol: 1.0e-06
+      least_stirrup_ratio:
+        value: 0.0953333333
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_steel:
+        value: 2049.17136
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: R-2104-R1
+  title: Point load without its distance
+  kind: reject
+  source: shear_span is needed.
+  inputs:
+    concrete: C30
+    steel: HRB400
+    stirrup_steel: HRB400
+    load_kind: concentrated
+    shear: &id001
+      value: 320.0
+      unit: kN
+    moment: &id002
+      value: 260.0
+      unit: kN*m
+    width: &id003
+      value: 300.0
+      unit: mm
+    effective_depth: &id004
+      value: 600.0
+      unit: mm
+    steel_area: &id005
+      value: 1900.0
+      unit: mm**2
+    stirrup_diameter: &id006
+      value: 8.0
+      unit: mm
+    spacing: &id007
+      value: 150.0
+      unit: mm
+    slope:
+      value: 10.0
+      unit: deg
+  expect_error: missing_input
+- id: R-2104-R2
+  title: Slope too steep
+  kind: reject
+  source: 45 degrees is the end of the range.
+  inputs:
+    concrete: C30
+    steel: HRB400
+    stirrup_steel: HRB400
+    load_kind: general
+    shear: *id001
+    moment: *id002
+    width: *id003
+    effective_depth: *id004
+    steel_area: *id005
+    stirrup_diameter: *id006
+    spacing: *id007
+    slope:
+      value: 50.0
+      unit: deg
+  expect_error: out_of_scope

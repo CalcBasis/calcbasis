@@ -1,0 +1,14 @@
+---
+/** Section of a prestressed beam with the stresses at the smallest and at the largest moment. Slots: y1, y2, s1a, s1b, s2b, p. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="The moment goes up and down, and the stresses swing between the two lines. Left of the axis the concrete is pressed.">
+  <Defs />
+  <path d="M30 24 H130 V50 H96 V176 H118 V212 H42 V176 H64 V50 H30 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.5" /><circle cx="66" cy="196" r="5" fill="#2f6f8f" /><circle cx="80" cy="196" r="5" fill="#2f6f8f" /><circle cx="94" cy="196" r="5" fill="#2f6f8f" /><path d="M20 112 H146" stroke="#14232b" stroke-width="1" stroke-dasharray="6 4" />
+  <path d="M330 24 V212" stroke="#14232b" stroke-width="1.5" /><path d="M300 24 L210 212 M220 24 L318 212" stroke="#b93a0a" stroke-width="2.5" /><path d="M300 24 L261.7 104 L220 24 Z M210 212 L261.7 104 L318 212 Z" fill="#e8c9b8" opacity="0.6" /><path d="M330 24 H220 M330 212 H210" stroke="#14232b" stroke-width="1" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M134 24 H170 M122 212 H170" /><line x1="160" y1="26" x2="160" y2="110" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="160" y1="114" x2="160" y2="210" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.y2} x={170} y={72} /><Sym s={l.y1} x={170} y={166} /><Sym s={l.s2b} x={206} y={12} /><Sym s={l.s1a} x={196} y={230} /><Sym s={l.s1b} x={310} y={230} /></g>
+</svg>

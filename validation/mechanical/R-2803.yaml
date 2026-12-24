@@ -1,0 +1,504 @@
+calculation: mechanical/R-2803
+cases:
+- id: R-2803-V1
+  title: Grade two, usual beam
+  kind: hand_calculation
+  source: 'GB 55008, 4.4.8, and GB/T 50010, 11.3.6 to 11.3.9: l_d = 1.5·600; s = min(150, 160, 100); 65·1.43/360 = 0.258 % is below 0.30 %; least stirrups 0.28·1.43/360.'
+  inputs:
+    seismic_grade: two
+    concrete: C30
+    steel: HRB400
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    top_steel:
+      value: 1900.0
+      unit: mm**2
+    bottom_steel:
+      value: 1140.0
+      unit: mm**2
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    stirrup_diameter:
+      value: 8.0
+      unit: mm
+    spacing:
+      value: 100.0
+      unit: mm
+    legs:
+      value: 2.0
+      unit: '1'
+    leg_distance:
+      value: 180.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      dense_length:
+        value: 900.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_diameter:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-06
+      depth_ratio:
+        value: 0.136663337
+        unit: '1'
+        rel_tol: 1.0e-06
+      depth_limit:
+        value: 0.35
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_top_steel:
+        value: 450.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bottom_share:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_bottom_share:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      through_steel:
+        value: 475.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      largest_leg_distance:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_stirrup_ratio:
+        value: 0.111222222
+        unit: percent
+        rel_tol: 1.0e-06
+      stirrup_ratio:
+        value: 0.40212386
+        unit: percent
+        rel_tol: 1.0e-06
+      outer_spacing:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2803-V2
+  title: Grade one, strong concrete
+  kind: hand_calculation
+  source: 'GB 55008, 4.4.8, and GB/T 50010, 11.3.6 to 11.3.9: l_d = 2·700; s = min(175, 6·25, 100); 80·1.71/360 = 0.38 % is below 0.40 %.'
+  inputs:
+    seismic_grade: one
+    concrete: C40
+    steel: HRB400
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 700.0
+      unit: mm
+    effective_depth:
+      value: 640.0
+      unit: mm
+    top_steel:
+      value: 2945.0
+      unit: mm**2
+    bottom_steel:
+      value: 1964.0
+      unit: mm**2
+    bar_diameter:
+      value: 25.0
+      unit: mm
+    stirrup_diameter:
+      value: 10.0
+      unit: mm
+    spacing:
+      value: 100.0
+      unit: mm
+    legs:
+      value: 4.0
+      unit: '1'
+    leg_distance:
+      value: 90.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      dense_length:
+        value: 1400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_top_steel:
+        value: 840.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      depth_ratio:
+        value: 0.096302356
+        unit: '1'
+        rel_tol: 1.0e-06
+      depth_limit:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      through_steel:
+        value: 736.25
+        unit: mm**2
+        rel_tol: 1.0e-06
+      largest_leg_distance:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_diameter:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2803-V3
+  title: Grade three with thin bars
+  kind: hand_calculation
+  source: 'GB 55008, 4.4.8, and GB/T 50010, 11.3.6 to 11.3.9: s = min(400/4, 8·16, 150); l_d = 1.5·400 = 600.'
+  inputs:
+    seismic_grade: three
+    concrete: C30
+    steel: HRB400
+    width:
+      value: 200.0
+      unit: mm
+    height:
+      value: 400.0
+      unit: mm
+    effective_depth:
+      value: 360.0
+      unit: mm
+    top_steel:
+      value: 804.0
+      unit: mm**2
+    bottom_steel:
+      value: 402.0
+      unit: mm**2
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    stirrup_diameter:
+      value: 8.0
+      unit: mm
+    spacing:
+      value: 100.0
+      unit: mm
+    legs:
+      value: 2.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      dense_length:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      through_steel:
+        value: 226.194671
+        unit: mm**2
+        rel_tol: 1.0e-06
+      top_ratio:
+        value: 1.11666667
+        unit: percent
+        rel_tol: 1.0e-06
+      outer_spacing:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2803-B1
+  title: More than 2 % of bars
+  kind: boundary
+  source: 'GB 55008, 4.4.8, and GB/T 50010, 11.3.6 to 11.3.9: the stirrups must be 2 mm thicker.'
+  inputs:
+    seismic_grade: two
+    concrete: C30
+    steel: HRB400
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 550.0
+      unit: mm
+    top_steel:
+      value: 2945.0
+      unit: mm**2
+    bottom_steel:
+      value: 1900.0
+      unit: mm**2
+    bar_diameter:
+      value: 25.0
+      unit: mm
+    stirrup_diameter:
+      value: 8.0
+      unit: mm
+    spacing:
+      value: 100.0
+      unit: mm
+    legs:
+      value: 2.0
+      unit: '1'
+  expect:
+    warnings:
+    - thin_stirrup
+    results:
+      least_diameter:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      top_ratio:
+        value: 2.14181818
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2803-B2
+  title: Thick stirrups with four legs
+  kind: boundary
+  source: 'GB 55008, 4.4.8, and GB/T 50010, 11.3.6 to 11.3.9: above 12 mm with four legs at most 150 mm apart grade one may use 150 mm.'
+  inputs:
+    seismic_grade: one
+    concrete: C30
+    steel: HRB400
+    width:
+      value: 500.0
+      unit: mm
+    height:
+      value: 800.0
+      unit: mm
+    effective_depth:
+      value: 730.0
+      unit: mm
+    top_steel:
+      value: 4000.0
+      unit: mm**2
+    bottom_steel:
+      value: 2500.0
+      unit: mm**2
+    bar_diameter:
+      value: 25.0
+      unit: mm
+    stirrup_diameter:
+      value: 14.0
+      unit: mm
+    spacing:
+      value: 150.0
+      unit: mm
+    legs:
+      value: 4.0
+      unit: '1'
+    leg_distance:
+      value: 140.0
+      unit: mm
+  expect:
+    results:
+      largest_spacing:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_leg_distance:
+        value: 280.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2803-B3
+  title: Shallow beam and few bars at the bottom
+  kind: boundary
+  source: 'GB 55008, 4.4.8, and GB/T 50010, 11.3.6 to 11.3.9: h/4 = 87.5 mm; l_d = 700 for grade one.'
+  inputs:
+    seismic_grade: one
+    concrete: C30
+    steel: HRB400
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 350.0
+      unit: mm
+    effective_depth:
+      value: 310.0
+      unit: mm
+    top_steel:
+      value: 1900.0
+      unit: mm**2
+    bottom_steel:
+      value: 600.0
+      unit: mm**2
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    stirrup_diameter:
+      value: 10.0
+      unit: mm
+    spacing:
+      value: 100.0
+      unit: mm
+    legs:
+      value: 2.0
+      unit: '1'
+  expect:
+    warnings:
+    - too_deep
+    - weak_bottom
+    - spacing_too_large
+    results:
+      largest_spacing:
+        value: 87.5
+        unit: mm
+        rel_tol: 1.0e-06
+      dense_length:
+        value: 700.0
+        unit: mm
+        rel_tol: 1.0e-06
+      depth_ratio:
+        value: 0.351906158
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-2803-B4
+  title: Grade four at the least length
+  kind: boundary
+  source: 'GB 55008, 4.4.8, and GB/T 50010, 11.3.6 to 11.3.9: 1.5·300 is below 500 mm; no limit for the depth.'
+  inputs:
+    seismic_grade: four
+    concrete: C30
+    steel: HRB400
+    width:
+      value: 200.0
+      unit: mm
+    height:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 260.0
+      unit: mm
+    top_steel:
+      value: 157.0
+      unit: mm**2
+    bottom_steel:
+      value: 0.0
+      unit: mm**2
+    bar_diameter:
+      value: 10.0
+      unit: mm
+    stirrup_diameter:
+      value: 6.0
+      unit: mm
+    spacing:
+      value: 75.0
+      unit: mm
+    legs:
+      value: 2.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      dense_length:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_diameter:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_top_steel:
+        value: 150.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      largest_leg_distance:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 75.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2803-R1
+  title: Effective depth above the height
+  kind: reject
+  source: h_0 must be below h.
+  inputs:
+    seismic_grade: two
+    concrete: C30
+    steel: HRB400
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 650.0
+      unit: mm
+    top_steel:
+      value: 1900.0
+      unit: mm**2
+    bottom_steel:
+      value: 1140.0
+      unit: mm**2
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    stirrup_diameter:
+      value: 8.0
+      unit: mm
+    spacing:
+      value: 100.0
+      unit: mm
+    legs:
+      value: 2.0
+      unit: '1'
+  expect_error: invalid_value
+- id: R-2803-R2
+  title: Unknown grade
+  kind: reject
+  source: There are four grades.
+  inputs:
+    seismic_grade: five
+    concrete: C30
+    steel: HRB400
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    top_steel:
+      value: 1900.0
+      unit: mm**2
+    bottom_steel:
+      value: 1140.0
+      unit: mm**2
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    stirrup_diameter:
+      value: 8.0
+      unit: mm
+    spacing:
+      value: 100.0
+      unit: mm
+    legs:
+      value: 2.0
+      unit: '1'
+  expect_error: invalid_value

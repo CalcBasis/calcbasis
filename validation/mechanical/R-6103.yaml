@@ -1,0 +1,407 @@
+calculation: mechanical/R-6103
+cases:
+- id: R-6103-V1
+  title: Column of 600 mm, slab of 250 mm
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), 11.9.5. Legs counted by adding them one by one.
+  inputs:
+    column_width:
+      value: 600.0
+      unit: mm
+    thickness:
+      value: 250.0
+      unit: mm
+    strip_top_steel:
+      value: 6000.0
+      unit: mm**2
+    top_steel:
+      value: 3500.0
+      unit: mm**2
+    bottom_steel:
+      value: 1900.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      largest_width:
+        value: 1350.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_top_steel:
+        value: 3000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_bottom_steel:
+        value: 1750.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      dense_zone:
+        value: 750.0
+        unit: mm
+        rel_tol: 1.0e-06
+      dense_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      spacing:
+        value: 187.5
+        unit: mm
+        rel_tol: 1.0e-06
+      dense_legs:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      legs:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stirrup_diameter:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 85.7142857
+        unit: percent
+        rel_tol: 1.0e-06
+      bottom_utilization:
+        value: 92.1052632
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-6103-V2
+  title: Chosen width
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), 11.9.5. Legs counted by adding them one by one.
+  inputs:
+    column_width:
+      value: 500.0
+      unit: mm
+    thickness:
+      value: 200.0
+      unit: mm
+    strip_top_steel:
+      value: 4500.0
+      unit: mm**2
+    beam_width:
+      value: 900.0
+      unit: mm
+    cover:
+      value: 40.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      largest_width:
+        value: 1100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_top_steel:
+        value: 2250.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_bottom_steel:
+        value: 1125.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      dense_zone:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      dense_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      spacing:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      dense_legs:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      legs:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stirrup_diameter:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-6103-V3
+  title: Thick slab
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), 11.9.5. Legs counted by adding them one by one.
+  inputs:
+    column_width:
+      value: 800.0
+      unit: mm
+    thickness:
+      value: 350.0
+      unit: mm
+    strip_top_steel:
+      value: 9000.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      largest_width:
+        value: 1850.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_top_steel:
+        value: 4500.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_bottom_steel:
+        value: 2250.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      dense_zone:
+        value: 1050.0
+        unit: mm
+        rel_tol: 1.0e-06
+      dense_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      spacing:
+        value: 262.5
+        unit: mm
+        rel_tol: 1.0e-06
+      dense_legs:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      legs:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stirrup_diameter:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-6103-B1
+  title: Width of exactly four gaps of 250 mm
+  kind: boundary
+  source: GB/T 50010-2010 (2024 edition), 11.9.5. Legs counted by adding them one by one.
+  inputs:
+    column_width:
+      value: 500.0
+      unit: mm
+    thickness:
+      value: 220.0
+      unit: mm
+    strip_top_steel:
+      value: 4500.0
+      unit: mm**2
+    beam_width:
+      value: 1060.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      largest_width:
+        value: 1160.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_top_steel:
+        value: 2250.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_bottom_steel:
+        value: 1125.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      dense_zone:
+        value: 660.0
+        unit: mm
+        rel_tol: 1.0e-06
+      dense_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      spacing:
+        value: 165.0
+        unit: mm
+        rel_tol: 1.0e-06
+      dense_legs:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      legs:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stirrup_diameter:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-6103-B2
+  title: Exactly half of the bars, at the top and at the bottom
+  kind: boundary
+  source: GB/T 50010-2010 (2024 edition), 11.9.5. Legs counted by adding them one by one.
+  inputs:
+    column_width:
+      value: 600.0
+      unit: mm
+    thickness:
+      value: 250.0
+      unit: mm
+    strip_top_steel:
+      value: 6000.0
+      unit: mm**2
+    top_steel:
+      value: 3000.0
+      unit: mm**2
+    bottom_steel:
+      value: 1500.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      largest_width:
+        value: 1350.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_top_steel:
+        value: 3000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_bottom_steel:
+        value: 1500.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      dense_zone:
+        value: 750.0
+        unit: mm
+        rel_tol: 1.0e-06
+      dense_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      spacing:
+        value: 187.5
+        unit: mm
+        rel_tol: 1.0e-06
+      dense_legs:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      legs:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stirrup_diameter:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      bottom_utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-6103-B3
+  title: Too wide and too few bars
+  kind: boundary
+  source: GB/T 50010-2010 (2024 edition), 11.9.5. Legs counted by adding them one by one.
+  inputs:
+    column_width:
+      value: 500.0
+      unit: mm
+    thickness:
+      value: 200.0
+      unit: mm
+    strip_top_steel:
+      value: 4500.0
+      unit: mm**2
+    beam_width:
+      value: 1200.0
+      unit: mm
+    top_steel:
+      value: 2000.0
+      unit: mm**2
+    bottom_steel:
+      value: 900.0
+      unit: mm**2
+  expect:
+    warnings:
+    - too_wide
+    - too_little_steel
+    - too_little_bottom_steel
+    results:
+      largest_width:
+        value: 1100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_top_steel:
+        value: 2250.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_bottom_steel:
+        value: 1000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      dense_zone:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      dense_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      spacing:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      dense_legs:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      legs:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stirrup_diameter:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 112.5
+        unit: percent
+        rel_tol: 1.0e-06
+      bottom_utilization:
+        value: 111.111111
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-6103-R1
+  title: Beam narrower than the column
+  kind: reject
+  source: It must be at least as wide.
+  inputs:
+    column_width:
+      value: 500.0
+      unit: mm
+    thickness:
+      value: 200.0
+      unit: mm
+    strip_top_steel:
+      value: 4500.0
+      unit: mm**2
+    beam_width:
+      value: 400.0
+      unit: mm
+  expect_error: invalid_value
+- id: R-6103-R2
+  title: No slab thickness
+  kind: reject
+  source: It is needed.
+  inputs:
+    column_width:
+      value: 500.0
+      unit: mm
+    strip_top_steel:
+      value: 4500.0
+      unit: mm**2
+  expect_error: missing_input

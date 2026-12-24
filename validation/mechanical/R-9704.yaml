@@ -1,0 +1,348 @@
+calculation: mechanical/R-9704
+cases:
+- id: R-9704-V1
+  title: Slab of 6 m, two levels of shores
+  kind: hand_calculation
+  source: By hand from GB 50666-2011, 4.5.2; floors solved stage by stage as equal springs. Without form weight this gives 2.25 for two levels, the known peak of the method.
+  inputs:
+    span:
+      value: 6.0
+      unit: m
+    shored_levels:
+      value: 2.0
+      unit: '1'
+    floor_weight:
+      value: 4.5
+      unit: kPa
+    form_weight:
+      value: 0.5
+      unit: kPa
+    member: slab
+    concrete: C30
+    present_strength:
+      value: 24.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      removal_strength:
+        value: 22.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      removal_share:
+        value: 75.0
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_ratio:
+        value: 2.41666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      steady_ratio:
+        value: 2.14814764
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_floor_load:
+        value: 13.375
+        unit: kPa
+        rel_tol: 1.0e-06
+      critical_age:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      ground_shore_load:
+        value: 12.5
+        unit: kPa
+        rel_tol: 1.0e-06
+      removal_utilization:
+        value: 93.75
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-9704-V2
+  title: Beam of 9 m, three levels of shores
+  kind: hand_calculation
+  source: By hand from GB 50666-2011, 4.5.2; floors solved stage by stage as equal springs. Without form weight this gives 2.25 for two levels, the known peak of the method.
+  inputs:
+    span:
+      value: 9.0
+      unit: m
+    shored_levels:
+      value: 3.0
+      unit: '1'
+    floor_weight:
+      value: 5.0
+      unit: kPa
+    form_weight:
+      value: 0.75
+      unit: kPa
+    member: beam
+    concrete: C40
+    present_strength:
+      value: 42.0
+      unit: MPa
+    floor_capacity:
+      value: 22.0
+      unit: kPa
+    strength_share:
+      value: 85.0
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      removal_strength:
+        value: 40.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      removal_share:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_ratio:
+        value: 2.63703704
+        unit: '1'
+        rel_tol: 1.0e-06
+      steady_ratio:
+        value: 2.22500003
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_floor_load:
+        value: 15.6851852
+        unit: kPa
+        rel_tol: 1.0e-06
+      critical_age:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      ground_shore_load:
+        value: 19.75
+        unit: kPa
+        rel_tol: 1.0e-06
+      removal_utilization:
+        value: 95.2380952
+        unit: percent
+        rel_tol: 1.0e-06
+      floor_utilization:
+        value: 83.8779956
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-9704-V3
+  title: 'No form weight: the known peak of 2.25'
+  kind: hand_calculation
+  source: By hand from GB 50666-2011, 4.5.2; floors solved stage by stage as equal springs. Without form weight this gives 2.25 for two levels, the known peak of the method.
+  inputs:
+    span:
+      value: 4.0
+      unit: m
+    shored_levels:
+      value: 2.0
+      unit: '1'
+    floor_weight:
+      value: 5.0
+      unit: kPa
+    form_weight:
+      value: 0.0
+      unit: kPa
+    member: slab
+    concrete: C30
+    work_load:
+      value: 0.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      removal_strength:
+        value: 22.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      removal_share:
+        value: 75.0
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_ratio:
+        value: 2.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      steady_ratio:
+        value: 1.99999952
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_floor_load:
+        value: 11.25
+        unit: kPa
+        rel_tol: 1.0e-06
+      critical_age:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      ground_shore_load:
+        value: 10.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: R-9704-B1
+  title: Slab of just 2 m, one level
+  kind: boundary
+  source: By hand from GB 50666-2011, 4.5.2; floors solved stage by stage as equal springs. Without form weight this gives 2.25 for two levels, the known peak of the method.
+  inputs:
+    span:
+      value: 2.0
+      unit: m
+    shored_levels:
+      value: 1.0
+      unit: '1'
+    floor_weight:
+      value: 3.0
+      unit: kPa
+    form_weight:
+      value: 0.5
+      unit: kPa
+    member: slab
+    concrete: C25
+  expect:
+    no_warnings: true
+    results:
+      removal_strength:
+        value: 12.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      removal_share:
+        value: 50.0
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_ratio:
+        value: 2.16666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      steady_ratio:
+        value: 2.16666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_floor_load:
+        value: 9.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      critical_age:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      ground_shore_load:
+        value: 6.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: R-9704-B2
+  title: Cantilever with weak concrete on a floor that is overloaded
+  kind: boundary
+  source: By hand from GB 50666-2011, 4.5.2; floors solved stage by stage as equal springs. Without form weight this gives 2.25 for two levels, the known peak of the method.
+  inputs:
+    span:
+      value: 1.5
+      unit: m
+    shored_levels:
+      value: 2.0
+      unit: '1'
+    floor_weight:
+      value: 4.5
+      unit: kPa
+    form_weight:
+      value: 0.5
+      unit: kPa
+    member: cantilever
+    concrete: C30
+    present_strength:
+      value: 25.0
+      unit: MPa
+    floor_capacity:
+      value: 12.0
+      unit: kPa
+    strength_share:
+      value: 70.0
+      unit: percent
+  expect:
+    warnings:
+    - keep_the_form
+    - floor_overloaded
+    results:
+      removal_strength:
+        value: 30.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      removal_share:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_ratio:
+        value: 2.41666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      steady_ratio:
+        value: 2.14814764
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_floor_load:
+        value: 13.375
+        unit: kPa
+        rel_tol: 1.0e-06
+      critical_age:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      ground_shore_load:
+        value: 12.5
+        unit: kPa
+        rel_tol: 1.0e-06
+      removal_utilization:
+        value: 120.0
+        unit: percent
+        rel_tol: 1.0e-06
+      floor_utilization:
+        value: 159.22619
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-9704-R1
+  title: Two and a half levels
+  kind: reject
+  source: Whole numbers only.
+  inputs:
+    span: &id001
+      value: 6.0
+      unit: m
+    shored_levels:
+      value: 2.5
+      unit: '1'
+    floor_weight: &id002
+      value: 4.5
+      unit: kPa
+    form_weight: &id003
+      value: 0.5
+      unit: kPa
+    member: slab
+    concrete: C30
+  expect_error: out_of_scope
+- id: R-9704-R2
+  title: Seven levels
+  kind: reject
+  source: The calculation goes up to six.
+  inputs:
+    span: *id001
+    shored_levels:
+      value: 7.0
+      unit: '1'
+    floor_weight: *id002
+    form_weight: *id003
+    member: slab
+    concrete: C30
+  expect_error: out_of_scope
+- id: R-9704-R3
+  title: Floor without weight
+  kind: reject
+  source: The weight is needed.
+  inputs:
+    span: *id001
+    shored_levels:
+      value: 2.0
+      unit: '1'
+    floor_weight:
+      value: 0.0
+      unit: kPa
+    form_weight: *id003
+    member: slab
+    concrete: C30
+  expect_error: out_of_scope

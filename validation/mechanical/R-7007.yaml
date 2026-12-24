@@ -1,0 +1,482 @@
+calculation: mechanical/R-7007
+cases:
+- id: R-7007-V1
+  title: Post-tensioned beam
+  kind: hand_calculation
+  source: 40 + 90 = 130, 48.8 + 120 = 168.8, together 298.8 MPa.
+  inputs:
+    method: post_tensioned
+    control_stress:
+      value: 1395.0
+      unit: MPa
+    slip_loss:
+      value: 40.0
+      unit: MPa
+    friction_loss:
+      value: 90.0
+      unit: MPa
+    relaxation_loss:
+      value: 48.8
+      unit: MPa
+    creep_loss:
+      value: 120.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      first_loss:
+        value: 130.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      second_loss:
+        value: 168.8
+        unit: MPa
+        rel_tol: 1.0e-06
+      total_loss:
+        value: 298.8
+        unit: MPa
+        rel_tol: 1.0e-06
+      effective_stress:
+        value: 1096.2
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-7007-V2
+  title: Pretensioned slab with steam curing
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024), Tables 10.2.1 and 10.2.7.
+  inputs:
+    method: pretensioned
+    control_stress:
+      value: 1300.0
+      unit: MPa
+    slip_loss:
+      value: 30.0
+      unit: MPa
+    relaxation_loss:
+      value: 32.0
+      unit: MPa
+    creep_loss:
+      value: 95.0
+      unit: MPa
+    temperature_difference:
+      value: 20.0
+      unit: delta_degC
+  expect:
+    no_warnings: true
+    results:
+      total_loss:
+        value: 197.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      first_loss:
+        value: 102.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      second_loss:
+        value: 95.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      added_loss:
+        value: 197.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      least_loss:
+        value: 100.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      heat_loss:
+        value: 40.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      ring_loss:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      stress_after_first:
+        value: 1198.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      effective_stress:
+        value: 1103.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      loss_share:
+        value: 15.1538462
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-7007-V3
+  title: Relaxation split between the stages
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024), Tables 10.2.1 and 10.2.7. Note to Table 10.2.7.
+  inputs:
+    method: pretensioned
+    control_stress:
+      value: 1300.0
+      unit: MPa
+    slip_loss:
+      value: 30.0
+      unit: MPa
+    friction_loss:
+      value: 5.0
+      unit: MPa
+    relaxation_loss:
+      value: 32.0
+      unit: MPa
+    creep_loss:
+      value: 95.0
+      unit: MPa
+    early_relaxation:
+      value: 50.0
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      total_loss:
+        value: 162.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      first_loss:
+        value: 51.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      second_loss:
+        value: 111.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      added_loss:
+        value: 162.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      least_loss:
+        value: 100.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      heat_loss:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      ring_loss:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      stress_after_first:
+        value: 1249.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      effective_stress:
+        value: 1138.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      loss_share:
+        value: 12.4615385
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-7007-V4
+  title: Wound ring of 2.5 m
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024), Tables 10.2.1 and 10.2.7.
+  inputs:
+    method: post_tensioned
+    control_stress:
+      value: 1200.0
+      unit: MPa
+    slip_loss:
+      value: 20.0
+      unit: MPa
+    friction_loss:
+      value: 60.0
+      unit: MPa
+    relaxation_loss:
+      value: 30.0
+      unit: MPa
+    creep_loss:
+      value: 80.0
+      unit: MPa
+    ring_diameter:
+      value: 2.5
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      total_loss:
+        value: 220.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      first_loss:
+        value: 80.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      second_loss:
+        value: 140.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      added_loss:
+        value: 220.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      least_loss:
+        value: 80.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      heat_loss:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      ring_loss:
+        value: 30.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_after_first:
+        value: 1120.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      effective_stress:
+        value: 980.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      loss_share:
+        value: 18.3333333
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-7007-B1
+  title: Ring of just 3 m
+  kind: boundary
+  source: GB/T 50010-2010 (2024), Tables 10.2.1 and 10.2.7.
+  inputs:
+    method: post_tensioned
+    control_stress:
+      value: 1200.0
+      unit: MPa
+    slip_loss:
+      value: 20.0
+      unit: MPa
+    friction_loss:
+      value: 60.0
+      unit: MPa
+    relaxation_loss:
+      value: 30.0
+      unit: MPa
+    creep_loss:
+      value: 80.0
+      unit: MPa
+    ring_diameter:
+      value: 3.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      total_loss:
+        value: 220.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      first_loss:
+        value: 80.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      second_loss:
+        value: 140.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      added_loss:
+        value: 220.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      least_loss:
+        value: 80.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      heat_loss:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      ring_loss:
+        value: 30.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_after_first:
+        value: 1120.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      effective_stress:
+        value: 980.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      loss_share:
+        value: 18.3333333
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-7007-B2
+  title: Smallest total of post-tensioned members
+  kind: boundary
+  source: GB/T 50010-2010 (2024), Tables 10.2.1 and 10.2.7.
+  inputs:
+    method: post_tensioned
+    control_stress:
+      value: 1000.0
+      unit: MPa
+    slip_loss:
+      value: 10.0
+      unit: MPa
+    friction_loss:
+      value: 20.0
+      unit: MPa
+    relaxation_loss:
+      value: 10.0
+      unit: MPa
+    creep_loss:
+      value: 30.0
+      unit: MPa
+  expect:
+    warnings:
+    - least_loss_governs
+    results:
+      total_loss:
+        value: 80.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      first_loss:
+        value: 30.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      second_loss:
+        value: 40.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      added_loss:
+        value: 70.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      least_loss:
+        value: 80.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      heat_loss:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      ring_loss:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      stress_after_first:
+        value: 970.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      effective_stress:
+        value: 920.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      loss_share:
+        value: 8.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-7007-B3
+  title: Smallest total of pretensioned members
+  kind: boundary
+  source: GB/T 50010-2010 (2024), Tables 10.2.1 and 10.2.7.
+  inputs:
+    method: pretensioned
+    control_stress:
+      value: 1000.0
+      unit: MPa
+    slip_loss:
+      value: 10.0
+      unit: MPa
+    relaxation_loss:
+      value: 10.0
+      unit: MPa
+    creep_loss:
+      value: 60.0
+      unit: MPa
+  expect:
+    warnings:
+    - least_loss_governs
+    results:
+      total_loss:
+        value: 100.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      first_loss:
+        value: 20.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      second_loss:
+        value: 60.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      added_loss:
+        value: 80.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      least_loss:
+        value: 100.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      heat_loss:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      ring_loss:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      stress_after_first:
+        value: 980.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      effective_stress:
+        value: 900.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      loss_share:
+        value: 10.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-7007-R1
+  title: Heating of a post-tensioned member
+  kind: reject
+  source: σ_l3 is for pretensioned ones.
+  inputs:
+    method: post_tensioned
+    control_stress:
+      value: 1200.0
+      unit: MPa
+    slip_loss:
+      value: 20.0
+      unit: MPa
+    temperature_difference:
+      value: 20.0
+      unit: delta_degC
+  expect_error: invalid_value
+- id: R-7007-R2
+  title: Wound ring of a pretensioned member
+  kind: reject
+  source: σ_l6 is for post-tensioned ones.
+  inputs:
+    method: pretensioned
+    control_stress:
+      value: 1200.0
+      unit: MPa
+    slip_loss:
+      value: 20.0
+      unit: MPa
+    ring_diameter:
+      value: 2.0
+      unit: m
+  expect_error: invalid_value
+- id: R-7007-R3
+  title: Losses above the stress
+  kind: reject
+  source: Nothing is left.
+  inputs:
+    method: post_tensioned
+    control_stress:
+      value: 300.0
+      unit: MPa
+    slip_loss:
+      value: 200.0
+      unit: MPa
+    friction_loss:
+      value: 200.0
+      unit: MPa
+  expect_error: out_of_scope

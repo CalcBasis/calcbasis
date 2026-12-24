@@ -1,0 +1,458 @@
+calculation: mechanical/R-9001
+cases:
+- id: R-9001-V1
+  title: Cement silo of 15 m near the bottom
+  kind: hand_calculation
+  source: Hoop force from the pressure on half a ring by integration; the rest by hand from GB 50077-2017, 5.1.5 and 6.1.7 and GB/T 50010-2010 (2024 edition), 7.1.2.
+  inputs:
+    pressure:
+      value: 110.0
+      unit: kPa
+    diameter:
+      value: 15.0
+      unit: m
+    thickness:
+      value: 250.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+    bar_diameter:
+      value: 22.0
+      unit: mm
+    bar_spacing:
+      value: 125.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      hoop_force:
+        value: 825.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      design_force:
+        value: 1072.5
+        unit: kN/m
+        rel_tol: 1.0e-06
+      bars_for_force:
+        value: 2979.16667
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_bars:
+        value: 750.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      needed_bars:
+        value: 2979.16667
+        unit: mm**2
+        rel_tol: 1.0e-06
+      advised_thickness:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bars:
+        value: 6082.12338
+        unit: mm**2
+        rel_tol: 1.0e-06
+      utilization:
+        value: 48.9823452
+        unit: percent
+        rel_tol: 1.0e-06
+      crack_width:
+        value: 0.166764913
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_stress:
+        value: 135.643417
+        unit: MPa
+        rel_tol: 1.0e-06
+      strain_factor:
+        value: 0.704090909
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-9001-V2
+  title: Coal silo of 20 m, C40
+  kind: hand_calculation
+  source: Hoop force from the pressure on half a ring by integration; the rest by hand from GB 50077-2017, 5.1.5 and 6.1.7 and GB/T 50010-2010 (2024 edition), 7.1.2.
+  inputs:
+    pressure:
+      value: 80.0
+      unit: kPa
+    diameter:
+      value: 20.0
+      unit: m
+    thickness:
+      value: 300.0
+      unit: mm
+    concrete: C40
+    steel: HRB400
+    long_share:
+      value: 0.8
+      unit: '1'
+    bar_diameter:
+      value: 25.0
+      unit: mm
+    bar_spacing:
+      value: 150.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      hoop_force:
+        value: 800.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      design_force:
+        value: 1040.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      bars_for_force:
+        value: 2888.88889
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_bars:
+        value: 900.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      needed_bars:
+        value: 2888.88889
+        unit: mm**2
+        rel_tol: 1.0e-06
+      advised_thickness:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bars:
+        value: 6544.98469
+        unit: mm**2
+        rel_tol: 1.0e-06
+      utilization:
+        value: 44.1389709
+        unit: percent
+        rel_tol: 1.0e-06
+      crack_width:
+        value: 0.0729698863
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_stress:
+        value: 97.784797
+        unit: MPa
+        rel_tol: 1.0e-06
+      strain_factor:
+        value: 0.371796875
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-9001-V3
+  title: Bars needed only
+  kind: hand_calculation
+  source: Hoop force from the pressure on half a ring by integration; the rest by hand from GB 50077-2017, 5.1.5 and 6.1.7 and GB/T 50010-2010 (2024 edition), 7.1.2.
+  inputs:
+    pressure:
+      value: 60.0
+      unit: kPa
+    diameter:
+      value: 12.0
+      unit: m
+    thickness:
+      value: 220.0
+      unit: mm
+    concrete: C30
+    steel: HRB500
+  expect:
+    no_warnings: true
+    results:
+      hoop_force:
+        value: 360.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      design_force:
+        value: 468.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      bars_for_force:
+        value: 1075.86207
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_bars:
+        value: 660.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      needed_bars:
+        value: 1075.86207
+        unit: mm**2
+        rel_tol: 1.0e-06
+      advised_thickness:
+        value: 220.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-9001-B1
+  title: 'Upper part: the least ratio governs, hot cement'
+  kind: boundary
+  source: Hoop force from the pressure on half a ring by integration; the rest by hand from GB 50077-2017, 5.1.5 and 6.1.7 and GB/T 50010-2010 (2024 edition), 7.1.2.
+  inputs:
+    pressure:
+      value: 12.0
+      unit: kPa
+    diameter:
+      value: 12.0
+      unit: m
+    thickness:
+      value: 220.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+    least_share:
+      value: 0.4
+      unit: percent
+    bar_diameter:
+      value: 12.0
+      unit: mm
+    bar_spacing:
+      value: 200.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      hoop_force:
+        value: 72.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      design_force:
+        value: 93.6
+        unit: kN/m
+        rel_tol: 1.0e-06
+      bars_for_force:
+        value: 260.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_bars:
+        value: 880.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      needed_bars:
+        value: 880.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      advised_thickness:
+        value: 220.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bars:
+        value: 1130.97336
+        unit: mm**2
+        rel_tol: 1.0e-06
+      utilization:
+        value: 77.8090833
+        unit: percent
+        rel_tol: 1.0e-06
+      crack_width:
+        value: 0.0262987628
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_stress:
+        value: 63.6619772
+        unit: MPa
+        rel_tol: 1.0e-06
+      strain_factor:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-9001-B2
+  title: Too few bars and wide cracks in a thin wall
+  kind: boundary
+  source: Hoop force from the pressure on half a ring by integration; the rest by hand from GB 50077-2017, 5.1.5 and 6.1.7 and GB/T 50010-2010 (2024 edition), 7.1.2.
+  inputs:
+    pressure:
+      value: 130.0
+      unit: kPa
+    diameter:
+      value: 18.0
+      unit: m
+    thickness:
+      value: 200.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+    cover:
+      value: 15.0
+      unit: mm
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    bar_spacing:
+      value: 150.0
+      unit: mm
+  expect:
+    warnings:
+    - thin_wall
+    - too_few_bars
+    - crack_too_wide
+    results:
+      hoop_force:
+        value: 1170.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      design_force:
+        value: 1521.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      bars_for_force:
+        value: 4225.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_bars:
+        value: 600.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      needed_bars:
+        value: 4225.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      advised_thickness:
+        value: 280.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bars:
+        value: 4188.7902
+        unit: mm**2
+        rel_tol: 1.0e-06
+      utilization:
+        value: 100.864445
+        unit: percent
+        rel_tol: 1.0e-06
+      crack_width:
+        value: 0.378155286
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_stress:
+        value: 279.316925
+        unit: MPa
+        rel_tol: 1.0e-06
+      strain_factor:
+        value: 0.876666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-9001-B3
+  title: 'Silo of 30 m: other rule for the thickness'
+  kind: boundary
+  source: Hoop force from the pressure on half a ring by integration; the rest by hand from GB 50077-2017, 5.1.5 and 6.1.7 and GB/T 50010-2010 (2024 edition), 7.1.2.
+  inputs:
+    pressure:
+      value: 50.0
+      unit: kPa
+    diameter:
+      value: 30.0
+      unit: m
+    thickness:
+      value: 350.0
+      unit: mm
+    concrete: C40
+    steel: HRB400
+    allowed_width:
+      value: 0.3
+      unit: mm
+    bar_diameter:
+      value: 25.0
+      unit: mm
+    bar_spacing:
+      value: 125.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      hoop_force:
+        value: 750.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      design_force:
+        value: 975.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      bars_for_force:
+        value: 2708.33333
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_bars:
+        value: 1050.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      needed_bars:
+        value: 2708.33333
+        unit: mm**2
+        rel_tol: 1.0e-06
+      advised_thickness:
+        value: 350.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bars:
+        value: 7853.98163
+        unit: mm**2
+        rel_tol: 1.0e-06
+      utilization:
+        value: 34.483571
+        unit: percent
+        rel_tol: 1.0e-06
+      crack_width:
+        value: 0.0706488016
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_stress:
+        value: 95.4929659
+        unit: MPa
+        rel_tol: 1.0e-06
+      strain_factor:
+        value: 0.375033333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-9001-R1
+  title: Bars without a spacing
+  kind: reject
+  source: Both are needed.
+  inputs:
+    pressure: &id001
+      value: 110.0
+      unit: kPa
+    diameter: &id002
+      value: 15.0
+      unit: m
+    thickness: &id003
+      value: 250.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+    bar_diameter: &id004
+      value: 22.0
+      unit: mm
+  expect_error: missing_input
+- id: R-9001-R2
+  title: Partial factor below 1
+  kind: reject
+  source: Outside of the range.
+  inputs:
+    pressure: *id001
+    diameter: *id002
+    thickness: *id003
+    concrete: C30
+    steel: HRB400
+    bar_diameter: *id004
+    bar_spacing: &id005
+      value: 125.0
+      unit: mm
+    factor:
+      value: 0.9
+      unit: '1'
+  expect_error: out_of_scope
+- id: R-9001-R3
+  title: No pressure
+  kind: reject
+  source: The pressure is needed.
+  inputs:
+    pressure:
+      value: 0.0
+      unit: kPa
+    diameter: *id002
+    thickness: *id003
+    concrete: C30
+    steel: HRB400
+    bar_diameter: *id004
+    bar_spacing: *id005
+  expect_error: out_of_scope
