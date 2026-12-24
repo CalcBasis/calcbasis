@@ -1,0 +1,198 @@
+calculation: mechanical/K-8201
+cases:
+- id: K-8201-V1
+  title: Mobile crane with its main jib
+  kind: hand_calculation
+  source: Formulas of clause 3.3 of ISO 4310:1981, moments about the jib foot
+  inputs:
+    rated_mass:
+      value: 25.0
+      unit: t
+    gear_mass:
+      value: 0.45
+      unit: t
+    jib_mass:
+      value: 8.2
+      unit: t
+    jib_centre:
+      value: 6.5
+      unit: m
+    jib_radius:
+      value: 14.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      static_load:
+        value: 31.25
+        unit: t
+        rel_tol: 1.0e-06
+      static_weights:
+        value: 30.8
+        unit: t
+        rel_tol: 1.0e-06
+      dynamic_load:
+        value: 27.5
+        unit: t
+        rel_tol: 1.0e-06
+      dynamic_weights:
+        value: 27.05
+        unit: t
+        rel_tol: 1.0e-06
+      head_mass:
+        value: 3.80714286
+        unit: t
+        rel_tol: 1.0e-06
+      stability_load:
+        value: 31.6307143
+        unit: t
+        rel_tol: 1.0e-06
+      stability_weights:
+        value: 31.1807143
+        unit: t
+        rel_tol: 1.0e-06
+      stability_share:
+        value: 126.522857
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-8201-V2
+  title: Load on the fly jib
+  kind: hand_calculation
+  source: Formulas of clause 3.3 of ISO 4310:1981, moments about the jib foot
+  inputs:
+    rated_mass:
+      value: 4.0
+      unit: t
+    gear_mass:
+      value: 0.15
+      unit: t
+    jib_mass:
+      value: 8.2
+      unit: t
+    jib_centre:
+      value: 6.5
+      unit: m
+    jib_radius:
+      value: 14.0
+      unit: m
+    fly_mass:
+      value: 0.9
+      unit: t
+    fly_centre:
+      value: 3.8
+      unit: m
+    fly_radius:
+      value: 8.5
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      static_load:
+        value: 5.0
+        unit: t
+        rel_tol: 1.0e-06
+      static_weights:
+        value: 4.85
+        unit: t
+        rel_tol: 1.0e-06
+      dynamic_load:
+        value: 4.4
+        unit: t
+        rel_tol: 1.0e-06
+      dynamic_weights:
+        value: 4.25
+        unit: t
+        rel_tol: 1.0e-06
+      head_mass:
+        value: 3.08088889
+        unit: t
+        rel_tol: 1.0e-06
+      stability_load:
+        value: 5.30808889
+        unit: t
+        rel_tol: 1.0e-06
+      stability_weights:
+        value: 5.15808889
+        unit: t
+        rel_tol: 1.0e-06
+      stability_share:
+        value: 132.702222
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-8201-V3
+  title: Bridge crane with a higher static test
+  kind: hand_calculation
+  source: Formulas of clause 3.3 of ISO 4310:1981, moments about the jib foot
+  inputs:
+    rated_mass:
+      value: 32.0
+      unit: t
+    static_factor:
+      value: 1.4
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      static_load:
+        value: 44.8
+        unit: t
+        rel_tol: 1.0e-06
+      static_weights:
+        value: 44.8
+        unit: t
+        rel_tol: 1.0e-06
+      dynamic_load:
+        value: 35.2
+        unit: t
+        rel_tol: 1.0e-06
+      dynamic_weights:
+        value: 35.2
+        unit: t
+        rel_tol: 1.0e-06
+- id: K-8201-B1
+  title: Bridge crane
+  kind: boundary
+  source: 100 t gives 125 t and 110 t.
+  inputs:
+    rated_mass:
+      value: 100.0
+      unit: t
+  expect:
+    no_warnings: true
+    results:
+      static_load:
+        value: 125.0
+        unit: t
+        rel_tol: 1.0e-06
+      static_weights:
+        value: 125.0
+        unit: t
+        rel_tol: 1.0e-06
+      dynamic_load:
+        value: 110.0
+        unit: t
+        rel_tol: 1.0e-06
+- id: K-8201-R1
+  title: Jib without its radius
+  kind: reject
+  source: Three values belong together.
+  inputs:
+    rated_mass:
+      value: 25.0
+      unit: t
+    jib_mass:
+      value: 8.0
+      unit: t
+  expect_error: missing_input
+- id: K-8201-R2
+  title: Hook block as heavy as the load
+  kind: reject
+  source: The hook block is part of the rated load.
+  inputs:
+    rated_mass:
+      value: 2.0
+      unit: t
+    gear_mass:
+      value: 2.0
+      unit: t
+  expect_error: invalid_value
