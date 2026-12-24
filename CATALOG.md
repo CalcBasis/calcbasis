@@ -218982,7 +218982,7 @@ Related: `mechanical/P-404`, `mechanical/Q-1001`, `mechanical/Q-3002`
 
 **History**
 
-- 2026-12-24 · 1.0.0 · added · First release.
+- 2026-12-24 · 1.0.0 · added · First release. ([#588](https://github.com/CalcBasis/calcbasis/pull/588))
 
 ## mechanical/Q-1101
 
@@ -219494,7 +219494,7 @@ Related: `mechanical/Q-1201`, `mechanical/Q-1202`, `mechanical/Q-2006`, `mechani
 
 **History**
 
-- 2026-12-24 · 1.0.0 · added · First release.
+- 2026-12-24 · 1.0.0 · added · First release. ([#588](https://github.com/CalcBasis/calcbasis/pull/588))
 
 ## mechanical/Q-2003
 
@@ -220200,7 +220200,7 @@ Related: `mechanical/Q-2302`, `mechanical/Q-1102`, `mechanical/Q-1202`
 
 **History**
 
-- 2026-12-24 · 1.0.0 · added · First release.
+- 2026-12-24 · 1.0.0 · added · First release. ([#588](https://github.com/CalcBasis/calcbasis/pull/588))
 
 ## mechanical/Q-3002
 
@@ -220336,7 +220336,7 @@ Related: `mechanical/Q-3002`, `mechanical/Q-1101`
 
 **History**
 
-- 2026-12-24 · 1.0.0 · added · First release.
+- 2026-12-24 · 1.0.0 · added · First release. ([#588](https://github.com/CalcBasis/calcbasis/pull/588))
 
 ## mechanical/Q-3009
 
@@ -220405,7 +220405,7 @@ Related: `mechanical/P-303`, `mechanical/Q-3002`, `mechanical/Q-9303`
 
 **History**
 
-- 2026-12-24 · 1.0.0 · added · First release.
+- 2026-12-24 · 1.0.0 · added · First release. ([#588](https://github.com/CalcBasis/calcbasis/pull/588))
 
 ## mechanical/Q-3206
 
@@ -220593,7 +220593,7 @@ Related: `mechanical/Q-4001`, `mechanical/Q-4003`, `mechanical/P-305`
 
 **History**
 
-- 2026-12-24 · 1.0.0 · added · First release.
+- 2026-12-24 · 1.0.0 · added · First release. ([#588](https://github.com/CalcBasis/calcbasis/pull/588))
 
 ## mechanical/Q-4003
 
@@ -220722,7 +220722,7 @@ Related: `mechanical/Q-4001`, `mechanical/Q-4003`, `mechanical/Q-4005`, `mechani
 
 **History**
 
-- 2026-12-24 · 1.0.0 · added · First release.
+- 2026-12-24 · 1.0.0 · added · First release. ([#588](https://github.com/CalcBasis/calcbasis/pull/588))
 
 ## mechanical/Q-4005
 
@@ -221572,7 +221572,7 @@ Related: `mechanical/Q-1101`, `mechanical/Q-2008`, `mechanical/Q-2009`, `mechani
 
 **History**
 
-- 2026-12-24 · 1.0.0 · added · First release.
+- 2026-12-24 · 1.0.0 · added · First release. ([#588](https://github.com/CalcBasis/calcbasis/pull/588))
 
 ## mechanical/Q-5208
 
@@ -222818,7 +222818,7 @@ Related: `mechanical/P-404`, `mechanical/Q-7201`, `mechanical/Q-1006`
 
 **History**
 
-- 2026-12-24 · 1.0.0 · added · First release.
+- 2026-12-24 · 1.0.0 · added · First release. ([#588](https://github.com/CalcBasis/calcbasis/pull/588))
 
 ## mechanical/Q-7209
 
@@ -223227,7 +223227,7 @@ Related: `mechanical/Q-8006`, `mechanical/Q-8002`, `mechanical/Q-8009`
 
 **History**
 
-- 2026-12-24 · 1.0.0 · added · First release.
+- 2026-12-24 · 1.0.0 · added · First release. ([#588](https://github.com/CalcBasis/calcbasis/pull/588))
 
 ## mechanical/Q-8009
 
@@ -223358,7 +223358,7 @@ Related: `mechanical/Q-8002`, `mechanical/Q-8004`, `mechanical/Q-8009`
 
 **History**
 
-- 2026-12-24 · 1.0.0 · added · First release.
+- 2026-12-24 · 1.0.0 · added · First release. ([#588](https://github.com/CalcBasis/calcbasis/pull/588))
 
 ## mechanical/Q-8101
 
@@ -223619,7 +223619,7 @@ Related: `mechanical/Q-1101`, `mechanical/F-9302`, `mechanical/F-9307`
 
 **History**
 
-- 2026-12-24 · 1.0.0 · added · First release.
+- 2026-12-24 · 1.0.0 · added · First release. ([#588](https://github.com/CalcBasis/calcbasis/pull/588))
 
 ## mechanical/Q-8207
 
@@ -223940,7 +223940,7 @@ Related: `mechanical/Q-8301`, `mechanical/Q-8303`, `mechanical/D-2309`, `mechani
 
 **History**
 
-- 2026-12-24 · 1.0.0 · added · First release.
+- 2026-12-24 · 1.0.0 · added · First release. ([#588](https://github.com/CalcBasis/calcbasis/pull/588))
 
 ## mechanical/Q-9001
 
@@ -224078,7 +224078,7 @@ Related: `mechanical/Q-9001`, `mechanical/Q-7008`, `mechanical/P-421`
 
 **History**
 
-- 2026-12-24 · 1.0.0 · added · First release.
+- 2026-12-24 · 1.0.0 · added · First release. ([#588](https://github.com/CalcBasis/calcbasis/pull/588))
 
 ## mechanical/Q-9106
 
