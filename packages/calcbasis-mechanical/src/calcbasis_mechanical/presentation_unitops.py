@@ -150,6 +150,35 @@ UNITOPS_SYMBOLS = {
 }
 
 UNITOPS = {
+    "mechanical/D-2006": {
+        "group": "evaporators",
+        "slug": "d-2006-evaporator-heat-transfer-ranges",
+        "guidance": (
+            "Use this only to get a first size or to check a quotation. If your value lies far outside the "
+            "range, look for scale, air in the steam or a boiling point rise that was left out. It is part "
+            "of the hosted service."
+        ),
+    },
+    "mechanical/D-2406": {
+        "group": "evaporators",
+        "slug": "d-2406-natural-circulation-evaporator",
+        "guidance": (
+            "Use this to check the downtake and the liquid level of a calandria. Try several levels: a low "
+            "level gives a high vapour share and a dry tube end, a high level moves the start of boiling up. "
+            "If the losses at the exit dominate, use more tubes; if those in the downtake do, widen it. It "
+            "is part of the hosted service."
+        ),
+    },
+    "mechanical/D-5311": {
+        "group": "extraction-leaching",
+        "slug": "d-5311-axial-mixing-column-height",
+        "guidance": (
+            "Use this when you scale up a column: put in the dispersion coefficients of the large diameter "
+            "and compare the height with that for plug flow. If mixing takes most of the height, better "
+            "baffles or several narrow columns help more than a taller one. It is part of the hosted "
+            "service."
+        ),
+    },
     "mechanical/D-4502": {
         "group": "drying",
         "slug": "d-4502-agitated-contact-dryer",

@@ -5199,6 +5199,42 @@ _PLANNED = (
         keywords=("supercritical extraction curve", "Sovova model", "broken and intact cells", "SFE kinetics", "supercritical CO2 extraction time", "extraction yield curve", "超临界萃取曲线", "Sovová模型", "破碎与完整细胞模型", "超临界CO2萃取时间", "萃取动力学",),
         related=("mechanical/D-6101", "mechanical/D-6103",),
     ),
+    PlannedCalculation(
+        id="mechanical/D-2006",
+        name="Typical overall heat transfer coefficients of evaporators",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Range of the overall heat transfer coefficient for seven kinds of evaporator, and the range of the heating surface for a given duty. For a first estimate only."
+        ),
+        methods=("Table of typical values, NPTEL design of evaporators",),
+        keywords=("evaporator heat transfer coefficient", "typical U value evaporator", "overall heat transfer coefficient range", "falling film evaporator U", "calandria U value", "蒸发器传热系数", "典型总传热系数", "蒸发器K值", "升膜蒸发器", "降膜蒸发器", "刮膜蒸发器",),
+        related=("mechanical/D-2001", "mechanical/D-2009", "mechanical/D-2405",),
+    ),
+    PlannedCalculation(
+        id="mechanical/D-2406",
+        name="Circulation of a natural circulation evaporator",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Flow that circulates by itself through the heated tubes and the downtake of a calandria or long tube evaporator, with the inlet velocity, the vapour at the tube exit and where boiling starts."
+        ),
+        methods=("Balance of driving head and losses, integrated up the tube",),
+        keywords=("natural circulation evaporator", "calandria circulation", "circulation velocity", "standard evaporator", "Robert evaporator", "thermosiphon evaporator", "circulation ratio", "自然循环蒸发器", "循环速度", "中央循环管蒸发器", "标准式蒸发器", "外加热式蒸发器", "循环倍率",),
+        related=("mechanical/D-2405", "mechanical/D-2403", "mechanical/D-2001",),
+    ),
+    PlannedCalculation(
+        id="mechanical/D-5311",
+        name="Height of an extraction column with axial mixing",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Height of a countercurrent extraction column for a wanted raffinate when both phases mix along the column, from the diffusion model, next to the height for plug flow."
+        ),
+        methods=("Diffusion model with dispersion in both phases",),
+        keywords=("axial mixing extraction column", "axial dispersion", "backmixing", "diffusion model", "Peclet number column height", "extraction column scale-up", "轴向混合", "轴向返混", "萃取塔高", "扩散模型", "萃取塔放大", "表观传质单元高度",),
+        related=("mechanical/D-5310", "mechanical/D-5305", "mechanical/D-5103",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
