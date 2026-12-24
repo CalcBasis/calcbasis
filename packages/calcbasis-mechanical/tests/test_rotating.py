@@ -167,3 +167,77 @@ def test_duct_of_a_square_section_is_wider_than_none():
     width = _run("Q-6105", height=f"{round_duct['diameter']:.12g} mm", **flow)["width"]
     # A square of the same hydraulic diameter has more area, so less width is enough.
     assert width < round_duct["diameter"]
+
+
+def test_equal_pumps_in_parallel_share_the_flow():
+    pump = {"shutoff_head": "40 m", "flow": "100 m**3/h", "head": "32 m"}
+    r = _run(
+        "Q-2006", pumps=[pump] * 3, static_head="10 m", system_flow="200 m**3/h", system_loss="8 m", least_share=0.1
+    )
+    assert r["first_pump_flow"] == pytest.approx(r["flow"] / 3.0, rel=1e-9)
+    assert r["flow_without_weakest"] < r["flow"]
+
+
+def test_added_clearance_and_wanted_share_are_inverse():
+    gas = {"suction_pressure": "200 kPa", "discharge_pressure": "700 kPa", "clearance": 0.12, "expansion_exponent": 1.3}
+    added = _run("Q-8009", capacity_share=0.6, **gas)["pocket_clearance"]
+    assert _run("Q-8009", added_clearance=added, **gas)["share"] == pytest.approx(0.6, rel=1e-12)
+
+
+def test_solar_pump_volume_and_array_are_inverse():
+    site = {"head": "30 m", "sun_energy": "5 kW*hour/m**2", "pump_set_efficiency": 0.45, "array_factor": 0.8}
+    power = _run("Q-4207", daily_volume="35 m**3", **site)["required_array_power"]
+    assert _run("Q-4207", array_power=f"{power:.15g} kW", **site)["water_per_day"] == pytest.approx(35.0, rel=1e-12)
+
+
+def test_rise_test_gives_the_leak_of_the_pump_down():
+    leak = _run("Q-8307", volume="2 m**3", start_pressure="100 Pa", end_pressure="700 Pa", duration="20 min")[
+        "leak_rate"
+    ]
+    down = _run(
+        "Q-8301",
+        volume="2 m**3",
+        pump_speed="90 m**3/h",
+        start_pressure="100000 Pa",
+        end_pressure="1000 Pa",
+        leak_rate=f"{leak:.15g} Pa*m**3/s",
+    )
+    assert down["final_pressure"] == pytest.approx(leak / (90.0 / 3600.0), rel=1e-12)
+    assert down["time"] > down["time_tight"]
+
+
+@pytest.mark.parametrize("plungers", (3, 5, 7, 9))
+def test_odd_numbers_of_plungers_pulsate_less(plungers):
+    odd = _run("Q-4003", cylinders=plungers)["pulsation"]
+    assert odd < _run("Q-4003", cylinders=plungers + 1)["pulsation"]
+
+
+def test_internal_rate_leaves_no_present_value():
+    saving = {"investment": 9000, "energy_saved": "20000 kW*hour", "energy_price": 0.15, "years": 8}
+    rate = _run("Q-1108", interest=0.05, **saving)["internal_rate"]
+    assert _run("Q-1108", interest=rate, **saving)["net_present_value"] == pytest.approx(0.0, abs=1e-6)
+
+
+def test_static_regain_covers_the_loss_of_the_section():
+    air = {"flow": "5000 m**3/h", "roughness": "0.15 mm"}
+    r = _run("Q-6106", upstream_velocity="10 m/s", length="12 m", regain_factor=0.8, loss_factor=0.2, **air)
+    row = {"flow": "5000 m**3/h", "diameter": f"{r['diameter']:.12g} mm", "length": "12 m", "loss_factor": 0.2}
+    loss = _run("Q-6104", round_sections=[row | {"equipment_loss": "0 Pa"}], roughness="0.15 mm")["total_loss"]
+    assert loss == pytest.approx(r["static_regain"], rel=1e-6)
+
+
+def test_motor_is_fully_loaded_at_the_speed_given():
+    load = {"load_power": "18 kW", "load_speed": "980 rpm", "motor_speed": "1480 rpm", "motor_frequency": "50 Hz"}
+    for rating in ("37 kW", "75 kW"):
+        limit = _run("Q-9106", largest_speed="980 rpm", motor_rating=rating, **load)["speed_at_full_load"]
+        at = _run("Q-9106", largest_speed=f"{limit:.15g} rpm", motor_rating=rating, **load)
+        assert at["motor_load"] == pytest.approx(1.0, rel=1e-9)
+
+
+def test_more_plungers_need_less_acceleration_head():
+    line = {"pipe_length": "8 m", "pipe_diameter": "100 mm", "surface_pressure": "101.325 kPa", "suction_height": "3 m"}
+    rest = {"flow": "15 m**3/h", "speed": "150 rpm", "friction_loss": "0 m", "vapour_pressure": "2 kPa"}
+    one, three = (
+        _run("Q-4005", cylinders=n, density="1000 kg/m**3", **line, **rest)["acceleration_head"] for n in (1, 3)
+    )
+    assert three == pytest.approx(one / 6.0, rel=1e-9)

@@ -1,0 +1,312 @@
+calculation: mechanical/K-1303
+cases:
+- id: K-1303-V1
+  title: Bridge crane with free wheels, trolley off the middle
+  kind: cross_check
+  source: Forces of every wheel with their level arms, slip centre from a root search on the moment, in the script
+    of this page.
+  inputs:
+    pairs:
+    - distance:
+        value: 0.0
+        unit: m
+      load:
+        value: 260.0
+        unit: kN
+      coupled:
+        value: 0
+        unit: '1'
+    - distance:
+        value: 4.0
+        unit: m
+      load:
+        value: 260.0
+        unit: kN
+      coupled:
+        value: 0
+        unit: '1'
+    span:
+      value: 22.5
+      unit: m
+    near_share:
+      value: 70.0
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      slip_centre:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-07
+      friction:
+        value: 0.292944676
+        unit: '1'
+        rel_tol: 1.0e-06
+      guide_force:
+        value: 76.1656158
+        unit: kN
+        rel_tol: 1.0e-07
+      largest_wheel_force:
+        value: 53.3159311
+        unit: kN
+        rel_tol: 1.0e-07
+      first_wheel_near:
+        value: 53.3159311
+        unit: kN
+        rel_tol: 1.0e-07
+      rail_force:
+        value: 22.8496847
+        unit: kN
+        rel_tol: 1.0e-07
+      force_ratio:
+        value: 14.6472338
+        unit: percent
+        rel_tol: 1.0e-07
+      drive_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      first_wheel_far:
+        value: 22.8496847
+        unit: kN
+        rel_tol: 1.0e-07
+- id: K-1303-V2
+  title: Both wheel pairs coupled, guide rollers in front
+  kind: cross_check
+  source: Forces of every wheel with their level arms, slip centre from a root search on the moment, in the script
+    of this page.
+  inputs:
+    pairs:
+    - distance:
+        value: 0.6
+        unit: m
+      load:
+        value: 310.0
+        unit: kN
+      coupled:
+        value: 1
+        unit: '1'
+    - distance:
+        value: 5.2
+        unit: m
+      load:
+        value: 290.0
+        unit: kN
+      coupled:
+        value: 1
+        unit: '1'
+    span:
+      value: 16.0
+      unit: m
+    near_share:
+      value: 35.0
+      unit: percent
+    skew_angle:
+      value: 0.008
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      slip_centre:
+        value: 25.3230224
+        unit: m
+        rel_tol: 1.0e-07
+      friction:
+        value: 0.259399415
+        unit: '1'
+        rel_tol: 1.0e-06
+      guide_force:
+        value: 138.286957
+        unit: kN
+        rel_tol: 1.0e-07
+      largest_wheel_force:
+        value: 51.0305285
+        unit: kN
+        rel_tol: 1.0e-07
+      first_wheel_near:
+        value: 27.4779769
+        unit: kN
+        rel_tol: 1.0e-07
+      rail_force:
+        value: 89.8865221
+        unit: kN
+        rel_tol: 1.0e-07
+      force_ratio:
+        value: 23.0478262
+        unit: percent
+        rel_tol: 1.0e-07
+      drive_force:
+        value: 22.3720657
+        unit: kN
+        rel_tol: 1.0e-07
+      first_wheel_far:
+        value: 51.0305285
+        unit: kN
+        rel_tol: 1.0e-07
+- id: K-1303-V3
+  title: Four wheel pairs, wheels movable on the far rail
+  kind: cross_check
+  source: Forces of every wheel with their level arms, slip centre from a root search on the moment, in the script
+    of this page.
+  inputs:
+    pairs:
+    - distance:
+        value: 0.0
+        unit: m
+      load:
+        value: 180.0
+        unit: kN
+      coupled:
+        value: 0
+        unit: '1'
+    - distance:
+        value: 1.2
+        unit: m
+      load:
+        value: 180.0
+        unit: kN
+      coupled:
+        value: 1
+        unit: '1'
+    - distance:
+        value: 6.0
+        unit: m
+      load:
+        value: 180.0
+        unit: kN
+      coupled:
+        value: 1
+        unit: '1'
+    - distance:
+        value: 7.2
+        unit: m
+      load:
+        value: 180.0
+        unit: kN
+      coupled:
+        value: 0
+        unit: '1'
+    span:
+      value: 28.0
+      unit: m
+    near_share:
+      value: 60.0
+      unit: percent
+    far_wheels: movable
+    skew_angle:
+      value: 0.02
+      unit: '1'
+  expect:
+    warnings:
+    - large_angle
+    results:
+      slip_centre:
+        value: 49.7555556
+        unit: m
+        rel_tol: 1.0e-07
+      friction:
+        value: 0.297978616
+        unit: '1'
+        rel_tol: 1.0e-06
+      guide_force:
+        value: 119.412901
+        unit: kN
+        rel_tol: 1.0e-07
+      largest_wheel_force:
+        value: 32.1816905
+        unit: kN
+        rel_tol: 1.0e-07
+      first_wheel_near:
+        value: 32.1816905
+        unit: kN
+        rel_tol: 1.0e-07
+      rail_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      force_ratio:
+        value: 16.5851251
+        unit: percent
+        rel_tol: 1.0e-07
+      drive_force:
+        value: 14.4882287
+        unit: kN
+        rel_tol: 1.0e-07
+- id: K-1303-B1
+  title: Two equal pairs with free wheels
+  kind: boundary
+  source: The slip centre lies at the rear pair, so only the front wheels push.
+  inputs:
+    pairs:
+    - distance:
+        value: 0.0
+        unit: m
+      load:
+        value: 200.0
+        unit: kN
+      coupled:
+        value: 0
+        unit: '1'
+    - distance:
+        value: 5.0
+        unit: m
+      load:
+        value: 200.0
+        unit: kN
+      coupled:
+        value: 0
+        unit: '1'
+    span:
+      value: 20.0
+      unit: m
+    skew_angle:
+      value: 0.1
+      unit: '1'
+  expect:
+    warnings:
+    - large_angle
+    results:
+      slip_centre:
+        value: 5.0
+        unit: m
+        rel_tol: 1.0e-06
+      guide_force:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-06
+      rail_force:
+        value: 30.0
+        unit: kN
+        rel_tol: 1.0e-06
+      drive_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+- id: K-1303-R1
+  title: All pairs at the guide
+  kind: reject
+  source: A crane needs a wheel base.
+  inputs:
+    pairs:
+    - distance:
+        value: 0.0
+        unit: m
+      load:
+        value: 200.0
+        unit: kN
+      coupled:
+        value: 0
+        unit: '1'
+    - distance:
+        value: 0.0
+        unit: m
+      load:
+        value: 200.0
+        unit: kN
+      coupled:
+        value: 0
+        unit: '1'
+    span:
+      value: 20.0
+      unit: m
+  expect_error: invalid_value

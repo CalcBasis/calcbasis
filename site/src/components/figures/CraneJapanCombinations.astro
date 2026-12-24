@@ -1,0 +1,12 @@
+---
+/** Five load combinations as stacked bars. Slots: s1..s5, sQ, sG. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 264" role="img" aria-label="Five stacked bars, one for each load combination. The first two have the largest part from the hoisted load.">
+  <Defs />
+  <path d="M40 214 H410" fill="none" stroke="#14232b" stroke-width="2.5" /><rect x="62" y="154" width="34" height="60" fill="#c9d2d6" stroke="#14232b" stroke-width="1.4" /><rect x="62" y="72" width="34" height="82" fill="#e9b9a5" stroke="#14232b" stroke-width="1.4" /><rect x="62" y="56" width="34" height="16" fill="#8a989e" stroke="#14232b" stroke-width="1.4" /><rect x="132" y="154" width="34" height="60" fill="#c9d2d6" stroke="#14232b" stroke-width="1.4" /><rect x="132" y="72" width="34" height="82" fill="#e9b9a5" stroke="#14232b" stroke-width="1.4" /><rect x="132" y="56" width="34" height="16" fill="#8a989e" stroke="#14232b" stroke-width="1.4" /><rect x="132" y="34" width="34" height="22" fill="#9cc3d6" stroke="#14232b" stroke-width="1.4" /><rect x="202" y="162" width="34" height="52" fill="#c9d2d6" stroke="#14232b" stroke-width="1.4" /><rect x="202" y="98" width="34" height="64" fill="#e9b9a5" stroke="#14232b" stroke-width="1.4" /><rect x="202" y="68" width="34" height="30" fill="#d9c27a" stroke="#14232b" stroke-width="1.4" /><rect x="272" y="162" width="34" height="52" fill="#c9d2d6" stroke="#14232b" stroke-width="1.4" /><rect x="272" y="98" width="34" height="64" fill="#e9b9a5" stroke="#14232b" stroke-width="1.4" /><rect x="272" y="74" width="34" height="24" fill="#d9c27a" stroke="#14232b" stroke-width="1.4" /><rect x="342" y="162" width="34" height="52" fill="#c9d2d6" stroke="#14232b" stroke-width="1.4" /><rect x="342" y="80" width="34" height="82" fill="#9cc3d6" stroke="#14232b" stroke-width="1.4" />
+  <g class="sym"><Sym s={l.s1} x={72} y={234} /><Sym s={l.s2} x={142} y={234} /><Sym s={l.s3} x={212} y={234} /><Sym s={l.s4} x={282} y={234} /><Sym s={l.s5} x={352} y={234} /><Sym s={l.sG} x={28} y={190} /><Sym s={l.sQ} x={28} y={118} /><Sym s={l.sH} x={28} y={66} /></g><g class="note"><text x="62" y="254" text-anchor="start">work</text><text x="132" y="254" text-anchor="start">wind</text><text x="196" y="254" text-anchor="start">quake</text><text x="272" y="254" text-anchor="start">crash</text><text x="342" y="254" text-anchor="start">storm</text></g>
+</svg>

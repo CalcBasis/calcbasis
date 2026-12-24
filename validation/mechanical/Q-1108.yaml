@@ -1,0 +1,145 @@
+calculation: mechanical/Q-1108
+cases:
+- id: Q-1108-V1
+  title: Converter that saves 35 MWh a year
+  kind: cross_check
+  source: Payments added one by one; the internal rate by root search (scipy brentq); payback from the annuity formula.
+  inputs:
+    investment: 12000
+    energy_saved: 35000 kW*hour
+    energy_price: 0.12
+    years: 10
+    interest: 0.05
+  expect:
+    no_warnings: true
+    results:
+      annual_saving:
+        value: 4200.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      simple_payback:
+        value: 2.85714286
+        unit: '1'
+        rel_tol: 1.0e-06
+      net_present_value:
+        value: 20431.2867
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_investment:
+        value: 32431.2867
+        unit: '1'
+        rel_tol: 1.0e-06
+      discounted_payback:
+        value: 3.15946221
+        unit: '1'
+        rel_tol: 1.0e-06
+      internal_rate:
+        value: 0.329753133
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-1108-V2
+  title: Rising price and an extra cost
+  kind: cross_check
+  source: Growing payments added one by one; payback by root search.
+  inputs:
+    investment: 12000
+    energy_saved: 35000 kW*hour
+    energy_price: 0.12
+    years: 10
+    interest: 0.05
+    other_saving: -300
+    saving_escalation: 0.03
+  expect:
+    no_warnings: true
+    results:
+      annual_saving:
+        value: 3900.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      net_present_value:
+        value: 23139.0937
+        unit: '1'
+        rel_tol: 1.0e-06
+      discounted_payback:
+        value: 3.20337748
+        unit: '1'
+        rel_tol: 1.0e-06
+      internal_rate:
+        value: 0.340790108
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-1108-V3
+  title: Never paid back
+  kind: hand_calculation
+  source: 10 years of 1000 against 12 000.
+  inputs:
+    investment: 12000
+    energy_saved: 0 kW*hour
+    energy_price: 0.12
+    years: 10
+    interest: 0
+    other_saving: 1000
+  expect:
+    warnings:
+    - not_paid_back
+    results:
+      simple_payback:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      net_present_value:
+        value: -2000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      discounted_payback:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-1108-B1
+  title: Just paid back
+  kind: boundary
+  source: Without interest 10·1200 = 12 000.
+  inputs:
+    investment: 12000
+    energy_saved: 10000 kW*hour
+    energy_price: 0.12
+    years: 10
+    interest: 0
+  expect:
+    no_warnings: true
+    results:
+      net_present_value:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      simple_payback:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      discounted_payback:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-1108-R1
+  title: No saving
+  kind: reject
+  source: The extra cost eats the saving.
+  inputs:
+    investment: 12000
+    energy_saved: 35000 kW*hour
+    energy_price: 0.12
+    years: 10
+    interest: 0.05
+    other_saving: -4200
+  expect_error: out_of_scope
+- id: Q-1108-R2
+  title: Investment of zero
+  kind: reject
+  source: The investment must be positive.
+  inputs:
+    investment: 0
+    energy_saved: 35000 kW*hour
+    energy_price: 0.12
+    years: 10
+    interest: 0.05
+  expect_error: out_of_scope

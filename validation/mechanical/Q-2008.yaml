@@ -1,0 +1,131 @@
+calculation: mechanical/Q-2008
+cases:
+- id: Q-2008-V1
+  title: Valve with 15 m left
+  kind: hand_calculation
+  source: 50 − 15 − 20 = 15 m at full flow and 42.3 m at 30 %.
+  inputs:
+    full_flow: 100 m**3/h
+    reduced_flow: 30 m**3/h
+    shutoff_head: 60 m
+    full_head: 50 m
+    static_head: 15 m
+    friction_loss: 20 m
+    density: 950 kg/m**3
+    rangeability: 50
+    valve_coefficient: 125 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      valve_drop:
+        value: 139.744762
+        unit: kPa
+        rel_tol: 1.0e-06
+      valve_drop_reduced:
+        value: 394.08023
+        unit: kPa
+        rel_tol: 1.0e-06
+      authority:
+        value: 0.354609929
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow_coefficient:
+        value: 82.4506403
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      flow_coefficient_reduced:
+        value: 14.7295925
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      share_of_friction:
+        value: 0.428571429
+        unit: '1'
+        rel_tol: 1.0e-06
+      opening:
+        value: 0.893632036
+        unit: '1'
+        rel_tol: 1.0e-06
+      opening_reduced:
+        value: 0.453363345
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-2008-V2
+  title: Valve too small
+  kind: hand_calculation
+  source: A valve of 50 m³/h where 82 are needed.
+  inputs:
+    full_flow: 100 m**3/h
+    reduced_flow: 30 m**3/h
+    shutoff_head: 60 m
+    full_head: 50 m
+    static_head: 15 m
+    friction_loss: 20 m
+    density: 950 kg/m**3
+    rangeability: 50
+    valve_coefficient: 50 m**3/h
+  expect:
+    warnings:
+    - valve_too_small
+    results:
+      opening:
+        value: 1.12785631
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-2008-B1
+  title: One bar of water
+  kind: boundary
+  source: Without other losses 100 kPa are left, so Kv equals the flow.
+  inputs:
+    full_flow: 80 m**3/h
+    reduced_flow: 40 m**3/h
+    shutoff_head: 12.2365945557 m
+    full_head: 10.1971621298 m
+    static_head: 0 m
+    friction_loss: 0 m
+    density: 1000 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      valve_drop:
+        value: 100.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      flow_coefficient:
+        value: 80.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      valve_drop_reduced:
+        value: 115.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      share_of_friction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-2008-R1
+  title: Nothing left for the valve
+  kind: reject
+  source: 50 − 15 − 40 is negative.
+  inputs:
+    full_flow: 100 m**3/h
+    reduced_flow: 30 m**3/h
+    shutoff_head: 60 m
+    full_head: 50 m
+    static_head: 15 m
+    friction_loss: 40 m
+    density: 950 kg/m**3
+  expect_error: out_of_scope
+- id: Q-2008-R2
+  title: Rangeability without a valve
+  kind: reject
+  source: The openings need both.
+  inputs:
+    full_flow: 100 m**3/h
+    reduced_flow: 30 m**3/h
+    shutoff_head: 60 m
+    full_head: 50 m
+    static_head: 15 m
+    friction_loss: 20 m
+    density: 950 kg/m**3
+    rangeability: 50
+  expect_error: missing_input

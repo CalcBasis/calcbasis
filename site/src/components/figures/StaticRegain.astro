@@ -1,0 +1,15 @@
+---
+/** A duct behind a branch. Slots: v1, v2 (velocities), Q (flow behind the branch), L (length), D (size behind the branch). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 218" role="img" aria-label="Air leaves through a branch; the duct behind it is sized so that the static pressure stays the same up to the next branch.">
+  <Defs />
+  <path d="M30 70 H150 V24 M190 24 V70 H215 L235 82 H380 V40 M420 40 V82 H436 M30 160 H215 L235 148 H436" fill="none" stroke="#14232b" stroke-width="2" />
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="44" y1="115" x2="120" y2="115" marker-end="url(#ah)" /><line x1="280" y1="115" x2="340" y2="115" marker-end="url(#ah)" /><line x1="170" y1="66" x2="170" y2="28" marker-end="url(#ah)" /><line x1="400" y1="78" x2="400" y2="44" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="172" y1="186" x2="398" y2="186" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="170" y1="166" x2="170" y2="192" /><line x1="400" y1="154" x2="400" y2="192" /><line x1="262" y1="84" x2="262" y2="146" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.v1} x={82} y={105} anchor="middle" /><Sym s={l.v2} x={310} y={105} anchor="middle" /><Sym s={l.Q} x={310} y={136} anchor="middle" /><Sym s={l.L} x={285} y={206} anchor="middle" /><Sym s={l.D} x={254} y={120} anchor="end" /></g>
+  <g class="note"><text x="170" y="14" text-anchor="middle">outlet</text></g>
+</svg>

@@ -1,0 +1,313 @@
+calculation: mechanical/K-5205
+cases:
+- id: K-5205-V1
+  title: Round tube of 6 m with a pin
+  kind: cross_check
+  source: Deflection from equilibrium at the middle by root search, sag by stepping the bending line, pin from a
+    free body, in the script of this page.
+  inputs:
+    length:
+      value: 6.0
+      unit: m
+    axial_force:
+      value: 210.0
+      unit: kN
+    area:
+      value: 45.0
+      unit: cm**2
+    inertia:
+      value: 2050.0
+      unit: cm**4
+    section_modulus:
+      value: 215.0
+      unit: cm**3
+    permissible_stress:
+      value: 170.0
+      unit: MPa
+    wind_load:
+      value: 0.15
+      unit: kN/m
+    bow:
+      value: 6.0
+      unit: mm
+    pin_diameter:
+      value: 50.0
+      unit: mm
+    middle_plate:
+      value: 40.0
+      unit: mm
+    side_plate:
+      value: 20.0
+      unit: mm
+    gap:
+      value: 2.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 64.2962611
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_stress:
+        value: 55.2380549
+        unit: MPa
+        rel_tol: 1.0e-06
+      buckling_load:
+        value: 1157.75943
+        unit: kN
+        rel_tol: 1.0e-06
+      safety:
+        value: 5.51314013
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 88.8956637
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment:
+        value: 3.7903628
+        unit: kN*m
+        rel_tol: 1.0e-06
+      sag:
+        value: 1.52271361
+        unit: mm
+        rel_tol: 1.0e-05
+      weight:
+        value: 2.28637141
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 37.8213301
+        unit: percent
+        rel_tol: 1.0e-06
+      pin_shear:
+        value: 53.4760609
+        unit: MPa
+        rel_tol: 1.0e-06
+      pin_bending:
+        value: 188.235734
+        unit: MPa
+        rel_tol: 1.0e-06
+      hole_pressure:
+        value: 105.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-5205-V2
+  title: Long rod with offset pins
+  kind: cross_check
+  source: Deflection from equilibrium at the middle by root search, sag by stepping the bending line, pin from a
+    free body, in the script of this page.
+  inputs:
+    length:
+      value: 13.5
+      unit: m
+    axial_force:
+      value: 120.0
+      unit: kN
+    area:
+      value: 38.0
+      unit: cm**2
+    inertia:
+      value: 1900.0
+      unit: cm**4
+    section_modulus:
+      value: 190.0
+      unit: cm**3
+    permissible_stress:
+      value: 140.0
+      unit: MPa
+    weight_factor:
+      value: 1.25
+      unit: '1'
+    bow:
+      value: 15.0
+      unit: mm
+    pin_offset:
+      value: 20.0
+      unit: mm
+    wind_load:
+      value: 0.2
+      unit: kN/m
+  expect:
+    warnings:
+    - overloaded
+    - too_slender
+    results:
+      stress:
+        value: 197.714327
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_stress:
+        value: 94.1838111
+        unit: MPa
+        rel_tol: 1.0e-06
+      buckling_load:
+        value: 211.95957
+        unit: kN
+        rel_tol: 1.0e-06
+      safety:
+        value: 1.76632975
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 190.918831
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment:
+        value: 31.565722
+        unit: kN*m
+        rel_tol: 1.0e-06
+      sag:
+        value: 40.4051732
+        unit: mm
+        rel_tol: 1.0e-05
+      weight:
+        value: 4.93648374
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 141.224519
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-5205-V3
+  title: Laced rod with thin outer plates
+  kind: cross_check
+  source: Deflection from equilibrium at the middle by root search, sag by stepping the bending line, pin from a
+    free body, in the script of this page.
+  inputs:
+    length:
+      value: 11.0
+      unit: m
+    axial_force:
+      value: 260.0
+      unit: kN
+    area:
+      value: 48.0
+      unit: cm**2
+    inertia:
+      value: 9600.0
+      unit: cm**4
+    section_modulus:
+      value: 620.0
+      unit: cm**3
+    permissible_stress:
+      value: 160.0
+      unit: MPa
+    pin_diameter:
+      value: 60.0
+      unit: mm
+    middle_plate:
+      value: 50.0
+      unit: mm
+    side_plate:
+      value: 18.0
+      unit: mm
+    gap:
+      value: 3.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 65.9878505
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_stress:
+        value: 64.082471
+        unit: MPa
+        rel_tol: 1.0e-06
+      buckling_load:
+        value: 1613.06857
+        unit: kN
+        rel_tol: 1.0e-06
+      safety:
+        value: 6.20410987
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 77.7817459
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment:
+        value: 7.32913399
+        unit: kN*m
+        rel_tol: 1.0e-06
+      sag:
+        value: 3.91827867
+        unit: mm
+        rel_tol: 1.0e-05
+      weight:
+        value: 4.47112632
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 41.2424066
+        unit: percent
+        rel_tol: 1.0e-06
+      pin_shear:
+        value: 45.9780947
+        unit: MPa
+        rel_tol: 1.0e-06
+      pin_bending:
+        value: 150.195109
+        unit: MPa
+        rel_tol: 1.0e-06
+      hole_pressure:
+        value: 120.37037
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-5205-B1
+  title: Rod with the slenderness limit
+  kind: boundary
+  source: A radius of gyration of 4 cm and a length of 6 m give a slenderness of 150.
+  inputs:
+    length:
+      value: 6.0
+      unit: m
+    axial_force:
+      value: 1.0
+      unit: kN
+    area:
+      value: 50.0
+      unit: cm**2
+    inertia:
+      value: 800.0
+      unit: cm**4
+    section_modulus:
+      value: 100.0
+      unit: cm**3
+    permissible_stress:
+      value: 200.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 150.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-5205-R1
+  title: Force above the buckling load
+  kind: reject
+  source: The rod would buckle.
+  inputs:
+    length:
+      value: 12.0
+      unit: m
+    axial_force:
+      value: 300.0
+      unit: kN
+    area:
+      value: 20.0
+      unit: cm**2
+    inertia:
+      value: 300.0
+      unit: cm**4
+    section_modulus:
+      value: 60.0
+      unit: cm**3
+    permissible_stress:
+      value: 160.0
+      unit: MPa
+  expect_error: out_of_scope

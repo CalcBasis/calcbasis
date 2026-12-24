@@ -1,0 +1,126 @@
+calculation: mechanical/Q-9108
+cases:
+- id: Q-9108-V1
+  title: Fan of 500 kW at 1000 rpm
+  kind: cross_check
+  source: Equal torque on both sides, in N·m; the largest loss by a numerical search over the speed.
+  inputs:
+    motor_speed: 1480 rpm
+    full_load_power: 500 kW
+    full_load_slip: 0.03
+    speed: 1000 rpm
+    other_losses: 5 kW
+    oil_temperature_rise: 20 K
+    oil_heat_capacity: 1700 kJ/(m**3*K)
+  expect:
+    no_warnings: true
+    results:
+      output_power:
+        value: 168.993366
+        unit: kW
+        rel_tol: 1.0e-06
+      input_power:
+        value: 255.110181
+        unit: kW
+        rel_tol: 1.0e-06
+      slip_loss:
+        value: 81.1168155
+        unit: kW
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 0.662432855
+        unit: '1'
+        rel_tol: 1.0e-06
+      slip:
+        value: 0.324324324
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_slip_loss:
+        value: 81.1616801
+        unit: kW
+        rel_tol: 1.0e-06
+      worst_speed:
+        value: 986.666667
+        unit: rpm
+        rel_tol: 1.0e-06
+      oil_flow:
+        value: 9.12300142
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: Q-9108-V2
+  title: Full speed
+  kind: hand_calculation
+  source: Input 500/0.97 = 515.5 kW.
+  inputs:
+    motor_speed: 1480 rpm
+    full_load_power: 500 kW
+    full_load_slip: 0.03
+    speed: 1435.6 rpm
+  expect:
+    no_warnings: true
+    results:
+      output_power:
+        value: 500.0
+        unit: kW
+        rel_tol: 1.0e-06
+      input_power:
+        value: 515.463918
+        unit: kW
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 0.97
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-9108-B1
+  title: Two thirds without slip at full speed
+  kind: boundary
+  source: 4/27 of the power become heat.
+  inputs:
+    motor_speed: 1500 rpm
+    full_load_power: 270 kW
+    full_load_slip: 0
+    speed: 1000 rpm
+  expect:
+    no_warnings: true
+    results:
+      slip_loss:
+        value: 40.0
+        unit: kW
+        rel_tol: 1.0e-06
+      largest_slip_loss:
+        value: 40.0
+        unit: kW
+        rel_tol: 1.0e-06
+      output_power:
+        value: 80.0
+        unit: kW
+        rel_tol: 1.0e-06
+      input_power:
+        value: 120.0
+        unit: kW
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-9108-R1
+  title: Faster than the coupling allows
+  kind: reject
+  source: 1470 rpm with 3 % slip.
+  inputs:
+    motor_speed: 1480 rpm
+    full_load_power: 500 kW
+    full_load_slip: 0.03
+    speed: 1470 rpm
+  expect_error: out_of_scope
+- id: Q-9108-R2
+  title: Oil flow without its heat capacity
+  kind: reject
+  source: Both values are needed.
+  inputs:
+    motor_speed: 1480 rpm
+    full_load_power: 500 kW
+    full_load_slip: 0.03
+    speed: 1000 rpm
+    oil_temperature_rise: 20 K
+  expect_error: missing_input

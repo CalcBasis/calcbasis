@@ -1,0 +1,128 @@
+calculation: mechanical/Q-6005
+cases:
+- id: Q-6005-V1
+  title: Blower with 15 kPa
+  kind: cross_check
+  source: Factor as ∫v·dp by numerical integration (scipy quad).
+  inputs:
+    flow: 18000 m**3/h
+    inlet_pressure: 100 kPa
+    pressure_rise: 15000 Pa
+    heat_capacity_ratio: 1.4
+    inlet_temperature: 20 degC
+    efficiency: 0.78
+    mechanical_efficiency: 0.97
+  expect:
+    no_warnings: true
+    results:
+      compressibility_factor:
+        value: 0.950599634
+        unit: '1'
+        rel_tol: 1.0e-06
+      simple_air_power:
+        value: 75.0
+        unit: kW
+        rel_tol: 1.0e-06
+      air_power:
+        value: 71.2949726
+        unit: kW
+        rel_tol: 1.0e-06
+      shaft_power:
+        value: 94.230733
+        unit: kW
+        rel_tol: 1.0e-06
+      outlet_temperature:
+        value: 35.3114441
+        unit: degC
+        rel_tol: 1.0e-06
+      outlet_flow:
+        value: 16469.6987
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      pressure_ratio:
+        value: 1.15
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-6005-V2
+  title: Ordinary fan
+  kind: cross_check
+  source: '1.2 kPa: the factor is 0.9958.'
+  inputs:
+    flow: 18000 m**3/h
+    inlet_pressure: 101.325 kPa
+    pressure_rise: 1200 Pa
+    heat_capacity_ratio: 1.4
+    inlet_temperature: 20 degC
+    efficiency: 0.78
+  expect:
+    no_warnings: true
+    results:
+      compressibility_factor:
+        value: 0.995798725
+        unit: '1'
+        rel_tol: 1.0e-06
+      simple_air_power:
+        value: 6.0
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Q-6005-B1
+  title: Hardly any pressure
+  kind: boundary
+  source: The factor goes to 1.
+  inputs:
+    flow: 18000 m**3/h
+    inlet_pressure: 100 kPa
+    pressure_rise: 0.001 Pa
+    heat_capacity_ratio: 1.4
+    inlet_temperature: 20 degC
+    efficiency: 0.78
+  expect:
+    no_warnings: true
+    results:
+      compressibility_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-6005-B2
+  title: A compressor
+  kind: boundary
+  source: Ratio 1.5.
+  inputs:
+    flow: 18000 m**3/h
+    inlet_pressure: 100 kPa
+    pressure_rise: 50000 Pa
+    heat_capacity_ratio: 1.4
+    inlet_temperature: 20 degC
+    efficiency: 0.78
+  expect:
+    warnings:
+    - compressor
+    results:
+      compressibility_factor:
+        value: 0.859769834
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-6005-R1
+  title: Exponent of 1
+  kind: reject
+  source: The formula has no isothermal limit here.
+  inputs:
+    flow: 18000 m**3/h
+    inlet_pressure: 100 kPa
+    pressure_rise: 15000 Pa
+    heat_capacity_ratio: 1
+    inlet_temperature: 20 degC
+    efficiency: 0.78
+  expect_error: out_of_scope
+- id: Q-6005-R2
+  title: No pressure rise
+  kind: reject
+  source: The pressure rise must be positive.
+  inputs:
+    flow: 18000 m**3/h
+    inlet_pressure: 100 kPa
+    pressure_rise: 0 Pa
+    heat_capacity_ratio: 1.4
+    inlet_temperature: 20 degC
+    efficiency: 0.78
+  expect_error: out_of_scope
