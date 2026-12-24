@@ -1,0 +1,472 @@
+calculation: mechanical/A-6205
+cases:
+- id: A-6205-V1
+  title: Two sheets of 1.6 mm, steel screw 4.8 mm
+  kind: hand_calculation
+  source: Bearing 2·4.8·1.6·170 = 2611 N; tilting 4.2·√(1.6³·4.8)·170 = 3166 N.
+  inputs:
+    diameter:
+      value: 4.8
+      unit: mm
+    thickness_head:
+      value: 1.6
+      unit: mm
+    thickness_base:
+      value: 1.6
+      unit: mm
+    ultimate_head:
+      value: 170.0
+      unit: MPa
+    ultimate_base:
+      value: 170.0
+      unit: MPa
+    edge_head:
+      value: 12.0
+      unit: mm
+    edge_base:
+      value: 12.0
+      unit: mm
+    shear:
+      value: 0.7
+      unit: kN
+  expect:
+    warnings:
+    - screw_strength_open
+    results:
+      bearing_strength:
+        value: 2.6112
+        unit: kN
+        rel_tol: 2.0e-06
+      tilting_strength:
+        value: 3.16591175
+        unit: kN
+        rel_tol: 2.0e-06
+      nominal_strength:
+        value: 2.6112
+        unit: kN
+        rel_tol: 2.0e-06
+      available_shear:
+        value: 0.8704
+        unit: kN
+        rel_tol: 2.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.804227941
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-6205-V2
+  title: 'Thin sheet below: tilting'
+  kind: hand_calculation
+  source: 't_2 = 0.8 mm: 4.2·√(0.8³·4.8)·170 = 1119 N against bearing 1306 N.'
+  inputs:
+    diameter:
+      value: 4.8
+      unit: mm
+    thickness_head:
+      value: 3.0
+      unit: mm
+    thickness_base:
+      value: 0.8
+      unit: mm
+    ultimate_head:
+      value: 170.0
+      unit: MPa
+    ultimate_base:
+      value: 170.0
+      unit: MPa
+    edge_head:
+      value: 12.0
+      unit: mm
+    edge_base:
+      value: 12.0
+      unit: mm
+    shear:
+      value: 0.5
+      unit: kN
+  expect:
+    warnings:
+    - screw_strength_open
+    - limit_exceeded
+    results:
+      bearing_strength:
+        value: 1.3056
+        unit: kN
+        rel_tol: 2.0e-06
+      tilting_strength:
+        value: 1.11931883
+        unit: kN
+        rel_tol: 2.0e-06
+      nominal_strength:
+        value: 1.11931883
+        unit: kN
+        rel_tol: 2.0e-06
+      available_shear:
+        value: 0.373106278
+        unit: kN
+        rel_tol: 2.0e-06
+      governing:
+        value: 3.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 1.34010074
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-6205-V3
+  title: Aluminium screw 7075-T73
+  kind: hand_calculation
+  source: 'A_r = 11.3 mm²: 11.3·285/1.25 = 2576 N.'
+  inputs:
+    diameter:
+      value: 4.8
+      unit: mm
+    thickness_head:
+      value: 3.0
+      unit: mm
+    thickness_base:
+      value: 5.0
+      unit: mm
+    ultimate_head:
+      value: 200.0
+      unit: MPa
+    ultimate_base:
+      value: 200.0
+      unit: MPa
+    edge_head:
+      value: 15.0
+      unit: mm
+    edge_base:
+      value: 15.0
+      unit: mm
+    screw: 7075-T73
+    root_area:
+      value: 11.3
+      unit: mm**2
+    method: lrfd
+  expect:
+    no_warnings: true
+    results:
+      bearing_strength:
+        value: 5.76
+        unit: kN
+        rel_tol: 2.0e-06
+      screw_shear_strength:
+        value: 2.5764
+        unit: kN
+        rel_tol: 2.0e-06
+      screw_tension:
+        value: 2.1244
+        unit: kN
+        rel_tol: 2.0e-06
+      nominal_strength:
+        value: 2.5764
+        unit: kN
+        rel_tol: 2.0e-06
+      available_shear:
+        value: 1.2882
+        unit: kN
+        rel_tol: 2.0e-06
+      governing:
+        value: 4.0
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-6205-V4
+  title: Countersunk screw 2024-T4 near the edge
+  kind: hand_calculation
+  source: t = 3 − 1 = 2 mm in bearing; d_e = 7 mm < 2·D.
+  inputs:
+    diameter:
+      value: 4.8
+      unit: mm
+    thickness_head:
+      value: 3.0
+      unit: mm
+    thickness_base:
+      value: 4.0
+      unit: mm
+    ultimate_head:
+      value: 200.0
+      unit: MPa
+    ultimate_base:
+      value: 200.0
+      unit: MPa
+    edge_head:
+      value: 7.0
+      unit: mm
+    edge_base:
+      value: 15.0
+      unit: mm
+    screw: 2024-T4
+    root_area:
+      value: 11.3
+      unit: mm**2
+    head: countersunk
+    countersink_depth:
+      value: 2.0
+      unit: mm
+    yield_head:
+      value: 170.0
+      unit: MPa
+    shear:
+      value: 1.2
+      unit: kN
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      bearing_strength:
+        value: 2.8
+        unit: kN
+        rel_tol: 2.0e-06
+      screw_shear_strength:
+        value: 2.3052
+        unit: kN
+        rel_tol: 2.0e-06
+      screw_tension:
+        value: 1.29573333
+        unit: kN
+        rel_tol: 2.0e-06
+      pull_over:
+        value: 0.95982
+        unit: kN
+        rel_tol: 2.0e-06
+      nominal_strength:
+        value: 2.3052
+        unit: kN
+        rel_tol: 2.0e-06
+      available_shear:
+        value: 0.7684
+        unit: kN
+        rel_tol: 2.0e-06
+      governing:
+        value: 4.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 1.56168662
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-6205-X1
+  title: Inch example
+  kind: cross_check
+  source: 'Screw 0.25 in, 0.1 in sheet with 38 ksi: bearing 2·0.25·0.1·38 = 1.9 kip.'
+  inputs:
+    diameter:
+      value: 6.35
+      unit: mm
+    thickness_head:
+      value: 2.54
+      unit: mm
+    thickness_base:
+      value: 5.0
+      unit: mm
+    ultimate_head:
+      value: 262.0007771
+      unit: MPa
+    ultimate_base:
+      value: 262.0007771
+      unit: MPa
+    edge_head:
+      value: 20.0
+      unit: mm
+    edge_base:
+      value: 20.0
+      unit: mm
+  expect:
+    warnings:
+    - screw_strength_open
+    results:
+      bearing_strength:
+        value: 8.45162107
+        unit: kN
+        rel_tol: 2.0e-06
+      nominal_strength:
+        value: 8.45162107
+        unit: kN
+        rel_tol: 2.0e-06
+      available_shear:
+        value: 2.81720702
+        unit: kN
+        rel_tol: 2.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-6205-B1
+  title: Equal thickness still tilts
+  kind: boundary
+  source: t_2 = t_1.
+  inputs:
+    diameter:
+      value: 5.0
+      unit: mm
+    thickness_head:
+      value: 2.0
+      unit: mm
+    thickness_base:
+      value: 2.0
+      unit: mm
+    ultimate_head:
+      value: 200.0
+      unit: MPa
+    ultimate_base:
+      value: 200.0
+      unit: MPa
+    edge_head:
+      value: 10.0
+      unit: mm
+    edge_base:
+      value: 10.0
+      unit: mm
+  expect:
+    warnings:
+    - screw_strength_open
+    results:
+      bearing_strength:
+        value: 4.0
+        unit: kN
+        rel_tol: 2.0e-06
+      tilting_strength:
+        value: 5.31262647
+        unit: kN
+        rel_tol: 2.0e-06
+      nominal_strength:
+        value: 4.0
+        unit: kN
+        rel_tol: 2.0e-06
+      available_shear:
+        value: 1.33333333
+        unit: kN
+        rel_tol: 2.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-6205-B2
+  title: Head part just above 1.1·D
+  kind: boundary
+  source: r is cut to 1.1.
+  inputs:
+    diameter:
+      value: 4.0
+      unit: mm
+    thickness_head:
+      value: 4.5
+      unit: mm
+    thickness_base:
+      value: 6.0
+      unit: mm
+    ultimate_head:
+      value: 200.0
+      unit: MPa
+    ultimate_base:
+      value: 200.0
+      unit: MPa
+    edge_head:
+      value: 12.0
+      unit: mm
+    edge_base:
+      value: 12.0
+      unit: mm
+    head: countersunk
+    countersink_depth:
+      value: 1.0
+      unit: mm
+    yield_head:
+      value: 170.0
+      unit: MPa
+  expect:
+    warnings:
+    - screw_strength_open
+    results:
+      bearing_strength:
+        value: 6.4
+        unit: kN
+        rel_tol: 2.0e-06
+      pull_over:
+        value: 1.86002667
+        unit: kN
+        rel_tol: 2.0e-06
+      nominal_strength:
+        value: 6.4
+        unit: kN
+        rel_tol: 2.0e-06
+      available_shear:
+        value: 2.13333333
+        unit: kN
+        rel_tol: 2.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-6205-R1
+  title: Countersunk head in thin sheet
+  kind: reject
+  source: 1.5 mm is not above 1.5 mm.
+  inputs:
+    diameter: &id001
+      value: 4.8
+      unit: mm
+    thickness_head:
+      value: 1.5
+      unit: mm
+    thickness_base: &id002
+      value: 3.0
+      unit: mm
+    ultimate_head: &id003
+      value: 200.0
+      unit: MPa
+    ultimate_base: &id004
+      value: 200.0
+      unit: MPa
+    edge_head: &id005
+      value: 12.0
+      unit: mm
+    edge_base: &id006
+      value: 12.0
+      unit: mm
+    head: countersunk
+    countersink_depth:
+      value: 1.5
+      unit: mm
+    yield_head: &id007
+      value: 170.0
+      unit: MPa
+  expect_error: out_of_scope
+- id: A-6205-R2
+  title: Countersink deeper than the part
+  kind: reject
+  source: 4 mm > 3 mm.
+  inputs:
+    diameter: *id001
+    thickness_head: &id008
+      value: 3.0
+      unit: mm
+    thickness_base: *id002
+    ultimate_head: *id003
+    ultimate_base: *id004
+    edge_head: *id005
+    edge_base: *id006
+    head: countersunk
+    countersink_depth:
+      value: 4.0
+      unit: mm
+    yield_head: *id007
+  expect_error: invalid_value
+- id: A-6205-R3
+  title: Aluminium screw without the root area
+  kind: reject
+  source: It is needed.
+  inputs:
+    diameter: *id001
+    thickness_head: *id008
+    thickness_base: *id002
+    ultimate_head: *id003
+    ultimate_base: *id004
+    edge_head: *id005
+    edge_base: *id006
+    screw: 2024-T4
+  expect_error: missing_input

@@ -80,8 +80,8 @@ Numbers from the catalog on 2026-12-23. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **3,910** in total: 3,367 open source, 543 closed source in the hosted service |
-| **Verification cases** | **22,576**: 1,760 from published literature, 9,123 hand calculations, 1,458 cross-checks, 4,518 boundary and 5,717 reject cases |
+| **Calculations** | **3,944** in total: 3,392 open source, 552 closed source in the hosted service |
+| **Verification cases** | **22,910**: 1,889 from published literature, 9,186 hand calculations, 1,516 cross-checks, 4,555 boundary and 5,764 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 21 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -220,18 +220,18 @@ floating roof tanks, true vapour pressure and tank temperatures to AP-42 (June 2
 </details>
 
 <details>
-<summary><b>🪝 Cranes</b> · 127 open, more being added</summary>
+<summary><b>🪝 Cranes</b> · 150 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Crane duty and loads](https://calcbasis.com/calculations/mechanical/crane-loads/) | 14 |
-| [Crane strength and buckling](https://calcbasis.com/calculations/mechanical/crane-members/) | 15 |
-| [Crane girders and wheel loads](https://calcbasis.com/calculations/mechanical/crane-girders/) | 26 |
-| [Booms, jibs and ropes of cranes](https://calcbasis.com/calculations/mechanical/crane-booms/) | 30 |
-| [Tower crane masts and ties](https://calcbasis.com/calculations/mechanical/crane-towers/) | 19 |
-| [Crane stability and supports](https://calcbasis.com/calculations/mechanical/crane-stability/) | 23 |
+| [Crane duty and loads](https://calcbasis.com/calculations/mechanical/crane-loads/) | 18 |
+| [Crane strength and buckling](https://calcbasis.com/calculations/mechanical/crane-members/) | 18 |
+| [Crane girders and wheel loads](https://calcbasis.com/calculations/mechanical/crane-girders/) | 32 |
+| [Booms, jibs and ropes of cranes](https://calcbasis.com/calculations/mechanical/crane-booms/) | 35 |
+| [Tower crane masts and ties](https://calcbasis.com/calculations/mechanical/crane-towers/) | 20 |
+| [Crane stability and supports](https://calcbasis.com/calculations/mechanical/crane-stability/) | 27 |
 
 Group of a crane from its loads and lifts (ISO 4301-1), side forces from skewing, buffers and end stops, wind in service on
 the crane, its hook load, girders, frames and lattice towers with shielding (ISO 4302), wheel loads of bridge cranes,
@@ -263,6 +263,12 @@ Side movement of gantries, articulated jibs, flat-top jibs, tower heads, two shi
 storm anchor pins and hook blocks, from statics.
 Lower cross beams of gantries, stays of quay cranes, spring rail clamps, wheel slip, wheel loads per metre of quay, drum
 supports, container spreaders and strain gauge readings, from statics and elasticity.
+Bridge frames that run skew, diaphragms of box girders, hangers of underslung runways, foot sections of lattice booms,
+boom counterweights, jib rollers, bridge girder erecting machines and support loads from load cases, from statics.
+Load cases and stability checks of IS 807, inertia of a luffing boom, stepped girder ends, clearance between load and boom,
+test loads (ISO 4310), used life of a hoist (ISO 12482-1) and corroded box girders.
+Earthquake forces (IS 807), wind on a whole crane from any direction (ISO 4302), bolted web splices, leg flanges, gantry braking,
+cast-in legs of tower cranes and beams with magnets.
 
 </details>
 
@@ -294,20 +300,20 @@ crane runway beams (EN 1993-6), stainless steel (EN 1993-1-4) and fire design (E
 </details>
 
 <details>
-<summary><b>🪟 Aluminium structures</b> · 259 open, 31 hosted, more being added</summary>
+<summary><b>🪟 Aluminium structures</b> · 279 open, 40 hosted, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Aluminium: strength, limits and heat-affected zones](https://calcbasis.com/calculations/mechanical/aluminium-basis/) | 31 |
-| [Aluminium: local buckling of plates](https://calcbasis.com/calculations/mechanical/aluminium-plates/) | 19 |
-| [Aluminium: tension and compression members](https://calcbasis.com/calculations/mechanical/aluminium-members/) | 32 |
-| [Aluminium: beams](https://calcbasis.com/calculations/mechanical/aluminium-beams/) | 33 |
-| [Aluminium: beam-columns and frames](https://calcbasis.com/calculations/mechanical/aluminium-combined/) | 17 |
+| [Aluminium: strength, limits and heat-affected zones](https://calcbasis.com/calculations/mechanical/aluminium-basis/) | 33 |
+| [Aluminium: local buckling of plates](https://calcbasis.com/calculations/mechanical/aluminium-plates/) | 22 |
+| [Aluminium: tension and compression members](https://calcbasis.com/calculations/mechanical/aluminium-members/) | 34 |
+| [Aluminium: beams](https://calcbasis.com/calculations/mechanical/aluminium-beams/) | 38 |
+| [Aluminium: beam-columns and frames](https://calcbasis.com/calculations/mechanical/aluminium-combined/) | 19 |
 | [Aluminium: plate girders and flat panels](https://calcbasis.com/calculations/mechanical/aluminium-girders/) | 19 |
-| [Aluminium: bolts, rivets and welds](https://calcbasis.com/calculations/mechanical/aluminium-joints/) | 35 |
-| [Aluminium: fatigue](https://calcbasis.com/calculations/mechanical/aluminium-fatigue/) | 16 |
+| [Aluminium: bolts, rivets and welds](https://calcbasis.com/calculations/mechanical/aluminium-joints/) | 38 |
+| [Aluminium: fatigue](https://calcbasis.com/calculations/mechanical/aluminium-fatigue/) | 19 |
 | [Aluminium: fire](https://calcbasis.com/calculations/mechanical/aluminium-fire/) | 11 |
 | [Aluminium: roof and wall panels](https://calcbasis.com/calculations/mechanical/aluminium-panels/) | 18 |
 | [Aluminium: shells and tanks](https://calcbasis.com/calculations/mechanical/aluminium-shells/) | 8 |
@@ -756,7 +762,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 3,323 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 3,392 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

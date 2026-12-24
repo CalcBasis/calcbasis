@@ -1,0 +1,359 @@
+calculation: mechanical/A-4407
+cases:
+- id: A-4407-V1
+  title: Point braces of a purlin
+  kind: hand_calculation
+  source: Flange force 40/0.28 = 142.86 kN; 0.02 of it = 2.857 kN; 2·10·142 857/2000 = 1428.6 N/mm.
+  inputs:
+    bracing: point
+    moment:
+      value: 40.0
+      unit: kN*m
+    unbraced_length:
+      value: 2000.0
+      unit: mm
+    flange_distance:
+      value: 280.0
+      unit: mm
+    brace_strength:
+      value: 4.0
+      unit: kN
+    brace_stiffness:
+      value: 2000.0
+      unit: N/mm
+  expect:
+    no_warnings: true
+    results:
+      safety:
+        value: 2.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      flange_force:
+        value: 142.857143
+        unit: kN
+        rel_tol: 2.0e-06
+      required_force:
+        value: 2.85714286
+        unit: kN
+        rel_tol: 2.0e-06
+      required_stiffness:
+        value: 1428.57143
+        unit: N/mm
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.714285714
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-4407-V2
+  title: Panel brace near the point of inflection
+  kind: hand_calculation
+  source: 'C_d = 2: 0.02·200 = 4 kN; 2·4·2·200 000/3000 = 1066.7 N/mm.'
+  inputs:
+    bracing: panel
+    moment:
+      value: 60.0
+      unit: kN*m
+    unbraced_length:
+      value: 3000.0
+      unit: mm
+    flange_distance:
+      value: 300.0
+      unit: mm
+    curvature: near_inflection
+  expect:
+    no_warnings: true
+    results:
+      safety:
+        value: 2.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      flange_force:
+        value: 200.0
+        unit: kN
+        rel_tol: 2.0e-06
+      required_force:
+        value: 4.0
+        unit: kN
+        rel_tol: 2.0e-06
+      required_stiffness:
+        value: 1066.66667
+        unit: N/mm
+        rel_tol: 2.0e-06
+- id: A-4407-V3
+  title: Point brace, factored loads, too soft
+  kind: hand_calculation
+  source: 1/0.75·10·142 857/2000 = 952.4 N/mm.
+  inputs:
+    bracing: point
+    moment:
+      value: 40.0
+      unit: kN*m
+    unbraced_length:
+      value: 2000.0
+      unit: mm
+    flange_distance:
+      value: 280.0
+      unit: mm
+    method: lrfd
+    brace_strength:
+      value: 4.0
+      unit: kN
+    brace_stiffness:
+      value: 500.0
+      unit: N/mm
+  expect:
+    warnings:
+    - brace_fails
+    results:
+      safety:
+        value: 1.33333333
+        unit: '1'
+        rel_tol: 2.0e-06
+      flange_force:
+        value: 142.857143
+        unit: kN
+        rel_tol: 2.0e-06
+      required_force:
+        value: 2.85714286
+        unit: kN
+        rel_tol: 2.0e-06
+      required_stiffness:
+        value: 952.380952
+        unit: N/mm
+        rel_tol: 2.0e-06
+      utilization:
+        value: 1.9047619
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-4407-V4
+  title: Torsional braces with a web that distorts
+  kind: hand_calculation
+  source: M_br = 0.8 kN·m; β_T = 2·2.4·9000·(40·10⁶/1.14)²/(2·E·4·10⁶).
+  inputs:
+    bracing: torsional
+    moment:
+      value: 40.0
+      unit: kN*m
+    span:
+      value: 9000.0
+      unit: mm
+    braces:
+      value: 2.0
+      unit: '1'
+    inertia_effective:
+      value: 4000000.0
+      unit: mm**4
+    web_stiffness:
+      value: 400.0
+      unit: kN*m/rad
+    moment_factor:
+      value: 1.14
+      unit: '1'
+    brace_moment:
+      value: 1.5
+      unit: kN*m
+    brace_torsional_stiffness:
+      value: 150.0
+      unit: kN*m/rad
+  expect:
+    no_warnings: true
+    results:
+      safety:
+        value: 2.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      required_moment:
+        value: 0.8
+        unit: kN*m
+        rel_tol: 2.0e-06
+      system_stiffness:
+        value: 95.4693546
+        unit: kN*m/rad
+        rel_tol: 2.0e-06
+      required_torsional_stiffness:
+        value: 125.398683
+        unit: kN*m/rad
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.835991219
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-4407-V5
+  title: Torsional braces, rigid web
+  kind: hand_calculation
+  source: C_b = 1.
+  inputs:
+    bracing: torsional
+    moment:
+      value: 40.0
+      unit: kN*m
+    span:
+      value: 9000.0
+      unit: mm
+    braces:
+      value: 3.0
+      unit: '1'
+    inertia_effective:
+      value: 4000000.0
+      unit: mm**4
+    method: lrfd
+  expect:
+    warnings:
+    - web_taken_as_rigid
+    results:
+      safety:
+        value: 1.33333333
+        unit: '1'
+        rel_tol: 2.0e-06
+      required_moment:
+        value: 0.8
+        unit: kN*m
+        rel_tol: 2.0e-06
+      system_stiffness:
+        value: 55.1430992
+        unit: kN*m/rad
+        rel_tol: 2.0e-06
+      required_torsional_stiffness:
+        value: 55.1430992
+        unit: kN*m/rad
+        rel_tol: 2.0e-06
+- id: A-4407-X1
+  title: Lateral brace as a share of the flange force
+  kind: cross_check
+  source: 'Inch values: M_r = 500 kip-in, h_o = 10 in, L_br = 100 in: P = 1 kip, β = 10 kip/in.'
+  inputs:
+    bracing: point
+    moment:
+      value: 56.49241451
+      unit: kN*m
+    unbraced_length:
+      value: 2540.0
+      unit: mm
+    flange_distance:
+      value: 254.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      safety:
+        value: 2.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      flange_force:
+        value: 222.411081
+        unit: kN
+        rel_tol: 2.0e-06
+      required_force:
+        value: 4.44822161
+        unit: kN
+        rel_tol: 2.0e-06
+      required_stiffness:
+        value: 1751.26835
+        unit: N/mm
+        rel_tol: 2.0e-06
+- id: A-4407-B1
+  title: Brace exactly strong enough
+  kind: boundary
+  source: 2 % of the flange force of 100 kN; 1000 N/mm.
+  inputs:
+    bracing: point
+    moment:
+      value: 30.0
+      unit: kN*m
+    unbraced_length:
+      value: 2000.0
+      unit: mm
+    flange_distance:
+      value: 300.0
+      unit: mm
+    brace_strength:
+      value: 2.0
+      unit: kN
+    brace_stiffness:
+      value: 1000.0
+      unit: N/mm
+  expect:
+    no_warnings: true
+    results:
+      safety:
+        value: 2.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      flange_force:
+        value: 100.0
+        unit: kN
+        rel_tol: 2.0e-06
+      required_force:
+        value: 2.0
+        unit: kN
+        rel_tol: 2.0e-06
+      required_stiffness:
+        value: 1000.0
+        unit: N/mm
+        rel_tol: 2.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-4407-R1
+  title: Web too soft
+  kind: reject
+  source: β_sec < β_T.
+  inputs:
+    bracing: torsional
+    moment: &id001
+      value: 40.0
+      unit: kN*m
+    span: &id002
+      value: 9000.0
+      unit: mm
+    braces: &id004
+      value: 2.0
+      unit: '1'
+    inertia_effective: &id003
+      value: 4000000.0
+      unit: mm**4
+    web_stiffness:
+      value: 50.0
+      unit: kN*m/rad
+  expect_error: out_of_scope
+- id: A-4407-R2
+  title: Half a brace
+  kind: reject
+  source: The number is whole.
+  inputs:
+    bracing: torsional
+    moment: *id001
+    span: *id002
+    braces:
+      value: 1.5
+      unit: '1'
+    inertia_effective: *id003
+  expect_error: out_of_scope
+- id: A-4407-R3
+  title: Lateral brace without the flange distance
+  kind: reject
+  source: The flange force depends on it.
+  inputs:
+    bracing: point
+    moment:
+      value: 40.0
+      unit: kN*m
+    unbraced_length:
+      value: 2000.0
+      unit: mm
+  expect_error: missing_input
+- id: A-4407-R4
+  title: Force for a torsional brace
+  kind: reject
+  source: It needs a moment.
+  inputs:
+    bracing: torsional
+    moment: *id001
+    span: *id002
+    braces: *id004
+    inertia_effective: *id003
+    brace_strength:
+      value: 4.0
+      unit: kN
+  expect_error: invalid_value

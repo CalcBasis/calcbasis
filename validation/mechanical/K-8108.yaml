@@ -1,0 +1,482 @@
+calculation: mechanical/K-8108
+cases:
+- id: K-8108-V1
+  title: Four magnets on a plate
+  kind: cross_check
+  source: Shear forces added up along the beam in 100 000 steps for each stretch, slings as vectors, in the script
+    of this page.
+  inputs:
+    magnets:
+    - position:
+        value: -4.0
+        unit: m
+      magnet_mass:
+        value: 0.6
+        unit: t
+      load_mass:
+        value: 1.1
+        unit: t
+      holding_force:
+        value: 38.0
+        unit: kN
+    - position:
+        value: -1.4
+        unit: m
+      magnet_mass:
+        value: 0.6
+        unit: t
+      load_mass:
+        value: 1.6
+        unit: t
+      holding_force:
+        value: 38.0
+        unit: kN
+    - position:
+        value: 1.4
+        unit: m
+      magnet_mass:
+        value: 0.6
+        unit: t
+      load_mass:
+        value: 1.6
+        unit: t
+      holding_force:
+        value: 38.0
+        unit: kN
+    - position:
+        value: 4.0
+        unit: m
+      magnet_mass:
+        value: 0.6
+        unit: t
+      load_mass:
+        value: 1.3
+        unit: t
+      holding_force:
+        value: 38.0
+        unit: kN
+    beam_length:
+      value: 8.6
+      unit: m
+    beam_mass:
+      value: 1.4
+      unit: t
+    sling_distance:
+      value: 5.0
+      unit: m
+    sling_height:
+      value: 3.2
+      unit: m
+    section_modulus:
+      value: 640.0
+      unit: cm**3
+    section_area:
+      value: 78.0
+      unit: cm**2
+  expect:
+    no_warnings: true
+    results:
+      total_load:
+        value: 92.18251
+        unit: kN
+        rel_tol: 1.0e-06
+      centre:
+        value: 0.085106383
+        unit: m
+        rel_tol: 1.0e-06
+      left_vertical:
+        value: 44.522191
+        unit: kN
+        rel_tol: 1.0e-06
+      right_vertical:
+        value: 47.660319
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_sagging:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      largest_hogging:
+        value: 30.5351714
+        unit: kN*m
+        rel_tol: 1.0e-07
+      sling_pull:
+        value: 60.4807676
+        unit: kN
+        rel_tol: 1.0e-06
+      compression:
+        value: 37.2346242
+        unit: kN
+        rel_tol: 1.0e-06
+      tilt:
+        value: 1.52346479
+        unit: deg
+        rel_tol: 1.0e-06
+      stress:
+        value: 52.484875
+        unit: MPa
+        rel_tol: 1.0e-07
+      holding_safety:
+        value: 2.42182601
+        unit: '1'
+        rel_tol: 1.0e-06
+      one_lost:
+        value: 2.07585086
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-8108-V2
+  title: Uneven load that tilts the beam
+  kind: cross_check
+  source: Shear forces added up along the beam in 100 000 steps for each stretch, slings as vectors, in the script
+    of this page.
+  inputs:
+    magnets:
+    - position:
+        value: -2.5
+        unit: m
+      magnet_mass:
+        value: 0.5
+        unit: t
+      load_mass:
+        value: 0.9
+        unit: t
+      holding_force:
+        value: 30.0
+        unit: kN
+    - position:
+        value: 0.5
+        unit: m
+      magnet_mass:
+        value: 0.5
+        unit: t
+      load_mass:
+        value: 2.4
+        unit: t
+      holding_force:
+        value: 30.0
+        unit: kN
+    - position:
+        value: 2.5
+        unit: m
+      magnet_mass:
+        value: 0.5
+        unit: t
+      load_mass:
+        value: 1.8
+        unit: t
+      holding_force:
+        value: 30.0
+        unit: kN
+    beam_length:
+      value: 5.6
+      unit: m
+    beam_mass:
+      value: 0.7
+      unit: t
+    sling_distance:
+      value: 3.0
+      unit: m
+    sling_height:
+      value: 2.0
+      unit: m
+    section_modulus:
+      value: 300.0
+      unit: cm**3
+  expect:
+    warnings:
+    - tilts
+    - weak_magnet
+    results:
+      total_load:
+        value: 71.588545
+        unit: kN
+        rel_tol: 1.0e-06
+      centre:
+        value: 0.506849315
+        unit: m
+        rel_tol: 1.0e-06
+      left_vertical:
+        value: 23.6994042
+        unit: kN
+        rel_tol: 1.0e-06
+      right_vertical:
+        value: 47.8891408
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_sagging:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      largest_hogging:
+        value: 23.5911224
+        unit: kN*m
+        rel_tol: 1.0e-07
+      sling_pull:
+        value: 59.861426
+        unit: kN
+        rel_tol: 1.0e-06
+      compression:
+        value: 35.9168556
+        unit: kN
+        rel_tol: 1.0e-06
+      tilt:
+        value: 14.2207703
+        unit: deg
+        rel_tol: 1.0e-06
+      stress:
+        value: 78.6370747
+        unit: MPa
+        rel_tol: 1.0e-07
+      holding_safety:
+        value: 1.27464527
+        unit: '1'
+        rel_tol: 1.0e-06
+      one_lost:
+        value: 1.19966613
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-8108-V3
+  title: Two upright ropes
+  kind: cross_check
+  source: Shear forces added up along the beam in 100 000 steps for each stretch, slings as vectors, in the script
+    of this page.
+  inputs:
+    magnets:
+    - position:
+        value: -1.5
+        unit: m
+      magnet_mass:
+        value: 0.4
+        unit: t
+      load_mass:
+        value: 1.0
+        unit: t
+      holding_force:
+        value: 40.0
+        unit: kN
+    - position:
+        value: 2.0
+        unit: m
+      magnet_mass:
+        value: 0.4
+        unit: t
+      load_mass:
+        value: 1.4
+        unit: t
+      holding_force:
+        value: 35.0
+        unit: kN
+    beam_length:
+      value: 6.0
+      unit: m
+    beam_mass:
+      value: 0.9
+      unit: t
+    sling_distance:
+      value: 5.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      total_load:
+        value: 40.207265
+        unit: kN
+        rel_tol: 1.0e-06
+      centre:
+        value: 0.365853659
+        unit: m
+        rel_tol: 1.0e-06
+      left_vertical:
+        value: 17.1616375
+        unit: kN
+        rel_tol: 1.0e-06
+      right_vertical:
+        value: 23.0456275
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_sagging:
+        value: 16.0175283
+        unit: kN*m
+        rel_tol: 1.0e-07
+      largest_hogging:
+        value: 0.183874688
+        unit: kN*m
+        rel_tol: 1.0e-07
+      holding_safety:
+        value: 2.54929053
+        unit: '1'
+        rel_tol: 1.0e-06
+      one_lost:
+        value: 1.48708614
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-8108-V4
+  title: Center of mass outside the slings
+  kind: cross_check
+  source: Shear forces added up along the beam in 100 000 steps for each stretch, slings as vectors, in the script
+    of this page.
+  inputs:
+    magnets:
+    - position:
+        value: -3.0
+        unit: m
+      magnet_mass:
+        value: 0.1
+        unit: t
+      load_mass:
+        value: 0.1
+        unit: t
+      holding_force:
+        value: 40.0
+        unit: kN
+    - position:
+        value: 3.0
+        unit: m
+      magnet_mass:
+        value: 0.8
+        unit: t
+      load_mass:
+        value: 3.0
+        unit: t
+      holding_force:
+        value: 90.0
+        unit: kN
+    beam_length:
+      value: 6.4
+      unit: m
+    beam_mass:
+      value: 0.3
+      unit: t
+    sling_distance:
+      value: 1.6
+      unit: m
+  expect:
+    warnings:
+    - not_balanced
+    results:
+      total_load:
+        value: 42.168595
+        unit: kN
+        rel_tol: 1.0e-06
+      centre:
+        value: 2.51162791
+        unit: m
+        rel_tol: 1.0e-06
+      left_vertical:
+        value: -45.11059
+        unit: kN
+        rel_tol: 1.0e-06
+      right_vertical:
+        value: 87.279185
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_sagging:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      largest_hogging:
+        value: 83.3074918
+        unit: kN*m
+        rel_tol: 1.0e-07
+      holding_safety:
+        value: 3.05914864
+        unit: '1'
+        rel_tol: 1.0e-06
+      one_lost:
+        value: 1.31576286
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-8108-B1
+  title: Slings right above two equal magnets
+  kind: boundary
+  source: The magnets do not bend the beam, only its own weight does.
+  inputs:
+    magnets:
+    - position:
+        value: -2.0
+        unit: m
+      magnet_mass:
+        value: 0.5
+        unit: t
+      load_mass:
+        value: 1.0
+        unit: t
+      holding_force:
+        value: 40.0
+        unit: kN
+    - position:
+        value: 2.0
+        unit: m
+      magnet_mass:
+        value: 0.5
+        unit: t
+      load_mass:
+        value: 1.0
+        unit: t
+      holding_force:
+        value: 40.0
+        unit: kN
+    beam_length:
+      value: 4.0
+      unit: m
+    beam_mass:
+      value: 0.8
+      unit: t
+    sling_distance:
+      value: 4.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      centre:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+      left_vertical:
+        value: 18.632635
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_sagging:
+        value: 3.92266
+        unit: kN*m
+        rel_tol: 1.0e-06
+      largest_hogging:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      holding_safety:
+        value: 4.07886485
+        unit: '1'
+        rel_tol: 1.0e-06
+      one_lost:
+        value: 2.03943243
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-8108-R1
+  title: Magnet beyond the beam
+  kind: reject
+  source: The beam ends at 2 m from its middle.
+  inputs:
+    magnets:
+    - position:
+        value: 2.5
+        unit: m
+      magnet_mass:
+        value: 0.5
+        unit: t
+      load_mass:
+        value: 1.0
+        unit: t
+      holding_force:
+        value: 40.0
+        unit: kN
+    beam_length:
+      value: 4.0
+      unit: m
+    beam_mass:
+      value: 0.8
+      unit: t
+    sling_distance:
+      value: 3.0
+      unit: m
+  expect_error: invalid_value

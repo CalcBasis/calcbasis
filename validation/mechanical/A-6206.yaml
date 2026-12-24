@@ -1,0 +1,420 @@
+calculation: mechanical/A-6206
+cases:
+- id: A-6206-V1
+  title: Gimlet point screw 1/4-14 in a flat chase
+  kind: hand_calculation
+  source: 'L_e = 17/25.4 − 0.250 = 0.4193 in, F_tu = 38 ksi, w_c = 0.18898 in: R_n = 0.021·0.4193·38·1/0.18898 = 1.7705 kip
+    = 7.876 kN.'
+  inputs:
+    threads_per_inch: '14'
+    screw_point: type_ab
+    screw_length:
+      value: 17.0
+      unit: mm
+    clear_width:
+      value: 4.8
+      unit: mm
+    wall_thickness:
+      value: 4.0
+      unit: mm
+    chase_depth:
+      value: 19.0
+      unit: mm
+    ultimate_strength:
+      value: 262.0007771
+      unit: MPa
+    tension:
+      value: 2.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      nominal_strength:
+        value: 7.87585436
+        unit: kN
+        rel_tol: 2.0e-06
+      allowable_load:
+        value: 2.62528479
+        unit: kN
+        rel_tol: 2.0e-06
+      engaged_length:
+        value: 10.65
+        unit: mm
+        rel_tol: 2.0e-06
+      nominal_width:
+        value: 4.8
+        unit: mm
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.761822112
+        unit: '1'
+        rel_tol: 2.0e-06
+      needed_length:
+        value: 8.11340549
+        unit: mm
+        rel_tol: 2.0e-06
+- id: A-6206-V2
+  title: Machine screw 1/4-20 in a ribbed chase
+  kind: hand_calculation
+  source: w_c = 4.4 + 0.5 = 4.9 mm, L_e = 12 − 0.5 − 1.27 = 10.23 mm; (14/20)² = 0.49.
+  inputs:
+    threads_per_inch: '20'
+    screw_point: unc
+    screw_length:
+      value: 12.0
+      unit: mm
+    clear_width:
+      value: 4.4
+      unit: mm
+    wall_thickness:
+      value: 4.0
+      unit: mm
+    chase_depth:
+      value: 19.0
+      unit: mm
+    ultimate_strength:
+      value: 240.0
+      unit: MPa
+    chamfer:
+      value: 0.5
+      unit: mm
+    rib_height:
+      value: 0.5
+      unit: mm
+    tension:
+      value: 1.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      nominal_strength:
+        value: 3.32639334
+        unit: kN
+        rel_tol: 2.0e-06
+      allowable_load:
+        value: 1.10879778
+        unit: kN
+        rel_tol: 2.0e-06
+      engaged_length:
+        value: 10.23
+        unit: mm
+        rel_tol: 2.0e-06
+      nominal_width:
+        value: 4.9
+        unit: mm
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.901877709
+        unit: '1'
+        rel_tol: 2.0e-06
+      needed_length:
+        value: 9.22620896
+        unit: mm
+        rel_tol: 2.0e-06
+- id: A-6206-V3
+  title: Blunt point, own safety factor
+  kind: hand_calculation
+  source: L_e = 15 − 5.715 = 9.285 mm.
+  inputs:
+    threads_per_inch: '20'
+    screw_point: type_f
+    screw_length:
+      value: 15.0
+      unit: mm
+    clear_width:
+      value: 5.0
+      unit: mm
+    wall_thickness:
+      value: 4.0
+      unit: mm
+    chase_depth:
+      value: 19.0
+      unit: mm
+    ultimate_strength:
+      value: 230.0
+      unit: MPa
+    safety_factor:
+      value: 2.5
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      nominal_strength:
+        value: 2.83545361
+        unit: kN
+        rel_tol: 2.0e-06
+      allowable_load:
+        value: 1.13418144
+        unit: kN
+        rel_tol: 2.0e-06
+      engaged_length:
+        value: 9.285
+        unit: mm
+        rel_tol: 2.0e-06
+      nominal_width:
+        value: 5.0
+        unit: mm
+        rel_tol: 2.0e-06
+- id: A-6206-X1
+  title: Inch input values of the article
+  kind: cross_check
+  source: 'L_e = 0.40 in, F_tu = 40 ksi, w_c = 0.20 in, n = 14: R_n = 0.021·0.40·40/0.20 = 1.68 kip = 7.4730 kN.'
+  inputs:
+    threads_per_inch: '14'
+    screw_point: type_ab
+    screw_length:
+      value: 16.51
+      unit: mm
+    clear_width:
+      value: 5.08
+      unit: mm
+    wall_thickness:
+      value: 4.0
+      unit: mm
+    chase_depth:
+      value: 19.0
+      unit: mm
+    ultimate_strength:
+      value: 275.7902917
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      nominal_strength:
+        value: 7.47301229
+        unit: kN
+        rel_tol: 2.0e-06
+      allowable_load:
+        value: 2.4910041
+        unit: kN
+        rel_tol: 2.0e-06
+      engaged_length:
+        value: 10.16
+        unit: mm
+        rel_tol: 2.0e-06
+      nominal_width:
+        value: 5.08
+        unit: mm
+        rel_tol: 2.0e-06
+- id: A-6206-B1
+  title: Narrowest chase and longest tested thread
+  kind: boundary
+  source: w_c = 0.180 in.
+  inputs:
+    threads_per_inch: '20'
+    screw_point: unc
+    screw_length:
+      value: 12.9794
+      unit: mm
+    clear_width:
+      value: 4.572
+      unit: mm
+    wall_thickness:
+      value: 4.0
+      unit: mm
+    chase_depth:
+      value: 19.0
+      unit: mm
+    ultimate_strength:
+      value: 240.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      nominal_strength:
+        value: 4.08058537
+        unit: kN
+        rel_tol: 2.0e-06
+      allowable_load:
+        value: 1.36019512
+        unit: kN
+        rel_tol: 2.0e-06
+      engaged_length:
+        value: 11.7094
+        unit: mm
+        rel_tol: 2.0e-06
+      nominal_width:
+        value: 4.572
+        unit: mm
+        rel_tol: 2.0e-06
+- id: A-6206-B2
+  title: Widest chase, thinnest wall, deepest chase
+  kind: boundary
+  source: w_c = 0.220 in, t_w = 0.150 in, depth 0.750 in.
+  inputs:
+    threads_per_inch: '14'
+    screw_point: type_ab
+    screw_length:
+      value: 15.24
+      unit: mm
+    clear_width:
+      value: 5.588
+      unit: mm
+    wall_thickness:
+      value: 3.81
+      unit: mm
+    chase_depth:
+      value: 19.05
+      unit: mm
+    ultimate_strength:
+      value: 240.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      nominal_strength:
+        value: 5.17301016
+        unit: kN
+        rel_tol: 2.0e-06
+      allowable_load:
+        value: 1.72433672
+        unit: kN
+        rel_tol: 2.0e-06
+      engaged_length:
+        value: 8.89
+        unit: mm
+        rel_tol: 2.0e-06
+      nominal_width:
+        value: 5.588
+        unit: mm
+        rel_tol: 2.0e-06
+- id: A-6206-B3
+  title: More thread and stronger metal than tested, overloaded
+  kind: boundary
+  source: L_e = 18 − 1.27 = 16.73 mm.
+  inputs:
+    threads_per_inch: '20'
+    screw_point: unc
+    screw_length:
+      value: 18.0
+      unit: mm
+    clear_width:
+      value: 5.0
+      unit: mm
+    wall_thickness:
+      value: 4.0
+      unit: mm
+    chase_depth:
+      value: 19.0
+      unit: mm
+    ultimate_strength:
+      value: 320.0
+      unit: MPa
+    tension:
+      value: 8.0
+      unit: kN
+  expect:
+    warnings:
+    - length_not_tested
+    - strength_not_tested
+    - limit_exceeded
+    results:
+      nominal_strength:
+        value: 7.10818499
+        unit: kN
+        rel_tol: 2.0e-06
+      allowable_load:
+        value: 2.369395
+        unit: kN
+        rel_tol: 2.0e-06
+      engaged_length:
+        value: 16.73
+        unit: mm
+        rel_tol: 2.0e-06
+      nominal_width:
+        value: 5.0
+        unit: mm
+        rel_tol: 2.0e-06
+      utilization:
+        value: 3.37638934
+        unit: '1'
+        rel_tol: 2.0e-06
+      needed_length:
+        value: 56.4869936
+        unit: mm
+        rel_tol: 2.0e-06
+- id: A-6206-R1
+  title: Chase too wide
+  kind: reject
+  source: 6 mm > 5.588 mm.
+  inputs:
+    threads_per_inch: '14'
+    screw_point: type_ab
+    screw_length: &id001
+      value: 17.0
+      unit: mm
+    clear_width:
+      value: 6.0
+      unit: mm
+    wall_thickness: &id005
+      value: 4.0
+      unit: mm
+    chase_depth: &id002
+      value: 19.0
+      unit: mm
+    ultimate_strength: &id003
+      value: 262.0
+      unit: MPa
+  expect_error: out_of_scope
+- id: A-6206-R2
+  title: Walls too thin
+  kind: reject
+  source: 3 mm < 3.81 mm.
+  inputs:
+    threads_per_inch: '14'
+    screw_point: type_ab
+    screw_length: *id001
+    clear_width: &id004
+      value: 4.8
+      unit: mm
+    wall_thickness:
+      value: 3.0
+      unit: mm
+    chase_depth: *id002
+    ultimate_strength: *id003
+  expect_error: out_of_scope
+- id: A-6206-R3
+  title: Chase too deep
+  kind: reject
+  source: 25 mm > 19.05 mm.
+  inputs:
+    threads_per_inch: '14'
+    screw_point: type_ab
+    screw_length: *id001
+    clear_width: *id004
+    wall_thickness: *id005
+    chase_depth:
+      value: 25.0
+      unit: mm
+    ultimate_strength: *id003
+  expect_error: out_of_scope
+- id: A-6206-R4
+  title: Screw longer than the chase
+  kind: reject
+  source: 20 mm > 19 mm.
+  inputs:
+    threads_per_inch: '14'
+    screw_point: type_ab
+    screw_length:
+      value: 20.0
+      unit: mm
+    clear_width: *id004
+    wall_thickness: *id005
+    chase_depth: *id002
+    ultimate_strength: *id003
+  expect_error: out_of_scope
+- id: A-6206-R5
+  title: Only the point in the chase
+  kind: reject
+  source: 6 mm < 6.35 mm.
+  inputs:
+    threads_per_inch: '14'
+    screw_point: type_ab
+    screw_length:
+      value: 6.0
+      unit: mm
+    clear_width: *id004
+    wall_thickness: *id005
+    chase_depth: *id002
+    ultimate_strength: *id003
+  expect_error: out_of_scope

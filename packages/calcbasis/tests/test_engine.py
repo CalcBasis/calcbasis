@@ -480,3 +480,10 @@ def test_a_lazy_entry_whose_module_lacks_the_calculation_is_a_defect():
         LazyCalculation(id="lazytest/none", name="x", version="1.0.0", tier="open", summary="x", module="json")
     )
     assert api.describe_calculation("lazytest/none", registry=registry)["error"]["code"] == "internal_error"
+
+
+@pytest.mark.parametrize("kind", ["integer", "int", "number", ""])
+def test_unknown_param_kind_is_refused(kind):
+    # An unknown kind used to skip the range and whole number checks without a message (errata E-0019 to E-0021).
+    with pytest.raises(ValueError, match="unknown kind"):
+        Param("stages", "Number of stages.", kind=kind, hard_min=1, hard_max=6)

@@ -1,0 +1,581 @@
+calculation: mechanical/A-2303
+cases:
+- id: A-2303-P1
+  title: I 6 × 4.03, 95 in long
+  kind: published
+  source: 'Kissell lecture, slides 35, 36: C_w = 25.3 in⁶, J = 0.0888 in⁴, I_x + I_y = 25.1 in⁴: F_e = 24.6 ksi, λ = 63.7;
+    weak axis λ = 100 governs. A = 3.42 in² from I_y/r_y².'
+  inputs:
+    symmetry: double
+    area:
+      value: 2216.1246
+      unit: mm**2
+    inertia_x:
+      value: 9157091.363
+      unit: mm**4
+    inertia_y:
+      value: 1290317.419
+      unit: mm**4
+    torsion:
+      value: 36961.35059
+      unit: mm**4
+    warping:
+      value: 6793957423.0
+      unit: mm**6
+    length_x:
+      value: 2413.0
+      unit: mm
+    length_y:
+      value: 2413.0
+      unit: mm
+    length_z:
+      value: 2413.0
+      unit: mm
+    temper: aged
+    compressive_yield:
+      value: 241.3165053
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      elastic_stress:
+        value: 169.611029
+        unit: MPa
+        rel_tol: 0.004
+      slenderness:
+        value: 63.7
+        unit: '1'
+        rel_tol: 0.004
+      slenderness_y:
+        value: 100.0
+        unit: '1'
+        rel_tol: 0.004
+- id: A-2303-V1
+  title: Channel
+  kind: hand_calculation
+  source: 'y along the axis of symmetry, y_o = 1.5 in: root of the quadratic.'
+  inputs:
+    symmetry: single
+    area:
+      value: 1548.384
+      unit: mm**2
+    inertia_x:
+      value: 665970.281
+      unit: mm**4
+    inertia_y:
+      value: 3954198.543
+      unit: mm**4
+    torsion:
+      value: 20811.57128
+      unit: mm**4
+    warping:
+      value: 2148286932.0
+      unit: mm**6
+    length_x:
+      value: 1524.0
+      unit: mm
+    length_y:
+      value: 1524.0
+      unit: mm
+    length_z:
+      value: 1524.0
+      unit: mm
+    temper: aged
+    compressive_yield:
+      value: 241.3165053
+      unit: MPa
+    shear_centre_y:
+      value: 38.1
+      unit: mm
+    compression:
+      value: 111.2055404
+      unit: kN
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      slenderness:
+        value: 65.9036466
+        unit: '1'
+        rel_tol: 2.0e-06
+      elastic_stress:
+        value: 158.241688
+        unit: MPa
+        rel_tol: 2.0e-06
+      largest_slenderness:
+        value: 73.4846923
+        unit: '1'
+        rel_tol: 2.0e-06
+      member_stress:
+        value: 108.184481
+        unit: MPa
+        rel_tol: 2.0e-06
+      available_strength:
+        value: 101.52189
+        unit: kN
+        rel_tol: 2.0e-06
+      slenderness_x:
+        value: 73.4846923
+        unit: '1'
+        rel_tol: 2.0e-06
+      slenderness_y:
+        value: 30.1574814
+        unit: '1'
+        rel_tol: 2.0e-06
+      twist_stress:
+        value: 171.958201
+        unit: MPa
+        rel_tol: 2.0e-06
+      polar_radius:
+        value: 66.5993619
+        unit: mm
+        rel_tol: 2.0e-06
+      utilization:
+        value: 1.09538485
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-2303-V2
+  title: Tee without warping stiffness
+  kind: hand_calculation
+  source: C_w = 0, y_o = 0.9 in; short, so that twisting governs.
+  inputs:
+    symmetry: single
+    area:
+      value: 1290.32
+      unit: mm**2
+    inertia_x:
+      value: 998955.4214
+      unit: mm**4
+    inertia_y:
+      value: 707593.4235
+      unit: mm**4
+    torsion:
+      value: 16649.25702
+      unit: mm**4
+    warping:
+      value: 0.0
+      unit: mm**6
+    length_x:
+      value: 1016.0
+      unit: mm
+    length_y:
+      value: 1016.0
+      unit: mm
+    length_z:
+      value: 1016.0
+      unit: mm
+    temper: aged
+    compressive_yield:
+      value: 241.3165053
+      unit: MPa
+    shear_centre_y:
+      value: 22.86
+      unit: mm
+    method: lrfd
+  expect:
+    warnings:
+    - twisting_governs
+    results:
+      slenderness:
+        value: 67.1698849
+        unit: '1'
+        rel_tol: 2.0e-06
+      elastic_stress:
+        value: 152.331806
+        unit: MPa
+        rel_tol: 2.0e-06
+      largest_slenderness:
+        value: 67.1698849
+        unit: '1'
+        rel_tol: 2.0e-06
+      member_stress:
+        value: 129.482035
+        unit: MPa
+        rel_tol: 2.0e-06
+      available_strength:
+        value: 150.365934
+        unit: kN
+        rel_tol: 2.0e-06
+      slenderness_x:
+        value: 36.5148372
+        unit: '1'
+        rel_tol: 2.0e-06
+      slenderness_y:
+        value: 43.3860916
+        unit: '1'
+        rel_tol: 2.0e-06
+      twist_stress:
+        value: 183.216783
+        unit: MPa
+        rel_tol: 2.0e-06
+      polar_radius:
+        value: 42.9552977
+        unit: mm
+        rel_tol: 2.0e-06
+- id: A-2303-V3
+  title: Angle with unequal legs
+  kind: hand_calculation
+  source: 'Principal axes, x_o = 0.8, y_o = 1.4 in: lowest root of the cubic.'
+  inputs:
+    symmetry: none
+    area:
+      value: 1290.32
+      unit: mm**2
+    inertia_x:
+      value: 2497388.554
+      unit: mm**4
+    inertia_y:
+      value: 457854.5682
+      unit: mm**4
+    torsion:
+      value: 24973.88554
+      unit: mm**4
+    warping:
+      value: 0.0
+      unit: mm**6
+    length_x:
+      value: 1778.0
+      unit: mm
+    length_y:
+      value: 1778.0
+      unit: mm
+    length_z:
+      value: 1778.0
+      unit: mm
+    temper: aged
+    compressive_yield:
+      value: 241.3165053
+      unit: MPa
+    shear_centre_x:
+      value: 20.32
+      unit: mm
+    shear_centre_y:
+      value: 35.56
+      unit: mm
+    compression:
+      value: 26.68932969
+      unit: kN
+  expect:
+    warnings:
+    - twisting_governs
+    results:
+      slenderness:
+        value: 107.046271
+        unit: '1'
+        rel_tol: 2.0e-06
+      elastic_stress:
+        value: 59.9786533
+        unit: MPa
+        rel_tol: 2.0e-06
+      largest_slenderness:
+        value: 107.046271
+        unit: '1'
+        rel_tol: 2.0e-06
+      member_stress:
+        value: 50.9818553
+        unit: MPa
+        rel_tol: 2.0e-06
+      available_strength:
+        value: 39.8684288
+        unit: kN
+        rel_tol: 2.0e-06
+      slenderness_x:
+        value: 40.4145188
+        unit: '1'
+        rel_tol: 2.0e-06
+      slenderness_y:
+        value: 94.3879807
+        unit: '1'
+        rel_tol: 2.0e-06
+      twist_stress:
+        value: 127.804878
+        unit: MPa
+        rel_tol: 2.0e-06
+      polar_radius:
+        value: 62.9899516
+        unit: mm
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.669435202
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-2303-V4
+  title: Cross section
+  kind: hand_calculation
+  source: 'C_w = 0: F_e = G·J/(I_x + I_y), the same for any length.'
+  inputs:
+    symmetry: double
+    area:
+      value: 1935.48
+      unit: mm**2
+    inertia_x:
+      value: 1664925.702
+      unit: mm**4
+    inertia_y:
+      value: 1664925.702
+      unit: mm**4
+    torsion:
+      value: 24973.88554
+      unit: mm**4
+    warping:
+      value: 0.0
+      unit: mm**6
+    length_x:
+      value: 1270.0
+      unit: mm
+    length_y:
+      value: 1270.0
+      unit: mm
+    length_z:
+      value: 1270.0
+      unit: mm
+    temper: aged
+    compressive_yield:
+      value: 241.3165053
+      unit: MPa
+  expect:
+    warnings:
+    - twisting_governs
+    results:
+      slenderness:
+        value: 59.1409943
+        unit: '1'
+        rel_tol: 2.0e-06
+      elastic_stress:
+        value: 196.5
+        unit: MPa
+        rel_tol: 2.0e-06
+      largest_slenderness:
+        value: 59.1409943
+        unit: '1'
+        rel_tol: 2.0e-06
+      member_stress:
+        value: 149.023491
+        unit: MPa
+        rel_tol: 2.0e-06
+      available_strength:
+        value: 174.807264
+        unit: kN
+        rel_tol: 2.0e-06
+      slenderness_x:
+        value: 43.3012702
+        unit: '1'
+        rel_tol: 2.0e-06
+      slenderness_y:
+        value: 43.3012702
+        unit: '1'
+        rel_tol: 2.0e-06
+      twist_stress:
+        value: 196.5
+        unit: MPa
+        rel_tol: 2.0e-06
+      polar_radius:
+        value: 41.4780263
+        unit: mm
+        rel_tol: 2.0e-06
+- id: A-2303-X1
+  title: Cubic with one offset against the quadratic
+  kind: cross_check
+  source: With x_o = 0 the lowest root of the cubic is that of the single symmetry, if bending about x does not come first.
+  inputs:
+    symmetry: none
+    area:
+      value: 1548.384
+      unit: mm**2
+    inertia_x:
+      value: 8324628.512
+      unit: mm**4
+    inertia_y:
+      value: 3954198.543
+      unit: mm**4
+    torsion:
+      value: 20811.57128
+      unit: mm**4
+    warping:
+      value: 2148286932.0
+      unit: mm**6
+    length_x:
+      value: 1524.0
+      unit: mm
+    length_y:
+      value: 1524.0
+      unit: mm
+    length_z:
+      value: 1524.0
+      unit: mm
+    temper: aged
+    compressive_yield:
+      value: 241.3165053
+      unit: MPa
+    shear_centre_y:
+      value: 38.1
+      unit: mm
+  expect:
+    warnings:
+    - twisting_governs
+    results:
+      slenderness:
+        value: 92.781705
+        unit: '1'
+        rel_tol: 2.0e-06
+      elastic_stress:
+        value: 79.8390023
+        unit: MPa
+        rel_tol: 2.0e-06
+      largest_slenderness:
+        value: 92.781705
+        unit: '1'
+        rel_tol: 2.0e-06
+      member_stress:
+        value: 67.8631519
+        unit: MPa
+        rel_tol: 2.0e-06
+      available_strength:
+        value: 63.6837689
+        unit: kN
+        rel_tol: 2.0e-06
+      slenderness_x:
+        value: 20.7846097
+        unit: '1'
+        rel_tol: 2.0e-06
+      slenderness_y:
+        value: 30.1574814
+        unit: '1'
+        rel_tol: 2.0e-06
+      twist_stress:
+        value: 81.2982898
+        unit: MPa
+        rel_tol: 2.0e-06
+      polar_radius:
+        value: 96.8591847
+        unit: mm
+        rel_tol: 2.0e-06
+- id: A-2303-B1
+  title: No offset, treated as unsymmetric
+  kind: boundary
+  source: The lowest of the three stresses remains.
+  inputs:
+    symmetry: none
+    area:
+      value: 1935.48
+      unit: mm**2
+    inertia_x:
+      value: 1664925.702
+      unit: mm**4
+    inertia_y:
+      value: 1248694.277
+      unit: mm**4
+    torsion:
+      value: 124869.4277
+      unit: mm**4
+    warping:
+      value: 5370717331.0
+      unit: mm**6
+    length_x:
+      value: 1270.0
+      unit: mm
+    length_y:
+      value: 1270.0
+      unit: mm
+    length_z:
+      value: 1270.0
+      unit: mm
+    temper: aged
+    compressive_yield:
+      value: 241.3165053
+      unit: MPa
+  expect:
+    warnings:
+    - twisting_governs
+    results:
+      slenderness:
+        value: 50.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      elastic_stress:
+        value: 274.915857
+        unit: MPa
+        rel_tol: 2.0e-06
+      largest_slenderness:
+        value: 50.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      member_stress:
+        value: 167.848746
+        unit: MPa
+        rel_tol: 2.0e-06
+      available_strength:
+        value: 196.889631
+        unit: kN
+        rel_tol: 2.0e-06
+      slenderness_x:
+        value: 43.3012702
+        unit: '1'
+        rel_tol: 2.0e-06
+      slenderness_y:
+        value: 50.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      twist_stress:
+        value: 1908.33102
+        unit: MPa
+        rel_tol: 2.0e-06
+      polar_radius:
+        value: 38.7991409
+        unit: mm
+        rel_tol: 2.0e-06
+- id: A-2303-R1
+  title: Single symmetry without an offset
+  kind: reject
+  source: The shear centre lies on the y axis, away from the centroid.
+  inputs:
+    symmetry: single
+    area: &id001
+      value: 1500.0
+      unit: mm**2
+    inertia_x: &id002
+      value: 700000.0
+      unit: mm**4
+    inertia_y: &id003
+      value: 4000000.0
+      unit: mm**4
+    torsion: &id004
+      value: 20000.0
+      unit: mm**4
+    warping: &id005
+      value: 2000000000.0
+      unit: mm**6
+    length_x: &id006
+      value: 1500.0
+      unit: mm
+    length_y: &id007
+      value: 1500.0
+      unit: mm
+    length_z: &id008
+      value: 1500.0
+      unit: mm
+    temper: aged
+    compressive_yield: &id009
+      value: 240.0
+      unit: MPa
+  expect_error: invalid_value
+- id: A-2303-R2
+  title: Double symmetry with an offset
+  kind: reject
+  source: Shear centre and centroid coincide.
+  inputs:
+    symmetry: double
+    area: *id001
+    inertia_x: *id002
+    inertia_y: *id003
+    torsion: *id004
+    warping: *id005
+    length_x: *id006
+    length_y: *id007
+    length_z: *id008
+    temper: aged
+    compressive_yield: *id009
+    shear_centre_y:
+      value: 20.0
+      unit: mm
+  expect_error: invalid_value
