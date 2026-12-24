@@ -147,3 +147,133 @@ def test_vapour_resistance_needed_leaves_the_allowed_moisture():
     tight = _run("H-7303", layers=[film, *layers], insulation_layer=2, **state)
     assert tight["utilization"] == pytest.approx(1.0, rel=1e-6)
     assert not math.isclose(bare["utilization"], 1.0)
+
+
+STEEL = {"conductivity": "40 W/(m*K)", "density": "7800 kg/m**3", "specific_heat": "600 J/(kg*K)"}
+QUENCH = {
+    **STEEL,
+    "initial_temperature": "850 degC",
+    "fluid_temperature": "40 degC",
+    "coefficient": "300 W/(m**2*K)",
+}
+
+
+@pytest.mark.parametrize(
+    ("calc", "shape", "size"),
+    [("H-2004", "plate", "thickness"), ("H-2005", "cylinder", "diameter"), ("H-2006", "sphere", "diameter")],
+)
+def test_time_to_a_temperature_and_temperature_after_the_time_agree(calc, shape, size):
+    for place in ("middle", "surface", "mean"):
+        time = _run("H-2008", shape=shape, size="80 mm", place=place, target_temperature="300 degC", **QUENCH)
+        after = _run(calc, time=f"{time['time']:.12g} s", **{size: "80 mm"}, **QUENCH)
+        assert after[f"{place}_temperature"] == pytest.approx(300.0, abs=1e-6)
+    heat = _run("H-2009", shape=shape, size="80 mm", time=f"{time['time']:.12g} s", **QUENCH)
+    assert heat["progress"] == pytest.approx(after["progress"])
+    assert heat["heat_flux"] == pytest.approx(after["heat_flux"])
+
+
+def test_very_wide_bar_cools_like_a_plate():
+    bar = _run("H-2007", shape="bar", width="2 m", height="40 mm", time="60 s", **QUENCH)
+    plate = _run("H-2004", thickness="40 mm", time="60 s", **QUENCH)
+    assert bar["middle_temperature"] == pytest.approx(plate["middle_temperature"])
+
+
+def test_plate_is_thick_at_first():
+    plate = _run("H-2004", thickness="400 mm", time="60 s", depth="20 mm", **QUENCH)
+    thick = _run(
+        "H-2101",
+        condition="convection",
+        initial_temperature="850 degC",
+        outer_temperature="40 degC",
+        coefficient="300 W/(m**2*K)",
+        time="60 s",
+        depth="20 mm",
+        **STEEL,
+    )
+    assert plate["place_temperature"] == pytest.approx(thick["temperature"], rel=1e-6)
+    assert plate["surface_temperature"] == pytest.approx(thick["surface_temperature"], rel=1e-6)
+
+
+def test_ground_wave_agrees_in_both_calculations():
+    soil = {"conductivity": "1.5 W/(m*K)", "density": "1800 kg/m**3", "specific_heat": "1100 J/(kg*K)"}
+    state = {"mean_temperature": "8 degC", "amplitude": "13 delta_degC", "depth": "1.2 m", **soil}
+    wave = _run("H-2103", period="365 day", **state)
+    ground = _run("H-2104", **state)
+    for name in ("highest_temperature", "lowest_temperature"):
+        assert ground[name] == pytest.approx(wave[name])
+    assert ground["damping_depth"] * 1000.0 == pytest.approx(wave["damping_depth"])
+
+
+def test_frozen_layers_agree_where_their_limits_meet():
+    ice = {"density": "917 kg/m**3", "latent_heat": "334 kJ/kg", "melting_temperature": "0 degC"}
+    slow = _run("H-2201", conductivity="2.2 W/(m*K)", outer_temperature="-0.1 degC", thickness="20 mm", **ice)
+    exact = _run(
+        "H-2202",
+        conductivity_new="2.2 W/(m*K)",
+        specific_heat_new="2050 J/(kg*K)",
+        surface_temperature="-0.1 degC",
+        thickness="20 mm",
+        **ice,
+    )
+    assert exact["time_to_thickness"] == pytest.approx(slow["time_to_thickness"], rel=1e-3)
+    for shape in ("cylinder", "sphere"):
+        for direction in ("outward", "inward"):
+            bent = _run(
+                "H-2207",
+                shape=shape,
+                direction=direction,
+                diameter="1 km",
+                conductivity="2.2 W/(m*K)",
+                outer_temperature="-0.1 degC",
+                thickness="20 mm",
+                **ice,
+            )
+            assert bent["time_to_thickness"] == pytest.approx(slow["time_to_thickness"], rel=1e-3)
+
+
+def test_enclosure_agrees_with_the_reradiating_walls():
+    pair = {"temperature_1": "1200 degC", "temperature_2": "600 degC", "area_1": "2 m**2", "area_2": "3 m**2"}
+    simple = _run("H-4005", emissivity_1=0.9, emissivity_2=0.7, view_factor=0.35, **pair)
+    to_wall_1, to_wall_2 = 0.65, 1.0 - 0.35 * 2.0 / 3.0
+    walls = 8.0
+    back_1, back_2 = 2.0 * to_wall_1 / walls, 3.0 * to_wall_2 / walls
+    general = _run(
+        "H-4004",
+        surfaces=[
+            {"area": "2 m**2", "emissivity": 0.9, "temperature": "1200 degC", "to_2": 0.35, "to_3": to_wall_1},
+            {"area": "3 m**2", "emissivity": 0.7, "temperature": "600 degC", "to_1": 0.35 * 2 / 3, "to_3": to_wall_2},
+            {"area": "8 m**2", "emissivity": 0.5, "to_1": back_1, "to_2": back_2, "to_3": 1.0 - back_1 - back_2},
+        ],
+    )
+    assert general["heat_flow_1"] == pytest.approx(simple["heat_flow"])
+    assert general["temperature_3"] == pytest.approx(simple["wall_temperature"])
+
+
+@pytest.mark.parametrize("sides", [(1.0, 1.0, 1.0), (3.0, 2.0, 1.5), (0.2, 4.0, 1.0)])
+def test_view_factors_of_a_room_add_up_to_one(sides):
+    a, b, c = (f"{x} m" for x in sides)
+    total = _run("H-4101", arrangement="parallel", width=a, length=b, distance=c)["view_factor"]
+    total += 2.0 * _run("H-4101", arrangement="perpendicular", width=a, length=b, height=c)["view_factor"]
+    total += 2.0 * _run("H-4101", arrangement="perpendicular", width=b, length=a, height=c)["view_factor"]
+    assert total == pytest.approx(1.0)
+
+
+def test_long_rectangles_tend_to_the_crossed_strings():
+    long = _run("H-4101", arrangement="parallel", width="1 m", length="900 m", distance="2.4 m")
+    ends = {"x_1a": 0, "y_1a": 0, "x_1b": 1, "y_1b": 0, "x_2a": 0, "y_2a": 2.4, "x_2b": 1, "y_2b": 2.4}
+    strips = _run("H-4104", **{name: f"{value} m" for name, value in ends.items()})
+    assert long["view_factor"] == pytest.approx(strips["view_factor"], rel=5e-3)
+
+
+def test_surface_without_sun_is_the_surface_at_night():
+    night = _run("H-4304", air_temperature="20 degC", dew_point="10 degC", coefficient="6 W/(m**2*K)", emissivity=0.9)
+    day = _run(
+        "H-4303",
+        irradiance="0 W/m**2",
+        absorptance=0.5,
+        emissivity=0.9,
+        air_temperature="20 degC",
+        sky_temperature=f"{night['sky_temperature']:.12g} degC",
+        coefficient="6 W/(m**2*K)",
+    )
+    assert day["surface_temperature"] == pytest.approx(night["surface_temperature"])

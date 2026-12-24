@@ -1,0 +1,14 @@
+---
+/** A frozen layer that grows on a cold wall. Slots: tf (cold side), t0 (wall), tp (front), ti (liquid), x, k, Rs, q, v (speed of the front). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 270" role="img" aria-label="Heat of freezing leaves through the frozen layer to the cold wall while the front moves into the liquid.">
+  <Defs />
+
+  <rect x="100" y="30" width="22" height="180" fill="#d7dee2" stroke="#14232b" stroke-width="2" /><rect x="122" y="30" width="110" height="180" fill="#cfe3ee" /><rect x="232" y="30" width="180" height="180" fill="#eaf4f8" /><line x1="232" y1="30" x2="232" y2="210" stroke="#2f6f8f" stroke-width="2.5" />
+  {l.ti ? <path d="M122 160 L232 84 Q262 54 330 52 H412" stroke="#b93a0a" stroke-width="2.5" fill="none" /> : <path d="M30 184 H76 Q94 182 100 172 L122 160 L232 84 H412" stroke="#b93a0a" stroke-width="2.5" fill="none" />}<g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="204" y1="186" x2="140" y2="186" marker-end="url(#af)" /></g><g stroke="#2f6f8f" stroke-width="1.5" fill="none"><path d="M238 140 H280" marker-end="url(#ah)" /></g><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="122" y1="214" x2="122" y2="244"  /><line x1="232" y1="214" x2="232" y2="244"  /><line x1="124" y1="236" x2="230" y2="236" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.tf} x={34} y={174} /><Sym s={l.t0} x={94} y={166} anchor="end" /><Sym s={l.tp} x={224} y={78} anchor="end" /><Sym s={l.ti} x={404} y={44} anchor="end" /><Sym s={l.x} x={177} y={254} anchor="middle" /><Sym s={l.k} x={150} y={62} anchor="middle" /><Sym s={l.Rs} x={92} y={60} anchor="end" /><Sym s={l.q} x={172} y={204} anchor="middle" /><Sym s={l.v} x={258} y={132} anchor="middle" /></g>
+</svg>

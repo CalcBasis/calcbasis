@@ -1,0 +1,14 @@
+---
+/** Two hot and cold plates with thin shields between them. Slots: t1, t2, e1, e2, s1, s2 (shields), Q. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 260" role="img" aria-label="Each shield takes up the heat radiation and passes on only a part.">
+  <Defs />
+
+  <rect x="60" y="30" width="26" height="180" fill="#f3d9cf" stroke="#14232b" stroke-width="2" /><rect x="374" y="30" width="26" height="180" fill="#cfe3ee" stroke="#14232b" stroke-width="2" /><g stroke="#6b7c85" stroke-width="4"><line x1="182" y1="30" x2="182" y2="210"  /><line x1="278" y1="30" x2="278" y2="210"  /></g>
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><path d="M110 76 q7 -8 14 0 t14 0 t14 0" marker-end="url(#af)" /><path d="M110 166 q7 -8 14 0 t14 0 t14 0" marker-end="url(#af)" /><path d="M206 76 q7 -8 14 0 t14 0 t14 0" marker-end="url(#af)" /><path d="M206 166 q7 -8 14 0 t14 0 t14 0" marker-end="url(#af)" /><path d="M302 76 q7 -8 14 0 t14 0 t14 0" marker-end="url(#af)" /><path d="M302 166 q7 -8 14 0 t14 0 t14 0" marker-end="url(#af)" /></g>
+  <g class="sym"><Sym s={l.t1} x={48} y={124} anchor="end" /><Sym s={l.t2} x={410} y={124} /><Sym s={l.e1} x={94} y={124} /><Sym s={l.e2} x={366} y={124} anchor="end" /><Sym s={l.s1} x={182} y={232} anchor="middle" /><Sym s={l.s2} x={278} y={232} anchor="middle" /><Sym s={l.Q} x={327} y={62} anchor="middle" /></g>
+</svg>

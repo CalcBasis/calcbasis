@@ -1,0 +1,185 @@
+calculation: mechanical/H-2004
+cases:
+- id: H-2004-V1
+  title: Steel quenched in oil
+  kind: cross_check
+  source: Finite volumes with the Crank-Nicolson method on 200 and 400 cells, extrapolated.
+  inputs:
+    thickness: 60 mm
+    conductivity: 40 W/(m*K)
+    density: 7800 kg/m**3
+    specific_heat: 600 J/(kg*K)
+    initial_temperature: 850 degC
+    fluid_temperature: 40 degC
+    coefficient: 300 W/(m**2*K)
+    time: 300 s
+    depth: 10 mm
+  expect:
+    no_warnings: true
+    results:
+      middle_temperature:
+        value: 501.926951
+        unit: degC
+        rel_tol: 0.0002
+      surface_temperature:
+        value: 454.469327
+        unit: degC
+        rel_tol: 0.0002
+      mean_temperature:
+        value: 485.996657
+        unit: degC
+        rel_tol: 0.0002
+      heat_flux:
+        value: 124340.798
+        unit: W/m**2
+        rel_tol: 0.0002
+      place_temperature:
+        value: 480.628982
+        unit: degC
+        rel_tol: 0.0002
+      progress:
+        value: 0.449386843
+        unit: '1'
+        rel_tol: 0.0002
+      biot:
+        value: 0.225
+        unit: '1'
+        rel_tol: 1.0e-06
+      fourier:
+        value: 2.84900285
+        unit: '1'
+        rel_tol: 1.0e-06
+      diffusivity:
+        value: 8.54700855e-06
+        unit: m**2/s
+        rel_tol: 1.0e-06
+- id: H-2004-P1
+  title: One-term coefficients at Bi = 1
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, table 5.2: λ_1 = 0.86033, A_1 = 1.1191, D_1 = 0.9861; at Fo = 0.6 one term is enough.'
+  inputs:
+    thickness: 60 mm
+    conductivity: 1 W/(m*K)
+    density: 1000 kg/m**3
+    specific_heat: 1000 J/(kg*K)
+    initial_temperature: 100 degC
+    fluid_temperature: 0 degC
+    coefficient: 33.3333333333 W/(m**2*K)
+    time: 540 s
+  expect:
+    no_warnings: true
+    results:
+      middle_temperature:
+        value: 71.7791721
+        unit: degC
+        rel_tol: 0.0003
+      mean_temperature:
+        value: 63.2485404
+        unit: degC
+        rel_tol: 0.0003
+- id: H-2004-P2
+  title: Surface held at a temperature
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, table 5.2 for Bi = ∞: λ_1 = 1.5707963, A_1 = 1.2732, D_1 = 0.8106, at Fo = 0.5.'
+  inputs:
+    thickness: 60 mm
+    conductivity: 1 W/(m*K)
+    density: 1000 kg/m**3
+    specific_heat: 1000 J/(kg*K)
+    initial_temperature: 0 degC
+    fluid_temperature: 100 degC
+    time: 450 s
+  expect:
+    no_warnings: true
+    results:
+      middle_temperature:
+        value: 62.9227678
+        unit: degC
+        rel_tol: 0.0003
+      mean_temperature:
+        value: 76.3942786
+        unit: degC
+        rel_tol: 0.0003
+      surface_temperature:
+        value: 100.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-2004-B1
+  title: Good conductor
+  kind: boundary
+  source: 'Bi = 0.005/3 or less: the body follows exp(−h·S·τ/(ρ·c·V)) within 0.1 %.'
+  inputs:
+    thickness: 20 mm
+    conductivity: 400 W/(m*K)
+    density: 8900 kg/m**3
+    specific_heat: 390 J/(kg*K)
+    initial_temperature: 100 degC
+    fluid_temperature: 0 degC
+    coefficient: 20 W/(m**2*K)
+    time: 600 s
+  expect:
+    results:
+      mean_temperature:
+        value: 70.7709419
+        unit: degC
+        rel_tol: 0.001
+- id: H-2004-R1
+  title: Too short a time
+  kind: reject
+  source: Only the skin has changed.
+  inputs:
+    thickness: 60 mm
+    conductivity: 40 W/(m*K)
+    density: 7800 kg/m**3
+    specific_heat: 600 J/(kg*K)
+    initial_temperature: 850 degC
+    fluid_temperature: 40 degC
+    coefficient: 300 W/(m**2*K)
+    time: 0.0001 s
+    depth: 10 mm
+  expect_error: out_of_scope
+- id: H-2004-V2
+  title: Heated from one side only
+  kind: cross_check
+  source: Finite volumes as before with twice the length to the insulated face.
+  inputs:
+    thickness: 60 mm
+    conductivity: 40 W/(m*K)
+    density: 7800 kg/m**3
+    specific_heat: 600 J/(kg*K)
+    initial_temperature: 850 degC
+    fluid_temperature: 40 degC
+    coefficient: 300 W/(m**2*K)
+    time: 300 s
+    depth: 60 mm
+    cooled_sides: one
+  expect:
+    no_warnings: true
+    results:
+      middle_temperature:
+        value: 692.933164
+        unit: degC
+        rel_tol: 0.0002
+      place_temperature:
+        value: 692.933164
+        unit: degC
+        rel_tol: 0.0002
+      surface_temperature:
+        value: 569.771988
+        unit: degC
+        rel_tol: 0.0002
+- id: H-2004-R2
+  title: Depth beyond the plate
+  kind: reject
+  source: It is 60 mm thick.
+  inputs:
+    thickness: 60 mm
+    conductivity: 40 W/(m*K)
+    density: 7800 kg/m**3
+    specific_heat: 600 J/(kg*K)
+    initial_temperature: 850 degC
+    fluid_temperature: 40 degC
+    coefficient: 300 W/(m**2*K)
+    time: 300 s
+    depth: 61 mm
+  expect_error: out_of_scope

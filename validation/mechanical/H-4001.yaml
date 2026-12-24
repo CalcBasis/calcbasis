@@ -1,0 +1,125 @@
+calculation: mechanical/H-4001
+cases:
+- id: H-4001-V1
+  title: Visible light of a lamp filament at 3000 K
+  kind: cross_check
+  source: Simpson integration of Planck's law from 0.38 to 0.78 µm.
+  inputs:
+    temperature: 2726.85 degC
+    wavelength_1: 0.38 um
+    wavelength_2: 0.78 um
+  expect:
+    no_warnings: true
+    results:
+      black_power:
+        value: 4593003.28
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      band_share:
+        value: 0.126695832
+        unit: '1'
+        rel_tol: 1.0e-06
+      band_power:
+        value: 581914.374
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      peak_wavelength:
+        value: 0.965923985
+        unit: um
+        rel_tol: 1.0e-06
+      peak_spectral_power:
+        value: 3126666.78
+        unit: W/(m**2*um)
+        rel_tol: 1.0e-06
+- id: H-4001-V2
+  title: Infrared camera from 8 to 14 µm
+  kind: cross_check
+  source: Simpson integration of Planck's law.
+  inputs:
+    temperature: 26.85 degC
+    emissivity: 0.95
+    wavelength_1: 8 um
+    wavelength_2: 14 um
+  expect:
+    no_warnings: true
+    results:
+      band_power:
+        value: 163.949631
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      band_share:
+        value: 0.375742294
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-4001-P1
+  title: Share of 0.1
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, table 10.7: λT = 2195 µm·K for f = 0.1.'
+  inputs:
+    temperature: 726.85 degC
+    wavelength_2: 2.195 um
+  expect:
+    no_warnings: true
+    results:
+      share_below_2:
+        value: 0.1
+        unit: '1'
+        rel_tol: 0.0005
+- id: H-4001-P2
+  title: Share of 0.5
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, table 10.7: λT = 4107 µm·K for f = 0.5.'
+  inputs:
+    temperature: 726.85 degC
+    wavelength_2: 4.107 um
+  expect:
+    no_warnings: true
+    results:
+      share_below_2:
+        value: 0.5
+        unit: '1'
+        rel_tol: 0.0005
+      median_wavelength:
+        value: 4.107
+        unit: um
+        rel_tol: 0.0002
+- id: H-4001-P3
+  title: Share of 0.9
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, table 10.7: λT = 9376 µm·K for f = 0.9.'
+  inputs:
+    temperature: 726.85 degC
+    wavelength_2: 9.376 um
+  expect:
+    no_warnings: true
+    results:
+      share_below_2:
+        value: 0.9
+        unit: '1'
+        rel_tol: 0.0005
+- id: H-4001-B1
+  title: No band given
+  kind: boundary
+  source: All of the power.
+  inputs:
+    temperature: 726.85 degC
+    emissivity: 0.5
+  expect:
+    results:
+      band_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      band_power:
+        value: 28351.8721
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: H-4001-R1
+  title: Band turned round
+  kind: reject
+  source: It has no width.
+  inputs:
+    temperature: 726.85 degC
+    wavelength_1: 5 um
+    wavelength_2: 4 um
+  expect_error: out_of_scope

@@ -1,0 +1,114 @@
+calculation: mechanical/H-2208
+cases:
+- id: H-2208-V1
+  title: Carton of meat in a blast freezer
+  kind: hand_calculation
+  source: 'P = 1/2 and R = 1/8 with the whole thickness: ρ·L_h/Δt·(D/(2·h) + D·R_v/2 + D²/(8·k)).'
+  inputs:
+    density: 1050 kg/m**3
+    latent_heat: 250 kJ/kg
+    conductivity: 1.5 W/(m*K)
+    freezing_temperature: -2 degC
+    medium_temperature: -30 degC
+    coefficient: 25 W/(m**2*K)
+    shape: slab
+    size: 80 mm
+    packaging_resistance: 0.02 m**2*K/W
+    mass: 1000 kg
+  expect:
+    no_warnings: true
+    results:
+      freezing_time:
+        value: 7.63888889
+        unit: hour
+        rel_tol: 1.0e-06
+      surface_share:
+        value: 0.545454545
+        unit: '1'
+        rel_tol: 1.0e-06
+      packaging_share:
+        value: 0.272727273
+        unit: '1'
+        rel_tol: 1.0e-06
+      inner_share:
+        value: 0.181818182
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_power:
+        value: 9.09090909
+        unit: kW
+        rel_tol: 1.0e-06
+- id: H-2208-V2
+  title: Ball
+  kind: hand_calculation
+  source: P = 1/6 and R = 1/24.
+  inputs:
+    density: 1050 kg/m**3
+    latent_heat: 250 kJ/kg
+    conductivity: 1.5 W/(m*K)
+    freezing_temperature: -2 degC
+    medium_temperature: -30 degC
+    coefficient: 25 W/(m**2*K)
+    shape: sphere
+    size: 60 mm
+  expect:
+    no_warnings: true
+    results:
+      freezing_time:
+        value: 1.30208333
+        unit: hour
+        rel_tol: 1.0e-06
+- id: H-2208-V3
+  title: Rod
+  kind: hand_calculation
+  source: P = 1/4 and R = 1/16.
+  inputs:
+    density: 1050 kg/m**3
+    latent_heat: 250 kJ/kg
+    conductivity: 1.5 W/(m*K)
+    freezing_temperature: -2 degC
+    medium_temperature: -30 degC
+    coefficient: 25 W/(m**2*K)
+    shape: cylinder
+    size: 60 mm
+  expect:
+    no_warnings: true
+    results:
+      freezing_time:
+        value: 1.953125
+        unit: hour
+        rel_tol: 1.0e-06
+- id: H-2208-B1
+  title: Slab on one cold plate
+  kind: boundary
+  source: As long as a slab of twice the thickness between two plates.
+  inputs:
+    density: 1050 kg/m**3
+    latent_heat: 250 kJ/kg
+    conductivity: 1.5 W/(m*K)
+    freezing_temperature: -2 degC
+    medium_temperature: -30 degC
+    coefficient: 25 W/(m**2*K)
+    shape: slab
+    size: 40 mm
+    cooled_sides: one
+  expect:
+    results:
+      freezing_time:
+        value: 5.55555556
+        unit: hour
+        rel_tol: 1.0e-06
+- id: H-2208-R1
+  title: Air too warm
+  kind: reject
+  source: 0 °C does not freeze goods that freeze at −2 °C.
+  inputs:
+    density: 1050 kg/m**3
+    latent_heat: 250 kJ/kg
+    conductivity: 1.5 W/(m*K)
+    freezing_temperature: -2 degC
+    medium_temperature: 0 degC
+    coefficient: 25 W/(m**2*K)
+    shape: slab
+    size: 40 mm
+  expect_error: out_of_scope

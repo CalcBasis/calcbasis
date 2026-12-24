@@ -1,0 +1,96 @@
+calculation: mechanical/H-4008
+cases:
+- id: H-4008-V1
+  title: Warm casing in a room
+  kind: hand_calculation
+  source: The radiant flux is ε·σ·(T_s⁴ − T_r⁴).
+  inputs:
+    surface_temperature: 60 degC
+    fluid_temperature: 20 degC
+    emissivity: 0.9
+    convection_coefficient: 5 W/(m**2*K)
+  expect:
+    no_warnings: true
+    results:
+      radiation_coefficient:
+        value: 6.29418314
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      combined_coefficient:
+        value: 11.2941831
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: 451.767326
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      radiant_flux:
+        value: 251.767326
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      convective_flux:
+        value: 200.0
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      operative_temperature:
+        value: 20.0
+        unit: degC
+        rel_tol: 1.0e-06
+      surface_resistance:
+        value: 0.0885411532
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      cubic_estimate:
+        value: 6.26861338
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+- id: H-4008-V2
+  title: Skin of a room with a cold window
+  kind: hand_calculation
+  source: Air at 24 °C, surroundings at 10 °C.
+  inputs:
+    surface_temperature: 22 degC
+    fluid_temperature: 24 degC
+    radiant_temperature: 10 degC
+    emissivity: 0.95
+    convection_coefficient: 3 W/(m**2*K)
+  expect:
+    no_warnings: true
+    results:
+      heat_flux:
+        value: 56.5364362
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      operative_temperature:
+        value: 15.1148592
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-4008-B1
+  title: Equal temperatures
+  kind: boundary
+  source: The coefficient tends to 4·ε·σ·T³.
+  inputs:
+    surface_temperature: 20 degC
+    fluid_temperature: 20 degC
+    emissivity: 1
+    convection_coefficient: 0 W/(m**2*K)
+  expect:
+    results:
+      radiation_coefficient:
+        value: 5.71401562
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: 0.0
+        unit: W/m**2
+        abs_tol: 1.0e-09
+- id: H-4008-R1
+  title: Emissivity above one
+  kind: reject
+  source: No surface emits more than a black one.
+  inputs:
+    surface_temperature: 60 degC
+    fluid_temperature: 20 degC
+    emissivity: 1.2
+    convection_coefficient: 5 W/(m**2*K)
+  expect_error: out_of_scope

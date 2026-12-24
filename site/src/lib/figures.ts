@@ -34,6 +34,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
+  | 'lumped-body' | 'sensor-lag' | 'plate-cooling' | 'round-cooling' | 'short-bodies' | 'thick-body' | 'contact-pair' | 'ground-wave' | 'freezing-layer' | 'round-freezing' | 'freezing-food' | 'heat-store' | 'radiation-spectrum' | 'radiation-shields' | 'radiant-enclosure' | 'reradiating-walls' | 'surface-exchange' | 'view-factor-rectangles' | 'view-factor-discs' | 'crossed-strings' | 'night-sky'
   | 'double-barrel'
   | 'gas-coalescer' | 'steam-drum' | 'fibre-bed' | 'bed-support' | 'float-valve' | 'pulsation-bottle' | 'reflux-drum' | 'structured-packing'
   | 'separator-heights' | 'level-settings' | 'agitator-shaft'
@@ -6745,6 +6746,146 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'straight-fin', title: 'A rod between two walls',
     labels: { L: 'L', t1: 't_1', t2: 't_2', te: 't_e', tf: 't_f', xe: 'x_e', h: 'h', Q: 'Q_1', Q2: 'Q_2' },
     caption: 'Both ends feed the heat that the sides give off, so the coldest place lies in between.',
+  },
+  'mechanical/H-2001': {
+    figure: 'lumped-body', title: 'A heated body warms up',
+    labels: { t: 't', P: 'P', G: 'Q_l', tf: 't_f', ti: 't_i', te: 't_e', tau: 'τ' },
+    caption: 'The warmer the body gets, the more it loses, until the loss equals the power of the heater.',
+  },
+  'mechanical/H-2002': {
+    figure: 'lumped-body', title: 'A hot body cools by radiation and convection',
+    labels: { t: 't', Q: 'Q_0', tf: 't_f', tr: 't_r', ti: 't_i', te: 't_e', tau: 'τ' },
+    caption: 'Radiation grows with the fourth power of the temperature, so the cooling is quick at first and slow later.',
+  },
+  'mechanical/H-2003': {
+    figure: 'sensor-lag', title: 'The sensor follows late',
+    labels: { ta: 't_a', t: 't', lag: 'τ_l', da: 'Δ t_f', db: 'Δ t_b' },
+    caption: 'A slow sensor shows a smaller swing and shows it later than the surroundings.',
+  },
+  'mechanical/H-2004': {
+    figure: 'plate-cooling', title: 'Temperature through the plate at three times',
+    labels: { ti: 't_i', tm: 't_m', ts: 't_s', tf: 't_f', L: 'L', x: 'x', tx: 't_x', h: 'h', q: 'q_A' },
+    caption: 'The surfaces cool first. Later the shape of the curve stays and only its height falls.',
+  },
+  'mechanical/H-2005': {
+    figure: 'round-cooling', title: 'Temperature across the bar at three times',
+    labels: { D: 'D', Dx: 'D_x', ti: 't_i', tm: 't_m', ts: 't_s', tf: 't_f', h: 'h' },
+    caption: 'The core lags behind the surface. How far depends on the Biot number.',
+  },
+  'mechanical/H-2006': {
+    figure: 'round-cooling', title: 'Temperature across the ball at three times',
+    labels: { D: 'D', Dx: 'D_x', ti: 't_i', tm: 't_m', ts: 't_s', tf: 't_f', h: 'h' },
+    caption: 'A ball has the most surface for its volume, so it cools faster than a bar or a plate of the same thickness.',
+  },
+  'mechanical/H-2007': {
+    figure: 'short-bodies', title: 'Bodies cooled on all sides',
+    labels: { D: 'D', tm: 't_m', a: 'a', b: 'b', L: 'L', tc: 't_c' },
+    caption: 'Each pair of faces adds its own share. The corners change first, the middle last.',
+  },
+  'mechanical/H-2008': {
+    figure: 'plate-cooling', title: 'Waiting for the middle',
+    labels: { ti: 't_i', tm: 't_m', ts: 't_s', tf: 't_f', L: 'D', h: 'h' },
+    caption: 'The middle is the last to reach the target, the surface the first.',
+  },
+  'mechanical/H-2009': {
+    figure: 'plate-cooling', title: 'Heat that has left the body',
+    labels: { ti: 't_i', tf: 't_f', L: 'D', h: 'h', q: 'q_A' },
+    caption: 'The area between the first line and the present curve is the heat given off so far.',
+  },
+  'mechanical/H-2101': {
+    figure: 'thick-body', title: 'The change moves inwards',
+    labels: { tf: 't_f', ts: 't_s', ti: 't_i', x: 'x', tx: 't_x', d: 'δ', h: 'h', q: 'q_A' },
+    caption: 'The depth that feels the change grows with the square root of the time.',
+  },
+  'mechanical/H-2102': {
+    figure: 'contact-pair', title: 'Two bodies touch',
+    labels: { t1: 't_1', t2: 't_2', tc: 't_c', e1: 'e_1', e2: 'e_2', x: 'x', tx: 't_x' },
+    caption: 'The contact takes a temperature closer to the body with the higher effusivity and keeps it.',
+  },
+  'mechanical/H-2103': {
+    figure: 'ground-wave', title: 'Swing at the surface and below',
+    labels: { dt0: 'Δ t_0', tm: 't_m', x: 'x', th: 't_h', tn: 't_n' },
+    caption: 'Deeper down the swing is smaller and comes later. The dashed lines show its limits.',
+  },
+  'mechanical/H-2104': {
+    figure: 'ground-wave', title: 'Ground temperature in winter and summer',
+    labels: { dt0: 'Δ t_0', tm: 't_m', x: 'x', th: 't_h', tn: 't_n', pipe: 't_x' },
+    caption: 'Some metres down the ground keeps nearly the mean temperature of the year.',
+  },
+  'mechanical/H-2201': {
+    figure: 'freezing-layer', title: 'A layer grows on a cold wall',
+    labels: { tf: 't_f', tp: 't_p', x: 'x_t', k: 'k', Rs: 'R_s', q: 'q_A', v: 'v_f' },
+    caption: 'The heat of freezing has to pass the layer that is already there, so the growth slows down.',
+  },
+  'mechanical/H-2202': {
+    figure: 'freezing-layer', title: 'Frozen layer and warm liquid',
+    labels: { t0: 't_0', tp: 't_p', ti: 't_i', x: 'x_t', k: 'k_1' },
+    caption: 'The front has to carry off the heat of freezing and also the heat that the warmer liquid brings.',
+  },
+  'mechanical/H-2207': {
+    figure: 'round-freezing', title: 'Growing outwards or inwards',
+    labels: { D: 'D', x: 'x_t', tf: 't_f', tp: 't_p', D2: 'D', x2: 'x_t' },
+    caption: 'Outwards each new layer is larger and takes longer. Inwards it gets smaller and goes faster.',
+  },
+  'mechanical/H-2208': {
+    figure: 'freezing-food', title: 'Food that freezes from both sides',
+    labels: { D: 'D', tf: 't_f', tp: 't_p', h: 'h', Rv: 'R_v', k: 'k' },
+    caption: 'The heat has to pass the frozen layer, the packaging and the film of air.',
+  },
+  'mechanical/H-2305': {
+    figure: 'heat-store', title: 'A store and its loss',
+    labels: { th: 't_h', tn: 't_n', tf: 't_f', V: 'V', Q: 'Q', G: 'Q_l' },
+    caption: 'Volume, heat capacity and difference of temperature give the heat. The insulation decides how long it lasts.',
+  },
+  'mechanical/H-4001': {
+    figure: 'radiation-spectrum', title: 'Radiation over the wavelength',
+    labels: { l1: 'λ_1', l2: 'λ_2', lm: 'λ_m', F: 'F_b', e: 'e_m' },
+    caption: 'The hotter the body, the shorter the wavelength of its peak. The shaded area is the share of the band.',
+  },
+  'mechanical/H-4003': {
+    figure: 'radiation-shields', title: 'Shields between two surfaces',
+    labels: { t1: 't_1', t2: 't_2', e1: 'ε_1', e2: 'ε_2', s1: 't_s1', s2: 't_s2', Q: 'Q' },
+    caption: 'Each shield adds two surfaces that hold the heat back. Shiny foils do so best.',
+  },
+  'mechanical/H-4004': {
+    figure: 'radiant-enclosure', title: 'Surfaces that see each other',
+    labels: { s1: 't_1', s2: 't_2', s3: 't_3', Q1: 'Q_1', Q2: 'Q_2', Q3: 'Q_3', F12: 'F_i2' },
+    caption: 'What leaves one surface arrives at the others. The view factors say how it is shared.',
+  },
+  'mechanical/H-4005': {
+    figure: 'reradiating-walls', title: 'Heater, load and insulated walls',
+    labels: { t1: 't_1', A1: 'A_1', t2: 't_2', A2: 'A_2', tw: 't_w', F: 'F_12' },
+    caption: 'The insulated walls keep no heat: what they receive goes on to the load.',
+  },
+  'mechanical/H-4008': {
+    figure: 'surface-exchange', title: 'Two ways to lose heat',
+    labels: { ts: 't_s', tf: 't_f', tr: 't_r', e: 'ε', hc: 'h_c', hr: 'h_r', qc: 'q_c', qr: 'q_r' },
+    caption: 'Air and radiation work side by side, so their coefficients add up.',
+  },
+  'mechanical/H-4101': {
+    figure: 'view-factor-rectangles', title: 'Two positions of the rectangles',
+    labels: { a: 'a', b: 'b', s: 's', a2: 'a', b2: 'b', c2: 'c', F: 'F_12' },
+    caption: 'The closer and the larger the rectangles, the more of the radiation arrives.',
+  },
+  'mechanical/H-4102': {
+    figure: 'view-factor-discs', title: 'Discs and the wall between them',
+    labels: { D1: 'D_1', D2: 'D_2', H: 'H', F12: 'F_12', F1w: 'F_1w' },
+    caption: 'What does not reach the other disc hits the wall.',
+  },
+  'mechanical/H-4104': {
+    figure: 'crossed-strings', title: 'Strings between two strips',
+    labels: { p1a: 'x_1a', p1b: 'x_1b', p2a: 'x_2a', p2b: 'x_2b', L1: 'L_1', L2: 'L_2', Sc: 'S_c', Su: 'S_u' },
+    caption: 'Crossed strings less uncrossed ones, over twice the width of the first strip, give the view factor.',
+  },
+  'mechanical/H-4303': {
+    figure: 'sunlit-roof', title: 'A surface in the sun',
+    labels: { I: 'I', rs: 'a_s', te: 't_f', tse: 't_s', ae: 'h', ti: 't_n', q: 'q_i' },
+    caption: 'The absorbed sunshine leaves again to the air, by radiation to the sky and to the inside.',
+  },
+  'mechanical/H-4304': {
+    figure: 'night-sky', title: 'A roof under a clear sky',
+    labels: { tk: 't_k', tf: 't_f', td: 't_d', ts: 't_s', h: 'h', q: 'q_0', qb: 'q_b' },
+    caption: 'The clear sky acts like a cold surface. Dry air lets more heat out than humid air.',
   },
   'mechanical/H-7001': {
     figure: 'layered-wall', title: 'Resistances in a row',

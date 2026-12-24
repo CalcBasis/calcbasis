@@ -1,0 +1,89 @@
+calculation: mechanical/H-4304
+cases:
+- id: H-4304-V1
+  title: Metal roof at three in the morning
+  kind: hand_calculation
+  source: Equation 10.59 of the source written out; the surface by bisection.
+  inputs:
+    air_temperature: 20 degC
+    dew_point: 10 degC
+    hour: 3 hour
+    coefficient: 4 W/(m**2*K)
+    back_heat: 5 W/m**2
+  expect:
+    no_warnings: true
+    results:
+      sky_emissivity:
+        value: 0.783492388
+        unit: '1'
+        rel_tol: 1.0e-06
+      sky_temperature:
+        value: 2.6527511
+        unit: degC
+        rel_tol: 1.0e-06
+      below_air:
+        value: 17.3472489
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      flux_at_air:
+        value: 81.5994083
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      surface_temperature:
+        value: 11.4136359
+        unit: degC
+        rel_tol: 1.0e-06
+      surface_below_air:
+        value: 8.58636414
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: H-4304-B1
+  title: Dry winter air at noon
+  kind: boundary
+  source: 'The driest air of the correlation: the sky is 29 K colder.'
+  inputs:
+    air_temperature: 0 degC
+    dew_point: -20 degC
+    hour: 12 hour
+  expect:
+    results:
+      sky_emissivity:
+        value: 0.6152
+        unit: '1'
+        rel_tol: 1.0e-06
+      below_air:
+        value: 31.2391839
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: H-4304-B2
+  title: Dew on a sheltered roof
+  kind: boundary
+  source: Little wind and humid air.
+  inputs:
+    air_temperature: 15 degC
+    dew_point: 13 degC
+    coefficient: 2 W/(m**2*K)
+  expect:
+    warnings:
+    - dew
+    results:
+      sky_emissivity:
+        value: 0.809137
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-4304-R1
+  title: Dew point outside the range
+  kind: reject
+  source: The correlation ends at 30 °C.
+  inputs:
+    air_temperature: 40 degC
+    dew_point: 32 degC
+  expect_error: out_of_scope
+- id: H-4304-R2
+  title: Dew point above the air
+  kind: reject
+  source: Not possible.
+  inputs:
+    air_temperature: 5 degC
+    dew_point: 10 degC
+  expect_error: out_of_scope

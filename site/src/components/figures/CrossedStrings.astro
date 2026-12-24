@@ -1,0 +1,13 @@
+---
+/** Two long strips in section with crossed and uncrossed strings. Slots: p1a, p1b, p2a, p2b (one coordinate of the ends), L1, L2, Sc, Su. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 270" role="img" aria-label="Strings run straight and crosswise between the ends of two strips.">
+  <Defs />
+
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><path d="M100 210 L160 60" /><path d="M260 210 L350 86" /></g><g stroke="#b93a0a" stroke-width="1.5" stroke-dasharray="6 4" fill="none"><path d="M100 210 L350 86" /><path d="M260 210 L160 60" /></g><g stroke-width="7" stroke-linecap="round"><path d="M100 210 H260" stroke="#d98f74" /><path d="M160 60 L350 86" stroke="#8fb8cc" /></g><g fill="#14232b"><circle cx="100" cy="210" r="4" /><circle cx="260" cy="210" r="4" /><circle cx="160" cy="60" r="4" /><circle cx="350" cy="86" r="4" /></g>
+  <g class="sym"><Sym s={l.p1a} x={92} y={232} anchor="end" /><Sym s={l.p1b} x={270} y={232} /><Sym s={l.p2a} x={150} y={52} anchor="end" /><Sym s={l.p2b} x={362} y={90} /><Sym s={l.L1} x={180} y={236} anchor="middle" /><Sym s={l.L2} x={256} y={58} anchor="middle" /><Sym s={l.Sc} x={222} y={136} /><Sym s={l.Su} x={116} y={140} anchor="end" /></g><g class="note"><text x="330" y="190">crossed: red</text><text x="330" y="210">uncrossed: blue</text></g>
+</svg>
