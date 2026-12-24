@@ -204,6 +204,120 @@ MACHINE_SYMBOLS = {
     "F_a/F_r": r"F_a/F_r",
     "1/D": r"1/D",
     "1/b": r"1/b",
+    "HV_req": r"HV_{req}",
+    "S_Hst": r"S_{Hst}",
+    "S_sub": r"S_{sub}",
+    "s_an": r"s_{an}",
+    "t_300": r"t_{300}",
+    "t_400": r"t_{400}",
+    "t_max": r"t_{max}",
+    "t_req": r"t_{req}",
+    "ρ_F": r"\rho_F",
+    "ρ_c": r"\rho_c",
+    "σ_FE": r"\sigma_{FE}",
+    "σ_H": r"\sigma_H",
+    "σ_HR": r"\sigma_{HR}",
+    "σ_Hst": r"\sigma_{Hst}",
+    "C_SF": r"C_{SF}",
+    "K_SF": r"K_{SF}",
+    "P_bG": r"P_{bG}",
+    "P_bP": r"P_{bP}",
+    "P_cG": r"P_{cG}",
+    "P_cP": r"P_{cP}",
+    "σ_bG": r"\sigma_{bG}",
+    "σ_bP": r"\sigma_{bP}",
+    "σ_cG": r"\sigma_{cG}",
+    "σ_cP": r"\sigma_{cP}",
+    "α_e": r"\alpha_e",
+    "δ": r"\delta",
+    "ε_β": r"\varepsilon_{\beta}",
+    "ν_2": r"\nu_2",
+    "ρ_1": r"\rho_1",
+    "ρ_2": r"\rho_2",
+    "D_Fe": r"D_{Fe}",
+    "D_Fi": r"D_{Fi}",
+    "D_re": r"D_{re}",
+    "D_ri": r"D_{ri}",
+    "F_id": r"F_{id}",
+    "F_idT": r"F_{idT}",
+    "F_pT": r"F_{pT}",
+    "F_pkT": r"F_{pkT}",
+    "F_rT": r"F_{rT}",
+    "F_αT": r"F_{\alpha T}",
+    "F_β": r"F_{\beta}",
+    "F_βT": r"F_{\beta T}",
+    "f_HαT": r"f_{H\alpha T}",
+    "f_HβT": r"f_{H\beta T}",
+    "f_fαT": r"f_{f\alpha T}",
+    "f_fβT": r"f_{f\beta T}",
+    "f_id": r"f_{id}",
+    "f_idT": r"f_{idT}",
+    "f_pT": r"f_{pT}",
+    "f_uT": r"f_{uT}",
+    "pv_max": r"pv_{max}",
+    "u_pv": r"u_{pv}",
+    "Δθ": r"\Delta \theta",
+    "θ_0": r"\theta_0",
+    "θ_max": r"\theta_{max}",
+    "C_40": r"C_{40}",
+    "T_min": r"T_{min}",
+    "w_24": r"w_{24}",
+    "Δl": r"\Delta l",
+    "Δl_T": r"\Delta l_T",
+    "Δl_w": r"\Delta l_w",
+    "σ": r"\sigma",
+    "σ_u": r"\sigma_u",
+    "F_ll": r"F_{ll}",
+    "L_req": r"L_{req}",
+    "d_calc": r"d_{calc}",
+    "p_zul": r"p_{zul}",
+    "s_ff": r"s_{ff}",
+    "w_f1": r"w_{f1}",
+    "w_f2": r"w_{f2}",
+    "ν_ll": r"\nu_{ll}",
+    "ν_r": r"\nu_r",
+    "ν_r,max": r"\nu_{r,max}",
+    "γ": r"\gamma",
+    "γ_L": r"\gamma_L",
+    "γ_T": r"\gamma_T",
+    "γ_a": r"\gamma_a",
+    "γ_t": r"\gamma_t",
+    "μ_max": r"\mu_{max}",
+    "μ_min": r"\mu_{min}",
+    "σ_a": r"\sigma_a",
+    "τ_a": r"\tau_a",
+    "τ_c": r"\tau_c",
+    "τ_f": r"\tau_f",
+    "ν_1": r"\nu_1",
+    "ν_100": r"\nu_{100}",
+    "ν_n": r"\nu_n",
+    "ΔG": r"\Delta G",
+    "ΔR": r"\Delta R",
+    "C_0a": r"C_{0a}",
+    "F_pr": r"F_{pr}",
+    "T_pr": r"T_{pr}",
+    "n_cr": r"n_{cr}",
+    "n_max": r"n_{max}",
+    "η_i": r"\eta_i",
+    "η_p": r"\eta_p",
+    "u_φ": r"u_{\varphi}",
+    "Δa": r"\Delta a",
+    "Δa_1": r"\Delta a_1",
+    "Δa_2": r"\Delta a_2",
+    "Δa_p": r"\Delta a_p",
+    "θ_b": r"\theta_b",
+    "θ_b,h": r"\theta_{b,h}",
+    "θ_b,p": r"\theta_{b,p}",
+    "θ_g": r"\theta_g",
+    "θ_g,p": r"\theta_{g,p}",
+    "σ_D": r"\sigma_D",
+    "σ_D,h": r"\sigma_{D,h}",
+    "σ_D,k": r"\sigma_{D,k}",
+    "σ_p": r"\sigma_p",
+    "τ": r"\tau",
+    "τ_p": r"\tau_p",
+    "τ_p0": r"\tau_{p0}",
+    "φ_p": r"\varphi_p",
     "K_ts": r"K_{ts}",
     "T_allow": r"T_{allow}",
     "d_τ": r"d_{\tau}",
@@ -523,6 +637,325 @@ MACHINE_SYMBOLS = {
 }
 
 MACHINE = {
+    "mechanical/M-2310": {
+        "group": "shafts",
+        "slug": "m-2310-involute-spline-strength",
+        "guidance": (
+            "Use this to judge an involute spline as a whole. It checks the wear of the tooth sides, the "
+            "shear of the teeth, the shaft under the teeth and the hub around them, and takes shock, "
+            "misalignment, starts and running time from tables. For a quick pressure check use "
+            "mechanical/M-2307; crowned teeth are in mechanical/M-2313. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-2021": {
+        "group": "shafts",
+        "slug": "m-2021-shaft-system-check",
+        "guidance": (
+            "Use this when a gear shaft has to be judged as a whole. From one torque it works out the gear "
+            "forces, the bearing loads, the fatigue safety of every section you list, the life of both "
+            "bearings and the pressure on the key, and tells which part limits the torque. For more than one "
+            "gear use mechanical/M-2003 and check the parts one by one. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-4509": {
+        "group": "bevel-worm-gears",
+        "slug": "m-4509-bevel-gear-scuffing",
+        "guidance": (
+            "Use this to check whether the oil film of a spiral bevel gear pair may break down under a peak "
+            "load. Get the tip reliefs from the gear maker, or give the crowning of the tools. The strength "
+            "against pitting and tooth breakage is in mechanical/M-4506 and mechanical/M-4507; cylindrical "
+            "gears are in mechanical/M-4401. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-4607": {
+        "group": "bevel-worm-gears",
+        "slug": "m-4607-agma-worm-gear-rating",
+        "guidance": (
+            "Use this for the torque and power that a worm gear pair with a bronze wheel can carry against "
+            "wear by the American method, for example to judge a gearbox from its main dimensions. Check "
+            "bending, worm deflection and heat separately with mechanical/M-4603, mechanical/M-4604 and "
+            "mechanical/M-4605. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-4708": {
+        "group": "gear-trains",
+        "slug": "m-4708-planetary-gear-strength",
+        "guidance": (
+            "Use this to rate a planetary stage as a whole: it checks the flanks and the tooth roots of sun, "
+            "planets and ring in one step, counts the load cycles from the speeds and allows for planets "
+            "that are bent both ways. Get the load factors from mechanical/M-4208 to mechanical/M-4210 and "
+            "the load sharing from mechanical/M-4705. Thin rims need mechanical/M-4215. It is part of the "
+            "hosted service."
+        ),
+    },
+    "mechanical/M-5406": {
+        "group": "springs",
+        "slug": "m-5406-disc-spring-fatigue-life",
+        "guidance": (
+            "Use this when a disc spring works between two loads, for example in a clutch, a brake or a "
+            "punch. It takes the stresses at the lower face at both deflections, finds the point that fails "
+            "first and reads the life from the strength diagram for the thickness. Deflections are those of "
+            "one disc. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-3304": {
+        "group": "plain-bearings",
+        "slug": "m-3304-iso-7902-journal-bearing",
+        "guidance": (
+            "Use this to size a pressure-lubricated or self-cooled journal bearing in steady running: "
+            "turbines, motors, gearboxes, rolls. It finds the temperature at which friction heat and cooling "
+            "agree. For ε below 0.2 or widths outside 0.25 to 1.5 diameters take mechanical/M-3306. It is "
+            "part of the hosted service."
+        ),
+    },
+    "mechanical/M-3305": {
+        "group": "plain-bearings",
+        "slug": "m-3305-smallest-allowed-oil-film",
+        "guidance": (
+            "Use this after the bearing calculation to see whether the film is thick enough. The table is "
+            "quick; the formula shows how much roughness, tilt, bending and waviness each take. The larger "
+            "value counts. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-1004": {
+        "group": "fits-tolerances",
+        "slug": "m-1004-choose-preferred-fit",
+        "guidance": (
+            "Use this when you know how much play or how much interference a joint may have, but not which "
+            "fit to write on the drawing. If no preferred fit stays inside your limits, take a finer "
+            "tolerance class or sort the parts by size. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-1005": {
+        "group": "fits-tolerances",
+        "slug": "m-1005-inch-fits",
+        "guidance": (
+            "Use this to write the limits of an inch fit on a drawing or to check finished parts. Take RC "
+            "for parts that turn or slide, LC, LT or LN to locate parts that stand still, and FN to hold a "
+            "hub by shrinking or pressing. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-1006": {
+        "group": "fits-tolerances",
+        "slug": "m-1006-preferred-metric-fits",
+        "guidance": (
+            "Use this to write the limits of a common fit on a drawing or to check finished parts. Take the "
+            "hole basis unless one plain shaft carries several parts with different fits. Give your measured "
+            "sizes to see whether both parts are good. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-2202": {
+        "group": "shafts",
+        "slug": "m-2202-inch-parallel-key",
+        "guidance": (
+            "Use this for inch shafts and bores in North America. The dimensions S and T are the ones to "
+            "measure in the shop, because the bottom of a keyseat cannot be reached from the edge. Check the "
+            "stress of the key too if you know the torque. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-4403": {
+        "group": "cylindrical-gears",
+        "slug": "m-4403-gear-micropitting",
+        "guidance": (
+            "Use this when hardened gears run with thin oil films, as in wind turbines and mills, and a "
+            "grey, frosted flank is a risk. Read the failure load stage of the micropitting test from the "
+            "data sheet of the oil. Compare designs and oils with the safety factor; do not take it as "
+            "proof. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-5010": {
+        "group": "springs",
+        "slug": "m-5010-standard-wire-diameter",
+        "guidance": (
+            "Use this after a spring calculation gave you a wire diameter that nobody sells. Pick the grade "
+            "of the wire first, because the grades start and end at different sizes. Then run the spring "
+            "again with the standard diameter and look at the spread of the rate. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/M-5304": {
+        "group": "springs",
+        "slug": "m-5304-torsion-spring-tolerances",
+        "guidance": (
+            "Use this when you write the drawing of a torsion spring or judge a delivered one. Choose the "
+            "grade that your function needs, because grade 1 costs more. Specify either the torque or the "
+            "free angle with a tolerance, not both. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-8213": {
+        "group": "seals",
+        "slug": "m-8213-hydraulic-seal-groove",
+        "guidance": (
+            "Use this to draw the groove of a rod or piston seal in a hydraulic cylinder. Start with the "
+            "standard duty. If the clearance that you can hold is too large, take the heavy duty row, a "
+            "tighter fit behind the seal, or a stiffer guide. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-1106": {
+        "group": "machine-fatigue",
+        "slug": "m-1106-sae-steel-strength",
+        "guidance": (
+            "Use this to look up what strength a common SAE steel reaches in a bar of your size. Compare "
+            "conditions before you choose the steel, because a thick bar gains much less from quenching than "
+            "a thin one. The values are typical, so use the standard or the certificate for the final check. "
+            "It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-1108": {
+        "group": "plastic-joints",
+        "slug": "m-1108-engineering-plastics",
+        "featured_case": "M-1108-H1",
+        "guidance": (
+            "Use this to compare plastics for a part, or to find out how much a part grows. Polyamides take "
+            "up water from the air, so use the damp values for parts that have been in service. Keep the "
+            "strain well below 1 % if the load stays on for long."
+        ),
+        "formulas_latex": [
+            r"E, \sigma_u, \alpha, w \text{ from the data sheets}",
+            r"\varepsilon = \frac{\sigma}{E}, \quad u = \frac{\sigma}{\sigma_u}",
+            r"\Delta l_w = l \left( \sqrt[3]{1 + w \frac{\rho}{\rho_w}} - 1 \right)",
+            r"\Delta l_T = l \, \alpha \, (T - 23), \quad \Delta l = \Delta l_w + \Delta l_T",
+        ],
+    },
+    "mechanical/M-2207": {
+        "group": "shafts",
+        "slug": "m-2207-parallel-key-method-b",
+        "guidance": (
+            "Use this when the simple check of a key is too coarse: for long keys, stepped hubs, an "
+            "interference fit or high torque peaks. Take the key sizes from the parallel key table first. "
+            "Check the fatigue strength of the shaft at the end of the keyway as well. It is part of the "
+            "hosted service."
+        ),
+    },
+    "mechanical/M-4205": {
+        "group": "cylindrical-gears",
+        "slug": "m-4205-gear-application-factor",
+        "guidance": (
+            "Use this to choose the application factor before you rate a gear. Name the machines, or give "
+            "the class of their shocks when a machine is not in the list. A measured torque or a load "
+            "spectrum is better than the table. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-4215": {
+        "group": "cylindrical-gears",
+        "slug": "m-4215-thin-gear-rim-stress",
+        "guidance": (
+            "Use this for internal gears, planets and rims thinner than about 3.5 modules, where a crack can "
+            "run through the rim instead of the tooth. Get the root stress and the moment arm from the gear "
+            "root calculations first. Make the rim thicker when the safety is too small. It is part of the "
+            "hosted service."
+        ),
+    },
+    "mechanical/M-4216": {
+        "group": "cylindrical-gears",
+        "slug": "m-4216-gear-load-spectrum-life",
+        "guidance": (
+            "Use this when a gear runs with changing torque and one application factor would be too rough. "
+            "Rate the gear once at a reference torque, then enter the torque classes with their load cycles. "
+            "Do it for pinion and wheel, because their numbers of cycles differ. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/M-4217": {
+        "group": "cylindrical-gears",
+        "slug": "m-4217-gear-static-strength",
+        "guidance": (
+            "Use this for starting torques, emergency stops and short circuits that happen only a few times "
+            "in the life of a gear. Take the two stresses from the normal gear rating. Loads that come back "
+            "more than a thousand times belong in a load spectrum. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-4506": {
+        "group": "bevel-worm-gears",
+        "slug": "m-4506-spiral-bevel-contact-strength",
+        "guidance": (
+            "Use this to check the flanks of spiral bevel gears against pitting. Work out the tooth geometry "
+            "first, and take the load factors from the design or from measurements. Check the tooth root as "
+            "well, because it often decides for hard gears. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-4507": {
+        "group": "bevel-worm-gears",
+        "slug": "m-4507-spiral-bevel-root-strength",
+        "guidance": (
+            "Use this to check the teeth of spiral bevel gears against breakage. Use the same geometry and "
+            "torque as for the contact strength. The tool data matter much, because a larger tip radius of "
+            "the tool lowers the stress in the root. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-6408": {
+        "group": "ropes-hoists",
+        "slug": "m-6408-wire-rope-bending-life",
+        "guidance": (
+            "Use this to choose sheaves and rope for a hoist, or to plan when a rope has to be replaced. "
+            "Count how often the most used part of the rope bends in one trip. A larger sheave helps more "
+            "than a stronger rope. Keep the inspections that the rules ask for. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/M-1112": {
+        "group": "machine-fatigue",
+        "slug": "m-1112-friction-coefficients",
+        "guidance": (
+            "Use this to look up a friction coefficient for two materials. Take the lowest static value "
+            "where friction has to hold a part, and the highest sliding value where a drive has to overcome "
+            "it. The values are laboratory values, so test the real pair where safety depends on it. It is "
+            "part of the hosted service."
+        ),
+    },
+    "mechanical/M-2017": {
+        "group": "shafts",
+        "slug": "m-2017-shaft-steels",
+        "guidance": (
+            "Use this to choose a steel for a shaft and to get a first allowable stress. Find the fatigue "
+            "factor with the shaft fatigue calculations, because surface, size and notches often take away "
+            "more than half of the strength of a polished specimen. Use the values of the material "
+            "certificate for the final check. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-4218": {
+        "group": "cylindrical-gears",
+        "slug": "m-4218-tooth-flank-fracture",
+        "guidance": (
+            "Use this for case-hardened gears with large teeth or a thin case, where a crack can start "
+            "inside the tooth and not at the surface. Take the contact pressure from the rating against "
+            "pitting, with all load factors. Then check the pitch point and both ends of single tooth "
+            "contact, and look at the depth of the highest exposure. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-4406": {
+        "group": "cylindrical-gears",
+        "slug": "m-4406-slow-speed-gear-wear",
+        "guidance": (
+            "Use this for gears that run slower than about 0.5 m/s, such as final stages, ring gears and "
+            "winches, where the oil film is too thin to keep the teeth apart. Give the torque of one mesh "
+            "and the oil viscosity at the working temperature. Then compare the life with the planned "
+            "service, and use a thicker oil or a harder pair when it is too short. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/M-4502": {
+        "group": "bevel-worm-gears",
+        "slug": "m-4502-spiral-bevel-geometry",
+        "guidance": (
+            "Use this to lay out a spiral or Zerol bevel gear set that is face-milled with parallel tooth "
+            "depth, and to see which cutter and machine settings belong to it. Start with the numbers of "
+            "teeth, the gear diameter and a cutter radius a little smaller than the mean cone distance. For "
+            "a pinion with few teeth, try a positive profile shift against undercut. The maker of the gears "
+            "adds the crowning. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-4609": {
+        "group": "bevel-worm-gears",
+        "slug": "m-4609-globoid-worm-geometry",
+        "guidance": (
+            "Use this for the first layout of a double-enveloping worm gear, where worm and gear wrap around "
+            "each other and more teeth share the load than in a common worm gear. Start with the centre "
+            "distance and the ratio, and keep the worm diameter in its usual range. Then check the start "
+            "angle of meshing and give the dimensions to the maker of the gears. It is part of the hosted "
+            "service."
+        ),
+    },
     "mechanical/M-1313": {
         "group": "machine-fatigue",
         "slug": "m-1313-fkm-local-stress",
@@ -552,6 +985,24 @@ MACHINE = {
             "scuffing with mechanical/M-4401. It is part of the hosted service."
         ),
     },
+    "mechanical/M-4313": {
+        "group": "cylindrical-gears",
+        "slug": "m-4313-open-mill-gears",
+        "featured_case": "M-4313-V1",
+        "guidance": (
+            "Use this for the ring gear and the pinion of a mill or kiln, when you have the load factors and "
+            "allowable stresses. It gives the power for pitting and bending and the service factors. For "
+            "gears in a housing use M-4309."
+        ),
+        "formulas_latex": [
+            r"d_P = \frac{m_n z_P}{\cos \psi}, \quad V = \frac{\pi d_P n_P}{60000}, \quad W = \frac{P}{V}, \quad n_G = n_P \frac{z_P}{z_G}",
+            r"P_c = V \frac{d_P F I}{K_v K_m} \left( \frac{\sigma_c}{C_p} \right)^2",
+            r"P_b = V \frac{m_n F J \sigma_b}{\cos \psi \, K_v K_m K_B}",
+            r"S_c = \frac{\min(P_{cP}, P_{cG})}{P}, \quad S_b = \frac{\min(P_{bP}, P_{bG})}{P}",
+            r"P_{max} = \min \left( \frac{\min(P_{cP}, P_{cG})}{C_{SF}}, \frac{\min(P_{bP}, P_{bG})}{K_{SF}} \right), \quad u = \frac{P}{P_{max}}",
+            r"m_F = \frac{F \sin \psi}{\pi m_n}",
+        ],
+    },
     "mechanical/M-4402": {
         "group": "cylindrical-gears",
         "slug": "m-4402-scuffing-integral-temperature",
@@ -569,6 +1020,23 @@ MACHINE = {
             "cooler. Find the losses with mechanical/M-4407 and mechanical/M-4408 first. Still air gives the "
             "safe value; a fan or fins raise the thermal power. It is part of the hosted service."
         ),
+    },
+    "mechanical/M-4410": {
+        "group": "cylindrical-gears",
+        "slug": "m-4410-gear-oil-viscosity",
+        "featured_case": "M-4410-H1",
+        "guidance": (
+            "Use this for a first choice of the oil of a gear drive, or to check if an oil is much too thin. "
+            "Take the operating pitch diameter and the speed of the pinion. Add the temperature around the "
+            "drive, or the oil temperature if there is a cooler. The oil on the name plate always goes first."
+        ),
+        "formulas_latex": [
+            r"v = \frac{\pi d n}{60000}",
+            r"\nu_{40} = \frac{7000}{\sqrt{V}}, \quad V = \frac{v}{0.00508} \text{ ft/min}",
+            r"z = 1 \text{ for } T_a > 35^\circ\text{C}, \quad z = 2 \text{ for } T_a > 50^\circ\text{C}",
+            r"z = 1 \text{ for } T_o > 65^\circ\text{C}, \quad z = 2 \text{ for } T_o > 85^\circ\text{C}",
+            r"T_p = T_s - 5 \text{ K}",
+        ],
     },
     "mechanical/M-4612": {
         "group": "bevel-worm-gears",
@@ -612,6 +1080,22 @@ MACHINE = {
             "It is part of the hosted service."
         ),
     },
+    "mechanical/M-1317": {
+        "group": "machine-fatigue",
+        "slug": "m-1317-corrosion-fatigue-factor",
+        "featured_case": "M-1317-H1",
+        "guidance": (
+            "Use this when a shaft or another steel part is wet while its load changes, for example on a "
+            "ship, a pump or a farm machine. A stronger steel hardly helps in water, so the usual rules for "
+            "dry air are far too optimistic. Take the lower value for the design and protect the surface."
+        ),
+        "formulas_latex": [
+            r"k_c = 0.80,\ 0.40,\ 0.20 \text{ (fresh water)}, \quad 0.50,\ 0.30,\ 0.15 \text{ (salt water)}",
+            r"R_m = 275,\ 550,\ 1240 \text{ MPa, linear between}",
+            r"k_p = 0.5 \ldots 0.8 \text{ (cold straightened)}, \quad 0.4 \ldots 1 \text{ (Ni or Cr plated)}",
+            r"k = k_c \, k_p, \quad \sigma_{D,k} = k \, \sigma_D",
+        ],
+    },
     "mechanical/M-2012": {
         "group": "shafts",
         "slug": "m-2012-din-743-fatigue",
@@ -654,6 +1138,26 @@ MACHINE = {
             "Use this for the material values that mechanical/M-4212 (contact) and mechanical/M-4213 (tooth "
             "root) ask for. It is part of the hosted service."
         ),
+    },
+    "mechanical/M-4207": {
+        "group": "cylindrical-gears",
+        "slug": "m-4207-gear-case-depth",
+        "featured_case": "M-4207-V1",
+        "guidance": (
+            "Use this to set the case depth on the drawing of a hardened gear, or to check a depth that you "
+            "measured. Take the contact stress from M-4203 and the root strength from M-4206. For cracks deep "
+            "in the core of large gears use M-4218."
+        ),
+        "formulas_latex": [
+            r"\sigma_{HR} = \sigma_H \sqrt{\frac{1 - \varepsilon_\beta + \varepsilon_\beta / \varepsilon_\alpha}{\frac{4 - \varepsilon_\alpha}{3} (1 - \varepsilon_\beta) + \varepsilon_\beta / \varepsilon_\alpha}} \text{ for } \varepsilon_\beta < 1",
+            r"a = \frac{\sigma_{HR} S_H \rho_c}{56300}",
+            r"HV(t) = 0.4 \sigma_{HR} S_H \cos \left( 90^\circ \, \frac{t / (1.2 a) - 0.5}{t / (1.2 a) + 0.5} \right), \quad HV_{req} = 0.4 \sigma_{HR} S_H",
+            r"HV_{st}(t) = 0.19 \sigma_{HR} S_{Hst} \cos \left( 90^\circ \, \frac{t / a - 0.6}{t / a + 0.7} \right)",
+            r"HV(t_H) = 550,\ 400,\ 300 \text{ or } HV_m",
+            r"t_F = \left( \frac{\sigma_{FE}}{c} - 1 \right) \frac{\rho_F + 0.2 m_n}{3}",
+            r"t_{req} = \max(t_H, t_F), \quad t_{max} = \min \left( \frac{m_n}{4}, \frac{s_{an}}{3} \right)",
+            r"Y_C = \min \left[ 1, \frac{c}{\sigma_{FE}} \left( 1 + \frac{3 t}{\rho_F + 0.2 m_n} \right), 1.25 - \frac{t}{m_n} \right]",
+        ],
     },
     "mechanical/M-1009": {
         "group": "fits-tolerances",
@@ -1160,6 +1664,25 @@ MACHINE = {
             "the strength is in mechanical/M-2307. It is part of the hosted service."
         ),
     },
+    "mechanical/M-2303": {
+        "group": "shafts",
+        "slug": "m-2303-inch-involute-spline",
+        "featured_case": "M-2303-P1",
+        "guidance": (
+            "Use this to draw or to recognise an inch spline, as on pump shafts, clutches and American "
+            "gearboxes. Give the first number of the pitch: 12 for a 12/24 spline. Flat roots suit thin "
+            "parts, fillet roots are stronger. Check the flank pressure with M-2307."
+        ),
+        "formulas_latex": [
+            r"D = \frac{N}{P}, \quad D_b = D \cos \varphi, \quad p = \frac{\pi}{P}",
+            r"s_v = \frac{0.5 \pi + a}{P}, \quad a = 0 \; (30^{\circ}), \; 0.1 \; (37.5^{\circ}), \; 0.2 \; (45^{\circ})",
+            r"D_{ri} = \frac{N + b}{P}, \quad b = 1.35 \text{ (flat root)}, \; 1 \text{ (major fit)}, \; 1.8, 1.6, 1.4 \text{ (fillet root } 30^{\circ}, 37.5^{\circ}, 45^{\circ})",
+            r"D_i = \frac{N - c}{P}, \quad c = 1 \; (30^{\circ}), \; 0.8 \; (37.5^{\circ}), \; 0.6 \; (45^{\circ}), \quad D_o = \frac{N + 1}{P}",
+            r"D_{re} = \frac{N - e}{P}, \quad e = 1.35 \text{ (flat root)}, \; 1.8 \text{ or } 2 \text{ (fillet root } 30^{\circ}), \; 1.3 \; (37.5^{\circ}), \; 1 \; (45^{\circ})",
+            r"c_F = \min \left( \max (0.001 D, \; 0.002), \; 0.010 \right) \text{ in}",
+            r"D_{Fi} = D_o + 2 c_F, \quad D_{Fe} = D_i - 2 c_F, \quad h = \frac{D_o - D_i}{2}",
+        ],
+    },
     "mechanical/M-2313": {
         "group": "shafts",
         "slug": "m-2313-crowned-spline-misalignment",
@@ -1299,6 +1822,27 @@ MACHINE = {
             "of the hosted service."
         ),
     },
+    "mechanical/M-4024": {
+        "group": "cylindrical-gears",
+        "slug": "m-4024-circular-arc-gears",
+        "featured_case": "M-4024-V1",
+        "guidance": (
+            "Use this for slow, heavily loaded gears with round teeth, to size them or to check a set that "
+            "you have. The hollow flank must be a little rounder than the convex one. If the radii are very "
+            "close, the stress falls but the gears need an exact centre distance. For involute gears use "
+            "M-4203."
+        ),
+        "formulas_latex": [
+            r"d = \frac{m_n z}{\cos \beta}, \quad a = \frac{d_1 + d_2}{2}",
+            r"p_x = \frac{\pi m_n}{\sin \beta}, \quad \varepsilon_\beta = \frac{b}{p_x}, \quad n = k \lfloor \varepsilon_\beta \rfloor",
+            r"F_t = \frac{2 T_1}{d_1}, \quad F_n = \frac{K F_t}{n \cos \alpha \cos \beta}",
+            r"s = \sin^2 \beta \sin \alpha, \quad q = 1 - \frac{\rho_1}{\rho_2}, \quad N = \frac{d_2}{2} \sin \alpha - \rho_1 \left( q \cos^2 \beta + s \sin \alpha \right)",
+            r"\kappa_P = \frac{1}{\rho_1} - \frac{1}{\rho_2} + \frac{q^2 \cos^2 \beta}{N}, \quad \kappa_L = \frac{s}{d_1 / 2 + \rho_1 s} + \frac{s \sin \alpha}{N}, \quad \kappa_M = \frac{q \cos \beta \sin \beta \sin \alpha}{N}",
+            r"\frac{1}{R_L}, \frac{1}{R_P} = \frac{\kappa_P + \kappa_L}{2} \mp \sqrt{\left( \frac{\kappa_P - \kappa_L}{2} \right)^2 + \kappa_M^2}",
+            r"p_{max} = \frac{6 F_n}{\pi l_a l_b}",
+            r"\sin \alpha_e = \sin \alpha - \frac{\Delta a}{\rho_2 - \rho_1}",
+        ],
+    },
     "mechanical/M-4106": {
         "group": "cylindrical-gears",
         "slug": "m-4106-gear-quality-tolerances",
@@ -1308,6 +1852,22 @@ MACHINE = {
             "which quality the gear reaches. For the tooth thickness fit and the backlash take "
             "mechanical/M-4109. It is part of the hosted service."
         ),
+    },
+    "mechanical/M-4108": {
+        "group": "cylindrical-gears",
+        "slug": "m-4108-gear-blank-tolerances",
+        "featured_case": "M-4108-H1",
+        "guidance": (
+            "Use this when you draw a gear and need tolerances for the bore, the journals and the end faces. "
+            "Take the tooth tolerances from M-4104 first. A blank that is cheap to turn well saves money at "
+            "the teeth."
+        ),
+        "formulas_latex": [
+            r"\text{two short surfaces:} \quad t_o = \min \left( 0.04 \frac{L}{b} F_\beta, \; 0.1 F_p \right)",
+            r"\text{one long surface:} \quad t_z = \min \left( 0.04 \frac{L}{b} F_\beta, \; 0.1 F_p \right)",
+            r"t_r = \max \left( 0.15 \frac{L}{b} F_\beta, \; 0.3 F_p \right), \quad \lambda = \frac{L}{b}",
+            r"\text{short surface and face:} \quad t_o = 0.06 F_p, \; t_e = 0.06 \frac{D_d}{b} F_\beta, \; t_r = 0.3 F_p, \; t_a = 0.2 \frac{D_d}{b} F_\beta, \; \lambda = \frac{D_d}{b}",
+        ],
     },
     "mechanical/M-4109": {
         "group": "cylindrical-gears",
@@ -1336,6 +1896,22 @@ MACHINE = {
             "is pressed solid, an extension spring at its largest load. For alternating loads take "
             "mechanical/M-5106. It is part of the hosted service."
         ),
+    },
+    "mechanical/M-5007": {
+        "group": "springs",
+        "slug": "m-5007-spring-modulus-temperature",
+        "featured_case": "M-5007-H1",
+        "guidance": (
+            "Use this when a spring has to keep its force in the cold or the heat, for example in a gauge, a "
+            "valve or a scale. Give the modulus and the coefficient of your wire maker if you have them. The "
+            "change is small, about 0.3 % per 10 °C for steel. Loss of force after a long time at heat is a "
+            "different effect, so check it too."
+        ),
+        "formulas_latex": [
+            r"G_T = G_0 \, \frac{1 + m T}{1 + m T_0} \quad (T,\ T_0 \text{ in } {}^\circ\text{C})",
+            r"R_T = R_0 \, \frac{G_T}{G_0} \left[ 1 + \alpha (T - T_0) \right]",
+            r"\Delta R = \frac{R_T}{R_0} - 1, \quad \Delta s = \frac{R_0}{R_T} - 1",
+        ],
     },
     "mechanical/M-5008": {
         "group": "springs",
@@ -1717,6 +2293,25 @@ MACHINE = {
             "part of the hosted service."
         ),
     },
+    "mechanical/M-6107": {
+        "group": "belt-drives",
+        "slug": "m-6107-ribbed-belt-drive",
+        "featured_case": "M-6107-P1",
+        "guidance": (
+            "Use this after you have chosen the profile and the pulleys. Look up the power of one rib in the "
+            "table of your belt maker, with the small pulley, its speed and the speed ratio. The result is "
+            "the number of ribs, the tension to set and the load on the bearings. If the belt gets wider than "
+            "the small pulley, take a larger pulley."
+        ),
+        "formulas_latex": [
+            r"z = \frac{P c_2}{P_N c_1 c_3}",
+            r"c_1 = 1 \text{ at } 180^\circ, \ 0.98 \text{ at } 150^\circ, \ 0.93 \text{ at } 119^\circ, \ 0.80 \text{ at } 77^\circ",
+            r"c_3 = 1 + 2.4 \left[ \left( \frac{L_b}{L_0} \right)^{0.09} - 1 \right]",
+            r"v = \frac{\pi (d_k + 2 h_b) n_k}{60000}",
+            r"T = \frac{500 (2.03 - c_1) P c_2}{c_1 z v} + k v^2",
+            r"S_a = 2 T z \sin\frac{\beta}{2}, \quad T_1 = 1.3 \, T",
+        ],
+    },
     "mechanical/M-6201": {
         "group": "belt-drives",
         "slug": "m-6201-synchronous-belt-dimensions",
@@ -1756,6 +2351,23 @@ MACHINE = {
             "two, that is cheaper than a special ring. Check hot or swelling media with mechanical/M-8204. "
             "It is part of the hosted service."
         ),
+    },
+    "mechanical/M-8203": {
+        "group": "seals",
+        "slug": "m-8203-oring-extrusion-gap",
+        "featured_case": "M-8203-H1",
+        "guidance": (
+            "Use this when an O-ring has to hold more than about 50 bar, or when the gap between the parts is "
+            "large. Give the widest gap that the tolerances allow. If a back-up ring is needed, put it on the "
+            "side away from the pressure. For pressure from both sides, put one on each side."
+        ),
+        "formulas_latex": [
+            r"p_e(S) = 99,\ 54,\ 28,\ 13 \text{ bar (70 Shore A)} \text{ at } S = 0.10,\ 0.25,\ 0.41,\ 0.51 \text{ mm}",
+            r"p_e \to p_e(2S), \quad S_p \to \frac{S_p}{2} \text{ (silicone)}",
+            r"S_t = 0.10,\ 0.13,\ 0.15,\ 0.18,\ 0.25 \text{ mm for } d_2 \le 2,\ 3,\ 4,\ 6 \text{ mm and above}",
+            r"n = 0 \text{ for } p \le \min(p_e,\ p_0), \quad p_0 = 70 \text{ bar (static)},\ 50 \text{ bar (moving)}",
+            r"b_1 = b + n s",
+        ],
     },
     "mechanical/M-1003": {
         "group": "fits-tolerances",
@@ -2484,6 +3096,22 @@ MACHINE = {
             r"\sigma_v(z_h) = \frac{R_c}{S}",
         ],
     },
+    "mechanical/M-1405": {
+        "group": "contact-lubrication",
+        "slug": "m-1405-track-capacity",
+        "featured_case": "M-1405-P1",
+        "guidance": (
+            "Use this when a cam follower or track roller runs on a rail or cam that is softer than the "
+            "roller. The catalog gives the track capacity for 40 HRC. If your load needs more, harden the "
+            "track or take a larger follower. A crowned ring gains the most from a harder track."
+        ),
+        "formulas_latex": [
+            r"R_m, f_H = \text{table}(H)",
+            r"F_a = f_H C_{40}, \quad u_F = \frac{F}{F_a}",
+            r"p_0 = \sqrt{\frac{F E^*}{\pi R l}}, \quad R = \frac{D}{2}, \quad E^* = \frac{E}{2 (1 - \nu^2)}",
+            r"u_p = \frac{p_0}{R_m}, \quad F_p = F \left( \frac{R_m}{p_0} \right)^2",
+        ],
+    },
     "mechanical/M-1406": {
         "group": "contact-lubrication",
         "slug": "m-1406-crane-wheel",
@@ -2644,6 +3272,23 @@ MACHINE = {
             r"\Delta t_f = \frac{X Q}{(B_1 \sqrt{|v_1|} + B_2 \sqrt{|v_2|}) \sqrt{2 b}}, \quad X = 1.112 \text{ (Hertz)}, \; \frac{2}{\sqrt{\pi}} \text{ (even)}",
             r"t_c = t_M + \Delta t_f, \quad q_1 = \frac{B_1 \sqrt{|v_1|}}{B_1 \sqrt{|v_1|} + B_2 \sqrt{|v_2|}}",
             r"S = \frac{t_{lim} - t_M}{\Delta t_f}, \quad Pe = \min \frac{|v| b \rho c}{k}",
+        ],
+    },
+    "mechanical/M-1420": {
+        "group": "contact-lubrication",
+        "slug": "m-1420-bearing-grease-selection",
+        "featured_case": "M-1420-H1",
+        "guidance": (
+            "Use this when you choose a grease for a rolling bearing or want to check the one you have. First "
+            "take the grade from the speed and the temperature. Then look up the base oil in the data sheet "
+            "of the grease and see if the viscosity ratio is above 1. For most machines indoors the answer is "
+            "grade 2."
+        ),
+        "formulas_latex": [
+            r"DN = d \, n, \quad G = 1, 2, 2 \text{ (cold)}; \ 2, 2, 3 \text{ (normal)}; \ 2, 3, 3 \text{ (hot)}",
+            r"\nu_1 = \frac{45000}{n^{0.83} \sqrt{d_m}} \ (n < 1000), \quad \nu_1 = \frac{4500}{\sqrt{n \, d_m}} \ (n \ge 1000), \quad d_m = \frac{d + D}{2}",
+            r"\log \log (\nu + 0.7) = A - B \log (T + 273.15), \quad \kappa = \frac{\nu}{\nu_1}",
+            r"\log \log (\nu_n + 0.7) = \log \log (\nu_1 + 0.7) + B \log \frac{T + 273.15}{313.15}",
         ],
     },
     "mechanical/M-1421": {
@@ -2874,6 +3519,22 @@ MACHINE = {
             r"\sigma_{m,x} = \frac{(R_e - \sigma_D) R_m}{R_m - \sigma_D}, \quad \sigma_{a,x} = R_e - \sigma_{m,x}",
         ],
     },
+    "mechanical/M-2011": {
+        "group": "shafts",
+        "slug": "m-2011-old-asme-shaft-code",
+        "featured_case": "M-2011-P1",
+        "guidance": (
+            "Use this only to follow an old drawing or an old textbook example, or to check a machine that "
+            "was designed with the ASME code of 1927. The code was withdrawn in 1954. For a new shaft, use a "
+            "fatigue calculation with notch, size and surface."
+        ),
+        "formulas_latex": [
+            r"\tau_p = \min(0.30 \, R_e,\ 0.18 \, R_m) \cdot (0.75 \text{ with a keyway})",
+            r"D^3 = \frac{16}{\pi \tau_p (1 - B^4)} \sqrt{(K_s T)^2 + \left[ K_m M + \frac{\alpha F D (1 + B^2)}{8} \right]^2}",
+            r"\alpha = \frac{1}{1 - 0.0044 \, L/k} \text{ for } \frac{L}{k} \le 115, \quad \alpha = \frac{R_e (L/k)^2}{C \pi^2 E} \text{ above}",
+            r"k = \frac{D \sqrt{1 + B^2}}{4}, \quad C = 1 \text{ (hinged)}, \ 2.25 \text{ (fixed)}",
+        ],
+    },
     "mechanical/M-2018": {
         "group": "shafts",
         "slug": "m-2018-shaft-end-torque",
@@ -2910,6 +3571,24 @@ MACHINE = {
             r"y(x) = \int \theta\, dx + c_2, \quad y(x_A) = y(x_B) = 0",
             r"y = \sqrt{y_1^2 + y_2^2} \quad \text{(two planes)}",
             r"\sigma_{max} = \max \frac{M D_i}{2 I_i}",
+        ],
+    },
+    "mechanical/M-2102": {
+        "group": "shafts",
+        "slug": "m-2102-shaft-deflection-limits",
+        "featured_case": "M-2102-H1",
+        "guidance": (
+            "Use this after the deflection of a shaft is known, to see if gears and bearings can live with "
+            "it. Give the slope at the gears, the slope in the bearings, the change of the centre distance "
+            "and the twist, as far as you have them. The limits are rules of thumb. The catalogue of the "
+            "bearing maker comes first."
+        ),
+        "formulas_latex": [
+            r"\theta_{g,p} = 5,\ 3,\ 1.5 \text{ or } 1 \text{ mrad}",
+            r"\theta_{b,p} = 1,\ 3.5 \ldots 4.7,\ 8.7 \text{ mrad or } \frac{s}{B}",
+            r"\Delta a_p = \min\left( 0.02 \, a,\ \frac{h_w}{4} \right), \quad h_w = 2 m",
+            r"\varphi_p = 1^\circ \cdot \frac{L}{\max(20 d,\ 3.05 \text{ m})}",
+            r"u = \max\left( \frac{\theta_g}{\theta_{g,p}},\ \frac{\theta_b}{\theta_{b,p}},\ \frac{\Delta a}{\Delta a_p},\ \frac{\varphi}{\varphi_p} \right)",
         ],
     },
     "mechanical/M-2103": {
@@ -3322,6 +4001,23 @@ MACHINE = {
             r"l_{req} = l u_p, \quad T_{zul} = \frac{T}{\max(u_p, u_z, u_t)}",
         ],
     },
+    "mechanical/M-2311": {
+        "group": "shafts",
+        "slug": "m-2311-sliding-spline-pressure",
+        "featured_case": "M-2311-H1",
+        "guidance": (
+            "Use this when a splined shaft has to slide or tilt in its hub while it carries torque. The "
+            "allowable pressure is far below that of a fixed spline, because the teeth rub. If the pressure "
+            "is too high, take a longer or larger spline, or harden both parts."
+        ),
+        "formulas_latex": [
+            r"d = m \, z, \quad h = 0.9 \, m \text{ or } 1.0 \, m",
+            r"p = \frac{2 T K_A K_m}{d \, z \, L \, h}",
+            r"u = \frac{p}{p_{zul}}, \quad p_{zul} = \text{table}(\text{material}) \, K_w",
+            r"T_{max} = \frac{T}{u}, \quad L_{req} = L \, u",
+            r"F_a = \frac{2 \mu T}{d \cos \alpha}",
+        ],
+    },
     "mechanical/M-2312": {
         "group": "shafts",
         "slug": "m-2312-spline-shaft-torsion",
@@ -3510,6 +4206,23 @@ MACHINE = {
             r"t_h = t_0 + \frac{\frac{U + S}{d} + \alpha_s (t_s - t_0)}{\alpha_h}",
             r"\Delta d = \alpha_h\, d\, (t_h - t_0)",
             r"t_{s,req} = t_0 - \frac{\frac{U + S}{d} - \alpha_h (t_{lim} - t_0)}{\alpha_s}",
+        ],
+    },
+    "mechanical/M-2406": {
+        "group": "interference-fits",
+        "slug": "m-2406-interference-fit-friction",
+        "featured_case": "M-2406-H1",
+        "guidance": (
+            "Use this before you design a press or shrink fit, to pick the friction coefficient for your "
+            "materials and your way of joining. Clean, degreased surfaces carry about half as much again as "
+            "oiled ones. Take the lower value for the torque and the higher one for the press force."
+        ),
+        "formulas_latex": [
+            r"\nu_r, \ \nu_{ll} = \text{table}(\text{joint}, \text{material}, \text{surface})",
+            r"F_n = p \, \pi D L",
+            r"F_r = \nu_r F_n, \quad F_{ll} = \nu_{ll} F_n",
+            r"T_r = F_r \frac{D}{2}",
+            r"s = 0.8 \, (Rz_i + Rz_a)",
         ],
     },
     "mechanical/M-2407": {
@@ -4106,6 +4819,25 @@ MACHINE = {
             r"L_h = LF \cdot L_s, \quad C_h = f_C C, \quad C_{0h} = f_0 C_0, \quad p_h = s p_s",
         ],
     },
+    "mechanical/M-3119": {
+        "group": "rolling-bearings",
+        "slug": "m-3119-spherical-plain-bearing-life",
+        "featured_case": "M-3119-H1",
+        "guidance": (
+            "Use this to choose a steel spherical plain bearing for a cylinder end, a linkage or a lever. The "
+            "life is a number of swings and is only a rough value. Grease at regular times counts for a "
+            "factor of 12, so say if the bearing gets it. Take the load rating from the same maker as the "
+            "method."
+        ),
+        "formulas_latex": [
+            r"G = b_1 b_2 b_3 b_4 b_5 \, \frac{3}{D_a \beta} \cdot \frac{C}{P} \cdot 10^8",
+            r"b_1 = 1 \text{ or } 5, \quad b_2 = 1 \text{ or } 0.08, \quad b_3 = 1 \text{ or } 0.7",
+            r"b_4 = 1 \text{ (40 mm)},\ 2.19 \text{ (100 mm)},\ 5.48 \text{ (300 mm)}",
+            r"b_5 = 0.46,\ 1,\ 2.10,\ 2.83 \text{ for } \frac{C}{P} = 0.4,\ 1,\ 10,\ 30",
+            r"P = F_r + Y F_a, \quad Y = 0.8,\ 1,\ 1.5,\ 2.5,\ 3",
+            r"f_s = \frac{C_0}{P}, \quad p = \frac{P}{D_a B}, \quad V = \frac{\pi D_a \beta f}{90 \cdot 60}",
+        ],
+    },
     "mechanical/M-3201": {
         "group": "rolling-bearings",
         "slug": "m-3201-bearing-friction-heat",
@@ -4515,6 +5247,22 @@ MACHINE = {
             r"T_f = \frac{\mu F d_m}{2}, \quad P_f = \mu F v",
         ],
     },
+    "mechanical/M-3406": {
+        "group": "plain-bearings",
+        "slug": "m-3406-plastic-plain-bearing",
+        "featured_case": "M-3406-P1",
+        "guidance": (
+            "Use this for a nylon or other plastic bush on a steel shaft. The plastic carries heat away "
+            "badly, so the temperature sets the limit, not the pressure. Bore the housing as given, so that "
+            "the bush still has play when it is damp and warm."
+        ),
+        "formulas_latex": [
+            r"p = \frac{F}{d l}, \quad v = \pi d n, \quad Q = \mu F v",
+            r"k = \frac{373}{s} \cdot \frac{\lambda}{0.23} + \frac{373 \cdot 8.33}{l}",
+            r"\Delta\theta = \frac{Q}{k d l}, \quad \theta = \theta_0 + \Delta\theta, \quad pv_{max} = \frac{k (\theta_{max} - \theta_0)}{\mu}",
+            r"h_0 = 0.004 d, \quad h_1 = 3 s \left( \varepsilon + \alpha (\theta - 20) \right), \quad h = h_0 + h_1, \quad D = d + 2 s + h",
+        ],
+    },
     "mechanical/M-3407": {
         "group": "plain-bearings",
         "slug": "m-3407-sintered-bearing",
@@ -4608,6 +5356,25 @@ MACHINE = {
             r"H_i = h_0 + h_1 x_i, \quad \sum H_i = \sum F_{yj}, \quad \sum H_i x_i = M_z",
             r"P = \max(|V_i| + |H_i|), \quad S_0 = \frac{C_0}{P}, \quad L = L_0 \left( \frac{C}{P} \right)^p",
             r"p = 3 \text{ (ball)}, \quad p = \frac{10}{3} \text{ (roller)}",
+        ],
+    },
+    "mechanical/M-3506": {
+        "group": "linear-motion",
+        "slug": "m-3506-planetary-roller-screw",
+        "featured_case": "M-3506-H1",
+        "guidance": (
+            "Use this when a ball screw is too weak or too slow and a roller screw is planned. Take the load "
+            "ratings from the catalogue. Look at the life, the torque and the heat first, then at the speed "
+            "of the nut, the critical speed and the buckling of the shaft. A vertical axis needs a brake that "
+            "holds the holding torque."
+        ),
+        "formulas_latex": [
+            r"L_{10} = \left( \frac{C_a}{F_m} \right)^3 \cdot 10^6, \quad F_m = \frac{F_{min} + 2 F}{3}",
+            r"\eta = \frac{1}{1 + \pi d_0 \mu / P_h}, \quad \eta_p = 0.9 \, \eta, \quad \mu = 0.010 \ (\alpha \le 7^\circ),\ 0.007 \alpha - 0.04 \ (\alpha > 7^\circ)",
+            r"T = \frac{F P_h}{2000 \pi \eta_p} + \frac{F_{pr} P_h}{1000 \pi} \left( \frac{1}{\eta_p} - 1 \right), \quad P = \frac{\pi n T}{30000}",
+            r"T_B = \frac{F P_h}{2000 \pi} \left( 2 - \frac{1}{\eta} \right)",
+            r"n_{cr} = 490 \cdot 10^5 \, \frac{f_1 d_2}{l_1^2}, \quad n_p = 0.8 \, n_{cr}",
+            r"F_c = \frac{34000 \, f_3 d_2^4}{l_2^2}, \quad R_s = \frac{165 \, d_2^2}{l_2}",
         ],
     },
     "mechanical/M-3507": {
@@ -4992,6 +5759,41 @@ MACHINE = {
             r"h_c = m_n (h_a^* + x - k) + \frac{m_n z_v}{2} (1 - \cos \psi)",
             r"s_{cc} = s_n \cos^2 \alpha_n",
             r"h_{cc} = m_n (h_a^* + x - k) - \frac{s_{cc}}{2} \tan \alpha_n",
+        ],
+    },
+    "mechanical/M-4104": {
+        "group": "cylindrical-gears",
+        "slug": "m-4104-gear-flank-tolerances",
+        "featured_case": "M-4104-P1",
+        "guidance": (
+            "Use this when a drawing names a flank tolerance class after ISO 1328-1:2013 and you need the "
+            "permitted deviations, or to choose a class. A step of two classes doubles the tolerances. For "
+            "blank and bore go on with M-4108."
+        ),
+        "formulas_latex": [
+            r"d = \frac{m_n z}{\cos \beta}, \quad q = \sqrt{2}^{\,A - 5}",
+            r"f_{pT} = \left( 0.001 d + 0.4 m_n + 5 \right) q, \quad F_{pT} = \left( 0.002 d + 0.55 \sqrt{d} + 0.7 m_n + 12 \right) q",
+            r"f_{H\alpha T} = \left( 0.4 m_n + 0.001 d + 4 \right) q, \quad f_{f\alpha T} = \left( 0.55 m_n + 5 \right) q, \quad F_{\alpha T} = \sqrt{f_{H\alpha T}^2 + f_{f\alpha T}^2}",
+            r"f_{H\beta T} = \left( 0.05 \sqrt{d} + 0.35 \sqrt{b} + 4 \right) q, \quad f_{f\beta T} = \left( 0.07 \sqrt{d} + 0.45 \sqrt{b} + 4 \right) q, \quad F_{\beta T} = \sqrt{f_{H\beta T}^2 + f_{f\beta T}^2}",
+            r"F_{rT} = 0.9 F_{pT}, \quad f_{uT} = \sqrt{2} f_{pT}",
+            r"F_{pkT} = f_{pT} + \frac{4 k}{z} \left( 0.001 d + 0.55 \sqrt{d} + 0.3 m_n + 7 \right) q",
+        ],
+    },
+    "mechanical/M-4105": {
+        "group": "cylindrical-gears",
+        "slug": "m-4105-radial-composite-tolerance",
+        "featured_case": "M-4105-H1",
+        "guidance": (
+            "Use this for small gears that are checked by rolling them against a master gear. Enter the "
+            "measured values to see which class the gear reaches. The class numbers R30 to R50 have nothing "
+            "to do with the classes 1 to 11 of part 1."
+        ),
+        "formulas_latex": [
+            r"z_c = \min(z, 200), \quad d = \frac{m_n z}{\cos \beta}",
+            r"R_x = 5 \left( 1 - 1.12^{(1 - z_c) / 1.12} \right)",
+            r"F_0 = \left( \frac{0.08 z_c m_n}{\cos \beta} + 64 \right) 2^{(R - 44) / 4}, \quad f_0 = \frac{F_0}{2^{R_x / 4}}",
+            r"\frac{z_k}{z} \le \frac{2}{3}: \quad F_0 \left( (1 - u) 2^{-R_x / 4} + u \right), \quad u = \frac{1.5 (z_k - 1)}{z}",
+            r"F_{idT} = \operatorname{round}(F_0), \quad f_{idT} = \operatorname{round}(f_0)",
         ],
     },
     "mechanical/M-4201": {
@@ -5729,6 +6531,24 @@ MACHINE = {
             r"\eta = \frac{P_{req}}{P_r}, \quad S_r = \frac{P_r}{P}",
             r"F_q = \frac{K T_2}{r}, \quad \eta_q = \frac{F_q}{F_{zul}}",
             r"K = 1 \text{ sprocket}, \; 1.25 \text{ spur pinion}, \; 1.5 \text{ V-belt pulley}, \; 3 \text{ flat belt pulley}",
+        ],
+    },
+    "mechanical/M-4713": {
+        "group": "gear-trains",
+        "slug": "m-4713-gearbox-housing-dimensions",
+        "featured_case": "M-4713-H1",
+        "guidance": (
+            "Use this for the first drawing of a gearbox housing, before any stress calculation. Give the "
+            "center distance and the largest dimension too if you know them, so that the rules can be "
+            "compared. Then check stiffness, heat and the load on the foundation bolts."
+        ),
+        "formulas_latex": [
+            r"s_T = 2 \, (0.1 \, T)^{0.25} \ge 6 \text{ mm}",
+            r"s_a = 0.025 \, a + 1 \text{ mm} \ge 7 \text{ mm}",
+            r"s_L = k L + c",
+            r"s = \max(s_T, s_a, s_L), \quad s_c = 0.9 \, s, \quad s_f = 1.5 \, s \text{ (welded: } 2 s)",
+            r"d = \sqrt[3]{T} \ge 10 \text{ mm}, \quad d_f = \sqrt[3]{2 T} \ge 12 \text{ mm}",
+            r"s_{ff} = 1.5 \, d_f, \quad w = 2.1 \, d \ldots 2.5 \, d, \quad t = 6 \, d \ldots 10 \, d, \quad D_h = 1.2 \, D_b",
         ],
     },
     "mechanical/M-4804": {
@@ -7319,6 +8139,25 @@ MACHINE = {
             r"\tan \theta = \sinh u",
         ],
     },
+    "mechanical/M-6312": {
+        "group": "chain-drives",
+        "slug": "m-6312-silent-chain-drive",
+        "featured_case": "M-6312-P1",
+        "guidance": (
+            "Use this when a chain drive must run quietly at high speed or carry much power in a small space. "
+            "Take the smallest pitch that gives a sensible width, and at least 21 teeth on the small "
+            "sprocket. Move the shafts to the corrected centre distance."
+        ),
+        "formulas_latex": [
+            r"P_d = f_s P, \quad v = p z_1 n_1, \quad F = \frac{P}{v}",
+            r"b_{min} = \frac{22.3 P_d}{p v R \left( 1 - 1.34 \cdot 10^{-8} v^2 \right)} \quad \text{(RP, RPV; hp, in, ft/min)}",
+            r"b_{min} = \frac{18000 P_d}{p v \left( 425 - \frac{v}{z_1 - 8} \right)} \quad \text{(SC)}",
+            r"z_2 = \frac{z_1 n_1}{n_2}, \quad d = \frac{p}{\sin(180^\circ / z)}",
+            r"L_0 = \frac{2 a_0}{p} + \frac{z_1 + z_2}{2} + \left( \frac{z_2 - z_1}{2 \pi} \right)^2 \frac{p}{a_0}",
+            r"a = \frac{p}{4} \left( m + \sqrt{m^2 - 8 \left( \frac{z_2 - z_1}{2 \pi} \right)^2} \right), \quad m = L - \frac{z_1 + z_2}{2}",
+            r"\beta_1 = 180^\circ - 2 \arcsin \frac{d_2 - d_1}{2 a}",
+        ],
+    },
     "mechanical/M-6313": {
         "group": "chain-drives",
         "slug": "m-6313-conveyor-chain-pull",
@@ -7556,6 +8395,21 @@ MACHINE = {
             r"W = \frac{T_c \Delta \omega t_s}{2}, \quad P_{max} = T_c \Delta \omega, \quad W_0 = \frac{\Delta \omega^2}{2} \cdot \frac{J_1 J_2}{J_1 + J_2}",
             r"n_s = n_1 + \frac{30}{\pi} \cdot \frac{T_1 - T_c}{J_1} t_s, \quad N_s = \frac{\Delta \omega t_s}{4 \pi}",
             r"P_m = W z_h, \quad w_A = \frac{W}{A}, \quad p_A = \frac{P_{max}}{A}, \quad \Delta T = \frac{W}{m c}",
+        ],
+    },
+    "mechanical/M-7106": {
+        "group": "clutches-brakes",
+        "slug": "m-7106-friction-lining-data",
+        "featured_case": "M-7106-H1",
+        "guidance": (
+            "Use this at the start of a brake or clutch design, before you have the data sheet of a lining. "
+            "Take the low friction value for the torque and the high value for shocks and heat. If your "
+            "pressure is above the first limit, ask the maker for a stronger grade."
+        ),
+        "formulas_latex": [
+            r"\mu_{min},\ \mu_{max},\ p_1,\ p_2,\ T_1,\ T_2 \text{ from the tables}",
+            r"u_p = \frac{p}{p_1}, \quad \tau_f = \mu_{min} \, p",
+            r"q = \mu_{max} \, p \, v",
         ],
     },
     "mechanical/M-7107": {
@@ -8527,6 +9381,24 @@ MACHINE = {
             r"q_{max} = \frac{m}{f_0 (1 + \alpha_R \Delta t)^3} - 1",
         ],
     },
+    "mechanical/M-8205": {
+        "group": "seals",
+        "slug": "m-8205-oring-friction",
+        "featured_case": "M-8205-H1",
+        "guidance": (
+            "Use this to estimate how hard an O-ring brakes a piston or a rod. The friction coefficient "
+            "decides the result, so measure it or try a low and a high value. The force to start after days "
+            "at rest is much higher than the running friction. If the friction is too high, use less squeeze, "
+            "a softer ring or a PTFE seal."
+        ),
+        "formulas_latex": [
+            r"\varepsilon = \frac{d_2 - t}{d_2}, \quad E = 10^{0.0235 H - 0.6403} \text{ MPa}",
+            r"b_0 = d_2 \sqrt{\frac{6}{\pi} \left( 1.25 \, \varepsilon^{1.5} + 50 \, \varepsilon^6 \right)}, \quad p_m = \frac{b_0}{d_2} \cdot \frac{E}{2 (1 - \nu^2)}",
+            r"b_1 = b_0 + d_2 \, \frac{2 (1 - \nu^2) \cdot 0.083 \, s p}{E} \le d_2, \quad s = \frac{\nu}{1 - \nu}",
+            r"q_0 = \frac{\pi}{4} b_0 p_m, \quad q_p = s \, p \, b_1",
+            r"F_f = \mu \pi D n (q_0 + q_p), \quad F_1 = 2 F_f, \quad F_2 = 5 F_f, \quad Q = F_f v",
+        ],
+    },
     "mechanical/M-8207": {
         "group": "seals",
         "slug": "m-8207-lip-seal-friction",
@@ -8671,6 +9543,22 @@ MACHINE = {
             r"F_B = \tau_w A, \quad T_B = \frac{\tau_w A d}{2}",
             r"F_e = \sqrt{\left( \frac{2 T}{d} \right)^2 + F_a^2}, \quad \tau = \frac{F_e}{A}, \quad S = \frac{\tau_w}{\tau}",
             r"L_{req} = \frac{S_w F_e}{\pi d \tau_w}, \quad V = \frac{\pi d L c}{2}",
+        ],
+    },
+    "mechanical/M-8304": {
+        "group": "bonded-joints",
+        "slug": "m-8304-adhesive-design-strength",
+        "featured_case": "M-8304-H1",
+        "guidance": (
+            "Use this to turn the strength in an adhesive data sheet into a strength that you can design "
+            "with. The factors must come from tests: strength hot over strength cold, strength aged over "
+            "strength new, and the fatigue curve at your number of cycles. Compare the result with the peak "
+            "stress at the ends of the overlap."
+        ),
+        "formulas_latex": [
+            r"\gamma = \gamma_T \, \gamma_t \, \gamma_a \, \gamma_L",
+            r"\tau_a = \frac{\tau_c \, \gamma}{S_d}, \quad \sigma_a = \frac{\sigma_c \, \gamma}{S_d}",
+            r"u = \sqrt{ \left( \frac{\sigma_{max}}{\sigma_a} \right)^2 + \left( \frac{\tau_{max}}{\tau_a} \right)^2 } \le 1",
         ],
     },
     "mechanical/M-8305": {

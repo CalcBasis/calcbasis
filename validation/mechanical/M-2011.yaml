@@ -1,0 +1,270 @@
+calculation: mechanical/M-2011
+cases:
+- id: M-2011-P1
+  title: Shaft with pulley and two gears, cold-drawn C1035
+  kind: published
+  source: 'Air Force Stress Analysis Manual, section 10.6.1: T = 4200 in·lb, M = 7685 in·lb, steady load, keyway.
+    16 200 psi, with the keyway 12 150 psi, D = 1.726 in.'
+  inputs:
+    torque:
+      value: 4200
+      unit: lbf*in
+    bending_moment:
+      value: 7685
+      unit: lbf*in
+    yield_strength:
+      value: 72000
+      unit: psi
+    tensile_strength:
+      value: 90000
+      unit: psi
+  expect:
+    warnings:
+    - withdrawn_code
+    results:
+      allowable_shear:
+        value: 83.7713011
+        unit: MPa
+        rel_tol: 1.0e-06
+      basic_shear:
+        value: 111.695068
+        unit: MPa
+        rel_tol: 1.0e-06
+      required_diameter:
+        value: 43.8404
+        unit: mm
+        rel_tol: 0.0001
+- id: M-2011-H1
+  title: Minor shocks, no keyway, and a check of a 40 mm shaft
+  kind: hand_calculation
+  source: τ_p = min(0.3·300, 0.18·560) = 90 MPa; D³ = 16/(π·90)·√(600² + 1200²)·1000. The stress in the 40 mm shaft
+    is 16·√(…)/(π·40³).
+  inputs:
+    torque:
+      value: 400
+      unit: N*m
+    bending_moment:
+      value: 600
+      unit: N*m
+    yield_strength:
+      value: 300
+      unit: MPa
+    tensile_strength:
+      value: 560
+      unit: MPa
+    bending_factor:
+      value: 2.0
+      unit: '1'
+    torsion_factor:
+      value: 1.5
+      unit: '1'
+    keyway: 'no'
+    shaft_diameter:
+      value: 40
+      unit: mm
+  expect:
+    warnings:
+    - shaft_too_thin
+    - withdrawn_code
+    results:
+      allowable_shear:
+        value: 90.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowable_normal:
+        value: 180.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      required_diameter:
+        value: 42.3436168
+        unit: mm
+        rel_tol: 1.0e-06
+      factored_torque:
+        value: 600.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      factored_moment:
+        value: 1200.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 106.764382
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilisation:
+        value: 1.18627091
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-2011-H2
+  title: Hollow shaft with a tensile force
+  kind: hand_calculation
+  source: Bending stress M·D/(2·I) plus F/A, shear stress T·D/(4·I), highest shear stress √(σ² + 4·τ²)/2 solved
+    for D.
+  inputs:
+    torque:
+      value: 500
+      unit: N*m
+    bending_moment:
+      value: 800
+      unit: N*m
+    yield_strength:
+      value: 360
+      unit: MPa
+    tensile_strength:
+      value: 600
+      unit: MPa
+    axial_force:
+      value: 60
+      unit: kN
+    bore_ratio:
+      value: 0.6
+      unit: '1'
+  expect:
+    warnings:
+    - withdrawn_code
+    results:
+      required_diameter:
+        value: 50.5381948
+        unit: mm
+        rel_tol: 1.0e-06
+      inside_diameter:
+        value: 30.3229169
+        unit: mm
+        rel_tol: 1.0e-06
+      column_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-2011-H3
+  title: The same force in compression over 1.5 m
+  kind: hand_calculation
+  source: The force is multiplied by α = 1/(1 − 0.0044·L/k) with k = √(I/A) of the hollow section.
+  inputs:
+    torque:
+      value: 500
+      unit: N*m
+    bending_moment:
+      value: 800
+      unit: N*m
+    yield_strength:
+      value: 360
+      unit: MPa
+    tensile_strength:
+      value: 600
+      unit: MPa
+    axial_force:
+      value: 60
+      unit: kN
+    bore_ratio:
+      value: 0.6
+      unit: '1'
+    compressed_length:
+      value: 1500
+      unit: mm
+  expect:
+    warnings:
+    - withdrawn_code
+    results:
+      required_diameter:
+        value: 54.2226101
+        unit: mm
+        rel_tol: 1.0e-06
+      column_factor:
+        value: 1.71673132
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-2011-B1
+  title: Slender shaft in pure compression
+  kind: boundary
+  source: 'L/k > 115: α = R_e·(L/k)²/(2.25·π²·E), stress α·F/(2·A) = 105 MPa.'
+  inputs:
+    torque:
+      value: 0
+      unit: N*m
+    axial_force:
+      value: 50
+      unit: kN
+    yield_strength:
+      value: 350
+      unit: MPa
+    tensile_strength:
+      value: 600
+      unit: MPa
+    compressed_length:
+      value: 4000
+      unit: mm
+    ends: fixed
+    keyway: 'no'
+    elastic_modulus:
+      value: 206000
+      unit: MPa
+  expect:
+    warnings:
+    - withdrawn_code
+    results:
+      required_diameter:
+        value: 49.3633743
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-2011-B2
+  title: Factor below the range of the code
+  kind: boundary
+  source: K_m = 1.0 is the value for a stationary shaft.
+  inputs:
+    torque:
+      value: 4200
+      unit: lbf*in
+    bending_moment:
+      value: 7685
+      unit: lbf*in
+    yield_strength:
+      value: 72000
+      unit: psi
+    tensile_strength:
+      value: 90000
+      unit: psi
+    bending_factor:
+      value: 1.0
+      unit: '1'
+  expect:
+    warnings:
+    - low_shock_factor
+    - withdrawn_code
+    results:
+      factored_moment:
+        value: 868.288411
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: M-2011-R1
+  title: No load
+  kind: reject
+  source: Nothing to carry.
+  inputs:
+    yield_strength:
+      value: 300
+      unit: MPa
+    tensile_strength:
+      value: 500
+      unit: MPa
+  expect_error: missing_input
+- id: M-2011-R2
+  title: Shaft that is nearly all bore
+  kind: reject
+  source: A bore ratio of 0.97 is a thin tube that can buckle locally.
+  inputs:
+    torque:
+      value: 4200
+      unit: lbf*in
+    bending_moment:
+      value: 7685
+      unit: lbf*in
+    yield_strength:
+      value: 72000
+      unit: psi
+    tensile_strength:
+      value: 90000
+      unit: psi
+    bore_ratio:
+      value: 0.97
+      unit: '1'
+  expect_error: out_of_scope

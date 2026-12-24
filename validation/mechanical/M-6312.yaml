@@ -1,0 +1,440 @@
+calculation: mechanical/M-6312
+cases:
+- id: M-6312-P1
+  title: Fan with 26 kW
+  kind: published
+  source: 'Ramsey catalog, drive selection example: P_d = 33.8 kW, v = 7.78 m/s, width 34.8 mm, 46 teeth, 144 pitches.'
+  inputs:
+    power:
+      value: 26
+      unit: kW
+    service_factor:
+      value: 1.3
+      unit: '1'
+    series: RP
+    pitch: 1/2
+    small_teeth:
+      value: 21
+      unit: '1'
+    fast_speed:
+      value: 1750
+      unit: rpm
+    slow_speed:
+      value: 800
+      unit: rpm
+    centre_distance:
+      value: 700
+      unit: mm
+    chain_width:
+      value: 38.1
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      design_power:
+        value: 33.8
+        unit: kW
+        rel_tol: 1.0e-06
+      chain_speed:
+        value: 7.78
+        unit: m/s
+        rel_tol: 0.001
+      needed_width:
+        value: 34.8
+        unit: mm
+        rel_tol: 0.007
+      large_teeth_result:
+        value: 46.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      chain_length:
+        value: 144.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-6312-P2
+  title: Fan with 35 hp
+  kind: published
+  source: 'Ramsey catalog, drive selection example: inch edition: V = 1531 ft/min, width 1.37 in, 46 teeth, 146
+    pitches, centre distance 28.054 in.'
+  inputs:
+    power:
+      value: 26.0994955054
+      unit: kW
+    service_factor:
+      value: 1.3
+      unit: '1'
+    series: RP
+    pitch: 1/2
+    small_teeth:
+      value: 21
+      unit: '1'
+    fast_speed:
+      value: 1750
+      unit: rpm
+    slow_speed:
+      value: 800
+      unit: rpm
+    centre_distance:
+      value: 28
+      unit: in
+  expect:
+    no_warnings: true
+    results:
+      chain_speed:
+        value: 7.77748
+        unit: m/s
+        rel_tol: 0.001
+      needed_width:
+        value: 34.798
+        unit: mm
+        rel_tol: 0.003
+      large_teeth_result:
+        value: 46.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      chain_length:
+        value: 146.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      corrected_centre_distance:
+        value: 712.5716
+        unit: mm
+        rel_tol: 0.0001
+- id: M-6312-H1
+  title: Guided chain of 3/4 in for 150 kW
+  kind: hand_calculation
+  source: R = 1.6; v = 0.75·25·3000/12 = 4687.5 ft/min.
+  inputs:
+    power:
+      value: 150
+      unit: kW
+    service_factor:
+      value: 1.2
+      unit: '1'
+    series: RPV_side_guide
+    pitch: 3/4
+    small_teeth:
+      value: 25
+      unit: '1'
+    fast_speed:
+      value: 3000
+      unit: rpm
+    large_teeth:
+      value: 75
+      unit: '1'
+    centre_distance:
+      value: 900
+      unit: mm
+    chain_width:
+      value: 100
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      chain_speed:
+        value: 23.8125
+        unit: m/s
+        rel_tol: 1.0e-06
+      needed_width:
+        value: 34.4497913
+        unit: mm
+        rel_tol: 1.0e-06
+      width_use:
+        value: 0.344497913
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_power:
+        value: 435.416281
+        unit: kW
+        rel_tol: 1.0e-06
+      chain_pull:
+        value: 6299.2126
+        unit: N
+        rel_tol: 1.0e-06
+      slow_speed_result:
+        value: 1000.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      exact_length:
+        value: 145.828584
+        unit: '1'
+        rel_tol: 1.0e-06
+      chain_length:
+        value: 146.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      corrected_centre_distance:
+        value: 901.656191
+        unit: mm
+        rel_tol: 1.0e-06
+      wrap_angle:
+        value: 160.659018
+        unit: deg
+        rel_tol: 1.0e-06
+      small_pitch_diameter:
+        value: 151.994802
+        unit: mm
+        rel_tol: 1.0e-06
+      large_pitch_diameter:
+        value: 454.918271
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-6312-H2
+  title: SC chain of 1 in, too narrow
+  kind: hand_calculation
+  source: v = 2300 ft/min; 425 − 2300/15 = 271.7.
+  inputs:
+    power:
+      value: 40
+      unit: kW
+    service_factor:
+      value: 1
+      unit: '1'
+    series: SC
+    pitch: '1'
+    small_teeth:
+      value: 23
+      unit: '1'
+    fast_speed:
+      value: 1200
+      unit: rpm
+    chain_width:
+      value: 30
+      unit: mm
+  expect:
+    warnings:
+    - chain_too_narrow
+    results:
+      chain_speed:
+        value: 11.684
+        unit: m/s
+        rel_tol: 1.0e-06
+      needed_width:
+        value: 39.2498458
+        unit: mm
+        rel_tol: 1.0e-06
+      width_use:
+        value: 1.30832819
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-6312-H3
+  title: Few teeth and a high ratio
+  kind: hand_calculation
+  source: 160/19 = 8.4; the wrap is small as well.
+  inputs:
+    power:
+      value: 5
+      unit: kW
+    service_factor:
+      value: 1
+      unit: '1'
+    series: RP
+    pitch: 3/8
+    small_teeth:
+      value: 19
+      unit: '1'
+    fast_speed:
+      value: 1500
+      unit: rpm
+    large_teeth:
+      value: 160
+      unit: '1'
+    centre_distance:
+      value: 330
+      unit: mm
+  expect:
+    warnings:
+    - few_teeth
+    - high_ratio
+    - small_wrap
+    results:
+      needed_width:
+        value: 12.4660336
+        unit: mm
+        rel_tol: 1.0e-06
+      chain_length:
+        value: 174.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      wrap_angle:
+        value: 100.48564
+        unit: deg
+        rel_tol: 1.0e-06
+      corrected_centre_distance:
+        value: 334.04407
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-6312-B1
+  title: Chosen width exactly as needed, equal sprockets
+  kind: boundary
+  source: u_b = 1; the wrap is 180°, L_0 = 2·20 + 21 = 61, rounded to 62.
+  inputs:
+    power:
+      value: 10
+      unit: kW
+    service_factor:
+      value: 1
+      unit: '1'
+    series: RP
+    pitch: 1/2
+    small_teeth:
+      value: 21
+      unit: '1'
+    fast_speed:
+      value: 1000
+      unit: rpm
+    large_teeth:
+      value: 21
+      unit: '1'
+    centre_distance:
+      value: 254
+      unit: mm
+    chain_width:
+      value: 17.5418364397
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      width_use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      exact_length:
+        value: 61.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      chain_length:
+        value: 62.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      corrected_centre_distance:
+        value: 260.35
+        unit: mm
+        rel_tol: 1.0e-06
+      wrap_angle:
+        value: 180.0
+        unit: deg
+        rel_tol: 1.0e-06
+- id: M-6312-B2
+  title: Just above the fastest speed of the series RP
+  kind: boundary
+  source: 2·21·2100/12 = 7350 ft/min against 7000.
+  inputs:
+    power:
+      value: 200
+      unit: kW
+    service_factor:
+      value: 1
+      unit: '1'
+    series: RP
+    pitch: '2'
+    small_teeth:
+      value: 21
+      unit: '1'
+    fast_speed:
+      value: 2100
+      unit: rpm
+  expect:
+    warnings:
+    - fast_chain
+    results:
+      chain_speed:
+        value: 37.338
+        unit: m/s
+        rel_tol: 1.0e-06
+      needed_width:
+        value: 37.4302842
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-6312-R1
+  title: Guided chain with a pitch of 5/8 in
+  kind: reject
+  source: The catalog has none.
+  inputs:
+    power:
+      value: 10
+      unit: kW
+    service_factor:
+      value: 1
+      unit: '1'
+    series: RPV_center_guide
+    pitch: 5/8
+    small_teeth:
+      value: 21
+      unit: '1'
+    fast_speed:
+      value: 1000
+      unit: rpm
+  expect_error: out_of_scope
+- id: M-6312-R2
+  title: Far too fast
+  kind: reject
+  source: '2·30·3000/12 = 15 000 ft/min: the formula leaves no capacity.'
+  inputs:
+    power:
+      value: 10
+      unit: kW
+    service_factor:
+      value: 1
+      unit: '1'
+    series: RP
+    pitch: '2'
+    small_teeth:
+      value: 30
+      unit: '1'
+    fast_speed:
+      value: 3000
+      unit: rpm
+  expect_error: out_of_scope
+- id: M-6312-R3
+  title: Teeth and speed of the large sprocket
+  kind: reject
+  source: Only one of the two may be given.
+  inputs:
+    power:
+      value: 10
+      unit: kW
+    service_factor:
+      value: 1
+      unit: '1'
+    series: RP
+    pitch: 1/2
+    small_teeth:
+      value: 21
+      unit: '1'
+    fast_speed:
+      value: 1000
+      unit: rpm
+    large_teeth:
+      value: 40
+      unit: '1'
+    slow_speed:
+      value: 500
+      unit: rpm
+  expect_error: conflicting_inputs
+- id: M-6312-R4
+  title: Sprockets that touch
+  kind: reject
+  source: The radii add up to more than 100 mm.
+  inputs:
+    power:
+      value: 10
+      unit: kW
+    service_factor:
+      value: 1
+      unit: '1'
+    series: RP
+    pitch: 1/2
+    small_teeth:
+      value: 21
+      unit: '1'
+    fast_speed:
+      value: 1000
+      unit: rpm
+    large_teeth:
+      value: 40
+      unit: '1'
+    centre_distance:
+      value: 100
+      unit: mm
+  expect_error: invalid_value

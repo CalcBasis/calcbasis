@@ -1,0 +1,300 @@
+calculation: mechanical/M-2102
+cases:
+- id: M-2102-P1
+  title: Limits for commercial gears and cylindrical roller bearings
+  kind: published
+  source: 'NASA RP-1123, tables VIII and IX: 0.005 rad for commercial gears and 0.001 rad for cylindrical roller
+    bearings.'
+  inputs:
+    shaft_diameter:
+      value: 50
+      unit: mm
+    shaft_length:
+      value: 800
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      allowable_gear_slope:
+        value: 5.0
+        unit: mrad
+        rel_tol: 1.0e-06
+      allowable_bearing_slope:
+        value: 1.0
+        unit: mrad
+        rel_tol: 1.0e-06
+- id: M-2102-P2
+  title: Limits for high precision gears and deep-groove ball bearings
+  kind: published
+  source: 'NASA RP-1123, tables VIII and IX: 0.0015 rad, and 0.0035 to 0.0047 rad.'
+  inputs:
+    shaft_diameter:
+      value: 50
+      unit: mm
+    shaft_length:
+      value: 800
+      unit: mm
+    gear_quality: high_precision
+    bearing_type: deep_groove_ball
+  expect:
+    no_warnings: true
+    results:
+      allowable_gear_slope:
+        value: 1.5
+        unit: mrad
+        rel_tol: 1.0e-06
+      allowable_bearing_slope:
+        value: 3.5
+        unit: mrad
+        rel_tol: 1.0e-06
+      highest_bearing_slope:
+        value: 4.7
+        unit: mrad
+        rel_tol: 1.0e-06
+- id: M-2102-P3
+  title: Limits for ultra precision gears and spherical roller bearings
+  kind: published
+  source: 'NASA RP-1123, tables VIII and IX: 0.001 rad and 0.0087 rad.'
+  inputs:
+    shaft_diameter:
+      value: 50
+      unit: mm
+    shaft_length:
+      value: 800
+      unit: mm
+    gear_quality: ultra_precision
+    bearing_type: spherical
+  expect:
+    no_warnings: true
+    results:
+      allowable_gear_slope:
+        value: 1.0
+        unit: mrad
+        rel_tol: 1.0e-06
+      allowable_bearing_slope:
+        value: 8.7
+        unit: mrad
+        rel_tol: 1.0e-06
+- id: M-2102-H1
+  title: Gear shaft with all values given
+  kind: hand_calculation
+  source: 'Twist 0.8 m/3.05 m = 0.262°. Centre distance: 2 % of 200 mm is 4 mm, a quarter of the working depth of
+    2·4 mm is 2 mm, so 2 mm. Then each value over its limit.'
+  inputs:
+    shaft_diameter:
+      value: 50
+      unit: mm
+    shaft_length:
+      value: 800
+      unit: mm
+    gear_quality: precision
+    centre_distance:
+      value: 200
+      unit: mm
+    module:
+      value: 4
+      unit: mm
+    gear_slope:
+      value: 1.2
+      unit: mrad
+    bearing_slope:
+      value: 0.7
+      unit: mrad
+    centre_change:
+      value: 0.05
+      unit: mm
+    twist:
+      value: 0.1
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      allowable_twist:
+        value: 0.262295082
+        unit: deg
+        rel_tol: 1.0e-06
+      allowable_centre_change:
+        value: 2.0
+        unit: mm
+        rel_tol: 1.0e-06
+      centre_by_distance:
+        value: 4.0
+        unit: mm
+        rel_tol: 1.0e-06
+      gear_utilisation:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      bearing_utilisation:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      centre_utilisation:
+        value: 0.025
+        unit: '1'
+        rel_tol: 1.0e-06
+      twist_utilisation:
+        value: 0.38125
+        unit: '1'
+        rel_tol: 1.0e-06
+      highest_utilisation:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-2102-H2
+  title: Thick shaft in a plain bearing
+  kind: hand_calculation
+  source: '200 mm: 20 diameters are 4 m, longer than 3.05 m, so the twist is 3/4 = 0.75°. Bearing: 0.2 mm clearance
+    over 160 mm gives 1.25 mrad.'
+  inputs:
+    shaft_diameter:
+      value: 200
+      unit: mm
+    shaft_length:
+      value: 3000
+      unit: mm
+    bearing_type: plain
+    bearing_clearance:
+      value: 0.2
+      unit: mm
+    bearing_width:
+      value: 160
+      unit: mm
+    bearing_slope:
+      value: 1.5
+      unit: mrad
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      allowable_twist:
+        value: 0.75
+        unit: deg
+        rel_tol: 1.0e-06
+      allowable_bearing_slope:
+        value: 1.25
+        unit: mrad
+        rel_tol: 1.0e-06
+      bearing_utilisation:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-2102-B1
+  title: Diameter where the two twist rules meet
+  kind: boundary
+  source: 20 × 152.5 mm = 3.05 m.
+  inputs:
+    shaft_diameter:
+      value: 152.5
+      unit: mm
+    shaft_length:
+      value: 3050
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      allowable_twist:
+        value: 1.0
+        unit: deg
+        rel_tol: 1.0e-06
+- id: M-2102-B2
+  title: Slope inside the range of the ball bearing
+  kind: boundary
+  source: 4 mrad lies between 3.5 and 4.7 mrad.
+  inputs:
+    shaft_diameter:
+      value: 50
+      unit: mm
+    shaft_length:
+      value: 800
+      unit: mm
+    bearing_type: deep_groove_ball
+    bearing_slope:
+      value: 4
+      unit: mrad
+  expect:
+    warnings:
+    - limit_exceeded
+    - bearing_in_range
+    results:
+      bearing_utilisation:
+        value: 1.14285714
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-2102-B3
+  title: Fine teeth on a small centre distance
+  kind: boundary
+  source: 2 % of 40 mm is 0.8 mm; a module of 1.6 mm gives the same 0.8 mm.
+  inputs:
+    shaft_diameter:
+      value: 50
+      unit: mm
+    shaft_length:
+      value: 800
+      unit: mm
+    centre_distance:
+      value: 40
+      unit: mm
+    module:
+      value: 1.6
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      allowable_centre_change:
+        value: 0.8
+        unit: mm
+        rel_tol: 1.0e-06
+      centre_by_depth:
+        value: 0.8
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-2102-R1
+  title: Plain bearing without its width
+  kind: reject
+  source: The limit is clearance over width.
+  inputs:
+    shaft_diameter:
+      value: 50
+      unit: mm
+    shaft_length:
+      value: 800
+      unit: mm
+    bearing_type: plain
+    bearing_clearance:
+      value: 0.1
+      unit: mm
+  expect_error: missing_input
+- id: M-2102-R2
+  title: Clearance for a rolling bearing
+  kind: reject
+  source: The two inputs belong to a plain bearing.
+  inputs:
+    shaft_diameter:
+      value: 50
+      unit: mm
+    shaft_length:
+      value: 800
+      unit: mm
+    bearing_clearance:
+      value: 0.1
+      unit: mm
+    bearing_width:
+      value: 50
+      unit: mm
+  expect_error: conflicting_inputs
+- id: M-2102-R3
+  title: Change of the centre distance without the distance
+  kind: reject
+  source: No limit can be found.
+  inputs:
+    shaft_diameter:
+      value: 50
+      unit: mm
+    shaft_length:
+      value: 800
+      unit: mm
+    centre_change:
+      value: 0.1
+      unit: mm
+  expect_error: missing_input
