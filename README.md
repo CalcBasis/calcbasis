@@ -176,7 +176,7 @@ vortex-induced vibration of stacks, seismic sloshing and lifting lugs.
 </details>
 
 <details>
-<summary><b>🏭 Storage tanks</b> · 93 open, more being added</summary>
+<summary><b>🏭 Storage tanks</b> · 97 open, more being added</summary>
 
 <br>
 
@@ -192,7 +192,7 @@ vortex-induced vibration of stacks, seismic sloshing and lifting lugs.
 | [Tanks under vacuum and flood](https://calcbasis.com/calculations/mechanical/tank-vacuum/) | 4 |
 | [Tanks in earthquakes](https://calcbasis.com/calculations/mechanical/tank-seismic/) | 12 |
 | [Inspection and repair of tanks](https://calcbasis.com/calculations/mechanical/tank-inspection/) | 10 |
-| [Heat and evaporation of tanks](https://calcbasis.com/calculations/mechanical/tank-heat/) | 1 |
+| [Heat and evaporation of tanks](https://calcbasis.com/calculations/mechanical/tank-heat/) | 5 |
 | [Dikes and tank spacing](https://calcbasis.com/calculations/mechanical/tank-yards/) | 2 |
 | [Small and buried tanks](https://calcbasis.com/calculations/mechanical/tank-shop-built/) | 3 |
 | [Silos and bins](https://calcbasis.com/calculations/mechanical/silos/) | 2 |
@@ -214,7 +214,8 @@ layout, roof loads and their combinations, wind girders as walkways, ringwall fo
 tolerances and uplift, and silo wall pressure by Janssen (IS 9178). Bottom plate layout, rolling
 ladders, anchor straps, storage spheres, dike volume and tank spacing (29 CFR 1910.106), small tanks to UL 142, and buried
 tanks against floating. Cheapest diameter and height, cycle life of hot tank bottoms (API 650, Appendix M),
-automatic bleeder vents, the boil-off of cold tanks, and hopper pressures (EN 1991-4).
+automatic bleeder vents, the boil-off of cold tanks, and hopper pressures (EN 1991-4). Evaporation losses of fixed and
+floating roof tanks, true vapour pressure and tank temperatures to AP-42 (June 2026).
 
 </details>
 
