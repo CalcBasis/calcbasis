@@ -1,0 +1,126 @@
+calculation: mechanical/Q-6105
+cases:
+- id: Q-6105-V1
+  title: Round duct for 2000 m³/h at 1 Pa/m
+  kind: cross_check
+  source: Colebrook equation and diameter by nested root search (scipy brentq).
+  inputs:
+    flow: 2000 m**3/h
+    friction_rate: 1 Pa/m
+    roughness: 0.15 mm
+    length: 30 m
+    largest_velocity: 12 m/s
+  expect:
+    no_warnings: true
+    results:
+      diameter:
+        value: 356.900667
+        unit: mm
+        rel_tol: 1.0e-06
+      velocity:
+        value: 5.55319462
+        unit: m/s
+        rel_tol: 1.0e-06
+      friction_factor:
+        value: 0.019289027
+        unit: '1'
+        rel_tol: 1.0e-06
+      reynolds:
+        value: 131399.262
+        unit: '1'
+        rel_tol: 1.0e-06
+      loss:
+        value: 30.0
+        unit: Pa
+        rel_tol: 1.0e-06
+      velocity_pressure:
+        value: 18.5027823
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: Q-6105-V2
+  title: Rectangular duct 250 mm high
+  kind: cross_check
+  source: As before with the hydraulic diameter 2·a·b/(a + b).
+  inputs:
+    flow: 2000 m**3/h
+    friction_rate: 1 Pa/m
+    roughness: 0.15 mm
+    height: 250 mm
+  expect:
+    no_warnings: true
+    results:
+      width:
+        value: 432.617246
+        unit: mm
+        rel_tol: 1.0e-06
+      hydraulic_diameter:
+        value: 316.881275
+        unit: mm
+        rel_tol: 1.0e-06
+      velocity:
+        value: 5.13669356
+        unit: m/s
+        rel_tol: 1.0e-06
+      friction_result:
+        value: 1.0
+        unit: Pa/m
+        rel_tol: 1.0e-06
+- id: Q-6105-B1
+  title: Velocity limit decides
+  kind: boundary
+  source: 5 m/s need a diameter of √(4·Q/(π·5)).
+  inputs:
+    flow: 2000 m**3/h
+    friction_rate: 1 Pa/m
+    roughness: 0.15 mm
+    largest_velocity: 5 m/s
+  expect:
+    warnings:
+    - velocity_decides
+    results:
+      diameter:
+        value: 376.126389
+        unit: mm
+        rel_tol: 1.0e-06
+      velocity:
+        value: 5.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      friction_result:
+        value: 0.770356045
+        unit: Pa/m
+        rel_tol: 1.0e-06
+- id: Q-6105-B2
+  title: Laminar flow
+  kind: boundary
+  source: '1 m³/h at 0.02 Pa/m: Hagen-Poiseuille gives D = (128·μ·Q/(π·R))^(1/4).'
+  inputs:
+    flow: 1 m**3/h
+    friction_rate: 0.02 Pa/m
+    roughness: 0 mm
+  expect:
+    warnings:
+    - not_turbulent
+    results:
+      diameter:
+        value: 56.5720015
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Q-6105-R1
+  title: Rough beyond the equation
+  kind: reject
+  source: A roughness of 50 mm in a duct of about 0.4 m.
+  inputs:
+    flow: 2000 m**3/h
+    friction_rate: 1 Pa/m
+    roughness: 50 mm
+  expect_error: out_of_scope
+- id: Q-6105-R2
+  title: No friction rate
+  kind: reject
+  source: It must be above zero.
+  inputs:
+    flow: 2000 m**3/h
+    friction_rate: 0 Pa/m
+    roughness: 0.15 mm
+  expect_error: out_of_scope

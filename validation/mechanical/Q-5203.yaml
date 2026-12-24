@@ -1,0 +1,118 @@
+calculation: mechanical/Q-5203
+cases:
+- id: Q-5203-V1
+  title: Well pump between 2 and 3.5 bar
+  kind: hand_calculation
+  source: 3000/(4·15) = 50 l of water; the gas fills 281.325/301.325 of the tank at the start and 281.325/451.325
+    at the stop.
+  inputs:
+    pump_flow: 3 m**3/h
+    cut_in_pressure: 200 kPa
+    cut_out_pressure: 350 kPa
+    precharge_pressure: 180 kPa
+    starts_per_hour: 15 1/hour
+  expect:
+    no_warnings: true
+    results:
+      drawdown:
+        value: 50.0
+        unit: litre
+        rel_tol: 1.0e-06
+      drawdown_share:
+        value: 0.310295181
+        unit: '1'
+        rel_tol: 1.0e-06
+      volume:
+        value: 161.136889
+        unit: litre
+        rel_tol: 1.0e-06
+      shortest_run:
+        value: 2.0
+        unit: min
+        rel_tol: 1.0e-06
+      starts:
+        value: 15.0
+        unit: 1/hour
+        rel_tol: 1.0e-06
+- id: Q-5203-V2
+  title: Existing tank of 100 litres
+  kind: hand_calculation
+  source: The water between the pressures is that share of the volume.
+  inputs:
+    pump_flow: 3 m**3/h
+    cut_in_pressure: 200 kPa
+    cut_out_pressure: 350 kPa
+    precharge_pressure: 180 kPa
+    tank_volume: 100 litre
+  expect:
+    no_warnings: true
+    results:
+      drawdown:
+        value: 31.0295181
+        unit: litre
+        rel_tol: 1.0e-06
+      starts:
+        value: 24.1705333
+        unit: 1/hour
+        rel_tol: 1.0e-06
+      shortest_run:
+        value: 1.24118072
+        unit: min
+        rel_tol: 1.0e-06
+- id: Q-5203-B1
+  title: Gas at the cut-in pressure
+  kind: boundary
+  source: 'The whole tank is gas at the start: the share is 1 − 301.325/451.325.'
+  inputs:
+    pump_flow: 3 m**3/h
+    cut_in_pressure: 200 kPa
+    cut_out_pressure: 350 kPa
+    precharge_pressure: 200 kPa
+    tank_volume: 100 litre
+  expect:
+    no_warnings: true
+    results:
+      drawdown_share:
+        value: 0.332354733
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-5203-B2
+  title: Tank without precharge
+  kind: boundary
+  source: Air of the atmosphere only.
+  inputs:
+    pump_flow: 3 m**3/h
+    cut_in_pressure: 200 kPa
+    cut_out_pressure: 350 kPa
+    precharge_pressure: 0 kPa
+    starts_per_hour: 15 1/hour
+  expect:
+    warnings:
+    - low_precharge
+    results:
+      volume:
+        value: 447.390429
+        unit: litre
+        rel_tol: 1.0e-06
+- id: Q-5203-R1
+  title: Gas above the cut-in pressure
+  kind: reject
+  source: The tank would be empty before the pump starts.
+  inputs:
+    pump_flow: 3 m**3/h
+    cut_in_pressure: 200 kPa
+    cut_out_pressure: 350 kPa
+    precharge_pressure: 220 kPa
+    starts_per_hour: 15 1/hour
+  expect_error: out_of_scope
+- id: Q-5203-R2
+  title: Pressures swapped
+  kind: reject
+  source: It must stop at the higher one.
+  inputs:
+    pump_flow: 3 m**3/h
+    cut_in_pressure: 200 kPa
+    cut_out_pressure: 150 kPa
+    precharge_pressure: 180 kPa
+    starts_per_hour: 15 1/hour
+  expect_error: invalid_value

@@ -633,27 +633,30 @@ floors and basement walls, surface condensation, vapour pressure and condensatio
 </details>
 
 <details>
-<summary><b>🌀 Pumps, fans and compressors</b> · 26 open, more being added</summary>
+<summary><b>🌀 Pumps, fans and compressors</b> · 44 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Specific speed and test data of pumps and fans](https://calcbasis.com/calculations/mechanical/machine-selection/) | 4 |
-| [Centrifugal pumps](https://calcbasis.com/calculations/mechanical/centrifugal-pumps/) | 6 |
+| [Specific speed and test data of pumps and fans](https://calcbasis.com/calculations/mechanical/machine-selection/) | 6 |
+| [Centrifugal pumps](https://calcbasis.com/calculations/mechanical/centrifugal-pumps/) | 7 |
 | [Positive displacement and metering pumps](https://calcbasis.com/calculations/mechanical/displacement-pumps/) | 2 |
-| [Pump stations](https://calcbasis.com/calculations/mechanical/pump-stations/) | 2 |
-| [Fans](https://calcbasis.com/calculations/mechanical/fans-ducts/) | 3 |
-| [Gas compression](https://calcbasis.com/calculations/mechanical/gas-compression/) | 5 |
-| [Reciprocating compressors and lobe blowers](https://calcbasis.com/calculations/mechanical/displacement-compressors/) | 3 |
+| [Pump stations](https://calcbasis.com/calculations/mechanical/pump-stations/) | 7 |
+| [Fans](https://calcbasis.com/calculations/mechanical/fans-ducts/) | 5 |
+| [Gas compression](https://calcbasis.com/calculations/mechanical/gas-compression/) | 7 |
+| [Reciprocating compressors and lobe blowers](https://calcbasis.com/calculations/mechanical/displacement-compressors/) | 7 |
 | [Vacuum systems](https://calcbasis.com/calculations/mechanical/vacuum-systems/) | 1 |
+| [Expanders, drives and noise](https://calcbasis.com/calculations/mechanical/expanders-drives-noise/) | 2 |
 
 Specific speed in five systems, coefficients and test curves, efficiency of a pump set from site readings. Centrifugal
 pumps: speed control and impeller trimming against a system curve, height above the water at altitude, head from
 gauges, velocity triangles, blade pass frequency. Plunger pumps and metering pumps, wet wells and the run-down after a
 power failure. Fans: total and static pressure, altitude and hot gas, temperature rise. Compressors: work and
 discharge temperature, polytropic and isentropic efficiency, normal and standard flow, stages with intercooling,
-aeration blowers, reciprocating cylinders with their rod load, lobe blowers. Vacuum: effective pumping speed.
+aeration blowers, reciprocating cylinders with their rod load, lobe blowers, water condensed in
+intercoolers, screw compressors. Vacuum: effective pumping speed. Also hydraulic grade lines and booster stations,
+transfer between tanks, pump starting, fans on a duct system, expanders on gas let-down and noise of several machines.
 
 </details>
 

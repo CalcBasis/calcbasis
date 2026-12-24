@@ -1,0 +1,126 @@
+calculation: mechanical/Q-5106
+cases:
+- id: Q-5106-V1
+  title: Open valve at full voltage
+  kind: cross_check
+  source: ∫J·dω/(M_m − M_L·x²) by numerical integration (scipy quad).
+  inputs:
+    speed: 1480 rpm
+    inertia: 2.5 kg*m**2
+    motor_power: 90 kW
+    load_power: 80 kW
+    mean_torque_ratio: 1.6
+    ramp_time: 10 s
+    allowed_time: 10 s
+  expect:
+    no_warnings: true
+    results:
+      starting_time:
+        value: 0.538469021
+        unit: s
+        rel_tol: 1.0e-06
+      rated_torque:
+        value: 580.700468
+        unit: N*m
+        rel_tol: 1.0e-06
+      load_torque:
+        value: 516.178194
+        unit: N*m
+        rel_tol: 1.0e-06
+      least_torque_ratio:
+        value: 0.888888889
+        unit: '1'
+        rel_tol: 1.0e-06
+      ramp_torque:
+        value: 554.924503
+        unit: N*m
+        rel_tol: 1.0e-06
+      ramp_torque_ratio:
+        value: 0.955612289
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-5106-V2
+  title: Closed valve at 65 % voltage
+  kind: cross_check
+  source: The torque falls to 0.4225 of 1.6 times the rated one; integration as before. 5 s are allowed.
+  inputs:
+    speed: 1480 rpm
+    inertia: 60 kg*m**2
+    motor_power: 90 kW
+    load_power: 35 kW
+    mean_torque_ratio: 1.6
+    voltage_ratio: 0.65
+    allowed_time: 5 s
+  expect:
+    warnings:
+    - start_too_long
+    results:
+      starting_time:
+        value: 31.0013518
+        unit: s
+        rel_tol: 1.0e-06
+      least_torque_ratio:
+        value: 0.920447074
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-5106-B1
+  title: Hardly any load
+  kind: boundary
+  source: With 0.09 W of load the time is J·ω/M_m.
+  inputs:
+    speed: 1480 rpm
+    inertia: 2.5 kg*m**2
+    motor_power: 90 kW
+    load_power: 0.00009 kW
+    mean_torque_ratio: 1
+  expect:
+    no_warnings: true
+    results:
+      starting_time:
+        value: 0.667233996
+        unit: s
+        rel_tol: 1.0e-05
+- id: Q-5106-B2
+  title: Short ramp
+  kind: boundary
+  source: 1 s against a load of the full rating.
+  inputs:
+    speed: 1480 rpm
+    inertia: 2.5 kg*m**2
+    motor_power: 90 kW
+    load_power: 90 kW
+    ramp_time: 1 s
+  expect:
+    warnings:
+    - ramp_too_fast
+    results:
+      ramp_torque:
+        value: 968.163562
+        unit: N*m
+        rel_tol: 1.0e-06
+      ramp_torque_ratio:
+        value: 1.667234
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-5106-R1
+  title: Motor too weak
+  kind: reject
+  source: 0.4225 of the rated torque against 0.889.
+  inputs:
+    speed: 1480 rpm
+    inertia: 2.5 kg*m**2
+    motor_power: 90 kW
+    load_power: 80 kW
+    mean_torque_ratio: 1
+    voltage_ratio: 0.65
+  expect_error: out_of_scope
+- id: Q-5106-R2
+  title: No way of starting given
+  kind: reject
+  source: Torque or ramp is needed.
+  inputs:
+    speed: 1480 rpm
+    inertia: 2.5 kg*m**2
+    motor_power: 90 kW
+    load_power: 80 kW
+  expect_error: missing_input

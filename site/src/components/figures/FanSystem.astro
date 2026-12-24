@@ -1,0 +1,16 @@
+---
+/** A fan curve and a system curve. Slots: p0 (fixed pressure), Q, p (operating point), px (peak pressure), Qs, ps (known system point). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 270" role="img" aria-label="The curve of a fan rises to a peak and falls; the system curve rises and crosses it on the falling side.">
+  <Defs />
+  <path d="M60 20 V236 H440" fill="none" stroke="#3a4a52" stroke-width="1.5" /><rect x="61" y="46.0" width="143.0" height="189.0" fill="#f6e3da" />
+  <path d="M60.0 65.0 L132.0 49.8 L204.0 46.0 L276.0 65.0 L348.0 112.5 L420.0 198.0" fill="none" stroke="#14232b" stroke-width="2" /><path d="M60.0 236.0 L68.3 235.9 L76.6 235.5 L84.8 234.9 L93.1 234.0 L101.4 232.9 L109.7 231.6 L118.0 230.0 L126.2 228.1 L134.5 226.0 L142.8 223.7 L151.1 221.1 L159.4 218.3 L167.6 215.2 L175.9 211.9 L184.2 208.3 L192.5 204.5 L200.8 200.4 L209.0 196.1 L217.3 191.6 L225.6 186.8 L233.9 181.7 L242.2 176.4 L250.4 170.9 L258.7 165.1 L267.0 159.1 L275.3 152.8 L283.6 146.3 L291.8 139.5 L300.1 132.5 L308.4 125.2 L316.7 117.7 L325.0 110.0 L333.2 102.0 L341.5 93.7 L349.8 85.2 L358.1 76.5 L366.4 67.5 L374.6 58.3 L382.9 48.8 L391.2 39.1" fill="none" stroke="#2f6f8f" stroke-width="2" />
+  <g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><line x1="60" y1="102.4" x2="332.8" y2="102.4" /><line x1="332.8" y1="102.4" x2="332.8" y2="236" /><line x1="60" y1="46.0" x2="204.0" y2="46.0" /></g>
+  <circle cx="332.8" cy="102.4" r="5" fill="#b93a0a" />
+  <g class="sym"><Sym s={l.px} x={52} y={50.0} anchor="end" /><Sym s={l.p} x={52} y={107.44488127163268} anchor="end" /><Sym s={l.Q} x={332.7585568748958} y={256} anchor="middle" /></g>
+  <g class="note"><text x="132.0" y="160" text-anchor="middle">may swing</text><text x="366.79999999999995" y="121.6">fan</text><text x="384.0" y="69.55102040816325">ducts</text></g>
+</svg>

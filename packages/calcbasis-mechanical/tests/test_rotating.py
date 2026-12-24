@@ -105,3 +105,65 @@ def test_ripple_of_plunger_pumps_matches_the_summed_flow():
         r = _run("Q-4001", bore="50 mm", stroke="80 mm", cylinders=cylinders, speed="300 rpm")
         assert r["peak_ratio"] == pytest.approx(max(flows) / mean, rel=1e-5)
         assert r["flow_ripple"] == pytest.approx((max(flows) - min(flows)) / mean, rel=1e-5)
+
+
+@pytest.mark.parametrize("static", (0.0, 10.0, 25.0))
+@pytest.mark.parametrize("share", (0.4, 0.6, 0.8, 0.95))
+def test_speed_control_never_takes_more_than_throttling(static, share):
+    r = _run(
+        "Q-1105",
+        static_head=f"{static} m",
+        shutoff_head="50 m",
+        full_flow="200 m**3/h",
+        full_head="40 m",
+        full_efficiency=0.8,
+        flow=f"{200 * share} m**3/h",
+        density="1000 kg/m**3",
+    )
+    assert r["speed_power"] < r["throttle_power"]
+    assert r["bypass_pump_flow"] > 200.0
+
+
+def test_cylinder_size_and_capacity_are_inverse():
+    gas = {"suction_pressure": "120 kPa", "discharge_pressure": "420 kPa", "suction_temperature": "35 degC"}
+    machine = {"stroke": "200 mm", "speed": "600 rpm", "rod_diameter": "50 mm", "acting": "double", "cylinders": 2}
+    loss = {"clearance": 0.12, "expansion_exponent": 1.3, "other_losses": 0.04}
+    bore = _run("Q-8003", normal_flow="900 m**3/h", **gas, **machine, **loss)["bore"]
+    back = _run("Q-8002", bore=f"{bore:.15g} mm", heat_capacity_ratio=1.4, **gas, **machine, **loss)
+    assert back["normal_flow"] == pytest.approx(900.0, rel=1e-9)
+
+
+def test_volume_ratio_of_one_is_a_lobe_blower():
+    r = _run("Q-8103", suction_pressure="100 kPa", discharge_pressure="160 kPa", volume_ratio=1, exponent=1.4)
+    assert r["work_factor"] == pytest.approx(0.6, rel=1e-12)
+    best = _run(
+        "Q-8103",
+        suction_pressure="100 kPa",
+        discharge_pressure="160 kPa",
+        volume_ratio=r["matching_ratio"],
+        exponent=1.4,
+    )
+    assert best["adiabatic_share"] == pytest.approx(1.0, rel=1e-9)
+
+
+def test_expander_gives_back_the_work_of_the_compressor():
+    gas = {"molar_mass": "28.9647 g/mol", "heat_capacity_ratio": 1.4, "isentropic_efficiency": 1.0}
+    up = _run("Q-7001", suction_pressure="100 kPa", discharge_pressure="500 kPa", suction_temperature="20 degC", **gas)
+    down = _run(
+        "Q-9001",
+        mass_flow="1000 kg/hour",
+        inlet_pressure="500 kPa",
+        outlet_pressure="100 kPa",
+        inlet_temperature=f"{up['discharge_temperature']:.15g} degC",
+        **gas,
+    )
+    assert down["work"] == pytest.approx(up["work"], rel=1e-9)
+    assert down["outlet_temperature"] == pytest.approx(20.0, abs=1e-6)
+
+
+def test_duct_of_a_square_section_is_wider_than_none():
+    flow = {"flow": "3000 m**3/h", "friction_rate": "0.8 Pa/m", "roughness": "0.15 mm"}
+    round_duct = _run("Q-6105", **flow)
+    width = _run("Q-6105", height=f"{round_duct['diameter']:.12g} mm", **flow)["width"]
+    # A square of the same hydraulic diameter has more area, so less width is enough.
+    assert width < round_duct["diameter"]
