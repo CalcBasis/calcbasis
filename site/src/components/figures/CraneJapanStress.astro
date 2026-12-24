@@ -1,0 +1,12 @@
+---
+/** Steel parts with permissible stresses. Slots: st, sc, tau, sk, tf. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 262" role="img" aria-label="Bar in tension with a butt weld, a slender strut in compression, and a lap joint with fillet welds.">
+  <Defs />
+  <rect x="60" y="44" width="320" height="20" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M214 44 L226 64 M226 44 L214 64" fill="none" stroke="#b93a0a" stroke-width="1.8" /><line x1="58" y1="54" x2="18" y2="54" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="382" y1="54" x2="422" y2="54" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><rect x="90" y="122" width="260" height="12" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M90 128 Q220 160 350 128" fill="none" stroke="#56666e" stroke-width="1.4" stroke-dasharray="6 4"/><line x1="42" y1="128" x2="86" y2="128" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="398" y1="128" x2="354" y2="128" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><rect x="70" y="212" width="170" height="14" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="180" y="196" width="170" height="14" fill="#c9d2d6" stroke="#14232b" stroke-width="2" /><path d="M180 211 L168 211 L180 199 Z M350 0" fill="#14232b" /><path d="M241 211 L241 223 L253 211 Z" fill="#14232b" /><line x1="68" y1="219" x2="26" y2="219" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="352" y1="203" x2="394" y2="203" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g class="sym"><Sym s={l.sk} x={214} y={176} /><Sym s={l.sw} x={212} y={34} /><Sym s={l.tf} x={146} y={200} /></g><g class="sym load"><Sym s={l.st} x={392} y={42} /><Sym s={l.sc} x={370} y={116} /></g><g class="note"><text x="60" y="84" text-anchor="start">butt weld</text><text x="60" y="250" text-anchor="start">fillet welds</text></g>
+</svg>

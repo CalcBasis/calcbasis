@@ -1,0 +1,393 @@
+calculation: mechanical/K-1108
+cases:
+- id: K-1108-V1
+  title: Jib crane with medium use
+  kind: cross_check
+  source: Combinations as a matrix product, duty factor from the full grid of annexed table 2, in the script of
+    this page.
+  inputs:
+    crane_type: jib
+    hoist_speed:
+      value: 0.6
+      unit: m/s
+    load_ratio:
+      value: 55.0
+      unit: percent
+    cycles:
+      value: 300000.0
+      unit: '1'
+    load_stress:
+      value: 62.0
+      unit: MPa
+    dead_stress:
+      value: 38.0
+      unit: MPa
+    side_stress:
+      value: 9.0
+      unit: MPa
+    wind_stress:
+      value: 14.0
+      unit: MPa
+    earthquake_stress:
+      value: 20.0
+      unit: MPa
+    collision_stress:
+      value: 25.0
+      unit: MPa
+    storm_stress:
+      value: 70.0
+      unit: MPa
+    allowable_stress:
+      value: 156.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      impact_factor:
+        value: 1.18
+        unit: '1'
+        rel_tol: 1.0e-06
+      duty_factor:
+        value: 1.11
+        unit: '1'
+        rel_tol: 1.0e-06
+      governing_stress:
+        value: 133.3776
+        unit: MPa
+        rel_tol: 1.0e-06
+      combination_1:
+        value: 133.3776
+        unit: MPa
+        rel_tol: 1.0e-06
+      combination_2:
+        value: 147.3776
+        unit: MPa
+        rel_tol: 1.0e-06
+      combination_3:
+        value: 120.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      combination_4:
+        value: 125.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      combination_5:
+        value: 108.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 85.4984615
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-1108-V2
+  title: Bridge crane with heavy use
+  kind: cross_check
+  source: Combinations as a matrix product, duty factor from the full grid of annexed table 2, in the script of
+    this page.
+  inputs:
+    crane_type: other
+    hoist_speed:
+      value: 0.25
+      unit: m/s
+    load_ratio:
+      value: 90.0
+      unit: percent
+    cycles:
+      value: 1500000.0
+      unit: '1'
+    load_stress:
+      value: 70.0
+      unit: MPa
+    dead_stress:
+      value: 45.0
+      unit: MPa
+    side_stress:
+      value: 12.0
+      unit: MPa
+    heat_stress:
+      value: 5.0
+      unit: MPa
+    wind_stress:
+      value: 18.0
+      unit: MPa
+    earthquake_stress:
+      value: 24.0
+      unit: MPa
+    collision_stress:
+      value: 20.0
+      unit: MPa
+    storm_stress:
+      value: 40.0
+      unit: MPa
+    allowable_stress:
+      value: 140.0
+      unit: MPa
+  expect:
+    warnings:
+    - overloaded
+    results:
+      impact_factor:
+        value: 1.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      duty_factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      governing_stress:
+        value: 170.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      combination_1:
+        value: 170.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      combination_2:
+        value: 188.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      combination_3:
+        value: 144.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      combination_4:
+        value: 140.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      combination_5:
+        value: 90.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 121.428571
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-1108-V3
+  title: Storm governs
+  kind: cross_check
+  source: Combinations as a matrix product, duty factor from the full grid of annexed table 2, in the script of
+    this page.
+  inputs:
+    crane_type: other
+    hoist_speed:
+      value: 1.5
+      unit: m/s
+    load_ratio:
+      value: 40.0
+      unit: percent
+    cycles:
+      value: 50000.0
+      unit: '1'
+    load_stress:
+      value: 30.0
+      unit: MPa
+    dead_stress:
+      value: 60.0
+      unit: MPa
+    side_stress:
+      value: 4.0
+      unit: MPa
+    wind_stress:
+      value: 6.0
+      unit: MPa
+    earthquake_stress:
+      value: 18.0
+      unit: MPa
+    collision_stress:
+      value: 10.0
+      unit: MPa
+    storm_stress:
+      value: 150.0
+      unit: MPa
+    allowable_stress:
+      value: 170.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      impact_factor:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      duty_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      governing_stress:
+        value: 161.538462
+        unit: MPa
+        rel_tol: 1.0e-06
+      combination_1:
+        value: 112.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      combination_2:
+        value: 118.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      combination_3:
+        value: 108.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      combination_4:
+        value: 100.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      combination_5:
+        value: 210.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 95.0226244
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-1108-V4
+  title: Second row and last column
+  kind: cross_check
+  source: Combinations as a matrix product, duty factor from the full grid of annexed table 2, in the script of
+    this page.
+  inputs:
+    crane_type: jib
+    hoist_speed:
+      value: 0.1
+      unit: m/s
+    load_ratio:
+      value: 63.0
+      unit: percent
+    cycles:
+      value: 2000000.0
+      unit: '1'
+    load_stress:
+      value: 62.0
+      unit: MPa
+    dead_stress:
+      value: 38.0
+      unit: MPa
+    side_stress:
+      value: 9.0
+      unit: MPa
+    wind_stress:
+      value: 14.0
+      unit: MPa
+    earthquake_stress:
+      value: 20.0
+      unit: MPa
+    collision_stress:
+      value: 25.0
+      unit: MPa
+    storm_stress:
+      value: 70.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      impact_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      duty_factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      governing_stress:
+        value: 138.24
+        unit: MPa
+        rel_tol: 1.0e-06
+      combination_1:
+        value: 138.24
+        unit: MPa
+        rel_tol: 1.0e-06
+      combination_2:
+        value: 152.24
+        unit: MPa
+        rel_tol: 1.0e-06
+      combination_3:
+        value: 120.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      combination_4:
+        value: 125.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      combination_5:
+        value: 108.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-1108-B1
+  title: Smallest factors
+  kind: boundary
+  source: At 0 m/s the impact factor is 1.10 and the duty factor is 1.
+  inputs:
+    crane_type: jib
+    hoist_speed:
+      value: 0.0
+      unit: m/s
+    load_ratio:
+      value: 30.0
+      unit: percent
+    cycles:
+      value: 1000.0
+      unit: '1'
+    load_stress:
+      value: 100.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      impact_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      duty_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      combination_1:
+        value: 110.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      combination_3:
+        value: 100.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      governing_stress:
+        value: 110.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-1108-R1
+  title: Load ratio above 100 percent
+  kind: reject
+  source: The usual load is not larger than the rated load.
+  inputs:
+    crane_type: jib
+    hoist_speed:
+      value: 0.5
+      unit: m/s
+    load_ratio:
+      value: 120.0
+      unit: percent
+    cycles:
+      value: 100000.0
+      unit: '1'
+    load_stress:
+      value: 62.0
+      unit: MPa
+    dead_stress:
+      value: 38.0
+      unit: MPa
+    side_stress:
+      value: 9.0
+      unit: MPa
+    wind_stress:
+      value: 14.0
+      unit: MPa
+    earthquake_stress:
+      value: 20.0
+      unit: MPa
+    collision_stress:
+      value: 25.0
+      unit: MPa
+    storm_stress:
+      value: 70.0
+      unit: MPa
+  expect_error: out_of_scope

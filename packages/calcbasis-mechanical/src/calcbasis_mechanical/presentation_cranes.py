@@ -13,18 +13,19 @@ CRANE_GROUPS = {
             "starting a boom, driven wheels that slip, side forces from skewing, buffer forces at the end "
             "stops and between two cranes, the swing of the hook load, lifting off the ground, temperature "
             "forces in a frame, wind on the hook load, girders, frames, lattice towers and whole cranes, "
-            "earthquake forces, and load cases with impact and duty factors."
+            "earthquake forces, load cases with impact and duty factors, wind and load combinations of the "
+            "Japanese standard, and factors, heel and trim of ship cranes."
         ),
     },
     "crane-members": {
         "name": "Crane strength and buckling",
         "name_zh": "起重机强度与稳定",
         "description": (
-            "Allowable stresses, combined stress, welds, friction grip bolts, web splices, leg flanges, "
-            "fatigue, equivalent stress range from the load history, buckling of plate panels, and "
-            "compression members: single, built-up and tapered, the mast of a stacker crane, the crosshead "
-            "and side plates of a hook block, drum supports, container spreaders, beams with magnets, and "
-            "stresses from strain gauges."
+            "Allowable stresses, also by the Japanese standard, combined stress, welds, friction grip bolts, "
+            "web splices, leg flanges, fatigue, equivalent stress range from the load history, buckling of "
+            "plate panels, and compression members: single, built-up and tapered, the mast of a stacker "
+            "crane, the crosshead and side plates of a hook block, drum supports, container spreaders, beams "
+            "with magnets, pedestals of ship cranes, and stresses from strain gauges."
         ),
     },
     "crane-girders": {
@@ -71,13 +72,13 @@ CRANE_GROUPS = {
         "name": "Crane stability and supports",
         "name_zh": "起重机稳定性与支承",
         "description": (
-            "Safety against tipping for fixed and mobile cranes and about every edge, rated load from tipping "
-            "load, test loads, used life of a hoist, ballast, loads on the slewing ring, roller turntables, "
-            "corner loads of portal slewing cranes, leg loads of quay cranes, outrigger loads, beams and "
-            "pads, driving with a load, the heel of floating cranes, ground pressure below crawler tracks and "
-            "mats, support loads from a table of load cases, rails on the ground, wheel loads per metre of "
-            "quay, lifts with two cranes, and brakes, rail clamps, anchor pins and storm ropes against the "
-            "wind."
+            "Safety against tipping for fixed and mobile cranes and about every edge, the Japanese stability "
+            "rules, the tipping angle of mobile cranes, rated load from tipping load, test loads, used life "
+            "of a hoist, ballast, loads on the slewing ring, roller turntables, corner loads of portal "
+            "slewing cranes, leg loads of quay cranes, outrigger loads, beams and pads, driving with a load, "
+            "the heel of floating cranes, ground pressure below crawler tracks and mats, support loads from a "
+            "table of load cases, rails on the ground, wheel loads per metre of quay, lifts with two cranes, "
+            "and brakes, rail clamps, anchor pins and storm ropes against the wind."
         ),
     },
 }
@@ -99,6 +100,25 @@ CRANES = {
             r"\frac{C_T}{10^4} \le \begin{cases} 1.6, \; 3.2, \; 6.3 & U0, U1, U2 \\ 12.5, \; 25, \; 50 & U3, U4, U5 \\ 100, \; 200, \; 400 & U6, U7, U8 \end{cases}",
             r"A = U + Q - 2, \quad 1 \le A \le 8",
             r"C_e = K_p C_T, \quad Y = \frac{C_T}{n_y}",
+        ],
+    },
+    "mechanical/K-1108": {
+        "group": "crane-loads",
+        "slug": "k-1108-japan-crane-load-combinations",
+        "featured_case": "K-1108-V1",
+        "guidance": (
+            "Use this for cranes that must meet the Japanese structural standard. First work out the stress "
+            "at one point from each load on its own, without any factor. The page then adds the factors and "
+            "compares the five combinations on the same scale. The duty factor rises when a crane lifts near "
+            "its rated load most of the time or lifts very often. Repeat this for each point that could "
+            "govern."
+        ),
+        "formulas_latex": [
+            r"\begin{aligned} \psi &= 1 + 0.3 V, \quad 1.10 \le \psi \le 1.30 \ \text{(jib)} \\ \psi &= 1 + 0.6 V, \quad 1.10 \le \psi \le 1.60 \ \text{(other)} \end{aligned}",
+            r"1.00 \le M \le 1.20",
+            r"\sigma_1 = M (\psi \sigma_Q + \sigma_G + \sigma_H) + \sigma_T, \quad \sigma_2 = \sigma_1 + \sigma_W",
+            r"\begin{aligned} \sigma_3 &= \sigma_Q + \sigma_G + \sigma_T + \sigma_E \\ \sigma_4 &= \sigma_Q + \sigma_G + \sigma_T + \sigma_C \\ \sigma_5 &= \sigma_G + \sigma_T + \sigma_S \end{aligned}",
+            r"\sigma_v = \max \left( \sigma_1, \frac{\sigma_2}{1.15}, \frac{\sigma_3}{1.3}, \frac{\sigma_4}{1.3}, \frac{\sigma_5}{1.3} \right), \quad \eta = \frac{\sigma_v}{\sigma_a}",
         ],
     },
     "mechanical/K-1110": {
@@ -352,6 +372,23 @@ CRANES = {
             r"F_a = F \cos \beta, \quad F_b = F \sin \beta, \quad M_a = M \cos \beta, \quad M_b = M \sin \beta",
         ],
     },
+    "mechanical/K-1409": {
+        "group": "crane-loads",
+        "slug": "k-1409-japan-crane-wind",
+        "featured_case": "K-1409-V1",
+        "guidance": (
+            "Use this for one part of a crane at a time: a girder, a leg, a jib or a cab. The storm pressure "
+            "is almost twelve times the pressure at work, so the parked crane often decides anchors and "
+            "ballast. Enter only the steel area of a truss, not the area of its outline. If a second girder "
+            "stands behind the first one, a shielding factor of 1 is safe but heavy."
+        ),
+        "formulas_latex": [
+            r"q_w = 83 \sqrt[4]{h}, \quad q_s = 980 \sqrt[4]{h}, \quad q_a = 1180 \sqrt[4]{h}, \quad h \ge 16",
+            r"C = C(\varphi), \ C(\lambda) \ \text{or} \ C(k), \quad k = D \sqrt{q_s}",
+            r"A_e = A + \eta A_2",
+            r"W_w = q_w C A_e, \quad W_s = q_s C A_e, \quad W_a = q_a C A_e",
+        ],
+    },
     "mechanical/K-1413": {
         "group": "crane-loads",
         "slug": "k-1413-gantry-frame-temperature",
@@ -403,6 +440,26 @@ CRANES = {
             r"\sigma_{ca} = \frac{\sigma_a}{1.15}, \quad \tau_a = \frac{\sigma_a}{\sqrt{3}}, \quad \tau_{wa} = \frac{\sigma_a}{\sqrt{2}}",
             r"\sigma_{ba} = 1.4 \, \sigma_a, \quad \sigma_{sa} = 0.5 \, \sigma_{ba}",
             r"\tau_{fa} = 0.21 \, \sigma_a, \quad \sigma_{na} = 0.6 \, \sigma_a, \quad \tau_{na} = 0.35 \, \sigma_a",
+        ],
+    },
+    "mechanical/K-2003": {
+        "group": "crane-members",
+        "slug": "k-2003-japan-crane-stress",
+        "featured_case": "K-2003-V1",
+        "guidance": (
+            "Use this to get all the permissible stresses for one steel at once, and compare them with the "
+            "stresses from the load combinations. High yield steels are often limited by their tensile "
+            "strength, so a higher yield strength brings less than you expect. Choose class A for welds only "
+            "if the standard lists your steel grade. Take the buckling factor for the same steel, because it "
+            "differs between grades."
+        ),
+        "formulas_latex": [
+            r"\sigma_a = \min \left( \frac{f_y}{1.5}, \frac{f_u}{1.8} \right)",
+            r"\sigma_t = k \sigma_a, \quad k = 1, \ 1.15, \ 1.3",
+            r"\sigma_c = \frac{\sigma_t}{1.15}, \quad \tau = \frac{\sigma_t}{\sqrt{3}}, \quad \sigma_d = 1.42 \sigma_t",
+            r"\sigma_k = \sigma_c \ (\lambda < 20), \quad \sigma_k = \frac{\sigma_c}{\omega} \ (20 \le \lambda \le 200)",
+            r"\begin{aligned} \sigma_{wt} &= 0.84 \sigma_t, \quad \sigma_{wc} = 0.945 \sigma_c \\ \tau_w &= \tau_f = 0.84 \tau \ \text{(class A)} \end{aligned}",
+            r"\begin{aligned} \sigma_{wt} &= 0.80 \sigma_t, \quad \sigma_{wc} = 0.90 \sigma_c \\ \tau_w &= \tau_f = 0.80 \tau \ \text{(class B)} \end{aligned}",
         ],
     },
     "mechanical/K-2010": {
@@ -2139,6 +2196,65 @@ CRANES = {
             r"P_{max} = \frac{R_{max}}{n}, \quad U = \max(0, -R_{min})",
         ],
     },
+    "mechanical/K-6201": {
+        "group": "crane-loads",
+        "slug": "k-6201-ship-crane-factors",
+        "featured_case": "K-6201-V1",
+        "guidance": (
+            "Use this as the first step for a deck crane, a stores crane or a gantry on a ship. The two "
+            "coefficients go into the page for loads from heel and trim. A slow crane still has to count with "
+            "the smallest speed of the rules, so its factor never drops to 1. For work at sea, get the factor "
+            "for ship motion from a motion study, because it can be larger than all the others."
+        ),
+        "formulas_latex": [
+            r"\begin{aligned} \psi_0 &= 1.00, \ 1.03, \ 1.06, \ 1.20 \ \text{(harbour, I to IV)} \\ \psi_0 &= 1.00, \ 1.06, \ 1.12, \ 1.20 \ \text{(offshore, I to IV)} \end{aligned}",
+            r"\begin{aligned} V_{min} &= 0.50 \ (SWL \le 50) \\ V_{min} &= \frac{SWL + 100}{6 \, SWL} \ (50 < SWL < 100) \\ V_{min} &= 0.333 \ (SWL \ge 100), \quad V_{min} = 0.25 \ \text{(rigid)} \end{aligned}",
+            r"V = \min [\max(V_h, V_{min}), 1.0]",
+            r"\psi_{CZ} = 1 + 0.3 s V, \quad s = 1 \ \text{(rope)}, \quad s = 2 \ \text{(rigid)}",
+            r"k = \psi_0 \alpha_{CZ} \psi_{CZ}, \quad S_Z = k \, SWL \, g",
+        ],
+    },
+    "mechanical/K-6202": {
+        "group": "crane-loads",
+        "slug": "k-6202-ship-crane-heel",
+        "featured_case": "K-6202-V1",
+        "guidance": (
+            "Use this for the pedestal, the slewing ring and the jib of a deck crane. Heel moves the load "
+            "outward, so a small angle already adds a large moment when the jib head is high. Case Ia governs "
+            "the pedestal in most cases, and case II governs the slewing drive and the sideways bending of "
+            "the jib. Run it again for the shortest radius, where the jib head is highest, and for the crane "
+            "without load."
+        ),
+        "formulas_latex": [
+            r"\lambda = \sqrt{\varphi^2 + \theta^2}, \quad \alpha_{GZ} = 0.55 + 0.45 \alpha_{CZ}",
+            r"\begin{aligned} \alpha_{CX} &= \max [\sin \lambda (0.75 + 0.25 \alpha_{CZ}), \\ & \qquad \sin \lambda + 0.30 (\alpha_{CZ} - 1)] \\ \alpha_{GX} &= \sin \lambda + 0.15 (\alpha_{CZ} - 1) \end{aligned}",
+            r"\psi_X(x) = \left( \frac{\pi N}{30} \right)^2 \frac{x}{g}, \quad \psi_Y(x) = \frac{\gamma_0 x}{x_0 g}",
+            r"\begin{aligned} F &= (SWL + m_0) g, \quad S_{Z0} = \alpha_{CZ} \psi_{CZ} F \\ S_{X0} &= [\alpha_{CX} + \psi_X(x_0) + (\psi_{CZ} - 1) \sin \lambda] F \end{aligned}",
+            r"\begin{aligned} S_{Zi} &= \alpha_{GZ} m_i g, \quad S_{Xi} = [\alpha_{GX} + \psi_X(x_i)] m_i g \\ S_{Yi} &= [\alpha_{GX} + \psi_Y(x_i)] m_i g \end{aligned}",
+            r"Q = \psi_0 \sum S_Z, \quad H_X = \psi_0 \sum S_X, \quad H_Y = \psi_0 \sum S_Y",
+            r"\begin{aligned} M_{Ia} &= \psi_0 \sum (S_Z x + S_X z) \\ M_{Ib} &= \psi_0 \sum (S_Z x - S_X z) \end{aligned}",
+            r"\begin{aligned} M_{II} &= \psi_0 \sum S_Z x, \quad M_s = \psi_0 \sum S_Y z \\ M_R &= \sqrt{M_{II}^2 + M_s^2}, \quad M_t = \psi_0 \sum S_Y |x| \end{aligned}",
+        ],
+    },
+    "mechanical/K-6205": {
+        "group": "crane-members",
+        "slug": "k-6205-ship-crane-pedestal",
+        "featured_case": "K-6205-V1",
+        "guidance": (
+            "Use this for the round tube between a deck crane and the hull. Take the moment and the vertical "
+            "force from the page for heel and trim, at the section you check. The section at deck level gets "
+            "the largest moment, but look at the top flange and at doors too. If the ratio of diameter to "
+            "thickness is too large, a thicker wall is usually cheaper than stiffeners inside the tube."
+        ),
+        "formulas_latex": [
+            r"d = D - 2 t, \quad S = \frac{\pi (D^2 - d^2)}{4}, \quad W = \frac{\pi (D^4 - d^4)}{32 D}",
+            r"R_e = \min \left( R_{eH}, \frac{R_m}{1.2} \right)",
+            r"\sigma_b = \frac{M}{W}, \quad \sigma_c = \frac{Q}{S}, \quad \sigma = \sigma_b + \sigma_c",
+            r"\begin{aligned} \sigma_a &= 0.63 R_e \ \text{(no wind)}, \quad \sigma_a = 0.71 R_e \ \text{(with wind)} \\ \eta &= \frac{\sigma}{\sigma_a}, \quad \eta_s = \frac{\sigma}{0.60 R_e} \end{aligned}",
+            r"\begin{aligned} t_{min} &= 6.0 \ (SWL \le 1), \quad t_{min} = 7.5 \ (SWL \ge 5) \\ t_{min} &= 0.375 (SWL + 15) \ \text{(between)} \end{aligned}",
+            r"\begin{aligned} r &= \frac{D}{t}, \quad r_{max} = \min \left( 150, \frac{k_D}{R_e} \right) \\ k_D &= 23500 \ (SWL \le 5), \quad k_D = 45600 \ (SWL \ge 160) \\ k_D &= \frac{47000 \, SWL}{SWL + 5} \ \text{(between)} \end{aligned}",
+        ],
+    },
     "mechanical/K-6207": {
         "group": "crane-booms",
         "slug": "k-6207-union-purchase-ropes",
@@ -2399,6 +2515,44 @@ CRANES = {
             r"\eta_4 = \frac{1.1 M_{w2}}{\min(M_f, M_r)}",
             r"\eta_5 = \frac{0.3 m_P g (a_P + a_f + a_r) + M_{D2} + M_{w1}}{M_r}",
             r"m_{max} = \frac{1}{g a_P} \min \left[ \frac{M_f}{1.5}, \frac{M_f - M_{D1} - M_{w1}}{1.35} \right]",
+        ],
+    },
+    "mechanical/K-7009": {
+        "group": "crane-stability",
+        "slug": "k-7009-japan-crane-stability",
+        "featured_case": "K-7009-V1",
+        "guidance": (
+            "Use this for fixed and travelling cranes with a jib under Japanese rules. The first case covers "
+            "a load that breaks loose or is set down fast, when the jib springs back and the crane can tip to "
+            "the rear. Too much ballast makes this case worse, so check it when you add weight. If the storm "
+            "case governs, turn the jib with the wind or tie the crane down."
+        ),
+        "formulas_latex": [
+            r"M_f = m_G g a, \quad M_r = m_G g b",
+            r"M_1 = 0.3 m_Q g (R + a + b)",
+            r"M_2 = 1.6 m_Q g R \quad (1.4 \ \text{for construction cranes})",
+            r"M_3 = 1.35 m_Q g R + M_H + M_W \quad (1.1 \ \text{for construction cranes})",
+            r"\begin{aligned} \nu_1 &= \frac{M_r}{M_1}, \quad \nu_2 = \frac{M_f}{M_2}, \quad \nu_3 = \frac{M_f}{M_3} \\ \nu_4 &= \frac{\min(M_f, M_r)}{M_S}, \quad \nu = \min \nu_i \end{aligned}",
+            r"g m_{max} = \min \left[ \frac{M_r}{0.3 (R + a + b)}, \frac{M_f}{1.6 R}, \frac{M_f - M_H - M_W}{1.35 R} \right]",
+        ],
+    },
+    "mechanical/K-7011": {
+        "group": "crane-stability",
+        "slug": "k-7011-mobile-crane-tipping-angle",
+        "featured_case": "K-7011-V1",
+        "guidance": (
+            "Use this to see how much reserve a mobile crane has against jerks, such as a sudden stop or a "
+            "load that swings. A long jib raises the common centre of mass and makes the angle small, even if "
+            "the static check still passes. The energy shows how hard a jerk must be to tip the crane. Check "
+            "the rear angle with the steepest jib and full counterweight, because then the crane stands "
+            "closest to tipping backward."
+        ),
+        "formulas_latex": [
+            r"x_S = \frac{m_G a - m_Q R}{m_G + m_Q}, \quad h_S = \frac{m_G h_G + m_Q H}{m_G + m_Q}",
+            r"\tan \theta_A = \frac{x_S}{h_S}, \quad \tan \theta_B = \frac{b}{h_G}",
+            r"\theta_A \ge \theta_{min}, \quad \theta_B \ge \theta_{min}, \quad \theta_{min} = 4.0^\circ, \ 4.5^\circ, \ 5.0^\circ",
+            r"m_{max} = m_G \frac{a - h_G \tan \theta_{min}}{R + H \tan \theta_{min}}",
+            r"\Delta h = \sqrt{x_S^2 + h_S^2} - h_S, \quad E = (m_G + m_Q) g \Delta h",
         ],
     },
     "mechanical/K-7013": {
@@ -2853,6 +3007,8 @@ CRANE_SYMBOLS = {
     "M_D1": r"M_{D1}",
     "M_D2": r"M_{D2}",
     "M_II": r"M_{II}",
+    "M_Ia": r"M_{Ia}",
+    "M_Ib": r"M_{Ib}",
     "M_max": r"M_{max}",
     "M_opt": r"M_{opt}",
     "M_te": r"M_{te}",
@@ -2878,11 +3034,15 @@ CRANE_SYMBOLS = {
     "R_RL": r"R_{RL}",
     "R_RR": r"R_{RR}",
     "R_Rf": r"R_{Rf}",
+    "R_eH": r"R_{eH}",
     "R_h0": r"R_{h0}",
     "R_max": r"R_{max}",
     "R_min": r"R_{min}",
     "R_n1": r"R_{n1}",
     "R_v0": r"R_{v0}",
+    "S_X0": r"S_{X0}",
+    "S_Y0": r"S_{Y0}",
+    "S_Z0": r"S_{Z0}",
     "S_max": r"S_{max}",
     "S_min": r"S_{min}",
     "S_req": r"S_{req}",
@@ -2917,6 +3077,7 @@ CRANE_SYMBOLS = {
     "p_min": r"p_{min}",
     "q_all": r"q_{all}",
     "q_max": r"q_{max}",
+    "r_max": r"r_{max}",
     "s_lim": r"s_{lim}",
     "s_min": r"s_{min}",
     "s_req": r"s_{req}",
@@ -2941,6 +3102,7 @@ CRANE_SYMBOLS = {
     "ΔV_2": r"\Delta V_2",
     "Δ_0": r"\Delta_0",
     "Δ_V": r"\Delta_V",
+    "Δh": r"\Delta h",
     "Δt": r"\Delta t",
     "Δv": r"\Delta v",
     "Δw": r"\Delta w",
@@ -2957,6 +3119,10 @@ CRANE_SYMBOLS = {
     "α": r"\alpha",
     "α_1": r"\alpha_1",
     "α_2": r"\alpha_2",
+    "α_CX": r"\alpha_{CX}",
+    "α_CZ": r"\alpha_{CZ}",
+    "α_GX": r"\alpha_{GX}",
+    "α_GZ": r"\alpha_{GZ}",
     "α_T": r"\alpha_T",
     "α_f": r"\alpha_f",
     "β": r"\beta",
@@ -2965,6 +3131,7 @@ CRANE_SYMBOLS = {
     "β_max": r"\beta_{max}",
     "β_r": r"\beta_r",
     "γ": r"\gamma",
+    "γ_0": r"\gamma_0",
     "γ_1": r"\gamma_1",
     "γ_i": r"\gamma_i",
     "γ_k": r"\gamma_k",
@@ -2994,6 +3161,7 @@ CRANE_SYMBOLS = {
     "η_c": r"\eta_c",
     "η_p": r"\eta_p",
     "η_q": r"\eta_q",
+    "η_s": r"\eta_s",
     "η_w": r"\eta_w",
     "η_σ": r"\eta_{\sigma}",
     "η_τ": r"\eta_{\tau}",
@@ -3002,9 +3170,12 @@ CRANE_SYMBOLS = {
     "θ_0": r"\theta_0",
     "θ_1": r"\theta_1",
     "θ_2": r"\theta_2",
+    "θ_A": r"\theta_A",
+    "θ_B": r"\theta_B",
     "θ_b": r"\theta_b",
     "θ_c": r"\theta_c",
     "θ_l": r"\theta_l",
+    "θ_min": r"\theta_{min}",
     "κ": r"\kappa",
     "κ_0": r"\kappa_0",
     "κ_1": r"\kappa_1",
@@ -3031,6 +3202,9 @@ CRANE_SYMBOLS = {
     "ν": r"\nu",
     "ν_0": r"\nu_0",
     "ν_1": r"\nu_1",
+    "ν_2": r"\nu_2",
+    "ν_3": r"\nu_3",
+    "ν_4": r"\nu_4",
     "ν_A": r"\nu_A",
     "ν_B": r"\nu_B",
     "ν_H": r"\nu_H",
@@ -3053,13 +3227,17 @@ CRANE_SYMBOLS = {
     "σ_1ki": r"\sigma_{1ki}",
     "σ_2": r"\sigma_2",
     "σ_3": r"\sigma_3",
+    "σ_4": r"\sigma_4",
+    "σ_5": r"\sigma_5",
     "σ_B": r"\sigma_B",
+    "σ_C": r"\sigma_C",
     "σ_D": r"\sigma_D",
     "σ_E": r"\sigma_E",
     "σ_G": r"\sigma_G",
     "σ_H": r"\sigma_H",
     "σ_L": r"\sigma_L",
     "σ_N": r"\sigma_N",
+    "σ_Q": r"\sigma_Q",
     "σ_R": r"\sigma_R",
     "σ_Rmin": r"\sigma_{Rmin}",
     "σ_S": r"\sigma_S",
@@ -3076,6 +3254,7 @@ CRANE_SYMBOLS = {
     "σ_ca": r"\sigma_{ca}",
     "σ_d": r"\sigma_d",
     "σ_g": r"\sigma_g",
+    "σ_k": r"\sigma_k",
     "σ_lim": r"\sigma_{lim}",
     "σ_max": r"\sigma_{max}",
     "σ_min": r"\sigma_{min}",
@@ -3097,6 +3276,8 @@ CRANE_SYMBOLS = {
     "σ_u0": r"\sigma_{u0}",
     "σ_v": r"\sigma_v",
     "σ_vki": r"\sigma_{vki}",
+    "σ_wc": r"\sigma_{wc}",
+    "σ_wt": r"\sigma_{wt}",
     "σ_x": r"\sigma_x",
     "σ_y": r"\sigma_y",
     "σ_z": r"\sigma_z",
@@ -3129,7 +3310,9 @@ CRANE_SYMBOLS = {
     "φ_m": r"\varphi_m",
     "φ_w": r"\varphi_w",
     "ψ": r"\psi",
+    "ψ_0": r"\psi_0",
     "ψ_1": r"\psi_1",
     "ψ_2": r"\psi_2",
+    "ψ_CZ": r"\psi_{CZ}",
     "ω": r"\omega",
 }

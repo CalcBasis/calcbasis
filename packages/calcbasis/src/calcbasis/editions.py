@@ -72,6 +72,13 @@ EDITIONS: tuple[Edition, ...] = (
     ),
     # Australia
     Edition(
+        "EN 13000:2004",
+        r"EN 13000:2004\b",
+        "EN 13000:2010+A1:2014",
+        "https://www.dinmedia.de/en/standard/din-en-13000/205848019",
+        "2026-12-24",
+    ),
+    Edition(
         "AS 1170.4-2007",
         r"AS 1170\.4-2007\b",
         "AS 1170.4:2024",

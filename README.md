@@ -220,18 +220,18 @@ floating roof tanks, true vapour pressure and tank temperatures to AP-42 (June 2
 </details>
 
 <details>
-<summary><b>🪝 Cranes</b> · 150 open, more being added</summary>
+<summary><b>🪝 Cranes</b> · 158 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Crane duty and loads](https://calcbasis.com/calculations/mechanical/crane-loads/) | 18 |
-| [Crane strength and buckling](https://calcbasis.com/calculations/mechanical/crane-members/) | 18 |
+| [Crane duty and loads](https://calcbasis.com/calculations/mechanical/crane-loads/) | 22 |
+| [Crane strength and buckling](https://calcbasis.com/calculations/mechanical/crane-members/) | 20 |
 | [Crane girders and wheel loads](https://calcbasis.com/calculations/mechanical/crane-girders/) | 32 |
 | [Booms, jibs and ropes of cranes](https://calcbasis.com/calculations/mechanical/crane-booms/) | 35 |
 | [Tower crane masts and ties](https://calcbasis.com/calculations/mechanical/crane-towers/) | 20 |
-| [Crane stability and supports](https://calcbasis.com/calculations/mechanical/crane-stability/) | 27 |
+| [Crane stability and supports](https://calcbasis.com/calculations/mechanical/crane-stability/) | 29 |
 
 Group of a crane from its loads and lifts (ISO 4301-1), side forces from skewing, buffers and end stops, wind in service on
 the crane, its hook load, girders, frames and lattice towers with shielding (ISO 4302), wheel loads of bridge cranes,
@@ -269,6 +269,8 @@ Load cases and stability checks of IS 807, inertia of a luffing boom, stepped gi
 test loads (ISO 4310), used life of a hoist (ISO 12482-1) and corroded box girders.
 Earthquake forces (IS 807), wind on a whole crane from any direction (ISO 4302), bolted web splices, leg flanges, gantry braking,
 cast-in legs of tower cranes and beams with magnets.
+Loads, wind, permissible stresses and stability by the Japanese crane standard, hoisting factors, heel and trim and pedestals
+of ship cranes (Bureau Veritas NR526), and the tipping angle of mobile cranes (EN 13000).
 
 </details>
 

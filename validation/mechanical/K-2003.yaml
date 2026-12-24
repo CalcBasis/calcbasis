@@ -1,0 +1,219 @@
+calculation: mechanical/K-2003
+cases:
+- id: K-2003-V1
+  title: SN400B at work
+  kind: hand_calculation
+  source: Articles 3, 4 and 7 with fractions in place of the divisors, by hand.
+  inputs:
+    yield_strength:
+      value: 235.0
+      unit: MPa
+    tensile_strength:
+      value: 400.0
+      unit: MPa
+    steel_class: A
+    slenderness:
+      value: 85.0
+      unit: '1'
+    buckling_factor:
+      value: 1.55
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      basic_stress:
+        value: 156.666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension:
+        value: 156.666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression:
+        value: 136.231884
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear:
+        value: 90.4515422
+        unit: MPa
+        rel_tol: 1.0e-06
+      bearing:
+        value: 222.466667
+        unit: MPa
+        rel_tol: 1.0e-06
+      butt_tension:
+        value: 131.6
+        unit: MPa
+        rel_tol: 1.0e-06
+      butt_compression:
+        value: 128.73913
+        unit: MPa
+        rel_tol: 1.0e-06
+      butt_shear:
+        value: 75.9792954
+        unit: MPa
+        rel_tol: 1.0e-06
+      fillet_shear:
+        value: 75.9792954
+        unit: MPa
+        rel_tol: 1.0e-06
+      buckling:
+        value: 87.8915381
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-2003-V2
+  title: High yield steel with wind
+  kind: hand_calculation
+  source: Articles 3, 4 and 7 with fractions in place of the divisors, by hand.
+  inputs:
+    yield_strength:
+      value: 355.0
+      unit: MPa
+    tensile_strength:
+      value: 490.0
+      unit: MPa
+    combination: wind
+    steel_class: B
+    slenderness:
+      value: 12.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      basic_stress:
+        value: 236.666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension:
+        value: 272.166667
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression:
+        value: 236.666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear:
+        value: 157.135498
+        unit: MPa
+        rel_tol: 1.0e-06
+      bearing:
+        value: 386.476667
+        unit: MPa
+        rel_tol: 1.0e-06
+      butt_tension:
+        value: 217.733333
+        unit: MPa
+        rel_tol: 1.0e-06
+      butt_compression:
+        value: 213.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      butt_shear:
+        value: 125.708399
+        unit: MPa
+        rel_tol: 1.0e-06
+      fillet_shear:
+        value: 125.708399
+        unit: MPa
+        rel_tol: 1.0e-06
+      buckling:
+        value: 236.666667
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-2003-V3
+  title: Storm wind
+  kind: hand_calculation
+  source: Articles 3, 4 and 7 with fractions in place of the divisors, by hand.
+  inputs:
+    yield_strength:
+      value: 325.0
+      unit: MPa
+    tensile_strength:
+      value: 490.0
+      unit: MPa
+    combination: rare
+    steel_class: A
+  expect:
+    no_warnings: true
+    results:
+      basic_stress:
+        value: 216.666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension:
+        value: 281.666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression:
+        value: 244.927536
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear:
+        value: 162.620326
+        unit: MPa
+        rel_tol: 1.0e-06
+      bearing:
+        value: 399.966667
+        unit: MPa
+        rel_tol: 1.0e-06
+      butt_tension:
+        value: 236.6
+        unit: MPa
+        rel_tol: 1.0e-06
+      butt_compression:
+        value: 231.456522
+        unit: MPa
+        rel_tol: 1.0e-06
+      butt_shear:
+        value: 136.601074
+        unit: MPa
+        rel_tol: 1.0e-06
+      fillet_shear:
+        value: 136.601074
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-2003-B1
+  title: Both limits are equal
+  kind: boundary
+  source: With f_y = 300 MPa and f_u = 360 MPa both give 200 MPa.
+  inputs:
+    yield_strength:
+      value: 300.0
+      unit: MPa
+    tensile_strength:
+      value: 360.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      basic_stress:
+        value: 200.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension:
+        value: 200.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      bearing:
+        value: 284.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      butt_tension:
+        value: 160.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-2003-R1
+  title: Slender member without its factor
+  kind: reject
+  source: From a slenderness of 20 the buckling factor is needed.
+  inputs:
+    yield_strength:
+      value: 235.0
+      unit: MPa
+    tensile_strength:
+      value: 400.0
+      unit: MPa
+    slenderness:
+      value: 60.0
+      unit: '1'
+  expect_error: missing_input
