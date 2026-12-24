@@ -1,4 +1,4 @@
-"""mechanical/V-1021 — whether post-weld heat treatment is required (GB/T 150.4, 8.2.2)."""
+"""mechanical/V-1021 — whether post-weld heat treatment is required (GB/T 150.4, 8.4)."""
 
 from __future__ import annotations
 
@@ -7,30 +7,32 @@ from calcbasis import CalcError, Calculation, Output, Param, Source, register
 CALC_ID = "mechanical/V-1021"
 
 GB1504 = Source(
-    title="GB 150.4-2011 压力容器 第4部分：制造、检验和验收, 8.2 焊后热处理",
+    title="GB/T 150.4-2024 压力容器 第4部分：制造、检验和验收, 8.4 焊后热处理",
     license_status="method_cited",
-    note="Clause 8.2.2 and its table of joint thicknesses were read in the public copy of the standard at "
-    "law.resource.org (the draft submitted for approval) and are restated here by steel group in this "
-    "project's own wording: post-weld heat treatment is required above the listed joint thickness, where "
-    "the drawing notes stress corrosion, and for carbon and low-alloy steel vessels holding media of extreme "
-    "or high toxicity. For austenitic and duplex stainless steels the standard leaves it to the design "
-    "documents. The 2024 edition, ASME UCS-56 and EN 13445-4 clause 10 were not read and are not included.",
+    note="Clauses 8.4.2 to 8.4.6 and Table 4 were read on 2026-12-24 in the official online reading copy at "
+    "openstd.samr.gov.cn and are restated here by steel group in this project's own wording: post-weld heat treatment "
+    "is required above the listed thickness, where the design documents note stress corrosion, and for non-alloy and "
+    "low-alloy steel vessels holding media of extreme toxicity. Austenitic and duplex stainless steels need none "
+    "unless the design documents ask for it. ASME UCS-56 and EN 13445-4 clause 10 were not read and are not "
+    "included.",
 )
 
 # steel group -> (thickness above which PWHT is required, thickness with preheat >= 100 degC, low-temperature
 # threshold in degC below which any thickness needs PWHT); thickness 0 means any thickness
 GROUPS = {
-    "carbon_q345r_q370r": (32.0, 38.0, None),
-    "07mnmovr_07mnnivdr_12mnnivr": (32.0, 38.0, None),
-    "16mndr": (32.0, 32.0, None),
+    "carbon_q345r_q370r_q420r": (32.0, 38.0, None),
+    "q490r_12mnnivr_08mnnimovd_10ni3movd": (32.0, 38.0, None),
+    "16mndr": (25.0, 25.0, None),
     "20mnmod": (20.0, 20.0, -30.0),
-    "15mnnidr_09mnnidr": (20.0, 20.0, -45.0),
-    "18mnmonbr_13mnnimor_20mnmo": (0.0, 0.0, None),
+    "09mnnidr_15mnninbdr": (20.0, 20.0, -45.0),
+    "20mnmo_13mnnimor_18mnmonbr": (0.0, 0.0, None),
     "chromium_molybdenum": (0.0, 0.0, None),
-    "s11306_s11348": (10.0, 10.0, None),
     "08ni3dr": (0.0, 0.0, None),
+    "ferritic_s11306_s11348_s11972": (10.0, 10.0, None),
     "austenitic_or_duplex_stainless": (None, None, None),
 }
+# the rule for media of extreme toxicity is for non-alloy and low-alloy steels only
+HIGH_ALLOY = ("ferritic_s11306_s11348_s11972", "austenitic_or_duplex_stainless")
 TOXICITY = ("extreme", "high", "moderate", "mild_or_none")
 PREHEAT = ("below_100_degC", "100_degC_or_more")
 CORROSION = ("stress_corrosion_noted", "none_noted")
@@ -61,9 +63,9 @@ def _formula(v, ctx):
     if not stainless and t > limit:
         reasons.append("any thickness of this steel" if limit == 0.0 else f"joint thicker than {limit:g} mm")
     if v["stress_corrosion"] == "stress_corrosion_noted":
-        reasons.append("stress corrosion noted on the drawing")
-    if not stainless and v["toxicity"] in ("extreme", "high"):
-        reasons.append("carbon or low-alloy steel vessel for a medium of extreme or high toxicity")
+        reasons.append("stress corrosion noted in the design documents")
+    if group not in HIGH_ALLOY and v["toxicity"] == "extreme":
+        reasons.append("non-alloy or low-alloy steel vessel for a medium of extreme toxicity")
     out = {"pwht_required": 1.0 if reasons else 0.0}
     if not stainless:
         out["thickness_limit"] = limit
@@ -72,8 +74,8 @@ def _formula(v, ctx):
     elif stainless:
         ctx.warn(
             "stainless_by_design_documents",
-            "For austenitic and duplex stainless steels the standard leaves heat treatment to the design "
-            "documents; normally none is applied.",
+            "Austenitic and duplex stainless steels need no post-weld heat treatment unless the design documents "
+            "ask for it.",
         )
     return out
 
@@ -82,7 +84,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Post-weld heat treatment requirement (GB/T 150.4)",
-        version="1.0.0",
+        version="2.0.0",
         summary=(
             "Tells whether GB/T 150.4 requires post-weld heat treatment of a vessel joint, from the steel "
             "group, the joint thickness, preheat, design temperature, stress corrosion and the toxicity of the "
@@ -108,18 +110,25 @@ register(
             ),
             Param(
                 "joint_thickness",
-                "Thickness of the welded joint.",
+                "Post-weld heat treatment thickness of the joint: the plate thickness for a full-penetration butt "
+                "joint of equal plates, the thinner one for unequal plates, the throat for a fillet weld, the base "
+                "plate only for clad plate; clause 8.4.2 has the other joint types.",
                 unit="mm",
-                symbol="δ",
+                symbol="δ_PWHT",
                 hard_min=0.0,
                 hard_min_exclusive=True,
             ),
             Param("preheat", "Preheat before welding.", kind="choice", choices=PREHEAT),
             Param("toxicity", "Toxicity class of the medium.", kind="choice", choices=TOXICITY),
-            Param("stress_corrosion", "Whether the drawing notes stress corrosion.", kind="choice", choices=CORROSION),
+            Param(
+                "stress_corrosion",
+                "Whether the design documents note stress corrosion.",
+                kind="choice",
+                choices=CORROSION,
+            ),
             Param(
                 "design_temperature",
-                "Design temperature (needed for 20MnMoD and the 15MnNiDR / 09MnNiDR group).",
+                "Design temperature (needed for 20MnMoD and the 09MnNiDR / 15MnNiNbDR group).",
                 unit="degC",
                 symbol="T",
                 required=False,
@@ -132,12 +141,14 @@ register(
             Output("thickness_limit", "Joint thickness above which it is required (0: any thickness).", "mm", "δ_lim"),
         ),
         formulas=(
-            "PWHT required if δ > δ_lim(steel, preheat, T), or stress corrosion, or toxic medium in carbon or low-alloy steel",
+            "PWHT required if δ_PWHT > δ_lim(steel, preheat, T), or stress corrosion, or extremely toxic medium in non-alloy or low-alloy steel",
         ),
-        assumptions=("The joint thickness is taken as the standard defines it for the joint type.",),
+        assumptions=("The joint thickness is taken as clause 8.4.2 defines it for the joint type.",),
         limitations=(
-            "Heat treatment after cold forming, holding temperatures and times are not covered.",
-            "GB/T 150.4-2011 only; ASME UCS-56 and EN 13445-4 are not included.",
+            "Heat treatment after forming, holding temperatures and times are not covered.",
+            "A weld must be heat treated without causing reheat cracks; other standards or the design documents may ask "
+            "for heat treatment where this rule does not.",
+            "GB/T 150.4-2024 only; ASME UCS-56 and EN 13445-4 are not included.",
         ),
         sources=(GB1504,),
         related=("mechanical/V-1022", "mechanical/V-1019", "mechanical/V-1005"),

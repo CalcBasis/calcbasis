@@ -1,0 +1,169 @@
+calculation: mechanical/L-1221
+cases:
+- id: L-1221-V1
+  title: Office column with 100 m²
+  kind: hand_calculation
+  source: 'NBC 2025 4.1.5.8.(4): 0.3 + √(9.8/100) = 0.6130.'
+  inputs:
+    live_load: 2.4 kPa
+    tributary_area: 100 m^2
+    use: general
+  expect:
+    warnings:
+    - edition
+    results:
+      reduction_factor:
+        value: 0.613049517
+        unit: '1'
+        rel_tol: 2.0e-06
+      reduced_live_load:
+        value: 1.47131884
+        unit: kPa
+        rel_tol: 2.0e-06
+      member_load:
+        value: 147.131884
+        unit: kN
+        rel_tol: 2.0e-06
+- id: L-1221-V2
+  title: Retail store beam system with 200 m²
+  kind: hand_calculation
+  source: 'NBC 2025 4.1.5.8.(3): 0.5 + √(20/200) = 0.8162.'
+  inputs:
+    live_load: 4.8 kPa
+    tributary_area: 200 m^2
+    use: retail
+  expect:
+    warnings:
+    - edition
+    results:
+      reduction_factor:
+        value: 0.816227766
+        unit: '1'
+        rel_tol: 2.0e-06
+      reduced_live_load:
+        value: 3.91789328
+        unit: kPa
+        rel_tol: 2.0e-06
+      member_load:
+        value: 783.578655
+        unit: kN
+        rel_tol: 2.0e-06
+- id: L-1221-V3
+  title: Assembly area of 4.8 kPa on a transfer slab
+  kind: hand_calculation
+  source: 'NBC 2025 4.1.5.8.(1), (3): 0.5 + √(20/320) = 0.75.'
+  inputs:
+    live_load: 4.8 kPa
+    tributary_area: 320 m^2
+    use: assembly
+    element: transfer_slab
+  expect:
+    warnings:
+    - edition
+    results:
+      reduction_factor:
+        value: 0.75
+        unit: '1'
+        rel_tol: 2.0e-06
+      member_load:
+        value: 1152.0
+        unit: kN
+        rel_tol: 2.0e-06
+- id: L-1221-B1
+  title: Assembly area below 4.8 kPa
+  kind: boundary
+  source: NBC 2025 4.1.5.8.(2).
+  inputs:
+    live_load: 2.4 kPa
+    tributary_area: 300 m^2
+    use: assembly
+  expect:
+    warnings:
+    - edition
+    - no_reduction
+    results:
+      reduction_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      member_load:
+        value: 720.0
+        unit: kN
+        rel_tol: 2.0e-06
+- id: L-1221-B2
+  title: Exactly 80 m² of storage
+  kind: boundary
+  source: 'NBC 2025 4.1.5.8.(3): the area must be above 80 m²; the expression gives 1.0 there.'
+  inputs:
+    live_load: 7.2 kPa
+    tributary_area: 80 m^2
+    use: storage
+  expect:
+    warnings:
+    - area_too_small
+    - edition
+    results:
+      reduction_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-1221-B3
+  title: Ordinary floor slab
+  kind: boundary
+  source: NBC 2025 4.1.5.8.(1).
+  inputs:
+    live_load: 1.9 kPa
+    tributary_area: 60 m^2
+    use: general
+    element: floor_slab
+  expect:
+    warnings:
+    - edition
+    - no_reduction
+    results:
+      reduction_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-1221-B4
+  title: Minimum roof load
+  kind: boundary
+  source: NBC 2025 4.1.5.8.(2).
+  inputs:
+    live_load: 1.0 kPa
+    tributary_area: 60 m^2
+    use: roof_minimum
+  expect:
+    warnings:
+    - edition
+    - no_reduction
+    results:
+      reduction_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-1221-B5
+  title: Just above 20 m²
+  kind: boundary
+  source: 'NBC 2025 4.1.5.8.(4): close to 1.0, so no jump.'
+  inputs:
+    live_load: 1.9 kPa
+    tributary_area: 20.001 m^2
+    use: general
+  expect:
+    warnings:
+    - edition
+    results:
+      reduction_factor:
+        value: 0.999982501
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-1221-R1
+  title: Area of zero
+  kind: reject
+  source: NBC 2025 4.1.5.8.
+  inputs:
+    live_load: 1.9 kPa
+    tributary_area: 0 m^2
+    use: general
+  expect_error: out_of_scope

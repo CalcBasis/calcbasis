@@ -1,0 +1,229 @@
+calculation: mechanical/L-5215
+cases:
+- id: L-5215-V1
+  title: Metal roof of 10 m that slides onto a flat roof
+  kind: hand_calculation
+  source: 'NBC 2025 4.1.6.11.(3): S = 2.5 kPa with C_s = 1 of the flat lower roof; Q = 0.5·2.5·10 = 12.5 kN/m; p_0 = 2·12.5/6.'
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    roof_width: 20 m
+    roof_length: 40 m
+    upper_slope_length: 10 m
+    upper_angle: 25 deg
+    drift_length: 6 m
+    drift_peak_load: 5 kPa
+    distance: 2 m
+  expect:
+    warnings:
+    - edition
+    results:
+      upper_roof_load:
+        value: 2.5
+        unit: kPa
+        rel_tol: 2.0e-06
+      sliding_weight:
+        value: 12.5
+        unit: kN/m
+        rel_tol: 2.0e-06
+      sliding_peak_load:
+        value: 4.16666667
+        unit: kPa
+        rel_tol: 2.0e-06
+      total_peak_load:
+        value: 9.16666667
+        unit: kPa
+        rel_tol: 2.0e-06
+      sliding_load_at_distance:
+        value: 2.77777778
+        unit: kPa
+        rel_tol: 2.0e-06
+      slope_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-5215-V2
+  title: Exposed upper roof, lower roof slippery at 24 degrees
+  kind: hand_calculation
+  source: 'NBC 2025 4.1.6.11.(3)(b): C_s = (60 - 24)/45 = 0.8 from the lower roof; C_w = 0.804.'
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    roof_width: 20 m
+    roof_length: 40 m
+    upper_slope_length: 10 m
+    upper_angle: 25 deg
+    drift_length: 6 m
+    exposure: exposed
+    lower_angle: 24 deg
+    lower_surface: slippery
+    importance_category: low
+  expect:
+    warnings:
+    - edition
+    results:
+      slope_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 2.0e-06
+      upper_roof_load:
+        value: 1.42918058
+        unit: kPa
+        rel_tol: 2.0e-06
+      sliding_weight:
+        value: 7.14590292
+        unit: kN/m
+        rel_tol: 2.0e-06
+      sliding_peak_load:
+        value: 2.38196764
+        unit: kPa
+        rel_tol: 2.0e-06
+- id: L-5215-V3
+  title: Shingle roof of 30 degrees
+  kind: hand_calculation
+  source: 'NBC 2025 4.1.6.11.(2)(b) does not exempt it: 12.5 kN/m.'
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    roof_width: 20 m
+    roof_length: 40 m
+    upper_slope_length: 10 m
+    upper_angle: 30 deg
+    drift_length: 6 m
+    upper_surface: normal
+  expect:
+    warnings:
+    - edition
+    results:
+      sliding_weight:
+        value: 12.5
+        unit: kN/m
+        rel_tol: 2.0e-06
+- id: L-5215-B1
+  title: Normal upper roof just below 20 degrees
+  kind: boundary
+  source: NBC 2025 4.1.6.11.(2)(b).
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    roof_width: 20 m
+    roof_length: 40 m
+    upper_slope_length: 10 m
+    upper_angle: 19.9 deg
+    drift_length: 6 m
+    upper_surface: normal
+  expect:
+    warnings:
+    - edition
+    - no_sliding
+    results:
+      sliding_weight:
+        value: 0.0
+        unit: kN/m
+        abs_tol: 1.0e-09
+      sliding_peak_load:
+        value: 0.0
+        unit: kPa
+        abs_tol: 1.0e-09
+- id: L-5215-B2
+  title: Normal upper roof of exactly 20 degrees
+  kind: boundary
+  source: 'NBC 2025 4.1.6.11.(2)(b): not below 20°.'
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    roof_width: 20 m
+    roof_length: 40 m
+    upper_slope_length: 10 m
+    upper_angle: 20 deg
+    drift_length: 6 m
+    upper_surface: normal
+    distance: 6 m
+  expect:
+    warnings:
+    - edition
+    results:
+      sliding_weight:
+        value: 12.5
+        unit: kN/m
+        rel_tol: 2.0e-06
+      sliding_load_at_distance:
+        value: 0.0
+        unit: kPa
+        abs_tol: 1.0e-09
+- id: L-5215-B3
+  title: Snow guard
+  kind: boundary
+  source: NBC 2025 4.1.6.11.(2)(a).
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    roof_width: 20 m
+    roof_length: 40 m
+    upper_slope_length: 10 m
+    upper_angle: 25 deg
+    drift_length: 6 m
+    snow_guard: 'yes'
+    drift_peak_load: 5 kPa
+  expect:
+    warnings:
+    - edition
+    - no_sliding
+    results:
+      sliding_peak_load:
+        value: 0.0
+        unit: kPa
+        abs_tol: 1.0e-09
+      total_peak_load:
+        value: 5.0
+        unit: kPa
+        rel_tol: 2.0e-06
+- id: L-5215-B4
+  title: Upper roof without slope
+  kind: boundary
+  source: 'NBC 2025 4.1.6.11.(1): α > 0.'
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    roof_width: 20 m
+    roof_length: 40 m
+    upper_slope_length: 10 m
+    upper_angle: 0 deg
+    drift_length: 6 m
+  expect:
+    warnings:
+    - edition
+    - no_sliding
+    results:
+      sliding_weight:
+        value: 0.0
+        unit: kN/m
+        abs_tol: 1.0e-09
+- id: L-5215-R1
+  title: No drift length
+  kind: reject
+  source: NBC 2025 4.1.6.11.(3)(c).
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    roof_width: 20 m
+    roof_length: 40 m
+    upper_slope_length: 10 m
+    upper_angle: 25 deg
+  expect_error: missing_input

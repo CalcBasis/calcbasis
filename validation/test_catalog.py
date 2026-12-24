@@ -1,5 +1,7 @@
 """The committed catalog must match what the code generates (PRD section 11.5)."""
 
+import copy
+import functools
 import json
 from pathlib import Path
 
@@ -10,7 +12,8 @@ ROOT = Path(__file__).parent.parent
 REGENERATE = "uv run python -m calcbasis.catalog --pack calcbasis_mechanical --cases validation"
 
 
-def _catalog():
+@functools.cache
+def _built():
     return catalog.build(
         cases=validation.load_cases(ROOT / "validation"),
         cases_root=ROOT,
@@ -18,6 +21,11 @@ def _catalog():
         planned_source=Path(calcbasis_mechanical.planned.__file__),
         changes=calcbasis_mechanical.CATALOG_CHANGES,
     )
+
+
+def _catalog():
+    """A fresh copy of the catalog for each test; building it takes half a minute, so that happens once."""
+    return copy.deepcopy(_built())
 
 
 def test_catalog_entries_are_complete():
@@ -264,6 +272,37 @@ def test_schema_2_fields_for_the_website():
 def test_published_slugs_never_change():
     """A slug is a public URL. Add new ones here; never edit or remove a line."""
     frozen = {
+        "mechanical/A-6111": "a-6111-en-aluminium-end-plate",
+        "mechanical/A-8105": "a-8105-external-column-fire",
+        "mechanical/A-9207": "a-9207-stiffened-aluminium-cylinder",
+        "mechanical/A-9705": "a-9705-aluminium-beam-code-comparison",
+        "mechanical/A-3209": "a-3209-aa-aluminium-beam-check",
+        "mechanical/A-4204": "a-4204-aa-aluminium-beam-column",
+        "mechanical/A-4502": "a-4502-en-aluminium-plastic-hinges",
+        "mechanical/A-5202": "a-5202-en-aluminium-stiffened-web",
+        "mechanical/A-7015": "a-7015-en-aluminium-inspection-interval",
+        "mechanical/A-7016": "a-7016-en-aluminium-crack-growth",
+        "mechanical/A-9007": "a-9007-gb-aluminium-roof-panel",
+        "mechanical/A-9410": "a-9410-curtain-wall-mullion-design",
+        "mechanical/A-7008": "a-7008-en-aluminium-fatigue-damage",
+        "mechanical/A-8205": "a-8205-aluminium-fire-protection-thickness",
+        "mechanical/A-8206": "a-8206-en-aluminium-fire-check",
+        "mechanical/A-1403": "a-1403-aluminium-effective-section",
+        "mechanical/A-3005": "a-3005-gb-aluminium-beam-check",
+        "mechanical/A-3107": "a-3107-en-aluminium-beam-check",
+        "mechanical/A-4005": "a-4005-gb-beam-column-check",
+        "mechanical/A-4106": "a-4106-en-beam-column-check",
+        "mechanical/A-1101": "a-1101-gb-aluminium-design-strength",
+        "mechanical/A-1102": "a-1102-gb-aluminium-minimum-strength",
+        "mechanical/A-1103": "a-1103-en-aluminium-plate-strength",
+        "mechanical/A-1104": "a-1104-en-aluminium-extrusion-strength",
+        "mechanical/A-1105": "a-1105-en-aluminium-forging-strength",
+        "mechanical/A-1106": "a-1106-en-aluminium-casting-strength",
+        "mechanical/A-1107": "a-1107-us-aluminium-minimum-strength",
+        "mechanical/A-1109": "a-1109-is-aluminium-permissible-stress",
+        "mechanical/A-6003": "a-6003-gb-aluminium-fastener-strength",
+        "mechanical/A-6404": "a-6404-en-aluminium-weld-metal",
+        "mechanical/A-9404": "a-9404-curtain-wall-aluminium-strength",
         "mechanical/A-1001": "a-1001-gb-design-strength",
         "mechanical/A-1002": "a-1002-gb-deflection-limits",
         "mechanical/A-1003": "a-1003-gb-slenderness-limits",
@@ -596,6 +635,45 @@ def test_published_slugs_never_change():
         "mechanical/B-800": "b-800-asme-flange-stresses",
         "mechanical/B-801": "b-801-pcc1-assembly-bolt-stress",
         "mechanical/B-950": "b-950-base-plate-anchor-tension",
+        "mechanical/C-3307": "c-3307-settlement-with-frame",
+        "mechanical/C-4305": "c-4305-pad-footing-ec2",
+        "mechanical/C-4308": "c-4308-pad-footing-is456",
+        "mechanical/C-4605": "c-4605-double-cone-shell",
+        "mechanical/C-4607": "c-4607-ring-foundation-slab",
+        "mechanical/C-5112": "c-5112-raft-plate-springs",
+        "mechanical/C-5203": "c-5203-box-foundation-bending",
+        "mechanical/C-5405": "c-5405-footing-with-slab",
+        "mechanical/C-6113": "c-6113-bearing-layer-length",
+        "mechanical/C-6212": "c-6212-wave-equation",
+        "mechanical/C-6605": "c-6605-pile-group-cap",
+        "mechanical/C-6609": "c-6609-p-y-analysis",
+        "mechanical/C-6703": "c-6703-single-pile-settlement",
+        "mechanical/C-7106": "c-7106-space-truss-cap",
+        "mechanical/C-7207": "c-7207-raft-with-anchors",
+        "mechanical/C-8114": "c-8114-six-degree-block",
+        "mechanical/C-8205": "c-8205-space-frame-modes",
+        "mechanical/C-8605": "c-8605-sphere-ring-foundation",
+        "mechanical/C-9006": "c-9006-wind-turbine-slab",
+        "mechanical/C-9403": "c-9403-counterfort-wall-design",
+        "mechanical/C-9409": "c-9409-pit-walls-base",
+        "mechanical/C-2002": "c-2002-biaxial-base-pressure",
+        "mechanical/C-2006": "c-2006-polygon-base-pressure",
+        "mechanical/C-2107": "c-2107-footing-size-from-capacity",
+        "mechanical/C-2404": "c-2404-slip-circle-stability",
+        "mechanical/C-3202": "c-3202-layered-consolidation",
+        "mechanical/C-4107": "c-4107-isolated-footing-design",
+        "mechanical/C-4406": "c-4406-strip-beam-elastic-soil",
+        "mechanical/C-4609": "c-4609-octagonal-tower-foundation",
+        "mechanical/C-5005": "c-5005-beam-on-varied-soil",
+        "mechanical/C-6006": "c-6006-pile-group-uplift",
+        "mechanical/C-6102": "c-6102-pile-resistance-tables",
+        "mechanical/C-6604": "c-6604-lateral-pile-m-method",
+        "mechanical/C-7012": "c-7012-pile-cap-design",
+        "mechanical/C-8105": "c-8105-compressor-block-foundation",
+        "mechanical/C-8601": "c-8601-vertical-vessel-foundation",
+        "mechanical/C-8602": "c-8602-horizontal-vessel-piers",
+        "mechanical/C-9402": "c-9402-cantilever-wall-design",
+        "mechanical/C-9503": "c-9503-mass-concrete-temperature",
         "mechanical/C-1001": "c-1001-settlement-check-needed",
         "mechanical/C-1002": "c-1002-footing-load-combinations",
         "mechanical/C-1003": "c-1003-footing-loads-aci-asce",
@@ -1134,6 +1212,10 @@ def test_published_slugs_never_change():
         "mechanical/T-7008": "t-7008-hydrotest-after-repair",
         "mechanical/T-7009": "t-7009-hot-tap",
         "mechanical/T-7010": "t-7010-shell-tolerances",
+        "mechanical/T-8101": "t-8101-fixed-roof-losses",
+        "mechanical/T-8102": "t-8102-floating-roof-losses",
+        "mechanical/T-8103": "t-8103-true-vapour-pressure",
+        "mechanical/T-8104": "t-8104-tank-temperatures",
         "mechanical/T-8201": "t-8201-dike-volume",
         "mechanical/T-8202": "t-8202-tank-spacing",
         "mechanical/T-9001": "t-9001-horizontal-steel-tank",
@@ -2617,6 +2699,9 @@ def test_published_slugs_never_change():
         "mechanical/G-3302": "g-3302-c1-moment-factor",
         "mechanical/G-3402": "g-3402-aisc-tension-field-shear",
         "mechanical/G-4102": "g-4102-en-elastic-interaction",
+        "mechanical/L-4311": "l-4311-nbc-low-building-wind",
+        "mechanical/L-4312": "l-4312-nbc-cladding-wind",
+        "mechanical/L-8309": "l-8309-nbc-nonstructural-components",
         "mechanical/L-5211": "l-5211-nbc-canada-climatic-data",
         "mechanical/L-8303": "l-8303-nbc-canada-static-forces",
         "mechanical/L-8304": "l-8304-as-1170-static-forces",
@@ -2821,6 +2906,7 @@ def test_published_slugs_never_change():
         "mechanical/L-1006": "l-1006-wind-snow-return-period",
         "mechanical/L-1007": "l-1007-en-execution-return-period",
         "mechanical/L-1008": "l-1008-representative-values",
+        "mechanical/L-1010": "l-1010-nbc-load-combinations",
         "mechanical/L-1102": "l-1102-layered-dead-load",
         "mechanical/L-1104": "l-1104-equipment-weights",
         "mechanical/L-1107": "l-1107-tributary-load-transfer",
@@ -2842,6 +2928,7 @@ def test_published_slugs_never_change():
         "mechanical/L-1217": "l-1217-gb-dynamic-factor",
         "mechanical/L-1218": "l-1218-pattern-live-load",
         "mechanical/L-1219": "l-1219-gb-petrochemical-platform-load",
+        "mechanical/L-1221": "l-1221-nbc-live-load-reduction",
         "mechanical/L-1301": "l-1301-gb-active-earth-pressure",
         "mechanical/L-1302": "l-1302-surcharge-wall-pressure",
         "mechanical/L-1303": "l-1303-hydrostatic-uplift",
@@ -2955,6 +3042,11 @@ def test_published_slugs_never_change():
         "mechanical/L-5206": "l-5206-gb-mountain-snow-pressure",
         "mechanical/L-5207": "l-5207-nbc-snow-load",
         "mechanical/L-5210": "l-5210-snow-code-comparison",
+        "mechanical/L-5212": "l-5212-nbc-snow-roof-projection",
+        "mechanical/L-5213": "l-5213-nbc-arch-dome-snow",
+        "mechanical/L-5214": "l-5214-nbc-valley-snow",
+        "mechanical/L-5215": "l-5215-nbc-sliding-snow",
+        "mechanical/L-5216": "l-5216-nbc-solar-panel-snow",
         "mechanical/L-5301": "l-5301-asce-ice-thickness",
         "mechanical/L-5302": "l-5302-asce-ice-weight",
         "mechanical/L-5303": "l-5303-gb-tower-ice-load",
@@ -3061,6 +3153,8 @@ def test_published_slugs_never_change():
         "mechanical/L-9203": "l-9203-asce-flood-loads",
         "mechanical/L-9204": "l-9204-asce-breaking-wave",
         "mechanical/L-9205": "l-9205-en-water-current-force",
+        "mechanical/M-4015": "m-4015-gear-centre-distance-tolerance",
+        "mechanical/M-4107": "m-4107-gear-tooth-contact-pattern",
         "mechanical/M-2310": "m-2310-involute-spline-strength",
         "mechanical/M-2021": "m-2021-shaft-system-check",
         "mechanical/M-4509": "m-4509-bevel-gear-scuffing",
@@ -3439,6 +3533,7 @@ def test_published_slugs_never_change():
         "mechanical/M-4501": "m-4501-bevel-gear-geometry",
         "mechanical/M-4504": "m-4504-bevel-gear-forces",
         "mechanical/M-4505": "m-4505-bevel-gear-strength",
+        "mechanical/M-4511": "m-4511-bevel-gear-tolerances",
         "mechanical/M-4601": "m-4601-worm-gear-geometry",
         "mechanical/M-4602": "m-4602-worm-gear-efficiency",
         "mechanical/M-4603": "m-4603-worm-gear-rating",

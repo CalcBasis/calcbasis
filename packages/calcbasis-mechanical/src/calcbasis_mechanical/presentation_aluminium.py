@@ -119,6 +119,304 @@ ALUMINIUM_GROUPS = {
 }
 
 ALUMINIUM = {
+    "mechanical/A-6111": {
+        "group": "aluminium-joints",
+        "slug": "a-6111-en-aluminium-end-plate",
+        "guidance": (
+            "Use this for a beam splice or a beam end with a welded end plate. The soft zone beside the weld "
+            "usually limits the beam, so a stronger plate stops helping early. A bolt row outside the flange "
+            "raises the moment more than thicker bolts. It is part of the hosted service."
+        ),
+    },
+    "mechanical/A-8105": {
+        "group": "aluminium-fire",
+        "slug": "a-8105-external-column-fire",
+        "guidance": (
+            "Use this for a column in front of a facade that is to stay without fire protection. Distance "
+            "from the wall and a place between the windows help most; a heat screen on the side facing the "
+            "wall helps when the flame is behind the column. It is part of the hosted service."
+        ),
+    },
+    "mechanical/A-9207": {
+        "group": "aluminium-shells",
+        "slug": "a-9207-stiffened-aluminium-cylinder",
+        "guidance": (
+            "Use this for silo and tank walls with stringers, rings or corrugated sheet. Stringers mainly "
+            "help against compression, rings and corrugations against wind and vacuum. Keep the stringers "
+            "closer than the largest spacing, or each one works as a column on its own. It is part of the "
+            "hosted service."
+        ),
+    },
+    "mechanical/A-9705": {
+        "group": "aluminium-beams",
+        "slug": "a-9705-aluminium-beam-code-comparison",
+        "guidance": (
+            "Use this when a project moves from one country to another, or to see why two offices get "
+            "different sizes. Deflection often governs and is nearly the same in all codes; the codes differ "
+            "most for beams without side support. It is part of the hosted service."
+        ),
+    },
+    "mechanical/A-3209": {
+        "group": "aluminium-beams",
+        "slug": "a-3209-aa-aluminium-beam-check",
+        "guidance": (
+            "Use this to check an existing beam that was designed to the old US rules; new work follows the "
+            "current Aluminum Design Manual. Aluminium beams often fail by deflection first, since the "
+            "modulus is a third of that of steel. A support at midspan raises the allowable stress against "
+            "sideways buckling most. It is part of the hosted service."
+        ),
+    },
+    "mechanical/A-4204": {
+        "group": "aluminium-combined",
+        "slug": "a-4204-aa-aluminium-beam-column",
+        "guidance": (
+            "Use this to check an existing member that was designed to the old US rules; new work follows "
+            "the current Aluminum Design Manual. The axial force makes the bending grow, so a stiffer "
+            "section helps more than a stronger alloy. It is part of the hosted service."
+        ),
+    },
+    "mechanical/A-4502": {
+        "group": "aluminium-beams",
+        "slug": "a-4502-en-aluminium-plastic-hinges",
+        "guidance": (
+            "Use this for a continuous beam of a ductile alloy when an elastic analysis is a little short. "
+            "Soft alloys with strong hardening gain most. For hard alloys such as 6082-T6 the factor drops "
+            "below 1 and the elastic result usually governs. It is part of the hosted service."
+        ),
+    },
+    "mechanical/A-5202": {
+        "group": "aluminium-girders",
+        "slug": "a-5202-en-aluminium-stiffened-web",
+        "guidance": (
+            "Use this when the web of a deep girder is so slender that much of it is lost in bending. Place "
+            "the stiffener at about a fifth to a quarter of the depth from the compression flange. A weak "
+            "stiffener buckles with the web and brings little, so check the column factor. It is part of the "
+            "hosted service."
+        ),
+    },
+    "mechanical/A-7015": {
+        "group": "aluminium-fatigue",
+        "slug": "a-7015-en-aluminium-inspection-interval",
+        "guidance": (
+            "Use this when the safe life is shorter than the design life and you plan inspections for "
+            "cracks. A better inspection method often gains more time than a thicker part, because a crack "
+            "is slow while it is short. Penetrant testing at a weld toe finds 15 mm, the eye only 50 mm. It "
+            "is part of the hosted service."
+        ),
+    },
+    "mechanical/A-7016": {
+        "group": "aluminium-fatigue",
+        "slug": "a-7016-en-aluminium-crack-growth",
+        "guidance": (
+            "Use this for a known or assumed crack, for example after an inspection. Most of the life is "
+            "spent while the crack is short, so the first size matters far more than the final one. In or "
+            "near a weld choose near_weld yes. It is part of the hosted service."
+        ),
+    },
+    "mechanical/A-9007": {
+        "group": "aluminium-panels",
+        "slug": "a-9007-gb-aluminium-roof-panel",
+        "guidance": (
+            "Use this for a standing seam or trapezoidal panel once you know its effective section. Thin "
+            "panels often fail by crushing of the web at a support or by lift at the clips, not by bending. "
+            "Test the seam under lift, since the code gives no formula for it. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/A-9410": {
+        "group": "aluminium-facades",
+        "slug": "a-9410-curtain-wall-mullion-design",
+        "guidance": (
+            "Use this to size a mullion from wind, weight and earthquake in one step. Deflection governs "
+            "most tall storeys; a second bracket close to the upper floor lowers it strongly but adds a "
+            "large bracket force. Hang the mullion from its top so that it stays in tension. It is part of "
+            "the hosted service."
+        ),
+    },
+    "mechanical/A-7008": {
+        "group": "aluminium-fatigue",
+        "slug": "a-7008-en-aluminium-fatigue-damage",
+        "guidance": (
+            "Use this when the stress ranges change during the life, as with wind, traffic or cranes. Count "
+            "the cycles first with M-1307. The row with the largest share of the damage shows which loads to "
+            "lower; a better detail category helps more than a stronger alloy. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/A-8205": {
+        "group": "aluminium-fire",
+        "slug": "a-8205-aluminium-fire-protection-thickness",
+        "guidance": (
+            "Use this to choose the insulation of an aluminium member. A lower load in the fire raises the "
+            "critical temperature and saves insulation. Bare aluminium seldom lasts longer than a few "
+            "minutes, so check the time of the bare member first. It is part of the hosted service."
+        ),
+    },
+    "mechanical/A-8206": {
+        "group": "aluminium-fire",
+        "slug": "a-8206-en-aluminium-fire-check",
+        "guidance": (
+            "Use this for a beam, post or strut of aluminium that must last in a fire, when you know its "
+            "dimensions. Compare the temperature at the end with the critical temperature: the gap shows how "
+            "much insulation is missing. A-8205 then finds the thickness for a simple load. It is part of "
+            "the hosted service."
+        ),
+    },
+    "mechanical/A-1403": {
+        "group": "aluminium-plates",
+        "slug": "a-1403-aluminium-effective-section",
+        "guidance": (
+            "Use this when a flange or web of your profile is too slender to count in full. It repeats the "
+            "search for the neutral axis for you and works for both codes, so you can compare them. The "
+            "results go into the checks of beams and columns that ask for effective values. It is part of "
+            "the hosted service."
+        ),
+    },
+    "mechanical/A-3005": {
+        "group": "aluminium-beams",
+        "slug": "a-3005-gb-aluminium-beam-check",
+        "guidance": (
+            "Use this to size a simply supported aluminium beam to the Chinese code in one step. Look at "
+            "which check governs: if it is lateral buckling, add a side support or choose a box; if it is "
+            "deflection, a deeper section helps more than a stronger alloy. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/A-3107": {
+        "group": "aluminium-beams",
+        "slug": "a-3107-en-aluminium-beam-check",
+        "guidance": (
+            "Use this to size a simply supported aluminium beam to Eurocode 9 in one step. Look at which "
+            "check governs: if it is lateral buckling, add a side support or choose a box; if it is "
+            "deflection, a deeper section helps more than a stronger alloy. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/A-4005": {
+        "group": "aluminium-combined",
+        "slug": "a-4005-gb-beam-column-check",
+        "guidance": (
+            "Use this for a post or strut with bending to the Chinese code when you know the dimensions of "
+            "the profile and not its effective values. If buckling about the weak axis governs, shorten that "
+            "length first. For welded members use G-7407. It is part of the hosted service."
+        ),
+    },
+    "mechanical/A-4106": {
+        "group": "aluminium-combined",
+        "slug": "a-4106-en-beam-column-check",
+        "guidance": (
+            "Use this for a post or strut with bending to Eurocode 9 when you know the dimensions of the "
+            "profile. It finds the class for each load and starts on the safe side. If the result is just "
+            "above 1, enter the fillets, take the refined exponents and, for unequal end moments on pinned "
+            "ends, the governing section. It is part of the hosted service."
+        ),
+    },
+    "mechanical/A-1101": {
+        "group": "aluminium-basis",
+        "slug": "a-1101-gb-aluminium-design-strength",
+        "guidance": (
+            "Use this first in any check to the Chinese aluminium code: it gives the design strength of the "
+            "alloy, of the zone beside a weld and of the weld itself. Enter the thickness, because 6063A has "
+            "two rows. For a product the table does not list, take its minimum strengths from A-1102. It is "
+            "part of the hosted service."
+        ),
+    },
+    "mechanical/A-1102": {
+        "group": "aluminium-basis",
+        "slug": "a-1102-gb-aluminium-minimum-strength",
+        "guidance": (
+            "Use this when you need the proof strength or tensile strength of a Chinese plate, bar, tube or "
+            "profile, for example to find the class of a section or the strength of an alloy that table "
+            "4.3.4 leaves out. Choose the kind of product with care: drawn and extruded tube differ. It is "
+            "part of the hosted service."
+        ),
+    },
+    "mechanical/A-1103": {
+        "group": "aluminium-basis",
+        "slug": "a-1103-en-aluminium-plate-strength",
+        "guidance": (
+            "Use this at the start of a check to Eurocode 9 for parts cut from sheet or plate. Say how the "
+            "part is welded: TIG welding and thick metal lower the strength beside the weld further. The "
+            "buckling class and the exponent go into the checks of sections and members. It is part of the "
+            "hosted service."
+        ),
+    },
+    "mechanical/A-1104": {
+        "group": "aluminium-basis",
+        "slug": "a-1104-en-aluminium-extrusion-strength",
+        "guidance": (
+            "Use this at the start of a check to Eurocode 9 for extruded profiles, tube and bar or drawn "
+            "tube. Enter the thickest wall first and the thinnest next: if they fall in different rows, the "
+            "lower strength holds for the whole profile. Then use the factors beside welds in the member "
+            "checks. It is part of the hosted service."
+        ),
+    },
+    "mechanical/A-1105": {
+        "group": "aluminium-basis",
+        "slug": "a-1105-en-aluminium-forging-strength",
+        "guidance": (
+            "Use this for forged nodes, lugs and fittings in a design to Eurocode 9. Check the stress across "
+            "the grain with the transverse values, which are lower. If you do not know the grain direction, "
+            "use the transverse values. It is part of the hosted service."
+        ),
+    },
+    "mechanical/A-1106": {
+        "group": "aluminium-basis",
+        "slug": "a-1106-en-aluminium-casting-strength",
+        "guidance": (
+            "Use this for cast nodes, brackets and shoes in a design to Eurocode 9. Enter the stresses of an "
+            "elastic analysis at the worst point, or leave them out to get the strengths only. The tensile "
+            "strength often governs, because its partial factor is 2. It is part of the hosted service."
+        ),
+    },
+    "mechanical/A-1107": {
+        "group": "aluminium-basis",
+        "slug": "a-1107-us-aluminium-minimum-strength",
+        "guidance": (
+            "Use this to follow or check an old American design: it gives the strengths that the formulas of "
+            "the 1967 specification ask for. For new work take the strengths of the current Aluminum Design "
+            "Manual. Bearing and shear strengths go into the fastener check A-6201. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/A-1109": {
+        "group": "aluminium-basis",
+        "slug": "a-1109-is-aluminium-permissible-stress",
+        "guidance": (
+            "Use this at the start of a check to the Indian code: it gives the permissible stresses of the "
+            "alloy and the strengths behind them. They hold where nothing buckles; for struts and beams go "
+            "on with the buckling checks. For an alloy the code does not list, use A-1113. It is part of the "
+            "hosted service."
+        ),
+    },
+    "mechanical/A-6003": {
+        "group": "aluminium-joints",
+        "slug": "a-6003-gb-aluminium-fastener-strength",
+        "guidance": (
+            "Use this to get the strengths for a bolted or riveted joint to the Chinese aluminium code, then "
+            "size the joint in A-6001. The thickness ratio tells you which side governs: plates thinner than "
+            "this share of the bolt diameter fail in bearing first. It is part of the hosted service."
+        ),
+    },
+    "mechanical/A-6404": {
+        "group": "aluminium-joints",
+        "slug": "a-6404-en-aluminium-weld-metal",
+        "guidance": (
+            "Use this before you size a butt or fillet weld to Eurocode 9 in A-6405 or A-6406. For two "
+            "alloys the weaker weld metal counts. Compare 5356 with 4043A: the first gives more strength, "
+            "while the choice may rest on cracking, corrosion or colour after anodizing. It is part of the "
+            "hosted service."
+        ),
+    },
+    "mechanical/A-9404": {
+        "group": "aluminium-facades",
+        "slug": "a-9404-curtain-wall-aluminium-strength",
+        "guidance": (
+            "Use this for the profiles of a glass curtain wall designed to JGJ 102, then check the mullion "
+            "in A-9401. The values are lower than those of the general aluminium code, because the "
+            "specification keeps a total safety factor of 1.8. It is part of the hosted service."
+        ),
+    },
     "mechanical/A-1001": {
         "group": "aluminium-basis",
         "slug": "a-1001-gb-design-strength",

@@ -7,28 +7,28 @@ from calcbasis import Calculation, Output, Param, Source, register
 CALC_ID = "mechanical/V-1022"
 
 GB1504 = Source(
-    title="GB 150.4-2011 压力容器 第4部分：制造、检验和验收, 10.3 无损检测的实施范围, 10.6 合格级别",
+    title="GB/T 150.4-2024 压力容器 第4部分：制造、检验和验收, 10.3 射线和超声检测, 10.5 组合检测, 10.7 无损检测的技术要求",
     license_status="method_cited",
     note="Clauses 10.3.1 (conditions for examining all of every category A and B joint), 10.3.2 (spot "
-    "examination: at least 20 % of each joint, 50 % for low-temperature vessels, never less than 250 mm) and "
-    "the acceptance levels of 10.6 were read in the public copy of the standard at law.resource.org (the "
-    "draft submitted for approval) and are restated in this project's own wording. Places that are always "
-    "examined in full, surface examination and the 2024 edition are not covered. ASME UW-11 and EN 13445-5 "
-    "were not read and are not included.",
+    "examination: at least 20 % of each joint, 50 % for low-temperature vessels, never less than 250 mm), 10.5.2 "
+    "(second method for high-strength steel) and Table 5 (acceptance levels) were read on 2026-12-24 in the official "
+    "online reading copy at openstd.samr.gov.cn and are restated in this project's own wording. ASME UW-11 and "
+    "EN 13445-5 were not read and are not included.",
 )
 
+HIGH_STRENGTH = "low_alloy_rm_over_540"
 # steel group -> joint thickness above which full examination is required (0: any thickness, None: no rule)
 GROUPS = {
     "carbon_q345r_q370r_austenitic": 30.0,
-    "18mnmonbr_13mnnimor_12mnnivr": 20.0,
-    "15crmor_14cr1mor_08ni3dr_duplex": 16.0,
+    "15crmor_14cr1mor_duplex": 16.0,
     "ferritic_stainless_or_other_crmo": 0.0,
-    "low_alloy_rm_540_or_more": 0.0,
+    HIGH_STRENGTH: 0.0,
     "other": None,
 }
 CATEGORY = ("I", "II", "III")
 TEST = ("hydraulic", "pneumatic_or_combined")
-INSPECTION = ("possible", "not_possible")
+DOCUMENTS = ("full_examination_specified", "not_specified")
+WELDING = ("flux_cored_wire", "other")
 TOXICITY = ("extreme", "high", "moderate", "mild_or_none")
 SERVICE = ("low_temperature_vessel", "not_low_temperature")
 
@@ -41,8 +41,10 @@ def full_reasons(v) -> list[str]:
         reasons.append("pneumatic or combined pressure test")
     if v["joint_coefficient"] >= 1.0:
         reasons.append("joint coefficient of 1.0")
-    if v["internal_inspection"] == "not_possible":
-        reasons.append("no internal inspection possible in service")
+    if v["design_documents"] == "full_examination_specified":
+        reasons.append("full examination specified in the design documents")
+    if v["welding"] == "flux_cored_wire":
+        reasons.append("welded with flux-cored wire")
     if v["toxicity"] in ("extreme", "high"):
         reasons.append("medium of extreme or high toxicity")
     t = v["joint_thickness"]
@@ -69,7 +71,16 @@ def _formula(v, ctx):
         "full_examination": 1.0 if full else 0.0,
         "radiographic_level": 2.0 if full else 3.0,
         "ultrasonic_level": 1.0 if full else 2.0,
+        "tofd_level": 2.0,
+        "second_method_extent": 0.0,
     }
+    if v["steel_group"] == HIGH_STRENGTH and v["joint_thickness"] > 20.0:
+        out["second_method_extent"] = 0.2
+        ctx.warn(
+            "second_method_required",
+            "Low-alloy steel with a tensile strength above 540 MPa and joints thicker than 20 mm: a different method "
+            "must also examine at least 20 % of each joint, not less than 250 mm, with all weld crossings.",
+        )
     if not full:
         out["minimum_length"] = 250.0
     return out
@@ -79,7 +90,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Extent of radiographic or ultrasonic examination of butt joints (GB/T 150.4)",
-        version="1.0.0",
+        version="2.0.0",
         summary=(
             "Tells whether GB/T 150.4 requires all or part of the category A and B joints of a vessel to be "
             "examined by radiography or ultrasonics, the minimum fraction for spot examination, and the "
@@ -122,17 +133,25 @@ register(
                 hard_max=1.0,
             ),
             Param(
-                "internal_inspection",
-                "Whether the vessel can be inspected inside once in service.",
+                "design_documents",
+                "Whether the design documents specify full examination, for instance because the vessel cannot be "
+                "inspected inside once in service.",
                 kind="choice",
-                choices=INSPECTION,
+                choices=DOCUMENTS,
             ),
+            Param("welding", "Welding with flux-cored wire or another way.", kind="choice", choices=WELDING),
             Param("toxicity", "Toxicity class of the medium.", kind="choice", choices=TOXICITY),
             Param("service", "Low-temperature vessel or not.", kind="choice", choices=SERVICE),
             Param(
                 "design_temperature", "Design temperature.", unit="degC", symbol="T", hard_min=-196.0, hard_max=700.0
             ),
-            Param("steel_group", "Steel group of the joints.", kind="choice", choices=tuple(GROUPS)),
+            Param(
+                "steel_group",
+                "Steel group of the joints, with matching forgings. A low-alloy steel whose specified minimum tensile "
+                "strength is above 540 MPa goes in low_alloy_rm_over_540.",
+                kind="choice",
+                choices=tuple(GROUPS),
+            ),
             Param(
                 "joint_thickness",
                 "Thickness of the welded joint.",
@@ -146,17 +165,34 @@ register(
             Output("examination_extent", "Fraction of each A and B joint to examine.", "1", "x_NDT"),
             Output("full_examination", "1 if all of every joint is examined, 0 for spot examination.", "1", "n_100"),
             Output("minimum_length", "Shortest length examined on each joint (spot examination).", "mm", "l_min"),
-            Output("radiographic_level", "Acceptance level for radiography (2 = II, 3 = III).", "1", "n_RT"),
-            Output("ultrasonic_level", "Acceptance level for pulse-echo ultrasonics (1 = I, 2 = II).", "1", "n_UT"),
+            Output(
+                "radiographic_level", "Acceptance level for radiography: RT, DR and CR (2 = II, 3 = III).", "1", "n_RT"
+            ),
+            Output(
+                "ultrasonic_level",
+                "Acceptance level for pulse-echo and phased-array ultrasonics (1 = I, 2 = II).",
+                "1",
+                "n_UT",
+            ),
+            Output("tofd_level", "Acceptance level for time-of-flight diffraction (2 = II).", "1", "n_TOFD"),
+            Output(
+                "second_method_extent",
+                "Fraction of each joint to examine again with a different method (0 if none).",
+                "1",
+                "x_2",
+            ),
         ),
         formulas=(
             "x_NDT = 1 if any condition of 10.3.1 holds; otherwise 0.2 (0.5 for low-temperature vessels), at least 250 mm per joint",
+            "x_2 = 0.2 for low-alloy steel with R_m > 540 MPa and δ > 20 mm; otherwise 0",
         ),
         assumptions=("Category A and B butt joints of a steel vessel; the drawing asks for nothing stricter.",),
         limitations=(
             "Joints that are always examined in full (seams of formed heads, joints covered by pads, crossings "
-            "and others) and surface examination are not listed here.",
-            "GB/T 150.4-2011 only; ASME UW-11 and EN 13445-5 are not included.",
+            "and others), nozzle joints and surface examination are not listed here.",
+            "Pulse-echo ultrasonics without a record needs a further spot examination of 20 % by another method "
+            "(10.1.3), and panoramic gamma radiography one of 50 % (10.5.3); these are not in the result.",
+            "GB/T 150.4-2024 only; ASME UW-11 and EN 13445-5 are not included.",
         ),
         sources=(GB1504,),
         related=("mechanical/V-1005", "mechanical/V-1021", "mechanical/V-1019"),

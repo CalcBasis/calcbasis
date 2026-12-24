@@ -17,16 +17,23 @@ memory snapshot that Cloudflare takes of it. The script imports the bundled pack
 in an environment with the engine's dependencies), writes what search needs to know about every
 calculation to ``calculation_index.py``, and takes the imports of the calculation modules out of the
 copied ``__init__.py`` files. The engine then imports a module when its calculation is described or run.
+
+What only the public catalog needs (descriptions, LaTeX, change history) is left out of the copy: of
+``presentation.py`` the Worker keeps the groups and the group of each calculation. The index is stored
+compressed and in parts, because the memory needed for a moment to read it in one piece stays part of
+the snapshot. scripts/engine_size.mjs measures the result.
 """
 
 from __future__ import annotations
 
 import argparse
 import ast
+import base64
 import json
 import shutil
 import subprocess
 import sys
+import zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -38,6 +45,8 @@ PACKAGES = {
 # Not needed at runtime in the Worker: the verification runner and catalog generator (PyYAML)
 # and the local stdio MCP server (MCP SDK).
 EXCLUDE = shutil.ignore_patterns("__pycache__", "*.pyc", "validation.py", "catalog.py", "changelog.py", "mcp_server.py")
+# Calculations per compressed part of calculation_index.py.
+INDEX_PART = 500
 
 
 def _copy(name: str, source: Path) -> None:
@@ -73,7 +82,18 @@ registry.Registry.register = note_module
 for pack in sys.argv[1:]:
     importlib.import_module(pack)
 reg = registry.default_registry
-json.dump([asdict(LazyCalculation.of(reg.get(*key), module)) for key, module in sorted(modules.items())], sys.stdout)
+presentation = {pack: getattr(sys.modules[pack], "CATALOG_PRESENTATION", None) for pack in sys.argv[1:]}
+json.dump(
+    {
+        "entries": [asdict(LazyCalculation.of(reg.get(*key), module)) for key, module in sorted(modules.items())],
+        "groups": {
+            pack: {"groups": p["groups"], "calculations": {k: {"group": v["group"]} for k, v in p["calculations"].items()}}
+            for pack, p in presentation.items()
+            if p
+        },
+    },
+    sys.stdout,
+)
 """
 
 
@@ -85,23 +105,53 @@ def _write_index(packs: list[str]) -> None:
         check=True,
         text=True,
     ).stdout
-    entries = json.loads(listing)
+    found = json.loads(listing)
+    entries = found["entries"]
+    parts = [_packed(entries[i : i + INDEX_PART]) for i in range(0, len(entries), INDEX_PART)]
     (TARGET / "calculation_index.py").write_text(
         '"""The calculations of the bundled packs. Written by scripts/bundle_engine.py."""\n\n'
-        "import json\n\n"
+        "import base64\nimport json\nimport zlib\n\n"
         "from calcbasis import default_registry\n"
         "from calcbasis.model import LazyCalculation\n\n"
-        f"for _entry in json.loads({listing.strip()!r}):\n"
-        "    default_registry.register_lazy(\n"
-        "        LazyCalculation(**{k: tuple(v) if isinstance(v, list) else v for k, v in _entry.items()})\n"
-        "    )\n",
+        "_parts = [\n" + "".join(f'    "{part}",\n' for part in parts) + "]\n"
+        "while _parts:  # each part is released before the next one is read\n"
+        "    for _entry in json.loads(zlib.decompress(base64.b85decode(_parts.pop(0)))):\n"
+        "        default_registry.register_lazy(\n"
+        "            LazyCalculation(**{k: tuple(v) if isinstance(v, list) else v for k, v in _entry.items()})\n"
+        "        )\n",
         encoding="utf-8",
     )
+    for name in packs:
+        _drop_catalog_data(TARGET / name, found["groups"].get(name))
     modules = {entry["module"] for entry in entries}
     for name in packs:
         for init in (TARGET / name).rglob("__init__.py"):
             _drop_imports(init, ".".join(init.parent.relative_to(TARGET).parts), modules)
     print(f"calculation index: {len(entries)} calculations in {len(modules)} modules")
+
+
+def _packed(value: object) -> str:
+    """JSON, compressed, as text that needs no escaping in a Python string."""
+    text = json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+    return base64.b85encode(zlib.compress(text.encode("utf-8"), 9)).decode("ascii")
+
+
+def _drop_catalog_data(pack: Path, groups: dict | None) -> None:
+    """Remove the data that only calcbasis.catalog reads; keep the groups, which search uses."""
+    for file in pack.glob("presentation*.py"):
+        file.unlink()
+    if groups:
+        (pack / "presentation.py").write_text(
+            '"""Groups of the calculations. Written by scripts/bundle_engine.py."""\n\n'
+            "import base64\nimport json\nimport zlib\n\n"
+            f'CATALOG_PRESENTATION = json.loads(zlib.decompress(base64.b85decode("{_packed(groups)}")))\n',
+            encoding="utf-8",
+        )
+    if (pack / "changes.py").exists():
+        (pack / "changes.py").write_text(
+            '"""Left out of the Worker by scripts/bundle_engine.py."""\n\nCATALOG_CHANGES: dict = {}\n',
+            encoding="utf-8",
+        )
 
 
 def _drop_imports(init: Path, package: str, modules: set[str]) -> None:
