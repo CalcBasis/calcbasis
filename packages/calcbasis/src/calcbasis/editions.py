@@ -212,6 +212,14 @@ EDITIONS: tuple[Edition, ...] = (
         note="The 2025 edition was withdrawn again and the 2016 edition reinstated.",
     ),
     Edition(
+        "IS 3665:1966",
+        r"IS 3665:1966\b",
+        "IS 3665:2024",
+        "https://egazette.gov.in/WriteReadData/2024/258313.pdf",
+        "2026-12-24",
+        "Replaced on 19 October 2024 and withdrawn on 19 April 2025.",
+    ),
+    Edition(
         "IS 3177:1999",
         r"IS 3177:1999\b",
         "IS 3177:2020",

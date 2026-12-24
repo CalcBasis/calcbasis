@@ -14929,7 +14929,7 @@
           "description": "Size of the grown seeds.",
           "unit": "um",
           "symbol": "L_e",
-          "symbol_latex": "L_{e}"
+          "symbol_latex": "L_e"
         },
         {
           "name": "ideal_seed_size",
@@ -19246,7 +19246,7 @@
           "description": "Length of a pinned plain rod with the same buckling load.",
           "unit": "mm",
           "symbol": "L_e",
-          "symbol_latex": "L_{e}"
+          "symbol_latex": "L_e"
         },
         {
           "name": "length_factor",
@@ -20712,7 +20712,7 @@
           "description": "Pin distance at the end of the lift.",
           "unit": "mm",
           "symbol": "L_e",
-          "symbol_latex": "L_{e}"
+          "symbol_latex": "L_e"
         },
         {
           "name": "spare_length",
@@ -23778,7 +23778,7 @@
           "description": "Half of it, a gain margin of 6 dB.",
           "unit": "1/s",
           "symbol": "K_a",
-          "symbol_latex": "K_{a}"
+          "symbol_latex": "K_a"
         },
         {
           "name": "slow_time_constant",
@@ -24219,7 +24219,7 @@
           "description": "Half of it.",
           "unit": "1/kN",
           "symbol": "K_a",
-          "symbol_latex": "K_{a}"
+          "symbol_latex": "K_a"
         },
         {
           "name": "gain_margin",
@@ -91856,7 +91856,7 @@
           "description": "Size reduction function.",
           "unit": "1",
           "symbol": "K_s",
-          "symbol_latex": "K_{s}"
+          "symbol_latex": "K_s"
         }
       ],
       "formulas": [
@@ -92149,7 +92149,7 @@
             "hard_min_exclusive": true,
             "unit": "1"
           },
-          "symbol_latex": "K_{a}"
+          "symbol_latex": "K_a"
         },
         {
           "name": "air_density",
@@ -92268,7 +92268,7 @@
           "description": "Aerodynamic damping constant used.",
           "unit": "1",
           "symbol": "K_a",
-          "symbol_latex": "K_{a}"
+          "symbol_latex": "K_a"
         },
         {
           "name": "constant_1",
@@ -112202,7 +112202,7 @@
             "hard_min_exclusive": true,
             "unit": "in"
           },
-          "symbol_latex": "D_{h}"
+          "symbol_latex": "D_h"
         },
         {
           "name": "measured_shaft",
@@ -112559,7 +112559,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "D_{h}"
+          "symbol_latex": "D_h"
         },
         {
           "name": "measured_shaft",
@@ -114593,7 +114593,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "D_{h}"
+          "symbol_latex": "D_h"
         },
         {
           "name": "shaft_measured",
@@ -127728,7 +127728,7 @@
           "description": "Plus tolerance of both depths; the lower deviation is 0.",
           "unit": "mm",
           "symbol": "T_t",
-          "symbol_latex": "T_{t}"
+          "symbol_latex": "T_t"
         },
         {
           "name": "shaft_width_upper",
@@ -129504,7 +129504,7 @@
           "description": "Safety of the key, lasting load.",
           "unit": "1",
           "symbol": "S_3",
-          "symbol_latex": "S_{3}"
+          "symbol_latex": "S_3"
         },
         {
           "name": "shaft_peak_safety",
@@ -131631,6 +131631,884 @@
       ]
     },
     {
+      "id": "mechanical/M-2310",
+      "name": "Involute spline strength: tooth sides, tooth shear, shaft and hub",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Complete strength check of an involute spline after Dudley: pressure and wear of the tooth sides, shear of the teeth, torsion of the shaft under the teeth and bursting of the hub, with factors for shock, misalignment and life, and the torque that the weakest part allows.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "teeth",
+          "description": "Number of teeth.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "module",
+          "description": "Module, 25.4 mm divided by the diametral pitch.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "root",
+          "description": "flat_root: flat bottom of the spaces, engaged over 0.9 modules. fillet_root: fully rounded, engaged over 1 module.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "flat_root",
+            "fillet_root"
+          ],
+          "default": {
+            "value": "flat_root",
+            "reason": "less depth, on the safe side"
+          }
+        },
+        {
+          "name": "pressure_angle",
+          "description": "Pressure angle at the pitch circle.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Φ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 20.0,
+            "hard_min_exclusive": false,
+            "hard_max": 45.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 30.0,
+            "reason": "usual splines",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\Phi"
+        },
+        {
+          "name": "engaged_length",
+          "description": "Length over which the teeth touch.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "effective_length",
+          "description": "Length that really carries, when known from a wind-up calculation. Left out: the whole length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_e"
+        },
+        {
+          "name": "shaft_bore",
+          "description": "Bore of a hollow shaft.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "solid shaft",
+            "unit": "mm"
+          },
+          "symbol_latex": "D_h"
+        },
+        {
+          "name": "hub_outer_diameter",
+          "description": "Outer diameter of the hub around the teeth.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_oi",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{oi}"
+        },
+        {
+          "name": "shaft_root_diameter",
+          "description": "Root diameter of the shaft teeth. Left out: m·(N − 1.35) with a flat and m·(N − 1.8) with a rounded root.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_re",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{re}"
+        },
+        {
+          "name": "hub_root_diameter",
+          "description": "Root diameter of the hub teeth, their largest one. Left out: m·(N + 1.35) with a flat and m·(N + 1.8) with a rounded root.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_ri",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{ri}"
+        },
+        {
+          "name": "tooth_thickness",
+          "description": "Thickness of the teeth on the pitch circle. Left out: π·m/2.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "connection",
+          "description": "fixed: the parts do not move against each other. flexible: a coupling that moves with every turn and wears.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "fixed",
+            "flexible"
+          ],
+          "default": {
+            "value": "flexible",
+            "reason": "the lower capacity"
+          }
+        },
+        {
+          "name": "torque",
+          "description": "Nominal torque.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "N*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N*m"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "speed",
+          "description": "Speed, for the centrifugal stress in the hub.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "rpm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "slow",
+            "unit": "rpm"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "power_source",
+          "description": "uniform: turbine or electric motor. light_shock: hydraulic motor. medium_shock: combustion engine.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "uniform",
+            "light_shock",
+            "medium_shock"
+          ],
+          "default": {
+            "value": "uniform",
+            "reason": "electric motor"
+          }
+        },
+        {
+          "name": "load_type",
+          "description": "Kind of load on the driven side.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "uniform",
+            "light_shock",
+            "intermittent_shock",
+            "heavy_shock"
+          ],
+          "default": {
+            "value": "uniform",
+            "reason": "fan or generator"
+          }
+        },
+        {
+          "name": "application_factor",
+          "description": "Application factor in place of the one from the table.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_a",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "K_a"
+        },
+        {
+          "name": "torque_cycles",
+          "description": "Number of starts and stops, or of torque changes, in the whole life.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N_T",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "N_T"
+        },
+        {
+          "name": "torque_direction",
+          "description": "one_way: between zero and full torque. reversed: full torque in both directions.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "one_way",
+            "reversed"
+          ],
+          "default": {
+            "value": "one_way",
+            "reason": "drive with one direction"
+          }
+        },
+        {
+          "name": "revolutions",
+          "description": "Turns in the whole life, for a flexible spline.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_R",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "N_R"
+        },
+        {
+          "name": "misalignment",
+          "description": "Slope between the axes of shaft and hub.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ",
+          "unit": "mrad",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20.0,
+            "unit": "mrad"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "aligned",
+            "unit": "mrad"
+          },
+          "symbol_latex": "\\gamma"
+        },
+        {
+          "name": "accuracy",
+          "description": "good: half of the teeth carry. low: coarse making or mounting, three teeth of ten carry.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "good",
+            "low"
+          ],
+          "default": {
+            "value": "good",
+            "reason": "usual accuracy"
+          }
+        },
+        {
+          "name": "shaft_material",
+          "description": "Steel of the shaft.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "steel_160_200_HB",
+            "steel_230_260_HB",
+            "steel_302_351_HB",
+            "surface_hardened_48_53_HRC",
+            "case_hardened_58_63_HRC",
+            "through_hardened_42_46_HRC"
+          ]
+        },
+        {
+          "name": "hub_material",
+          "description": "Steel of the hub.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "steel_160_200_HB",
+            "steel_230_260_HB",
+            "steel_302_351_HB",
+            "surface_hardened_48_53_HRC",
+            "case_hardened_58_63_HRC",
+            "through_hardened_42_46_HRC"
+          ]
+        },
+        {
+          "name": "allowable_pressure",
+          "description": "Allowable pressure in place of the one from the table.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_a",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p_a"
+        },
+        {
+          "name": "form_factor",
+          "description": "Lewis form factor of the hub teeth, over the diametral pitch.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Y",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.2,
+            "hard_min_exclusive": false,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.5,
+            "reason": "value of the source",
+            "unit": "1"
+          },
+          "symbol_latex": "Y"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "torque_capacity",
+          "description": "Largest nominal torque, set by the weakest part.",
+          "unit": "N*m",
+          "symbol": "T_max",
+          "symbol_latex": "T_{max}"
+        },
+        {
+          "name": "utilization",
+          "description": "Torque over the largest torque, in percent.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "tooth_pressure",
+          "description": "Pressure on the tooth sides with all factors.",
+          "unit": "MPa",
+          "symbol": "S_c",
+          "symbol_latex": "S_c"
+        },
+        {
+          "name": "allowable_pressure_used",
+          "description": "Allowable pressure of the softer part.",
+          "unit": "MPa",
+          "symbol": "p_a",
+          "symbol_latex": "p_a"
+        },
+        {
+          "name": "tooth_shear",
+          "description": "Shear at the pitch line of the teeth with all factors.",
+          "unit": "MPa",
+          "symbol": "S_s2",
+          "symbol_latex": "S_{s2}"
+        },
+        {
+          "name": "allowable_tooth_shear",
+          "description": "Allowable shear of the softer teeth.",
+          "unit": "MPa",
+          "symbol": "τ_a2",
+          "symbol_latex": "\\tau_{a2}"
+        },
+        {
+          "name": "shaft_shear",
+          "description": "Shear in the shaft under the teeth with all factors.",
+          "unit": "MPa",
+          "symbol": "S_s1",
+          "symbol_latex": "S_{s1}"
+        },
+        {
+          "name": "allowable_shaft_shear",
+          "description": "Allowable shear of the shaft.",
+          "unit": "MPa",
+          "symbol": "τ_a1",
+          "symbol_latex": "\\tau_{a1}"
+        },
+        {
+          "name": "hub_tension",
+          "description": "Tension that tends to burst the hub, with all factors.",
+          "unit": "MPa",
+          "symbol": "S_t",
+          "symbol_latex": "S_t"
+        },
+        {
+          "name": "allowable_hub_tension",
+          "description": "Allowable tension of the hub.",
+          "unit": "MPa",
+          "symbol": "σ_a",
+          "symbol_latex": "\\sigma_a"
+        },
+        {
+          "name": "pressure_torque_limit",
+          "description": "Torque that the tooth sides allow.",
+          "unit": "N*m",
+          "symbol": "T_c",
+          "symbol_latex": "T_c"
+        },
+        {
+          "name": "tooth_shear_torque_limit",
+          "description": "Torque that the shear of the teeth allows.",
+          "unit": "N*m",
+          "symbol": "T_s2",
+          "symbol_latex": "T_{s2}"
+        },
+        {
+          "name": "shaft_torque_limit",
+          "description": "Torque that the shaft allows.",
+          "unit": "N*m",
+          "symbol": "T_s1",
+          "symbol_latex": "T_{s1}"
+        },
+        {
+          "name": "hub_torque_limit",
+          "description": "Torque that the hub allows.",
+          "unit": "N*m",
+          "symbol": "T_t",
+          "symbol_latex": "T_t"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "application_factor_used",
+          "description": "Application factor.",
+          "unit": "1",
+          "symbol": "K_a",
+          "symbol_latex": "K_a"
+        },
+        {
+          "name": "load_distribution_factor",
+          "description": "Load distribution factor for the misalignment.",
+          "unit": "1",
+          "symbol": "K_m",
+          "symbol_latex": "K_m"
+        },
+        {
+          "name": "fatigue_life_factor",
+          "description": "Fatigue life factor for the torque cycles.",
+          "unit": "1",
+          "symbol": "K_f",
+          "symbol_latex": "K_f"
+        },
+        {
+          "name": "wear_life_factor",
+          "description": "Wear life factor for the turns of a flexible spline.",
+          "unit": "1",
+          "symbol": "K_w",
+          "symbol_latex": "K_w"
+        },
+        {
+          "name": "pitch_diameter",
+          "description": "Pitch diameter.",
+          "unit": "mm",
+          "symbol": "D",
+          "symbol_latex": "D"
+        },
+        {
+          "name": "engaged_depth",
+          "description": "Depth over which the teeth touch.",
+          "unit": "mm",
+          "symbol": "h",
+          "symbol_latex": "h"
+        },
+        {
+          "name": "shaft_root_used",
+          "description": "Root diameter of the shaft.",
+          "unit": "mm",
+          "symbol": "D_re",
+          "symbol_latex": "D_{re}"
+        },
+        {
+          "name": "hub_root_used",
+          "description": "Root diameter of the hub.",
+          "unit": "mm",
+          "symbol": "D_ri",
+          "symbol_latex": "D_{ri}"
+        },
+        {
+          "name": "radial_stress",
+          "description": "Hoop stress from the radial tooth forces, without factors.",
+          "unit": "MPa",
+          "symbol": "S_1",
+          "symbol_latex": "S_1"
+        },
+        {
+          "name": "centrifugal_stress",
+          "description": "Hoop stress from the speed, without factors.",
+          "unit": "MPa",
+          "symbol": "S_2",
+          "symbol_latex": "S_2"
+        },
+        {
+          "name": "bending_stress",
+          "description": "Bending of the hub teeth, without factors.",
+          "unit": "MPa",
+          "symbol": "S_3",
+          "symbol_latex": "S_3"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "S_s1 = 16·T·D_re·K_a/[π·(D_re⁴ − D_h⁴)·K_f]",
+          "latex": "S_{s1} = \\frac{16 T D_{re} K_a}{\\pi (D_{re}^4 - D_h^4) K_f}"
+        },
+        {
+          "text": "S_s2 = 2·T·K_a·K_m/(D·N·L_f·t·K_f·K_s), L_f = min(L, L_e)",
+          "latex": "S_{s2} = \\frac{2 T K_a K_m}{D N L_f t K_f K_s}; \\quad L_f = \\min(L, L_e)"
+        },
+        {
+          "text": "S_c = 2·T·K_a·K_m/(D·N·L_f·h·K_w) flexible, S_c = 2·T·K_a·K_m/(9·D·N·L_f·h·K_f) fixed",
+          "latex": "S_c = \\frac{2 T K_a K_m}{D N L_f h K_w}\\ \\text{(flexible)}; \\quad S_c = \\frac{2 T K_a K_m}{9 D N L_f h K_f}\\ \\text{(fixed)}"
+        },
+        {
+          "text": "S_1 = T·tan Φ/(π·D·t_w·L), t_w = (D_oi − D_ri)/2",
+          "latex": "S_1 = \\frac{T \\tan\\Phi}{\\pi D t_w L}; \\quad t_w = \\frac{D_{oi} - D_{ri}}{2}"
+        },
+        {
+          "text": "S_2 = (3 + ν)/16·ρ·ω²·[D_oi² + (1 − ν)/(3 + ν)·D_ri²]",
+          "latex": "S_2 = \\frac{3 + \\nu}{16} \\rho \\omega^2 \\left(D_{oi}^2 + \\frac{1 - \\nu}{3 + \\nu} D_{ri}^2\\right)"
+        },
+        {
+          "text": "S_3 = 2·T/(D²·L_f·Y·K_s)",
+          "latex": "S_3 = \\frac{2 T}{D^2 L_f Y K_s}"
+        },
+        {
+          "text": "S_t = [K_a·K_m·(S_1 + S_3) + S_2]/K_f",
+          "latex": "S_t = \\frac{K_a K_m (S_1 + S_3) + S_2}{K_f}"
+        },
+        {
+          "text": "K_m = 1.5 + 0.5·log2(γ·L/0.1016 mm) ≥ 1",
+          "latex": "K_m = 1.5 + 0.5 \\log_2 \\frac{\\gamma L}{0.1016\\ \\mathrm{mm}} \\ge 1"
+        },
+        {
+          "text": "T_max = min(T_c, T_s1, T_s2, T_t)",
+          "latex": "T_{max} = \\min(T_c, T_{s1}, T_{s2}, T_t)"
+        }
+      ],
+      "assumptions": [
+        "All teeth share the pressure on their sides; the share K_s of the teeth carries the shear and the bending.",
+        "The table of the load distribution factor depends only on the misalignment times the length. The formula for K_m meets all 16 values of the table and joins them.",
+        "The life factors lie on straight lines over the logarithm of the cycles between the values of the tables.",
+        "The hub is a steel ring with 7850 kg/m³ and a Poisson's ratio of 0.3.",
+        "Pressure, shear and tension are compared one by one with the allowable stresses, as in the source."
+      ],
+      "limitations": [
+        "The allowable stresses are old, careful round values without a stated safety factor. GB/T 17855, DIN 5466 and AGMA 6123 were not read and give other results.",
+        "Crowned teeth have other allowable pressures and touch only near the middle; use mechanical/M-2313.",
+        "Bending moments, radial forces on the spline and the notch at the end of the teeth are not covered.",
+        "A long spline winds up and carries mostly at one end. Give effective_length then.",
+        "Wear depends strongly on lubrication and surface treatment, which the factors do not show."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Autodesk Inventor Help, Involute Spline Calculation Formulas in English Units",
+          "license_status": "method_cited",
+          "publisher": "Autodesk",
+          "section": "Shear stress under roots of external teeth to bursting stresses on splines",
+          "url": "https://help.autodesk.com/cloudhelp/2026/ENU/Inventor-Help/files/GUID-6936BB65-F41D-48AA-9389-5B91A9055D0C.htm",
+          "note": "Read on 2026-12-24, formulas from the images. For the bending of the hub teeth it prints 4·T/(D²·L_f·Y·K_s). The Lewis beam with the share K_s of the teeth gives 2·T/(D²·L_f·Y·K_s), which is 4·T/(D²·L_f·Y) for half of the teeth. The second form is used here; the printed one would count the uneven sharing twice."
+        },
+        {
+          "title": "Autodesk Inventor Help, Allowable Compressive, Shear and Tensile Stresses for Involute Splines",
+          "license_status": "method_cited",
+          "publisher": "Autodesk",
+          "section": "three tables",
+          "url": "https://help.autodesk.com/cloudhelp/2026/ENU/Inventor-Help/files/GUID-FE85E395-1D84-4501-9D74-319CAD51A8B0.htm",
+          "note": "Read on 2026-12-24. All values agree with the tables on zakgear.com. The page of the compressive stresses prints 302 - 251 HB for the third steel; it is 302 to 351 HB."
+        },
+        {
+          "title": "External spline: tables after D. W. Dudley, When Splines Need Stress Control",
+          "license_status": "method_cited",
+          "publisher": "zakgear.com",
+          "section": "tables II, III, IV and VI",
+          "url": "https://zakgear.com/External_Spline_tables.html",
+          "note": "Read on 2026-12-24 for the application, fatigue life, load distribution and wear life factors. Dudley's article (Product Engineering, 1957) itself was not read."
+        },
+        {
+          "title": "Autodesk Inventor Help, Involute Spline Names, Symbols, and Relations for ANSI Standard",
+          "license_status": "method_cited",
+          "publisher": "Autodesk",
+          "section": "Major diameter, internal, and minor diameter, external, for 30°",
+          "url": "https://help.autodesk.com/cloudhelp/2026/ENU/Inventor-Help/files/GUID-2B1FCB58-ECF9-45BE-BC33-FB150C76356C.htm",
+          "note": "Read for the root diameters that are used when none is given."
+        },
+        {
+          "title": "Lewis beam and rotating ring",
+          "license_status": "own_derivation",
+          "note": "The hoop stress at the bore of a rotating steel ring is (3 + ν)/16·ρ·ω²·[D_oi² + (1 − ν)/(3 + ν)·D_ri²]. With ρ = 0.283 lb/in³ and ν = 0.3 this gives the printed 1.656·n²·(D_oi² + 0.212·D_ri²)/10⁶ psi."
+        }
+      ],
+      "related": [
+        "mechanical/M-2307",
+        "mechanical/M-2312",
+        "mechanical/M-2313",
+        "mechanical/M-2301"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 16,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 5,
+          "reject": 8
+        }
+      },
+      "keywords": [
+        "spline strength",
+        "spline load capacity",
+        "Dudley spline",
+        "spline wear life",
+        "spline fatigue life factor",
+        "spline misalignment",
+        "bursting of internal spline",
+        "GB/T 17855",
+        "花键强度",
+        "花键承载能力",
+        "渐开线花键强度",
+        "花键磨损",
+        "内花键胀裂",
+        "花键齿面压力"
+      ],
+      "group": "shafts",
+      "slug": "m-2310-involute-spline-strength",
+      "guidance": "Use this to judge an involute spline as a whole. It checks the wear of the tooth sides, the shear of the teeth, the shaft under the teeth and the hub around them, and takes shock, misalignment, starts and running time from tables. For a quick pressure check use mechanical/M-2307; crowned teeth are in mechanical/M-2313. It is part of the hosted service.",
+      "updated": "2026-12-24T00:27:07+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "4c284aefa428d3c4",
+      "featured_case": "M-2310-H1",
+      "featured_cases": [
+        {
+          "id": "M-2310-H1",
+          "title": "Flexible coupling spline of a motor",
+          "kind": "hand_calculation",
+          "source": "Worked separately in inches, pounds and psi with the formulas as printed (bending of the hub teeth with half of the teeth, 4·T/(D²·L·Y)) and factors read from the tables. K_a = 1.2 (motor, light shock); 10⁴ starts: K_f = 1; 10⁸ turns: K_w = 1; 0.002 in/in over 2 in: K_m = 1.5.",
+          "inputs": {
+            "teeth": 32,
+            "module": "1.5875 mm",
+            "engaged_length": "50.8 mm",
+            "hub_outer_diameter": "76.2 mm",
+            "torque": "225.969658055 N*m",
+            "torque_cycles": 10000.0,
+            "shaft_material": "steel_302_351_HB",
+            "hub_material": "steel_302_351_HB",
+            "connection": "flexible",
+            "revolutions": 100000000.0,
+            "speed": "1800 rpm",
+            "misalignment": "2 mrad",
+            "load_type": "light_shock"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "torque_capacity": {
+                "value": 677.908974,
+                "unit": "N*m",
+                "rel_tol": 1e-06
+              },
+              "utilization": {
+                "value": 33.3333333,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "tooth_pressure": {
+                "value": 6.89475729,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "allowable_pressure_used": {
+                "value": 20.6842719,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "tooth_shear": {
+                "value": 7.90080987,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "allowable_tooth_shear": {
+                "value": 275.790292,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "shaft_shear": {
+                "value": 11.9886104,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "allowable_shaft_shear": {
+                "value": 275.790292,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "hub_tension": {
+                "value": 11.1328751,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "allowable_hub_tension": {
+                "value": 310.264078,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "pressure_torque_limit": {
+                "value": 677.908974,
+                "unit": "N*m",
+                "rel_tol": 1e-06
+              },
+              "tooth_shear_torque_limit": {
+                "value": 7887.82909,
+                "unit": "N*m",
+                "rel_tol": 1e-06
+              },
+              "shaft_torque_limit": {
+                "value": 5198.28704,
+                "unit": "N*m",
+                "rel_tol": 1e-06
+              },
+              "hub_torque_limit": {
+                "value": 6505.28024,
+                "unit": "N*m",
+                "rel_tol": 1e-06
+              },
+              "application_factor_used": {
+                "value": 1.2,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "load_distribution_factor": {
+                "value": 1.5,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "fatigue_life_factor": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "pitch_diameter": {
+                "value": 50.8,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "engaged_depth": {
+                "value": 1.42875,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "shaft_root_used": {
+                "value": 48.656875,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "hub_root_used": {
+                "value": 52.943125,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "radial_stress": {
+                "value": 1.38385581,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "bending_stress": {
+                "value": 4.59650486,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "centrifugal_stress": {
+                "value": 0.368225948,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "wear_life_factor": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "mechanical/M-2313",
       "name": "Crowned spline or gear coupling under angular misalignment",
       "version": "1.0.0",
@@ -132859,7 +133737,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "D_{h}"
+          "symbol_latex": "D_h"
         },
         {
           "name": "shaft_bore",
@@ -136931,7 +137809,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "p_{a}"
+          "symbol_latex": "p_a"
         }
       ],
       "outputs": [
@@ -141437,7 +142315,7 @@
           "description": "Life of the outer race alone in million revolutions.",
           "unit": "1",
           "symbol": "L_e",
-          "symbol_latex": "L_{e}"
+          "symbol_latex": "L_e"
         }
       ],
       "formulas": [
@@ -142797,7 +143675,7 @@
           "description": "Allowed over actual shear stress of the core.",
           "unit": "1",
           "symbol": "S_c",
-          "symbol_latex": "S_{c}"
+          "symbol_latex": "S_c"
         },
         {
           "name": "case_needed",
@@ -149478,7 +150356,7 @@
           "description": "Section that carries the checking load.",
           "unit": "mm**2",
           "symbol": "S_c",
-          "symbol_latex": "S_{c}"
+          "symbol_latex": "S_c"
         },
         {
           "name": "checking_load_exact",
@@ -163699,7 +164577,7 @@
             "hard_min_exclusive": true,
             "unit": "1"
           },
-          "symbol_latex": "K_{m}"
+          "symbol_latex": "K_m"
         },
         {
           "name": "size_factor",
@@ -163719,7 +164597,7 @@
             "reason": "usual",
             "unit": "1"
           },
-          "symbol_latex": "K_{s}"
+          "symbol_latex": "K_s"
         },
         {
           "name": "contact_stress_number",
@@ -163893,7 +164771,7 @@
           "description": "Allowable tooth pitting index of API 613.",
           "unit": "MPa",
           "symbol": "K_a",
-          "symbol_latex": "K_{a}"
+          "symbol_latex": "K_a"
         },
         {
           "name": "unit_load",
@@ -169750,7 +170628,7 @@
       "group": "bevel-worm-gears",
       "slug": "m-4506-spiral-bevel-contact-strength",
       "guidance": "Use this to check the flanks of spiral bevel gears against pitting. Work out the tooth geometry first, and take the load factors from the design or from measurements. Check the tooth root as well, because it often decides for hard gears. It is part of the hosted service.",
-      "updated": "2026-12-24T00:14:06+00:00",
+      "updated": "2026-12-24T00:22:07+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -171690,7 +172568,7 @@
       "group": "bevel-worm-gears",
       "slug": "m-4509-bevel-gear-scuffing",
       "guidance": "Use this to check whether the oil film of a spiral bevel gear pair may break down under a peak load. Get the tip reliefs from the gear maker, or give the crowning of the tools. The strength against pitting and tooth breakage is in mechanical/M-4506 and mechanical/M-4507; cylindrical gears are in mechanical/M-4401. It is part of the hosted service.",
-      "updated": "2026-12-24T00:14:06+00:00",
+      "updated": "2026-12-24T00:22:07+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -172051,7 +172929,7 @@
             "hard_min_exclusive": true,
             "unit": "1"
           },
-          "symbol_latex": "K_{s}"
+          "symbol_latex": "K_s"
         },
         {
           "name": "output_torque",
@@ -172167,7 +173045,7 @@
           "description": "Ratio factor.",
           "unit": "1",
           "symbol": "K_m",
-          "symbol_latex": "K_{m}"
+          "symbol_latex": "K_m"
         },
         {
           "name": "velocity_factor",
@@ -180180,7 +181058,7 @@
           "description": "Permissible stress over the stress at solid length.",
           "unit": "1",
           "symbol": "S_c",
-          "symbol_latex": "S_{c}"
+          "symbol_latex": "S_c"
         },
         {
           "name": "travel_safety",
@@ -184610,7 +185488,7 @@
           "description": "Largest total tension of one belt.",
           "unit": "N",
           "symbol": "T_t",
-          "symbol_latex": "T_{t}"
+          "symbol_latex": "T_t"
         },
         {
           "name": "allowed_tension",
@@ -185081,7 +185959,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "L_{e}"
+          "symbol_latex": "L_e"
         },
         {
           "name": "centre_distance",
@@ -189322,7 +190200,7 @@
           "description": "Mean pressure between the pin and the articulating plates.",
           "unit": "MPa",
           "symbol": "p_a",
-          "symbol_latex": "p_{a}"
+          "symbol_latex": "p_a"
         },
         {
           "name": "articulation_area",
@@ -194720,7 +195598,7 @@
             "reason": "inertia only",
             "unit": "N*m"
           },
-          "symbol_latex": "T_{t}"
+          "symbol_latex": "T_t"
         },
         {
           "name": "inertia",
@@ -197056,7 +197934,7 @@
           "description": "Length of the governing stretch.",
           "unit": "mm",
           "symbol": "L_e",
-          "symbol_latex": "L_{e}"
+          "symbol_latex": "L_e"
         },
         {
           "name": "effective_area",
@@ -211759,7 +212637,7 @@
             "reason": "only the plates",
             "unit": "kPa"
           },
-          "symbol_latex": "p_{a}"
+          "symbol_latex": "p_a"
         },
         {
           "name": "yield_strength",
@@ -225132,7 +226010,7 @@
             "hard_max": 50.0,
             "unit": ""
           },
-          "symbol_latex": "K_{m}"
+          "symbol_latex": "K_m"
         },
         {
           "name": "total_stress_factor",
@@ -238434,7 +239312,7 @@
           "description": "Cycles to failure (single block only).",
           "unit": "1",
           "symbol": "N_R",
-          "symbol_latex": "N_{R}"
+          "symbol_latex": "N_R"
         },
         {
           "name": "design_category",

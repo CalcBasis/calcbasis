@@ -204,6 +204,10 @@ MACHINE_SYMBOLS = {
     "F_a/F_r": r"F_a/F_r",
     "1/D": r"1/D",
     "1/b": r"1/b",
+    "D_Fe": r"D_{Fe}",
+    "D_Fi": r"D_{Fi}",
+    "D_re": r"D_{re}",
+    "D_ri": r"D_{ri}",
     "F_id": r"F_{id}",
     "F_idT": r"F_{idT}",
     "F_pT": r"F_{pT}",
@@ -603,6 +607,16 @@ MACHINE_SYMBOLS = {
 }
 
 MACHINE = {
+    "mechanical/M-2310": {
+        "group": "shafts",
+        "slug": "m-2310-involute-spline-strength",
+        "guidance": (
+            "Use this to judge an involute spline as a whole. It checks the wear of the tooth sides, the "
+            "shear of the teeth, the shaft under the teeth and the hub around them, and takes shock, "
+            "misalignment, starts and running time from tables. For a quick pressure check use "
+            "mechanical/M-2307; crowned teeth are in mechanical/M-2313. It is part of the hosted service."
+        ),
+    },
     "mechanical/M-2021": {
         "group": "shafts",
         "slug": "m-2021-shaft-system-check",
@@ -1581,6 +1595,25 @@ MACHINE = {
             "measurement on the drawing. For one free size without tolerances mechanical/M-2301 is enough; "
             "the strength is in mechanical/M-2307. It is part of the hosted service."
         ),
+    },
+    "mechanical/M-2303": {
+        "group": "shafts",
+        "slug": "m-2303-inch-involute-spline",
+        "featured_case": "M-2303-P1",
+        "guidance": (
+            "Use this to draw or to recognise an inch spline, as on pump shafts, clutches and American "
+            "gearboxes. Give the first number of the pitch: 12 for a 12/24 spline. Flat roots suit thin "
+            "parts, fillet roots are stronger. Check the flank pressure with M-2307."
+        ),
+        "formulas_latex": [
+            r"D = \frac{N}{P}, \quad D_b = D \cos \varphi, \quad p = \frac{\pi}{P}",
+            r"s_v = \frac{0.5 \pi + a}{P}, \quad a = 0 \; (30^{\circ}), \; 0.1 \; (37.5^{\circ}), \; 0.2 \; (45^{\circ})",
+            r"D_{ri} = \frac{N + b}{P}, \quad b = 1.35 \text{ (flat root)}, \; 1 \text{ (major fit)}, \; 1.8, 1.6, 1.4 \text{ (fillet root } 30^{\circ}, 37.5^{\circ}, 45^{\circ})",
+            r"D_i = \frac{N - c}{P}, \quad c = 1 \; (30^{\circ}), \; 0.8 \; (37.5^{\circ}), \; 0.6 \; (45^{\circ}), \quad D_o = \frac{N + 1}{P}",
+            r"D_{re} = \frac{N - e}{P}, \quad e = 1.35 \text{ (flat root)}, \; 1.8 \text{ or } 2 \text{ (fillet root } 30^{\circ}), \; 1.3 \; (37.5^{\circ}), \; 1 \; (45^{\circ})",
+            r"c_F = \min \left( \max (0.001 D, \; 0.002), \; 0.010 \right) \text{ in}",
+            r"D_{Fi} = D_o + 2 c_F, \quad D_{Fe} = D_i - 2 c_F, \quad h = \frac{D_o - D_i}{2}",
+        ],
     },
     "mechanical/M-2313": {
         "group": "shafts",

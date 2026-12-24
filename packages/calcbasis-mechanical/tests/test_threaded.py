@@ -1793,6 +1793,7 @@ def test_pack_registers_open_calculations_with_sources():
         "mechanical/M-2209",
         "mechanical/M-2210",
         "mechanical/M-2301",
+        "mechanical/M-2303",
         "mechanical/M-2306",
         "mechanical/M-2307",
         "mechanical/M-2311",

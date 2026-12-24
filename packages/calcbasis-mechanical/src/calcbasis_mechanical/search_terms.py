@@ -1515,6 +1515,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/M-1307": ("count cycles in an irregular stress signal", "应力忽大忽小没有规律"),
     "mechanical/M-1417": ("plain bearing mixed friction at low speed", "滑动轴承低速混合摩擦"),
     "mechanical/M-2210": ("slide a gear along its keyed shaft under torque", "推动轴上滑移齿轮要多大力"),
+    "mechanical/M-2303": ("inch involute spline", "英制花键"),
     "mechanical/M-2306": ("micrometer reading over two pins on a splined shaft", "花键轴两根量棒测量"),
     "mechanical/M-2314": ("rounded three-sided shaft without a key", "三角圆弧形轴无键"),
     "mechanical/M-2315": ("rounded square shaft with sliding hub", "带圆角的方形轴轮毂滑动"),

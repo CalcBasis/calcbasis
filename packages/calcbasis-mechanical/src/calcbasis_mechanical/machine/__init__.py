@@ -90,6 +90,7 @@ from . import (  # noqa: F401
     m2209_taper_key,
     m2210_sliding_key,
     m2301_involute_spline_geometry,
+    m2303_inch_spline_geometry,
     m2306_spline_over_pins,
     m2307_spline_pressure,
     m2311_sliding_spline_pressure,

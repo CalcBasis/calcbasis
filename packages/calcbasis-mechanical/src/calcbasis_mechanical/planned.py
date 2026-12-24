@@ -5367,6 +5367,18 @@ _PLANNED = (
         keywords=("disc spring fatigue", "Belleville washer fatigue life", "Belleville spring cycles", "DIN 2093", "DIN EN 16983", "DIN EN 16984", "EN 16984", "disc spring endurance", "disc spring service life", "碟簧疲劳寿命", "碟形弹簧疲劳", "碟簧循环次数", "碟簧疲劳强度", "GB/T 1972",),
         related=("mechanical/M-5401", "mechanical/M-5404", "mechanical/M-5407",),
     ),
+    PlannedCalculation(
+        id="mechanical/M-2310",
+        name="Involute spline strength: tooth sides, tooth shear, shaft and hub",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Complete strength check of an involute spline after Dudley: pressure and wear of the tooth sides, shear of the teeth, torsion of the shaft under the teeth and bursting of the hub, with factors for shock, misalignment and life, and the torque that the weakest part allows."
+        ),
+        methods=("Dudley formulas for shear, compression, wear and bursting of splines with Lewis bending",),
+        keywords=("spline strength", "spline load capacity", "Dudley spline", "spline wear life", "spline fatigue life factor", "spline misalignment", "bursting of internal spline", "GB/T 17855", "花键强度", "花键承载能力", "渐开线花键强度", "花键磨损", "内花键胀裂", "花键齿面压力",),
+        related=("mechanical/M-2307", "mechanical/M-2312", "mechanical/M-2313", "mechanical/M-2301",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
