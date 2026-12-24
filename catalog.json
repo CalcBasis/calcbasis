@@ -769,7 +769,7 @@
     }
   },
   "counts": {
-    "available": 3006,
+    "available": 3019,
     "hosted": 415,
     "planned": 0
   },
@@ -123122,6 +123122,363 @@
       "featured_case": "C-6205-V1"
     },
     {
+      "id": "mechanical/C-6206",
+      "name": "Driven pile on rock: tip resistance (FHWA GEC 12)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Nominal tip resistance of a pile driven to rock from the core strength and the rock quality designation, or from the strength of the rock mass with bearing capacity factors, to FHWA GEC 12, 7.2.1.4.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "toe_area",
+          "description": "Area of the pile at the tip that stands on the rock. For an H-pile the area of the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_p",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_p"
+        },
+        {
+          "name": "core_strength",
+          "description": "Uniaxial compressive strength of the rock cores.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q_u",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "q_{u}"
+        },
+        {
+          "name": "rqd",
+          "description": "Rock quality designation of the rock below the tip.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "RQD",
+          "unit": "percent",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "percent"
+          },
+          "symbol_latex": "\\mathrm{RQD}"
+        },
+        {
+          "name": "undrained_strength",
+          "description": "Undrained shear strength of the rock, for the second method.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s_u",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "s_{u}"
+        },
+        {
+          "name": "factor_c",
+          "description": "Bearing capacity factor N_c from Figure 7-22.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "N_c"
+        },
+        {
+          "name": "factor_q",
+          "description": "Bearing capacity factor N_q from Figure 7-22.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_q",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "N_{q}"
+        },
+        {
+          "name": "factor_gamma",
+          "description": "Bearing capacity factor N_γ from Figure 7-22.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_γ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "N_{\\gamma}"
+        },
+        {
+          "name": "rock_unit_weight",
+          "description": "Effective unit weight of the rock mass.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ",
+          "unit": "kN/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m**3"
+          },
+          "symbol_latex": "\\gamma"
+        },
+        {
+          "name": "rock_penetration",
+          "description": "Depth of the tip below the top of the rock.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "tip on the top of the rock",
+            "unit": "m"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "pile_width",
+          "description": "Width or diameter of the pile.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "pile_shape",
+          "description": "Shape of the tip.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "round",
+            "square"
+          ],
+          "default": {
+            "value": "round",
+            "reason": "smaller shape factors, on the safe side"
+          }
+        },
+        {
+          "name": "pile_strength",
+          "description": "Largest stress in the pile for the check of the pile itself, such as the yield strength of steel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "rock",
+          "description": "Kind of rock.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "other",
+            "shale_or_other_laminated"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "tip_resistance",
+          "description": "Nominal tip resistance.",
+          "unit": "kN",
+          "symbol": "R_p",
+          "symbol_latex": "R_p"
+        },
+        {
+          "name": "unit_tip",
+          "description": "Unit tip resistance, the smaller value if both methods are used.",
+          "unit": "MPa",
+          "symbol": "q_p",
+          "symbol_latex": "q_{p}"
+        },
+        {
+          "name": "unit_from_core",
+          "description": "Unit tip resistance from the cores.",
+          "unit": "MPa",
+          "symbol": "q_p1",
+          "symbol_latex": "q_{p1}"
+        },
+        {
+          "name": "unit_from_mass",
+          "description": "Unit tip resistance from the strength of the rock mass.",
+          "unit": "MPa",
+          "symbol": "q_p2",
+          "symbol_latex": "q_{p2}"
+        },
+        {
+          "name": "share_of_core_strength",
+          "description": "Share of the core strength.",
+          "unit": "1",
+          "symbol": "k_r",
+          "symbol_latex": "k_r"
+        },
+        {
+          "name": "structural_resistance",
+          "description": "Resistance of the pile itself.",
+          "unit": "kN",
+          "symbol": "P_n",
+          "symbol_latex": "P_n"
+        },
+        {
+          "name": "nominal_resistance",
+          "description": "Smaller one of rock and pile.",
+          "unit": "kN",
+          "symbol": "R_n",
+          "symbol_latex": "R_n"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "RQD ≤ 70 %: k_r = 0.33",
+          "latex": "RQD \\le 70\\,\\%:\\quad k_r = 0.33"
+        },
+        {
+          "text": "RQD from 70 to 100 %: k_r = 0.33 + 0.47·(RQD − 70)/30",
+          "latex": "RQD \\text{ from 70 to 100 \\%}:\\quad k_r = 0.33 + 0.47\\,\\frac{RQD - 70}{30}"
+        },
+        {
+          "text": "q_p1 = k_r·q_u",
+          "latex": "q_{p1} = k_r\\,q_u"
+        },
+        {
+          "text": "q_p2 = P_s·s_u·N_c + γ·D·N_q + P_t·b·N_γ·γ/2",
+          "latex": "q_{p2} = P_s\\,s_u\\,N_c + \\gamma\\,D\\,N_q + P_t\\,b\\,N_\\gamma\\,\\frac{\\gamma}{2}"
+        },
+        {
+          "text": "round: P_s = 1.2, P_t = 0.7; square: P_s = 1.25, P_t = 0.8",
+          "latex": "\\text{round: } P_s = 1.2,\\ P_t = 0.7;\\quad \\text{square: } P_s = 1.25,\\ P_t = 0.8"
+        },
+        {
+          "text": "R_p = q_p·A_p, P_n = F_y·A_p",
+          "latex": "R_p = q_p\\,A_p,\\quad P_n = F_y\\,A_p"
+        }
+      ],
+      "assumptions": [
+        "The whole tip stands on rock without open or steep joints.",
+        "If both methods are used, the smaller result counts."
+      ],
+      "limitations": [
+        "Follows FHWA GEC 12, 7.2.1.4.2. The manual gives no resistance factor for these methods.",
+        "No side resistance is counted. Driving can break weak rock along the pile.",
+        "The manual asks to confirm the resistance by a load test or by measurements while driving.",
+        "The drawing for the bearing capacity factors is not part of this calculation.",
+        "P_n is the plain yield load, without buckling, corrosion or limits of the stress from driving; see C-6210 for the stress."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-NHI-16-009, Geotechnical Engineering Circular No. 12, Design and Construction of Driven Pile Foundations, Volume I",
+          "license_status": "method_cited",
+          "publisher": "Federal Highway Administration",
+          "year": 2016,
+          "section": "7.2.1.4, Equation 7-34 and the text for the RQD",
+          "url": "https://www.fhwa.dot.gov/engineering/geotech/",
+          "note": "Tip resistance on rock; 7.2.4.1 for the loss after driving. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/C-6303",
+        "mechanical/C-6209",
+        "mechanical/C-1210"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/C-6206.yaml"
+      },
+      "name_zh": "岩石上打入桩的桩端阻力（FHWA GEC 12）",
+      "keywords": [
+        "桩打到岩石上",
+        "桩打到岩石",
+        "driven pile hits rock",
+        "driven pile",
+        "pile on rock",
+        "H-pile",
+        "tip resistance",
+        "RQD",
+        "unconfined compression strength",
+        "rock socket",
+        "end bearing",
+        "打入桩",
+        "桩端岩石",
+        "嵌岩",
+        "H型钢桩",
+        "岩石质量指标",
+        "单轴抗压强度",
+        "桩端阻力",
+        "GEC 12",
+        "H-pile refusal rock unconfined strength toe",
+        "H型钢桩 岩石 单轴抗压强度 桩端"
+      ],
+      "group": "foundation-piles",
+      "slug": "c-6206-driven-pile-on-rock",
+      "guidance": "Use this for a pile that you drive down to rock. The result gives how much the rock below the tip can carry. It also shows if the pile itself is the weaker part.",
+      "updated": "2026-12-24T00:26:28+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 532,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/532"
+            }
+          ]
+        }
+      ],
+      "featured_case": "C-6206-V1"
+    },
+    {
       "id": "mechanical/C-6207",
       "name": "Pile group in compression: efficiency and block failure (FHWA GEC 12)",
       "version": "1.0.0",
@@ -123867,6 +124224,349 @@
         }
       ],
       "featured_case": "C-6208-V1"
+    },
+    {
+      "id": "mechanical/C-6209",
+      "name": "Open pipe pile: plugged or not, and gain with time (FHWA GEC 12)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Nominal resistance of an open steel pipe pile as the smaller one of the plugged and the unplugged case, and the change of a measured resistance with the time after driving, to FHWA GEC 12, 7.10.7 and 7.2.4.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "outer_diameter",
+          "description": "Outer diameter of the pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Thickness of the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "length",
+          "description": "Length of the pile in the soil.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "plug_length",
+          "description": "Length of the soil inside. Without it the full length of the pile is used.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_p",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_p"
+        },
+        {
+          "name": "soil",
+          "description": "Main soil along the pile.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "sand",
+            "clay"
+          ]
+        },
+        {
+          "name": "unit_side",
+          "description": "Mean unit side resistance on the outside.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_so",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "symbol_latex": "f_{so}"
+        },
+        {
+          "name": "inner_side_ratio",
+          "description": "Inside over outside unit side resistance.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r_i",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.3333333333333333,
+            "reason": "lower end of the usual range of 1/3 to 1/2, on the safe side",
+            "unit": "1"
+          },
+          "symbol_latex": "r_{i}"
+        },
+        {
+          "name": "unit_tip",
+          "description": "Unit tip resistance for an open pile.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q_p",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "q_{p}"
+        },
+        {
+          "name": "plug_unit_weight",
+          "description": "Unit weight of the soil inside, buoyant below the water table.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "γ_p",
+          "unit": "kN/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m**3"
+          },
+          "symbol_latex": "\\gamma_p"
+        },
+        {
+          "name": "measured_resistance",
+          "description": "Resistance that was measured 0.5 days (sand) or 1 day (clay) after driving, for the change with time.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_0",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "R_{0}"
+        },
+        {
+          "name": "days_after_driving",
+          "description": "Time after driving.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_d",
+          "unit": "day",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "day"
+          },
+          "symbol_latex": "t_{d}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "nominal_resistance",
+          "description": "Nominal resistance, the smaller case.",
+          "unit": "kN",
+          "symbol": "R_n",
+          "symbol_latex": "R_n"
+        },
+        {
+          "name": "plugged_resistance",
+          "description": "Resistance with a plug.",
+          "unit": "kN",
+          "symbol": "R_pl",
+          "symbol_latex": "R_{pl}"
+        },
+        {
+          "name": "unplugged_resistance",
+          "description": "Resistance without a plug.",
+          "unit": "kN",
+          "symbol": "R_un",
+          "symbol_latex": "R_{un}"
+        },
+        {
+          "name": "outer_side",
+          "description": "Side resistance outside.",
+          "unit": "kN",
+          "symbol": "R_so",
+          "symbol_latex": "R_{so}"
+        },
+        {
+          "name": "inner_side",
+          "description": "Side resistance inside.",
+          "unit": "kN",
+          "symbol": "R_si",
+          "symbol_latex": "R_{si}"
+        },
+        {
+          "name": "depth_ratio",
+          "description": "Length over diameter.",
+          "unit": "1",
+          "symbol": "r_L",
+          "symbol_latex": "r_{L}"
+        },
+        {
+          "name": "unit_tip_used",
+          "description": "Unit tip resistance that is used.",
+          "unit": "kPa",
+          "symbol": "q_p",
+          "symbol_latex": "q_{p}"
+        },
+        {
+          "name": "setup_factor",
+          "description": "Gain since the measurement.",
+          "unit": "1",
+          "symbol": "k_t",
+          "symbol_latex": "k_t"
+        },
+        {
+          "name": "later_resistance",
+          "description": "Measured resistance at the later time.",
+          "unit": "kN",
+          "symbol": "R_t",
+          "symbol_latex": "R_{t}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "R_so = f_so·π·D·L, R_si = r_i·f_so·π·d_i·L_p, d_i = D − 2·t",
+          "latex": "R_{so} = f_{so}\\,\\pi\\,D\\,L,\\quad R_{si} = r_i\\,f_{so}\\,\\pi\\,d_i\\,L_p,\\quad d_i = D - 2\\,t"
+        },
+        {
+          "text": "R_pl = R_so + q_p·π·D²/4",
+          "latex": "R_{pl} = R_{so} + q_p\\,\\frac{\\pi\\,D^2}{4}"
+        },
+        {
+          "text": "R_un = R_so + R_si + q_p·π·(D² − d_i²)/4 − γ_p·π·d_i²/4·L_p",
+          "latex": "R_{un} = R_{so} + R_{si} + q_p\\,\\frac{\\pi\\,(D^2 - d_i^2)}{4} - \\gamma_p\\,\\frac{\\pi\\,d_i^2}{4}\\,L_p"
+        },
+        {
+          "text": "R_n = min(R_pl, R_un)",
+          "latex": "R_n = \\min(R_{pl},\\ R_{un})"
+        },
+        {
+          "text": "k_t = 1 + A_1·log(t_d/t_0), sand: A_1 = 0.2, t_0 = 0.5 days, clay: A_1 = 0.6, t_0 = 1 day",
+          "latex": "k_t = 1 + A_1\\,\\log\\frac{t_d}{t_0} \\text{, sand: } A_1 = 0.2,\\ t_0 = 0.5 \\text{ days, clay: } A_1 = 0.6,\\ t_0 = 1 \\text{ day}"
+        },
+        {
+          "text": "R_t = k_t·R_0",
+          "latex": "R_t = k_t\\,R_0"
+        }
+      ],
+      "assumptions": [
+        "Without a plug the full length of soil inside rubs on the wall.",
+        "In sand q_p is limited to 105 ksf (5027 kPa) after Tomlinson."
+      ],
+      "limitations": [
+        "Follows FHWA GEC 12, Equations 7-88 and 7-89 for the plug and 7-42 for the time after driving.",
+        "The unit resistances must be found first, for example with C-6201 or C-6202, and with lower tip values than for a closed pile.",
+        "The gain with time is a mean of tests. A restrike or a load test on the site is much better.",
+        "Piles in dense silt, in dense fine sand or in shale can lose resistance after driving.",
+        "For open pipes below 24 in (0.61 m) in stiff clay the manual gives a formula of its own (Equation 7-90)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-NHI-16-009, Geotechnical Engineering Circular No. 12, Design and Construction of Driven Pile Foundations, Volume I",
+          "license_status": "method_cited",
+          "publisher": "Federal Highway Administration",
+          "year": 2016,
+          "section": "7.10.7, Equations 7-88 and 7-89; 7.2.4.2, Equation 7-42",
+          "url": "https://www.fhwa.dot.gov/engineering/geotech/",
+          "note": "Plug in an open pipe pile, change of the resistance with time. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/C-6201",
+        "mechanical/C-6202",
+        "mechanical/C-6211"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/C-6209.yaml"
+      },
+      "name_zh": "开口钢管桩：土塞与承载力随时间增长（FHWA GEC 12）",
+      "keywords": [
+        "钢管桩里面的土",
+        "soil inside an open pipe pile",
+        "open pipe pile",
+        "soil plug",
+        "plugging",
+        "unplugged",
+        "inner shaft friction",
+        "soil setup",
+        "restrike",
+        "time effect",
+        "Skov and Denver",
+        "relaxation",
+        "开口钢管桩",
+        "土塞效应",
+        "闭塞效应",
+        "时间效应",
+        "承载力恢复",
+        "复打",
+        "GEC 12",
+        "pile setup gain with time days after driving Skov Denver",
+        "桩 休止期 承载力 时间效应 增长"
+      ],
+      "group": "foundation-piles",
+      "slug": "c-6209-open-pipe-pile-plug",
+      "guidance": "Use this for a steel pipe pile that is open at its foot. Soil can fill the pipe and stick, or the pipe can cut through the soil. The result gives the load for both cases and the gain in the days after driving.",
+      "updated": "2026-12-24T00:26:28+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 532,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/532"
+            }
+          ]
+        }
+      ],
+      "featured_case": "C-6209-V1"
     },
     {
       "id": "mechanical/C-6210",
@@ -126327,6 +127027,312 @@
         }
       ],
       "featured_case": "C-6305-V1"
+    },
+    {
+      "id": "mechanical/C-6306",
+      "name": "Drilled displacement pile (screw pile that pushes the soil aside), FHWA GEC 8",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Side and tip resistance of a drilled displacement pile in sand and gravel from SPT blow counts or cone resistance, by the method of NeSmith in FHWA GEC 8, 5.4.2.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "diameter",
+          "description": "Diameter of the pile.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "test",
+          "description": "Test that gives the readings. spt: blow counts N60, not corrected for depth. cpt: cone resistance in MPa.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "spt",
+            "cpt"
+          ]
+        },
+        {
+          "name": "layers",
+          "description": "Soil layers along the pile. Leave out the part that may be scoured.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "thickness",
+              "description": "Thickness of the layer.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "ΔL",
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "m"
+              },
+              "symbol_latex": "\\Delta L"
+            },
+            {
+              "name": "reading",
+              "description": "N60 of the layer, or its cone resistance in MPa.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "N",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "1"
+              },
+              "symbol_latex": "N"
+            },
+            {
+              "name": "grading",
+              "description": "0 for uniform, rounded grains with up to 40 % fines, 1 for well graded, angular grains with up to 10 % fines, between them for soils in between.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "g",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "1"
+              },
+              "symbol_latex": "g"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 60
+        },
+        {
+          "name": "tip_reading",
+          "description": "Mean reading from 4 diameters above to 4 diameters below the tip.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N_t",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "N_t"
+        },
+        {
+          "name": "tip_grading",
+          "description": "Grading of the soil at the tip, 0 to 1 as in the table.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "g_t",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "g_{t}"
+        },
+        {
+          "name": "safety_factor",
+          "description": "Safety factor. The example in the manual uses 2.5.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_S",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10.0,
+            "unit": "1"
+          },
+          "symbol_latex": "F_{S}"
+        },
+        {
+          "name": "load",
+          "description": "Load on the pile.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_k",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "N_k"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "ultimate_resistance",
+          "description": "Ultimate resistance of the pile.",
+          "unit": "kN",
+          "symbol": "R_T",
+          "symbol_latex": "R_{T}"
+        },
+        {
+          "name": "side_resistance",
+          "description": "Side resistance.",
+          "unit": "kN",
+          "symbol": "R_S",
+          "symbol_latex": "R_S"
+        },
+        {
+          "name": "tip_resistance",
+          "description": "Tip resistance.",
+          "unit": "kN",
+          "symbol": "R_B",
+          "symbol_latex": "R_{B}"
+        },
+        {
+          "name": "unit_tip",
+          "description": "Unit tip resistance.",
+          "unit": "kPa",
+          "symbol": "q_p",
+          "symbol_latex": "q_{p}"
+        },
+        {
+          "name": "allowable_load",
+          "description": "Allowable load.",
+          "unit": "kN",
+          "symbol": "R_all",
+          "symbol_latex": "R_{all}"
+        },
+        {
+          "name": "utilization",
+          "description": "Load over allowable load.",
+          "unit": "percent",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "SPT, kPa: f_s = 5·N + 50·g, N ≤ 50",
+          "latex": "\\text{SPT, kPa: } f_s = 5\\,N + 50\\,g,\\ N \\le 50"
+        },
+        {
+          "text": "CPT, kPa: f_s = 10·q_c + 50·g, q_c in MPa, ≤ 20",
+          "latex": "\\text{CPT, kPa: } f_s = 10\\,q_c + 50\\,g,\\ q_c \\text{ in MPa},\\ \\le 20"
+        },
+        {
+          "text": "f_s ≤ 160 + 50·g",
+          "latex": "f_s \\le 160 + 50\\,g"
+        },
+        {
+          "text": "SPT, kPa: q_p = 190·N_t + 1340·g_t",
+          "latex": "\\text{SPT, kPa: } q_p = 190\\,N_t + 1340\\,g_t"
+        },
+        {
+          "text": "CPT, kPa: q_p = 400·q_c + 1340·g_t",
+          "latex": "\\text{CPT, kPa: } q_p = 400\\,q_c + 1340\\,g_t"
+        },
+        {
+          "text": "q_p ≤ 7200 + 1420·g_t",
+          "latex": "q_p \\le 7200 + 1420\\,g_t"
+        },
+        {
+          "text": "R_T = π·D·Σ f_s·ΔL + q_p·π·D²/4, R_all = R_T/F_S",
+          "latex": "R_T = \\pi\\,D\\,\\sum f_s\\,\\Delta L + q_p\\,\\frac{\\pi\\,D^2}{4},\\quad R_{all} = \\frac{R_T}{F_S}"
+        }
+      ],
+      "assumptions": [
+        "The auger pushes the soil into the wall of the hole, so sand and gravel get denser.",
+        "Failure is at 25 mm of tip movement or when the curve gets steep.",
+        "For soils between the two kinds a straight line is used, as the manual says."
+      ],
+      "limitations": [
+        "Follows FHWA GEC 8, 5.4.2, for piles of 0.36 to 0.46 m in sand and gravel with up to 40 % fines.",
+        "The result depends a lot on the tool and the crew. The manual asks for load tests on the site.",
+        "Not for clay. No gain from sand or stone added at the head of the hole (amelioration) is counted.",
+        "The manual gives 0.05·N tsf and 0.005·N MPa; the second is 4 % higher and is used here.",
+        "Closely spaced piles need a check of the group."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-HIF-07-03, Geotechnical Engineering Circular No. 8, Design and Construction of Continuous Flight Auger Piles",
+          "license_status": "method_cited",
+          "publisher": "Federal Highway Administration",
+          "year": 2007,
+          "section": "5.4.2, Equations 5.28 to 5.31",
+          "url": "https://rosap.ntl.bts.gov/view/dot/40557",
+          "note": "Side and tip resistance, limits and example 5.8.2. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/C-6305",
+        "mechanical/C-6209",
+        "mechanical/C-6901"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/C-6306.yaml"
+      },
+      "name_zh": "挤土螺旋桩承载力（FHWA GEC 8）",
+      "keywords": [
+        "把土挤开的螺旋桩",
+        "screw pile that pushes the soil aside",
+        "drilled displacement pile",
+        "screw pile",
+        "auger pressure grouted displacement",
+        "NeSmith",
+        "SPT",
+        "CPT",
+        "side shear",
+        "end bearing",
+        "CFA pile",
+        "挤土螺旋桩",
+        "螺旋挤土灌注桩",
+        "双向螺旋挤土桩",
+        "标准贯入",
+        "静力触探",
+        "桩侧阻力",
+        "桩端阻力",
+        "GEC 8",
+        "displacement auger pile SPT CPT unit side tip resistance",
+        "螺旋挤土桩 标贯 静力触探 侧阻 端阻"
+      ],
+      "group": "foundation-piles",
+      "slug": "c-6306-drilled-displacement-pile",
+      "guidance": "Use this for a pile made with a thick screw that pushes the soil aside. The soil gets denser, so the pile carries more. The result gives the load from test values of the soil.",
+      "updated": "2026-12-24T00:26:28+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 532,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/532"
+            }
+          ]
+        }
+      ],
+      "featured_case": "C-6306-V1"
     },
     {
       "id": "mechanical/C-6308",
@@ -138420,6 +139426,358 @@
       "featured_case": "C-6707-V1"
     },
     {
+      "id": "mechanical/C-6708",
+      "name": "Settlement of a belled pile (JGJ/T 225)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Settlement of one large bored pile with an enlarged base from the shortening of the shaft and the compression of the soil below the base, to JGJ/T 225-2010, 6.2.6.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shaft_diameter",
+          "description": "Diameter of the shaft.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "base_diameter",
+          "description": "Diameter of the enlarged base.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "shaft_length",
+          "description": "Length of the shaft above the bell.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "depth",
+          "description": "Depth of the base below the ground.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_m",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l_m"
+        },
+        {
+          "name": "load",
+          "description": "Load on the head of the pile, characteristic value.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_k",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "N_k"
+        },
+        {
+          "name": "pile_weight",
+          "description": "Weight of the pile.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G_fk",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no weight of the pile",
+            "unit": "kN"
+          },
+          "symbol_latex": "G_{fk}"
+        },
+        {
+          "name": "side_resistance",
+          "description": "Mean ultimate side resistance along the shaft, characteristic value.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q_sk",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no help from the side, on the safe side",
+            "unit": "kPa"
+          },
+          "symbol_latex": "q_{sk}"
+        },
+        {
+          "name": "soil_unit_weight",
+          "description": "Mean unit weight of the soil above the base.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_0",
+          "unit": "kN/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m**3"
+          },
+          "symbol_latex": "\\gamma_0"
+        },
+        {
+          "name": "base_pressure",
+          "description": "Added pressure below the base, if it is known. It replaces the four inputs above.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_b",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_b"
+        },
+        {
+          "name": "added_load",
+          "description": "Added load on the head of the pile, quasi-permanent, for the shortening of the shaft.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "concrete_modulus",
+          "description": "Elastic modulus of the concrete.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_c"
+        },
+        {
+          "name": "deformation_modulus",
+          "description": "Deformation modulus of the soil below the base, from a deep plate test.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E_0",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_{0}"
+        },
+        {
+          "name": "compression_modulus",
+          "description": "Compression modulus of this soil from the laboratory, 100 to 200 kPa, if there is no plate test.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E_s",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_s"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "settlement",
+          "description": "Settlement of the pile.",
+          "unit": "mm",
+          "symbol": "s",
+          "symbol_latex": "s"
+        },
+        {
+          "name": "shaft_shortening",
+          "description": "Shortening of the shaft.",
+          "unit": "mm",
+          "symbol": "s_1",
+          "symbol_latex": "s_{1}"
+        },
+        {
+          "name": "base_settlement",
+          "description": "Settlement of the soil below the base.",
+          "unit": "mm",
+          "symbol": "s_2",
+          "symbol_latex": "s_{2}"
+        },
+        {
+          "name": "pressure",
+          "description": "Added pressure below the base.",
+          "unit": "kPa",
+          "symbol": "p_b",
+          "symbol_latex": "p_b"
+        },
+        {
+          "name": "influence_factor",
+          "description": "Influence factor from the depth.",
+          "unit": "1",
+          "symbol": "I_ρ",
+          "symbol_latex": "I_{\\rho}"
+        },
+        {
+          "name": "soil_modulus",
+          "description": "Deformation modulus that is used.",
+          "unit": "MPa",
+          "symbol": "E_0",
+          "symbol_latex": "E_{0}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "p_b = (N_k + G_fk − π·d·q_sk·L)/A_p − γ_0·l_m, A_p = π·D²/4",
+          "latex": "p_b = \\frac{N_k + G_{fk} - \\pi\\,d\\,q_{sk}\\,L}{A_p} - \\gamma_0\\,l_m,\\quad A_p = \\frac{\\pi\\,D^2}{4}"
+        },
+        {
+          "text": "s_1 = Q·L/(E_c·A_ps), A_ps = π·d²/4",
+          "latex": "s_1 = \\frac{Q\\,L}{E_c\\,A_{ps}},\\quad A_{ps} = \\frac{\\pi\\,d^2}{4}"
+        },
+        {
+          "text": "s_2 = D·I_ρ·p_b/(2·E_0)",
+          "latex": "s_2 = \\frac{D\\,I_\\rho\\,p_b}{2\\,E_0}"
+        },
+        {
+          "text": "E_0 = β_0·E_s without a plate test",
+          "latex": "E_0 = \\beta_0\\,E_s \\text{ without a plate test}"
+        },
+        {
+          "text": "s = s_1 + s_2",
+          "latex": "s = s_1 + s_2"
+        }
+      ],
+      "assumptions": [
+        "The soil below the base is even to a depth of two or more base diameters.",
+        "I_ρ is from Mindlin's solution with a Poisson's ratio of 0.35. Between the values of the tables a straight line is used."
+      ],
+      "limitations": [
+        "Follows JGJ/T 225-2010, 6.2.6, for one pile.",
+        "For one pile. Neighbours closer than about three base diameters add to the settlement.",
+        "The side resistance is taken in full, as the code has it. Leave it out if the shaft moves too little to use it.",
+        "A soft layer below the bearing layer needs its own check (6.2.5)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "JGJ/T 225-2010, Technical specification for large-diameter belled cast-in-place pile foundation",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2010,
+          "section": "6.2.6, Tables 6.2.6-1 and 6.2.6-2",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/6a114171de.html",
+          "note": "Settlement of a belled pile, with worked examples in the explanation. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/C-6705",
+        "mechanical/C-6702",
+        "mechanical/C-6709"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 1,
+          "published": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/C-6708.yaml"
+      },
+      "name_zh": "扩底桩的沉降（JGJ/T 225）",
+      "keywords": [
+        "大底桩沉降",
+        "大底桩会沉多少",
+        "pile with a wide foot sink",
+        "belled pile",
+        "under-reamed pile",
+        "large diameter pile",
+        "enlarged base",
+        "pile settlement",
+        "deformation modulus",
+        "Mindlin",
+        "扩底桩",
+        "大直径扩底桩",
+        "人工挖孔桩",
+        "单桩沉降",
+        "变形模量",
+        "沉降影响系数",
+        "JGJ/T 225",
+        "large diameter belled pile deformation modulus shortening",
+        "大直径扩底灌注桩 变形模量 桩身压缩"
+      ],
+      "group": "foundation-settlement",
+      "slug": "c-6708-belled-pile-settlement",
+      "guidance": "Use this for a pile with a wide foot. The shaft gets a little shorter and the soil below the foot gives way. The result gives how far the pile goes down.",
+      "updated": "2026-12-24T00:26:28+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 532,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/532"
+            }
+          ]
+        }
+      ],
+      "featured_case": "C-6708-V1"
+    },
+    {
       "id": "mechanical/C-6709",
       "name": "Settlement and tilt limits of pile foundations (JGJ 94)",
       "version": "1.0.0",
@@ -142759,6 +144117,234 @@
       "featured_case": "C-6810-V1"
     },
     {
+      "id": "mechanical/C-6811",
+      "name": "Choice of a diesel hammer for driven piles (JGJ 94)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Size of the diesel hammer for a precast concrete pile or a steel pipe pile from the ultimate capacity and the size of the pile, with the usual set for the last blows, to JGJ 94-2008, Appendix H.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "pile",
+          "description": "Kind of pile.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "precast_concrete",
+            "steel_pipe"
+          ]
+        },
+        {
+          "name": "pile_size",
+          "description": "Side or diameter of the pile.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "ultimate_capacity",
+          "description": "Ultimate capacity of the pile that the design needs.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_uk",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "Q_{uk}"
+        },
+        {
+          "name": "pile_length",
+          "description": "Length of the pile.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "ram_mass",
+          "description": "Mass of the ram: 2.5 t is a D25 hammer, 7.2 t a D72.",
+          "unit": "t",
+          "symbol": "M_r",
+          "symbol_latex": "M_r"
+        },
+        {
+          "name": "ram_mass_from_capacity",
+          "description": "Mass that the capacity asks for.",
+          "unit": "t",
+          "symbol": "M_Q",
+          "symbol_latex": "M_{Q}"
+        },
+        {
+          "name": "ram_mass_from_size",
+          "description": "Mass that the size of the pile asks for.",
+          "unit": "t",
+          "symbol": "M_d",
+          "symbol_latex": "M_d"
+        },
+        {
+          "name": "hammer_mass",
+          "description": "Mass of the whole hammer.",
+          "unit": "t",
+          "symbol": "M_h",
+          "symbol_latex": "M_{h}"
+        },
+        {
+          "name": "impact_force",
+          "description": "Impact force, lower end of the range.",
+          "unit": "kN",
+          "symbol": "F_i",
+          "symbol_latex": "F_{i}"
+        },
+        {
+          "name": "set_low",
+          "description": "Usual set at the end of driving, ten blows, lower end.",
+          "unit": "mm",
+          "symbol": "e_1",
+          "symbol_latex": "e_1"
+        },
+        {
+          "name": "set_high",
+          "description": "The same, upper end.",
+          "unit": "mm",
+          "symbol": "e_2",
+          "symbol_latex": "e_2"
+        },
+        {
+          "name": "set_per_blow",
+          "description": "Lower end for one blow.",
+          "unit": "mm",
+          "symbol": "e_b",
+          "symbol_latex": "e_{b}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "M_Q: smallest hammer whose range of capacity reaches Q_uk",
+          "latex": "M_Q:\\ \\text{smallest hammer whose range of capacity reaches } Q_{uk}"
+        },
+        {
+          "text": "M_d: smallest hammer whose range of pile size reaches d",
+          "latex": "M_d:\\ \\text{smallest hammer whose range of pile size reaches } d"
+        },
+        {
+          "text": "M_r = max(M_Q, M_d)",
+          "latex": "M_r = \\max(M_Q,\\ M_d)"
+        },
+        {
+          "text": "e_b = e_1/10",
+          "latex": "e_b = \\frac{e_1}{10}"
+        }
+      ],
+      "assumptions": [
+        "Diesel hammers with a stroke of 1.8 to 2.3 m.",
+        "The tip goes some metres into a hard bearing layer.",
+        "Between two ranges of the table the heavier hammer is taken."
+      ],
+      "limitations": [
+        "Follows JGJ 94-2008, with GB 55003-2021 where it replaces it. Regional codes may set other values.",
+        "The table is only a help for a first choice. The soil, the spacing of the piles and the machines at hand count too.",
+        "Check the stresses in the pile while it is driven with C-6810.",
+        "A trial pile sets the final set; the values here are only the usual ones.",
+        "Not for hydraulic or vibratory hammers."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "JGJ 94-2008, Technical code for building pile foundations",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2008,
+          "section": "7.4.2, Appendix H and Table H.0.1",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/5e51c40d.html",
+          "note": "Choice of the hammer. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/C-6810",
+        "mechanical/C-6211",
+        "mechanical/C-6801"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "published": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/C-6811.yaml"
+      },
+      "name_zh": "打桩用柴油锤的选择（JGJ 94）",
+      "keywords": [
+        "打桩选多大的锤",
+        "选锤",
+        "which hammer to drive piles",
+        "diesel hammer",
+        "pile hammer",
+        "hammer size",
+        "ram weight",
+        "pile driving",
+        "set per blow",
+        "final set",
+        "driven pile",
+        "precast pile",
+        "steel pipe pile",
+        "桩锤选择",
+        "柴油锤",
+        "锤重",
+        "锤击沉桩",
+        "贯入度",
+        "打桩",
+        "预制桩",
+        "钢管桩",
+        "JGJ 94",
+        "hammer size pipe pile D62 D80 final set",
+        "管桩 锤重 贯入度 选用"
+      ],
+      "group": "foundation-pile-bodies",
+      "slug": "c-6811-diesel-hammer-choice",
+      "guidance": "Use this to choose a diesel hammer before you drive piles. The size of the pile and the load it must carry both count. The result gives the hammer and how far the pile should still move at the end.",
+      "updated": "2026-12-24T00:26:28+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 532,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/532"
+            }
+          ]
+        }
+      ],
+      "featured_case": "C-6811-V1"
+    },
+    {
       "id": "mechanical/C-6812",
       "name": "Least reinforcement of a bored pile (JGJ 94 and GB 50007)",
       "version": "1.0.0",
@@ -145821,6 +147407,358 @@
         }
       ],
       "featured_case": "C-6905-V1"
+    },
+    {
+      "id": "mechanical/C-6906",
+      "name": "Bidirectional (self-balanced) pile test: capacity and head settlement (JGJ/T 403)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Ultimate capacity of a pile from a test with a load cell in the shaft, in compression or in tension, and one point of the equivalent curve at the pile head, to JGJ/T 403-2017.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "use",
+          "description": "Load of the pile in the building.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "compression",
+            "tension"
+          ]
+        },
+        {
+          "name": "upper_ultimate",
+          "description": "Ultimate load of the cell for the upper part of the pile.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_uu",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "Q_{uu}"
+        },
+        {
+          "name": "lower_ultimate",
+          "description": "Ultimate load of the cell for the lower part. Needed in compression.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_ud",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "Q_{ud}"
+        },
+        {
+          "name": "middle_ultimate",
+          "description": "Ultimate load of the middle part, for a test with two cells.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_um",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "one load cell",
+            "unit": "kN"
+          },
+          "symbol_latex": "Q_{um}"
+        },
+        {
+          "name": "upper_weight",
+          "description": "Weight of the pile above the cell and of the fill or slurry on it, buoyant below the water table.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "compression_factor",
+          "description": "Factor from upward to downward side resistance: 1.0 for clay and for long piles, 0.8 for sand and for short piles.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.8,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "upper end of the range, on the safe side",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_1"
+        },
+        {
+          "name": "tension_factor",
+          "description": "Factor for tension: 1.0 for a pile that is pushed up from its foot, 1.1 or more for a pile that is pulled at its head.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_2"
+        },
+        {
+          "name": "upper_load",
+          "description": "Load of the cell at the same upward movement as cell_movement.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_u,s",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "Q_{u,s}"
+        },
+        {
+          "name": "lower_load",
+          "description": "Load of the cell at this downward movement.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_d,s",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "Q_{d,s}"
+        },
+        {
+          "name": "cell_movement",
+          "description": "Movement for the point of the curve.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s_d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s_{d}"
+        },
+        {
+          "name": "upper_length",
+          "description": "Length of the pile above the cell.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_u",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_{u}"
+        },
+        {
+          "name": "pile_modulus",
+          "description": "Elastic modulus of the pile.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E_p",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_{p}"
+        },
+        {
+          "name": "pile_area",
+          "description": "Section area of the pile.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_p",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "ultimate_capacity",
+          "description": "Ultimate capacity of the pile.",
+          "unit": "kN",
+          "symbol": "Q_u",
+          "symbol_latex": "Q_{u}"
+        },
+        {
+          "name": "characteristic_capacity",
+          "description": "Characteristic value of the capacity, half of it.",
+          "unit": "kN",
+          "symbol": "R_a",
+          "symbol_latex": "R_a"
+        },
+        {
+          "name": "side_part",
+          "description": "Part of the upper length.",
+          "unit": "kN",
+          "symbol": "Q_s",
+          "symbol_latex": "Q_s"
+        },
+        {
+          "name": "head_load",
+          "description": "Equivalent load on the pile head for the point.",
+          "unit": "kN",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "head_settlement",
+          "description": "Equivalent settlement of the head.",
+          "unit": "mm",
+          "symbol": "s",
+          "symbol_latex": "s"
+        },
+        {
+          "name": "shaft_shortening",
+          "description": "Shortening of the upper length in it.",
+          "unit": "mm",
+          "symbol": "Δs",
+          "symbol_latex": "\\Delta s"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "compression: Q_u = (Q_uu − W)/γ_1 + Q_um + Q_ud",
+          "latex": "\\text{compression: } Q_u = \\frac{Q_{uu} - W}{\\gamma_1} + Q_{um} + Q_{ud}"
+        },
+        {
+          "text": "tension: Q_u = Q_uu/γ_2",
+          "latex": "\\text{tension: } Q_u = \\frac{Q_{uu}}{\\gamma_2}"
+        },
+        {
+          "text": "R_a = Q_u/2",
+          "latex": "R_a = \\frac{Q_u}{2}"
+        },
+        {
+          "text": "Q = (Q_u,s − W)/γ_1 + Q_d,s",
+          "latex": "Q = \\frac{Q_{u,s} - W}{\\gamma_1} + Q_{d,s}"
+        },
+        {
+          "text": "Δs = ((Q_u,s − W)/γ_1 + 2·Q_d,s)·L_u/(2·E_p·A_p), s = s_d + Δs",
+          "latex": "\\Delta s = \\left(\\frac{Q_{u,s} - W}{\\gamma_1} + 2\\,Q_{d,s}\\right)\\frac{L_u}{2\\,E_p\\,A_p},\\quad s = s_d + \\Delta s"
+        }
+      ],
+      "assumptions": [
+        "The tests of the upper and of the lower part are read with the rules of the standard: last load with a stable movement, or the load at 40 mm.",
+        "The tested pile stands for the other piles."
+      ],
+      "limitations": [
+        "Follows JGJ/T 403-2017, 5.0.4 to 5.0.6 and E.0.1.",
+        "The ultimate values of several piles still need the rules for the mean and the scatter.",
+        "The strength of the pile itself is not tested, because the load of the cell is only half of the load on the head.",
+        "For tension the weight of the pile is part of the result, as the standard has it.",
+        "For piles with strain gauges use E.0.2 of the standard, which follows the load along the shaft."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "JGJ/T 403-2017, Technical specification for static loading test of self-balanced method of building foundation piles",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2017,
+          "section": "5.0.4 to 5.0.6 and E.0.1",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/b372068950.html",
+          "note": "Capacity in compression and tension, equivalent curve at the head. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/C-6901",
+        "mechanical/C-6902",
+        "mechanical/C-6903"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/C-6906.yaml"
+      },
+      "name_zh": "自平衡法试桩：承载力与桩顶沉降（JGJ/T 403）",
+      "keywords": [
+        "荷载箱放在桩里",
+        "荷载箱 承载力",
+        "test a pile with a jack inside it",
+        "bidirectional load test",
+        "self-balanced test",
+        "Osterberg cell",
+        "O-cell",
+        "load cell in pile",
+        "pile load test",
+        "equivalent top load",
+        "uplift capacity",
+        "自平衡法",
+        "自平衡静载试验",
+        "荷载箱",
+        "桩基检测",
+        "等效转换",
+        "单桩极限承载力",
+        "抗拔桩",
+        "JGJ/T 403",
+        "O-cell upper lower pile equivalent head load settlement",
+        "荷载箱 上段桩 下段桩 等效转换"
+      ],
+      "group": "foundation-piles",
+      "slug": "c-6906-bidirectional-pile-test",
+      "guidance": "Use this for a pile test with a flat jack inside the pile. The jack pushes the upper part up and the lower part down. The result gives the load that the whole pile can carry.",
+      "updated": "2026-12-24T00:26:28+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 532,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/532"
+            }
+          ]
+        }
+      ],
+      "featured_case": "C-6906-V1"
     },
     {
       "id": "mechanical/C-7001",
@@ -158902,6 +160840,292 @@
       "featured_case": "C-8104-V1"
     },
     {
+      "id": "mechanical/C-8106",
+      "name": "Two or three machines on one base slab: is the foundation rigid? (GB 50040)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Checks if a combined foundation for two or three reciprocating machines of the same kind may be calculated as one rigid block, from the thickness of the base slab, the gap and the frequency, and adds up the vibration of the machines, to GB 50040-2020, 5.2.6 and 5.2.7.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "arrangement",
+          "description": "Direction of the main forces. vertical: vertical forces. horizontal_in_line: horizontal forces along the line from one machine to the next. horizontal_side_by_side: horizontal forces at right angles to that line.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "vertical",
+            "horizontal_in_line",
+            "horizontal_side_by_side"
+          ]
+        },
+        {
+          "name": "ground_coefficient",
+          "description": "Compression coefficient of the ground (GB 50040, 3.4).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_z",
+          "unit": "kN/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m**3"
+          },
+          "symbol_latex": "C_{z}"
+        },
+        {
+          "name": "slab_thickness",
+          "description": "Thickness of the common base slab.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_d",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h_d"
+        },
+        {
+          "name": "gap",
+          "description": "Clear distance between two neighbouring blocks.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_1",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_1"
+        },
+        {
+          "name": "total_height",
+          "description": "Height of the foundation from the underside of the slab to the top of the blocks.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H_0",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H_0"
+        },
+        {
+          "name": "speed",
+          "description": "Speed of the machine.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "single_frequency",
+          "description": "Natural frequency of the part of the foundation below one machine: the vertical one for vertical, the first one of the coupled movement for the horizontal kinds.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_n",
+          "unit": "Hz",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "Hz"
+          },
+          "symbol_latex": "f_n"
+        },
+        {
+          "name": "vibrations",
+          "description": "Displacements at the checked point, one row for each machine and each harmonic.",
+          "kind": "table",
+          "required": false,
+          "row_fields": [
+            {
+              "name": "displacement",
+              "description": "Displacement from this force.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "u_i",
+              "unit": "um",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "um"
+              },
+              "symbol_latex": "u_i"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 20
+        }
+      ],
+      "outputs": [
+        {
+          "name": "needed_thickness",
+          "description": "Thickness that the slab needs.",
+          "unit": "m",
+          "symbol": "h_min",
+          "symbol_latex": "h_{min}"
+        },
+        {
+          "name": "needed_ratio",
+          "description": "Smallest thickness over gap.",
+          "unit": "1",
+          "symbol": "r_min",
+          "symbol_latex": "r_{min}"
+        },
+        {
+          "name": "ratio",
+          "description": "Thickness over gap.",
+          "unit": "1",
+          "symbol": "r_d",
+          "symbol_latex": "r_{d}"
+        },
+        {
+          "name": "height_ratio",
+          "description": "Thickness over total height, 0.15 or more.",
+          "unit": "1",
+          "symbol": "r_H",
+          "symbol_latex": "r_{H}"
+        },
+        {
+          "name": "thickness_utilization",
+          "description": "Needed over given thickness.",
+          "unit": "percent",
+          "symbol": "η_h",
+          "symbol_latex": "\\eta_h"
+        },
+        {
+          "name": "highest_speed",
+          "description": "Highest speed for a rigid block.",
+          "unit": "rpm",
+          "symbol": "n_max",
+          "symbol_latex": "n_{max}"
+        },
+        {
+          "name": "speed_utilization",
+          "description": "Speed over highest speed.",
+          "unit": "percent",
+          "symbol": "η_n",
+          "symbol_latex": "\\eta_n"
+        },
+        {
+          "name": "total_displacement",
+          "description": "Displacement of all machines together.",
+          "unit": "um",
+          "symbol": "u",
+          "symbol_latex": "u"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "h_min = max(r_min·L_1, 0.6 m, 0.15·H_0)",
+          "latex": "h_{min} = \\max(r_{min}\\,L_1,\\ 0.6\\ \\text{m},\\ 0.15\\,H_0)"
+        },
+        {
+          "text": "n_max = 1.3·60·f_n",
+          "latex": "n_{max} = 1.3\\cdot 60\\,f_n"
+        },
+        {
+          "text": "u = √(Σ u_i²)",
+          "latex": "u = \\sqrt{\\sum u_i^2}"
+        }
+      ],
+      "assumptions": [
+        "The machines are of the same kind and stand on one slab.",
+        "L_1 is the gap in Figure 5.2.6, which shows it from face to face of the blocks. Values of the table between two coefficients are on a straight line."
+      ],
+      "limitations": [
+        "Follows GB 50040-2020, 5.2.6 and 5.2.7: two or three reciprocating machines of the same kind.",
+        "If one check fails, the foundation bends between the blocks and needs a model with a flexible slab.",
+        "The natural frequency of the single part comes from C-8101 or C-8103.",
+        "The square root of the sum of the squares assumes that the machines are not in step."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50040-2020, Standard for design of dynamic machine foundation",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2020,
+          "section": "5.2.6 and Table 5.2.6, 5.2.7",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/0a9bebbd27.html",
+          "note": "Limits for a rigid combined foundation, sum of the vibrations. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/C-8101",
+        "mechanical/C-8103",
+        "mechanical/C-8104"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/C-8106.yaml"
+      },
+      "name_zh": "两三台机器共用底板：能否按刚性基础计算（GB 50040）",
+      "keywords": [
+        "两台压缩机放在一块底板上",
+        "two compressors on one slab",
+        "combined foundation",
+        "several machines",
+        "common base slab",
+        "compressor foundation",
+        "rigid block",
+        "reciprocating machine",
+        "slab thickness",
+        "联合基础",
+        "多台机器",
+        "共用底板",
+        "往复式机器基础",
+        "压缩机基础",
+        "刚性基础",
+        "底板厚度",
+        "刚度界限",
+        "振动位移叠加",
+        "GB 50040",
+        "two or three machines common base slab thickness gap",
+        "联合基础 底板厚度 机组间距 固有频率"
+      ],
+      "group": "foundation-machines",
+      "slug": "c-8106-machines-on-one-slab",
+      "guidance": "Use this when two or three machines of the same kind stand on one long slab. A thick slab lets you treat them as one stiff block. The result shows if the slab is thick enough and the machine slow enough.",
+      "updated": "2026-12-24T00:26:28+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 532,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/532"
+            }
+          ]
+        }
+      ],
+      "featured_case": "C-8106-V1"
+    },
+    {
       "id": "mechanical/C-8107",
       "name": "When a machine foundation needs no dynamic calculation (GB 50040)",
       "version": "1.0.0",
@@ -163862,6 +166086,464 @@
       "featured_case": "C-8206-V1"
     },
     {
+      "id": "mechanical/C-8207",
+      "name": "Frame foundation of an electric motor: horizontal vibration (GB 50040)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Horizontal vibration at the edge of the top slab of a frame foundation that carries an electric motor, from sliding and twisting of the slab, with the stiffness of the frames and of the ground, to GB 50040-2020, 4.3.2 and 4.3.3.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "force",
+          "description": "Horizontal exciting force of the motor on the top slab, in the direction that is checked.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_v",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "F_v"
+        },
+        {
+          "name": "speed",
+          "description": "Speed of the motor.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "frames",
+          "description": "One row for each frame that lies in the direction of the force.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "beam_inertia",
+              "description": "Second moment of area of the beam.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "I_b",
+              "unit": "m**4",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "m**4"
+              },
+              "symbol_latex": "I_{b}"
+            },
+            {
+              "name": "column_inertia",
+              "description": "Second moment of area of one column.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "I_c",
+              "unit": "m**4",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "m**4"
+              },
+              "symbol_latex": "I_c"
+            },
+            {
+              "name": "column_height",
+              "description": "Height of the columns to calculate with.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "h",
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "m"
+              },
+              "symbol_latex": "h"
+            },
+            {
+              "name": "column_spacing",
+              "description": "Distance between the centres of the two columns.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "s",
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "m"
+              },
+              "symbol_latex": "s"
+            },
+            {
+              "name": "distance",
+              "description": "Distance from the plane of the frame to the centre of gravity of the slab.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "l_0",
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "m"
+              },
+              "symbol_latex": "l_0"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 40
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Elastic modulus of the concrete.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_c"
+        },
+        {
+          "name": "sliding_stiffness",
+          "description": "Stiffness of the ground against sliding of the base slab, or of the piles.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K_x",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "K_x"
+        },
+        {
+          "name": "rocking_stiffness",
+          "description": "Stiffness of the ground against rocking of the base slab, or of the piles.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K_φ",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "K_{\\varphi}"
+        },
+        {
+          "name": "total_height",
+          "description": "Height from the underside of the base slab to the top of the top slab.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_4",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h_{4}"
+        },
+        {
+          "name": "machine_mass",
+          "description": "Mass of all machines on the slab.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_m",
+          "unit": "t",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "t"
+          },
+          "symbol_latex": "m_m"
+        },
+        {
+          "name": "slab_mass",
+          "description": "Mass of the top slab with its beams.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_s",
+          "unit": "t",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "t"
+          },
+          "symbol_latex": "m_s"
+        },
+        {
+          "name": "column_mass",
+          "description": "Mass of all columns. 0.3 times of it moves with the slab.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_c",
+          "unit": "t",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "t"
+          },
+          "symbol_latex": "m_c"
+        },
+        {
+          "name": "slab_length",
+          "description": "Size of the top slab at right angles to the force.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_d",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l_d"
+        },
+        {
+          "name": "control_distance",
+          "description": "Horizontal distance from the centre of gravity of the slab to the point that is checked, at right angles to the force.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_ψ",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "l_{\\psi}"
+        },
+        {
+          "name": "allowed_displacement",
+          "description": "Allowed vibration displacement.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "[u]",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "um"
+          },
+          "symbol_latex": "[u]"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "displacement",
+          "description": "Vibration displacement at the checked point.",
+          "unit": "um",
+          "symbol": "u",
+          "symbol_latex": "u"
+        },
+        {
+          "name": "slab_displacement",
+          "description": "Vibration displacement of the centre of the slab.",
+          "unit": "um",
+          "symbol": "u_x",
+          "symbol_latex": "u_{x}"
+        },
+        {
+          "name": "twist",
+          "description": "Vibration angle of the slab.",
+          "unit": "rad",
+          "symbol": "u_ψ",
+          "symbol_latex": "u_{\\psi}"
+        },
+        {
+          "name": "sliding_frequency",
+          "description": "Natural frequency of the sideways movement.",
+          "unit": "Hz",
+          "symbol": "f_x",
+          "symbol_latex": "f_{x}"
+        },
+        {
+          "name": "twisting_frequency",
+          "description": "Natural frequency of the twisting.",
+          "unit": "Hz",
+          "symbol": "f_ψ",
+          "symbol_latex": "f_{\\psi}"
+        },
+        {
+          "name": "total_stiffness",
+          "description": "Sideways stiffness of frames and ground together.",
+          "unit": "kN/m",
+          "symbol": "K_sx",
+          "symbol_latex": "K_{sx}"
+        },
+        {
+          "name": "frame_stiffness",
+          "description": "Sideways stiffness of all frames.",
+          "unit": "kN/m",
+          "symbol": "ΣK_x",
+          "symbol_latex": "\\Sigma K_x"
+        },
+        {
+          "name": "twisting_stiffness",
+          "description": "Stiffness of the frames against twisting.",
+          "unit": "kN*m",
+          "symbol": "K_sψ",
+          "symbol_latex": "K_{s\\psi}"
+        },
+        {
+          "name": "moving_mass",
+          "description": "Mass that moves with the slab.",
+          "unit": "t",
+          "symbol": "m_e",
+          "symbol_latex": "m_e"
+        },
+        {
+          "name": "utilization",
+          "description": "Displacement over the limit.",
+          "unit": "percent",
+          "symbol": "r_u",
+          "symbol_latex": "r_u"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "δ = h·I_b/(0.9·s·I_c)",
+          "latex": "\\delta = \\frac{h\\,I_b}{0.9\\,s\\,I_c}"
+        },
+        {
+          "text": "K_xj = 12·E_c·I_c/h³·(1 + 6·δ)/(2 + 3·δ)",
+          "latex": "K_{xj} = \\frac{12\\,E_c\\,I_c}{h^3}\\cdot\\frac{1 + 6\\,\\delta}{2 + 3\\,\\delta}"
+        },
+        {
+          "text": "K_sx = 1/(1/K_x + h_4²/K_φ + 1/ΣK_xj), K_sψ = Σ K_xj·l_0²",
+          "latex": "K_{sx} = \\frac{1}{\\frac{1}{K_x} + \\frac{h_4^2}{K_\\varphi} + \\frac{1}{\\sum K_{xj}}},\\quad K_{s\\psi} = \\sum K_{xj}\\,l_0^2"
+        },
+        {
+          "text": "m_e = m_m + m_s + 0.3·m_c, J_w = 0.1·m_e·l_d²",
+          "latex": "m_e = m_m + m_s + 0.3\\,m_c,\\quad J_w = 0.1\\,m_e\\,l_d^2"
+        },
+        {
+          "text": "ω_x = √(K_sx/m_e), ω_ψ = √(K_sψ/J_w), ω = 2·π·n/60",
+          "latex": "\\omega_x = \\sqrt{\\frac{K_{sx}}{m_e}},\\quad \\omega_\\psi = \\sqrt{\\frac{K_{s\\psi}}{J_w}},\\quad \\omega = \\frac{2\\,\\pi\\,n}{60}"
+        },
+        {
+          "text": "u_x = F_v/K_sx/√((1 − ω²/ω_x²)² + ω²/(64·ω_x²))",
+          "latex": "u_x = \\frac{F_v}{K_{sx}\\,\\sqrt{\\left(1 - \\frac{\\omega^2}{\\omega_x^2}\\right)^2 + \\frac{\\omega^2}{64\\,\\omega_x^2}}}"
+        },
+        {
+          "text": "u_ψ = F_v·l_ψ/(2·K_sψ)/√((1 − ω²/ω_ψ²)² + ω²/(64·ω_ψ²))",
+          "latex": "u_\\psi = \\frac{F_v\\,l_\\psi}{2\\,K_{s\\psi}\\,\\sqrt{\\left(1 - \\frac{\\omega^2}{\\omega_\\psi^2}\\right)^2 + \\frac{\\omega^2}{64\\,\\omega_\\psi^2}}}"
+        },
+        {
+          "text": "u = u_x + u_ψ·l_ψ",
+          "latex": "u = u_x + u_\\psi\\,l_\\psi"
+        }
+      ],
+      "assumptions": [
+        "The top slab is stiff in its plane and all columns are fixed at the base slab.",
+        "The standard prints I_b in the formula for K_sψ. The statics of a portal frame gives I_c, as in the formula for one frame, and I_c is used here.",
+        "The standard says the moving mass is all machines, the top slab and 0.3 times the columns; its sentence can also be read with 0.3 for the slab. The slab moves in full, so its whole mass counts."
+      ],
+      "limitations": [
+        "Follows GB 50040-2020, 4.3.2 and 4.3.3, with a damping ratio of 1/16 as the formulas have it.",
+        "Run it once for each horizontal direction with the frames of that direction.",
+        "The two displacements are added although they may not peak at the same time.",
+        "Not for turbine foundations; see C-8203.",
+        "The strength of beams and columns is not checked."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50040-2020, Standard for design of dynamic machine foundation",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2020,
+          "section": "4.3.2 and 4.3.3",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/0a9bebbd27.html",
+          "note": "Vibration of the top slab. Read from a public full-text copy."
+        },
+        {
+          "title": "Own derivation from statics",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Balance of forces and moments; no coefficient of a code is used."
+        }
+      ],
+      "related": [
+        "mechanical/C-8203",
+        "mechanical/C-8206",
+        "mechanical/C-8104"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/C-8207.yaml"
+      },
+      "name_zh": "电动机框架式基础：水平振动（GB 50040）",
+      "keywords": [
+        "大电机 框架基础 横向振动",
+        "电机基础振多大",
+        "big motor slab shakes sideways",
+        "motor foundation",
+        "frame foundation",
+        "table-top foundation",
+        "horizontal vibration",
+        "twisting vibration",
+        "frame stiffness",
+        "natural frequency",
+        "electric motor",
+        "top slab",
+        "电机基础",
+        "框架式基础",
+        "顶板水平振动",
+        "横向水平刚度",
+        "抗扭刚度",
+        "固有频率",
+        "电动机基础",
+        "GB 50040",
+        "cross frames slab twisting stiffness motor displacement",
+        "横向框架 扭转刚度 电机基础 振动位移"
+      ],
+      "group": "foundation-machines",
+      "slug": "c-8207-motor-frame-foundation",
+      "guidance": "Use this for a large motor on a slab with several cross frames. The motor pushes the slab sideways, so it moves and turns. The result gives how far a point on the slab moves.",
+      "updated": "2026-12-24T00:26:28+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 532,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/532"
+            }
+          ]
+        }
+      ],
+      "featured_case": "C-8207-V1"
+    },
+    {
       "id": "mechanical/C-8301",
       "name": "Vibration of a forging hammer foundation (GB 50040)",
       "version": "1.0.0",
@@ -166418,6 +169100,941 @@
         }
       ],
       "featured_case": "C-8307-V1"
+    },
+    {
+      "id": "mechanical/C-8401",
+      "name": "Crusher foundation: ground pressure and sizes of the walls and slabs (GB 50040)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Mean ground pressure below a crusher with the vibration load, and the least thickness of the walls, the top slab and the raft of a wall foundation, to GB 50040-2020, 8.1.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "crusher",
+          "description": "Kind of crusher.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "hammer_or_impact",
+            "jaw_cone_or_other"
+          ]
+        },
+        {
+          "name": "weight",
+          "description": "Weight of crusher, foundation and soil on it, characteristic value.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G_k",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "G_k"
+        },
+        {
+          "name": "exciting_force",
+          "description": "Exciting force of the crusher, from the maker.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_v",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "F_v"
+        },
+        {
+          "name": "base_area",
+          "description": "Area of the base.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "load_factor",
+          "description": "Vibration load on the ground over the exciting force, 3 to 4.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_v",
+          "unit": "1",
+          "range": {
+            "hard_min": 3.0,
+            "hard_min_exclusive": false,
+            "hard_max": 4.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 4.0,
+            "reason": "upper end of the range in the standard, on the safe side",
+            "unit": "1"
+          },
+          "symbol_latex": "k_v"
+        },
+        {
+          "name": "allowed_pressure",
+          "description": "Bearing capacity of the ground, reduced for the dynamic load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α_f·f_a",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "\\alpha_{f·f_a}"
+        },
+        {
+          "name": "wall_height",
+          "description": "Height of the walls, wall foundation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_w",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h_w"
+        },
+        {
+          "name": "walls",
+          "description": "Direction of the walls. along_force: all walls that take the main horizontal force run along it. across_force: walls also take a large force at right angles to them.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "along_force",
+            "across_force"
+          ],
+          "default": {
+            "value": "across_force",
+            "reason": "needs the thicker wall"
+          }
+        },
+        {
+          "name": "slab_span",
+          "description": "Span of the top slab between the walls.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_s",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l_{s}"
+        },
+        {
+          "name": "several_crushers",
+          "description": "yes for several crushers on one raft.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "most crushers stand alone"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "base_pressure",
+          "description": "Mean ground pressure with the vibration load.",
+          "unit": "kPa",
+          "symbol": "p_k",
+          "symbol_latex": "p_{k}"
+        },
+        {
+          "name": "static_pressure",
+          "description": "Mean ground pressure from the weight.",
+          "unit": "kPa",
+          "symbol": "p_G",
+          "symbol_latex": "p_{G}"
+        },
+        {
+          "name": "vibration_load",
+          "description": "Vibration load on the ground.",
+          "unit": "kN",
+          "symbol": "P_v",
+          "symbol_latex": "P_{v}"
+        },
+        {
+          "name": "utilization",
+          "description": "Pressure over bearing capacity.",
+          "unit": "percent",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Least thickness of the walls.",
+          "unit": "m",
+          "symbol": "t_w",
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "top_slab_thickness",
+          "description": "Least thickness of the top slab.",
+          "unit": "m",
+          "symbol": "t_s",
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "raft_thickness",
+          "description": "Least thickness of the raft.",
+          "unit": "m",
+          "symbol": "t_r",
+          "symbol_latex": "t_r"
+        },
+        {
+          "name": "raft_cantilever",
+          "description": "Longest cantilever of a raft with this thickness.",
+          "unit": "m",
+          "symbol": "l_c",
+          "symbol_latex": "l_{c}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "p_k = (G_k + k_v·F_v)/A",
+          "latex": "p_k = \\frac{G_k + k_v\\,F_v}{A}"
+        },
+        {
+          "text": "t_w = max(0.4 m, h_w/6) along the force, max(0.5 m, h_w/4) across it",
+          "latex": "t_w = \\max\\left(0.4\\ \\text{m},\\ \\frac{h_w}{6}\\right) \\text{ along the force},\\quad \\max\\left(0.5\\ \\text{m},\\ \\frac{h_w}{4}\\right) \\text{ across it}"
+        },
+        {
+          "text": "t_s = max(0.5 m, l_s/6)",
+          "latex": "t_s = \\max\\left(0.5\\ \\text{m},\\ \\frac{l_s}{6}\\right)"
+        },
+        {
+          "text": "t_r = max(0.6 m, t_w), and 0.8 m or more for several crushers",
+          "latex": "t_r = \\max(0.6\\ \\text{m},\\ t_w) \\text{, and 0.8 m or more for several crushers}"
+        },
+        {
+          "text": "l_c = 2.5·t_r",
+          "latex": "l_c = 2.5\\,t_r"
+        }
+      ],
+      "assumptions": [
+        "T",
+        "h",
+        "e",
+        " ",
+        "v",
+        "i",
+        "b",
+        "r",
+        "a",
+        "t",
+        "i",
+        "o",
+        "n",
+        " ",
+        "l",
+        "o",
+        "a",
+        "d",
+        " ",
+        "a",
+        "c",
+        "t",
+        "s",
+        " ",
+        "d",
+        "o",
+        "w",
+        "n",
+        "w",
+        "a",
+        "r",
+        "d",
+        " ",
+        "o",
+        "n",
+        " ",
+        "t",
+        "h",
+        "e",
+        " ",
+        "w",
+        "h",
+        "o",
+        "l",
+        "e",
+        " ",
+        "b",
+        "a",
+        "s",
+        "e",
+        "."
+      ],
+      "limitations": [
+        "Follows GB 50040-2020, 8.1.5 and 8.1.6.",
+        "Moments on the base and the vibration itself are not checked. For the vibration see C-8101 and C-8103; a wall foundation counts as a block (8.1.3).",
+        "The thickness must also leave room for the anchor bolts.",
+        "A cantilever of the top slab is at most 1.5 m long and at least 0.2 m thick, 0.5 m if it carries a machine.",
+        "Not for a crusher on rock anchors or on springs."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50040-2020, Standard for design of dynamic machine foundation",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2020,
+          "section": "8.1.5 and 8.1.6",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/0a9bebbd27.html",
+          "note": "Vibration load on the ground, sizes of walls, top slab and raft. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/C-8110",
+        "mechanical/C-8101",
+        "mechanical/C-8103"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/C-8401.yaml"
+      },
+      "name_zh": "破碎机基础：地基压力与墙、板尺寸（GB 50040）",
+      "keywords": [
+        "碎石机 墙厚",
+        "破碎机下面的墙",
+        "walls below a stone crusher",
+        "crusher foundation",
+        "jaw crusher",
+        "hammer crusher",
+        "impact crusher",
+        "wall foundation",
+        "ground pressure",
+        "vibration load",
+        "raft thickness",
+        "破碎机基础",
+        "锤式破碎机",
+        "颚式破碎机",
+        "反击式破碎机",
+        "墙式基础",
+        "振动荷载",
+        "高厚比",
+        "筏板厚度",
+        "基底压力",
+        "GB 50040",
+        "jaw crusher hammer crusher foundation vibration load raft",
+        "颚式破碎机 锤式破碎机 基础 扰力 底板"
+      ],
+      "group": "foundation-machines",
+      "slug": "c-8401-crusher-foundation",
+      "guidance": "Use this for a machine that breaks stone. The result gives the pressure on the soil. It also gives the least sizes of the walls and slabs below the machine.",
+      "updated": "2026-12-24T00:26:28+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 532,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/532"
+            }
+          ]
+        }
+      ],
+      "featured_case": "C-8401-V1"
+    },
+    {
+      "id": "mechanical/C-8402",
+      "name": "Mill foundation: ground pressure with the push of the grinding balls (GB 50040)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Ground pressure below the foundation of a horizontal mill, with the overturning moment from the grinding media that are lifted on one side, to GB 50040-2020, 8.2.7.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "media_weight",
+          "description": "Weight of all grinding media in the mill.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_r",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "W_r"
+        },
+        {
+          "name": "bearing_height",
+          "description": "Height of the centre of the end bearings above the base.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_r",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h_r"
+        },
+        {
+          "name": "weight",
+          "description": "Weight of mill, filling, foundation and soil on it.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G_k",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "G_k"
+        },
+        {
+          "name": "base_width",
+          "description": "Width of the base at right angles to the axis of the mill.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "base_length",
+          "description": "Length of the base along the axis of the mill.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "other_moment",
+          "description": "Further moment about the axis of the mill, in the same sense.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_0",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no other moment",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{0}"
+        },
+        {
+          "name": "allowed_pressure",
+          "description": "Bearing capacity of the ground, reduced for the dynamic load. The largest pressure may be 1.2 times as high.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α_f·f_a",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "\\alpha_{f·f_a}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "horizontal_push",
+          "description": "Equivalent horizontal push of the grinding media.",
+          "unit": "kN",
+          "symbol": "P_x",
+          "symbol_latex": "P_{x}"
+        },
+        {
+          "name": "moment",
+          "description": "Overturning moment at the base.",
+          "unit": "kN*m",
+          "symbol": "M_k",
+          "symbol_latex": "M_{k}"
+        },
+        {
+          "name": "mean_pressure",
+          "description": "Mean ground pressure.",
+          "unit": "kPa",
+          "symbol": "p_k",
+          "symbol_latex": "p_{k}"
+        },
+        {
+          "name": "largest_pressure",
+          "description": "Largest ground pressure.",
+          "unit": "kPa",
+          "symbol": "p_max",
+          "symbol_latex": "p_{max}"
+        },
+        {
+          "name": "smallest_pressure",
+          "description": "Smallest ground pressure.",
+          "unit": "kPa",
+          "symbol": "p_min",
+          "symbol_latex": "p_{min}"
+        },
+        {
+          "name": "eccentricity",
+          "description": "Distance of the resultant from the centre.",
+          "unit": "m",
+          "symbol": "e",
+          "symbol_latex": "e"
+        },
+        {
+          "name": "overturning_safety",
+          "description": "Weight times half the width over the moment.",
+          "unit": "1",
+          "symbol": "F_o",
+          "symbol_latex": "F_{o}"
+        },
+        {
+          "name": "utilization",
+          "description": "Pressure over bearing capacity.",
+          "unit": "percent",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "P_x = 0.15·W_r",
+          "latex": "P_x = 0.15\\,W_r"
+        },
+        {
+          "text": "M_k = P_x·h_r + M_0",
+          "latex": "M_k = P_x\\,h_r + M_0"
+        },
+        {
+          "text": "p_max, p_min = G_k/(b·l) ± 6·M_k/(l·b²) as long as e = M_k/G_k ≤ b/6",
+          "latex": "p_{max},\\ p_{min} = \\frac{G_k}{b\\,l} \\pm \\frac{6\\,M_k}{l\\,b^2} \\text{ as long as } e = \\frac{M_k}{G_k} \\le \\frac{b}{6}"
+        },
+        {
+          "text": "p_max = 2·G_k/(3·l·(b/2 − e)) if e > b/6",
+          "latex": "p_{max} = \\frac{2\\,G_k}{3\\,l\\left(\\frac{b}{2} - e\\right)} \\text{ if } e > \\frac{b}{6}"
+        }
+      ],
+      "assumptions": [
+        "The push acts at the centre of the end bearings, at right angles to the axis of the mill.",
+        "The weight acts at the centre of the base and the ground pressure is linear."
+      ],
+      "limitations": [
+        "Follows GB 50040-2020, 8.2.7.",
+        "Low and medium speed mills on a block or on walls need no check of the vibration if nothing sensitive stands near (8.2.4).",
+        "The gear force of the pinion is not part of the 15 %; enter its moment as other_moment.",
+        "If auxiliary machines make the foundation longer on one side, the pressure below the mill must not exceed the mean (8.2.2)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50040-2020, Standard for design of dynamic machine foundation",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2020,
+          "section": "8.2.7 and Figure 8.2.7",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/0a9bebbd27.html",
+          "note": "Moment from the grinding media, 15 % of their weight. Read from a public full-text copy."
+        },
+        {
+          "title": "Own derivation from statics",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Balance of forces and moments; no coefficient of a code is used."
+        }
+      ],
+      "related": [
+        "mechanical/C-8401",
+        "mechanical/C-8110",
+        "mechanical/C-3001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/C-8402.yaml"
+      },
+      "name_zh": "磨机基础：研磨体水平力与地基压力（GB 50040）",
+      "keywords": [
+        "钢球 推力 基础",
+        "球磨机推力",
+        "balls of a mill push on its foundation",
+        "mill foundation",
+        "ball mill",
+        "rod mill",
+        "tube mill",
+        "grinding media",
+        "overturning moment",
+        "ground pressure",
+        "horizontal mill",
+        "磨机基础",
+        "球磨机",
+        "棒磨机",
+        "管磨机",
+        "碾磨体",
+        "倾覆力矩",
+        "基底压力",
+        "卧式磨机",
+        "GB 50040",
+        "grinding mill foundation overturning ground pressure",
+        "磨机 基础 倾覆 地基压力"
+      ],
+      "group": "foundation-machines",
+      "slug": "c-8402-mill-foundation",
+      "guidance": "Use this for a mill that grinds with steel balls. The balls lift to one side and push the foundation sideways. The result gives the pressure on the soil at both edges.",
+      "updated": "2026-12-24T00:26:28+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 532,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/532"
+            }
+          ]
+        }
+      ],
+      "featured_case": "C-8402-V1"
+    },
+    {
+      "id": "mechanical/C-8403",
+      "name": "Foundation of a shaking table: weight and proportions (GB 50040)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Checks the block below a hydraulic or an electrodynamic vibration test table: its weight against the exciting force, its thickness and the ratios of its sides, to GB 50040-2020, chapter 9.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "table",
+          "description": "Kind of table. hydraulic_vertical: hydraulic with vertical force only, such as a road simulator. hydraulic_several_directions: earthquake simulator or multi-axis table. electrodynamic_vertical and electrodynamic_horizontal: electrodynamic shaker with vibration isolation, by the direction of its force.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "hydraulic_vertical",
+            "hydraulic_several_directions",
+            "electrodynamic_vertical",
+            "electrodynamic_horizontal"
+          ]
+        },
+        {
+          "name": "exciting_force",
+          "description": "Largest exciting force; for several directions the largest total force.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_v",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "F_v"
+        },
+        {
+          "name": "length_along_force",
+          "description": "Side of the base along the horizontal force, or any side.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "other_length",
+          "description": "Other side of the base.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the block.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "unit_weight",
+          "description": "Unit weight of the concrete.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_c",
+          "unit": "kN/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m**3"
+          },
+          "default": {
+            "value": 24.0,
+            "reason": "plain value on the low side, so the weight is not too high",
+            "unit": "kN/m**3"
+          },
+          "symbol_latex": "\\gamma_c"
+        },
+        {
+          "name": "soil_class",
+          "description": "Class of the ground in GB 50040: 1 for the stiffest, 4 for soft soil.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ]
+        },
+        {
+          "name": "dynamic_factor",
+          "description": "Factor for the response of the tested object. For a road simulator that acts through tyres the standard gives 1.25.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\beta_d"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "block_weight",
+          "description": "Weight of the block.",
+          "unit": "kN",
+          "symbol": "G",
+          "symbol_latex": "G"
+        },
+        {
+          "name": "needed_weight",
+          "description": "Least weight of the block.",
+          "unit": "kN",
+          "symbol": "G_min",
+          "symbol_latex": "G_{min}"
+        },
+        {
+          "name": "weight_ratio",
+          "description": "Weight over exciting force.",
+          "unit": "1",
+          "symbol": "r_G",
+          "symbol_latex": "r_{G}"
+        },
+        {
+          "name": "weight_utilization",
+          "description": "Needed over given weight.",
+          "unit": "percent",
+          "symbol": "η_G",
+          "symbol_latex": "\\eta_G"
+        },
+        {
+          "name": "needed_thickness",
+          "description": "Least thickness for this base area.",
+          "unit": "m",
+          "symbol": "h_min",
+          "symbol_latex": "h_{min}"
+        },
+        {
+          "name": "side_ratio",
+          "description": "Long side over short side.",
+          "unit": "1",
+          "symbol": "r_s",
+          "symbol_latex": "r_s"
+        },
+        {
+          "name": "thickness_ratio",
+          "description": "Thickness over short side.",
+          "unit": "1",
+          "symbol": "r_h",
+          "symbol_latex": "r_{h}"
+        },
+        {
+          "name": "design_force",
+          "description": "Vibration load for the calculation of the movement.",
+          "unit": "kN",
+          "symbol": "P_v",
+          "symbol_latex": "P_{v}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "G = γ_c·a·b·h",
+          "latex": "G = \\gamma_c\\,a\\,b\\,h"
+        },
+        {
+          "text": "G_min = 10·F_v (hydraulic, vertical), 15·F_v (hydraulic, several directions), 3.5·F_v (electrodynamic)",
+          "latex": "G_{min} = 10\\,F_v \\text{ (hydraulic, vertical)},\\ 15\\,F_v \\text{ (hydraulic, several directions)},\\ 3.5\\,F_v \\text{ (electrodynamic)}"
+        },
+        {
+          "text": "h_min = max(2.0 m or 1.0 m, G_min/(γ_c·a·b))",
+          "latex": "h_{min} = \\max\\left(2.0\\ \\text{m or}\\ 1.0\\ \\text{m},\\ \\frac{G_{min}}{\\gamma_c\\,a\\,b}\\right)"
+        },
+        {
+          "text": "r_s = max(a, b)/min(a, b), r_h = h/min(a, b), P_v = β_d·F_v",
+          "latex": "r_s = \\frac{\\max(a, b)}{\\min(a, b)},\\quad r_h = \\frac{h}{\\min(a, b)},\\quad P_v = \\beta_d\\,F_v"
+        }
+      ],
+      "assumptions": [
+        "The block is a full rectangle.",
+        "For tables with several directions the standard prints that both ratios must not be below 1.5. With sides that are not shorter than the thickness this cannot be met, so 1.5 is taken as the upper limit, like the 2.0 for the column type."
+      ],
+      "limitations": [
+        "Follows GB 50040-2020, 9.1.9 and 9.2.6.",
+        "The rules replace no calculation of the vibration. Use C-8101 to C-8103 with the force P_v and compare with the limits of the maker.",
+        "The factor for a test object that comes into resonance must be found from the test plan.",
+        "Keep a joint of 50 mm or more around the block."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50040-2020, Standard for design of dynamic machine foundation",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2020,
+          "section": "9.1.1, 9.1.9 and 9.2.6",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/0a9bebbd27.html",
+          "note": "Vibration load, weight, thickness and ratios of the block. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/C-8101",
+        "mechanical/C-8103",
+        "mechanical/C-8108"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/C-8403.yaml"
+      },
+      "name_zh": "振动台基础：重量与尺寸比例（GB 50040）",
+      "keywords": [
+        "振动台下面的混凝土块",
+        "block below a shaking table",
+        "shaking table",
+        "vibration test table",
+        "shaker foundation",
+        "earthquake simulator",
+        "road simulator",
+        "electrodynamic shaker",
+        "reaction mass",
+        "block foundation",
+        "振动台基础",
+        "液压振动台",
+        "电动振动台",
+        "地震模拟振动台",
+        "道路模拟试验机",
+        "激振力",
+        "基础重量",
+        "反力质量",
+        "GB 50040",
+        "hydraulic shaker electrodynamic reaction mass block",
+        "液压振动台 电动振动台 基础 质量比"
+      ],
+      "group": "foundation-machines",
+      "slug": "c-8403-shaking-table-foundation",
+      "guidance": "Use this for the block below a table that shakes things for a test. The block must be much heavier than the force of the table. The result gives the weight and the thickness that you need.",
+      "updated": "2026-12-24T00:26:28+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 532,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/532"
+            }
+          ]
+        }
+      ],
+      "featured_case": "C-8403-V1"
     },
     {
       "id": "mechanical/C-8404",
@@ -176315,6 +179932,968 @@
         }
       ],
       "featured_case": "C-9205-V1"
+    },
+    {
+      "id": "mechanical/C-9206",
+      "name": "Footing on permafrost: thaw depth and thaw settlement (JGJ 118)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Design thaw depth and least depth of a footing in permafrost, and the settlement when the frozen soil below a footing thaws, layer by layer with the ice in it, to JGJ 118-2011, 5.2 and 6.3.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "region",
+          "description": "Region, for the standard thaw depth if there is no measurement.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "northeast",
+            "qinghai",
+            "tibet"
+          ]
+        },
+        {
+          "name": "thawing_index",
+          "description": "Thawing index of the air, mean of 10 years or more: sum of the mean monthly temperatures above zero, in °C·month.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ΣT_m",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\Sigma T_m"
+        },
+        {
+          "name": "latitude",
+          "description": "Latitude of the site, if the index is not known.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_a",
+          "unit": "deg",
+          "range": {
+            "hard_min": 18.0,
+            "hard_min_exclusive": false,
+            "hard_max": 54.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "L_{a}"
+        },
+        {
+          "name": "elevation",
+          "description": "Elevation of the site, if the index is not known.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "standard_thaw_depth",
+          "description": "Standard thaw depth, if it was measured.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z_0",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "z_0"
+        },
+        {
+          "name": "soil",
+          "description": "Soil of the active layer.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "clay",
+            "fine_sand_or_silt",
+            "medium_to_gravelly_sand",
+            "gravel_or_cobble"
+          ]
+        },
+        {
+          "name": "thaw_class",
+          "description": "Class of the thaw settlement of this soil.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "none",
+            "weak",
+            "medium",
+            "strong",
+            "collapse"
+          ]
+        },
+        {
+          "name": "terrain",
+          "description": "Form of the ground.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "flat",
+            "shady_slope",
+            "sunny_slope"
+          ],
+          "default": {
+            "value": "sunny_slope",
+            "reason": "deepest thaw, on the safe side"
+          }
+        },
+        {
+          "name": "cover",
+          "description": "Cover of the ground.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "bare",
+            "peat_or_grass"
+          ],
+          "default": {
+            "value": "bare",
+            "reason": "deepest thaw, on the safe side"
+          }
+        },
+        {
+          "name": "design_grade",
+          "description": "Design grade of the foundation in GB 50007: A, B or C.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ],
+          "default": {
+            "value": "B",
+            "reason": "1 m more than grade C, on the safe side"
+          }
+        },
+        {
+          "name": "layers",
+          "description": "Soil that thaws, layers from the underside of the footing down.",
+          "kind": "table",
+          "required": false,
+          "row_fields": [
+            {
+              "name": "thickness",
+              "description": "Thickness of the layer.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "h",
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "m"
+              },
+              "symbol_latex": "h"
+            },
+            {
+              "name": "thaw_strain",
+              "description": "Thaw settlement without load.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "δ_0",
+              "unit": "percent",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "percent"
+              },
+              "symbol_latex": "\\delta_0"
+            },
+            {
+              "name": "compressibility",
+              "description": "Coefficient of volume compressibility of the thawed soil.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "m_v",
+              "unit": "1/MPa",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "1/MPa"
+              },
+              "symbol_latex": "m_{v}"
+            },
+            {
+              "name": "ice_thickness",
+              "description": "Mean thickness of the ice layers in it. Counted from 10 mm.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "Δ_i",
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "mm"
+              },
+              "symbol_latex": "\\Delta_i"
+            },
+            {
+              "name": "unit_weight",
+              "description": "Unit weight of the soil.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "γ",
+              "unit": "kN/m**3",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "kN/m**3"
+              },
+              "symbol_latex": "\\gamma"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 60
+        },
+        {
+          "name": "base_shape",
+          "description": "Shape of the base.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "rectangle",
+            "circle"
+          ],
+          "default": {
+            "value": "rectangle",
+            "reason": "most footings"
+          }
+        },
+        {
+          "name": "base_width",
+          "description": "Short side or diameter of the base.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "base_length",
+          "description": "Long side of the base. Without it the base is square.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "added_pressure",
+          "description": "Added pressure below the base.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_0",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_0"
+        },
+        {
+          "name": "overburden",
+          "description": "Pressure of the soil above the level of the base.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_c0",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "nothing above the base",
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{c0}"
+        },
+        {
+          "name": "allowed_settlement",
+          "description": "Allowed settlement (GB 50007).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_y",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "S_y"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "design_thaw_depth",
+          "description": "Design thaw depth.",
+          "unit": "m",
+          "symbol": "z_d",
+          "symbol_latex": "z_{d}"
+        },
+        {
+          "name": "least_footing_depth",
+          "description": "Least depth of the footing below the ground for a soil that stays frozen.",
+          "unit": "m",
+          "symbol": "d_min",
+          "symbol_latex": "d_{min}"
+        },
+        {
+          "name": "standard_depth",
+          "description": "Standard thaw depth.",
+          "unit": "m",
+          "symbol": "z_0",
+          "symbol_latex": "z_0"
+        },
+        {
+          "name": "used_thawing_index",
+          "description": "Thawing index that is used, in °C·month.",
+          "unit": "1",
+          "symbol": "ΣT_m",
+          "symbol_latex": "\\Sigma T_m"
+        },
+        {
+          "name": "settlement",
+          "description": "Settlement of the footing when the soil has thawed.",
+          "unit": "mm",
+          "symbol": "S",
+          "symbol_latex": "S"
+        },
+        {
+          "name": "thaw_part",
+          "description": "Part from the thaw itself.",
+          "unit": "mm",
+          "symbol": "S_1",
+          "symbol_latex": "S_1"
+        },
+        {
+          "name": "weight_part",
+          "description": "Part from the weight of the soil.",
+          "unit": "mm",
+          "symbol": "S_2",
+          "symbol_latex": "S_2"
+        },
+        {
+          "name": "load_part",
+          "description": "Part from the footing.",
+          "unit": "mm",
+          "symbol": "S_3",
+          "symbol_latex": "S_3"
+        },
+        {
+          "name": "ice_part",
+          "description": "Part from the ice layers.",
+          "unit": "mm",
+          "symbol": "S_4",
+          "symbol_latex": "S_{4}"
+        },
+        {
+          "name": "thawed_depth",
+          "description": "Depth of all layers.",
+          "unit": "m",
+          "symbol": "H_u",
+          "symbol_latex": "H_{u}"
+        },
+        {
+          "name": "utilization",
+          "description": "Settlement over allowed settlement.",
+          "unit": "percent",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "z_0 = 0.134·√ΣT_m + 0.882 in the northeast, 0.195·√ΣT_m + 0.882 in Qinghai and Tibet",
+          "latex": "z_0 = 0.134\\,\\sqrt{\\Sigma T_m} + 0.882 \\text{ in the northeast},\\quad 0.195\\,\\sqrt{\\Sigma T_m} + 0.882 \\text{ in Qinghai and Tibet}"
+        },
+        {
+          "text": "northeast: ΣT_m = (7532.8 − 90.96·L_a − 93.57·H/100)/30",
+          "latex": "\\text{northeast: } \\Sigma T_m = \\frac{7532.8 - 90.96\\,L_a - 93.57\\,H/100}{30}"
+        },
+        {
+          "text": "Qinghai: ΣT_m = (10722.7 − 141.25·L_a − 114.00·H/100)/30",
+          "latex": "\\text{Qinghai: } \\Sigma T_m = \\frac{10722.7 - 141.25\\,L_a - 114.00\\,H/100}{30}"
+        },
+        {
+          "text": "Tibet: ΣT_m = (9757.7 − 71.81·L_a − 140.48·H/100)/30",
+          "latex": "\\text{Tibet: } \\Sigma T_m = \\frac{9757.7 - 71.81\\,L_a - 140.48\\,H/100}{30}"
+        },
+        {
+          "text": "z_d = z_0·ψ_s·ψ_w·ψ_t·ψ_c, d_min = z_d + 1 m, grade C: z_d",
+          "latex": "z_d = z_0\\,\\psi_s\\,\\psi_w\\,\\psi_t\\,\\psi_c,\\quad d_{min} = z_d + 1\\ \\text{m, grade C: } z_d"
+        },
+        {
+          "text": "p_0i = (α_i + α_(i−1))/2·p_0",
+          "latex": "p_{0i} = \\frac{\\alpha_i + \\alpha_{i-1}}{2}\\,p_0"
+        },
+        {
+          "text": "S = Σ δ_0·(h − Δ_i) + Σ m_v·(h − Δ_i)·p_ci + Σ m_v·(h − Δ_i)·p_0i + Σ Δ_i",
+          "latex": "S = \\sum \\delta_0\\,(h - \\Delta_i) + \\sum m_v\\,(h - \\Delta_i)\\,p_{ci} + \\sum m_v\\,(h - \\Delta_i)\\,p_{0i} + \\sum \\Delta_i"
+        }
+      ],
+      "assumptions": [
+        "p_ci is the pressure of the soil at the middle of the layer.",
+        "The frozen soil below the thaw front does not give way, so the stress factors of Table 6.3.3 hold at the front.",
+        "Between the columns of the table a straight line is used; above l/b = 10 the strip."
+      ],
+      "limitations": [
+        "Follows JGJ 118-2011, 5.2.2, 5.2.3, 6.3.2 and 6.3.3.",
+        "How deep the ground thaws below a heated building is not worked out here (Appendix B of the code).",
+        "Take the thaw strain and the compressibility from tests, or from Appendix G of the code.",
+        "A footing in soil that is kept frozen must also reach 0.5 m below the final top of the permafrost if that is known.",
+        "If a part of the soil is thawed before building, give it a thaw strain and ice of zero."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "JGJ 118-2011, Code for design of soil and foundation of buildings in frozen soil region",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2011,
+          "section": "5.2.2, 5.2.3, 6.3.2, 6.3.3 and Table 6.3.3",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/bd6d39cf04.html",
+          "note": "Thaw depth and settlement of thawing ground. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/C-9207",
+        "mechanical/C-3001",
+        "mechanical/C-1101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/C-9206.yaml"
+      },
+      "name_zh": "多年冻土上的基础：融深与融沉（JGJ 118）",
+      "keywords": [
+        "冻土上的暖房子",
+        "房子 冻土 沉降",
+        "warm house sinks into frozen ground",
+        "permafrost",
+        "thaw depth",
+        "thaw settlement",
+        "active layer",
+        "frozen ground",
+        "footing depth",
+        "ice lens",
+        "thawing index",
+        "多年冻土",
+        "融深",
+        "融沉",
+        "融化下沉",
+        "冻土地基",
+        "基础埋深",
+        "融化指数",
+        "冰夹层",
+        "JGJ 118",
+        "thaw depth thawing index latitude elevation Qinghai Tibet",
+        "融化指数 纬度 海拔 青藏高原 融深"
+      ],
+      "group": "foundation-ground-treatment",
+      "slug": "c-9206-permafrost-thaw-settlement",
+      "guidance": "Use this for a building on ground that is frozen all year. A warm building thaws the ground and then sinks. The result gives how deep the ground thaws and how far the footing sinks.",
+      "updated": "2026-12-24T00:26:28+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 532,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/532"
+            }
+          ]
+        }
+      ],
+      "featured_case": "C-9206-V1"
+    },
+    {
+      "id": "mechanical/C-9207",
+      "name": "Footing on frozen ground: pressure, and vents of the crawl space (JGJ 118)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Pressure below a footing in ground that is kept frozen, with the help of the soil frozen to its sides, and the area of the vents of a ventilated crawl space, to JGJ 118-2011, 6.2 and Appendix E.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "load",
+          "description": "Load of the building on the footing, characteristic value.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_k",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "F_k"
+        },
+        {
+          "name": "footing_weight",
+          "description": "Weight of the footing and of the soil on it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G_k",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "weight is part of the load",
+            "unit": "kN"
+          },
+          "symbol_latex": "G_k"
+        },
+        {
+          "name": "moment",
+          "description": "Moment at the underside of the footing.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_k",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "load at the centre",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{k}"
+        },
+        {
+          "name": "base_width",
+          "description": "Side of the base at right angles to the direction of the moment.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "base_length",
+          "description": "Side of the base in the direction of the moment.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "allowed_pressure",
+          "description": "Bearing capacity of the frozen soil, not corrected for width and depth.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_a",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "f_a"
+        },
+        {
+          "name": "adfreeze_strength",
+          "description": "Characteristic strength of the bond between frozen soil and the sides of the footing.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_ca",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no help from the sides",
+            "unit": "kPa"
+          },
+          "symbol_latex": "f_{ca}"
+        },
+        {
+          "name": "frozen_height",
+          "description": "Height of the sides of the footing that are frozen to the permafrost.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no help from the sides",
+            "unit": "m"
+          },
+          "symbol_latex": "h_b"
+        },
+        {
+          "name": "building_area",
+          "description": "Outer plan area of the ventilated foundation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "plan",
+          "description": "Plan of the building.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "rectangle",
+            "t_shape",
+            "u_shape",
+            "l_shape"
+          ]
+        },
+        {
+          "name": "vent_ratio",
+          "description": "Ventilation ratio of the heated building, Table E.0.2-1 of the code, 0.003 to 0.046.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu_1"
+        },
+        {
+          "name": "building_spacing_ratio",
+          "description": "Distance to the next building over the height of the building.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 3.0,
+            "reason": "close neighbours, on the safe side",
+            "unit": "1"
+          },
+          "symbol_latex": "r_s"
+        },
+        {
+          "name": "vent_cover",
+          "description": "Cover of the vents.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "louvre",
+            "wire_mesh"
+          ],
+          "default": {
+            "value": "louvre",
+            "reason": "needs the larger area"
+          }
+        },
+        {
+          "name": "wind_speed",
+          "description": "Mean wind speed in December.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "v"
+        },
+        {
+          "name": "years",
+          "description": "Number of years of the wind record.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "wind_variation",
+          "description": "Coefficient of variation of the December wind speeds.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "\\delta"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mean_pressure",
+          "description": "Mean pressure below the footing.",
+          "unit": "kPa",
+          "symbol": "p_k",
+          "symbol_latex": "p_{k}"
+        },
+        {
+          "name": "largest_pressure",
+          "description": "Largest pressure.",
+          "unit": "kPa",
+          "symbol": "p_max",
+          "symbol_latex": "p_{max}"
+        },
+        {
+          "name": "smallest_pressure",
+          "description": "Smallest pressure.",
+          "unit": "kPa",
+          "symbol": "p_min",
+          "symbol_latex": "p_{min}"
+        },
+        {
+          "name": "side_moment",
+          "description": "Moment that the frozen sides can take.",
+          "unit": "kN*m",
+          "symbol": "M_c",
+          "symbol_latex": "M_c"
+        },
+        {
+          "name": "moment_on_base",
+          "description": "Moment left for the base.",
+          "unit": "kN*m",
+          "symbol": "M_b",
+          "symbol_latex": "M_b"
+        },
+        {
+          "name": "utilization",
+          "description": "Pressure over bearing capacity, the worse of the two checks.",
+          "unit": "percent",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "vent_area",
+          "description": "Area of all vents, inlets and outlets together.",
+          "unit": "m**2",
+          "symbol": "A_v",
+          "symbol_latex": "A_v"
+        },
+        {
+          "name": "vent_rate",
+          "description": "Vent area over plan area.",
+          "unit": "1",
+          "symbol": "μ",
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "wind_factor",
+          "description": "Factor for the scatter of the wind speed.",
+          "unit": "1",
+          "symbol": "η_w",
+          "symbol_latex": "\\eta_w"
+        },
+        {
+          "name": "spacing_factor",
+          "description": "Factor for the wind shade of other buildings.",
+          "unit": "1",
+          "symbol": "η_n",
+          "symbol_latex": "\\eta_n"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "M_c = f_ca·h_b·L·(b + 0.5·L), M_b = max(M_k − M_c, 0)",
+          "latex": "M_c = f_{ca}\\,h_b\\,L\\,(b + 0.5\\,L),\\quad M_b = \\max(M_k - M_c,\\ 0)"
+        },
+        {
+          "text": "p_max, p_min = (F_k + G_k)/(b·L) ± 6·M_b/(b·L²)",
+          "latex": "p_{max},\\ p_{min} = \\frac{F_k + G_k}{b\\,L} \\pm \\frac{6\\,M_b}{b\\,L^2}"
+        },
+        {
+          "text": "p_k ≤ f_a, p_max ≤ 1.2·f_a",
+          "latex": "p_k \\le f_a,\\quad p_{max} \\le 1.2\\,f_a"
+        },
+        {
+          "text": "η_w = 1 − t_α·δ/√n",
+          "latex": "\\eta_w = 1 - \\frac{t_\\alpha\\,\\delta}{\\sqrt{n}}"
+        },
+        {
+          "text": "μ = η_f·η_n·μ_1·2·√(1 + η_b)/(v·η_w), louvres: η_b = 2, wire mesh: η_b = 0",
+          "latex": "\\mu = \\eta_f\\,\\eta_n\\,\\mu_1\\,\\frac{2\\,\\sqrt{1 + \\eta_b}}{v\\,\\eta_w} \\text{, louvres: } \\eta_b = 2 \\text{, wire mesh: } \\eta_b = 0"
+        },
+        {
+          "text": "A_v = A·μ",
+          "latex": "A_v = A\\,\\mu"
+        }
+      ],
+      "assumptions": [
+        "The bond acts on all four sides: up on one half and down on the other.",
+        "η_f is 1.00 for a rectangle, 1.12 for a T, 1.23 for a U and 1.28 for an L. η_n is 1.0 from a spacing of 5 heights, 1.2 at 4 and 1.5 up to 3, with straight lines between.",
+        "t_α is the Student factor for 95 %. For a number of years between two rows the smaller row is used, on the safe side."
+      ],
+      "limitations": [
+        "Follows JGJ 118-2011, 6.2.1, 6.2.2 and Appendix E.",
+        "The ground must stay frozen for the whole life of the building. The code asks for a heat calculation.",
+        "Plastic frozen soil also needs a check of the settlement.",
+        "Count the bond only if the sides stay in permafrost all year. If the base lifts, the pressure follows from a base without tension.",
+        "The open height below the floor must be at least 0.8 m, 1.2 m if pipes run there."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "JGJ 118-2011, Code for design of soil and foundation of buildings in frozen soil region",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2011,
+          "section": "6.2.1, 6.2.2, E.0.1 and E.0.2",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/bd6d39cf04.html",
+          "note": "Pressure below a footing in frozen ground, vents. Read from a public full-text copy."
+        },
+        {
+          "title": "Own derivation from statics",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Balance of forces and moments; no coefficient of a code is used."
+        }
+      ],
+      "related": [
+        "mechanical/C-9206",
+        "mechanical/C-5001",
+        "mechanical/C-2001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/C-9207.yaml"
+      },
+      "name_zh": "冻土地基上的基础：压力与通风孔（JGJ 118）",
+      "keywords": [
+        "冻土上的房子 通风孔",
+        "房子开多少通风孔",
+        "vents of a house on frozen ground",
+        "permafrost",
+        "frozen ground",
+        "adfreeze",
+        "bearing pressure",
+        "ventilated foundation",
+        "crawl space",
+        "vent area",
+        "eccentric load",
+        "多年冻土",
+        "保持冻结状态",
+        "冻结强度",
+        "基底压力",
+        "架空通风基础",
+        "通风孔面积",
+        "通风模数",
+        "冻土地基承载力",
+        "JGJ 118",
+        "crawl space vent area wind speed louvres",
+        "架空通风 通风孔面积 风速 百叶窗"
+      ],
+      "group": "foundation-bearing",
+      "slug": "c-9207-permafrost-footing-vents",
+      "guidance": "Use this for a house on frozen ground with a cold space below the floor. The result gives the pressure below a footing. It also gives how much opening the wind needs to keep the ground frozen.",
+      "updated": "2026-12-24T00:26:28+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 532,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/532"
+            }
+          ]
+        }
+      ],
+      "featured_case": "C-9207-V1"
     },
     {
       "id": "mechanical/C-9208",
@@ -363707,7 +368286,7 @@
           "description": "Storey value of the global initial imperfection.",
           "unit": "mm",
           "symbol": "Δ_i",
-          "symbol_latex": "\\Delta_{i}"
+          "symbol_latex": "\\Delta_i"
         },
         {
           "name": "amplification",

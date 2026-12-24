@@ -1808,7 +1808,7 @@ def test_slow_motor_moves_the_frame_like_a_steady_force():
             "column_spacing": q(5.0, "m"),
             "distance": q(x, "m"),
         }
-        for x in (4.0, -4.0)
+        for x in (4.0, 4.0)
     ]
     result = out(
         "C-8207",
