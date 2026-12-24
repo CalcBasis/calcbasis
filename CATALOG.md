@@ -2053,7 +2053,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/K-3308`](#mechanicalk-3308) | Crane trolley wheel loads with an offset hook | `open` | available | 1.0.0 | 7 |
 | [`mechanical/K-3402`](#mechanicalk-3402) | Gantry crane frame: girder and leg moments | `open` | available | 1.0.0 | 9 |
 | [`mechanical/K-3405`](#mechanicalk-3405) | Gantry crane girder with overhangs: moving trolley | `open` | available | 1.0.0 | 6 |
-| [`mechanical/K-3408`](#mechanicalk-3408) | Lower cross beam of a gantry crane | `open` | available | 1.0.0 | 5 |
+| [`mechanical/K-3408`](#mechanicalk-3408) | Lower cross beam of a gantry crane | `open` | available | 1.0.0 | 6 |
 | [`mechanical/K-3410`](#mechanicalk-3410) | Gantry crane girder deflection with its legs | `open` | available | 1.0.0 | 5 |
 | [`mechanical/K-3411`](#mechanicalk-3411) | Gantry crane: corner and wheel loads | `open` | available | 1.0.0 | 7 |
 | [`mechanical/K-3412`](#mechanicalk-3412) | Trolley beside a single crane girder: wheel loads | `open` | available | 1.0.0 | 5 |
@@ -2123,13 +2123,13 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/K-7013`](#mechanicalk-7013) | Crane ballast: least and most weight | `open` | available | 1.0.0 | 8 |
 | [`mechanical/K-7015`](#mechanicalk-7015) | Heel of a floating crane | `open` | available | 1.0.0 | 5 |
 | [`mechanical/K-7101`](#mechanicalk-7101) | Rail crane held against the wind: brakes and rail clamps | `open` | available | 1.0.0 | 5 |
-| [`mechanical/K-7103`](#mechanicalk-7103) | Spring rail clamp with levers: jaw and holding force | `open` | available | 1.0.0 | 5 |
+| [`mechanical/K-7103`](#mechanicalk-7103) | Spring rail clamp with levers: jaw and holding force | `open` | available | 1.0.0 | 6 |
 | [`mechanical/K-7105`](#mechanicalk-7105) | Storm anchor pin of a rail crane | `open` | available | 1.0.0 | 5 |
 | [`mechanical/K-7106`](#mechanicalk-7106) | Storm lashing of a crane: rope and anchor forces | `open` | available | 1.0.0 | 6 |
 | [`mechanical/K-7107`](#mechanicalk-7107) | Tower crane turning with the wind | `open` | available | 1.0.0 | 6 |
 | [`mechanical/K-7108`](#mechanicalk-7108) | Driven crane wheels: slip when starting or braking | `open` | available | 1.0.0 | 5 |
 | [`mechanical/K-7204`](#mechanicalk-7204) | Crane rail on the ground: stress and bed pressure | `open` | available | 1.0.0 | 5 |
-| [`mechanical/K-7208`](#mechanicalk-7208) | Crane wheel loads as load per metre of rail or quay beam | `open` | available | 1.0.0 | 6 |
+| [`mechanical/K-7208`](#mechanicalk-7208) | Crane wheel loads as load per metre of rail or quay beam | `open` | available | 1.0.0 | 7 |
 | [`mechanical/K-8001`](#mechanicalk-8001) | Crane slewing ring: axial load and tilting moment | `open` | available | 1.0.0 | 5 |
 | [`mechanical/K-8006`](#mechanicalk-8006) | Roller turntable with center pivot or hook rollers | `open` | available | 1.0.0 | 5 |
 | [`mechanical/K-8101`](#mechanicalk-8101) | Crane walkway and hand rail (IS 807) | `open` | available | 1.0.0 | 5 |
@@ -139670,7 +139670,7 @@ When to use: Use this for the beam that joins the two legs of one side and stand
 | `line_mass` | t/m | no | ≥ 0; default 0 | Mass of the beam per metre. |
 | `section_modulus` | cm**3 | no | > 0 | Section modulus of the beam. |
 | `web_area` | cm**2 | no | > 0 | Area of its webs. |
-| `wheels` | — | no | > 0 | Wheels below each support. |
+| `wheels` | — | no | > 0, whole number | Wheels below each support. |
 
 **Outputs**
 
@@ -139707,7 +139707,7 @@ When to use: Use this for the beam that joins the two legs of one side and stand
 
 - Statics of rigid bodies. Status: own_derivation. Balance of forces and moments, derived for this page.
 
-**Verification**: 5 cases (1 boundary, 3 cross_check, 1 reject), in [`validation/mechanical/K-3408.yaml`](validation/mechanical/K-3408.yaml).
+**Verification**: 6 cases (1 boundary, 3 cross_check, 2 reject), in [`validation/mechanical/K-3408.yaml`](validation/mechanical/K-3408.yaml).
 
 Related: `mechanical/K-3306`, `mechanical/K-3402`, `mechanical/K-6109`, `mechanical/K-1201`
 
@@ -144672,7 +144672,7 @@ When to use: Use this to size the spring of a rail clamp or to see how much an o
 | `jaw_arm` | mm | yes | > 0 | Jaw to the pin of the lever. |
 | `efficiency` | — | no | > 0, ≤ 1; default 1 | Part of the force that friction in the pins leaves. |
 | `friction` | — | yes | > 0, ≤ 1 | Friction between jaw and rail. |
-| `clamps` | — | yes | > 0 | Number of clamps. |
+| `clamps` | — | yes | > 0, whole number | Number of clamps. |
 | `spring_rate` | kN/mm | no | ≥ 0; default 0 | Rate of the spring. |
 | `jaw_wear` | mm | no | ≥ 0; default 0 | Wear of each jaw and side wear of the rail together. |
 | `storm_force` | kN | no | > 0 | Force along the rail that the clamps must hold. |
@@ -144718,7 +144718,7 @@ When to use: Use this to size the spring of a rail clamp or to see how much an o
 
 - Statics of rigid bodies. Status: own_derivation. Balance of forces and moments, derived for this page.
 
-**Verification**: 5 cases (1 boundary, 3 cross_check, 1 reject), in [`validation/mechanical/K-7103.yaml`](validation/mechanical/K-7103.yaml).
+**Verification**: 6 cases (1 boundary, 3 cross_check, 2 reject), in [`validation/mechanical/K-7103.yaml`](validation/mechanical/K-7103.yaml).
 
 Related: `mechanical/K-7101`, `mechanical/K-7105`, `mechanical/K-7106`, `mechanical/K-1401`
 
@@ -145085,7 +145085,7 @@ When to use: Use this if a quay or a rail beam is rated in load per metre and yo
 | Name | Unit | Required | Limits | Description |
 | --- | --- | --- | --- | --- |
 | `wheel_load` | kN | yes | > 0 | Load of one wheel. |
-| `wheels` | — | yes | ≥ 1, ≤ 64 | Wheels of one corner. |
+| `wheels` | — | yes | ≥ 1, ≤ 64, whole number | Wheels of one corner. |
 | `wheel_spacing` | m | yes | > 0 | Mean distance between the wheels. |
 | `spread_depth` | mm | yes | > 0 | Depth from the top of the rail to the level that you check. |
 | `spread_angle` | deg | no | ≥ 0, ≤ 70; default 45 | Angle at which the load spreads, from the upright line. |
@@ -145128,7 +145128,7 @@ When to use: Use this if a quay or a rail beam is rated in load per metre and yo
 
 - Statics of rigid bodies. Status: own_derivation. Balance of forces and moments, derived for this page.
 
-**Verification**: 6 cases (2 boundary, 3 cross_check, 1 reject), in [`validation/mechanical/K-7208.yaml`](validation/mechanical/K-7208.yaml).
+**Verification**: 7 cases (2 boundary, 3 cross_check, 2 reject), in [`validation/mechanical/K-7208.yaml`](validation/mechanical/K-7208.yaml).
 
 Related: `mechanical/K-7204`, `mechanical/K-6109`, `mechanical/K-3306`, `mechanical/K-3101`
 
