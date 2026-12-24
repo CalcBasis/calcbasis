@@ -1827,3 +1827,32 @@ def test_slow_motor_moves_the_frame_like_a_steady_force():
     )
     steady = 10.0 / result["total_stiffness"]
     assert result["slab_displacement"] == pytest.approx(steady * 1e6, rel=1e-3)
+
+
+def test_scour_without_general_part_only_removes_the_friction_of_the_hole():
+    layers = [
+        {
+            "thickness": q(12.0, "m"),
+            "unit_weight": q(9.0, "kN/m**3"),
+            "beta": q(0.3, "1"),
+            "constant_friction": q(0.0, "kPa"),
+        }
+    ]
+    common = {"layers": layers, "perimeter": q(2.0, "m"), "tip_area": q(0.25, "m**2"), "tip_coefficient": q(40.0, "1")}
+    local = out("C-6508", **common, general_scour=q(0.0, "m"), local_scour=q(3.0, "m"))
+    general = out("C-6508", **common, general_scour=q(3.0, "m"), local_scour=q(0.0, "m"))
+    hole = 2.0 * 0.3 * 9.0 * 3.0**2 / 2.0
+    assert local["resistance_before"] - local["resistance_after"] == pytest.approx(hole, rel=1e-9)
+    assert general["resistance_after"] < local["resistance_after"]
+
+
+def test_liquefied_crust_pushes_with_the_same_pressure_in_both_methods():
+    crust = {
+        "liquefied_thickness": q(3.0, "m"),
+        "crust_thickness": q(2.0, "m"),
+        "crust_unit_weight": q(18.0, "kN/m**3"),
+        "crust_friction_angle": q(30.0, "deg"),
+    }
+    row = out("C-6614", method="row_gb50011", **crust, row_width=q(6.0, "m"), liquefied_unit_weight=q(19.0, "kN/m**3"))
+    single = out("C-6614", method="piles_fhwa", **crust, pile_diameter=q(0.5, "m"), pile_count=q(4.0, "1"))
+    assert row["crust_force"] == pytest.approx(single["crust_force"], rel=1e-9)

@@ -83,6 +83,9 @@ register(
         version="1.0.0",
         summary="Resistance of a pile or shaft in a river bed before and after local and general scour, the resistance needed when it is driven, and the length without soil, to FHWA GEC 12, 7.2.9, and GEC 9, 6.7.5.",
         keywords=(
+            "洪水冲刷 桥桩",
+            "桥桩",
+            "bridge pile after a flood",
             "scour",
             "bridge pile",
             "river bed",

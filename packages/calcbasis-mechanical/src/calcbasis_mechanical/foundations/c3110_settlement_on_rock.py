@@ -81,6 +81,9 @@ register(
         version="1.0.0",
         summary="Elastic settlement of a footing on rock from the modulus of the intact rock, reduced with the rock quality designation, to FHWA GEC 6, 5.3.6.",
         keywords=(
+            "有裂缝的岩石 基础",
+            "footing on cracked rock sink",
+            "岩石上基础会沉多少",
             "settlement on rock",
             "footing on rock",
             "rock mass modulus",

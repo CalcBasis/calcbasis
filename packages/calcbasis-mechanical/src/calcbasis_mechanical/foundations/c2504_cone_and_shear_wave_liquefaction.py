@@ -96,6 +96,8 @@ register(
         version="1.0.0",
         summary="Critical cone resistance and critical shear wave speed of saturated sand or silt in an earthquake, and the check against the measured values, to the commentary of GB 50021-2001 (2009), 5.7.9.",
         keywords=(
+            "静力触探 砂土液化",
+            "cone test sand liquefy",
             "liquefaction",
             "cone penetration test",
             "CPT",

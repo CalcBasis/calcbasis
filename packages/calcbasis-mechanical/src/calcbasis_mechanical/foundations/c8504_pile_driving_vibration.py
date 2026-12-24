@@ -75,6 +75,9 @@ register(
         version="1.0.0",
         summary="Peak particle velocity of the ground from driving a pile, against the limits for buildings, the distance to keep, and the settlement of sand around the pile, to the Hong Kong Code of Practice for Foundations 2017, 7.2.6, and FHWA GEC 12, 3.5.",
         keywords=(
+            "打桩 震坏 房子",
+            "打桩会不会震坏旁边的房子",
+            "driving piles damage the house next door",
             "pile driving vibration",
             "peak particle velocity",
             "ppv",

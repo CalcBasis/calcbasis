@@ -86,6 +86,9 @@ register(
         version="1.0.0",
         summary="Ultimate and allowable uplift resistance of a driven steel H-pile in granular soil by three methods, and the constant of horizontal subgrade reaction for laterally loaded piles, to the Hong Kong Code of Practice for Foundations 2017, 5.3.3 and 5.3.4.",
         keywords=(
+            "香港 工字钢桩 上拔",
+            "工字钢桩",
+            "pull on a steel pile in Hong Kong",
             "uplift pile",
             "tension pile",
             "H-pile",

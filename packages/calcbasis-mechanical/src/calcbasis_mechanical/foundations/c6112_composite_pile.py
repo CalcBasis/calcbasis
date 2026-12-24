@@ -101,6 +101,9 @@ register(
         version="1.0.0",
         summary="Characteristic capacity of a concrete or steel core in a cement-soil column, of a pipe pile in a cement-soil column, and of a pile with a rammed bearing base, to JGJ/T 327-2014, JGJ/T 330-2014 and JGJ/T 135-2018.",
         keywords=(
+            "水泥土桩里插混凝土芯",
+            "水泥土插芯",
+            "concrete pile inside a cement soil column",
             "composite pile",
             "stiffened deep cement mixing",
             "SDCM pile",

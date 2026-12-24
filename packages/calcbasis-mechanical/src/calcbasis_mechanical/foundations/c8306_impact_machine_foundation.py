@@ -141,6 +141,9 @@ register(
         version="1.0.0",
         summary="Vibration of the foundation of an impact machine under repeated short blows, the dynamic force of one longer blow by its shape and length, or the dynamic factor of a press on columns, to IS 2974 (Part 5):1987, 4.2 to 4.5.",
         keywords=(
+            "冲床 基础",
+            "冲床下面的基础",
+            "block below a stamping press",
             "impact machine",
             "press foundation",
             "stamping press",

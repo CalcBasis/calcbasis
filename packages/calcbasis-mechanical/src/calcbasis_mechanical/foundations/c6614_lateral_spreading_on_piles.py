@@ -110,6 +110,9 @@ register(
         version="1.0.0",
         summary="Force and moment on a row of piles from a crust that slides on liquefied soil, or the bending moment and shear of one pile from a given ground displacement, to GB 50011-2010, 4.3.10 and 4.4.6, and FHWA GEC 3, 7.4 and 10.9.",
         keywords=(
+            "滑动的土 推桩",
+            "地震 土 推力 桩",
+            "sliding ground pushes on piles in an earthquake",
             "lateral spreading",
             "liquefaction",
             "kinematic load",

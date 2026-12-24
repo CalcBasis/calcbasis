@@ -66,6 +66,9 @@ register(
         version="1.0.0",
         summary="Characteristic capacity of a root pile, a small precast pile or a grouted steel pipe pile, with the gain from grouting a second time, and the check of the sizes, to JGJ 79-2012, 9.2 to 9.4.",
         keywords=(
+            "老房子加固用的小桩",
+            "小桩加固",
+            "thin pile below an old house",
             "micropile",
             "root pile",
             "small diameter pile",

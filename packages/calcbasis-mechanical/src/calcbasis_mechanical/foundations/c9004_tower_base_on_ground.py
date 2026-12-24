@@ -49,6 +49,9 @@ register(
         version="1.0.0",
         summary="Sliding, lift-off, ground pressure and overturning of a precast base that stands on the ground surface below a telecom tower, to GB 50135-2019, 7.3.23 and 7.4.6.",
         keywords=(
+            "放在地面上的通信塔底座",
+            "通信塔底座",
+            "base of a mast on the ground",
             "telecom tower",
             "precast foundation",
             "foundation without embedment",

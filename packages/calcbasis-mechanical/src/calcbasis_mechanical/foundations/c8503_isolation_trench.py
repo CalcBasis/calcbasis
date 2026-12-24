@@ -48,6 +48,9 @@ register(
         version="1.0.0",
         summary="Least depth of an open trench close to a vibrating machine, from the length of the waves in the soil, and the lowest frequency that a given trench can hold back, to IS 13301:1992, clause 8.",
         keywords=(
+            "挡住振动的沟",
+            "挖沟 挡振动",
+            "trench to stop vibration",
             "vibration trench",
             "isolation trench",
             "open trench",

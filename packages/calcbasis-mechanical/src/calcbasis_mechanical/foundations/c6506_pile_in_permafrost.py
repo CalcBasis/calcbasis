@@ -48,6 +48,9 @@ register(
         version="1.0.0",
         summary="Characteristic capacity of a pile in permanently frozen ground from the adfreeze strength, the tip resistance and the soil that thaws in summer, which can also pull the pile down, to JGJ 118-2011, 7.3.5.",
         keywords=(
+            "冻土里的桩",
+            "冻土桩承载力",
+            "pile in frozen ground",
             "permafrost pile",
             "adfreeze strength",
             "frozen ground",
