@@ -80,8 +80,8 @@ Numbers from the catalog on 2026-12-23. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **4,395** in total: 3,843 open source, 552 closed source in the hosted service |
-| **Verification cases** | **27,147**: 1,932 from published literature, 10,895 hand calculations, 1,587 cross-checks, 5,769 boundary and 6,964 reject cases |
+| **Calculations** | **4,423** in total: 3,871 open source, 552 closed source in the hosted service |
+| **Verification cases** | **27,295**: 1,962 from published literature, 10,908 hand calculations, 1,622 cross-checks, 5,801 boundary and 7,002 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 21 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -800,7 +800,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 3,843 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 3,871 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a
