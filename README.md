@@ -219,18 +219,18 @@ automatic bleeder vents, the boil-off of cold tanks, and hopper pressures (EN 19
 </details>
 
 <details>
-<summary><b>🪝 Cranes</b> · 111 open, more being added</summary>
+<summary><b>🪝 Cranes</b> · 119 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
 | [Crane duty and loads](https://calcbasis.com/calculations/mechanical/crane-loads/) | 13 |
-| [Crane strength and buckling](https://calcbasis.com/calculations/mechanical/crane-members/) | 11 |
-| [Crane girders and wheel loads](https://calcbasis.com/calculations/mechanical/crane-girders/) | 24 |
-| [Booms, jibs and ropes of cranes](https://calcbasis.com/calculations/mechanical/crane-booms/) | 27 |
-| [Tower crane masts and ties](https://calcbasis.com/calculations/mechanical/crane-towers/) | 17 |
-| [Crane stability and supports](https://calcbasis.com/calculations/mechanical/crane-stability/) | 19 |
+| [Crane strength and buckling](https://calcbasis.com/calculations/mechanical/crane-members/) | 12 |
+| [Crane girders and wheel loads](https://calcbasis.com/calculations/mechanical/crane-girders/) | 25 |
+| [Booms, jibs and ropes of cranes](https://calcbasis.com/calculations/mechanical/crane-booms/) | 29 |
+| [Tower crane masts and ties](https://calcbasis.com/calculations/mechanical/crane-towers/) | 19 |
+| [Crane stability and supports](https://calcbasis.com/calculations/mechanical/crane-stability/) | 21 |
 
 Group of a crane from its loads and lifts (ISO 4301-1), side forces from skewing, buffers and end stops, wind in service on
 the crane, its hook load, girders, frames and lattice towers with shielding (ISO 4302), wheel loads of bridge cranes,
@@ -258,6 +258,8 @@ Deflection of gantries with their legs, raising a boom, forces in double-lever j
 inside buildings, bridge launching girders, stacker crane masts and rails on the ground, from statics.
 Slewing inertia, decay of girder vibration, turning a jib by hand, luffing tower crane jibs, outrigger beams, driving with
 a load, slewing columns and roller turntables, from statics and dynamics.
+Side movement of gantries, articulated jibs, flat-top jibs, tower heads, two ship derricks on one hook, floating cranes,
+storm anchor pins and hook blocks, from statics.
 
 </details>
 

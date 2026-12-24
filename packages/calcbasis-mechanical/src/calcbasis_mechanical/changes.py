@@ -6,6 +6,9 @@ kinds. The history is published in catalog.json and CHANGELOG.md.
 """
 
 CATALOG_CHANGES = {
+    "mechanical/K-7105": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
+    ],
     "mechanical/K-7106": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
     ],
@@ -1300,6 +1303,9 @@ CATALOG_CHANGES = {
     "mechanical/K-2506": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
     ],
+    "mechanical/K-2508": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
+    ],
     "mechanical/K-3002": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 556},
     ],
@@ -1411,6 +1417,9 @@ CATALOG_CHANGES = {
     "mechanical/K-4308": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
     ],
+    "mechanical/K-4309": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
+    ],
     "mechanical/K-4310": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
     ],
@@ -1438,11 +1447,17 @@ CATALOG_CHANGES = {
     "mechanical/K-5104": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 553},
     ],
+    "mechanical/K-5106": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
+    ],
     "mechanical/K-5107": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
     ],
     "mechanical/K-5108": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 553},
+    ],
+    "mechanical/K-5109": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
     ],
     "mechanical/K-5111": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 553},
@@ -1492,6 +1507,9 @@ CATALOG_CHANGES = {
     "mechanical/K-6109": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
     ],
+    "mechanical/K-6207": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
+    ],
     "mechanical/K-6301": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 553},
     ],
@@ -1527,6 +1545,9 @@ CATALOG_CHANGES = {
     ],
     "mechanical/K-7013": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 553},
+    ],
+    "mechanical/K-7015": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
     ],
     "mechanical/K-7101": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 529},
@@ -7984,6 +8005,9 @@ CATALOG_CHANGES = {
     ],
     "mechanical/K-8101": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 556},
+    ],
+    "mechanical/K-8106": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
     ],
     "mechanical/K-8209": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
