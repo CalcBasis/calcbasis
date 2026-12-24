@@ -3,18 +3,13 @@
 from calcbasis import Source
 
 
-def indian(title: str, section: str, note: str) -> Source:
+def indian(title: str, section: str, note: str, year: int | None = None, url: str | None = None) -> Source:
     return Source(
         title=title,
         publisher="Bureau of Indian Standards",
         license_status="method_cited",
+        year=year,
         section=section,
-        note=note + " Read from the full text published by Public Resource (law.resource.org).",
-    )
-
-
-def warn_edition(ctx, code: str) -> None:
-    ctx.warn(
-        "edition",
-        f"The result follows {code}. Check which edition is in force for the project; coefficients differ between editions.",
+        url=url,
+        note=note + " Read from the full text published by Public Resource (public.resource.org).",
     )
