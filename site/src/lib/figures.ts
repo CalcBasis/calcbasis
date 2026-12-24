@@ -4319,7 +4319,7 @@ export const FIGURES: Record<string, FigureSpec> = {
   },
   'mechanical/K-2208': {
     figure: 'crane-load-history', title: 'Load history as blocks of stress range',
-    labels: { sm: 'Δσ_max', s: 'Δσ_i', n: 'p_i', se: 'Δσ_e' },
+    labels: { sm: 'Δσ_max', s: 'Δ σ_i', n: 'p_i', se: 'Δ σ_e' },
     caption: 'Each block is a group of lifts. The dashed block has the same number of cycles and the same damage.',
   },
   'mechanical/K-2301': {
