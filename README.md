@@ -80,8 +80,8 @@ Numbers from the catalog on 2026-12-23. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **3,188** in total: 2,739 open source, 449 closed source in the hosted service |
-| **Verification cases** | **18,391**: 1,529 from published literature, 7,740 hand calculations, 903 cross-checks, 3,593 boundary and 4,626 reject cases |
+| **Calculations** | **3,189** in total: 2,740 open source, 449 closed source in the hosted service |
+| **Verification cases** | **18,408**: 1,529 from published literature, 7,748 hand calculations, 904 cross-checks, 3,596 boundary and 4,631 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, JGJ 99, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 14 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -349,7 +349,7 @@ and Chinese codes. Snow, seismic and imposed loads follow.
 </details>
 
 <details>
-<summary><b>⚙️ Machine elements</b> · 409 open, more being added</summary>
+<summary><b>⚙️ Machine elements</b> · 410 open, more being added</summary>
 
 <br>
 
@@ -364,7 +364,7 @@ and Chinese codes. Snow, seismic and imposed loads follow.
 | [Rolling bearings](https://calcbasis.com/calculations/mechanical/rolling-bearings/) | 35 |
 | [Linear guides](https://calcbasis.com/calculations/mechanical/linear-motion/) | 4 |
 | [Plain bearings](https://calcbasis.com/calculations/mechanical/plain-bearings/) | 15 |
-| [Cylindrical gears](https://calcbasis.com/calculations/mechanical/cylindrical-gears/) | 39 |
+| [Cylindrical gears](https://calcbasis.com/calculations/mechanical/cylindrical-gears/) | 40 |
 | [Gear measurement](https://calcbasis.com/calculations/mechanical/gear-measurement/) | 5 |
 | [Gear trains and planetary gears](https://calcbasis.com/calculations/mechanical/gear-trains/) | 15 |
 | [Bevel and worm gears](https://calcbasis.com/calculations/mechanical/bevel-worm-gears/) | 9 |
@@ -651,7 +651,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 2,739 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 2,740 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

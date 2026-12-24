@@ -2647,6 +2647,7 @@ def test_published_slugs_never_change():
         "mechanical/M-3008": "m-3008-bearing-clearance-groups",
         "mechanical/M-3009": "m-3009-bearing-tolerance-classes",
         "mechanical/M-3213": "m-3213-bearing-seat-fillet",
+        "mechanical/M-4207": "m-4207-gear-case-depth",
         "mechanical/M-4208": "m-4208-gear-dynamic-factor",
         "mechanical/M-4209": "m-4209-face-load-factor",
         "mechanical/M-4210": "m-4210-transverse-load-factor",
