@@ -22,6 +22,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'fit-zones' | 'dimension-chain' | 'shaft-loads' | 'keyed-joint' | 'rolling-bearing' | 'rotor-shaft' | 'torsional-chain' | 'press-fit' | 'involute-string' | 'gear-tooth' | 'gear-mesh' | 'contact-path' | 'shifted-teeth' | 'rack-pinion' | 'gear-gauge' | 'gear-forces' | 'gear-blank' | 'bevel-pair' | 'bevel-forces' | 'worm-gear' | 'worm-shaft' | 'gearbox-heat' | 'planetary-set' | 'coil-spring' | 'spring-group' | 'spring-buckling' | 'spring-side-load' | 'rect-wire-spring' | 'nested-springs' | 'extension-spring' | 'torsion-spring' | 'torsion-bar' | 'disc-clutch' | 'cone-clutch' | 'speed-lines' | 'centrifugal-clutch' | 'jaw-clutch' | 'roller-freewheel' | 'block-brake' | 'drum-shoes' | 'band-brake' | 'caliper-disc' | 'heat-steps' | 'hot-drum' | 'offset-body' | 'screw-drive' | 'start-torque' | 'motion-profile' | 'duty-cycle' | 'drive-train' | 'inclined-load' | 'rolling-wheel' | 'torque-diagram' | 'rim-flywheel' | 'spinning-disc' | 'cam-motion' | 'disc-cam' | 'rocker-cam' | 'cam-curvature' | 'cam-contact' | 'cam-spring' | 'barrel-cam' | 'eccentric-cam' | 'bell-limits' | 'bell-overlap' | 'curved-beam' | 'strain-life' | 'drop-mass' | 'keyway-section' | 'bar-torsion' | 'cross-pin' | 'load-zone' | 'shoulder-fillet' | 'groove-shaft' | 'starved-inlet' | 'fit-window' | 'hot-hardness-curve' | 'ceramic-contact' | 'grease-clock' | 'rail-carriage' | 'spline-nut-balls' | 'worm-mesh' | 'hook-weak-spots' | 'torsion-swing' | 'shore-needle' | 'round-belt-pair' | 'belt-press' | 'timing-belt-width' | 'jaw-coupling' | 'hole-stress' | 'notch-layer' | 'langer-line' | 'bearing-inside' | 'raceway-dent' | 'taper-pair' | 'life-factor-map' | 'nu-one-chart' | 'dirt-particle' | 'load-on-balls' | 'bearing-cooling' | 'stribeck-point' | 'tip-clearance' | 'linear-carriages' | 'load-steps' | 'life-curve' | 'woodruff-key' | 'spline-section' | 'taper-hub' | 'rope-reeving' | 'capstan' | 'hanging-rope' | 'rope-drum' | 'braking-vehicle' | 'friction-wheels' | 'bonded-lap' | 'bond-stress' | 'elastic-cube' | 'wear-slider' | 'oil-cooling' | 'ball-groove' | 'ball-race' | 'preload-curves' | 'tooth-root' | 'stepped-planets' | 'spiral-spring' | 'ring-spring' | 'oring-groove' | 'face-seal' | 'stuffing-box' | 'hole-position' | 'cone-taper' | 'flash-contact' | 'flat-shaft' | 'face-teeth' | 'swing-bearing' | 'ring-fit' | 'crossed-gears' | 'power-split' | 'wire-yield' | 'double-torsion' | 'rubber-block' | 'rubber-bush' | 'cone-discs' | 'rope-sheave' | 'fluid-coupling' | 'labyrinth' | 'material-condition' | 'notch-hyperbola' | 'two-plane-rotor' | 'shaft-alignment' | 'taper-rings' | 'bearing-clearance' | 'taper-seat' | 'sliding-guide' | 'two-stage-train' | 'gas-spring-flap' | 'belt-axis' | 'chain-climb' | 'spider-coupling' | 'bonded-shaft' | 'snap-hook' | 'annular-snap' | 'film-hinge' | 'thrust-ball-slip' | 'track-roller-stud' | 'bearing-heat-out' | 'bearing-heat-balance' | 'speed-over-load' | 'case-depth' | 'open-mill-gear' | 'circular-arc-teeth' | 'spline-teeth-inch' | 'flank-bands' | 'double-flank-test' | 'gear-blank-datum' | 'plastic-bush' | 'silent-chain' | 'plastic-growth' | 'track-roller' | 'sliding-spline' | 'interference-friction' | 'gearbox-housing' | 'friction-lining' | 'bond-strength-steps' | 'grease-grade' | 'gear-oil-viscosity' | 'spring-temperature' | 'spherical-plain-bearing' | 'planetary-roller-screw' | 'ribbed-belt-drive' | 'oring-extrusion-gap' | 'oring-sliding-contact' | 'corrosion-fatigue-chart' | 'shaft-code-loads' | 'shaft-slope-limits' | 'spline-shaft-torsion' | 'gear-in-oil' | 'tooth-single-contact' | 'scuffing-bell' | 'chain-two-wheels' | 'chain-rating-tent' | 'chain-oil-supply' | 'hardened-depth' | 'shaft-cross-hole' | 'gradient-at-notch' | 'rough-profile' | 'two-notches' | 'key-flanks' | 'helical-pair-forces' | 'tooth-root-bending' | 'rotor-two-planes' | 'journal-tolerance' | 'tooth-crowning' | 'gearbox-overhung' | 'strip-clip' | 'pulley-heavy-side' | 'gauge-zones' | 'rail-wheel' | 'shaft-end-cone' | 'vibration-zones' | 'tangential-key-pairs' | 'spline-teeth-30' | 'oil-pore-bush' | 'backlash-gap' | 'worm-error-marks' | 'disc-stack-mandrel' | 'crowned-rim' | 'belt-slide-range' | 'chain-sling-legs' | 'feed-marks' | 'hardness-dent' | 'viscosity-lines' | 'bearing-drag-parts' | 'grease-housing' | 'pitch-point-circles' | 'gear-quality-curves' | 'tilted-mesh-load' | 'thin-rim-gear' | 'gear-life-curves' | 'gear-two-failures' | 'oil-jet-mesh' | 'wire-grade-lines' | 'wire-in-coil' | 'hoist-rope-pull' | 'drum-and-sheaves' | 'spring-preload' | 'disc-stack-loop' | 'disc-flats' | 'finger-spring' | 'wavy-ring' | 'leaf-pack' | 'wire-hook' | 'belt-stress-tour' | 'chain-conveyor' | 'gear-coupling' | 'coupling-offset' | 'cross-forces' | 'magnet-clutch' | 'clutch-pedal' | 'duty-cycle-heat' | 'lip-seal' | 'seal-film' | 'plastic-boss' | 'rainflow-history' | 'stribeck-curve' | 'sliding-key' | 'spline-pins' | 'trilobe-shaft' | 'square-profile' | 'oil-taper' | 'ring-groove' | 'ring-lift' | 'ring-pliers' | 'root-fillet' | 'gear-size' | 'tooth-film' | 'back-cones' | 'planet-share' | 'wave-gear' | 'rack-axis' | 'taper-key' | 'yield-ring' | 'layered-fit' | 'shrink-disc' | 'shaft-shoulder' | 'internal-gears' | 'tip-fouling' | 'sliding-path' | 'cycloid-disc' | 'pitch-spring' | 'strip-spring' | 'disc-spring' | 'lining-wear' | 'synchro-ring' | 'wet-discs' | 'hoist-drum' | 'dwell-vibration' | 'plastic-insert' | 'journal-bearing' | 'inclined-pad' | 'squeeze-film' | 'hydrostatic-pad' | 'restrictor' | 'plain-bush' | 'pressed-bush' | 'conical-spring' | 'leaf-spring' | 'mounted-machine' | 'mount-plan' | 'buffer-stop' | 'coupling-drive' | 'sleeve-coupling' | 'pin-bush' | 'cardan-shaft' | 'safety-coupling' | 'mechanism-joints' | 'four-bar' | 'slider-crank' | 'slotted-arm' | 'geneva-drive' | 'ratchet-pawl' | 'toggle-links' | 'eccentric-clamp' | 'belt-drive' | 'belt-loop' | 'belt-power-curve' | 'span-vibration' | 'sprocket' | 'hanging-chain' | 'hertz-contact' | 'contact-depth' | 'oil-film' | 'haigh-diagram' | 'stress-element' | 'shaft-beam' | 'shaft-growth' | 'geared-shafts' | 'cylinder-section'
   | 'settling-droplet' | 'gas-drum' | 'vertical-separator' | 'decanter' | 'stirred-tank' | 'similar-tanks' | 'cyclone' | 'particle-bed' | 'surge-drum' | 'expansion-tank'
   | 'humidity-chart' | 'air-mixing' | 'air-coil' | 'evaporator-body' | 'evaporator-train' | 'mixed-crystallizer' | 'drying-curve' | 'wet-surface' | 'slab-diffusion' | 'dryer-balance' | 'crosscurrent-stages' | 'ternary-diagram' | 'leaching-tank'
+  | 'speed-curves' | 'velocity-triangle' | 'wet-well' | 'fan-duct' | 'aeration-tank' | 'indicator-diagram' | 'compressor-rod' | 'lobe-blower'
   | 'rotary-dryer' | 'rotary-flights' | 'drum-pair' | 'calandria' | 'sorption-curve' | 'cost-curves'
   | 'mixer-settler' | 'rotating-disc-column' | 'film-tubes' | 'submerged-burner' | 'desiccant-wheel' | 'solubility-cross' | 'log-line' | 'nucleus-barrier' | 'pool-surface' | 'board-shrink' | 'moisture-decay'
   | 'vapor-recompressor' | 'flash-stages' | 'through-bed' | 'tunnel-dryer' | 'fluid-bed-dryer' | 'flash-dryer' | 'gas-loop' | 'stage-steps' | 'solar-dryer'
@@ -7593,6 +7594,46 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'rolling-bearing', title: 'Rolling bearing under load',
     labels: { P: 'P', n: 'n' },
     caption: 'The load P and the number of revolutions wanted set the dynamic load rating to look for in the catalogue. A higher reliability than 90 % calls for a larger rating.',
+  },
+  'mechanical/Q-2003': {
+    figure: 'speed-curves', title: 'Two speeds on one system',
+    labels: { Hs: 'H_s', H0: 'H_0', H1: 'H_1', Q1: 'Q_1', H2: 'H_2', Q2: 'Q_2' },
+    caption: 'The system curve starts at the static head, so the flow falls faster than the speed, and below a least speed nothing flows.',
+  },
+  'mechanical/Q-3002': {
+    figure: 'velocity-triangle', title: 'Velocities at the impeller outlet',
+    labels: { u: 'u_2', cu: 'c_u2', cm: 'c_m2', c: 'c_2', w: 'w_2', b: 'β_f', a: 'α_2' },
+    caption: 'The absolute velocity is the tip speed plus the velocity along the blade. Its part along the tip speed makes the head.',
+  },
+  'mechanical/Q-5001': {
+    figure: 'wet-well', title: 'Volume between start and stop',
+    labels: { Qi: 'Q_i', Qp: 'Q_p', V: 'V_a', dh: 'h_a', A: 'A' },
+    caption: 'The pump starts most often when the inflow is half of its flow. The volume between the levels sets how often that is.',
+  },
+  'mechanical/Q-6001': {
+    figure: 'fan-duct', title: 'Fan between two ducts',
+    labels: { ps1: 'p_s1', ps2: 'p_s2', A1: 'A_1', A2: 'A_2', Q: 'Q', pd2: 'p_d2', P: 'P_s' },
+    caption: 'The gauges read static pressure. The velocity pressures follow from the flow and the areas, and both together give the total pressure.',
+  },
+  'mechanical/Q-7110': {
+    figure: 'aeration-tank', title: 'From the filter to the bubbles',
+    labels: { h: 'h_w', p2: 'p_2', pi: 'Δp_i', pl: 'Δp_l', pd: 'Δp_d' },
+    caption: 'The water over the diffusers makes most of the pressure. The losses of pipes and diffusers come on top.',
+  },
+  'mechanical/Q-8002': {
+    figure: 'indicator-diagram', title: 'Pressure in the cylinder',
+    labels: { p1: 'p_1', p2: 'p_2', Vh: 'V_h', c: 'c', Q1: 'Q_1', Pi: 'P_i' },
+    caption: 'The gas left in the clearance expands first, so new gas enters only over a part of the stroke. The area of the loop is the work.',
+  },
+  'mechanical/Q-8006': {
+    figure: 'compressor-rod', title: 'Forces on the piston rod',
+    labels: { D: 'D', d: 'd', p1: 'p_1', p2: 'p_2', p0: 'p_0', m: 'm', s: 's', l: 'l', N: 'N' },
+    caption: 'Shown while the head side discharges: the gas presses the rod. On the way back it pulls, and the load changes its sign.',
+  },
+  'mechanical/Q-8101': {
+    figure: 'lobe-blower', title: 'Gas carried between lobes and casing',
+    labels: { Q1: 'Q_1', t1: 't_1', p1: 'p_1', p2: 'p_2', t2: 't_2', N: 'N', Vg: 'V_g' },
+    caption: 'Nothing is compressed on the way. The gas on the discharge side flows back into each pocket and compresses it at once.',
   },
   'mechanical/S-1001': {
     figure: 'settling-droplet', title: 'Forces on a falling droplet',

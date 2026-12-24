@@ -1,0 +1,133 @@
+calculation: mechanical/Q-1005
+cases:
+- id: Q-1005-V1
+  title: One pump, given as nq
+  kind: hand_calculation
+  source: 1450 rpm, 0.1 m³/s and 32 m put into the definition of each system with its own units.
+  inputs:
+    specific_speed: 34.0804655311
+    system: nq
+  expect:
+    no_warnings: true
+    results:
+      nq:
+        value: 34.0804655
+        unit: '1'
+        rel_tol: 1.0e-06
+      china_ns:
+        value: 124.393699
+        unit: '1'
+        rel_tol: 1.0e-06
+      us_ns:
+        value: 1760.09375
+        unit: '1'
+        rel_tol: 1.0e-06
+      japan_ns:
+        value: 263.986151
+        unit: '1'
+        rel_tol: 1.0e-06
+      type_number:
+        value: 0.644011511
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-1005-V2
+  title: One pump, given as us_ns
+  kind: hand_calculation
+  source: 1450 rpm, 0.1 m³/s and 32 m put into the definition of each system with its own units.
+  inputs:
+    specific_speed: 1760.09375012
+    system: us_ns
+  expect:
+    no_warnings: true
+    results:
+      nq:
+        value: 34.0804655
+        unit: '1'
+        rel_tol: 1.0e-06
+      china_ns:
+        value: 124.393699
+        unit: '1'
+        rel_tol: 1.0e-06
+      us_ns:
+        value: 1760.09375
+        unit: '1'
+        rel_tol: 1.0e-06
+      japan_ns:
+        value: 263.986151
+        unit: '1'
+        rel_tol: 1.0e-06
+      type_number:
+        value: 0.644011511
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-1005-V3
+  title: One pump, given as type_number
+  kind: hand_calculation
+  source: 1450 rpm, 0.1 m³/s and 32 m put into the definition of each system with its own units.
+  inputs:
+    specific_speed: 0.644011510732
+    system: type_number
+  expect:
+    no_warnings: true
+    results:
+      nq:
+        value: 34.0804655
+        unit: '1'
+        rel_tol: 1.0e-06
+      china_ns:
+        value: 124.393699
+        unit: '1'
+        rel_tol: 1.0e-06
+      us_ns:
+        value: 1760.09375
+        unit: '1'
+        rel_tol: 1.0e-06
+      japan_ns:
+        value: 263.986151
+        unit: '1'
+        rel_tol: 1.0e-06
+      type_number:
+        value: 0.644011511
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-1005-B1
+  title: Smallest usual value
+  kind: boundary
+  source: nq = 1 gives the factors themselves.
+  inputs:
+    specific_speed: 1
+    system: nq
+  expect:
+    no_warnings: true
+    results:
+      china_ns:
+        value: 3.65
+        unit: '1'
+        rel_tol: 1.0e-06
+      japan_ns:
+        value: 7.74596669
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-1005-B2
+  title: Value outside the usual range
+  kind: boundary
+  source: A type number of 50 is no pump.
+  inputs:
+    specific_speed: 50
+    system: type_number
+  expect:
+    warnings:
+    - unusual_value
+    results:
+      nq:
+        value: 2645.95158
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-1005-R1
+  title: Zero
+  kind: reject
+  source: A specific speed is positive.
+  inputs:
+    specific_speed: 0
+    system: nq
+  expect_error: out_of_scope

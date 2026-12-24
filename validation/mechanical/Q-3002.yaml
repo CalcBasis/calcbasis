@@ -1,0 +1,125 @@
+calculation: mechanical/Q-3002
+cases:
+- id: Q-3002-V1
+  title: No slip
+  kind: hand_calculation
+  source: Vector sum of the relative velocity along the blade and the tip speed.
+  inputs:
+    outlet_diameter: 320 mm
+    outlet_width: 25 mm
+    blade_angle: 25 deg
+    flow: 360 m**3/h
+    speed: 1450 rpm
+  expect:
+    no_warnings: true
+    results:
+      tip_speed:
+        value: 24.2949832
+        unit: m/s
+        rel_tol: 1.0e-06
+      meridional_velocity:
+        value: 3.97887358
+        unit: m/s
+        rel_tol: 1.0e-06
+      tangential_velocity:
+        value: 15.7622613
+        unit: m/s
+        rel_tol: 1.0e-06
+      theoretical_head:
+        value: 39.0494075
+        unit: m
+        rel_tol: 1.0e-06
+      absolute_velocity:
+        value: 16.2567006
+        unit: m/s
+        rel_tol: 1.0e-06
+      relative_velocity:
+        value: 9.41481696
+        unit: m/s
+        rel_tol: 1.0e-06
+      relative_angle:
+        value: 25.0
+        unit: deg
+        rel_tol: 1.0e-06
+      absolute_angle:
+        value: 14.1672276
+        unit: deg
+        rel_tol: 1.0e-06
+- id: Q-3002-V2
+  title: Slip, blockage and inlet swirl
+  kind: hand_calculation
+  source: Same vector sum with 0.2 of the tip speed as slip and 2 m/s of swirl at 150 mm.
+  inputs:
+    outlet_diameter: 320 mm
+    outlet_width: 25 mm
+    blade_angle: 25 deg
+    flow: 360 m**3/h
+    speed: 1450 rpm
+    slip_factor: 0.8
+    blockage: 0.9
+    inlet_diameter: 150 mm
+    inlet_swirl: 2 m/s
+    hydraulic_efficiency: 0.85
+  expect:
+    no_warnings: true
+    results:
+      theoretical_head:
+        value: 22.3404008
+        unit: m
+        rel_tol: 1.0e-06
+      head:
+        value: 18.9893407
+        unit: m
+        rel_tol: 1.0e-06
+      relative_velocity:
+        value: 15.0058259
+        unit: m/s
+        rel_tol: 1.0e-06
+      tangential_velocity:
+        value: 9.95518441
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: Q-3002-B1
+  title: Radial blades
+  kind: boundary
+  source: 'At 90° the head does not depend on the flow: u²/g.'
+  inputs:
+    outlet_diameter: 320 mm
+    outlet_width: 25 mm
+    blade_angle: 90 deg
+    flow: 360 m**3/h
+    speed: 1450 rpm
+  expect:
+    no_warnings: true
+    results:
+      theoretical_head:
+        value: 60.1883628
+        unit: m
+        rel_tol: 1.0e-06
+      tangential_velocity:
+        value: 24.2949832
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: Q-3002-R1
+  title: Flow too large
+  kind: reject
+  source: The radial velocity takes away all of the tangential one.
+  inputs:
+    outlet_diameter: 320 mm
+    outlet_width: 25 mm
+    blade_angle: 15 deg
+    flow: 2000 m**3/h
+    speed: 1450 rpm
+  expect_error: out_of_scope
+- id: Q-3002-R2
+  title: Swirl without a diameter
+  kind: reject
+  source: The moment at the inlet needs its radius.
+  inputs:
+    outlet_diameter: 320 mm
+    outlet_width: 25 mm
+    blade_angle: 25 deg
+    flow: 360 m**3/h
+    speed: 1450 rpm
+    inlet_swirl: 2 m/s
+  expect_error: missing_input

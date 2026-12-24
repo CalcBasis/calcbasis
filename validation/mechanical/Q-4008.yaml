@@ -1,0 +1,112 @@
+calculation: mechanical/Q-4008
+cases:
+- id: Q-4008-V1
+  title: Hypochlorite, 2 ppm in 100 m³/h
+  kind: hand_calculation
+  source: '0.2 kg/h of chlorine, 10 % solution of 1150 kg/m³: 1.739 L/h.'
+  inputs:
+    water_flow: 100 m**3/h
+    dose: 2 mg/L
+    solution_strength: 0.1
+    solution_density: 1150 kg/m**3
+    pump_capacity: 5 L/h
+    tank_volume: 200 L
+  expect:
+    no_warnings: true
+    results:
+      substance_flow:
+        value: 0.2
+        unit: kg/h
+        rel_tol: 1.0e-06
+      solution_flow:
+        value: 1.73913043
+        unit: L/h
+        rel_tol: 1.0e-06
+      stroke_result:
+        value: 0.347826087
+        unit: '1'
+        rel_tol: 1.0e-06
+      frequency_result:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      tank_days:
+        value: 4.79166667
+        unit: day
+        rel_tol: 1.0e-06
+- id: Q-4008-V2
+  title: Frequency for a fixed stroke
+  kind: hand_calculation
+  source: Share 0.348 over a stroke of 0.7.
+  inputs:
+    water_flow: 100 m**3/h
+    dose: 2 mg/L
+    solution_strength: 0.1
+    solution_density: 1150 kg/m**3
+    pump_capacity: 5 L/h
+    stroke_setting: 0.7
+  expect:
+    no_warnings: true
+    results:
+      frequency_result:
+        value: 0.49689441
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity_share:
+        value: 0.347826087
+        unit: '1'
+        rel_tol: 1.0e-06
+      daily_solution:
+        value: 41.7391304
+        unit: L
+        rel_tol: 1.0e-06
+- id: Q-4008-B1
+  title: Pump at its capacity
+  kind: boundary
+  source: Both settings at 100 %.
+  inputs:
+    water_flow: 10 m**3/h
+    dose: 100 mg/L
+    solution_strength: 1
+    solution_density: 1000 kg/m**3
+    pump_capacity: 1 L/h
+  expect:
+    no_warnings: true
+    results:
+      stroke_result:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      frequency_result:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-4008-B2
+  title: Very short stroke
+  kind: boundary
+  source: A tenth of the capacity.
+  inputs:
+    water_flow: 10 m**3/h
+    dose: 100 mg/L
+    solution_strength: 1
+    solution_density: 1000 kg/m**3
+    pump_capacity: 10 L/h
+  expect:
+    warnings:
+    - short_stroke
+    results:
+      stroke_result:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-4008-R1
+  title: Pump too small
+  kind: reject
+  source: The dose needs 1.74 L/h.
+  inputs:
+    water_flow: 100 m**3/h
+    dose: 2 mg/L
+    solution_strength: 0.1
+    solution_density: 1150 kg/m**3
+    pump_capacity: 1 L/h
+  expect_error: out_of_scope

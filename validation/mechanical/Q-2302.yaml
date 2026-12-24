@@ -1,0 +1,91 @@
+calculation: mechanical/Q-2302
+cases:
+- id: Q-2302-V1
+  title: Vacuum gauge and pressure gauge
+  kind: hand_calculation
+  source: 'Bernoulli equation between the two taps, by hand: 34.67 + 0.6 + 0.28 m.'
+  inputs:
+    discharge_pressure: 310 kPa
+    suction_pressure: -30 kPa
+    discharge_gauge_height: 1 m
+    suction_gauge_height: 0.4 m
+    flow: 180 m**3/h
+    discharge_diameter: 150 mm
+    suction_diameter: 200 mm
+    density: 1000 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      head:
+        value: 35.5493759
+        unit: m
+        rel_tol: 1.0e-06
+      velocity_part:
+        value: 0.279024682
+        unit: m
+        rel_tol: 1.0e-06
+      discharge_velocity:
+        value: 2.82942121
+        unit: m/s
+        rel_tol: 1.0e-06
+      suction_velocity:
+        value: 1.59154943
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: Q-2302-V2
+  title: Oil, equal pipes, loss to the gauges
+  kind: hand_calculation
+  source: 200000/(850·9.80665) + 0.5 m.
+  inputs:
+    discharge_pressure: 250 kPa
+    suction_pressure: 50 kPa
+    flow: 50 m**3/h
+    discharge_diameter: 100 mm
+    suction_diameter: 100 mm
+    density: 850 kg/m**3
+    pipe_loss: 0.5 m
+  expect:
+    no_warnings: true
+    results:
+      head:
+        value: 24.4933227
+        unit: m
+        rel_tol: 1.0e-06
+      pressure_head:
+        value: 23.9933227
+        unit: m
+        rel_tol: 1.0e-06
+- id: Q-2302-B1
+  title: No flow
+  kind: boundary
+  source: 'Closed valve: no velocity part.'
+  inputs:
+    discharge_pressure: 9.80665 kPa
+    suction_pressure: 0 kPa
+    flow: 0 m**3/h
+    discharge_diameter: 100 mm
+    suction_diameter: 150 mm
+    density: 1000 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      head:
+        value: 1.0
+        unit: m
+        rel_tol: 1.0e-06
+      velocity_part:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-06
+- id: Q-2302-R1
+  title: Gauges exchanged
+  kind: reject
+  source: The head would be negative.
+  inputs:
+    discharge_pressure: 0 kPa
+    suction_pressure: 200 kPa
+    flow: 50 m**3/h
+    discharge_diameter: 100 mm
+    suction_diameter: 100 mm
+    density: 1000 kg/m**3
+  expect_error: out_of_scope

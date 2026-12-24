@@ -88,7 +88,7 @@ Numbers from the catalog on 2026-12-23. New groups are added as they pass their 
 
 ## What it covers
 
-Thirteen areas of mechanical, process-equipment, fluid power and structural engineering. Each group links to its pages on
+Fourteen areas of mechanical, process-equipment, fluid power and structural engineering. Each group links to its pages on
 [calcbasis.com](https://calcbasis.com/calculations/), where every calculation shows its inputs, formulas,
 limits, sources and a worked case.
 
@@ -538,6 +538,31 @@ Extraction: mixture point and lever rule, crosscurrent, countercurrent and fract
 curved equilibrium line, loading of an extractant, pH also for metals, mixers, settlers and their efficiency,
 column diameter and height, best solvent flow, solvent loss, leaching, countercurrent washing, leaching time,
 diffusion out of particles, percolation, supercritical extraction and solubility.
+
+</details>
+
+<details>
+<summary><b>🌀 Pumps, fans and compressors</b> · 26 open, more being added</summary>
+
+<br>
+
+| Group | Open |
+| --- | ---: |
+| [Specific speed and test data of pumps and fans](https://calcbasis.com/calculations/mechanical/machine-selection/) | 4 |
+| [Centrifugal pumps](https://calcbasis.com/calculations/mechanical/centrifugal-pumps/) | 6 |
+| [Positive displacement and metering pumps](https://calcbasis.com/calculations/mechanical/displacement-pumps/) | 2 |
+| [Pump stations](https://calcbasis.com/calculations/mechanical/pump-stations/) | 2 |
+| [Fans](https://calcbasis.com/calculations/mechanical/fans-ducts/) | 3 |
+| [Gas compression](https://calcbasis.com/calculations/mechanical/gas-compression/) | 5 |
+| [Reciprocating compressors and lobe blowers](https://calcbasis.com/calculations/mechanical/displacement-compressors/) | 3 |
+| [Vacuum systems](https://calcbasis.com/calculations/mechanical/vacuum-systems/) | 1 |
+
+Specific speed in five systems, coefficients and test curves, efficiency of a pump set from site readings. Centrifugal
+pumps: speed control and impeller trimming against a system curve, height above the water at altitude, head from
+gauges, velocity triangles, blade pass frequency. Plunger pumps and metering pumps, wet wells and the run-down after a
+power failure. Fans: total and static pressure, altitude and hot gas, temperature rise. Compressors: work and
+discharge temperature, polytropic and isentropic efficiency, normal and standard flow, stages with intercooling,
+aeration blowers, reciprocating cylinders with their rod load, lobe blowers. Vacuum: effective pumping speed.
 
 </details>
 

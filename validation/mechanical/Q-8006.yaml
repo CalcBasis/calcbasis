@@ -1,0 +1,128 @@
+calculation: mechanical/Q-8006
+cases:
+- id: Q-8006-V1
+  title: Cylinder of 300 mm
+  kind: cross_check
+  source: Gas loads from gauge pressures on the areas; inertia by differentiating the piston travel numerically.
+  inputs:
+    bore: 300 mm
+    rod_diameter: 60 mm
+    suction_pressure: 500 kPa
+    discharge_pressure: 1500 kPa
+    moving_mass: 150 kg
+    stroke: 200 mm
+    speed: 600 rpm
+    connecting_rod_length: 500 mm
+    allowed_load: 100 kN
+  expect:
+    no_warnings: true
+    results:
+      gas_compression:
+        value: 71.8130617
+        unit: kN
+        rel_tol: 1.0e-06
+      gas_tension:
+        value: 66.7311743
+        unit: kN
+        rel_tol: 1.0e-06
+      inertia_outer:
+        value: 71.0611513
+        unit: kN
+        rel_tol: 1.0e-05
+      inertia_inner:
+        value: 47.3740985
+        unit: kN
+        rel_tol: 1.0e-05
+      combined_outer:
+        value: 0.751910423
+        unit: kN
+        rel_tol: 1.0e-05
+      combined_inner:
+        value: -19.3570758
+        unit: kN
+        rel_tol: 1.0e-05
+      use:
+        value: 0.718130617
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: Q-8006-B1
+  title: Without moving mass
+  kind: boundary
+  source: Only the gas loads are left.
+  inputs:
+    bore: 300 mm
+    rod_diameter: 60 mm
+    suction_pressure: 500 kPa
+    discharge_pressure: 1500 kPa
+    moving_mass: 0 kg
+    stroke: 200 mm
+    speed: 600 rpm
+    connecting_rod_length: 500 mm
+    allowed_load: 50 kN
+  expect:
+    warnings:
+    - overload
+    results:
+      combined_outer:
+        value: 71.8130617
+        unit: kN
+        rel_tol: 1.0e-06
+      combined_inner:
+        value: -66.7311743
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Q-8006-B2
+  title: Thick rod at high suction pressure
+  kind: boundary
+  source: The rod is pressed at both ends of the stroke.
+  inputs:
+    bore: 100 mm
+    rod_diameter: 60 mm
+    suction_pressure: 3000 kPa
+    discharge_pressure: 3300 kPa
+    moving_mass: 1 kg
+    stroke: 100 mm
+    speed: 300 rpm
+    connecting_rod_length: 300 mm
+  expect:
+    warnings:
+    - no_reversal
+    results:
+      gas_compression:
+        value: 10.552005
+        unit: kN
+        rel_tol: 1.0e-06
+      gas_tension:
+        value: -6.687846
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Q-8006-R1
+  title: Connecting rod too short
+  kind: reject
+  source: 150 mm for a stroke of 200 mm.
+  inputs:
+    bore: 300 mm
+    rod_diameter: 60 mm
+    suction_pressure: 500 kPa
+    discharge_pressure: 1500 kPa
+    moving_mass: 150 kg
+    stroke: 200 mm
+    speed: 600 rpm
+    connecting_rod_length: 150 mm
+    allowed_load: 100 kN
+  expect_error: out_of_scope
+- id: Q-8006-R2
+  title: Pressures exchanged
+  kind: reject
+  source: The discharge pressure must be higher.
+  inputs:
+    bore: 300 mm
+    rod_diameter: 60 mm
+    suction_pressure: 500 kPa
+    discharge_pressure: 400 kPa
+    moving_mass: 150 kg
+    stroke: 200 mm
+    speed: 600 rpm
+    connecting_rod_length: 500 mm
+    allowed_load: 100 kN
+  expect_error: invalid_value
