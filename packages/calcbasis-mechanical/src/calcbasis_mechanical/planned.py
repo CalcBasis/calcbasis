@@ -5835,6 +5835,42 @@ _PLANNED = (
         keywords=("aluminium beam-column design Eurocode 9", "aluminum compression and bending complete check EN 1999", "aluminium column class 4 bending buckling", "欧标 铝合金压弯构件 成套校核", "EN 1999 铝合金柱 压弯 按尺寸计算", "欧标铝型材立柱 稳定 成套",),
         related=("mechanical/A-1403", "mechanical/A-4103", "mechanical/A-4104", "mechanical/A-1104",),
     ),
+    PlannedCalculation(
+        id="mechanical/A-7008",
+        name="Fatigue damage of aluminium details under a load spectrum (EN 1999-1-3)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Damage sum, safe life and inspection times of an aluminium detail under stress ranges of changing size, by Eurocode 9 part 1-3 with two slopes, cut-off limit and partial factors."
+        ),
+        methods=("EN 1999-1-3:2007 2.2.1, A.2 and annex L",),
+        keywords=("aluminium fatigue load spectrum damage sum", "aluminum variable amplitude fatigue Eurocode 9", "Palmgren-Miner EN 1999-1-3", "铝合金 变幅疲劳 累积损伤", "EN 1999-1-3 载荷谱 损伤", "铝合金 疲劳 安全寿命 检查间隔",),
+        related=("mechanical/A-7006", "mechanical/A-7007", "mechanical/M-1307", "mechanical/W-09",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-8205",
+        name="Critical temperature and fire protection thickness of aluminium members (EN 1999-1-2)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Temperature at which a loaded aluminium member fails, the time a bare member takes to reach it, and the thickness of insulation that a fire resistance time needs, by Eurocode 9 part 1-2."
+        ),
+        methods=("EN 1999-1-2:2007 3.2.1 and 4.2",),
+        keywords=("critical temperature aluminium member fire", "aluminum fire protection thickness required", "fire insulation thickness aluminium EN 1999-1-2", "铝合金构件 临界温度", "铝合金 防火保护层厚度 计算", "EN 1999-1-2 临界温度 保护厚度",),
+        related=("mechanical/A-8001", "mechanical/A-8101", "mechanical/A-8102", "mechanical/A-8103",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-8206",
+        name="Complete fire check of an aluminium member from its dimensions (EN 1999-1-2)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Temperature, strength, buckling, critical temperature and fire resistance time of an extruded aluminium I-section or box in compression, bending or both, bare or insulated, by Eurocode 9 part 1-2."
+        ),
+        methods=("EN 1999-1-2:2007 4.2",),
+        keywords=("aluminium member fire design complete check", "aluminum beam-column fire resistance time", "EN 1999-1-2 fire design aluminium section", "欧标 铝合金构件 耐火 成套校核", "EN 1999-1-2 铝合金 耐火极限 计算", "铝合金 压弯构件 火灾 承载力",),
+        related=("mechanical/A-4106", "mechanical/A-8205", "mechanical/A-8103", "mechanical/A-8204",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

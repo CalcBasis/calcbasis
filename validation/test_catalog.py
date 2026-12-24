@@ -264,6 +264,9 @@ def test_schema_2_fields_for_the_website():
 def test_published_slugs_never_change():
     """A slug is a public URL. Add new ones here; never edit or remove a line."""
     frozen = {
+        "mechanical/A-7008": "a-7008-en-aluminium-fatigue-damage",
+        "mechanical/A-8205": "a-8205-aluminium-fire-protection-thickness",
+        "mechanical/A-8206": "a-8206-en-aluminium-fire-check",
         "mechanical/A-1403": "a-1403-aluminium-effective-section",
         "mechanical/A-3005": "a-3005-gb-aluminium-beam-check",
         "mechanical/A-3107": "a-3107-en-aluminium-beam-check",

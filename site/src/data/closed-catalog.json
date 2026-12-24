@@ -253811,6 +253811,1921 @@
           }
         }
       ]
+    },
+    {
+      "id": "mechanical/A-7008",
+      "name": "Fatigue damage of aluminium details under a load spectrum (EN 1999-1-3)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Damage sum, safe life and inspection times of an aluminium detail under stress ranges of changing size, by Eurocode 9 part 1-3 with two slopes, cut-off limit and partial factors.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "spectrum",
+          "description": "Stress ranges in the design life, for example from rainflow counting (M-1307). Any order.",
+          "kind": "table",
+          "required": true,
+          "symbol": "i",
+          "row_fields": [
+            {
+              "name": "stress_range",
+              "description": "Nominal stress range from the characteristic loads.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "Δσ_i",
+              "unit": "MPa",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "MPa"
+              },
+              "symbol_latex": "\\Delta \\sigma_{i}"
+            },
+            {
+              "name": "cycles",
+              "description": "Number of cycles in the design life.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "n_i",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "1"
+              },
+              "symbol_latex": "n_{i}"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 200,
+          "symbol_latex": "i"
+        },
+        {
+          "name": "design_life",
+          "description": "Design life that the numbers of cycles stand for, in years.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_L",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "T_{L}"
+        },
+        {
+          "name": "category",
+          "description": "Fatigue strength at 2 million cycles (A-7001 to A-7005).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δσ_C",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\Delta \\sigma_{C}"
+        },
+        {
+          "name": "slope",
+          "description": "Slope of the curve, the number behind the dash of the category, such as 3.4.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "m_{1}"
+        },
+        {
+          "name": "curve_type",
+          "description": "welded: the slope grows by 2 beyond the knee at 5 million cycles. plain: one slope, knee at 2 million cycles. bolted: one slope, knee at 5 million cycles; also for bonded joints.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "welded",
+            "plain",
+            "bolted"
+          ]
+        },
+        {
+          "name": "approach",
+          "description": "Design concept: safe life with no planned inspection for fatigue (1), safe life with a general inspection programme (2), or damage tolerant with regular inspection for cracks (type I).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "safe_life_1",
+            "safe_life_2",
+            "damage_tolerant"
+          ]
+        },
+        {
+          "name": "consequence_class",
+          "description": "Consequence class of EN 1990.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "CC1",
+            "CC2",
+            "CC3"
+          ]
+        },
+        {
+          "name": "reduction",
+          "description": "Reduction of the partial factor by the notes b, c and d of table L.2.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "none",
+            "0.1",
+            "0.2",
+            "0.3"
+          ],
+          "default": {
+            "value": "none",
+            "reason": "Full partial factor, the safe choice."
+          }
+        },
+        {
+          "name": "national_factor",
+          "description": "Partial factor of your national annex.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_NA",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{\\mathrm{NA}}"
+        },
+        {
+          "name": "gamma_ff",
+          "description": "Partial factor for the fatigue loads.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_Ff",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Recommended value of EN 1999-1-3, 2.4, for loads two standard deviations above the mean.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{\\mathrm{Ff}}"
+        },
+        {
+          "name": "concentration_factor",
+          "description": "Stress concentration by the shape of the part that the detail category does not contain.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_gt",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "No holes, corners or offsets near the detail.",
+            "unit": "1"
+          },
+          "symbol_latex": "K_{\\mathrm{gt}}"
+        },
+        {
+          "name": "late_knee",
+          "description": "yes in severe marine air and sea water: the knee moves to 10 million cycles.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "Mild surroundings."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Utilization.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "damage",
+          "description": "Damage sum with partial factors; at most 1.",
+          "unit": "1",
+          "symbol": "D_L,d",
+          "symbol_latex": "D_{L,d}"
+        },
+        {
+          "name": "safe_life",
+          "description": "Safe life in years.",
+          "unit": "1",
+          "symbol": "T_S",
+          "symbol_latex": "T_{S}"
+        },
+        {
+          "name": "limit_utilization",
+          "description": "Largest range over the constant amplitude limit.",
+          "unit": "1",
+          "symbol": "U_D",
+          "symbol_latex": "U_{D}"
+        },
+        {
+          "name": "equivalent_range",
+          "description": "Design range that does the same damage in 2 million cycles.",
+          "unit": "MPa",
+          "symbol": "Δσ_E,2e",
+          "symbol_latex": "\\Delta \\sigma_{E,\\mathrm{2e}}"
+        },
+        {
+          "name": "partial_factor",
+          "description": "Partial factor for the strength.",
+          "unit": "1",
+          "symbol": "γ_Mf",
+          "symbol_latex": "\\gamma_{\\mathrm{Mf}}"
+        },
+        {
+          "name": "first_inspection",
+          "description": "Damage tolerant: start of fatigue inspections, in years.",
+          "unit": "1",
+          "symbol": "T_F",
+          "symbol_latex": "T_{F}"
+        },
+        {
+          "name": "inspection_interval",
+          "description": "Damage tolerant: longest interval, in years.",
+          "unit": "1",
+          "symbol": "T_I",
+          "symbol_latex": "T_{I}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "characteristic_damage",
+          "description": "Damage sum without partial factors.",
+          "unit": "1",
+          "symbol": "D_L",
+          "symbol_latex": "D_{L}"
+        },
+        {
+          "name": "damage_limit_low",
+          "description": "Lower recommended limit for D_L.",
+          "unit": "1",
+          "symbol": "D_min",
+          "symbol_latex": "D_{\\min}"
+        },
+        {
+          "name": "damage_limit_high",
+          "description": "Upper recommended limit for D_L.",
+          "unit": "1",
+          "symbol": "D_max",
+          "symbol_latex": "D_{\\max}"
+        },
+        {
+          "name": "largest_share",
+          "description": "Share of the row that does most damage.",
+          "unit": "1",
+          "symbol": "p_max",
+          "symbol_latex": "p_{\\max}"
+        },
+        {
+          "name": "constant_limit",
+          "description": "Constant amplitude fatigue limit.",
+          "unit": "MPa",
+          "symbol": "Δσ_D",
+          "symbol_latex": "\\Delta \\sigma_{D}"
+        },
+        {
+          "name": "cut_off",
+          "description": "Cut-off limit at 100 million cycles.",
+          "unit": "MPa",
+          "symbol": "Δσ_L",
+          "symbol_latex": "\\Delta \\sigma_{L}"
+        },
+        {
+          "name": "slope_2",
+          "description": "Slope beyond the knee.",
+          "unit": "1",
+          "symbol": "m_2",
+          "symbol_latex": "m_{2}"
+        },
+        {
+          "name": "total_cycles",
+          "description": "Cycles of the whole spectrum.",
+          "unit": "1",
+          "symbol": "n_t",
+          "symbol_latex": "n_{t}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Δσ_i,d = γ_Ff·γ_Mf·K_gt·Δσ_i",
+          "latex": "\\Delta\\sigma_{i,d} = \\gamma_{Ff} \\gamma_{Mf} K_{gt} \\Delta\\sigma_i"
+        },
+        {
+          "text": "N_i = 2·10⁶·(Δσ_C/Δσ_i,d)^m_1 for Δσ_i,d ≥ Δσ_D, else N_D·(Δσ_D/Δσ_i,d)^m_2, no damage below Δσ_L",
+          "latex": "N_i = 2 \\cdot 10^6 \\left( \\frac{\\Delta\\sigma_C}{\\Delta\\sigma_{i,d}} \\right)^{m_1} \\ (\\Delta\\sigma_{i,d} \\ge \\Delta\\sigma_D), \\quad N_D \\left( \\frac{\\Delta\\sigma_D}{\\Delta\\sigma_{i,d}} \\right)^{m_2} \\ (\\Delta\\sigma_{i,d} \\ge \\Delta\\sigma_L)"
+        },
+        {
+          "text": "D_L,d = Σ(n_i/N_i) ≤ 1, T_S = T_L/D_L,d, unlimited if U_D ≤ 1",
+          "latex": "D_{L,d} = \\sum \\frac{n_i}{N_i} \\le 1, \\quad T_S = \\frac{T_L}{D_{L,d}}"
+        },
+        {
+          "text": "U = D_L,d; if U_D = Δσ_max,d/Δσ_D ≤ 1: U = min(D_L,d, U_D)",
+          "latex": "U = D_{L,d}; \\quad U_D = \\frac{\\Delta\\sigma_{max,d}}{\\Delta\\sigma_D} \\le 1: \\ U = \\min(D_{L,d}, U_D)"
+        },
+        {
+          "text": "Δσ_E,2e = Δσ_C·D_L,d^(1/m_1)",
+          "latex": "\\Delta\\sigma_{E,2e} = \\Delta\\sigma_C D_{L,d}^{1/m_1}"
+        },
+        {
+          "text": "D_min = (1/(γ_Ff·γ_Mf))^m_2, D_max = (1/(γ_Ff·γ_Mf))^m_1",
+          "latex": "D_{min} = \\left( \\frac{1}{\\gamma_{Ff} \\gamma_{Mf}} \\right)^{m_2}, \\quad D_{max} = \\left( \\frac{1}{\\gamma_{Ff} \\gamma_{Mf}} \\right)^{m_1}"
+        },
+        {
+          "text": "damage tolerant, type I: T_F = 0.5·T_S, T_I = 0.25·T_S",
+          "latex": "T_F = 0.5 T_S, \\quad T_I = 0.25 T_S"
+        }
+      ],
+      "assumptions": [
+        "The damage of all cycles adds up in a line, whatever their order.",
+        "The partial factors multiply the stress range, so the curve itself stays the characteristic one.",
+        "D_min and D_max are the range in which the code recommends to choose a limit for D_L, if you check D_L instead of D_L,d."
+      ],
+      "limitations": [
+        "Based on EN 1999-1-3:2007 with amendment A1:2011. A newer edition (EN 1999-1-3:2023) exists, and national annexes may give other categories and partial factors. Check which edition applies to your project.",
+        "Not for EN AW-3005, 3103, 5005, 8011A in any temper and 6060-T5: the code has no fatigue data for them.",
+        "Damage tolerant design of type II needs crack growth by fracture mechanics and is not covered.",
+        "Both safe life 2 and damage tolerant design also need a general inspection at least every 6 years.",
+        "The spectrum must be an upper estimate of the loads in the whole design life (2.3.2)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1999-1-3:2007+A1:2011, Eurocode 9: Design of aluminium structures, structures susceptible to fatigue",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "2.2.1, equation (2.1); 6.2.1; A.2.1, equations (A.1) and (A.2); annex L, tables L.1 and L.2 and equation (L.5)",
+          "note": "Damage sum and safe life. Method cited; text not reproduced. Read from page images of a public online copy on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/A-7006",
+        "mechanical/A-7007",
+        "mechanical/M-1307",
+        "mechanical/W-09"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 13,
+        "by_kind": {
+          "boundary": 3,
+          "cross_check": 6,
+          "hand_calculation": 1,
+          "published": 1,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "aluminium fatigue load spectrum damage sum",
+        "aluminum variable amplitude fatigue Eurocode 9",
+        "Palmgren-Miner EN 1999-1-3",
+        "铝合金 变幅疲劳 累积损伤",
+        "EN 1999-1-3 载荷谱 损伤",
+        "铝合金 疲劳 安全寿命 检查间隔"
+      ],
+      "group": "aluminium-fatigue",
+      "slug": "a-7008-en-aluminium-fatigue-damage",
+      "guidance": "Use this when the stress ranges change during the life, as with wind, traffic or cranes. Count the cycles first with M-1307. The row with the largest share of the damage shows which loads to lower; a better detail category helps more than a stronger alloy. It is part of the hosted service.",
+      "updated": "2026-12-24T05:41:34+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "aa31638d9c97f20d",
+      "featured_case": "A-7008-V1",
+      "featured_cases": [
+        {
+          "id": "A-7008-V1",
+          "title": "TALAT Lecture 2712: load spectrum of a welded detail in 60 years",
+          "kind": "published",
+          "source": "TALAT Lecture 2712, Design example in fatigue, table 2 (slideshare.net/slideshow/talat-lecture-2712-design-example-in-fatigue/2319556). Sum of the printed n/N of the ranges 60 to 16 MPa; 8 and 4 MPa are below the cut-off. The range of 12 MPa is left out: its printed life of 28 486 789 cycles takes the second slope from 2 million cycles in place of the knee at 5 million.",
+          "inputs": {
+            "spectrum": [
+              {
+                "stress_range": "60 MPa",
+                "cycles": 5040.0
+              },
+              {
+                "stress_range": "40 MPa",
+                "cycles": 18000.0
+              },
+              {
+                "stress_range": "36 MPa",
+                "cycles": 22320.0
+              },
+              {
+                "stress_range": "32 MPa",
+                "cycles": 38160.0
+              },
+              {
+                "stress_range": "28 MPa",
+                "cycles": 51840.0
+              },
+              {
+                "stress_range": "24 MPa",
+                "cycles": 79920.0
+              },
+              {
+                "stress_range": "20 MPa",
+                "cycles": 139680.0
+              },
+              {
+                "stress_range": "16 MPa",
+                "cycles": 320400.0
+              },
+              {
+                "stress_range": "8 MPa",
+                "cycles": 1480320.0
+              },
+              {
+                "stress_range": "4 MPa",
+                "cycles": 2560320.0
+              }
+            ],
+            "design_life": 60,
+            "category": "20 MPa",
+            "slope": 3.2,
+            "curve_type": "welded",
+            "approach": "safe_life_2",
+            "consequence_class": "CC1"
+          },
+          "expect": {
+            "warnings": [
+              "few_cycles"
+            ],
+            "results": {
+              "damage": {
+                "value": 0.6225,
+                "unit": "1",
+                "rel_tol": 0.001
+              },
+              "constant_limit": {
+                "value": 15.0,
+                "unit": "MPa",
+                "rel_tol": 0.002
+              },
+              "cut_off": {
+                "value": 8.4,
+                "unit": "MPa",
+                "rel_tol": 0.01
+              },
+              "slope_2": {
+                "value": 5.2,
+                "unit": "1",
+                "rel_tol": 1e-09
+              },
+              "total_cycles": {
+                "value": 4716000.0,
+                "unit": "1",
+                "rel_tol": 1e-09
+              }
+            }
+          }
+        },
+        {
+          "id": "A-7008-H1",
+          "title": "Two ranges on a welded detail",
+          "kind": "hand_calculation",
+          "source": "γ = 1.0. Δσ_D = 40·(2/5)^(1/4) = 31.81 MPa. 40 MPa: N = 2·10⁶, damage 0.25. 20 MPa: N = 5·10⁶·(31.81/20)⁶ = 8.10·10⁷, damage 0.0123. Sum 0.2623, T_S = 20/0.2623 = 76.2 years, inspections from 38.1 years every 19.1 years.",
+          "inputs": {
+            "spectrum": [
+              {
+                "stress_range": "40.0 MPa",
+                "cycles": 500000.0
+              },
+              {
+                "stress_range": "20.0 MPa",
+                "cycles": 1000000.0
+              }
+            ],
+            "design_life": 20,
+            "category": "40 MPa",
+            "slope": 4.0,
+            "curve_type": "welded",
+            "approach": "damage_tolerant",
+            "consequence_class": "CC1"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "utilization": {
+                "value": 0.262352647,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "damage": {
+                "value": 0.262352647,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "limit_utilization": {
+                "value": 1.25743343,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "partial_factor": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "characteristic_damage": {
+                "value": 0.262352647,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "damage_limit_low": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "damage_limit_high": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "constant_limit": {
+                "value": 31.8108292,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "cut_off": {
+                "value": 19.3079718,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "slope_2": {
+                "value": 6.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "total_cycles": {
+                "value": 1500000.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "largest_share": {
+                "value": 0.952915866,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "equivalent_range": {
+                "value": 28.6273636,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "safe_life": {
+                "value": 76.2332693,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "first_inspection": {
+                "value": 38.1166347,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "inspection_interval": {
+                "value": 19.0583173,
+                "unit": "1",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/A-8205",
+      "name": "Critical temperature and fire protection thickness of aluminium members (EN 1999-1-2)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Temperature at which a loaded aluminium member fails, the time a bare member takes to reach it, and the thickness of insulation that a fire resistance time needs, by Eurocode 9 part 1-2.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "alloy",
+          "description": "Alloy and temper. 5005_H14 also covers H12, H24, H32 and H34; 5052_H34 also H12, H22 and H32; 5083_H12 also H22 and H32; 6063_T6 also 6060-T6 and T66; 3003 also 3103. Take other for the lower limit of all other alloys.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "3003_O",
+            "3003_H14",
+            "3004_H34",
+            "3004_H38",
+            "5005_O",
+            "5005_H14",
+            "5005_H18",
+            "5052_O",
+            "5052_H34",
+            "5052_H38",
+            "5083_O",
+            "5083_H12",
+            "5086_O",
+            "5086_H34",
+            "5154_O",
+            "5154_H34",
+            "5454_O",
+            "5454_H32",
+            "5454_H34",
+            "6005_T5",
+            "6061_T6",
+            "6063_T5",
+            "6063_T6",
+            "6082_T4",
+            "6082_T6",
+            "other"
+          ]
+        },
+        {
+          "name": "member",
+          "description": "column for compression, with the factor 1.2 for creep; other for tension, bending or shear.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "other",
+            "column"
+          ]
+        },
+        {
+          "name": "fire_load",
+          "description": "Design force or moment in the fire. Any unit.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E_fi,d",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "E_{\\mathrm{fi},d}"
+        },
+        {
+          "name": "cold_resistance",
+          "description": "Design resistance at room temperature, in the same unit.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "R_d"
+        },
+        {
+          "name": "gamma_cold",
+          "description": "Partial factor inside the cold resistance: γ_M1, or γ_M2 for fracture at holes and welds.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.1,
+            "reason": "Recommended γ_M1 of EN 1999-1-1, 6.1.3.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_M"
+        },
+        {
+          "name": "gamma_m_fi",
+          "description": "Partial factor for the fire situation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M,fi",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Recommended value of EN 1999-1-2, 2.3.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{M,fi}"
+        },
+        {
+          "name": "curve",
+          "description": "Fire curve of EN 1991-1-2: standard (ISO 834), external or hydrocarbon.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "standard",
+            "external",
+            "hydrocarbon"
+          ]
+        },
+        {
+          "name": "duration",
+          "description": "Time of fire exposure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "min"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "section_factor",
+          "description": "Protected surface over volume of the member (A-8103).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_p/V",
+          "unit": "1/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1/m"
+          },
+          "symbol_latex": "A_{\\mathrm{p/V}}"
+        },
+        {
+          "name": "bare_section_factor",
+          "description": "Heated surface over volume without protection; the value above if left out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_m/V",
+          "unit": "1/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1/m"
+          },
+          "symbol_latex": "A_{\\mathrm{m/V}}"
+        },
+        {
+          "name": "shadow_factor",
+          "description": "Factor for the shadow effect of the bare member (A-8103).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_sh",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "No shadow effect, the safe choice of 4.2.3.1.",
+            "unit": "1"
+          },
+          "symbol_latex": "k_{sh}"
+        },
+        {
+          "name": "emissivity",
+          "description": "Emissivity of the bare surface: 0.3 for clean metal, 0.7 if painted or covered with soot.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ε_m",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.7,
+            "reason": "Painted or sooty surface, EN 1999-1-2, 2.2. The safe choice.",
+            "unit": "1"
+          },
+          "symbol_latex": "ε_{m}"
+        },
+        {
+          "name": "protection_conductivity",
+          "description": "Thermal conductivity of the protection.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ_p",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "\\lambda_p"
+        },
+        {
+          "name": "protection_specific_heat",
+          "description": "Specific heat of the protection.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_p",
+          "unit": "J/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "J/(kg*K)"
+          },
+          "symbol_latex": "c_{p}"
+        },
+        {
+          "name": "protection_density",
+          "description": "Density of the protection.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_p",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{p}"
+        },
+        {
+          "name": "thickness_step",
+          "description": "The thickness is rounded up to a multiple of this.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Whole millimetres.",
+            "unit": "mm"
+          },
+          "symbol_latex": "s_{p}"
+        },
+        {
+          "name": "code_minimum",
+          "description": "yes to take at least 170 °C, up to which the code assumes that the member holds.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "Temperature from the strength, the safe choice."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "critical_temperature",
+          "description": "Critical temperature.",
+          "unit": "degC",
+          "symbol": "θ_cr",
+          "symbol_latex": "\\theta_{\\mathrm{cr}}"
+        },
+        {
+          "name": "protection_thickness",
+          "description": "Thickness of the protection, rounded up.",
+          "unit": "mm",
+          "symbol": "d_p",
+          "symbol_latex": "d_{p}"
+        },
+        {
+          "name": "needed_thickness",
+          "description": "Smallest thickness that lasts.",
+          "unit": "mm",
+          "symbol": "d_req",
+          "symbol_latex": "d_{\\mathrm{req}}"
+        },
+        {
+          "name": "bare_time",
+          "description": "Time of the bare member to the critical temperature.",
+          "unit": "min",
+          "symbol": "t_0",
+          "symbol_latex": "t_{0}"
+        },
+        {
+          "name": "protected_time",
+          "description": "Time of the protected member to the critical temperature.",
+          "unit": "min",
+          "symbol": "t_p",
+          "symbol_latex": "t_p"
+        },
+        {
+          "name": "final_temperature",
+          "description": "Temperature of the protected metal at the end.",
+          "unit": "degC",
+          "symbol": "θ_al",
+          "symbol_latex": "\\theta_{\\mathrm{al}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "strength_ratio",
+          "description": "Share of the cold strength that is needed.",
+          "unit": "1",
+          "symbol": "k_req",
+          "symbol_latex": "k_{\\mathrm{req}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "k_req = c·E_fi,d·γ_M,fi/(R_d·γ_M), c = 1.2 for columns, otherwise 1",
+          "latex": "k_{req} = \\frac{c E_{fi,d} \\gamma_{M,fi}}{R_d \\gamma_M}, \\quad c = 1.2 \\text{ for columns}"
+        },
+        {
+          "text": "θ_cr = highest θ with k_o(θ) ≥ k_req, k_o as in A-8001, at most 500 °C",
+          "latex": "\\theta_{cr} = \\max \\{ \\theta : k_o(\\theta) \\ge k_{req} \\} \\le 500\\,^\\circ\\mathrm{C}"
+        },
+        {
+          "text": "t_0 = time to θ_cr by the steps of A-8101",
+          "latex": "\\theta_{al}(t_0) = \\theta_{cr} \\text{ for the bare member}"
+        },
+        {
+          "text": "d_req = smallest d with θ_al(t) < θ_cr by the steps of A-8102",
+          "latex": "d_{req} = \\min \\{ d : \\theta_{al}(t) < \\theta_{cr} \\}"
+        },
+        {
+          "text": "d_p = s_p·⌈d_req/s_p⌉",
+          "latex": "d_p = s_p \\left\\lceil \\frac{d_{req}}{s_p} \\right\\rceil"
+        }
+      ],
+      "assumptions": [
+        "The strength values hold for up to two hours at the temperature. Longer heating lowers them further.",
+        "The whole section has one temperature. The load stays the same during the fire.",
+        "Steps of 5 s for the bare and 30 s for the insulated member, starting at 20 °C.",
+        "The protection stays in place. Its data come from fire tests and do not change with the temperature."
+      ],
+      "limitations": [
+        "Based on EN 1999-1-2:2007. A newer edition (EN 1999-1-2:2023) exists, and national annexes may change the partial factors. Check which edition applies to your project.",
+        "The material data end at 500 °C, so a higher critical temperature is given as 500 °C.",
+        "Compression with bending has no single share of the strength: use A-8206.",
+        "There is no European test standard for protection on aluminium. Check that the product stays on aluminium, which expands twice as much as steel."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1999-1-2:2007, Eurocode 9: Design of aluminium structures, structural fire design",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "3.2.1, tables 1a, 1b and A.1; 4.2.1(5); 4.2.2.2 to 4.2.2.4; 4.2.3.1 and 4.2.3.2",
+          "note": "Strength, resistance and heating, solved for temperature and thickness. Method cited; text not reproduced. Read from page images of a public online copy on 2026-12-23."
+        },
+        {
+          "title": "EN 1991-1-2:2002, Eurocode 1: Actions on structures exposed to fire",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "3.1 and 3.2",
+          "note": "Net heat flux and nominal fire curves, as in mechanical/G-8401. Text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/A-8001",
+        "mechanical/A-8101",
+        "mechanical/A-8102",
+        "mechanical/A-8103"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 13,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 6,
+          "hand_calculation": 1,
+          "published": 1,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "critical temperature aluminium member fire",
+        "aluminum fire protection thickness required",
+        "fire insulation thickness aluminium EN 1999-1-2",
+        "铝合金构件 临界温度",
+        "铝合金 防火保护层厚度 计算",
+        "EN 1999-1-2 临界温度 保护厚度"
+      ],
+      "group": "aluminium-fire",
+      "slug": "a-8205-aluminium-fire-protection-thickness",
+      "guidance": "Use this to choose the insulation of an aluminium member. A lower load in the fire raises the critical temperature and saves insulation. Bare aluminium seldom lasts longer than a few minutes, so check the time of the bare member first. It is part of the hosted service.",
+      "updated": "2026-12-24T05:41:34+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "ede578f154759044",
+      "featured_case": "A-8205-V1",
+      "featured_cases": [
+        {
+          "id": "A-8205-V1",
+          "title": "TALAT Lecture 2713: roof beam F, load equal to its printed resistance",
+          "kind": "published",
+          "source": "TALAT Lecture 2713, Fire design example (slideshare.net/slideshow/talat-lecture-2713-fire-design-example/2319584): M_Rd = 341 kN·m with γ_M1 = 1.10, factor 0.48 at 232 °C, resistance in fire 180.0 kN·m. The insulation data of the lecture change with the temperature, so the thickness is not compared.",
+          "inputs": {
+            "alloy": "6082_T6",
+            "member": "other",
+            "fire_load": 180.0,
+            "cold_resistance": 341.0,
+            "curve": "standard",
+            "duration": "60 min",
+            "section_factor": "212 1/m",
+            "protection_conductivity": "0.09 W/(m*K)",
+            "protection_specific_heat": "980 J/(kg*K)",
+            "protection_density": "300 kg/m**3"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "critical_temperature": {
+                "value": 232.0,
+                "unit": "degC",
+                "rel_tol": 0.005
+              },
+              "strength_ratio": {
+                "value": 0.48,
+                "unit": "1",
+                "rel_tol": 0.001
+              }
+            }
+          }
+        },
+        {
+          "id": "A-8205-H1",
+          "title": "Tie of 6061-T6 with half of its load, short fire",
+          "kind": "hand_calculation",
+          "source": "k_req = 50·1/(100·1.1) = 0.45455. Between 250 °C (0.55) and 300 °C (0.31): θ_cr = 250 + 50·(0.55 − 0.45455)/0.24 = 269.9 °C. A bare member with 100 per metre takes longer than 5 min to get there: no protection.",
+          "inputs": {
+            "alloy": "6061_T6",
+            "member": "other",
+            "fire_load": 50,
+            "cold_resistance": 100,
+            "gamma_cold": 1.1,
+            "curve": "standard",
+            "duration": "5 min",
+            "section_factor": "100 1/m"
+          },
+          "expect": {
+            "warnings": [
+              "no_protection"
+            ],
+            "results": {
+              "critical_temperature": {
+                "value": 269.886364,
+                "unit": "degC",
+                "rel_tol": 1e-06
+              },
+              "strength_ratio": {
+                "value": 0.454545455,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "bare_time": {
+                "value": 5.52049154,
+                "unit": "min",
+                "rel_tol": 1e-06
+              },
+              "needed_thickness": {
+                "value": 0.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "protection_thickness": {
+                "value": 0.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/A-8206",
+      "name": "Complete fire check of an aluminium member from its dimensions (EN 1999-1-2)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Temperature, strength, buckling, critical temperature and fire resistance time of an extruded aluminium I-section or box in compression, bending or both, bare or insulated, by Eurocode 9 part 1-2.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "section",
+          "description": "Extruded I-section with equal flanges, or rectangular box.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "i_section",
+            "box"
+          ]
+        },
+        {
+          "name": "depth",
+          "description": "Overall depth of the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "width",
+          "description": "Overall width of the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Thickness of each flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Thickness of the web, for a box of each web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "force",
+          "description": "Design axial compression.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N_d",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "N_d"
+        },
+        {
+          "name": "moment_strong",
+          "description": "Largest design moment about the strong axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_y",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_y"
+        },
+        {
+          "name": "moment_weak",
+          "description": "Largest design moment about the weak axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_z",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Bending about the strong axis only.",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{z}"
+        },
+        {
+          "name": "length_strong",
+          "description": "Buckling length for bending about the strong axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_y",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_{y}"
+        },
+        {
+          "name": "length_weak",
+          "description": "Buckling length for bending about the weak axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_z",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_{z}"
+        },
+        {
+          "name": "length_lateral",
+          "description": "Length between points where the section is held sideways and against twisting; the buckling length about the weak axis if left out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_b"
+        },
+        {
+          "name": "fillet_radius",
+          "description": "I-section: radius of the four fillets between web and flanges.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Sharp corners, on the safe side.",
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "shear",
+          "description": "Design shear force along the web.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_d",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No shear check.",
+            "unit": "kN"
+          },
+          "symbol_latex": "V_{d}"
+        },
+        {
+          "name": "moment_ratio",
+          "description": "End moments about the strong axis: smaller over larger, negative for double curvature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ψ_M",
+          "unit": "1",
+          "range": {
+            "hard_min": -1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Uniform moment, on the safe side.",
+            "unit": "1"
+          },
+          "symbol_latex": "ψ_{M}"
+        },
+        {
+          "name": "exponents",
+          "description": "Exponents of the interactions: safe takes the fixed values, refined those from the shape factors.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "safe",
+            "refined"
+          ],
+          "default": {
+            "value": "safe",
+            "reason": "On the safe side."
+          }
+        },
+        {
+          "name": "buckling_class",
+          "description": "Buckling class of the alloy and temper, table 3.2: A for most alloys in temper T6, B for most others.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "name": "proof_strength",
+          "description": "0.2 % proof strength, characteristic value.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_o",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{o}"
+        },
+        {
+          "name": "alloy",
+          "description": "Alloy and temper. 5005_H14 also covers H12, H24, H32 and H34; 5052_H34 also H12, H22 and H32; 5083_H12 also H22 and H32; 6063_T6 also 6060-T6 and T66; 3003 also 3103. Take other for the lower limit of all other alloys.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "3003_O",
+            "3003_H14",
+            "3004_H34",
+            "3004_H38",
+            "5005_O",
+            "5005_H14",
+            "5005_H18",
+            "5052_O",
+            "5052_H34",
+            "5052_H38",
+            "5083_O",
+            "5083_H12",
+            "5086_O",
+            "5086_H34",
+            "5154_O",
+            "5154_H34",
+            "5454_O",
+            "5454_H32",
+            "5454_H34",
+            "6005_T5",
+            "6061_T6",
+            "6063_T5",
+            "6063_T6",
+            "6082_T4",
+            "6082_T6",
+            "other"
+          ]
+        },
+        {
+          "name": "gamma_m1",
+          "description": "Partial factor for yielding and buckling.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M1",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.1,
+            "reason": "Recommended value; a national annex may set another.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{M1}"
+        },
+        {
+          "name": "gamma_m_fi",
+          "description": "Partial factor for the fire situation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M,fi",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Recommended value of EN 1999-1-2, 2.3.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{M,fi}"
+        },
+        {
+          "name": "curve",
+          "description": "Fire curve of EN 1991-1-2: standard (ISO 834), external or hydrocarbon.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "standard",
+            "external",
+            "hydrocarbon"
+          ]
+        },
+        {
+          "name": "duration",
+          "description": "Time of fire exposure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "min"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "hot_sides",
+          "description": "four, or three if a slab covers the top flange. The slab must last as long as the member.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "four",
+            "three"
+          ],
+          "default": {
+            "value": "four",
+            "reason": "Fire all around, the safe choice."
+          }
+        },
+        {
+          "name": "protection",
+          "description": "none for a bare member, contour for insulation along the outline, box for a casing of boards.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "none",
+            "contour",
+            "box"
+          ]
+        },
+        {
+          "name": "protection_thickness",
+          "description": "Thickness of the protection.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{p}"
+        },
+        {
+          "name": "protection_conductivity",
+          "description": "Thermal conductivity of the protection.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ_p",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "\\lambda_p"
+        },
+        {
+          "name": "protection_specific_heat",
+          "description": "Specific heat of the protection.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_p",
+          "unit": "J/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "J/(kg*K)"
+          },
+          "symbol_latex": "c_{p}"
+        },
+        {
+          "name": "protection_density",
+          "description": "Density of the protection.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_p",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{p}"
+        },
+        {
+          "name": "emissivity",
+          "description": "Emissivity of the bare surface: 0.3 for clean metal, 0.7 if painted or covered with soot.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ε_m",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.7,
+            "reason": "Painted or sooty surface, EN 1999-1-2, 2.2. The safe choice.",
+            "unit": "1"
+          },
+          "symbol_latex": "ε_{m}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Largest value of all checks in the fire.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "metal_temperature",
+          "description": "Temperature of the metal at the end.",
+          "unit": "degC",
+          "symbol": "θ_al",
+          "symbol_latex": "\\theta_{\\mathrm{al}}"
+        },
+        {
+          "name": "critical_temperature",
+          "description": "Critical temperature for these loads.",
+          "unit": "degC",
+          "symbol": "θ_cr",
+          "symbol_latex": "\\theta_{\\mathrm{cr}}"
+        },
+        {
+          "name": "resistance_time",
+          "description": "Time to the critical temperature.",
+          "unit": "min",
+          "symbol": "t_fi",
+          "symbol_latex": "t_{\\mathrm{fi}}"
+        },
+        {
+          "name": "section_utilization",
+          "description": "Strength of the section.",
+          "unit": "1",
+          "symbol": "U_s",
+          "symbol_latex": "U_s"
+        },
+        {
+          "name": "flexural_utilization",
+          "description": "Flexural buckling with bending.",
+          "unit": "1",
+          "symbol": "U_f",
+          "symbol_latex": "U_{f}"
+        },
+        {
+          "name": "lateral_utilization",
+          "description": "Lateral buckling with compression, I-section.",
+          "unit": "1",
+          "symbol": "U_b",
+          "symbol_latex": "U_b"
+        },
+        {
+          "name": "torsional_utilization",
+          "description": "Torsional buckling in compression alone, I-section.",
+          "unit": "1",
+          "symbol": "U_T",
+          "symbol_latex": "U_{T}"
+        },
+        {
+          "name": "shear_utilization",
+          "description": "Shear.",
+          "unit": "1",
+          "symbol": "U_v",
+          "symbol_latex": "U_v"
+        },
+        {
+          "name": "strength_ratio",
+          "description": "Share of the cold strength at the end.",
+          "unit": "1",
+          "symbol": "k_o",
+          "symbol_latex": "k_{o}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "section_factor",
+          "description": "Section factor.",
+          "unit": "1/m",
+          "symbol": "F_s",
+          "symbol_latex": "F_{s}"
+        },
+        {
+          "name": "shadow_factor",
+          "description": "Factor for the shadow effect, bare member.",
+          "unit": "1",
+          "symbol": "k_sh",
+          "symbol_latex": "k_{sh}"
+        },
+        {
+          "name": "axial_resistance",
+          "description": "Compression resistance before buckling.",
+          "unit": "kN",
+          "symbol": "N_fi",
+          "symbol_latex": "N_{\\mathrm{fi}}"
+        },
+        {
+          "name": "moment_resistance_strong",
+          "description": "Bending resistance, strong axis.",
+          "unit": "kN*m",
+          "symbol": "M_y,fi",
+          "symbol_latex": "M_{y,\\mathrm{fi}}"
+        },
+        {
+          "name": "moment_resistance_weak",
+          "description": "Bending resistance, weak axis.",
+          "unit": "kN*m",
+          "symbol": "M_z,fi",
+          "symbol_latex": "M_{z,\\mathrm{fi}}"
+        },
+        {
+          "name": "shear_resistance",
+          "description": "Shear resistance.",
+          "unit": "kN",
+          "symbol": "V_fi",
+          "symbol_latex": "V_{\\mathrm{fi}}"
+        },
+        {
+          "name": "critical_ratio",
+          "description": "Share of the cold strength that is needed.",
+          "unit": "1",
+          "symbol": "k_req",
+          "symbol_latex": "k_{\\mathrm{req}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "θ_al(t) by the steps of A-8101 or A-8102 with F_s and k_sh from the dimensions",
+          "latex": "\\theta_{al}(t) \\text{ in steps with } F_s \\text{ and } k_{sh}"
+        },
+        {
+          "text": "N_fi = k_o·N_Rd·γ_M1/(1.2·γ_M,fi), M_fi = k_o·M_Rd·γ_M1/γ_M,fi, V_fi = k_o·V_Rd·γ_M1/γ_M,fi",
+          "latex": "N_{fi} = \\frac{k_o N_{Rd} \\gamma_{M1}}{1.2 \\gamma_{M,fi}}, \\quad M_{fi} = \\frac{k_o M_{Rd} \\gamma_{M1}}{\\gamma_{M,fi}}, \\quad V_{fi} = \\frac{k_o V_{Rd} \\gamma_{M1}}{\\gamma_{M,fi}}"
+        },
+        {
+          "text": "U_s, U_f, U_b, U_T as in A-4106 with N_fi and M_fi, U_v = V_d/V_fi",
+          "latex": "U_s, U_f, U_b, U_T \\text{ with } N_{fi}, M_{fi}; \\quad U_v = \\frac{V_d}{V_{fi}}"
+        },
+        {
+          "text": "U = max(U_s, U_f, U_b, U_T, U_v)",
+          "latex": "U = \\max(U_s, U_f, U_b, U_T, U_v)"
+        },
+        {
+          "text": "θ_cr = highest θ with U ≤ 1, t_fi = time to θ_cr",
+          "latex": "\\theta_{cr} = \\max \\{ \\theta : U \\le 1 \\}, \\quad \\theta_{al}(t_{fi}) = \\theta_{cr}"
+        }
+      ],
+      "assumptions": [
+        "The strength values hold for up to two hours at the temperature. Longer heating lowers them further.",
+        "Loads are those of the fire situation (EN 1991-1-2). The code allows to take them as a share of the loads at room temperature.",
+        "Strength and stiffness fall by the same share, so class, slenderness and reduction factors are those at room temperature. The factor 1.2 for creep counts in all checks with compression.",
+        "The whole section has one temperature. Steps of 5 s for the bare and 30 s for the insulated member, starting at 20 °C.",
+        "Extruded section without welds and holes. Room-temperature resistances as in A-4106."
+      ],
+      "limitations": [
+        "Based on EN 1999-1-2:2007. A newer edition (EN 1999-1-2:2023) exists, and national annexes may change the partial factors. Check which edition applies to your project.",
+        "In a braced frame with a fire compartment in each storey the code allows shorter buckling lengths (A-8204). Enter the lengths that you want to use.",
+        "Members inside the fire compartment only. Joints need protection at least as good as the member's.",
+        "The material data end at 500 °C and the strength at 550 °C.",
+        "Tension members: use A-8202."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1999-1-2:2007, Eurocode 9: Design of aluminium structures, structural fire design",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "2.4.2; 3.2; 3.3.1; 4.2.1; 4.2.2.1; 4.2.2.3 and 4.2.2.4, equations (4.6) to (4.9); 4.2.3",
+          "note": "Resistance in fire and heating of the member. Method cited; text not reproduced. Read from page images of a public online copy on 2026-12-23."
+        },
+        {
+          "title": "EN 1999-1-1:2007+A1:2009, Eurocode 9: Design of aluminium structures, general structural rules",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "6.1.4, 6.1.5, 6.2.4 to 6.2.6, 6.2.9, 6.3.1 to 6.3.3 and annex I",
+          "note": "Resistances and interaction. Method cited; text not reproduced. Read from page images of a public online copy on 2026-12-23."
+        },
+        {
+          "title": "EN 1991-1-2:2002, Eurocode 1: Actions on structures exposed to fire",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "3.1 and 3.2",
+          "note": "Net heat flux and nominal fire curves, as in mechanical/G-8401. Text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/A-4106",
+        "mechanical/A-8205",
+        "mechanical/A-8103",
+        "mechanical/A-8204"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 13,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 7,
+          "hand_calculation": 1,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "aluminium member fire design complete check",
+        "aluminum beam-column fire resistance time",
+        "EN 1999-1-2 fire design aluminium section",
+        "欧标 铝合金构件 耐火 成套校核",
+        "EN 1999-1-2 铝合金 耐火极限 计算",
+        "铝合金 压弯构件 火灾 承载力"
+      ],
+      "group": "aluminium-fire",
+      "slug": "a-8206-en-aluminium-fire-check",
+      "guidance": "Use this for a beam, post or strut of aluminium that must last in a fire, when you know its dimensions. Compare the temperature at the end with the critical temperature: the gap shows how much insulation is missing. A-8205 then finds the thickness for a simple load. It is part of the hosted service.",
+      "updated": "2026-12-24T05:39:33+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "921e5f79b93628b5",
+      "featured_case": "A-8206-H1",
+      "featured_cases": [
+        {
+          "id": "A-8206-H1",
+          "title": "Compression on a stout box, 30 min behind 40 mm of wool",
+          "kind": "hand_calculation",
+          "source": "A = 2256 mm², F_s = 2·(120 + 80)/2256 = 177.3 per metre. Cold: N_Rd = 410.2 kN, χ_z = 0.6110 (A-4106-H1). The metal reaches 193.7 °C, k_o = 0.79 − 0.14·43.7/50 = 0.6676. N_fi = 0.6676·410.2·1.1/1.2 = 251.0 kN, U_f = (60/(0.6110·251.0))^0.8 = 0.4722.",
+          "inputs": {
+            "section": "box",
+            "depth": "120 mm",
+            "width": "80 mm",
+            "flange_thickness": "6 mm",
+            "web_thickness": "6 mm",
+            "force": "60 kN",
+            "moment_strong": "0 kN*m",
+            "moment_weak": "0 kN*m",
+            "length_strong": "2 m",
+            "length_weak": "2 m",
+            "buckling_class": "A",
+            "proof_strength": "200 MPa",
+            "alloy": "6082_T6",
+            "curve": "standard",
+            "duration": "30 min",
+            "protection": "contour",
+            "protection_thickness": "40 mm",
+            "protection_conductivity": "0.12 W/(m*K)",
+            "protection_specific_heat": "1000 J/(kg*K)",
+            "protection_density": "150 kg/m**3"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "utilization": {
+                "value": 0.472233658,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "section_utilization": {
+                "value": 0.155578329,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "flexural_utilization": {
+                "value": 0.472233658,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "metal_temperature": {
+                "value": 193.70073,
+                "unit": "degC",
+                "rel_tol": 1e-06
+              },
+              "strength_ratio": {
+                "value": 0.667637957,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "section_factor": {
+                "value": 177.304965,
+                "unit": "1/m",
+                "rel_tol": 1e-06
+              },
+              "axial_resistance": {
+                "value": 251.031872,
+                "unit": "kN",
+                "rel_tol": 1e-06
+              },
+              "moment_resistance_strong": {
+                "value": 11.9790273,
+                "unit": "kN*m",
+                "rel_tol": 1e-06
+              },
+              "moment_resistance_weak": {
+                "value": 8.94468296,
+                "unit": "kN*m",
+                "rel_tol": 1e-06
+              },
+              "critical_ratio": {
+                "value": 0.261358839,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "critical_temperature": {
+                "value": 282.955878,
+                "unit": "degC",
+                "rel_tol": 1e-06
+              },
+              "resistance_time": {
+                "value": 43.8278774,
+                "unit": "min",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
     }
   ]
 }

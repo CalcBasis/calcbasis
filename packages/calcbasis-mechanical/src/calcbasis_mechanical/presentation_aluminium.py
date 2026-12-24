@@ -119,6 +119,35 @@ ALUMINIUM_GROUPS = {
 }
 
 ALUMINIUM = {
+    "mechanical/A-7008": {
+        "group": "aluminium-fatigue",
+        "slug": "a-7008-en-aluminium-fatigue-damage",
+        "guidance": (
+            "Use this when the stress ranges change during the life, as with wind, traffic or cranes. Count "
+            "the cycles first with M-1307. The row with the largest share of the damage shows which loads to "
+            "lower; a better detail category helps more than a stronger alloy. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/A-8205": {
+        "group": "aluminium-fire",
+        "slug": "a-8205-aluminium-fire-protection-thickness",
+        "guidance": (
+            "Use this to choose the insulation of an aluminium member. A lower load in the fire raises the "
+            "critical temperature and saves insulation. Bare aluminium seldom lasts longer than a few "
+            "minutes, so check the time of the bare member first. It is part of the hosted service."
+        ),
+    },
+    "mechanical/A-8206": {
+        "group": "aluminium-fire",
+        "slug": "a-8206-en-aluminium-fire-check",
+        "guidance": (
+            "Use this for a beam, post or strut of aluminium that must last in a fire, when you know its "
+            "dimensions. Compare the temperature at the end with the critical temperature: the gap shows how "
+            "much insulation is missing. A-8205 then finds the thickness for a simple load. It is part of "
+            "the hosted service."
+        ),
+    },
     "mechanical/A-1403": {
         "group": "aluminium-plates",
         "slug": "a-1403-aluminium-effective-section",
