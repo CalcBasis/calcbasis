@@ -1,0 +1,321 @@
+calculation: mechanical/R-9308
+cases:
+- id: R-9308-V1
+  title: Umbrella unit
+  kind: hand_calculation
+  source: Balance of one unit. Statics. JGJ 22-2012, 8
+  inputs:
+    length_a:
+      value: 6.0
+      unit: m
+    length_b:
+      value: 6.0
+      unit: m
+    rise:
+      value: 1.2
+      unit: m
+    thickness:
+      value: 80.0
+      unit: mm
+    load:
+      value: 5.0
+      unit: kPa
+    concrete: C30
+    steel: HRB400
+  expect:
+    no_warnings: true
+    results:
+      shear:
+        value: 75.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      stress:
+        value: 0.9375
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 6.55594406
+        unit: percent
+        rel_tol: 1.0e-06
+      crack_ratio:
+        value: 65.5594406
+        unit: percent
+        rel_tol: 1.0e-06
+      edge_bars:
+        value: 208.333333
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      diagonal_bars:
+        value: 208.333333
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      edge_force_a:
+        value: 458.911756
+        unit: kN
+        rel_tol: 1.0e-06
+      edge_force_b:
+        value: 458.911756
+        unit: kN
+        rel_tol: 1.0e-06
+      edge_beam_bars:
+        value: 1274.75488
+        unit: mm**2
+        rel_tol: 1.0e-06
+      unit_load:
+        value: 180.0
+        unit: kN
+        rel_tol: 1.0e-06
+      twist:
+        value: 0.0333333333
+        unit: 1/m
+        rel_tol: 1.0e-06
+- id: R-9308-V2
+  title: Ridge between two units
+  kind: hand_calculation
+  source: Balance of one unit. Statics. JGJ 22-2012, 8
+  inputs:
+    length_a:
+      value: 10.0
+      unit: m
+    length_b:
+      value: 8.0
+      unit: m
+    rise:
+      value: 1.5
+      unit: m
+    thickness:
+      value: 90.0
+      unit: mm
+    load:
+      value: 4.5
+      unit: kPa
+    concrete: C30
+    steel: HRB400
+    edges: shared
+  expect:
+    no_warnings: true
+    results:
+      shear:
+        value: 120.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      stress:
+        value: 1.33333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 9.32400932
+        unit: percent
+        rel_tol: 1.0e-06
+      crack_ratio:
+        value: 93.2400932
+        unit: percent
+        rel_tol: 1.0e-06
+      edge_bars:
+        value: 333.333333
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      diagonal_bars:
+        value: 333.333333
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      edge_force_a:
+        value: 2426.84981
+        unit: kN
+        rel_tol: 1.0e-06
+      edge_force_b:
+        value: 1953.45847
+        unit: kN
+        rel_tol: 1.0e-06
+      edge_beam_bars:
+        value: 6741.24947
+        unit: mm**2
+        rel_tol: 1.0e-06
+      unit_load:
+        value: 360.0
+        unit: kN
+        rel_tol: 1.0e-06
+      twist:
+        value: 0.01875
+        unit: 1/m
+        rel_tol: 1.0e-06
+- id: R-9308-V3
+  title: Steep and thin
+  kind: hand_calculation
+  source: Balance of one unit. Statics. JGJ 22-2012, 8
+  inputs:
+    length_a:
+      value: 8.0
+      unit: m
+    length_b:
+      value: 8.0
+      unit: m
+    rise:
+      value: 2.5
+      unit: m
+    thickness:
+      value: 70.0
+      unit: mm
+    load:
+      value: 5.0
+      unit: kPa
+    concrete: C40
+    steel: HRB400
+  expect:
+    warnings:
+    - steep_shell
+    - thin_shell
+    results:
+      shear:
+        value: 64.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      stress:
+        value: 0.914285714
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 4.7868362
+        unit: percent
+        rel_tol: 1.0e-06
+      crack_ratio:
+        value: 53.4670008
+        unit: percent
+        rel_tol: 1.0e-06
+      edge_bars:
+        value: 177.777778
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      diagonal_bars:
+        value: 177.777778
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      edge_force_a:
+        value: 536.417748
+        unit: kN
+        rel_tol: 1.0e-06
+      edge_force_b:
+        value: 536.417748
+        unit: kN
+        rel_tol: 1.0e-06
+      edge_beam_bars:
+        value: 1490.0493
+        unit: mm**2
+        rel_tol: 1.0e-06
+      unit_load:
+        value: 320.0
+        unit: kN
+        rel_tol: 1.0e-06
+      twist:
+        value: 0.0390625
+        unit: 1/m
+        rel_tol: 1.0e-06
+- id: R-9308-B1
+  title: Rise of just 1/5
+  kind: boundary
+  source: Balance of one unit. Statics. JGJ 22-2012, 8
+  inputs:
+    length_a:
+      value: 10.0
+      unit: m
+    length_b:
+      value: 10.0
+      unit: m
+    rise:
+      value: 2.0
+      unit: m
+    thickness:
+      value: 80.0
+      unit: mm
+    load:
+      value: 5.0
+      unit: kPa
+    concrete: C30
+    steel: HRB400
+  expect:
+    no_warnings: true
+    results:
+      shear:
+        value: 125.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      stress:
+        value: 1.5625
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 10.9265734
+        unit: percent
+        rel_tol: 1.0e-06
+      crack_ratio:
+        value: 109.265734
+        unit: percent
+        rel_tol: 1.0e-06
+      edge_bars:
+        value: 347.222222
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      diagonal_bars:
+        value: 347.222222
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      edge_force_a:
+        value: 1274.75488
+        unit: kN
+        rel_tol: 1.0e-06
+      edge_force_b:
+        value: 1274.75488
+        unit: kN
+        rel_tol: 1.0e-06
+      edge_beam_bars:
+        value: 3540.98577
+        unit: mm**2
+        rel_tol: 1.0e-06
+      unit_load:
+        value: 500.0
+        unit: kN
+        rel_tol: 1.0e-06
+      twist:
+        value: 0.02
+        unit: 1/m
+        rel_tol: 1.0e-06
+- id: R-9308-R1
+  title: Too steep
+  kind: reject
+  source: Not a shallow shell.
+  inputs:
+    length_a: &id001
+      value: 6.0
+      unit: m
+    length_b: &id002
+      value: 6.0
+      unit: m
+    rise:
+      value: 4.0
+      unit: m
+    thickness: &id003
+      value: 80.0
+      unit: mm
+    load:
+      value: 5.0
+      unit: kPa
+    concrete: C30
+    steel: HRB400
+  expect_error: out_of_scope
+- id: R-9308-R2
+  title: No load
+  kind: reject
+  source: It must be positive.
+  inputs:
+    length_a: *id001
+    length_b: *id002
+    rise:
+      value: 1.2
+      unit: m
+    thickness: *id003
+    load:
+      value: 0.0
+      unit: kPa
+    concrete: C30
+    steel: HRB400
+  expect_error: out_of_scope
