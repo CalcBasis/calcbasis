@@ -110,6 +110,13 @@ ROTATING_SYMBOLS = {
     "Q_15": r"Q_{15}",
     "Q_20": r"Q_{20}",
     "Q_60": r"Q_{60}",
+    "Δp_j": r"\Delta p_j",
+    "ΔV/V_h": r"\Delta V / V_h",
+    "ρc": r"\rho c",
+    "q_max/Q": r"q_{max}/Q",
+    "q_min/Q": r"q_{min}/Q",
+    "η_v0": r"\eta_{v0}",
+    "P_smax": r"P_{smax}",
 }
 
 ROTATING = {
