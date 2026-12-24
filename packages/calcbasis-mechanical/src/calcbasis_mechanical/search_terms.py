@@ -429,7 +429,10 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     ),
     "mechanical/A-7012": ("pores aluminium casting fatigue strength", "铸铝气孔疲劳"),
     "mechanical/A-7013": ("glued aluminium joint fatigue cycles", "铝合金胶接接头循环寿命"),
-    "mechanical/A-7103": ("aluminium number of repetitions no fatigue check 100000 20000", "铝合金平台每天加载次数要不要疲劳验算 界限次数"),
+    "mechanical/A-7103": (
+        "aluminium number of repetitions no fatigue check 100000 20000",
+        "铝合金平台每天加载次数要不要疲劳验算 界限次数",
+    ),
     "mechanical/A-7106": ("aluminium fatigue classes stress ratio IS 8147", "印标铝合金疲劳许用应力"),
     "mechanical/A-7107": ("aluminium fatigue damage groups of cycles IS 8147", "印标铝合金疲劳累积损伤"),
     "mechanical/A-7108": ("aluminium structure load test recovery IS 8147", "印标铝合金结构验收试验"),

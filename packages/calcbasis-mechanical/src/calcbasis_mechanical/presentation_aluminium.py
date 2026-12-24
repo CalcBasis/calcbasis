@@ -3629,7 +3629,7 @@ ALUMINIUM = {
     "mechanical/A-8301": {
         "group": "aluminium-basis",
         "slug": "a-8301-en-contact-protection",
-        "featured_case": "A-8301-V1",
+        "featured_case": "A-8301-P1",
         "guidance": (
             "Use this when aluminium is bolted or riveted to steel or stainless steel. The place of the "
             "structure matters more than the alloy: near the sea the metals must be kept apart."
