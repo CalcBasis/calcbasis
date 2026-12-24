@@ -42,6 +42,12 @@ def cite(*titles, note=None, year=None):
             "IIW-1823-07 (2008)",
             "IIW fatigue recommendations, third edition 2024",
         ),
+        (
+            "Aluminum Design Manual 2020, errata 1 (May 2020)",
+            None,
+            "Aluminum Design Manual 2020",
+            "Aluminum Design Manual, Part I: Specification for Aluminum Structures, 2026",
+        ),
         ("ISO 9083:2001, Calculation of load capacity", None, "ISO 9083:2001", None),
         (
             "ANSI/AISC 360, section E3",

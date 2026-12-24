@@ -131,6 +131,20 @@ EDITIONS: tuple[Edition, ...] = (
         "2026-12-24",
     ),
     Edition(
+        "Aluminum Design Manual 2020",
+        r"Aluminum Design Manual 2020\b",
+        "Aluminum Design Manual, Part I: Specification for Aluminum Structures, 2026",
+        "https://webstore.ansi.org/standards/aa/aaadm2020",
+        "2026-12-24",
+    ),
+    Edition(
+        "Aluminum Design Manual 2015",
+        r"Aluminum Design Manual 2015\b",
+        "Aluminum Design Manual, Part I: Specification for Aluminum Structures, 2026",
+        "https://webstore.ansi.org/standards/aa/aaadm2020",
+        "2026-12-24",
+    ),
+    Edition(
         "Aluminum Standards and Data 1982",
         r"Aluminum Standards and Data 1982\b",
         "Aluminum Standards and Data 2024",
