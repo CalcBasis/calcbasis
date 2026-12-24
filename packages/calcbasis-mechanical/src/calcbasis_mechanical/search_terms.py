@@ -1780,6 +1780,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/M-1210": ("lose with a rough turned surface", "表面粗糙会让疲劳强度"),
     "mechanical/M-1211": ("so the stress peaks do not add up", "应力集中才不会叠加"),
     "mechanical/M-2206": ("cast iron hub take the pressure of the key", "铸铁轮毂的平键"),
+    "mechanical/M-4207": ("gear case depth", "齿轮硬化层深度"),
     "mechanical/M-4301": ("gears pit by the AGMA", "按 AGMA 斜齿轮齿面"),
     "mechanical/M-4302": ("gear break by the AGMA", "按 AGMA 斜齿轮的齿会不会断"),
     "mechanical/M-4304": ("get the AGMA J factor", "怎么算 AGMA 的 J 系数"),

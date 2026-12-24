@@ -244922,6 +244922,2835 @@
           }
         }
       ]
+    },
+    {
+      "id": "mechanical/D-4502",
+      "name": "Agitated contact dryer under vacuum: drying time by the penetration model",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Drying time, drying rates and end temperature of a granular bed that is mixed on a heated wall, as in paddle, disc, tray and drum dryers under vacuum. Between two mixings a drying front moves into the bed.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "wall_temperature",
+          "description": "Temperature of the heated wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 400.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "boiling_temperature",
+          "description": "Boiling temperature of the liquid at the pressure in the dryer.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_b",
+          "unit": "degC",
+          "range": {
+            "hard_min": -50.0,
+            "hard_min_exclusive": false,
+            "hard_max": 300.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_b"
+        },
+        {
+          "name": "latent_heat",
+          "description": "Heat of evaporation of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δh_v",
+          "unit": "J/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "J/kg"
+          },
+          "symbol_latex": "\\Delta h_v"
+        },
+        {
+          "name": "initial_moisture",
+          "description": "Liquid per dry solid at the start.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "X_0",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "symbol_latex": "X_{0}"
+        },
+        {
+          "name": "final_moisture",
+          "description": "Liquid per dry solid at the end.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "X_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "symbol_latex": "X_{1}"
+        },
+        {
+          "name": "dry_solid_load",
+          "description": "Dry solid per heated surface that the bed covers.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_A",
+          "unit": "kg/m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**2"
+          },
+          "symbol_latex": "M_A"
+        },
+        {
+          "name": "bed_density",
+          "description": "Bulk density of the dry bed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_b",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{b}"
+        },
+        {
+          "name": "bed_conductivity",
+          "description": "Thermal conductivity of the dry bed at the pressure in the dryer.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "λ_b",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "\\lambda_b"
+        },
+        {
+          "name": "solid_specific_heat",
+          "description": "Specific heat of the dry solid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_s",
+          "unit": "J/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "J/(kg*K)"
+          },
+          "symbol_latex": "c_{s}"
+        },
+        {
+          "name": "liquid_specific_heat",
+          "description": "Specific heat of the liquid.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_l",
+          "unit": "J/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 6000.0,
+            "unit": "J/(kg*K)"
+          },
+          "default": {
+            "value": 4186.0,
+            "reason": "water",
+            "unit": "J/(kg*K)"
+          },
+          "symbol_latex": "c_l"
+        },
+        {
+          "name": "contact_coefficient",
+          "description": "Heat transfer coefficient between the wall and the first layer of particles.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "α_ws",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "\\alpha_{\\mathrm{ws}}"
+        },
+        {
+          "name": "mixer",
+          "description": "Type of mixer for the mixing number, or given if you know the number from a test.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "tray",
+            "paddle",
+            "drum",
+            "given"
+          ]
+        },
+        {
+          "name": "mixer_speed",
+          "description": "Speed of the mixer or drum.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "mixer_diameter",
+          "description": "Diameter of the mixer or drum.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "mixing_number",
+          "description": "Revolutions that mix the bed completely, for mixer = given.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_m",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "N_{m}"
+        },
+        {
+          "name": "heating_surface",
+          "description": "Heated surface covered by the bed, for the mass of a batch.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "drying_time",
+          "description": "Time from the first to the final moisture.",
+          "unit": "hour",
+          "symbol": "t",
+          "symbol_latex": "t"
+        },
+        {
+          "name": "mean_rate",
+          "description": "Mean drying rate per heated surface.",
+          "unit": "kg/(m**2*hour)",
+          "symbol": "m_m",
+          "symbol_latex": "m_{m}"
+        },
+        {
+          "name": "first_rate",
+          "description": "Drying rate at the start.",
+          "unit": "kg/(m**2*hour)",
+          "symbol": "m_0",
+          "symbol_latex": "m_0"
+        },
+        {
+          "name": "last_rate",
+          "description": "Drying rate at the end.",
+          "unit": "kg/(m**2*hour)",
+          "symbol": "m_1",
+          "symbol_latex": "m_{1}"
+        },
+        {
+          "name": "bed_temperature",
+          "description": "Mean temperature of the bed at the end.",
+          "unit": "degC",
+          "symbol": "t_1",
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "latent_share",
+          "description": "Share of the heat that evaporates the liquid; the rest warms the bed.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "dry_solid_mass",
+          "description": "Dry solid in the dryer.",
+          "unit": "kg",
+          "symbol": "M_s",
+          "symbol_latex": "M_{s}"
+        },
+        {
+          "name": "throughput",
+          "description": "Dry solid per hour of drying, without filling and emptying.",
+          "unit": "kg/h",
+          "symbol": "M_h",
+          "symbol_latex": "M_{h}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "froude_number",
+          "description": "Froude number of the mixer.",
+          "unit": "1",
+          "symbol": "Fr",
+          "symbol_latex": "\\mathrm{Fr}"
+        },
+        {
+          "name": "mixing_number_result",
+          "description": "Revolutions per contact period.",
+          "unit": "1",
+          "symbol": "N_mix",
+          "symbol_latex": "N_{\\mathrm{mix}}"
+        },
+        {
+          "name": "contact_time",
+          "description": "Time for which the bed counts as at rest.",
+          "unit": "s",
+          "symbol": "t_R",
+          "symbol_latex": "t_{R}"
+        },
+        {
+          "name": "bed_coefficient",
+          "description": "Coefficient of the dry bed over the contact time.",
+          "unit": "W/(m**2*K)",
+          "symbol": "α_b",
+          "symbol_latex": "\\alpha_{b}"
+        },
+        {
+          "name": "first_coefficient",
+          "description": "Overall coefficient at the start.",
+          "unit": "W/(m**2*K)",
+          "symbol": "α_0",
+          "symbol_latex": "\\alpha_0"
+        },
+        {
+          "name": "last_coefficient",
+          "description": "Overall coefficient at the end.",
+          "unit": "W/(m**2*K)",
+          "symbol": "α_1",
+          "symbol_latex": "\\alpha_1"
+        },
+        {
+          "name": "first_front",
+          "description": "Position number of the front at the start.",
+          "unit": "1",
+          "symbol": "ζ_0",
+          "symbol_latex": "ζ_{0}"
+        },
+        {
+          "name": "last_front",
+          "description": "Position number of the front at the end.",
+          "unit": "1",
+          "symbol": "ζ_1",
+          "symbol_latex": "ζ_{1}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Fr = (2·π·n)²·D/(2·g), N_mix = C·Fr^x, t_R = N_mix/n",
+          "latex": "Fr = \\frac{(2 \\pi n)^2 D}{2 g}, \\quad t_R = \\frac{C\\, Fr^x}{n}"
+        },
+        {
+          "text": "α_b = 2/√π·√(ρ_b·c_s·λ_b/t_R), 1/α = 1/α_ws + erf(ζ)/α_b",
+          "latex": "\\alpha_b = \\frac{2}{\\sqrt{\\pi}} \\sqrt{\\frac{\\rho_b c_s \\lambda_b}{t_R}}, \\quad \\frac{1}{\\alpha} = \\frac{1}{\\alpha_{ws}} + \\frac{\\operatorname{erf} \\zeta}{\\alpha_b}"
+        },
+        {
+          "text": "Ph = X·Δh_v/[c_s·(t_w − t)]",
+          "latex": "Ph = \\frac{X \\Delta h_v}{c_s (t_w - t)}"
+        },
+        {
+          "text": "√π·ζ·exp(ζ²)·[α_b/α_ws + erf(ζ)] = 1/Ph",
+          "latex": "\\sqrt{\\pi}\\, \\zeta\\, e^{\\zeta^2} \\left( \\frac{\\alpha_b}{\\alpha_{ws}} + \\operatorname{erf} \\zeta \\right) = \\frac{1}{Ph}"
+        },
+        {
+          "text": "m = α·(t_w − t)·exp(−ζ²)/Δh_v",
+          "latex": "m = \\frac{\\alpha (t_w - t)}{\\Delta h_v} e^{-\\zeta^2}"
+        },
+        {
+          "text": "dt/dX = −Δh_v·(exp(ζ²) − 1)/(c_s + c_l·X)",
+          "latex": "\\frac{dt}{dX} = -\\frac{\\Delta h_v (e^{\\zeta^2} - 1)}{c_s + c_l X}"
+        },
+        {
+          "text": "time = M_A·∫dX/m from X_1 to X_0",
+          "latex": "\\tau = M_A \\int_{X_1}^{X_0} \\frac{dX}{m}"
+        }
+      ],
+      "assumptions": [
+        "The bed rests for the contact time, then it is mixed completely, again and again.",
+        "Only vapour of the liquid is in the dryer, so the liquid boils at one temperature. The bed starts at it.",
+        "Constants C and x: tray 25 and 0.2, paddle 9 and 0.05, drum 16 and 0.2. They rest on few tests."
+      ],
+      "limitations": [
+        "The time to heat the wet feed to the boiling temperature is not included.",
+        "Bound moisture, crust and a sticky phase slow the drying; none of them is part of the model.",
+        "With air or gas in the dryer the front does not form; then the model does not hold."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Tsotsas, Kwapinska and Saage, Modeling of contact dryers, Drying Technology 25 (2007)",
+          "license_status": "method_cited",
+          "publisher": "Otto von Guericke University Magdeburg (reprint)",
+          "section": "Equations 1 to 6, tables 1 and 2",
+          "url": "https://www.tvt.ovgu.de/tvt_media/Downloads/Publikationen/Selected+Papers/B141_Tsotsas_Kwapinska_Saage_Drying+Technol_2007.pdf",
+          "note": "Read for the penetration coefficient, the phase change number, the fictitious contact time and the mixing numbers of tray, paddle and drum dryers."
+        },
+        {
+          "title": "Vega, Zúñiga, Thibault, Blasco and Álvarez, Indirect drying of copper concentrate in a rotating-coil dryer",
+          "license_status": "method_cited",
+          "publisher": "Journal of Fluid Flow, Heat and Mass Transfer 3 (2016), 62-72",
+          "section": "Equations 1 to 17, table 2",
+          "url": "https://jffhmt.avestia.com/2016/PDF/008.pdf",
+          "note": "Read for the steps of the method, with the rise of the bed temperature in each contact period. The data of its industrial dryer were not used as a verification case, since the contact coefficient and the load are not given."
+        },
+        {
+          "title": "Drying front in a bed at rest between two mixings",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "The heat that reaches the front evaporates the water passed by the front, averaged over the contact time; the rest warms the dry layer. This gives the equation of the front with the contact resistance of the wall."
+        }
+      ],
+      "related": [
+        "mechanical/D-4501",
+        "mechanical/D-4503",
+        "mechanical/D-4505"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 4,
+          "hand_calculation": 1,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "vacuum contact dryer",
+        "paddle dryer drying time",
+        "agitated vacuum dryer",
+        "penetration model",
+        "conduction dryer",
+        "indirect dryer",
+        "rake dryer",
+        "真空耙式干燥",
+        "桨叶干燥机",
+        "搅拌真空干燥时间",
+        "渗透模型",
+        "传导干燥",
+        "圆盘干燥机"
+      ],
+      "group": "drying",
+      "slug": "d-4502-agitated-contact-dryer",
+      "guidance": "Use this to size a paddle, disc or tray dryer under vacuum, or to see what limits it. If the coefficient of the bed is far below the contact coefficient, mix faster or use a thinner bed; a hotter wall helps in both cases. Fit the mixing number to one drying test before you scale up. It is part of the hosted service.",
+      "updated": "2026-12-24T00:37:27+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "065d067ef9c94ede",
+      "featured_case": "D-4502-H1",
+      "featured_cases": [
+        {
+          "id": "D-4502-H1",
+          "title": "Very wet bed mixed at once",
+          "kind": "hand_calculation",
+          "source": "t_R = 0.01 s, so the bed coefficient is 3028 W/(m² K) and only the contact resistance counts: alpha = 100. m = 100 x 45/2.394e6 x 3600 = 6.767 kg/(m² h), time = 80 x 0.1/6.767 = 1.182 h. The front hardly moves (zeta = 0.000).",
+          "inputs": {
+            "wall_temperature": "90.0 degC",
+            "boiling_temperature": "45.0 degC",
+            "latent_heat": "2394000.0 J/kg",
+            "initial_moisture": 3.0,
+            "final_moisture": 2.9,
+            "dry_solid_load": "80.0 kg/m**2",
+            "bed_density": "600.0 kg/m**3",
+            "bed_conductivity": "0.1 W/(m*K)",
+            "solid_specific_heat": "1200.0 J/(kg*K)",
+            "contact_coefficient": "100.0 W/(m**2*K)",
+            "mixer": "given",
+            "mixer_speed": "60.0 rpm",
+            "mixing_number": 0.01
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "drying_time": {
+                "value": 1.18222222,
+                "unit": "hour",
+                "rel_tol": 0.008
+              },
+              "first_rate": {
+                "value": 6.76691729,
+                "unit": "kg/(m**2*hour)",
+                "rel_tol": 0.008
+              },
+              "bed_temperature": {
+                "value": 45.0,
+                "unit": "degC",
+                "rel_tol": 0.02
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/D-5109",
+      "name": "Metal solvent extraction and stripping circuit",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Steady state of a closed solvent extraction circuit: raffinate, loaded and stripped organic phase, rich electrolyte and every mixer-settler stage, from the isotherms, the flows and the stage efficiencies.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "feed_flow",
+          "description": "Flow of the aqueous feed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "feed_concentration",
+          "description": "Metal in the feed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x_F",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "x_{F}"
+        },
+        {
+          "name": "organic_flow",
+          "description": "Flow of the circulating organic phase.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "O",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "O"
+        },
+        {
+          "name": "electrolyte_flow",
+          "description": "Flow of the electrolyte or strip solution.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "electrolyte_concentration",
+          "description": "Metal in the spent electrolyte that enters the stripping section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_S",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "c_{S}"
+        },
+        {
+          "name": "organic_capacity",
+          "description": "Greatest metal load of the organic phase.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "y_m",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "y_{m}"
+        },
+        {
+          "name": "isotherm_constant",
+          "description": "Constant of the extraction isotherm at the pH of the plant.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K",
+          "unit": "m**3/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/kg"
+          },
+          "symbol_latex": "K"
+        },
+        {
+          "name": "strip_slope",
+          "description": "Slope of the strip isotherm, organic over aqueous concentration.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "strip_intercept",
+          "description": "Organic concentration of the strip isotherm at zero metal in the electrolyte.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "line through the origin",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "extraction_stages",
+          "description": "Number of extraction stages.",
+          "kind": "integer",
+          "required": true,
+          "symbol": "N",
+          "unit": "1",
+          "range": {
+            "hard_min": 1,
+            "hard_min_exclusive": false,
+            "hard_max": 6,
+            "unit": "1"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "stripping_stages",
+          "description": "Number of stripping stages.",
+          "kind": "integer",
+          "required": true,
+          "symbol": "M",
+          "unit": "1",
+          "range": {
+            "hard_min": 1,
+            "hard_min_exclusive": false,
+            "hard_max": 6,
+            "unit": "1"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "extraction_efficiency",
+          "description": "Murphree efficiency of the organic phase in extraction.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E_e",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.05,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "equilibrium stages",
+            "unit": "1"
+          },
+          "symbol_latex": "E_{e}"
+        },
+        {
+          "name": "stripping_efficiency",
+          "description": "Murphree efficiency of the organic phase in stripping.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.05,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "equilibrium stages",
+            "unit": "1"
+          },
+          "symbol_latex": "E_s"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "raffinate_concentration",
+          "description": "Metal in the raffinate.",
+          "unit": "kg/m**3",
+          "symbol": "x_N",
+          "symbol_latex": "x_{N}"
+        },
+        {
+          "name": "recovery",
+          "description": "Share of the metal extracted.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "loaded_organic",
+          "description": "Metal in the loaded organic phase.",
+          "unit": "kg/m**3",
+          "symbol": "y_L",
+          "symbol_latex": "y_{L}"
+        },
+        {
+          "name": "stripped_organic",
+          "description": "Metal in the stripped organic phase.",
+          "unit": "kg/m**3",
+          "symbol": "y_S",
+          "symbol_latex": "y_S"
+        },
+        {
+          "name": "rich_electrolyte",
+          "description": "Metal in the electrolyte that leaves.",
+          "unit": "kg/m**3",
+          "symbol": "c_R",
+          "symbol_latex": "c_{R}"
+        },
+        {
+          "name": "metal_transfer",
+          "description": "Metal moved to the electrolyte.",
+          "unit": "kg/h",
+          "symbol": "W",
+          "symbol_latex": "W"
+        },
+        {
+          "name": "net_transfer",
+          "description": "Metal carried per volume of organic phase.",
+          "unit": "kg/m**3",
+          "symbol": "Δy",
+          "symbol_latex": "\\Delta y"
+        },
+        {
+          "name": "loading_share",
+          "description": "Load of the organic phase over its capacity.",
+          "unit": "1",
+          "symbol": "φ",
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "stripped_share",
+          "description": "Share of the load that is stripped.",
+          "unit": "1",
+          "symbol": "η_s",
+          "symbol_latex": "\\eta_s"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "extraction_ratio",
+          "description": "Organic over aqueous flow in extraction.",
+          "unit": "1",
+          "symbol": "R_e",
+          "symbol_latex": "R_e"
+        },
+        {
+          "name": "stripping_ratio",
+          "description": "Organic over aqueous flow in stripping.",
+          "unit": "1",
+          "symbol": "R_s",
+          "symbol_latex": "R_{s}"
+        },
+        {
+          "name": "least_stripped_organic",
+          "description": "Stripped organic phase at equilibrium with the spent electrolyte.",
+          "unit": "kg/m**3",
+          "symbol": "y_0",
+          "symbol_latex": "y_0"
+        },
+        {
+          "name": "greatest_loaded_organic",
+          "description": "Loaded organic phase at equilibrium with the feed.",
+          "unit": "kg/m**3",
+          "symbol": "y_e",
+          "symbol_latex": "y_{e}"
+        },
+        {
+          "name": "extraction_aqueous_1",
+          "description": "Metal in the aqueous phase leaving extraction stage 1.",
+          "unit": "kg/m**3",
+          "symbol": "x_1",
+          "symbol_latex": "x_1"
+        },
+        {
+          "name": "extraction_aqueous_2",
+          "description": "Metal in the aqueous phase leaving extraction stage 2.",
+          "unit": "kg/m**3",
+          "symbol": "x_2",
+          "symbol_latex": "x_{2}"
+        },
+        {
+          "name": "extraction_aqueous_3",
+          "description": "Metal in the aqueous phase leaving extraction stage 3.",
+          "unit": "kg/m**3",
+          "symbol": "x_3",
+          "symbol_latex": "x_{3}"
+        },
+        {
+          "name": "extraction_aqueous_4",
+          "description": "Metal in the aqueous phase leaving extraction stage 4.",
+          "unit": "kg/m**3",
+          "symbol": "x_4",
+          "symbol_latex": "x_{4}"
+        },
+        {
+          "name": "extraction_aqueous_5",
+          "description": "Metal in the aqueous phase leaving extraction stage 5.",
+          "unit": "kg/m**3",
+          "symbol": "x_5",
+          "symbol_latex": "x_{5}"
+        },
+        {
+          "name": "extraction_aqueous_6",
+          "description": "Metal in the aqueous phase leaving extraction stage 6.",
+          "unit": "kg/m**3",
+          "symbol": "x_6",
+          "symbol_latex": "x_{6}"
+        },
+        {
+          "name": "extraction_organic_1",
+          "description": "Metal in the organic phase leaving extraction stage 1.",
+          "unit": "kg/m**3",
+          "symbol": "y_1",
+          "symbol_latex": "y_1"
+        },
+        {
+          "name": "extraction_organic_2",
+          "description": "Metal in the organic phase leaving extraction stage 2.",
+          "unit": "kg/m**3",
+          "symbol": "y_2",
+          "symbol_latex": "y_2"
+        },
+        {
+          "name": "extraction_organic_3",
+          "description": "Metal in the organic phase leaving extraction stage 3.",
+          "unit": "kg/m**3",
+          "symbol": "y_3",
+          "symbol_latex": "y_3"
+        },
+        {
+          "name": "extraction_organic_4",
+          "description": "Metal in the organic phase leaving extraction stage 4.",
+          "unit": "kg/m**3",
+          "symbol": "y_4",
+          "symbol_latex": "y_4"
+        },
+        {
+          "name": "extraction_organic_5",
+          "description": "Metal in the organic phase leaving extraction stage 5.",
+          "unit": "kg/m**3",
+          "symbol": "y_5",
+          "symbol_latex": "y_5"
+        },
+        {
+          "name": "extraction_organic_6",
+          "description": "Metal in the organic phase leaving extraction stage 6.",
+          "unit": "kg/m**3",
+          "symbol": "y_6",
+          "symbol_latex": "y_6"
+        },
+        {
+          "name": "stripping_organic_1",
+          "description": "Metal in the organic phase leaving stripping stage 1.",
+          "unit": "kg/m**3",
+          "symbol": "z_1",
+          "symbol_latex": "z_1"
+        },
+        {
+          "name": "stripping_organic_2",
+          "description": "Metal in the organic phase leaving stripping stage 2.",
+          "unit": "kg/m**3",
+          "symbol": "z_2",
+          "symbol_latex": "z_2"
+        },
+        {
+          "name": "stripping_organic_3",
+          "description": "Metal in the organic phase leaving stripping stage 3.",
+          "unit": "kg/m**3",
+          "symbol": "z_3",
+          "symbol_latex": "z_3"
+        },
+        {
+          "name": "stripping_organic_4",
+          "description": "Metal in the organic phase leaving stripping stage 4.",
+          "unit": "kg/m**3",
+          "symbol": "z_4",
+          "symbol_latex": "z_4"
+        },
+        {
+          "name": "stripping_organic_5",
+          "description": "Metal in the organic phase leaving stripping stage 5.",
+          "unit": "kg/m**3",
+          "symbol": "z_5",
+          "symbol_latex": "z_5"
+        },
+        {
+          "name": "stripping_organic_6",
+          "description": "Metal in the organic phase leaving stripping stage 6.",
+          "unit": "kg/m**3",
+          "symbol": "z_6",
+          "symbol_latex": "z_6"
+        },
+        {
+          "name": "stripping_aqueous_1",
+          "description": "Metal in the aqueous phase leaving stripping stage 1.",
+          "unit": "kg/m**3",
+          "symbol": "c_1",
+          "symbol_latex": "c_{1}"
+        },
+        {
+          "name": "stripping_aqueous_2",
+          "description": "Metal in the aqueous phase leaving stripping stage 2.",
+          "unit": "kg/m**3",
+          "symbol": "c_2",
+          "symbol_latex": "c_{2}"
+        },
+        {
+          "name": "stripping_aqueous_3",
+          "description": "Metal in the aqueous phase leaving stripping stage 3.",
+          "unit": "kg/m**3",
+          "symbol": "c_3",
+          "symbol_latex": "c_{3}"
+        },
+        {
+          "name": "stripping_aqueous_4",
+          "description": "Metal in the aqueous phase leaving stripping stage 4.",
+          "unit": "kg/m**3",
+          "symbol": "c_4",
+          "symbol_latex": "c_{4}"
+        },
+        {
+          "name": "stripping_aqueous_5",
+          "description": "Metal in the aqueous phase leaving stripping stage 5.",
+          "unit": "kg/m**3",
+          "symbol": "c_5",
+          "symbol_latex": "c_{5}"
+        },
+        {
+          "name": "stripping_aqueous_6",
+          "description": "Metal in the aqueous phase leaving stripping stage 6.",
+          "unit": "kg/m**3",
+          "symbol": "c_6",
+          "symbol_latex": "c_{6}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "y* = y_m·K·x/(1 + K·x)",
+          "latex": "y^* = \\frac{y_m K x}{1 + K x}"
+        },
+        {
+          "text": "y_n = y_{n+1} + E_e·(y*(x_n) − y_{n+1}), A·(x_{n−1} − x_n) = O·(y_n − y_{n+1})",
+          "latex": "y_n = y_{n+1} + E_e [y^*(x_n) - y_{n+1}], \\quad A (x_{n-1} - x_n) = O (y_n - y_{n+1})"
+        },
+        {
+          "text": "z_{j−1} − z_j = E_s·(z_{j−1} − m·c_j − b), S·(c_j − c_{j+1}) = O·(z_{j−1} − z_j)",
+          "latex": "z_{j-1} - z_j = E_s (z_{j-1} - m c_j - b), \\quad S (c_j - c_{j+1}) = O (z_{j-1} - z_j)"
+        },
+        {
+          "text": "z_0 = y_1 = y_L, y_{N+1} = z_M = y_S, c_{M+1} = c_S",
+          "latex": "z_0 = y_1 = y_L, \\quad y_{N+1} = z_M = y_S, \\quad c_{M+1} = c_S"
+        },
+        {
+          "text": "W = A·(x_F − x_N) = S·(c_R − c_S) = O·(y_L − y_S)",
+          "latex": "W = A (x_F - x_N) = S (c_R - c_S) = O (y_L - y_S)"
+        }
+      ],
+      "assumptions": [
+        "Both sections run in counterflow at steady state, and the two phases do not change their volume.",
+        "One metal. The extraction isotherm holds for the pH over the whole section."
+      ],
+      "limitations": [
+        "Extraction with an acidic extractant sets acid free. Measure the isotherm with the feed itself, so that the fall of the pH is in it.",
+        "Fit both isotherms to tests with your extractant, dilution and temperature.",
+        "Entrainment, crud, bleed and co-extracted metals such as iron are not included."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Extraction and stripping coupled by the organic phase",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Balances of the metal over every stage of both sections. At steady state the organic phase that leaves the stripping section enters the extraction section."
+        }
+      ],
+      "related": [
+        "mechanical/D-5102",
+        "mechanical/D-5103",
+        "mechanical/D-5104"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 3,
+          "hand_calculation": 1,
+          "reject": 1
+        }
+      },
+      "keywords": [
+        "solvent extraction circuit",
+        "extraction and stripping",
+        "copper solvent extraction",
+        "mixer-settler",
+        "McCabe-Thiele extraction stripping",
+        "stripped organic",
+        "loaded organic",
+        "hydrometallurgy",
+        "萃取与反萃回路",
+        "溶剂萃取",
+        "反萃取",
+        "铜萃取",
+        "混合澄清槽",
+        "负载有机相",
+        "湿法冶金"
+      ],
+      "group": "extraction-leaching",
+      "slug": "d-5109-extraction-stripping-circuit",
+      "guidance": "Use this to balance a copper or similar metal circuit: change the flows and the stages and watch the raffinate and the rich electrolyte together. The stripped organic phase sets the lowest raffinate, so more acid in the electrolyte often helps more than another extraction stage. It is part of the hosted service.",
+      "updated": "2026-12-24T00:37:27+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "472ed5091ac084b3",
+      "featured_case": "D-5109-H1",
+      "featured_cases": [
+        {
+          "id": "D-5109-H1",
+          "title": "One stage each, nearly straight isotherm",
+          "kind": "hand_calculation",
+          "source": "y* = x/(1 + 0.001·x), nearly y = x. Extraction: 100·(2 - x) = 50·(y - y_S). Stripping: y_S = 0.5·c, 100·c = 50·(y - y_S), so y_S = 0.2·y and c = 0.4·y. With x = y: 200 = 100·y + 40·y, y = 1.42857, W = 57.143 kg/h.",
+          "inputs": {
+            "feed_flow": "100.0 m**3/h",
+            "feed_concentration": "2.0 kg/m**3",
+            "organic_flow": "50.0 m**3/h",
+            "electrolyte_flow": "100.0 m**3/h",
+            "electrolyte_concentration": "0.0 kg/m**3",
+            "organic_capacity": "1000.0 kg/m**3",
+            "isotherm_constant": "0.001 m**3/kg",
+            "strip_slope": 0.5,
+            "extraction_stages": 1,
+            "stripping_stages": 1
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "loaded_organic": {
+                "value": 1.42857143,
+                "unit": "kg/m**3",
+                "rel_tol": 0.002
+              },
+              "metal_transfer": {
+                "value": 57.1428571,
+                "unit": "kg/h",
+                "rel_tol": 0.002
+              },
+              "stripped_organic": {
+                "value": 0.285714286,
+                "unit": "kg/m**3",
+                "rel_tol": 0.002
+              },
+              "rich_electrolyte": {
+                "value": 0.571428571,
+                "unit": "kg/m**3",
+                "rel_tol": 0.002
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/D-6102",
+      "name": "Supercritical extraction curve with broken and intact cells",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Extract over time from a fixed bed of milled plant material in supercritical carbon dioxide: constant rate, falling rate and slow diffusion from intact cells, with the time for a wanted yield.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "insoluble_solid",
+          "description": "Mass of the bed without solute.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "solute_content",
+          "description": "Solute per insoluble solid at the start.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x_0",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "symbol_latex": "x_0"
+        },
+        {
+          "name": "easy_share",
+          "description": "Share of the solute in broken cells at the surface of the particles.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.001,
+            "hard_min_exclusive": false,
+            "hard_max": 0.999,
+            "unit": "1"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "solubility",
+          "description": "Solubility of the solute in the fluid, by mass.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "y_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "y_{s}"
+        },
+        {
+          "name": "solvent_flow",
+          "description": "Mass flow of the fluid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "kg/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/h"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "extraction_time",
+          "description": "Time at which the yield is wanted.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "hour",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "hour"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "fluid_parameter",
+          "description": "Parameter of the fast period, dimensionless.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 500.0,
+            "unit": "1"
+          },
+          "symbol_latex": "Z"
+        },
+        {
+          "name": "solid_parameter",
+          "description": "Parameter of the slow period, dimensionless.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 500.0,
+            "unit": "1"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "fluid_coefficient",
+          "description": "Mass transfer coefficient in the fluid.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_f",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "k_{f}"
+        },
+        {
+          "name": "solid_coefficient",
+          "description": "Mass transfer coefficient in the solid.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_s",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "k_{s}"
+        },
+        {
+          "name": "specific_surface",
+          "description": "Surface of the particles per volume of particles.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a_0",
+          "unit": "1/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1/m"
+          },
+          "symbol_latex": "a_0"
+        },
+        {
+          "name": "bed_porosity",
+          "description": "Voids in the bed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ε",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.05,
+            "hard_min_exclusive": false,
+            "hard_max": 0.95,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varepsilon"
+        },
+        {
+          "name": "fluid_density",
+          "description": "Density of the fluid.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_f",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{f}"
+        },
+        {
+          "name": "solid_density",
+          "description": "Density of the solid.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_s",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{s}"
+        },
+        {
+          "name": "wanted_share",
+          "description": "Share of the solute to extract, for the time it takes.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.001,
+            "hard_min_exclusive": false,
+            "hard_max": 0.999,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_w"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "extract_mass",
+          "description": "Extract at the given time.",
+          "unit": "kg",
+          "symbol": "E",
+          "symbol_latex": "E"
+        },
+        {
+          "name": "extracted_share",
+          "description": "Share of the solute extracted.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "extract_per_solid",
+          "description": "Extract per insoluble solid.",
+          "unit": "1",
+          "symbol": "e",
+          "symbol_latex": "e"
+        },
+        {
+          "name": "solvent_ratio",
+          "description": "Fluid passed per insoluble solid.",
+          "unit": "1",
+          "symbol": "q",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "outlet_loading",
+          "description": "Mean solute in the fluid that has left, by mass of fluid.",
+          "unit": "1",
+          "symbol": "y_m",
+          "symbol_latex": "y_{m}"
+        },
+        {
+          "name": "time_to_wanted",
+          "description": "Time until the wanted share is extracted.",
+          "unit": "hour",
+          "symbol": "t_w",
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "solvent_to_wanted",
+          "description": "Fluid until then.",
+          "unit": "kg",
+          "symbol": "M_w",
+          "symbol_latex": "M_w"
+        },
+        {
+          "name": "end_of_constant_rate",
+          "description": "End of the constant rate.",
+          "unit": "hour",
+          "symbol": "t_CER",
+          "symbol_latex": "t_{\\mathrm{CER}}"
+        },
+        {
+          "name": "end_of_falling_rate",
+          "description": "End of the falling rate, start of the slow period.",
+          "unit": "hour",
+          "symbol": "t_FER",
+          "symbol_latex": "t_{\\mathrm{FER}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "share_at_constant_rate",
+          "description": "Share extracted at the end of the constant rate.",
+          "unit": "1",
+          "symbol": "η_CER",
+          "symbol_latex": "η_{\\mathrm{CER}}"
+        },
+        {
+          "name": "share_at_falling_rate",
+          "description": "Share extracted at the end of the falling rate.",
+          "unit": "1",
+          "symbol": "η_FER",
+          "symbol_latex": "η_{\\mathrm{FER}}"
+        },
+        {
+          "name": "solubility_time",
+          "description": "Shortest time if the fluid always left saturated.",
+          "unit": "hour",
+          "symbol": "t_s",
+          "symbol_latex": "t_{s}"
+        },
+        {
+          "name": "fluid_parameter_result",
+          "description": "Parameter of the fast period.",
+          "unit": "1",
+          "symbol": "Z_r",
+          "symbol_latex": "Z_{r}"
+        },
+        {
+          "name": "solid_parameter_result",
+          "description": "Parameter of the slow period.",
+          "unit": "1",
+          "symbol": "W_r",
+          "symbol_latex": "W_{r}"
+        },
+        {
+          "name": "share_at_25",
+          "description": "Share extracted at 25 % of the given time.",
+          "unit": "1",
+          "symbol": "η_25",
+          "symbol_latex": "η_{\\mathrm{25}}"
+        },
+        {
+          "name": "share_at_50",
+          "description": "Share extracted at 50 % of the given time.",
+          "unit": "1",
+          "symbol": "η_50",
+          "symbol_latex": "η_{\\mathrm{50}}"
+        },
+        {
+          "name": "share_at_100",
+          "description": "Share extracted at 100 % of the given time.",
+          "unit": "1",
+          "symbol": "η_100",
+          "symbol_latex": "η_{\\mathrm{100}}"
+        },
+        {
+          "name": "share_at_200",
+          "description": "Share extracted at 200 % of the given time.",
+          "unit": "1",
+          "symbol": "η_200",
+          "symbol_latex": "η_{\\mathrm{200}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "q = Q·t/N, r = 1 − G, q_1 = x_0·G/(y_s·Z)",
+          "latex": "q = \\frac{Q t}{N}, \\quad r = 1 - G, \\quad q_1 = \\frac{x_0 G}{y_s Z}"
+        },
+        {
+          "text": "q_2 = q_1 + ln[1 − r + r·exp(W·x_0/y_s)]/W",
+          "latex": "q_2 = q_1 + \\frac{1}{W} \\ln \\left[ 1 - r + r\\, e^{W x_0 / y_s} \\right]"
+        },
+        {
+          "text": "q ≤ q_1: e = y_s·q·[1 − exp(−Z)]",
+          "latex": "q \\le q_1: \\quad e = y_s q \\left( 1 - e^{-Z} \\right)"
+        },
+        {
+          "text": "q_1 < q < q_2: e = y_s·[q − q_1·exp(Z_w − Z)]",
+          "latex": "q_1 < q < q_2: \\quad e = y_s \\left[ q - q_1 e^{Z_w - Z} \\right]"
+        },
+        {
+          "text": "Z_w = Z·y_s/(W·x_0)·ln{[exp(W·(q − q_1)) − r]/(1 − r)}",
+          "latex": "Z_w = \\frac{Z y_s}{W x_0} \\ln \\frac{e^{W (q - q_1)} - r}{1 - r}"
+        },
+        {
+          "text": "q ≥ q_2: e = x_0 − (y_s/W)·ln{1 + r·[exp(W·x_0/y_s) − 1]·exp[−W·(q − q_1)]}",
+          "latex": "q \\ge q_2: \\quad e = x_0 - \\frac{y_s}{W} \\ln \\left\\{ 1 + r \\left[ e^{W x_0 / y_s} - 1 \\right] e^{-W (q - q_1)} \\right\\}"
+        },
+        {
+          "text": "Z = k_f·a_0·ρ_f/[q'·(1 − ε)·ρ_s], W = k_s·a_0/[q'·(1 − ε)], q' = Q/N",
+          "latex": "Z = \\frac{k_f a_0 \\rho_f}{q' (1 - \\varepsilon) \\rho_s}, \\quad W = \\frac{k_s a_0}{q' (1 - \\varepsilon)}, \\quad q' = \\frac{Q}{N}"
+        }
+      ],
+      "assumptions": [
+        "Plug flow through the bed, the same particles everywhere, constant pressure and temperature.",
+        "The solute counts as one substance with one solubility. The solute held in the voids is left out."
+      ],
+      "limitations": [
+        "Z, W and the share in broken cells must come from a measured curve; they change with milling and flow.",
+        "Intact cells must give up solute more slowly than broken ones: W·x_0·(1 − G)/y_s must not exceed Z.",
+        "Small beds with back mixing, and extracts with waxes and oils of very different solubility, deviate."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Supercritical carbon dioxide extraction with the broken and intact cell model (open access paper)",
+          "license_status": "method_cited",
+          "publisher": "Molecules, PubMed Central PMC6278496",
+          "section": "Equations 4 to 11, tables 1 to 3",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6278496",
+          "note": "Read for the three parts of the extraction curve of Sovová (1994), whose paper was not opened. The curve was compared with a numerical solution of the balances of the bed."
+        }
+      ],
+      "related": [
+        "mechanical/D-6101",
+        "mechanical/D-6103"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 4,
+          "hand_calculation": 1,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "supercritical extraction curve",
+        "Sovova model",
+        "broken and intact cells",
+        "SFE kinetics",
+        "supercritical CO2 extraction time",
+        "extraction yield curve",
+        "超临界萃取曲线",
+        "Sovová模型",
+        "破碎与完整细胞模型",
+        "超临界CO2萃取时间",
+        "萃取动力学"
+      ],
+      "group": "extraction-leaching",
+      "slug": "d-6102-supercritical-extraction-curve",
+      "guidance": "Fit the two parameters and the share in broken cells to a small test, then use this to choose the time of a batch. Stop soon after the falling rate ends: later the solvent leaves almost empty. When you scale up, keep the same solvent per solid and time, or enter the transfer coefficients. It is part of the hosted service.",
+      "updated": "2026-12-24T00:37:27+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "ac4d7b43cc13a414",
+      "featured_case": "D-6102-H1",
+      "featured_cases": [
+        {
+          "id": "D-6102-H1",
+          "title": "Constant rate only",
+          "kind": "hand_calculation",
+          "source": "q = 100 x 4/100 = 4 kg/kg, q_1 = 0.1 x 0.9/(0.005 x 2) = 9 kg/kg, so the rate is still constant: e = 0.005 x 4 x (1 - exp(-2)) = 0.0172933, share 0.172933.",
+          "inputs": {
+            "insoluble_solid": "100.0 kg",
+            "solute_content": 0.1,
+            "easy_share": 0.9,
+            "solubility": 0.005,
+            "solvent_flow": "100.0 kg/h",
+            "extraction_time": "4.0 hour",
+            "fluid_parameter": 2,
+            "solid_parameter": 0.1
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "extract_per_solid": {
+                "value": 0.0172932943,
+                "unit": "1",
+                "rel_tol": 1e-07
+              },
+              "extracted_share": {
+                "value": 0.172932943,
+                "unit": "1",
+                "rel_tol": 1e-07
+              },
+              "end_of_constant_rate": {
+                "value": 9.0,
+                "unit": "hour",
+                "rel_tol": 1e-06
+              },
+              "share_at_constant_rate": {
+                "value": 0.389099123,
+                "unit": "1",
+                "rel_tol": 1e-07
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/D-2006",
+      "name": "Typical overall heat transfer coefficients of evaporators",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Range of the overall heat transfer coefficient for seven kinds of evaporator, and the range of the heating surface for a given duty. For a first estimate only.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "evaporator_type",
+          "description": "Kind of evaporator.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "long_tube_natural",
+            "long_tube_forced",
+            "short_tube_calandria",
+            "agitated_film_low_viscosity",
+            "agitated_film_high_viscosity",
+            "falling_film",
+            "rising_film"
+          ]
+        },
+        {
+          "name": "heat_duty",
+          "description": "Heat transferred, for the area.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "temperature_difference",
+          "description": "Heating steam less boiling liquid, with the boiling point rise taken off.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ΔT",
+          "unit": "delta_degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 200.0,
+            "unit": "delta_degC"
+          },
+          "symbol_latex": "\\Delta T"
+        },
+        {
+          "name": "liquid_viscosity",
+          "description": "Viscosity of the liquid, for a check of the range.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "lowest_coefficient",
+          "description": "Lowest typical coefficient.",
+          "unit": "W/(m**2*K)",
+          "symbol": "U_1",
+          "symbol_latex": "U_1"
+        },
+        {
+          "name": "highest_coefficient",
+          "description": "Highest typical coefficient.",
+          "unit": "W/(m**2*K)",
+          "symbol": "U_2",
+          "symbol_latex": "U_2"
+        },
+        {
+          "name": "middle_coefficient",
+          "description": "Middle of the range.",
+          "unit": "W/(m**2*K)",
+          "symbol": "U_m",
+          "symbol_latex": "U_{m}"
+        },
+        {
+          "name": "largest_area",
+          "description": "Heating surface with the lowest coefficient.",
+          "unit": "m**2",
+          "symbol": "A_1",
+          "symbol_latex": "A_1"
+        },
+        {
+          "name": "smallest_area",
+          "description": "Heating surface with the highest coefficient.",
+          "unit": "m**2",
+          "symbol": "A_2",
+          "symbol_latex": "A_{2}"
+        },
+        {
+          "name": "middle_area",
+          "description": "Heating surface with the middle coefficient.",
+          "unit": "m**2",
+          "symbol": "A_m",
+          "symbol_latex": "A_{m}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "range_ratio",
+          "description": "Highest over lowest coefficient.",
+          "unit": "1",
+          "symbol": "φ",
+          "symbol_latex": "\\varphi"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "A = Q/(U·ΔT)",
+          "latex": "A = \\frac{Q}{U\\, \\Delta T}"
+        },
+        {
+          "text": "U_m = (U_1 + U_2)/2",
+          "latex": "U_m = \\frac{U_1 + U_2}{2}"
+        }
+      ],
+      "assumptions": [
+        "The coefficients belong to the metric column of the source; its other column is rounded."
+      ],
+      "limitations": [
+        "Typical values, mostly for watery solutions with clean surfaces. Scale and viscous products lie below.",
+        "For a design use measured values of the same product or a calculation of both film coefficients."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NPTEL course 103103027, Chemical Engineering Design II, Module 3: design of evaporators",
+          "license_status": "method_cited",
+          "publisher": "NPTEL (Indian Institutes of Technology)",
+          "section": "Table 3.1",
+          "url": "https://archive.nptel.ac.in/content/storage2/courses/103103027/pdf/mod3.pdf",
+          "note": "Read for the typical coefficients, which it takes from Dutta, Heat Transfer (2006); the book was not read."
+        }
+      ],
+      "related": [
+        "mechanical/D-2001",
+        "mechanical/D-2009",
+        "mechanical/D-2405"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 1,
+          "published": 5,
+          "reject": 1
+        }
+      },
+      "keywords": [
+        "evaporator heat transfer coefficient",
+        "typical U value evaporator",
+        "overall heat transfer coefficient range",
+        "falling film evaporator U",
+        "calandria U value",
+        "蒸发器传热系数",
+        "典型总传热系数",
+        "蒸发器K值",
+        "升膜蒸发器",
+        "降膜蒸发器",
+        "刮膜蒸发器"
+      ],
+      "group": "evaporators",
+      "slug": "d-2006-evaporator-heat-transfer-ranges",
+      "guidance": "Use this only to get a first size or to check a quotation. If your value lies far outside the range, look for scale, air in the steam or a boiling point rise that was left out. It is part of the hosted service.",
+      "updated": "2026-12-24T00:48:58+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "f81958e3b244e0d3",
+      "featured_case": "D-2006-P1",
+      "featured_cases": [
+        {
+          "id": "D-2006-P1",
+          "title": "Calandria evaporator",
+          "kind": "published",
+          "source": "NPTEL course 103103027, Module 3, table 3.1 (after Dutta 2006): short-tube vertical or calandria evaporators 750-2500 W/(m² °C).",
+          "inputs": {
+            "evaporator_type": "short_tube_calandria"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "lowest_coefficient": {
+                "value": 750.0,
+                "unit": "W/(m**2*K)",
+                "rel_tol": 1e-06
+              },
+              "highest_coefficient": {
+                "value": 2500.0,
+                "unit": "W/(m**2*K)",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        },
+        {
+          "id": "D-2006-H1",
+          "title": "Falling film evaporator with area",
+          "kind": "hand_calculation",
+          "source": "1500 kW over 20 °C is 75000 W/K; divided by 500, 2500 and 1500 W/(m² K) this gives 150, 30 and 50 m².",
+          "inputs": {
+            "evaporator_type": "falling_film",
+            "heat_duty": "1500 kW",
+            "temperature_difference": "20 delta_degC"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "largest_area": {
+                "value": 150.0,
+                "unit": "m**2",
+                "rel_tol": 1e-06
+              },
+              "smallest_area": {
+                "value": 30.0,
+                "unit": "m**2",
+                "rel_tol": 1e-06
+              },
+              "middle_area": {
+                "value": 50.0,
+                "unit": "m**2",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/D-2406",
+      "name": "Circulation of a natural circulation evaporator",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Flow that circulates by itself through the heated tubes and the downtake of a calandria or long tube evaporator, with the inlet velocity, the vapour at the tube exit and where boiling starts.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "heat_duty",
+          "description": "Heat transferred to the liquid in the tubes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "vapor_temperature",
+          "description": "Saturation temperature of steam at the pressure of the vapour space.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_0",
+          "unit": "degC",
+          "range": {
+            "hard_min": 30.0,
+            "hard_min_exclusive": false,
+            "hard_max": 180.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_0"
+        },
+        {
+          "name": "boiling_point_rise",
+          "description": "Boiling point rise of the solution.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ",
+          "unit": "delta_degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "delta_degC"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "dilute solution",
+            "unit": "delta_degC"
+          },
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "tube_count",
+          "description": "Number of heated tubes.",
+          "kind": "integer",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1,
+            "hard_min_exclusive": false,
+            "hard_max": 20000,
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "tube_inside_diameter",
+          "description": "Inside diameter of the tubes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 200.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "tube_length",
+          "description": "Length of the tubes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 15.0,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "liquid_level",
+          "description": "Height of the liquid in the downtake over the length of the tubes, from the bottom tube sheet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "λ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "downtake_diameter",
+          "description": "Inside diameter of the downtake.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "downtake_count",
+          "description": "Number of downtakes.",
+          "kind": "integer",
+          "required": false,
+          "symbol": "n_D",
+          "unit": "1",
+          "range": {
+            "hard_min": 1,
+            "hard_min_exclusive": false,
+            "hard_max": 100,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1,
+            "reason": "one central downtake"
+          },
+          "symbol_latex": "n_{D}"
+        },
+        {
+          "name": "liquid_density",
+          "description": "Density of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "liquid_viscosity",
+          "description": "Viscosity of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 500.0,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "liquid_specific_heat",
+          "description": "Specific heat of the liquid.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c",
+          "unit": "J/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 6000.0,
+            "unit": "J/(kg*K)"
+          },
+          "default": {
+            "value": 4186.0,
+            "reason": "water",
+            "unit": "J/(kg*K)"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "slip_ratio",
+          "description": "Velocity of the vapour over that of the liquid.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "homogeneous flow",
+            "unit": "1"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "roughness",
+          "description": "Roughness of the tubes and the downtake.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.05,
+            "reason": "commercial steel",
+            "unit": "mm"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "downtake_loss",
+          "description": "Loss coefficient of the downtake with inlet and turn.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_D",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 50.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.5,
+            "reason": "inlet and turn",
+            "unit": "1"
+          },
+          "symbol_latex": "K_{D}"
+        },
+        {
+          "name": "inlet_loss",
+          "description": "Loss coefficient of the tube inlet.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_i",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 50.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.5,
+            "reason": "sharp edge",
+            "unit": "1"
+          },
+          "symbol_latex": "K_{i}"
+        },
+        {
+          "name": "exit_loss",
+          "description": "Loss coefficient of the tube exit, beyond the velocity head that is lost anyway.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_e",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 50.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "free exit into the vapour space",
+            "unit": "1"
+          },
+          "symbol_latex": "K_{e}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "circulation_flow",
+          "description": "Liquid that circulates.",
+          "unit": "kg/h",
+          "symbol": "W",
+          "symbol_latex": "W"
+        },
+        {
+          "name": "inlet_velocity",
+          "description": "Velocity of the liquid at the tube inlet.",
+          "unit": "m/s",
+          "symbol": "u_i",
+          "symbol_latex": "u_{i}"
+        },
+        {
+          "name": "circulation_ratio",
+          "description": "Circulation over evaporation.",
+          "unit": "1",
+          "symbol": "N",
+          "symbol_latex": "N"
+        },
+        {
+          "name": "exit_quality",
+          "description": "Mass fraction of vapour at the tube exit.",
+          "unit": "1",
+          "symbol": "x_e",
+          "symbol_latex": "x_{e}"
+        },
+        {
+          "name": "exit_velocity",
+          "description": "Velocity of the mixture at the tube exit, without slip.",
+          "unit": "m/s",
+          "symbol": "u_e",
+          "symbol_latex": "u_{e}"
+        },
+        {
+          "name": "downtake_velocity",
+          "description": "Velocity in the downtake.",
+          "unit": "m/s",
+          "symbol": "u_D",
+          "symbol_latex": "u_{D}"
+        },
+        {
+          "name": "boiling_start",
+          "description": "Height above the bottom tube sheet where boiling starts.",
+          "unit": "m",
+          "symbol": "z_b",
+          "symbol_latex": "z_{b}"
+        },
+        {
+          "name": "bottom_boiling_temperature",
+          "description": "Boiling temperature at the tube inlet.",
+          "unit": "degC",
+          "symbol": "t_i",
+          "symbol_latex": "t_{i}"
+        },
+        {
+          "name": "evaporation",
+          "description": "Evaporation with the feed at its boiling temperature.",
+          "unit": "kg/h",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "heat_flux",
+          "description": "Heat flux on the inside of the tubes.",
+          "unit": "kW/m**2",
+          "symbol": "q",
+          "symbol_latex": "q"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "driving_pressure",
+          "description": "Weight of the liquid less that of the mixture in the tubes.",
+          "unit": "kPa",
+          "symbol": "Δp_a",
+          "symbol_latex": "\\Delta p_a"
+        },
+        {
+          "name": "downtake_loss_result",
+          "description": "Pressure lost in the downtake.",
+          "unit": "kPa",
+          "symbol": "Δp_D",
+          "symbol_latex": "\\Delta p_D"
+        },
+        {
+          "name": "tube_loss",
+          "description": "Pressure lost at the inlet and by friction in the tubes.",
+          "unit": "kPa",
+          "symbol": "Δp_t",
+          "symbol_latex": "\\Delta p_t"
+        },
+        {
+          "name": "exit_loss_result",
+          "description": "Pressure spent on speeding up the mixture and at the exit.",
+          "unit": "kPa",
+          "symbol": "Δp_e",
+          "symbol_latex": "\\Delta p_e"
+        },
+        {
+          "name": "area_ratio",
+          "description": "Cross-section of the downtake over that of the tubes.",
+          "unit": "1",
+          "symbol": "φ",
+          "symbol_latex": "\\varphi"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "ρ·g·λ·H − ∫ρ_m·g·dz = Δp_D + Δp_t + Δp_e",
+          "latex": "\\rho g \\lambda H - \\int_0^H \\rho_m g\\, dz = \\Delta p_D + \\Delta p_t + \\Delta p_e"
+        },
+        {
+          "text": "x = [Q·z/(W·H) − c·(T_s(p) − T_0)]/r, not below 0",
+          "latex": "x = \\frac{1}{r} \\left[ \\frac{Q z}{W H} - c\\, (T_s(p) - T_0) \\right] \\ge 0"
+        },
+        {
+          "text": "ε = 1/[1 + s·(1 − x)/x·ρ_v/ρ], ρ_m = ε·ρ_v + (1 − ε)·ρ",
+          "latex": "\\varepsilon = \\frac{1}{1 + s \\frac{1 - x}{x} \\frac{\\rho_v}{\\rho}}, \\quad \\rho_m = \\varepsilon \\rho_v + (1 - \\varepsilon) \\rho"
+        },
+        {
+          "text": "−dp/dz = ρ_m·g + f·G²/(2·d·ρ_h) + G²·d(1/ρ_M)/dz, 1/ρ_h = x/ρ_v + (1 − x)/ρ",
+          "latex": "-\\frac{dp}{dz} = \\rho_m g + \\frac{f G^2}{2 d \\rho_h} + G^2 \\frac{d}{dz} \\frac{1}{\\rho_M}, \\quad \\frac{1}{\\rho_h} = \\frac{x}{\\rho_v} + \\frac{1 - x}{\\rho}"
+        },
+        {
+          "text": "1/ρ_M = x²/(ε·ρ_v) + (1 − x)²/[(1 − ε)·ρ]",
+          "latex": "\\frac{1}{\\rho_M} = \\frac{x^2}{\\varepsilon \\rho_v} + \\frac{(1 - x)^2}{(1 - \\varepsilon) \\rho}"
+        },
+        {
+          "text": "N = W·r/Q",
+          "latex": "N = \\frac{W r}{Q}"
+        }
+      ],
+      "assumptions": [
+        "Steady flow, the same heat flux on all tubes and over their length, feed at the boiling temperature.",
+        "Vapour and liquid are in equilibrium. The friction factor is that of the liquid at the full mass flux.",
+        "The liquid in the downtake carries no vapour and is at the boiling temperature of the vapour space."
+      ],
+      "limitations": [
+        "Homogeneous flow (slip ratio 1) gives the largest circulation; try 1.5 to 3 for a careful estimate.",
+        "Low levels and high heat flux can make the flow pulsate; the steady solution does not show it.",
+        "Subcooled boiling and the vapour drawn into the downtake are not included."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Balance of pressure around the loop of a natural circulation evaporator",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "The weight of the liquid in the downtake less that of the mixture in the tubes makes up for all losses. Momentum and heat balances are integrated up the tube, with steam properties from mechanical/P-123."
+        },
+        {
+          "title": "Colebrook, C. F., Turbulent flow in pipes, with particular reference to the transition region between the smooth and rough pipe laws, J. Inst. Civil Engineers 11 (1939) 133–156",
+          "license_status": "method_cited",
+          "note": "The implicit equation 1/√f = −2·log10(ε/(3.7·d) + 2.51/(Re·√f))."
+        }
+      ],
+      "related": [
+        "mechanical/D-2405",
+        "mechanical/D-2403",
+        "mechanical/D-2001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 4,
+          "hand_calculation": 1,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "natural circulation evaporator",
+        "calandria circulation",
+        "circulation velocity",
+        "standard evaporator",
+        "Robert evaporator",
+        "thermosiphon evaporator",
+        "circulation ratio",
+        "自然循环蒸发器",
+        "循环速度",
+        "中央循环管蒸发器",
+        "标准式蒸发器",
+        "外加热式蒸发器",
+        "循环倍率"
+      ],
+      "group": "evaporators",
+      "slug": "d-2406-natural-circulation-evaporator",
+      "guidance": "Use this to check the downtake and the liquid level of a calandria. Try several levels: a low level gives a high vapour share and a dry tube end, a high level moves the start of boiling up. If the losses at the exit dominate, use more tubes; if those in the downtake do, widen it. It is part of the hosted service.",
+      "updated": "2026-12-24T00:48:58+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "acd196537186b3c1",
+      "featured_case": "D-2406-H1",
+      "featured_cases": [
+        {
+          "id": "D-2406-H1",
+          "title": "Balance of heat and pressure at low load",
+          "kind": "hand_calculation",
+          "source": "r = 2256.5 kJ/kg at 100 °C, so 200 kW evaporate 319.1 kg/h. The flux is 200/(200 x pi x 0.046 x 2) = 3.460 kW/m². With W = 130.28 kg/s the heat balance at the exit gives x = 200/(130.28 x 2256.5) = 0.000680, since the pressure there is nearly that of the vapour space.",
+          "inputs": {
+            "heat_duty": "200.0 kW",
+            "vapor_temperature": "100.0 degC",
+            "tube_count": 200,
+            "tube_inside_diameter": "46.0 mm",
+            "tube_length": "2.0 m",
+            "liquid_level": 1.0,
+            "downtake_diameter": "0.6 m",
+            "downtake_count": 1,
+            "liquid_density": "958.0 kg/m**3",
+            "liquid_viscosity": "0.28 mPa*s",
+            "boiling_point_rise": "0.0 delta_degC",
+            "liquid_specific_heat": "4186.0 J/(kg*K)",
+            "slip_ratio": 1.0,
+            "roughness": "0.05 mm",
+            "downtake_loss": 1.5,
+            "inlet_loss": 0.5,
+            "exit_loss": 0.0
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "evaporation": {
+                "value": 319.082054,
+                "unit": "kg/h",
+                "rel_tol": 0.001
+              },
+              "heat_flux": {
+                "value": 3.45989007,
+                "unit": "kW/m**2",
+                "rel_tol": 1e-09
+              },
+              "exit_quality": {
+                "value": 0.00068033355,
+                "unit": "1",
+                "rel_tol": 0.02
+              },
+              "circulation_flow": {
+                "value": 469008.26,
+                "unit": "kg/h",
+                "rel_tol": 0.003
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/D-5311",
+      "name": "Height of an extraction column with axial mixing",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Height of a countercurrent extraction column for a wanted raffinate when both phases mix along the column, from the diffusion model, next to the height for plug flow.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "feed_flow",
+          "description": "Flow of the feed phase.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "solvent_flow",
+          "description": "Flow of the solvent phase.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "column_diameter",
+          "description": "Inside diameter of the column.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "feed_concentration",
+          "description": "Solute in the feed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x_F",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "x_{F}"
+        },
+        {
+          "name": "raffinate_concentration",
+          "description": "Wanted solute in the raffinate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x_R",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "x_{R}"
+        },
+        {
+          "name": "solvent_concentration",
+          "description": "Solute in the entering solvent.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "y_S",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "fresh solvent",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "y_S"
+        },
+        {
+          "name": "distribution_ratio",
+          "description": "Concentration in the solvent over that in the feed phase.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "transfer_unit_height",
+          "description": "True height of a transfer unit, overall on the feed phase, without mixing.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "feed_dispersion",
+          "description": "Axial dispersion coefficient of the feed phase, for the whole cross-section (holdup included).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E_x",
+          "unit": "m**2/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2/s"
+          },
+          "symbol_latex": "E_{x}"
+        },
+        {
+          "name": "solvent_dispersion",
+          "description": "The same for the solvent phase.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E_y",
+          "unit": "m**2/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2/s"
+          },
+          "symbol_latex": "E_y"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "column_height",
+          "description": "Height of the active part of the column.",
+          "unit": "m",
+          "symbol": "L",
+          "symbol_latex": "L"
+        },
+        {
+          "name": "plug_flow_height",
+          "description": "Height without axial mixing.",
+          "unit": "m",
+          "symbol": "L_0",
+          "symbol_latex": "L_0"
+        },
+        {
+          "name": "mixing_share",
+          "description": "Share of the height that makes up for the mixing.",
+          "unit": "1",
+          "symbol": "φ",
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "apparent_unit_height",
+          "description": "Height per transfer unit of plug flow.",
+          "unit": "m",
+          "symbol": "H_p",
+          "symbol_latex": "H_{p}"
+        },
+        {
+          "name": "extract_concentration",
+          "description": "Solute in the extract.",
+          "unit": "kg/m**3",
+          "symbol": "y_E",
+          "symbol_latex": "y_{E}"
+        },
+        {
+          "name": "extracted_share",
+          "description": "Share of the solute extracted.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "extraction_factor",
+          "description": "Extraction factor m·S/F.",
+          "unit": "1",
+          "symbol": "ε",
+          "symbol_latex": "\\varepsilon"
+        },
+        {
+          "name": "transfer_units",
+          "description": "Transfer units for plug flow.",
+          "unit": "1",
+          "symbol": "N_p",
+          "symbol_latex": "N_p"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "true_transfer_units",
+          "description": "Height over the true height of a transfer unit.",
+          "unit": "1",
+          "symbol": "N",
+          "symbol_latex": "N"
+        },
+        {
+          "name": "feed_end_concentration",
+          "description": "Feed phase just inside the column, after the jump.",
+          "unit": "kg/m**3",
+          "symbol": "x_0",
+          "symbol_latex": "x_0"
+        },
+        {
+          "name": "solvent_end_concentration",
+          "description": "Solvent phase just inside the column.",
+          "unit": "kg/m**3",
+          "symbol": "y_L",
+          "symbol_latex": "y_{L}"
+        },
+        {
+          "name": "feed_peclet",
+          "description": "Péclet number of the feed phase over the height.",
+          "unit": "1",
+          "symbol": "Pe_x",
+          "symbol_latex": "\\mathrm{Pe}_{x}"
+        },
+        {
+          "name": "solvent_peclet",
+          "description": "Péclet number of the solvent phase over the height.",
+          "unit": "1",
+          "symbol": "Pe_y",
+          "symbol_latex": "\\mathrm{Pe}_{y}"
+        },
+        {
+          "name": "feed_velocity",
+          "description": "Superficial velocity of the feed phase.",
+          "unit": "mm/s",
+          "symbol": "u_x",
+          "symbol_latex": "u_{x}"
+        },
+        {
+          "name": "solvent_velocity",
+          "description": "Superficial velocity of the solvent phase.",
+          "unit": "mm/s",
+          "symbol": "u_y",
+          "symbol_latex": "u_{y}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "E_x·x'' − u_x·x' − u_x·(x − y/m)/H = 0",
+          "latex": "E_x x'' - u_x x' - \\frac{u_x}{H} \\left( x - \\frac{y}{m} \\right) = 0"
+        },
+        {
+          "text": "E_y·y'' + u_y·y' + u_x·(x − y/m)/H = 0",
+          "latex": "E_y y'' + u_y y' + \\frac{u_x}{H} \\left( x - \\frac{y}{m} \\right) = 0"
+        },
+        {
+          "text": "z = 0: u_x·x − E_x·x' = u_x·x_F, y' = 0",
+          "latex": "z = 0: \\quad u_x x - E_x x' = u_x x_F, \\quad y' = 0"
+        },
+        {
+          "text": "z = L: x' = 0, u_y·y + E_y·y' = u_y·y_S",
+          "latex": "z = L: \\quad x' = 0, \\quad u_y y + E_y y' = u_y y_S"
+        },
+        {
+          "text": "N_p = ln[(x_F − y_S/m)/(x_R − y_S/m)·(1 − 1/ε) + 1/ε]/(1 − 1/ε), L_0 = N_p·H",
+          "latex": "N_p = \\frac{\\ln \\left[ \\frac{x_F - y_S / m}{x_R - y_S / m} \\left( 1 - \\frac{1}{\\varepsilon} \\right) + \\frac{1}{\\varepsilon} \\right]}{1 - 1 / \\varepsilon}, \\quad L_0 = N_p H"
+        },
+        {
+          "text": "Pe_x = u_x·L/E_x, Pe_y = u_y·L/E_y, H_p = L/N_p",
+          "latex": "Pe_x = \\frac{u_x L}{E_x}, \\quad Pe_y = \\frac{u_y L}{E_y}, \\quad H_p = \\frac{L}{N_p}"
+        }
+      ],
+      "assumptions": [
+        "Straight equilibrium line through the origin, constant flows, holdup and coefficients over the height.",
+        "Nothing is mixed back out of the ends of the active part."
+      ],
+      "limitations": [
+        "Use dispersion coefficients measured or correlated for your type of column and its diameter: they grow with the diameter.",
+        "A transfer unit measured in a small column and evaluated for plug flow already holds some mixing.",
+        "Drops of different size rise at different speed; the model covers that only through E_y."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Diffusion model of a countercurrent column",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Balances of the solute in both phases with axial dispersion and mass transfer, with no dispersion across the ends. They are linear and are solved exactly with exponential functions."
+        }
+      ],
+      "related": [
+        "mechanical/D-5310",
+        "mechanical/D-5305",
+        "mechanical/D-5103"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 4,
+          "hand_calculation": 1,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "axial mixing extraction column",
+        "axial dispersion",
+        "backmixing",
+        "diffusion model",
+        "Peclet number column height",
+        "extraction column scale-up",
+        "轴向混合",
+        "轴向返混",
+        "萃取塔高",
+        "扩散模型",
+        "萃取塔放大",
+        "表观传质单元高度"
+      ],
+      "group": "extraction-leaching",
+      "slug": "d-5311-axial-mixing-column-height",
+      "guidance": "Use this when you scale up a column: put in the dispersion coefficients of the large diameter and compare the height with that for plug flow. If mixing takes most of the height, better baffles or several narrow columns help more than a taller one. It is part of the hosted service.",
+      "updated": "2026-12-24T00:48:58+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "50be4b90db731525",
+      "featured_case": "D-5311-H1",
+      "featured_cases": [
+        {
+          "id": "D-5311-H1",
+          "title": "Nearly no mixing, extraction factor 1",
+          "kind": "hand_calculation",
+          "source": "With F = m·S the driving force is constant: x − y/m = x_R = 1. N = (10 − 1)/1 = 9, so 9 m with H = 1 m.",
+          "inputs": {
+            "feed_flow": "10.0 m**3/h",
+            "solvent_flow": "10.0 m**3/h",
+            "column_diameter": "1.0 m",
+            "feed_concentration": "10.0 kg/m**3",
+            "raffinate_concentration": "1.0 kg/m**3",
+            "distribution_ratio": 1.0,
+            "transfer_unit_height": "1.0 m",
+            "feed_dispersion": "1e-07 m**2/s",
+            "solvent_dispersion": "1e-07 m**2/s"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "plug_flow_height": {
+                "value": 9.0,
+                "unit": "m",
+                "rel_tol": 1e-09
+              },
+              "transfer_units": {
+                "value": 9.0,
+                "unit": "1",
+                "rel_tol": 1e-09
+              },
+              "column_height": {
+                "value": 9.0,
+                "unit": "m",
+                "rel_tol": 0.002
+              },
+              "extract_concentration": {
+                "value": 9.0,
+                "unit": "kg/m**3",
+                "rel_tol": 1e-09
+              }
+            }
+          }
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,570 @@
+calculation: mechanical/M-4207
+cases:
+- id: M-4207-V1
+  title: Case-hardened helical gears, module 8
+  kind: hand_calculation
+  source: 'DNV Classification Notes No. 41.2 (May 2012), 2.13 and 3.13: σ·S = 1680 MPa, a = 0.597 mm, cos = 550/672,
+    so the angle is 35.07° and t_H = 0.6·0.597·(1 + 0.3897)/(1 − 0.3897) mm; root: (950/640 − 1)·(3 + 1.6)/3 mm.'
+  inputs:
+    hardening: case_hardened
+    contact_stress:
+      value: 1400
+      unit: MPa
+    safety_factor:
+      value: 1.2
+      unit: '1'
+    curvature_radius:
+      value: 20.0
+      unit: mm
+    normal_module:
+      value: 8
+      unit: mm
+    root_strength:
+      value: 950.0
+      unit: MPa
+    root_radius:
+      value: 3.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      required_depth:
+        value: 0.815311843
+        unit: mm
+        rel_tol: 1.0e-06
+      flank_depth:
+        value: 0.815311843
+        unit: mm
+        rel_tol: 1.0e-06
+      root_depth:
+        value: 0.742708333
+        unit: mm
+        rel_tol: 1.0e-06
+      depth_400:
+        value: 1.40636943
+        unit: mm
+        rel_tol: 1.0e-06
+      surface_hardness_needed:
+        value: 672.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_depth:
+        value: 2.0
+        unit: mm
+        rel_tol: 1.0e-06
+      half_width:
+        value: 0.596802842
+        unit: mm
+        rel_tol: 1.0e-06
+      real_contact_stress:
+        value: 1400.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-4207-V2
+  title: Nitrided gears with little overlap
+  kind: hand_calculation
+  source: 'DNV Classification Notes No. 41.2 (May 2012), 2.13 and 3.13: overlap 0.4, contact ratio 1.6: the real
+    stress is higher by √[0.85/(0.8·0.6 + 0.25)].'
+  inputs:
+    hardening: nitrided
+    contact_stress:
+      value: 1100
+      unit: MPa
+    safety_factor:
+      value: 1.3
+      unit: '1'
+    curvature_radius:
+      value: 12
+      unit: mm
+    normal_module:
+      value: 4
+      unit: mm
+    overlap_ratio:
+      value: 0.4
+      unit: '1'
+    transverse_contact_ratio:
+      value: 1.6
+      unit: '1'
+  expect:
+    results:
+      real_contact_stress:
+        value: 1186.97267
+        unit: MPa
+        rel_tol: 1.0e-06
+      required_depth:
+        value: 0.681983054
+        unit: mm
+        rel_tol: 1.0e-06
+      flank_depth:
+        value: 0.681983054
+        unit: mm
+        rel_tol: 1.0e-06
+      surface_hardness_needed:
+        value: 617.225786
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4207-V3
+  title: Induction-hardened spur gears, depth to 450 HV
+  kind: hand_calculation
+  source: 'DNV Classification Notes No. 41.2 (May 2012), 2.13 and 3.13: spur gears: σ_HR = σ_H·√[3/(4 − 1.7)]; the
+    root constant is 1.1·450 = 495 MPa.'
+  inputs:
+    hardening: induction_or_flame_hardened
+    contact_stress:
+      value: 1000
+      unit: MPa
+    safety_factor:
+      value: 1.15
+      unit: '1'
+    curvature_radius:
+      value: 30
+      unit: mm
+    normal_module:
+      value: 10
+      unit: mm
+    overlap_ratio:
+      value: 0.0
+      unit: '1'
+    transverse_contact_ratio:
+      value: 1.7
+      unit: '1'
+    minimum_hardness:
+      value: 450.0
+      unit: '1'
+    root_strength:
+      value: 700.0
+      unit: MPa
+    root_radius:
+      value: 4.0
+      unit: mm
+  expect:
+    results:
+      real_contact_stress:
+        value: 1142.08048
+        unit: MPa
+        rel_tol: 1.0e-06
+      flank_depth:
+        value: 0.862642516
+        unit: mm
+        rel_tol: 1.0e-06
+      root_depth:
+        value: 0.828282828
+        unit: mm
+        rel_tol: 1.0e-06
+      required_depth:
+        value: 0.862642516
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-4207-V4
+  title: Rare large load and a soft core
+  kind: hand_calculation
+  source: 'DNV Classification Notes No. 41.2 (May 2012), 2.13 and 3.13: both curves; the deeper one counts for each
+    hardness, also for 300 HV because the core has 280 HV.'
+  inputs:
+    hardening: case_hardened
+    contact_stress:
+      value: 1500
+      unit: MPa
+    safety_factor:
+      value: 1.2
+      unit: '1'
+    curvature_radius:
+      value: 25
+      unit: mm
+    normal_module:
+      value: 12
+      unit: mm
+    static_contact_stress:
+      value: 2600.0
+      unit: MPa
+    static_safety_factor:
+      value: 1.1
+      unit: '1'
+    core_hardness:
+      value: 280.0
+      unit: '1'
+    tip_thickness:
+      value: 7.0
+      unit: mm
+  expect:
+    results:
+      flank_depth:
+        value: 1.25353836
+        unit: mm
+        rel_tol: 1.0e-06
+      depth_400:
+        value: 2.24572883
+        unit: mm
+        rel_tol: 1.0e-06
+      depth_300:
+        value: 3.54517661
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_depth:
+        value: 2.33333333
+        unit: mm
+        rel_tol: 1.0e-06
+      surface_hardness_needed:
+        value: 720.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4207-V5
+  title: Hard core above 400 HV
+  kind: hand_calculation
+  source: 'DNV Classification Notes No. 41.2 (May 2012), 2.13 and 3.13: the depth to 400 HV is replaced by 1.6 times
+    the depth to 550 HV.'
+  inputs:
+    hardening: case_hardened
+    contact_stress:
+      value: 1400
+      unit: MPa
+    safety_factor:
+      value: 1.2
+      unit: '1'
+    curvature_radius:
+      value: 20.0
+      unit: mm
+    normal_module:
+      value: 8
+      unit: mm
+    core_hardness:
+      value: 420.0
+      unit: '1'
+  expect:
+    results:
+      required_depth:
+        value: 0.878980893
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-4207-V6
+  title: Check of a layer that is too thin
+  kind: hand_calculation
+  source: 'DNV Classification Notes No. 41.2 (May 2012), 2.13 and 3.13: S_sub found by lowering S_H until the curve
+    goes through 550 HV at 0.8 mm; Y_C = 640/1000·(1 + 2.4/4.6).'
+  inputs:
+    hardening: case_hardened
+    contact_stress:
+      value: 1500
+      unit: MPa
+    safety_factor:
+      value: 1.3
+      unit: '1'
+    curvature_radius:
+      value: 20.0
+      unit: mm
+    normal_module:
+      value: 8
+      unit: mm
+    case_depth:
+      value: 0.8
+      unit: mm
+    surface_hardness:
+      value: 700.0
+      unit: '1'
+    root_strength:
+      value: 1000.0
+      unit: MPa
+    root_radius:
+      value: 3.0
+      unit: mm
+  expect:
+    warnings:
+    - too_shallow
+    - root_weaker
+    results:
+      subsurface_safety:
+        value: 1.11328501
+        unit: '1'
+        rel_tol: 1.0e-06
+      case_depth_factor:
+        value: 0.973913043
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4207-V7
+  title: Soft surface decides
+  kind: hand_calculation
+  source: 'DNV Classification Notes No. 41.2 (May 2012), 2.13 and 3.13: surface with 600 HV: S_sub = 600/(0.4·1500)
+    = 1.'
+  inputs:
+    hardening: case_hardened
+    contact_stress:
+      value: 1500
+      unit: MPa
+    safety_factor:
+      value: 1.0
+      unit: '1'
+    curvature_radius:
+      value: 20.0
+      unit: mm
+    normal_module:
+      value: 8
+      unit: mm
+    case_depth:
+      value: 1.9
+      unit: mm
+    surface_hardness:
+      value: 600.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      subsurface_safety:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4207-V8
+  title: Case deeper than a quarter of the module
+  kind: hand_calculation
+  source: 'DNV Classification Notes No. 41.2 (May 2012), 2.13 and 3.13: Y_C = 1 − (1.5/4 − 0.25) = 0.875.'
+  inputs:
+    hardening: case_hardened
+    contact_stress:
+      value: 1000
+      unit: MPa
+    safety_factor:
+      value: 1.2
+      unit: '1'
+    curvature_radius:
+      value: 10
+      unit: mm
+    normal_module:
+      value: 4
+      unit: mm
+    case_depth:
+      value: 1.5
+      unit: mm
+    root_strength:
+      value: 800.0
+      unit: MPa
+    root_radius:
+      value: 2.0
+      unit: mm
+  expect:
+    warnings:
+    - root_weaker
+    results:
+      case_depth_factor:
+        value: 0.875
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4207-X1
+  title: Half width after Hertz
+  kind: cross_check
+  source: 'Line contact of steel (E = 206000 MPa, ν = 0.3): b = 4·p·ρ·(1 − ν²)/E, which the constant 56300 of the
+    source rounds.'
+  inputs:
+    hardening: case_hardened
+    contact_stress:
+      value: 1400
+      unit: MPa
+    safety_factor:
+      value: 1.2
+      unit: '1'
+    curvature_radius:
+      value: 20.0
+      unit: mm
+    normal_module:
+      value: 8
+      unit: mm
+  expect:
+    results:
+      half_width:
+        value: 0.593708738
+        unit: mm
+        rel_tol: 0.01
+- id: M-4207-B1
+  title: 'Low stress: no depth needed for the flank'
+  kind: boundary
+  source: 0.4·σ_HR·S_H = 550 HV exactly.
+  inputs:
+    hardening: case_hardened
+    contact_stress:
+      value: 1375
+      unit: MPa
+    safety_factor:
+      value: 1
+      unit: '1'
+    curvature_radius:
+      value: 20.0
+      unit: mm
+    normal_module:
+      value: 8
+      unit: mm
+  expect:
+    results:
+      flank_depth:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      surface_hardness_needed:
+        value: 550.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4207-B2
+  title: Overlap ratio of exactly 1
+  kind: boundary
+  source: No increase of the stress, with or without a contact ratio.
+  inputs:
+    hardening: case_hardened
+    contact_stress:
+      value: 1400
+      unit: MPa
+    safety_factor:
+      value: 1.2
+      unit: '1'
+    curvature_radius:
+      value: 20.0
+      unit: mm
+    normal_module:
+      value: 8
+      unit: mm
+    overlap_ratio:
+      value: 1.0
+      unit: '1'
+    transverse_contact_ratio:
+      value: 1.5
+      unit: '1'
+  expect:
+    results:
+      real_contact_stress:
+        value: 1400.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      flank_depth:
+        value: 0.815311843
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-4207-B3
+  title: Fine module, high stress
+  kind: boundary
+  source: The depth needed is above a quarter of the module.
+  inputs:
+    hardening: case_hardened
+    contact_stress:
+      value: 1700
+      unit: MPa
+    safety_factor:
+      value: 1.3
+      unit: '1'
+    curvature_radius:
+      value: 20
+      unit: mm
+    normal_module:
+      value: 2
+      unit: mm
+  expect:
+    warnings:
+    - too_deep
+    results:
+      largest_depth:
+        value: 0.5
+        unit: mm
+        rel_tol: 1.0e-06
+      required_depth:
+        value: 1.73269002
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-4207-R1
+  title: Overlap below 1 without a contact ratio
+  kind: reject
+  source: The transverse contact ratio is then needed.
+  inputs:
+    hardening: case_hardened
+    contact_stress:
+      value: 1400
+      unit: MPa
+    safety_factor:
+      value: 1.2
+      unit: '1'
+    curvature_radius:
+      value: 20.0
+      unit: mm
+    normal_module:
+      value: 8
+      unit: mm
+    overlap_ratio:
+      value: 0.5
+      unit: '1'
+  expect_error: missing_input
+- id: M-4207-R2
+  title: Induction hardening without its hardness
+  kind: reject
+  source: The hardness at the end of the layer is needed.
+  inputs:
+    hardening: induction_or_flame_hardened
+    contact_stress:
+      value: 1000
+      unit: MPa
+    safety_factor:
+      value: 1.2
+      unit: '1'
+    curvature_radius:
+      value: 20.0
+      unit: mm
+    normal_module:
+      value: 8
+      unit: mm
+  expect_error: missing_input
+- id: M-4207-R3
+  title: Core harder than the end of the layer
+  kind: reject
+  source: Nitriding is counted to 400 HV.
+  inputs:
+    hardening: nitrided
+    contact_stress:
+      value: 1000
+      unit: MPa
+    safety_factor:
+      value: 1.2
+      unit: '1'
+    curvature_radius:
+      value: 20.0
+      unit: mm
+    normal_module:
+      value: 8
+      unit: mm
+    core_hardness:
+      value: 450.0
+      unit: '1'
+  expect_error: invalid_value
+- id: M-4207-R4
+  title: Hardness at the end of the layer for case hardening
+  kind: reject
+  source: It is 550 HV by definition.
+  inputs:
+    hardening: case_hardened
+    contact_stress:
+      value: 1000
+      unit: MPa
+    safety_factor:
+      value: 1.2
+      unit: '1'
+    curvature_radius:
+      value: 20.0
+      unit: mm
+    normal_module:
+      value: 8
+      unit: mm
+    minimum_hardness:
+      value: 500.0
+      unit: '1'
+  expect_error: invalid_value
+- id: M-4207-R5
+  title: Contact stress of zero
+  kind: reject
+  source: Outside the range.
+  inputs:
+    hardening: case_hardened
+    contact_stress:
+      value: 0
+      unit: MPa
+    safety_factor:
+      value: 1.2
+      unit: '1'
+    curvature_radius:
+      value: 20.0
+      unit: mm
+    normal_module:
+      value: 8
+      unit: mm
+  expect_error: out_of_scope

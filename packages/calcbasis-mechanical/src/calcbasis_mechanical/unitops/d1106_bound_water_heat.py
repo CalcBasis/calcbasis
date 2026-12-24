@@ -7,9 +7,9 @@ import math
 from calcbasis import Calculation, Output, Param, register
 
 from ._common import (
+    CLAUSIUS_CLAPEYRON,
     CORN_DRYING,
     IF97,
-    VANT_HOFF,
     latent_heat,
     positive,
     vapor_pressure,
@@ -137,7 +137,7 @@ register(
         ),
         sources=(
             CORN_DRYING,
-            VANT_HOFF,
+            CLAUSIUS_CLAPEYRON,
             IF97,
         ),
         related=(
