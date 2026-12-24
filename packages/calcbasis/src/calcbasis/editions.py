@@ -233,7 +233,8 @@ EDITIONS: tuple[Edition, ...] = (
         "IS 3665:2024",
         "https://egazette.gov.in/WriteReadData/2024/258313.pdf",
         "2026-12-24",
-        "Replaced on 19 October 2024 and withdrawn on 19 April 2025.",
+        "Replaced on 19 October 2024 and withdrawn on 19 April 2025. The draft of the new edition of February 2024 has the same "
+        "formulas for the diameters; the published text was not read.",
     ),
     Edition(
         "IS 3177:1999",
