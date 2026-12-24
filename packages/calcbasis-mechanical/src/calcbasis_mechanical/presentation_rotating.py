@@ -126,7 +126,7 @@ ROTATING = {
     },
     "mechanical/Q-1102": {
         "group": "machine-selection",
-        "slug": "q-1102-pump-efficiency-from-field-test",
+        "slug": "q-1102-pump-field-efficiency",
         "featured_case": "Q-1102-V1",
         "guidance": (
             "Use this in an energy audit to compare a running pump with its curve. Get the head from the "
@@ -157,7 +157,7 @@ ROTATING = {
     },
     "mechanical/Q-2003": {
         "group": "centrifugal-pumps",
-        "slug": "q-2003-variable-speed-pump-static-head",
+        "slug": "q-2003-variable-speed-pump",
         "featured_case": "Q-2003-V1",
         "guidance": (
             "Use this to see how far the speed really drops when the flow is reduced: with static head it "
@@ -289,7 +289,7 @@ ROTATING = {
     },
     "mechanical/Q-5001": {
         "group": "pump-stations",
-        "slug": "q-5001-wet-well-volume-pump-starts",
+        "slug": "q-5001-wet-well-volume",
         "featured_case": "Q-5001-V1",
         "guidance": (
             "Use this for sewage lift stations, drain sumps and booster tanks without pressure. Ask the "
@@ -305,7 +305,7 @@ ROTATING = {
     },
     "mechanical/Q-5101": {
         "group": "pump-stations",
-        "slug": "q-5101-pump-trip-run-down-flywheel",
+        "slug": "q-5101-pump-trip-run-down",
         "featured_case": "Q-5101-V1",
         "guidance": (
             "Use this to see early whether a pipeline needs a surge analysis and whether a flywheel of "
@@ -404,7 +404,7 @@ ROTATING = {
     },
     "mechanical/Q-7008": {
         "group": "gas-compression",
-        "slug": "q-7008-actual-normal-standard-gas-flow",
+        "slug": "q-7008-actual-normal-gas-flow",
         "featured_case": "Q-7008-V1",
         "guidance": (
             "Use this before any compressor selection: a compressor moves actual cubic metres at its "
