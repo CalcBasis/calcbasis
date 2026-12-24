@@ -222,7 +222,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/A-1004": ("Eurocode 9 partial safety factors", "欧标铝结构材料分项系数"),
     "mechanical/A-1005": (
         "aluminum design manual safety factor omega and phi",
-        "美标铝合金 2020 安全系数 抗力系数查询",
+        "美标铝合金断裂和屈服的安全系数",
     ),
     "mechanical/A-1006": ("aluminum allowable stress factor of safety building bridge", "美标铝合金许用应力安全系数"),
     "mechanical/A-1007": (
@@ -308,8 +308,8 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "美标铝合金柱整体屈曲与局部屈曲相互作用",
     ),
     "mechanical/A-2303": (
-        "equivalent slenderness for twisting of an aluminum channel or tee",
-        "美标铝合金槽形、T 形截面柱弯扭屈曲等效长细比",
+        "equivalent slenderness for twisting of an aluminum column",
+        "美标铝合金柱先扭转失稳时的等效长细比",
     ),
     "mechanical/A-2304": (
         "aluminum column with buckled flanges",
@@ -344,7 +344,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/A-3204": ("aluminum beam component allowable stress", "美标铝合金梁翼缘腹板局部屈曲"),
     "mechanical/A-3205": (
         "aluminum beam plastic modulus yield rupture weighted average",
-        "美标铝合金梁按塑性截面模量算抗弯",
+        "美标有侧向支撑的工字铝梁能承受多大弯矩",
     ),
     "mechanical/A-3206": ("aluminum beam unbraced length lateral torsional rye", "美标铝合金梁无侧向支撑长度与侧扭"),
     "mechanical/A-3207": ("single aluminum angle as a beam bending capacity", "角铝当梁用时的抗弯和侧扭"),

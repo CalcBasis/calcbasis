@@ -90,7 +90,7 @@ def _formula(v, ctx):
 register(
     Calculation(
         id=CALC_ID,
-        name="Torsional and flexural-torsional buckling of aluminium columns (US manual 2020)",
+        name="Aluminium columns that twist: equivalent slenderness (US manual 2020)",
         version="1.0.0",
         summary=(
             "Elastic stress at which an open aluminium section twists, alone or with bending, the equivalent slenderness and "
@@ -98,10 +98,10 @@ register(
         ),
         keywords=(
             "aluminum flexural-torsional buckling ADM E.2.2",
-            "aluminum channel angle tee column twisting equivalent slenderness",
+            "aluminum open section column twisting equivalent slenderness",
             "torsional buckling aluminum I beam column",
-            "铝合金 弯扭屈曲 美标 等效长细比",
-            "铝合金 槽铝 角铝 扭转屈曲 美标",
+            "铝合金 开口截面柱 美标 等效长细比",
+            "铝合金 柱 扭转失稳 美标 E.2.2",
         ),
         inputs=(
             choice(
