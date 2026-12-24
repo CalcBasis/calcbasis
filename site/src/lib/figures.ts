@@ -6979,7 +6979,7 @@ export const FIGURES: Record<string, FigureSpec> = {
   },
   'mechanical/K-1111': {
     figure: 'crane-rope-drop', title: 'Load that falls into a slack rope',
-    labels: { h: 'h', x: 'x', F: 'F', G: 'G' },
+    labels: { h: 'h', x: 'x', F: 'F', m: 'm' },
     caption: 'The load falls freely until the rope is tight. Then the rope must stop it over a short way.',
   },
   'mechanical/K-1201': {
