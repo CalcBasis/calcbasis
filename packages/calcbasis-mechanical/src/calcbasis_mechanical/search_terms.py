@@ -3012,7 +3012,11 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     ),
     "mechanical/R-3602": ("shear in the plane of a transfer floor", "转换层楼板受剪"),
     "mechanical/R-3603": ("floor as a horizontal beam", "楼板平面内弯矩"),
+    "mechanical/L-7105": ("distribute Eurocode 8 base shear to each floor",),
+    "mechanical/L-7108": ("combine 100 % x and 30 % y earthquake Eurocode 8",),
+    "mechanical/L-1101": ("钢筋混凝土和隔墙的自重按荷载规范取多少",),
     "mechanical/R-3604": (
+        "楼板能不能把地震力传给核心筒",
         "diaphragm interface shear 1.5 fctd overstrength DCH 5.10",
         "欧标 5.10 隔板 超强系数 楼板与墙接缝剪力",
     ),
@@ -3283,6 +3287,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "加强层 约束弯矩 顶点位移 框架-核心筒",
     ),
     "mechanical/R-5409": (
+        "how thick must a wall be where the floors do not line up",
         "staggered floors column 600 mm moderate earthquake no yield 10.4.4 10.4.6",
         "错层处框架柱 600mm 中震不屈服 10.4.4",
     ),
@@ -3301,7 +3306,11 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "不配筋混凝土墙承载力",
     ),
     "mechanical/R-5502": ("shear wall design to Eurocode 8", "欧洲规范剪力墙抗震"),
-    "mechanical/R-5503": ("V_Ed (q+1)/2 dynamic axial force 50 percent 5.4.2.5", "大型少筋墙 动轴力 剪力放大 5.4.2.5"),
+    "mechanical/R-5503": (
+        "低矮的长墙抗震怎么按欧标少配筋设计",
+        "V_Ed (q+1)/2 dynamic axial force 50 percent 5.4.2.5",
+        "大型少筋墙 动轴力 剪力放大 5.4.2.5",
+    ),
     "mechanical/R-5504": ("in-plane shear strength of a wall ACI 11.10", "ACI 11.10 墙平面内受剪"),
     "mechanical/R-5505": ("wall boundary stress 0.2 f'c ACI 21.6", "ACI 21.6 墙 边缘构件 0.2f'c"),
     "mechanical/R-5506": ("braced concrete wall Indian code", "IS 456 混凝土墙"),
@@ -3380,6 +3389,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     ),
     "mechanical/R-6408": ("ldh lhb 1200 db hook compression splice ACI 12.5 12.16", "ACI 12.5 弯钩 ldh 受压搭接 12.16"),
     "mechanical/R-6409": (
+        "can I tie two or three bars together in a beam",
         "bundle phi_n sqrt n_b 55 mm surface reinforcement above 32 mm 8.9",
         "欧标 8.8 8.9 并筋 间距 保护层 附加横向钢筋",
     ),
@@ -3517,16 +3527,22 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "shear between concrete cast at different times",
         "欧标新旧混凝土结合面",
     ),
-    "mechanical/R-8104": ("depth and width of shear keys in a precast wall", "预制剪力墙侧面键槽深度"),
+    "mechanical/R-8104": (
+        "预制梁端键槽尺寸和数量怎么定",
+        "depth and width of shear keys in a precast wall",
+        "预制剪力墙侧面键槽深度",
+    ),
     "mechanical/R-8105": (
         "keyway joint U-shaped bars precast pretensioned frame 0.55 As",
         "世构体系 键槽长度 U形钢筋 JGJ 224",
     ),
     "mechanical/R-8106": (
+        "空心板搁在墙上要多长",
         "nominal bearing length a1 a2 a3 allowance deviations 10.9.5",
         "支承长度 允许偏差 干接 坐浆 10.9.5",
     ),
     "mechanical/R-8107": (
+        "地震区预制梁的接头放在哪里、按多大内力设计",
         "connection away from critical regions gamma_Rd 5.11.2 capacity design",
         "预制连接 临界区 超强系数 5.11.2",
     ),
@@ -3536,6 +3552,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "FRP拉结件 不锈钢拉结件 外叶墙 竖向变形",
     ),
     "mechanical/R-8205": (
+        "预制墙压在空心板端头上行不行",
         "wall over floor joint 0.5 h fcd floor unit shear qEd be/3 diaphragm 0.1 MPa",
         "墙板与楼板连接 板间剪力 隔板剪应力 10.9.3",
     ),
@@ -3571,6 +3588,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/R-8407": ("damaged zone of concrete in a fire", "混凝土抗火分区法"),
     "mechanical/R-8409": ("Annex E fire check of beams and slabs", "连续梁板抗火简化计算"),
     "mechanical/R-8410": (
+        "梁着火后箍筋还能抗多少剪力",
         "reference temperature point P stirrup fire shear resistance reduced section",
         "附录D 参考温度 箍筋 火灾受剪承载力",
     ),
@@ -3643,6 +3661,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "钢构套 角钢缀板 抗震加固 JGJ 116 6.3",
     ),
     "mechanical/R-8705": (
+        "老房子的混凝土柱按欧标能转多少角度不破坏",
         "theta_um 0.016 0.3^nu lap length smooth bars cyclic shear annex A.3",
         "弦转角能力 搭接长度不足 光圆钢筋 循环受剪 附录A",
     ),
@@ -3742,6 +3761,8 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "塑性铰 约束混凝土 极限曲率 A.3.2.2",
     ),
     "mechanical/R-9605": (
+        "which stiffness should I give a cracked column in an earthquake model",
+        "抗震分析时开裂柱子的刚度取多少",
         "M_y L_V over 3 theta_y yield moment chord rotation ductility",
         "屈服弯矩 屈服转角 割线刚度 延性系数",
     ),
