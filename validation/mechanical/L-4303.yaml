@@ -8,8 +8,7 @@ cases:
     basic_wind_speed: '47'
     terrain_factor: 1.05
   expect:
-    warnings:
-    - edition
+    no_warnings: true
     results:
       design_wind_speed:
         value: 49.35
@@ -23,17 +22,24 @@ cases:
         value: 1.0
         unit: '1'
         rel_tol: 1.0e-06
+      wind_pressure:
+        value: 1.4612535
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      area_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
 - id: L-4303-V2
   title: Table 1, 33 m/s and 100 years
   kind: published
-  source: 'IS 875 (Part 3):1987, Table 1: k1 = 1.05, two decimals'
+  source: 'IS 875 (Part 3):2015, Table 1: k1 = 1.05, two decimals'
   inputs:
     basic_wind_speed: '33'
     terrain_factor: 1.0
     design_life: 100.0
   expect:
-    warnings:
-    - edition
+    no_warnings: true
     results:
       risk_coefficient:
         value: 1.05
@@ -42,14 +48,13 @@ cases:
 - id: L-4303-V3
   title: Table 1, 39 m/s and 5 years
   kind: published
-  source: 'IS 875 (Part 3):1987, Table 1: k1 = 0.76, two decimals'
+  source: 'IS 875 (Part 3):2015, Table 1: k1 = 0.76, two decimals'
   inputs:
     basic_wind_speed: '39'
     terrain_factor: 1.0
     design_life: 5.0
   expect:
-    warnings:
-    - edition
+    no_warnings: true
     results:
       risk_coefficient:
         value: 0.76
@@ -58,14 +63,13 @@ cases:
 - id: L-4303-V4
   title: Table 1, 44 m/s and 25 years
   kind: published
-  source: 'IS 875 (Part 3):1987, Table 1: k1 = 0.91, two decimals'
+  source: 'IS 875 (Part 3):2015, Table 1: k1 = 0.91, two decimals'
   inputs:
     basic_wind_speed: '44'
     terrain_factor: 1.0
     design_life: 25.0
   expect:
-    warnings:
-    - edition
+    no_warnings: true
     results:
       risk_coefficient:
         value: 0.91
@@ -74,14 +78,13 @@ cases:
 - id: L-4303-V5
   title: Table 1, 55 m/s and 5 years
   kind: published
-  source: 'IS 875 (Part 3):1987, Table 1: k1 = 0.67, two decimals'
+  source: 'IS 875 (Part 3):2015, Table 1: k1 = 0.67, two decimals'
   inputs:
     basic_wind_speed: '55'
     terrain_factor: 1.0
     design_life: 5.0
   expect:
-    warnings:
-    - edition
+    no_warnings: true
     results:
       risk_coefficient:
         value: 0.67
@@ -90,14 +93,13 @@ cases:
 - id: L-4303-V6
   title: Table 1, 50 m/s and 100 years
   kind: published
-  source: 'IS 875 (Part 3):1987, Table 1: k1 = 1.08, two decimals'
+  source: 'IS 875 (Part 3):2015, Table 1: k1 = 1.08, two decimals'
   inputs:
     basic_wind_speed: '50'
     terrain_factor: 1.0
     design_life: 100.0
   expect:
-    warnings:
-    - edition
+    no_warnings: true
     results:
       risk_coefficient:
         value: 1.08
@@ -118,8 +120,7 @@ cases:
       value: 20.0
       unit: m^2
   expect:
-    warnings:
-    - edition
+    no_warnings: true
     results:
       design_wind_speed:
         value: 66.0
@@ -147,8 +148,7 @@ cases:
     risk_factor: 1.06
     offshore: 'yes'
   expect:
-    warnings:
-    - edition
+    no_warnings: true
     results:
       design_wind_speed:
         value: 47.541
@@ -161,18 +161,146 @@ cases:
 - id: L-4303-V9
   title: Topography factor at its upper limit
   kind: boundary
-  source: k3 = 1.36 is the largest value of 5.3.3.1
+  source: k3 = 1.36 is the largest value of 6.3.3.1
   inputs:
     basic_wind_speed: '47'
     terrain_factor: 1.05
     topography_factor: 1.36
   expect:
-    warnings:
-    - edition
+    no_warnings: true
     results:
       design_wind_speed:
         value: 67.116
         unit: m/s
+        rel_tol: 1.0e-06
+- id: L-4303-V11
+  title: Frame of a clad building with reduction factors
+  kind: hand_calculation
+  source: 50 x 1.07 = 53.5 m/s; K_a = 0.9 - 0.1 x 15/75 = 0.88; p_d = 0.9 x 0.88 p_z
+  inputs:
+    basic_wind_speed: '50'
+    terrain_factor: 1.07
+    directionality_factor: 0.9
+    tributary_area:
+      value: 40.0
+      unit: m^2
+    external_coefficient: 0.8
+    internal_coefficient: -0.2
+    area:
+      value: 40.0
+      unit: m^2
+  expect:
+    no_warnings: true
+    results:
+      design_wind_speed:
+        value: 53.5
+        unit: m/s
+        rel_tol: 1.0e-06
+      wind_pressure:
+        value: 1.71735
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      area_factor:
+        value: 0.88
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_pressure:
+        value: 1.3601412
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      net_pressure:
+        value: 1.3601412
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      surface_force:
+        value: 54.405648
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-4303-V12
+  title: Hospital in the cyclone belt
+  kind: hand_calculation
+  source: 'k1 = 1.07 given, k2 = 1.12, k4 = 1.30: 50 x 1.07 x 1.12 x 1.30'
+  inputs:
+    basic_wind_speed: '50'
+    risk_factor: 1.07
+    terrain_factor: 1.12
+    cyclone_factor: 1.3
+  expect:
+    no_warnings: true
+    results:
+      design_wind_speed:
+        value: 77.896
+        unit: m/s
+        rel_tol: 1.0e-06
+      design_pressure:
+        value: 3.64067209
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-4303-V13
+  title: Reduction factors below their lower limit
+  kind: boundary
+  source: 0.9 x 0.8 x 0.9 = 0.648 is below 0.70, so p_d = 0.70 p_z
+  inputs:
+    basic_wind_speed: '39'
+    terrain_factor: 1.0
+    directionality_factor: 0.9
+    tributary_area:
+      value: 100.0
+      unit: m^2
+    combination_factor: 0.9
+  expect:
+    warnings:
+    - minimum_pressure
+    results:
+      area_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      wind_pressure:
+        value: 0.9126
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      design_pressure:
+        value: 0.63882
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-4303-V14
+  title: Table 4 at 25 m²
+  kind: boundary
+  source: K_a = 0.9 is printed for 25 m²
+  inputs:
+    basic_wind_speed: '39'
+    terrain_factor: 1.0
+    tributary_area:
+      value: 25.0
+      unit: m^2
+  expect:
+    no_warnings: true
+    results:
+      area_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-4303-V15
+  title: Industrial building in the cyclone belt with K_d below 1
+  kind: hand_calculation
+  source: 44 x 1.15 = 50.6 m/s; K_d = 0.9 is used as given and flagged
+  inputs:
+    basic_wind_speed: '44'
+    terrain_factor: 1.0
+    cyclone_factor: 1.15
+    directionality_factor: 0.9
+  expect:
+    warnings:
+    - directionality_in_cyclone_region
+    results:
+      design_wind_speed:
+        value: 50.6
+        unit: m/s
+        rel_tol: 1.0e-06
+      design_pressure:
+        value: 1.3825944
+        unit: kN/m^2
         rel_tol: 1.0e-06
 - id: L-4303-V10
   title: Force coefficient without an area
