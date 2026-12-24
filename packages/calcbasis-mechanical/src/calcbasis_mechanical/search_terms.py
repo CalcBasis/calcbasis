@@ -1818,12 +1818,15 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "每平方米散热",
         "三层炉墙",
     ),
+    "mechanical/V-9203": ("横掠叉排管束", "叉排管束换热", "空气横掠管束"),
     "mechanical/H-1002": (
         "composite cylinder heat transfer",
         "radial conduction in a tube",
         "圆管导热",
         "圆筒壁传热系数",
         "径向导热",
+        "圆管每米散热",
+        "两层材料的圆管",
     ),
     "mechanical/H-1003": ("sphere heat leak", "insulated spherical tank", "球罐漏热", "球罐保温", "球壁传热"),
     "mechanical/H-1004": (
@@ -2093,6 +2096,8 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "表面放热系数",
         "辐射对流复合",
         "外表面换热",
+        "设备外壳表面换热系数",
+        "考虑辐射后表面换热系数",
     ),
     "mechanical/H-4101": (
         "configuration factor rectangles",
