@@ -1,0 +1,197 @@
+calculation: mechanical/K-5208
+cases:
+- id: K-5208-V1
+  title: Crane in a lift shaft
+  kind: cross_check
+  source: Mast and support beam as beam elements, guides from two equations for force and torque, in the script
+    of this page.
+  inputs:
+    vertical_force:
+      value: 900.0
+      unit: kN
+    mast_moment:
+      value: 1800.0
+      unit: kN*m
+    side_force:
+      value: 60.0
+      unit: kN
+    torque:
+      value: 200.0
+      unit: kN*m
+    frame_distance:
+      value: 9.0
+      unit: m
+    mast_width:
+      value: 1.6
+      unit: m
+    beam_span:
+      value: 5.0
+      unit: m
+    beam_modulus:
+      value: 3000.0
+      unit: cm**3
+  expect:
+    no_warnings: true
+    results:
+      upper_force:
+        value: 260.0
+        unit: kN
+        rel_tol: 1.0e-06
+      lower_force:
+        value: 200.0
+        unit: kN
+        rel_tol: 1.0e-06
+      upper_roller:
+        value: 192.5
+        unit: kN
+        rel_tol: 1.0e-06
+      lower_roller:
+        value: 162.5
+        unit: kN
+        rel_tol: 1.0e-06
+      leg_load:
+        value: 225.0
+        unit: kN
+        rel_tol: 1.0e-06
+      beam_reaction:
+        value: 225.0
+        unit: kN
+        rel_tol: 1.0e-06
+      beam_moment:
+        value: 382.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      beam_shear:
+        value: 225.0
+        unit: kN
+        rel_tol: 1.0e-06
+      beam_stress:
+        value: 127.5
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-5208-V2
+  title: Larger crane
+  kind: cross_check
+  source: Mast and support beam as beam elements, guides from two equations for force and torque, in the script
+    of this page.
+  inputs:
+    vertical_force:
+      value: 1400.0
+      unit: kN
+    mast_moment:
+      value: 3200.0
+      unit: kN*m
+    side_force:
+      value: 110.0
+      unit: kN
+    torque:
+      value: 350.0
+      unit: kN*m
+    frame_distance:
+      value: 12.0
+      unit: m
+    mast_width:
+      value: 2.0
+      unit: m
+    beam_span:
+      value: 7.5
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      upper_force:
+        value: 376.666667
+        unit: kN
+        rel_tol: 1.0e-06
+      lower_force:
+        value: 266.666667
+        unit: kN
+        rel_tol: 1.0e-06
+      upper_roller:
+        value: 275.833333
+        unit: kN
+        rel_tol: 1.0e-06
+      lower_roller:
+        value: 220.833333
+        unit: kN
+        rel_tol: 1.0e-06
+      beam_reaction:
+        value: 350.0
+        unit: kN
+        rel_tol: 1.0e-06
+      beam_moment:
+        value: 962.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: K-5208-B1
+  title: Moment only
+  kind: boundary
+  source: Both frames then get the same force, 1800/9 = 200 kN, half of it on each guide.
+  inputs:
+    vertical_force:
+      value: 900.0
+      unit: kN
+    mast_moment:
+      value: 1800.0
+      unit: kN*m
+    side_force:
+      value: 0.0
+      unit: kN
+    torque:
+      value: 0.0
+      unit: kN*m
+    frame_distance:
+      value: 9.0
+      unit: m
+    mast_width:
+      value: 1.6
+      unit: m
+    beam_span:
+      value: 5.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      upper_force:
+        value: 200.0
+        unit: kN
+        rel_tol: 1.0e-06
+      lower_force:
+        value: 200.0
+        unit: kN
+        rel_tol: 1.0e-06
+      upper_roller:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-06
+      lower_roller:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-5208-R1
+  title: Beams too short
+  kind: reject
+  source: The mast does not fit between the walls.
+  inputs:
+    vertical_force:
+      value: 900.0
+      unit: kN
+    mast_moment:
+      value: 1800.0
+      unit: kN*m
+    side_force:
+      value: 60.0
+      unit: kN
+    torque:
+      value: 200.0
+      unit: kN*m
+    frame_distance:
+      value: 9.0
+      unit: m
+    mast_width:
+      value: 1.6
+      unit: m
+    beam_span:
+      value: 1.5
+      unit: m
+  expect_error: invalid_value

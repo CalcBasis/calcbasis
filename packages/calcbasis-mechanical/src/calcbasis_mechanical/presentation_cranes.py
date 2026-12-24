@@ -21,7 +21,7 @@ CRANE_GROUPS = {
         "description": (
             "Allowable stresses, combined stress, welds, friction grip bolts, fatigue, equivalent stress "
             "range from the load history, buckling of plate panels, and compression members: single, built-up "
-            "and tapered."
+            "and tapered, and the mast of a stacker crane."
         ),
     },
     "crane-girders": {
@@ -32,7 +32,8 @@ CRANE_GROUPS = {
             "end carriages, frames, overhangs and corner loads of gantry cranes, corner loads on uneven "
             "rails, largest girder moments, section properties, proportions and stresses of box girders, "
             "torsion from an offset rail, wheel load below the rail, diaphragms, walkways and hand rails, "
-            "plates that strengthen an old girder, deflection and camber, and the natural frequency."
+            "plates that strengthen an old girder, deflection and camber, deflection of gantries with their "
+            "legs, launching girders for bridges, and the natural frequency."
         ),
     },
     "crane-booms": {
@@ -41,20 +42,21 @@ CRANE_GROUPS = {
         "description": (
             "Forces in lattice and telescopic booms, sections, stresses and buckling of telescopic booms, "
             "section and slenderness of lattice booms, buckling of booms on ropes, sideways and in the "
-            "luffing plane, luffing cylinders, A-frames, level-luffing jibs, wall, pillar, floor-to-ceiling "
-            "and wall travelling jib cranes, anchor bolts of a column base, folding booms with two cylinders, "
-            "guyed and stiff-leg derricks, gin poles, track ropes and towers of cable cranes, and the reach "
-            "of a boom."
+            "luffing plane, luffing cylinders, A-frames, lifting a boom off the ground, level-luffing jibs "
+            "and their forces, wall, pillar, floor-to-ceiling and wall travelling jib cranes, anchor bolts of "
+            "a column base, folding booms with two cylinders, guyed and stiff-leg derricks, gin poles, track "
+            "ropes and towers of cable cranes, and the reach of a boom."
         ),
     },
     "crane-towers": {
         "name": "Tower crane masts and ties",
         "name_zh": "塔式起重机塔身与附着",
         "description": (
-            "Loads at the mast foot, load curve, forces in the chords and diagonals of a mast and a jib, jibs "
-            "on one or two ties, bending of a chord under the trolley, balance during climbing, the "
-            "counterweight, turning with the wind out of service, the sway of the mast, reactions of its ties "
-            "to a building, and forces in three or four tie rods."
+            "Loads at the mast foot, cross bases with ballast, cranes that climb inside a building, load "
+            "curve, forces in the chords and diagonals of a mast and a jib, jibs on one or two ties, bending "
+            "of a chord under the trolley, balance during climbing, the counterweight, turning with the wind "
+            "out of service, the sway of the mast, reactions of its ties to a building, and forces in three "
+            "or four tie rods."
         ),
     },
     "crane-stability": {
@@ -63,8 +65,8 @@ CRANE_GROUPS = {
         "description": (
             "Safety against tipping for fixed and mobile cranes and about every edge, rated load from tipping "
             "load, ballast, loads on the slewing ring, corner loads of portal slewing cranes, leg loads of "
-            "quay cranes, outrigger loads and pads, ground pressure below crawler tracks and mats, lifts with "
-            "two cranes, and brakes, rail clamps and storm ropes against the wind."
+            "quay cranes, outrigger loads and pads, ground pressure below crawler tracks and mats, rails on "
+            "the ground, lifts with two cranes, and brakes, rail clamps and storm ropes against the wind."
         ),
     },
 }
@@ -771,6 +773,24 @@ CRANES = {
             r"R_{min} = \min \left( G_1 - \frac{T_2}{l}, \; G_2 - \frac{T_1}{l} \right)",
         ],
     },
+    "mechanical/K-3410": {
+        "group": "crane-girders",
+        "slug": "k-3410-gantry-girder-deflection",
+        "featured_case": "K-3410-V1",
+        "guidance": (
+            "Use this for the stiffness check of a gantry crane. Stiff legs clamp the girder and make it sink "
+            "less in the middle, but only as long as the feet cannot slide. On an overhang, the rotation of "
+            "the corner often moves the end more than the bending of the overhang itself. Compare both ratios "
+            "with the limits of your code."
+        ),
+        "formulas_latex": [
+            r"k_b = \frac{E I_b}{l}, \quad k_c = \frac{E I_c}{h}, \quad \text{hinged legs: } k_c = 0",
+            r"M_e = \frac{P l}{8} \cdot \frac{3 k_c}{3 k_c + 2 k_b}, \quad H = \frac{M_e}{h}",
+            r"f_1 = \frac{P l^3}{48 E I_b} - \frac{M_e l^2}{8 E I_b}, \quad n_1 = \frac{l}{f_1}",
+            r"\theta = \frac{P c \, a}{a^2 - b^2}, \quad a = \tfrac{3}{2} k_c + 4 k_b, \quad b = 2 k_b - \tfrac{3}{2} k_c",
+            r"f_2 = \theta c + \frac{P c^3}{3 E I_b}, \quad n_2 = \frac{c}{f_2}",
+        ],
+    },
     "mechanical/K-3411": {
         "group": "crane-girders",
         "slug": "k-3411-gantry-corner-loads",
@@ -880,6 +900,24 @@ CRANES = {
             r"N_{cr} = \frac{\pi^2 E I_z}{(\mu L)^2}, \quad \nu = \frac{N_{cr}}{N}",
             r"\lambda = \frac{l_0}{\sqrt{I_z / A}}",
             r"k_a = \frac{1}{1 - N / N_{cr}}",
+        ],
+    },
+    "mechanical/K-4011": {
+        "group": "crane-booms",
+        "slug": "k-4011-boom-raising",
+        "featured_case": "K-4011-V1",
+        "guidance": (
+            "Use this for the first moment when a long boom leaves its supports on the ground. The ropes then "
+            "pull at a flat angle, so their force and the compression in the boom are at their largest. A "
+            "higher mast head lowers both. If the ropes hold the boom far from its head, look at the moment "
+            "at the fixing point too."
+        ),
+        "formulas_latex": [
+            r"q = \frac{m_b g}{L}, \quad G = m_h g, \quad \tan \beta = \frac{y_A}{a + x_A}",
+            r"S = \frac{q L^2 / 2 + G L}{a \sin \beta}, \quad N = S \cos \beta",
+            r"V = q L + G - S \sin \beta",
+            r"\begin{aligned} M_1 &= \frac{V^2}{2 q} \quad (V > 0) \\ M_2 &= \frac{q (L - a)^2}{2} + G (L - a) \end{aligned}",
+            r"M_{max} = \max(M_1, M_2), \quad \sigma = \frac{M_{max}}{W} + \frac{N}{A}",
         ],
     },
     "mechanical/K-4015": {
@@ -1046,6 +1084,24 @@ CRANES = {
             r"a = \left| \frac{dH}{d\theta} \right|, \quad M_L = m_Q g \, a_{max}",
         ],
     },
+    "mechanical/K-4208": {
+        "group": "crane-booms",
+        "slug": "k-4208-double-lever-forces",
+        "featured_case": "K-4208-V2",
+        "guidance": (
+            "Use this after the page for the path of the head, with the same lengths. It gives the forces for "
+            "the sections of boom, jib and tie bar, and the force the luffing drive has to hold. Hoist ropes "
+            "that run back over the jib take over part of the pull of the tie bar. Run the smallest and the "
+            "largest radius and some angles between them."
+        ),
+        "formulas_latex": [
+            r"A = L (\cos \theta, \sin \theta), \quad |B - A| = r, \quad |B - C| = l, \quad C = (-x_C, y_C)",
+            r"M_A = g (\varphi m_Q f + m_j s_j) \cos \delta + F_s f \sin \delta",
+            r"Z = \frac{M_A}{a_B}, \quad F_l = Z - S",
+            r"F_A = \left| F_s \vec{e}_x - (\varphi m_Q + m_j) g \, \vec{e}_y + Z \vec{u} \right|, \quad \vec{u} = \frac{C - B}{l}",
+            r"M_O = -A \times \vec{F}_A + m_b g s_b \cos \theta, \quad F_z = \frac{M_O}{a_z}",
+        ],
+    },
     "mechanical/K-4301": {
         "group": "crane-booms",
         "slug": "k-4301-pillar-jib-crane",
@@ -1190,6 +1246,25 @@ CRANES = {
             r"\frac{1}{N_{cr}} = \frac{4 H^2}{\pi^2 E I} + \frac{1}{S_V}",
             r"\kappa = \frac{1}{1 - (N + 0.315 \, g_m H) / N_{cr}}, \quad \Delta = \kappa \Delta_0, \quad s = \frac{\Delta}{H}, \quad U = \frac{s}{s_{lim}}",
             r"M_0 = F H + M + \frac{q H^2}{2}, \quad M_{II} = M_0 + \left( N + \frac{g_m H}{2} \right) \Delta",
+        ],
+    },
+    "mechanical/K-5011": {
+        "group": "crane-towers",
+        "slug": "k-5011-tower-crane-cross-base",
+        "featured_case": "K-5011-V1",
+        "guidance": (
+            "Use this for a tower crane that stands on a cross base with ballast instead of anchors in the "
+            "concrete. Run it once for work and once for the storm, with the moment turned the other way. The "
+            "largest corner load comes with the jib over a corner, but tipping is most likely over an edge. "
+            "Use the corner loads for the ground below."
+        ),
+        "formulas_latex": [
+            r"G = V + (m_B + m_0) g, \quad M_0 = M + H h, \quad \nu_K = \frac{G s}{2 M_0}",
+            r"R_1 = \frac{G}{4} + \frac{M_0}{\sqrt{2} s}, \quad R_3 = \frac{G}{4} - \frac{M_0}{\sqrt{2} s}, \quad R_2 = \frac{G}{4}",
+            r"R_3 < 0: \quad R_1 = \frac{\sqrt{2} M_0}{s}, \quad R_2 = \frac{G - R_1}{2}, \quad R_3 = 0",
+            r"R_e = \frac{G}{4} + \frac{M_0}{2 s}",
+            r"m_{min} = \frac{1}{g} \left( \frac{2 \nu M_0}{s} - V \right) - m_0",
+            r"M_b = \frac{R_1 (s - b)}{\sqrt{2}} - \frac{m_B g e}{4}, \quad \sigma = \frac{M_b}{W}",
         ],
     },
     "mechanical/K-5101": {
@@ -1348,6 +1423,23 @@ CRANES = {
             r"\begin{aligned} N_i &= -k_i \, g_i K^{-1} (F \cos \varphi, \; F \sin \varphi, \; T)^T \\ &= F (u_i \cos \varphi + v_i \sin \varphi) + T t_i \end{aligned}",
             r"N_i = F \sqrt{u_i^2 + v_i^2} + T |t_i|, \quad \varphi_w = \arctan \frac{v_i}{u_i}",
             r"\sigma = \max \frac{|N_i|}{A_i}",
+        ],
+    },
+    "mechanical/K-5208": {
+        "group": "crane-towers",
+        "slug": "k-5208-internal-climbing-crane",
+        "featured_case": "K-5208-V1",
+        "guidance": (
+            "Use this for a tower crane that stands in a lift shaft or a core and climbs with the building. "
+            "Give the side forces to the engineer of the building, because young walls must hold them in "
+            "every direction. A larger distance between the two climbing frames makes the side forces "
+            "smaller. The support beams only carry the weight."
+        ),
+        "formulas_latex": [
+            r"F_u = \frac{M}{a}, \quad F_o = \frac{M}{a} + H",
+            r"P_o = \frac{F_o}{2} + \frac{T}{2 b}, \quad P_u = \frac{F_u}{2} + \frac{T}{2 b}",
+            r"R = \frac{V}{4}, \quad R_b = Q_b = \frac{V}{4}",
+            r"M_b = \frac{V}{4} \cdot \frac{l - b}{2}, \quad \sigma = \frac{M_b}{W}",
         ],
     },
     "mechanical/K-5210": {
@@ -1589,6 +1681,44 @@ CRANES = {
             r"N_{cr} = \frac{\pi^2 E I}{h^2}, \quad \nu_K = \frac{N_{cr}}{N}",
         ],
     },
+    "mechanical/K-6309": {
+        "group": "crane-girders",
+        "slug": "k-6309-bridge-launching-girder",
+        "featured_case": "K-6309-V1",
+        "guidance": (
+            "Use this for a launching girder just before its nose lands on the next pier. This is the moment "
+            "with the smallest safety against tipping and the largest moment at the front support. Move the "
+            "trolleys and other heavy parts back, or add ballast at the rear end. The drop of the nose shows "
+            "how high it must be lifted to land."
+        ),
+        "formulas_latex": [
+            r"c = L - x_2, \quad l = x_2 - x_1, \quad q = w g, \quad P_i = m_i g",
+            r"M_K = M_2 = \frac{q c^2}{2} + \sum_{x_i > x_2} P_i (x_i - x_2)",
+            r"M_S = \frac{q x_2^2}{2} + \sum_{x_i < x_2} P_i (x_2 - x_i), \quad \nu_K = \frac{M_S}{M_K}",
+            r"R_1 = \frac{M_S - M_K}{l}, \quad R_2 = G - R_1, \quad m_B = \frac{\nu M_K - M_S}{x_2 g}",
+            r"\begin{aligned} E I f = {} & \left[ \frac{l (2 M_2 + M_1)}{6} - \frac{q l^3}{24} - \sum \frac{P_i a b (l + a)}{6 l} \right] c \\ & + \frac{q c^4}{8} + \sum \frac{P_i z^2 (3 c - z)}{6} \end{aligned}",
+        ],
+    },
+    "mechanical/K-6313": {
+        "group": "crane-members",
+        "slug": "k-6313-stacker-crane-mast",
+        "featured_case": "K-6313-V2",
+        "guidance": (
+            "Use this for the mast of a stacker crane in a high rack. The top must not swing further than the "
+            "forks and the rack allow, so stiffness usually decides and not stress. A soft joint at the "
+            "bottom beam can add more movement than the mast itself. A gentler start costs little time and "
+            "helps in proportion."
+        ),
+        "formulas_latex": [
+            r"F_t = m_t \varphi a, \quad q = \frac{m_m \varphi a}{h}, \quad F_Q = m_Q \varphi a, \quad M_e = m_Q g e",
+            r"M = F_t h + \frac{q h^2}{2} + F_Q z + M_e",
+            r"\begin{aligned} u_m = \frac{1}{E I} \biggl[ & \frac{F_t h^3}{3} + \frac{q h^4}{8} \\ & + \frac{F_Q z^2 (3 h - z)}{6} + \frac{M_e z (2 h - z)}{2} \biggr] \end{aligned}",
+            r"u_b = \frac{M h}{k_\theta}, \quad u = u_m + u_b",
+            r"x \tan x = \frac{k_\theta h}{E I}, \quad \text{rigid foot: } x = \frac{\pi}{2}, \quad N_{cr} = \frac{x^2 E I}{h^2}",
+            r"k = \frac{1}{1 - N / N_{cr}}, \quad N = (m_t + m_m + m_Q) g, \quad u_2 = k u, \quad M_2 = k M",
+            r"\sigma = \frac{M_2}{W} + \frac{N}{A}",
+        ],
+    },
     "mechanical/K-7001": {
         "group": "crane-stability",
         "slug": "k-7001-tipping-edges",
@@ -1735,6 +1865,24 @@ CRANES = {
             r"q_0 = \frac{T_r}{\Delta S}, \quad q_c = \frac{T_r}{\Delta S \sin^2 \theta_c}",
         ],
     },
+    "mechanical/K-7204": {
+        "group": "crane-stability",
+        "slug": "k-7204-rail-elastic-bed",
+        "featured_case": "K-7204-V2",
+        "guidance": (
+            "Use this for a crane rail on the ground, on sleepers, on ballast or on a concrete beam with a "
+            "soft pad. Two wheels close together press the same place, so enter all wheels of one leg. A "
+            "stiffer rail spreads the load over a longer piece and lowers the pressure below it. Check both a "
+            "soft and a hard bed, because the ground changes with the weather."
+        ),
+        "formulas_latex": [
+            r"L_e = \left( \frac{4 E I}{k} \right)^{1/4}, \quad s_i = \frac{|x - x_i|}{L_e}",
+            r"w(x) = \sum \frac{P_i}{2 k L_e} e^{-s_i} (\cos s_i + \sin s_i)",
+            r"M(x) = \sum \frac{P_i L_e}{4} e^{-s_i} (\cos s_i - \sin s_i)",
+            r"p_l = k w, \quad p = \frac{k w}{b}, \quad S = k w t",
+            r"\sigma = \frac{\max(M_1, |M_2|)}{W}",
+        ],
+    },
     "mechanical/K-8001": {
         "group": "crane-stability",
         "slug": "k-8001-slewing-ring-loads",
@@ -1866,6 +2014,7 @@ CRANE_SYMBOLS = {
     "f_all": r"f_{all}",
     "f_min": r"f_{min}",
     "h_w/t": r"h_w / t",
+    "k_θ": r"k_{\theta}",
     "l/a": r"l / a",
     "l/b": r"l / b",
     "l/h": r"l / h",
