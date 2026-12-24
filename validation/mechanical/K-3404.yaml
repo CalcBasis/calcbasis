@@ -1,0 +1,343 @@
+calculation: mechanical/K-3404
+cases:
+- id: K-3404-V1
+  title: A-frame legs, trolley near the first rail
+  kind: cross_check
+  source: Balance of the crane in plan and a stiffness model of the side frame in the script of this page.
+  inputs:
+    leg_type: a_frame
+    deceleration:
+      value: 0.25
+      unit: m/s**2
+    span:
+      value: 26.0
+      unit: m
+    wheel_base:
+      value: 8.0
+      unit: m
+    height:
+      value: 11.5
+      unit: m
+    girder_mass:
+      value: 38.0
+      unit: t
+    trolley_x:
+      value: 4.0
+      unit: m
+    leg_mass:
+      value: 9.0
+      unit: t
+    leg_centre:
+      value: 4.2
+      unit: m
+    trolley_mass:
+      value: 7.0
+      unit: t
+    load_mass:
+      value: 32.0
+      unit: t
+  expect:
+    no_warnings: true
+    results:
+      total_force:
+        value: 31.75
+        unit: kN
+        rel_tol: 1.0e-06
+      brake_1:
+        value: 22.0192308
+        unit: kN
+        rel_tol: 1.0e-06
+      brake_2:
+        value: 9.73076923
+        unit: kN
+        rel_tol: 1.0e-06
+      top_1:
+        value: 19.7692308
+        unit: kN
+        rel_tol: 1.0e-06
+      top_2:
+        value: 7.48076923
+        unit: kN
+        rel_tol: 1.0e-06
+      side_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      skew_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      wheel_change_1:
+        value: 29.5995192
+        unit: kN
+        rel_tol: 1.0e-06
+      wheel_change_2:
+        value: 11.9348558
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_friction:
+        value: 0.0340799892
+        unit: '1'
+        rel_tol: 1.0e-06
+      leg_force:
+        value: 30.0882643
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-3404-V2
+  title: Portal legs, equal brakes, trolley at one end
+  kind: cross_check
+  source: Balance of the crane in plan and a stiffness model of the side frame in the script of this page.
+  inputs:
+    leg_type: portal
+    deceleration:
+      value: 0.3
+      unit: m/s**2
+    span:
+      value: 30.0
+      unit: m
+    wheel_base:
+      value: 9.0
+      unit: m
+    height:
+      value: 13.0
+      unit: m
+    girder_mass:
+      value: 52.0
+      unit: t
+    trolley_x:
+      value: 2.0
+      unit: m
+    leg_mass:
+      value: 12.0
+      unit: t
+    leg_centre:
+      value: 5.0
+      unit: m
+    trolley_mass:
+      value: 10.0
+      unit: t
+    load_mass:
+      value: 50.0
+      unit: t
+    brake_share:
+      value: 0.5
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      total_force:
+        value: 55.8
+        unit: kN
+        rel_tol: 1.0e-06
+      brake_1:
+        value: 27.9
+        unit: kN
+        rel_tol: 1.0e-06
+      brake_2:
+        value: 27.9
+        unit: kN
+        rel_tol: 1.0e-06
+      top_1:
+        value: 24.3
+        unit: kN
+        rel_tol: 1.0e-06
+      top_2:
+        value: 24.3
+        unit: kN
+        rel_tol: 1.0e-06
+      side_force:
+        value: 47.6666667
+        unit: kN
+        rel_tol: 1.0e-07
+      skew_moment:
+        value: 429.0
+        unit: kN*m
+        rel_tol: 1.0e-07
+      wheel_change_1:
+        value: 37.1
+        unit: kN
+        rel_tol: 1.0e-06
+      wheel_change_2:
+        value: 37.1
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_friction:
+        value: 0.0418383564
+        unit: '1'
+        rel_tol: 1.0e-06
+      leg_force:
+        value: 35.0999994
+        unit: kN
+        rel_tol: 1.0e-05
+      leg_moment:
+        value: 157.949997
+        unit: kN*m
+        rel_tol: 1.0e-05
+      leg_shear:
+        value: 12.1499998
+        unit: kN
+        rel_tol: 1.0e-05
+- id: K-3404-V3
+  title: Brakes on the second rail only
+  kind: cross_check
+  source: Balance of the crane in plan and a stiffness model of the side frame in the script of this page.
+  inputs:
+    leg_type: a_frame
+    deceleration:
+      value: 0.15
+      unit: m/s**2
+    span:
+      value: 22.0
+      unit: m
+    wheel_base:
+      value: 7.0
+      unit: m
+    height:
+      value: 9.0
+      unit: m
+    girder_mass:
+      value: 24.0
+      unit: t
+    trolley_x:
+      value: 11.0
+      unit: m
+    leg_mass:
+      value: 5.0
+      unit: t
+    leg_centre:
+      value: 3.0
+      unit: m
+    trolley_mass:
+      value: 4.0
+      unit: t
+    load_mass:
+      value: 10.0
+      unit: t
+    swing_factor:
+      value: 1.0
+      unit: '1'
+    brake_share:
+      value: 0.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      total_force:
+        value: 7.2
+        unit: kN
+        rel_tol: 1.0e-06
+      brake_1:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      brake_2:
+        value: 7.2
+        unit: kN
+        rel_tol: 1.0e-06
+      top_1:
+        value: -0.75
+        unit: kN
+        rel_tol: 1.0e-06
+      top_2:
+        value: 6.45
+        unit: kN
+        rel_tol: 1.0e-06
+      side_force:
+        value: 11.3142857
+        unit: kN
+        rel_tol: 1.0e-07
+      skew_moment:
+        value: 79.2
+        unit: kN*m
+        rel_tol: 1.0e-07
+      wheel_change_1:
+        value: -0.642857143
+        unit: kN
+        rel_tol: 1.0e-06
+      wheel_change_2:
+        value: 8.61428571
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_friction:
+        value: 0.0152957432
+        unit: '1'
+        rel_tol: 1.0e-06
+      leg_force:
+        value: 8.89787079
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-3404-B1
+  title: Bare girder
+  kind: boundary
+  source: Both sides take half of m·a.
+  inputs:
+    leg_type: portal
+    deceleration:
+      value: 0.2
+      unit: m/s**2
+    span:
+      value: 20.0
+      unit: m
+    wheel_base:
+      value: 6.0
+      unit: m
+    height:
+      value: 10.0
+      unit: m
+    girder_mass:
+      value: 30.0
+      unit: t
+    trolley_x:
+      value: 10.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      total_force:
+        value: 6.0
+        unit: kN
+        rel_tol: 1.0e-06
+      top_1:
+        value: 3.0
+        unit: kN
+        rel_tol: 1.0e-06
+      side_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      leg_moment:
+        value: 15.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      needed_friction:
+        value: 0.0203943243
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-3404-R1
+  title: Brake share above one
+  kind: reject
+  source: The share is between 0 and 1.
+  inputs:
+    leg_type: portal
+    deceleration:
+      value: 0.2
+      unit: m/s**2
+    span:
+      value: 20.0
+      unit: m
+    wheel_base:
+      value: 6.0
+      unit: m
+    height:
+      value: 10.0
+      unit: m
+    girder_mass:
+      value: 30.0
+      unit: t
+    trolley_x:
+      value: 10.0
+      unit: m
+    brake_share:
+      value: 1.2
+      unit: '1'
+  expect_error: out_of_scope
