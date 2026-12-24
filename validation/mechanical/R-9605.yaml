@@ -1,0 +1,795 @@
+calculation: mechanical/R-9605
+cases:
+- id: R-9605-V1
+  title: Column of a frame
+  kind: hand_calculation
+  source: Section by numerical integration. EN 1998-3, A.3.2
+  inputs:
+    concrete_strength:
+      value: 24.0
+      unit: MPa
+    yield_strength:
+      value: 420.0
+      unit: MPa
+    shear_span:
+      value: 1.5
+      unit: m
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 450.0
+      unit: mm
+    compression_cover:
+      value: 50.0
+      unit: mm
+    steel_area:
+      value: 1256.0
+      unit: mm**2
+    compression_steel:
+      value: 1256.0
+      unit: mm**2
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    axial_force:
+      value: 300.0
+      unit: kN
+    hoop_strength:
+      value: 300.0
+      unit: MPa
+    hoop_area:
+      value: 157.0
+      unit: mm**2
+    hoop_spacing:
+      value: 150.0
+      unit: mm
+    core_width:
+      value: 340.0
+      unit: mm
+    core_height:
+      value: 440.0
+      unit: mm
+    bar_gaps:
+      value: 180000.0
+      unit: mm**2
+    element: primary
+    knowledge: KL2
+    detailing: old
+  expect:
+    no_warnings: true
+    results:
+      pressed_depth:
+        value: 165.658143
+        unit: mm
+        rel_tol: 1.0e-06
+      yield_curvature:
+        value: 0.00615456345
+        unit: 1/m
+        rel_tol: 1.0e-06
+      concrete_strain:
+        value: 1.01955355
+        unit: mm/m
+        rel_tol: 1.0e-06
+      yield_moment:
+        value: 231.328231
+        unit: kN*m
+        rel_tol: 1.0e-06
+      yield_shear:
+        value: 154.218821
+        unit: kN
+        rel_tol: 1.0e-06
+      yield_rotation:
+        value: 0.00720206713
+        unit: rad
+        rel_tol: 1.0e-06
+      damage_rotation:
+        value: 0.0182146543
+        unit: rad
+        rel_tol: 1.0e-06
+      collapse_rotation:
+        value: 0.0242862057
+        unit: rad
+        rel_tol: 1.0e-06
+      mean_rotation:
+        value: 0.0379535165
+        unit: rad
+        rel_tol: 1.0e-06
+      ductility:
+        value: 3.37211599
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_stiffness:
+        value: 16059.8497
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      stiffness_share:
+        value: 14.2305288
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-9605-V2
+  title: Beam without axial force
+  kind: hand_calculation
+  source: Section by numerical integration. EN 1998-3, A.3.2
+  inputs:
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    shear_span:
+      value: 3.0
+      unit: m
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 550.0
+      unit: mm
+    compression_cover:
+      value: 50.0
+      unit: mm
+    steel_area:
+      value: 1520.0
+      unit: mm**2
+    compression_steel:
+      value: 760.0
+      unit: mm**2
+    bar_diameter:
+      value: 22.0
+      unit: mm
+    axial_force:
+      value: 0.0
+      unit: kN
+    hoop_strength:
+      value: 300.0
+      unit: MPa
+    hoop_area:
+      value: 157.0
+      unit: mm**2
+    hoop_spacing:
+      value: 150.0
+      unit: mm
+    core_width:
+      value: 240.0
+      unit: mm
+    core_height:
+      value: 540.0
+      unit: mm
+    bar_gaps:
+      value: 180000.0
+      unit: mm**2
+    element: primary
+    knowledge: KL3
+    detailing: seismic
+  expect:
+    no_warnings: true
+    results:
+      pressed_depth:
+        value: 164.276276
+        unit: mm
+        rel_tol: 1.0e-06
+      yield_curvature:
+        value: 0.00648132289
+        unit: 1/m
+        rel_tol: 1.0e-06
+      concrete_strain:
+        value: 1.06472759
+        unit: mm/m
+        rel_tol: 1.0e-06
+      yield_moment:
+        value: 375.007004
+        unit: kN*m
+        rel_tol: 1.0e-06
+      yield_shear:
+        value: 125.002335
+        unit: kN
+        rel_tol: 1.0e-06
+      yield_rotation:
+        value: 0.0110086115
+        unit: rad
+        rel_tol: 1.0e-06
+      damage_rotation:
+        value: 0.0261667128
+        unit: rad
+        rel_tol: 1.0e-06
+      collapse_rotation:
+        value: 0.0348889504
+        unit: rad
+        rel_tol: 1.0e-06
+      mean_rotation:
+        value: 0.0539932215
+        unit: rad
+        rel_tol: 1.0e-06
+      ductility:
+        value: 3.16924169
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_stiffness:
+        value: 34064.8778
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      stiffness_share:
+        value: 20.6231033
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-9605-V3
+  title: Column with short laps that slip
+  kind: hand_calculation
+  source: Section by numerical integration. EN 1998-3, A.3.2
+  inputs:
+    concrete_strength:
+      value: 24.0
+      unit: MPa
+    yield_strength:
+      value: 420.0
+      unit: MPa
+    shear_span:
+      value: 1.5
+      unit: m
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 450.0
+      unit: mm
+    compression_cover:
+      value: 50.0
+      unit: mm
+    steel_area:
+      value: 1256.0
+      unit: mm**2
+    compression_steel:
+      value: 1256.0
+      unit: mm**2
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    axial_force:
+      value: 200.0
+      unit: kN
+    hoop_strength:
+      value: 300.0
+      unit: MPa
+    hoop_area:
+      value: 157.0
+      unit: mm**2
+    hoop_spacing:
+      value: 150.0
+      unit: mm
+    core_width:
+      value: 340.0
+      unit: mm
+    core_height:
+      value: 440.0
+      unit: mm
+    bar_gaps:
+      value: 180000.0
+      unit: mm**2
+    element: primary
+    knowledge: KL2
+    detailing: old
+    lap_length:
+      value: 350.0
+      unit: mm
+    held_bars_share:
+      value: 50.0
+      unit: percent
+  expect:
+    warnings:
+    - short_lap
+    results:
+      pressed_depth:
+        value: 145.132158
+        unit: mm
+        rel_tol: 1.0e-06
+      yield_curvature:
+        value: 0.00427848663
+        unit: 1/m
+        rel_tol: 1.0e-06
+      concrete_strain:
+        value: 0.620945995
+        unit: mm/m
+        rel_tol: 1.0e-06
+      yield_moment:
+        value: 171.136586
+        unit: kN*m
+        rel_tol: 1.0e-06
+      yield_shear:
+        value: 114.091057
+        unit: kN
+        rel_tol: 1.0e-06
+      yield_rotation:
+        value: 0.00522700248
+        unit: rad
+        rel_tol: 1.0e-06
+      damage_rotation:
+        value: 0.00831446978
+        unit: rad
+        rel_tol: 1.0e-06
+      collapse_rotation:
+        value: 0.0110859597
+        unit: rad
+        rel_tol: 1.0e-06
+      mean_rotation:
+        value: 0.0157731255
+        unit: rad
+        rel_tol: 1.0e-06
+      ductility:
+        value: 2.12090194
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_stiffness:
+        value: 16370.4328
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      stiffness_share:
+        value: 14.5057345
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-9605-V4
+  title: Laps long enough to yield
+  kind: hand_calculation
+  source: Section by numerical integration. EN 1998-3, A.3.2
+  inputs:
+    concrete_strength:
+      value: 24.0
+      unit: MPa
+    yield_strength:
+      value: 420.0
+      unit: MPa
+    shear_span:
+      value: 1.5
+      unit: m
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 450.0
+      unit: mm
+    compression_cover:
+      value: 50.0
+      unit: mm
+    steel_area:
+      value: 1256.0
+      unit: mm**2
+    compression_steel:
+      value: 1256.0
+      unit: mm**2
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    axial_force:
+      value: 200.0
+      unit: kN
+    hoop_strength:
+      value: 300.0
+      unit: MPa
+    hoop_area:
+      value: 157.0
+      unit: mm**2
+    hoop_spacing:
+      value: 150.0
+      unit: mm
+    core_width:
+      value: 340.0
+      unit: mm
+    core_height:
+      value: 440.0
+      unit: mm
+    bar_gaps:
+      value: 180000.0
+      unit: mm**2
+    element: secondary
+    knowledge: KL2
+    detailing: seismic
+    lap_length:
+      value: 700.0
+      unit: mm
+    held_bars_share:
+      value: 100.0
+      unit: percent
+    shear_cracks: 'no'
+  expect:
+    no_warnings: true
+    results:
+      pressed_depth:
+        value: 140.006608
+        unit: mm
+        rel_tol: 1.0e-06
+      yield_curvature:
+        value: 0.00564528162
+        unit: 1/m
+        rel_tol: 1.0e-06
+      concrete_strain:
+        value: 0.790376729
+        unit: mm/m
+        rel_tol: 1.0e-06
+      yield_moment:
+        value: 216.439946
+        unit: kN*m
+        rel_tol: 1.0e-06
+      yield_shear:
+        value: 144.293297
+        unit: kN
+        rel_tol: 1.0e-06
+      yield_rotation:
+        value: 0.00605213551
+        unit: rad
+        rel_tol: 1.0e-06
+      damage_rotation:
+        value: 0.0259408517
+        unit: rad
+        rel_tol: 1.0e-06
+      collapse_rotation:
+        value: 0.0345878023
+        unit: rad
+        rel_tol: 1.0e-06
+      mean_rotation:
+        value: 0.0345878023
+        unit: rad
+        rel_tol: 1.0e-06
+      ductility:
+        value: 5.71497487
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_stiffness:
+        value: 17881.2872
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      stiffness_share:
+        value: 15.8444928
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-9605-V5
+  title: High axial force
+  kind: hand_calculation
+  source: Section by numerical integration. EN 1998-3, A.3.2
+  inputs:
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 420.0
+      unit: MPa
+    shear_span:
+      value: 1.5
+      unit: m
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 450.0
+      unit: mm
+    compression_cover:
+      value: 50.0
+      unit: mm
+    steel_area:
+      value: 1256.0
+      unit: mm**2
+    compression_steel:
+      value: 1256.0
+      unit: mm**2
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    axial_force:
+      value: 700.0
+      unit: kN
+    hoop_strength:
+      value: 300.0
+      unit: MPa
+    hoop_area:
+      value: 157.0
+      unit: mm**2
+    hoop_spacing:
+      value: 150.0
+      unit: mm
+    core_width:
+      value: 340.0
+      unit: mm
+    core_height:
+      value: 440.0
+      unit: mm
+    bar_gaps:
+      value: 180000.0
+      unit: mm**2
+    element: primary
+    knowledge: KL3
+    detailing: seismic
+  expect:
+    no_warnings: true
+    results:
+      pressed_depth:
+        value: 168.554853
+        unit: mm
+        rel_tol: 1.0e-06
+      yield_curvature:
+        value: 0.00746148948
+        unit: 1/m
+        rel_tol: 1.0e-06
+      concrete_strain:
+        value: 1.25767027
+        unit: mm/m
+        rel_tol: 1.0e-06
+      yield_moment:
+        value: 341.045356
+        unit: kN*m
+        rel_tol: 1.0e-06
+      yield_shear:
+        value: 227.363571
+        unit: kN
+        rel_tol: 1.0e-06
+      yield_rotation:
+        value: 0.00825599914
+        unit: rad
+        rel_tol: 1.0e-06
+      damage_rotation:
+        value: 0.0217602937
+        unit: rad
+        rel_tol: 1.0e-06
+      collapse_rotation:
+        value: 0.0290137249
+        unit: rad
+        rel_tol: 1.0e-06
+      mean_rotation:
+        value: 0.0456199056
+        unit: rad
+        rel_tol: 1.0e-06
+      ductility:
+        value: 3.51425969
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_stiffness:
+        value: 20654.3963
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      stiffness_share:
+        value: 16.2055841
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-9605-B1
+  title: Long slender member
+  kind: boundary
+  source: Section by numerical integration. EN 1998-3, A.3.2
+  inputs:
+    concrete_strength:
+      value: 20.0
+      unit: MPa
+    yield_strength:
+      value: 300.0
+      unit: MPa
+    shear_span:
+      value: 5.0
+      unit: m
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 400.0
+      unit: mm
+    effective_depth:
+      value: 360.0
+      unit: mm
+    compression_cover:
+      value: 40.0
+      unit: mm
+    steel_area:
+      value: 600.0
+      unit: mm**2
+    compression_steel:
+      value: 300.0
+      unit: mm**2
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    axial_force:
+      value: 0.0
+      unit: kN
+    hoop_strength:
+      value: 300.0
+      unit: MPa
+    hoop_area:
+      value: 157.0
+      unit: mm**2
+    hoop_spacing:
+      value: 150.0
+      unit: mm
+    core_width:
+      value: 240.0
+      unit: mm
+    core_height:
+      value: 340.0
+      unit: mm
+    bar_gaps:
+      value: 180000.0
+      unit: mm**2
+    element: primary
+    knowledge: KL1
+    detailing: old
+  expect:
+    no_warnings: true
+    results:
+      pressed_depth:
+        value: 111.827856
+        unit: mm
+        rel_tol: 1.0e-06
+      yield_curvature:
+        value: 0.00447717901
+        unit: 1/m
+        rel_tol: 1.0e-06
+      concrete_strain:
+        value: 0.500673331
+        unit: mm/m
+        rel_tol: 1.0e-06
+      yield_moment:
+        value: 42.8805592
+        unit: kN*m
+        rel_tol: 1.0e-06
+      yield_shear:
+        value: 8.57611184
+        unit: kN
+        rel_tol: 1.0e-06
+      yield_rotation:
+        value: 0.0100245109
+        unit: rad
+        rel_tol: 1.0e-06
+      damage_rotation:
+        value: 0.0235353415
+        unit: rad
+        rel_tol: 1.0e-06
+      collapse_rotation:
+        value: 0.0313804553
+        unit: rad
+        rel_tol: 1.0e-06
+      mean_rotation:
+        value: 0.0484652109
+        unit: rad
+        rel_tol: 1.0e-06
+      ductility:
+        value: 3.13037272
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_stiffness:
+        value: 7129.28537
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      stiffness_share:
+        value: 18.0009103
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-9605-R1
+  title: Axial force too high to yield
+  kind: reject
+  source: The concrete crushes first.
+  inputs:
+    concrete_strength: &id001
+      value: 24.0
+      unit: MPa
+    yield_strength: &id002
+      value: 420.0
+      unit: MPa
+    shear_span: &id003
+      value: 1.5
+      unit: m
+    width: &id004
+      value: 400.0
+      unit: mm
+    height: &id005
+      value: 500.0
+      unit: mm
+    effective_depth: &id016
+      value: 450.0
+      unit: mm
+    compression_cover: &id006
+      value: 50.0
+      unit: mm
+    steel_area: &id007
+      value: 1256.0
+      unit: mm**2
+    compression_steel: &id008
+      value: 1256.0
+      unit: mm**2
+    bar_diameter: &id009
+      value: 20.0
+      unit: mm
+    axial_force:
+      value: 2000.0
+      unit: kN
+    hoop_strength: &id010
+      value: 300.0
+      unit: MPa
+    hoop_area: &id011
+      value: 157.0
+      unit: mm**2
+    hoop_spacing: &id012
+      value: 150.0
+      unit: mm
+    core_width: &id013
+      value: 340.0
+      unit: mm
+    core_height: &id014
+      value: 440.0
+      unit: mm
+    bar_gaps: &id015
+      value: 180000.0
+      unit: mm**2
+    element: primary
+    knowledge: KL2
+    detailing: old
+  expect_error: out_of_scope
+- id: R-9605-R2
+  title: Bars outside the section
+  kind: reject
+  source: The depths must grow.
+  inputs:
+    concrete_strength: *id001
+    yield_strength: *id002
+    shear_span: *id003
+    width: *id004
+    height: *id005
+    effective_depth:
+      value: 520.0
+      unit: mm
+    compression_cover: *id006
+    steel_area: *id007
+    compression_steel: *id008
+    bar_diameter: *id009
+    axial_force: &id017
+      value: 300.0
+      unit: kN
+    hoop_strength: *id010
+    hoop_area: *id011
+    hoop_spacing: *id012
+    core_width: *id013
+    core_height: *id014
+    bar_gaps: *id015
+    element: primary
+    knowledge: KL2
+    detailing: old
+  expect_error: invalid_value
+- id: R-9605-R3
+  title: Lap without the held bars
+  kind: reject
+  source: The share is needed.
+  inputs:
+    concrete_strength: *id001
+    yield_strength: *id002
+    shear_span: *id003
+    width: *id004
+    height: *id005
+    effective_depth: *id016
+    compression_cover: *id006
+    steel_area: *id007
+    compression_steel: *id008
+    bar_diameter: *id009
+    axial_force: *id017
+    hoop_strength: *id010
+    hoop_area: *id011
+    hoop_spacing: *id012
+    core_width: *id013
+    core_height: *id014
+    bar_gaps: *id015
+    element: primary
+    knowledge: KL2
+    detailing: old
+    lap_length:
+      value: 600.0
+      unit: mm
+  expect_error: missing_input

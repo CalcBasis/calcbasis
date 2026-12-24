@@ -2828,6 +2828,10 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "sag of a concrete beam after years with creep and shrinkage",
         "混凝土梁长期挠度 收缩徐变",
     ),
+    "mechanical/R-2514": (
+        "l0t/b 50/(h/b)^(1/3) second order lateral 5.9 restraint distance",
+        "欧标 5.9 侧向约束间距 受压翼缘宽度",
+    ),
     "mechanical/R-2601": ("75 percent of the balanced steel in an ACI beam", "ACI 0.75 平衡配筋率"),
     "mechanical/R-2602": ("ACI Vc equals 2 root fc bw d with stirrups", "ACI 混凝土梁 Vc 和 Vs"),
     "mechanical/R-2603": ("threshold torsion and compatibility torsion ACI 11.6", "ACI 11.6 协调扭转 开裂扭矩"),
@@ -2910,6 +2914,10 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "平面圆弧曲梁 两端固定 弯扭耦合 内力",
     ),
     "mechanical/R-2904": ("beam over a door with a canopy", "雨篷梁计算"),
+    "mechanical/R-2905": (
+        "absolute largest moment moving wheel loads simply supported 6.4.12 rail offset torsion",
+        "吊车梁绝对最大弯矩 轨道偏心 扭矩 横向水平荷载",
+    ),
     "mechanical/R-2906": (
         "混凝土吊车梁 钢筋疲劳",
         "bars of a concrete crane beam under many cycles",
@@ -3020,6 +3028,14 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     ),
     "mechanical/R-3602": ("shear in the plane of a transfer floor", "转换层楼板受剪"),
     "mechanical/R-3603": ("floor as a horizontal beam", "楼板平面内弯矩"),
+    "mechanical/L-7105": ("distribute Eurocode 8 base shear to each floor",),
+    "mechanical/L-7108": ("combine 100 % x and 30 % y earthquake Eurocode 8",),
+    "mechanical/L-1101": ("钢筋混凝土和隔墙的自重按荷载规范取多少",),
+    "mechanical/R-3604": (
+        "楼板能不能把地震力传给核心筒",
+        "diaphragm interface shear 1.5 fctd overstrength DCH 5.10",
+        "欧标 5.10 隔板 超强系数 楼板与墙接缝剪力",
+    ),
     "mechanical/R-3605": ("diaphragm chord and collector element steel ACI 21.6", "ACI 21.6 横隔板 弦杆配筋"),
     "mechanical/R-4001": (
         "混凝土柱能承受多大轴力",
@@ -3166,6 +3182,14 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/R-4705": ("additional moment of a slender column to IS 456", "印度规范细长柱附加弯矩"),
     "mechanical/R-4706": ("confining hoops of a column to IS 13920", "印度抗震规范柱约束箍筋"),
     "mechanical/R-4801": ("stepped crane column of a factory in concrete", "混凝土排架柱内力"),
+    "mechanical/R-4803": (
+        "table 11.5.2 least link diameter crane girder zone corbel restrained top",
+        "排架柱 11.5.2 吊车梁区段 牛腿区段 箍筋最小直径",
+    ),
+    "mechanical/R-4804": (
+        "column shoulder longitudinal tension steel 9.1.12 gravity and seismic pull",
+        "不等高厂房 牛腿纵向受拉钢筋 9.1.12",
+    ),
     "mechanical/R-5001": (
         "剪力墙端部配筋 轴力和弯矩",
         "end bars of a wall with moment",
@@ -3260,15 +3284,36 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     ),
     "mechanical/R-5401": ("outer frame around a core", "外框剪力调整"),
     "mechanical/R-5402": ("beam of a framed tube", "框筒梁截面验算"),
+    "mechanical/R-5403": (
+        "core corner boundary element quarter of wall length 0.30 percent bottom zone 9.2.2",
+        "筒体角部约束边缘构件 墙肢长度四分之一 底部加强部位 9.2.2",
+    ),
     "mechanical/R-5404": ("beam that carries a shear wall", "转换梁设计"),
     "mechanical/R-5405": ("stiffness below and above a transfer floor", "转换层刚度比"),
     "mechanical/R-5406": (
         "frame-supported wall column strip stress sigma01 sigma02 sigma_xmax 10.2.22",
         "框支梁上部一层墙体 柱上墙体端部 0.2ln 10.2.22",
     ),
+    "mechanical/R-5407": (
+        "transfer plate 0.6 percent hidden beam links 0.45 percent box slab 180 mm 10.2.13",
+        "箱形转换上下板 180mm 整体弯曲 局部弯曲 10.2.13",
+    ),
     "mechanical/R-5408": (
         "outrigger restraining moment core rotation compatibility one or two levels",
         "加强层 约束弯矩 顶点位移 框架-核心筒",
+    ),
+    "mechanical/R-5409": (
+        "how thick must a wall be where the floors do not line up",
+        "staggered floors column 600 mm moderate earthquake no yield 10.4.4 10.4.6",
+        "错层处框架柱 600mm 中震不屈服 10.4.4",
+    ),
+    "mechanical/R-5410": (
+        "connected towers rare earthquake displacement bearing slide 10.5.4 vertical earthquake",
+        "连接体 罕遇地震位移 支座滑移 竖向地震 10.5.4",
+    ),
+    "mechanical/R-5411": (
+        "cantilever storeys vertical seismic factor table 4.3.15 10.6.4 rare earthquake no yield",
+        "悬挑 竖向地震作用系数 4.3.15 大震不屈服 10.6.4",
     ),
     "mechanical/R-5501": (
         "素混凝土墙 承载力 欧标",
@@ -3277,10 +3322,19 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "不配筋混凝土墙承载力",
     ),
     "mechanical/R-5502": ("shear wall design to Eurocode 8", "欧洲规范剪力墙抗震"),
+    "mechanical/R-5503": (
+        "低矮的长墙抗震怎么按欧标少配筋设计",
+        "V_Ed (q+1)/2 dynamic axial force 50 percent 5.4.2.5",
+        "大型少筋墙 动轴力 剪力放大 5.4.2.5",
+    ),
     "mechanical/R-5504": ("in-plane shear strength of a wall ACI 11.10", "ACI 11.10 墙平面内受剪"),
     "mechanical/R-5505": ("wall boundary stress 0.2 f'c ACI 21.6", "ACI 21.6 墙 边缘构件 0.2f'c"),
     "mechanical/R-5506": ("braced concrete wall Indian code", "IS 456 混凝土墙"),
     "mechanical/R-5507": ("shear wall in India for earthquakes", "IS 13920 剪力墙"),
+    "mechanical/R-5601": (
+        "steel plate reinforced concrete wall 11.4.12 11.4.13 boundary steel shapes",
+        "内置钢板 端部型钢 剪力墙 11.4.13",
+    ),
     "mechanical/R-6001": (
         "shear force in a frame joint",
         "梁柱节点剪力设计值",
@@ -3350,6 +3404,11 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "how tight may I bend a reinforcing bar under Eurocode 2",
     ),
     "mechanical/R-6408": ("ldh lhb 1200 db hook compression splice ACI 12.5 12.16", "ACI 12.5 弯钩 ldh 受压搭接 12.16"),
+    "mechanical/R-6409": (
+        "can I tie two or three bars together in a beam",
+        "bundle phi_n sqrt n_b 55 mm surface reinforcement above 32 mm 8.9",
+        "欧标 8.8 8.9 并筋 间距 保护层 附加横向钢筋",
+    ),
     "mechanical/R-6501": ("steel plate in concrete with bent bars", "抗震预埋件锚筋"),
     "mechanical/R-6502": ("precast slab seating length", "预制板搁置长度"),
     "mechanical/R-6503": (
@@ -3422,6 +3481,10 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "prestressed concrete stress during construction",
         "预应力施工阶段验算",
     ),
+    "mechanical/R-7207": (
+        "uncracked prestressed section fatigue 6.7.11 tendon stress ratio 0.9",
+        "预应力受弯构件疲劳验算 6.7.11 疲劳应力比",
+    ),
     "mechanical/R-7208": (
         "how many strands a post-tensioned beam needs, number of tendons",
         "后张预应力梁需要多少根钢绞线，预应力筋数量估算",
@@ -3480,15 +3543,34 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "shear between concrete cast at different times",
         "欧标新旧混凝土结合面",
     ),
-    "mechanical/R-8104": ("depth and width of shear keys in a precast wall", "预制剪力墙侧面键槽深度"),
+    "mechanical/R-8104": (
+        "预制梁端键槽尺寸和数量怎么定",
+        "depth and width of shear keys in a precast wall",
+        "预制剪力墙侧面键槽深度",
+    ),
     "mechanical/R-8105": (
         "keyway joint U-shaped bars precast pretensioned frame 0.55 As",
         "世构体系 键槽长度 U形钢筋 JGJ 224",
+    ),
+    "mechanical/R-8106": (
+        "空心板搁在墙上要多长",
+        "nominal bearing length a1 a2 a3 allowance deviations 10.9.5",
+        "支承长度 允许偏差 干接 坐浆 10.9.5",
+    ),
+    "mechanical/R-8107": (
+        "地震区预制梁的接头放在哪里、按多大内力设计",
+        "connection away from critical regions gamma_Rd 5.11.2 capacity design",
+        "预制连接 临界区 超强系数 5.11.2",
     ),
     "mechanical/R-8203": ("earthquake load of a hanging concrete facade panel", "外挂墙板地震作用标准值"),
     "mechanical/R-8204": (
         "FRP pin connector precast sandwich panel sag temperature wind suction",
         "FRP拉结件 不锈钢拉结件 外叶墙 竖向变形",
+    ),
+    "mechanical/R-8205": (
+        "预制墙压在空心板端头上行不行",
+        "wall over floor joint 0.5 h fcd floor unit shear qEd be/3 diaphragm 0.1 MPa",
+        "墙板与楼板连接 板间剪力 隔板剪应力 10.9.3",
     ),
     "mechanical/R-8206": ("AAC reinforced panel bending shear crack stiffness A5.0", "加气混凝土配筋板 A5.0 JGJ/T 17"),
     "mechanical/R-8301": ("lifting loads of a precast member", "预制构件脱模与吊装荷载"),
@@ -3521,6 +3603,15 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/R-8406": ("concrete beam in a fire, 500 °C isotherm", "混凝土梁抗火500度等温线"),
     "mechanical/R-8407": ("damaged zone of concrete in a fire", "混凝土抗火分区法"),
     "mechanical/R-8409": ("Annex E fire check of beams and slabs", "连续梁板抗火简化计算"),
+    "mechanical/R-8410": (
+        "梁着火后箍筋还能抗多少剪力",
+        "reference temperature point P stirrup fire shear resistance reduced section",
+        "附录D 参考温度 箍筋 火灾受剪承载力",
+    ),
+    "mechanical/R-8413": (
+        "moisture 3 percent spalling silica fume polypropylene fibres axis distance 70 mm",
+        "含水率 3% 硅灰 聚丙烯纤维 高强混凝土爆裂",
+    ),
     "mechanical/R-8501": ("old beam made stronger with concrete and bars added below", "增大截面加固梁受弯"),
     "mechanical/R-8502": ("shear strength of a jacketed beam", "三面围套加固受剪"),
     "mechanical/R-8503": (
@@ -3585,6 +3676,15 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "steel cage jacket angles battens seismic retrofit yield moment 6.3.5",
         "钢构套 角钢缀板 抗震加固 JGJ 116 6.3",
     ),
+    "mechanical/R-8705": (
+        "老房子的混凝土柱按欧标能转多少角度不破坏",
+        "theta_um 0.016 0.3^nu lap length smooth bars cyclic shear annex A.3",
+        "弦转角能力 搭接长度不足 光圆钢筋 循环受剪 附录A",
+    ),
+    "mechanical/R-8706": (
+        "FRP debonding strength effective bond length U shape wrap A.4.4",
+        "纤维布剥离强度 有效粘结长度 U形箍 环向围束 A.4.4",
+    ),
     "mechanical/R-9001": ("hoop tension in a concrete silo wall", "筒仓仓壁环向拉力配筋"),
     "mechanical/R-9002": ("bars of a concrete silo hopper", "混凝土漏斗壁配筋"),
     "mechanical/R-9003": (
@@ -3614,6 +3714,10 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/R-9106": ("allowed crack width of a water tank", "水池允许裂缝宽度"),
     "mechanical/R-9107": ("crack width from restrained cooling and shrinkage", "约束收缩裂缝宽度"),
     "mechanical/R-9201": ("tower shaft with two opposite openings strength", "电视塔筒壁截面极限承载力"),
+    "mechanical/R-9202": (
+        "concrete tower additional moment from weight and lean stiffness 0.65 EcI",
+        "混凝土高塔 附加弯矩 截面刚度 0.65 日照 施工偏差",
+    ),
     "mechanical/R-9301": ("dome edge bending and ring beam tension", "旋转薄壳边缘效应"),
     "mechanical/R-9302": ("lantern ring load on a spherical shell", "壳体局部荷载 开尔文函数"),
     "mechanical/R-9303": ("buckling load of a ribbed concrete shell", "带肋薄壳稳定折算厚度"),
@@ -3663,7 +3767,21 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "zone without pressure under a tower, tower that loses contact with the ground under wind",
         "高层整体倾覆与基底零应力区",
     ),
+    "mechanical/R-9510": (
+        "axial shortening levelling each floor creep shrinkage outrigger beam moment",
+        "施工找平 竖向变形差 徐变收缩 框架梁附加弯矩",
+    ),
     "mechanical/R-9601": ("performance based seismic design of members JGJ 3", "高层结构抗震性能化设计构件验算"),
+    "mechanical/R-9603": (
+        "Lpl Lv/30 0.2h 0.11 dbL fy confinement ultimate curvature A.3.2.2",
+        "塑性铰 约束混凝土 极限曲率 A.3.2.2",
+    ),
+    "mechanical/R-9605": (
+        "which stiffness should I give a cracked column in an earthquake model",
+        "抗震分析时开裂柱子的刚度取多少",
+        "M_y L_V over 3 theta_y yield moment chord rotation ductility",
+        "屈服弯矩 屈服转角 割线刚度 延性系数",
+    ),
     "mechanical/R-9701": (
         "墙模板 对拉螺栓间距",
         "ties of wall formwork",

@@ -1,0 +1,311 @@
+calculation: mechanical/R-5407
+cases:
+- id: R-5407-V1
+  title: Thick slab, least bars govern
+  kind: hand_calculation
+  source: Pressed depth solved with scipy. JGJ 3-2010, 10.2.13, 10.2.14
+  inputs:
+    thickness:
+      value: 1500.0
+      unit: mm
+    kind: thick_slab
+    concrete: C40
+    steel: HRB400
+    bar_depth:
+      value: 100.0
+      unit: mm
+    moment:
+      value: 1500.0
+      unit: kN*m/m
+    bars:
+      value: 4909.0
+      unit: mm**2/m
+    links:
+      value: 0.5
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      least_bars:
+        value: 9000.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_bars_per_face:
+        value: 4500.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_links:
+        value: 0.45
+        unit: percent
+        rel_tol: 1.0e-06
+      next_floor_thickness:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bending_bars:
+        value: 3038.33195
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      needed_bars:
+        value: 4500.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 91.6683642
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-5407-V2
+  title: Thick slab with a large moment
+  kind: hand_calculation
+  source: Pressed depth solved with scipy. JGJ 3-2010, 10.2.13, 10.2.14
+  inputs:
+    thickness:
+      value: 2000.0
+      unit: mm
+    kind: thick_slab
+    concrete: C50
+    steel: HRB500
+    bar_depth:
+      value: 120.0
+      unit: mm
+    moment:
+      value: 6000.0
+      unit: kN*m/m
+  expect:
+    no_warnings: true
+    results:
+      least_bars:
+        value: 12000.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_bars_per_face:
+        value: 6000.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_links:
+        value: 0.45
+        unit: percent
+        rel_tol: 1.0e-06
+      next_floor_thickness:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bending_bars:
+        value: 7628.1856
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      needed_bars:
+        value: 7628.1856
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: R-5407-V3
+  title: Box with both moments
+  kind: hand_calculation
+  source: Pressed depth solved with scipy. JGJ 3-2010, 10.2.13, 10.2.14
+  inputs:
+    thickness:
+      value: 250.0
+      unit: mm
+    kind: box
+    concrete: C40
+    steel: HRB400
+    bar_depth:
+      value: 45.0
+      unit: mm
+    box_height:
+      value: 3000.0
+      unit: mm
+    moment:
+      value: 2500.0
+      unit: kN*m/m
+    local_moment:
+      value: 60.0
+      unit: kN*m/m
+    bars:
+      value: 6000.0
+      unit: mm**2/m
+  expect:
+    no_warnings: true
+    results:
+      least_thickness:
+        value: 180.0
+        unit: mm
+        rel_tol: 1.0e-06
+      slab_force:
+        value: 909.090909
+        unit: kN/m
+        rel_tol: 1.0e-06
+      compression_stress:
+        value: 3.63636364
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_bars:
+        value: 4217.05824
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      needed_bars:
+        value: 4217.05824
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 72.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-5407-V4
+  title: Slab of a box too thin
+  kind: hand_calculation
+  source: Pressed depth solved with scipy. JGJ 3-2010, 10.2.13, 10.2.14
+  inputs:
+    thickness:
+      value: 160.0
+      unit: mm
+    kind: box
+    concrete: C35
+    steel: HRB400
+    bar_depth:
+      value: 40.0
+      unit: mm
+    box_height:
+      value: 2500.0
+      unit: mm
+    moment:
+      value: 500.0
+      unit: kN*m/m
+    local_moment:
+      value: 20.0
+      unit: kN*m/m
+  expect:
+    warnings:
+    - too_weak
+    results:
+      least_thickness:
+        value: 180.0
+        unit: mm
+        rel_tol: 1.0e-06
+      slab_force:
+        value: 213.675214
+        unit: kN/m
+        rel_tol: 1.0e-06
+      compression_stress:
+        value: 1.33547009
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_bars:
+        value: 1561.55085
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      needed_bars:
+        value: 1561.55085
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 112.5
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-5407-B1
+  title: Thinnest slab of a box, no moments
+  kind: boundary
+  source: Pressed depth solved with scipy. JGJ 3-2010, 10.2.13, 10.2.14
+  inputs:
+    thickness:
+      value: 180.0
+      unit: mm
+    kind: box
+    concrete: C30
+    steel: HRB400
+    bar_depth:
+      value: 40.0
+      unit: mm
+    box_height:
+      value: 2000.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      least_thickness:
+        value: 180.0
+        unit: mm
+        rel_tol: 1.0e-06
+      slab_force:
+        value: 0.0
+        unit: kN/m
+        abs_tol: 1.0e-09
+      compression_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      bending_bars:
+        value: 0.0
+        unit: mm**2/m
+        abs_tol: 1.0e-09
+      needed_bars:
+        value: 0.0
+        unit: mm**2/m
+        abs_tol: 1.0e-09
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-5407-R1
+  title: Box without its height
+  kind: reject
+  source: It is needed.
+  inputs:
+    thickness: &id001
+      value: 250.0
+      unit: mm
+    kind: box
+    concrete: C40
+    steel: HRB400
+    bar_depth: &id002
+      value: 45.0
+      unit: mm
+    moment: &id003
+      value: 2500.0
+      unit: kN*m/m
+  expect_error: missing_input
+- id: R-5407-R2
+  title: Thick slab with a box height
+  kind: reject
+  source: A slab has no box.
+  inputs:
+    thickness: *id001
+    kind: thick_slab
+    concrete: C40
+    steel: HRB400
+    bar_depth: *id002
+    box_height:
+      value: 3000.0
+      unit: mm
+    moment: *id003
+  expect_error: invalid_value
+- id: R-5407-R3
+  title: Moment far too large
+  kind: reject
+  source: The slab would crush.
+  inputs:
+    thickness:
+      value: 1000.0
+      unit: mm
+    kind: thick_slab
+    concrete: C40
+    steel: HRB400
+    moment:
+      value: 9000.0
+      unit: kN*m/m
+  expect_error: out_of_scope
+- id: R-5407-R4
+  title: Box with no room inside
+  kind: reject
+  source: The slabs touch.
+  inputs:
+    thickness: *id001
+    kind: box
+    concrete: C40
+    steel: HRB400
+    bar_depth: *id002
+    box_height:
+      value: 480.0
+      unit: mm
+    moment: *id003
+  expect_error: invalid_value

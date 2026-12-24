@@ -1717,6 +1717,25 @@ CONCRETES = {
             r"\delta_{lim} = \frac{l}{n}, \quad \eta = \frac{\delta}{\delta_{lim}}",
         ],
     },
+    "mechanical/R-2514": {
+        "group": "concrete-bending",
+        "slug": "r-2514-lateral-instability",
+        "featured_case": "R-2514-V2",
+        "guidance": (
+            "Use this for long precast girders while you lift, move or set them up, and for beams without a "
+            "floor beside them. If a limit is broken, make the top flange wider or hold the beam at more "
+            "points."
+        ),
+        "formulas_latex": [
+            r"\lambda_b = \frac{l_{0t}}{b}, \quad k_h = \frac{h}{b}",
+            r"\text{persistent: } \lambda_{lim} = \frac{50}{(h/b)^{1/3}}, \quad k_{lim} = 2.5",
+            r"\text{transient: } \lambda_{lim} = \frac{70}{(h/b)^{1/3}}, \quad k_{lim} = 3.5",
+            r"l_{max} = \lambda_{lim} b",
+            r"b_{min} = \max\left[\left(\frac{l_{0t} h^{1/3}}{K}\right)^{3/4}, \frac{h}{k_{lim}}\right], \quad K = 50 \text{ or } 70",
+            r"e_i = \frac{l}{300}",
+            r"T_e = \frac{q l}{2} \cdot \frac{2}{3} e_i",
+        ],
+    },
     "mechanical/R-2601": {
         "group": "concrete-bending",
         "slug": "r-2601-aci-tee-beam-bending",
@@ -2224,6 +2243,26 @@ CONCRETES = {
             r"V_0 = 0.35 f_t b h_0, \quad T_0 = 0.175 f_t W_t",
             r"M_{ov} = B \left[ q l \left( \frac{l}{2} + x_0 \right) + p (l + x_0) \right]",
             r"M_r = G_r (a_r - x_0), \quad \eta_r = \frac{M_{ov}}{M_r}",
+        ],
+    },
+    "mechanical/R-2905": {
+        "group": "concrete-bending",
+        "slug": "r-2905-crane-girder",
+        "featured_case": "R-2905-V1",
+        "guidance": (
+            "Use this for the forces in a simply supported concrete crane girder. Take the wheel load and the "
+            "wheel distances from the data sheet of the crane."
+        ),
+        "formulas_latex": [
+            r"P = \gamma_Q \psi \mu P_k, \quad H = \gamma_Q \psi H_k, \quad g = \gamma_G g_k",
+            r"x_m = \frac{l}{2} - \frac{n P e_n}{2 n P + g l}",
+            r"M_c = n P (l - x_m - e_n) \frac{x_m}{l} - P \Sigma a_i",
+            r"M = M_c + \frac{g x_m (l - x_m)}{2}",
+            r"\Sigma y = \Sigma \left(1 - \frac{s_i}{l}\right)",
+            r"V = P \Sigma y + \frac{g l}{2}, \quad V_y = H \Sigma y",
+            r"M_y = \frac{M_c H}{P}",
+            r"T = (P e + H h_r) \Sigma y",
+            r"R_k = \psi P_k \Sigma y",
         ],
     },
     "mechanical/R-2906": {
@@ -3158,6 +3197,23 @@ CONCRETES = {
             r"v_w = \frac{R}{l_w}",
             r"\text{End: } N_c = R \left( 1 - \frac{l_w}{B} \right), \quad \text{middle: } N_c = \frac{R}{2} \left( 1 - \frac{l_w}{B} \right)",
             r"A_c = \frac{N_c}{f_y}",
+        ],
+    },
+    "mechanical/R-3604": {
+        "group": "concrete-seismic",
+        "slug": "r-3604-floor-diaphragm",
+        "featured_case": "R-3604-V1",
+        "guidance": (
+            "Use this where a floor hands its earthquake force to a core or a wall. It tells you whether the "
+            "joint is long enough and how many bars must cross it."
+        ),
+        "formulas_latex": [
+            r"v_d = \frac{\gamma_{dv} V_d}{l_j}, \quad \tau_d = \frac{v_d}{h}",
+            r"\tau_1 = 1.5 f_{ctd}, \quad f_{ctd} = \frac{0.7 f_{ctm}}{1.5}",
+            r"\tau_2 = 0.5 \nu f_{cd}, \quad \nu = 0.6 \left(1 - \frac{f_{ck}}{250}\right), \quad f_{cd} = \frac{\alpha_{cc} f_{ck}}{1.5}",
+            r"l_{min} = \frac{\gamma_{dv} V_d}{\min(\tau_1, \tau_2)\, h}",
+            r"a_{sj} = \frac{\gamma_{ds} V_d}{l_j f_{yd}}, \quad f_{yd} = \frac{f_{yk}}{1.15}",
+            r"a_{min} = \max\left(0.26 \frac{f_{ctm}}{f_{yk}}, 0.0013\right) d",
         ],
     },
     "mechanical/R-3605": {
@@ -4165,6 +4221,40 @@ CONCRETES = {
             r"M_0 = X H + \frac{q H^2}{2} + T (H - y) + M, \quad V_0 = X + q H + T",
         ],
     },
+    "mechanical/R-4803": {
+        "group": "concrete-columns",
+        "slug": "r-4803-workshop-column-links",
+        "featured_case": "R-4803-V1",
+        "guidance": (
+            "Use this for concrete columns of single storey workshops in an earthquake region. Choose the "
+            "zone of the column, and read how long the close links must run and how thick they are."
+        ),
+        "formulas_latex": [
+            r"\text{top: } l_z = \max(500 \text{ mm}, h)",
+            r"\text{crane girder: } l_z = h_c + 300 \text{ mm}; \quad \text{corbel: } l_z = h_b",
+            r"\text{base: } l_z = h_f + 500 \text{ mm}; \quad \text{brace or restraint: } l_z \ge 600 \text{ mm}",
+            r"d_{min} \text{ from Table 11.5.2}, \quad s_{max} = 100 \text{ mm}",
+            r"\text{restraint within } 2 h: \; l_1 = h, \; l_2 = \max\left(\frac{h}{2}, 300 \text{ mm}\right)",
+            r"\frac{h}{6} \le e_0 \le \frac{h}{4}: \; \rho_{min} = 1.2 \% \text{ (one)}, \; 1.0 \% \text{ (two)}, \; 0.8 \% \text{ (three, four)}",
+        ],
+    },
+    "mechanical/R-4804": {
+        "group": "concrete-joints",
+        "slug": "r-4804-low-roof-corbel",
+        "featured_case": "R-4804-V1",
+        "guidance": (
+            "Use this for workshops with a high and a low bay. In an earthquake the low roof pulls at the "
+            "column, and many of these corbels were torn off in past earthquakes."
+        ),
+        "formulas_latex": [
+            r"a_u = \max(a, 0.3 h_0)",
+            r"A_{s1} = \gamma_{RE} \frac{N_G a_u}{0.85 h_0 f_y}",
+            r"A_{s2} = \gamma_{RE} \frac{1.2 N_E}{f_y}",
+            r"A_{min} = \max\left(0.0020 b h, 0.45 \frac{f_t}{f_y} b h, 452 \text{ mm}^2\right)",
+            r"A_s = \max(A_{s1}, A_{min}) + A_{s2}",
+            r"\rho = \frac{\max(A_{s1}, A_{min})}{b h_0}",
+        ],
+    },
     "mechanical/R-5001": {
         "group": "concrete-walls",
         "slug": "r-5001-wall-bending-strength",
@@ -4770,6 +4860,22 @@ CONCRETES = {
             r"d_{min} = 10 \text{ mm with an earthquake, else } 8 \text{ mm}",
         ],
     },
+    "mechanical/R-5403": {
+        "group": "concrete-walls",
+        "slug": "r-5403-core-wall-detailing",
+        "featured_case": "R-5403-V1",
+        "guidance": (
+            "Use this when you detail the core of a tall building. It gives the least bars, the length of the "
+            "held corner and how far openings must stay away from the corner."
+        ),
+        "formulas_latex": [
+            r"b_{min} = 200 \text{ mm (outside)}, \; 160 \text{ mm (inside)}",
+            r"\text{bottom zone: } \rho_{min} = 0.30 \%; \quad \text{above: } \rho_{min} = 0.25 \%",
+            r"a_{min} = \rho_{min} b_w, \quad a_1 = \frac{a_{min}}{n_l}",
+            r"\text{corner, bottom zone: } l_c = \frac{h_w}{4}",
+            r"c_o = \max(500 \text{ mm}, b_w)",
+        ],
+    },
     "mechanical/R-5404": {
         "group": "concrete-walls",
         "slug": "r-5404-transfer-beam",
@@ -4826,6 +4932,22 @@ CONCRETES = {
             r"\gamma = \gamma_{RE} = 0.85 \text{ with earthquake, otherwise } 1",
         ],
     },
+    "mechanical/R-5407": {
+        "group": "concrete-slabs",
+        "slug": "r-5407-transfer-slab",
+        "featured_case": "R-5407-V1",
+        "guidance": (
+            "Use this for the slab or box that carries the upper walls of a tower on fewer columns below. "
+            "Take the moments from a finite element model and check the least bars here."
+        ),
+        "formulas_latex": [
+            r"\text{thick slab: } a_{min} = 0.6 \% \cdot h, \quad a_f = \frac{a_{min}}{2}",
+            r"\text{hidden beams: } \rho_{vmin} = 0.45 \%, \quad h_n = 150 \text{ mm}",
+            r"\text{thick slab: } x = h_0 \left(1 - \sqrt{1 - \frac{2 m}{f_c h_0^2}}\right), \quad h_0 = h - a_s, \quad a_m = \frac{f_c x}{f_y}, \quad a_n = \max(a_m, a_f)",
+            r"\text{box: } h_{min} = 180 \text{ mm}, \quad n_t = \frac{m}{H_b - h}, \quad \sigma_c = \frac{n_t}{h}",
+            r"\text{box: } a_m = \frac{n_t}{f_y} + \frac{2 f_c x_l}{f_y}, \quad x_l \text{ from } m_l \text{ like } x",
+        ],
+    },
     "mechanical/R-5408": {
         "group": "concrete-tall",
         "slug": "r-5408-outrigger-levels",
@@ -4843,6 +4965,54 @@ CONCRETES = {
             r"M_0 = \frac{w H^2}{2} \text{ (uniform)}, \; \frac{w H^2}{3} \text{ (triangle)}, \quad M_b = M_0 - \sum M_i",
             r"N = \frac{\sum M_i}{d}, \quad N_1 = \frac{M_1}{d}",
             r"z_{opt}: \; \Delta \text{ with one outrigger is smallest}",
+        ],
+    },
+    "mechanical/R-5409": {
+        "group": "concrete-walls",
+        "slug": "r-5409-split-level-members",
+        "featured_case": "R-5409-V1",
+        "guidance": (
+            "Use this where the floors of two parts of a building meet at different heights. The columns "
+            "there are short and take a lot of shear, so the code asks for more."
+        ),
+        "formulas_latex": [
+            r"\text{column, earthquakes: } h_{min} = 600 \text{ mm, C30 or better, close links over the whole height}",
+            r"S = S_{GE} + S_{Eh} + 0.4 S_{Ev} \le R_k",
+            r"\text{wall: } h_{min} = 200 \text{ mm, or } 250 \text{ mm for earthquakes}",
+            r"\text{wall: } \rho_{min} = 0.3 \%, \text{ or } 0.5 \% \text{ for earthquakes}; \quad a_{min} = \rho_{min} h",
+        ],
+    },
+    "mechanical/R-5410": {
+        "group": "concrete-tall",
+        "slug": "r-5410-link-bridge-bearing",
+        "featured_case": "R-5410-V1",
+        "guidance": (
+            "Use this for a footbridge or a few storeys that hang between two towers. Take the movements of "
+            "the towers in a rare earthquake at the level of the bridge."
+        ),
+        "formulas_latex": [
+            r"u_T = 10^{-5} \, \Delta T \, L \, k_m",
+            r"u = u_1 + u_2 + u_T, \quad w_g = u, \quad v = v_1 + v_2",
+            r"l_s = u + \frac{l_b}{2} + c_e",
+            r"F_v = \alpha_v g_E L, \quad \alpha_v = 0.08 \; (0.15g), \; 0.10 \; (0.20g), \; 0.15 \; (0.30g), \; 0.20 \; (0.40g)",
+            r"R_{max}, R_{min} = \frac{(1 \pm \alpha_v) g_E L}{2}",
+        ],
+    },
+    "mechanical/R-5411": {
+        "group": "concrete-tall",
+        "slug": "r-5411-overhanging-storeys",
+        "featured_case": "R-5411-V1",
+        "guidance": (
+            "Use this for storeys that stand out over the storeys below. The up and down shaking of an "
+            "earthquake counts as extra weight at the root of the overhang."
+        ),
+        "formulas_latex": [
+            r"\alpha_v = \max(\text{table value}, \alpha_a); \quad 0.08 \; (0.15g), \; 0.10 \; (0.20g), \; 0.15 \; (0.30g), \; 0.20 \; (0.40g)",
+            r"F_v = \alpha_v (g_E l + G_E)",
+            r"M_G = \frac{g_E l^2}{2} + G_E l, \quad V_G = g_E l + G_E",
+            r"M_v = \alpha_v M_G, \quad V_v = \alpha_v V_G",
+            r"M = \gamma_G M_G + \gamma_{Ev} M_v, \quad V = \gamma_G V_G + \gamma_{Ev} V_v",
+            r"S = M_G + 0.4 M_{Eh} + M_{Ev} \le R_k",
         ],
     },
     "mechanical/R-5501": {
@@ -4891,6 +5061,25 @@ CONCRETES = {
             r"l_c = \max \left[ x_u \left( 1 - \frac{0.0035}{\varepsilon_c} \right), \; 0.15 l_w, \; 1.5 b_w \right], \quad \varepsilon_c = 0.0035 + 0.1 \omega_a",
             r"\omega_{wd} = \max \left( \frac{\omega_a}{\alpha}, \; 0.08 \right), \quad \text{high: } 0.12",
             r"b_1 = \max \left( 150 \text{ mm}, \frac{h_s}{20} \right), \quad b_2 = \max \left( 200 \text{ mm}, \frac{h_s}{15} \right), \quad l_c > \max(2 b_w, 0.2 l_w): \; \frac{h_s}{10}",
+        ],
+    },
+    "mechanical/R-5503": {
+        "group": "concrete-walls",
+        "slug": "r-5503-large-wall",
+        "featured_case": "R-5503-V1",
+        "guidance": (
+            "Use this for long walls in low, stiff buildings. Such walls lift and rock instead of forming a "
+            "hinge, so they need fewer bars than ductile walls."
+        ),
+        "formulas_latex": [
+            r"k_V = \frac{q + 1}{2}, \quad V_{Ed} = k_V V_a",
+            r"q > 2: \; N_{max} = 1.5 N_g, \; N_{min} = 0.5 N_g; \quad q \le 2: \; N_{max} = N_{min} = N_g",
+            r"V_{Rdc} = (v_{Rdc} + 0.15 \sigma_{cp}) b_w d, \quad \sigma_{cp} = \frac{N_{min}}{l_w b_w} \le 0.2 f_{cd}",
+            r"v_{Rdc} = \max\left[0.12 k (100 \rho_l f_{ck})^{1/3}, 0.035 k^{1.5} \sqrt{f_{ck}}\right], \quad k = 1 + \sqrt{\frac{200}{d}} \le 2",
+            r"l_e = \max\left(b_w, \frac{3 b_w \sigma_{cm}}{f_{cd}}\right), \quad f_{cd} = \frac{\alpha_{cc} f_{ck}}{1.5}",
+            r"s_t = \min(100 \text{ mm}, 8 \varphi), \quad \varphi_t = \max\left(6 \text{ mm}, \frac{\varphi}{3}\right)",
+            r"\varphi_{min} = 12 \text{ mm (lowest storey)}, \; 10 \text{ mm (above)}",
+            r"b_{min} = \max\left(150 \text{ mm}, \frac{h_s}{20}\right), \quad w_s = \min(0.25 l_w, 4 b_w)",
         ],
     },
     "mechanical/R-5504": {
@@ -4977,6 +5166,25 @@ CONCRETES = {
             r"A_{sh} = 0.05 s_v h \frac{f_{ck}}{f_{yk}}",
             r"t_{min} = 150 \text{ mm}, \; \text{coupled walls: } 300 \text{ mm}, \quad d_{max} = \frac{t_w}{10}",
             r"s_{max} = \min \left( \frac{L_w}{5}, \; 3 t_w, \; 450 \text{ mm} \right)",
+        ],
+    },
+    "mechanical/R-5601": {
+        "group": "concrete-walls",
+        "slug": "r-5601-steel-plate-wall",
+        "featured_case": "R-5601-V1",
+        "guidance": (
+            "Use this for the core of a very tall building, where a plain concrete wall would get too thick "
+            "for its shear. The plate takes a large part of the force."
+        ),
+        "formulas_latex": [
+            r"\lambda_u = \lambda \text{ from 1.5 to 2.2}, \quad A_{sp} = t_{sp} l_{sp}, \quad N \le 0.2 f_c b_w h_w",
+            r"\text{permanent: } V_u = \frac{0.5 f_t b_w h_{w0} + 0.13 N k_A}{\lambda_u - 0.5} + f_{yv} \frac{A_{sh}}{s} h_{w0} + \frac{0.3 f_a A_{a1}}{\lambda_u} + \frac{0.6 f_{sp} A_{sp}}{\lambda_u - 0.5}",
+            r"\text{seismic: } V_u = \frac{1}{\gamma_{RE}} \left(\frac{0.4 f_t b_w h_{w0} + 0.1 N k_A}{\lambda_u - 0.5} + 0.8 f_{yv} \frac{A_{sh}}{s} h_{w0} + \frac{0.25 f_a A_{a1}}{\lambda_u} + \frac{0.5 f_{sp} A_{sp}}{\lambda_u - 0.5}\right), \; \gamma_{RE} = 0.85",
+            r"V_{cw} = V - V_a - V_p",
+            r"\text{permanent: } V_{max} = 0.25 f_c b_w h_{w0}",
+            r"\text{seismic: } V_{max} = \frac{0.20 f_c b_w h_{w0}}{\gamma_{RE}} \; (\lambda > 2.5), \quad \frac{0.15 f_c b_w h_{w0}}{\gamma_{RE}} \; (\lambda \le 2.5)",
+            r"\rho_{sh} = \frac{A_{sh}}{b_w s}",
+            r"\mu_N = \frac{N}{f_c (b_w h_w - A_a - A_{sp}) + f_a A_a + f_{sp} A_{sp}}",
         ],
     },
     "mechanical/R-6001": {
@@ -5514,6 +5722,23 @@ CONCRETES = {
             r"l_s = 0.0005 f_{yk} d_b, \quad (0.0009 f_{yk} - 24)\, d_b \text{ above } 60000 \text{ psi}",
             r"l_s \text{ times } \tfrac{4}{3} \text{ for } f_{ck} < 3000 \text{ psi}, \; 0.83 \text{ for ties}, \; 0.75 \text{ for a spiral}, \quad l_s \ge 12 \text{ in}",
             r"\text{bundles: } l_{dc} \text{ and } l_s \text{ times } 1.2 \text{ for three bars}, \; 1.33 \text{ for four}",
+        ],
+    },
+    "mechanical/R-6409": {
+        "group": "concrete-joints",
+        "slug": "r-6409-bar-bundles",
+        "featured_case": "R-6409-V1",
+        "guidance": (
+            "Use this when single bars do not fit into a beam and you tie two or three of them together, or "
+            "when you use bars above 32 mm."
+        ),
+        "formulas_latex": [
+            r"A_b = \frac{\pi}{4} \left(n_b \varphi^2 + n_2 \varphi_2^2\right)",
+            r"\varphi_n = \sqrt{\frac{4 A_b}{\pi}} \le 55 \text{ mm}, \quad \varphi_n = \varphi \sqrt{n_b} \text{ for one size}",
+            r"s_c = \max(\varphi_n, d_g + 5 \text{ mm}, 20 \text{ mm}), \quad c_b = \varphi_n",
+            r"\varphi_n > 32 \text{ mm: } A_{sh} = 0.25 A_b n_l, \quad A_{sv} = 0.25 A_b n_r",
+            r"s_x = 5 \max(\varphi, \varphi_2)",
+            r"A_{s1} = 0.01 A_{ct}, \quad A_{s2} = 0.02 A_{ct}",
         ],
     },
     "mechanical/R-6501": {
@@ -6207,6 +6432,25 @@ CONCRETES = {
             r"\sigma_{ct} > 0: \; A_{emin} = 0.0015 A_0",
         ],
     },
+    "mechanical/R-7207": {
+        "group": "concrete-prestress",
+        "slug": "r-7207-prestressed-fatigue",
+        "featured_case": "R-7207-V1",
+        "guidance": (
+            "Use this for prestressed crane girders and other beams with a load that comes and goes millions "
+            "of times. Enter the moments with characteristic loads."
+        ),
+        "formulas_latex": [
+            r"\sigma_1 = -\sigma_{pc1} + \frac{M y_1}{I_0}, \quad \sigma_2 = -\sigma_{pc2} - \frac{M y_2}{I_0}, \quad M = M_{min}, M_{max}",
+            r"\text{pressed: } \gamma_\rho f_c; \quad \text{pulled: } \gamma_\rho f_t; \quad \text{both in turn: } 0.6 f_c, \; 0.6 f_t",
+            r"\gamma_\rho \text{ from Tables 4.1.6-1 and 4.1.6-2}",
+            r"\alpha_p = \frac{E_p}{E_c}, \quad \sigma_p = \sigma_{pe} + \alpha_p \frac{M y_p}{I_0}",
+            r"\Delta \sigma_p = \alpha_p \frac{(M_{max} - M_{min}) y_p}{I_0}, \quad \rho_p = \frac{\sigma_{p,min}}{\sigma_{p,max}}",
+            r"\sigma_s = -\sigma_{s0} + \frac{E_s}{E_c} \cdot \frac{M y_s}{I_0}, \quad \Delta \sigma_s = \sigma_{s,max} - \sigma_{s,min}",
+            r"\eta_p = \frac{\Delta \sigma_p}{\Delta f_p}, \quad \eta_s = \frac{\Delta \sigma_s}{\Delta f_s}",
+            r"\eta_t = \frac{\sigma_{tp}}{\gamma_\rho f_t}",
+        ],
+    },
     "mechanical/R-7208": {
         "group": "concrete-prestress",
         "slug": "r-7208-tendon-number-estimate",
@@ -6718,6 +6962,42 @@ CONCRETES = {
             r"l_p = 210 \text{ mm}",
         ],
     },
+    "mechanical/R-8106": {
+        "group": "concrete-precast",
+        "slug": "r-8106-precast-seat",
+        "featured_case": "R-8106-V1",
+        "guidance": (
+            "Use this to size the ledge, corbel or wall top that a precast floor or beam sits on. Most of the "
+            "length often goes into tolerances and edges, not into bearing stress."
+        ),
+        "formulas_latex": [
+            r"\text{dry: } f_{Rd} = 0.4 f_{cd}; \quad \text{bedded: } f_{Rd} = \min(f_{bed}, 0.85 f_{cd}); \quad f_{cd} = \frac{\alpha_{cc} f_{ck}}{1.5}",
+            r"a_1 = \max\left(\frac{F_{Ed}}{b_1 f_{Rd}}, a_{1,min}\right), \quad b_1 \le 600 \text{ mm without a pad}",
+            r"a_{1,min}, a_2, a_3 \text{ from Tables 10.2, 10.3 and 10.4}",
+            r"\Delta a_2 = \frac{l}{1200} \text{ (10 to 30 mm)}, \text{ or } \frac{l}{1200} + 5 \text{ mm (15 to 40 mm)}",
+            r"\Delta a_3 = \frac{l_n}{2500}",
+            r"a = a_1 + a_2 + a_3 + \sqrt{\Delta a_2^2 + \Delta a_3^2} \quad (+ 20 \text{ mm if isolated})",
+            r"A_{sb} = 0.25 \frac{t}{b_1} \frac{F_{Ed}}{f_{yd}}, \quad A_{sa} = 0.25 \frac{t}{a_1} \frac{F_{Ed}}{f_{yd}}",
+        ],
+    },
+    "mechanical/R-8107": {
+        "group": "concrete-precast",
+        "slug": "r-8107-precast-connection",
+        "featured_case": "R-8107-V1",
+        "guidance": (
+            "Use this to choose where to join precast beams in an earthquake region. A joint near the point "
+            "of zero moment gets a small force. A joint at the column must be stronger than the beam."
+        ),
+        "formulas_latex": [
+            r"\text{away: } \gamma_{Rd} = 1.1 \text{ or } 1.2; \quad \text{overdesigned: } \gamma_{Rd} = 1.2 \text{ or } 1.35 \quad \text{(medium, high)}",
+            r"V_1 = \frac{\gamma_{Rd} k (M_{R1} + M_{R2})}{l_{cl}} + \frac{w l_{cl}}{2}, \quad k = \min(1, k_c)",
+            r"V_{Ed} = \max\left(|V_1 - w x|, |V_1 - w l_{cl} + w x|\right)",
+            r"M_x = \gamma_{Rd} k M_{R1} - V_1 x + \frac{w x^2}{2}",
+            r"\text{away: } M_{Ed} = \max(M_a, 0.5 \gamma_{Rd} M_{R1})",
+            r"\text{overdesigned: } M_{Ed} = \max(|M_x|, M_a)",
+            r"l_{cr} = h_w \text{ (medium)}, \; 1.5 h_w \text{ (high)}, \quad x_{min} = l_{cr} + \max(h_w, b_w)",
+        ],
+    },
     "mechanical/R-8203": {
         "group": "concrete-precast",
         "slug": "r-8203-facade-panel-loads",
@@ -6757,6 +7037,23 @@ CONCRETES = {
             r"\sigma = \frac{4 N_t}{\pi d^2} + \frac{M_t d}{2 I}, \quad \eta = \frac{\sigma}{f_d}",
             r"\eta_k = \frac{F_h / n_t}{\pi^2 E_t I / s_c^2}",
             r"p_A = \frac{n \pi d^2}{4 B H}, \quad \eta_a = \frac{N_t}{N_{Rd}}",
+        ],
+    },
+    "mechanical/R-8205": {
+        "group": "concrete-precast",
+        "slug": "r-8205-wall-floor-joints",
+        "featured_case": "R-8205-V1",
+        "guidance": (
+            "Use this for buildings of precast walls and hollow core floors. It checks the wall on the floor "
+            "joint, the key between two floor units and the floor as a stiff plate for wind."
+        ),
+        "formulas_latex": [
+            r"n_w = \frac{N_{Ed}}{h f_{cd}}, \quad f_{cd} = \frac{\alpha_{cc} f_{ck}}{1.5}",
+            r"N_1 = 0.5 h f_{cd}, \quad N_2 = 0.6 h f_{cd}",
+            r"s = \min(h, 200 \text{ mm})",
+            r"v_{Ed} = \frac{q_{Ed} b_e}{3}",
+            r"v_j = \frac{V_j}{l_j h_j}",
+            r"v_1 = 0.10 \text{ MPa (very smooth)}, \; 0.15 \text{ MPa (smooth or rough)}",
         ],
     },
     "mechanical/R-8206": {
@@ -6951,6 +7248,43 @@ CONCRETES = {
             r"M_{R1} = \frac{\gamma_s}{\gamma_{sfi}} M_1 \min (r_1, \; 1.3) \frac{d - a}{d}",
             r"w_R = \frac{2}{l^2} \left( \sqrt{M_{Rs} + M_{R1}} + \sqrt{M_{Rs} + M_{R2}} \right)^2",
             r"r_l = \frac{\gamma_s}{\gamma_{sfi}} \frac{\gamma_{cfi}}{\gamma_c}",
+        ],
+    },
+    "mechanical/R-8410": {
+        "group": "concrete-fire",
+        "slug": "r-8410-fire-shear",
+        "featured_case": "R-8410-V1",
+        "guidance": (
+            "Use this when a fire design by R-8406 or R-8407 covers bending, and you also want to know what "
+            "the hot links can carry."
+        ),
+        "formulas_latex": [
+            r"k_c(\theta_M), \; k_s(\theta_P) \text{ from Tables 3.1 and 3.2a}",
+            r"k_{ct} = 1 - \frac{\theta - 100}{500} \le 1",
+            r"z = 0.9 d, \quad \nu = 0.6 \left(1 - \frac{f_{ck}}{250}\right)",
+            r"V_{Rmax} = \frac{b_{fi} z \nu k_c f_{ck}}{\cot\theta + \tan\theta}",
+            r"V_{Rs} = \frac{A_{sw}}{s} z k_s f_{yk} \cot\theta, \quad V_R = \min(V_{Rs}, V_{Rmax})",
+            r"V_{Rc} = k_{ct} \max\left[0.18 k (\rho_l f_{ck})^{1/3}, 0.035 k^{1.5} \sqrt{f_{ck}}\right] b_{fi} d, \quad k = 1 + \sqrt{\frac{200}{d}} \le 2",
+            r"T_R = \min\left(\frac{2 \nu k_c f_{ck} A_k t_{ef}}{\cot\theta + \tan\theta}, 2 A_k \frac{A_{st}}{s} k_s f_{yk} \cot\theta\right)",
+            r"\eta = \max\left(\frac{V_{fi}}{V_R}, \frac{T_{fi}}{T_{Rmax}} + \frac{V_{fi}}{V_{Rmax}}, \frac{T_{fi}}{T_{Rs}} + \frac{V_{fi}}{V_{Rs}}\right)",
+            r"f_b = 2.25 \eta_1 \eta_2 k_{ct}(\theta_b) \cdot 0.7 f_{ctm}, \quad l_b = \frac{\varphi}{4} \frac{\sigma_s}{f_b}",
+        ],
+    },
+    "mechanical/R-8413": {
+        "group": "concrete-fire",
+        "slug": "r-8413-fire-spalling",
+        "featured_case": "R-8413-V1",
+        "guidance": (
+            "Use this for concrete that stays damp, such as in garages, tunnels and new buildings. It shows "
+            "how much strength is left if the fire blows the cover off one bar."
+        ),
+        "formulas_latex": [
+            r"\eta_u = \frac{u}{k_u}",
+            r"a \ge 70 \text{ mm: } s_m = 100 \text{ mm}, \; \varphi_m = 4 \text{ mm}",
+            r"M = F \left(d - \frac{F}{2 b f_{ck}}\right)",
+            r"M_0: \; F = n A_1 k_s(\theta_s) f_{yk}",
+            r"M_1: \; F = A_1 f_{yk} \left[(n - 1) k_s(\theta_s) + k_s(\theta_1)\right]",
+            r"r_M = \frac{M_1}{M_0}, \quad \eta = \frac{M_{fi}}{M_1}",
         ],
     },
     "mechanical/R-8501": {
@@ -7319,6 +7653,53 @@ CONCRETES = {
             r"\eta_M = \frac{M}{M_y}, \quad \eta_V = \frac{V}{V_y}",
         ],
     },
+    "mechanical/R-8705": {
+        "group": "concrete-strengthening",
+        "slug": "r-8705-existing-member",
+        "featured_case": "R-8705-V1",
+        "guidance": (
+            "Use this to judge an old column, beam or wall in an earthquake. It takes account of short laps, "
+            "smooth bars and links that are too wide apart, which are common in old buildings."
+        ),
+        "formulas_latex": [
+            r"f_c = \frac{f_{cm}}{CF}, \quad f_y = \frac{f_{ym}}{CF}, \quad f_{yw} = \frac{f_{ywm}}{CF}; \quad \nu = \frac{N}{b h f_c}, \; \omega = \frac{A_s f_y}{b d f_c}, \; \omega' = \frac{A_s' f_y}{b d f_c}",
+            r"\alpha = \left(1 - \frac{s_h}{2 b_0}\right) \left(1 - \frac{s_h}{2 h_0}\right) \left(1 - \frac{\Sigma b_i^2}{6 h_0 b_0}\right), \quad \rho_{sx} = \frac{A_{sx}}{b s_h}",
+            r"\theta_1 = \frac{k_1}{\gamma_1} \cdot 0.016 \cdot 0.3^\nu \left[\frac{\max(0.01, \omega')}{\max(0.01, \omega)} f_c\right]^{0.225} \min\left(9, \frac{L_V}{h}\right)^{0.35} 25^{\alpha \rho_{sx} f_{yw} / f_c} \, 1.25^{100 \rho_d}, \quad \gamma_1 = 1.5 \text{ or } 1.0",
+            r"\theta_2 = \theta_y + \frac{k_2}{\gamma_2} \cdot 0.0145 \cdot 0.25^\nu \left[\frac{\max(0.01, \omega')}{\max(0.01, \omega)}\right]^{0.3} f_c^{0.2} \min\left(9, \frac{L_V}{h}\right)^{0.35} 25^{\alpha \rho_{sx} f_{yw} / f_c} \, 1.275^{100 \rho_d}, \quad \gamma_2 = 1.8 \text{ or } 1.0",
+            r"k_1, k_2 \text{: wall } 0.58, 0.6; \text{ cold worked } \tfrac{1}{1.6}, \tfrac{1}{2}; \text{ old links } \tfrac{1}{1.2}, \tfrac{1}{1.2}; \text{ smooth bars } 0.8, 0.75; \text{ lap } 1, \min\left(1, \tfrac{l_o}{l_{ou}}\right)",
+            r"l_{ou} = \frac{d_{bL} f_y}{(1.05 + 14.5 \alpha_l \rho_{sx} f_{yw} / f_c) \sqrt{f_c}}, \quad \alpha_l = \left(1 - \frac{s_h}{2 b_0}\right) \left(1 - \frac{s_h}{2 h_0}\right) n_r",
+            r"\theta_y = \varphi_y \frac{L_V + a_V z}{3} + 0.0014 \left(1 + 1.5 \frac{h}{L_V}\right) + \frac{\varphi_y d_{bL} f_y}{8 \sqrt{f_c}}; \quad \text{walls: second part } 0.0013",
+            r"\theta_u = \min(\theta_1, \theta_2), \quad \theta_{SD} = 0.75 \theta_u",
+            r"V_R = \frac{1}{\gamma_{el}} \left\{\frac{h - x}{2 L_V} \min(N, 0.55 A_c f_c) + (1 - 0.05 \mu_{pl}) \left[0.16 \max(0.5, 100 \rho_{tot}) \left(1 - 0.16 \min\left(5, \frac{L_V}{h}\right)\right) \sqrt{f_c} A_c + \frac{A_{sx}}{s_h} z f_{yw}\right]\right\}",
+            r"\text{walls: } V_{max} = \frac{0.85}{\gamma_{el}} (1 - 0.06 \mu_{pl}) \left[1 + 1.8 \min\left(0.15, \frac{N}{A_c f_c}\right)\right] [1 + 0.25 \max(1.75, 100 \rho_{tot})] \left[1 - 0.2 \min\left(2, \frac{L_V}{h}\right)\right] \sqrt{f_c} b z",
+            r"\frac{L_V}{h} \le 2: \; V_{max} = \frac{4/7}{\gamma_{el}} (1 - 0.02 \mu_{pl}) \left(1 + 1.35 \frac{N}{A_c f_c}\right) (1 + 0.45 \cdot 100 \rho_{tot}) \sqrt{\min(40, f_c)} \, b z \sin 2\delta, \quad \tan\delta = \frac{h}{2 L_V}",
+            r"\mu_{pl} = \min\left(5, \frac{\theta_E}{\theta_y} - 1\right), \quad A_c = b d, \quad \gamma_{el} = 1.15 \text{ or } 1.0; \quad \text{primary: } \frac{f_c}{1.5}, \frac{f_{yw}}{1.15} \text{ for the shear}",
+        ],
+    },
+    "mechanical/R-8706": {
+        "group": "concrete-strengthening",
+        "slug": "r-8706-member-jackets",
+        "featured_case": "R-8706-V1",
+        "guidance": (
+            "Use this after R-8705 shows that an old beam or column is too weak in shear or cannot rotate far "
+            "enough. Compare a concrete jacket, a steel jacket and glued fibre sheets."
+        ),
+        "formulas_latex": [
+            r"\text{concrete: } V_n = 0.9 V_R, \; M_n = M_y, \; \theta_{yn} = 1.05 \theta_y, \; \theta_{un} = \theta_u",
+            r"\text{steel: } V_j = 0.5 h \frac{2 t_j w_f}{s_f} f_{yj} (\cot\theta + \cot\beta) \sin\beta",
+            r"z = 0.9 d, \quad k = 1 - \frac{2}{\pi}, \quad k_b = \sqrt{\frac{1.5 (2 - w_f / s_f)}{1 + w_f / 100 \text{ mm}}}",
+            r"f_{fdd} = \frac{1}{\gamma_{fd}} \sqrt{\frac{0.6 E_f f_{ctm} k_b}{t_j}}, \quad L_e = \sqrt{\frac{E_f t_j}{\sqrt{4 \tau_m}}}, \quad \tau_m = 1.8 f_{ctm} k_b",
+            r"\text{wrap: } f_{fe} = f_{fdd} \left(1 - k \frac{L_e \sin\beta}{2 z}\right) + \frac{1}{2} (f_R - f_{fdd}) \left(1 - \frac{L_e \sin\beta}{z}\right), \quad f_R = \max\left[f_{fdd}, \left(0.2 + 1.6 \frac{R}{b_w}\right) f_{fu}\right]",
+            r"\text{U shape: } f_{fe} = f_{fdd} \left(1 - k \frac{L_e \sin\beta}{z}\right)",
+            r"\text{sides: } f_{fe} = f_{fdd} \frac{z_r}{z} \left(1 - \sqrt{\frac{k L_q}{z_r}}\right)^2, \quad L_q = \frac{k_b}{3} \cdot \frac{E_f}{f_{fdd}} \sin\beta, \quad z_r = z - L_e \sin\beta + L_q",
+            r"\text{wrap, U shape: } V_j = 0.9 d f_{fe} \cdot 2 t_j \left(\frac{w_f}{s_f}\right)^2 (\cot\theta + \cot\beta) \sin\beta",
+            r"\text{sides: } V_j = 0.9 d f_{fe} \cdot 2 t_j \frac{\sin\beta}{\sin\theta} \cdot \frac{w_f}{s_f}",
+            r"V_n = V_R + V_j \le V_{max}",
+            r"\text{sheet without gaps: } w_f = s_f = 0.9 d \frac{\sin(\theta + \beta)}{\sin\theta}",
+            r"\text{wrap without gaps: } k_f = 25^{\alpha_f \rho_f f_h / f_c}, \quad \rho_f = \frac{2 t_j}{b_w}, \quad f_h = f_m \left(1 - 0.7 f_m \frac{\rho_f}{f_c}\right), \quad f_m = \min(f_{fu}, \varepsilon_{uf} E_f)",
+            r"\alpha_f = 1 - \frac{(b_w - 2 R)^2 + (h - 2 R)^2}{3 b_w h}, \quad \varepsilon_{uf} = 0.015 \text{ (carbon, aramid) or } 0.02 \text{ (glass)}",
+        ],
+    },
     "mechanical/R-9001": {
         "group": "concrete-shells",
         "slug": "r-9001-silo-hoop-bars",
@@ -7569,6 +7950,25 @@ CONCRETES = {
             r"M_R = \int \sigma_c y \, dA + \sum \sigma_s A_{si} y",
             r"\text{One opening: } M_R = \min (M_1, M_2)",
             r"\eta = \frac{M}{M_R}",
+        ],
+    },
+    "mechanical/R-9202": {
+        "group": "concrete-tall",
+        "slug": "r-9202-tower-shaft-lean",
+        "featured_case": "R-9202-V1",
+        "guidance": (
+            "Use this for the concrete shaft of a television or water tower. Wind, sun and a tilted "
+            "foundation move the top, and the weight then bends the shaft further."
+        ),
+        "formulas_latex": [
+            r"B = 0.65 E_c I, \text{ or } 0.85 E_c I \text{ for a prestressed shaft}",
+            r"u_t = \int_0^H (H - z) \frac{10^{-5} \, \Delta t}{d(z)} dz",
+            r"u_w = \int_0^H (H - z) \frac{M_w(z)}{B(z)} dz",
+            r"u_l = u_s + i_b H",
+            r"\Delta M_i = \Sigma G_j (Y_j - Y_i)",
+            r"u = u_w + u_t + u_l + \int_0^H (H - z) \frac{\Delta M(z)}{B(z)} dz",
+            r"M = M_w + \Delta M",
+            r"a = \frac{4 \pi^2}{T_j^2} Y_j",
         ],
     },
     "mechanical/R-9301": {
@@ -7869,6 +8269,23 @@ CONCRETES = {
             r"S = \frac{N (B / 2 - e_0)}{M_o}",
         ],
     },
+    "mechanical/R-9510": {
+        "group": "concrete-tall",
+        "slug": "r-9510-column-shortening",
+        "featured_case": "R-9510-V1",
+        "guidance": (
+            "Use this for a tall building where highly pressed columns stand near a core that is pressed "
+            "less. The floors between them end up sloping, and the beams there get extra moments."
+        ),
+        "formulas_latex": [
+            r"E_c = 22000 \left(\frac{f_{ck} + 8}{10}\right)^{0.3} \text{ MPa}, \quad E_e = \frac{E_c}{1 + \varphi}",
+            r"S_0 = E_c A_c + E_s A_s, \quad S = E_e A_c + E_s A_s, \quad \varepsilon_d = \frac{\varepsilon_{cs} E_e A_c}{S}",
+            r"\text{levelled: } \delta(k) = h_s \left[\frac{k (n - k + 1) p}{S} + \frac{k (k - 1)}{2} p \left(\frac{1}{S} - \frac{1}{S_0}\right) + k \varepsilon_d\right]",
+            r"\text{not levelled: } \delta(k) = h_s \sum_{i=1}^{k} \left[\frac{(n - i + 1) p}{S} + \varepsilon_d\right]",
+            r"\Delta(k) = \delta_1(k) - \delta_2(k), \quad \Delta \text{ is the largest over all floors}",
+            r"M_b = \frac{6 E_c}{1 + \varphi_b} \cdot \frac{I_b |\Delta|}{l_b^2}",
+        ],
+    },
     "mechanical/R-9601": {
         "group": "concrete-tall",
         "slug": "r-9601-seismic-performance-level",
@@ -7886,6 +8303,48 @@ CONCRETES = {
             r"\text{key: } (e_M, e_V) = (1,1), (1,1), (2,1), (2,2), (2,2) \text{ for } n = 1 \ldots 5",
             r"\text{vertical: } (1,1), (1,1), (2,1), (0,4), (0,4)",
             r"\text{energy: } (1,1), (2,1), (0,2), (0,0), (0,0)",
+        ],
+    },
+    "mechanical/R-9603": {
+        "group": "concrete-seismic",
+        "slug": "r-9603-plastic-hinge",
+        "featured_case": "R-9603-V1",
+        "guidance": (
+            "Use this when you have the curvatures of a section and want to know how far the whole member can "
+            "rotate, for example for the hinges of a pushover model."
+        ),
+        "formulas_latex": [
+            r"f_c = \frac{f_{cm}}{CF}, \quad f_y = \frac{f_{ym}}{CF}, \quad f_{yw} = \frac{f_{ywm}}{CF}, \quad CF = 1.35, 1.20 \text{ or } 1.00",
+            r"\alpha = \left(1 - \frac{s_h}{2 b_0}\right) \left(1 - \frac{s_h}{2 h_0}\right) \left(1 - \frac{\Sigma b_i^2}{6 h_0 b_0}\right), \quad \sigma_2 = \frac{\alpha A_{sx} f_{yw}}{b s_h}",
+            r"\text{cyclic: } f_{cc} = f_c \left[1 + 3.7 \left(\frac{\sigma_2}{f_c}\right)^{0.86}\right], \; \varepsilon_{cc} = 0.002 \left[1 + 5 \left(\frac{f_{cc}}{f_c} - 1\right)\right], \; \varepsilon_{cu} = 0.004 + 0.5 \frac{\sigma_2}{f_{cc}}",
+            r"\text{cyclic: } L_{pl} = \frac{L_V}{30} + 0.2 h + 0.11 \frac{d_{bL} f_y}{\sqrt{f_c}}",
+            r"\text{EN 1992-1-1: } f_{cc} = f_c + 5 \sigma_2 \text{ or } 1.125 f_c + 2.5 \sigma_2, \; \varepsilon_{cc} = 0.002 \left(\frac{f_{cc}}{f_c}\right)^2, \; \varepsilon_{cu} = 0.0035 + 0.2 \frac{\sigma_2}{f_c}",
+            r"\text{EN 1992-1-1: } L_{pl} = 0.1 L_V + 0.17 h + 0.24 \frac{d_{bL} f_y}{\sqrt{f_c}}",
+            r"\theta_y = \varphi_y \frac{L_V + a_V z}{3} + 0.0014 \left(1 + 1.5 \frac{h}{L_V}\right) + \frac{\varphi_y d_{bL} f_y}{8 \sqrt{f_c}}, \quad z = d - d'",
+            r"\theta_m = \theta_y + (\varphi_u - \varphi_y) L_{pl} \left(1 - \frac{0.5 L_{pl}}{L_V}\right)",
+            r"\theta_u = \frac{\theta_m}{\gamma_{el}}, \quad \gamma_{el} = 1.0 \text{ (secondary)}, \; 1.7 \text{ (cyclic)}, \; 2.0 \text{ (EN 1992-1-1)}",
+            r"\theta_{SD} = 0.75 \theta_u",
+        ],
+    },
+    "mechanical/R-9605": {
+        "group": "concrete-seismic",
+        "slug": "r-9605-moment-rotation-curve",
+        "featured_case": "R-9605-V1",
+        "guidance": (
+            "Use this to get the hinge data and the stiffness of a column or beam for an earthquake analysis "
+            "of an existing building. It needs only the section, the bars and the axial force."
+        ),
+        "formulas_latex": [
+            r"f_c = \frac{f_{cm}}{CF}, \quad f_y = \frac{f_{ym}}{CF}, \quad f_{yw} = \frac{f_{ywm}}{CF}, \quad E_c = 22000 \left(\frac{f_c}{10}\right)^{0.3} \text{ MPa}",
+            r"N = \int \sigma_c b \, dy + A_s' \sigma_s' - A_s f_y, \quad \varphi_y = \frac{f_y}{E_s (d - x)}, \quad \sigma_s' = E_s \varphi_y (x - d') \le f_y",
+            r"\sigma_c = f_c \left[\frac{2 \varepsilon}{0.002} - \left(\frac{\varepsilon}{0.002}\right)^2\right], \quad \sigma_c = f_c \text{ above } 0.002; \quad \varepsilon = \varphi_y y; \quad \varepsilon_c = \varphi_y x \le 0.0035",
+            r"M_y = \int \sigma_c b \left(\frac{h}{2} - x + y\right) dy + A_s' \sigma_s' \left(\frac{h}{2} - d'\right) + A_s f_y \left(d - \frac{h}{2}\right)",
+            r"\theta_y = \varphi_y \frac{L_V + a_V z}{3} + 0.0014 \left(1 + 1.5 \frac{h}{L_V}\right) \frac{M_y}{M_{y0}} + \frac{\varphi_y d_{bL} f_y}{8 \sqrt{f_c}}, \quad z = d - d'",
+            r"\theta_m = \theta_y + k \cdot 0.0145 \cdot 0.25^\nu \left[\frac{\max(0.01, \omega')}{\max(0.01, \omega)}\right]^{0.3} f_c^{0.2} \min\left(9, \frac{L_V}{h}\right)^{0.35} 25^{\alpha \rho_{sx} f_{yw} / f_c}",
+            r"\theta_u = \theta_y + \frac{\theta_m - \theta_y}{\gamma_{el}}, \quad \gamma_{el} = 1.8 \text{ (primary) or } 1.0; \quad \theta_{SD} = 0.75 \theta_u",
+            r"\text{laps: } A_s', \omega' \text{ count twice}; \; f_y \min\left[1, \frac{l_o}{0.3 d_{bL} f_y / \sqrt{f_c}}\right] \text{ in } \varphi_y, M_y; \; k = \min\left(1, \frac{l_o}{l_{ou}}\right)",
+            r"l_{ou} = \frac{d_{bL} f_y}{(1.05 + 14.5 \alpha_l \rho_{sx} f_{yw} / f_c) \sqrt{f_c}}, \quad \alpha_l = \left(1 - \frac{s_h}{2 b_0}\right) \left(1 - \frac{s_h}{2 h_0}\right) n_r",
+            r"K_e = \frac{M_y L_V}{3 \theta_y}",
         ],
     },
     "mechanical/R-9701": {
@@ -8037,6 +8496,7 @@ CONCRETE_SYMBOLS = {
     "A'_lf": r"A'_{lf}",
     "A'_smin": r"A'_{smin}",
     "A_60": r"A_{60}",
+    "A_a1": r"A_{a1}",
     "A_b1": r"A_{b1}",
     "A_b2": r"A_{b2}",
     "A_bmin": r"A_{bmin}",
@@ -8109,6 +8569,7 @@ CONCRETE_SYMBOLS = {
     "A_sv1": r"A_{sv1}",
     "A_svj": r"A_{svj}",
     "A_sw": r"A_{sw}",
+    "A_sx": r"A_{sx}",
     "A_te": r"A_{te}",
     "A_tmin": r"A_{tmin}",
     "A_vf": r"A_{vf}",
@@ -8176,6 +8637,7 @@ CONCRETE_SYMBOLS = {
     "K_ec": r"K_{ec}",
     "K_φ": r"K_{\varphi}",
     "L_max": r"L_{max}",
+    "L_pl": r"L_{pl}",
     "L_ups": r"L_{ups}",
     "M_00": r"M_{00}",
     "M_01": r"M_{01}",
@@ -8338,6 +8800,7 @@ CONCRETE_SYMBOLS = {
     "N_inca": r"N_{inca}",
     "N_incb": r"N_{incb}",
     "N_max": r"N_{max}",
+    "N_min": r"N_{min}",
     "N_p0": r"N_{p0}",
     "N_p2": r"N_{p2}",
     "N_pe": r"N_{pe}",
@@ -8361,8 +8824,13 @@ CONCRETE_SYMBOLS = {
     "Q_max": r"Q_{max}",
     "R_ax": r"R_{ax}",
     "R_class": r"R_{class}",
+    "R_max": r"R_{max}",
+    "R_min": r"R_{min}",
     "R_req": r"R_{req}",
     "R_ηfi": r"R_{\eta fi}",
+    "S_Eh": r"S_{Eh}",
+    "S_Ev": r"S_{Ev}",
+    "S_GE": r"S_{GE}",
     "S_bua": r"S_{bua}",
     "T_0max": r"T_{0max}",
     "T_0min": r"T_{0min}",
@@ -8370,6 +8838,7 @@ CONCRETE_SYMBOLS = {
     "T_Rdc": r"T_{Rdc}",
     "T_avg": r"T_{avg}",
     "T_bx": r"T_{bx}",
+    "T_fi": r"T_{fi}",
     "T_max": r"T_{max}",
     "T_min": r"T_{min}",
     "T_sp": r"T_{sp}",
@@ -8397,6 +8866,8 @@ CONCRETE_SYMBOLS = {
     "V_Rd": r"V_{Rd}",
     "V_Rdc": r"V_{Rdc}",
     "V_Rk": r"V_{Rk}",
+    "V_Rmax": r"V_{Rmax}",
+    "V_Rs": r"V_{Rs}",
     "V_Ru": r"V_{Ru}",
     "V_Ww": r"V_{Ww}",
     "V_Ww1": r"V_{Ww1}",
@@ -8415,10 +8886,12 @@ CONCRETE_SYMBOLS = {
     "V_cr": r"V_{cr}",
     "V_cs": r"V_{cs}",
     "V_cv": r"V_{cv}",
+    "V_cw": r"V_{cw}",
     "V_cx": r"V_{cx}",
     "V_cy": r"V_{cy}",
     "V_f0": r"V_{f0}",
     "V_f1": r"V_{f1}",
+    "V_fi": r"V_{fi}",
     "V_fil": r"V_{fil}",
     "V_fmax": r"V_{fmax}",
     "V_lRd,c": r"V_{lRd,c}",
@@ -8472,6 +8945,7 @@ CONCRETE_SYMBOLS = {
     "a_sf": r"a_{sf}",
     "a_sg": r"a_{sg}",
     "a_sh": r"a_{sh}",
+    "a_sj": r"a_{sj}",
     "a_sm": r"a_{sm}",
     "a_st": r"a_{st}",
     "a_st1": r"a_{st1}",
@@ -8554,6 +9028,8 @@ CONCRETE_SYMBOLS = {
     "f_ef": r"f_{ef}",
     "f_f0": r"f_{f0}",
     "f_fac": r"f_{fac}",
+    "f_fdd": r"f_{fdd}",
+    "f_fe": r"f_{fe}",
     "f_fl": r"f_{fl}",
     "f_fpc": r"f_{fpc}",
     "f_fpd": r"f_{fpd}",
@@ -8562,6 +9038,7 @@ CONCRETE_SYMBOLS = {
     "f_ftk": r"f_{ftk}",
     "f_ftm": r"f_{ftm}",
     "f_fts": r"f_{fts}",
+    "f_fu": r"f_{fu}",
     "f_fv": r"f_{fv}",
     "f_int": r"f_{int}",
     "f_j1": r"f_{j1}",
@@ -8606,11 +9083,14 @@ CONCRETE_SYMBOLS = {
     "f_y1": r"f_{y1}",
     "f_yb": r"f_{yb}",
     "f_yh": r"f_{yh}",
+    "f_yj": r"f_{yj}",
     "f_yk": r"f_{yk}",
+    "f_ym": r"f_{ym}",
     "f_ys": r"f_{ys}",
     "f_yv": r"f_{yv}",
     "f_yv0": r"f_{yv0}",
     "f_ywk": r"f_{ywk}",
+    "f_ywm": r"f_{ywm}",
     "h_01": r"h_{01}",
     "h_0i": r"h_{0i}",
     "h_0p": r"h_{0p}",
@@ -8629,6 +9109,7 @@ CONCRETE_SYMBOLS = {
     "h_rw": r"h_{rw}",
     "h_sp": r"h_{sp}",
     "h_st": r"h_{st}",
+    "h_w0": r"h_{w0}",
     "h_wmax": r"h_{wmax}",
     "h_δ": r"h_{\delta}",
     "i_min": r"i_{min}",
@@ -8641,9 +9122,11 @@ CONCRETE_SYMBOLS = {
     "k_cs": r"k_{cs}",
     "k_ct": r"k_{ct}",
     "k_ec": r"k_{ec}",
+    "k_lim": r"k_{lim}",
     "k_max": r"k_{max}",
     "k_λ": r"k_{\lambda}",
     "k_σ": r"k_{\sigma}",
+    "l_0t": r"l_{0t}",
     "l_180": r"l_{180}",
     "l_90": r"l_{90}",
     "l_a1": r"l_{a1}",
@@ -8669,6 +9152,7 @@ CONCRETE_SYMBOLS = {
     "l_hb": r"l_{hb}",
     "l_lE": r"l_{lE}",
     "l_lim": r"l_{lim}",
+    "l_max": r"l_{max}",
     "l_min": r"l_{min}",
     "l_n1": r"l_{n1}",
     "l_n2": r"l_{n2}",
@@ -8805,11 +9289,17 @@ CONCRETE_SYMBOLS = {
     "Δ T": r"\Delta T",
     "Δ T_a": r"\Delta T_a",
     "Δ T_m": r"\Delta T_m",
+    "Δ a_2": r"\Delta a_2",
+    "Δ a_3": r"\Delta a_3",
+    "Δ f_p": r"\Delta f_p",
+    "Δ f_s": r"\Delta f_s",
     "Δ p": r"\Delta p",
     "Δ u": r"\Delta u",
     "Δ λ": r"\Delta \lambda",
     "Δ μ": r"\Delta \mu",
     "Δ ρ": r"\Delta \rho",
+    "Δ σ_p": r"\Delta \sigma_p",
+    "Δ σ_s": r"\Delta \sigma_s",
     "ΔF_d": r"\Delta F_d",
     "ΔF_td": r"\Delta F_{td}",
     "ΔH": r"\Delta H",
@@ -8840,6 +9330,7 @@ CONCRETE_SYMBOLS = {
     "Δ_i": r"\Delta_i",
     "Δ_k": r"\Delta_k",
     "Δ_l": r"\Delta_l",
+    "Δ_n": r"\Delta_n",
     "Δ_opt": r"\Delta_{opt}",
     "Δ_s": r"\Delta_s",
     "Δ_u": r"\Delta_u",
@@ -8879,6 +9370,8 @@ CONCRETE_SYMBOLS = {
     "ΣP": r"\Sigma P",
     "ΣP_c": r"\Sigma P_c",
     "ΣP_u": r"\Sigma P_u",
+    "Σb_i²": r"\Sigma b_{i²}",
+    "Σy": r"\Sigma y",
     "α": r"\alpha",
     "α_0": r"\alpha_0",
     "α_0c": r"\alpha_{0c}",
@@ -8898,6 +9391,7 @@ CONCRETE_SYMBOLS = {
     "α_cv": r"\alpha_{cv}",
     "α_cw": r"\alpha_{cw}",
     "α_e": r"\alpha_e",
+    "α_f": r"\alpha_f",
     "α_g": r"\alpha_g",
     "α_h": r"\alpha_h",
     "α_i": r"\alpha_i",
@@ -8949,6 +9443,7 @@ CONCRETE_SYMBOLS = {
     "γ_D": r"\gamma_D",
     "γ_E": r"\gamma_E",
     "γ_E2": r"\gamma_{E2}",
+    "γ_Ev": r"\gamma_{Ev}",
     "γ_Ff": r"\gamma_{Ff}",
     "γ_G": r"\gamma_G",
     "γ_L": r"\gamma_L",
@@ -8960,8 +9455,11 @@ CONCRETE_SYMBOLS = {
     "γ_c": r"\gamma_c",
     "γ_cfi": r"\gamma_{cfi}",
     "γ_cr": r"\gamma_{cr}",
+    "γ_ds": r"\gamma_{ds}",
+    "γ_dv": r"\gamma_{dv}",
     "γ_e": r"\gamma_e",
     "γ_f": r"\gamma_f",
+    "γ_fd": r"\gamma_{fd}",
     "γ_l": r"\gamma_l",
     "γ_min": r"\gamma_{min}",
     "γ_p": r"\gamma_p",
@@ -8971,7 +9469,9 @@ CONCRETE_SYMBOLS = {
     "γ_w": r"\gamma_w",
     "δ": r"\delta",
     "δ_1": r"\delta_1",
+    "δ_1n": r"\delta_{1n}",
     "δ_2": r"\delta_2",
+    "δ_2n": r"\delta_{2n}",
     "δ_90": r"\delta_{90}",
     "δ_M": r"\delta_M",
     "δ_c": r"\delta_c",
@@ -8982,6 +9482,8 @@ CONCRETE_SYMBOLS = {
     "δ_s": r"\delta_s",
     "ε": r"\varepsilon",
     "ε_0": r"\varepsilon_0",
+    "ε_1": r"\varepsilon_1",
+    "ε_2": r"\varepsilon_2",
     "ε_a": r"\varepsilon_a",
     "ε_b": r"\varepsilon_b",
     "ε_c": r"\varepsilon_c",
@@ -9020,6 +9522,7 @@ CONCRETE_SYMBOLS = {
     "ε_s1": r"\varepsilon_{s1}",
     "ε_sh": r"\varepsilon_{sh}",
     "ε_sp0": r"\varepsilon_{sp0}",
+    "ε_su": r"\varepsilon_{su}",
     "ε_sθ": r"\varepsilon_{s\theta}",
     "ε_t": r"\varepsilon_t",
     "ε_tr": r"\varepsilon_{tr}",
@@ -9094,8 +9597,12 @@ CONCRETE_SYMBOLS = {
     "θ_4": r"\theta_4",
     "θ_5": r"\theta_5",
     "θ_6": r"\theta_6",
+    "θ_E": r"\theta_E",
     "θ_M": r"\theta_M",
+    "θ_P": r"\theta_P",
     "θ_R": r"\theta_R",
+    "θ_SD": r"\theta_{SD}",
+    "θ_b": r"\theta_b",
     "θ_c": r"\theta_c",
     "θ_f": r"\theta_f",
     "θ_h": r"\theta_h",
@@ -9106,7 +9613,11 @@ CONCRETE_SYMBOLS = {
     "θ_pl": r"\theta_{pl}",
     "θ_s": r"\theta_s",
     "θ_t": r"\theta_t",
+    "θ_u": r"\theta_u",
+    "θ_un": r"\theta_{un}",
     "θ_x": r"\theta_x",
+    "θ_y": r"\theta_y",
+    "θ_yn": r"\theta_{yn}",
     "κ": r"\kappa",
     "κ_1": r"\kappa_1",
     "κ_2": r"\kappa_2",
@@ -9144,8 +9655,10 @@ CONCRETE_SYMBOLS = {
     "μ_l": r"\mu_l",
     "μ_lim": r"\mu_{lim}",
     "μ_p": r"\mu_p",
+    "μ_pl": r"\mu_{pl}",
     "μ_t": r"\mu_t",
     "μ_u": r"\mu_u",
+    "μ_θ": r"\mu_{\theta}",
     "μ_φ": r"\mu_{\varphi}",
     "ν": r"\nu",
     "ν'": r"\nu '",
@@ -9201,6 +9714,7 @@ CONCRETE_SYMBOLS = {
     "ρ_v1": r"\rho_{v1}",
     "ρ_ve": r"\rho_{ve}",
     "ρ_vf": r"\rho_{vf}",
+    "ρ_vmin": r"\rho_{vmin}",
     "ρ_void": r"\rho_{void}",
     "ρ_vs": r"\rho_{vs}",
     "ρ_w": r"\rho_w",
@@ -9211,7 +9725,11 @@ CONCRETE_SYMBOLS = {
     "σ_01": r"\sigma_{01}",
     "σ_02": r"\sigma_{02}",
     "σ_1": r"\sigma_1",
+    "σ_1a": r"\sigma_{1a}",
+    "σ_1b": r"\sigma_{1b}",
     "σ_2": r"\sigma_2",
+    "σ_2a": r"\sigma_{2a}",
+    "σ_2b": r"\sigma_{2b}",
     "σ_3": r"\sigma_3",
     "σ_4": r"\sigma_4",
     "σ_4r": r"\sigma_{4r}",
@@ -9235,6 +9753,7 @@ CONCRETE_SYMBOLS = {
     "σ_cc": r"\sigma_{cc}",
     "σ_ck": r"\sigma_{ck}",
     "σ_cl": r"\sigma_{cl}",
+    "σ_cm": r"\sigma_{cm}",
     "σ_cmax": r"\sigma_{cmax}",
     "σ_cmin": r"\sigma_{cmin}",
     "σ_con": r"\sigma_{con}",
@@ -9312,6 +9831,7 @@ CONCRETE_SYMBOLS = {
     "σ_sq": r"\sigma_{sq}",
     "σ_sum": r"\sigma_{sum}",
     "σ_t": r"\sigma_t",
+    "σ_t1": r"\sigma_{t1}",
     "σ_ti": r"\sigma_{ti}",
     "σ_tl": r"\sigma_{tl}",
     "σ_tp": r"\sigma_{tp}",
@@ -9331,6 +9851,7 @@ CONCRETE_SYMBOLS = {
     "τ_cmax": r"\tau_{cmax}",
     "τ_cr": r"\tau_{cr}",
     "τ_cw": r"\tau_{cw}",
+    "τ_d": r"\tau_d",
     "τ_e": r"\tau_e",
     "τ_j": r"\tau_j",
     "τ_max": r"\tau_{max}",
@@ -9358,16 +9879,21 @@ CONCRETE_SYMBOLS = {
     "φ_2": r"\varphi_2",
     "φ_RH": r"\varphi_{RH}",
     "φ_a": r"\varphi_a",
+    "φ_b": r"\varphi_b",
     "φ_c": r"\varphi_c",
     "φ_d": r"\varphi_d",
     "φ_ef": r"\varphi_{ef}",
     "φ_h": r"\varphi_h",
+    "φ_m": r"\varphi_m",
     "φ_max": r"\varphi_{max}",
     "φ_min": r"\varphi_{min}",
+    "φ_n": r"\varphi_n",
     "φ_p": r"\varphi_p",
     "φ_s": r"\varphi_s",
     "φ_t": r"\varphi_t",
+    "φ_u": r"\varphi_u",
     "φ_w": r"\varphi_w",
+    "φ_y": r"\varphi_y",
     "φv_c": r"\varphi v_c",
     "φv_n": r"\varphi v_n",
     "χ": r"\chi",

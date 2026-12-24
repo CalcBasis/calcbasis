@@ -1,0 +1,586 @@
+calculation: mechanical/R-8706
+cases:
+- id: R-8706-V1
+  title: Concrete jacket
+  kind: hand_calculation
+  source: Hand formulas in N and mm. EN 1998-3, A.4
+  inputs:
+    shear_strength:
+      value: 450.0
+      unit: kN
+    jacket: concrete
+    yield_moment:
+      value: 520.0
+      unit: kN*m
+    yield_rotation:
+      value: 0.006
+      unit: rad
+    ultimate_rotation:
+      value: 0.031
+      unit: rad
+    shear_force:
+      value: 300.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      new_shear_strength:
+        value: 405.0
+        unit: kN
+        rel_tol: 1.0e-06
+      new_yield_moment:
+        value: 520.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      new_yield_rotation:
+        value: 0.0063
+        unit: rad
+        rel_tol: 1.0e-06
+      new_ultimate_rotation:
+        value: 0.031
+        unit: rad
+        rel_tol: 1.0e-06
+      utilization:
+        value: 74.0740741
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-8706-V2
+  title: Steel straps on a column
+  kind: hand_calculation
+  source: Hand formulas in N and mm. EN 1998-3, A.4
+  inputs:
+    shear_strength:
+      value: 150.0
+      unit: kN
+    jacket: steel
+    height:
+      value: 500.0
+      unit: mm
+    jacket_thickness:
+      value: 5.0
+      unit: mm
+    strip_width:
+      value: 50.0
+      unit: mm
+    strip_spacing:
+      value: 200.0
+      unit: mm
+    steel_strength:
+      value: 235.0
+      unit: MPa
+    shear_force:
+      value: 250.0
+      unit: kN
+    strut_angle:
+      value: 30.0
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      jacket_shear:
+        value: 254.394962
+        unit: kN
+        rel_tol: 1.0e-06
+      new_shear_strength:
+        value: 404.394962
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 61.8207503
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-8706-V3
+  title: Carbon sheet all round a column
+  kind: hand_calculation
+  source: Hand formulas in N and mm. EN 1998-3, A.4
+  inputs:
+    shear_strength:
+      value: 150.0
+      unit: kN
+    jacket: fibre_wrap
+    ultimate_rotation:
+      value: 0.018
+      unit: rad
+    shear_force:
+      value: 300.0
+      unit: kN
+    height:
+      value: 500.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+    effective_depth:
+      value: 450.0
+      unit: mm
+    jacket_thickness:
+      value: 0.334
+      unit: mm
+    fibre_modulus:
+      value: 230.0
+      unit: GPa
+    fibre_strength:
+      value: 3400.0
+      unit: MPa
+    tension_strength:
+      value: 2.2
+      unit: MPa
+    concrete_strength:
+      value: 20.0
+      unit: MPa
+    corner_radius:
+      value: 30.0
+      unit: mm
+    fibre: carbon
+  expect:
+    no_warnings: true
+    results:
+      debonding_strength:
+        value: 469.230638
+        unit: MPa
+        rel_tol: 1.0e-06
+      bond_length:
+        value: 161.695663
+        unit: mm
+        rel_tol: 1.0e-06
+      fibre_stress:
+        value: 621.056171
+        unit: MPa
+        rel_tol: 1.0e-06
+      wrap_confinement:
+        value: 0.484666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      rotation_gain:
+        value: 1.42602132
+        unit: '1'
+        rel_tol: 1.0e-06
+      new_ultimate_rotation:
+        value: 0.0256683838
+        unit: rad
+        rel_tol: 1.0e-06
+      jacket_shear:
+        value: 168.020536
+        unit: kN
+        rel_tol: 1.0e-06
+      new_shear_strength:
+        value: 318.020536
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 94.3335306
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-8706-V4
+  title: U strips on a beam
+  kind: hand_calculation
+  source: Hand formulas in N and mm. EN 1998-3, A.4
+  inputs:
+    shear_strength:
+      value: 120.0
+      unit: kN
+    jacket: fibre_u
+    height:
+      value: 600.0
+      unit: mm
+    width:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 550.0
+      unit: mm
+    jacket_thickness:
+      value: 0.167
+      unit: mm
+    strip_width:
+      value: 100.0
+      unit: mm
+    strip_spacing:
+      value: 200.0
+      unit: mm
+    fibre_modulus:
+      value: 230.0
+      unit: GPa
+    tension_strength:
+      value: 2.2
+      unit: MPa
+    shear_force:
+      value: 150.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      debonding_strength:
+        value: 925.741045
+        unit: MPa
+        rel_tol: 1.0e-06
+      bond_length:
+        value: 96.8031064
+        unit: mm
+        rel_tol: 1.0e-06
+      fibre_stress:
+        value: 859.954829
+        unit: MPa
+        rel_tol: 1.0e-06
+      jacket_shear:
+        value: 35.544083
+        unit: kN
+        rel_tol: 1.0e-06
+      new_shear_strength:
+        value: 155.544083
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 96.4356838
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-8706-V5
+  title: Strips on the sides at an angle
+  kind: hand_calculation
+  source: Hand formulas in N and mm. EN 1998-3, A.4
+  inputs:
+    shear_strength:
+      value: 120.0
+      unit: kN
+    jacket: fibre_sides
+    height:
+      value: 600.0
+      unit: mm
+    width:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 550.0
+      unit: mm
+    jacket_thickness:
+      value: 0.167
+      unit: mm
+    strip_width:
+      value: 100.0
+      unit: mm
+    strip_spacing:
+      value: 200.0
+      unit: mm
+    fibre_modulus:
+      value: 230.0
+      unit: GPa
+    tension_strength:
+      value: 2.2
+      unit: MPa
+    fibre_angle:
+      value: 60.0
+      unit: deg
+    strut_angle:
+      value: 40.0
+      unit: deg
+    debonding_factor:
+      value: 1.3
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      debonding_strength:
+        value: 1068.16274
+        unit: MPa
+        rel_tol: 1.0e-06
+      bond_length:
+        value: 96.8031064
+        unit: mm
+        rel_tol: 1.0e-06
+      fibre_stress:
+        value: 619.816846
+        unit: MPa
+        rel_tol: 1.0e-06
+      jacket_shear:
+        value: 69.0316383
+        unit: kN
+        rel_tol: 1.0e-06
+      new_shear_strength:
+        value: 189.031638
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-8706-V6
+  title: Glass wrap that the web limits
+  kind: hand_calculation
+  source: Hand formulas in N and mm. EN 1998-3, A.4
+  inputs:
+    shear_strength:
+      value: 150.0
+      unit: kN
+    jacket: fibre_wrap
+    height:
+      value: 500.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+    effective_depth:
+      value: 450.0
+      unit: mm
+    jacket_thickness:
+      value: 1.2
+      unit: mm
+    fibre_modulus:
+      value: 72.0
+      unit: GPa
+    fibre_strength:
+      value: 2000.0
+      unit: MPa
+    tension_strength:
+      value: 2.2
+      unit: MPa
+    concrete_strength:
+      value: 20.0
+      unit: MPa
+    corner_radius:
+      value: 30.0
+      unit: mm
+    fibre: glass
+    crushing_shear:
+      value: 300.0
+      unit: kN
+  expect:
+    warnings:
+    - web_crushes
+    results:
+      debonding_strength:
+        value: 138.506866
+        unit: MPa
+        rel_tol: 1.0e-06
+      bond_length:
+        value: 171.481823
+        unit: mm
+        rel_tol: 1.0e-06
+      fibre_stress:
+        value: 272.429051
+        unit: MPa
+        rel_tol: 1.0e-06
+      wrap_confinement:
+        value: 0.484666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      rotation_gain:
+        value: 1.60023621
+        unit: '1'
+        rel_tol: 1.0e-06
+      jacket_shear:
+        value: 264.801037
+        unit: kN
+        rel_tol: 1.0e-06
+      new_shear_strength:
+        value: 300.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-8706-B1
+  title: Corner radius of half the width
+  kind: boundary
+  source: Hand formulas in N and mm. EN 1998-3, A.4
+  inputs:
+    shear_strength:
+      value: 150.0
+      unit: kN
+    jacket: fibre_wrap
+    height:
+      value: 500.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+    effective_depth:
+      value: 450.0
+      unit: mm
+    jacket_thickness:
+      value: 0.334
+      unit: mm
+    fibre_modulus:
+      value: 230.0
+      unit: GPa
+    fibre_strength:
+      value: 3400.0
+      unit: MPa
+    tension_strength:
+      value: 2.2
+      unit: MPa
+    concrete_strength:
+      value: 20.0
+      unit: MPa
+    corner_radius:
+      value: 200.0
+      unit: mm
+    fibre: carbon
+  expect:
+    no_warnings: true
+    results:
+      debonding_strength:
+        value: 469.230638
+        unit: MPa
+        rel_tol: 1.0e-06
+      bond_length:
+        value: 161.695663
+        unit: mm
+        rel_tol: 1.0e-06
+      fibre_stress:
+        value: 1315.52485
+        unit: MPa
+        rel_tol: 1.0e-06
+      wrap_confinement:
+        value: 0.983333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      rotation_gain:
+        value: 2.05449031
+        unit: '1'
+        rel_tol: 1.0e-06
+      jacket_shear:
+        value: 355.902092
+        unit: kN
+        rel_tol: 1.0e-06
+      new_shear_strength:
+        value: 505.902092
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-8706-B2
+  title: Steel plate without gaps
+  kind: boundary
+  source: Hand formulas in N and mm. EN 1998-3, A.4
+  inputs:
+    shear_strength:
+      value: 150.0
+      unit: kN
+    jacket: steel
+    height:
+      value: 500.0
+      unit: mm
+    jacket_thickness:
+      value: 3.0
+      unit: mm
+    strip_width:
+      value: 100.0
+      unit: mm
+    strip_spacing:
+      value: 100.0
+      unit: mm
+    steel_strength:
+      value: 235.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      jacket_shear:
+        value: 352.5
+        unit: kN
+        rel_tol: 1.0e-06
+      new_shear_strength:
+        value: 502.5
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-8706-R1
+  title: Steel jacket without its strength
+  kind: reject
+  source: It is needed.
+  inputs:
+    shear_strength:
+      value: 150.0
+      unit: kN
+    jacket: steel
+    height:
+      value: 500.0
+      unit: mm
+    jacket_thickness:
+      value: 5.0
+      unit: mm
+    strip_width:
+      value: 50.0
+      unit: mm
+    strip_spacing:
+      value: 200.0
+      unit: mm
+  expect_error: missing_input
+- id: R-8706-R2
+  title: Corner radius above half the width
+  kind: reject
+  source: A corner cannot be rounder.
+  inputs:
+    shear_strength: &id001
+      value: 150.0
+      unit: kN
+    jacket: fibre_wrap
+    height: &id002
+      value: 500.0
+      unit: mm
+    width: &id003
+      value: 400.0
+      unit: mm
+    effective_depth: &id004
+      value: 450.0
+      unit: mm
+    jacket_thickness: &id005
+      value: 0.334
+      unit: mm
+    fibre_modulus: &id006
+      value: 230.0
+      unit: GPa
+    fibre_strength: &id007
+      value: 3400.0
+      unit: MPa
+    tension_strength: &id008
+      value: 2.2
+      unit: MPa
+    concrete_strength: &id009
+      value: 20.0
+      unit: MPa
+    corner_radius:
+      value: 210.0
+      unit: mm
+    fibre: carbon
+  expect_error: invalid_value
+- id: R-8706-R3
+  title: Strips wider than their distance
+  kind: reject
+  source: They would overlap.
+  inputs:
+    shear_strength: *id001
+    jacket: fibre_wrap
+    height: *id002
+    width: *id003
+    effective_depth: *id004
+    jacket_thickness: *id005
+    fibre_modulus: *id006
+    fibre_strength: *id007
+    tension_strength: *id008
+    concrete_strength: *id009
+    corner_radius: &id010
+      value: 30.0
+      unit: mm
+    fibre: carbon
+    strip_width:
+      value: 300.0
+      unit: mm
+    strip_spacing:
+      value: 200.0
+      unit: mm
+  expect_error: invalid_value
+- id: R-8706-R4
+  title: Very small beam with thick sheets
+  kind: reject
+  source: The bond length does not fit.
+  inputs:
+    shear_strength: *id001
+    jacket: fibre_wrap
+    height:
+      value: 100.0
+      unit: mm
+    width: *id003
+    effective_depth:
+      value: 60.0
+      unit: mm
+    jacket_thickness:
+      value: 2.0
+      unit: mm
+    fibre_modulus: *id006
+    fibre_strength: *id007
+    tension_strength: *id008
+    concrete_strength: *id009
+    corner_radius: *id010
+    fibre: carbon
+  expect_error: out_of_scope
