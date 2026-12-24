@@ -7,25 +7,22 @@ from calcbasis import CalcError, Calculation, Output, Param, Source, register
 CALC_ID = "mechanical/V-1019"
 
 GB1504 = Source(
-    title="GB 150.4-2011 压力容器 第4部分：制造、检验和验收, 6.5 壳体",
+    title="GB/T 150.4-2024 压力容器 第4部分：制造、检验和验收, 6.5 圆筒与壳体",
     license_status="method_cited",
-    note="Clauses 6.5.1 (misalignment of category A and B joints, Table 1), 6.5.2 (peaking), 6.5.4 "
-    "(straightness) and 6.5.10 (difference of diameters) were read in the public copy of the standard at "
-    "law.resource.org, which is the draft submitted for approval. The text extraction gives the five values of "
-    "Table 1 but not their cells; they are assigned by the thickness ranges so that the limits join without a "
-    "step at 12, 20, 40 and 50 mm, which is the only arrangement that does. Out-of-roundness of vessels under "
-    "external pressure (6.5.11) is read from a chart and is not included. The ASME (UG-80, UW-33) and "
-    "EN 13445-4 tolerances were not read and are not included.",
+    note="Clauses 6.5.1 (misalignment of category A and B joints, Table 1, and of clad plates), 6.5.2 (peaking), "
+    "6.5.4 (straightness) and 6.5.10 (difference of diameters) were read on 2026-12-24 in the official online "
+    "reading copy at openstd.samr.gov.cn. The separate, tighter limits that the 2011 edition had for forged-and-welded "
+    "vessels are not in this edition. Out-of-roundness of vessels under external pressure (6.5.11) is read from a "
+    "chart and is not included. The ASME (UG-80, UW-33) and EN 13445-4 tolerances were not read and are not included.",
 )
 
 JOINTS = ("A", "B")
-CONSTRUCTION = ("welded", "forged_welded")
 
 
-def misalignment_limit(thickness: float, joint: str, forged: bool) -> float:
-    """Table 1 of GB 150.4, mm. Forged-welded category B joints have their own rule."""
-    if forged and joint == "B":
-        return min(thickness / 8.0, 5.0)
+def misalignment_limit(thickness: float, joint: str, cladding: float | None = None) -> float:
+    """Table 1 of GB/T 150.4, mm, and for clad plate not more than half the cladding or 2 mm."""
+    if cladding is not None:
+        return min(misalignment_limit(thickness, joint), 0.5 * cladding, 2.0)
     if joint == "A":
         if thickness <= 12.0:
             return thickness / 4.0
@@ -39,13 +36,12 @@ def misalignment_limit(thickness: float, joint: str, forged: bool) -> float:
 
 def _formula(v, ctx):
     t, di = v["plate_thickness"], v["inside_diameter"]
-    forged = v["construction"] == "forged_welded"
     out = {
-        "misalignment_limit": misalignment_limit(t, v["joint_category"], forged),
+        "misalignment_limit": misalignment_limit(t, v["joint_category"], v["cladding_thickness"]),
         "peaking_limit": min(t / 10.0 + 2.0, 5.0),
         "template_chord": max(di / 6.0, 300.0),
     }
-    roundness = di * (0.001 if forged else 0.01)
+    roundness = 0.01 * di
     opening, distance = v["opening_diameter"], v["distance_to_opening"]
     if (opening is None) != (distance is None):
         raise CalcError(
@@ -81,10 +77,10 @@ register(
     Calculation(
         id=CALC_ID,
         name="Shell fabrication tolerances: misalignment, peaking and out-of-roundness (GB/T 150.4)",
-        version="1.0.0",
+        version="2.0.0",
         summary=(
             "Limits of GB/T 150.4 for a welded shell: offset at category A and B joints, peaking at "
-            "longitudinal joints, difference between largest and smallest inside diameter (also near an "
+            "welded joints, difference between largest and smallest inside diameter (also near an "
             "opening) and straightness, with a check of measured values."
         ),
         keywords=(
@@ -104,16 +100,17 @@ register(
             _mm("plate_thickness", "Thickness of the plate at the joint (the thinner one if they differ).", "δ_s"),
             Param(
                 "joint_category",
-                "Joint category: A (longitudinal) or B (circumferential).",
+                "Joint category: A (longitudinal) or B (circumferential). Choose B for the joint between a "
+                "hemispherical head and the shell and for butt-welded inset nozzles.",
                 kind="choice",
                 choices=JOINTS,
             ),
             _mm("inside_diameter", "Inside diameter of the shell at the section.", "D_i"),
-            Param(
-                "construction",
-                "Rolled and welded shell, or forged-and-welded vessel.",
-                kind="choice",
-                choices=CONSTRUCTION,
+            _mm(
+                "cladding_thickness",
+                "Thickness of the cladding, for clad plate only (optional).",
+                "δ_c",
+                required=False,
             ),
             _mm("opening_diameter", "Diameter of a nearby opening (optional).", "d", required=False),
             _mm(
@@ -144,7 +141,7 @@ register(
         ),
         outputs=(
             Output("misalignment_limit", "Largest offset at the joint.", "mm", "b_max"),
-            Output("peaking_limit", "Largest peaking at a longitudinal joint.", "mm", "E_max"),
+            Output("peaking_limit", "Largest peaking at a longitudinal or circumferential joint.", "mm", "E_max"),
             Output("roundness_limit", "Largest difference of inside diameters at one section.", "mm", "e_max"),
             Output("straightness_limit", "Straightness tolerance of the shell.", "mm", "ΔL_max"),
             Output("template_chord", "Chord of the template for the peaking check.", "mm", "l_t", intermediate=True),
@@ -152,15 +149,15 @@ register(
         formulas=(
             "A joints: b ≤ δ_s/4 (δ_s ≤ 12), 3 mm (12 < δ_s ≤ 50), min(δ_s/16, 10 mm) (δ_s > 50)",
             "B joints: b ≤ δ_s/4 (δ_s ≤ 20), 5 mm (20 < δ_s ≤ 40), δ_s/8 (40 < δ_s ≤ 50), min(δ_s/8, 20 mm) (δ_s > 50)",
+            "Clad plate: also b ≤ min(δ_c/2, 2 mm)",
             "E ≤ min(δ_s/10 + 2 mm, 5 mm), template chord max(D_i/6, 300 mm)",
-            "e ≤ min(1 %·D_i (0.1 % forged-welded) + 2 %·d within one opening diameter, 25 mm)",
+            "e ≤ min(1 %·D_i + 2 %·d within one opening diameter, 25 mm)",
             "ΔL ≤ L/1000; vertical shells over 30 m: 0.5·L/1000 + 15 mm",
         ),
         assumptions=("Internal pressure vessel; where plates differ in thickness the offset excludes the difference.",),
         limitations=(
-            "Out-of-roundness of vessels under external pressure follows a chart of the standard and is not "
-            "covered; nor are clad plates, whose offset is limited by the cladding.",
-            "GB/T 150.4 only; ASME and EN fabrication tolerances are not included.",
+            "Out-of-roundness of vessels under external pressure follows a chart of the standard and is not covered.",
+            "GB/T 150.4-2024 only; ASME and EN fabrication tolerances are not included.",
         ),
         sources=(GB1504,),
         related=("mechanical/V-2013", "mechanical/V-1005", "mechanical/V-2007"),

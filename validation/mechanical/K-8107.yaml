@@ -1,0 +1,339 @@
+calculation: mechanical/K-8107
+cases:
+- id: K-8107-V1
+  title: 40 ft container with cargo off center
+  kind: cross_check
+  source: Stiff plate on four springs, solved for the least energy, and arm mass in 200 000 slices, in the script
+    of this page.
+  inputs:
+    container_mass:
+      value: 30.48
+      unit: t
+    load_factor:
+      value: 1.2
+      unit: '1'
+    lock_length:
+      value: 11.985
+      unit: m
+    lock_width:
+      value: 2.259
+      unit: m
+    offset_along:
+      value: 0.9
+      unit: m
+    offset_across:
+      value: 0.1
+      unit: m
+    uneven_factor:
+      value: 1.25
+      unit: '1'
+    hanger_distance:
+      value: 4.8
+      unit: m
+    arm_mass:
+      value: 1.5
+      unit: t
+    shank_diameter:
+      value: 45.0
+      unit: mm
+    head_area:
+      value: 28.0
+      unit: cm**2
+    arm_modulus:
+      value: 5200.0
+      unit: cm**3
+    lock_limit:
+      value: 300.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      load_force:
+        value: 358.68803
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_lock:
+        value: 138.848415
+        unit: kN
+        rel_tol: 1.0e-06
+      least_lock:
+        value: 68.2652832
+        unit: kN
+        rel_tol: 1.0e-06
+      end_force:
+        value: 206.279287
+        unit: kN
+        rel_tol: 1.0e-06
+      arm_moment:
+        value: 767.48113
+        unit: kN*m
+        rel_tol: 1.0e-06
+      lock_stress:
+        value: 87.3023668
+        unit: MPa
+        rel_tol: 1.0e-06
+      diagonal_lock:
+        value: 179.344015
+        unit: kN
+        rel_tol: 1.0e-06
+      head_pressure:
+        value: 49.5887197
+        unit: MPa
+        rel_tol: 1.0e-06
+      arm_stress:
+        value: 147.592525
+        unit: MPa
+        rel_tol: 1.0e-06
+      lock_utilization:
+        value: 46.282805
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-8107-V2
+  title: 20 ft container
+  kind: cross_check
+  source: Stiff plate on four springs, solved for the least energy, and arm mass in 200 000 slices, in the script
+    of this page.
+  inputs:
+    container_mass:
+      value: 30.48
+      unit: t
+    load_factor:
+      value: 1.2
+      unit: '1'
+    lock_length:
+      value: 5.853
+      unit: m
+    lock_width:
+      value: 2.259
+      unit: m
+    offset_along:
+      value: 0.4
+      unit: m
+    offset_across:
+      value: 0.1
+      unit: m
+    uneven_factor:
+      value: 1.25
+      unit: '1'
+    hanger_distance:
+      value: 3.0
+      unit: m
+    arm_mass:
+      value: 1.5
+      unit: t
+    shank_diameter:
+      value: 45.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      load_force:
+        value: 358.68803
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_lock:
+        value: 137.334562
+        unit: kN
+        rel_tol: 1.0e-06
+      least_lock:
+        value: 69.4763656
+        unit: kN
+        rel_tol: 1.0e-06
+      end_force:
+        value: 203.857122
+        unit: kN
+        rel_tol: 1.0e-06
+      arm_moment:
+        value: 301.294074
+        unit: kN*m
+        rel_tol: 1.0e-06
+      lock_stress:
+        value: 86.3505161
+        unit: MPa
+        rel_tol: 1.0e-06
+      diagonal_lock:
+        value: 179.344015
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-8107-V3
+  title: Weak locks
+  kind: cross_check
+  source: Stiff plate on four springs, solved for the least energy, and arm mass in 200 000 slices, in the script
+    of this page.
+  inputs:
+    container_mass:
+      value: 30.48
+      unit: t
+    load_factor:
+      value: 1.2
+      unit: '1'
+    lock_length:
+      value: 11.985
+      unit: m
+    lock_width:
+      value: 2.259
+      unit: m
+    offset_along:
+      value: 0.9
+      unit: m
+    offset_across:
+      value: 0.1
+      unit: m
+    uneven_factor:
+      value: 1.25
+      unit: '1'
+    hanger_distance:
+      value: 4.8
+      unit: m
+    arm_mass:
+      value: 1.5
+      unit: t
+    shank_diameter:
+      value: 45.0
+      unit: mm
+    lock_limit:
+      value: 120.0
+      unit: kN
+  expect:
+    warnings:
+    - lock_overloaded
+    results:
+      load_force:
+        value: 358.68803
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_lock:
+        value: 138.848415
+        unit: kN
+        rel_tol: 1.0e-06
+      least_lock:
+        value: 68.2652832
+        unit: kN
+        rel_tol: 1.0e-06
+      end_force:
+        value: 206.279287
+        unit: kN
+        rel_tol: 1.0e-06
+      arm_moment:
+        value: 767.48113
+        unit: kN*m
+        rel_tol: 1.0e-06
+      lock_stress:
+        value: 87.3023668
+        unit: MPa
+        rel_tol: 1.0e-06
+      diagonal_lock:
+        value: 179.344015
+        unit: kN
+        rel_tol: 1.0e-06
+      lock_utilization:
+        value: 115.707013
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-8107-B1
+  title: Cargo in the middle
+  kind: boundary
+  source: Every lock takes a quarter of the load.
+  inputs:
+    container_mass:
+      value: 30.48
+      unit: t
+    lock_length:
+      value: 11.985
+      unit: m
+    lock_width:
+      value: 2.259
+      unit: m
+    hanger_distance:
+      value: 4.8
+      unit: m
+    shank_diameter:
+      value: 45.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      largest_lock:
+        value: 74.726673
+        unit: kN
+        rel_tol: 1.0e-06
+      least_lock:
+        value: 74.726673
+        unit: kN
+        rel_tol: 1.0e-06
+      end_force:
+        value: 149.453346
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-8107-R1
+  title: Center of mass far off
+  kind: reject
+  source: One lock would have to push.
+  inputs:
+    container_mass:
+      value: 30.48
+      unit: t
+    load_factor:
+      value: 1.2
+      unit: '1'
+    lock_length:
+      value: 11.985
+      unit: m
+    lock_width:
+      value: 2.259
+      unit: m
+    offset_along:
+      value: 5.0
+      unit: m
+    offset_across:
+      value: 0.3
+      unit: m
+    uneven_factor:
+      value: 1.25
+      unit: '1'
+    hanger_distance:
+      value: 4.8
+      unit: m
+    arm_mass:
+      value: 1.5
+      unit: t
+    shank_diameter:
+      value: 45.0
+      unit: mm
+  expect_error: out_of_scope
+- id: K-8107-R2
+  title: Hangers beyond the locks
+  kind: reject
+  source: The spreader is 11.985 m long.
+  inputs:
+    container_mass:
+      value: 30.48
+      unit: t
+    load_factor:
+      value: 1.2
+      unit: '1'
+    lock_length:
+      value: 11.985
+      unit: m
+    lock_width:
+      value: 2.259
+      unit: m
+    offset_along:
+      value: 0.9
+      unit: m
+    offset_across:
+      value: 0.1
+      unit: m
+    uneven_factor:
+      value: 1.25
+      unit: '1'
+    hanger_distance:
+      value: 12.5
+      unit: m
+    arm_mass:
+      value: 1.5
+      unit: t
+    shank_diameter:
+      value: 45.0
+      unit: mm
+  expect_error: invalid_value

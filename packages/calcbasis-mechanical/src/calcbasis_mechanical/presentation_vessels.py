@@ -1113,6 +1113,7 @@ VESSELS = {
             r"\min(\delta_s/16,\ 10\ \text{mm})\ (\delta_s > 50)",
             r"\text{B: } b \le \delta_s/4\ (\delta_s \le 20),\ 5\ \text{mm}\ (20 < \delta_s \le 40),\ "
             r"\delta_s/8\ (40 < \delta_s \le 50),\ \min(\delta_s/8,\ 20\ \text{mm})\ (\delta_s > 50)",
+            r"\text{Clad plate: } b \le \min(\delta_c/2,\ 2\ \text{mm})",
             r"E \le \min(\delta_s/10 + 2\ \text{mm},\ 5\ \text{mm}),\quad l_t = \max(D_i/6,\ 300\ \text{mm})",
             r"e \le \min(0.01\,D_i + 0.02\,d,\ 25\ \text{mm})",
             r"\Delta L \le L/1000;\quad \Delta L \le 0.5\,L/1000 + 15\ \text{mm}\ (\text{vertical},\ L > 30\ "
@@ -1142,8 +1143,8 @@ VESSELS = {
             "requirements."
         ),
         "formulas_latex": [
-            r"\text{PWHT if } \delta > \delta_{lim}(\text{steel, preheat, } T)\ \text{or stress corrosion or "
-            r"toxic medium}",
+            r"\text{PWHT if } \delta_{PWHT} > \delta_{lim}(\text{steel, preheat, } T)\ \text{or stress corrosion or "
+            r"extremely toxic medium}",
         ],
     },
     "mechanical/V-1022": {
@@ -1157,6 +1158,7 @@ VESSELS = {
         "formulas_latex": [
             r"x_{NDT} = 1\ \text{(any condition of 10.3.1)};\quad \text{otherwise } 0.2\ (0.5\ \text{low "
             r"temperature}),\ l \ge 250\ \text{mm}",
+            r"x_2 = 0.2\ (R_m > 540\ \text{MPa},\ \delta > 20\ \text{mm});\quad \text{otherwise } 0",
         ],
     },
     "mechanical/V-1102": {

@@ -1,0 +1,237 @@
+calculation: mechanical/R-2101
+cases:
+- id: R-2101-V1
+  title: Beam of 250 × 600 mm
+  kind: hand_calculation
+  source: 'GB/T 50010, 6.3.1-1: 0.25·14.3·250·560 = 500.5 kN.'
+  inputs:
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    shear:
+      value: 400.0
+      unit: kN
+    concrete: C30
+  expect:
+    no_warnings: true
+    results:
+      shear_limit:
+        value: 500.5
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 79.9200799
+        unit: percent
+        rel_tol: 1.0e-06
+      web_ratio:
+        value: 2.24
+        unit: '1'
+        rel_tol: 1.0e-06
+      section_factor:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_width:
+        value: 199.8002
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2101-V2
+  title: I-beam with a thin web
+  kind: hand_calculation
+  source: h_w/b = 850/160 = 5.31, between 4 and 6.
+  inputs:
+    width:
+      value: 160.0
+      unit: mm
+    height:
+      value: 1200.0
+      unit: mm
+    effective_depth:
+      value: 1120.0
+      unit: mm
+    shear:
+      value: 700.0
+      unit: kN
+    flange_width:
+      value: 400.0
+      unit: mm
+    flange_height:
+      value: 150.0
+      unit: mm
+    tension_flange_width:
+      value: 400.0
+      unit: mm
+    tension_flange_height:
+      value: 200.0
+      unit: mm
+    concrete: C40
+  expect:
+    no_warnings: true
+    results:
+      web_height:
+        value: 850.0
+        unit: mm
+        rel_tol: 1.0e-06
+      section_factor:
+        value: 0.2171875
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_limit:
+        value: 743.372
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-2101-V3
+  title: Strong concrete, web too thin
+  kind: cross_check
+  source: β_c = 0.9333 for C60; the least width by bisection.
+  inputs:
+    width:
+      value: 200.0
+      unit: mm
+    height:
+      value: 1200.0
+      unit: mm
+    effective_depth:
+      value: 1140.0
+      unit: mm
+    shear:
+      value: 1500.0
+      unit: kN
+    concrete: C60
+  expect:
+    warnings:
+    - section_too_small
+    results:
+      crushing_factor:
+        value: 0.933333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      section_factor:
+        value: 0.2075
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_width:
+        value: 227.898643
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2101-B1
+  title: Ratio of six and more
+  kind: boundary
+  source: 0.2·14.3·150·960 = 411.84 kN.
+  inputs:
+    width:
+      value: 150.0
+      unit: mm
+    height:
+      value: 1000.0
+      unit: mm
+    effective_depth:
+      value: 960.0
+      unit: mm
+    concrete: C30
+  expect:
+    results:
+      section_factor:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_limit:
+        value: 411.84
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-2101-B2
+  title: Ratio of exactly four
+  kind: boundary
+  source: 0.25·14.3·200·800 = 572 kN.
+  inputs:
+    width:
+      value: 200.0
+      unit: mm
+    height:
+      value: 850.0
+      unit: mm
+    effective_depth:
+      value: 800.0
+      unit: mm
+    concrete: C30
+  expect:
+    results:
+      section_factor:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_limit:
+        value: 572.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-2101-B3
+  title: Raised factor of a T-beam
+  kind: boundary
+  source: 'Note 1: 0.3·14.3·200·560.'
+  inputs:
+    width:
+      value: 200.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    flange_width:
+      value: 800.0
+      unit: mm
+    flange_height:
+      value: 80.0
+      unit: mm
+    concrete: C30
+    raised_limit: 'yes'
+  expect:
+    results:
+      section_factor:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_limit:
+        value: 480.48
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-2101-R1
+  title: Raised factor for a rectangle
+  kind: reject
+  source: Note 1 names T- and I-sections only.
+  inputs:
+    width:
+      value: 200.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    concrete: C30
+    raised_limit: 'yes'
+  expect_error: out_of_scope
+- id: R-2101-R2
+  title: Effective depth equal to the height
+  kind: reject
+  source: h_0 must be below h.
+  inputs:
+    width:
+      value: 200.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 600.0
+      unit: mm
+    concrete: C30
+  expect_error: invalid_value

@@ -13,6 +13,7 @@ LaTeX here must render in KaTeX (CI runs scripts/check_katex.mjs over catalog.js
 from __future__ import annotations
 
 from .presentation_aluminium import ALUMINIUM, ALUMINIUM_GROUPS, ALUMINIUM_SYMBOLS
+from .presentation_concrete import CONCRETE_GROUPS, CONCRETE_SYMBOLS, CONCRETES
 from .presentation_cranes import CRANE_GROUPS, CRANE_SYMBOLS, CRANES
 from .presentation_fluidpower import FLUID_POWER, FLUID_POWER_GROUPS, FLUID_POWER_SYMBOLS
 from .presentation_foundations import FOUNDATION_GROUPS, FOUNDATION_SYMBOLS, FOUNDATIONS
@@ -6307,6 +6308,8 @@ GROUPS.update(PROCESS_GROUPS)
 SYMBOLS.update({k: v for k, v in PROCESS_SYMBOLS.items() if k not in SYMBOLS})
 CALCULATIONS.update(FOUNDATIONS)
 GROUPS.update(FOUNDATION_GROUPS)
+CALCULATIONS.update(CONCRETES)
+GROUPS.update(CONCRETE_GROUPS)
 CALCULATIONS.update(TANKS)
 GROUPS.update(TANK_GROUPS)
 CALCULATIONS.update(ALUMINIUM)
@@ -6322,6 +6325,7 @@ SYMBOLS.update({k: v for k, v in CRANE_SYMBOLS.items() if k not in SYMBOLS})
 SYMBOLS.update({k: v for k, v in TANK_SYMBOLS.items() if k not in SYMBOLS})
 SYMBOLS.update({k: v for k, v in FOUNDATION_SYMBOLS.items() if k not in SYMBOLS})
 SYMBOLS.update({k: v for k, v in ALUMINIUM_SYMBOLS.items() if k not in SYMBOLS})
+SYMBOLS.update({k: v for k, v in CONCRETE_SYMBOLS.items() if k not in SYMBOLS})
 CALCULATIONS.update(UNITOPS)
 GROUPS.update(UNITOPS_GROUPS)
 SYMBOLS.update({k: v for k, v in UNITOPS_SYMBOLS.items() if k not in SYMBOLS})

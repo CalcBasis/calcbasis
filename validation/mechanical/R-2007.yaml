@@ -1,0 +1,224 @@
+calculation: mechanical/R-2007
+cases:
+- id: R-2007-V1
+  title: T-beam of 300 × 800 mm
+  kind: hand_calculation
+  source: 'GB/T 50010, 9.2.13: h_w = 740 − 120 = 620 mm, 0.1 % of 300·620 = 186 mm², three gaps of at most 200 mm are too few, so four.'
+  inputs:
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 800.0
+      unit: mm
+    effective_depth:
+      value: 740.0
+      unit: mm
+    bar_diameter:
+      value: 12.0
+      unit: mm
+    flange_width:
+      value: 1500.0
+      unit: mm
+    flange_height:
+      value: 120.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      web_height:
+        value: 620.0
+        unit: mm
+        rel_tol: 1.0e-06
+      steel_per_side:
+        value: 186.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bars_per_side:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bars_by_area:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bars_by_spacing:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      spacing:
+        value: 155.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2007-V2
+  title: Wide beam where the area decides
+  kind: hand_calculation
+  source: 0.1 % of 600·640 = 384 mm² are five bars of 10 mm.
+  inputs:
+    width:
+      value: 600.0
+      unit: mm
+    height:
+      value: 700.0
+      unit: mm
+    effective_depth:
+      value: 640.0
+      unit: mm
+    bar_diameter:
+      value: 10.0
+      unit: mm
+  expect:
+    results:
+      steel_per_side:
+        value: 384.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bars_per_side:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      spacing:
+        value: 106.666667
+        unit: mm
+        rel_tol: 1.0e-06
+      chosen_steel:
+        value: 392.699082
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-2007-V3
+  title: Beam with a thick cover
+  kind: hand_calculation
+  source: '9.2.15: 1 % of a cover of 60 mm is 600 mm²/m; wires of 8 mm every 84 mm.'
+  inputs:
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 900.0
+      unit: mm
+    effective_depth:
+      value: 820.0
+      unit: mm
+    bar_diameter:
+      value: 12.0
+      unit: mm
+    cover:
+      value: 60.0
+      unit: mm
+    mesh_diameter:
+      value: 8.0
+      unit: mm
+  expect:
+    results:
+      mesh_steel:
+        value: 600.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      mesh_spacing:
+        value: 83.7758041
+        unit: mm
+        rel_tol: 1.0e-06
+      mesh_height:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bars_per_side:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-2007-B1
+  title: Web of 450 mm
+  kind: boundary
+  source: The rule starts at 450 mm.
+  inputs:
+    width:
+      value: 200.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 450.0
+      unit: mm
+    bar_diameter:
+      value: 10.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      steel_per_side:
+        value: 90.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bars_per_side:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-2007-B2
+  title: Web just below 450 mm
+  kind: boundary
+  source: No side bars are asked for.
+  inputs:
+    width:
+      value: 200.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 449.0
+      unit: mm
+    bar_diameter:
+      value: 10.0
+      unit: mm
+  expect:
+    warnings:
+    - not_required
+    results:
+      steel_per_side:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      bars_per_side:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: R-2007-R1
+  title: Effective depth above the height
+  kind: reject
+  source: h_0 must be below h.
+  inputs:
+    width:
+      value: 200.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 510.0
+      unit: mm
+    bar_diameter:
+      value: 10.0
+      unit: mm
+  expect_error: invalid_value
+- id: R-2007-R2
+  title: Flange without thickness
+  kind: reject
+  source: Both sizes belong together.
+  inputs:
+    width:
+      value: 200.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 450.0
+      unit: mm
+    bar_diameter:
+      value: 10.0
+      unit: mm
+    flange_width:
+      value: 600.0
+      unit: mm
+  expect_error: missing_input

@@ -3459,12 +3459,14 @@ def test_vessels_batch_36_independent_checks():
 
     for joint, edges in (("A", (12.0, 50.0)), ("B", (20.0, 40.0, 50.0))):
         for edge in edges:
-            below = misalignment_limit(edge, joint, False)
-            above = misalignment_limit(edge + 1.0e-6, joint, False)
+            below = misalignment_limit(edge, joint)
+            above = misalignment_limit(edge + 1.0e-6, joint)
             assert above == pytest.approx(below, rel=0.05), (joint, edge)
-    assert misalignment_limit(200.0, "A", False) == 10.0
-    assert misalignment_limit(200.0, "B", False) == 20.0
-    assert misalignment_limit(60.0, "B", True) == 5.0
+    assert misalignment_limit(200.0, "A") == 10.0
+    assert misalignment_limit(200.0, "B") == 20.0
+    assert misalignment_limit(60.0, "B", 3.0) == 1.5
+    assert misalignment_limit(60.0, "B", 6.0) == 2.0
+    assert misalignment_limit(4.0, "A", 6.0) == 1.0
 
     # V-1021: every steel group of the table, at a thickness just above and just below its limit.
     from calcbasis_mechanical.vessels.v1021_pwht_requirement import GROUPS
@@ -3487,7 +3489,8 @@ def test_vessels_batch_36_independent_checks():
         "design_pressure": "1.0 MPa",
         "pressure_test": "hydraulic",
         "joint_coefficient": 0.85,
-        "internal_inspection": "possible",
+        "design_documents": "not_specified",
+        "welding": "other",
         "toxicity": "moderate",
         "service": "not_low_temperature",
         "design_temperature": "100 degC",
@@ -3499,15 +3502,15 @@ def test_vessels_batch_36_independent_checks():
         {"vessel_category": "III", "design_pressure": "1.6 MPa"},
         {"pressure_test": "pneumatic_or_combined"},
         {"joint_coefficient": 1.0},
-        {"internal_inspection": "not_possible"},
+        {"design_documents": "full_examination_specified"},
+        {"welding": "flux_cored_wire"},
         {"toxicity": "extreme"},
         {"service": "low_temperature_vessel", "design_temperature": "-41 degC"},
         {"service": "low_temperature_vessel", "design_temperature": "-30 degC", "joint_thickness": "26 mm"},
         {"joint_thickness": "31 mm"},
-        {"steel_group": "18mnmonbr_13mnnimor_12mnnivr", "joint_thickness": "21 mm"},
-        {"steel_group": "15crmor_14cr1mor_08ni3dr_duplex", "joint_thickness": "17 mm"},
+        {"steel_group": "15crmor_14cr1mor_duplex", "joint_thickness": "17 mm"},
         {"steel_group": "ferritic_stainless_or_other_crmo"},
-        {"steel_group": "low_alloy_rm_540_or_more"},
+        {"steel_group": "low_alloy_rm_over_540"},
     ):
         assert _run("V-1022", **{**base, **change})["full_examination"] == 1.0, change
     assert _run("V-1022", **{**base, "vessel_category": "III"})["full_examination"] == 0.0

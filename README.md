@@ -80,15 +80,15 @@ Numbers from the catalog on 2026-12-23. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **3,729** in total: 3,261 open source, 468 closed source in the hosted service |
-| **Verification cases** | **22,027**: 1,741 from published literature, 8,974 hand calculations, 1,379 cross-checks, 4,368 boundary and 5,565 reject cases |
-| **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
+| **Calculations** | **3,841** in total: 3,298 open source, 543 closed source in the hosted service |
+| **Verification cases** | **22,217**: 1,740 from published literature, 9,041 hand calculations, 1,408 cross-checks, 4,419 boundary and 5,609 reject cases |
+| **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
-| **Errata** | 14 confirmed errors, all fixed and [logged in public](ERRATA.md) |
+| **Errata** | 21 confirmed errors, all fixed and [logged in public](ERRATA.md) |
 
 ## What it covers
 
-Fourteen areas of mechanical, process-equipment, fluid power and structural engineering. Each group links to its pages on
+Fifteen areas of mechanical, process-equipment, fluid power and structural engineering. Each group links to its pages on
 [calcbasis.com](https://calcbasis.com/calculations/), where every calculation shows its inputs, formulas,
 limits, sources and a worked case.
 
@@ -176,7 +176,7 @@ vortex-induced vibration of stacks, seismic sloshing and lifting lugs.
 </details>
 
 <details>
-<summary><b>🏭 Storage tanks</b> · 93 open, more being added</summary>
+<summary><b>🏭 Storage tanks</b> · 97 open, more being added</summary>
 
 <br>
 
@@ -192,7 +192,7 @@ vortex-induced vibration of stacks, seismic sloshing and lifting lugs.
 | [Tanks under vacuum and flood](https://calcbasis.com/calculations/mechanical/tank-vacuum/) | 4 |
 | [Tanks in earthquakes](https://calcbasis.com/calculations/mechanical/tank-seismic/) | 12 |
 | [Inspection and repair of tanks](https://calcbasis.com/calculations/mechanical/tank-inspection/) | 10 |
-| [Heat and evaporation of tanks](https://calcbasis.com/calculations/mechanical/tank-heat/) | 1 |
+| [Heat and evaporation of tanks](https://calcbasis.com/calculations/mechanical/tank-heat/) | 5 |
 | [Dikes and tank spacing](https://calcbasis.com/calculations/mechanical/tank-yards/) | 2 |
 | [Small and buried tanks](https://calcbasis.com/calculations/mechanical/tank-shop-built/) | 3 |
 | [Silos and bins](https://calcbasis.com/calculations/mechanical/silos/) | 2 |
@@ -214,23 +214,24 @@ layout, roof loads and their combinations, wind girders as walkways, ringwall fo
 tolerances and uplift, and silo wall pressure by Janssen (IS 9178). Bottom plate layout, rolling
 ladders, anchor straps, storage spheres, dike volume and tank spacing (29 CFR 1910.106), small tanks to UL 142, and buried
 tanks against floating. Cheapest diameter and height, cycle life of hot tank bottoms (API 650, Appendix M),
-automatic bleeder vents, the boil-off of cold tanks, and hopper pressures (EN 1991-4).
+automatic bleeder vents, the boil-off of cold tanks, and hopper pressures (EN 1991-4). Evaporation losses of fixed and
+floating roof tanks, true vapour pressure and tank temperatures to AP-42 (June 2026).
 
 </details>
 
 <details>
-<summary><b>🪝 Cranes</b> · 119 open, more being added</summary>
+<summary><b>🪝 Cranes</b> · 127 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Crane duty and loads](https://calcbasis.com/calculations/mechanical/crane-loads/) | 13 |
-| [Crane strength and buckling](https://calcbasis.com/calculations/mechanical/crane-members/) | 12 |
-| [Crane girders and wheel loads](https://calcbasis.com/calculations/mechanical/crane-girders/) | 25 |
-| [Booms, jibs and ropes of cranes](https://calcbasis.com/calculations/mechanical/crane-booms/) | 29 |
+| [Crane duty and loads](https://calcbasis.com/calculations/mechanical/crane-loads/) | 14 |
+| [Crane strength and buckling](https://calcbasis.com/calculations/mechanical/crane-members/) | 15 |
+| [Crane girders and wheel loads](https://calcbasis.com/calculations/mechanical/crane-girders/) | 26 |
+| [Booms, jibs and ropes of cranes](https://calcbasis.com/calculations/mechanical/crane-booms/) | 30 |
 | [Tower crane masts and ties](https://calcbasis.com/calculations/mechanical/crane-towers/) | 19 |
-| [Crane stability and supports](https://calcbasis.com/calculations/mechanical/crane-stability/) | 21 |
+| [Crane stability and supports](https://calcbasis.com/calculations/mechanical/crane-stability/) | 23 |
 
 Group of a crane from its loads and lifts (ISO 4301-1), side forces from skewing, buffers and end stops, wind in service on
 the crane, its hook load, girders, frames and lattice towers with shielding (ISO 4302), wheel loads of bridge cranes,
@@ -260,6 +261,8 @@ Slewing inertia, decay of girder vibration, turning a jib by hand, luffing tower
 a load, slewing columns and roller turntables, from statics and dynamics.
 Side movement of gantries, articulated jibs, flat-top jibs, tower heads, two ship derricks on one hook, floating cranes,
 storm anchor pins and hook blocks, from statics.
+Lower cross beams of gantries, stays of quay cranes, spring rail clamps, wheel slip, wheel loads per metre of quay, drum
+supports, container spreaders and strain gauge readings, from statics and elasticity.
 
 </details>
 
@@ -291,7 +294,7 @@ crane runway beams (EN 1993-6), stainless steel (EN 1993-1-4) and fire design (E
 </details>
 
 <details>
-<summary><b>🪟 Aluminium structures</b> · 259 open, more being added</summary>
+<summary><b>🪟 Aluminium structures</b> · 259 open, 31 hosted, more being added</summary>
 
 <br>
 
@@ -366,6 +369,25 @@ GB 55003-2021.
 </details>
 
 <details>
+<summary><b>🏢 Concrete structures</b> · 17 open, more being added</summary>
+
+<br>
+
+| Group | Open |
+| --- | ---: |
+| [Analysis of concrete beams and frames](https://calcbasis.com/calculations/mechanical/concrete-analysis/) | 1 |
+| [Concrete beams in bending](https://calcbasis.com/calculations/mechanical/concrete-bending/) | 5 |
+| [Concrete beams in shear](https://calcbasis.com/calculations/mechanical/concrete-shear/) | 4 |
+| [Concrete beams in torsion](https://calcbasis.com/calculations/mechanical/concrete-torsion/) | 4 |
+| [Cracks and deflection of concrete beams](https://calcbasis.com/calculations/mechanical/concrete-cracks/) | 3 |
+
+Reinforced concrete beams to GB/T 50010-2010 (2024 edition): the flange width of T-beams, bending of rectangular, T- and
+I-sections, the limit depth of the compressed zone, number and gaps of the bars, side bars, shear and stirrups, hanger
+steel, torsion alone and together with bending and shear, crack width, stiffness and long-term deflection.
+
+</details>
+
+<details>
 <summary><b>🌬️ Loads</b> · 7 open, more being checked</summary>
 
 <br>
@@ -383,7 +405,7 @@ and Chinese codes. Snow, seismic and imposed loads follow.
 </details>
 
 <details>
-<summary><b>⚙️ Machine elements</b> · 410 open, more being added</summary>
+<summary><b>⚙️ Machine elements</b> · 411 open, more being added</summary>
 
 <br>
 
@@ -401,7 +423,7 @@ and Chinese codes. Snow, seismic and imposed loads follow.
 | [Cylindrical gears](https://calcbasis.com/calculations/mechanical/cylindrical-gears/) | 40 |
 | [Gear measurement](https://calcbasis.com/calculations/mechanical/gear-measurement/) | 5 |
 | [Gear trains and planetary gears](https://calcbasis.com/calculations/mechanical/gear-trains/) | 15 |
-| [Bevel and worm gears](https://calcbasis.com/calculations/mechanical/bevel-worm-gears/) | 9 |
+| [Bevel and worm gears](https://calcbasis.com/calculations/mechanical/bevel-worm-gears/) | 10 |
 | [Belt drives](https://calcbasis.com/calculations/mechanical/belt-drives/) | 19 |
 | [Chain drives](https://calcbasis.com/calculations/mechanical/chain-drives/) | 11 |
 | [Springs](https://calcbasis.com/calculations/mechanical/springs/) | 41 |
@@ -686,6 +708,7 @@ git clone https://github.com/CalcBasis/calcbasis.git
 cd calcbasis
 uv sync
 uv run pytest                                                                  # unit tests + all verification cases
+uv run pytest -n auto --dist worksteal                                         # the same tests on all processors, as in CI
 uv run python -m calcbasis.validation validation --pack calcbasis_mechanical   # verification report
 ```
 
@@ -705,7 +728,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 3,261 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 3,298 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

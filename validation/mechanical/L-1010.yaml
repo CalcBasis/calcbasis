@@ -1,0 +1,310 @@
+calculation: mechanical/L-1010
+cases:
+- id: L-1010-V1
+  title: Column with live load, snow and wind
+  kind: hand_calculation
+  source: 'NBC 2025 Table 4.1.3.2.-A case 2: 1.25·400 + 1.5·300 + 0.7·120 = 1034; the smallest is 0.9·400 - 80 in case 4.'
+  inputs:
+    dead_effect: 400
+    live_effect: 300
+    snow_effect: 120
+    wind_effect: 80
+    wind_effect_reverse: -80
+  expect:
+    warnings:
+    - edition
+    results:
+      maximum_effect:
+        value: 1034.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      maximum_combination:
+        value: 2.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      minimum_effect:
+        value: 280.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      minimum_combination:
+        value: 4.0
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-1010-V2
+  title: Roof beam under snow and uplift
+  kind: hand_calculation
+  source: 'NBC 2025 Case 3: 1.25·20 + 60 + 0.3·10 = 88; case 4: 0.9·20 - 45 = -27.'
+  inputs:
+    dead_effect: 20
+    snow_effect: 60
+    wind_effect: 10
+    wind_effect_reverse: -45
+  expect:
+    warnings:
+    - edition
+    - sign_reversal
+    results:
+      maximum_effect:
+        value: 88.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      maximum_combination:
+        value: 3.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      minimum_effect:
+        value: -27.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      minimum_combination:
+        value: 4.0
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-1010-V3
+  title: Brace force from an earthquake
+  kind: hand_calculation
+  source: 'NBC 2025 Case 5: 50 + 200 + 0.5·30 + 0.15·40 = 271 and 50 - 200 = -150.'
+  inputs:
+    dead_effect: 50
+    live_effect: 30
+    snow_effect: 40
+    seismic_effect: 200
+  expect:
+    warnings:
+    - edition
+    - sign_reversal
+    results:
+      maximum_effect:
+        value: 271.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      maximum_combination:
+        value: 5.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      minimum_effect:
+        value: -150.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      minimum_combination:
+        value: 5.0
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-1010-V4
+  title: Storage floor with snow as the principal load
+  kind: hand_calculation
+  source: 'NBC 2025 4.1.3.2.(7): case 3: 1.25·100 + 400 + (1.0 + 0.5)·80 = 645 against case 2: 125 + 120 + 280 = 525.'
+  inputs:
+    dead_effect: 100
+    storage_effect: 80
+    snow_effect: 400
+  expect:
+    warnings:
+    - edition
+    results:
+      maximum_effect:
+        value: 645.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      maximum_combination:
+        value: 3.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      minimum_effect:
+        value: 90.0
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-1010-V5
+  title: Green roof with 2 m of soil
+  kind: hand_calculation
+  source: 'NBC 2025 4.1.3.2.(8): 1 + 0.6/2 = 1.3; case 2: 1.25·100 + 1.3·200 + 1.5·50 = 460.'
+  inputs:
+    dead_effect: 100
+    soil_effect: 200
+    soil_depth: 2 m
+    live_effect: 50
+  expect:
+    warnings:
+    - edition
+    results:
+      maximum_effect:
+        value: 460.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      maximum_combination:
+        value: 2.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      minimum_effect:
+        value: 270.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      soil_factor:
+        value: 1.3
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-1010-V6
+  title: Crane column
+  kind: hand_calculation
+  source: 'NBC 2025 Table 4.1.3.2.-B case 1: 1.25·100 + 1.5·200 + 1.0·40 + 0.7·50 = 500.'
+  inputs:
+    dead_effect: 100
+    live_effect: 40
+    snow_effect: 50
+    crane_effect: 200
+    crane_effect_reverse: -60
+  expect:
+    warnings:
+    - edition
+    results:
+      maximum_effect:
+        value: 500.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      maximum_combination:
+        value: 11.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      minimum_effect:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      minimum_combination:
+        value: 11.0
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-1010-V7
+  title: Crane case with an earthquake and bumper impact
+  kind: hand_calculation
+  source: 'NBC 2025 Table 4.1.3.2.-B case 6: 100 + 300 + 80 + 0.5·40 + 0.15·50 = 507.5; case 5 gives 125 + 150.'
+  inputs:
+    dead_effect: 100
+    live_effect: 40
+    snow_effect: 50
+    crane_effect: 90
+    crane_bumper_effect: 150
+    crane_weight_effect: 80
+    seismic_effect: 300
+    seismic_effect_reverse: -100
+  expect:
+    warnings:
+    - edition
+    results:
+      maximum_effect:
+        value: 507.5
+        unit: '1'
+        rel_tol: 2.0e-06
+      maximum_combination:
+        value: 16.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      minimum_effect:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      minimum_combination:
+        value: 5.0
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-1010-V8
+  title: Basement wall moment with earth pressure
+  kind: hand_calculation
+  source: 'NBC 2025 4.1.3.2.(4), Note: case 2: 1.25·10 + 1.5·20 + 1.5·60 = 132.5.'
+  inputs:
+    dead_effect: 10
+    live_effect: 20
+    earth_pressure_effect: 60
+  expect:
+    warnings:
+    - edition
+    results:
+      maximum_effect:
+        value: 132.5
+        unit: '1'
+        rel_tol: 2.0e-06
+      maximum_combination:
+        value: 2.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      minimum_effect:
+        value: 9.0
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-1010-B1
+  title: Dead load alone
+  kind: boundary
+  source: 'NBC 2025 Case 1: 1.4·100; 0.9·100.'
+  inputs:
+    dead_effect: 100
+  expect:
+    warnings:
+    - dead_only
+    - edition
+    results:
+      maximum_effect:
+        value: 140.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      maximum_combination:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      minimum_effect:
+        value: 90.0
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-1010-B2
+  title: Saturated shallow soil alone
+  kind: boundary
+  source: 'NBC 2025 4.1.3.2.(8), (9): depth of 1.2 m keeps 1.5; case 1: 1.4·10 + 1.5·100 = 164.'
+  inputs:
+    dead_effect: 10
+    soil_effect: 100
+    soil_depth: 1.2 m
+    saturated_soil: 'yes'
+  expect:
+    warnings:
+    - dead_only
+    - edition
+    results:
+      maximum_effect:
+        value: 164.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      maximum_combination:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      soil_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-1010-B3
+  title: Deep soil
+  kind: boundary
+  source: 'NBC 2025 4.1.3.2.(8): 1 + 0.6/4 = 1.15 is raised to 1.25.'
+  inputs:
+    dead_effect: 10
+    soil_effect: 100
+    soil_depth: 4 m
+    live_effect: 100
+  expect:
+    warnings:
+    - edition
+    results:
+      soil_factor:
+        value: 1.25
+        unit: '1'
+        rel_tol: 2.0e-06
+      maximum_effect:
+        value: 287.5
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-1010-R1
+  title: Soil depth without a soil effect
+  kind: reject
+  source: NBC 2025 4.1.3.2.(8).
+  inputs:
+    dead_effect: 10
+    soil_depth: 1 m
+  expect_error: missing_input

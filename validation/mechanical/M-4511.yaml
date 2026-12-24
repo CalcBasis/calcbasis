@@ -1,0 +1,547 @@
+calculation: mechanical/M-4511
+cases:
+- id: M-4511-P1
+  title: Pinion of a published report, grade 6
+  kind: published
+  source: 'KADKRAFT report of the bevel gear pair S01 (ISO 10300, sample 1): d_T = 58.70 mm, m_mn = 3.2133 mm: 12,
+    43 and 34 µm, printed in whole micrometres.'
+  inputs:
+    mean_normal_module:
+      value: 3.2133
+      unit: mm
+    teeth:
+      value: 14
+      unit: '1'
+    mean_pitch_diameter:
+      value: 58.7
+      unit: mm
+    accuracy_grade:
+      value: 6
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      pitch_tolerance:
+        value: 12.0
+        unit: um
+        rel_tol: 0.03
+      total_pitch_tolerance:
+        value: 43.0
+        unit: um
+        rel_tol: 0.01
+      runout_tolerance:
+        value: 34.0
+        unit: um
+        rel_tol: 0.012
+- id: M-4511-P2
+  title: Wheel of the same report, grade 8
+  kind: published
+  source: 'KADKRAFT report of the bevel gear pair S01 (ISO 10300, sample 1): d_T = 151.63 mm: 26, 95 and 76 µm.'
+  inputs:
+    mean_normal_module:
+      value: 3.2133
+      unit: mm
+    teeth:
+      value: 39
+      unit: '1'
+    mean_pitch_diameter:
+      value: 151.63
+      unit: mm
+    accuracy_grade:
+      value: 8
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      pitch_tolerance:
+        value: 26.0
+        unit: um
+        rel_tol: 0.015
+      total_pitch_tolerance:
+        value: 95.0
+        unit: um
+        rel_tol: 0.004
+      runout_tolerance:
+        value: 76.0
+        unit: um
+        rel_tol: 0.005
+- id: M-4511-H1
+  title: Straight bevel gear of grade 7
+  kind: hand_calculation
+  source: 'd_T = d_m = 80 mm, m_mn = 4 mm: (0.24 + 1.2 + 5)·2√2 = 18.215 µm, (2 + 1.2 + 19)·2√2 = 62.791 µm.'
+  inputs:
+    mean_normal_module:
+      value: 4
+      unit: mm
+    teeth:
+      value: 20
+      unit: '1'
+    mean_pitch_diameter:
+      value: 80
+      unit: mm
+    accuracy_grade:
+      value: 7
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      tolerance_diameter:
+        value: 80.0
+        unit: mm
+        rel_tol: 1.0e-06
+      pitch_tolerance:
+        value: 18.2150707
+        unit: um
+        rel_tol: 1.0e-06
+      total_pitch_tolerance:
+        value: 62.7910822
+        unit: um
+        rel_tol: 1.0e-06
+      runout_tolerance:
+        value: 50.2328657
+        unit: um
+        rel_tol: 1.0e-06
+      grade_factor:
+        value: 2.82842712
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4511-H2
+  title: Pinion with a long addendum
+  kind: hand_calculation
+  source: d_T = 54.918 + (4.837 − 1.590)·cos 19.7468° = 57.974 mm by equation (2) of the standard.
+  inputs:
+    mean_normal_module:
+      value: 3.2133
+      unit: mm
+    teeth:
+      value: 14
+      unit: '1'
+    mean_pitch_diameter:
+      value: 54.918
+      unit: mm
+    accuracy_grade:
+      value: 6
+      unit: '1'
+    mean_addendum:
+      value: 4.837
+      unit: mm
+    mate_addendum:
+      value: 1.59
+      unit: mm
+    pitch_angle:
+      value: 19.7468
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      tolerance_diameter:
+        value: 57.9740598
+        unit: mm
+        rel_tol: 1.0e-06
+      pitch_tolerance:
+        value: 12.2758244
+        unit: um
+        rel_tol: 1.0e-06
+      total_pitch_tolerance:
+        value: 42.826683
+        unit: um
+        rel_tol: 1.0e-06
+      runout_tolerance:
+        value: 34.2613464
+        unit: um
+        rel_tol: 1.0e-06
+      grade_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4511-H3
+  title: Its wheel with the short addendum
+  kind: hand_calculation
+  source: d_T = 152.987 − 3.247·cos 70.2532° = 151.890 mm.
+  inputs:
+    mean_normal_module:
+      value: 3.2133
+      unit: mm
+    teeth:
+      value: 39
+      unit: '1'
+    mean_pitch_diameter:
+      value: 152.987
+      unit: mm
+    accuracy_grade:
+      value: 6
+      unit: '1'
+    mean_addendum:
+      value: 1.59
+      unit: mm
+    mate_addendum:
+      value: 4.837
+      unit: mm
+    pitch_angle:
+      value: 70.2532
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      tolerance_diameter:
+        value: 151.889955
+        unit: mm
+        rel_tol: 1.0e-06
+      pitch_tolerance:
+        value: 12.8393197
+        unit: um
+        rel_tol: 1.0e-06
+      total_pitch_tolerance:
+        value: 47.5224778
+        unit: um
+        rel_tol: 1.0e-06
+      runout_tolerance:
+        value: 38.0179822
+        unit: um
+        rel_tol: 1.0e-06
+      grade_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4511-H4
+  title: Large wheel of a mill drive, grade 9
+  kind: hand_calculation
+  source: 'd_T = 1200 mm, m_mn = 18 mm: (3.6 + 5.4 + 5)·4√2 µm and (30 + 5.4 + 19)·4√2 µm.'
+  inputs:
+    mean_normal_module:
+      value: 18
+      unit: mm
+    teeth:
+      value: 60
+      unit: '1'
+    mean_pitch_diameter:
+      value: 1200
+      unit: mm
+    accuracy_grade:
+      value: 9
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      tolerance_diameter:
+        value: 1200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      pitch_tolerance:
+        value: 79.1959595
+        unit: um
+        rel_tol: 1.0e-06
+      total_pitch_tolerance:
+        value: 307.732871
+        unit: um
+        rel_tol: 1.0e-06
+      runout_tolerance:
+        value: 246.186297
+        unit: um
+        rel_tol: 1.0e-06
+      grade_factor:
+        value: 5.65685425
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4511-X1
+  title: Two grades double the tolerance
+  kind: cross_check
+  source: 'Grade 10 against grade 8 of the report: 2 times 95.03 µm.'
+  inputs:
+    mean_normal_module:
+      value: 3.2133
+      unit: mm
+    teeth:
+      value: 39
+      unit: '1'
+    mean_pitch_diameter:
+      value: 151.63
+      unit: mm
+    accuracy_grade:
+      value: 10
+      unit: '1'
+  expect:
+    results:
+      total_pitch_tolerance:
+        value: 190.03792
+        unit: um
+        rel_tol: 1.0e-06
+- id: M-4511-B1
+  title: Smallest gear, finest grade
+  kind: boundary
+  source: '5 teeth of 1 mm: d_T = 5 mm, factor 0.5.'
+  inputs:
+    mean_normal_module:
+      value: 1
+      unit: mm
+    teeth:
+      value: 5
+      unit: '1'
+    mean_pitch_diameter:
+      value: 5
+      unit: mm
+    accuracy_grade:
+      value: 2
+      unit: '1'
+  expect:
+    results:
+      tolerance_diameter:
+        value: 5.0
+        unit: mm
+        rel_tol: 1.0e-06
+      pitch_tolerance:
+        value: 2.6575
+        unit: um
+        rel_tol: 1.0e-06
+      total_pitch_tolerance:
+        value: 9.7125
+        unit: um
+        rel_tol: 1.0e-06
+      runout_tolerance:
+        value: 7.77
+        unit: um
+        rel_tol: 1.0e-06
+      grade_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4511-B2
+  title: Largest gear, coarsest grade
+  kind: boundary
+  source: d_T = 2500 mm, m_mn = 50 mm, factor 8√2.
+  inputs:
+    mean_normal_module:
+      value: 50
+      unit: mm
+    teeth:
+      value: 50
+      unit: '1'
+    mean_pitch_diameter:
+      value: 2500
+      unit: mm
+    accuracy_grade:
+      value: 11
+      unit: '1'
+  expect:
+    results:
+      tolerance_diameter:
+        value: 2500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      pitch_tolerance:
+        value: 311.126984
+        unit: um
+        rel_tol: 1.0e-06
+      total_pitch_tolerance:
+        value: 1091.77287
+        unit: um
+        rel_tol: 1.0e-06
+      runout_tolerance:
+        value: 873.418296
+        unit: um
+        rel_tol: 1.0e-06
+      grade_factor:
+        value: 11.3137085
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4511-B3
+  title: Crown gear
+  kind: boundary
+  source: 'cos 90° = 0: the addenda do not matter.'
+  inputs:
+    mean_normal_module:
+      value: 3
+      unit: mm
+    teeth:
+      value: 50
+      unit: '1'
+    mean_pitch_diameter:
+      value: 150
+      unit: mm
+    accuracy_grade:
+      value: 5
+      unit: '1'
+    mean_addendum:
+      value: 2.0
+      unit: mm
+    mate_addendum:
+      value: 4.0
+      unit: mm
+    pitch_angle:
+      value: 90.0
+      unit: deg
+  expect:
+    results:
+      tolerance_diameter:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      pitch_tolerance:
+        value: 8.98025612
+        unit: um
+        rel_tol: 1.0e-06
+      total_pitch_tolerance:
+        value: 33.4461508
+        unit: um
+        rel_tol: 1.0e-06
+      runout_tolerance:
+        value: 26.7569206
+        unit: um
+        rel_tol: 1.0e-06
+      grade_factor:
+        value: 1.41421356
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4511-B4
+  title: Reference grade
+  kind: boundary
+  source: Grade 4 has the factor 1.
+  inputs:
+    mean_normal_module:
+      value: 5
+      unit: mm
+    teeth:
+      value: 30
+      unit: '1'
+    mean_pitch_diameter:
+      value: 150
+      unit: mm
+    accuracy_grade:
+      value: 4
+      unit: '1'
+  expect:
+    results:
+      tolerance_diameter:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      pitch_tolerance:
+        value: 6.95
+        unit: um
+        rel_tol: 1.0e-06
+      total_pitch_tolerance:
+        value: 24.25
+        unit: um
+        rel_tol: 1.0e-06
+      runout_tolerance:
+        value: 19.4
+        unit: um
+        rel_tol: 1.0e-06
+      grade_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4511-R1
+  title: Grade 12
+  kind: reject
+  source: The standard ends at grade 11.
+  inputs:
+    mean_normal_module:
+      value: 4
+      unit: mm
+    teeth:
+      value: 20
+      unit: '1'
+    mean_pitch_diameter:
+      value: 80
+      unit: mm
+    accuracy_grade:
+      value: 12
+      unit: '1'
+  expect_error: out_of_scope
+- id: M-4511-R2
+  title: Module below 1 mm
+  kind: reject
+  source: Outside the standard.
+  inputs:
+    mean_normal_module:
+      value: 0.8
+      unit: mm
+    teeth:
+      value: 20
+      unit: '1'
+    mean_pitch_diameter:
+      value: 16
+      unit: mm
+    accuracy_grade:
+      value: 6
+      unit: '1'
+  expect_error: out_of_scope
+- id: M-4511-R3
+  title: Addendum without the pitch angle
+  kind: reject
+  source: All three are needed.
+  inputs:
+    mean_normal_module:
+      value: 4
+      unit: mm
+    teeth:
+      value: 20
+      unit: '1'
+    mean_pitch_diameter:
+      value: 80
+      unit: mm
+    accuracy_grade:
+      value: 6
+      unit: '1'
+    mean_addendum:
+      value: 5.0
+      unit: mm
+    mate_addendum:
+      value: 3.0
+      unit: mm
+  expect_error: missing_input
+- id: M-4511-R4
+  title: Diameter smaller than teeth times module
+  kind: reject
+  source: 20 teeth of 4 mm need at least 80 mm; the module belongs to the middle of the face.
+  inputs:
+    mean_normal_module:
+      value: 4
+      unit: mm
+    teeth:
+      value: 20
+      unit: '1'
+    mean_pitch_diameter:
+      value: 70
+      unit: mm
+    accuracy_grade:
+      value: 6
+      unit: '1'
+  expect_error: invalid_value
+- id: M-4511-R5
+  title: Wheel larger than the standard
+  kind: reject
+  source: 2600 mm.
+  inputs:
+    mean_normal_module:
+      value: 20
+      unit: mm
+    teeth:
+      value: 130
+      unit: '1'
+    mean_pitch_diameter:
+      value: 2600
+      unit: mm
+    accuracy_grade:
+      value: 8
+      unit: '1'
+  expect_error: out_of_scope
+- id: M-4511-R6
+  title: Half a grade
+  kind: reject
+  source: Grades are whole numbers.
+  inputs:
+    mean_normal_module:
+      value: 4
+      unit: mm
+    teeth:
+      value: 20
+      unit: '1'
+    mean_pitch_diameter:
+      value: 80
+      unit: mm
+    accuracy_grade:
+      value: 6.5
+      unit: '1'
+  expect_error: invalid_value

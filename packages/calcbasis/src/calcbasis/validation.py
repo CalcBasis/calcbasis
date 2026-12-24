@@ -65,12 +65,14 @@ class CaseResult:
 def load_cases(root: Path | str) -> list[Case]:
     import yaml
 
+    # The C parser reads the same YAML several times faster; it is missing where PyYAML was built without libyaml.
+    loader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
     root = Path(root)
     files = sorted(root.rglob("*.yaml")) if root.is_dir() else [root]
     cases: list[Case] = []
     seen: set[str] = set()
     for path in files:
-        doc = yaml.safe_load(path.read_text(encoding="utf-8"))
+        doc = yaml.load(path.read_text(encoding="utf-8"), Loader=loader)
         if not isinstance(doc, dict) or "calculation" not in doc or "cases" not in doc:
             raise ValueError(f"{path}: expected top-level keys 'calculation' and 'cases'.")
         for raw in doc["cases"]:
