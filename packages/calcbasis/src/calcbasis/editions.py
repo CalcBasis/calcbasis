@@ -242,6 +242,13 @@ EDITIONS: tuple[Edition, ...] = (
         note="The 2025 edition was withdrawn again and the 2016 edition reinstated.",
     ),
     Edition(
+        "IS 1893 (Part 4):2005",
+        r"IS 1893 \(Part 4\):2005\b",
+        "IS 1893 (Part 4):2024",
+        "https://www.intertekinform.com/en-au/standards/is-1893-part-4-2024-190032_saig_bis_bis_3388960/",
+        "2026-12-23",
+    ),
+    Edition(
         "IS 3665:1966",
         r"IS 3665:1966\b",
         "IS 3665:2024",

@@ -60356,11 +60356,11 @@
     },
     {
       "id": "mechanical/G-7204",
-      "name": "Cold-formed steel section properties (GB 50018 square tubes, lipped channels and Z sections)",
-      "version": "1.0.0",
+      "name": "Cold-formed steel section properties (GB/T 50018 square tubes, lipped channels and Z sections)",
+      "version": "1.1.0",
       "tier": "cloud",
       "availability": "hosted",
-      "summary": "Area, mass, second moments of area, section moduli, radii of gyration, shear centre, torsion and warping constants of 74 cold-formed square tubes, lipped channels and Z sections from appendix B of GB 50018-2002.",
+      "summary": "Area, mass, second moments of area, section moduli, radii of gyration, shear centre, torsion and warping constants of 74 cold-formed square tubes, lipped channels and Z sections from appendix D of GB/T 50018-2025.",
       "review_status": "community_verification",
       "inputs": [
         {
@@ -60606,8 +60606,8 @@
       ],
       "formulas": [
         {
-          "text": "A, I, W, I_t, I_ω = table B.1.1 (section)",
-          "latex": "A, I, W, I_t, I_{\\omega} = \\text{table B.1.1 (section)}"
+          "text": "A, I, W, I_t, I_ω = tables D.1.1 to D.1.6 (section)",
+          "latex": "A, I, W, I_t, I_{\\omega} = \\text{tables D.1.1 to D.1.6 (section)}"
         },
         {
           "text": "m = 0.785·A",
@@ -60626,16 +60626,16 @@
         "Two printed values were corrected because they do not fit their own row: I_1 of Z140x50x20x2.5 (208.19, printed 209.19) and W_x of XZ250x75x20x2.0 (63.971, printed 63.791).",
         "The mass is computed from the area; a few printed masses differ by up to 1 %.",
         "Rectangular tubes are not in the appendix. Equal angles, plain channels and round tubes are not included here.",
-        "The tables belong to the 2002 edition. Check the maker's list for the sizes that are sold."
+        "Check the maker's list for the sizes that are sold."
       ],
       "applicability_checks": [],
       "sources": [
         {
-          "title": "GB 50018-2002, Technical code of cold-formed thin-wall steel structures",
+          "title": "GB/T 50018-2025, Standard for design of cold-formed steel structures (冷弯型钢结构技术标准)",
           "license_status": "method_cited",
-          "publisher": "Ministry of Construction of the People's Republic of China",
-          "section": "Appendix B, tables B.1.1-1, B.1.1-4, B.1.1-5 and B.1.1-6",
-          "note": "Section sizes and properties. Read from the page images on 2026-12-22. Every row was checked against the other columns and against properties computed from the sizes; two printed values that do not fit were corrected and one was left out."
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "Appendix D, tables D.1.1, D.1.4, D.1.5 and D.1.6",
+          "note": "Section sizes and properties. Read from the page images on 2026-12-23. Every row was checked against the other columns and against properties computed from the sizes; two printed values that do not fit were corrected and one was left out."
         },
         {
           "title": "Mass and radius of gyration of a section",
@@ -60649,7 +60649,7 @@
         "mechanical/G-7203"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
         "cases": 7,
@@ -60674,9 +60674,18 @@
       ],
       "group": "steel-cold-formed",
       "slug": "g-7204-gb-cold-formed-sections",
-      "guidance": "Use this when a purlin, girt or light frame is designed to GB 50018 and you need the numbers of a standard section. Pick the section by its sizes: F for square tubes, C for lipped channels, Z and XZ for Z sections with straight and sloped lips. It returns the area, mass, inertias, moduli, radii of gyration, shear centre, torsion and warping constants. Pass them on to the effective width and beam checks. It is part of the hosted service.",
-      "updated": "2026-12-22T19:45:15+00:00",
+      "guidance": "Use this when a purlin, girt or light frame is designed to GB/T 50018 and you need the numbers of a standard section. Pick the section by its sizes: F for square tubes, C for lipped channels, Z and XZ for Z sections with straight and sloped lips. It returns the area, mass, inertias, moduli, radii of gyration, shear centre, torsion and warping constants. Pass them on to the effective width and beam checks. It is part of the hosted service.",
+      "updated": "2026-12-23T23:41:18+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-23",
+          "kind": "change",
+          "summary": "The section tables follow appendix D of GB/T 50018-2025 instead of appendix B of GB 50018-2002.",
+          "reason": "GB/T 50018-2025 replaces GB 50018-2002.",
+          "effect_on_results": "None. All 74 rows were compared with the new edition and are the same.",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-22",
@@ -60685,14 +60694,14 @@
           "references": []
         }
       ],
-      "definition_fingerprint": "0f97bb94e76084c2",
+      "definition_fingerprint": "1fc5296568677230",
       "featured_case": "G-7204-V1",
       "featured_cases": [
         {
           "id": "G-7204-V1",
           "title": "Square tube 100 x 3.0",
           "kind": "hand_calculation",
-          "source": "GB 50018-2002, table B.1.1-1, row 100 x 3.0, with W = I/(h/2) = 173.12/5 = 34.62 cm³, m = 0.785·11.25 = 8.83 kg/m and i = √(173.12/11.25) = 3.92 cm.",
+          "source": "GB/T 50018-2025, table D.1.1, row 100 x 3.0, with W = I/(h/2) = 173.12/5 = 34.62 cm³, m = 0.785·11.25 = 8.83 kg/m and i = √(173.12/11.25) = 3.92 cm.",
           "inputs": {
             "section": "F100x3.0"
           },
@@ -109716,10 +109725,10 @@
     {
       "id": "mechanical/L-9009",
       "name": "Damping ratios of structures (EN 1991-1-4, GB and IS codes)",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "tier": "cloud",
       "availability": "hosted",
-      "summary": "106 damping ratios for wind, earthquake and floor vibration as printed in EN 1991-1-4, nine Chinese codes and three Indian standards, with the logarithmic decrement and the amplification at resonance.",
+      "summary": "105 damping ratios for wind, earthquake and floor vibration as printed in EN 1991-1-4, nine Chinese codes and three Indian standards, with the logarithmic decrement and the amplification at resonance.",
       "review_status": "community_verification",
       "inputs": [
         {
@@ -109815,8 +109824,7 @@
             "GB 50260 钢筋混凝土杆或拉线杆塔",
             "GB 50260 电瓷类设备（上限）",
             "GB 50032 地震，室外给水排水和燃气热力工程",
-            "IS 1893-1:2002 steel building",
-            "IS 1893-1:2002 reinforced concrete building",
+            "IS 1893-1:2016 building, any material",
             "IS 1893-4:2005 aluminium, DBE",
             "IS 1893-4:2005 aluminium, MCE",
             "IS 1893-4:2005 steel, DBE",
@@ -109829,11 +109837,11 @@
             "IS 1893-4:2005 stack, reinforced concrete, MCE",
             "IS 1893-4:2005 stack, brick or plain concrete, DBE",
             "IS 1893-4:2005 stack, brick or plain concrete, MCE",
-            "IS 1893:1984 steel structure",
-            "IS 1893:1984 concrete structure",
-            "IS 875-3:1987 wind, welded steel structure",
-            "IS 875-3:1987 wind, bolted steel structure",
-            "IS 875-3:1987 wind, reinforced concrete structure"
+            "IS 875-3:2015 wind, welded steel structure",
+            "IS 875-3:2015 wind, bolted steel structure",
+            "IS 875-3:2015 wind, reinforced concrete structure",
+            "IS 875-3:2015 wind, prestressed concrete structure",
+            "IS 875-3:2015 wind, reinforced concrete structure, peak acceleration"
           ]
         },
         {
@@ -110014,17 +110022,24 @@
           "note": "Special structures of municipal networks. Read from a public full-text copy (yuanlin8.com building code library)."
         },
         {
-          "title": "IS 1893 (Part 1):2002, IS 1893 (Part 4):2005 and IS 1893:1984, Criteria for earthquake resistant design",
+          "title": "IS 1893 (Part 1):2016, Criteria for earthquake resistant design of structures, general provisions and buildings",
           "license_status": "method_cited",
           "publisher": "Bureau of Indian Standards",
-          "section": "Part 1 7.8.2.1; Part 4 Tables 4 and 7; 1984 Appendix F",
-          "note": "Damping for earthquakes. Read from the full text published by Public Resource (law.resource.org)."
+          "section": "7.2.4",
+          "note": "Damping of buildings in an earthquake. Read from the full text published by Public Resource (law.resource.org)."
         },
         {
-          "title": "IS 875 (Part 3):1987, Code of practice for design loads, wind loads",
+          "title": "IS 1893 (Part 4):2005, Criteria for earthquake resistant design of structures, industrial structures including stack-like structures",
           "license_status": "method_cited",
           "publisher": "Bureau of Indian Standards",
-          "section": "Table 34",
+          "section": "Tables 4 and 7",
+          "note": "Damping of industrial structures and stacks. Superseded; the 2024 edition was not available. Read from the full text published by Public Resource (law.resource.org)."
+        },
+        {
+          "title": "IS 875 (Part 3):2015, Design loads (other than earthquake) for buildings and structures, wind loads",
+          "license_status": "method_cited",
+          "publisher": "Bureau of Indian Standards",
+          "section": "10.2, 10.2.1, Table 36",
           "note": "Damping for wind. Read from the full text published by Public Resource (law.resource.org)."
         }
       ],
@@ -110034,13 +110049,13 @@
         "mechanical/L-9008"
       ],
       "available_versions": [
-        "1.0.0"
+        "2.0.0"
       ],
       "verification": {
-        "cases": 8,
+        "cases": 11,
         "by_kind": {
           "boundary": 1,
-          "hand_calculation": 6,
+          "hand_calculation": 9,
           "reject": 1
         }
       },
@@ -110062,8 +110077,17 @@
       "group": "load-dynamics",
       "slug": "l-9009-damping-ratio-table",
       "guidance": "Use this to find a damping ratio for wind, earthquake or floor vibration in European, Chinese or Indian codes. Send part of the name first, such as EN wind or GB 50191, to get the names in the table. Use the value in L-9005 or L-9001. It is part of the hosted service.",
-      "updated": "2026-12-23T06:56:08+00:00",
+      "updated": "2026-12-23T23:41:18+00:00",
       "changes": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-23",
+          "kind": "change",
+          "summary": "The Indian values follow IS 1893 (Part 1):2016 clause 7.2.4 and IS 875 (Part 3):2015 clause 10.2.1 and Table 36. The rows of IS 1893 (Part 1):2002, IS 1893:1984 and IS 875 (Part 3):1987 are removed. The rows of IS 1893 (Part 4):2005 stay with a warning, because the 2024 edition was not available.",
+          "reason": "The earlier editions are superseded.",
+          "effect_on_results": "Steel buildings in an earthquake: 5 % instead of 2 %. Reinforced concrete in wind: 2.0 % instead of 1.6 %. Prestressed concrete (1.6 %) and the peak acceleration of concrete structures (1.1 %) are new. The names of the changed rows are different. European and Chinese values do not change.",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-23",
@@ -110072,7 +110096,7 @@
           "references": []
         }
       ],
-      "definition_fingerprint": "5a2d050116f2ca1c",
+      "definition_fingerprint": "a0f16c456b9b01b4",
       "featured_case": "L-9009-T1",
       "featured_cases": [
         {

@@ -1,7 +1,7 @@
 calculation: mechanical/G-7201
 cases:
 - id: G-7201-V1
-  title: Box wall b/t = 76 in uniform compression, k_1 = 1 (commentary to 5.6.3, example 2)
+  title: Box wall b/t = 76 in uniform compression, k_1 = 1 (worked example of the 2002 commentary, same formulas)
   kind: published
   source: 'b/t = 76 = 38ρ with ρ = 2: b_e/t = 25ρ = 50.'
   inputs:
@@ -14,6 +14,7 @@ cases:
   expect:
     warnings:
     - partly_effective
+    - restraint_needed
     results:
       effective_width:
         value: 50.0
@@ -200,7 +201,7 @@ cases:
 - id: G-7201-V4
   title: Channel web in bending, ψ = −0.5
   kind: hand_calculation
-  source: α = 1.15, b_c = b/1.5, k by (5.6.2-2); b_e1 = 0.4b_e.
+  source: α = 1.15, b_c = b/1.5, k by (5.6.3-2); b_e1 = 0.4b_e.
   inputs:
     thickness: 1 mm
     element_type: stiffened
@@ -211,6 +212,7 @@ cases:
   expect:
     warnings:
     - partly_effective
+    - restraint_needed
     results:
       effective_width_2:
         value: 37.1684
@@ -257,9 +259,10 @@ cases:
         unit: mm
         rel_tol: 1.0e-09
 - id: G-7201-V5
-  title: Lipped flange, uniform, σ_1 = 150 MPa, with lip check
+  title: Lipped flange, uniform compression, σ_1 = 150 MPa, with lip check
   kind: hand_calculation
-  source: 'k = 5.89 − 11.59 + 6.68 at ψ = 1; table 5.6.4 at b/t = 40: a/t = 10 ≥ 9.0.'
+  source: 'I of lip and flange about their common centroid; λ_d = 429.2 mm by (5.6.3-6); k = 1.401 by (5.6.3-3)
+    at ψ = 1; table 5.6.7 at b/t = 40: a/t = 10 ≥ 9.0.'
   inputs:
     thickness: 1 mm
     element_type: partially_stiffened_support
@@ -268,62 +271,72 @@ cases:
     control_stress: 150 MPa
     width: 40 mm
     lip_height: 10 mm
+    web_depth: 140 mm
   expect:
     warnings:
     - partly_effective
+    - restraint_needed
     results:
+      effective_width:
+        value: 30.73492157701039
+        unit: mm
+        rel_tol: 1.0e-06
       effective_width_1:
-        value: 11.1069
+        value: 12.293968630804157
         unit: mm
-        rel_tol: 1.0e-05
+        rel_tol: 1.0e-06
       effective_width_2:
-        value: 16.6604
+        value: 18.44095294620623
         unit: mm
-        rel_tol: 1.0e-05
-      ineffective_width:
-        value: 12.2327
-        unit: mm
-        rel_tol: 1.0e-05
+        rel_tol: 1.0e-06
       effective_ratio:
-        value: 27.7673
+        value: 30.73492157701039
         unit: '1'
-        rel_tol: 1.0e-05
-      lip_ratio:
-        value: 10.0
-        unit: '1'
-        rel_tol: 1.0e-05
+        rel_tol: 1.0e-06
       stress_ratio:
         value: 1.0
         unit: '1'
-        rel_tol: 1.0e-05
+        rel_tol: 1.0e-06
       alpha:
-        value: 1.0
+        value: 0.9999999999999999
         unit: '1'
-        rel_tol: 1.0e-05
+        rel_tol: 1.0e-06
       compressed_width:
         value: 40.0
         unit: mm
-        rel_tol: 1.0e-05
+        rel_tol: 1.0e-06
       buckling_factor:
-        value: 0.98
+        value: 1.4007793113377516
         unit: '1'
-        rel_tol: 1.0e-05
+        rel_tol: 1.0e-06
       restraint_factor:
         value: 1.0
         unit: '1'
-        rel_tol: 1.0e-05
+        rel_tol: 1.0e-06
       rho:
-        value: 1.1573
+        value: 1.3836178634874565
         unit: '1'
-        rel_tol: 1.0e-05
-      effective_width:
-        value: 27.76730786404113
+        rel_tol: 1.0e-06
+      ineffective_width:
+        value: 9.26507842298961
         unit: mm
-        rel_tol: 1.0e-09
+        rel_tol: 1.0e-06
+      distortional_half_wavelength:
+        value: 429.22326997379975
+        unit: mm
+        rel_tol: 1.0e-06
+      half_wavelength_used:
+        value: 429.22326997379975
+        unit: mm
+        rel_tol: 1.0e-06
+      lip_ratio:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
       min_lip_ratio:
         value: 9.0
         unit: '1'
-        rel_tol: 1.0e-09
+        rel_tol: 1.0e-06
 - id: G-7201-V6
   title: 'Unstiffened flange next to a web in tension: k_1 = k_1'' = 3.0'
   kind: hand_calculation
@@ -397,6 +410,7 @@ cases:
   expect:
     warnings:
     - partly_effective
+    - restraint_needed
     results:
       effective_width_1:
         value: 16.5622
@@ -443,9 +457,9 @@ cases:
         unit: mm
         rel_tol: 1.0e-09
 - id: G-7201-V8
-  title: Small lip below table 5.6.4
+  title: Small lip below table 5.6.7
   kind: hand_calculation
-  source: b/t = 42.5, a/t = 6 < 9.25.
+  source: b/t = 42.5, a/t = 6 < 9.25; k = 0.988 by (5.6.3-3).
   inputs:
     thickness: 1 mm
     element_type: partially_stiffened_support
@@ -454,63 +468,383 @@ cases:
     control_stress: 205 MPa
     width: 42.5 mm
     lip_height: 6 mm
+    web_depth: 140 mm
   expect:
     warnings:
     - lip_too_small
     - partly_effective
+    - restraint_needed
     results:
       effective_width:
-        value: 24.7487
+        value: 24.848150071816786
         unit: mm
-        rel_tol: 1.0e-05
+        rel_tol: 1.0e-06
       effective_width_1:
-        value: 9.89949
+        value: 9.939260028726714
         unit: mm
-        rel_tol: 1.0e-05
+        rel_tol: 1.0e-06
       effective_width_2:
-        value: 14.8492
+        value: 14.908890043090071
         unit: mm
-        rel_tol: 1.0e-05
-      ineffective_width:
-        value: 17.7513
-        unit: mm
-        rel_tol: 1.0e-05
+        rel_tol: 1.0e-06
       effective_ratio:
-        value: 24.7487
+        value: 24.848150071816786
         unit: '1'
-        rel_tol: 1.0e-05
-      lip_ratio:
-        value: 6.0
-        unit: '1'
-        rel_tol: 1.0e-05
+        rel_tol: 1.0e-06
       stress_ratio:
         value: 1.0
         unit: '1'
-        rel_tol: 1.0e-05
+        rel_tol: 1.0e-06
       alpha:
-        value: 1.0
+        value: 0.9999999999999999
         unit: '1'
-        rel_tol: 1.0e-05
+        rel_tol: 1.0e-06
       compressed_width:
         value: 42.5
         unit: mm
-        rel_tol: 1.0e-05
+        rel_tol: 1.0e-06
       buckling_factor:
-        value: 0.98
+        value: 0.9878888991864457
         unit: '1'
-        rel_tol: 1.0e-05
+        rel_tol: 1.0e-06
       restraint_factor:
         value: 1.0
         unit: '1'
-        rel_tol: 1.0e-05
+        rel_tol: 1.0e-06
       rho:
-        value: 0.989949
+        value: 0.9939260028726715
         unit: '1'
-        rel_tol: 1.0e-05
+        rel_tol: 1.0e-06
+      ineffective_width:
+        value: 17.651849928183214
+        unit: mm
+        rel_tol: 1.0e-06
+      distortional_half_wavelength:
+        value: 307.751744557374
+        unit: mm
+        rel_tol: 1.0e-06
+      half_wavelength_used:
+        value: 307.751744557374
+        unit: mm
+        rel_tol: 1.0e-06
+      lip_ratio:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
       min_lip_ratio:
         value: 9.25
         unit: '1'
-        rel_tol: 1.0e-09
+        rel_tol: 1.0e-06
+- id: G-7201-V9
+  title: Flange of a C160×60×20×2.5 in bending, restrained by its web
+  kind: hand_calculation
+  source: 'h = c = 160 mm; k = 1.261 (5.6.3-3); web at ψ_c = −1: k_c = 23.87; ξ = 0.613, k_1 = 1.277.'
+  inputs:
+    thickness: 2.5 mm
+    control_stress: 205 MPa
+    element_type: partially_stiffened_support
+    width: 60 mm
+    max_stress: 205 MPa
+    min_stress: 205 MPa
+    lip_height: 20 mm
+    adjacent_type: stiffened
+    adjacent_width: 160 mm
+    adjacent_stress_ratio: -1.0
+  expect:
+    warnings:
+    - partly_effective
+    results:
+      effective_width:
+        value: 58.42321247934988
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_width_1:
+        value: 23.369284991739953
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_width_2:
+        value: 35.053927487609926
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_ratio:
+        value: 23.369284991739953
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      alpha:
+        value: 0.9999999999999999
+        unit: '1'
+        rel_tol: 1.0e-06
+      compressed_width:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-06
+      buckling_factor:
+        value: 1.261228240583897
+        unit: '1'
+        rel_tol: 1.0e-06
+      restraint_factor:
+        value: 1.2772629568530536
+        unit: '1'
+        rel_tol: 1.0e-06
+      rho:
+        value: 1.269220277112985
+        unit: '1'
+        rel_tol: 1.0e-06
+      ineffective_width:
+        value: 1.5767875206501216
+        unit: mm
+        rel_tol: 1.0e-06
+      distortional_half_wavelength:
+        value: 571.7887035486291
+        unit: mm
+        rel_tol: 1.0e-06
+      half_wavelength_used:
+        value: 571.7887035486291
+        unit: mm
+        rel_tol: 1.0e-06
+      lip_ratio:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      min_lip_ratio:
+        value: 7.02
+        unit: '1'
+        rel_tol: 1.0e-06
+      adjacent_buckling_factor:
+        value: 23.869999999999997
+        unit: '1'
+        rel_tol: 1.0e-06
+      restraint_parameter:
+        value: 0.6129702064839719
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: G-7201-V10
+  title: Web of a C160×60×20×2.5 in axial compression next to its lipped flange
+  kind: hand_calculation
+  source: k_c = 1.261 by (5.6.3-3) with h = 160 mm; ξ = 0.668, k_1 = 1.224; σ_1 = 150 MPa.
+  inputs:
+    thickness: 2.5 mm
+    control_stress: 150 MPa
+    element_type: stiffened
+    width: 160 mm
+    max_stress: 150 MPa
+    min_stress: 150 MPa
+    adjacent_type: partially_stiffened_support
+    adjacent_width: 60 mm
+    adjacent_lip_height: 20 mm
+  expect:
+    warnings:
+    - partly_effective
+    results:
+      effective_width:
+        value: 134.17783470443632
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_width_1:
+        value: 67.08891735221816
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_width_2:
+        value: 67.08891735221816
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_ratio:
+        value: 53.67113388177453
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      alpha:
+        value: 0.9999999999999999
+        unit: '1'
+        rel_tol: 1.0e-06
+      compressed_width:
+        value: 160.0
+        unit: mm
+        rel_tol: 1.0e-06
+      buckling_factor:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      restraint_factor:
+        value: 1.2236797972285138
+        unit: '1'
+        rel_tol: 1.0e-06
+      rho:
+        value: 2.5863970225358948
+        unit: '1'
+        rel_tol: 1.0e-06
+      ineffective_width:
+        value: 25.82216529556368
+        unit: mm
+        rel_tol: 1.0e-06
+      adjacent_buckling_factor:
+        value: 1.261228240583897
+        unit: '1'
+        rel_tol: 1.0e-06
+      restraint_parameter:
+        value: 0.6678276868164177
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: G-7201-V11
+  title: Largest stress at the lip, member shorter than the distortional half-wavelength
+  kind: hand_calculation
+  source: λ_d = 644.6 mm, λ_n = l_0 = 300 mm; k = 4.812 by (5.6.3-4), ψ = 0.5.
+  inputs:
+    thickness: 2 mm
+    element_type: partially_stiffened_lip
+    width: 70 mm
+    max_stress: 205 MPa
+    min_stress: 102.5 MPa
+    control_stress: 205 MPa
+    lip_height: 18 mm
+    web_depth: 200 mm
+    member_length: 0.3 m
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 70.0
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_width_1:
+        value: 28.0
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_width_2:
+        value: 42.0
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_ratio:
+        value: 35.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      alpha:
+        value: 1.075
+        unit: '1'
+        rel_tol: 1.0e-06
+      compressed_width:
+        value: 70.0
+        unit: mm
+        rel_tol: 1.0e-06
+      buckling_factor:
+        value: 4.8125
+        unit: '1'
+        rel_tol: 1.0e-06
+      restraint_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rho:
+        value: 2.1937410968480306
+        unit: '1'
+        rel_tol: 1.0e-06
+      ineffective_width:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      distortional_half_wavelength:
+        value: 644.6124920173428
+        unit: mm
+        rel_tol: 1.0e-06
+      half_wavelength_used:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      lip_ratio:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      min_lip_ratio:
+        value: 8.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: G-7201-V12
+  title: 'Lipped flange with ψ = −0.5: k of a stiffened element'
+  kind: hand_calculation
+  source: ψ < −1/(3 + 12a/b) = -0.164, so (5.6.3-2) gives k = 13.39.
+  inputs:
+    thickness: 2 mm
+    element_type: partially_stiffened_support
+    width: 70 mm
+    max_stress: 205 MPa
+    min_stress: -102.5 MPa
+    control_stress: 205 MPa
+    lip_height: 18 mm
+    web_depth: 200 mm
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 46.666666666666664
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_width_1:
+        value: 18.666666666666668
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_width_2:
+        value: 27.999999999999996
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_ratio:
+        value: 23.333333333333332
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress_ratio:
+        value: -0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      alpha:
+        value: 1.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      compressed_width:
+        value: 46.666666666666664
+        unit: mm
+        rel_tol: 1.0e-06
+      buckling_factor:
+        value: 13.39
+        unit: '1'
+        rel_tol: 1.0e-06
+      restraint_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rho:
+        value: 3.6592348927063973
+        unit: '1'
+        rel_tol: 1.0e-06
+      ineffective_width:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      distortional_half_wavelength:
+        value: 592.6069064292847
+        unit: mm
+        rel_tol: 1.0e-06
+      half_wavelength_used:
+        value: 592.6069064292847
+        unit: mm
+        rel_tol: 1.0e-06
+      lip_ratio:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      min_lip_ratio:
+        value: 8.5
+        unit: '1'
+        rel_tol: 1.0e-06
 - id: G-7201-B1
   title: 'Boundary: b/t = 18αρ = 36 is fully effective'
   kind: boundary
@@ -523,7 +857,6 @@ cases:
     control_stress: 205 MPa
     width: 36 mm
   expect:
-    no_warnings: true
     results:
       effective_width_1:
         value: 18.0
@@ -569,10 +902,12 @@ cases:
         value: 36
         unit: mm
         rel_tol: 1.0e-09
+    warnings:
+    - restraint_needed
 - id: G-7201-B2
   title: 'Boundary: ψ below −1 takes k at ψ = −1'
   kind: boundary
-  source: Note to 5.6.2.
+  source: 5.6.3 item 4.
   inputs:
     thickness: 1 mm
     element_type: stiffened
@@ -581,7 +916,6 @@ cases:
     control_stress: 205 MPa
     width: 100 mm
   expect:
-    no_warnings: true
     results:
       effective_width:
         value: 40.5941
@@ -627,6 +961,85 @@ cases:
         value: 23.869999999999997
         unit: '1'
         rel_tol: 1.0e-09
+    warnings:
+    - restraint_needed
+- id: G-7201-B3
+  title: 'Boundary: k of a lipped element does not pass the stiffened value'
+  kind: boundary
+  source: (5.6.3-3) gives more than 4.0 for a short member with a strong lip; the limit of 5.6.3 item 2 applies.
+  inputs:
+    thickness: 3 mm
+    element_type: partially_stiffened_support
+    width: 30 mm
+    max_stress: 205 MPa
+    min_stress: 205 MPa
+    control_stress: 205 MPa
+    lip_height: 20 mm
+    web_depth: 60 mm
+    member_length: 0.1 m
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_width_1:
+        value: 12.0
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_width_2:
+        value: 18.0
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_ratio:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      alpha:
+        value: 0.9999999999999999
+        unit: '1'
+        rel_tol: 1.0e-06
+      compressed_width:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+      buckling_factor:
+        value: 3.999999999999999
+        unit: '1'
+        rel_tol: 1.0e-06
+      restraint_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rho:
+        value: 1.9999999999999998
+        unit: '1'
+        rel_tol: 1.0e-06
+      ineffective_width:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      distortional_half_wavelength:
+        value: 278.2036135776005
+        unit: mm
+        rel_tol: 1.0e-06
+      half_wavelength_used:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      lip_ratio:
+        value: 6.666666666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      min_lip_ratio:
+        value: 5.4
+        unit: '1'
+        rel_tol: 1.0e-06
 - id: G-7201-R1
   title: 'Reject: σ_min above σ_max'
   kind: reject
@@ -664,4 +1077,30 @@ cases:
     control_stress: 205 MPa
     width: 50 mm
     adjacent_type: stiffened
+  expect_error: missing_input
+- id: G-7201-R4
+  title: 'Reject: lipped element without the lip height'
+  kind: reject
+  source: (5.6.3-3) to (5.6.3-6) need a and h.
+  inputs:
+    thickness: 1 mm
+    element_type: partially_stiffened_support
+    max_stress: 150 MPa
+    min_stress: 150 MPa
+    control_stress: 150 MPa
+    width: 40 mm
+    web_depth: 140 mm
+  expect_error: missing_input
+- id: G-7201-R5
+  title: 'Reject: lipped element without the web depth'
+  kind: reject
+  source: (5.6.3-3) to (5.6.3-6) need a and h.
+  inputs:
+    thickness: 1 mm
+    element_type: partially_stiffened_support
+    max_stress: 150 MPa
+    min_stress: 150 MPa
+    control_stress: 150 MPa
+    width: 40 mm
+    lip_height: 10 mm
   expect_error: missing_input

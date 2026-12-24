@@ -503591,11 +503591,11 @@
     },
     {
       "id": "mechanical/G-7201",
-      "name": "Effective width of compressed plate elements of cold-formed members (GB 50018 5.6)",
-      "version": "1.0.0",
+      "name": "Effective width of compressed plate elements of cold-formed members (GB/T 50018 5.6)",
+      "version": "2.0.0",
       "tier": "open",
       "availability": "available",
-      "summary": "Effective width of a stiffened, partially stiffened (lipped) or unstiffened plate element of a cold-formed thin-walled member by GB 50018-2002 clause 5.6: the stress gradient ψ, the buckling factor k, the plate-group restraint factor k_1 from the adjacent element, the effective width-to-thickness ratio and its split b_e1, b_e2, with the lip size check of table 5.6.4.",
+      "summary": "Effective width of a stiffened, partially stiffened (lipped) or unstiffened plate element of a cold-formed thin-walled member by GB/T 50018-2025 clause 5.6: the stress gradient ψ, the buckling factor k (for a lipped flange from the lip and the distortional half-wavelength), the plate-group restraint factor k_1 from the adjacent element, the effective width-to-thickness ratio and its split b_e1, b_e2, with the lip size check of table 5.6.7.",
       "review_status": "community_verification",
       "inputs": [
         {
@@ -503664,7 +503664,7 @@
         },
         {
           "name": "control_stress",
-          "description": "σ_1 of clause 5.6.7 or 5.6.8: φ·f for axial members; f, or the stress scaled by ψ, for members in bending.",
+          "description": "σ_1 of clause 5.6.10 or 5.6.11: φ·f for axial members; f for the most stressed element of a beam-column and that stress scaled by ψ for the others; the largest stress of the gross section in bending.",
           "kind": "quantity",
           "required": true,
           "symbol": "σ_1",
@@ -503729,7 +503729,7 @@
         },
         {
           "name": "lip_height",
-          "description": "Lip height a, for a partially stiffened element. Optional.",
+          "description": "Lip height a. Needed for a partially stiffened element.",
           "kind": "quantity",
           "required": false,
           "symbol": "a",
@@ -503740,6 +503740,48 @@
             "unit": "mm"
           },
           "symbol_latex": "a"
+        },
+        {
+          "name": "web_depth",
+          "description": "Depth h of the web next to a partially stiffened element, for λ_d. Defaults to adjacent_width when the adjacent element is the web.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "adjacent_lip_height",
+          "description": "Lip height of the adjacent element, when that element is partially stiffened.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a_c"
+        },
+        {
+          "name": "member_length",
+          "description": "Effective length of the member. λ_n is the smaller of it and λ_d. Without it λ_n = λ_d, which gives the smaller k.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_0",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l_0"
         }
       ],
       "outputs": [
@@ -503780,7 +503822,7 @@
         },
         {
           "name": "min_lip_ratio",
-          "description": "Minimum a/t from table 5.6.4.",
+          "description": "Minimum a/t from table 5.6.7.",
           "unit": "1",
           "symbol": "(a/t)_min",
           "symbol_latex": "(a/t)_{min}"
@@ -503830,6 +503872,20 @@
           "symbol_latex": "k_c"
         },
         {
+          "name": "distortional_half_wavelength",
+          "description": "λ_d of (5.6.3-6).",
+          "unit": "mm",
+          "symbol": "λ_d",
+          "symbol_latex": "\\lambda_d"
+        },
+        {
+          "name": "half_wavelength_used",
+          "description": "λ_n, the smaller of λ_d and the length.",
+          "unit": "mm",
+          "symbol": "λ_n",
+          "symbol_latex": "\\lambda_n"
+        },
+        {
           "name": "restraint_parameter",
           "description": "ξ = (c/b)√(k/k_c).",
           "unit": "1",
@@ -503857,8 +503913,20 @@
           "latex": "\\psi = \\sigma_{min}/\\sigma_{max}; \\ \\alpha = 1.15 - 0.15\\psi \\ (\\psi<0: 1.15); \\ b_c = b \\ \\text{or} \\ b/(1-\\psi)"
         },
         {
-          "text": "k by (5.6.2-1) to (5.6.2-8), e.g. stiffened k = 7.8 − 8.15ψ + 4.35ψ² (1 ≥ ψ > 0)",
-          "latex": "k \\text{ by (5.6.2-1)--(5.6.2-8)}, \\ \\text{e.g. } k = 7.8 - 8.15\\psi + 4.35\\psi^2"
+          "text": "k by (5.6.3-1) to (5.6.3-10), e.g. stiffened k = 7.8 − 8.15ψ + 4.35ψ² (1 ≥ ψ > 0)",
+          "latex": "k \\text{ by (5.6.3-1)--(5.6.3-10)}, \\ \\text{e.g. } k = 7.8 - 8.15\\psi + 4.35\\psi^2"
+        },
+        {
+          "text": "lipped: k = [(b/λ_n)²/3 + 0.142 + 10.92Ib/(λ_n²t³)]/[0.083 + (0.25 + a/b)ψ] (maximum at the support)",
+          "latex": "\\text{lipped, maximum at the support: } k = \\dfrac{(b/\\lambda_n)^2/3 + 0.142 + 10.92Ib/(\\lambda_n^2t^3)}{0.083 + (0.25 + a/b)\\psi}"
+        },
+        {
+          "text": "lipped: k = [(b/λ_n)²/3 + 0.142 + 10.92Ib/(λ_n²t³)]/[ψ/12 + a/b + 0.25] (maximum at the lip)",
+          "latex": "\\text{lipped, maximum at the lip: } k = \\dfrac{(b/\\lambda_n)^2/3 + 0.142 + 10.92Ib/(\\lambda_n^2t^3)}{\\psi/12 + a/b + 0.25}"
+        },
+        {
+          "text": "I = a³t(1 + 4b/a)/[12(1 + b/a)]; λ_d = π[b²h(b + 32.8I/t³)/(3(3 − ψ))]^¼; λ_n = min(λ_d, l_0)",
+          "latex": "I = \\dfrac{a^3t(1 + 4b/a)}{12(1 + b/a)}; \\ \\lambda_d = \\pi\\left[\\dfrac{b^2h}{3(3 - \\psi)}\\left(b + \\dfrac{32.8I}{t^3}\\right)\\right]^{1/4}; \\ \\lambda_n = \\min(\\lambda_d, l_0)"
         },
         {
           "text": "ξ = (c/b)√(k/k_c); k_1 = 1/√ξ (ξ ≤ 1.1), 0.11 + 0.93/(ξ − 0.05)² (ξ > 1.1), ≤ k_1'",
@@ -503882,29 +503950,32 @@
         }
       ],
       "assumptions": [
-        "σ_1 is entered by the user: φ·f for axial members (clause 5.6.7), or by clause 5.6.8 for members in bending; φ needs table A.1.1, which is not reproduced here.",
+        "σ_1 is entered by the user: φ·f for axial members (clause 5.6.10), or by clause 5.6.11 for members in bending; φ needs table B.1, which is not reproduced here.",
+        "h in λ_d is the depth of the web next to the lipped flange (CalcBasis note). For a web whose adjacent element is a lipped flange, h is the width b of the web itself.",
+        "The adjacent element has the same thickness t.",
         "k_1' = 1.7, 2.4 and 3.0 for stiffened, partially stiffened and unstiffened elements.",
-        "The minimum lip ratio is interpolated linearly in table 5.6.4 (CalcBasis note).",
+        "The minimum lip ratio is interpolated linearly in table 5.6.7 (CalcBasis note).",
         "Just above b/t = 18αρ, (5.6.1-2) gives b_e slightly above b_c; b_e is capped at b_c (CalcBasis note)."
       ],
       "limitations": [
         "The effective section properties of the whole member are not assembled here.",
-        "Holes in stiffened elements (commentary to 5.2.1) are not covered."
+        "Holes in webs (3.2.5) and intermediate stiffeners (5.6.2, 5.6.6) are not covered.",
+        "The direct strength method of appendix C is not covered."
       ],
       "applicability_checks": [],
       "sources": [
         {
-          "title": "GB 50018-2002, Technical code of cold-formed thin-wall steel structures (冷弯薄壁型钢结构技术规范)",
+          "title": "GB/T 50018-2025, Standard for design of cold-formed steel structures (冷弯型钢结构技术标准)",
           "license_status": "method_cited",
-          "publisher": "Ministry of Construction of the PRC",
-          "section": "5.6.1 to 5.6.5, expressions (5.6.1-1) to (5.6.1-3), (5.6.2-1) to (5.6.2-8), (5.6.3-1) to (5.6.3-3), (5.6.5-1) to (5.6.5-3), table 5.6.4",
-          "note": "b_e/t = b_c/t for b/t ≤ 18αρ; (√(21.8αρ/(b/t)) − 0.1)·b_c/t for 18αρ < b/t < 38αρ; 25αρ/(b/t)·b_c/t for b/t ≥ 38αρ. α = 1.15 − 0.15ψ (α = 1.15 for ψ < 0), ψ = σ_min/σ_max; b_c = b for ψ ≥ 0, b/(1 − ψ) otherwise; ρ = √(205k_1·k/σ_1). k: stiffened 7.8 − 8.15ψ + 4.35ψ² (1 ≥ ψ > 0), 7.8 − 6.29ψ + 9.78ψ² (0 ≥ ψ ≥ −1); partially stiffened, maximum at the supported edge 5.89 − 11.59ψ + 6.68ψ², at the lip edge 1.15 − 0.22ψ + 0.045ψ²; unstiffened, maximum at the supported edge 1.70 − 3.025ψ + 1.75ψ² (1 ≥ ψ > 0), 1.70 − 1.75ψ + 55ψ² (0 ≥ ψ > −0.4), 6.07 − 9.51ψ + 8.33ψ² (−0.4 ≥ ψ ≥ −1), at the free edge 0.567 − 0.213ψ + 0.071ψ²; ψ < −1 is taken as −1. k_1 = 1/√ξ (ξ ≤ 1.1), 0.11 + 0.93/(ξ − 0.05)² (ξ > 1.1), ξ = (c/b)·√(k/k_c), capped at 1.7, 2.4 and 3.0 for stiffened, partially stiffened and unstiffened elements, and taken at the cap when the single adjacent element is in tension. b_e1 = 2b_e/(5 − ψ) for stiffened elements with ψ ≥ 0, otherwise b_e1 = 0.4b_e; b_e2 = b_e − b_e1 (0.6b_e). Lips: a/t ≤ 12 and at least the table 5.6.4 value for the flange b/t. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50018-2002 on 2026-12-20."
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "3.2.2, 5.6.1, 5.6.3 to 5.6.5, 5.6.7, 5.6.8, expressions (5.6.1-1) to (5.6.1-7), (5.6.3-1) to (5.6.3-10), (5.6.4-1) to (5.6.4-3), (5.6.8-1), (5.6.8-2), tables 3.2.2 and 5.6.7",
+          "note": "b_e/t = b_c/t for b/t ≤ 18αρ; (√(21.8αρ/(b/t)) − 0.1)·b_c/t for 18αρ < b/t < 38αρ; 25αρ/(b/t)·b_c/t for b/t ≥ 38αρ. α = 1.15 − 0.15ψ (α = 1.15 for ψ < 0), ψ = σ_min/σ_max; b_c = b for ψ ≥ 0, b/(1 − ψ) otherwise; ρ = √(205k_1·k/σ_1). k: stiffened 7.8 − 8.15ψ + 4.35ψ² (1 ≥ ψ > 0), 7.8 − 6.29ψ + 9.78ψ² (0 ≥ ψ ≥ −1); partially stiffened, not above the stiffened value: K = (b/λ_n)²/3 + 0.142 + 10.92Ib/(λ_n²t³), k = K/(0.083 + (0.25 + a/b)ψ) for the maximum at the supported edge and ψ > −1/(3 + 12a/b), the stiffened value for smaller ψ; k = K/(ψ/12 + a/b + 0.25) for the maximum at the lip edge; I = a³t(1 + 4b/a)/(12(1 + b/a)); λ_n is the smaller of the member length and λ_d = π(b²h(b + 32.8I/t³)/(3(3 − ψ)))^¼; unstiffened, maximum at the supported edge 1.70 − 3.025ψ + 1.75ψ² (1 ≥ ψ > 0), 1.70 − 1.75ψ + 55ψ² (0 ≥ ψ > −0.4), 6.07 − 9.51ψ + 8.33ψ² (−0.4 ≥ ψ ≥ −1), at the free edge 0.567 − 0.213ψ + 0.071ψ²; ψ < −1 is taken as −1. k_1 = 1/√ξ (ξ ≤ 1.1), 0.11 + 0.93/(ξ − 0.05)² (ξ > 1.1), ξ = (c/b)·√(k/k_c), capped at 1.7, 2.4 and 3.0 for stiffened, partially stiffened and unstiffened elements, and taken at the cap when the single adjacent element is in tension. b_e1 = 2b_e/(5 − ψ) for stiffened elements with ψ ≥ 0, otherwise b_e1 = 0.4b_e; b_e2 = b_e − b_e1 (0.6b_e). Lips: a/t ≤ 12 and at least the table 5.6.7 value for the flange b/t. Largest b/t: 250 stiffened, 60 partially stiffened, 45 unstiffened. Below 2 mm the restraint of 5.6.4 should be used. Method cited; text not reproduced. Checked against the text of GB/T 50018-2025 on 2026-12-23."
         },
         {
-          "title": "CalcBasis note: interpolation of the minimum lip ratio",
+          "title": "CalcBasis note: web depth in λ_d, split for ψ < 0 and interpolation of the minimum lip ratio",
           "license_status": "own_derivation",
           "publisher": "CalcBasis",
-          "note": "(5.6.1-2) exceeds b_c by up to 0.05 % just above b/t = 18αρ; b_e is capped at b_c. Table 5.6.4 lists a/t at b/t = 15, 20, ..., 60. Between columns the minimum a/t is interpolated linearly; below b/t = 15 the first column is used; above 60 the table is left and a warning is given."
+          "note": "(5.6.3-6) uses h without defining it. It is taken as the depth of the web next to the lipped flange, the only other plate that holds the flange. Clause 5.6.8 prints ψ ≥ 0 for both ways to split b_e; the 0.4 and 0.6 shares are read as the rule for ψ < 0, as figure 5.6.8 shows. (5.6.1-2) exceeds b_c by up to 0.05 % just above b/t = 18αρ; b_e is capped at b_c. Table 5.6.7 lists a/t at b/t = 15, 20, ..., 60. Between values the minimum a/t is interpolated linearly; below b/t = 15 the first value is used; above 60 the table is left and a warning is given."
         }
       ],
       "related": [
@@ -503913,21 +503984,24 @@
         "mechanical/G-2306"
       ],
       "available_versions": [
-        "1.0.0"
+        "2.0.0"
       ],
       "verification": {
-        "cases": 13,
+        "cases": 20,
         "by_kind": {
-          "boundary": 2,
-          "hand_calculation": 5,
+          "boundary": 3,
+          "hand_calculation": 9,
           "published": 3,
-          "reject": 3
+          "reject": 5
         },
         "file": "validation/mechanical/G-7201.yaml"
       },
-      "name_zh": "国标冷弯薄壁型钢受压板件有效宽厚比与板组约束系数（GB 50018 第 5.6 节）",
+      "name_zh": "国标冷弯薄壁型钢受压板件有效宽厚比与板组约束系数（GB/T 50018 第 5.6 节）",
       "keywords": [
         "GB 50018 effective width",
+        "GB/T 50018-2025 effective width",
+        "distortional buckling half-wavelength",
+        "畸变屈曲半波长",
         "cold-formed steel effective width",
         "plate group restraint factor",
         "lipped channel flange",
@@ -503940,9 +504014,24 @@
       ],
       "group": "steel-cold-formed",
       "slug": "g-7201-gb-effective-width",
-      "guidance": "Use this for the effective width of a stiffened, lipped or unstiffened plate element of a cold-formed thin-walled member by GB 50018-2002 clause 5.6, including the plate-group restraint factor from the adjacent element.",
-      "updated": "2026-12-20T06:48:03+00:00",
+      "guidance": "Use this for the effective width of a stiffened, lipped or unstiffened plate element of a cold-formed thin-walled member by GB/T 50018-2025 clause 5.6, including the plate-group restraint factor from the adjacent element. For a lipped flange also give the lip height and the web depth.",
+      "updated": "2026-12-24T00:17:02+00:00",
       "changes": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-23",
+          "kind": "change",
+          "summary": "Moved from GB 50018-2002 to GB/T 50018-2025. The buckling factor of a lipped (partially stiffened) element now follows from its lip, its width and the distortional half-wavelength (5.6.3-3 to 5.6.3-6). New inputs lip_height (now needed for lipped elements), web_depth, adjacent_lip_height and member_length. New warnings for the largest b/t of table 3.2.2 and for plates under 2 mm without restraint factor (5.6.5).",
+          "reason": "The 2002 edition has been replaced by GB/T 50018-2025.",
+          "effect_on_results": "Lipped elements get another k, and so another effective width; it can be larger or smaller, depending on the lip. Stiffened and unstiffened elements next to elements of the same kinds keep their results. Calls for a lipped element without the lip height or the web depth are no longer accepted.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 558,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/558"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-20",
@@ -503961,11 +504050,11 @@
     },
     {
       "id": "mechanical/G-7202",
-      "name": "Strength and overall stability of cold-formed members in bending (GB 50018 5.3, A.2.1)",
-      "version": "1.0.0",
+      "name": "Strength and overall stability of cold-formed members in bending (GB/T 50018 5.3, B.2.1)",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
-      "summary": "Bending strength, shear stress and overall (lateral-torsional) stability of a simply supported cold-formed thin-walled beam bent about its axis of symmetry by GB 50018-2002 clause 5.3, with the stability factor φ_bx of appendix A.2.1 and the coefficients ξ_1, ξ_2, μ_b of table A.2.1, plus the optional weak-axis moment and bimoment terms of 5.3.2 and 5.3.3.",
+      "summary": "Bending strength, shear stress, shear buckling of the web and overall (lateral-torsional) stability of a simply supported cold-formed thin-walled beam bent about its axis of symmetry by GB/T 50018-2025 clause 5.3, with the stability factor φ_bx of B.2.1 and the coefficients ξ_1, ξ_2, μ_b of table B.2.1, plus the optional weak-axis moment and bimoment terms of 5.3.3 and 5.3.4.",
       "review_status": "community_verification",
       "inputs": [
         {
@@ -504068,7 +504157,7 @@
         },
         {
           "name": "load_case",
-          "description": "Loading and end moments, as the rows of table A.2.1.",
+          "description": "Loading and end moments, as the rows of table B.2.1.",
           "kind": "choice",
           "required": true,
           "choices": [
@@ -504178,7 +504267,7 @@
         },
         {
           "name": "moment_y",
-          "description": "Moment M_y about the y-axis (5.3.3). Optional.",
+          "description": "Moment M_y about the y-axis (5.3.4). Optional.",
           "kind": "quantity",
           "required": false,
           "symbol": "M_y",
@@ -504220,7 +504309,7 @@
         },
         {
           "name": "bimoment",
-          "description": "Bimoment B at the same section (5.3.2). Optional.",
+          "description": "Bimoment B at the same section (5.3.3). Optional.",
           "kind": "quantity",
           "required": false,
           "symbol": "B",
@@ -504315,6 +504404,40 @@
             "unit": "MPa"
           },
           "symbol_latex": "f_v"
+        },
+        {
+          "name": "web_count",
+          "description": "Number of webs that share the total web thickness, for h/t of one web.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1.0,
+            "reason": "A channel or Z-section has one web.",
+            "unit": "1"
+          },
+          "symbol_latex": "n_w"
+        },
+        {
+          "name": "shear_with_moment",
+          "description": "Shear at the section of the moment M_x, for the combined check of 5.3.11. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_M",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "V_{M}"
         }
       ],
       "outputs": [
@@ -504366,12 +504489,54 @@
           "unit": "1",
           "symbol": "η_τ",
           "symbol_latex": "\\eta_\\tau"
+        },
+        {
+          "name": "mean_shear_stress",
+          "description": "Mean web shear stress V/(h·t).",
+          "unit": "MPa",
+          "symbol": "τ_m",
+          "symbol_latex": "\\tau_{m}"
+        },
+        {
+          "name": "critical_shear_stress",
+          "description": "Critical shear stress τ_cr of the web (5.3.2).",
+          "unit": "MPa",
+          "symbol": "τ_cr",
+          "symbol_latex": "\\tau_{cr}"
+        },
+        {
+          "name": "web_shear_utilization",
+          "description": "τ_m over the smaller of τ_cr and f_v.",
+          "unit": "1",
+          "symbol": "η_w",
+          "symbol_latex": "\\eta_w"
+        },
+        {
+          "name": "moment_shear_utilization",
+          "description": "(M/M_u)² + (V/V_v)² (5.3.11).",
+          "unit": "1",
+          "symbol": "η_MV",
+          "symbol_latex": "η_{\\mathrm{MV}}"
         }
       ],
       "intermediates": [
         {
+          "name": "shear_capacity",
+          "description": "Shear capacity V_v of the web.",
+          "unit": "kN",
+          "symbol": "V_v",
+          "symbol_latex": "V_{v}"
+        },
+        {
+          "name": "web_slenderness",
+          "description": "h/t of one web.",
+          "unit": "1",
+          "symbol": "h/t",
+          "symbol_latex": "h/t"
+        },
+        {
           "name": "stability_factor_raw",
-          "description": "φ_bx from (A.2.1-1).",
+          "description": "φ_bx from (B.2.1-1).",
           "unit": "1",
           "symbol": "φ_bx,0",
           "symbol_latex": "\\varphi_{bx,0}"
@@ -504392,14 +504557,14 @@
         },
         {
           "name": "xi_1",
-          "description": "ξ_1 from table A.2.1.",
+          "description": "ξ_1 from table B.2.1.",
           "unit": "1",
           "symbol": "ξ_1",
           "symbol_latex": "\\xi_1"
         },
         {
           "name": "xi_2",
-          "description": "ξ_2 from table A.2.1.",
+          "description": "ξ_2 from table B.2.1.",
           "unit": "1",
           "symbol": "ξ_2",
           "symbol_latex": "\\xi_2"
@@ -504421,8 +504586,8 @@
       ],
       "formulas": [
         {
-          "text": "l_0 = μ_b·l; λ_y = l_0/i_y; ξ_1, ξ_2, μ_b from table A.2.1",
-          "latex": "l_0 = \\mu_b l; \\ \\lambda_y = l_0/i_y; \\ \\xi_1, \\xi_2, \\mu_b \\text{ from table A.2.1}"
+          "text": "l_0 = μ_b·l; λ_y = l_0/i_y; ξ_1, ξ_2, μ_b from table B.2.1",
+          "latex": "l_0 = \\mu_b l; \\ \\lambda_y = l_0/i_y; \\ \\xi_1, \\xi_2, \\mu_b \\text{ from table B.2.1}"
         },
         {
           "text": "η = 2ξ_2e_a/h; ζ = 4I_ω/(h²I_y) + 0.156(I_t/I_y)(l_0/h)²",
@@ -504447,31 +504612,41 @@
         {
           "text": "τ = V·S/(I·t) ≤ f_v",
           "latex": "\\tau = \\dfrac{VS}{It} \\le f_v"
+        },
+        {
+          "text": "τ_m = V/(h·t) ≤ min(τ_cr, f_v); τ_cr = 8550/(h/t)·√(f_y/235) (h/t < 100√(235/f_y)), else 855000/(h/t)²",
+          "latex": "\\tau_m = \\dfrac{V}{ht} \\le \\min(\\tau_{cr}, f_v); \\ \\tau_{cr} = \\dfrac{8550}{h/t}\\sqrt{\\dfrac{f_y}{235}} \\ \\left(\\dfrac{h}{t} < 100\\sqrt{\\dfrac{235}{f_y}}\\right), \\ \\text{else } \\dfrac{855000}{(h/t)^2}"
+        },
+        {
+          "text": "(M_x/(W_ex·f))² + (V_M/V_v)² ≤ 1; V_v = min(τ_cr, f_v)·h·t",
+          "latex": "\\left(\\dfrac{M_x}{W_{ex}f}\\right)^2 + \\left(\\dfrac{V_M}{V_v}\\right)^2 \\le 1; \\ V_v = \\min(\\tau_{cr}, f_v)ht"
         }
       ],
       "assumptions": [
-        "Simply supported beam, laterally simply supported at the ends and at the restraints, bent about its axis of symmetry x (A.2.1).",
+        "Simply supported beam, laterally simply supported at the ends and at the restraints, bent about its axis of symmetry x; B.2.1 also names point-symmetric sections.",
+        "The mean web shear stress uses the depth h, as the note to figure 5.3.1 does.",
         "φ'_bx is not taken above 1.0 (CalcBasis note).",
         "W_enx defaults to W_ex, and W_ex to the gross W_x with a warning; effective moduli come from clause 5.6 (G-7201)."
       ],
       "limitations": [
-        "Beams whose x-axis is not an axis of symmetry (A.2.2) and bending about the weak axis (A.2.3) are not covered.",
-        "Members in axial compression need φ from table A.1.1, not reproduced here."
+        "Beams whose x-axis is not an axis of symmetry (B.2.2) and bending about the weak axis (B.2.3) are not covered.",
+        "Web crippling under point loads (5.3.7, 5.3.9) is not covered.",
+        "Members in axial compression need φ from table B.1, not reproduced here."
       ],
       "applicability_checks": [],
       "sources": [
         {
-          "title": "GB 50018-2002, Technical code of cold-formed thin-wall steel structures (冷弯薄壁型钢结构技术规范)",
+          "title": "GB/T 50018-2025, Standard for design of cold-formed steel structures (冷弯型钢结构技术标准)",
           "license_status": "method_cited",
-          "publisher": "Ministry of Construction of the PRC",
-          "section": "5.3.1 to 5.3.3, appendix A.2.1, expressions (5.3.1-1) to (5.3.3-2), (A.2.1-1) to (A.2.1-4), table A.2.1",
-          "note": "Strength M/W_enx (+ M_y/W_eny) (+ B/W_ω) ≤ f; shear τ = V·S/(I·t) ≤ f_v; stability M/(φ_bx·W_ex) (+ M_y/W_ey) (+ B/W_ω) ≤ f. Simply supported beams bent about the symmetry axis x: φ_bx = 4320Ah/(λ_y²W_x)·ξ_1(√(η² + ζ) + η)·(235/f_y), η = 2ξ_2e_a/h, ζ = 4I_ω/(h²I_y) + 0.156(I_t/I_y)(l_0/h)², l_0 = μ_b·l, λ_y = l_0/i_y; φ_bx > 0.7 is replaced by 1.091 − 0.274/φ_bx. Table A.2.1 (no lateral restraint μ_b = 1.00 / one at midspan 0.50 / at least two at equal spacing 0.33): uniform load ξ_1 = 1.13/1.35/1.37, ξ_2 = 0.46/0.14/0.06; central point load 1.35/1.83/1.68, 0.55/0/0.08; equal end moments, single curvature 1.00/1.00/1.00; end moments M and M/2, single curvature 1.32/1.31/1.31; one end moment 1.83/1.77/1.75; end moments M and M/2, double curvature 2.39/2.13/2.03; equal end moments, double curvature 2.24/1.89/1.77; ξ_2 = 0 for the moment cases. e_a is negative when the load points towards the shear centre and positive when it points away. B = 0 and no stability check is needed when decking fixed to the compression flange prevents its lateral movement and twist. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50018-2002 on 2026-12-20."
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "5.3.1 to 5.3.4, 5.3.11, B.2.1, expressions (5.3.1-1) to (5.3.4-2), (5.3.7-5), (5.3.11), (B.2.1-1) to (B.2.1-5), table B.2.1",
+          "note": "Strength M/W_enx (+ M_y/W_eny) (+ B/W_ω) ≤ f; shear τ = V·S/(I·t) ≤ f_v; mean web shear stress τ ≤ f_v and τ ≤ τ_cr = 8550/(h/t)·√(f_y/235) for h/t < 100√(235/f_y), τ ≤ τ_cr = 855000/(h/t)² above; moment and shear at one section (M/M_u)² + (V/V_v)² ≤ 1, M_u = W_e·f; stability M/(φ_bx·W_ex) (+ M_y/W_ey) (+ B/W_ω) ≤ f. Simply supported beams bent about the symmetry axis x: φ_bx = 4320Ah/(λ_y²W_x)·ξ_1(√(η² + ζ) + η)·(235/f_y), η = 2ξ_2e_a/h, ζ = 4I_ω/(h²I_y) + 0.156(I_t/I_y)(l_0/h)², l_0 = μ_b·l, λ_y = l_0/i_y; φ_bx > 0.7 is replaced by 1.091 − 0.274/φ_bx. Table B.2.1 (no lateral restraint μ_b = 1.00 / one at midspan 0.50 / at least two at equal spacing 0.33): uniform load ξ_1 = 1.13/1.35/1.37, ξ_2 = 0.46/0.14/0.06; central point load 1.35/1.83/1.68, 0.55/0/0.08; equal end moments, single curvature 1.00/1.00/1.00; end moments M and M/2, single curvature 1.32/1.31/1.31; one end moment 1.83/1.77/1.75; end moments M and M/2, double curvature 2.39/2.13/2.03; equal end moments, double curvature 2.24/1.89/1.77; ξ_2 = 0 for the moment cases. e_a is negative when the load points towards the shear centre and positive when it points away. B = 0 and no stability check is needed when decking fixed to the compression flange prevents its lateral movement and twist. Method cited; text not reproduced. Checked against the text of GB/T 50018-2025 on 2026-12-23."
         },
         {
-          "title": "CalcBasis note: upper limit of the beam stability factor",
+          "title": "CalcBasis note: web shear capacity and upper limit of the beam stability factor",
           "license_status": "own_derivation",
           "publisher": "CalcBasis",
-          "note": "1.091 − 0.274/φ_bx exceeds 1 when φ_bx > 3.01. A stability factor above 1 would make the stability check less severe than the strength check on the same modulus, so φ'_bx is not taken above 1.0."
+          "note": "V_v is taken as the smaller of τ_cr and f_v times h·t. 1.091 − 0.274/φ_bx exceeds 1 when φ_bx > 3.01. A stability factor above 1 would make the stability check less severe than the strength check on the same modulus, so φ'_bx is not taken above 1.0."
         }
       ],
       "related": [
@@ -504480,20 +504655,23 @@
         "mechanical/G-3201"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
-        "cases": 8,
+        "cases": 13,
         "by_kind": {
-          "boundary": 1,
-          "hand_calculation": 5,
-          "reject": 2
+          "boundary": 2,
+          "hand_calculation": 8,
+          "reject": 3
         },
         "file": "validation/mechanical/G-7202.yaml"
       },
-      "name_zh": "国标冷弯薄壁型钢受弯构件强度与整体稳定系数（GB 50018 第 5.3 节、附录 A.2.1）",
+      "name_zh": "国标冷弯薄壁型钢受弯构件强度与整体稳定系数（GB/T 50018 第 5.3 节、附录 B.2.1）",
       "keywords": [
         "GB 50018 beam stability factor",
+        "GB/T 50018-2025 beam",
+        "web shear buckling cold-formed",
+        "腹板剪切屈曲临界剪应力",
         "cold-formed beam lateral torsional buckling",
         "phi_bx cold-formed",
         "冷弯薄壁型钢受弯构件",
@@ -504503,9 +504681,24 @@
       ],
       "group": "steel-cold-formed",
       "slug": "g-7202-gb-cold-formed-beam",
-      "guidance": "Use this for the bending strength and overall stability of a simply supported cold-formed thin-walled beam by GB 50018-2002 clause 5.3, with phi_bx from appendix A.2.1 and table A.2.1.",
-      "updated": "2026-12-20T06:48:03+00:00",
+      "guidance": "Use this for the bending strength and overall stability of a simply supported cold-formed thin-walled beam by GB/T 50018-2025 clause 5.3, with phi_bx from appendix B.2.1 and table B.2.1. With the shear it also checks shear buckling of the web.",
+      "updated": "2026-12-24T00:17:02+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-23",
+          "kind": "change",
+          "summary": "Moved from GB 50018-2002 to GB/T 50018-2025. The stability factor and its table are the same (now B.2.1). New checks: shear buckling of the web (5.3.2) and moment with shear at one section (5.3.11), with the inputs web_count and shear_with_moment.",
+          "reason": "The 2002 edition has been replaced by GB/T 50018-2025.",
+          "effect_on_results": "None for the existing outputs. When a shear is given, slender webs can now fail the new web shear check.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 558,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/558"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-20",
@@ -504524,11 +504717,11 @@
     },
     {
       "id": "mechanical/G-7203",
-      "name": "Cold-formed members in compression and bending (GB 50018)",
-      "version": "1.0.0",
+      "name": "Cold-formed members in compression and bending (GB/T 50018)",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
-      "summary": "Checks a cold-formed thin-wall steel member under axial compression and bending by GB 50018-2002 5.5: strength on the net effective section, in-plane and out-of-plane stability with N'_E = π²EA/(1.165λ²) and β_m by 5.5.3, biaxial bending of doubly symmetric sections, the bimoment term for singly symmetric sections bent about the axis of symmetry, and the flexural-torsional slenderness λ_ω of singly symmetric open sections bent in the symmetry plane (5.5.4, with α and β of table 5.2.4). The stability factors φ (table A.1.1) and φ_b (appendix A.2) are entered by the user.",
+      "summary": "Checks a cold-formed thin-wall steel member under axial compression and bending by GB/T 50018-2025 5.5: strength on the net effective section, in-plane and out-of-plane stability with N'_E = π²EA/(γ_Rλ²) and β_m by 5.5.3, biaxial bending of doubly symmetric sections, the bimoment term for singly symmetric sections bent about the axis of symmetry, and the flexural-torsional slenderness λ_ω of singly symmetric open sections bent in the symmetry plane (5.5.4, with α and β of table 5.2.4). The stability factors φ (table B.1) and φ_b (B.2) are entered by the user.",
       "review_status": "community_verification",
       "inputs": [
         {
@@ -504614,10 +504807,24 @@
           },
           "default": {
             "value": 206000.0,
-            "reason": "the value of GB 50018 table 4.2.5",
+            "reason": "the value of GB/T 50018 table 4.2.8",
             "unit": "MPa"
           },
           "symbol_latex": "E"
+        },
+        {
+          "name": "steel",
+          "description": "Q390 (γ_R = 1.125) or another grade (γ_R = 1.165), for N'_E.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "other",
+            "Q390"
+          ],
+          "default": {
+            "value": "other",
+            "reason": "Q235, Q355 and the coated grades; it also gives the smaller N'_E"
+          }
         },
         {
           "name": "area",
@@ -504691,7 +504898,7 @@
         },
         {
           "name": "small_effective_modulus_y",
-          "description": "Smaller effective section modulus W'_ey, for (5.5.4-4).",
+          "description": "Smaller effective section modulus W'_ey, for (5.5.4-5).",
           "kind": "quantity",
           "required": false,
           "symbol": "W'_ey",
@@ -504761,7 +504968,7 @@
         },
         {
           "name": "stability_factor_x",
-          "description": "Axial stability factor φ_x (φ of 5.5.2-1) from table A.1.1.",
+          "description": "Axial stability factor φ_x (φ of 5.5.2-1) from table B.1. For (5.5.5-1) read it for λ_ω of (5.2.4-1).",
           "kind": "quantity",
           "required": false,
           "symbol": "φ_x",
@@ -504776,7 +504983,7 @@
         },
         {
           "name": "stability_factor_y",
-          "description": "Axial stability factor φ_y from table A.1.1 (slenderness by 5.2.3-2).",
+          "description": "Axial stability factor φ_y from table B.1 (slenderness by 5.2.3-2).",
           "kind": "quantity",
           "required": false,
           "symbol": "φ_y",
@@ -504791,7 +504998,7 @@
         },
         {
           "name": "stability_factor_omega",
-          "description": "Axial stability factor for λ_ω from table A.1.1 (5.5.4).",
+          "description": "Axial stability factor for λ_ω from table B.1 (5.5.4).",
           "kind": "quantity",
           "required": false,
           "symbol": "φ_ω",
@@ -504806,7 +505013,7 @@
         },
         {
           "name": "ltb_factor_x",
-          "description": "Beam stability factor φ_bx (appendix A.2; 1.0 for closed sections).",
+          "description": "Beam stability factor φ_bx (B.2; 1.0 for closed sections).",
           "kind": "quantity",
           "required": false,
           "symbol": "φ_bx",
@@ -504821,7 +505028,7 @@
         },
         {
           "name": "ltb_factor_y",
-          "description": "Beam stability factor φ_by for bending in the plane of least stiffness (5.5.6).",
+          "description": "Beam stability factor φ_by for bending in the plane of least stiffness (5.5.6, B.2.3).",
           "kind": "quantity",
           "required": false,
           "symbol": "φ_by",
@@ -505096,12 +505303,12 @@
           ],
           "default": {
             "value": "opposite",
-            "reason": "e_x positive, the case without the check (5.5.4-4)"
+            "reason": "e_x positive, the case without the check (5.5.4-5)"
           }
         },
         {
           "name": "load_position_factor",
-          "description": "ξ_2 of table A.2.1 for transverse load position.",
+          "description": "ξ_2 of table B.2.1 for transverse load position.",
           "kind": "quantity",
           "required": false,
           "symbol": "ξ_2",
@@ -505163,7 +505370,7 @@
         },
         {
           "name": "stress_tension_side",
-          "description": "Left side of (5.5.4-4).",
+          "description": "Left side of (5.5.4-5).",
           "unit": "MPa"
         },
         {
@@ -505182,14 +505389,14 @@
         },
         {
           "name": "euler_parameter_x",
-          "description": "N'_Ex = π²EA/(1.165λ_x²).",
+          "description": "N'_Ex = π²EA/(γ_Rλ_x²).",
           "unit": "kN",
           "symbol": "N'_Ex",
           "symbol_latex": "N'_{Ex}"
         },
         {
           "name": "euler_parameter_y",
-          "description": "N'_Ey = π²EA/(1.165λ_y²).",
+          "description": "N'_Ey = π²EA/(γ_Rλ_y²).",
           "unit": "kN",
           "symbol": "N'_Ey",
           "symbol_latex": "N'_{Ey}"
@@ -505251,8 +505458,8 @@
           "latex": "\\frac{N}{A_{en}} + \\frac{M_x}{W_{enx}} + \\frac{M_y}{W_{eny}} \\le f"
         },
         {
-          "text": "N/(φA_e) + β_m·M/((1 − φN/N'_E)W_e) ≤ f,   N'_E = π²EA/(1.165λ²)",
-          "latex": "\\frac{N}{\\varphi A_e} + \\frac{\\beta_m M}{(1 - \\varphi N/N'_E) W_e} \\le f, \\quad N'_E = \\frac{\\pi^2 E A}{1.165 \\lambda^2}"
+          "text": "N/(φA_e) + β_m·M/((1 − φN/N'_E)W_e) ≤ f,   N'_E = π²EA/(γ_Rλ²)",
+          "latex": "\\frac{N}{\\varphi A_e} + \\frac{\\beta_m M}{(1 - \\varphi N/N'_E) W_e} \\le f, \\quad N'_E = \\frac{\\pi^2 E A}{\\gamma_R \\lambda^2}"
         },
         {
           "text": "N/(φ_y·A_e) + η·M_x/(φ_bx·W_ex) (+ B/W_ω) ≤ f",
@@ -505289,24 +505496,24 @@
       ],
       "assumptions": [
         "Forces and moments are entered as magnitudes and their stresses added, the ± of (5.5.1) taken as the most unfavourable sign.",
-        "The stability factors φ of table A.1.1 and φ_b of appendix A.2 (G-7202) are entered by the user; effective areas and moduli come from 5.6 (G-7201).",
+        "The stability factors φ of table B.1 and φ_b of B.2 (G-7202) are entered by the user; effective areas and moduli come from 5.6 (G-7201).",
         "In-plane checks (5.5.2-1, 5.5.5-1) use φ_x, λ_x and M_x; for a singly symmetric section bent about its axis of symmetry enter that axis as x and add the bimoment B.",
-        "The out-of-plane check (5.5.2-2) and (5.5.5-2) use η = 1.0 for open sections; (5.5.5-2) prints no η.",
-        "In 5.5.4 the axis of symmetry is x, as in figure 5.2.4, and the moment in the symmetry plane is M_y; (5.5.4-4) is checked when the eccentricity is on the shear centre side and W'_ey is given.",
+        "The out-of-plane check (5.5.2-3) and (5.5.5-2) use η = 1.0 for open sections; (5.5.5-2) prints no η.",
+        "In 5.5.4 the axis of symmetry is x, as in figure 5.2.4, and the moment in the symmetry plane is M_y; (5.5.4-5) is checked when the eccentricity is on the shear centre side and W'_ey is given.",
         "As in 5.2.4, φ_ω is read for the larger of λ_ω and the slenderness by (5.2.3-2); the user enters it."
       ],
       "limitations": [
-        "Laced and battened members (5.5.7) are checked as a whole only; the chord checks are not made.",
+        "Laced and battened members (5.5.7 to 5.5.9) are checked as a whole only; the chord checks are not made.",
         "U_y and the section properties are inputs; they are not computed from the section shape."
       ],
       "applicability_checks": [],
       "sources": [
         {
-          "title": "GB 50018-2002, Technical code of cold-formed thin-wall steel structures (冷弯薄壁型钢结构技术规范)",
+          "title": "GB/T 50018-2025, Standard for design of cold-formed steel structures (冷弯型钢结构技术标准)",
           "license_status": "method_cited",
-          "publisher": "Ministry of Construction of the PRC",
-          "section": "5.2.2, 5.2.4, 5.5.1 to 5.5.6, expressions (5.2.4-1) to (5.2.4-3), (5.5.1) to (5.5.6-2), table 5.2.4",
-          "note": "Strength N/A_en ± M_x/W_enx ± M_y/W_eny ≤ f (5.5.1). In-plane stability N/(φA_e) + β_m·M/((1 − φN/N'_E)W_e) ≤ f, N'_E = π²EA/(1.165λ²) (5.5.2-1); out of plane N/(φ_yA_e) + ηM_x/(φ_bx·W_ex) ≤ f, η = 0.7 closed and 1.0 other sections (5.5.2-2); β_m = 0.6 + 0.4M_2/M_1 without sway or transverse load, else 1.0 (5.5.3). Singly symmetric open sections bent in the symmetry plane: φ from the flexural-torsional slenderness λ_ω = λ_x√((s² + a²)/(2s²) + √(((s² + a²)/(2s²))² − (a² − α(e_0 − e_x)²)/s²)) (5.5.4-1), a² = e_0² + i_x² + i_y² + 2e_x(U_y/(2I_y) − e_0 − ξ_2e_a) (5.5.4-2), U_y = ∫x(x² + y²)dA (5.5.4-3), e_x = ±β_m·M/N, negative on the shear centre side; s² = λ_x²(I_ω/l_ω² + 0.039I_t)/A (5.2.4-2), l_ω = β·l; out of plane check not needed when l_0x ≤ l_0y and e_x + e_0/2 ≤ 0; when the shear centre side is in compression also |N/A_e − β_my·M_y/((1 − N/N'_Ey)W'_ey)| ≤ f (5.5.4-4). Table 5.2.4 (α, β): pinned with free warping 1.00, 1.00; fixed with restrained warping 1.00, 0.50 (with battens 0.80, 1.00); pinned with restrained warping 0.72, 0.50 (0.80, 1.00). Bending about the axis of symmetry adds B/W_ω (5.5.5-1, -2). Biaxial bending of doubly symmetric sections (5.5.6-1, -2). Method cited; text not reproduced. Formula images checked against a public online copy of GB 50018-2002 on 2026-12-21."
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "5.2.2, 5.2.4, 5.5.1 to 5.5.6, expressions (5.2.4-1) to (5.2.4-4), (5.5.1) to (5.5.6-2), table 5.2.4",
+          "note": "Strength N/A_en ± M_x/W_enx ± M_y/W_eny ≤ f (5.5.1). In-plane stability N/(φA_e) + β_m·M/((1 − φN/N'_E)W_e) ≤ f, N'_E = π²EA/(γ_Rλ²), γ_R = 1.125 for Q390 and 1.165 for other steels (5.5.2-1, -2); out of plane N/(φ_yA_e) + ηM_x/(φ_bx·W_ex) ≤ f, η = 0.7 closed and 1.0 other sections (5.5.2-3); β_m = 0.6 + 0.4M_2/M_1 without sway or transverse load, else 1.0 (5.5.3). Singly symmetric open sections bent in the symmetry plane: φ from the flexural-torsional slenderness λ_ω = λ_x√((s² + a²)/(2s²) + √(((s² + a²)/(2s²))² − (a² − α(e_0 − e_x)²)/s²)) (5.5.4-1), a² = e_0² + i_x² + i_y² + 2e_x(U_y/(2I_y) − e_0 − ξ_2e_a) (5.5.4-2), U_y = ∫x(x² + y²)dA (5.5.4-3), e_x = ±β_m·M/N, negative on the shear centre side; s² = λ_x²(I_ω/l_ω² + 0.039I_t)/A (5.2.4-2), l_ω = β·l; out of plane check not needed when l_0x ≤ l_0y and e_x + e_0/2 ≤ 0; when the shear centre side is in compression also |N/A_e − β_my·M_y/((1 − N/N'_Ey)W'_ey)| ≤ f (5.5.4-5). Table 5.2.4 (α, β): pinned with free warping 1.00, 1.00; fixed with restrained warping 1.00, 0.50 (with battens 0.80, 1.00); pinned with restrained warping 0.72, 0.50 (0.80, 1.00). Bending about the axis of symmetry adds B/W_ω (5.5.5-1, -2). Biaxial bending of doubly symmetric sections (5.5.6-1, -2). Method cited; text not reproduced. Checked against the text of GB/T 50018-2025 on 2026-12-23."
         }
       ],
       "related": [
@@ -505315,30 +505522,46 @@
         "mechanical/G-7205"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
-        "cases": 16,
+        "cases": 17,
         "by_kind": {
           "boundary": 1,
           "cross_check": 1,
-          "hand_calculation": 11,
+          "hand_calculation": 12,
           "reject": 3
         },
         "file": "validation/mechanical/G-7203.yaml"
       },
-      "name_zh": "国标冷弯薄壁型钢压弯构件：强度、平面内外稳定、双向压弯与弯扭屈曲换算长细比（GB 50018 第 5.5 节）",
+      "name_zh": "国标冷弯薄壁型钢压弯构件：强度、平面内外稳定、双向压弯与弯扭屈曲换算长细比（GB/T 50018 第 5.5 节）",
       "keywords": [
         "cold-formed beam-column GB 50018",
+        "GB/T 50018-2025 beam-column",
         "冷弯薄壁型钢 压弯构件 稳定",
         "冷弯型钢 弯扭屈曲 换算长细比 压弯",
         "国标冷弯 偏心受压 平面内 平面外"
       ],
       "group": "steel-cold-formed",
       "slug": "g-7203-gb-cold-formed-columns",
-      "guidance": "Use this to check a cold-formed thin-wall steel member in compression and bending to GB 50018-2002 5.5: strength, in-plane and out-of-plane stability, biaxial bending, the bimoment term, or the flexural-torsional slenderness λ_ω of a singly symmetric open section bent in its plane of symmetry. Give the forces, the effective section data and the stability factors φ (table A.1.1) and φ_b (appendix A.2).",
-      "updated": "2026-12-21T21:42:30+00:00",
+      "guidance": "Use this to check a cold-formed thin-wall steel member in compression and bending to GB/T 50018-2025 5.5: strength, in-plane and out-of-plane stability, biaxial bending, the bimoment term, or the flexural-torsional slenderness λ_ω of a singly symmetric open section bent in its plane of symmetry. Give the forces, the effective section data and the stability factors φ (table B.1) and φ_b (B.2).",
+      "updated": "2026-12-24T00:17:02+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-23",
+          "kind": "change",
+          "summary": "Moved from GB 50018-2002 to GB/T 50018-2025. The new input steel sets the resistance factor in N'_E: 1.125 for Q390, 1.165 for other steels (5.5.2). The other formulas are the same; some have new numbers.",
+          "reason": "The 2002 edition has been replaced by GB/T 50018-2025.",
+          "effect_on_results": "None unless steel is set to Q390, which makes N'_E 3.6 % larger.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 558,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/558"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-21",
@@ -505357,12 +505580,12 @@
     },
     {
       "id": "mechanical/G-7204",
-      "name": "Cold-formed steel section properties (GB 50018 square tubes, lipped channels and Z sections)",
+      "name": "Cold-formed steel section properties (GB/T 50018 square tubes, lipped channels and Z sections)",
       "tier": "cloud",
       "availability": "hosted",
-      "summary": "Area, mass, second moments of area, section moduli, radii of gyration, shear centre, torsion and warping constants of 74 cold-formed square tubes, lipped channels and Z sections from appendix B of GB 50018-2002.",
+      "summary": "Area, mass, second moments of area, section moduli, radii of gyration, shear centre, torsion and warping constants of 74 cold-formed square tubes, lipped channels and Z sections from appendix D of GB/T 50018-2025.",
       "methods": [
-        "GB 50018-2002 appendix B, tables B.1.1-1, -4, -5 and -6"
+        "GB/T 50018-2025 appendix D, tables D.1.1, D.1.4, D.1.5 and D.1.6"
       ],
       "related": [
         "mechanical/G-7201",
@@ -505385,9 +505608,18 @@
       ],
       "group": "steel-cold-formed",
       "slug": "g-7204-gb-cold-formed-sections",
-      "guidance": "Use this when a purlin, girt or light frame is designed to GB 50018 and you need the numbers of a standard section. Pick the section by its sizes: F for square tubes, C for lipped channels, Z and XZ for Z sections with straight and sloped lips. It returns the area, mass, inertias, moduli, radii of gyration, shear centre, torsion and warping constants. Pass them on to the effective width and beam checks. It is part of the hosted service.",
-      "updated": "2026-12-24T01:58:02+00:00",
+      "guidance": "Use this when a purlin, girt or light frame is designed to GB/T 50018 and you need the numbers of a standard section. Pick the section by its sizes: F for square tubes, C for lipped channels, Z and XZ for Z sections with straight and sloped lips. It returns the area, mass, inertias, moduli, radii of gyration, shear centre, torsion and warping constants. Pass them on to the effective width and beam checks. It is part of the hosted service.",
+      "updated": "2026-12-24T02:31:51+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-23",
+          "kind": "change",
+          "summary": "The section tables follow appendix D of GB/T 50018-2025 instead of appendix B of GB 50018-2002.",
+          "reason": "GB/T 50018-2025 replaces GB 50018-2002.",
+          "effect_on_results": "None. All 74 rows were compared with the new edition and are the same.",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-22",
@@ -505399,11 +505631,11 @@
     },
     {
       "id": "mechanical/G-7205",
-      "name": "Design strength including the cold-forming effect of cold-formed sections (GB 50018 appendix C)",
-      "version": "1.0.0",
+      "name": "Design strength including the cold-forming effect of cold-formed sections (GB/T 50018 appendix A)",
+      "version": "2.0.0",
       "tier": "open",
       "availability": "available",
-      "summary": "Raised design strength f' of a cold-formed thin-walled section by GB 50018-2002 appendix C, from the corner angles, thickness and centreline length, the forming factor η and the ratio γ = f_u/f_y; usable only for the strength of fully effective members (clause 4.2.2).",
+      "summary": "Raised design strength f' of a cold-formed thin-walled section by GB/T 50018-2025 appendix A, from the corner angles, thickness and centreline length, the forming factor η and the ratio γ = f_u/f_y; usable only for the strength of fully effective members (clause 4.2.2).",
       "review_status": "community_verification",
       "inputs": [
         {
@@ -505446,12 +505678,12 @@
         },
         {
           "name": "steel_grade",
-          "description": "Q235 (γ = 1.58), Q345 (γ = 1.48) or other (give γ).",
+          "description": "Q235 (γ = 1.58), Q355 (γ = 1.48) or other (give γ).",
           "kind": "choice",
           "required": true,
           "choices": [
             "Q235",
-            "Q345",
+            "Q355",
             "other"
           ]
         },
@@ -505595,21 +505827,21 @@
       ],
       "formulas": [
         {
-          "text": "f' = [1 + η(12γ − 10)·t/l·Σθ_i/(2π)]·f (C.0.1-1)",
-          "latex": "f' = \\left[1 + \\dfrac{\\eta(12\\gamma - 10)t}{l}\\sum_{i=1}^{n}\\dfrac{\\theta_i}{2\\pi}\\right]f \\quad (C.0.1\\text{-}1)"
+          "text": "f' = [1 + η(12γ − 10)·t/l·Σθ_i/(2π)]·f (A.0.1)",
+          "latex": "f' = \\left[1 + \\dfrac{\\eta(12\\gamma - 10)t}{l}\\sum_{i=1}^{n}\\dfrac{\\theta_i}{2\\pi}\\right]f \\quad (A.0.1)"
         },
         {
-          "text": "l = A/t, or l = l' + ½Σθ_i(2r_i + t) (C.0.1-2)",
-          "latex": "l = A/t \\ \\text{or} \\ l = l' + \\tfrac{1}{2}\\sum\\theta_i(2r_i + t) \\quad (C.0.1\\text{-}2)"
+          "text": "l = A/t, or l = l' + ½Σθ_i(2r_i + t) (A.0.2)",
+          "latex": "l = A/t \\ \\text{or} \\ l = l' + \\tfrac{1}{2}\\sum\\theta_i(2r_i + t) \\quad (A.0.2)"
         },
         {
-          "text": "η = 1.7 (round-to-square tubes), 1.0 otherwise; γ = 1.58 (Q235), 1.48 (Q345)",
-          "latex": "\\eta = 1.7 \\ \\text{or} \\ 1.0; \\quad \\gamma = 1.58 \\ (Q235), \\ 1.48 \\ (Q345)"
+          "text": "η = 1.7 (round-to-square tubes), 1.0 otherwise; γ = 1.58 (Q235), 1.48 (Q355)",
+          "latex": "\\eta = 1.7 \\ \\text{or} \\ 1.0; \\quad \\gamma = 1.58 \\ (Q235), \\ 1.48 \\ (Q355)"
         }
       ],
       "assumptions": [
         "All corners have the same angle and inner radius.",
-        "f is entered by the user; table 4.2.1 of GB 50018 was replaced in 2022 by GB 55006-2021."
+        "f is entered by the user, from table 4.2.1 of GB/T 50018-2025."
       ],
       "limitations": [
         "Only for the strength checks of fully effective members in tension, compression or bending, not for stability or members with effective sections.",
@@ -505618,11 +505850,11 @@
       "applicability_checks": [],
       "sources": [
         {
-          "title": "GB 50018-2002, Technical code of cold-formed thin-wall steel structures (冷弯薄壁型钢结构技术规范)",
+          "title": "GB/T 50018-2025, Standard for design of cold-formed steel structures (冷弯型钢结构技术标准)",
           "license_status": "method_cited",
-          "publisher": "Ministry of Construction of the PRC",
-          "section": "4.2.2, 4.2.3, appendix C, expressions (C.0.1-1) and (C.0.1-2)",
-          "note": "f' = [1 + η(12γ − 10)t/l · Σθ_i/(2π)]·f. η = 1.7 for square and rectangular tubes made by high-frequency welding a round tube and then reshaping it; η = 1.0 for round tubes, tubes formed otherwise and open sections. γ = f_u/f_y, 1.58 for Q235 and 1.48 for Q345. θ_i is the angle of the i-th corner in radians; l is the centreline length, A/t or l' + ½Σθ_i(2r_i + t) with l' the total flat width. f' may be used only for the strength of fully effective members in tension, compression or bending (4.2.2), and not after annealing, welding or hot-dip galvanizing (4.2.3, replaced in 2022 by GB 55006-2021). Method cited; text not reproduced. Checked against a public online copy of the text of GB 50018-2002 on 2026-12-20."
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "4.2.2, 4.2.3, appendix A, expressions (A.0.1) and (A.0.2)",
+          "note": "f' = [1 + η(12γ − 10)t/l · Σθ_i/(2π)]·f. η = 1.7 for square and rectangular tubes made by high-frequency welding a round tube and then reshaping it; η = 1.0 for round tubes, tubes formed otherwise and open sections. γ = f_u/f_y, 1.58 for Q235 and 1.48 for Q355. θ_i is the angle of the i-th corner in radians; l is the centreline length, A/t or l' + ½Σθ_i(2r_i + t) with l' the total flat width. f' may be used only for the strength of fully effective members in tension, compression or bending (4.2.2), and not after annealing, welding or hot-dip galvanizing, where 4.2.3 refers to GB 55006. Method cited; text not reproduced. Checked against the text of GB/T 50018-2025 on 2026-12-23."
         }
       ],
       "related": [
@@ -505630,7 +505862,7 @@
         "mechanical/G-7201"
       ],
       "available_versions": [
-        "1.0.0"
+        "2.0.0"
       ],
       "verification": {
         "cases": 7,
@@ -505641,9 +505873,10 @@
         },
         "file": "validation/mechanical/G-7205.yaml"
       },
-      "name_zh": "国标考虑冷弯效应的强度设计值（GB 50018 附录 C）",
+      "name_zh": "国标考虑冷弯效应的强度设计值（GB/T 50018 附录 A）",
       "keywords": [
         "GB 50018 cold work strength",
+        "GB/T 50018-2025 appendix A",
         "cold-forming effect design strength",
         "corner strength enhancement",
         "冷弯效应",
@@ -505653,9 +505886,24 @@
       ],
       "group": "steel-cold-formed",
       "slug": "g-7205-gb-cold-work-strength",
-      "guidance": "Use this for the raised design strength of a cold-formed thin-walled section from the cold-forming effect at its corners by GB 50018-2002 appendix C, for fully effective members only.",
-      "updated": "2026-12-20T06:48:03+00:00",
+      "guidance": "Use this for the raised design strength of a cold-formed thin-walled section from the cold-forming effect at its corners by GB/T 50018-2025 appendix A, for fully effective members only.",
+      "updated": "2026-12-24T00:17:02+00:00",
       "changes": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-23",
+          "kind": "change",
+          "summary": "Moved from GB 50018-2002 appendix C to GB/T 50018-2025 appendix A. The grade Q345 is now Q355, with the same ratio of 1.48.",
+          "reason": "The 2002 edition has been replaced by GB/T 50018-2025.",
+          "effect_on_results": "None for the formula. Q345 is no longer accepted as steel_grade; use Q355, or other with your own ratio.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 558,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/558"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-20",
@@ -506997,11 +507245,11 @@
     },
     {
       "id": "mechanical/G-7302",
-      "name": "Cold-formed purlin under gravity and wind suction: strength, stability and deflection (GB 50018 8.1)",
-      "version": "1.0.0",
+      "name": "Cold-formed purlin under gravity and wind suction: strength, stability and deflection (GB/T 50018 9.2)",
+      "version": "2.0.0",
       "tier": "open",
       "availability": "available",
-      "summary": "Checks a simply supported solid-web cold-formed purlin by GB 50018-2002 clause 8.1: strength under biaxial bending (8.1.1-1), overall stability when the roof does not restrain it or when wind suction puts the bottom flange in compression (8.1.1-2, 8.1.2) with φ_b from appendix A.2.1, and the deflection limits of 8.1.6.",
+      "summary": "Checks a simply supported solid-web cold-formed purlin by GB/T 50018-2025 clauses 9.1 and 9.2: strength under biaxial bending (9.2.1-1), overall stability when the roof does not restrain it (9.2.1-2) or when wind suction puts the bottom flange in compression (9.2.1-3, 9.2.1-4) with φ_bx from B.2.1, and the deflection limits of 9.1.10.",
       "review_status": "community_verification",
       "inputs": [
         {
@@ -507014,6 +507262,34 @@
             "unrestrained",
             "wind_suction"
           ]
+        },
+        {
+          "name": "section_shape",
+          "description": "channel (C purlin) or zed (Z purlin). It matters under wind suction when the roof does not restrain the top flange.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "channel",
+            "zed"
+          ],
+          "default": {
+            "value": "zed",
+            "reason": "The stricter case: 0.72 instead of 0.9 in (9.2.1-4)."
+          }
+        },
+        {
+          "name": "roof_restraint",
+          "description": "yes when the roof stops the top flange from moving sideways and twisting (9.1.3), no when it does not. Used under wind suction.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "yes",
+            "no"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "The stricter case; 9.1.3 lists the roofs that count as restraint."
+          }
         },
         {
           "name": "span",
@@ -507320,7 +507596,7 @@
           },
           "default": {
             "value": 206000.0,
-            "reason": "GB 50018 table 4.2.8 value.",
+            "reason": "GB/T 50018 table 4.2.8 value.",
             "unit": "MPa"
           },
           "symbol_latex": "E"
@@ -507343,7 +507619,7 @@
         },
         {
           "name": "stability_stress",
-          "description": "M_x/(φ_b·W_ex) + M_y/W_ey.",
+          "description": "Left side of (9.2.1-2), (9.2.1-3) or (9.2.1-4).",
           "unit": "MPa",
           "symbol": "σ_st",
           "symbol_latex": "\\sigma_{st}"
@@ -507357,10 +507633,17 @@
         },
         {
           "name": "stability_factor",
-          "description": "φ_b used.",
+          "description": "φ_bx used.",
           "unit": "1",
-          "symbol": "φ_b",
-          "symbol_latex": "\\phi_b"
+          "symbol": "φ_bx",
+          "symbol_latex": "\\varphi_{bx}"
+        },
+        {
+          "name": "suction_factor",
+          "description": "0.9 or 0.72 under wind suction.",
+          "unit": "1",
+          "symbol": "c_s",
+          "symbol_latex": "c_s"
         },
         {
           "name": "deflection",
@@ -507380,10 +507663,10 @@
       "intermediates": [
         {
           "name": "stability_factor_raw",
-          "description": "φ_b from (A.2.1-1).",
+          "description": "φ_bx from (B.2.1-1).",
           "unit": "1",
-          "symbol": "φ_b,0",
-          "symbol_latex": "\\varphi_{b,0}"
+          "symbol": "φ_bx,0",
+          "symbol_latex": "\\varphi_{bx,0}"
         },
         {
           "name": "load_offset_used",
@@ -507416,40 +507699,46 @@
       ],
       "formulas": [
         {
-          "text": "σ = M_x/W_enx + M_y/W_eny ≤ f (8.1.1-1)",
-          "latex": "\\sigma = \\dfrac{M_x}{W_{enx}} + \\dfrac{M_y}{W_{eny}} \\le f \\quad (8.1.1\\text{-}1)"
+          "text": "σ = M_x/W_enx + M_y/W_eny ≤ f (9.2.1-1)",
+          "latex": "\\sigma = \\dfrac{M_x}{W_{enx}} + \\dfrac{M_y}{W_{eny}} \\le f \\quad (9.2.1\\text{-}1)"
         },
         {
-          "text": "M_x/(φ_b·W_ex) + M_y/W_ey ≤ f (8.1.1-2)",
-          "latex": "\\dfrac{M_x}{\\varphi_b W_{ex}} + \\dfrac{M_y}{W_{ey}} \\le f \\quad (8.1.1\\text{-}2)"
+          "text": "unrestrained: M_x/(φ_bx·W_ex) + M_y/W_ey ≤ f (9.2.1-2)",
+          "latex": "\\text{unrestrained: } \\dfrac{M_x}{\\varphi_{bx} W_{ex}} + \\dfrac{M_y}{W_{ey}} \\le f \\quad (9.2.1\\text{-}2)"
         },
         {
-          "text": "φ_b by (A.2.1-1) to (A.2.1-4), uniform load, μ_b = 1.0, 0.5 or 0.33",
-          "latex": "\\varphi_b \\text{ by (A.2.1-1)--(A.2.1-4)}, \\ \\text{uniform load}, \\ \\mu_b = 1.0, 0.5, 0.33"
+          "text": "wind suction: M_x/(c_s·φ_bx·W_x) ≤ f; c_s = 0.9 (9.2.1-3), 0.72 for Z purlins without roof restraint (9.2.1-4)",
+          "latex": "\\text{wind suction: } \\dfrac{M_x}{c_s\\varphi_{bx} W_x} \\le f, \\ c_s = 0.9 \\ \\text{or} \\ 0.72 \\quad (9.2.1\\text{-}3, 9.2.1\\text{-}4)"
         },
         {
-          "text": "δ = 5q_kL⁴/(384EI_x) ≤ L/150 or L/200 (8.1.6)",
-          "latex": "\\delta = \\dfrac{5q_kL^4}{384EI_x} \\le \\dfrac{L}{150} \\ \\text{or} \\ \\dfrac{L}{200} \\quad (8.1.6)"
+          "text": "φ_bx by (B.2.1-1) to (B.2.1-5), uniform load, μ_b = 1.0, 0.5 or 0.33",
+          "latex": "\\varphi_{bx} \\text{ by (B.2.1-1)--(B.2.1-5)}, \\ \\text{uniform load}, \\ \\mu_b = 1.0, 0.5, 0.33"
+        },
+        {
+          "text": "δ = 5q_kL⁴/(384EI_x) ≤ L/150 or L/200 (9.1.10)",
+          "latex": "\\delta = \\dfrac{5q_kL^4}{384EI_x} \\le \\dfrac{L}{150} \\ \\text{or} \\ \\dfrac{L}{200} \\quad (9.1.10)"
         }
       ],
       "assumptions": [
         "Simply supported purlin under uniform load; moments are entered by the user (G-7301 gives them for sag rods).",
         "e_a defaults to +h/2 (load on the top flange, pointing away from the shear centre at mid-depth), a CalcBasis note.",
         "Effective moduli default to the gross ones; use G-7201 for slender elements.",
-        "φ'_b is not taken above 1.0, as in G-7202."
+        "φ'_bx is not taken above 1.0, as in G-7202.",
+        "Under wind suction M_y does not enter the stability check, as (9.2.1-3) and (9.2.1-4) print it; the strength check still adds it."
       ],
       "limitations": [
-        "Lattice purlins (8.1.3 to 8.1.5) need φ from table A.1.1 and are not covered.",
-        "The bimoment from eccentric loads is not added; GB 50018 lets the M_y/W_ey term cover it."
+        "Lattice purlins (9.2.2 to 9.2.5) need φ from table B.1 and are not covered.",
+        "Shear and web crippling (5.3.2, 5.3.9) are not checked here; G-7202 has the shear check.",
+        "The bimoment from eccentric loads is not added; clause 9.2.1 has no term for it."
       ],
       "applicability_checks": [],
       "sources": [
         {
-          "title": "GB 50018-2002, Technical code of cold-formed thin-wall steel structures (冷弯薄壁型钢结构技术规范)",
+          "title": "GB/T 50018-2025, Standard for design of cold-formed steel structures (冷弯型钢结构技术标准)",
           "license_status": "method_cited",
-          "publisher": "Ministry of Construction of the PRC",
-          "section": "8.1.1, 8.1.2, 8.1.6, 8.2.3, appendix A.2.1 and table A.2.1",
-          "note": "Solid-web purlins whose roof prevents lateral buckling and twist: σ = M_x/W_enx + M_y/W_eny ≤ f (8.1.1-1). Where the roof does not, and under wind suction putting the bottom flange in compression (8.1.2): M_x/(φ_b·W_ex) + M_y/W_ey ≤ f (8.1.1-2), φ_b by appendix A.2.1 with ξ_1, ξ_2, μ_b of table A.2.1 (uniform load; sag rods or struts as lateral restraints). Deflection normal to the roof: 1/150 for corrugated iron, 1/200 for profiled steel sheet, steel-mesh cement tiles and other cement tiles (8.1.6). Purlins over 4 m need sag rods or struts on the compression flange (8.2.3). Method cited; text not reproduced. Checked against a public online copy of the text of GB 50018-2002 on 2026-12-20."
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "9.1.3, 9.1.10, 9.2.1, 9.3.3, expressions (9.2.1-1) to (9.2.1-4), B.2.1 and table B.2.1",
+          "note": "Solid-web purlins whose roof prevents lateral buckling and twist: σ = M_x/W_enx + M_y/W_eny ≤ f (9.2.1-1). Where the roof does not: M_x/(φ_bx·W_ex) + M_y/W_ey ≤ f (9.2.1-2). Under wind suction, bottom flange in compression, with the gross modulus W_x and without M_y: M_x/(0.9φ_bx·W_x) ≤ f (9.2.1-3) when the roof stops the top flange from moving sideways and twisting, and also for C purlins when it does not; M_x/(0.72φ_bx·W_x) ≤ f (9.2.1-4) for Z purlins when it does not. φ_bx by B.2.1 with ξ_1, ξ_2, μ_b of table B.2.1 (uniform load; sag rods or struts as lateral restraints). Deflection normal to the roof: 1/150 for corrugated iron, 1/200 for profiled steel sheet, steel-mesh cement tiles and other cement tiles (9.1.10). Purlins of 4 m to 6 m should have a sag rod or strut at midspan, longer ones at the third points, not more than 3 m apart (9.3.3). Method cited; text not reproduced. Checked against the text of GB/T 50018-2025 on 2026-12-23."
         },
         {
           "title": "CalcBasis note: default load offset and simple-span deflection",
@@ -507464,20 +507753,21 @@
         "mechanical/G-7201"
       ],
       "available_versions": [
-        "1.0.0"
+        "2.0.0"
       ],
       "verification": {
-        "cases": 7,
+        "cases": 9,
         "by_kind": {
-          "boundary": 1,
-          "hand_calculation": 5,
+          "boundary": 2,
+          "hand_calculation": 6,
           "reject": 1
         },
         "file": "validation/mechanical/G-7302.yaml"
       },
-      "name_zh": "国标冷弯檩条强度、风吸力下翼缘受压稳定与挠度（GB 50018 第 8.1 节）",
+      "name_zh": "国标冷弯檩条强度、风吸力下翼缘受压稳定与挠度（GB/T 50018 第 9.2 节）",
       "keywords": [
         "GB 50018 purlin wind suction",
+        "GB/T 50018-2025 purlin",
         "purlin bottom flange compression",
         "cold-formed purlin stability",
         "檩条",
@@ -507488,9 +507778,24 @@
       ],
       "group": "steel-cold-formed",
       "slug": "g-7302-gb-purlin-wind-suction",
-      "guidance": "Use this to check a simply supported solid-web cold-formed purlin by GB 50018-2002 clause 8.1: strength under biaxial bending, overall stability when wind suction puts the bottom flange in compression or the roof does not restrain it, and the roof deflection limit.",
-      "updated": "2026-12-20T07:13:02+00:00",
+      "guidance": "Use this to check a simply supported solid-web cold-formed purlin by GB/T 50018-2025 clause 9.2: strength under biaxial bending, overall stability when wind suction puts the bottom flange in compression or the roof does not restrain it, and the roof deflection limit. Under wind suction say whether the purlin is a channel or a zed and whether the roof holds the top flange.",
+      "updated": "2026-12-24T00:17:02+00:00",
       "changes": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-23",
+          "kind": "change",
+          "summary": "Moved from GB 50018-2002 to GB/T 50018-2025. Under wind suction the bottom flange is checked by M_x/(0.9 phi_bx W_x), or 0.72 instead of 0.9 for Z purlins when the roof does not restrain the top flange (9.2.1-3, 9.2.1-4). New inputs section_shape and roof_restraint. The sag rod warning follows 9.3.3.",
+          "reason": "The 2002 edition has been replaced by GB/T 50018-2025.",
+          "effect_on_results": "The stability stress under wind suction changes: it uses the gross modulus, leaves out M_y and is divided by 0.9 or 0.72. Without M_y it rises by up to 39 %. The strength check, the unrestrained check and the deflection stay the same.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 558,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/558"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-20",
@@ -508175,11 +508480,11 @@
     },
     {
       "id": "mechanical/G-7306",
-      "name": "Cold-formed wall girt: biaxial bending, shear, stability and deflection (GB 50018 8.3)",
-      "version": "1.0.0",
+      "name": "Cold-formed wall girt: biaxial bending, shear, stability and deflection (GB/T 50018 9.4)",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
-      "summary": "Checks a simply supported cold-formed wall girt by GB 50018-2002 clause 8.3: biaxial bending with an optional bimoment (5.3.3-1), the shear stresses of 8.3.1 for the vertical load and the wind, overall stability by (5.3.3-2) with φ_bx under M_x alone where the cladding does not ensure it (8.3.2), and the deflection limits of 8.3.3.",
+      "summary": "Checks a simply supported cold-formed wall girt by GB/T 50018-2025 clause 9.4: biaxial bending with an optional bimoment (5.3.4-1), the shear stresses of 9.4.1 for the vertical load and the wind, shear buckling of the web (5.3.2), overall stability by (5.3.4-2) with φ_bx under M_x alone where the cladding does not ensure it (9.4.3), and the deflection limits of 9.4.4.",
       "review_status": "community_verification",
       "inputs": [
         {
@@ -508254,7 +508559,7 @@
         },
         {
           "name": "bimoment",
-          "description": "Bimoment B at the same section (appendix A.4).",
+          "description": "Bimoment B at the same section (B.3).",
           "kind": "quantity",
           "required": false,
           "symbol": "B",
@@ -508266,7 +508571,7 @@
           },
           "default": {
             "value": 0.0,
-            "reason": "8.3.1 allows B = 0 for girts clad on both sides, or on one side with anti-twist ties.",
+            "reason": "9.4.2 allows B = 0 for girts clad on both sides, or on one side with anti-twist ties.",
             "unit": "kN*m**2"
           },
           "symbol_latex": "B"
@@ -508483,7 +508788,7 @@
         },
         {
           "name": "stability_ensured",
-          "description": "yes when the cladding and ties ensure overall stability (8.3.1); no to add the check of 8.3.2.",
+          "description": "yes when the cladding and ties ensure overall stability; no to add the check of 9.4.3.",
           "kind": "choice",
           "required": false,
           "choices": [
@@ -508645,7 +508950,7 @@
           },
           "default": {
             "value": 206000.0,
-            "reason": "GB 50018 table 4.2.8 value.",
+            "reason": "GB/T 50018 table 4.2.8 value.",
             "unit": "MPa"
           },
           "symbol_latex": "E"
@@ -508686,6 +508991,27 @@
           "unit": "1",
           "symbol": "η_τ",
           "symbol_latex": "\\eta_\\tau"
+        },
+        {
+          "name": "mean_shear_stress",
+          "description": "Mean web shear stress V_ymax/(h·t).",
+          "unit": "MPa",
+          "symbol": "τ_m",
+          "symbol_latex": "\\tau_{m}"
+        },
+        {
+          "name": "critical_shear_stress",
+          "description": "Critical shear stress τ_cr of the web (5.3.2).",
+          "unit": "MPa",
+          "symbol": "τ_cr",
+          "symbol_latex": "\\tau_{cr}"
+        },
+        {
+          "name": "web_shear_utilization",
+          "description": "τ_m over the smaller of τ_cr and f_v.",
+          "unit": "1",
+          "symbol": "η_w",
+          "symbol_latex": "\\eta_w"
         },
         {
           "name": "stability_stress",
@@ -508747,7 +509073,7 @@
         },
         {
           "name": "stability_factor_raw",
-          "description": "φ_bx from (A.2.1-1).",
+          "description": "φ_bx from (B.2.1-1).",
           "unit": "1",
           "symbol": "φ_bx,0",
           "symbol_latex": "\\varphi_{bx,0}"
@@ -508769,46 +509095,50 @@
       ],
       "formulas": [
         {
-          "text": "σ = M_x/W_enx + M_y/W_eny + B/W_ω ≤ f (5.3.3-1)",
-          "latex": "\\sigma = \\dfrac{M_x}{W_{enx}} + \\dfrac{M_y}{W_{eny}} + \\dfrac{B}{W_\\omega} \\le f \\quad (5.3.3\\text{-}1)"
+          "text": "σ = M_x/W_enx + M_y/W_eny + B/W_ω ≤ f (5.3.4-1)",
+          "latex": "\\sigma = \\dfrac{M_x}{W_{enx}} + \\dfrac{M_y}{W_{eny}} + \\dfrac{B}{W_\\omega} \\le f \\quad (5.3.4\\text{-}1)"
         },
         {
-          "text": "τ_x = 3V_xmax/(4b_0t) ≤ f_v; τ_y = 3V_ymax/(2h_0t) ≤ f_v (8.3.1)",
-          "latex": "\\tau_x = \\dfrac{3V_{x,max}}{4b_0t} \\le f_v; \\quad \\tau_y = \\dfrac{3V_{y,max}}{2h_0t} \\le f_v \\quad (8.3.1)"
+          "text": "τ_x = 3V_xmax/(4b_0t) ≤ f_v; τ_y = 3V_ymax/(2h_0t) ≤ f_v (9.4.1)",
+          "latex": "\\tau_x = \\dfrac{3V_{x,max}}{4b_0t} \\le f_v; \\quad \\tau_y = \\dfrac{3V_{y,max}}{2h_0t} \\le f_v \\quad (9.4.1)"
         },
         {
-          "text": "M_x/(φ_bx·W_ex) + M_y/W_ey + B/W_ω ≤ f (5.3.3-2), φ_bx under M_x alone",
-          "latex": "\\dfrac{M_x}{\\varphi_{bx}W_{ex}} + \\dfrac{M_y}{W_{ey}} + \\dfrac{B}{W_\\omega} \\le f \\quad (5.3.3\\text{-}2)"
+          "text": "τ_m = V_ymax/(h·t) ≤ min(τ_cr, f_v); τ_cr = 8550/(h/t)·√(f_y/235) (h/t < 100√(235/f_y)), else 855000/(h/t)²",
+          "latex": "\\tau_m = \\dfrac{V_{y,max}}{ht} \\le \\min(\\tau_{cr}, f_v); \\ \\tau_{cr} = \\dfrac{8550}{h/t}\\sqrt{\\dfrac{f_y}{235}} \\ \\left(\\dfrac{h}{t} < 100\\sqrt{\\dfrac{235}{f_y}}\\right), \\ \\text{else } \\dfrac{855000}{(h/t)^2}"
         },
         {
-          "text": "δ = 5q_kL⁴/(384EI) ≤ L/150 or L/200; vertical ≤ 10 mm over windows (8.3.3)",
-          "latex": "\\delta \\le L/150 \\ \\text{or} \\ L/200; \\ \\delta_v \\le 10 \\text{ mm over windows} \\quad (8.3.3)"
+          "text": "M_x/(φ_bx·W_ex) + M_y/W_ey + B/W_ω ≤ f (5.3.4-2), φ_bx under M_x alone",
+          "latex": "\\dfrac{M_x}{\\varphi_{bx}W_{ex}} + \\dfrac{M_y}{W_{ey}} + \\dfrac{B}{W_\\omega} \\le f \\quad (5.3.4\\text{-}2)"
+        },
+        {
+          "text": "δ = 5q_kL⁴/(384EI) ≤ L/150 or L/200; vertical ≤ 10 mm over windows (9.4.4)",
+          "latex": "\\delta \\le L/150 \\ \\text{or} \\ L/200; \\ \\delta_v \\le 10 \\text{ mm over windows} \\quad (9.4.4)"
         }
       ],
       "assumptions": [
-        "Axes as in GB 50018 figure 5.3.3(d): web horizontal, x the strong axis; the wind q_y bends it about x, the vertical load q_x about y.",
-        "Moments, shears and the bimoment are entered by the user; G-7302 and appendix A.4 can give them.",
+        "Axes as in GB/T 50018 figure 5.3.4(d): web horizontal, x the strong axis; the wind q_y bends it about x, the vertical load q_x about y.",
+        "Moments, shears and the bimoment are entered by the user; appendix B.3 gives the bimoment.",
         "φ_bx for a uniform load, e_a defaulting to −h/2 for wind pressure (CalcBasis note); φ'_bx is not taken above 1.0.",
         "Effective moduli default to the gross ones; use G-7201 for slender elements."
       ],
       "limitations": [
         "Simple spans only; continuous girts are not covered.",
-        "The 10 mm vertical limit is applied to window girts only, where 8.3.3 prints it."
+        "The 10 mm vertical limit is applied to window girts only, where 9.4.4 prints it."
       ],
       "applicability_checks": [],
       "sources": [
         {
-          "title": "GB 50018-2002, Technical code of cold-formed thin-wall steel structures (冷弯薄壁型钢结构技术规范)",
+          "title": "GB/T 50018-2025, Standard for design of cold-formed steel structures (冷弯型钢结构技术标准)",
           "license_status": "method_cited",
-          "publisher": "Ministry of Construction of the PRC",
-          "section": "5.3.3, 8.3.1 to 8.3.3, figure 5.3.3(d), appendix A.2.1 and table A.2.1",
-          "note": "Strength of a simply supported wall girt: σ = M_x/W_enx + M_y/W_eny + B/W_ω ≤ f (5.3.3-1), with τ_x = 3V_xmax/(4b_0t) ≤ f_v (8.3.1-1) for the vertical load q_x and τ_y = 3V_ymax/(2h_0t) ≤ f_v (8.3.1-2) for the horizontal wind q_y; b_0, h_0 between the starts of the inner bends. B may be taken as 0 for girts clad on both sides, or clad on one side with ties that stop twist on the other (8.3.1). Where the detailing does not ensure overall stability: M_x/(φ_bx·W_ex) + M_y/W_ey + B/W_ω ≤ f (5.3.3-2), φ_bx by appendix A.2 under M_x alone (8.3.2). Deflection limits (8.3.3): profiled steel sheet or corrugated iron walls, horizontal, 1/150; girts over window openings, horizontal and vertical, 1/200, and vertical deflection not over 10 mm. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50018-2002 on 2026-12-20."
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "5.3.2, 5.3.4, 9.4.1 to 9.4.4, figure 5.3.4(d), B.2.1 and table B.2.1",
+          "note": "Strength of a simply supported wall girt: σ = M_x/W_enx + M_y/W_eny + B/W_ω ≤ f (5.3.4-1), with τ_x = 3V_xmax/(4b_0t) ≤ f_v (9.4.1-1) for the vertical load q_x and τ_y = 3V_ymax/(2h_0t) ≤ f_v (9.4.1-2) for the horizontal wind q_y; b_0, h_0 between the starts of the inner bends. B may be taken as 0 for girts clad on both sides, or clad on one side with ties that stop twist on the other (9.4.2). The mean shear stress of the web also stays below τ_cr of 5.3.2. Where the detailing does not ensure overall stability: M_x/(φ_bx·W_ex) + M_y/W_ey + B/W_ω ≤ f (5.3.4-2), φ_bx by B.2 under M_x alone (9.4.3). Deflection limits (9.4.4): profiled steel sheet or corrugated iron walls, horizontal, 1/150; girts over window openings, horizontal and vertical, 1/200, and vertical deflection not over 10 mm. Method cited; text not reproduced. Checked against the text of GB/T 50018-2025 on 2026-12-23."
         },
         {
           "title": "CalcBasis note: load offset, deflection and the 10 mm limit",
           "license_status": "own_derivation",
           "publisher": "CalcBasis",
-          "note": "When e_a is not given it is taken as −h/2: wind pressure acts through the cladding on the outer flange, which is then the compression flange, and points towards the shear centre (negative in appendix A.2.1), the shear centre assumed at mid-depth of the web; this is the less favourable case. Give +h/2 for suction. Deflections are those of a simple span, 5·q_k·L⁴/(384·E·I), the vertical one over the distance between sag rods when given. The 10 mm vertical limit of 8.3.3 is read as belonging to item 2 (girts over windows), where it is printed."
+          "note": "When e_a is not given it is taken as −h/2: wind pressure acts through the cladding on the outer flange, which is then the compression flange, and points towards the shear centre (negative in B.2.1), the shear centre assumed at mid-depth of the web; this is the less favourable case. Give +h/2 for suction. Deflections are those of a simple span, 5·q_k·L⁴/(384·E·I), the vertical one over the distance between sag rods when given. The mean web shear stress of 5.3.2 is V_ymax/(h·t) with the depth h, as in the note to figure 5.3.1."
         }
       ],
       "related": [
@@ -508817,7 +509147,7 @@
         "mechanical/G-7201"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
         "cases": 7,
@@ -508828,9 +509158,10 @@
         },
         "file": "validation/mechanical/G-7306.yaml"
       },
-      "name_zh": "国标冷弯墙梁双向受弯、剪应力、整体稳定与挠度（GB 50018 第 8.3 节）",
+      "name_zh": "国标冷弯墙梁双向受弯、剪应力、整体稳定与挠度（GB/T 50018 第 9.4 节）",
       "keywords": [
         "GB 50018 wall girt",
+        "GB/T 50018-2025 wall girt",
         "cold-formed girt wind",
         "side rail design",
         "墙梁",
@@ -508841,9 +509172,24 @@
       ],
       "group": "steel-cold-formed",
       "slug": "g-7306-gb-wall-girt",
-      "guidance": "Use this to check a simply supported cold-formed wall girt by GB 50018-2002 clause 8.3: biaxial bending with an optional bimoment, the shear stresses from the vertical load and the wind, overall stability where the cladding does not ensure it, and the deflection limits.",
-      "updated": "2026-12-20T07:13:02+00:00",
+      "guidance": "Use this to check a simply supported cold-formed wall girt by GB/T 50018-2025 clause 9.4: biaxial bending with an optional bimoment, the shear stresses from the vertical load and the wind, overall stability where the cladding does not ensure it, and the deflection limits.",
+      "updated": "2026-12-24T00:17:02+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-23",
+          "kind": "change",
+          "summary": "Moved from GB 50018-2002 to GB/T 50018-2025 (clause 9.4). New check of shear buckling of the web by 5.3.2.",
+          "reason": "The 2002 edition has been replaced by GB/T 50018-2025.",
+          "effect_on_results": "None for the existing outputs. Very slender webs can fail the new check.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 558,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/558"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-20",
@@ -679768,7 +680114,7 @@
       "name": "Damping ratios of structures (EN 1991-1-4, GB and IS codes)",
       "tier": "cloud",
       "availability": "hosted",
-      "summary": "106 damping ratios for wind, earthquake and floor vibration as printed in EN 1991-1-4, nine Chinese codes and three Indian standards, with the logarithmic decrement and the amplification at resonance.",
+      "summary": "105 damping ratios for wind, earthquake and floor vibration as printed in EN 1991-1-4, nine Chinese codes and three Indian standards, with the logarithmic decrement and the amplification at resonance.",
       "methods": [
         "EN 1991-1-4 Table F.2, nine Chinese codes, three Indian standards"
       ],
@@ -679797,8 +680143,17 @@
       "group": "load-dynamics",
       "slug": "l-9009-damping-ratio-table",
       "guidance": "Use this to find a damping ratio for wind, earthquake or floor vibration in European, Chinese or Indian codes. Send part of the name first, such as EN wind or GB 50191, to get the names in the table. Use the value in L-9005 or L-9001. It is part of the hosted service.",
-      "updated": "2026-12-24T01:58:02+00:00",
+      "updated": "2026-12-24T02:31:51+00:00",
       "changes": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-23",
+          "kind": "change",
+          "summary": "The Indian values follow IS 1893 (Part 1):2016 clause 7.2.4 and IS 875 (Part 3):2015 clause 10.2.1 and Table 36. The rows of IS 1893 (Part 1):2002, IS 1893:1984 and IS 875 (Part 3):1987 are removed. The rows of IS 1893 (Part 4):2005 stay with a warning, because the 2024 edition was not available.",
+          "reason": "The earlier editions are superseded.",
+          "effect_on_results": "Steel buildings in an earthquake: 5 % instead of 2 %. Reinforced concrete in wind: 2.0 % instead of 1.6 %. Prestressed concrete (1.6 %) and the peak acceleration of concrete structures (1.1 %) are new. The names of the changed rows are different. European and Chinese values do not change.",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-23",
@@ -876963,20 +877318,21 @@
     {
       "id": "mechanical/P-907",
       "name": "Safety valve sizing to GB/T 150.1 Annex B",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "tier": "open",
       "availability": "available",
-      "summary": "Required discharge area of a safety valve or bursting disc in the form of GB/T 150.1 Annex B: gas in critical or subcritical flow, saturated steam up to 22 MPa and liquid, with the rated discharge coefficient K.",
+      "summary": "Required discharge area of a safety valve or bursting disc in the form of GB/T 150.1 Annex B: gas in critical or subcritical flow, saturated or superheated steam up to 22.06 MPa and liquid, with the back pressure factor and a bursting disc before the valve.",
       "review_status": "community_verification",
       "inputs": [
         {
           "name": "medium",
-          "description": "gas: needs heat_capacity_ratio, molar_mass, temperature (and compressibility_factor). saturated_steam: dry steam (at least 98 %) with at most 11 °C superheat, needs nothing more. liquid: needs density. No default.",
+          "description": "gas: needs heat_capacity_ratio, molar_mass, temperature (and compressibility_factor). saturated_steam: at least 98 % dry, needs nothing more. superheated_steam: needs superheat_factor. liquid: needs density. No default.",
           "kind": "choice",
           "required": true,
           "choices": [
             "gas",
             "saturated_steam",
+            "superheated_steam",
             "liquid"
           ]
         },
@@ -877010,7 +877366,7 @@
         },
         {
           "name": "discharge_coefficient",
-          "description": "Discharge coefficient K: the rated value of the valve from its maker. For a bursting disc 0.62 unless the inlet shape qualifies for 0.68, 0.73 or 0.80. No default.",
+          "description": "Effective discharge coefficient K. For a first selection the standard gives 0.975 (gas and steam) and 0.65 (liquid) for a safety valve, and 0.62 for a bursting disc, or for gas 0.68, 0.73 or 0.80 by the inlet shape of table B.8. No default.",
           "kind": "quantity",
           "required": true,
           "symbol": "K",
@@ -877041,6 +877397,80 @@
             "unit": "kPa"
           },
           "symbol_latex": "p_{o}"
+        },
+        {
+          "name": "device",
+          "description": "Relief device. A balanced valve needs back_pressure_factor.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "conventional_valve",
+            "pilot_valve",
+            "balanced_valve",
+            "bursting_disc"
+          ],
+          "default": {
+            "value": "conventional_valve",
+            "reason": "the usual device; its back pressure factor is 1"
+          }
+        },
+        {
+          "name": "back_pressure_factor",
+          "description": "Back pressure factor of a balanced valve from its maker: K_b for gas and steam, K_w for liquid. It is 1 for the other devices.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_b",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "K_{b}"
+        },
+        {
+          "name": "disc_upstream",
+          "description": "Bursting disc installed before the safety valve: the combination factor K_c is then 0.9, else 1.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "a valve or disc alone"
+          }
+        },
+        {
+          "name": "superheat_factor",
+          "description": "Superheat factor K_SH from table B.9 of the standard (superheated_steam only).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_SH",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "K_{SH}"
+        },
+        {
+          "name": "selected_area",
+          "description": "Discharge area of the device you selected. Optional. For a liquid it gives the capacity and the Reynolds number at this area.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A'",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A'"
         },
         {
           "name": "heat_capacity_ratio",
@@ -877116,10 +877546,10 @@
         },
         {
           "name": "viscosity_correction",
-          "description": "Viscosity correction ζ from figure B.2 of the standard (liquid only). Taken as 1 when not given, which is right for liquids no more viscous than water at 20 °C.",
+          "description": "Viscosity correction K_V from figure B.1 of the standard (liquid only). Taken as 1 when not given, which is right for liquids no more viscous than water at 20 °C.",
           "kind": "quantity",
           "required": false,
-          "symbol": "ζ",
+          "symbol": "K_V",
           "unit": "1",
           "range": {
             "hard_min": 0.0,
@@ -877127,11 +877557,11 @@
             "hard_max": 1.0,
             "unit": "1"
           },
-          "symbol_latex": "\\zeta"
+          "symbol_latex": "K_{V}"
         },
         {
           "name": "viscosity",
-          "description": "Dynamic viscosity (liquid only). Optional, for the Reynolds number used to read ζ.",
+          "description": "Dynamic viscosity (liquid only). Optional, for the Reynolds number used to read K_V.",
           "kind": "quantity",
           "required": false,
           "symbol": "μ",
@@ -877154,21 +877584,35 @@
         },
         {
           "name": "gas_characteristic",
-          "description": "Gas characteristic coefficient C (gas).",
+          "description": "Gas characteristic coefficient of critical flow (gas).",
           "unit": "1",
-          "symbol": "C",
-          "symbol_latex": "C"
+          "symbol": "C_g",
+          "symbol_latex": "C_g"
+        },
+        {
+          "name": "subcritical_characteristic",
+          "description": "Gas characteristic coefficient of subcritical flow.",
+          "unit": "1",
+          "symbol": "C_s",
+          "symbol_latex": "C_s"
         },
         {
           "name": "steam_pressure_factor",
-          "description": "Capacity factor for steam above 10 MPa (1 below).",
+          "description": "Correction for steam above 10.34 MPa (1 below).",
           "unit": "1",
-          "symbol": "K_p",
-          "symbol_latex": "K_{p}"
+          "symbol": "K_N",
+          "symbol_latex": "K_{N}"
+        },
+        {
+          "name": "capacity",
+          "description": "Capacity of the selected area (liquid).",
+          "unit": "kg/h",
+          "symbol": "W",
+          "symbol_latex": "W"
         },
         {
           "name": "reynolds_number",
-          "description": "Reynolds number at the required area (liquid with viscosity).",
+          "description": "Reynolds number at the selected or required area (liquid with viscosity).",
           "unit": "1",
           "symbol": "Re",
           "symbol_latex": "Re"
@@ -877181,59 +877625,74 @@
           "unit": "1",
           "symbol": "r_c",
           "symbol_latex": "r_c"
+        },
+        {
+          "name": "combination_factor",
+          "description": "Factor for a bursting disc before the valve.",
+          "unit": "1",
+          "symbol": "K_c",
+          "symbol_latex": "K_{c}"
         }
       ],
       "formulas": [
         {
-          "text": "A = 13.16·W·√(Z·T_f/M) / (C·K·p_f)",
-          "latex": "A = \\frac{13.16\\,W}{C\\,K\\,p_f}\\sqrt{\\frac{Z\\,T_f}{M}}"
+          "text": "A = W_s/(1000·C_g·K·K_b·K_c·p_f)·√(Z·(273 + T_f)/M)",
+          "latex": "A = \\frac{W_s}{1000\\,C_g\\,K\\,K_b\\,K_c\\,p_f}\\sqrt{\\frac{Z\\,(273 + T_f)}{M}}"
         },
         {
-          "text": "C = 520·√(k·(2/(k+1))^((k+1)/(k−1)))",
-          "latex": "C = 520\\sqrt{k\\left(\\frac{2}{k+1}\\right)^{\\frac{k+1}{k-1}}}"
+          "text": "C_g = 0.03948·√(k·(2/(k+1))^((k+1)/(k−1)))",
+          "latex": "C_g = 0.03948\\sqrt{k\\left(\\frac{2}{k+1}\\right)^{\\frac{k+1}{k-1}}}"
         },
         {
-          "text": "A = 1.79×10⁻²·W·√(Z·T_f/M) / (K·p_f·√(k/(k−1)·((p_o/p_f)^(2/k) − (p_o/p_f)^((k+1)/k))))",
-          "latex": "A = \\frac{1.79\\times10^{-2}\\,W}{K\\,p_f\\sqrt{\\frac{k}{k-1}\\left[\\left(\\frac{p_o}{p_f}\\right)^{2/k} - \\left(\\frac{p_o}{p_f}\\right)^{(k+1)/k}\\right]}}\\sqrt{\\frac{Z\\,T_f}{M}}"
+          "text": "A = 1.79×10⁻²·W_s/(C_s·K·K_c)·√(Z·(273 + T_f)/(M·(p_f − p_o)·p_f))",
+          "latex": "A = \\frac{1.79\\times10^{-2}\\,W_s}{C_s\\,K\\,K_c}\\sqrt{\\frac{Z\\,(273 + T_f)}{M\\,(p_f - p_o)\\,p_f}}"
+        },
+        {
+          "text": "C_s = √(k/(k−1)·r^(2/k)·(1 − r^((k−1)/k))/(1 − r)), r = p_o/p_f",
+          "latex": "C_s = \\sqrt{\\frac{k}{k-1}\\,r^{2/k}\\,\\frac{1 - r^{(k-1)/k}}{1 - r}},\\quad r = \\frac{p_o}{p_f}"
         },
         {
           "text": "r_c = (2/(k+1))^(k/(k−1))",
           "latex": "r_c = \\left(\\frac{2}{k+1}\\right)^{\\frac{k}{k-1}}"
         },
         {
-          "text": "A = W / (5.25·K·p_f·K_p)",
-          "latex": "A = \\frac{W}{5.25\\,K\\,p_f\\,K_p}"
+          "text": "A = 0.19·W_s/(p_f·K·K_b·K_c·K_N·K_SH)",
+          "latex": "A = \\frac{0.19\\,W_s}{p_f\\,K\\,K_b\\,K_c\\,K_N\\,K_{SH}}"
         },
         {
-          "text": "K_p = (27.6·p_f − 1000)/(33.2·p_f − 1061)",
-          "latex": "K_p = \\frac{27.6\\,p_f - 1000}{33.2\\,p_f - 1061}"
+          "text": "K_N = (27.64·p_f − 1000)/(33.24·p_f − 1061) for p_f > 10.34 MPa",
+          "latex": "K_N = \\frac{27.64\\,p_f - 1000}{33.24\\,p_f - 1061}\\quad (p_f > 10.34\\ \\text{MPa})"
         },
         {
-          "text": "A = 0.196·W / (ζ·K·√(ρ·(p_f − p_o)))",
-          "latex": "A = \\frac{0.196\\,W}{\\zeta\\,K\\sqrt{\\rho\\,(p_f - p_o)}}"
+          "text": "A = 0.196·W_s/(K·K_w·K_c·K_V·√(ρ·(p_f − p_o)))",
+          "latex": "A = \\frac{0.196\\,W_s}{K\\,K_w\\,K_c\\,K_V\\sqrt{\\rho\\,(p_f - p_o)}}"
         },
         {
-          "text": "Re = 0.3134·W / (μ·√A)",
-          "latex": "Re = \\frac{0.3134\\,W}{\\mu\\sqrt{A}}"
+          "text": "W = 5.102·A'·K·K_w·K_c·K_V·√(ρ·(p_f − p_o))",
+          "latex": "W = 5.102\\,A'\\,K\\,K_w\\,K_c\\,K_V\\sqrt{\\rho\\,(p_f - p_o)}"
+        },
+        {
+          "text": "Re = 0.313·W/(μ·√A'), W with K_V = 1",
+          "latex": "Re = \\frac{0.313\\,W}{\\mu\\sqrt{A'}}"
         }
       ],
       "assumptions": [
-        "Units inside the formulas are those of the standard: W in kg/h, pressures in MPa absolute, T_f in K, M in kg/kmol, ρ in kg/m³, μ in Pa·s, A in mm².",
-        "K_p applies between 10 MPa and 22 MPa and is 1 at or below 10 MPa.",
-        "Gas behaves as an ideal gas with constant k, corrected by Z."
+        "Units inside the formulas are those of the standard: W_s in kg/h, pressures in MPa absolute, T_f in °C, M in kg/kmol, ρ in kg/m³, μ in Pa·s, A in mm².",
+        "Single-phase flow. Gas follows the ideal gas equations with constant k, corrected by Z.",
+        "Steam flow is critical."
       ],
       "limitations": [
         "The required relieving rate itself (fire, blocked outlet, heat input) is not calculated here; see P-909 and P-911 for API-based rates.",
-        "Superheated steam beyond 11 °C superheat, wet steam and two-phase flow are not covered; size superheated steam as a gas.",
-        "ζ is not computed, because its figure was not available."
+        "Wet steam and two-phase flow are not covered. Size steam above 649 °C as a gas.",
+        "K_V, K_SH and the factors of a balanced valve are inputs, not calculated."
       ],
       "applicability_checks": [],
       "sources": [
         {
-          "title": "GB/T 150.1-2011, Pressure vessels, Part 1: General requirements, Annex B (overpressure relief devices), B.8.3 discharge area; GB/T 12241 gives the same relations for safety valves",
+          "title": "GB/T 150.1-2024, Pressure vessels, Part 1: General requirements, Annex B (overpressure relief devices)",
           "license_status": "method_cited",
-          "url": "https://law.resource.org/pub/cn/ibr/gb.150.1.c.2011.pdf",
-          "note": "Read 2026-12-15 from the copy published by Public.Resource.Org. Its text extraction loses some roots and exponents, so each equation was rebuilt from the nozzle relations and matched to the constants that are legible: 13.16 (critical gas), 1.79×10⁻² (subcritical gas, read as 1.79 with a damaged exponent), 5.25 (saturated steam, printed as its reciprocal 0.19), 27.6, 33.2, 1000 and 1061 (steam above 10 MPa), 0.196 (liquid), 0.3134 (Reynolds number) and C = 520·√(k·(2/(k+1))^((k+1)/(k−1))) with C = 356 at k = 1.40. The constants are used as printed, so results differ from the exact SI form of P-906 by up to 0.2 %. The viscosity factor ζ comes from a figure and is an input. GB/T 12241 was not read."
+          "section": "B.7.2, B.8.1 to B.8.4, equations (B.1), (B.2) and (B.11) to (B.15)",
+          "note": "Read from the page images of the standard on 2026-12-23. The viscosity factor K_V, the back pressure factors K_b and K_w and the superheat factor K_SH come from a figure, the maker and a table; they are inputs. The caption of the K_V figure is B.1, while B.8.3 calls it B.2."
         }
       ],
       "related": [
@@ -877243,15 +877702,15 @@
         "mechanical/P-903"
       ],
       "available_versions": [
-        "1.0.0"
+        "2.0.0"
       ],
       "verification": {
-        "cases": 8,
+        "cases": 14,
         "by_kind": {
-          "boundary": 1,
-          "hand_calculation": 4,
+          "boundary": 2,
+          "hand_calculation": 7,
           "published": 1,
-          "reject": 2
+          "reject": 4
         },
         "file": "validation/mechanical/P-907.yaml"
       },
@@ -877269,8 +877728,23 @@
       "group": "pressure-relief",
       "slug": "p-907-gb-safety-valve",
       "guidance": "Use this to size a safety valve or bursting disc on a pressure vessel designed to Chinese standards, with the equations and constants of GB/T 150.1 Annex B. Pressures are absolute. For ISO 4126 use P-906, for API 520 use P-901 to P-905.",
-      "updated": "2026-12-15T12:49:42+00:00",
+      "updated": "2026-12-24T00:17:02+00:00",
       "changes": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-23",
+          "kind": "change",
+          "summary": "The equations follow Annex B of GB/T 150.1-2024. New: superheated steam, balanced valves with K_b or K_w, a bursting disc before the valve (K_c = 0.9), and the capacity and Reynolds number of a selected area for liquids.",
+          "reason": "GB/T 150.1-2024 replaces the 2011 edition and rewrites the sizing equations.",
+          "effect_on_results": "gas_characteristic is now C_g of equation (B.1), for example 0.0270 instead of 356 at k = 1.4. Areas change by less than 1 %: gas about +0.1 %, steam about −0.25 %. The steam correction starts at 10.34 MPa and ends at 22.06 MPa.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 558,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/558"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-15",
@@ -945359,7 +945833,7 @@
     {
       "id": "mechanical/V-1307",
       "name": "Test-condition stress check of shell components with liquid head (GB/T 150.1)",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
       "summary": "General membrane stress of each cylinder and sphere of a vessel at the test pressure plus its liquid head, checked against 0.9·R_eL·φ (hydraulic) or 0.8·R_eL·φ (pneumatic), with the governing component and the highest test pressure at the top that all components allow.",
@@ -945539,9 +946013,9 @@
       "applicability_checks": [],
       "sources": [
         {
-          "title": "GB/T 150.1-2011 Pressure vessels, Part 1: General requirements, 4.6.2.1 and 4.6.3 (stress check in the pressure test)",
+          "title": "GB/T 150.1-2024 Pressure vessels, Part 1: General requirements, 5.6.2.1 and 5.6.3 (stress check in the pressure test)",
           "license_status": "method_cited",
-          "note": "4.6.3 limits the maximum general membrane stress σ_T of a shell in the test to 0.9·R_eL·φ in a hydraulic test and 0.8·R_eL·φ in a pneumatic or combined test, R_eL being the yield strength at test temperature; 4.6.2.1 has the liquid column counted when a vertical vessel is tested lying down. Both were read in the public copy at law.resource.org (2011 edition; the 2024 edition was not read). The clause gives no formula for σ_T; the mean-diameter membrane stresses used here are thin-shell theory."
+          "note": "5.6.3 asks for this check before the test when the test pressure is above the minimum of 5.6.2.2 or 5.6.2.3. It limits the maximum general membrane stress σ_T of a shell to 0.9·R_eL·φ in a hydraulic test and 0.8·R_eL·φ in a pneumatic or combined test, R_eL being the yield or 0.2 % proof strength at test temperature; 5.6.2.1 has the liquid column counted when a vertical vessel is tested lying down. Read from the page images on 2026-12-23. The clause gives no formula for σ_T; the mean-diameter membrane stresses used here are thin-shell theory."
         },
         {
           "title": "Membrane theory of thin shells of revolution",
@@ -945556,7 +946030,7 @@
         "mechanical/V-2007"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
         "cases": 7,
@@ -945583,8 +946057,23 @@
       "group": "vessel-basics",
       "slug": "v-1307-test-stress-check",
       "guidance": "Use this before a pressure test at more than the standard test pressure, or when a tall vessel is tested full of water: list each cylinder and sphere with its liquid head in the test position, and it shows which one comes closest to the GB/T 150.1 test stress limit and the highest test pressure they all allow.",
-      "updated": "2026-12-17T14:20:23+00:00",
+      "updated": "2026-12-24T00:17:02+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-23",
+          "kind": "change",
+          "summary": "The check follows clause 5.6.3 of GB/T 150.1-2024 instead of 4.6.3 of the 2011 edition.",
+          "reason": "GB/T 150.1-2024 replaces the 2011 edition.",
+          "effect_on_results": "None. The limits 0.9·R_eL·φ and 0.8·R_eL·φ are the same.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 558,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/558"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-17",
