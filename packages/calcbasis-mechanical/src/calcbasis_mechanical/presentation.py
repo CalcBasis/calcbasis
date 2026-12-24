@@ -21,6 +21,7 @@ from .presentation_heat import HEAT, HEAT_GROUPS, HEAT_SYMBOLS
 from .presentation_loads import LOAD_GROUPS, LOAD_SYMBOLS, LOADS
 from .presentation_machine import MACHINE, MACHINE_GROUPS, MACHINE_SYMBOLS
 from .presentation_process import PROCESS, PROCESS_GROUPS, PROCESS_SYMBOLS
+from .presentation_rotating import ROTATING, ROTATING_GROUPS, ROTATING_SYMBOLS
 from .presentation_steel import STEEL, STEEL_GROUPS, STEEL_SYMBOLS
 from .presentation_tanks import TANK_GROUPS, TANK_SYMBOLS, TANKS
 from .presentation_unitops import UNITOPS, UNITOPS_GROUPS, UNITOPS_SYMBOLS
@@ -6325,6 +6326,9 @@ SYMBOLS.update({k: v for k, v in CRANE_SYMBOLS.items() if k not in SYMBOLS})
 SYMBOLS.update({k: v for k, v in TANK_SYMBOLS.items() if k not in SYMBOLS})
 SYMBOLS.update({k: v for k, v in FOUNDATION_SYMBOLS.items() if k not in SYMBOLS})
 SYMBOLS.update({k: v for k, v in ALUMINIUM_SYMBOLS.items() if k not in SYMBOLS})
+CALCULATIONS.update(ROTATING)
+GROUPS.update(ROTATING_GROUPS)
+SYMBOLS.update({k: v for k, v in ROTATING_SYMBOLS.items() if k not in SYMBOLS})
 SYMBOLS.update({k: v for k, v in CONCRETE_SYMBOLS.items() if k not in SYMBOLS})
 CALCULATIONS.update(UNITOPS)
 GROUPS.update(UNITOPS_GROUPS)

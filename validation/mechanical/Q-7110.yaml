@@ -1,0 +1,81 @@
+calculation: mechanical/Q-7110
+cases:
+- id: Q-7110-V1
+  title: 6 m of water at sea level
+  kind: hand_calculation
+  source: 6·9.80665 + 5 + 3 = 66.84 kPa.
+  inputs:
+    water_depth: 6 m
+    diffuser_loss: 5 kPa
+    pipe_loss: 3 kPa
+    atmospheric_pressure: 101.325 kPa
+  expect:
+    no_warnings: true
+    results:
+      discharge_pressure:
+        value: 66.8399
+        unit: kPa
+        rel_tol: 1.0e-06
+      pressure_ratio:
+        value: 1.65965852
+        unit: '1'
+        rel_tol: 1.0e-06
+      water_share:
+        value: 0.880311012
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-7110-V2
+  title: Site at 1800 m with a filter
+  kind: hand_calculation
+  source: 81.49 kPa of air pressure less 1.5 kPa.
+  inputs:
+    water_depth: 6 m
+    diffuser_loss: 5 kPa
+    pipe_loss: 3 kPa
+    inlet_loss: 1.5 kPa
+    margin: 2 kPa
+    altitude: 1800 m
+  expect:
+    no_warnings: true
+    results:
+      inlet_pressure:
+        value: 79.9891384
+        unit: kPa
+        rel_tol: 1.0e-06
+      discharge_pressure:
+        value: 68.8399
+        unit: kPa
+        rel_tol: 1.0e-06
+      pressure_ratio:
+        value: 1.87936814
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-7110-B1
+  title: No losses
+  kind: boundary
+  source: Only the water counts.
+  inputs:
+    water_depth: 1 m
+    diffuser_loss: 0 kPa
+    pipe_loss: 0 kPa
+  expect:
+    no_warnings: true
+    results:
+      discharge_pressure:
+        value: 9.80665
+        unit: kPa
+        rel_tol: 1.0e-06
+      water_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-7110-R1
+  title: Loss in the wrong unit
+  kind: reject
+  source: 1500 kPa at the inlet.
+  inputs:
+    water_depth: 6 m
+    diffuser_loss: 5 kPa
+    pipe_loss: 3 kPa
+    inlet_loss: 1500 kPa
+  expect_error: out_of_scope

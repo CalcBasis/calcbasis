@@ -1,0 +1,111 @@
+calculation: mechanical/Q-6001
+cases:
+- id: Q-6001-V1
+  title: Fan between two ducts
+  kind: hand_calculation
+  source: '60 Pa and 93.75 Pa of velocity pressure: total 1033.75 Pa.'
+  inputs:
+    flow: 18000 m**3/h
+    inlet_static_pressure: -400 Pa
+    outlet_static_pressure: 600 Pa
+    inlet_area: 0.5 m**2
+    outlet_area: 0.4 m**2
+    shaft_power: 7 kW
+  expect:
+    no_warnings: true
+    results:
+      total_pressure:
+        value: 1033.75
+        unit: Pa
+        rel_tol: 1.0e-06
+      static_pressure:
+        value: 940.0
+        unit: Pa
+        rel_tol: 1.0e-06
+      inlet_velocity_pressure:
+        value: 60.0
+        unit: Pa
+        rel_tol: 1.0e-06
+      outlet_velocity_pressure:
+        value: 93.75
+        unit: Pa
+        rel_tol: 1.0e-06
+      air_power:
+        value: 5.16875
+        unit: kW
+        rel_tol: 1.0e-06
+      efficiency_total:
+        value: 0.738392857
+        unit: '1'
+        rel_tol: 1.0e-06
+      efficiency_static:
+        value: 0.671428571
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-6001-V2
+  title: Fan from the open room
+  kind: hand_calculation
+  source: Total = 500 + 93.75 Pa; the static pressure is that of the duct.
+  inputs:
+    flow: 18000 m**3/h
+    outlet_static_pressure: 500 Pa
+    outlet_area: 0.4 m**2
+    total_efficiency: 0.7
+  expect:
+    no_warnings: true
+    results:
+      total_pressure:
+        value: 593.75
+        unit: Pa
+        rel_tol: 1.0e-06
+      static_pressure:
+        value: 500.0
+        unit: Pa
+        rel_tol: 1.0e-06
+      power:
+        value: 4.24107143
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Q-6001-B1
+  title: Free outlet and high pressure
+  kind: boundary
+  source: Only velocity pressure at the outlet, 5 kPa of suction.
+  inputs:
+    flow: 3600 m**3/h
+    inlet_static_pressure: -5000 Pa
+    outlet_static_pressure: 0 Pa
+    inlet_area: 0.1 m**2
+    outlet_area: 0.1 m**2
+  expect:
+    warnings:
+    - compressibility
+    results:
+      total_pressure:
+        value: 5000.0
+        unit: Pa
+        rel_tol: 1.0e-06
+      static_pressure:
+        value: 4940.0
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: Q-6001-R1
+  title: Inlet area missing
+  kind: reject
+  source: The velocity pressure in the duct is unknown.
+  inputs:
+    flow: 3600 m**3/h
+    inlet_static_pressure: -500 Pa
+    outlet_static_pressure: 0 Pa
+    outlet_area: 0.1 m**2
+  expect_error: missing_input
+- id: Q-6001-R2
+  title: Pressure falls
+  kind: reject
+  source: Signs exchanged.
+  inputs:
+    flow: 3600 m**3/h
+    inlet_static_pressure: 500 Pa
+    outlet_static_pressure: 0 Pa
+    inlet_area: 0.1 m**2
+    outlet_area: 0.1 m**2
+  expect_error: out_of_scope

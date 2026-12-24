@@ -1,0 +1,17 @@
+---
+/** A double acting cylinder with its rod and crank. Slots: D (bore), d (rod), p1, p2 (pressures), p0 (pressure on the rod end), m (moving mass), s (stroke), l (connecting rod), N (speed). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 240" role="img" aria-label="A piston between two gas pressures, its rod, the crosshead, the connecting rod and the crank.">
+  <Defs />
+  <rect x="50" y="76" width="140" height="110" fill="#ffffff" stroke="#14232b" stroke-width="2" /><rect x="51" y="77" width="58" height="108" fill="#f6e3da" /><rect x="135" y="77" width="54" height="108" fill="#eef4f7" /><rect x="110" y="77" width="24" height="108" fill="#cfd6d9" stroke="#14232b" stroke-width="2" />
+  <rect x="134" y="123" width="130" height="16" fill="#cfd6d9" stroke="#14232b" stroke-width="1.5" /><rect x="264" y="112" width="34" height="38" fill="#cfd6d9" stroke="#14232b" stroke-width="2" /><path d="M256 154 H318 M256 108 H318" stroke="#14232b" stroke-width="2" />
+  <circle cx="390" cy="131" r="38" fill="none" stroke="#9aa7ac" stroke-dasharray="4 4" /><path d="M281 131 L376 96" stroke="#14232b" stroke-width="5" /><path d="M390 131 L376 96" stroke="#14232b" stroke-width="5" /><circle cx="281" cy="131" r="6" fill="#ffffff" stroke="#14232b" stroke-width="2" /><circle cx="376" cy="96" r="5" fill="#ffffff" stroke="#14232b" stroke-width="2" /><circle cx="390" cy="131" r="6" fill="#ffffff" stroke="#14232b" stroke-width="2" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="36" y1="78" x2="36" y2="184" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="228" y1="96" x2="228" y2="122" marker-end="url(#ah)" /><line x1="228" y1="166" x2="228" y2="140" marker-end="url(#ah)" /><line x1="352" y1="134" x2="352" y2="202" /><line x1="428" y1="134" x2="428" y2="202" /><line x1="354" y1="196" x2="426" y2="196" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="66" y1="150" x2="106" y2="150" marker-end="url(#af)" /><line x1="178" y1="150" x2="138" y2="150" marker-end="url(#af)" /><path d="M414 86 A52 52 0 0 1 441 122" marker-end="url(#af)" /></g>
+  <g class="sym"><Sym s={l.D} x={28} y={136} anchor="end" /><Sym s={l.d} x={236} y={180} /><Sym s={l.p2} x={78} y={110} anchor="middle" /><Sym s={l.p1} x={164} y={110} anchor="middle" /><Sym s={l.m} x={281} y={176} anchor="middle" /><Sym s={l.s} x={390} y={216} anchor="middle" /><Sym s={l.l} x={322} y={98} anchor="middle" /><Sym s={l.N} x={440} y={88} /><Sym s={l.p0} x={212} y={98} anchor="middle" /></g>
+  <g class="note"><text x="82" y="206" text-anchor="middle">head side</text><text x="164" y="206" text-anchor="middle">crank side</text></g>
+</svg>

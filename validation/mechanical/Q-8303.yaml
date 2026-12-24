@@ -1,0 +1,90 @@
+calculation: mechanical/Q-8303
+cases:
+- id: Q-8303-V1
+  title: Pump of 300 m³/h behind pipe and two valves
+  kind: hand_calculation
+  source: 'Like resistors: 400 and 2·300 in series give 240, with the pump 133.3 m³/h.'
+  inputs:
+    pump_speed: 300 m**3/h
+    conductances: &id001
+    - conductance: 400 m**3/h
+      parallel: 1
+    - conductance: 300 m**3/h
+      parallel: 2
+    gas_load: 0.5 Pa*m**3/s
+    base_pressure: 0.001 kPa
+    wanted_speed: 200 m**3/h
+  expect:
+    warnings:
+    - line_limits
+    results:
+      line_conductance:
+        value: 240.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      effective_speed:
+        value: 133.333333
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      vessel_pressure:
+        value: 14.5
+        unit: Pa
+        rel_tol: 1.0e-06
+      pump_pressure:
+        value: 7.0
+        unit: Pa
+        rel_tol: 1.0e-06
+      needed_conductance:
+        value: 600.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: Q-8303-V2
+  title: Two pumps on a wide line
+  kind: hand_calculation
+  source: 2·300 against 2400 m³/h gives 480 m³/h.
+  inputs:
+    pump_speed: 300 m**3/h
+    pumps: 2
+    conductances:
+    - conductance: 2400 m**3/h
+      parallel: 1
+  expect:
+    no_warnings: true
+    results:
+      effective_speed:
+        value: 480.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      speed_share:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-8303-B1
+  title: Conductance equal to the pump speed
+  kind: boundary
+  source: Exactly half is left.
+  inputs:
+    pump_speed: 300 m**3/h
+    conductances:
+    - conductance: 300 m**3/h
+      parallel: 1
+  expect:
+    no_warnings: true
+    results:
+      effective_speed:
+        value: 150.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      speed_share:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-8303-R1
+  title: More than the pump gives
+  kind: reject
+  source: 400 m³/h wanted from a pump of 300 m³/h.
+  inputs:
+    pump_speed: 300 m**3/h
+    conductances: *id001
+    wanted_speed: 400 m**3/h
+  expect_error: out_of_scope

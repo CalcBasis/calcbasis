@@ -1,0 +1,100 @@
+calculation: mechanical/Q-1102
+cases:
+- id: Q-1102-V1
+  title: Set with a power meter
+  kind: hand_calculation
+  source: P_h = 1000·9.80665·0.05·40 = 19.613 kW against 28 kW.
+  inputs:
+    flow: 180 m**3/h
+    head: 40 m
+    density: 1000 kg/m**3
+    electrical_power: 28 kW
+    motor_efficiency: 0.93
+  expect:
+    no_warnings: true
+    results:
+      hydraulic_power:
+        value: 19.6133
+        unit: kW
+        rel_tol: 1.0e-06
+      overall_efficiency:
+        value: 0.700475
+        unit: '1'
+        rel_tol: 1.0e-06
+      pump_efficiency:
+        value: 0.753198925
+        unit: '1'
+        rel_tol: 1.0e-06
+      shaft_power:
+        value: 26.04
+        unit: kW
+        rel_tol: 1.0e-06
+      energy_per_volume:
+        value: 0.155555556
+        unit: kW*hour/m**3
+        rel_tol: 1.0e-06
+- id: Q-1102-V2
+  title: Set with voltage and current
+  kind: hand_calculation
+  source: √3·400 V·50 A·0.86 = 29.79 kW; belt of 0.95.
+  inputs:
+    flow: 180 m**3/h
+    head: 40 m
+    density: 1000 kg/m**3
+    voltage: 400 V
+    current: 50 A
+    power_factor: 0.86
+    motor_efficiency: 0.92
+    drive_efficiency: 0.95
+  expect:
+    no_warnings: true
+    results:
+      electrical_input:
+        value: 29.7912739
+        unit: kW
+        rel_tol: 1.0e-06
+      overall_efficiency:
+        value: 0.658357211
+        unit: '1'
+        rel_tol: 1.0e-06
+      pump_efficiency:
+        value: 0.753269121
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-1102-B1
+  title: Pump of nearly 100 %
+  kind: boundary
+  source: The pump may reach but not exceed the shaft power.
+  inputs:
+    flow: 180 m**3/h
+    head: 40 m
+    density: 1000 kg/m**3
+    electrical_power: 19.62 kW
+  expect:
+    no_warnings: true
+    results:
+      overall_efficiency:
+        value: 0.999658512
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-1102-R1
+  title: Too much hydraulic power
+  kind: reject
+  source: 19.6 kW from an input of 15 kW.
+  inputs:
+    flow: 180 m**3/h
+    head: 40 m
+    density: 1000 kg/m**3
+    electrical_power: 15 kW
+  expect_error: out_of_scope
+- id: Q-1102-R2
+  title: Power factor missing
+  kind: reject
+  source: Voltage and current alone are not enough.
+  inputs:
+    flow: 180 m**3/h
+    head: 40 m
+    density: 1000 kg/m**3
+    voltage: 400 V
+    current: 50 A
+  expect_error: missing_input
