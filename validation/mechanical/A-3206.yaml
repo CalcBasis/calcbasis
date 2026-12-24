@@ -1,0 +1,658 @@
+calculation: mechanical/A-3206
+cases:
+- id: A-3206-P1
+  title: I 12 × 14.3, 86 in, load on the top flange
+  kind: published
+  source: 'Kissell lecture, slides 88, 89: r_ye = 1.67 in, λ = 51.5, available moment 845 in-k.'
+  inputs:
+    unbraced_length:
+      value: 2184.4
+      unit: mm
+    section_modulus:
+      value: 866711.815
+      unit: mm**3
+    yield_moment:
+      value: 230.8280057
+      unit: kN*m
+    temper: aged
+    compressive_yield:
+      value: 241.3165053
+      unit: MPa
+    load_position: toward
+    inertia_y:
+      value: 14767890.98
+      unit: mm**4
+    torsion:
+      value: 524451.5963
+      unit: mm**4
+    warping:
+      value: 308279174800.0
+      unit: mm**6
+    depth:
+      value: 304.8
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      effective_radius:
+        value: 42.418
+        unit: mm
+        rel_tol: 0.005
+      slenderness:
+        value: 51.5
+        unit: '1'
+        rel_tol: 0.005
+      limit:
+        value: 66.0
+        unit: '1'
+        rel_tol: 0.005
+      available_moment:
+        value: 95.4721805
+        unit: kN*m
+        rel_tol: 0.005
+- id: A-3206-P2
+  title: 1060-H12 I-section with r_ye = 1.2·r_y
+  kind: published
+  source: 'SkyCiv example report, 1060-H12 I-section 7 × 4.5 in, page 7: r_ye = 1.056 in, λ = 45.455, C_c = 337.644, M_nmb
+    = 25.045 kip-in, 15.179 available.'
+  inputs:
+    unbraced_length:
+      value: 1219.2
+      unit: mm
+    section_modulus:
+      value: 152563.5658
+      unit: mm**3
+    yield_moment:
+      value: 3.126855143
+      unit: kN*m
+    temper: other
+    compressive_yield:
+      value: 17.23689323
+      unit: MPa
+    load_position: centre
+    known_radius:
+      value: 26.8224
+      unit: mm
+    moment:
+      value: 3.389544871
+      unit: kN*m
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      slenderness:
+        value: 45.455
+        unit: '1'
+        rel_tol: 0.0002
+      limit:
+        value: 337.644
+        unit: '1'
+        rel_tol: 0.0002
+      lateral_moment:
+        value: 2.82970504
+        unit: kN*m
+        rel_tol: 0.0002
+      available_moment:
+        value: 1.71499672
+        unit: kN*m
+        rel_tol: 0.0002
+      utilization:
+        value: 1.97641478
+        unit: '1'
+        rel_tol: 0.0002
+- id: A-3206-P3
+  title: Moment factor of an even load
+  kind: published
+  source: 'Kissell lecture, slide 82: C_b = 1.13 for an even load on a simple beam.'
+  inputs:
+    unbraced_length:
+      value: 2184.4
+      unit: mm
+    section_modulus:
+      value: 866711.815
+      unit: mm**3
+    yield_moment:
+      value: 230.8280057
+      unit: kN*m
+    temper: aged
+    compressive_yield:
+      value: 241.3165053
+      unit: MPa
+    load_position: centre
+    inertia_y:
+      value: 14767890.98
+      unit: mm**4
+    torsion:
+      value: 524451.5963
+      unit: mm**4
+    warping:
+      value: 308279174800.0
+      unit: mm**6
+    largest_moment:
+      value: 11.2984829
+      unit: kN*m
+    moment_quarter:
+      value: 8.473862177
+      unit: kN*m
+    moment_middle:
+      value: 11.2984829
+      unit: kN*m
+    moment_three_quarters:
+      value: 8.473862177
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      moment_factor_used:
+        value: 1.13
+        unit: '1'
+        rel_tol: 0.006
+- id: A-3206-P4
+  title: Moment factor of reverse bending
+  kind: published
+  source: 'Kissell lecture, slide 82: C_b = 2.3 for equal end moments that bend the beam into an S.'
+  inputs:
+    unbraced_length:
+      value: 2184.4
+      unit: mm
+    section_modulus:
+      value: 866711.815
+      unit: mm**3
+    yield_moment:
+      value: 230.8280057
+      unit: kN*m
+    temper: aged
+    compressive_yield:
+      value: 241.3165053
+      unit: MPa
+    load_position: centre
+    inertia_y:
+      value: 14767890.98
+      unit: mm**4
+    torsion:
+      value: 524451.5963
+      unit: mm**4
+    warping:
+      value: 308279174800.0
+      unit: mm**6
+    largest_moment:
+      value: 11.2984829
+      unit: kN*m
+    moment_quarter:
+      value: 5.649241451
+      unit: kN*m
+    moment_middle:
+      value: 0.0
+      unit: kN*m
+    moment_three_quarters:
+      value: 5.649241451
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      moment_factor_used:
+        value: 2.3
+        unit: '1'
+        rel_tol: 0.013
+- id: A-3206-V1
+  title: Load below the shear centre
+  kind: hand_calculation
+  source: u = +d/4 = 3 in.
+  inputs:
+    unbraced_length:
+      value: 3810.0
+      unit: mm
+    section_modulus:
+      value: 866711.815
+      unit: mm**3
+    yield_moment:
+      value: 230.8280057
+      unit: kN*m
+    temper: aged
+    compressive_yield:
+      value: 241.3165053
+      unit: MPa
+    load_position: away
+    inertia_y:
+      value: 14767890.98
+      unit: mm**4
+    torsion:
+      value: 524451.5963
+      unit: mm**4
+    warping:
+      value: 308279174800.0
+      unit: mm**6
+    depth:
+      value: 304.8
+      unit: mm
+    moment:
+      value: 79.08938032
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      lateral_moment:
+        value: 154.482445
+        unit: kN*m
+        rel_tol: 2.0e-06
+      elastic_moment:
+        value: 203.68469
+        unit: kN*m
+        rel_tol: 2.0e-06
+      available_moment:
+        value: 93.6257244
+        unit: kN*m
+        rel_tol: 2.0e-06
+      slenderness:
+        value: 54.0789269
+        unit: '1'
+        rel_tol: 2.0e-06
+      limit:
+        value: 65.6731415
+        unit: '1'
+        rel_tol: 2.0e-06
+      effective_radius:
+        value: 70.4525815
+        unit: mm
+        rel_tol: 2.0e-06
+      moment_factor_used:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.844739849
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-3206-V2
+  title: Long beam past C_c, factored loads
+  kind: hand_calculation
+  source: π²·E·S_c/λ².
+  inputs:
+    unbraced_length:
+      value: 6604.0
+      unit: mm
+    section_modulus:
+      value: 866711.815
+      unit: mm**3
+    yield_moment:
+      value: 230.8280057
+      unit: kN*m
+    temper: aged
+    compressive_yield:
+      value: 241.3165053
+      unit: MPa
+    load_position: centre
+    inertia_y:
+      value: 14767890.98
+      unit: mm**4
+    torsion:
+      value: 524451.5963
+      unit: mm**4
+    warping:
+      value: 308279174800.0
+      unit: mm**6
+    moment_factor:
+      value: 1.3
+      unit: '1'
+    method: lrfd
+  expect:
+    no_warnings: true
+    results:
+      lateral_moment:
+        value: 85.4277087
+        unit: kN*m
+        rel_tol: 2.0e-06
+      elastic_moment:
+        value: 85.4277087
+        unit: kN*m
+        rel_tol: 2.0e-06
+      available_moment:
+        value: 76.8849379
+        unit: kN*m
+        rel_tol: 2.0e-06
+      slenderness:
+        value: 83.5041152
+        unit: '1'
+        rel_tol: 2.0e-06
+      limit:
+        value: 65.6731415
+        unit: '1'
+        rel_tol: 2.0e-06
+      effective_radius:
+        value: 69.3629427
+        unit: mm
+        rel_tol: 2.0e-06
+      moment_factor_used:
+        value: 1.3
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-3206-V3
+  title: Flange that buckles first
+  kind: hand_calculation
+  source: 'F_e = 12 ksi: (π²·E/λ²)^(1/3)·12^(2/3)·S_c.'
+  inputs:
+    unbraced_length:
+      value: 2184.4
+      unit: mm
+    section_modulus:
+      value: 866711.815
+      unit: mm**3
+    yield_moment:
+      value: 230.8280057
+      unit: kN*m
+    temper: aged
+    compressive_yield:
+      value: 241.3165053
+      unit: MPa
+    load_position: centre
+    inertia_y:
+      value: 14767890.98
+      unit: mm**4
+    torsion:
+      value: 524451.5963
+      unit: mm**4
+    warping:
+      value: 308279174800.0
+      unit: mm**6
+    elastic_stress:
+      value: 82.73708752
+      unit: MPa
+    moment:
+      value: 67.79089742
+      unit: kN*m
+  expect:
+    warnings:
+    - buckled_flange
+    results:
+      lateral_moment:
+        value: 172.715599
+        unit: kN*m
+        rel_tol: 2.0e-06
+      elastic_moment:
+        value: 351.550917
+        unit: kN*m
+        rel_tol: 2.0e-06
+      reduced_moment:
+        value: 121.818349
+        unit: kN*m
+        rel_tol: 2.0e-06
+      available_moment:
+        value: 73.8293024
+        unit: kN*m
+        rel_tol: 2.0e-06
+      slenderness:
+        value: 41.1635802
+        unit: '1'
+        rel_tol: 2.0e-06
+      limit:
+        value: 65.6731415
+        unit: '1'
+        rel_tol: 2.0e-06
+      effective_radius:
+        value: 53.0663269
+        unit: mm
+        rel_tol: 2.0e-06
+      moment_factor_used:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.918211269
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-3206-V4
+  title: Rectangular tube without warping
+  kind: hand_calculation
+  source: 'C_w = 0: r_ye² = √(0.038·J·I_y)·L_b/S_c.'
+  inputs:
+    unbraced_length:
+      value: 5080.0
+      unit: mm
+    section_modulus:
+      value: 98322.384
+      unit: mm**3
+    yield_moment:
+      value: 25.98651068
+      unit: kN*m
+    temper: aged
+    compressive_yield:
+      value: 241.3165053
+      unit: MPa
+    load_position: centre
+    inertia_y:
+      value: 2497388.554
+      unit: mm**4
+    torsion:
+      value: 5411008.533
+      unit: mm**4
+    warping:
+      value: 0.0
+      unit: mm**6
+    moment:
+      value: 16.94772435
+      unit: kN*m
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      lateral_moment:
+        value: 21.8384446
+        unit: kN*m
+        rel_tol: 2.0e-06
+      elastic_moment:
+        value: 96.9504998
+        unit: kN*m
+        rel_tol: 2.0e-06
+      available_moment:
+        value: 13.235421
+        unit: kN*m
+        rel_tol: 2.0e-06
+      slenderness:
+        value: 26.4010423
+        unit: '1'
+        rel_tol: 2.0e-06
+      limit:
+        value: 65.6731415
+        unit: '1'
+        rel_tol: 2.0e-06
+      effective_radius:
+        value: 192.416645
+        unit: mm
+        rel_tol: 2.0e-06
+      moment_factor_used:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 1.28048246
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-3206-B1
+  title: Moment factor above 3
+  kind: boundary
+  source: 'M_max at one end, almost nothing elsewhere: 4 is cut to 3.'
+  inputs:
+    unbraced_length:
+      value: 2184.4
+      unit: mm
+    section_modulus:
+      value: 866711.815
+      unit: mm**3
+    yield_moment:
+      value: 230.8280057
+      unit: kN*m
+    temper: aged
+    compressive_yield:
+      value: 241.3165053
+      unit: MPa
+    load_position: centre
+    inertia_y:
+      value: 14767890.98
+      unit: mm**4
+    torsion:
+      value: 524451.5963
+      unit: mm**4
+    warping:
+      value: 308279174800.0
+      unit: mm**6
+    largest_moment:
+      value: 11.2984829
+      unit: kN*m
+    moment_quarter:
+      value: 1.12984829
+      unit: kN*m
+    moment_middle:
+      value: 0.0
+      unit: kN*m
+    moment_three_quarters:
+      value: 1.12984829
+      unit: kN*m
+  expect:
+    warnings:
+    - moment_factor_capped
+    results:
+      lateral_moment:
+        value: 197.276792
+        unit: kN*m
+        rel_tol: 2.0e-06
+      elastic_moment:
+        value: 1054.65275
+        unit: kN*m
+        rel_tol: 2.0e-06
+      available_moment:
+        value: 119.561692
+        unit: kN*m
+        rel_tol: 2.0e-06
+      slenderness:
+        value: 23.7658041
+        unit: '1'
+        rel_tol: 2.0e-06
+      limit:
+        value: 65.6731415
+        unit: '1'
+        rel_tol: 2.0e-06
+      effective_radius:
+        value: 53.0663269
+        unit: mm
+        rel_tol: 2.0e-06
+      moment_factor_used:
+        value: 3.0
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-3206-B2
+  title: Exactly at C_c
+  kind: boundary
+  source: Both ranges give π²·E·S_c/C_c².
+  inputs:
+    unbraced_length:
+      value: 3336.195588
+      unit: mm
+    section_modulus:
+      value: 327741.28
+      unit: mm**3
+    yield_moment:
+      value: 79.08938032
+      unit: kN*m
+    temper: aged
+    compressive_yield:
+      value: 241.3165053
+      unit: MPa
+    load_position: centre
+    known_radius:
+      value: 50.8
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      lateral_moment:
+        value: 52.2270338
+        unit: kN*m
+        rel_tol: 2.0e-06
+      elastic_moment:
+        value: 52.2270338
+        unit: kN*m
+        rel_tol: 2.0e-06
+      available_moment:
+        value: 31.6527478
+        unit: kN*m
+        rel_tol: 2.0e-06
+      slenderness:
+        value: 65.6731415
+        unit: '1'
+        rel_tol: 2.0e-06
+      limit:
+        value: 65.6731415
+        unit: '1'
+        rel_tol: 2.0e-06
+      effective_radius:
+        value: 50.8
+        unit: mm
+        rel_tol: 2.0e-06
+      moment_factor_used:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-3206-R1
+  title: Load on the flange without the depth
+  kind: reject
+  source: The height of the load follows from the depth.
+  inputs:
+    unbraced_length: &id001
+      value: 2000.0
+      unit: mm
+    section_modulus: &id002
+      value: 800000.0
+      unit: mm**3
+    yield_moment: &id003
+      value: 200.0
+      unit: kN*m
+    temper: aged
+    compressive_yield: &id004
+      value: 240.0
+      unit: MPa
+    load_position: toward
+    inertia_y: &id005
+      value: 14000000.0
+      unit: mm**4
+    torsion: &id006
+      value: 500000.0
+      unit: mm**4
+    warping: &id007
+      value: 300000000000.0
+      unit: mm**6
+  expect_error: missing_input
+- id: A-3206-R2
+  title: Only two of four moments
+  kind: reject
+  source: All four are needed.
+  inputs:
+    unbraced_length: *id001
+    section_modulus: *id002
+    yield_moment: *id003
+    temper: aged
+    compressive_yield: *id004
+    load_position: centre
+    inertia_y: *id005
+    torsion: *id006
+    warping: *id007
+    largest_moment:
+      value: 50.0
+      unit: kN*m
+    moment_middle:
+      value: 40.0
+      unit: kN*m
+  expect_error: invalid_value
+- id: A-3206-R3
+  title: No properties and no radius
+  kind: reject
+  source: I_y is missing.
+  inputs:
+    unbraced_length: *id001
+    section_modulus: *id002
+    yield_moment: *id003
+    temper: aged
+    compressive_yield: *id004
+    load_position: toward
+    torsion: *id006
+    warping: *id007
+  expect_error: missing_input

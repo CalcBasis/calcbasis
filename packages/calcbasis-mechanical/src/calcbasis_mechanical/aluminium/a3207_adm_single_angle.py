@@ -6,7 +6,6 @@ from math import pi, sqrt
 
 from calcbasis import Calculation, Output, Param, register
 
-from ._aa1967 import buckling_constants
 from ._adm2020 import (
     ADM_NOTE,
     COMPRESSIVE_YIELD,
@@ -16,6 +15,8 @@ from ._adm2020 import (
     TEMPER,
     TENSILE_YIELD,
     available,
+    buckling_constants,
+    errata_2015_3,
     errata_january,
     errata_may,
     optional_load,
@@ -214,8 +215,8 @@ register(
         assumptions=(
             ADM_NOTE,
             CONSTANTS_NOTE,
-            "In the row for inelastic buckling of a leg with its tip in compression the printed page has B_p and D_p. Its limits "
-            "and the text below it use B_br and D_br, and only these join the two other rows. B_br and D_br are used here.",
+            "In the January 2021 errata the row for inelastic buckling of a leg with its tip in compression has B_p and D_p. "
+            "The November 2015 errata, the limits and the text below the table have B_br and D_br, which are used here.",
             "Minus 1 in M_e applies with the tip in compression, plus 1 with the tip in tension.",
         ),
         limitations=(
@@ -225,6 +226,7 @@ register(
         ),
         sources=(
             errata_january("F.5 to F.5.1", "Local buckling, yielding, lateral-torsional buckling."),
+            errata_2015_3("F.5", "Constants for a leg with its tip in compression."),
             errata_may("F.5.1, F.5.2", "Elastic moments for the geometric and principal axes."),
         ),
         related=("mechanical/A-3205", "mechanical/A-3206", "mechanical/A-4203"),

@@ -1,0 +1,259 @@
+calculation: mechanical/A-4203
+cases:
+- id: A-4203-P1
+  title: 1060-H12 I-section, all forces
+  kind: published
+  source: 'SkyCiv example report, 1060-H12 I-section 7 × 4.5 in, page 10: 3.896; 8.961; 10.324.'
+  inputs:
+    axial:
+      value: 4.448221615
+      unit: kN
+    axial_strength:
+      value: 28.37520568
+      unit: kN
+    moment_z:
+      value: 3.389544871
+      unit: kN*m
+    moment_strength_z:
+      value: 1.71499672
+      unit: kN*m
+    moment_y:
+      value: 0.6779089742
+      unit: kN*m
+    moment_strength_y:
+      value: 0.384600358
+      unit: kN*m
+    shear_y:
+      value: 22.24110808
+      unit: kN
+    shear_strength_y:
+      value: 10.04853263
+      unit: kN
+    shear_z:
+      value: 22.24110808
+      unit: kN
+    shear_strength_z:
+      value: 8.37155308
+      unit: kN
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      axial_and_bending:
+        value: 3.896
+        unit: '1'
+        rel_tol: 0.0005
+      strong_axis_with_shear:
+        value: 8.961
+        unit: '1'
+        rel_tol: 0.0005
+      weak_axis_with_shear:
+        value: 10.324
+        unit: '1'
+        rel_tol: 0.0005
+      governing:
+        value: 3.0
+        unit: '1'
+        rel_tol: 0.0005
+- id: A-4203-P2
+  title: The same without axial force
+  kind: published
+  source: 'SkyCiv example report, 1060-H12 I-section 7 × 4.5 in, page 10, tension: 3.739.'
+  inputs:
+    axial_strength:
+      value: 30.73276314
+      unit: kN
+    moment_z:
+      value: 3.389544871
+      unit: kN*m
+    moment_strength_z:
+      value: 1.71499672
+      unit: kN*m
+    moment_y:
+      value: 0.6779089742
+      unit: kN*m
+    moment_strength_y:
+      value: 0.384600358
+      unit: kN*m
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      axial_and_bending:
+        value: 3.739
+        unit: '1'
+        rel_tol: 0.0005
+- id: A-4203-V1
+  title: Beam-column
+  kind: hand_calculation
+  source: 0.3 + 0.5 + 0.1 = 0.9; 0.3 + 0.25 + 0.16 = 0.71.
+  inputs:
+    axial:
+      value: 13.34466485
+      unit: kN
+    axial_strength:
+      value: 44.48221615
+      unit: kN
+    moment_z:
+      value: 5.649241451
+      unit: kN*m
+    moment_strength_z:
+      value: 11.2984829
+      unit: kN*m
+    moment_y:
+      value: 0.2259696581
+      unit: kN*m
+    moment_strength_y:
+      value: 2.259696581
+      unit: kN*m
+    shear_y:
+      value: 17.79288646
+      unit: kN
+    shear_strength_y:
+      value: 44.48221615
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.9
+        unit: '1'
+        rel_tol: 2.0e-06
+      axial_and_bending:
+        value: 0.9
+        unit: '1'
+        rel_tol: 2.0e-06
+      strong_axis_with_shear:
+        value: 0.71
+        unit: '1'
+        rel_tol: 2.0e-06
+      weak_axis_with_shear:
+        value: 0.31
+        unit: '1'
+        rel_tol: 2.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      axial_share:
+        value: 0.3
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-4203-V2
+  title: Shear governs
+  kind: hand_calculation
+  source: 0.1 + 0.36 + 0.81 = 1.27, too much.
+  inputs:
+    axial:
+      value: 4.448221615
+      unit: kN
+    axial_strength:
+      value: 44.48221615
+      unit: kN
+    moment_z:
+      value: 6.779089742
+      unit: kN*m
+    moment_strength_z:
+      value: 11.2984829
+      unit: kN*m
+    shear_y:
+      value: 40.03399454
+      unit: kN
+    shear_strength_y:
+      value: 44.48221615
+      unit: kN
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      utilization:
+        value: 1.27
+        unit: '1'
+        rel_tol: 2.0e-06
+      axial_and_bending:
+        value: 0.7
+        unit: '1'
+        rel_tol: 2.0e-06
+      strong_axis_with_shear:
+        value: 1.27
+        unit: '1'
+        rel_tol: 2.0e-06
+      weak_axis_with_shear:
+        value: 0.1
+        unit: '1'
+        rel_tol: 2.0e-06
+      governing:
+        value: 2.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      axial_share:
+        value: 0.1
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-4203-B1
+  title: Exactly 1
+  kind: boundary
+  source: 0.4 + 0.6 = 1.
+  inputs:
+    axial:
+      value: 17.79288646
+      unit: kN
+    axial_strength:
+      value: 44.48221615
+      unit: kN
+    moment_z:
+      value: 6.779089742
+      unit: kN*m
+    moment_strength_z:
+      value: 11.2984829
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-4203-B2
+  title: No force at all
+  kind: boundary
+  source: All shares are 0.
+  inputs: {}
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      axial_share:
+        value: 0.0
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-4203-R1
+  title: Moment without its strength
+  kind: reject
+  source: The share cannot be found.
+  inputs:
+    axial:
+      value: 10.0
+      unit: kN
+    axial_strength:
+      value: 50.0
+      unit: kN
+    moment_z:
+      value: 5.0
+      unit: kN*m
+  expect_error: missing_input
+- id: A-4203-R2
+  title: Negative force
+  kind: reject
+  source: Forces are entered without sign.
+  inputs:
+    axial:
+      value: -10.0
+      unit: kN
+    axial_strength:
+      value: 50.0
+      unit: kN
+  expect_error: out_of_scope

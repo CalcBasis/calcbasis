@@ -6,7 +6,6 @@ from math import pi, sqrt
 
 from calcbasis import Calculation, Output, register
 
-from ._aa1967 import buckling_constants
 from ._adm2020 import (
     ADM_NOTE,
     COMPRESSIVE_YIELD,
@@ -15,6 +14,7 @@ from ._adm2020 import (
     MODULUS,
     TEMPER,
     available,
+    buckling_constants,
     errata_january,
     errata_may,
     lecture,
@@ -45,16 +45,22 @@ def _moment_factor(v, ctx):
     return min(LARGEST_FACTOR, factor)
 
 
+def _radius(v):
+    """Effective radius of gyration r_ye of a section that is symmetric about the axis of bending."""
+    why = "The effective radius of gyration"
+    inertia, torsion, warping = need(v, "inertia_y", why), need(v, "torsion", why), need(v, "warping", why)
+    offset = 0.0
+    if v["load_position"] != "centre":
+        offset = need(v, "depth", "A load above or below the shear centre") / 4.0
+        if v["load_position"] == "toward":
+            offset = -offset
+    root = offset + sqrt(offset**2 + warping / inertia + 0.038 * torsion * v["unbraced_length"] ** 2 / inertia)
+    return sqrt(inertia / v["section_modulus"] * root)
+
+
 def _formula(v, ctx):
-    inertia, section, length, modulus = v["inertia_y"], v["section_modulus"], v["unbraced_length"], v["modulus"]
-    why = "A load above or below the shear centre"
-    offset = {
-        "centre": lambda: 0.0,
-        "toward": lambda: -need(v, "depth", why) / 4.0,
-        "away": lambda: need(v, "depth", why) / 4.0,
-    }[v["load_position"]]()
-    root = offset + sqrt(offset**2 + v["warping"] / inertia + 0.038 * v["torsion"] * length**2 / inertia)
-    radius = sqrt(inertia / section * root)
+    section, length, modulus = v["section_modulus"], v["unbraced_length"], v["modulus"]
+    radius = _radius(v) if v["known_radius"] is None else v["known_radius"]
     factor = _moment_factor(v, ctx)
     slenderness = length / (radius * sqrt(factor))
     limit = buckling_constants("column", v["temper"], v["compressive_yield"], modulus)[2]
@@ -105,10 +111,18 @@ register(
         ),
         inputs=(
             positive("unbraced_length", "Length between lateral braces.", "mm", "L_b"),
-            positive("inertia_y", "Second moment of area about the weak axis.", "mm**4", "I_y"),
+            positive("inertia_y", "Second moment of area about the weak axis.", "mm**4", "I_y", required=False),
             positive("section_modulus", "Section modulus about the strong axis, compressed side.", "mm**3", "S_c"),
-            positive("torsion", "Torsion constant.", "mm**4", "J"),
-            load("warping", "Warping constant. Enter 0 for tubes and flat bars.", "mm**6", "C_w"),
+            positive("torsion", "Torsion constant.", "mm**4", "J", required=False),
+            load("warping", "Warping constant. Enter 0 for tubes and flat bars.", "mm**6", "C_w", required=False),
+            positive(
+                "known_radius",
+                "Effective radius of gyration, if known. The manual also allows 1.2·r_y. Without it the radius is worked out "
+                "from I_y, J and C_w.",
+                "mm",
+                "r_k",
+                required=False,
+            ),
             positive("yield_moment", "Nominal moment for yielding from A-3205.", "kN*m", "M_np"),
             TEMPER,
             COMPRESSIVE_YIELD,
@@ -158,7 +172,7 @@ register(
             Output("elastic_moment", "Moment for elastic buckling.", "kN*m", "M_e", intermediate=True),
         ),
         formulas=(
-            "r_ye² = (I_y/S_c)·(u + sqrt(u² + C_w/I_y + 0.038·J·L_b²/I_y)), u = −d/4 (toward), 0 (centre), d/4 (away)",
+            "r_ye² = (I_y/S_c)·(u + sqrt(u² + C_w/I_y + 0.038·J·L_b²/I_y)), u = −d/4 (toward), 0 (centre), d/4 (away); r_ye = r_k if known",
             "C_b,u = C_b; 4·M_max/sqrt(M_max² + 4·M_A² + 7·M_B² + 4·M_C²) ≤ 3",
             "λ = L_b/(r_ye·sqrt(C_b,u))",
             "M_nmb = M_np·(1 − λ/C_c) + π²·E·λ·S_c/C_c³ for λ < C_c; π²·E·S_c/λ² for λ ≥ C_c",
@@ -178,6 +192,8 @@ register(
             "For a beam with a smaller compression flange, use the values of a section with two such flanges. If the "
             "tension flange is smaller, this rule does not apply.",
             "The manual gives simpler rules of its own for tubes and flat bars. With C_w = 0 the result differs by about 2 %.",
+            "The short form 1.2·r_y leaves out the height of the load. It is not safe for a load that acts toward the shear "
+            "centre.",
             "No welds. Yielding, rupture and local buckling are in A-3205.",
         ),
         sources=(

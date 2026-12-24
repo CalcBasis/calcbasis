@@ -1,6 +1,6 @@
 """Shared parts of the calculations to the Specification for Aluminum Structures of the Aluminum Design Manual 2020.
 The provisions were read from the free errata sheets of the Aluminum Association and from published lecture slides.
-Buckling constants: the formulas of the 1967 edition, which reproduce the constants printed for 2020."""
+Buckling constants: the form of tables B.4.1 and B.4.2, checked against published worked examples to the 2020 edition."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ from math import pi, sqrt
 
 from calcbasis import Param, Source
 
-from ._aa1967 import buckling_constants, crippling, tube_elastic, tube_limit
+from ._aa1967 import KSI, crippling, tube_elastic, tube_limit
 from ._en1999 import EPS, choice, outside, positive
 
 ADM_NOTE = (
@@ -16,9 +16,26 @@ ADM_NOTE = (
     "edition that your project names."
 )
 CONSTANTS_NOTE = (
-    "The buckling constants B, D and C come from the formulas of the 1967 edition. They give the constants of the 2020 "
-    "allowable stress tables for alloys 6351-T6 and 7005-T53 and of a published example in 1060-H12."
+    "The buckling constants B, D and C reproduce those of published examples to the 2020 edition and its allowable stress "
+    "tables for 6351-T6 and 7005-T53. For flat and curved plates of T5 to T9 tempers in compression the reference stresses "
+    "1500 and 50 000 ksi are the 1967 numbers in the new form. The printed values agree with them but do not prove them."
 )
+
+# B = lead·F·(1 + (F/reference)^power) in ksi, D = B/slope·(inner·B/E)^root, C = limit·B/D
+CONSTANTS = {
+    ("column", "other"): ((1.0, 1000.0, 1 / 2), (20.0, 6.0, 1 / 2), 2 / 3),
+    ("plate", "other"): ((1.0, 440.0, 1 / 3), (20.0, 6.0, 1 / 2), 2 / 3),
+    ("tube", "other"): ((1.0, 6500.0, 1 / 5), (3.7, 1.0, 1 / 3), None),
+    ("bar", "other"): ((1.3, 340.0, 1 / 3), (20.0, 6.0, 1 / 2), 2 / 3),
+    ("tube_bending", "other"): ((1.5, 6500.0, 1 / 5), (2.7, 1.0, 1 / 3), None),
+    ("shear", "other"): ((1.0, 240.0, 1 / 3), (20.0, 6.0, 1 / 2), 2 / 3),
+    ("column", "aged"): ((1.0, 2250.0, 1 / 2), (10.0, 1.0, 1 / 2), 0.41),
+    ("plate", "aged"): ((1.0, 1500.0, 1 / 3), (10.0, 1.0, 1 / 2), 0.41),
+    ("tube", "aged"): ((1.0, 50000.0, 1 / 5), (4.5, 1.0, 1 / 3), None),
+    ("bar", "aged"): ((1.3, 340.0, 1 / 3), (20.0, 6.0, 1 / 2), 2 / 3),
+    ("tube_bending", "aged"): ((1.5, 50000.0, 1 / 5), (2.7, 1.0, 1 / 3), None),
+    ("shear", "aged"): ((1.0, 800.0, 1 / 3), (10.0, 1.0, 1 / 2), 0.41),
+}
 
 _ALUMINUM_ORG = "https://www.aluminum.org/sites/default/files/"
 
@@ -56,6 +73,15 @@ def errata_2015(section, note):
     return _source(
         "Aluminum Design Manual 2015, errata 1 (March 2015)",
         _ALUMINUM_ORG + "2021-10/ADM2015Errata%231.pdf",
+        section,
+        note,
+    )
+
+
+def errata_2015_3(section, note):
+    return _source(
+        "Aluminum Design Manual 2015, errata 3 (November 2015)",
+        _ALUMINUM_ORG + "2021-10/ADM2015Errata%233version2.1.pdf",
         section,
         note,
     )
@@ -148,6 +174,14 @@ def optional_load(name, description, unit, symbol):
 def available(nominal, state, method):
     safety, resistance = FACTORS[state]
     return nominal / safety if method == "asd" else nominal * resistance
+
+
+def buckling_constants(kind, temper, strength, modulus):
+    """Intercept B and slope D in MPa and limit C (None for round walls) for a strength in MPa."""
+    (lead, reference, power), (slope, inner, root), limit = CONSTANTS[kind, temper]
+    b = lead * strength * (1.0 + (strength / KSI / reference) ** power)
+    d = b / slope * (inner * b / modulus) ** root
+    return b, d, None if limit is None else limit * b / d
 
 
 # Elements: constants, factor on the slenderness, last branch, factor on the yield strength. The web factor m varies.

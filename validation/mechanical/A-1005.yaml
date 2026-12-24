@@ -1,0 +1,219 @@
+calculation: mechanical/A-1005
+cases:
+- id: A-1005-P1
+  title: Limit state yield
+  kind: published
+  source: 'lecture, part 1, slide on safety factors: 1.65; errata 2015 E.1: 0.90.'
+  inputs:
+    limit_state: yield
+  expect:
+    no_warnings: true
+    results:
+      safety_factor:
+        value: 1.65
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_share:
+        value: 0.606060606
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1005-P2
+  title: Limit state buckling
+  kind: published
+  source: errata 2015 E.1.
+  inputs:
+    limit_state: buckling
+  expect:
+    no_warnings: true
+    results:
+      safety_factor:
+        value: 1.65
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_share:
+        value: 0.606060606
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1005-P3
+  title: Limit state rupture
+  kind: published
+  source: 'lecture, slide 63: 1.95.'
+  inputs:
+    limit_state: rupture
+  expect:
+    no_warnings: true
+    results:
+      safety_factor:
+        value: 1.95
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance_factor:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_share:
+        value: 0.512820513
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1005-P4
+  title: Limit state weld
+  kind: published
+  source: 'errata 1, J.2: 1.95 and 0.75.'
+  inputs:
+    limit_state: weld
+  expect:
+    no_warnings: true
+    results:
+      safety_factor:
+        value: 1.95
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance_factor:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_share:
+        value: 0.512820513
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1005-P5
+  title: Limit state fastener
+  kind: published
+  source: 'lecture, part 1: bolts and rivets 2.34 and 0.65.'
+  inputs:
+    limit_state: fastener
+  expect:
+    no_warnings: true
+    results:
+      safety_factor:
+        value: 2.34
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance_factor:
+        value: 0.65
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_share:
+        value: 0.427350427
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1005-P6
+  title: Limit state screw
+  kind: published
+  source: 'errata 1, J.5.5: 3.0 and 0.50.'
+  inputs:
+    limit_state: screw
+  expect:
+    no_warnings: true
+    results:
+      safety_factor:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_share:
+        value: 0.333333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1005-P7
+  title: Limit state beam_brace
+  kind: published
+  source: 'errata 2, 6.3: 2.00 and 0.75.'
+  inputs:
+    limit_state: beam_brace
+  expect:
+    no_warnings: true
+    results:
+      safety_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance_factor:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_share:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1005-V1
+  title: Rupture with forces
+  kind: hand_calculation
+  source: 100/1.95 = 51.282 kN; 40/51.282 = 0.78.
+  inputs:
+    limit_state: rupture
+    nominal_strength:
+      value: 100.0
+      unit: kN
+    required_strength:
+      value: 40.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 51.2820513
+        unit: kN
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.78
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-1005-V2
+  title: Screw, factored loads
+  kind: hand_calculation
+  source: 0.50·12 = 6 kN.
+  inputs:
+    limit_state: screw
+    method: lrfd
+    nominal_strength:
+      value: 12.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 6.0
+        unit: kN
+        rel_tol: 2.0e-06
+      equal_load_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-1005-B1
+  title: Exactly used up
+  kind: boundary
+  source: 165/1.65 = 100.
+  inputs:
+    limit_state: yield
+    nominal_strength:
+      value: 165.0
+      unit: kN
+    required_strength:
+      value: 100.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-1005-R1
+  title: Unknown limit state
+  kind: reject
+  source: Fatigue has no such factor.
+  inputs:
+    limit_state: fatigue
+  expect_error: invalid_value

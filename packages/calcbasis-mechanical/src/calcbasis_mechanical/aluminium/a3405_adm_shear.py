@@ -13,6 +13,7 @@ from ._adm2020 import (
     TENSILE_ULTIMATE,
     TENSILE_YIELD,
     available,
+    errata_2015_3,
     errata_may,
     example,
     lecture,
@@ -87,7 +88,11 @@ register(
             ),
             positive("thickness", "Thickness.", "mm", "t"),
             positive(
-                "shear_area", "Area that carries the shear, for a web its depth times its thickness.", "mm**2", "A_v"
+                "shear_area",
+                "Area that carries the shear, for a web its depth times its thickness, for a pipe half "
+                "of its cross section.",
+                "mm**2",
+                "A_v",
             ),
             positive("net_area", "The same area less the holes, for rupture.", "mm**2", "A_vn", required=False),
             positive(
@@ -128,7 +133,8 @@ register(
         assumptions=(
             ADM_NOTE,
             CONSTANTS_NOTE,
-            "The factors 3 for a flange and 1.3 for a pipe follow from the allowable stress tables for two alloys.",
+            "The factor 3 for a flange follows from the allowable stress tables and a published example.",
+            "For a pipe the shear area is half of the cross section.",
         ),
         limitations=(
             "Webs without stiffeners across them. Stiffened webs may carry more.",
@@ -138,6 +144,7 @@ register(
         sources=(
             lecture("Slides 94 to 100", "Ranges for webs and a worked web."),
             errata_may("Tables 2-23 and 2-24", "Allowable stresses for webs, flanges and pipes."),
+            errata_2015_3("G.4", "Ranges for pipes and their shear area."),
             example("G.2, G.3", "Worked example."),
         ),
         related=("mechanical/A-3205", "mechanical/A-3404", "mechanical/A-3604", "mechanical/A-4203"),
