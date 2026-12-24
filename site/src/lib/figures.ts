@@ -30,6 +30,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'grade-line' | 'fan-system' | 'screw-volume-ratio' | 'tank-transfer' | 'wet-well-levels'
   | 'unequal-pumps' | 'tunnel-jet-fans' | 'surge-map' | 'heating-loop' | 'coupling-loss' | 'triplex-flow'
   | 'suction-acceleration' | 'static-regain' | 'converter-motor'
+  | 'curve-hump' | 'volute-sections' | 'wear-ring' | 'crank-torque' | 'rod-reversal'
   | 'rotary-dryer' | 'rotary-flights' | 'drum-pair' | 'calandria' | 'sorption-curve' | 'cost-curves'
   | 'mixer-settler' | 'rotating-disc-column' | 'film-tubes' | 'submerged-burner' | 'desiccant-wheel' | 'solubility-cross' | 'log-line' | 'nucleus-barrier' | 'pool-surface' | 'board-shrink' | 'moisture-decay'
   | 'vapor-recompressor' | 'flash-stages' | 'through-bed' | 'tunnel-dryer' | 'fluid-bed-dryer' | 'flash-dryer' | 'gas-loop' | 'stage-steps' | 'solar-dryer'
@@ -8514,6 +8515,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { P: 'P', n: 'n' },
     caption: 'The load P and the number of revolutions wanted set the dynamic load rating to look for in the catalogue. A higher reliability than 90 % calls for a larger rating.',
   },
+  'mechanical/Q-1204': {
+    figure: 'curve-hump', title: 'Head curve with a hump',
+    labels: { H0: 'H_0', Hmax: 'H_max', Hr: 'H_r', Qr: 'Q_r', Qst: 'Q_st' },
+    caption: 'Left of the top one head belongs to two flows. There the pump can hunt.',
+  },
   'mechanical/Q-2003': {
     figure: 'speed-curves', title: 'Two speeds on one system',
     labels: { Hs: 'H_s', H0: 'H_0', H1: 'H_1', Q1: 'Q_1', H2: 'H_2', Q2: 'Q_2' },
@@ -8529,10 +8535,25 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { u: 'u_2', cu: 'c_u2', cm: 'c_m2', c: 'c_2', w: 'w_2', b: 'β_f', a: 'α_2' },
     caption: 'The absolute velocity is the tip speed plus the velocity along the blade. Its part along the tip speed makes the head.',
   },
+  'mechanical/Q-3005': {
+    figure: 'volute-sections', title: 'Volute around the base circle',
+    labels: { r3: 'r_3', dphi: 'd_φ', dth: 'd_th', Rmax: 'R_max' },
+    caption: 'The section grows with the flow it has collected, from the tongue to the throat.',
+  },
+  'mechanical/Q-3009': {
+    figure: 'wear-ring', title: 'Gap of a wear ring',
+    labels: { s: 's', L: 'L', Dp: 'Δ p', QL: 'Q_L', D: 'D' },
+    caption: 'The gap is s on the radius. What leaks through it has to be pumped again.',
+  },
   'mechanical/Q-4003': {
     figure: 'triplex-flow', title: 'Flow over one turn',
     labels: { qx: 'q_max', qm: 'Q' },
     caption: 'Each plunger delivers for half a turn. The sum of three ripples about the mean; the thin lines are single plungers.',
+  },
+  'mechanical/Q-4004': {
+    figure: 'crank-torque', title: 'Torque over one turn',
+    labels: { Tmax: 'T_max', Tm: 'T_m', Tmin: 'T_min' },
+    caption: 'Three plungers share the work so evenly that the torque hardly varies.',
   },
   'mechanical/Q-4005': {
     figure: 'suction-acceleration', title: 'Head to speed up the liquid',
@@ -8603,6 +8624,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'compressor-rod', title: 'Forces on the piston rod',
     labels: { D: 'D', d: 'd', p1: 'p_1', p2: 'p_2', p0: 'p_0', m: 'm', s: 's', l: 'l', N: 'N' },
     caption: 'Shown while the head side discharges: the gas presses the rod. On the way back it pulls, and the load changes its sign.',
+  },
+  'mechanical/Q-8007': {
+    figure: 'rod-reversal', title: 'Load of the crosshead pin over one turn',
+    labels: { Fc: 'F_c', Ft: 'F_t' },
+    caption: 'The load must change its direction for long enough to let oil in on both sides of the pin.',
   },
   'mechanical/Q-8101': {
     figure: 'lobe-blower', title: 'Gas carried between lobes and casing',

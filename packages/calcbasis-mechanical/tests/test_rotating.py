@@ -241,3 +241,43 @@ def test_more_plungers_need_less_acceleration_head():
         _run("Q-4005", cylinders=n, density="1000 kg/m**3", **line, **rest)["acceleration_head"] for n in (1, 3)
     )
     assert three == pytest.approx(one / 6.0, rel=1e-9)
+
+
+def test_volute_rules_agree_far_from_the_axis():
+    # with a large base circle the swirl velocity hardly changes over the section, so both rules give one size
+    vortex = _run(
+        "Q-3005", flow="36 m**3/h", base_radius="100 m", method="constant_swirl_moment", swirl_moment="500 m**2/s"
+    )
+    steady = _run("Q-3005", flow="36 m**3/h", base_radius="100 m", method="constant_velocity", throat_velocity="5 m/s")
+    assert vortex["throat_area"] == pytest.approx(steady["throat_area"], rel=1e-3)
+
+
+def test_wear_ring_friction_is_that_of_the_friction_factor_module():
+    water = {"density": "998 kg/m**3", "viscosity": "1 mPa*s"}
+    ring = {"ring_diameter": "200 mm", "clearance": "0.3 mm", "length": "25 mm", "roughness": "0.003 mm"}
+    r = _run("Q-3009", pressure_difference="500 kPa", **water, **ring)
+    loss = 0.5 * 998.0 * r["gap_velocity"] ** 2 * (1.5 + r["friction_factor"] * 25.0 / 0.6)
+    assert loss == pytest.approx(500e3, rel=1e-9)
+
+
+def test_crank_torque_gives_the_power_of_the_flow():
+    pump = {"cylinders": 5, "stroke": "100 mm", "speed": "250 rpm"}
+    r = _run(
+        "Q-4004",
+        plunger_diameter="50 mm",
+        discharge_pressure="20 MPa",
+        mechanical_efficiency=1.0,
+        rod_ratio=0.25,
+        **pump,
+    )
+    flow = 5 * math.pi / 4 * 0.05**2 * 0.1 * 250 / 60
+    assert r["shaft_power"] == pytest.approx(20e6 * flow / 1000.0, rel=1e-12)
+
+
+def test_rod_load_agrees_with_the_dead_centre_calculation():
+    cylinder = {"bore": "300 mm", "rod_diameter": "70 mm", "stroke": "250 mm", "connecting_rod_length": "625 mm"}
+    gas = {"suction_pressure": "500 kPa", "discharge_pressure": "1500 kPa", "moving_mass": "0 kg", "speed": "600 rpm"}
+    centre = _run("Q-8006", **cylinder, **gas)
+    turn = _run("Q-8007", head_clearance=0.15, crank_clearance=0.18, exponent=1.3, **cylinder, **gas)
+    assert turn["gas_compression"] == pytest.approx(centre["gas_compression"], rel=1e-9)
+    assert turn["gas_tension"] == pytest.approx(centre["gas_tension"], rel=1e-9)

@@ -1,0 +1,16 @@
+---
+/** Gap between casing and impeller. Slots: s (gap on the radius), L (length), Dp (pressure across the ring), QL (leak flow), D (diameter of the gap). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 274" role="img" aria-label="Liquid leaks through the narrow gap between the casing ring and the impeller neck back to the suction side.">
+  <Defs />
+  <path d="M150 40 H310 V104 H150 Z" fill="#dfe7ea" stroke="#14232b" stroke-width="2" /><path d="M150 128 H310 V176 H150 Z" fill="#eef4f7" stroke="#14232b" stroke-width="2" />
+  <g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M40 246 H430" /></g>
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="395" y1="116" x2="316" y2="116" marker-end="url(#ah)" /><line x1="300" y1="116" x2="170" y2="116" marker-end="url(#ah)" /><line x1="144" y1="116" x2="70" y2="116" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="152" y1="28" x2="308" y2="28" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="150" y1="22" x2="150" y2="38" /><line x1="310" y1="22" x2="310" y2="38" /><line x1="230" y1="86" x2="230" y2="103" marker-end="url(#ah)" /><line x1="230" y1="146" x2="230" y2="129" marker-end="url(#ah)" /><line x1="340" y1="128" x2="340" y2="245" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="314" y1="128" x2="348" y2="128" /></g>
+  <g class="sym"><Sym s={l.L} x={230} y={20} anchor="middle" /><Sym s={l.s} x={238} y={96} /><Sym s={l.QL} x={100} y={106} anchor="middle" /><Sym s={l.Dp} x={370} y={92} anchor="middle" /><Sym s={l.D} x={350} y={196} /></g>
+  <g class="note"><text x="230" y="62" text-anchor="middle">casing ring</text><text x="230" y="166" text-anchor="middle">impeller neck</text><text x="70" y="140" text-anchor="middle">suction</text><text x="400" y="140" text-anchor="middle">pressure side</text><text x="44" y="264">axis; D is twice this height</text></g>
+</svg>
