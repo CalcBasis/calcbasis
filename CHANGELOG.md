@@ -55,6 +55,31 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/D-5311` 1.0.0 · added · First release.
 - `mechanical/D-6003` 1.0.0 · added · First release.
 - `mechanical/D-6102` 1.0.0 · added · First release.
+- `mechanical/H-1001` 1.0.0 · added · First release.
+- `mechanical/H-1002` 1.0.0 · added · First release.
+- `mechanical/H-1003` 1.0.0 · added · First release.
+- `mechanical/H-1004` 1.0.0 · added · First release.
+- `mechanical/H-1005` 1.0.0 · added · First release.
+- `mechanical/H-1006` 1.0.0 · added · First release.
+- `mechanical/H-1007` 1.0.0 · added · First release.
+- `mechanical/H-1101` 1.0.0 · added · First release.
+- `mechanical/H-1102` 1.0.0 · added · First release.
+- `mechanical/H-1103` 1.0.0 · added · First release.
+- `mechanical/H-1105` 1.0.0 · added · First release.
+- `mechanical/H-1301` 1.0.0 · added · First release.
+- `mechanical/H-1302` 1.0.0 · added · First release.
+- `mechanical/H-1303` 1.0.0 · added · First release.
+- `mechanical/H-1306` 1.0.0 · added · First release.
+- `mechanical/H-7001` 1.0.0 · added · First release.
+- `mechanical/H-7002` 1.0.0 · added · First release.
+- `mechanical/H-7003` 1.0.0 · added · First release.
+- `mechanical/H-7005` 1.0.0 · added · First release.
+- `mechanical/H-7006` 1.0.0 · added · First release.
+- `mechanical/H-7101` 1.0.0 · added · First release.
+- `mechanical/H-7102` 1.0.0 · added · First release.
+- `mechanical/H-7301` 1.0.0 · added · First release.
+- `mechanical/H-7302` 1.0.0 · added · First release.
+- `mechanical/H-7303` 1.0.0 · added · First release.
 - `mechanical/K-1110` 1.0.0 · added · First release. ([#556](https://github.com/CalcBasis/calcbasis/pull/556))
 - `mechanical/K-1204` 1.0.0 · added · First release. ([#556](https://github.com/CalcBasis/calcbasis/pull/556))
 - `mechanical/K-1206` 1.0.0 · added · First release. ([#556](https://github.com/CalcBasis/calcbasis/pull/556))
