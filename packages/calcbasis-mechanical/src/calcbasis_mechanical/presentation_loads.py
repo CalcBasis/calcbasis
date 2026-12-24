@@ -2980,13 +2980,15 @@ LOADS = {
         "slug": "l-4303-is-875-wind-load",
         "featured_case": "L-4303-V1",
         "guidance": (
-            "Use this for the wind on buildings and structures in India, height by height, with the coefficients of the code."
+            "Use this for the wind on buildings and structures in India, height by height, with the coefficients of the code. The factors K reduce the pressure; leave them at 1.0 to stay on the safe side."
         ),
         "formulas_latex": [
-            r"V_z = V_b k_1 k_2 k_3 \ (\times 1.15 \text{ offshore})",
+            r"V_z = V_b k_1 k_2 k_3 k_4 \ (\times 1.15 \text{ offshore})",
             r"p_z = 0.6 V_z^2 \ (\text{N/m}^2)",
+            r"p_d = K_d K_a K_c p_z \ge 0.70 p_z",
+            r"K_a = 1.0 \ (\le 10\ \text{m}^2), \ 0.9 \ (25\ \text{m}^2), \ 0.8 \ (\ge 100\ \text{m}^2)",
             r"k_1 = \dfrac{A - B \ln\left[-\frac{1}{N} \ln(1 - P_N)\right]}{A + 4 B}",
-            r"p_n = (C_{pe} - C_{pi}) p_z, \quad F_s = p_n A, \quad F = C_f p_z A",
+            r"p_n = (C_{pe} - C_{pi}) p_d, \quad F_s = p_n A, \quad F = C_f p_d A",
         ],
     },
     "mechanical/L-4307": {
@@ -4449,12 +4451,13 @@ LOADS = {
         "slug": "l-8305-is-1893-base-shear",
         "featured_case": "L-8305-V1",
         "guidance": (
-            "Use this for the static earthquake design of regular buildings in India, once for each direction."
+            "Use this for the static earthquake design of regular buildings in India, once for each direction. Outside zone II, or from 15 m height, the code asks for a dynamic analysis; the base shear from here is then its lower bound."
         ),
         "formulas_latex": [
-            r"A_h = \dfrac{Z}{2} \dfrac{I}{R} \dfrac{S_a}{g}, \quad A_v = \dfrac{2}{3} A_h",
-            r"\dfrac{S_a}{g} = 1 + 15 T \ (T \le 0.1\ \text{s}), \ 2.5, \ \dfrac{1.00}{T},\ \dfrac{1.36}{T} \text{ or } \dfrac{1.67}{T}",
-            r"T_a = 0.075 h^{0.75} \text{ (RC frame)}, \ 0.085 h^{0.75} \text{ (steel frame)}, \ \dfrac{0.09 h}{\sqrt{d}} \text{ (other)}",
+            r"A_h = \dfrac{Z}{2} \dfrac{I}{R} \dfrac{S_a}{g} \ge \rho, \quad A_v = \dfrac{2}{3} \dfrac{Z}{2} \dfrac{I}{R} \cdot 2.5",
+            r"\dfrac{S_a}{g} = 2.5, \text{ then } \dfrac{1.00}{T},\ \dfrac{1.36}{T} \text{ or } \dfrac{1.67}{T}, \text{ constant from } 4\ \text{s}",
+            r"T_a = 0.075 h^{0.75} \text{ (RC frame)}, \ 0.080 h^{0.75} \text{ (composite)}, \ 0.085 h^{0.75} \text{ (steel frame)}, \ \dfrac{0.09 h}{\sqrt{d}} \text{ (other)}",
+            r"\text{RC walls: } \dfrac{0.09 h}{\sqrt{d}} \le T_a = \dfrac{0.075 h^{0.75}}{\sqrt{A_w}} \le 0.075 h^{0.75}, \quad A_w = \sum A_{wi}\left[0.2 + \left(\dfrac{L_{wi}}{h}\right)^2\right]",
             r"V_B = A_h W",
             r"Q_i = V_B \dfrac{W_i h_i^2}{\sum W_j h_j^2}",
         ],

@@ -1,0 +1,261 @@
+calculation: mechanical/K-5102
+cases:
+- id: K-5102-V1
+  title: 60 m jib with ties at 20 m and 45 m
+  kind: cross_check
+  source: 'Frame model with 201 places of the trolley in the script of this page. At the far tie: 1.2·15²/2 + 30·15
+    = 585 kN·m.'
+  inputs:
+    jib_length:
+      value: 60.0
+      unit: m
+    near_tie:
+      value: 20.0
+      unit: m
+    far_tie:
+      value: 45.0
+      unit: m
+    apex_height:
+      value: 8.0
+      unit: m
+    near_area:
+      value: 20.0
+      unit: cm**2
+    far_area:
+      value: 30.0
+      unit: cm**2
+    jib_inertia:
+      value: 80000.0
+      unit: cm**4
+    elastic_modulus:
+      value: 206.0
+      unit: GPa
+    jib_weight:
+      value: 1.2
+      unit: kN/m
+    trolley_load:
+      value: 30.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      near_tie_empty:
+        value: 74.798812
+        unit: kN
+        rel_tol: 1.0e-05
+      far_tie_empty:
+        value: 203.695596
+        unit: kN
+        rel_tol: 1.0e-05
+      near_tie_end:
+        value: 11.1705944
+        unit: kN
+        rel_tol: 0.0001
+      far_tie_end:
+        value: 492.227116
+        unit: kN
+        rel_tol: 1.0e-05
+      near_tie_force:
+        value: 153.988091
+        unit: kN
+        rel_tol: 0.001
+      far_tie_force:
+        value: 492.227116
+        unit: kN
+        rel_tol: 1.0e-05
+      inner_moment:
+        value: 159.629002
+        unit: kN*m
+        rel_tol: 0.001
+      outer_moment:
+        value: 138.436494
+        unit: kN*m
+        rel_tol: 0.001
+      near_tie_moment:
+        value: -150.879121
+        unit: kN*m
+        rel_tol: 0.001
+      far_tie_moment:
+        value: -585.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: K-5102-V2
+  title: Trolley with a limit, apex behind the root
+  kind: cross_check
+  source: Frame model with 201 places of the trolley in the script of this page.
+  inputs:
+    jib_length:
+      value: 55.0
+      unit: m
+    near_tie:
+      value: 18.0
+      unit: m
+    far_tie:
+      value: 40.0
+      unit: m
+    apex_height:
+      value: 7.0
+      unit: m
+    near_area:
+      value: 25.0
+      unit: cm**2
+    far_area:
+      value: 25.0
+      unit: cm**2
+    jib_inertia:
+      value: 50000.0
+      unit: cm**4
+    elastic_modulus:
+      value: 206.0
+      unit: GPa
+    jib_weight:
+      value: 0.9
+      unit: kN/m
+    trolley_load:
+      value: 45.0
+      unit: kN
+    apex_offset:
+      value: 1.5
+      unit: m
+    trolley_reach:
+      value: 50.0
+      unit: m
+  expect:
+    results:
+      near_tie_force:
+        value: 182.961567
+        unit: kN
+        rel_tol: 0.001
+      far_tie_force:
+        value: 563.509785
+        unit: kN
+        rel_tol: 1.0e-05
+      jib_compression:
+        value: 534.336672
+        unit: kN
+        rel_tol: 0.001
+      far_tie_moment:
+        value: -551.25
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: K-5102-B1
+  title: Near tie with almost no area
+  kind: boundary
+  source: 'Without the near tie one tie carries all: V_2 = 1.2·60²/(2·45) = 48 kN for the jib and 30·60/45 = 40
+    kN for the load.'
+  inputs:
+    jib_length:
+      value: 60.0
+      unit: m
+    near_tie:
+      value: 20.0
+      unit: m
+    far_tie:
+      value: 45.0
+      unit: m
+    apex_height:
+      value: 8.0
+      unit: m
+    near_area:
+      value: 1.0e-09
+      unit: cm**2
+    far_area:
+      value: 30.0
+      unit: cm**2
+    jib_inertia:
+      value: 80000.0
+      unit: cm**4
+    elastic_modulus:
+      value: 206.0
+      unit: GPa
+    jib_weight:
+      value: 1.2
+      unit: kN/m
+    trolley_load:
+      value: 30.0
+      unit: kN
+  expect:
+    results:
+      far_tie_empty:
+        value: 274.233477
+        unit: kN
+        rel_tol: 1.0e-05
+      far_tie_end:
+        value: 502.761375
+        unit: kN
+        rel_tol: 1.0e-05
+- id: K-5102-R1
+  title: Ties in the wrong order
+  kind: reject
+  source: The near tie must come first.
+  inputs:
+    jib_length:
+      value: 60.0
+      unit: m
+    near_tie:
+      value: 45.0
+      unit: m
+    far_tie:
+      value: 20.0
+      unit: m
+    apex_height:
+      value: 8.0
+      unit: m
+    near_area:
+      value: 20.0
+      unit: cm**2
+    far_area:
+      value: 30.0
+      unit: cm**2
+    jib_inertia:
+      value: 80000.0
+      unit: cm**4
+    elastic_modulus:
+      value: 206.0
+      unit: GPa
+    jib_weight:
+      value: 1.2
+      unit: kN/m
+    trolley_load:
+      value: 30.0
+      unit: kN
+  expect_error: invalid_value
+- id: K-5102-R2
+  title: Trolley beyond the end
+  kind: reject
+  source: The trolley stays on the jib.
+  inputs:
+    jib_length:
+      value: 60.0
+      unit: m
+    near_tie:
+      value: 20.0
+      unit: m
+    far_tie:
+      value: 45.0
+      unit: m
+    apex_height:
+      value: 8.0
+      unit: m
+    near_area:
+      value: 20.0
+      unit: cm**2
+    far_area:
+      value: 30.0
+      unit: cm**2
+    jib_inertia:
+      value: 80000.0
+      unit: cm**4
+    elastic_modulus:
+      value: 206.0
+      unit: GPa
+    jib_weight:
+      value: 1.2
+      unit: kN/m
+    trolley_load:
+      value: 30.0
+      unit: kN
+    trolley_reach:
+      value: 61.0
+      unit: m
+  expect_error: invalid_value

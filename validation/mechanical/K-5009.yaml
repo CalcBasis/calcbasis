@@ -1,0 +1,307 @@
+calculation: mechanical/K-5009
+cases:
+- id: K-5009-V1
+  title: Force at the top
+  kind: hand_calculation
+  source: I = 0.01·1.6² = 0.0256 m⁴, E·I = 5.12·10⁶ kN·m². 50·40³/(3·5.12·10⁶) = 208.3 mm.
+  inputs:
+    mast_height:
+      value: 40.0
+      unit: m
+    mast_width:
+      value: 1.6
+      unit: m
+    chord_area:
+      value: 100.0
+      unit: cm**2
+    elastic_modulus:
+      value: 200.0
+      unit: GPa
+    top_force:
+      value: 50.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      top_sway:
+        value: 208.333333
+        unit: mm
+        rel_tol: 1.0e-06
+      amplification:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_moment:
+        value: 2000.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      base_moment_second:
+        value: 2000.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear_sway:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      buckling_load:
+        value: 7895.68352
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-5009-V2
+  title: Moment and wind
+  kind: hand_calculation
+  source: 1500·40²/2 + 0.8·40⁴/8 = 1 456 000 kN·m³, over E·I. The limit of 10 mm/m is an input.
+  inputs:
+    mast_height:
+      value: 40.0
+      unit: m
+    mast_width:
+      value: 1.6
+      unit: m
+    chord_area:
+      value: 100.0
+      unit: cm**2
+    elastic_modulus:
+      value: 200.0
+      unit: GPa
+    top_moment:
+      value: 1500.0
+      unit: kN*m
+    wind_load:
+      value: 0.8
+      unit: kN/m
+    sway_limit:
+      value: 10.0
+      unit: mm/m
+  expect:
+    no_warnings: true
+    results:
+      top_sway:
+        value: 284.375
+        unit: mm
+        rel_tol: 1.0e-06
+      sway_ratio:
+        value: 7.109375
+        unit: mm/m
+        rel_tol: 1.0e-06
+      base_moment:
+        value: 2140.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.7109375
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-5009-V3
+  title: Weight at the top
+  kind: cross_check
+  source: Exact column formula F·(tan kH − kH)/(N·k) with k² = N/(E·I). The factor is within 1 %.
+  inputs:
+    mast_height:
+      value: 40.0
+      unit: m
+    mast_width:
+      value: 1.6
+      unit: m
+    chord_area:
+      value: 100.0
+      unit: cm**2
+    elastic_modulus:
+      value: 200.0
+      unit: GPa
+    top_force:
+      value: 50.0
+      unit: kN
+    top_weight:
+      value: 800.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      top_sway:
+        value: 231.512449
+        unit: mm
+        rel_tol: 0.01
+      base_moment_second:
+        value: 2185.20996
+        unit: kN*m
+        rel_tol: 0.01
+- id: K-5009-V4
+  title: Weight of the mast only
+  kind: cross_check
+  source: Beam equation with a weight spread over the height, solved with a boundary value solver in the script
+    of this page.
+  inputs:
+    mast_height:
+      value: 40.0
+      unit: m
+    mast_width:
+      value: 1.6
+      unit: m
+    chord_area:
+      value: 100.0
+      unit: cm**2
+    elastic_modulus:
+      value: 200.0
+      unit: GPa
+    top_force:
+      value: 50.0
+      unit: kN
+    mast_weight:
+      value: 30.0
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      top_sway:
+        value: 218.588879
+        unit: mm
+        rel_tol: 0.01
+- id: K-5009-V5
+  title: Shear of the lattice
+  kind: hand_calculation
+  source: 'Diagonals of 20 cm² at 45°, two faces: S_V = 2·E·A·sin²45°·cos 45° = 282 843 kN. 50·40/S_V = 7.07 mm.'
+  inputs:
+    mast_height:
+      value: 40.0
+      unit: m
+    mast_width:
+      value: 1.6
+      unit: m
+    chord_area:
+      value: 100.0
+      unit: cm**2
+    elastic_modulus:
+      value: 200.0
+      unit: GPa
+    top_force:
+      value: 50.0
+      unit: kN
+    diagonal_area:
+      value: 20.0
+      unit: cm**2
+    panel_height:
+      value: 1.6
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      shear_sway:
+        value: 7.07106781
+        unit: mm
+        rel_tol: 1.0e-06
+      first_order_sway:
+        value: 215.404401
+        unit: mm
+        rel_tol: 1.0e-06
+- id: K-5009-V6
+  title: Soft mast under a heavy top
+  kind: hand_calculation
+  source: N/N_cr = 0.3 gives a factor of 1/0.7. The limit of 5 mm/m is passed.
+  inputs:
+    mast_height:
+      value: 40.0
+      unit: m
+    mast_width:
+      value: 1.6
+      unit: m
+    chord_area:
+      value: 100.0
+      unit: cm**2
+    elastic_modulus:
+      value: 200.0
+      unit: GPa
+    top_force:
+      value: 50.0
+      unit: kN
+    top_weight:
+      value: 2368.70505626
+      unit: kN
+    sway_limit:
+      value: 5.0
+      unit: mm/m
+  expect:
+    warnings:
+    - soft_mast
+    - above_limit
+    results:
+      amplification:
+        value: 1.42857143
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-5009-B1
+  title: No load
+  kind: boundary
+  source: Nothing pushes the mast.
+  inputs:
+    mast_height:
+      value: 40.0
+      unit: m
+    mast_width:
+      value: 1.6
+      unit: m
+    chord_area:
+      value: 100.0
+      unit: cm**2
+    elastic_modulus:
+      value: 200.0
+      unit: GPa
+    top_weight:
+      value: 500.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      top_sway:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      base_moment_second:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+- id: K-5009-R1
+  title: Weight above the buckling load
+  kind: reject
+  source: N_cr is about 7896 kN.
+  inputs:
+    mast_height:
+      value: 40.0
+      unit: m
+    mast_width:
+      value: 1.6
+      unit: m
+    chord_area:
+      value: 100.0
+      unit: cm**2
+    elastic_modulus:
+      value: 200.0
+      unit: GPa
+    top_force:
+      value: 1.0
+      unit: kN
+    top_weight:
+      value: 8000.0
+      unit: kN
+  expect_error: out_of_scope
+- id: K-5009-R2
+  title: Diagonal without panel height
+  kind: reject
+  source: The slope of the diagonal is not known.
+  inputs:
+    mast_height:
+      value: 40.0
+      unit: m
+    mast_width:
+      value: 1.6
+      unit: m
+    chord_area:
+      value: 100.0
+      unit: cm**2
+    elastic_modulus:
+      value: 200.0
+      unit: GPa
+    diagonal_area:
+      value: 20.0
+      unit: cm**2
+  expect_error: missing_input

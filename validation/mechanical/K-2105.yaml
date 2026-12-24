@@ -1,0 +1,234 @@
+calculation: mechanical/K-2105
+cases:
+- id: K-2105-V1
+  title: 20 mm bolt, normal surface, case I
+  kind: published
+  source: 'IS 807:2006, table 34, printed in tonnes and rounded. Printed: clamping force 17.60 t, torque 69.7 m·kg,
+    3.52 t per surface.'
+  inputs:
+    diameter:
+      value: 20.0
+      unit: mm
+    stress_area:
+      value: 245.0
+      unit: mm**2
+    elastic_limit:
+      value: 882.5985
+      unit: MPa
+    thread_measures: 'yes'
+    steel: St37
+    load_case: I
+  expect:
+    no_warnings: true
+    results:
+      clamping_force:
+        value: 172.59704
+        unit: kN
+        rel_tol: 0.005
+      torque:
+        value: 683.523505
+        unit: N*m
+        rel_tol: 0.005
+      force_per_surface:
+        value: 34.519408
+        unit: kN
+        rel_tol: 0.005
+- id: K-2105-V2
+  title: 24 mm bolt, blasted St 52, case III
+  kind: published
+  source: 'IS 807:2006, table 34, printed in tonnes and rounded. Printed: clamping force 25.40 t, torque 120 m·kg,
+    12.70 t per surface.'
+  inputs:
+    diameter:
+      value: 24.0
+      unit: mm
+    stress_area:
+      value: 353.0
+      unit: mm**2
+    elastic_limit:
+      value: 882.5985
+      unit: MPa
+    thread_measures: 'yes'
+    steel: St52
+    load_case: III
+    surface: special
+  expect:
+    no_warnings: true
+    results:
+      clamping_force:
+        value: 249.08891
+        unit: kN
+        rel_tol: 0.005
+      torque:
+        value: 1176.798
+        unit: N*m
+        rel_tol: 0.01
+      force_per_surface:
+        value: 124.544455
+        unit: kN
+        rel_tol: 0.005
+      friction_coefficient:
+        value: 0.55
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-2105-V3
+  title: 16 mm bolt, blasted St 42, case II
+  kind: published
+  source: 'IS 807:2006, table 34, printed in tonnes and rounded. Printed: clamping force 11.30 t, torque 35.8 m·kg,
+    4.25 t per surface.'
+  inputs:
+    diameter:
+      value: 16.0
+      unit: mm
+    stress_area:
+      value: 157.0
+      unit: mm**2
+    elastic_limit:
+      value: 882.5985
+      unit: MPa
+    thread_measures: 'yes'
+    steel: St42
+    load_case: II
+    surface: special
+  expect:
+    no_warnings: true
+    results:
+      clamping_force:
+        value: 110.815145
+        unit: kN
+        rel_tol: 0.005
+      torque:
+        value: 351.07807
+        unit: N*m
+        rel_tol: 0.005
+      force_per_surface:
+        value: 41.6782625
+        unit: kN
+        rel_tol: 0.005
+- id: K-2105-V4
+  title: No measures against stripping
+  kind: published
+  source: 'Note of table 34: all values are divided by 1.14 (0.8/0.7 = 1.143). 17.60/1.14 = 15.4 t.'
+  inputs:
+    diameter:
+      value: 20.0
+      unit: mm
+    stress_area:
+      value: 245.0
+      unit: mm**2
+    elastic_limit:
+      value: 882.5985
+      unit: MPa
+    thread_measures: 'no'
+    steel: St37
+    load_case: I
+  expect:
+    no_warnings: true
+    results:
+      clamping_force:
+        value: 151.400912
+        unit: kN
+        rel_tol: 0.006
+      torque:
+        value: 599.582022
+        unit: N*m
+        rel_tol: 0.006
+- id: K-2105-V5
+  title: Splice with two friction surfaces
+  kind: hand_calculation
+  source: F = 0.8·900·245 = 176.4 kN. T = 2·0.3·176.4/1.33 = 79.58 kN. 500/79.58 = 6.28, so 7 bolts. Six bolts reach
+    104.7 %.
+  inputs:
+    diameter:
+      value: 20.0
+      unit: mm
+    stress_area:
+      value: 245.0
+      unit: mm**2
+    elastic_limit:
+      value: 900.0
+      unit: MPa
+    thread_measures: 'yes'
+    steel: St37
+    load_case: II
+    friction_surfaces:
+      value: 2.0
+      unit: '1'
+    joint_force:
+      value: 500.0
+      unit: kN
+    bolts:
+      value: 6.0
+      unit: '1'
+    tensile_strength:
+      value: 1000.0
+      unit: MPa
+  expect:
+    warnings:
+    - joint_slips
+    results:
+      force_per_bolt:
+        value: 79.5789474
+        unit: kN
+        rel_tol: 1.0e-06
+      bolts_needed:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 104.717813
+        unit: percent
+        rel_tol: 1.0e-06
+      least_strength:
+        value: 990.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-2105-B1
+  title: Elastic limit just below 70 kgf/mm²
+  kind: boundary
+  source: 'Table 33: below 70 kgf/mm² (686.5 MPa) the strength must be at least 1.15·σ_E.'
+  inputs:
+    diameter:
+      value: 20.0
+      unit: mm
+    stress_area:
+      value: 245.0
+      unit: mm**2
+    elastic_limit:
+      value: 680.0
+      unit: MPa
+    thread_measures: 'yes'
+    steel: St37
+    load_case: I
+    tensile_strength:
+      value: 781.0
+      unit: MPa
+  expect:
+    warnings:
+    - bolt_too_brittle
+    results:
+      least_strength:
+        value: 782.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-2105-R1
+  title: Four friction surfaces
+  kind: reject
+  source: Figure 25 shows one to three effective surfaces.
+  inputs:
+    diameter:
+      value: 20.0
+      unit: mm
+    stress_area:
+      value: 245.0
+      unit: mm**2
+    elastic_limit:
+      value: 882.5985
+      unit: MPa
+    thread_measures: 'yes'
+    steel: St37
+    load_case: I
+    friction_surfaces:
+      value: 4.0
+      unit: '1'
+  expect_error: out_of_scope

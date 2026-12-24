@@ -1,0 +1,254 @@
+calculation: mechanical/K-8001
+cases:
+- id: K-8001-V1
+  title: Load at rest
+  kind: hand_calculation
+  source: 4·6 − 12·4 = −24 t·m without load, plus 120 t·m from the load. 24 t and 34 t on the ring.
+  inputs:
+    load_mass:
+      value: 10.0
+      unit: t
+    radius:
+      value: 12.0
+      unit: m
+    test_factor:
+      value: 1.25
+      unit: '1'
+    boom_mass:
+      value: 4.0
+      unit: t
+    boom_center:
+      value: 6.0
+      unit: m
+    counterweight:
+      value: 12.0
+      unit: t
+    counterweight_radius:
+      value: 4.0
+      unit: m
+    upper_mass:
+      value: 8.0
+      unit: t
+  expect:
+    no_warnings: true
+    results:
+      empty_axial:
+        value: 235.3596
+        unit: kN
+        rel_tol: 1.0e-06
+      empty_moment:
+        value: -235.3596
+        unit: kN*m
+        rel_tol: 1.0e-06
+      axial_load:
+        value: 333.4261
+        unit: kN
+        rel_tol: 1.0e-06
+      tilting_moment:
+        value: 941.4384
+        unit: kN*m
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 2.82352941
+        unit: m
+        rel_tol: 1.0e-06
+      test_axial:
+        value: 357.942725
+        unit: kN
+        rel_tol: 1.0e-06
+      test_moment:
+        value: 1235.6379
+        unit: kN*m
+        rel_tol: 1.0e-06
+      largest_moment:
+        value: 1235.6379
+        unit: kN*m
+        rel_tol: 1.0e-06
+      radial_load:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+- id: K-8001-V2
+  title: Dynamic factor, wind and side pull
+  kind: hand_calculation
+  source: 1.2·120 − 24 = 120 t·m, plus 10 kN·5 m and 6 kN·20 m.
+  inputs:
+    load_mass:
+      value: 10.0
+      unit: t
+    radius:
+      value: 12.0
+      unit: m
+    test_factor:
+      value: 1.25
+      unit: '1'
+    boom_mass:
+      value: 4.0
+      unit: t
+    boom_center:
+      value: 6.0
+      unit: m
+    counterweight:
+      value: 12.0
+      unit: t
+    counterweight_radius:
+      value: 4.0
+      unit: m
+    upper_mass:
+      value: 8.0
+      unit: t
+    dynamic_factor:
+      value: 1.2
+      unit: '1'
+    wind_force:
+      value: 10.0
+      unit: kN
+    wind_height:
+      value: 5.0
+      unit: m
+    load_side_force:
+      value: 6.0
+      unit: kN
+    head_height:
+      value: 20.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      axial_load:
+        value: 353.0394
+        unit: kN
+        rel_tol: 1.0e-06
+      tilting_moment:
+        value: 1346.798
+        unit: kN*m
+        rel_tol: 1.0e-06
+      radial_load:
+        value: 16.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-8001-V3
+  title: Heavy counterweight
+  kind: hand_calculation
+  source: 'With 40 t at 4 m the moment points back: −136 t·m empty, −16 t·m with load. Wind of 10 kN at 5 m adds
+    in the same direction.'
+  inputs:
+    load_mass:
+      value: 10.0
+      unit: t
+    radius:
+      value: 12.0
+      unit: m
+    test_factor:
+      value: 1.25
+      unit: '1'
+    boom_mass:
+      value: 4.0
+      unit: t
+    boom_center:
+      value: 6.0
+      unit: m
+    counterweight:
+      value: 40.0
+      unit: t
+    counterweight_radius:
+      value: 4.0
+      unit: m
+    upper_mass:
+      value: 8.0
+      unit: t
+    wind_force:
+      value: 10.0
+      unit: kN
+    wind_height:
+      value: 5.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      empty_moment:
+        value: -1333.7044
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tilting_moment:
+        value: -206.9064
+        unit: kN*m
+        rel_tol: 1.0e-06
+      test_moment:
+        value: 137.2931
+        unit: kN*m
+        rel_tol: 1.0e-06
+      largest_moment:
+        value: 1333.7044
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: K-8001-B1
+  title: Test factor of one
+  kind: boundary
+  source: The test then equals the load at rest.
+  inputs:
+    load_mass:
+      value: 10.0
+      unit: t
+    radius:
+      value: 12.0
+      unit: m
+    test_factor:
+      value: 1.0
+      unit: '1'
+    boom_mass:
+      value: 4.0
+      unit: t
+    boom_center:
+      value: 6.0
+      unit: m
+    counterweight:
+      value: 12.0
+      unit: t
+    counterweight_radius:
+      value: 4.0
+      unit: m
+    upper_mass:
+      value: 8.0
+      unit: t
+  expect:
+    no_warnings: true
+    results:
+      test_moment:
+        value: 941.4384
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tilting_moment:
+        value: 941.4384
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: K-8001-R1
+  title: Test load below the rated load
+  kind: reject
+  source: The factor is at least one.
+  inputs:
+    load_mass:
+      value: 10.0
+      unit: t
+    radius:
+      value: 12.0
+      unit: m
+    test_factor:
+      value: 0.9
+      unit: '1'
+    boom_mass:
+      value: 4.0
+      unit: t
+    boom_center:
+      value: 6.0
+      unit: m
+    counterweight:
+      value: 12.0
+      unit: t
+    counterweight_radius:
+      value: 4.0
+      unit: m
+    upper_mass:
+      value: 8.0
+      unit: t
+  expect_error: out_of_scope
