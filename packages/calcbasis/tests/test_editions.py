@@ -30,6 +30,24 @@ def cite(*titles, note=None, year=None):
             "Specifications for Aluminum Sheet Metal Work in Building Construction, second edition, 1971",
             "Aluminum Sheet Metal Work in Building Construction (ASM 35), fourth edition, 2000",
         ),
+        (
+            "Aluminum Standards and Data 1982, seventh edition",
+            None,
+            "Aluminum Standards and Data 1982",
+            "Aluminum Standards and Data 2024",
+        ),
+        (
+            "Recommendations for Fatigue Design, IIW document IIW-1823-07, December 2008",
+            None,
+            "IIW-1823-07 (2008)",
+            "IIW fatigue recommendations, third edition 2024",
+        ),
+        (
+            "Aluminum Design Manual 2020, errata 1 (May 2020)",
+            None,
+            "Aluminum Design Manual 2020",
+            "Aluminum Design Manual, Part I: Specification for Aluminum Structures, 2026",
+        ),
         ("ISO 9083:2001, Calculation of load capacity", None, "ISO 9083:2001", None),
         (
             "ANSI/AISC 360, section E3",

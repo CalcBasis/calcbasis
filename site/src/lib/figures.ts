@@ -12,6 +12,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'pipe-span' | 'insulated-pipe' | 'pump-suction' | 'nozzle' | 'relief-valve'
   | 'i-section' | 'box-section' | 'column-buckling' | 'beam-ltb' | 'alu-haz' | 'alu-plates' | 'alu-plate-stress' | 'alu-channel' | 'alu-load-height' | 'alu-weld-section' | 'alu-ribs' | 'alu-truss-lengths' | 'alu-panel' | 'alu-clip' | 'alu-curve' | 'alu-web-load' | 'alu-sn' | 'alu-hot-strength' | 'alu-fire-heating' | 'alu-fire-section' | 'alu-sheet-screw' | 'alu-stagger' | 'alu-built-up' | 'alu-shear-lag' | 'alu-girder' | 'alu-rib-plate' | 'alu-pin' | 'alu-close-parts' | 'alu-walkway' | 'alu-rib-shear' | 'alu-hollow-deck' | 'alu-corrugated' | 'alu-hybrid-joint' | 'alu-joint-curves' | 'alu-wheel-patch' | 'alu-ladder' | 'alu-grating' | 'alu-hollow-rivet' | 'alu-fire-void' | 'alu-contact' | 'alu-embedded' | 'alu-seam-roof' | 'alu-diaphragm' | 'alu-stepped-shell' | 'alu-cone' | 'alu-vessel-end' | 'alu-bimetal' | 'alu-extrusion' | 'alu-cells' | 'alu-plate-pressure' | 'alu-dome' | 'alu-truss-types' | 'alu-sleeve' | 'alu-thermal-break' | 'alu-form-panel' | 'alu-form-corner' | 'alu-waler' | 'alu-form-stability' | 'alu-shell' | 'alu-mullion' | 'alu-transom' | 'alu-spans' | 'alu-railing' | 'alu-roof-move' | 'alu-folded-flange'
   | 'con-tee-slab' | 'con-tee-stress' | 'con-strains' | 'con-bar-gaps' | 'con-side-bars' | 'con-web-crush' | 'con-stirrups' | 'con-hanger' | 'con-torsion-parts' | 'con-torsion-cage' | 'con-torsion-bars' | 'con-crack-width' | 'con-stiffness' | 'con-deflection'
+  | 'alu-screw-chase' | 'alu-angle-beam' | 'alu-beam-brace'
   | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'tank-level' | 'tank-shapes' | 'tank-courses' | 'tank-stress' | 'tank-bottom-edge' | 'tank-shell-load' | 'tank-roof' | 'tank-girder' | 'tank-wind' | 'tank-bottom-plates' | 'tank-rolling-ladder' | 'tank-strap' | 'tank-dike' | 'tank-gap' | 'tank-horizontal' | 'tank-buried' | 'tank-small-vertical' | 'tank-sphere' | 'tank-proportions' | 'tank-hot-corner' | 'tank-bleeder' | 'tank-cold' | 'tank-breathing' | 'tank-floating-losses' | 'vapour-pressure-curve' | 'tank-sun' | 'silo-hopper' | 'tank-plates' | 'tank-volume' | 'tank-roof-loads' | 'tank-ringwall' | 'tank-level-survey' | 'tank-footing' | 'tank-walkway' | 'silo-pressure' | 'tank-alarms' | 'tank-holding-time' | 'tank-nozzle-move' | 'tank-water-test' | 'tank-rafter-load' | 'tank-girder-ring' | 'tank-roof-column' | 'tank-wall-panel' | 'tank-lift' | 'tank-opening' | 'tank-opening-gaps' | 'tank-rafters' | 'tank-floating-roof' | 'tank-roof-drain' | 'tank-roof-legs' | 'tank-internal-roof' | 'tank-vents' | 'tank-corroded-area' | 'tank-thickness-time' | 'tank-bottom-corrosion' | 'tank-fracture-curve' | 'tank-repair' | 'tank-hot-tap' | 'tank-shape-errors' | 'tank-pressure' | 'tank-roof-joint' | 'tank-flood' | 'tank-ring-section' | 'tank-spectrum' | 'tank-seismic' | 'tank-slosh' | 'tank-dynamic-hoop' | 'tank-uplift' | 'tank-buckle' | 'tank-anchor' | 'tank-slide' | 'flat-cover' | 'exchanger-temps'
   | 'tower-ring' | 'antenna-tower-legs' | 'tower-pier' | 'solar-support' | 'water-behind-wall' | 'u-trench' | 'anchor-pockets' | 'cave-below-footing' | 'sump-in-raft' | 'layered-soil-stress' | 'liquefaction-settlement' | 'settlement-forecast' | 'hot-chimney-base' | 'shell-footing' | 'box-wall-opening' | 'floor-joints' | 'movement-joints' | 'turbine-forces' | 'turbine-frame-sizes' | 'hillside-wall' | 'growing-building-piles' | 'cone-wave-test' | 'cracked-rock-footing' | 'composite-pile' | 'small-piles' | 'uplift-h-pile' | 'frozen-pile' | 'scour-pile' | 'spreading-ground' | 'press-block' | 'wave-trench' | 'pile-vibration' | 'tower-surface-base' | 'motor-frames' | 'two-machine-slab' | 'crusher-walls' | 'mill-foundation' | 'shaking-table' | 'load-cell-test' | 'displacement-pile' | 'pile-on-rock' | 'thaw-footing' | 'vented-footing'
   | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'crane-spectrum' | 'crane-skew' | 'crane-buffer' | 'crane-hook-wind' | 'crane-wind-girders' | 'crane-tower' | 'crane-box' | 'crane-deflection' | 'crane-wheel-loads' | 'crane-outriggers' | 'crane-pad' | 'crane-tipping' | 'crane-mobile' | 'crane-drift' | 'tank-level' | 'tank-shapes' | 'tank-courses' | 'tank-stress' | 'tank-bottom-edge' | 'tank-shell-load' | 'tank-roof' | 'tank-girder' | 'tank-wind' | 'tank-bottom-plates' | 'tank-rolling-ladder' | 'tank-strap' | 'tank-dike' | 'tank-gap' | 'tank-horizontal' | 'tank-buried' | 'tank-small-vertical' | 'tank-sphere' | 'tank-proportions' | 'tank-hot-corner' | 'tank-bleeder' | 'tank-cold' | 'silo-hopper' | 'tank-plates' | 'tank-volume' | 'tank-roof-loads' | 'tank-ringwall' | 'tank-level-survey' | 'tank-footing' | 'tank-walkway' | 'silo-pressure' | 'tank-alarms' | 'tank-holding-time' | 'tank-nozzle-move' | 'tank-water-test' | 'tank-rafter-load' | 'tank-girder-ring' | 'tank-roof-column' | 'tank-wall-panel' | 'tank-lift' | 'tank-opening' | 'tank-opening-gaps' | 'tank-rafters' | 'tank-floating-roof' | 'tank-roof-drain' | 'tank-roof-legs' | 'tank-internal-roof' | 'tank-vents' | 'tank-corroded-area' | 'tank-thickness-time' | 'tank-bottom-corrosion' | 'tank-fracture-curve' | 'tank-repair' | 'tank-hot-tap' | 'tank-shape-errors' | 'tank-pressure' | 'tank-roof-joint' | 'tank-flood' | 'tank-ring-section' | 'tank-spectrum' | 'tank-seismic' | 'tank-slosh' | 'tank-dynamic-hoop' | 'tank-uplift' | 'tank-buckle' | 'tank-anchor' | 'tank-slide' | 'flat-cover' | 'exchanger-temps'
@@ -517,6 +518,81 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { d: 'D_h', p: 'g', s: 's' },
     caption: 'The plate tears along the line with the smallest net width.',
   },
+  'mechanical/A-6206': {
+    figure: 'alu-screw-chase', title: 'Screw in its groove',
+    labels: { w: 'w_i', Le: 'L_e', tw: 't_w', d: 'd_c', T: 'T' },
+    caption: 'The threads cut into the ribs of both walls. The pull bends the walls apart, and then the thread in the walls strips.',
+  },
+  'mechanical/A-7104': {
+    figure: 'sn-curve', title: 'What the class means',
+    labels: { fat: 'FAT', m: 'm_1' },
+    caption: SN + 'The class is the stress range that the weld stands for two million cycles.',
+  },
+  'mechanical/A-7105': {
+    figure: 'sn-curve', title: 'Curve of the weld',
+    labels: { fat: 'FAT_d' },
+    caption: SN + 'Each stress range uses up a part of the life. The parts are added up and compared with the limit.',
+  },
+  'mechanical/A-1206': {
+    figure: 'alu-haz', title: 'Metal softened by the weld',
+    labels: { b: 'b_wz' },
+    caption: 'The hatched metal is softer. Enter its width in the plate that you check.',
+  },
+  'mechanical/A-1609': {
+    figure: 'alu-plates', title: 'Width and thickness of a plate',
+    labels: { b: 'b', t: 't' },
+    caption: 'On the left a flange held along one edge, on the right a wall held along both edges. The corners do not count in the width.',
+  },
+  'mechanical/A-2302': {
+    figure: 'column-buckling', title: 'Column that bows out',
+    labels: { N: 'P_r' },
+    caption: 'The slenderness is the length between the supports over the radius of gyration for the same axis.',
+  },
+  'mechanical/A-2303': {
+    figure: 'alu-channel', title: 'Section that twists',
+    labels: { y0: 'y_o' },
+    caption: 'The load acts at the centroid O. The section twists about the shear centre S. The y-axis is the axis of symmetry.',
+  },
+  'mechanical/A-3205': {
+    figure: 'i-section', title: 'Section of the beam',
+    labels: {},
+    caption: 'The flanges and the web each have a strength of their own. Their shares add up to the moment for local buckling.',
+  },
+  'mechanical/A-3206': {
+    figure: 'beam-ltb', title: 'Beam that moves sideways',
+    labels: { Lb: 'L_b' },
+    caption: 'Seen from above. The compression flange bows sideways between its braces and the beam twists.',
+  },
+  'mechanical/A-3207': {
+    figure: 'alu-angle-beam', title: 'Angle that bends',
+    labels: { b: 'b', t: 't', M: 'M_r' },
+    caption: 'Bent about an axis along a leg. Here the tip of the upright leg is in compression.',
+  },
+  'mechanical/A-3405': {
+    figure: 'alu-girder', title: 'Web in shear',
+    labels: { hw: 'b', tw: 't' },
+    caption: 'A thin web buckles in slanted folds. This calculation takes a web without stiffeners.',
+  },
+  'mechanical/A-3604': {
+    figure: 'alu-shell', title: 'Round tube in torsion',
+    labels: { t: 't', l: 'L_s', tau: 'F_a' },
+    caption: 'The shear stress makes a thin wall buckle in slanted waves.',
+  },
+  'mechanical/A-4407': {
+    figure: 'alu-beam-brace', title: 'Braces of a beam',
+    labels: { Lbr: 'L_br', P: 'P_br' },
+    caption: 'Seen from above. Each brace holds the compression flange where it wants to bow out.',
+  },
+  'mechanical/A-6205': {
+    figure: 'alu-sheet-screw', title: 'Screw through two parts',
+    labels: { Fv: 'V_r', t: 't_1', ts: 't_2', d: 'D' },
+    caption: 'The parts slide against each other. The screw presses on the holes and tilts.',
+  },
+  'mechanical/A-6409': {
+    figure: 'fillet-section', title: 'Section of a fillet weld',
+    labels: { leg: 'S_w', throat: 'S_we' },
+    caption: 'The base metal fails along the leg, the weld metal across its throat.',
+  },
   'mechanical/A-6203': {
     figure: 'alu-hollow-rivet', title: 'Rivet with a hollow end',
     labels: { d: 'd', c: 'c', F: 'P' },
@@ -621,6 +697,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'alu-sn', title: 'Fatigue strength curve',
     labels: { C: 'Δσ_C', D: 'Δσ_D', L: 'Δσ_L', m1: 'm_1' },
     caption: 'Read from the stress range to the number of cycles, or back. Below the cut-off limit a cycle does no damage.',
+  },
+  'mechanical/A-7014': {
+    figure: 'alu-sn', title: 'Curve after the treatment',
+    labels: { C: 'Δ σ_C,i', D: 'Δ σ_D,i', L: 'Δ σ_L,i', m1: 'm_i' },
+    caption: 'The curve keeps its strength at 100 000 cycles and falls more slowly from there.',
   },
   'mechanical/A-7013': {
     figure: 'bonded-lap', title: 'Glued lap joint',

@@ -1,0 +1,691 @@
+calculation: mechanical/A-3207
+cases:
+- id: A-3207-V1
+  title: Angle 4 × 4 × 1/4, tip in compression, held at its ends
+  kind: hand_calculation
+  source: S = 0.8·1.05 in³, b/t = 16; M_e with 0.58 and minus 1.
+  inputs:
+    axis: geometric
+    tip: compression
+    legs: equal
+    leg:
+      value: 101.6
+      unit: mm
+    thickness:
+      value: 6.35
+      unit: mm
+    modulus_compression:
+      value: 17206.4172
+      unit: mm**3
+    modulus_tension:
+      value: 49161.192
+      unit: mm**3
+    temper: aged
+    compressive_yield:
+      value: 241.3165053
+      unit: MPa
+    tensile_yield:
+      value: 241.3165053
+      unit: MPa
+    unbraced_length:
+      value: 1524.0
+      unit: mm
+    moment:
+      value: 1.016863461
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      elastic_moment:
+        value: 3.9029981
+        unit: kN*m
+        rel_tol: 2.0e-06
+      local_moment:
+        value: 2.29853021
+        unit: kN*m
+        rel_tol: 2.0e-06
+      lateral_moment:
+        value: 2.79236538
+        unit: kN*m
+        rel_tol: 2.0e-06
+      nominal_moment:
+        value: 2.29853021
+        unit: kN*m
+        rel_tol: 2.0e-06
+      available_moment:
+        value: 1.39304861
+        unit: kN*m
+        rel_tol: 2.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      first_yield_moment:
+        value: 3.32175397
+        unit: kN*m
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.729955475
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-3207-V2
+  title: The same angle, tip in tension
+  kind: hand_calculation
+  source: M_e with plus 1; leg along the axis is not checked for local buckling here.
+  inputs:
+    axis: geometric
+    tip: tension
+    legs: equal
+    leg:
+      value: 101.6
+      unit: mm
+    thickness:
+      value: 6.35
+      unit: mm
+    modulus_compression:
+      value: 49161.192
+      unit: mm**3
+    modulus_tension:
+      value: 17206.4172
+      unit: mm**3
+    temper: aged
+    compressive_yield:
+      value: 241.3165053
+      unit: MPa
+    tensile_yield:
+      value: 241.3165053
+      unit: MPa
+    unbraced_length:
+      value: 1524.0
+      unit: mm
+    method: lrfd
+  expect:
+    no_warnings: true
+    results:
+      elastic_moment:
+        value: 27.435964
+        unit: kN*m
+        rel_tol: 2.0e-06
+      yield_moment:
+        value: 4.98263096
+        unit: kN*m
+        rel_tol: 2.0e-06
+      lateral_moment:
+        value: 4.31828017
+        unit: kN*m
+        rel_tol: 2.0e-06
+      nominal_moment:
+        value: 4.31828017
+        unit: kN*m
+        rel_tol: 2.0e-06
+      available_moment:
+        value: 3.88645215
+        unit: kN*m
+        rel_tol: 2.0e-06
+      governing:
+        value: 3.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      first_yield_moment:
+        value: 3.32175397
+        unit: kN*m
+        rel_tol: 2.0e-06
+- id: A-3207-V3
+  title: Continuous restraint, leg in uniform compression
+  kind: hand_calculation
+  source: 'b/t = 16 with 5·λ = 80: past C_p.'
+  inputs:
+    axis: geometric
+    tip: tension
+    legs: equal
+    leg:
+      value: 101.6
+      unit: mm
+    thickness:
+      value: 6.35
+      unit: mm
+    modulus_compression:
+      value: 49161.192
+      unit: mm**3
+    modulus_tension:
+      value: 17206.4172
+      unit: mm**3
+    temper: aged
+    compressive_yield:
+      value: 241.3165053
+      unit: MPa
+    tensile_yield:
+      value: 241.3165053
+      unit: MPa
+    restraint: continuous
+  expect:
+    no_warnings: true
+    results:
+      local_moment:
+        value: 5.27937157
+        unit: kN*m
+        rel_tol: 2.0e-06
+      yield_moment:
+        value: 6.2282887
+        unit: kN*m
+        rel_tol: 2.0e-06
+      nominal_moment:
+        value: 5.27937157
+        unit: kN*m
+        rel_tol: 2.0e-06
+      available_moment:
+        value: 3.19961913
+        unit: kN*m
+        rel_tol: 2.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      first_yield_moment:
+        value: 4.15219247
+        unit: kN*m
+        rel_tol: 2.0e-06
+- id: A-3207-V4
+  title: Restraint at the largest moment, tip in compression
+  kind: hand_calculation
+  source: 0.73 in place of 0.58, S not reduced.
+  inputs:
+    axis: geometric
+    tip: compression
+    legs: equal
+    leg:
+      value: 101.6
+      unit: mm
+    thickness:
+      value: 6.35
+      unit: mm
+    modulus_compression:
+      value: 17206.4172
+      unit: mm**3
+    modulus_tension:
+      value: 49161.192
+      unit: mm**3
+    temper: aged
+    compressive_yield:
+      value: 241.3165053
+      unit: MPa
+    tensile_yield:
+      value: 241.3165053
+      unit: MPa
+    restraint: at_largest_moment
+    unbraced_length:
+      value: 1524.0
+      unit: mm
+    moment_factor:
+      value: 1.14
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      elastic_moment:
+        value: 5.60012935
+        unit: kN*m
+        rel_tol: 2.0e-06
+      local_moment:
+        value: 2.87316276
+        unit: kN*m
+        rel_tol: 2.0e-06
+      yield_moment:
+        value: 6.2282887
+        unit: kN*m
+        rel_tol: 2.0e-06
+      lateral_moment:
+        value: 3.7890633
+        unit: kN*m
+        rel_tol: 2.0e-06
+      nominal_moment:
+        value: 2.87316276
+        unit: kN*m
+        rel_tol: 2.0e-06
+      available_moment:
+        value: 1.74131076
+        unit: kN*m
+        rel_tol: 2.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      first_yield_moment:
+        value: 4.15219247
+        unit: kN*m
+        rel_tol: 2.0e-06
+- id: A-3207-V5
+  title: Major axis, equal legs
+  kind: hand_calculation
+  source: M_e = 9·E·A·r_z·t·C_b/(8·L_b).
+  inputs:
+    axis: major
+    tip: compression
+    legs: equal
+    leg:
+      value: 101.6
+      unit: mm
+    thickness:
+      value: 6.35
+      unit: mm
+    modulus_compression:
+      value: 27858.0088
+      unit: mm**3
+    modulus_tension:
+      value: 27858.0088
+      unit: mm**3
+    temper: aged
+    compressive_yield:
+      value: 241.3165053
+      unit: MPa
+    tensile_yield:
+      value: 241.3165053
+      unit: MPa
+    unbraced_length:
+      value: 1828.8
+      unit: mm
+    area:
+      value: 1251.6104
+      unit: mm**2
+    radius_minor:
+      value: 20.066
+      unit: mm
+    moment:
+      value: 2.259696581
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      elastic_moment:
+        value: 6.83172001
+        unit: kN*m
+        rel_tol: 2.0e-06
+      local_moment:
+        value: 4.65178733
+        unit: kN*m
+        rel_tol: 2.0e-06
+      lateral_moment:
+        value: 5.10501797
+        unit: kN*m
+        rel_tol: 2.0e-06
+      nominal_moment:
+        value: 4.65178733
+        unit: kN*m
+        rel_tol: 2.0e-06
+      available_moment:
+        value: 2.81926505
+        unit: kN*m
+        rel_tol: 2.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      first_yield_moment:
+        value: 6.72259733
+        unit: kN*m
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.801519738
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-3207-V6
+  title: Major axis, unequal legs, long leg in compression
+  kind: hand_calculation
+  source: β_w = −2 in.
+  inputs:
+    axis: major
+    tip: compression
+    legs: unequal
+    leg:
+      value: 127.0
+      unit: mm
+    thickness:
+      value: 6.35
+      unit: mm
+    modulus_compression:
+      value: 32774.128
+      unit: mm**3
+    modulus_tension:
+      value: 36051.5408
+      unit: mm**3
+    temper: aged
+    compressive_yield:
+      value: 241.3165053
+      unit: MPa
+    tensile_yield:
+      value: 241.3165053
+      unit: MPa
+    unbraced_length:
+      value: 1828.8
+      unit: mm
+    area:
+      value: 1251.6104
+      unit: mm**2
+    radius_minor:
+      value: 16.51
+      unit: mm
+    asymmetry:
+      value: -50.8
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      elastic_moment:
+        value: 4.11178438
+        unit: kN*m
+        rel_tol: 2.0e-06
+      local_moment:
+        value: 3.51958104
+        unit: kN*m
+        rel_tol: 2.0e-06
+      lateral_moment:
+        value: 3.4194362
+        unit: kN*m
+        rel_tol: 2.0e-06
+      nominal_moment:
+        value: 3.4194362
+        unit: kN*m
+        rel_tol: 2.0e-06
+      available_moment:
+        value: 2.07238558
+        unit: kN*m
+        rel_tol: 2.0e-06
+      governing:
+        value: 3.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      first_yield_moment:
+        value: 7.90893803
+        unit: kN*m
+        rel_tol: 2.0e-06
+- id: A-3207-V7
+  title: Minor axis, tips in compression
+  kind: hand_calculation
+  source: Local buckling of the tips and 1.5·M_y.
+  inputs:
+    axis: minor
+    tip: compression
+    legs: equal
+    leg:
+      value: 101.6
+      unit: mm
+    thickness:
+      value: 6.35
+      unit: mm
+    modulus_compression:
+      value: 13109.6512
+      unit: mm**3
+    modulus_tension:
+      value: 14748.3576
+      unit: mm**3
+    temper: aged
+    compressive_yield:
+      value: 241.3165053
+      unit: MPa
+    tensile_yield:
+      value: 241.3165053
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      local_moment:
+        value: 2.18907639
+        unit: kN*m
+        rel_tol: 2.0e-06
+      yield_moment:
+        value: 4.74536282
+        unit: kN*m
+        rel_tol: 2.0e-06
+      nominal_moment:
+        value: 2.18907639
+        unit: kN*m
+        rel_tol: 2.0e-06
+      available_moment:
+        value: 1.32671296
+        unit: kN*m
+        rel_tol: 2.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      first_yield_moment:
+        value: 3.16357521
+        unit: kN*m
+        rel_tol: 2.0e-06
+- id: A-3207-V8
+  title: Minor axis, tips in tension, overloaded
+  kind: hand_calculation
+  source: Only 1.5·M_y.
+  inputs:
+    axis: minor
+    tip: tension
+    legs: equal
+    leg:
+      value: 101.6
+      unit: mm
+    thickness:
+      value: 12.7
+      unit: mm
+    modulus_compression:
+      value: 24580.596
+      unit: mm**3
+    modulus_tension:
+      value: 22941.8896
+      unit: mm**3
+    temper: aged
+    compressive_yield:
+      value: 241.3165053
+      unit: MPa
+    tensile_yield:
+      value: 241.3165053
+      unit: MPa
+    moment:
+      value: 6.779089742
+      unit: kN*m
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      yield_moment:
+        value: 8.30438493
+        unit: kN*m
+        rel_tol: 2.0e-06
+      nominal_moment:
+        value: 8.30438493
+        unit: kN*m
+        rel_tol: 2.0e-06
+      available_moment:
+        value: 5.03296057
+        unit: kN*m
+        rel_tol: 2.0e-06
+      governing:
+        value: 2.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      first_yield_moment:
+        value: 5.53625662
+        unit: kN*m
+        rel_tol: 2.0e-06
+      utilization:
+        value: 1.34693878
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-3207-B1
+  title: Leg at the second limit C_br/4
+  kind: boundary
+  source: B_br − 4·D_br·λ = B_br/3 = π²·E/C_br² there; the printed B_p and D_p would leave a step.
+  inputs:
+    axis: geometric
+    tip: compression
+    legs: equal
+    leg:
+      value: 106.2356369
+      unit: mm
+    thickness:
+      value: 6.35
+      unit: mm
+    modulus_compression:
+      value: 16387.064
+      unit: mm**3
+    modulus_tension:
+      value: 49161.192
+      unit: mm**3
+    temper: aged
+    compressive_yield:
+      value: 241.3165053
+      unit: MPa
+    tensile_yield:
+      value: 241.3165053
+      unit: MPa
+    restraint: continuous
+  expect:
+    no_warnings: true
+    results:
+      local_moment:
+        value: 2.51671007
+        unit: kN*m
+        rel_tol: 2.0e-06
+      yield_moment:
+        value: 5.93170352
+        unit: kN*m
+        rel_tol: 2.0e-06
+      nominal_moment:
+        value: 2.51671007
+        unit: kN*m
+        rel_tol: 2.0e-06
+      available_moment:
+        value: 1.52527883
+        unit: kN*m
+        rel_tol: 2.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      first_yield_moment:
+        value: 3.95446902
+        unit: kN*m
+        rel_tol: 2.0e-06
+- id: A-3207-B2
+  title: 'Thick leg: 1.5·F_cy'
+  kind: boundary
+  source: b/t = 5.
+  inputs:
+    axis: geometric
+    tip: compression
+    legs: equal
+    leg:
+      value: 63.5
+      unit: mm
+    thickness:
+      value: 12.7
+      unit: mm
+    modulus_compression:
+      value: 16387.064
+      unit: mm**3
+    modulus_tension:
+      value: 49161.192
+      unit: mm**3
+    temper: aged
+    compressive_yield:
+      value: 241.3165053
+      unit: MPa
+    tensile_yield:
+      value: 241.3165053
+      unit: MPa
+    restraint: continuous
+  expect:
+    no_warnings: true
+    results:
+      local_moment:
+        value: 5.93170352
+        unit: kN*m
+        rel_tol: 2.0e-06
+      yield_moment:
+        value: 5.93170352
+        unit: kN*m
+        rel_tol: 2.0e-06
+      nominal_moment:
+        value: 5.93170352
+        unit: kN*m
+        rel_tol: 2.0e-06
+      available_moment:
+        value: 3.59497183
+        unit: kN*m
+        rel_tol: 2.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      first_yield_moment:
+        value: 3.95446902
+        unit: kN*m
+        rel_tol: 2.0e-06
+- id: A-3207-R1
+  title: Unequal legs about an axis along a leg
+  kind: reject
+  source: Such an angle bends out of the plane.
+  inputs:
+    axis: geometric
+    tip: compression
+    legs: unequal
+    leg: &id001
+      value: 100.0
+      unit: mm
+    thickness: &id002
+      value: 6.0
+      unit: mm
+    modulus_compression: &id003
+      value: 17000.0
+      unit: mm**3
+    modulus_tension: &id004
+      value: 50000.0
+      unit: mm**3
+    temper: aged
+    compressive_yield: &id005
+      value: 240.0
+      unit: MPa
+    tensile_yield: &id006
+      value: 240.0
+      unit: MPa
+    unbraced_length:
+      value: 1500.0
+      unit: mm
+  expect_error: out_of_scope
+- id: A-3207-R2
+  title: No length
+  kind: reject
+  source: Lateral-torsional buckling needs it.
+  inputs:
+    axis: geometric
+    tip: compression
+    legs: equal
+    leg: *id001
+    thickness: *id002
+    modulus_compression: *id003
+    modulus_tension: *id004
+    temper: aged
+    compressive_yield: *id005
+    tensile_yield: *id006
+  expect_error: missing_input
+- id: A-3207-R3
+  title: Moment factor above 1.5
+  kind: reject
+  source: Limit for angles.
+  inputs:
+    axis: geometric
+    tip: compression
+    legs: equal
+    leg: *id001
+    thickness: *id002
+    modulus_compression: *id003
+    modulus_tension: *id004
+    temper: aged
+    compressive_yield: *id005
+    tensile_yield: *id006
+    unbraced_length:
+      value: 1500.0
+      unit: mm
+    moment_factor:
+      value: 2.0
+      unit: '1'
+  expect_error: out_of_scope
