@@ -284,6 +284,18 @@ dod_floor_slabs = _read(
     2025,
     "https://www.wbdg.org/FFC/DOD/UFC/floor_slabs_for_dod_facilities_03_2025.pdf",
 )
+is11089 = _read(
+    "IS 11089:1984, Code of practice for design and construction of ring foundation",
+    "Bureau of Indian Standards",
+    1984,
+    "https://law.resource.org/pub/in/bis/S03/is.11089.1984.pdf",
+)
+is11233 = _read(
+    "IS 11233:1985, Code of practice for design and construction of radar antenna, microwave and TV tower foundations",
+    "Bureau of Indian Standards",
+    1985,
+    "https://law.resource.org/pub/in/bis/S03/is.11233.1985.pdf",
+)
 statics = Source(
     title="Own derivation from statics",
     publisher="CalcBasis",

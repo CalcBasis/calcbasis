@@ -1,0 +1,240 @@
+calculation: mechanical/C-9209
+cases:
+- id: C-9209-V1
+  title: Thick roof of hard rock
+  kind: hand_calculation
+  source: 4/3 ≥ 1; σ = 500·9/(2·16) = 140.6 kPa; τ = 0.75·500·3/4 = 281 kPa.
+  inputs:
+    case: cave_in_rock
+    rock: hard
+    cave_span:
+      value: 3.0
+      unit: m
+    roof_thickness:
+      value: 4.0
+      unit: m
+    roof_load:
+      value: 500.0
+      unit: kPa
+    rock_tension:
+      value: 0.5
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      negligible:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rule:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      roof_ratio:
+        value: 1.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      roof_stress:
+        value: 0.140625
+        unit: MPa
+        rel_tol: 1.0e-06
+      roof_shear:
+        value: 0.28125
+        unit: MPa
+        rel_tol: 1.0e-06
+      roof_utilization:
+        value: 28.125
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-9209-V2
+  title: Thin roof, small cave below a large footing
+  kind: hand_calculation
+  source: Rule 2 needs support on all sides.
+  inputs:
+    case: cave_in_rock
+    rock: hard
+    cave_span:
+      value: 1.0
+      unit: m
+    roof_thickness:
+      value: 0.8
+      unit: m
+    footing_over_cave: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      rule:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      roof_ratio:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-9209-V3
+  title: Soil above rock, grade C, pad
+  kind: hand_calculation
+  source: 3.5 m > 3·1.1 m.
+  inputs:
+    case: soil_above_rock
+    design_grade: C
+    footing: pad
+    footing_width:
+      value: 1.1
+      unit: m
+    soil_thickness:
+      value: 3.5
+      unit: m
+    soil_caves: 'no'
+  expect:
+    no_warnings: true
+    results:
+      rule:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_soil:
+        value: 3.3
+        unit: m
+        rel_tol: 1.0e-06
+      soil_ratio:
+        value: 3.18181818
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-9209-V4
+  title: Thin soil above a filled hole
+  kind: hand_calculation
+  source: f_ak = 180 kPa > 150 kPa and no washing out.
+  inputs:
+    case: soil_above_rock
+    design_grade: C
+    footing: strip
+    footing_width:
+      value: 1.0
+      unit: m
+    soil_thickness:
+      value: 3.0
+      unit: m
+    fill_capacity:
+      value: 180.0
+      unit: kPa
+    washed_out: 'no'
+  expect:
+    no_warnings: true
+    results:
+      rule:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_soil:
+        value: 6.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-9209-V5
+  title: Holes below 20 % of the base
+  kind: hand_calculation
+  source: '300/0.8 = 375 kPa ≤ 500 kPa. Beam: 1.5·0.6 = 0.9 m, 2 + 1.8 = 3.8 m.'
+  inputs:
+    case: holes_in_base
+    design_grade: C
+    void_share:
+      value: 20.0
+      unit: percent
+    rock_pressure:
+      value: 300.0
+      unit: kPa
+    rock_capacity:
+      value: 500.0
+      unit: kPa
+    beam_height:
+      value: 0.6
+      unit: m
+    cave_span:
+      value: 2.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      rule:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rock_share:
+        value: 80.0
+        unit: percent
+        rel_tol: 1.0e-06
+      pressure_on_rock:
+        value: 375.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      support_length:
+        value: 0.9
+        unit: m
+        rel_tol: 1.0e-06
+      beam_length:
+        value: 3.8
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-9209-B1
+  title: Holes of just 25 %
+  kind: boundary
+  source: The rule asks for less than 25 %.
+  inputs:
+    case: holes_in_base
+    design_grade: C
+    void_share:
+      value: 25.0
+      unit: percent
+    rock_pressure:
+      value: 300.0
+      unit: kPa
+    rock_capacity:
+      value: 500.0
+      unit: kPa
+  expect:
+    warnings:
+    - check_the_cave
+    results:
+      negligible:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      rule:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: C-9209-B2
+  title: Roof as thick as the span
+  kind: boundary
+  source: h_r = l_c.
+  inputs:
+    case: cave_in_rock
+    rock: hard
+    cave_span:
+      value: 3.0
+      unit: m
+    roof_thickness:
+      value: 3.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      negligible:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      roof_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-9209-R1
+  title: Cave without a span
+  kind: reject
+  source: The rule needs it.
+  inputs:
+    case: cave_in_rock
+    rock: hard
+    roof_thickness:
+      value: 3.0
+      unit: m
+  expect_error: missing_input
