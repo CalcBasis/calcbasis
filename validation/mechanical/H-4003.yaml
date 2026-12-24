@@ -1,0 +1,148 @@
+calculation: mechanical/H-4003
+cases:
+- id: H-4003-P1
+  title: Nitrogen line in a vacuum chamber
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, example 10.8: 0.624 W/m without and 0.328 W/m with the shield, 47 % less, shield
+    at 213 K.'
+  inputs:
+    shape: cylinders
+    temperature_1: -193.15 degC
+    temperature_2: -43.15 degC
+    emissivity_1: 0.2
+    emissivity_2: 0.2
+    diameter_1: 6.35 mm
+    shields:
+    - emissivity: 0.2
+      diameter: 12.7 mm
+  expect:
+    no_warnings: true
+    results:
+      heat_flow:
+        value: -0.328
+        unit: W
+        rel_tol: 0.002
+      bare_heat_flow:
+        value: -0.624
+        unit: W
+        rel_tol: 0.002
+      reduction:
+        value: 0.47
+        unit: '1'
+        rel_tol: 0.01
+      shield_1:
+        value: -60.15
+        unit: degC
+        rel_tol: 0.01
+- id: H-4003-V1
+  title: Two foils before a furnace door
+  kind: hand_calculation
+  source: Resistances 1/ε + 1/ε' − 1 in a row; the back of the foils has 0.1.
+  inputs:
+    shape: plates
+    temperature_1: 800 degC
+    temperature_2: 50 degC
+    emissivity_1: 0.8
+    emissivity_2: 0.9
+    shields:
+    - &id001
+      emissivity: 0.05
+      emissivity_back: 0.1
+    - *id001
+    area: 2 m**2
+  expect:
+    no_warnings: true
+    results:
+      heat_flow:
+        value: 2513.01987
+        unit: W
+        rel_tol: 1.0e-06
+      bare_heat_flow:
+        value: 109598.438
+        unit: W
+        rel_tol: 1.0e-06
+      shield_1:
+        value: 694.729242
+        unit: degC
+        rel_tol: 1.0e-06
+      shield_2:
+        value: 423.072421
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-4003-B1
+  title: Equal emissivities
+  kind: boundary
+  source: n shields of the emissivity of the plates leave 1/(n + 1) of the heat.
+  inputs:
+    shape: plates
+    temperature_1: 300 degC
+    temperature_2: 20 degC
+    emissivity_1: 0.3
+    emissivity_2: 0.3
+    shields:
+    - &id002
+      emissivity: 0.3
+    - *id002
+    - *id002
+    - *id002
+  expect:
+    results:
+      reduction:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-4003-V2
+  title: Shield in a double-walled ball
+  kind: hand_calculation
+  source: Areas grow with the square of the diameter.
+  inputs:
+    shape: spheres
+    temperature_1: -195.8 degC
+    temperature_2: 20 degC
+    emissivity_1: 0.1
+    emissivity_2: 0.1
+    diameter_1: 1000 mm
+    diameter_2: 1200 mm
+    shields:
+    - emissivity: 0.05
+      diameter: 1100 mm
+  expect:
+    no_warnings: true
+    results:
+      heat_flow:
+        value: -27.0044801
+        unit: W
+        rel_tol: 1.0e-06
+      bare_heat_flow:
+        value: -80.5670853
+        unit: W
+        rel_tol: 1.0e-06
+- id: H-4003-R1
+  title: Shield without diameter
+  kind: reject
+  source: A cylinder needs it.
+  inputs:
+    shape: cylinders
+    temperature_1: 0 degC
+    temperature_2: 20 degC
+    emissivity_1: 0.2
+    emissivity_2: 0.2
+    diameter_1: 10 mm
+    shields:
+    - emissivity: 0.2
+  expect_error: missing_input
+- id: H-4003-R2
+  title: Shield inside surface 1
+  kind: reject
+  source: The diameters must grow.
+  inputs:
+    shape: cylinders
+    temperature_1: 0 degC
+    temperature_2: 20 degC
+    emissivity_1: 0.2
+    emissivity_2: 0.2
+    diameter_1: 10 mm
+    shields:
+    - emissivity: 0.2
+      diameter: 5 mm
+  expect_error: out_of_scope

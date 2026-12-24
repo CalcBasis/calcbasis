@@ -1,0 +1,192 @@
+calculation: mechanical/H-2101
+cases:
+- id: H-2101-V1
+  title: Wall in hot gas
+  kind: cross_check
+  source: Finite volumes in a wall of 0.5 m, thick for this hour.
+  inputs:
+    conductivity: 2 W/(m*K)
+    density: 2000 kg/m**3
+    specific_heat: 1000 J/(kg*K)
+    initial_temperature: 10 degC
+    time: 1 hour
+    depth: 50 mm
+    condition: convection
+    outer_temperature: 100 degC
+    coefficient: 20 W/(m**2*K)
+    thickness: 500 mm
+  expect:
+    no_warnings: true
+    results:
+      temperature:
+        value: 28.0040456
+        unit: degC
+        rel_tol: 0.0003
+      surface_temperature:
+        value: 48.8975754
+        unit: degC
+        rel_tol: 0.0003
+      surface_flux:
+        value: 1022.04849
+        unit: W/m**2
+        rel_tol: 0.0003
+      heat_per_surface:
+        value: 4406.97992
+        unit: kJ/m**2
+        rel_tol: 0.0003
+      penetration_depth:
+        value: 218.4
+        unit: mm
+        rel_tol: 1.0e-06
+      effusivity:
+        value: 2000.0
+        unit: J/(m**2*K*s**0.5)
+        rel_tol: 1.0e-06
+      longest_time:
+        value: 18868.4941
+        unit: s
+        rel_tol: 1.0e-06
+- id: H-2101-V2
+  title: Constant heat flux
+  kind: cross_check
+  source: 'Superposition of heat pulses: ∫ q·exp(−x²/(4·α·τ))/(e·√(π·τ)) dτ, by Simpson''s rule.'
+  inputs:
+    conductivity: 2 W/(m*K)
+    density: 2000 kg/m**3
+    specific_heat: 1000 J/(kg*K)
+    initial_temperature: 10 degC
+    time: 1 hour
+    depth: 50 mm
+    condition: flux
+    heat_flux: 1000 W/m**2
+  expect:
+    no_warnings: true
+    results:
+      temperature:
+        value: 24.5640248
+        unit: degC
+        rel_tol: 1.0e-06
+      surface_temperature:
+        value: 43.851375
+        unit: degC
+        rel_tol: 1.0e-06
+      heat_per_surface:
+        value: 3600.0
+        unit: kJ/m**2
+        rel_tol: 1.0e-06
+- id: H-2101-P1
+  title: Surface held at a temperature
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, table 5.3: erf(0.4) = 0.42839.'
+  inputs:
+    conductivity: 2 W/(m*K)
+    density: 2000 kg/m**3
+    specific_heat: 1000 J/(kg*K)
+    initial_temperature: 10 degC
+    time: 1 hour
+    depth: 48 mm
+    condition: temperature
+    outer_temperature: 110 degC
+  expect:
+    no_warnings: true
+    results:
+      temperature:
+        value: 67.161
+        unit: degC
+        rel_tol: 2.0e-05
+      surface_flux:
+        value: 1880.63195
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: H-2101-P2
+  title: Finger through a flame
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, example 5.5: 65 °C at the surface after about 0.33 s, with h = 100, k = 0.63, α
+    = 0.135e-6 and 800 °C.'
+  inputs:
+    condition: convection
+    conductivity: 0.63 W/(m*K)
+    density: 1000 kg/m**3
+    specific_heat: 4666.666667 J/(kg*K)
+    initial_temperature: 37 degC
+    outer_temperature: 800 degC
+    coefficient: 100 W/(m**2*K)
+    time: 0.33 s
+    depth: 0 mm
+  expect:
+    no_warnings: true
+    results:
+      surface_temperature:
+        value: 65.0
+        unit: degC
+        rel_tol: 0.01
+- id: H-2101-P3
+  title: Samurai sword
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, example 5.4: 3 mm of iron with α = 1.5e-5 count as endless for 0.045 s.'
+  inputs:
+    condition: temperature
+    conductivity: 60 W/(m*K)
+    density: 8000 kg/m**3
+    specific_heat: 500 J/(kg*K)
+    initial_temperature: 800 degC
+    outer_temperature: 20 degC
+    time: 0.02 s
+    depth: 1 mm
+    thickness: 3 mm
+  expect:
+    no_warnings: true
+    results:
+      longest_time:
+        value: 0.045
+        unit: s
+        rel_tol: 0.01
+- id: H-2101-B1
+  title: Change reaches the back
+  kind: boundary
+  source: After an hour 3.64·√(α·τ) = 218 mm.
+  inputs:
+    conductivity: 2 W/(m*K)
+    density: 2000 kg/m**3
+    specific_heat: 1000 J/(kg*K)
+    initial_temperature: 10 degC
+    time: 1 hour
+    depth: 50 mm
+    condition: temperature
+    outer_temperature: 100 degC
+    thickness: 200 mm
+  expect:
+    warnings:
+    - not_thick
+    results:
+      penetration_depth:
+        value: 218.4
+        unit: mm
+        rel_tol: 1.0e-06
+- id: H-2101-R1
+  title: Flux missing
+  kind: reject
+  source: It is needed.
+  inputs:
+    conductivity: 2 W/(m*K)
+    density: 2000 kg/m**3
+    specific_heat: 1000 J/(kg*K)
+    initial_temperature: 10 degC
+    time: 1 hour
+    depth: 50 mm
+    condition: flux
+  expect_error: missing_input
+- id: H-2101-R2
+  title: Cooling below absolute zero
+  kind: reject
+  source: The flux cannot be kept up.
+  inputs:
+    conductivity: 2 W/(m*K)
+    density: 2000 kg/m**3
+    specific_heat: 1000 J/(kg*K)
+    initial_temperature: 10 degC
+    time: 1 hour
+    depth: 50 mm
+    condition: flux
+    heat_flux: -1e5 W/m**2
+  expect_error: out_of_scope

@@ -1,0 +1,103 @@
+calculation: mechanical/H-2104
+cases:
+- id: H-2104-P1
+  title: Coldest ground in midsummer
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, example 5.7: at 2.783 m the delay is 3π/4 of the phase, 136.9 days.'
+  inputs:
+    mean_temperature: 10 degC
+    amplitude: 15 delta_degC
+    depth: 2.783 m
+    conductivity: 0.278 W/(m*K)
+    density: 2000 kg/m**3
+    specific_heat: 1000 J/(kg*K)
+  expect:
+    no_warnings: true
+    results:
+      delay:
+        value: 136.875
+        unit: day
+        rel_tol: 0.0003
+      lowest_temperature:
+        value: 8.57829593
+        unit: degC
+        rel_tol: 0.0001
+      lowest_day:
+        value: 156.875
+        unit: '1'
+        rel_tol: 0.0003
+      highest_day:
+        value: 339.375
+        unit: '1'
+        rel_tol: 0.0003
+- id: H-2104-V1
+  title: Water pipe at 1.2 m, not quite deep enough
+  kind: hand_calculation
+  source: The depth of freezing from 13·exp(−x/d_p) = 8.
+  inputs:
+    mean_temperature: 8 degC
+    amplitude: 13 delta_degC
+    coldest_day: 25
+    day: 45
+    depth: 1.2 m
+    conductivity: 1.5 W/(m*K)
+    density: 1800 kg/m**3
+    specific_heat: 1100 J/(kg*K)
+    temperature_limit: 0 degC
+  expect:
+    warnings:
+    - below_limit
+    results:
+      damping_depth:
+        value: 2.75766433
+        unit: m
+        rel_tol: 1.0e-06
+      temperature:
+        value: -0.37846249
+        unit: degC
+        rel_tol: 1.0e-06
+      lowest_temperature:
+        value: -0.413171379
+        unit: degC
+        rel_tol: 1.0e-06
+      highest_temperature:
+        value: 16.4131714
+        unit: degC
+        rel_tol: 1.0e-06
+      limit_depth:
+        value: 1.33886759
+        unit: m
+        rel_tol: 1.0e-06
+- id: H-2104-B1
+  title: Pipe too shallow
+  kind: boundary
+  source: At 0.3 m the ground freezes.
+  inputs:
+    mean_temperature: 8 degC
+    amplitude: 13 delta_degC
+    depth: 0.3 m
+    conductivity: 1.5 W/(m*K)
+    density: 1800 kg/m**3
+    specific_heat: 1100 J/(kg*K)
+    temperature_limit: 0 degC
+  expect:
+    warnings:
+    - below_limit
+    results:
+      lowest_temperature:
+        value: -3.65997041
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-2104-R1
+  title: Permafrost
+  kind: reject
+  source: With a mean of −5 °C no depth stays above 0 °C.
+  inputs:
+    mean_temperature: -5 degC
+    amplitude: 13 delta_degC
+    depth: 1 m
+    conductivity: 1.5 W/(m*K)
+    density: 1800 kg/m**3
+    specific_heat: 1100 J/(kg*K)
+    temperature_limit: 0 degC
+  expect_error: out_of_scope

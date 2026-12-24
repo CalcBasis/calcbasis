@@ -1,0 +1,170 @@
+calculation: mechanical/H-2006
+cases:
+- id: H-2006-V1
+  title: Steel quenched in oil
+  kind: cross_check
+  source: Finite volumes with the Crank-Nicolson method on 200 and 400 cells, extrapolated.
+  inputs:
+    diameter: 60 mm
+    conductivity: 40 W/(m*K)
+    density: 7800 kg/m**3
+    specific_heat: 600 J/(kg*K)
+    initial_temperature: 850 degC
+    fluid_temperature: 40 degC
+    coefficient: 300 W/(m**2*K)
+    time: 300 s
+    inner_place: 20 mm
+  expect:
+    no_warnings: true
+    results:
+      middle_temperature:
+        value: 177.356404
+        unit: degC
+        rel_tol: 0.0002
+      surface_temperature:
+        value: 163.050846
+        unit: degC
+        rel_tol: 0.0002
+      mean_temperature:
+        value: 168.693265
+        unit: degC
+        rel_tol: 0.0002
+      heat_flux:
+        value: 36915.2538
+        unit: W/m**2
+        rel_tol: 0.0002
+      place_temperature:
+        value: 175.720604
+        unit: degC
+        rel_tol: 0.0002
+      progress:
+        value: 0.841119426
+        unit: '1'
+        rel_tol: 0.0002
+      biot:
+        value: 0.225
+        unit: '1'
+        rel_tol: 1.0e-06
+      fourier:
+        value: 2.84900285
+        unit: '1'
+        rel_tol: 1.0e-06
+      diffusivity:
+        value: 8.54700855e-06
+        unit: m**2/s
+        rel_tol: 1.0e-06
+- id: H-2006-P1
+  title: One-term coefficients at Bi = 1
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, table 5.2: λ_1 = 1.5708, A_1 = 1.2732, D_1 = 0.9855; at Fo = 0.6 one term is enough.'
+  inputs:
+    diameter: 60 mm
+    conductivity: 1 W/(m*K)
+    density: 1000 kg/m**3
+    specific_heat: 1000 J/(kg*K)
+    initial_temperature: 100 degC
+    fluid_temperature: 0 degC
+    coefficient: 33.3333333333 W/(m**2*K)
+    time: 540 s
+  expect:
+    no_warnings: true
+    results:
+      middle_temperature:
+        value: 28.9698611
+        unit: degC
+        rel_tol: 0.0003
+      mean_temperature:
+        value: 22.4236555
+        unit: degC
+        rel_tol: 0.0003
+- id: H-2006-P2
+  title: Surface held at a temperature
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, table 5.2 for Bi = ∞: λ_1 = 3.141592653589793, A_1 = 2.0, D_1 = 0.6079, at Fo =
+    0.5.'
+  inputs:
+    diameter: 60 mm
+    conductivity: 1 W/(m*K)
+    density: 1000 kg/m**3
+    specific_heat: 1000 J/(kg*K)
+    initial_temperature: 0 degC
+    fluid_temperature: 100 degC
+    time: 450 s
+  expect:
+    no_warnings: true
+    results:
+      middle_temperature:
+        value: 98.5616233
+        unit: degC
+        rel_tol: 0.0003
+      mean_temperature:
+        value: 99.5628054
+        unit: degC
+        rel_tol: 0.0003
+      surface_temperature:
+        value: 100.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-2006-B1
+  title: Good conductor
+  kind: boundary
+  source: 'Bi = 0.005/3 or less: the body follows exp(−h·S·τ/(ρ·c·V)) within 0.1 %.'
+  inputs:
+    diameter: 20 mm
+    conductivity: 400 W/(m*K)
+    density: 8900 kg/m**3
+    specific_heat: 390 J/(kg*K)
+    initial_temperature: 100 degC
+    fluid_temperature: 0 degC
+    coefficient: 20 W/(m**2*K)
+    time: 600 s
+  expect:
+    results:
+      mean_temperature:
+        value: 35.4458119
+        unit: degC
+        rel_tol: 0.001
+- id: H-2006-R1
+  title: Too short a time
+  kind: reject
+  source: Only the skin has changed.
+  inputs:
+    diameter: 60 mm
+    conductivity: 40 W/(m*K)
+    density: 7800 kg/m**3
+    specific_heat: 600 J/(kg*K)
+    initial_temperature: 850 degC
+    fluid_temperature: 40 degC
+    coefficient: 300 W/(m**2*K)
+    time: 0.0001 s
+    inner_place: 20 mm
+  expect_error: out_of_scope
+- id: H-2006-P3
+  title: Apple in a refrigerator
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, example 5.2: after 1 h, Θ ≈ 0.84 and 26.0 °C in the centre, read from a chart; the
+    calculation gives 26.5 °C.'
+  inputs:
+    diameter: 100 mm
+    conductivity: 0.603 W/(m*K)
+    density: 997.6 kg/m**3
+    specific_heat: 4180 J/(kg*K)
+    initial_temperature: 30 degC
+    fluid_temperature: 5 degC
+    coefficient: 6 W/(m**2*K)
+    time: 1 hour
+  expect:
+    no_warnings: true
+    results:
+      middle_temperature:
+        value: 26.0
+        unit: degC
+        rel_tol: 0.025
+      fourier:
+        value: 0.208
+        unit: '1'
+        rel_tol: 0.002
+      biot:
+        value: 0.498
+        unit: '1'
+        rel_tol: 0.002

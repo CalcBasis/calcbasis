@@ -1,0 +1,88 @@
+calculation: mechanical/H-2201
+cases:
+- id: H-2201-V1
+  title: Ice on a cold plate
+  kind: cross_check
+  source: Integration of ρ·L_h·(R_s + x/k)/Δt over the thickness; the thickness by bisection.
+  inputs:
+    conductivity: 2.2 W/(m*K)
+    density: 917 kg/m**3
+    latent_heat: 334 kJ/kg
+    melting_temperature: 0 degC
+    outer_temperature: -10 degC
+    surface_resistance: 0.02 m**2*K/W
+    thickness: 50 mm
+    time: 5 hour
+  expect:
+    no_warnings: true
+    results:
+      time_to_thickness:
+        value: 13.3416553
+        unit: hour
+        rel_tol: 1.0e-06
+      thickness_reached:
+        value: 23.2449703
+        unit: mm
+        rel_tol: 1.0e-06
+      heat_per_surface:
+        value: 15313.9
+        unit: kJ/m**2
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: 234.042553
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      front_speed:
+        value: 2.75094258
+        unit: mm/hour
+        rel_tol: 1.0e-06
+- id: H-2201-V2
+  title: Melting of wax
+  kind: hand_calculation
+  source: 'No film: τ = ρ·L_h·x²/(2·k·Δt).'
+  inputs:
+    conductivity: 0.15 W/(m*K)
+    density: 800 kg/m**3
+    latent_heat: 200 kJ/kg
+    melting_temperature: 55 degC
+    outer_temperature: 65 degC
+    thickness: 10 mm
+  expect:
+    no_warnings: true
+    results:
+      time_to_thickness:
+        value: 1.48148148
+        unit: hour
+        rel_tol: 1.0e-06
+- id: H-2201-B1
+  title: Strong undercooling
+  kind: boundary
+  source: Ste = 2050 x 60/334000 = 0.368.
+  inputs:
+    conductivity: 2.2 W/(m*K)
+    density: 917 kg/m**3
+    latent_heat: 334 kJ/kg
+    melting_temperature: 0 degC
+    outer_temperature: -60 degC
+    specific_heat: 2050 J/(kg*K)
+    thickness: 50 mm
+  expect:
+    warnings:
+    - large_stefan
+    results:
+      stefan_number:
+        value: 0.36826347
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-2201-R1
+  title: No difference
+  kind: reject
+  source: Nothing freezes.
+  inputs:
+    conductivity: 2.2 W/(m*K)
+    density: 917 kg/m**3
+    latent_heat: 334 kJ/kg
+    melting_temperature: 0 degC
+    outer_temperature: 0 degC
+    thickness: 50 mm
+  expect_error: out_of_scope

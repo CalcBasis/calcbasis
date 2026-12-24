@@ -1,0 +1,14 @@
+---
+/** An insulated store with a hot top. Slots: th, tn, tf (room), V, Q, G (loss). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="A hot store gives off a little heat to the room all the time.">
+  <Defs />
+
+  <path d="M130 60 A90 24 0 0 1 310 60 V220 A90 24 0 0 1 130 220 Z" fill="#f6ecc9" stroke="#14232b" stroke-width="2" /><path d="M146 66 A74 18 0 0 1 294 66 V216 A74 18 0 0 1 146 216 Z" fill="#eaa58c" stroke="#14232b" stroke-width="2" /><path d="M146 170 H294 V216 A74 18 0 0 1 146 216 Z" fill="#cfe3ee" stroke="none" /><path d="M146 170 H294" stroke="#3a4a52" stroke-width="1.2" stroke-dasharray="5 4" fill="none" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="220" y1="30" x2="220" y2="8" marker-end="url(#af)" /><line x1="312" y1="100" x2="356" y2="100" marker-end="url(#af)" /><line x1="128" y1="100" x2="84" y2="100" marker-end="url(#af)" /></g><g stroke="#14232b" stroke-width="5"><line x1="294" y1="74" x2="400" y2="74"  /><line x1="294" y1="204" x2="400" y2="204"  /></g>
+  <g class="sym"><Sym s={l.th} x={220} y={96} anchor="middle" /><Sym s={l.V} x={220} y={140} anchor="middle" /><Sym s={l.tn} x={220} y={204} anchor="middle" /><Sym s={l.tf} x={60} y={60} anchor="middle" /><Sym s={l.G} x={334} y={122} anchor="middle" /><Sym s={l.Q} x={408} y={144} anchor="middle" /></g>
+</svg>

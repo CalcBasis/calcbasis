@@ -1,0 +1,111 @@
+calculation: mechanical/H-2305
+cases:
+- id: H-2305-V1
+  title: Buffer tank of 1 m³ over two days
+  kind: cross_check
+  source: Runge-Kutta solution of the cooling.
+  inputs:
+    density: 980 kg/m**3
+    specific_heat: 4190 J/(kg*K)
+    hot_temperature: 80 degC
+    cold_temperature: 40 degC
+    volume: 1 m**3
+    heat_loss_coefficient: 3 W/K
+    ambient_temperature: 15 degC
+    time: 48 hour
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 45.6244444
+        unit: kWh
+        rel_tol: 1.0e-06
+      temperature_after:
+        value: 72.2907487
+        unit: degC
+        rel_tol: 1.0e-06
+      lost_heat:
+        value: 8.79325767
+        unit: kWh
+        rel_tol: 1.0e-06
+      usable_share:
+        value: 0.807268718
+        unit: '1'
+        rel_tol: 1.0e-06
+      loss_at_start:
+        value: 195.0
+        unit: W
+        rel_tol: 1.0e-06
+      time_constant:
+        value: 380.203704
+        unit: hour
+        rel_tol: 1.0e-06
+      mass:
+        value: 980.0
+        unit: kg
+        rel_tol: 1.0e-06
+- id: H-2305-V2
+  title: Gravel and water for 100 kWh
+  kind: hand_calculation
+  source: 60 % gravel with 40 % water between it.
+  inputs:
+    heat_demand: 100 kWh
+    density: 2600 kg/m**3
+    specific_heat: 900 J/(kg*K)
+    void_share: 0.4
+    void_density: 1000 kg/m**3
+    void_specific_heat: 4190 J/(kg*K)
+    hot_temperature: 70 degC
+    cold_temperature: 30 degC
+  expect:
+    no_warnings: true
+    results:
+      heat_capacity:
+        value: 3.08
+        unit: MJ/(m**3*K)
+        rel_tol: 1.0e-06
+      volume_result:
+        value: 2.92207792
+        unit: m**3
+        rel_tol: 1.0e-06
+      capacity:
+        value: 100.0
+        unit: kWh
+        rel_tol: 1.0e-06
+- id: H-2305-B1
+  title: Store runs empty
+  kind: boundary
+  source: After a year it has the temperature of the room.
+  inputs:
+    density: 980 kg/m**3
+    specific_heat: 4190 J/(kg*K)
+    hot_temperature: 80 degC
+    cold_temperature: 40 degC
+    volume: 1 m**3
+    heat_loss_coefficient: 3 W/K
+    ambient_temperature: 15 degC
+    time: 365 day
+  expect:
+    warnings:
+    - empty
+    results:
+      temperature_after:
+        value: 15.0
+        unit: degC
+        rel_tol: 1.0e-06
+      usable_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: H-2305-R1
+  title: Volume and demand
+  kind: reject
+  source: One follows from the other.
+  inputs:
+    density: 980 kg/m**3
+    specific_heat: 4190 J/(kg*K)
+    hot_temperature: 80 degC
+    cold_temperature: 40 degC
+    volume: 1 m**3
+    heat_demand: 100 kWh
+  expect_error: invalid_value
