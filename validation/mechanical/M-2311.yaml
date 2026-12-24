@@ -1,0 +1,235 @@
+calculation: mechanical/M-2311
+cases:
+- id: M-2311-P1
+  title: Allowable pressure of steel with 230 to 260 HB
+  kind: published
+  source: 'Autodesk Inventor Help, table of allowable compressive stresses: 2000 psi for straight teeth.'
+  inputs:
+    torque:
+      value: 100
+      unit: N*m
+    module:
+      value: 2
+      unit: mm
+    teeth:
+      value: 20
+      unit: '1'
+    engaged_length:
+      value: 30
+      unit: mm
+    material: steel_230_260_HB
+    load_distribution_factor:
+      value: 1.2
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      allowable_pressure:
+        value: 13.7895146
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-2311-P2
+  title: Allowable pressure of case hardened steel
+  kind: published
+  source: 'Autodesk Inventor Help, table of allowable compressive stresses: 5000 psi for straight teeth.'
+  inputs:
+    torque:
+      value: 100
+      unit: N*m
+    module:
+      value: 2
+      unit: mm
+    teeth:
+      value: 20
+      unit: '1'
+    engaged_length:
+      value: 30
+      unit: mm
+    material: case_hardened_58_63_HRC
+    load_distribution_factor:
+      value: 1.2
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      allowable_pressure:
+        value: 34.4737865
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-2311-H1
+  title: Sliding shaft with shocks and misalignment
+  kind: hand_calculation
+  source: d = 60 mm, h = 2.25 mm; p = 2·350,000·1.25·1.5/(60·24·50·2.25) = 8.10 MPa against 27.6 MPa; F_a = 0.12·2·350/(60·cos
+    30°).
+  inputs:
+    torque:
+      value: 350
+      unit: N*m
+    module:
+      value: 2.5
+      unit: mm
+    teeth:
+      value: 24
+      unit: '1'
+    engaged_length:
+      value: 50
+      unit: mm
+    material: surface_hardened_48_53_HRC
+    application_factor:
+      value: 1.25
+      unit: '1'
+    load_distribution_factor:
+      value: 1.5
+      unit: '1'
+    friction_coefficient:
+      value: 0.12
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      tooth_pressure:
+        value: 8.10185185
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.293768566
+        unit: '1'
+        rel_tol: 1.0e-06
+      torque_capacity:
+        value: 1191.41406
+        unit: N*m
+        rel_tol: 1.0e-06
+      needed_length:
+        value: 14.6884283
+        unit: mm
+        rel_tol: 1.0e-06
+      sliding_force:
+        value: 1.61658075
+        unit: kN
+        rel_tol: 1.0e-06
+      pitch_diameter:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-06
+      engaged_depth:
+        value: 2.25
+        unit: mm
+        rel_tol: 1.0e-06
+      tooth_force:
+        value: 486.111111
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-2311-H2
+  title: Soft spline that is overloaded
+  kind: hand_calculation
+  source: h = 3 mm, p = 2·800,000·2/(48·16·70·3) against half of 1500 psi.
+  inputs:
+    torque:
+      value: 800
+      unit: N*m
+    module:
+      value: 3
+      unit: mm
+    teeth:
+      value: 16
+      unit: '1'
+    engaged_length:
+      value: 70
+      unit: mm
+    material: steel_160_200_HB
+    root: fillet_root
+    load_distribution_factor:
+      value: 2
+      unit: '1'
+    wear_life_factor:
+      value: 0.5
+      unit: '1'
+  expect:
+    warnings:
+    - pressure_too_high
+    - long_spline
+    results:
+      tooth_pressure:
+        value: 19.8412698
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 3.83697719
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_length:
+        value: 268.588403
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-2311-B1
+  title: Exactly at the allowable pressure
+  kind: boundary
+  source: T = p_zul·d·z·L·h/2 gives u = 1.
+  inputs:
+    torque:
+      value: 446.780272597
+      unit: N*m
+    module:
+      value: 2
+      unit: mm
+    teeth:
+      value: 20
+      unit: '1'
+    engaged_length:
+      value: 30
+      unit: mm
+    material: steel_302_351_HB
+  expect:
+    warnings:
+    - even_load
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      torque_capacity:
+        value: 446.780273
+        unit: N*m
+        rel_tol: 1.0e-06
+      needed_length:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-2311-R1
+  title: Number of teeth is not whole
+  kind: reject
+  source: Teeth must be a whole number.
+  inputs:
+    torque:
+      value: 100
+      unit: N*m
+    module:
+      value: 2
+      unit: mm
+    teeth:
+      value: 20.5
+      unit: '1'
+    engaged_length:
+      value: 30
+      unit: mm
+    material: steel_302_351_HB
+  expect_error: invalid_value
+- id: M-2311-R2
+  title: Plastic hub
+  kind: reject
+  source: The table is for steel only.
+  inputs:
+    torque:
+      value: 100
+      unit: N*m
+    module:
+      value: 2
+      unit: mm
+    teeth:
+      value: 20
+      unit: '1'
+    engaged_length:
+      value: 30
+      unit: mm
+    material: nylon
+  expect_error: invalid_value

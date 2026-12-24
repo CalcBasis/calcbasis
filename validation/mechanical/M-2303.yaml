@@ -1,0 +1,367 @@
+calculation: mechanical/M-2303
+cases:
+- id: M-2303-P1
+  title: Clutch spline with 19 teeth, 24/48 pitch, 45°
+  kind: published
+  source: 'Polaris, Clutch Spline Data (ANSI B92.1, fillet root side fit): pitch diameter 0.7917 in, major diameter
+    0.850 in, minor diameter 0.7667 in, least effective width 0.0738 in. Its form diameter of 0.8349 in uses c_F
+    = 0.001·D without the lower limit of 0.002 in and is not compared.'
+  inputs:
+    spline_type: fillet_root_side_fit_45
+    teeth:
+      value: 19
+      unit: '1'
+    diametral_pitch:
+      value: 24
+      unit: 1/inch
+  expect:
+    no_warnings: true
+    results:
+      pitch_diameter:
+        value: 0.7917
+        unit: inch
+        rel_tol: 6.316786661614248e-05
+      hub_major_diameter:
+        value: 0.85
+        unit: inch
+        rel_tol: 0.0005883529411764705
+      hub_minor_diameter:
+        value: 0.7667
+        unit: inch
+        rel_tol: 6.522759880005218e-05
+      space_width:
+        value: 0.0738
+        unit: inch
+        rel_tol: 0.0006776422764227642
+- id: M-2303-P2
+  title: Pump shaft with 11 teeth, 16/32 pitch, 30°
+  kind: published
+  source: 'Parker, P1/PD axial piston pumps, HY28-2665-01, shaft SAE 19-4: pitch diameter 17.463 mm, largest major
+    diameter 19.05 mm.'
+  inputs:
+    spline_type: flat_root_side_fit_30
+    teeth:
+      value: 11
+      unit: '1'
+    diametral_pitch:
+      value: 16
+      unit: 1/inch
+  expect:
+    no_warnings: true
+    results:
+      pitch_diameter:
+        value: 0.687519685
+        unit: inch
+        rel_tol: 4.0e-05
+      shaft_major_diameter:
+        value: 0.75
+        unit: inch
+        rel_tol: 1.0e-06
+- id: M-2303-H1
+  title: Flat root side fit with 20 teeth, 10/20 pitch
+  kind: hand_calculation
+  source: 'Relations for ANSI splines, Autodesk Inventor 2026 help: D = 2 in, c_F = 0.002 in; D_ri = 21.35/10, D_re
+    = 18.65/10, D_Fi = 2.1 + 0.004, D_Fe = 1.9 − 0.004 in.'
+  inputs:
+    spline_type: flat_root_side_fit_30
+    teeth:
+      value: 20
+      unit: '1'
+    diametral_pitch:
+      value: 10
+      unit: 1/inch
+  expect:
+    no_warnings: true
+    results:
+      pitch_diameter:
+        value: 2.0
+        unit: inch
+        rel_tol: 1.0e-06
+      base_diameter:
+        value: 1.73205081
+        unit: inch
+        rel_tol: 1.0e-06
+      circular_pitch:
+        value: 0.314159265
+        unit: inch
+        rel_tol: 1.0e-06
+      space_width:
+        value: 0.157079633
+        unit: inch
+        rel_tol: 1.0e-06
+      hub_major_diameter:
+        value: 2.135
+        unit: inch
+        rel_tol: 1.0e-06
+      hub_minor_diameter:
+        value: 1.9
+        unit: inch
+        rel_tol: 1.0e-06
+      shaft_major_diameter:
+        value: 2.1
+        unit: inch
+        rel_tol: 1.0e-06
+      shaft_minor_diameter:
+        value: 1.865
+        unit: inch
+        rel_tol: 1.0e-06
+      hub_form_diameter:
+        value: 2.104
+        unit: inch
+        rel_tol: 1.0e-06
+      shaft_form_diameter:
+        value: 1.896
+        unit: inch
+        rel_tol: 1.0e-06
+      contact_height:
+        value: 0.1
+        unit: inch
+        rel_tol: 1.0e-06
+      form_clearance:
+        value: 0.002
+        unit: inch
+        rel_tol: 1.0e-06
+- id: M-2303-H2
+  title: Major diameter fit with 30 teeth, 8/16 pitch
+  kind: hand_calculation
+  source: 'Relations for ANSI splines, Autodesk Inventor 2026 help: D_ri = D_o = 31/8 = 3.875 in, c_F = 0.00375
+    in, D_Fe = 29/8 − 0.0075 in.'
+  inputs:
+    spline_type: flat_root_major_fit_30
+    teeth:
+      value: 30
+      unit: '1'
+    diametral_pitch:
+      value: 8
+      unit: 1/inch
+  expect:
+    no_warnings: true
+    results:
+      hub_major_diameter:
+        value: 3.875
+        unit: inch
+        rel_tol: 1.0e-06
+      shaft_major_diameter:
+        value: 3.875
+        unit: inch
+        rel_tol: 1.0e-06
+      hub_minor_diameter:
+        value: 3.625
+        unit: inch
+        rel_tol: 1.0e-06
+      shaft_minor_diameter:
+        value: 3.58125
+        unit: inch
+        rel_tol: 1.0e-06
+      shaft_form_diameter:
+        value: 3.6175
+        unit: inch
+        rel_tol: 1.0e-06
+      form_clearance:
+        value: 0.00375
+        unit: inch
+        rel_tol: 1.0e-06
+- id: M-2303-H3
+  title: Fillet root 30° with 24 teeth, 16/32 pitch
+  kind: hand_calculation
+  source: 'Relations for ANSI splines, Autodesk Inventor 2026 help: from 16/32 pitch on the minor diameter of the
+    shaft is (N − 2)/P = 1.375 in.'
+  inputs:
+    spline_type: fillet_root_side_fit_30
+    teeth:
+      value: 24
+      unit: '1'
+    diametral_pitch:
+      value: 16
+      unit: 1/inch
+  expect:
+    no_warnings: true
+    results:
+      pitch_diameter:
+        value: 1.5
+        unit: inch
+        rel_tol: 1.0e-06
+      hub_major_diameter:
+        value: 1.6125
+        unit: inch
+        rel_tol: 1.0e-06
+      shaft_minor_diameter:
+        value: 1.375
+        unit: inch
+        rel_tol: 1.0e-06
+      space_width:
+        value: 0.0981747704
+        unit: inch
+        rel_tol: 1.0e-06
+      hub_form_diameter:
+        value: 1.5665
+        unit: inch
+        rel_tol: 1.0e-06
+- id: M-2303-H4
+  title: Fillet root 37.5° with 40 teeth, 20/40 pitch
+  kind: hand_calculation
+  source: 'Relations for ANSI splines, Autodesk Inventor 2026 help: s_v = (0.5·π + 0.1)/20, D_ri = 41.6/20, D_i
+    = 39.2/20, D_re = 38.7/20 in.'
+  inputs:
+    spline_type: fillet_root_side_fit_37_5
+    teeth:
+      value: 40
+      unit: '1'
+    diametral_pitch:
+      value: 20
+      unit: 1/inch
+  expect:
+    no_warnings: true
+    results:
+      base_diameter:
+        value: 1.58670668
+        unit: inch
+        rel_tol: 1.0e-06
+      space_width:
+        value: 0.0835398163
+        unit: inch
+        rel_tol: 1.0e-06
+      hub_major_diameter:
+        value: 2.08
+        unit: inch
+        rel_tol: 1.0e-06
+      hub_minor_diameter:
+        value: 1.96
+        unit: inch
+        rel_tol: 1.0e-06
+      shaft_minor_diameter:
+        value: 1.935
+        unit: inch
+        rel_tol: 1.0e-06
+      shaft_form_diameter:
+        value: 1.956
+        unit: inch
+        rel_tol: 1.0e-06
+      contact_height:
+        value: 0.045
+        unit: inch
+        rel_tol: 1.0e-06
+- id: M-2303-B1
+  title: Coarsest pitch of the short root radius
+  kind: boundary
+  source: 12/24 pitch still has D_re = (N − 1.8)/P = 28.2/12 = 2.35 in.
+  inputs:
+    spline_type: fillet_root_side_fit_30
+    teeth:
+      value: 30
+      unit: '1'
+    diametral_pitch:
+      value: 12
+      unit: 1/inch
+  expect:
+    no_warnings: true
+    results:
+      shaft_minor_diameter:
+        value: 2.35
+        unit: inch
+        rel_tol: 1.0e-06
+      hub_major_diameter:
+        value: 2.65
+        unit: inch
+        rel_tol: 1.0e-06
+- id: M-2303-B2
+  title: Large spline at the upper limit of the form clearance
+  kind: boundary
+  source: 'D = 60/2.5 = 24 in: 0.001·D = 0.024 in, limited to 0.010 in.'
+  inputs:
+    spline_type: flat_root_side_fit_30
+    teeth:
+      value: 60
+      unit: '1'
+    diametral_pitch:
+      value: 2.5
+      unit: 1/inch
+  expect:
+    no_warnings: true
+    results:
+      form_clearance:
+        value: 0.01
+        unit: inch
+        rel_tol: 1.0e-06
+      hub_form_diameter:
+        value: 24.42
+        unit: inch
+        rel_tol: 1.0e-06
+      shaft_form_diameter:
+        value: 23.58
+        unit: inch
+        rel_tol: 1.0e-06
+- id: M-2303-B3
+  title: Six teeth at 30°
+  kind: boundary
+  source: Base circle 6·cos 30°/8 = 0.6495 in, form diameter of the shaft 5/8 − 0.004 = 0.621 in.
+  inputs:
+    spline_type: flat_root_side_fit_30
+    teeth:
+      value: 6
+      unit: '1'
+    diametral_pitch:
+      value: 8
+      unit: 1/inch
+  expect:
+    warnings:
+    - few_teeth
+    results:
+      base_diameter:
+        value: 0.649519053
+        unit: inch
+        rel_tol: 1.0e-06
+      shaft_form_diameter:
+        value: 0.621
+        unit: inch
+        rel_tol: 1.0e-06
+- id: M-2303-B4
+  title: Finest pitch of all
+  kind: boundary
+  source: '128/256 pitch: the gap at the root is 0.4/128/2 = 0.0016 in, less than 0.002 in.'
+  inputs:
+    spline_type: fillet_root_side_fit_45
+    teeth:
+      value: 100
+      unit: '1'
+    diametral_pitch:
+      value: 128
+      unit: 1/inch
+  expect:
+    warnings:
+    - form_clearance_too_large
+    results:
+      hub_major_diameter:
+        value: 0.7921875
+        unit: inch
+        rel_tol: 1.0e-06
+      hub_form_diameter:
+        value: 0.7930625
+        unit: inch
+        rel_tol: 1.0e-06
+- id: M-2303-R1
+  title: 45° spline with a coarse pitch
+  kind: reject
+  source: The relations for 45° start at 10/20 pitch.
+  inputs:
+    spline_type: fillet_root_side_fit_45
+    teeth:
+      value: 20
+      unit: '1'
+    diametral_pitch:
+      value: 8
+      unit: 1/inch
+  expect_error: out_of_scope
+- id: M-2303-R2
+  title: Half a tooth
+  kind: reject
+  source: The number of teeth has to be whole.
+  inputs:
+    spline_type: flat_root_side_fit_30
+    teeth:
+      value: 20.5
+      unit: '1'
+    diametral_pitch:
+      value: 10
+      unit: 1/inch
+  expect_error: invalid_value

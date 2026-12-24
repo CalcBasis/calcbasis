@@ -65,6 +65,14 @@ EDITIONS: tuple[Edition, ...] = (
     ),
     # United States
     Edition(
+        "ANSI/AGMA 6014-A06",
+        r"AGMA 6014-A06\b",
+        "ANSI/AGMA 6014-B15",
+        "https://webstore.ansi.org/preview-pages/AGMA/preview_ANSI+AGMA+6014-B15.pdf",
+        "2026-12-24",
+        "The 2015 edition was reaffirmed in 2025.",
+    ),
+    Edition(
         "ASCE 7-02",
         r"ASCE 7-02\b",
         "ASCE/SEI 7-22",
@@ -100,6 +108,14 @@ EDITIONS: tuple[Edition, ...] = (
         "ANSI/AISI S310-23",
         "https://sdi.org/codes-standards/former-aisi-standards/",
         "2026-12-23",
+    ),
+    Edition(
+        "ASME B17c-1927",
+        r"B17c-1927\b",
+        None,
+        "https://ntrs.nasa.gov/api/citations/19780018501/downloads/19780018501.pdf",
+        "2026-12-23",
+        note="NASA TM-78927 calls this shaft code obsolete and says that it was withdrawn in 1954.",
     ),
     Edition(
         "AWS D1.1:2000",
@@ -212,6 +228,14 @@ EDITIONS: tuple[Edition, ...] = (
         note="The 2025 edition was withdrawn again and the 2016 edition reinstated.",
     ),
     Edition(
+        "IS 3665:1966",
+        r"IS 3665:1966\b",
+        "IS 3665:2024",
+        "https://egazette.gov.in/WriteReadData/2024/258313.pdf",
+        "2026-12-24",
+        "Replaced on 19 October 2024 and withdrawn on 19 April 2025.",
+    ),
+    Edition(
         "IS 3177:1999",
         r"IS 3177:1999\b",
         "IS 3177:2020",
@@ -245,6 +269,20 @@ EDITIONS: tuple[Edition, ...] = (
         r"DNV(?:GL)?-RP-C203\b.*\b2016\b",
         "DNV-RP-C203 (2024-10, amended 2025-10)",
         "https://www.dnv.com/oilgas/download/dnv-rp-c203-fatigue-design-of-offshore-steel-structures/",
+        "2026-12-23",
+    ),
+    Edition(
+        "DNV Classification Notes No. 41.2 (May 2012)",
+        r"DNV Classification Notes No\. ?41\.2\b",
+        "DNV-CG-0036 (August 2021)",
+        "https://standards.globalspec.com/std/13364847/dnvgl-cg-0036",
+        "2026-12-23",
+    ),
+    Edition(
+        "DIN 7190:2001-02",
+        r"\bDIN 7190:2001\b",
+        "DIN 7190-1:2017-02",
+        "https://www.dinmedia.de/en/standard/din-7190/34924880",
         "2026-12-23",
     ),
     Edition(
@@ -310,6 +348,8 @@ EDITIONS: tuple[Edition, ...] = (
             "ISO 6336-3:2006": "ISO 6336-3:2019",
             "ISO 6358:1989": "ISO 6358-1:2013, -2:2019 and -3:2014",
             "ISO 6801:1983": "ISO 6801:2021",
+            "ISO 7902-1:2020": "ISO 7902-1:2026",
+            "ISO 7902-3:1998": "ISO 7902-3:2026",
             "ISO 7919-3:1996": "ISO 20816-3:2026",
             "ISO 9083:2001": None,
             "ISO 9981:1998": "ISO 9981:2020",

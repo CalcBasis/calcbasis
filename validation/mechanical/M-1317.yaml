@@ -1,0 +1,237 @@
+calculation: mechanical/M-1317
+cases:
+- id: M-1317-P1
+  title: Low-alloy steel of 550 MPa in fresh water
+  kind: published
+  source: 'NASA RP-1123, page 15: 40 percent of the limit in air for 550 MPa steels at 2·10^7 cycles.'
+  inputs:
+    tensile_strength:
+      value: 550
+      unit: MPa
+    fatigue_limit:
+      value: 275
+      unit: MPa
+  expect:
+    warnings:
+    - no_endurance_limit
+    results:
+      corrosion_factor:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduced_strength:
+        value: 110.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-1317-P2
+  title: High-strength steel of 1240 MPa in salt water
+  kind: published
+  source: 'NASA RP-1123, page 15: about 15 percent of the limit in air.'
+  inputs:
+    tensile_strength:
+      value: 1240
+      unit: MPa
+    environment: saltwater
+    fatigue_limit:
+      value: 620
+      unit: MPa
+  expect:
+    warnings:
+    - no_endurance_limit
+    results:
+      corrosion_factor:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduced_strength:
+        value: 93.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-1317-P3
+  title: Mild steel of 275 MPa in fresh water
+  kind: published
+  source: 'NASA RP-1123, page 15: approximately 80 percent.'
+  inputs:
+    tensile_strength:
+      value: 275
+      unit: MPa
+  expect:
+    warnings:
+    - no_endurance_limit
+    results:
+      lowest_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1317-P4
+  title: Chromium plated shaft in air
+  kind: published
+  source: 'NASA RP-1123, page 15: up to a 60 percent reduction by nickel and chromium plating.'
+  inputs:
+    tensile_strength:
+      value: 900
+      unit: MPa
+    environment: air
+    process: nickel_or_chromium_plated
+    fatigue_limit:
+      value: 400
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      lowest_factor:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      highest_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduced_strength:
+        value: 160.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      highest_strength:
+        value: 400.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-1317-H1
+  title: Steel between two test strengths, straightened, in salt water
+  kind: hand_calculation
+  source: 0.30 − 150/690·0.15 = 0.2674 by a straight line, times 0.5 to 0.8.
+  inputs:
+    tensile_strength:
+      value: 700
+      unit: MPa
+    environment: saltwater
+    process: cold_straightened
+    fatigue_limit:
+      value: 300
+      unit: MPa
+  expect:
+    warnings:
+    - no_endurance_limit
+    results:
+      corrosion_factor:
+        value: 0.267391304
+        unit: '1'
+        rel_tol: 1.0e-06
+      lowest_factor:
+        value: 0.133695652
+        unit: '1'
+        rel_tol: 1.0e-06
+      highest_factor:
+        value: 0.213913043
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduced_strength:
+        value: 40.1086957
+        unit: MPa
+        rel_tol: 1.0e-06
+      highest_strength:
+        value: 64.173913
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-1317-H2
+  title: Zinc plated steel in salt water
+  kind: hand_calculation
+  source: The protected surface keeps 60 to 90 percent.
+  inputs:
+    tensile_strength:
+      value: 800
+      unit: MPa
+    environment: saltwater
+    protected: 'yes'
+    fatigue_limit:
+      value: 400
+      unit: MPa
+  expect:
+    warnings:
+    - no_endurance_limit
+    results:
+      lowest_factor:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      highest_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduced_strength:
+        value: 240.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      highest_strength:
+        value: 360.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-1317-B1
+  title: Steel weaker than the tests
+  kind: boundary
+  source: Below 275 MPa the factor stays at 0.5.
+  inputs:
+    tensile_strength:
+      value: 250
+      unit: MPa
+    environment: saltwater
+  expect:
+    warnings:
+    - no_endurance_limit
+    results:
+      corrosion_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1317-B2
+  title: Protection on a mild steel that loses little
+  kind: boundary
+  source: Bare 275 MPa steel keeps 0.8 in fresh water, more than the 0.6 of the protected range.
+  inputs:
+    tensile_strength:
+      value: 275
+      unit: MPa
+    protected: 'yes'
+  expect:
+    warnings:
+    - no_endurance_limit
+    results:
+      lowest_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      highest_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1317-R1
+  title: Steel stronger than the tests
+  kind: reject
+  source: 1500 MPa is beyond the last test strength.
+  inputs:
+    tensile_strength:
+      value: 1500
+      unit: MPa
+  expect_error: out_of_scope
+- id: M-1317-R2
+  title: Protected surface in dry air
+  kind: reject
+  source: The factor belongs to water.
+  inputs:
+    tensile_strength:
+      value: 600
+      unit: MPa
+    environment: air
+    protected: 'yes'
+  expect_error: conflicting_inputs
+- id: M-1317-R3
+  title: Fatigue limit above the tensile strength
+  kind: reject
+  source: The two values are exchanged.
+  inputs:
+    tensile_strength:
+      value: 300
+      unit: MPa
+    fatigue_limit:
+      value: 600
+      unit: MPa
+  expect_error: invalid_value

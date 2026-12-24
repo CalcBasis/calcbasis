@@ -1,0 +1,16 @@
+---
+/** Plastic bar that grows by moisture and heat. Slots: l, dw, dt, s. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 230" role="img" aria-label="A bar fixed at its left end. It is longer by a part from water and a part from heat. An arrow pulls at its end.">
+  <Defs />
+  <path d="M60 60 V160" stroke="#14232b" stroke-width="2.2" fill="none" /><rect x="44.0" y="60.0" width="16.0" height="100.0" fill="url(#hatch)" stroke="none" />
+  <rect x="60.0" y="82.0" width="210.0" height="56.0" fill="#dfe8ec" stroke="#14232b" stroke-width="1.5" /><rect x="270.0" y="82.0" width="42.0" height="56.0" fill="#c9dfea" stroke="#14232b" stroke-width="1.5" /><rect x="312.0" y="82.0" width="28.0" height="56.0" fill="#e6b8a5" stroke="#14232b" stroke-width="1.5" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="60.0" y1="166.0" x2="60.0" y2="196.0" stroke-dasharray="2 4" /><line x1="270.0" y1="142.0" x2="270.0" y2="196.0" stroke-dasharray="2 4" /><line x1="312.0" y1="142.0" x2="312.0" y2="196.0" stroke-dasharray="2 4" /><line x1="340.0" y1="142.0" x2="340.0" y2="196.0" stroke-dasharray="2 4" /><line x1="60.0" y1="184.0" x2="270.0" y2="184.0" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="270.0" y1="184.0" x2="312.0" y2="184.0" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="312.0" y1="184.0" x2="340.0" y2="184.0" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g stroke="#b93a0a" stroke-width="2.4" fill="none"><line x1="344.0" y1="110.0" x2="392.0" y2="110.0" marker-end="url(#af)" /></g>
+  <g class="note"><text x="165" y="115" text-anchor="middle">dry, 23 °C</text><text x="284" y="70" text-anchor="middle">water</text><text x="334" y="70" text-anchor="middle">heat</text></g>
+  <g class="sym halo"><Sym s={l.l} x="165" y="210" anchor="middle" /><Sym s={l.dw} x="290" y="210" anchor="middle" /><Sym s={l.dt} x="332" y="210" anchor="middle" /></g><g class="sym load halo"><Sym s={l.s} x="372" y="98" anchor="middle" /></g>
+</svg>
