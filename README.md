@@ -80,11 +80,11 @@ Numbers from the catalog on 2026-12-23. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **3,785** in total: 3,273 open source, 512 closed source in the hosted service |
-| **Verification cases** | **22,029**: 1,736 from published literature, 8,996 hand calculations, 1,366 cross-checks, 4,370 boundary and 5,561 reject cases |
+| **Calculations** | **3,816** in total: 3,273 open source, 543 closed source in the hosted service |
+| **Verification cases** | **22,031**: 1,736 from published literature, 8,996 hand calculations, 1,366 cross-checks, 4,370 boundary and 5,563 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
-| **Errata** | 14 confirmed errors, all fixed and [logged in public](ERRATA.md) |
+| **Errata** | 21 confirmed errors, all fixed and [logged in public](ERRATA.md) |
 
 ## What it covers
 
@@ -292,7 +292,7 @@ crane runway beams (EN 1993-6), stainless steel (EN 1993-1-4) and fire design (E
 </details>
 
 <details>
-<summary><b>🪟 Aluminium structures</b> · 259 open, more being added</summary>
+<summary><b>🪟 Aluminium structures</b> · 259 open, 31 hosted, more being added</summary>
 
 <br>
 
