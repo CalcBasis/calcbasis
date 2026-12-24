@@ -1865,13 +1865,13 @@ _PLANNED = (
     ),
     PlannedCalculation(
         id='mechanical/G-7204',
-        name='Cold-formed steel section properties (GB 50018 square tubes, lipped channels and Z sections)',
+        name='Cold-formed steel section properties (GB/T 50018 square tubes, lipped channels and Z sections)',
         tier="cloud",
         availability="hosted",
         summary=(
-            'Area, mass, second moments of area, section moduli, radii of gyration, shear centre, torsion and warping constants of 74 cold-formed square tubes, lipped channels and Z sections from appendix B of GB 50018-2002.'
+            'Area, mass, second moments of area, section moduli, radii of gyration, shear centre, torsion and warping constants of 74 cold-formed square tubes, lipped channels and Z sections from appendix D of GB/T 50018-2025.'
         ),
-        methods=('GB 50018-2002 appendix B, tables B.1.1-1, -4, -5 and -6',),
+        methods=('GB/T 50018-2025 appendix D, tables D.1.1, D.1.4, D.1.5 and D.1.6',),
         keywords=('GB 50018 section properties', 'Chinese cold-formed C section table', 'lipped channel C160x60x20x2.5', 'Z purlin section properties China', 'cold-formed square tube properties GB', '冷弯薄壁型钢 截面特性表', 'C 型钢 截面特性', 'Z 型钢 檩条 截面特性', '斜卷边 Z 形钢', '方管 惯性矩 截面模量'),
         related=('mechanical/G-7201', 'mechanical/G-7108', 'mechanical/G-7203'),
     ),
@@ -4569,7 +4569,7 @@ _PLANNED = (
         tier="cloud",
         availability="hosted",
         summary=(
-            "106 damping ratios for wind, earthquake and floor vibration as printed in EN 1991-1-4, nine Chinese codes and three Indian standards, with the logarithmic decrement and the amplification at resonance."
+            "105 damping ratios for wind, earthquake and floor vibration as printed in EN 1991-1-4, nine Chinese codes and three Indian standards, with the logarithmic decrement and the amplification at resonance."
         ),
         methods=("EN 1991-1-4 Table F.2, nine Chinese codes, three Indian standards",),
         keywords=("damping ratio table", "structural damping", "logarithmic decrement", "EN 1991-1-4 Table F.2", "damping of steel structure", "damping of concrete structure", "damping of chimney", "seismic damping", "阻尼比取值", "结构阻尼比表", "钢结构阻尼比", "烟囱阻尼比", "对数衰减率",),

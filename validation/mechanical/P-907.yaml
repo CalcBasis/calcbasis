@@ -4,9 +4,9 @@ cases:
     title: Gas characteristic coefficient at k = 1.40
     kind: published
     source: >-
-      GB/T 150.1-2011 Annex B, table B.4 as read from the Public.Resource.Org copy - C = 356 at k = 1.40.
-      Area by the critical flow equation B.5 for 18 000 kg/h of nitrogen at 6.15 MPa, 293 K, Z = 0.975,
-      K = 0.87 - A = 13.16 x 18 000 x √(0.975 x 293/28.02)/(356.06 x 0.87 x 6.15) = 397.0 mm².
+      GB/T 150.1-2024 Annex B, table B.6 - C_g = 0.0270 at k = 1.40.
+      Area by equation (B.11) for 18 000 kg/h of nitrogen at 6.15 MPa, 293 K, Z = 0.975, K = 0.87 -
+      A = 18 000 x √(0.975 x 292.85/28.02)/(1000 x 0.027033 x 0.87 x 6.15) = 397.26 mm².
     inputs:
       medium: gas
       mass_flow: {value: 18000, unit: kg/h}
@@ -19,15 +19,16 @@ cases:
     expect:
       no_warnings: true
       results:
-        gas_characteristic: {value: 356, unit: "1", rel_tol: 5.0e-4}
-        required_area: {value: 397.0, unit: "mm**2", rel_tol: 5.0e-4}
+        gas_characteristic: {value: 0.0270, unit: "1", rel_tol: 1.9e-3}
+        required_area: {value: 397.257, unit: "mm**2", rel_tol: 1.0e-5}
   - id: P-907-V1
     title: Subcritical gas flow
     kind: hand_calculation
     source: >-
       Same gas with K = 0.80 and 3.7 MPa back pressure, ratio 0.6016 above the critical 0.528.
-      k/(k-1)·(r^(2/k) - r^((k+1)/k)) = 3.5 x (0.48389 - 0.41850) = 0.22887; A = 1.79e-2 x 18 000 x 3.1930/
-      (0.80 x 6.15 x √0.22887) = 437.1 mm². ISO 4126-1 Annex A.2 prints about 437 mm² for the same case.
+      C_s = √(3.5 x 0.6016^(2/1.4) x (1 - 0.6016^(0.4/1.4))/(1 - 0.6016)) = 0.75795; A = 1.79e-2 x 18 000 x
+      3.1922/(0.75795 x 0.80 x √(2.45 x 6.15)) = 436.98 mm². ISO 4126-1 Annex A.2 prints about 437 mm² for the
+      same case.
     inputs:
       medium: gas
       mass_flow: {value: 18000, unit: kg/h}
@@ -41,11 +42,12 @@ cases:
     expect:
       warnings: [subcritical_flow]
       results:
-        required_area: {value: 437.1, unit: "mm**2", rel_tol: 5.0e-4}
+        subcritical_characteristic: {value: 0.757952, unit: "1", rel_tol: 1.0e-5}
+        required_area: {value: 436.982, unit: "mm**2", rel_tol: 1.0e-5}
   - id: P-907-V2
-    title: Saturated steam below 10 MPa
+    title: Saturated steam below 10.34 MPa
     kind: hand_calculation
-    source: "A = 5000/(5.25 x 0.7 x 1.2013) = 1132.6 mm²."
+    source: "A = 0.19 x 5000/(1.2013 x 0.7) = 1129.73 mm²."
     inputs:
       medium: saturated_steam
       mass_flow: {value: 5000, unit: kg/h}
@@ -54,14 +56,14 @@ cases:
     expect:
       no_warnings: true
       results:
-        required_area: {value: 1132.6, unit: "mm**2", rel_tol: 1.0e-4}
+        required_area: {value: 1129.7285, unit: "mm**2", rel_tol: 1.0e-4}
         steam_pressure_factor: {value: 1.0, unit: "1", rel_tol: 1.0e-12}
   - id: P-907-V3
     title: Saturated steam at 15 MPa
     kind: hand_calculation
     source: >-
-      Factor (27.6 x 15 - 1000)/(33.2 x 15 - 1061) = (-586)/(-563) = 1.04085. A = 50 000/(5.25 x 0.7 x 15 x
-      1.04085) = 871.4 mm².
+      K_N = (27.64 x 15 - 1000)/(33.24 x 15 - 1061) = (-585.4)/(-562.4) = 1.040896. A = 0.19 x 50 000/(15 x 0.7 x
+      1.040896) = 869.21 mm².
     inputs:
       medium: saturated_steam
       mass_flow: {value: 50000, unit: kg/h}
@@ -70,8 +72,8 @@ cases:
     expect:
       no_warnings: true
       results:
-        steam_pressure_factor: {value: 1.04085, unit: "1", rel_tol: 1.0e-5}
-        required_area: {value: 871.4, unit: "mm**2", rel_tol: 1.0e-4}
+        steam_pressure_factor: {value: 1.040896, unit: "1", rel_tol: 1.0e-5}
+        required_area: {value: 869.2144, unit: "mm**2", rel_tol: 1.0e-4}
   - id: P-907-V4
     title: Water through a bursting disc at K = 0.62
     kind: hand_calculation
@@ -86,13 +88,77 @@ cases:
       no_warnings: true
       results:
         required_area: {value: 200.14, unit: "mm**2", rel_tol: 1.0e-4}
+  - id: P-907-V5
+    title: Superheated steam, bursting disc before the valve
+    kind: hand_calculation
+    source: >-
+      1.0 MPa and 300 °C, K_SH = 0.902 from table B.9, K_c = 0.9. A = 0.19 x 5000/(1.0 x 0.975 x 0.9 x 0.902) =
+      1200.25 mm².
+    inputs:
+      medium: superheated_steam
+      mass_flow: {value: 5000, unit: kg/h}
+      relieving_pressure: {value: 1.0, unit: MPa}
+      discharge_coefficient: 0.975
+      disc_upstream: "yes"
+      superheat_factor: 0.902
+    expect:
+      no_warnings: true
+      results:
+        required_area: {value: 1200.245, unit: "mm**2", rel_tol: 1.0e-5}
+        combination_factor: {value: 0.9, unit: "1", rel_tol: 1.0e-9}
+  - id: P-907-V6
+    title: Balanced valve above the critical back pressure ratio
+    kind: hand_calculation
+    source: >-
+      Case V1 with K_b = 0.85 from the maker. B.8.1.2 b) uses equation (B.11): A = 18 000 x 3.1922/(1000 x
+      0.027033 x 0.80 x 0.85 x 6.15) = 508.26 mm².
+    inputs:
+      medium: gas
+      mass_flow: {value: 18000, unit: kg/h}
+      relieving_pressure: {value: 6.15, unit: MPa}
+      back_pressure: {value: 3.7, unit: MPa}
+      discharge_coefficient: 0.80
+      device: balanced_valve
+      back_pressure_factor: 0.85
+      heat_capacity_ratio: 1.4
+      molar_mass: {value: 28.02, unit: g/mol}
+      temperature: {value: 293, unit: K}
+      compressibility_factor: 0.975
+    expect:
+      warnings: [subcritical_flow]
+      results:
+        required_area: {value: 508.2553, unit: "mm**2", rel_tol: 1.0e-5}
+  - id: P-907-V7
+    title: Viscous oil with a selected area
+    kind: hand_calculation
+    source: >-
+      The oil of case B1 with a selected area of 300 mm² and K_V = 0.9 (an assumed reading). Equation (B.15) with
+      K_V = 1 gives W = 5.102 x 300 x 0.65 x √(930 x 3) = 52 550.5 kg/h, Re = 0.313 x 52 550.5/(0.5 x √300) =
+      1899.3. With K_V = 0.9 the capacity is 47 295.5 kg/h, above the 45 000 kg/h needed, and A = 256.89/0.9 =
+      285.44 mm².
+    inputs:
+      medium: liquid
+      mass_flow: {value: 45000, unit: kg/h}
+      relieving_pressure: {value: 3.4, unit: MPa}
+      back_pressure: {value: 0.4, unit: MPa}
+      discharge_coefficient: 0.65
+      density: {value: 930, unit: "kg/m**3"}
+      viscosity: {value: 500, unit: "mPa*s"}
+      viscosity_correction: 0.9
+      selected_area: {value: 300, unit: "mm**2"}
+    expect:
+      no_warnings: true
+      results:
+        capacity: {value: 47295.484, unit: kg/h, rel_tol: 1.0e-6}
+        reynolds_number: {value: 1899.288, unit: "1", rel_tol: 1.0e-6}
+        required_area: {value: 285.4372, unit: "mm**2", rel_tol: 1.0e-6}
   - id: P-907-B1
     title: Viscous oil, correction still to be read from the figure
     kind: boundary
     source: >-
       45 000 kg/h of oil at 930 kg/m³ and 0.5 Pa·s across 3.0 MPa with K = 0.65 - A = 0.196 x 45 000/(0.65 x
-      √(930 x 3)) = 256.9 mm² with ζ = 1; Re = 0.3134 x 45 000/(0.5 x √256.9) = 1760, so a warning says ζ
-      must be read from the figure.
+      √(930 x 3)) = 256.9 mm² with K_V = 1; Re = 0.313 x 45 000/(0.5 x √256.9) = 1757.6, so a warning says
+      that K_V must be read from the figure.
     inputs:
       medium: liquid
       mass_flow: {value: 45000, unit: kg/h}
@@ -105,11 +171,11 @@ cases:
       warnings: [viscosity_correction_needed]
       results:
         required_area: {value: 256.9, unit: "mm**2", rel_tol: 1.0e-4}
-        reynolds_number: {value: 1760, unit: "1", rel_tol: 1.0e-3}
+        reynolds_number: {value: 1757.56, unit: "1", rel_tol: 1.0e-3}
   - id: P-907-R1
-    title: Steam above 22 MPa
+    title: Steam above 22.06 MPa
     kind: reject
-    source: "The saturated steam equation ends at 22 MPa."
+    source: "Equation (B.13) ends at 22.06 MPa (K_N)."
     inputs:
       medium: saturated_steam
       mass_flow: {value: 50000, unit: kg/h}
@@ -128,3 +194,40 @@ cases:
       heat_capacity_ratio: 1.4
       temperature: {value: 293, unit: K}
     expect_error: missing_input
+  - id: P-907-B2
+    title: Selected area below the required area
+    kind: boundary
+    source: "Case V4 needs 200.14 mm²; 200 mm² is less."
+    inputs:
+      medium: liquid
+      mass_flow: {value: 20000, unit: kg/h}
+      relieving_pressure: {value: 1101.325, unit: kPa}
+      discharge_coefficient: 0.62
+      density: {value: 998, unit: "kg/m**3"}
+      selected_area: {value: 200, unit: "mm**2"}
+    expect:
+      warnings: [selected_area_too_small]
+      results:
+        required_area: {value: 200.1378, unit: "mm**2", rel_tol: 1.0e-5}
+  - id: P-907-R3
+    title: Balanced valve without its back pressure factor
+    kind: reject
+    source: "B.7.2: K_b of a balanced valve comes from the maker."
+    inputs:
+      medium: saturated_steam
+      mass_flow: {value: 5000, unit: kg/h}
+      relieving_pressure: {value: 1.2, unit: MPa}
+      discharge_coefficient: 0.975
+      device: balanced_valve
+    expect_error: missing_input
+  - id: P-907-R4
+    title: Back pressure factor with a conventional valve
+    kind: reject
+    source: "B.7.2 note 2: K_b and K_w are 1 for conventional and pilot valves and for bursting discs."
+    inputs:
+      medium: saturated_steam
+      mass_flow: {value: 5000, unit: kg/h}
+      relieving_pressure: {value: 1.2, unit: MPa}
+      discharge_coefficient: 0.975
+      back_pressure_factor: 0.9
+    expect_error: invalid_value

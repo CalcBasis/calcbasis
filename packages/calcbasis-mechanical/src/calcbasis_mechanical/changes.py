@@ -986,6 +986,7 @@ CATALOG_CHANGES = {
     ],
     "mechanical/L-9009": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
+        {"version": "2.0.0", "date": "2026-12-23", "kind": "change", "summary": "The Indian values follow IS 1893 (Part 1):2016 clause 7.2.4 and IS 875 (Part 3):2015 clause 10.2.1 and Table 36. The rows of IS 1893 (Part 1):2002, IS 1893:1984 and IS 875 (Part 3):1987 are removed. The rows of IS 1893 (Part 4):2005 stay with a warning, because the 2024 edition was not available.", "reason": "The earlier editions are superseded.", "effect_on_results": "Steel buildings in an earthquake: 5 % instead of 2 %. Reinforced concrete in wind: 2.0 % instead of 1.6 %. Prestressed concrete (1.6 %) and the peak acceleration of concrete structures (1.1 %) are new. The names of the changed rows are different. European and Chinese values do not change."},
     ],
     "mechanical/L-9104": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
@@ -4432,6 +4433,15 @@ CATALOG_CHANGES = {
     ],
     "mechanical/V-1307": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 235},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-23",
+            "kind": "change",
+            "summary": "The check follows clause 5.6.3 of GB/T 150.1-2024 instead of 4.6.3 of the 2011 edition.",
+            "reason": "GB/T 150.1-2024 replaces the 2011 edition.",
+            "effect_on_results": "None. The limits 0.9·R_eL·φ and 0.8·R_eL·φ are the same.",
+            "pr": 558,
+        },
     ],
     "mechanical/V-1308": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 239},
@@ -5695,6 +5705,7 @@ CATALOG_CHANGES = {
     ],
     'mechanical/G-7204': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {"version": "1.1.0", "date": "2026-12-23", "kind": "change", "summary": "The section tables follow appendix D of GB/T 50018-2025 instead of appendix B of GB 50018-2002.", "reason": "GB/T 50018-2025 replaces GB 50018-2002.", "effect_on_results": "None. All 74 rows were compared with the new edition and are the same."},
     ],
     'mechanical/G-9206': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
@@ -7029,21 +7040,27 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-7201": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 392},
+        {"version": "2.0.0", "date": "2026-12-23", "kind": "change", "summary": "Moved from GB 50018-2002 to GB/T 50018-2025. The buckling factor of a lipped (partially stiffened) element now follows from its lip, its width and the distortional half-wavelength (5.6.3-3 to 5.6.3-6). New inputs lip_height (now needed for lipped elements), web_depth, adjacent_lip_height and member_length. New warnings for the largest b/t of table 3.2.2 and for plates under 2 mm without restraint factor (5.6.5).", "reason": "The 2002 edition has been replaced by GB/T 50018-2025.", "effect_on_results": "Lipped elements get another k, and so another effective width; it can be larger or smaller, depending on the lip. Stiffened and unstiffened elements next to elements of the same kinds keep their results. Calls for a lipped element without the lip height or the web depth are no longer accepted.", "pr": 558},
     ],
     "mechanical/G-7202": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 392},
+        {"version": "1.1.0", "date": "2026-12-23", "kind": "change", "summary": "Moved from GB 50018-2002 to GB/T 50018-2025. The stability factor and its table are the same (now B.2.1). New checks: shear buckling of the web (5.3.2) and moment with shear at one section (5.3.11), with the inputs web_count and shear_with_moment.", "reason": "The 2002 edition has been replaced by GB/T 50018-2025.", "effect_on_results": "None for the existing outputs. When a shear is given, slender webs can now fail the new web shear check.", "pr": 558},
     ],
     "mechanical/G-7203": [
         {"version": "1.0.0", "date": "2026-12-21", "kind": "added", "summary": "First release.", "pr": 436},
+        {"version": "1.1.0", "date": "2026-12-23", "kind": "change", "summary": "Moved from GB 50018-2002 to GB/T 50018-2025. The new input steel sets the resistance factor in N'_E: 1.125 for Q390, 1.165 for other steels (5.5.2). The other formulas are the same; some have new numbers.", "reason": "The 2002 edition has been replaced by GB/T 50018-2025.", "effect_on_results": "None unless steel is set to Q390, which makes N'_E 3.6 % larger.", "pr": 558},
     ],
     "mechanical/G-7205": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 392},
+        {"version": "2.0.0", "date": "2026-12-23", "kind": "change", "summary": "Moved from GB 50018-2002 appendix C to GB/T 50018-2025 appendix A. The grade Q345 is now Q355, with the same ratio of 1.48.", "reason": "The 2002 edition has been replaced by GB/T 50018-2025.", "effect_on_results": "None for the formula. Q345 is no longer accepted as steel_grade; use Q355, or other with your own ratio.", "pr": 558},
     ],
     "mechanical/G-7302": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 393},
+        {"version": "2.0.0", "date": "2026-12-23", "kind": "change", "summary": "Moved from GB 50018-2002 to GB/T 50018-2025. Under wind suction the bottom flange is checked by M_x/(0.9 phi_bx W_x), or 0.72 instead of 0.9 for Z purlins when the roof does not restrain the top flange (9.2.1-3, 9.2.1-4). New inputs section_shape and roof_restraint. The sag rod warning follows 9.3.3.", "reason": "The 2002 edition has been replaced by GB/T 50018-2025.", "effect_on_results": "The stability stress under wind suction changes: it uses the gross modulus, leaves out M_y and is divided by 0.9 or 0.72. Without M_y it rises by up to 39 %. The strength check, the unrestrained check and the deflection stay the same.", "pr": 558},
     ],
     "mechanical/G-7306": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 393},
+        {"version": "1.1.0", "date": "2026-12-23", "kind": "change", "summary": "Moved from GB 50018-2002 to GB/T 50018-2025 (clause 9.4). New check of shear buckling of the web by 5.3.2.", "reason": "The 2002 edition has been replaced by GB/T 50018-2025.", "effect_on_results": "None for the existing outputs. Very slender webs can fail the new check.", "pr": 558},
     ],
     "mechanical/G-8009": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 393},
@@ -11737,6 +11754,23 @@ CATALOG_CHANGES = {
     ],
     "mechanical/P-907": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 91},
+        {
+            "version": "2.0.0",
+            "date": "2026-12-23",
+            "kind": "change",
+            "summary": (
+                "The equations follow Annex B of GB/T 150.1-2024. New: superheated steam, balanced valves with K_b or "
+                "K_w, a bursting disc before the valve (K_c = 0.9), and the capacity and Reynolds number of a selected "
+                "area for liquids."
+            ),
+            "reason": "GB/T 150.1-2024 replaces the 2011 edition and rewrites the sizing equations.",
+            "effect_on_results": (
+                "gas_characteristic is now C_g of equation (B.1), for example 0.0270 instead of 356 at k = 1.4. Areas "
+                "change by less than 1 %: gas about +0.1 %, steam about −0.25 %. The steam correction starts at 10.34 MPa and "
+                "ends at 22.06 MPa."
+            ),
+            "pr": 558,
+        },
     ],
     "mechanical/P-622": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 92},

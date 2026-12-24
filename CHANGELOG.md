@@ -43,24 +43,6 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/A-9602` 1.0.0 · added · First release. ([#554](https://github.com/CalcBasis/calcbasis/pull/554))
 - `mechanical/A-9604` 1.0.0 · added · First release. ([#554](https://github.com/CalcBasis/calcbasis/pull/554))
 - `mechanical/A-9605` 1.0.0 · added · First release. ([#554](https://github.com/CalcBasis/calcbasis/pull/554))
-- `mechanical/C-2002` 1.0.0 · added · First release.
-- `mechanical/C-2006` 1.0.0 · added · First release.
-- `mechanical/C-2107` 1.0.0 · added · First release.
-- `mechanical/C-2404` 1.0.0 · added · First release.
-- `mechanical/C-3202` 1.0.0 · added · First release.
-- `mechanical/C-4107` 1.0.0 · added · First release.
-- `mechanical/C-4406` 1.0.0 · added · First release.
-- `mechanical/C-4609` 1.0.0 · added · First release.
-- `mechanical/C-5005` 1.0.0 · added · First release.
-- `mechanical/C-6006` 1.0.0 · added · First release.
-- `mechanical/C-6102` 1.0.0 · added · First release.
-- `mechanical/C-6604` 1.0.0 · added · First release.
-- `mechanical/C-7012` 1.0.0 · added · First release.
-- `mechanical/C-8105` 1.0.0 · added · First release.
-- `mechanical/C-8601` 1.0.0 · added · First release.
-- `mechanical/C-8602` 1.0.0 · added · First release.
-- `mechanical/C-9402` 1.0.0 · added · First release.
-- `mechanical/C-9503` 1.0.0 · added · First release.
 - `mechanical/D-2006` 1.0.0 · added · First release.
 - `mechanical/D-2104` 1.0.0 · added · First release.
 - `mechanical/D-2204` 1.0.0 · added · First release.
@@ -1003,11 +985,18 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/G-7197` 1.0.0 · added · First release. ([#522](https://github.com/CalcBasis/calcbasis/pull/522))
 - `mechanical/G-7198` 1.0.0 · added · First release. ([#522](https://github.com/CalcBasis/calcbasis/pull/522))
 - `mechanical/G-7199` 1.0.0 · added · First release. ([#522](https://github.com/CalcBasis/calcbasis/pull/522))
+- `mechanical/G-7201` 2.0.0 · change · Moved from GB 50018-2002 to GB/T 50018-2025. The buckling factor of a lipped (partially stiffened) element now follows from its lip, its width and the distortional half-wavelength (5.6.3-3 to 5.6.3-6). New inputs lip_height (now needed for lipped elements), web_depth, adjacent_lip_height and member_length. New warnings for the largest b/t of table 3.2.2 and for plates under 2 mm without restraint factor (5.6.5). Reason: The 2002 edition has been replaced by GB/T 50018-2025. Effect on results: Lipped elements get another k, and so another effective width; it can be larger or smaller, depending on the lip. Stiffened and unstiffened elements next to elements of the same kinds keep their results. Calls for a lipped element without the lip height or the web depth are no longer accepted. ([#558](https://github.com/CalcBasis/calcbasis/pull/558))
+- `mechanical/G-7202` 1.1.0 · change · Moved from GB 50018-2002 to GB/T 50018-2025. The stability factor and its table are the same (now B.2.1). New checks: shear buckling of the web (5.3.2) and moment with shear at one section (5.3.11), with the inputs web_count and shear_with_moment. Reason: The 2002 edition has been replaced by GB/T 50018-2025. Effect on results: None for the existing outputs. When a shear is given, slender webs can now fail the new web shear check. ([#558](https://github.com/CalcBasis/calcbasis/pull/558))
+- `mechanical/G-7203` 1.1.0 · change · Moved from GB 50018-2002 to GB/T 50018-2025. The new input steel sets the resistance factor in N'_E: 1.125 for Q390, 1.165 for other steels (5.5.2). The other formulas are the same; some have new numbers. Reason: The 2002 edition has been replaced by GB/T 50018-2025. Effect on results: None unless steel is set to Q390, which makes N'_E 3.6 % larger. ([#558](https://github.com/CalcBasis/calcbasis/pull/558))
+- `mechanical/G-7204` 1.1.0 · change · The section tables follow appendix D of GB/T 50018-2025 instead of appendix B of GB 50018-2002. Reason: GB/T 50018-2025 replaces GB 50018-2002. Effect on results: None. All 74 rows were compared with the new edition and are the same.
+- `mechanical/G-7205` 2.0.0 · change · Moved from GB 50018-2002 appendix C to GB/T 50018-2025 appendix A. The grade Q345 is now Q355, with the same ratio of 1.48. Reason: The 2002 edition has been replaced by GB/T 50018-2025. Effect on results: None for the formula. Q345 is no longer accepted as steel_grade; use Q355, or other with your own ratio. ([#558](https://github.com/CalcBasis/calcbasis/pull/558))
 - `mechanical/G-7206` 1.0.0 · added · First release.
 - `mechanical/G-7207` 1.0.0 · added · First release.
 - `mechanical/G-7208` 1.0.0 · added · First release. ([#540](https://github.com/CalcBasis/calcbasis/pull/540))
 - `mechanical/G-7209` 1.0.0 · added · First release. ([#540](https://github.com/CalcBasis/calcbasis/pull/540))
 - `mechanical/G-7210` 1.0.0 · added · First release. ([#540](https://github.com/CalcBasis/calcbasis/pull/540))
+- `mechanical/G-7302` 2.0.0 · change · Moved from GB 50018-2002 to GB/T 50018-2025. Under wind suction the bottom flange is checked by M_x/(0.9 phi_bx W_x), or 0.72 instead of 0.9 for Z purlins when the roof does not restrain the top flange (9.2.1-3, 9.2.1-4). New inputs section_shape and roof_restraint. The sag rod warning follows 9.3.3. Reason: The 2002 edition has been replaced by GB/T 50018-2025. Effect on results: The stability stress under wind suction changes: it uses the gross modulus, leaves out M_y and is divided by 0.9 or 0.72. Without M_y it rises by up to 39 %. The strength check, the unrestrained check and the deflection stay the same. ([#558](https://github.com/CalcBasis/calcbasis/pull/558))
+- `mechanical/G-7306` 1.1.0 · change · Moved from GB 50018-2002 to GB/T 50018-2025 (clause 9.4). New check of shear buckling of the web by 5.3.2. Reason: The 2002 edition has been replaced by GB/T 50018-2025. Effect on results: None for the existing outputs. Very slender webs can fail the new check. ([#558](https://github.com/CalcBasis/calcbasis/pull/558))
 - `mechanical/G-7405` 1.0.0 · added · First release. ([#540](https://github.com/CalcBasis/calcbasis/pull/540))
 - `mechanical/G-7518` 1.0.0 · added · First release.
 - `mechanical/G-7608` 1.0.0 · added · First release. ([#522](https://github.com/CalcBasis/calcbasis/pull/522))
@@ -1280,6 +1269,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/L-9004` 1.0.0 · added · First release.
 - `mechanical/L-9007` 1.0.0 · added · First release.
 - `mechanical/L-9009` 1.0.0 · added · First release.
+- `mechanical/L-9009` 2.0.0 · change · The Indian values follow IS 1893 (Part 1):2016 clause 7.2.4 and IS 875 (Part 3):2015 clause 10.2.1 and Table 36. The rows of IS 1893 (Part 1):2002, IS 1893:1984 and IS 875 (Part 3):1987 are removed. The rows of IS 1893 (Part 4):2005 stay with a warning, because the 2024 edition was not available. Reason: The earlier editions are superseded. Effect on results: Steel buildings in an earthquake: 5 % instead of 2 %. Reinforced concrete in wind: 2.0 % instead of 1.6 %. Prestressed concrete (1.6 %) and the peak acceleration of concrete structures (1.1 %) are new. The names of the changed rows are different. European and Chinese values do not change.
 - `mechanical/L-9104` 1.0.0 · added · First release.
 - `mechanical/L-9108` 1.0.0 · added · First release.
 - `mechanical/M-1001` 1.0.0 · added · First release.
@@ -1481,6 +1471,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/M-8206` 1.0.0 · added · First release.
 - `mechanical/M-8213` 1.0.0 · added · First release.
 - `mechanical/M-8304` 1.0.0 · added · First release. ([#551](https://github.com/CalcBasis/calcbasis/pull/551))
+- `mechanical/P-907` 2.0.0 · change · The equations follow Annex B of GB/T 150.1-2024. New: superheated steam, balanced valves with K_b or K_w, a bursting disc before the valve (K_c = 0.9), and the capacity and Reynolds number of a selected area for liquids. Reason: GB/T 150.1-2024 replaces the 2011 edition and rewrites the sizing equations. Effect on results: gas_characteristic is now C_g of equation (B.1), for example 0.0270 instead of 356 at k = 1.4. Areas change by less than 1 %: gas about +0.1 %, steam about −0.25 %. The steam correction starts at 10.34 MPa and ends at 22.06 MPa. ([#558](https://github.com/CalcBasis/calcbasis/pull/558))
 - `mechanical/S-2104` 1.0.0 · added · First release.
 - `mechanical/S-2105` 1.0.0 · added · First release.
 - `mechanical/S-2205` 1.0.0 · added · First release.
@@ -1535,6 +1526,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/T-9302` 1.0.0 · added · First release.
 - `mechanical/T-9303` 1.0.0 · added · First release. ([#524](https://github.com/CalcBasis/calcbasis/pull/524))
 - `mechanical/T-9304` 1.0.0 · added · First release.
+- `mechanical/V-1307` 1.1.0 · change · The check follows clause 5.6.3 of GB/T 150.1-2024 instead of 4.6.3 of the 2011 edition. Reason: GB/T 150.1-2024 replaces the 2011 edition. Effect on results: None. The limits 0.9·R_eL·φ and 0.8·R_eL·φ are the same. ([#558](https://github.com/CalcBasis/calcbasis/pull/558))
 
 ## 2026-12-22
 

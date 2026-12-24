@@ -2841,11 +2841,13 @@ def test_p907_agrees_with_iso_and_api_forms():
         steam = {"mass_flow": "50000 kg/h", "relieving_pressure": pressure, "discharge_coefficient": "0.7"}
         gb = _values(api.run_calculation("mechanical/P-907", {**steam, "medium": "saturated_steam"}))
         api520 = _values(api.run_calculation("mechanical/P-902", steam))
-        assert gb["required_area"] == pytest.approx(api520["required_area"], rel=1e-3)
-    # the steam factor is continuous at 10 MPa to within the rounding of the printed constants
+        # GB/T 150.1-2024 prints 0.19 where API 520 has 1/5.25 = 0.1905
+        assert gb["required_area"] == pytest.approx(api520["required_area"], rel=3e-3)
+    # the steam factor is continuous at 10.34 MPa to within the rounding of the printed constants
     from calcbasis_mechanical.piping.p907_gb_safety_valve import steam_pressure_factor
 
-    assert steam_pressure_factor(10.0) == pytest.approx(1.0, abs=7e-3)
+    assert steam_pressure_factor(10.34) == 1.0
+    assert steam_pressure_factor(10.3401) == pytest.approx(1.0, abs=7e-3)
     extra = api.run_calculation(
         "mechanical/P-907",
         {
