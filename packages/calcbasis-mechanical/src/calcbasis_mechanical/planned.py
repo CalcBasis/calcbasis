@@ -5952,7 +5952,7 @@ _PLANNED = (
             "Collapse load of a continuous extruded aluminium beam with plastic hinges, with the correction factor of Eurocode 9 annex H for ductility and hardening, compared with an elastic analysis."
         ),
         methods=("EN 1999-1-1:2007+A1:2009 annex H",),
-        keywords=("plastic hinge method continuous aluminium beam", "EN 1999 annex H correction factor eta", "plastic collapse load aluminium beam mechanism", "铝合金 连续梁 塑性铰法", "EN 1999 附录 H 修正系数",),
+        keywords=("plastic hinge method continuous aluminium beam", "EN 1999 annex H correction factor eta", "plastic collapse load aluminium beam mechanism", "铝合金 连续梁 塑性 极限荷载", "EN 1999 附录 H 修正系数",),
         related=("mechanical/A-3105", "mechanical/A-3107", "mechanical/A-3403", "mechanical/A-1103", "mechanical/A-1503",),
     ),
     PlannedCalculation(
