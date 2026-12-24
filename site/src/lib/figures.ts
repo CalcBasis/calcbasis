@@ -19,7 +19,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'tower-ring' | 'antenna-tower-legs' | 'tower-pier' | 'solar-support' | 'water-behind-wall' | 'u-trench' | 'anchor-pockets' | 'cave-below-footing' | 'sump-in-raft' | 'layered-soil-stress' | 'liquefaction-settlement' | 'settlement-forecast' | 'hot-chimney-base' | 'shell-footing' | 'box-wall-opening' | 'floor-joints' | 'movement-joints' | 'turbine-forces' | 'turbine-frame-sizes' | 'hillside-wall' | 'growing-building-piles' | 'cone-wave-test' | 'cracked-rock-footing' | 'composite-pile' | 'small-piles' | 'uplift-h-pile' | 'frozen-pile' | 'scour-pile' | 'spreading-ground' | 'press-block' | 'wave-trench' | 'pile-vibration' | 'tower-surface-base' | 'motor-frames' | 'two-machine-slab' | 'crusher-walls' | 'mill-foundation' | 'shaking-table' | 'load-cell-test' | 'displacement-pile' | 'pile-on-rock' | 'thaw-footing' | 'vented-footing'
   | 'crane-spectrum' | 'crane-skew' | 'crane-buffer' | 'crane-hook-wind' | 'crane-wind-girders' | 'crane-tower' | 'crane-box' | 'crane-deflection' | 'crane-wheel-loads' | 'crane-outriggers' | 'crane-pad' | 'crane-tipping' | 'crane-mobile' | 'crane-drift'
   | 'crane-equalizer' | 'crane-gantry-frame' | 'crane-overhang-girder' | 'crane-lattice-boom' | 'crane-boom-overlap' | 'crane-luffing-cylinder' | 'crane-a-frame' | 'crane-wall-jib' | 'crane-mast-panel' | 'crane-mast-ties' | 'crane-tie-rods' | 'crane-crawler-pressure' | 'crane-tandem-lift' | 'crane-cableway' | 'crane-friction-bolts' | 'crane-girder-moments' | 'crane-offset-rail' | 'crane-boom-sideways' | 'crane-boom-forces' | 'crane-stepped-boom' | 'crane-mast-foot' | 'crane-load-curve' | 'crane-crawler-mats' | 'crane-portal-corners' | 'crane-load-history' | 'crane-box-section' | 'crane-lattice-section' | 'crane-boom-luffing-plane' | 'crane-column-base' | 'crane-tipping-edges' | 'crane-tipping-load' | 'crane-walkway' | 'crane-load-swing' | 'crane-collision' | 'crane-uneven-rail' | 'crane-knuckle-boom' | 'crane-stiff-leg-derrick' | 'crane-storm-lashing' | 'crane-weathervaning' | 'crane-girder-strengthening' | 'crane-hoist-shock' | 'crane-frame-temperature' | 'crane-combined-stress' | 'crane-side-trolley' | 'crane-level-luffing' | 'crane-floor-ceiling-jib' | 'crane-wall-travelling-jib' | 'crane-quay-legs' | 'crane-cable-tower' | 'crane-gantry-deflection' | 'crane-boom-raising' | 'crane-double-lever-forces' | 'crane-cross-base' | 'crane-internal-climbing' | 'crane-bridge-launcher' | 'crane-stacker-mast' | 'crane-rail-on-ground' | 'crane-slew-inertia' | 'crane-vibration-decay' | 'crane-jib-push' | 'crane-luffing-tower' | 'crane-outrigger-beam' | 'crane-pick-carry' | 'crane-slewing-column' | 'crane-center-pivot' | 'crane-gantry-sway' | 'crane-articulated-jib' | 'crane-flat-top-jib' | 'crane-tower-head' | 'crane-union-purchase' | 'crane-floating-heel' | 'crane-anchor-pin' | 'crane-hook-crosshead' | 'crane-sill-beam' | 'crane-quay-stays' | 'crane-rail-clamp' | 'crane-wheel-slip' | 'crane-rail-line-load' | 'crane-drum-support' | 'crane-container-spreader' | 'crane-strain-rosette' | 'crane-skew-frame' | 'crane-girder-diaphragm' | 'crane-underslung-hanger' | 'crane-boom-foot' | 'crane-boom-balance' | 'crane-jib-rollers' | 'crane-girder-erector' | 'crane-support-loads' | 'crane-luffing-inertia' | 'crane-load-cases' | 'crane-stepped-girder-end' | 'crane-load-boom-gap' | 'crane-stability-checks' | 'crane-test-load' | 'crane-hoist-life' | 'crane-corroded-girder' | 'crane-earthquake' | 'crane-total-wind' | 'crane-web-splice' | 'crane-gantry-braking' | 'crane-leg-flange' | 'crane-embedded-leg' | 'crane-magnet-beam' | 'crane-girder-frequency' | 'crane-gantry-corners' | 'crane-boom-section' | 'crane-pillar-jib' | 'crane-jib-two-ties' | 'crane-chord-bending' | 'crane-climbing-balance' | 'crane-gin-pole' | 'crane-ballast-range' | 'crane-slewing-ring' | 'crane-trolley-wheels' | 'crane-boom-geometry' | 'crane-mast-sway' | 'crane-jib-single-tie' | 'crane-jib-chords' | 'crane-counterweight' | 'crane-four-ties' | 'crane-guyed-derrick' | 'crane-travel-inertia' | 'crane-slewing' | 'crane-stress' | 'crane-weld-joint' | 'crane-fatigue' | 'crane-panel' | 'crane-strut' | 'crane-built-up' | 'crane-taper' | 'crane-box-stress' | 'crane-wheel-spread' | 'crane-rail-diaphragms' | 'crane-wheel-base' | 'crane-end-carriage'
-  | 'crane-japan-combinations' | 'crane-japan-wind' | 'crane-japan-stress' | 'ship-crane-hoist' | 'ship-crane-heel' | 'ship-crane-pedestal' | 'crane-japan-stability' | 'crane-tipping-angle' | 'crane-iso-hoist-factor' | 'crane-rail-step' | 'crane-rigid-mast' | 'crane-block-turning' | 'crane-portal-jib' | 'tower-erection-stability' | 'mobile-crane-slope' | 'crane-tipping-curve' | 'crane-slip-centre' | 'crane-gust-height' | 'crane-buckling-coefficient' | 'crane-semi-gantry' | 'crane-lattice-mast' | 'crane-rail-skate' | 'crane-strain-test'
+  | 'crane-japan-combinations' | 'crane-japan-wind' | 'crane-japan-stress' | 'ship-crane-hoist' | 'ship-crane-heel' | 'ship-crane-pedestal' | 'crane-japan-stability' | 'crane-tipping-angle' | 'crane-iso-hoist-factor' | 'crane-rail-step' | 'crane-rigid-mast' | 'crane-block-turning' | 'crane-portal-jib' | 'tower-erection-stability' | 'mobile-crane-slope' | 'crane-tipping-curve' | 'crane-slip-centre' | 'crane-gust-height' | 'crane-buckling-coefficient' | 'crane-semi-gantry' | 'crane-lattice-mast' | 'crane-rail-skate' | 'crane-strain-test' | 'crane-drive-factor' | 'crane-girder-joint' | 'crane-chord-panel' | 'crane-tie-rod-pin' | 'crane-wall-anchor'
   | 'footing-pressure' | 'footing-depth' | 'rock-footing' | 'weak-layer' | 'plain-footing' | 'wall-footing' | 'footing-punch' | 'footing-shear' | 'footing-moment' | 'footing-bars' | 'footing-details'
   | 'building-on-layers' | 'frame-settlement' | 'combined-footing' | 'strip-beam' | 'strip-section' | 'tie-beam' | 'socket-footing' | 'starter-bars' | 'embedded-plate' | 'slab-bars' | 'pad-shear' | 'column-dowels' | 'footing-bar-end' | 'punching-moment' | 'inclined-footing' | 'pressure-settlement' | 'tilted-footing' | 'base-depth' | 'frost-depth' | 'rebar-section' | 'slab-shear' | 'local-pressure' | 'rebar-anchorage' | 'phase-block' | 'plasticity-scale' | 'blow-count' | 'oedometer-curve' | 'soil-modulus' | 'bearing-failure' | 'seismic-footing' | 'liquefaction-layers' | 'soil-column' | 'point-load' | 'stress-below' | 'load-spread' | 'settlement-layers' | 'neighbour-footings' | 'settlement-dish' | 'strain-influence' | 'clay-layer' | 'footing-weight' | 'column-loads' | 'round-base' | 'ring-base' | 'octagon-base' | 'effective-area' | 'lift-off' | 'footing-forces' | 'slope-edge' | 'uplift-cone' | 'floating-basement' | 'top-bars'
   | 'wind-profile'
@@ -6964,6 +6964,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { hs: 'h_s', r: 'r', v: 'v', e: 'e', P: 'P' },
     caption: 'The wheel climbs the step while it rolls the distance e. The crane above it feels this as a blow.',
   },
+  'mechanical/K-1105': {
+    figure: 'crane-drive-factor', title: 'Force in the structure after a drive change',
+    labels: { F0: 'F_0', F1: 'F_1', F: 'F', dF: 'Δ F' },
+    caption: 'The drive force jumps, and the structure swings above the new level before it settles.',
+  },
   'mechanical/K-1108': {
     figure: 'crane-japan-combinations', title: 'Five load combinations',
     labels: { sG: 'σ_G', sQ: 'σ_Q', sH: 'σ_H', s1: 'σ_1', s2: 'σ_2', s3: 'σ_3', s4: 'σ_4', s5: 'σ_5' },
@@ -7239,6 +7244,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { w: 'w', k: 'k', xq: 'x_Q', yq: 'y_Q', PFL: 'P_FL', PFR: 'P_FR', PRL: 'P_RL', PRR: 'P_RR' },
     caption: 'The red point is the hook. Front is the side to which the trolley runs.',
   },
+  'mechanical/K-3312': {
+    figure: 'crane-girder-joint', title: 'Girder on its end carriage from above',
+    labels: { Mh: 'M_h', H1: 'H_1', H2: 'H_2', p1: 'p_1', p2: 'p_2', Fb: 'F_b' },
+    caption: 'The moment turns the bolt group, so the corner bolt gets the largest force.',
+  },
   'mechanical/K-3402': {
     figure: 'crane-gantry-frame', title: 'Gantry frame with a trolley',
     labels: { P: 'P', x: 'x', l: 'l', h: 'h', H: 'H', F: 'F', I1: 'I_1', I2: 'I_2' },
@@ -7429,6 +7439,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { p: 'p', a: 'a', N: 'N', V: 'V', M: 'M', C: 'C', T: 'T' },
     caption: 'Four chords at the corners and diagonals in each of the four faces.',
   },
+  'mechanical/K-5004': {
+    figure: 'crane-chord-panel', title: 'Chord between two nodes and its sections',
+    labels: { N: 'N', l1: 'l_1', b: 'b', t: 't' },
+    caption: 'The chord bows between the nodes. Its section can be a tube, two welded angles or one angle.',
+  },
   'mechanical/K-5005': {
     figure: 'crane-lattice-mast', title: 'Lattice mast and its section',
     labels: { N: 'N', L: 'L', b: 'b', Fc: 'F_c' },
@@ -7503,6 +7518,16 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'crane-four-ties', title: 'Mast with four rods to a wall, from above',
     labels: { N1: 'N_1', N2: 'N_2', N3: 'N_3', N4: 'N_4', ph: 'φ', F: 'F', T: 'T' },
     caption: 'The axes start in the middle of the mast. The two inner rods cross and hold the force along the wall.',
+  },
+  'mechanical/K-5205': {
+    figure: 'crane-tie-rod-pin', title: 'Tie rod and its pin',
+    labels: { N: 'N', l: 'l', G: 'G', d: 'd', tm: 't_m', ts: 't_s' },
+    caption: 'The rod sags below its weight, and compression makes the sag grow.',
+  },
+  'mechanical/K-5207': {
+    figure: 'crane-wall-anchor', title: 'Bracket of a tie rod from above',
+    labels: { N: 'N', be: 'β', e: 'e', s: 's', Ft: 'F_t' },
+    caption: 'The part of the rod force along the wall bends the bracket and pulls on one line of bolts.',
   },
   'mechanical/K-5208': {
     figure: 'crane-internal-climbing', title: 'Crane mast in a shaft',
