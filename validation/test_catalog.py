@@ -2582,6 +2582,7 @@ def test_published_slugs_never_change():
         "mechanical/M-3311": "m-3311-fixed-pad-thrust",
         "mechanical/M-3312": "m-3312-tilting-pad-thrust",
         "mechanical/M-3402": "m-3402-hydrostatic-journal-bearing",
+        "mechanical/M-4313": "m-4313-open-mill-gears",
         "mechanical/M-4401": "m-4401-scuffing-flash-temperature",
         "mechanical/M-6315": "m-6315-conveyor-chain-dimensions",
         "mechanical/M-6409": "m-6409-wire-rope-breaking-force",

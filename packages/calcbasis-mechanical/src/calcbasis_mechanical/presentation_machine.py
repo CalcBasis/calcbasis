@@ -204,6 +204,16 @@ MACHINE_SYMBOLS = {
     "F_a/F_r": r"F_a/F_r",
     "1/D": r"1/D",
     "1/b": r"1/b",
+    "C_SF": r"C_{SF}",
+    "K_SF": r"K_{SF}",
+    "P_bG": r"P_{bG}",
+    "P_bP": r"P_{bP}",
+    "P_cG": r"P_{cG}",
+    "P_cP": r"P_{cP}",
+    "σ_bG": r"\sigma_{bG}",
+    "σ_bP": r"\sigma_{bP}",
+    "σ_cG": r"\sigma_{cG}",
+    "σ_cP": r"\sigma_{cP}",
     "α_e": r"\alpha_e",
     "δ": r"\delta",
     "ε_β": r"\varepsilon_{\beta}",
@@ -960,6 +970,24 @@ MACHINE = {
             "API 617. Find the geometry factors with mechanical/M-4303 and mechanical/M-4304, and check "
             "scuffing with mechanical/M-4401. It is part of the hosted service."
         ),
+    },
+    "mechanical/M-4313": {
+        "group": "cylindrical-gears",
+        "slug": "m-4313-open-mill-gears",
+        "featured_case": "M-4313-V1",
+        "guidance": (
+            "Use this for the ring gear and the pinion of a mill or kiln, when you have the load factors and "
+            "allowable stresses. It gives the power for pitting and bending and the service factors. For "
+            "gears in a housing use M-4309."
+        ),
+        "formulas_latex": [
+            r"d_P = \frac{m_n z_P}{\cos \psi}, \quad V = \frac{\pi d_P n_P}{60000}, \quad W = \frac{P}{V}, \quad n_G = n_P \frac{z_P}{z_G}",
+            r"P_c = V \frac{d_P F I}{K_v K_m} \left( \frac{\sigma_c}{C_p} \right)^2",
+            r"P_b = V \frac{m_n F J \sigma_b}{\cos \psi \, K_v K_m K_B}",
+            r"S_c = \frac{\min(P_{cP}, P_{cG})}{P}, \quad S_b = \frac{\min(P_{bP}, P_{bG})}{P}",
+            r"P_{max} = \min \left( \frac{\min(P_{cP}, P_{cG})}{C_{SF}}, \frac{\min(P_{bP}, P_{bG})}{K_{SF}} \right), \quad u = \frac{P}{P_{max}}",
+            r"m_F = \frac{F \sin \psi}{\pi m_n}",
+        ],
     },
     "mechanical/M-4402": {
         "group": "cylindrical-gears",

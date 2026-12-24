@@ -57,6 +57,14 @@ def _iso(checked: str, rows: dict[str, str | None]) -> tuple[Edition, ...]:
 EDITIONS: tuple[Edition, ...] = (
     # United States
     Edition(
+        "ANSI/AGMA 6014-A06",
+        r"AGMA 6014-A06\b",
+        "ANSI/AGMA 6014-B15",
+        "https://webstore.ansi.org/preview-pages/AGMA/preview_ANSI+AGMA+6014-B15.pdf",
+        "2026-12-24",
+        "The 2015 edition was reaffirmed in 2025.",
+    ),
+    Edition(
         "ASCE 7-02",
         r"ASCE 7-02\b",
         "ASCE/SEI 7-22",

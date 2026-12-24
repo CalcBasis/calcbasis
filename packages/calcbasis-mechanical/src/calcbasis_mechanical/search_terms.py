@@ -1526,6 +1526,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/M-2508": ("circlip bent out of shape by the pliers", "卡簧钳撑开会不会撑变形"),
     "mechanical/M-4013": ("involute ends and fillet begins on a hobbed gear", "滚刀加工齿轮渐开线从哪里开始"),
     "mechanical/M-4204": ("which module when only torque and ratio are known", "只知道扭矩和速比选模数"),
+    "mechanical/M-4313": ("girth gear", "开式齿轮"),
     "mechanical/M-4404": ("oil film between gear teeth against roughness", "齿面之间油膜够不够厚"),
     "mechanical/M-4505": ("bevel gear teeth break at this torque", "伞齿轮的齿会不会断"),
     "mechanical/M-4705": ("do all planets carry the same load", "几个行星轮受力是不是一样大"),

@@ -207,6 +207,7 @@ from . import (  # noqa: F401
     m4307_agma_size_rim_factors,
     m4308_agma_allowable_stress,
     m4309_agma_gear_check,
+    m4313_open_mill_gears,
     m4404_gear_film,
     m4405_scuffing_risk,
     m4407_gear_mesh_efficiency,
