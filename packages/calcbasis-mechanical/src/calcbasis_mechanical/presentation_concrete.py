@@ -2190,6 +2190,24 @@ CONCRETES = {
             r"b_j = \frac{b_b + b_c}{2}",
         ],
     },
+    "mechanical/R-2903": {
+        "group": "concrete-analysis",
+        "slug": "r-2903-curved-beam",
+        "featured_case": "R-2903-V1",
+        "guidance": (
+            "Use this for a beam that follows a round facade or a balcony. It twists even when the load sits "
+            "right on its axis."
+        ),
+        "formulas_latex": [
+            r"M(\varphi) = M_0 \cos\varphi - q R^2 (1 - \cos\varphi) - \frac{P R}{2} \sin\varphi, \quad \varphi \text{ from the middle}",
+            r"T(\varphi) = M_0 \sin\varphi - q R^2 (\varphi - \sin\varphi) - \frac{P R}{2} (1 - \cos\varphi)",
+            r"\int_0^{\theta_0 / 2} (M \cos\varphi + \kappa T \sin\varphi)\, d\varphi = 0 \text{ gives } M_0",
+            r"\kappa = \frac{E I}{k_t G J} = \frac{2 (1 + \nu) I}{k_t J}, \quad I = \frac{b h^3}{12}",
+            r"J = \beta b_1^3 h_1, \quad \beta = \frac{1}{3} \left(1 - \frac{192 b_1}{\pi^5 h_1} \sum_{n = 1, 3, 5 \ldots} \frac{1}{n^5} \tanh\frac{n \pi h_1}{2 b_1}\right), \quad b_1 \text{ the shorter side}",
+            r"V = \frac{q l}{2} + \frac{P}{2}, \quad l = R \theta_0",
+            r"M_s = -\left(\frac{q l^2}{12} + \frac{P l}{8}\right)",
+        ],
+    },
     "mechanical/R-2904": {
         "group": "concrete-torsion",
         "slug": "r-2904-canopy-beam",
@@ -3010,6 +3028,24 @@ CONCRETES = {
             r"A_s, \; A_k \ge A_{min}",
             r"l_a = \alpha_b \frac{f_y}{f_t} d \ge 200 \text{ mm}, \quad \alpha_b = 0.14 \text{ (ribbed)}, \; 0.16 \text{ (plain)}",
             r"F = 2 f_y A \sin \frac{\alpha}{2}",
+        ],
+    },
+    "mechanical/R-3504": {
+        "group": "concrete-slabs",
+        "slug": "r-3504-spiral-stair",
+        "featured_case": "R-3504-V1",
+        "guidance": (
+            "Use this for a spiral stair that stands free between two floors. It gives the three moments of "
+            "the slab at the ends and in the middle."
+        ),
+        "formulas_latex": [
+            r"\text{middle of the stair: only } M_0 \text{ and } H \text{, by symmetry}",
+            r"\vec{M}(\varphi) = M_0 (1, 0, 0) + H R (0, -\varphi \tan\alpha, \sin\varphi) + q R^2 (1 - \cos\varphi - \varphi \sin\varphi, \; \varphi \cos\varphi - \sin\varphi, \; 0)",
+            r"M, M_n, T \text{ along } (\cos\varphi, \sin\varphi, 0), \; (\sin\varphi \sin\alpha, -\cos\varphi \sin\alpha, \cos\alpha), \; (-\sin\varphi \cos\alpha, \cos\varphi \cos\alpha, \sin\alpha)",
+            r"\int_0^{\theta_0 / 2} \left(\frac{M\, \partial M}{E I} + \frac{M_n\, \partial M_n}{E I_n} + \frac{T\, \partial T}{G J}\right) d\varphi = 0 \text{ for } M_0 \text{ and for } H",
+            r"I = \frac{b h^3}{12}, \quad I_n = \frac{h b^3}{12}, \quad G J = \frac{k_t E}{2 (1 + \nu)} \beta h^3 b",
+            r"V = \frac{q R \theta_0}{2}, \quad l = \frac{R \theta_0}{\cos\alpha}, \quad H_s = R \theta_0 \tan\alpha",
+            r"N_e = \left|V \sin\alpha - H \sin\frac{\theta_0}{2} \cos\alpha\right|, \quad \kappa = \frac{E I}{G J}",
         ],
     },
     "mechanical/R-3505": {
@@ -4583,6 +4619,27 @@ CONCRETES = {
             r"M_0 = \frac{V_0 H}{2} \text{ (uniform)}, \quad \frac{2 V_0 H}{3} \text{ (triangle)}, \quad V_0 H \text{ (point)}",
         ],
     },
+    "mechanical/R-5303": {
+        "group": "concrete-walls",
+        "slug": "r-5303-wide-column-frame",
+        "featured_case": "R-5303-V1",
+        "guidance": (
+            "Use this for shear walls with large, regular openings. It turns the wall into a frame, so that "
+            "the drift and the moments of the piers can be found by hand."
+        ),
+        "formulas_latex": [
+            r"l_c = \frac{h_b}{2} - 0.25 b_c \ge 0, \quad \text{at the ends of a beam } \frac{b_c}{2} - 0.25 h_b \ge 0",
+            r"h_n = h - 2 l_c, \quad l_n \text{ in the same way}",
+            r"\beta_v = \frac{12 \cdot 1.2\, E I}{G A h_n^2}, \quad G = \frac{E}{2 (1 + \nu)}",
+            r"K = \frac{6 E I}{l_n (1 + \beta_v)} \cdot \frac{l}{l_n} \left(1 + \frac{2 l_{near}}{l_n}\right) \text{ for the pier } K_c \text{ and the beams } K_1, K_2",
+            r"K_b = K_1 + K_2",
+            r"D_0 = \frac{12 E I}{h_n^3 (1 + \beta_v)}",
+            r"\text{typical: } \alpha_c = \frac{K_b}{K_b + 2 K_c}, \quad D = \alpha_c D_0",
+            r"\text{bottom: } \alpha_c = 1 - \frac{D_0 h^2 / 2}{K_t + K_b + D_0 h^2 / 4}, \quad K_t \text{ when only the top of the pier turns}",
+            r"K_t = \frac{4 E I}{h_n (1 + \beta_v)} \left[1 + \frac{\beta_v}{4} + \frac{3 l_c}{h_n} \left(1 + \frac{l_c}{h_n}\right)\right]",
+            r"\Delta u = \frac{V}{D}, \quad M_c = \frac{V h_n}{2}, \quad M_j = \frac{V h}{2}",
+        ],
+    },
     "mechanical/R-5304": {
         "group": "concrete-walls",
         "slug": "r-5304-frame-wall-interaction",
@@ -4767,6 +4824,25 @@ CONCRETES = {
             r"A_{sh} = \frac{l_z b_w \gamma \sigma_x}{f_y}",
             r"l_z = 0.2\, l_n",
             r"\gamma = \gamma_{RE} = 0.85 \text{ with earthquake, otherwise } 1",
+        ],
+    },
+    "mechanical/R-5408": {
+        "group": "concrete-tall",
+        "slug": "r-5408-outrigger-levels",
+        "featured_case": "R-5408-V1",
+        "guidance": (
+            "Use this in the first design of a tall building with a core. It shows how much one or two "
+            "outriggers help, and at which height they help most."
+        ),
+        "formulas_latex": [
+            r"S = \frac{1}{E I}, \quad S_1 = \frac{2}{E_c A_c d^2}, \quad x = H - z",
+            r"\sum_j M_j (S + S_1) (H - \max(x_i, x_j)) + s_o M_i = S \theta_i",
+            r"\theta_i = \frac{w (H^3 - x_i^3)}{6} \text{ (uniform)}, \quad w \left(\frac{H^3 - x_i^3}{6} - \frac{H^4 - x_i^4}{24 H}\right) \text{ (triangle)}",
+            r"\Delta_0 = \frac{w H^4 S}{8} \text{ (uniform)}, \quad \frac{11 w H^4 S}{120} \text{ (triangle)}",
+            r"\Delta = \Delta_0 - \frac{S}{2} \sum M_i (H^2 - x_i^2)",
+            r"M_0 = \frac{w H^2}{2} \text{ (uniform)}, \; \frac{w H^2}{3} \text{ (triangle)}, \quad M_b = M_0 - \sum M_i",
+            r"N = \frac{\sum M_i}{d}, \quad N_1 = \frac{M_1}{d}",
+            r"z_{opt}: \; \Delta \text{ with one outrigger is smallest}",
         ],
     },
     "mechanical/R-5501": {
@@ -6229,6 +6305,24 @@ CONCRETES = {
             r"0.40 \le r_{con} = \frac{\sigma_{con}}{f_{ptk}} \le 0.60 \; (0.65)",
         ],
     },
+    "mechanical/R-7403": {
+        "group": "concrete-prestress",
+        "slug": "r-7403-external-tendon-vibration",
+        "featured_case": "R-7403-V1",
+        "guidance": (
+            "Use this for tendons that run outside the concrete, for example in a box girder bridge. It tells "
+            "how far apart the holders may be."
+        ),
+        "formulas_latex": [
+            r"f_0 = \frac{1}{2 L} \sqrt{\frac{T}{m}}, \quad \xi = L \sqrt{\frac{T}{EI}}",
+            r"\text{hinged: } f_1 = f_0 \sqrt{1 + \left(\frac{\pi}{\xi}\right)^2}, \quad f_2 = 2 f_0 \sqrt{1 + \left(\frac{2 \pi}{\xi}\right)^2}",
+            r"\text{fixed: } f_{1, 2} = \frac{\alpha \beta}{2 \pi L^2} \sqrt{\frac{EI}{m}}, \quad \beta^2 = \alpha^2 + \xi^2",
+            r"\text{fixed: } \tan\frac{\alpha_1}{2} = -\frac{\beta_1}{\alpha_1} \tanh\frac{\beta_1}{2}, \quad \tan\frac{\alpha_2}{2} = \frac{\alpha_2}{\beta_2} \tanh\frac{\beta_2}{2}",
+            r"p_f = \left|\frac{f_1}{f_s} - 1\right|",
+            r"L_f: \; f_1(L_f) = f_s (1 + p)",
+            r"L_{max} = \min(L_f,\; 8 \text{ m or } 12 \text{ m})",
+        ],
+    },
     "mechanical/R-7404": {
         "group": "concrete-prestress",
         "slug": "r-7404-fibre-tendon-beam",
@@ -6642,6 +6736,27 @@ CONCRETES = {
             r"V_1 = \frac{V_d}{2}, \quad V_1 = V_d \text{ if one bearing carries all}",
             r"H_{1x} = \frac{\gamma_E F_{Ehk}}{2}, \quad V_{1x} = \frac{V_d}{2} + \gamma_E F_{Ehk} \frac{y_c - y_1}{s_b}",
             r"M_e = V_d e",
+        ],
+    },
+    "mechanical/R-8204": {
+        "group": "concrete-precast",
+        "slug": "r-8204-sandwich-ties",
+        "featured_case": "R-8204-V1",
+        "guidance": (
+            "Use this to see if simple pins can hold the outer layer of an insulated wall panel. The sag and "
+            "the temperature often decide, not the strength."
+        ),
+        "formulas_latex": [
+            r"G = \gamma_G \gamma_c t_o B H, \quad W = \gamma_w w_k B H",
+            r"s_c = t_i + 2 e_x, \quad F_h = \frac{G (t_i + t_o)}{2 h_r}",
+            r"N_t = \frac{W}{n} + \frac{F_h}{n_t}",
+            r"u = \alpha_c \left|\Delta T\right| r_m",
+            r"M_t = \frac{G s_c}{2 n} + \frac{6 E_t I u}{s_c^2}, \quad I = \frac{\pi d^4}{64}",
+            r"V_t = \frac{G}{n} + \frac{12 E_t I u}{s_c^3}",
+            r"s = \frac{G s_c^3}{12 n E_t I}",
+            r"\sigma = \frac{4 N_t}{\pi d^2} + \frac{M_t d}{2 I}, \quad \eta = \frac{\sigma}{f_d}",
+            r"\eta_k = \frac{F_h / n_t}{\pi^2 E_t I / s_c^2}",
+            r"p_A = \frac{n \pi d^2}{4 B H}, \quad \eta_a = \frac{N_t}{N_{Rd}}",
         ],
     },
     "mechanical/R-8206": {
@@ -7237,6 +7352,25 @@ CONCRETES = {
             r"A_p = \frac{N_p}{f_y}, \quad A_m = \frac{N_m}{f_y}, \quad n_h = N_m \cos \alpha",
         ],
     },
+    "mechanical/R-9003": {
+        "group": "concrete-shells",
+        "slug": "r-9003-pyramid-hopper",
+        "featured_case": "R-9003-V1",
+        "guidance": (
+            "Use this for coal bunkers and other rectangular silos with a steep pyramid at the bottom. It "
+            "gives the pulls in the walls and in the sloping plates."
+        ),
+        "formulas_latex": [
+            r"S_a = \frac{p_b b_{nh} \sin\alpha_a}{2}, \quad S_b = \frac{p_a a_{nh} \sin\alpha_b}{2}",
+            r"p_a = \gamma_Q p_v \left(\cos^2\alpha_a + k \sin^2\alpha_a\right) + \gamma_G \gamma_c t \cos\alpha_a, \quad p_b \text{ with } \alpha_b",
+            r"k = \tan^2\left(45^\circ - \frac{\varphi}{2}\right)",
+            r"N_{inca} = \frac{G_2}{2 (a_h + b_h) \sin\alpha_a}, \quad a_h = a_{nh} + \frac{t}{\sin\alpha_b}, \; b_h = b_{nh} + \frac{t}{\sin\alpha_a}",
+            r"N_v = \frac{G_1}{2 (a + b)}, \quad a = a_n + t, \; b = b_n + t",
+            r"N_{ha} = \frac{\gamma_Q p_h b_n}{2}, \quad N_{hb} = \frac{\gamma_Q p_h a_n}{2}",
+            r"N_t = \frac{c}{2} \left(\frac{a N_v}{\sin\alpha_a} + \frac{b N_v}{\sin\alpha_b}\right)",
+            r"A_{s1} = \frac{\max(S_a, S_b)}{f_y}, \quad A_{s2} = \frac{\max(N_{inca}, N_{incb})}{f_y}",
+        ],
+    },
     "mechanical/R-9004": {
         "group": "concrete-shells",
         "slug": "r-9004-silo-pressures",
@@ -7255,6 +7389,79 @@ CONCRETES = {
             r"\rho = \frac{d_n}{4} \quad \text{or} \quad \frac{a_n b_n}{2 (a_n + b_n)}",
             r"p_n = (\cos^2 \alpha + k \sin^2 \alpha) \, p_v",
             r"p_h = \lambda_k \gamma s \quad \text{(heap above the wall, } \lambda_k \text{ from C.2.1 or C.2.4)}",
+        ],
+    },
+    "mechanical/R-9005": {
+        "group": "concrete-shells",
+        "slug": "r-9005-side-discharge",
+        "featured_case": "R-9005-V1",
+        "guidance": (
+            "Use this when the outlet of a silo lies near its wall. The goods then flow down one side, and "
+            "the wall is pressed unevenly."
+        ),
+        "formulas_latex": [
+            r"p_{ha} = 2 p_{hf} - p_{hc}",
+            r"p_{hc} = K \gamma z_{oc} \left(1 - e^{-z / z_{oc}}\right), \quad z_{oc} = \frac{A_c}{K (U_w \mu + U_s \tan\varphi)}",
+            r"p_{hf} = \frac{\gamma \rho}{\mu} \left(1 - e^{-\mu K z / \rho}\right), \quad \rho = \frac{d_n}{4}",
+            r"e_c = r \left(\eta (1 - n) + (1 - \eta) \sqrt{1 - n}\right), \quad \eta = \frac{\mu}{\tan\varphi}, \; n = \frac{r_c}{r}",
+            r"\cos\theta_c = \frac{r^2 + e_c^2 - r_c^2}{2 r e_c}, \quad \sin\psi = \frac{r \sin\theta_c}{r_c}",
+            r"U_w = 2 \theta_c r, \quad U_s = 2 r_c (\pi - \psi)",
+            r"A_c = (\pi - \psi) r_c^2 + \theta_c r^2 - r r_c \sin(\psi - \theta_c)",
+            r"p_{wf} = \mu p_{hf}, \quad p_{wc} = \mu p_{hc}, \quad p_{wa} = \mu p_{ha}",
+        ],
+    },
+    "mechanical/R-9006": {
+        "group": "concrete-shells",
+        "slug": "r-9006-silo-wall-temperature",
+        "featured_case": "R-9006-V1",
+        "guidance": (
+            "Use this for silos with hot cement or clinker, and for grain silos in the sun. It gives the "
+            "moment that bends the wall in both directions."
+        ),
+        "formulas_latex": [
+            r"T_D = \frac{T_s - T_a}{R_0} \cdot \frac{h}{\lambda_2}",
+            r"R_0 = \frac{1}{\alpha_i} + \frac{h_1}{\lambda_1} + \frac{h}{\lambda_2} + \frac{1}{\alpha_k}",
+            r"t_\varphi = 0.5\, \Delta T_a \cos\varphi",
+            r"\sigma_{max} = \frac{k_1 \alpha_t \Delta T E}{2 (1 - \mu_c)}",
+            r"M_z = \frac{\sigma_{max} h^2}{6} \text{ in both directions}",
+            r"p_c = k_2 \alpha_t \Delta T_m E h",
+            r"\eta = \frac{\sigma_{max}}{f_{tk}}",
+        ],
+    },
+    "mechanical/R-9007": {
+        "group": "concrete-shells",
+        "slug": "r-9007-prestressed-silo-wall",
+        "featured_case": "R-9007-V1",
+        "guidance": (
+            "Use this for large cement or coal silos with tendons around the wall. It checks the strength and "
+            "the tension that is left in the concrete."
+        ),
+        "formulas_latex": [
+            r"N_k = \frac{p_h d_n}{2}, \quad N_d = \gamma_Q N_k",
+            r"N_u = f_{py} A_p + f_y A_s, \quad \eta = \frac{N_d}{N_u}",
+            r"\lambda = \frac{f_{py} A_p}{f_{py} A_p + f_y A_s}",
+            r"\sigma_{ck} = \frac{N_k}{A_0}, \quad A_0 = A_n + \frac{E_p}{E_c} A_p, \quad A_n = t - A_s - A_p + \frac{E_s}{E_c} A_s",
+            r"\sigma_{pc} = \frac{\sigma_{pe} A_p}{A_n}",
+            r"\sigma_n = \sigma_{ck} - \sigma_{pc} \le 0 \text{ (full)}, \; \le f_{tk} \text{ (limited)}",
+            r"A_{p1} = \frac{N_d - f_y A_s}{f_{py}}, \quad A_{p2} = \frac{(\sigma_{ck} - \sigma_{lim}) A_n}{\sigma_{pe}}, \quad \sigma_{lim} = 0 \text{ or } f_{tk}",
+        ],
+    },
+    "mechanical/R-9008": {
+        "group": "concrete-shells",
+        "slug": "r-9008-star-silo",
+        "featured_case": "R-9008-V1",
+        "guidance": (
+            "Use this when the space between a group of round silos is also filled with goods. The walls then "
+            "bend the wrong way."
+        ),
+        "formulas_latex": [
+            r"\text{two rows: } M_A = \frac{p (d_n + 2t)(d_n + t) \sin\theta}{4} \left(1 - \frac{\sin\theta}{\theta}\right), \; M_B, M_C \text{ with } \cos\theta, \cos\alpha_1 \text{ for } 1",
+            r"\text{two rows: } F_A = \frac{p (d_n + 2t)}{2} (1 - \sin\theta), \; F_B = \frac{p (d_n + 2t)}{2} (1 - \sin\theta \cos\theta)",
+            r"\text{three rows: } M_A = -0.0352\, p (d_n + t)^2, \quad M_D = 0.0683\, p (d_n + t)^2",
+            r"\text{three rows: } M_B = (0.3183 - 0.3535 \cos\theta)\, p (d_n + t)^2",
+            r"\text{three rows: } F_A = -0.7071\, p (d_n + t), \quad F_B = F_A \cos\theta, \quad F_D = -0.5\, p (d_n + t)",
+            r"\text{three rows: } V_B = 0.7071\, p (d_n + t) \sin\theta, \quad V_D = 0.5\, p (d_n + t)",
+            r"p = \gamma_Q p_h, \quad A_s = \frac{f_c h_0}{f_y} \left(1 - \sqrt{1 - \frac{2 M_{max}}{f_c h_0^2}}\right), \quad h_0 = t - a_s",
         ],
     },
     "mechanical/R-9101": {
@@ -7432,6 +7639,81 @@ CONCRETES = {
             r"M_{bx} = p_L r_a^2 \left( \frac{\theta_c \cos \theta_x}{\sin \theta_c} - 1 \right), \quad T_{bx} = p_L r_a^2 \left( \frac{\theta_c \sin \theta_x}{\sin \theta_c} - \theta_x \right)",
             r"T_{max} \text{ at } \cos \theta_m = \frac{\sin \theta_c}{\theta_c}",
             r"V = \frac{p_L r_a \pi}{n}, \quad R = 2 V, \quad N_{ba} = n_h r_a",
+        ],
+    },
+    "mechanical/R-9305": {
+        "group": "concrete-shells",
+        "slug": "r-9305-double-curved-shell",
+        "featured_case": "R-9305-V1",
+        "guidance": (
+            "Use this for a wide roof that is curved in both directions, for example over a hall. It gives "
+            "the forces that decide its thickness, its edge bars and its corner bars."
+        ),
+        "formulas_latex": [
+            r"\kappa_1 = \frac{8 f_a}{a^2}, \quad \kappa_2 = \frac{8 f_b}{b^2}",
+            r"\kappa_1 n_1 + \kappa_2 n_2 = -q_z, \quad n_1 = \phi_{yy}, \; n_2 = \phi_{xx}, \; v = -\phi_{xy}, \quad \phi = 0 \text{ on all edges}",
+            r"C_1 = 0.76 \sqrt{\frac{t}{\kappa_2}}, \quad C_2 = 0.76 \sqrt{\frac{t}{\kappa_1}}, \quad \frac{a}{C_1}, \frac{b}{C_2} \ge 9",
+            r"m_1 = \frac{q_z C_1^2}{2} e^{-\xi} \sin\xi, \; \xi = \frac{\pi}{4}, \quad m_2 \text{ with } C_2",
+            r"v_{v1} = \frac{q_z C_1}{2}, \quad v_{v2} = \frac{q_z C_2}{2}",
+            r"v_{ct} = \frac{2 q_z}{\pi \kappa_1 \kappa_2} \left[\frac{\kappa_1 + \kappa_2}{2} \left(\ln\sqrt{\frac{8 t}{\sqrt{3 \kappa_1 \kappa_2}\, (a^2 + b^2)}} - 0.5772\right) + \frac{\kappa_1 - \kappa_2}{2} \cdot \frac{a^2 - b^2}{a^2 + b^2}\right]",
+            r"m_t = \frac{q_z t}{4 \sqrt{3 \kappa_1 \kappa_2}}",
+            r"N_b = \int_0^{b/2} v\, dy \text{ at } x = 0, \quad N_a = \int_0^{a/2} v\, dx \text{ at } y = \frac{b}{2}",
+        ],
+    },
+    "mechanical/R-9306": {
+        "group": "concrete-shells",
+        "slug": "r-9306-barrel-shell",
+        "featured_case": "R-9306-V1",
+        "guidance": (
+            "Use this for a first design of long barrel roofs. The curved plate and its edge beams work "
+            "together like one large beam."
+        ),
+        "formulas_latex": [
+            r"r_s = \frac{B^2 / 4 + f^2}{2 f}, \quad \sin\varphi_c = \frac{B}{2 r_s}, \quad c = r_s \cos\varphi_c",
+            r"A = 2 r_s t \varphi_c + 2 b_e h_e",
+            r"A z_0 = 2 r_s^2 t \sin\varphi_c - 2 r_s t \varphi_c c - b_e h_e^2",
+            r"I = r_s^3 t \left(\varphi_c + \frac{\sin 2\varphi_c}{2}\right) - 4 c r_s^2 t \sin\varphi_c + 2 r_s t \varphi_c c^2 + \frac{2 b_e h_e^3}{3} - A z_0^2",
+            r"M = \frac{q l^2}{8}, \quad V = \frac{q l}{2}",
+            r"\sigma = \frac{M (f - z_0)}{I} \le \frac{0.075 E_c t}{r_s}, \quad \sigma_t = \frac{M (z_0 + h_e)}{I}",
+            r"T = \frac{M S}{I}, \quad S = 2 r_s t \left(r_s \sin\varphi_0 - (z_0 + c) \varphi_0\right), \quad \cos\varphi_0 = \frac{z_0 + c}{r_s}",
+            r"A_s = \frac{T}{f_y}, \quad v = \frac{V S}{2 I}, \quad \tau = \frac{v}{t}",
+            r"w = \frac{5 k_q q l^4}{384 E_c I}",
+        ],
+    },
+    "mechanical/R-9307": {
+        "group": "concrete-shells",
+        "slug": "r-9307-shell-temperature",
+        "featured_case": "R-9307-V1",
+        "guidance": (
+            "Use this for shell roofs in places with hot summers and cold winters. It shows how much the "
+            "supports hold the edge, and what that costs in bars."
+        ),
+        "formulas_latex": [
+            r"T_1 = \pm 0.6 (T_s - T_w), \quad T_2 = T_e - T_i",
+            r"m = \frac{D \alpha_c T_2}{t}, \quad D = \frac{E_c t^3}{12 (1 - \nu^2)}",
+            r"n_{max} = c_t E_c t \alpha_c T_1",
+            r"m_{max} = c_t \frac{\sqrt{3}}{18} E_c t^2 \alpha_c T_1 \text{ (hinged edge)}, \quad c_t \frac{\sqrt{3}}{6} E_c t^2 \alpha_c T_1 \text{ (fixed edge)}",
+            r"c_t = \frac{0.7}{1 + \dfrac{2 H^3 A}{3 I l}} \text{ for a straight edge on columns}",
+            r"c_t = \frac{0.7}{1 + \dfrac{2 \pi H^3 A}{3 n I r_r}} \text{ for a ring on columns}",
+            r"c_t = 0 \text{ sliding}, \; 0.35 \text{ masonry}, \; 0.7 \text{ foundation}",
+            r"C = 0.76 \sqrt{r_s t}, \quad s_e = 3 C",
+        ],
+    },
+    "mechanical/R-9308": {
+        "group": "concrete-shells",
+        "slug": "r-9308-hypar-shell",
+        "featured_case": "R-9308-V1",
+        "guidance": (
+            "Use this for umbrella roofs and hipped roofs made of hypar units. The whole shell has one shear "
+            "force, so the check is short."
+        ),
+        "formulas_latex": [
+            r"z = \frac{f x y}{a b}, \quad c = \frac{f}{a b}",
+            r"v = \frac{q}{2 c} = \frac{q a b}{2 f}",
+            r"\sigma = \frac{v}{t}, \quad \eta = \frac{\sigma}{f_c}, \quad \eta_t = \frac{\sigma}{f_t}",
+            r"N_a = m_e v \sqrt{a^2 + f^2}, \quad N_b = m_e v \sqrt{b^2 + f^2}, \quad m_e = 1 \text{ outer}, \; 2 \text{ shared}",
+            r"A_x = A_d = \frac{v}{f_y}, \quad A_e = \frac{\max(N_a, N_b)}{f_y}",
+            r"Q = q a b",
         ],
     },
     "mechanical/R-9402": {
@@ -7893,6 +8175,7 @@ CONCRETE_SYMBOLS = {
     "K_c2": r"K_{c2}",
     "K_ec": r"K_{ec}",
     "K_φ": r"K_{\varphi}",
+    "L_max": r"L_{max}",
     "L_ups": r"L_{ups}",
     "M_00": r"M_{00}",
     "M_01": r"M_{01}",
@@ -8001,6 +8284,7 @@ CONCRETE_SYMBOLS = {
     "M_nc": r"M_{nc}",
     "M_neg": r"M_{neg}",
     "M_nm": r"M_{nm}",
+    "M_nmax": r"M_{nmax}",
     "M_ns": r"M_{ns}",
     "M_o1": r"M_{o1}",
     "M_o2": r"M_{o2}",
@@ -8049,6 +8333,10 @@ CONCRETE_SYMBOLS = {
     "N_Rd": r"N_{Rd}",
     "N_ba": r"N_{ba}",
     "N_bal": r"N_{bal}",
+    "N_ha": r"N_{ha}",
+    "N_hb": r"N_{hb}",
+    "N_inca": r"N_{inca}",
+    "N_incb": r"N_{incb}",
     "N_max": r"N_{max}",
     "N_p0": r"N_{p0}",
     "N_p2": r"N_{p2}",
@@ -8174,6 +8462,7 @@ CONCRETE_SYMBOLS = {
     "a_lim": r"a_{lim}",
     "a_max": r"a_{max}",
     "a_min": r"a_{min}",
+    "a_nh": r"a_{nh}",
     "a_nom": r"a_{nom}",
     "a_p2": r"a_{p2}",
     "a_req": r"a_{req}",
@@ -8199,6 +8488,7 @@ CONCRETE_SYMBOLS = {
     "b_fi": r"b_{fi}",
     "b_max": r"b_{max}",
     "b_min": r"b_{min}",
+    "b_nh": r"b_{nh}",
     "b_req": r"b_{req}",
     "b_sp": r"b_{sp}",
     "c_AB": r"c_{AB}",
@@ -8380,6 +8670,7 @@ CONCRETE_SYMBOLS = {
     "l_lE": r"l_{lE}",
     "l_lim": r"l_{lim}",
     "l_min": r"l_{min}",
+    "l_n1": r"l_{n1}",
     "l_n2": r"l_{n2}",
     "l_nu": r"l_{nu}",
     "l_pt": r"l_{pt}",
@@ -8422,6 +8713,7 @@ CONCRETE_SYMBOLS = {
     "m_φ": r"m_{\varphi}",
     "n_max": r"n_{max}",
     "n_min": r"n_{min}",
+    "n_Δ": r"n_{\Delta}",
     "n_θ": r"n_{\theta}",
     "n_θa": r"n_{\theta a}",
     "n_φ": r"n_{\varphi}",
@@ -8429,10 +8721,17 @@ CONCRETE_SYMBOLS = {
     "p_1m": r"p_{1m}",
     "p_2e": r"p_{2e}",
     "p_2m": r"p_{2m}",
+    "p_ha": r"p_{ha}",
+    "p_hc": r"p_{hc}",
+    "p_hf": r"p_{hf}",
     "p_max": r"p_{max}",
     "p_min": r"p_{min}",
     "p_v1": r"p_{v1}",
     "p_v2": r"p_{v2}",
+    "p_wa": r"p_{wa}",
+    "p_wc": r"p_{wc}",
+    "p_wf": r"p_{wf}",
+    "p_Δ": r"p_{\Delta}",
     "q_Ed": r"q_{Ed}",
     "q_max": r"q_{max}",
     "r_c2": r"r_{c2}",
@@ -8450,6 +8749,7 @@ CONCRETE_SYMBOLS = {
     "s_cr": r"s_{cr}",
     "s_cu": r"s_{cu}",
     "s_end": r"s_{end}",
+    "s_lim": r"s_{lim}",
     "s_max": r"s_{max}",
     "s_min": r"s_{min}",
     "s_rm": r"s_{rm}",
@@ -8464,6 +8764,7 @@ CONCRETE_SYMBOLS = {
     "t_req": r"t_{req}",
     "t_rmin": r"t_{rmin}",
     "t_sp": r"t_{sp}",
+    "t_φ": r"t_{\varphi}",
     "u_de": r"u_{de}",
     "u_ext": r"u_{ext}",
     "u_int": r"u_{int}",
@@ -8473,9 +8774,12 @@ CONCRETE_SYMBOLS = {
     "v_Rd": r"v_{Rd}",
     "v_Rdc": r"v_{Rdc}",
     "v_RdcH": r"v_{RdcH}",
+    "v_ct": r"v_{ct}",
     "v_ext": r"v_{ext}",
     "v_int": r"v_{int}",
     "v_max": r"v_{max}",
+    "v_v1": r"v_{v1}",
+    "v_v2": r"v_{v2}",
     "w_Cl": r"w_{Cl}",
     "w_Clmax": r"w_{Clmax}",
     "w_amax": r"w_{amax}",
@@ -8492,11 +8796,17 @@ CONCRETE_SYMBOLS = {
     "y_p2": r"y_{p2}",
     "y_s2": r"y_{s2}",
     "z_max": r"z_{max}",
+    "z_oc": r"z_{oc}",
+    "z_opt": r"z_{opt}",
     "Δ": r"\Delta",
     "Δ H": r"\Delta H",
     "Δ L": r"\Delta L",
     "Δ Q": r"\Delta Q",
     "Δ T": r"\Delta T",
+    "Δ T_a": r"\Delta T_a",
+    "Δ T_m": r"\Delta T_m",
+    "Δ p": r"\Delta p",
+    "Δ u": r"\Delta u",
     "Δ λ": r"\Delta \lambda",
     "Δ μ": r"\Delta \mu",
     "Δ ρ": r"\Delta \rho",
@@ -8520,6 +8830,7 @@ CONCRETE_SYMBOLS = {
     "ΔT_h": r"\Delta T_h",
     "ΔT_s": r"\Delta T_s",
     "ΔT_st": r"\Delta T_{st}",
+    "Δ_0": r"\Delta_0",
     "Δ_1": r"\Delta_1",
     "Δ_2": r"\Delta_2",
     "Δ_3": r"\Delta_3",
@@ -8529,6 +8840,7 @@ CONCRETE_SYMBOLS = {
     "Δ_i": r"\Delta_i",
     "Δ_k": r"\Delta_k",
     "Δ_l": r"\Delta_l",
+    "Δ_opt": r"\Delta_{opt}",
     "Δ_s": r"\Delta_s",
     "Δ_u": r"\Delta_u",
     "Δ_x": r"\Delta_x",
@@ -8588,6 +8900,8 @@ CONCRETE_SYMBOLS = {
     "α_e": r"\alpha_e",
     "α_g": r"\alpha_g",
     "α_h": r"\alpha_h",
+    "α_i": r"\alpha_i",
+    "α_k": r"\alpha_k",
     "α_l": r"\alpha_l",
     "α_lcc": r"\alpha_{lcc}",
     "α_lct": r"\alpha_{lct}",
@@ -8624,6 +8938,7 @@ CONCRETE_SYMBOLS = {
     "β_t": r"\beta_t",
     "β_t0": r"\beta_{t0}",
     "β_u": r"\beta_u",
+    "β_v": r"\beta_v",
     "γ": r"\gamma",
     "γ'_f": r"\gamma '_f",
     "γ_0": r"\gamma_0",
@@ -8772,6 +9087,7 @@ CONCRETE_SYMBOLS = {
     "η_μ": r"\eta_{\mu}",
     "θ": r"\theta",
     "θ'": r"\theta '",
+    "θ_0": r"\theta_0",
     "θ_1": r"\theta_1",
     "θ_2": r"\theta_2",
     "θ_3": r"\theta_3",
@@ -8792,10 +9108,14 @@ CONCRETE_SYMBOLS = {
     "θ_t": r"\theta_t",
     "θ_x": r"\theta_x",
     "κ": r"\kappa",
+    "κ_1": r"\kappa_1",
+    "κ_2": r"\kappa_2",
     "κ_cr": r"\kappa_{cr}",
     "κ_u": r"\kappa_u",
     "λ": r"\lambda",
     "λ_0": r"\lambda_0",
+    "λ_1": r"\lambda_1",
+    "λ_2": r"\lambda_2",
     "λ_3": r"\lambda_3",
     "λ_Np": r"\lambda_{Np}",
     "λ_b": r"\lambda_b",
@@ -8819,6 +9139,7 @@ CONCRETE_SYMBOLS = {
     "λ_α": r"\lambda_{\alpha}",
     "μ": r"\mu",
     "μ_N": r"\mu_N",
+    "μ_c": r"\mu_c",
     "μ_fi": r"\mu_{fi}",
     "μ_l": r"\mu_l",
     "μ_lim": r"\mu_{lim}",

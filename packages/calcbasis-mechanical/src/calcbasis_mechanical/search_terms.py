@@ -2833,6 +2833,10 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     ),
     "mechanical/R-2808": ("probable flexural strength Mpr 1.25 fy beam hoops 21.3", "ACI 21.3 梁 Mpr 1.25fy 箍筋"),
     "mechanical/R-2902": ("band beam wider than its column", "宽扁梁截面尺寸"),
+    "mechanical/R-2903": (
+        "bow girder built in at both ends uniform load torsional moment",
+        "平面圆弧曲梁 两端固定 弯扭耦合 内力",
+    ),
     "mechanical/R-2904": ("beam over a door with a canopy", "雨篷梁计算"),
     "mechanical/R-2906": (
         "混凝土吊车梁 钢筋疲劳",
@@ -2924,6 +2928,10 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/R-3501": ("concrete stair slab", "板式楼梯配筋"),
     "mechanical/R-3502": ("stair on two side beams", "梁式楼梯计算"),
     "mechanical/R-3503": ("stair slab and landing in one piece", "折板式楼梯计算"),
+    "mechanical/R-3504": (
+        "helicoidal staircase slab redundant mid span moment lateral force",
+        "两端固定螺旋板 径向弯矩 扭矩 水平推力",
+    ),
     "mechanical/R-3505": ("IS 456 staircase", "印度规范楼梯"),
     "mechanical/R-3508": (
         "雨篷倾覆",
@@ -3155,6 +3163,10 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "two walls joined by beams",
         "联肢墙内力",
     ),
+    "mechanical/R-5303": (
+        "rigid offset length 5.3.4 pier D value shear deformation",
+        "带刚域杆件 D值法 刚域长度 5.3.4",
+    ),
     "mechanical/R-5304": ("frame and wall share the side load over the height", "框剪协同工作"),
     "mechanical/R-5305": (
         "框剪结构 框架剪力调整",
@@ -3181,6 +3193,10 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/R-5406": (
         "frame-supported wall column strip stress sigma01 sigma02 sigma_xmax 10.2.22",
         "框支梁上部一层墙体 柱上墙体端部 0.2ln 10.2.22",
+    ),
+    "mechanical/R-5408": (
+        "outrigger restraining moment core rotation compatibility one or two levels",
+        "加强层 约束弯矩 顶点位移 框架-核心筒",
     ),
     "mechanical/R-5501": (
         "素混凝土墙 承载力 欧标",
@@ -3342,6 +3358,10 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/R-7306": ("unbonded tendon fps span depth ratio 35 ACI 18.7.2", "ACI 18.9 无粘结 最小粘结钢筋"),
     "mechanical/R-7307": ("joint shear between hollow core units", "空心板板缝抗剪"),
     "mechanical/R-7401": ("stress of external tendons at failure", "体外束应力设计值"),
+    "mechanical/R-7403": (
+        "external post-tensioning tendon natural frequency string stiffness 8 m",
+        "体外束自由长度 8m 固有频率 共振",
+    ),
     "mechanical/R-7404": (
         "FRP tendon beam balanced depth rupture creep reduction environment factor",
         "纤维增强复合材料筋 预应力 JGJ 369 界限受压区高度",
@@ -3394,6 +3414,10 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "世构体系 键槽长度 U形钢筋 JGJ 224",
     ),
     "mechanical/R-8203": ("earthquake load of a hanging concrete facade panel", "外挂墙板地震作用标准值"),
+    "mechanical/R-8204": (
+        "FRP pin connector precast sandwich panel sag temperature wind suction",
+        "FRP拉结件 不锈钢拉结件 外叶墙 竖向变形",
+    ),
     "mechanical/R-8206": ("AAC reinforced panel bending shear crack stiffness A5.0", "加气混凝土配筋板 A5.0 JGJ/T 17"),
     "mechanical/R-8301": ("lifting loads of a precast member", "预制构件脱模与吊装荷载"),
     "mechanical/R-8302": ("best lifting points of a precast member", "预制构件吊点位置"),
@@ -3491,7 +3515,27 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     ),
     "mechanical/R-9001": ("hoop tension in a concrete silo wall", "筒仓仓壁环向拉力配筋"),
     "mechanical/R-9002": ("bars of a concrete silo hopper", "混凝土漏斗壁配筋"),
+    "mechanical/R-9003": (
+        "pyramidal hopper horizontal tension inclined tension annex K",
+        "矩形浅仓 漏斗壁 水平拉力 斜向拉力 附录K",
+    ),
     "mechanical/R-9004": ("deep and shallow silo pressures with emptying factors", "深仓浅仓贮料压力修正系数"),
+    "mechanical/R-9005": (
+        "pipe flow channel eccentric outlet edge pressure annex B",
+        "偏心卸料 流道半径 流道边缘压力 附录B",
+    ),
+    "mechanical/R-9006": (
+        "thermal gradient silo wall stored material temperature seasonal",
+        "仓壁内外温差 季节温差 贮料温度",
+    ),
+    "mechanical/R-9007": (
+        "post-tensioned silo wall crack class prestress ratio 5.3.5",
+        "预应力度 裂缝控制等级 筒仓仓壁 5.3.5",
+    ),
+    "mechanical/R-9008": (
+        "interstitial bin grouped circular silos arc moment annex G",
+        "星仓 两排 三排 仓壁内力 附录G",
+    ),
     "mechanical/R-9101": ("round tank wall, hoop pull and moment", "圆形水池池壁内力"),
     "mechanical/R-9102": ("rectangular tank wall moments", "矩形水池池壁弯矩"),
     "mechanical/R-9103": ("wet inside and dry outside wall of a water tank", "池壁湿差当量温差弯矩"),
@@ -3507,6 +3551,13 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "circular beam on evenly spaced columns",
         "圆形曲梁内力计算",
     ),
+    "mechanical/R-9305": (
+        "translational shell corner shear edge moment curvature kappa",
+        "双曲扁壳 角点剪力 边缘弯矩 曲率 6.2.3",
+    ),
+    "mechanical/R-9306": ("cylindrical shell edge beam buckling stress 0.075 Et/r", "圆柱面长壳 边梁 稳定应力 7.1.4"),
+    "mechanical/R-9307": ("thermal edge force shell support restraint factor c_t", "壳体温度作用 约束系数 3.7"),
+    "mechanical/R-9308": ("saddle shell straight edges qab/2f edge member force", "双曲抛物面扭壳 边梁轴力 伞形"),
     "mechanical/R-9402": (
         "箱形涵洞内力",
         "forces in a box culvert",
