@@ -8890,7 +8890,7 @@ CATALOG_CHANGES = {
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
     ],
     "mechanical/M-4509": [
-        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
     ],
     "mechanical/M-4601": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 474},

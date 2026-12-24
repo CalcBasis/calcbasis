@@ -5307,6 +5307,66 @@ _PLANNED = (
         keywords=("minimum permissible film thickness", "h_lim plain bearing", "ISO 7902-3", "DIN 31652-3", "transition to mixed friction film thickness", "bearing waviness", "allowable oil film thickness", "许用最小油膜厚度", "滑动轴承油膜厚度限值", "最小油膜厚度许用值", "轴承表面波纹度",),
         related=("mechanical/M-3304", "mechanical/M-3306", "mechanical/M-3307",),
     ),
+    PlannedCalculation(
+        id="mechanical/M-2021",
+        name="Shaft system check: shaft fatigue, bearing life and key from one set of loads",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "A shaft with one gear, two rolling bearings and a coupling end: gear forces, bearing reactions, fatigue and yield safety of all sections, life of both bearings, key pressure, and the torque that the weakest part allows."
+        ),
+        methods=("own statics, NASA RP-1123 shaft fatigue, ISO 281 bearing life and key pressure",),
+        keywords=("shaft system", "shaft design check", "gear shaft", "shaft with bearings and key", "gearbox shaft", "weakest part of a shaft", "轴系校核", "轴系设计", "轴、轴承和键", "齿轮轴校核", "减速器轴", "轴承寿命",),
+        related=("mechanical/M-2003", "mechanical/M-2007", "mechanical/M-3005", "mechanical/M-3101", "mechanical/M-2205", "mechanical/M-1301",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4509",
+        name="Spiral bevel gears: scuffing by the flash temperature (DNV 41.2)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Flash temperature along the path of contact of a spiral bevel gear pair, tooth and contact temperature, the scuffing temperature from the FZG load stage of the oil, and the safety against scuffing."
+        ),
+        methods=("DNV Classification Notes 41.2, flash temperature of bevel gears",),
+        keywords=("bevel gear scuffing", "spiral bevel gear scoring", "flash temperature bevel gear", "ISO/TR 13989", "ISO/TS 10300-20", "DNV classification note 41.2", "FZG load stage", "scuffing temperature", "锥齿轮胶合", "弧齿锥齿轮胶合", "螺旋锥齿轮闪温", "伞齿轮胶合强度", "锥齿轮闪温法",),
+        related=("mechanical/M-4506", "mechanical/M-4507", "mechanical/M-4401", "mechanical/M-4502", "mechanical/M-1419",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4607",
+        name="Wear rating of a worm gear pair (AGMA 6034)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Allowable output torque, output power and input power of a cylindrical worm gear pair with a bronze wheel and a hardened steel worm by the wear rating of ANSI/AGMA 6034, with friction loss and efficiency."
+        ),
+        methods=("AGMA 6034 wear rating of worm gears with size, ratio and velocity factors",),
+        keywords=("AGMA 6034", "worm gear rating", "worm gear power rating", "worm gear torque capacity", "worm gearbox wear rating", "bronze worm wheel", "ratio correction factor", "worm gear efficiency AGMA", "蜗杆传动额定功率", "蜗轮磨损强度", "蜗轮许用转矩", "蜗杆减速器功率", "美标蜗杆",),
+        related=("mechanical/M-4601", "mechanical/M-4603", "mechanical/M-4604", "mechanical/M-4605",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4708",
+        name="Planetary gear set strength: pitting and tooth breakage of sun, planets and ring (DNV 41.2)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Contact and tooth root stress in both meshes of a planetary stage from the sun torque, with load sharing, planets bent both ways and the internal ring gear, the safety factors of all gears and the torque limit."
+        ),
+        methods=("DNV 41.2 flank and root rating of both meshes with load sharing",),
+        keywords=("planetary gear strength", "epicyclic gear rating", "planet gear bending", "ring gear strength", "sun gear pitting", "ISO 6336 planetary", "行星齿轮强度", "行星传动强度校核", "太阳轮接触强度", "行星轮弯曲强度", "内齿圈强度", "行星减速器",),
+        related=("mechanical/M-4703", "mechanical/M-4705", "mechanical/M-4702", "mechanical/M-4212", "mechanical/M-4213", "mechanical/M-4215",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-5406",
+        name="Fatigue life of a disc spring",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Number of load cycles of a disc spring (Belleville washer) between two deflections from the stresses at its lower face and the strength diagrams of DIN 2093, with the largest stroke for a required life."
+        ),
+        methods=("DIN 2092 stresses at the lower face and the fatigue diagrams of DIN 2093",),
+        keywords=("disc spring fatigue", "Belleville washer fatigue life", "Belleville spring cycles", "DIN 2093", "DIN EN 16983", "DIN EN 16984", "EN 16984", "disc spring endurance", "disc spring service life", "碟簧疲劳寿命", "碟形弹簧疲劳", "碟簧循环次数", "碟簧疲劳强度", "GB/T 1972",),
+        related=("mechanical/M-5401", "mechanical/M-5404", "mechanical/M-5407",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

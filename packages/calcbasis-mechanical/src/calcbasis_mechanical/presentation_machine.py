@@ -603,6 +603,57 @@ MACHINE_SYMBOLS = {
 }
 
 MACHINE = {
+    "mechanical/M-2021": {
+        "group": "shafts",
+        "slug": "m-2021-shaft-system-check",
+        "guidance": (
+            "Use this when a gear shaft has to be judged as a whole. From one torque it works out the gear "
+            "forces, the bearing loads, the fatigue safety of every section you list, the life of both "
+            "bearings and the pressure on the key, and tells which part limits the torque. For more than one "
+            "gear use mechanical/M-2003 and check the parts one by one. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-4509": {
+        "group": "bevel-worm-gears",
+        "slug": "m-4509-bevel-gear-scuffing",
+        "guidance": (
+            "Use this to check whether the oil film of a spiral bevel gear pair may break down under a peak "
+            "load. Get the tip reliefs from the gear maker, or give the crowning of the tools. The strength "
+            "against pitting and tooth breakage is in mechanical/M-4506 and mechanical/M-4507; cylindrical "
+            "gears are in mechanical/M-4401. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-4607": {
+        "group": "bevel-worm-gears",
+        "slug": "m-4607-agma-worm-gear-rating",
+        "guidance": (
+            "Use this for the torque and power that a worm gear pair with a bronze wheel can carry against "
+            "wear by the American method, for example to judge a gearbox from its main dimensions. Check "
+            "bending, worm deflection and heat separately with mechanical/M-4603, mechanical/M-4604 and "
+            "mechanical/M-4605. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-4708": {
+        "group": "gear-trains",
+        "slug": "m-4708-planetary-gear-strength",
+        "guidance": (
+            "Use this to rate a planetary stage as a whole: it checks the flanks and the tooth roots of sun, "
+            "planets and ring in one step, counts the load cycles from the speeds and allows for planets "
+            "that are bent both ways. Get the load factors from mechanical/M-4208 to mechanical/M-4210 and "
+            "the load sharing from mechanical/M-4705. Thin rims need mechanical/M-4215. It is part of the "
+            "hosted service."
+        ),
+    },
+    "mechanical/M-5406": {
+        "group": "springs",
+        "slug": "m-5406-disc-spring-fatigue-life",
+        "guidance": (
+            "Use this when a disc spring works between two loads, for example in a clutch, a brake or a "
+            "punch. It takes the stresses at the lower face at both deflections, finds the point that fails "
+            "first and reads the life from the strength diagram for the thickness. Deflections are those of "
+            "one disc. It is part of the hosted service."
+        ),
+    },
     "mechanical/M-3304": {
         "group": "plain-bearings",
         "slug": "m-3304-iso-7902-journal-bearing",
