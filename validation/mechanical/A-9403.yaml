@@ -1,0 +1,161 @@
+calculation: mechanical/A-9403
+cases:
+- id: A-9403-V1
+  title: Transom of 1.2 m
+  kind: hand_calculation
+  source: 2.0 mm is enough up to 1.2 m; 50/2.5 = 20 of 50.
+  inputs:
+    member: transom
+    material: 6063-T5
+    thickness:
+      value: 2.5
+      unit: mm
+    span:
+      value: 1200.0
+      unit: mm
+    width:
+      value: 50.0
+      unit: mm
+    edge: held
+  expect:
+    warnings:
+    - withdrawn_clause
+    results:
+      least_thickness:
+        value: 2.0
+        unit: mm
+        rel_tol: 1.0e-06
+      ratio:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_limit:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_width:
+        value: 125.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9403-V2
+  title: Mullion with a screw thread
+  kind: hand_calculation
+  source: Closed part 2.5 mm, but the screw has 4 mm.
+  inputs:
+    member: mullion
+    material: 6063-T6
+    thickness:
+      value: 3.0
+      unit: mm
+    wall: closed
+    screw_diameter:
+      value: 4.0
+      unit: mm
+  expect:
+    warnings:
+    - withdrawn_clause
+    - limit_exceeded
+    results:
+      least_thickness:
+        value: 4.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9403-V3
+  title: Limits against the elastic formula of the commentary
+  kind: cross_check
+  source: π·√(β·E/(12·(1 − ν²)·f)) with β = 0.425, f = 85.5 MPa for 6063-T5 gives 17.6, rounded down to 17.
+  inputs:
+    member: mullion
+    material: 6063-T5
+    thickness:
+      value: 3.0
+      unit: mm
+    wall: open
+    width:
+      value: 30.0
+      unit: mm
+    edge: free
+  expect:
+    warnings:
+    - withdrawn_clause
+    results:
+      ratio_limit:
+        value: 17.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 3.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-9403-V4
+  title: Steel mullion
+  kind: hand_calculation
+  source: 3.0 mm; both edges held 33 for Q345.
+  inputs:
+    member: mullion
+    material: Q345
+    thickness:
+      value: 4.0
+      unit: mm
+    width:
+      value: 100.0
+      unit: mm
+    edge: held
+  expect:
+    warnings:
+    - withdrawn_clause
+    results:
+      least_thickness:
+        value: 3.0
+        unit: mm
+        rel_tol: 1.0e-06
+      ratio_limit:
+        value: 33.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.757575758
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9403-B1
+  title: Width at the limit
+  kind: boundary
+  source: 13·3 = 39 mm.
+  inputs:
+    member: mullion
+    material: 6063A-T6
+    thickness:
+      value: 3.0
+      unit: mm
+    wall: open
+    width:
+      value: 39.0
+      unit: mm
+    edge: free
+  expect:
+    warnings:
+    - withdrawn_clause
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9403-R1
+  title: Aluminium transom without its span
+  kind: reject
+  source: span is missing.
+  inputs:
+    member: transom
+    material: 6061-T6
+    thickness:
+      value: 2.5
+      unit: mm
+  expect_error: missing_input

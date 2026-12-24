@@ -1,0 +1,266 @@
+calculation: mechanical/A-3203
+cases:
+- id: A-3203-V1
+  title: Round tube, R/t = 49
+  kind: published
+  source: Table 3.3.25 of the specification (6061-T6, buildings), rounded values. 39.3 − 2.7·7 = 20.4 ksi.
+  inputs:
+    section: round_tube
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+    radius:
+      value: 98.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 140.653049
+        unit: MPa
+        rel_tol: 0.005
+- id: A-3203-V2
+  title: Thin round tube, R/t = 100
+  kind: published
+  source: 'Table 3.3.25 of the specification (6061-T6, buildings), rounded values. Specification 10: 22.2 − 0.80·10
+    = 14.2 ksi.'
+  inputs:
+    section: round_tube
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+    radius:
+      value: 200.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 97.9055536
+        unit: MPa
+        rel_tol: 0.005
+      limit_second:
+        value: 81.0
+        unit: '1'
+        rel_tol: 0.005
+- id: A-3203-V3
+  title: Flat bar on edge
+  kind: published
+  source: 'Table 3.3.25 of the specification (6061-T6, buildings), rounded values. s = 10·√4 = 20: 40.5 − 0.93·20
+    = 21.9 ksi.'
+  inputs:
+    section: solid
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+    depth:
+      value: 100.0
+      unit: mm
+    thickness:
+      value: 10.0
+      unit: mm
+    length:
+      value: 400.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 150.995185
+        unit: MPa
+        rel_tol: 0.005
+- id: A-3203-V4
+  title: Slender flat bar
+  kind: published
+  source: 'Table 3.3.25 of the specification (6061-T6, buildings), rounded values. s² = 20²·9 = 3600: 11 400/3600
+    = 3.17 ksi.'
+  inputs:
+    section: solid
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+    depth:
+      value: 100.0
+      unit: mm
+    thickness:
+      value: 5.0
+      unit: mm
+    length:
+      value: 900.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 21.8333981
+        unit: MPa
+        rel_tol: 0.005
+- id: A-3203-V5
+  title: Bar from theory
+  kind: cross_check
+  source: M_cr = π·√(E·I_y·G·J)/L with J = d·t³/3 and G = 3·E/8, over 1.65.
+  inputs:
+    section: solid
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+    depth:
+      value: 100.0
+      unit: mm
+    thickness:
+      value: 5.0
+      unit: mm
+    length:
+      value: 900.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 22.5537841
+        unit: MPa
+        rel_tol: 0.04
+- id: A-3203-V6
+  title: Box beam
+  kind: published
+  source: 'Table 3.3.25 of the specification (6061-T6, buildings), rounded values. L_b·S_c/I_y = 900: 23.9 − 0.24·30
+    = 16.7 ksi.'
+  inputs:
+    section: box
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+    length:
+      value: 9000.0
+      unit: mm
+    section_modulus:
+      value: 100000.0
+      unit: mm**3
+    weak_inertia:
+      value: 1000000.0
+      unit: mm**4
+    moment:
+      value: 5.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 115.142447
+        unit: MPa
+        rel_tol: 0.006
+      allowable_moment:
+        value: 11.5200294
+        unit: kN*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.43402667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3203-V7
+  title: Round tube next to a weld
+  kind: published
+  source: Table 3.3.25 of the specification (6061-T6, buildings), rounded values. 23.9 − 1.39·8 = 12.78 ksi at R/t
+    = 64.
+  inputs:
+    section: round_tube
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+    radius:
+      value: 128.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    welded_yield:
+      value: 20.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 88.1149982
+        unit: MPa
+        rel_tol: 0.005
+- id: A-3203-B1
+  title: Stocky tube
+  kind: boundary
+  source: 'R/t = 28: 1.17·35/1.65.'
+  inputs:
+    section: round_tube
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+    radius:
+      value: 56.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 171.11534
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-3203-R1
+  title: Tube without a radius
+  kind: reject
+  source: radius is missing.
+  inputs:
+    section: round_tube
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+    thickness:
+      value: 2.0
+      unit: mm
+  expect_error: missing_input

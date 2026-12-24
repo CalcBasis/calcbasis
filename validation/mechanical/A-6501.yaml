@@ -1,0 +1,206 @@
+calculation: mechanical/A-6501
+cases:
+- id: A-6501-V1
+  title: Two-component epoxy
+  kind: hand_calculation
+  source: '25/3 = 8.333 MPa; 4000 mm²: 33.33 kN; τ = 20000/4000 = 5 MPa.'
+  inputs:
+    force:
+      value: 20.0
+      unit: kN
+    width:
+      value: 100.0
+      unit: mm
+    lap:
+      value: 40.0
+      unit: mm
+    adhesive: epoxy_2c
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 5.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      design_shear_strength:
+        value: 8.33333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      resistance:
+        value: 33.3333333
+        unit: kN
+        rel_tol: 1.0e-06
+      lap_needed:
+        value: 24.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-6501-V2
+  title: Double lap with hot-cured epoxy against the part
+  kind: hand_calculation
+  source: '35/3.5 = 10 MPa on 8000 mm²: 80 kN; the part 3 mm thick yields at 100·3·160 = 48 kN.'
+  inputs:
+    force:
+      value: 40.0
+      unit: kN
+    width:
+      value: 100.0
+      unit: mm
+    lap:
+      value: 40.0
+      unit: mm
+    adhesive: epoxy_1c
+    glue_lines:
+      value: 2
+      unit: '1'
+    gamma_ma:
+      value: 3.5
+      unit: '1'
+    thickness:
+      value: 3.0
+      unit: mm
+    proof_strength:
+      value: 160.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 80.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      member_ratio:
+        value: 1.66666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6501-V3
+  title: Glue weaker than the part
+  kind: hand_calculation
+  source: 20/3·4000 = 26.67 kN against 96 kN.
+  inputs:
+    force:
+      value: 10.0
+      unit: kN
+    width:
+      value: 100.0
+      unit: mm
+    lap:
+      value: 40.0
+      unit: mm
+    adhesive: acrylic_2c
+    thickness:
+      value: 6.0
+      unit: mm
+    proof_strength:
+      value: 160.0
+      unit: MPa
+  expect:
+    warnings:
+    - brittle_joint
+    results:
+      resistance:
+        value: 26.6666667
+        unit: kN
+        rel_tol: 1.0e-06
+      member_ratio:
+        value: 0.277777778
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6501-V4
+  title: Own test value
+  kind: hand_calculation
+  source: '30/3 = 10 MPa: 40 kN; 50 kN is too much.'
+  inputs:
+    force:
+      value: 50.0
+      unit: kN
+    width:
+      value: 100.0
+      unit: mm
+    lap:
+      value: 40.0
+      unit: mm
+    adhesive: tested
+    tested_strength:
+      value: 30.0
+      unit: MPa
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      utilization:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      lap_needed:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-6501-B1
+  title: Force equal to the resistance
+  kind: boundary
+  source: U = 1.
+  inputs:
+    force:
+      value: 33.3333333333
+      unit: kN
+    width:
+      value: 100.0
+      unit: mm
+    lap:
+      value: 40.0
+      unit: mm
+    adhesive: epoxy_2c
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      lap_needed:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-6501-R1
+  title: Partial factor below 3
+  kind: reject
+  source: The code asks for at least 3.
+  inputs:
+    force:
+      value: 20.0
+      unit: kN
+    width:
+      value: 100.0
+      unit: mm
+    lap:
+      value: 40.0
+      unit: mm
+    adhesive: epoxy_2c
+    gamma_ma:
+      value: 1.25
+      unit: '1'
+  expect_error: out_of_scope
+- id: A-6501-R2
+  title: Tested adhesive without a value
+  kind: reject
+  source: The test value is missing.
+  inputs:
+    force:
+      value: 20.0
+      unit: kN
+    width:
+      value: 100.0
+      unit: mm
+    lap:
+      value: 40.0
+      unit: mm
+    adhesive: tested
+  expect_error: missing_input

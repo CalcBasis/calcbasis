@@ -1,0 +1,435 @@
+calculation: mechanical/A-6503
+cases:
+- id: A-6503-V1
+  title: Joint better than the member
+  kind: hand_calculation
+  source: Member stiffness 40/0.004 = 10000 kN·m/rad. 12000, 66 kN·m and 0.036 rad are all above the member.
+  inputs:
+    analysis: hardening
+    joint_stiffness:
+      value: 12000.0
+      unit: kN*m/rad
+    joint_moment:
+      value: 66.0
+      unit: kN*m
+    joint_rotation:
+      value: 0.036
+      unit: rad
+    elastic_moment:
+      value: 40.0
+      unit: kN*m
+    ultimate_moment:
+      value: 60.0
+      unit: kN*m
+    elastic_rotation:
+      value: 0.004
+      unit: rad
+    ultimate_rotation:
+      value: 0.03
+      unit: rad
+  expect:
+    no_warnings: true
+    results:
+      in_model:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      rigid:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      full_strength:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      elastic_restored:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      ductility_class:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      fully_restoring:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness_ratio:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_ratio:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      rotation_ratio:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6503-V2
+  title: Semi-rigid joint in elastic analysis
+  kind: hand_calculation
+  source: 'Stiffness ratio 0.5: must be in the model even with full strength.'
+  inputs:
+    analysis: elastic
+    joint_stiffness:
+      value: 5000.0
+      unit: kN*m/rad
+    joint_moment:
+      value: 66.0
+      unit: kN*m
+    joint_rotation:
+      value: 0.036
+      unit: rad
+    elastic_moment:
+      value: 40.0
+      unit: kN*m
+    ultimate_moment:
+      value: 60.0
+      unit: kN*m
+    elastic_rotation:
+      value: 0.004
+      unit: rad
+    ultimate_rotation:
+      value: 0.03
+      unit: rad
+  expect:
+    no_warnings: true
+    results:
+      in_model:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rigid:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      full_strength:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      elastic_restored:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      ductility_class:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      fully_restoring:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      stiffness_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6503-V3
+  title: The same joint in plastic analysis
+  kind: hand_calculation
+  source: 'Full strength: may be ignored.'
+  inputs:
+    analysis: plastic
+    joint_stiffness:
+      value: 5000.0
+      unit: kN*m/rad
+    joint_moment:
+      value: 66.0
+      unit: kN*m
+    joint_rotation:
+      value: 0.036
+      unit: rad
+    elastic_moment:
+      value: 40.0
+      unit: kN*m
+    ultimate_moment:
+      value: 60.0
+      unit: kN*m
+    elastic_rotation:
+      value: 0.004
+      unit: rad
+    ultimate_rotation:
+      value: 0.03
+      unit: rad
+  expect:
+    no_warnings: true
+    results:
+      in_model:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      rigid:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      full_strength:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      elastic_restored:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      ductility_class:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      fully_restoring:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: A-6503-V4
+  title: Rigid joint of partial strength
+  kind: hand_calculation
+  source: '50 kN·m lies between 40 and 60: elastic strength restored; rotation 0.02 is semi-ductile, which matters
+    only for plastic analysis.'
+  inputs:
+    analysis: elastic
+    joint_stiffness:
+      value: 10500.0
+      unit: kN*m/rad
+    joint_moment:
+      value: 50.0
+      unit: kN*m
+    joint_rotation:
+      value: 0.02
+      unit: rad
+    elastic_moment:
+      value: 40.0
+      unit: kN*m
+    ultimate_moment:
+      value: 60.0
+      unit: kN*m
+    elastic_rotation:
+      value: 0.004
+      unit: rad
+    ultimate_rotation:
+      value: 0.03
+      unit: rad
+  expect:
+    no_warnings: true
+    results:
+      in_model:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      rigid:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      full_strength:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      elastic_restored:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      ductility_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      fully_restoring:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      elastic_strength_ratio:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6503-V5
+  title: Partial strength without enough rotation
+  kind: hand_calculation
+  source: As before, but in plastic analysis the joint goes into the model.
+  inputs:
+    analysis: plastic
+    joint_stiffness:
+      value: 10500.0
+      unit: kN*m/rad
+    joint_moment:
+      value: 50.0
+      unit: kN*m
+    joint_rotation:
+      value: 0.02
+      unit: rad
+    elastic_moment:
+      value: 40.0
+      unit: kN*m
+    ultimate_moment:
+      value: 60.0
+      unit: kN*m
+    elastic_rotation:
+      value: 0.004
+      unit: rad
+    ultimate_rotation:
+      value: 0.03
+      unit: rad
+  expect:
+    warnings:
+    - rotation_limit
+    results:
+      in_model:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rigid:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      full_strength:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      elastic_restored:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      ductility_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      fully_restoring:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: A-6503-V6
+  title: Brittle weak joint
+  kind: hand_calculation
+  source: 30 kN·m below 40 and 0.003 rad below 0.004 rad.
+  inputs:
+    analysis: elastic
+    joint_stiffness:
+      value: 10500.0
+      unit: kN*m/rad
+    joint_moment:
+      value: 30.0
+      unit: kN*m
+    joint_rotation:
+      value: 0.003
+      unit: rad
+    elastic_moment:
+      value: 40.0
+      unit: kN*m
+    ultimate_moment:
+      value: 60.0
+      unit: kN*m
+    elastic_rotation:
+      value: 0.004
+      unit: rad
+    ultimate_rotation:
+      value: 0.03
+      unit: rad
+  expect:
+    warnings:
+    - brittle_joint
+    results:
+      in_model:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rigid:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      full_strength:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      elastic_restored:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      ductility_class:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      fully_restoring:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: A-6503-B1
+  title: Joint equal to the member
+  kind: boundary
+  source: All ratios are 1.
+  inputs:
+    analysis: hardening
+    joint_stiffness:
+      value: 10000.0
+      unit: kN*m/rad
+    joint_moment:
+      value: 60.0
+      unit: kN*m
+    joint_rotation:
+      value: 0.03
+      unit: rad
+    elastic_moment:
+      value: 40.0
+      unit: kN*m
+    ultimate_moment:
+      value: 60.0
+      unit: kN*m
+    elastic_rotation:
+      value: 0.004
+      unit: rad
+    ultimate_rotation:
+      value: 0.03
+      unit: rad
+  expect:
+    no_warnings: true
+    results:
+      in_model:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      rigid:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      full_strength:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      elastic_restored:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      ductility_class:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      fully_restoring:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6503-R1
+  title: Elastic moment above the ultimate moment
+  kind: reject
+  source: 70 against 60 kN·m.
+  inputs:
+    analysis: elastic
+    joint_stiffness:
+      value: 10000.0
+      unit: kN*m/rad
+    joint_moment:
+      value: 60.0
+      unit: kN*m
+    joint_rotation:
+      value: 0.03
+      unit: rad
+    elastic_moment:
+      value: 70.0
+      unit: kN*m
+    ultimate_moment:
+      value: 60.0
+      unit: kN*m
+    elastic_rotation:
+      value: 0.004
+      unit: rad
+    ultimate_rotation:
+      value: 0.03
+      unit: rad
+  expect_error: invalid_value

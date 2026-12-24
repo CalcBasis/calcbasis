@@ -1,0 +1,125 @@
+calculation: mechanical/A-3702
+cases:
+- id: A-3702-V1
+  title: Thin flange held along both edges
+  kind: hand_calculation
+  source: f_cr = π²·E/160²; b_e = 200·√(f_cr/80).
+  inputs:
+    part: both_edges
+    width:
+      value: 200.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    stress:
+      value: 80.0
+      unit: MPa
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      buckling_stress:
+        value: 26.8472704
+        unit: MPa
+        rel_tol: 1.0e-06
+      effective_width:
+        value: 115.860413
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-3702-V2
+  title: Outstand
+  kind: hand_calculation
+  source: f_cr = π²·E/(5.1·20)².
+  inputs:
+    part: outstand
+    width:
+      value: 40.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    stress:
+      value: 90.0
+      unit: MPa
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 34.2695669
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-3702-V3
+  title: von Kármán
+  kind: cross_check
+  source: b_e = 1.9·t·√(E/f) for a plate on four sides, with 1.963 = π/1.6.
+  inputs:
+    part: both_edges
+    width:
+      value: 200.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    stress:
+      value: 80.0
+      unit: MPa
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 112.113725
+        unit: mm
+        rel_tol: 0.04
+- id: A-3702-B1
+  title: Stress at buckling
+  kind: boundary
+  source: The full width still counts.
+  inputs:
+    part: both_edges
+    width:
+      value: 200.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    stress:
+      value: 26.8472703616
+      unit: MPa
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-3702-R1
+  title: No stress
+  kind: reject
+  source: 0 MPa.
+  inputs:
+    part: both_edges
+    width:
+      value: 200.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    stress:
+      value: 0.0
+      unit: MPa
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect_error: out_of_scope

@@ -1,0 +1,196 @@
+calculation: mechanical/A-9406
+cases:
+- id: A-9406-V1
+  title: Two equal spans of 3 m
+  kind: published
+  source: 'Beam tables: M = q·l²/8, reactions 0.375·q·l and 1.25·q·l, span moment 9·q·l²/128.'
+  inputs:
+    spans:
+    - length:
+        value: 3.0
+        unit: m
+    - length:
+        value: 3.0
+        unit: m
+    line_load:
+      value: 2.0
+      unit: kN/m
+    inertia:
+      value: 4000000.0
+      unit: mm**4
+  expect:
+    no_warnings: true
+    results:
+      support_moment:
+        value: 2.25
+        unit: kN*m
+        rel_tol: 1.0e-06
+      span_moment:
+        value: 1.265625
+        unit: kN*m
+        rel_tol: 1.0e-06
+      largest_reaction:
+        value: 7.5
+        unit: kN
+        rel_tol: 1.0e-06
+      least_reaction:
+        value: 2.25
+        unit: kN
+        rel_tol: 1.0e-06
+      shear:
+        value: 3.75
+        unit: kN
+        rel_tol: 1.0e-06
+      design_moment:
+        value: 2.25
+        unit: kN*m
+        rel_tol: 1.0e-06
+      deflection:
+        value: 3.13361321
+        unit: mm
+        rel_tol: 0.0001
+- id: A-9406-V2
+  title: Short span at the bracket
+  kind: cross_check
+  source: Beam elements, stiffness method, 60 elements a span.
+  inputs:
+    spans:
+    - length:
+        value: 0.6
+        unit: m
+    - length:
+        value: 3.0
+        unit: m
+    line_load:
+      value: 2.0
+      unit: kN/m
+    inertia:
+      value: 4000000.0
+      unit: mm**4
+  expect:
+    warnings:
+    - uplift
+    results:
+      support_moment:
+        value: 1.89
+        unit: kN*m
+        rel_tol: 1.0e-06
+      span_moment:
+        value: 1.40422499
+        unit: kN*m
+        rel_tol: 1.0e-05
+      largest_reaction:
+        value: 7.38
+        unit: kN
+        rel_tol: 1.0e-06
+      least_reaction:
+        value: -2.55
+        unit: kN
+        rel_tol: 1.0e-06
+      deflection:
+        value: 3.80962165
+        unit: mm
+        rel_tol: 0.002
+- id: A-9406-V3
+  title: Four spans with overhangs
+  kind: cross_check
+  source: Beam elements, stiffness method, 60 elements a span.
+  inputs:
+    spans:
+    - length:
+        value: 3.0
+        unit: m
+    - length:
+        value: 3.6
+        unit: m
+    - length:
+        value: 2.8
+        unit: m
+    - length:
+        value: 3.2
+        unit: m
+    line_load:
+      value: 1.5
+      unit: kN/m
+    inertia:
+      value: 5000000.0
+      unit: mm**4
+    bottom_overhang:
+      value: 0.4
+      unit: m
+    top_overhang:
+      value: 0.9
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      support_moment:
+        value: 1.72425175
+        unit: kN*m
+        rel_tol: 1.0e-06
+      span_moment:
+        value: 1.00181299
+        unit: kN*m
+        rel_tol: 1.0e-05
+      largest_reaction:
+        value: 5.61641945
+        unit: kN
+        rel_tol: 1.0e-06
+      least_reaction:
+        value: 2.31524942
+        unit: kN
+        rel_tol: 1.0e-06
+      deflection:
+        value: 2.45358837
+        unit: mm
+        rel_tol: 0.002
+- id: A-9406-B1
+  title: One span
+  kind: boundary
+  source: q·l²/8 and 5·q·l⁴/(384·E·I).
+  inputs:
+    spans:
+    - length:
+        value: 3.0
+        unit: m
+    line_load:
+      value: 2.0
+      unit: kN/m
+    inertia:
+      value: 4000000.0
+      unit: mm**4
+  expect:
+    no_warnings: true
+    results:
+      support_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      span_moment:
+        value: 2.25
+        unit: kN*m
+        rel_tol: 1.0e-06
+      deflection:
+        value: 7.53348214
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection_ratio:
+        value: 398.222222
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9406-R1
+  title: Span of no length
+  kind: reject
+  source: Zero.
+  inputs:
+    spans:
+    - length:
+        value: 3.0
+        unit: m
+    - length:
+        value: 0.0
+        unit: m
+    line_load:
+      value: 2.0
+      unit: kN/m
+  expect_error: out_of_scope

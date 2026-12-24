@@ -1,0 +1,276 @@
+calculation: mechanical/A-9604
+cases:
+- id: A-9604-V1
+  title: User half way up
+  kind: hand_calculation
+  source: 'cos 75° = 0.258819: M = 1000·0.258819·4/4/2 = 0.12941 kN·m per rail; w = P·cos α·L³/(48·2·E·I).'
+  inputs:
+    length:
+      value: 4000.0
+      unit: mm
+    angle:
+      value: 75.0
+      unit: deg
+    load:
+      value: 1000.0
+      unit: N
+    rail_modulus:
+      value: 8000.0
+      unit: mm**3
+    rail_inertia:
+      value: 300000.0
+      unit: mm**4
+    design_strength:
+      value: 120.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      rail_moment:
+        value: 0.129409523
+        unit: kN*m
+        rel_tol: 1.0e-06
+      rail_stress:
+        value: 16.1761903
+        unit: MPa
+        rel_tol: 1.0e-06
+      deflection:
+        value: 8.21647762
+        unit: mm
+        rel_tol: 1.0e-06
+      wall_push:
+        value: 133.974596
+        unit: N
+        rel_tol: 1.0e-06
+      foot_force:
+        value: 1000.0
+        unit: N
+        rel_tol: 1.0e-06
+      friction_needed:
+        value: 0.133974596
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_at_top:
+        value: 0.267949192
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9604-V2
+  title: Heavy ladder, user near the foot, one rail loaded more
+  kind: cross_check
+  source: Largest moment found on 400001 points; deflection by the unit-load method.
+  inputs:
+    length:
+      value: 6000.0
+      unit: mm
+    angle:
+      value: 65.0
+      unit: deg
+    load:
+      value: 900.0
+      unit: N
+    weight:
+      value: 400.0
+      unit: N
+    rail_modulus:
+      value: 8000.0
+      unit: mm**3
+    rail_inertia:
+      value: 300000.0
+      unit: mm**4
+    design_strength:
+      value: 120.0
+      unit: MPa
+    load_position:
+      value: 1000.0
+      unit: mm
+    rail_share:
+      value: 0.7
+      unit: '1'
+    load_factor:
+      value: 1.5
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      rail_moment:
+        value: 0.40677004
+        unit: kN*m
+        rel_tol: 1.0e-06
+      deflection:
+        value: 43.3183718
+        unit: mm
+        rel_tol: 1.0e-06
+      wall_push:
+        value: 163.20768
+        unit: N
+        rel_tol: 1.0e-06
+- id: A-9604-V3
+  title: User near the top with a heavy ladder
+  kind: cross_check
+  source: Mirror of the case above for the moment; the largest value lies below the user.
+  inputs:
+    length:
+      value: 6000.0
+      unit: mm
+    angle:
+      value: 65.0
+      unit: deg
+    load:
+      value: 900.0
+      unit: N
+    weight:
+      value: 1600.0
+      unit: N
+    rail_modulus:
+      value: 8000.0
+      unit: mm**3
+    rail_inertia:
+      value: 300000.0
+      unit: mm**4
+    design_strength:
+      value: 120.0
+      unit: MPa
+    load_position:
+      value: 5500.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      rail_moment:
+        value: 0.303344162
+        unit: kN*m
+        rel_tol: 1.0e-06
+      friction_at_top:
+        value: 0.317089208
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9604-V4
+  title: Flat ladder on a smooth floor
+  kind: hand_calculation
+  source: 'At 50°: 1/tan 50° = 0.8391 against 0.3.'
+  inputs:
+    length:
+      value: 4000.0
+      unit: mm
+    angle:
+      value: 50.0
+      unit: deg
+    load:
+      value: 1000.0
+      unit: N
+    rail_modulus:
+      value: 8000.0
+      unit: mm**3
+    rail_inertia:
+      value: 300000.0
+      unit: mm**4
+    design_strength:
+      value: 120.0
+      unit: MPa
+    friction:
+      value: 0.3
+      unit: '1'
+  expect:
+    warnings:
+    - foot_slides
+    results:
+      friction_at_top:
+        value: 0.839099631
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 2.79699877
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9604-B1
+  title: User at the upper support
+  kind: boundary
+  source: No bending; both friction values agree.
+  inputs:
+    length:
+      value: 4000.0
+      unit: mm
+    angle:
+      value: 75.0
+      unit: deg
+    load:
+      value: 1000.0
+      unit: N
+    rail_modulus:
+      value: 8000.0
+      unit: mm**3
+    rail_inertia:
+      value: 300000.0
+      unit: mm**4
+    design_strength:
+      value: 120.0
+      unit: MPa
+    load_position:
+      value: 4000.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      rail_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      friction_needed:
+        value: 0.267949192
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_at_top:
+        value: 0.267949192
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9604-R1
+  title: User above the ladder
+  kind: reject
+  source: 4500 mm on 4000 mm.
+  inputs:
+    length:
+      value: 4000.0
+      unit: mm
+    angle:
+      value: 75.0
+      unit: deg
+    load:
+      value: 1000.0
+      unit: N
+    rail_modulus:
+      value: 8000.0
+      unit: mm**3
+    rail_inertia:
+      value: 300000.0
+      unit: mm**4
+    design_strength:
+      value: 120.0
+      unit: MPa
+    load_position:
+      value: 4500.0
+      unit: mm
+  expect_error: invalid_value
+- id: A-9604-R2
+  title: Ladder lying almost flat
+  kind: reject
+  source: 10° is outside the range.
+  inputs:
+    length:
+      value: 4000.0
+      unit: mm
+    angle:
+      value: 10.0
+      unit: deg
+    load:
+      value: 1000.0
+      unit: N
+    rail_modulus:
+      value: 8000.0
+      unit: mm**3
+    rail_inertia:
+      value: 300000.0
+      unit: mm**4
+    design_strength:
+      value: 120.0
+      unit: MPa
+  expect_error: out_of_scope

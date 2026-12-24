@@ -1,0 +1,186 @@
+calculation: mechanical/A-8302
+cases:
+- id: A-8302-P1
+  title: Rating A in sea water
+  kind: published
+  source: 'EN 1999-1-1, table D.1: (Pr).'
+  inputs:
+    durability: A
+    thickness:
+      value: 5.0
+      unit: mm
+    exposure: sea_water
+  expect:
+    warnings:
+    - judge_conditions
+    results:
+      protection_level:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rating_used:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-8302-P2
+  title: Thin sheet of rating B, marine
+  kind: published
+  source: 'EN 1999-1-1, table D.1: (Pr) below 3 mm.'
+  inputs:
+    durability: B
+    thickness:
+      value: 2.0
+      unit: mm
+    exposure: marine
+  expect:
+    warnings:
+    - judge_conditions
+    results:
+      protection_level:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-8302-P3
+  title: Rating B in sea water
+  kind: published
+  source: 'EN 1999-1-1, table D.1: Pr.'
+  inputs:
+    durability: B
+    thickness:
+      value: 6.0
+      unit: mm
+    exposure: sea_water
+  expect:
+    warnings:
+    - prefer_rating_a
+    results:
+      protection_level:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-8302-P4
+  title: Rating C in sea water
+  kind: published
+  source: 'EN 1999-1-1, table D.1: NR.'
+  inputs:
+    durability: C
+    thickness:
+      value: 6.0
+      unit: mm
+    exposure: sea_water
+  expect:
+    warnings:
+    - not_recommended
+    results:
+      protection_level:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      check_weld_zones:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: A-8302-P5
+  title: Rating C in a town
+  kind: published
+  source: 'EN 1999-1-1, table D.1: 0 with footnote 2.'
+  inputs:
+    durability: C
+    thickness:
+      value: 6.0
+      unit: mm
+    exposure: industrial_moderate
+  expect:
+    warnings:
+    - weld_zones
+    results:
+      protection_level:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      check_weld_zones:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-8302-V1
+  title: Two alloys, cast into concrete
+  kind: hand_calculation
+  source: A and B together count as B; two coats up to 75 mm above the concrete.
+  inputs:
+    durability: A
+    thickness:
+      value: 8.0
+      unit: mm
+    exposure: marine_severe
+    other_durability: B
+    contact: embedded_in_concrete
+  expect:
+    warnings:
+    - judge_conditions
+    results:
+      rating_used:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      protection_level:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bitumen_coats:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      coat_overlap:
+        value: 75.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-8302-V2
+  title: On a concrete wall in the country
+  kind: hand_calculation
+  source: One coat in rural air.
+  inputs:
+    durability: B
+    thickness:
+      value: 4.0
+      unit: mm
+    exposure: rural
+    contact: concrete_face
+  expect:
+    no_warnings: true
+    results:
+      protection_level:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      bitumen_coats:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-8302-B1
+  title: Rating B at exactly 3 mm
+  kind: boundary
+  source: '3 mm belongs to the thicker row: no protection in severe industrial air.'
+  inputs:
+    durability: B
+    thickness:
+      value: 3.0
+      unit: mm
+    exposure: industrial_severe
+  expect:
+    no_warnings: true
+    results:
+      protection_level:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: A-8302-R1
+  title: Unknown rating
+  kind: reject
+  source: Ratings are A, B and C.
+  inputs:
+    durability: D
+    thickness:
+      value: 3.0
+      unit: mm
+    exposure: rural
+  expect_error: invalid_value

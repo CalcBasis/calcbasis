@@ -1,0 +1,164 @@
+calculation: mechanical/A-9102
+cases:
+- id: A-9102-V1
+  title: Sheeting that buckles locally
+  kind: hand_calculation
+  source: 30 000 mm³ · 200/1.1 = 5.4545 kN·m; 800 and 1000 mm² for the axial forces.
+  inputs:
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    gross_area:
+      value: 1000.0
+      unit: mm**2
+    effective_area:
+      value: 800.0
+      unit: mm**2
+    elastic_modulus:
+      value: 36000.0
+      unit: mm**3
+    effective_modulus:
+      value: 30000.0
+      unit: mm**3
+    moment:
+      value: 3.0
+      unit: kN*m
+    tension:
+      value: 20.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      moment_resistance:
+        value: 5.45454545
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tension_resistance:
+        value: 181.818182
+        unit: kN
+        rel_tol: 1.0e-06
+      compression_resistance:
+        value: 145.454545
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.55
+        unit: '1'
+        rel_tol: 1.0e-06
+      used_modulus:
+        value: 30000.0
+        unit: mm**3
+        rel_tol: 1.0e-06
+- id: A-9102-V2
+  title: Stocky section with part of the plastic reserve
+  kind: hand_calculation
+  source: 'λ/λ_el = 0.9: 0.4 of the way from W_el to W_pl.'
+  inputs:
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    elastic_modulus:
+      value: 36000.0
+      unit: mm**3
+    plastic_modulus:
+      value: 41000.0
+      unit: mm**3
+    slenderness_share:
+      value: 0.9
+      unit: '1'
+    plastic_reserve: 'yes'
+  expect:
+    warnings:
+    - web_slope
+    results:
+      used_modulus:
+        value: 38000.0
+        unit: mm**3
+        rel_tol: 1.0e-06
+      moment_resistance:
+        value: 6.90909091
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: A-9102-V3
+  title: Net section at the fasteners governs
+  kind: hand_calculation
+  source: 150 kN is below 181.8 kN.
+  inputs:
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    gross_area:
+      value: 1000.0
+      unit: mm**2
+    net_resistance:
+      value: 150.0
+      unit: kN
+    tension:
+      value: 165.0
+      unit: kN
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      tension_resistance:
+        value: 150.0
+        unit: kN
+        rel_tol: 1.0e-06
+      compression_resistance:
+        value: 181.818182
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9102-B1
+  title: Plastic reserve cut off at W_pl
+  kind: boundary
+  source: λ/λ_el = 0.75 gives just W_pl.
+  inputs:
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    elastic_modulus:
+      value: 36000.0
+      unit: mm**3
+    plastic_modulus:
+      value: 41000.0
+      unit: mm**3
+    slenderness_share:
+      value: 0.75
+      unit: '1'
+    plastic_reserve: 'yes'
+  expect:
+    warnings:
+    - web_slope
+    results:
+      used_modulus:
+        value: 41000.0
+        unit: mm**3
+        rel_tol: 1.0e-06
+- id: A-9102-R1
+  title: No section values
+  kind: reject
+  source: Nothing to check.
+  inputs:
+    proof_strength:
+      value: 200.0
+      unit: MPa
+  expect_error: invalid_value
+- id: A-9102-R2
+  title: Moment without a section modulus
+  kind: reject
+  source: Only the area is given.
+  inputs:
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    gross_area:
+      value: 1000.0
+      unit: mm**2
+    moment:
+      value: 1.0
+      unit: kN*m
+  expect_error: invalid_value

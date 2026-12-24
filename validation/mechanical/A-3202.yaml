@@ -1,0 +1,284 @@
+calculation: mechanical/A-3202
+cases:
+- id: A-3202-V1
+  title: L_b/r_y = 50
+  kind: published
+  source: Table 3.3.25 of the specification (6061-T6, buildings), rounded values. 23.9 − 0.124·50 = 17.7 ksi.
+  inputs:
+    length:
+      value: 1500.0
+      unit: mm
+    radius_gyration:
+      value: 30.0
+      unit: mm
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 122.037204
+        unit: MPa
+        rel_tol: 0.005
+- id: A-3202-V2
+  title: L_b/r_y = 120
+  kind: published
+  source: Table 3.3.25 of the specification (6061-T6, buildings), rounded values. 87 000/120² = 6.04 ksi.
+  inputs:
+    length:
+      value: 3600.0
+      unit: mm
+    radius_gyration:
+      value: 30.0
+      unit: mm
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+    compression_modulus:
+      value: 100000.0
+      unit: mm**3
+    moment:
+      value: 3.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 41.6558253
+        unit: MPa
+        rel_tol: 0.005
+      allowable_moment:
+        value: 4.16539468
+        unit: kN*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.720219867
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3202-V3
+  title: Effective radius, even moment
+  kind: hand_calculation
+  source: r_ye = √(I_y·d/S_c)·(1 + 2.027)^(1/4)/1.7.
+  inputs:
+    length:
+      value: 4000.0
+      unit: mm
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+    load_case: uniform
+    weak_inertia:
+      value: 1200000.0
+      unit: mm**4
+    compression_modulus:
+      value: 150000.0
+      unit: mm**3
+    torsion_constant:
+      value: 40000.0
+      unit: mm**4
+    depth:
+      value: 200.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      used_radius:
+        value: 31.0350335
+        unit: mm
+        rel_tol: 1.0e-06
+      moment_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 36.1079726
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-3202-V4
+  title: Classic theory of sideways buckling
+  kind: cross_check
+  source: Elastic critical moment of an I-beam with C_w = I_y·d²/4 and G = 3·E/8, over 1.65.
+  inputs:
+    length:
+      value: 4000.0
+      unit: mm
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+    load_case: uniform
+    weak_inertia:
+      value: 1200000.0
+      unit: mm**4
+    compression_modulus:
+      value: 150000.0
+      unit: mm**3
+    torsion_constant:
+      value: 40000.0
+      unit: mm**4
+    depth:
+      value: 200.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 36.231893
+        unit: MPa
+        rel_tol: 0.02
+- id: A-3202-V5
+  title: Load on the top flange in the middle
+  kind: hand_calculation
+  source: k_b = 1.16, minus sign.
+  inputs:
+    length:
+      value: 4000.0
+      unit: mm
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+    load_case: center_load
+    load_position: top_flange
+    weak_inertia:
+      value: 1200000.0
+      unit: mm**4
+    compression_modulus:
+      value: 150000.0
+      unit: mm**3
+    torsion_constant:
+      value: 40000.0
+      unit: mm**4
+    depth:
+      value: 200.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      used_radius:
+        value: 31.2414119
+        unit: mm
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 36.5897946
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-3202-V6
+  title: End moments of opposite sign
+  kind: hand_calculation
+  source: 'M_1/M_2 = −0.25: k_b = 1.43, half way between 1.33 and 1.53.'
+  inputs:
+    length:
+      value: 4000.0
+      unit: mm
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+    load_case: end_moments
+    moment_ratio:
+      value: -0.25
+      unit: '1'
+    weak_inertia:
+      value: 1200000.0
+      unit: mm**4
+    compression_modulus:
+      value: 150000.0
+      unit: mm**3
+    torsion_constant:
+      value: 40000.0
+      unit: mm**4
+    depth:
+      value: 200.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      moment_factor:
+        value: 1.43
+        unit: '1'
+        rel_tol: 1.0e-06
+      used_radius:
+        value: 44.3800979
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-3202-B1
+  title: Side supports close together
+  kind: boundary
+  source: 'L_b/r_y = 21 is below S_1: 35/1.65.'
+  inputs:
+    length:
+      value: 630.0
+      unit: mm
+    radius_gyration:
+      value: 30.0
+      unit: mm
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 146.252427
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-3202-R1
+  title: No radius at all
+  kind: reject
+  source: Neither radius nor load case.
+  inputs:
+    length:
+      value: 1500.0
+      unit: mm
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect_error: invalid_value
+- id: A-3202-R2
+  title: Load case without section values
+  kind: reject
+  source: weak_inertia is missing.
+  inputs:
+    length:
+      value: 1500.0
+      unit: mm
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+    load_case: uniform
+  expect_error: missing_input

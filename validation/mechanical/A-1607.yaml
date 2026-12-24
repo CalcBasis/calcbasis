@@ -1,0 +1,198 @@
+calculation: mechanical/A-1607
+cases:
+- id: A-1607-V1
+  title: Outstand, b/t = 8
+  kind: published
+  source: Table 3.3.25 of the specification (6061-T6, buildings), rounded values. 23.1 − 0.79·8 = 16.78 ksi.
+  inputs:
+    part: outstand
+    width:
+      value: 80.0
+      unit: mm
+    thickness:
+      value: 10.0
+      unit: mm
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 115.694027
+        unit: MPa
+        rel_tol: 0.005
+- id: A-1607-V2
+  title: Outstand, b/t = 20
+  kind: published
+  source: Table 3.3.25 of the specification (6061-T6, buildings), rounded values. 1970/20² = 4.925 ksi.
+  inputs:
+    part: outstand
+    width:
+      value: 100.0
+      unit: mm
+    thickness:
+      value: 5.0
+      unit: mm
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 33.9566797
+        unit: MPa
+        rel_tol: 0.005
+      limit_second:
+        value: 12.0
+        unit: '1'
+        rel_tol: 0.01
+- id: A-1607-V3
+  title: Web of a column, b/t = 50
+  kind: published
+  source: Table 3.3.25 of the specification (6061-T6, buildings), rounded values. 490/50 = 9.8 ksi.
+  inputs:
+    part: both_edges
+    width:
+      value: 250.0
+      unit: mm
+    thickness:
+      value: 5.0
+      unit: mm
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+    stress:
+      value: 50.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 67.5686215
+        unit: MPa
+        rel_tol: 0.005
+      utilization:
+        value: 0.739988458
+        unit: '1'
+        rel_tol: 0.005
+- id: A-1607-V4
+  title: 5052-H34 plate in a bridge
+  kind: hand_calculation
+  source: (B_p − 1.6·D_p·30)/2.20.
+  inputs:
+    part: both_edges
+    width:
+      value: 150.0
+      unit: mm
+    thickness:
+      value: 5.0
+      unit: mm
+    compressive_yield:
+      value: 24.0
+      unit: ksi
+    temper: other
+    modulus:
+      value: 10200.0
+      unit: ksi
+    structure: bridge
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 69.0090865
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-1607-V5
+  title: The same outstand next to a weld
+  kind: published
+  source: Table 3.3.25 of the specification (6061-T6, buildings), rounded values. 12 ksi within 1 inch of a weld,
+    up to b/t = 13.
+  inputs:
+    part: outstand
+    width:
+      value: 80.0
+      unit: mm
+    thickness:
+      value: 10.0
+      unit: mm
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+    welded_yield:
+      value: 20.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 83.5644584
+        unit: MPa
+        rel_tol: 0.001
+      limit_second:
+        value: 13.0
+        unit: '1'
+        rel_tol: 0.03
+- id: A-1607-B1
+  title: Stocky outstand at S_1
+  kind: boundary
+  source: 'b/t = 5.2: 35/(1.12·1.65).'
+  inputs:
+    part: outstand
+    width:
+      value: 52.0
+      unit: mm
+    thickness:
+      value: 10.0
+      unit: mm
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 130.582524
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-1607-R1
+  title: No thickness
+  kind: reject
+  source: 0 mm.
+  inputs:
+    part: outstand
+    width:
+      value: 80.0
+      unit: mm
+    thickness:
+      value: 0.0
+      unit: mm
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect_error: out_of_scope

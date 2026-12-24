@@ -1,0 +1,154 @@
+calculation: mechanical/A-1113
+cases:
+- id: A-1113-V1
+  title: Alloy with 255 and 295 N/mm²
+  kind: published
+  source: Table 4 of the code, rounded to whole N/mm². Axial 139, bending 154, shear 83.
+  inputs:
+    proof_tension:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      axial_tension:
+        value: 139.0
+        unit: MPa
+        rel_tol: 0.005
+      bending_tension:
+        value: 154.0
+        unit: MPa
+        rel_tol: 0.005
+      shear:
+        value: 83.0
+        unit: MPa
+        rel_tol: 0.005
+- id: A-1113-V2
+  title: Alloy with 270 and 310 N/mm²
+  kind: published
+  source: Table 4 of the code, rounded to whole N/mm². Axial 147, bending 162, shear 88.
+  inputs:
+    proof_tension:
+      value: 270.0
+      unit: MPa
+    ultimate_strength:
+      value: 310.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      axial_tension:
+        value: 147.0
+        unit: MPa
+        rel_tol: 0.005
+      bending_compression:
+        value: 162.0
+        unit: MPa
+        rel_tol: 0.005
+      shear:
+        value: 88.0
+        unit: MPa
+        rel_tol: 0.005
+- id: A-1113-V3
+  title: Web limits of the same alloy
+  kind: published
+  source: 'Table 9 of the code: 65 and 120 for the sheet with p_q = 83 (rounded).'
+  inputs:
+    proof_tension:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      web_limit_first:
+        value: 65.0
+        unit: '1'
+        rel_tol: 0.01
+      web_limit_second:
+        value: 120.0
+        unit: '1'
+        rel_tol: 0.01
+- id: A-1113-V4
+  title: Lower proof stress in compression, bearing from tests
+  kind: hand_calculation
+  source: 0.44·200 + 0.09·300 = 115; p_s = 88 − 6 − 15 = 67; 500/2.5 = 200.
+  inputs:
+    proof_tension:
+      value: 250.0
+      unit: MPa
+    proof_compression:
+      value: 200.0
+      unit: MPa
+    ultimate_strength:
+      value: 300.0
+      unit: MPa
+    bearing_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      axial_compression:
+        value: 115.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      axial_tension:
+        value: 137.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_at_limit:
+        value: 67.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      buckling_limit:
+        value: 71.2364153
+        unit: '1'
+        rel_tol: 1.0e-06
+      bearing_double:
+        value: 200.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      bearing_single:
+        value: 180.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      average_shear:
+        value: 69.87
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-1113-B1
+  title: Tensile strength equal to the proof stress
+  kind: boundary
+  source: 0.53·200 = 106.
+  inputs:
+    proof_tension:
+      value: 200.0
+      unit: MPa
+    ultimate_strength:
+      value: 200.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      axial_tension:
+        value: 106.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-1113-R1
+  title: Strengths mixed up
+  kind: reject
+  source: The tensile strength is below the proof stress.
+  inputs:
+    proof_tension:
+      value: 300.0
+      unit: MPa
+    ultimate_strength:
+      value: 250.0
+      unit: MPa
+  expect_error: invalid_value

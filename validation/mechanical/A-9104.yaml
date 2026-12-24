@@ -1,0 +1,329 @@
+calculation: mechanical/A-9104
+cases:
+- id: A-9104-V1
+  title: Inner support, equal shear on both sides
+  kind: hand_calculation
+  source: β_v = 0, so the full bearing of 60 mm counts; eight webs.
+  inputs:
+    place: inner_support
+    bearing_length:
+      value: 60.0
+      unit: mm
+    thickness:
+      value: 1.0
+      unit: mm
+    corner_radius:
+      value: 3.0
+      unit: mm
+    web_height:
+      value: 50.0
+      unit: mm
+    web_angle:
+      value: 60.0
+      unit: deg
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    shear_left:
+      value: 5.0
+      unit: kN
+    shear_right:
+      value: -5.0
+      unit: kN
+    webs:
+      value: 8
+      unit: '1'
+    force:
+      value: 10.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      category:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_bearing:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-06
+      web_resistance:
+        value: 1.91443099
+        unit: kN
+        rel_tol: 1.0e-06
+      resistance:
+        value: 15.3154479
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.652935524
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9104-V2
+  title: End support
+  kind: hand_calculation
+  source: '60 mm from the end is within 1.5·h_w = 75 mm: category 1, bearing at most 40 mm.'
+  inputs:
+    place: end_support
+    bearing_length:
+      value: 60.0
+      unit: mm
+    thickness:
+      value: 1.0
+      unit: mm
+    corner_radius:
+      value: 3.0
+      unit: mm
+    web_height:
+      value: 50.0
+      unit: mm
+    web_angle:
+      value: 60.0
+      unit: deg
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    clear_distance:
+      value: 60.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      category:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_bearing:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+      web_resistance:
+        value: 0.836611238
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-9104-V3
+  title: Uneven shear at an inner support
+  kind: hand_calculation
+  source: 'β_v = (5 − 3)/8 = 0.25: half way between 60 and 10 mm.'
+  inputs:
+    place: inner_support
+    bearing_length:
+      value: 60.0
+      unit: mm
+    thickness:
+      value: 1.0
+      unit: mm
+    corner_radius:
+      value: 3.0
+      unit: mm
+    web_height:
+      value: 50.0
+      unit: mm
+    web_angle:
+      value: 60.0
+      unit: deg
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    shear_left:
+      value: 3.0
+      unit: kN
+    shear_right:
+      value: 5.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      effective_bearing:
+        value: 35.0
+        unit: mm
+        rel_tol: 1.0e-06
+      web_resistance:
+        value: 1.60390561
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-9104-V4
+  title: Single load, web with folds
+  kind: hand_calculation
+  source: 'Shear on one side only: 10 mm bearing. Folds 8 and 2 mm off the line of the web.'
+  inputs:
+    place: single_load
+    bearing_length:
+      value: 60.0
+      unit: mm
+    thickness:
+      value: 1.0
+      unit: mm
+    corner_radius:
+      value: 3.0
+      unit: mm
+    web_height:
+      value: 50.0
+      unit: mm
+    web_angle:
+      value: 60.0
+      unit: deg
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    clear_distance:
+      value: 500.0
+      unit: mm
+    shear_left:
+      value: 4.0
+      unit: kN
+    shear_right:
+      value: 0.0
+      unit: kN
+    fold_offset:
+      value: 8.0
+      unit: mm
+    smaller_offset:
+      value: 2.0
+      unit: mm
+    flange_width:
+      value: 80.0
+      unit: mm
+    first_flat:
+      value: 20.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      effective_bearing:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      fold_factor:
+        value: 1.05
+        unit: '1'
+        rel_tol: 1.0e-06
+      web_resistance:
+        value: 1.19342483
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-9104-B1
+  title: Shear just even enough
+  kind: boundary
+  source: 'β_v = 0.2: still the full bearing.'
+  inputs:
+    place: inner_support
+    bearing_length:
+      value: 60.0
+      unit: mm
+    thickness:
+      value: 1.0
+      unit: mm
+    corner_radius:
+      value: 3.0
+      unit: mm
+    web_height:
+      value: 50.0
+      unit: mm
+    web_angle:
+      value: 60.0
+      unit: deg
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    shear_left:
+      value: 6.0
+      unit: kN
+    shear_right:
+      value: 4.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      effective_bearing:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-06
+      web_resistance:
+        value: 1.91443099
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-9104-R1
+  title: Bearing too close to the end
+  kind: reject
+  source: 30 mm.
+  inputs:
+    place: end_support
+    bearing_length:
+      value: 60.0
+      unit: mm
+    thickness:
+      value: 1.0
+      unit: mm
+    corner_radius:
+      value: 3.0
+      unit: mm
+    web_height:
+      value: 50.0
+      unit: mm
+    web_angle:
+      value: 60.0
+      unit: deg
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    clear_distance:
+      value: 30.0
+      unit: mm
+  expect_error: out_of_scope
+- id: A-9104-R2
+  title: Corner too round
+  kind: reject
+  source: r/t = 12.
+  inputs:
+    place: inner_support
+    bearing_length:
+      value: 60.0
+      unit: mm
+    thickness:
+      value: 1.0
+      unit: mm
+    corner_radius:
+      value: 12.0
+      unit: mm
+    web_height:
+      value: 50.0
+      unit: mm
+    web_angle:
+      value: 60.0
+      unit: deg
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    shear_left:
+      value: 5.0
+      unit: kN
+    shear_right:
+      value: 5.0
+      unit: kN
+  expect_error: out_of_scope
+- id: A-9104-R3
+  title: Shear forces missing
+  kind: reject
+  source: Category 2 needs them.
+  inputs:
+    place: inner_support
+    bearing_length:
+      value: 60.0
+      unit: mm
+    thickness:
+      value: 1.0
+      unit: mm
+    corner_radius:
+      value: 3.0
+      unit: mm
+    web_height:
+      value: 50.0
+      unit: mm
+    web_angle:
+      value: 60.0
+      unit: deg
+    proof_strength:
+      value: 200.0
+      unit: MPa
+  expect_error: missing_input

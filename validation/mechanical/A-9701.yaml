@@ -1,0 +1,157 @@
+calculation: mechanical/A-9701
+cases:
+- id: A-9701-V1
+  title: Two profiles and a plate
+  kind: hand_calculation
+  source: 1000 mm² · 6 m · 10 + 500 mm² · 3 m · 20 + 2000 mm² · 1 m = 0.092 m³.
+  inputs:
+    members:
+    - area:
+        value: 1000.0
+        unit: mm**2
+      length:
+        value: 6.0
+        unit: m
+      count:
+        value: 10
+        unit: '1'
+      perimeter:
+        value: 400.0
+        unit: mm
+    - area:
+        value: 500.0
+        unit: mm**2
+      length:
+        value: 3.0
+        unit: m
+      count:
+        value: 20
+        unit: '1'
+      perimeter:
+        value: 250.0
+        unit: mm
+    - area:
+        value: 2000.0
+        unit: mm**2
+      length:
+        value: 1.0
+        unit: m
+      count:
+        value: 1
+        unit: '1'
+      perimeter:
+        value: 0.0
+        unit: mm
+    allowance:
+      value: 5.0
+      unit: percent
+    covered_area:
+      value: 100.0
+      unit: m**2
+  expect:
+    no_warnings: true
+    results:
+      net_mass:
+        value: 248.4
+        unit: kg
+        rel_tol: 1.0e-06
+      mass:
+        value: 260.82
+        unit: kg
+        rel_tol: 1.0e-06
+      weight:
+        value: 2.55777045
+        unit: kN
+        rel_tol: 1.0e-06
+      total_length:
+        value: 121.0
+        unit: m
+        rel_tol: 1.0e-06
+      surface:
+        value: 39.0
+        unit: m**2
+        rel_tol: 1.0e-06
+      mass_per_area:
+        value: 2.6082
+        unit: kg/m**2
+        rel_tol: 1.0e-06
+      volume:
+        value: 0.092
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: A-9701-V2
+  title: One metre of a 100 mm² bar of 2.66 g/cm³
+  kind: hand_calculation
+  source: 0.266 kg.
+  inputs:
+    members:
+    - area:
+        value: 100.0
+        unit: mm**2
+      length:
+        value: 1.0
+        unit: m
+      count:
+        value: 1
+        unit: '1'
+      perimeter:
+        value: 0.0
+        unit: mm
+    density:
+      value: 2660.0
+      unit: kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      mass:
+        value: 0.266
+        unit: kg
+        rel_tol: 1.0e-06
+- id: A-9701-B1
+  title: No allowance
+  kind: boundary
+  source: Net and gross mass agree.
+  inputs:
+    members:
+    - area:
+        value: 1000.0
+        unit: mm**2
+      length:
+        value: 1.0
+        unit: m
+      count:
+        value: 1
+        unit: '1'
+      perimeter:
+        value: 0.0
+        unit: mm
+  expect:
+    no_warnings: true
+    results:
+      net_mass:
+        value: 2.7
+        unit: kg
+        rel_tol: 1.0e-06
+      mass:
+        value: 2.7
+        unit: kg
+        rel_tol: 1.0e-06
+- id: A-9701-R1
+  title: No pieces
+  kind: reject
+  source: Count of zero.
+  inputs:
+    members:
+    - area:
+        value: 1000.0
+        unit: mm**2
+      length:
+        value: 1.0
+        unit: m
+      count:
+        value: 0
+        unit: '1'
+      perimeter:
+        value: 0.0
+        unit: mm
+  expect_error: out_of_scope

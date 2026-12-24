@@ -1,0 +1,117 @@
+calculation: mechanical/A-1007
+cases:
+- id: A-1007-V1
+  title: Wind with dead and live load
+  kind: hand_calculation
+  source: 1.25·140 = 175 MPa.
+  inputs:
+    situation: wind_or_seismic
+    permissible_stress:
+      value: 140.0
+      unit: MPa
+    stress_total:
+      value: 160.0
+      unit: MPa
+    stress_other:
+      value: 120.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      increased_stress:
+        value: 175.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization_total:
+        value: 0.914285714
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization_other:
+        value: 0.857142857
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.914285714
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1007-V2
+  title: Erection without wind
+  kind: hand_calculation
+  source: 1.15·80 = 92 MPa; the lasting loads govern.
+  inputs:
+    situation: erection
+    permissible_stress:
+      value: 80.0
+      unit: MPa
+    stress_total:
+      value: 85.0
+      unit: MPa
+    stress_other:
+      value: 84.0
+      unit: MPa
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      increased_stress:
+        value: 92.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.05
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1007-V3
+  title: Structure designed mainly for wind
+  kind: hand_calculation
+  source: No increase.
+  inputs:
+    situation: wind_or_seismic
+    permissible_stress:
+      value: 140.0
+      unit: MPa
+    mainly_wind_or_fatigue: 'yes'
+  expect:
+    warnings:
+    - no_increase
+    results:
+      increased_stress:
+        value: 140.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      increase_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1007-B1
+  title: Stress just at the raised value
+  kind: boundary
+  source: f = 1.25·p.
+  inputs:
+    situation: erection_with_wind
+    permissible_stress:
+      value: 100.0
+      unit: MPa
+    stress_total:
+      value: 125.0
+      unit: MPa
+    stress_other:
+      value: 100.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1007-R1
+  title: Unknown situation
+  kind: reject
+  source: snow is not one of the situations.
+  inputs:
+    situation: snow
+    permissible_stress:
+      value: 100.0
+      unit: MPa
+  expect_error: invalid_value
