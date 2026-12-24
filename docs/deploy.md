@@ -52,9 +52,13 @@ Never put the token in an issue, a chat or a file in the repository.
    The script also writes `calculation_index.py`: the Worker registers the calculations from that list and
    imports the module of a calculation when it is first described or run. Importing all of them at start-up
    made the memory snapshot of the Worker too large for Cloudflare (`Invalid typed array length`, code 10021).
-3. Deploys the engine, then the gateway. Cloudflare creates the DNS record and certificate for the
+   Data that only the catalog and the website need (descriptions, LaTeX, change history) is left out of the copy.
+3. Measures the memory the engine needs at start-up and the size of the upload (`scripts/engine_size.mjs`) and
+   writes both to the run summary. It warns when either gets close to the limit of Cloudflare and stops the
+   deployment when it is over. CI measures the same for every pull request, without the closed-source pack.
+4. Deploys the engine, then the gateway. Cloudflare creates the DNS record and certificate for the
    custom domain on the first deployment.
-4. Runs the MCP smoke test against the deployed URL and writes latency numbers to the run summary.
+5. Runs the MCP smoke test against the deployed URL and writes latency numbers to the run summary.
    These checks send a secret that the workflow sets anew on every deployment (`SELFTEST_KEY`), so that
    they do not use up the daily allowance of the runner's address; they are recorded with the client
    name `selftest`.

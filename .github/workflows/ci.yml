@@ -121,6 +121,8 @@ jobs:
         run: |
           (cd workers/engine && npm ci && uv sync && uv run pywrangler sync)
           (cd workers/gateway && npm ci)
+      - name: Memory and upload size of the engine
+        run: node scripts/engine_size.mjs
       - name: Start both Workers locally
         run: |
           cd workers/gateway

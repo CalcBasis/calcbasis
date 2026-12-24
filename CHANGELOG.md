@@ -96,12 +96,25 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/K-8006` 1.0.0 · added · First release. ([#556](https://github.com/CalcBasis/calcbasis/pull/556))
 - `mechanical/K-8106` 1.0.0 · added · First release. ([#556](https://github.com/CalcBasis/calcbasis/pull/556))
 - `mechanical/K-8209` 1.0.0 · added · First release. ([#556](https://github.com/CalcBasis/calcbasis/pull/556))
+- `mechanical/L-1010` 1.0.0 · added · First release. ([#560](https://github.com/CalcBasis/calcbasis/pull/560))
+- `mechanical/L-1221` 1.0.0 · added · First release. ([#560](https://github.com/CalcBasis/calcbasis/pull/560))
+- `mechanical/L-4311` 1.0.0 · added · First release.
+- `mechanical/L-4312` 1.0.0 · added · First release.
+- `mechanical/L-5212` 1.0.0 · added · First release. ([#560](https://github.com/CalcBasis/calcbasis/pull/560))
+- `mechanical/L-5213` 1.0.0 · added · First release. ([#560](https://github.com/CalcBasis/calcbasis/pull/560))
+- `mechanical/L-5214` 1.0.0 · added · First release. ([#560](https://github.com/CalcBasis/calcbasis/pull/560))
+- `mechanical/L-5215` 1.0.0 · added · First release. ([#560](https://github.com/CalcBasis/calcbasis/pull/560))
+- `mechanical/L-5216` 1.0.0 · added · First release. ([#560](https://github.com/CalcBasis/calcbasis/pull/560))
+- `mechanical/L-8309` 1.0.0 · added · First release.
 - `mechanical/M-2303` 1.0.0 · added · First release. ([#551](https://github.com/CalcBasis/calcbasis/pull/551))
 - `mechanical/M-2310` 1.0.0 · added · First release.
+- `mechanical/M-4015` 1.0.0 · added · First release.
 - `mechanical/M-4024` 1.0.0 · added · First release. ([#551](https://github.com/CalcBasis/calcbasis/pull/551))
+- `mechanical/M-4107` 1.0.0 · added · First release.
 - `mechanical/M-4207` 1.0.0 · added · First release. ([#559](https://github.com/CalcBasis/calcbasis/pull/559))
 - `mechanical/M-4313` 1.0.0 · added · First release. ([#551](https://github.com/CalcBasis/calcbasis/pull/551))
 - `mechanical/M-4509` 1.0.0 · added · First release.
+- `mechanical/M-4511` 1.0.0 · added · First release. ([#561](https://github.com/CalcBasis/calcbasis/pull/561))
 - `mechanical/V-1019` 2.0.0 · change · The limits follow clause 6.5 of GB/T 150.4-2024 instead of the 2011 edition. The choice between a welded and a forged-and-welded vessel is gone, and the offset of clad plate can now be checked. Reason: GB/T 150.4-2024 replaces the 2011 edition. Effect on results: For welded shells none: the limits are the same. Forged-and-welded vessels, which had 0.1 % of the diameter and min(δ_s/8, 5 mm) at category B joints, now have the same limits as other shells. Requests that still send construction are refused. ([#571](https://github.com/CalcBasis/calcbasis/pull/571))
 - `mechanical/V-1021` 2.0.0 · change · The rule follows clause 8.4 and Table 4 of GB/T 150.4-2024 instead of 8.2.2 of the 2011 edition, with the steel groups of the new table. Reason: GB/T 150.4-2024 replaces the 2011 edition. Effect on results: 16MnDR now needs heat treatment above 25 mm, not 32 mm. A medium of high toxicity no longer requires it by itself; only extreme toxicity does, and only for non-alloy and low-alloy steel. S11972 is added to the 10 mm group. Several steel_group names have changed. ([#571](https://github.com/CalcBasis/calcbasis/pull/571))
 - `mechanical/V-1022` 2.0.0 · change · The conditions follow clause 10.3 and Table 5 of GB/T 150.4-2024 instead of the 2011 edition. Welding with flux-cored wire is a new condition, and the second method for high-strength steel and the level for time-of-flight diffraction are now given. Reason: GB/T 150.4-2024 replaces the 2011 edition. Effect on results: Vessels welded with flux-cored wire are examined in full. A vessel that cannot be inspected inside is examined in full only if the design documents say so. The separate 20 mm limit for 18MnMoNbR, 13MnNiMoR and 12MnNiVR and the 16 mm limit for 08Ni3DR are gone; low-alloy steels above 540 MPa are examined in full at any thickness. The input internal_inspection is replaced by design_documents and welding. ([#571](https://github.com/CalcBasis/calcbasis/pull/571))

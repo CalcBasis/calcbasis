@@ -156025,6 +156025,762 @@
       ]
     },
     {
+      "id": "mechanical/M-4015",
+      "name": "Centre distance and axis parallelism tolerances of spur and helical gears (JGMA 1101, ISO/TR 10064-3)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Permitted deviation of the centre distance of a gear pair by accuracy grade N3 to N12, the recommended one-sided limits, and the permitted deviation of the axes from parallel, in their common plane and out of it, over the bearing distance.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "centre_distance",
+          "description": "Nominal centre distance.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 5.0,
+            "hard_min_exclusive": true,
+            "hard_max": 4000.0,
+            "unit": "mm",
+            "reason": "the table goes from above 5 mm to 4000 mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "accuracy_grade",
+          "description": "Accuracy grade of the gears by ISO 1328 or JIS B 1702-1 (N grade), 3 to 12.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "1",
+          "range": {
+            "hard_min": 3,
+            "hard_min_exclusive": false,
+            "hard_max": 12,
+            "unit": "1",
+            "reason": "the centre distance table goes from N3 to N12"
+          },
+          "whole_number": true,
+          "symbol_latex": "N"
+        },
+        {
+          "name": "gear_pair",
+          "description": "external pair (two outside gears) or internal pair (pinion in a ring gear). It sets the side of the recommended limits.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "external",
+            "internal"
+          ],
+          "default": {
+            "value": "external",
+            "reason": "most common pair"
+          }
+        },
+        {
+          "name": "reference_diameter",
+          "description": "Reference diameter for the parallelism table. The pinion gives the tighter tolerance.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 5.0,
+            "hard_min_exclusive": false,
+            "hard_max": 560.0,
+            "unit": "mm",
+            "reason": "the extract of the table goes from 5 mm to 560 mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "face_width",
+          "description": "Face width, the smaller one of pinion and gear.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 4.0,
+            "hard_min_exclusive": false,
+            "hard_max": 160.0,
+            "unit": "mm",
+            "reason": "the extract of the table goes from 4 mm to 160 mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "measuring_span",
+          "description": "Length of the axis over which the deviation is measured, normally the distance between the bearings.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 10000.0,
+            "unit": "mm",
+            "reason": "longer shafts are not usual for these gears"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "axis_grade",
+          "description": "Accuracy grade for the parallelism, 0 to 12, if it is to differ from the grade of the gears.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_x",
+          "unit": "1",
+          "range": {
+            "hard_min": 0,
+            "hard_min_exclusive": false,
+            "hard_max": 12,
+            "unit": "1",
+            "reason": "the table goes from N0 to N12"
+          },
+          "whole_number": true,
+          "symbol_latex": "N_x"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "centre_tolerance",
+          "description": "Permitted deviation of the centre distance, plus and minus.",
+          "unit": "µm",
+          "symbol": "f_a",
+          "symbol_latex": "f_a"
+        },
+        {
+          "name": "in_plane_tolerance",
+          "description": "Permitted deviation from parallel in the common plane of the axes, over the measuring span.",
+          "unit": "µm",
+          "symbol": "f_x",
+          "symbol_latex": "f_x"
+        },
+        {
+          "name": "out_of_plane_tolerance",
+          "description": "Permitted deviation from parallel out of the common plane (skew), over the measuring span.",
+          "unit": "µm",
+          "symbol": "f_y",
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "centre_distance_min",
+          "description": "Smallest centre distance with the recommended one-sided limits.",
+          "unit": "mm",
+          "symbol": "a_min",
+          "symbol_latex": "a_{min}"
+        },
+        {
+          "name": "centre_distance_max",
+          "description": "Largest centre distance with the recommended one-sided limits.",
+          "unit": "mm",
+          "symbol": "a_max",
+          "symbol_latex": "a_{max}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "in_plane_per_face_width",
+          "description": "Table value in the common plane, per face width.",
+          "unit": "µm",
+          "symbol": "f_x'",
+          "symbol_latex": "f_x'"
+        },
+        {
+          "name": "out_of_plane_per_face_width",
+          "description": "Table value out of the plane, per face width.",
+          "unit": "µm",
+          "symbol": "f_y'",
+          "symbol_latex": "f_y'"
+        },
+        {
+          "name": "span_ratio",
+          "description": "Measuring span over face width.",
+          "unit": "1",
+          "symbol": "r_L",
+          "symbol_latex": "r_L"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "f_a = table(a, N)",
+          "latex": "f_a = \\mathrm{table}(a, N); \\quad f_x', f_y' = \\mathrm{table}(d, b, N_x)"
+        },
+        {
+          "text": "f_x' = table(d, b, N_x), f_y' = table(d, b, N_x)",
+          "latex": "r_L = \\frac{L}{b}; \\quad f_x = r_L f_x'; \\quad f_y = r_L f_y'"
+        },
+        {
+          "text": "r_L = L/b, f_x = r_L·f_x', f_y = r_L·f_y'",
+          "latex": "a_{min} = a; \\quad a_{max} = a + f_a \\quad \\text{(external pair)}"
+        },
+        {
+          "text": "external pair: a_min = a, a_max = a + f_a; internal pair: a_min = a − f_a, a_max = a",
+          "latex": "a_{min} = a - f_a; \\quad a_{max} = a \\quad \\text{(internal pair)}"
+        }
+      ],
+      "assumptions": [
+        "Steel involute spur or helical gears on parallel shafts, ground or hobbed.",
+        "The centre distance is the shortest distance between the two axes. A range includes its upper end."
+      ],
+      "limitations": [
+        "The tables are read from the catalogue of a gear maker, not from the standards themselves. The extract stops at 560 mm reference diameter and 160 mm face width, although JGMA 1102 goes further.",
+        "The source does not say which gear of the pair gives the reference diameter.",
+        "The one-sided limits are a recommendation of the catalogue; the standard tolerance is plus and minus.",
+        "Bearing clearance, shaft deflection and heating also move the axes. They are not part of these tolerances. For the backlash that results see mechanical/M-4109."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "KG Stock Gears, Technical Data: 6.2 Centre distance and 6.3 Parallelism of axes for spur and helical gears",
+          "license_status": "method_cited",
+          "publisher": "Kyouiku Gear Mfg. Co., Ltd. (KG)",
+          "year": 2015,
+          "section": "Pages 93 to 95, tables 1 to 3",
+          "url": "https://www.kggear.co.jp/en/wp-content/themes/bizvektor-global-edition/pdf/TechnicalData_KGSTOCKGEARS.pdf",
+          "note": "Extracts of JGMA 1101-01:2000 and JGMA 1102-01:2000, which follows ISO/TR 10064-3:1996. All 455 values of the parallelism tables except one agree with the helix deviation formula of ISO 1328-1:1995."
+        },
+        {
+          "title": "KHK gear technical data: accuracy of the centre distance and parallelism of the axes",
+          "license_status": "method_cited",
+          "publisher": "Kohara Gear Industry Co., Ltd. (KHK)",
+          "year": 2026,
+          "section": "Table 8.1",
+          "url": "https://www.khkgears.co.jp/files/libs/5967/202603191006128412.pdf",
+          "note": "Used to compare three values of the centre distance table. It still names the 2000 editions."
+        }
+      ],
+      "related": [
+        "mechanical/M-4109",
+        "mechanical/M-4104",
+        "mechanical/M-4005",
+        "mechanical/M-4014",
+        "mechanical/M-4107"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 17,
+        "by_kind": {
+          "boundary": 3,
+          "cross_check": 3,
+          "hand_calculation": 4,
+          "published": 4,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "gear centre distance tolerance",
+        "center distance tolerance gears",
+        "gearbox housing tolerance",
+        "axis parallelism gears",
+        "shaft parallelism tolerance",
+        "JGMA 1101",
+        "JGMA 1102",
+        "ISO/TR 10064-3",
+        "housing bore position",
+        "gear mounting accuracy",
+        "中心距公差",
+        "中心距极限偏差",
+        "轴线平行度",
+        "齿轮箱孔距公差",
+        "齿轮安装精度"
+      ],
+      "group": "cylindrical-gears",
+      "slug": "m-4015-gear-centre-distance-tolerance",
+      "guidance": "Use this for the drawing of a gear housing: how far the bores for two gear shafts may be off, by the accuracy grade of the gears. It gives the deviation of the centre distance and how far the axes may be from parallel. The backlash that follows from the tolerances is in mechanical/M-4109, the tolerances of the teeth in mechanical/M-4104. It is part of the hosted service.",
+      "updated": "2026-12-24T02:57:21+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "9c2fdada808c794d",
+      "featured_case": "M-4015-P1",
+      "featured_cases": [
+        {
+          "id": "M-4015-P1",
+          "title": "Industrial gear pair of grade N7",
+          "kind": "published",
+          "source": "KG Stock Gears, Technical Data (2015), tables 1 to 3, read by hand: ±32 µm; 17 and 8.5 µm per 25 mm. Table 8.1 of the KHK data also gives 32 µm.",
+          "inputs": {
+            "centre_distance": "100 mm",
+            "accuracy_grade": 7,
+            "reference_diameter": "100 mm",
+            "face_width": "25 mm",
+            "measuring_span": "150 mm"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "centre_tolerance": {
+                "value": 32.0,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "in_plane_tolerance": {
+                "value": 102.0,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "out_of_plane_tolerance": {
+                "value": 51.0,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "centre_distance_min": {
+                "value": 100.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "centre_distance_max": {
+                "value": 100.032,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "in_plane_per_face_width": {
+                "value": 17.0,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "out_of_plane_per_face_width": {
+                "value": 8.5,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "span_ratio": {
+                "value": 6.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        },
+        {
+          "id": "M-4015-H1",
+          "title": "Internal pair, limits to the smaller side",
+          "kind": "hand_calculation",
+          "source": "±40 µm for 250 mm and N8; the recommended limits are 249.960 to 250 mm. Grade N8 gives 28 and 14 µm per 70 mm.",
+          "inputs": {
+            "centre_distance": "250 mm",
+            "accuracy_grade": 8,
+            "reference_diameter": "100 mm",
+            "face_width": "70 mm",
+            "measuring_span": "140 mm",
+            "gear_pair": "internal"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "centre_tolerance": {
+                "value": 40.0,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "in_plane_tolerance": {
+                "value": 56.0,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "out_of_plane_tolerance": {
+                "value": 28.0,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "centre_distance_min": {
+                "value": 249.96,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "centre_distance_max": {
+                "value": 250.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "in_plane_per_face_width": {
+                "value": 28.0,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "out_of_plane_per_face_width": {
+                "value": 14.0,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "span_ratio": {
+                "value": 2.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/M-4107",
+      "name": "Tooth contact pattern of cylindrical, bevel and worm gears (JGMA 1002-01)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Least length and height of the contact marking on the tooth flanks for the classes A, B and C, in percent and in mm, and the check of a measured marking.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "gear_type",
+          "description": "cylindrical (spur or helical), bevel (straight or spiral) or worm_wheel.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "cylindrical",
+            "bevel",
+            "worm_wheel"
+          ]
+        },
+        {
+          "name": "contact_class",
+          "description": "Class of the contact. For cylindrical gears A goes with the grades N5 and N6, B with N7 and N8, C with N9 and N10; for bevel gears A goes with the grades 1 and 2 of JIS B 1704:1978, B with 3 and 4, C with 5 and 6.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "name": "effective_length",
+          "description": "Effective length of the tooth trace, without the chamfers, the shorter one of the two gears.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5000.0,
+            "unit": "mm",
+            "reason": "wider teeth are not checked as one contact"
+          },
+          "symbol_latex": "b_e"
+        },
+        {
+          "name": "working_depth",
+          "description": "Working depth of the teeth, usually twice the module.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 200.0,
+            "unit": "mm",
+            "reason": "deeper teeth are outside of the gears of the source"
+          },
+          "symbol_latex": "h_w"
+        },
+        {
+          "name": "contact_length",
+          "description": "Measured mean length of the contact marking along the tooth.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_c"
+        },
+        {
+          "name": "contact_height",
+          "description": "Measured mean height of the contact marking over the tooth depth.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_c"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "required_length_percent",
+          "description": "Least contact along the tooth.",
+          "unit": "%",
+          "symbol": "p_b",
+          "symbol_latex": "p_b"
+        },
+        {
+          "name": "required_height_percent",
+          "description": "Least contact over the depth.",
+          "unit": "%",
+          "symbol": "p_h",
+          "symbol_latex": "p_h"
+        },
+        {
+          "name": "required_length",
+          "description": "Least length of the marking.",
+          "unit": "mm",
+          "symbol": "b_c,min",
+          "symbol_latex": "b_{c,min}"
+        },
+        {
+          "name": "required_height",
+          "description": "Least height of the marking.",
+          "unit": "mm",
+          "symbol": "l_c,min",
+          "symbol_latex": "l_{c,min}"
+        },
+        {
+          "name": "length_percent",
+          "description": "Measured contact along the tooth.",
+          "unit": "%",
+          "symbol": "q_b",
+          "symbol_latex": "q_b"
+        },
+        {
+          "name": "height_percent",
+          "description": "Measured contact over the depth.",
+          "unit": "%",
+          "symbol": "q_h",
+          "symbol_latex": "q_h"
+        },
+        {
+          "name": "utilization",
+          "description": "Required over measured contact, the worse direction. Above 100 % fails.",
+          "unit": "%",
+          "symbol": "U",
+          "symbol_latex": "U"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "required_area_percent",
+          "description": "Share of the flank covered by the least contact.",
+          "unit": "%",
+          "symbol": "p_A",
+          "symbol_latex": "p_A"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "p_b, p_h = table(gear type, class)",
+          "latex": "p_b, p_h = \\mathrm{table}(\\text{type}, \\text{class})"
+        },
+        {
+          "text": "b_c,min = p_b·b_e/100, l_c,min = p_h·h_w/100, p_A = p_b·p_h/100",
+          "latex": "b_{c,min} = \\frac{p_b}{100} b_e; \\quad l_{c,min} = \\frac{p_h}{100} h_w; \\quad p_A = \\frac{p_b p_h}{100}"
+        },
+        {
+          "text": "q_b = 100·b_c/b_e, q_h = 100·l_c/h_w",
+          "latex": "q_b = 100 \\frac{b_c}{b_e}; \\quad q_h = 100 \\frac{l_c}{h_w}"
+        },
+        {
+          "text": "U = 100·max(p_b/q_b, p_h/q_h)",
+          "latex": "U = 100 \\max\\left(\\frac{p_b}{q_b}, \\frac{p_h}{q_h}\\right)"
+        }
+      ],
+      "assumptions": [
+        "Marking with a thin colour under a light load, at the final mounting.",
+        "Length and height are mean values of the marking."
+      ],
+      "limitations": [
+        "The size of the marking says nothing about its place. A marking at the end or the tip of the tooth is not acceptable, even if it is large enough. Crowned bevel gears should bear somewhat towards the small end, worm wheels towards the leaving side.",
+        "Bevel and worm gears are run in. When new, their contact may be smaller than the table.",
+        "The percentages are read from the pages of two gear makers, not from the standard itself. ISO/TR 10064-4 has its own table, which was not read."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "KG Stock Gears, Technical Data: 6.4 Tooth bearings",
+          "license_status": "method_cited",
+          "publisher": "Kyouiku Gear Mfg. Co., Ltd. (KG)",
+          "year": 2015,
+          "section": "Pages 96 to 98, figure 2, tables 4 to 7",
+          "url": "https://www.kggear.co.jp/en/wp-content/themes/bizvektor-global-edition/pdf/TechnicalData_KGSTOCKGEARS.pdf",
+          "note": "Gives the definitions of the percentages and the classes A, B and C."
+        },
+        {
+          "title": "KHK gear technology guide: tooth contact of gears, with the table of JGMA 1002-01:2003",
+          "license_status": "method_cited",
+          "publisher": "Kohara Gear Industry Co., Ltd. (KHK)",
+          "section": "Table 8.4",
+          "url": "https://www.khkgears.co.jp/gear_technology/intermediate_guide/khk416_1/",
+          "note": "Read for JGMA 1002-01:2003, which the Japan Gear Manufacturers Association still sells. The percentages for cylindrical and bevel gears and the accuracy grades N5 to N10 agree with the classes A to C; the last row for worm wheels was not clear."
+        }
+      ],
+      "related": [
+        "mechanical/M-4015",
+        "mechanical/M-4104",
+        "mechanical/M-4109",
+        "mechanical/M-4017"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 14,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 4,
+          "published": 4,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "tooth contact pattern",
+        "tooth bearing",
+        "contact marking",
+        "gear contact check",
+        "blue marking gears",
+        "JGMA 1002-01",
+        "JIS B 1741",
+        "contact percentage face width",
+        "worm wheel contact pattern",
+        "bevel gear contact pattern",
+        "齿面接触斑点",
+        "接触斑点",
+        "涂色检验",
+        "接触率",
+        "锥齿轮接触区"
+      ],
+      "group": "cylindrical-gears",
+      "slug": "m-4107-gear-tooth-contact-pattern",
+      "guidance": "Use this when gears are marked with colour at assembly. It tells how long and how high the marking must be for spur, helical, bevel and worm gears, and checks a measured marking. It is part of the hosted service.",
+      "updated": "2026-12-24T02:57:21+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "2bd0c5785a397397",
+      "featured_case": "M-4107-P1",
+      "featured_cases": [
+        {
+          "id": "M-4107-P1",
+          "title": "Spur gears of grade N6",
+          "kind": "published",
+          "source": "KG Stock Gears, Technical Data (2015), table 4, class A: 70 % and 40 %; the same in table 8.4 of KHK for N5 and N6.",
+          "inputs": {
+            "gear_type": "cylindrical",
+            "contact_class": "A",
+            "effective_length": "40 mm",
+            "working_depth": "6 mm"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "required_length_percent": {
+                "value": 70.0,
+                "unit": "%",
+                "rel_tol": 1e-06
+              },
+              "required_height_percent": {
+                "value": 40.0,
+                "unit": "%",
+                "rel_tol": 1e-06
+              },
+              "required_length": {
+                "value": 28.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "required_height": {
+                "value": 2.4,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "required_area_percent": {
+                "value": 28.0,
+                "unit": "%",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        },
+        {
+          "id": "M-4107-H1",
+          "title": "Marking measured on a spur gear",
+          "kind": "hand_calculation",
+          "source": "32/40 = 80 %, 3/6 = 50 %; the length governs: 70/80 = 87.5 %.",
+          "inputs": {
+            "gear_type": "cylindrical",
+            "contact_class": "A",
+            "effective_length": "40 mm",
+            "working_depth": "6 mm",
+            "contact_length": "32 mm",
+            "contact_height": "3 mm"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "required_length_percent": {
+                "value": 70.0,
+                "unit": "%",
+                "rel_tol": 1e-06
+              },
+              "required_height_percent": {
+                "value": 40.0,
+                "unit": "%",
+                "rel_tol": 1e-06
+              },
+              "required_length": {
+                "value": 28.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "required_height": {
+                "value": 2.4,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "required_area_percent": {
+                "value": 28.0,
+                "unit": "%",
+                "rel_tol": 1e-06
+              },
+              "length_percent": {
+                "value": 80.0,
+                "unit": "%",
+                "rel_tol": 1e-06
+              },
+              "height_percent": {
+                "value": 50.0,
+                "unit": "%",
+                "rel_tol": 1e-06
+              },
+              "utilization": {
+                "value": 87.5,
+                "unit": "%",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "mechanical/M-4109",
       "name": "Backlash of a gear pair from the tooth thickness fit, for example cd 25 (DIN 3967)",
       "version": "1.0.0",
@@ -247770,6 +248526,1658 @@
                 "value": 9.0,
                 "unit": "kg/m**3",
                 "rel_tol": 1e-09
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/L-4311",
+      "name": "Wind on the structure of a low building (NBC Canada 2025)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "External pressures on all surfaces of a low gable or flat building in Canada for the wind across and along the ridge, with the end zones, the horizontal force and the uplift of the main structure, from Table 4.1.7.6 of the National Building Code 2025.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "reference_pressure",
+          "description": "1-in-500-year hourly wind pressure q of the place, from Table C-2 of the code (mechanical/L-5211).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 3.0,
+            "unit": "kPa"
+          },
+          "symbol_latex": "q"
+        },
+        {
+          "name": "eave_height",
+          "description": "Height of the eaves above the ground.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "span",
+          "description": "Width of the building across the ridge.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "B",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "length",
+          "description": "Length of the building along the ridge.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "roof_angle",
+          "description": "Slope of the symmetric gable roof, 0 for a flat one.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Flat roof.",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "first_frame_distance",
+          "description": "Distance from the end wall to the first interior frame; the code allows it as the end zone length. Left out, the larger of 6 m and 2z.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "y_f",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "y_f"
+        },
+        {
+          "name": "terrain",
+          "description": "Open: level terrain with scattered obstructions or water. Rough: suburban, urban or wooded for at least 1 km upwind.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "open",
+            "rough"
+          ],
+          "default": {
+            "value": "open",
+            "reason": "Safe side."
+          }
+        },
+        {
+          "name": "openings",
+          "description": "Openings of the building: small and uniform (below 0.1 % of the surface), not uniform but closed during storms, or large ones likely to be open.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "small_uniform",
+            "not_uniform",
+            "large_open"
+          ],
+          "default": {
+            "value": "not_uniform",
+            "reason": "Usual building whose doors and windows are closed in a storm."
+          }
+        },
+        {
+          "name": "topographic_factor",
+          "description": "Topographic factor on hills and escarpments, 1.0 elsewhere.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_t",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Level ground.",
+            "unit": "1"
+          },
+          "symbol_latex": "C_t"
+        },
+        {
+          "name": "importance_category",
+          "description": "Importance category of the building.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "low",
+            "normal",
+            "high",
+            "post_disaster"
+          ],
+          "default": {
+            "value": "normal",
+            "reason": "Most buildings."
+          }
+        },
+        {
+          "name": "limit_state",
+          "description": "Limit state: ultimate or serviceability.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "ultimate",
+            "serviceability"
+          ],
+          "default": {
+            "value": "ultimate",
+            "reason": "Loads for strength."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "transverse_force",
+          "description": "Case A: horizontal force across the ridge, walls and roof.",
+          "unit": "kN",
+          "symbol": "F_A",
+          "symbol_latex": "F_A"
+        },
+        {
+          "name": "transverse_wall_force",
+          "description": "Case A: horizontal force of the walls alone.",
+          "unit": "kN",
+          "symbol": "F_Aw",
+          "symbol_latex": "F_{Aw}"
+        },
+        {
+          "name": "uplift",
+          "description": "Case A: upward force on the roof, without internal pressure.",
+          "unit": "kN",
+          "symbol": "U_A",
+          "symbol_latex": "U_A"
+        },
+        {
+          "name": "longitudinal_force",
+          "description": "Case B: horizontal force along the ridge.",
+          "unit": "kN",
+          "symbol": "F_B",
+          "symbol_latex": "F_B"
+        },
+        {
+          "name": "longitudinal_uplift",
+          "description": "Case B: upward force on the roof, without internal pressure.",
+          "unit": "kN",
+          "symbol": "U_B",
+          "symbol_latex": "U_B"
+        },
+        {
+          "name": "a_1",
+          "description": "Load case A, surface 1: windward wall.",
+          "unit": "kPa",
+          "symbol": "p_A1",
+          "symbol_latex": "p_{A,1}"
+        },
+        {
+          "name": "a_1e",
+          "description": "Load case A, surface 1E: windward wall, end zone.",
+          "unit": "kPa",
+          "symbol": "p_A1E",
+          "symbol_latex": "p_{A,1E}"
+        },
+        {
+          "name": "a_2",
+          "description": "Load case A, surface 2: windward roof slope.",
+          "unit": "kPa",
+          "symbol": "p_A2",
+          "symbol_latex": "p_{A,2}"
+        },
+        {
+          "name": "a_2e",
+          "description": "Load case A, surface 2E: windward roof slope, end zone.",
+          "unit": "kPa",
+          "symbol": "p_A2E",
+          "symbol_latex": "p_{A,2E}"
+        },
+        {
+          "name": "a_3",
+          "description": "Load case A, surface 3: leeward roof slope.",
+          "unit": "kPa",
+          "symbol": "p_A3",
+          "symbol_latex": "p_{A,3}"
+        },
+        {
+          "name": "a_3e",
+          "description": "Load case A, surface 3E: leeward roof slope, end zone.",
+          "unit": "kPa",
+          "symbol": "p_A3E",
+          "symbol_latex": "p_{A,3E}"
+        },
+        {
+          "name": "a_4",
+          "description": "Load case A, surface 4: leeward wall.",
+          "unit": "kPa",
+          "symbol": "p_A4",
+          "symbol_latex": "p_{A,4}"
+        },
+        {
+          "name": "a_4e",
+          "description": "Load case A, surface 4E: leeward wall, end zone.",
+          "unit": "kPa",
+          "symbol": "p_A4E",
+          "symbol_latex": "p_{A,4E}"
+        },
+        {
+          "name": "b_1",
+          "description": "Load case B, surface 1: side wall near the corner considered.",
+          "unit": "kPa",
+          "symbol": "p_B1",
+          "symbol_latex": "p_{B,1}"
+        },
+        {
+          "name": "b_1e",
+          "description": "Load case B, surface 1E: side wall near the corner considered, end zone.",
+          "unit": "kPa",
+          "symbol": "p_B1E",
+          "symbol_latex": "p_{B,1E}"
+        },
+        {
+          "name": "b_2",
+          "description": "Load case B, surface 2: roof slope beside surface 1.",
+          "unit": "kPa",
+          "symbol": "p_B2",
+          "symbol_latex": "p_{B,2}"
+        },
+        {
+          "name": "b_2e",
+          "description": "Load case B, surface 2E: roof slope beside surface 1, end zone.",
+          "unit": "kPa",
+          "symbol": "p_B2E",
+          "symbol_latex": "p_{B,2E}"
+        },
+        {
+          "name": "b_3",
+          "description": "Load case B, surface 3: other roof slope.",
+          "unit": "kPa",
+          "symbol": "p_B3",
+          "symbol_latex": "p_{B,3}"
+        },
+        {
+          "name": "b_3e",
+          "description": "Load case B, surface 3E: other roof slope, end zone.",
+          "unit": "kPa",
+          "symbol": "p_B3E",
+          "symbol_latex": "p_{B,3E}"
+        },
+        {
+          "name": "b_4",
+          "description": "Load case B, surface 4: other side wall.",
+          "unit": "kPa",
+          "symbol": "p_B4",
+          "symbol_latex": "p_{B,4}"
+        },
+        {
+          "name": "b_4e",
+          "description": "Load case B, surface 4E: other side wall, end zone.",
+          "unit": "kPa",
+          "symbol": "p_B4E",
+          "symbol_latex": "p_{B,4E}"
+        },
+        {
+          "name": "b_5",
+          "description": "Load case B, surface 5: windward gable wall.",
+          "unit": "kPa",
+          "symbol": "p_B5",
+          "symbol_latex": "p_{B,5}"
+        },
+        {
+          "name": "b_5e",
+          "description": "Load case B, surface 5E: windward gable wall, end zone.",
+          "unit": "kPa",
+          "symbol": "p_B5E",
+          "symbol_latex": "p_{B,5E}"
+        },
+        {
+          "name": "b_6",
+          "description": "Load case B, surface 6: leeward gable wall.",
+          "unit": "kPa",
+          "symbol": "p_B6",
+          "symbol_latex": "p_{B,6}"
+        },
+        {
+          "name": "b_6e",
+          "description": "Load case B, surface 6E: leeward gable wall, end zone.",
+          "unit": "kPa",
+          "symbol": "p_B6E",
+          "symbol_latex": "p_{B,6E}"
+        },
+        {
+          "name": "end_zone_length",
+          "description": "Length of the end zone along the ridge.",
+          "unit": "m",
+          "symbol": "y",
+          "symbol_latex": "y"
+        },
+        {
+          "name": "internal_pressure",
+          "description": "Largest internal pressure, pushing outwards.",
+          "unit": "kPa",
+          "symbol": "p_i+",
+          "symbol_latex": "p_{i+}"
+        },
+        {
+          "name": "internal_suction",
+          "description": "Largest internal suction, pulling inwards.",
+          "unit": "kPa",
+          "symbol": "p_i-",
+          "symbol_latex": "p_{i-}"
+        },
+        {
+          "name": "end_zone_width",
+          "description": "Width of the end zone.",
+          "unit": "m",
+          "symbol": "z",
+          "symbol_latex": "z"
+        },
+        {
+          "name": "exposure_factor",
+          "description": "Exposure factor at the reference height.",
+          "unit": "1",
+          "symbol": "C_e",
+          "symbol_latex": "C_e"
+        },
+        {
+          "name": "reference_height",
+          "description": "Reference height, at least 6 m.",
+          "unit": "m",
+          "symbol": "h",
+          "symbol_latex": "h"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "importance_factor",
+          "description": "Importance factor.",
+          "unit": "1",
+          "symbol": "I_W",
+          "symbol_latex": "I_W"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "p = I_W q C_e C_t (C_g C_p), positive towards the surface",
+          "latex": "p = I_W q C_e C_t (C_g C_p)"
+        },
+        {
+          "text": "p_i = I_W q C_ei C_t C_gi C_pi, C_gi = 2.0",
+          "latex": "p_i = I_W q C_{ei} C_t C_{gi} C_{pi}, \\quad C_{gi} = 2.0"
+        },
+        {
+          "text": "open: C_e = (h/10)^0.2 ≥ 0.9, rough: C_e = 0.7 (h/12)^0.3 ≥ 0.7, h ≥ 6 m",
+          "latex": "C_e = \\left(\\dfrac{h}{10}\\right)^{0.2} \\ge 0.9, \\quad 0.7 \\left(\\dfrac{h}{12}\\right)^{0.3} \\ge 0.7, \\quad h \\ge 6\\ \\text{m}"
+        },
+        {
+          "text": "z = min(0.1 b_min, 0.4 H) ≥ max(0.04 b_min, 1 m), y = max(6 m, 2z)",
+          "latex": "z = \\min(0.1 b_{\\min},\\ 0.4 H) \\ge \\max(0.04 b_{\\min},\\ 1\\ \\text{m}), \\quad y = \\max(6\\ \\text{m},\\ 2 z)"
+        },
+        {
+          "text": "F_A = Σ L_i [(p_1 − p_4) H + (p_2 − p_3) (B/2) tan α]",
+          "latex": "F_A = \\sum L_i \\left[(p_1 - p_4) H + (p_2 - p_3) \\dfrac{B}{2} \\tan \\alpha\\right]"
+        },
+        {
+          "text": "F_B = (p_5 − p_6) (A_g − A_E) + (p_5E − p_6E) A_E",
+          "latex": "F_B = (p_5 - p_6) (A_g - A_E) + (p_{5E} - p_{6E}) A_E"
+        }
+      ],
+      "assumptions": [
+        "Between the slopes of the table the coefficients are interpolated linearly, as its note 1 allows.",
+        "H in the limits of the end zone and in B/H is the eave height, as drawn in the figure.",
+        "The reference height is the middle of the roof slope, at least 6 m, for every slope.",
+        "Where B/H is above 5, the suction of surfaces 2 and 2E acts on 2.5H from the windward eave (note 6). The listed pressures of 2 and 2E are those of that strip.",
+        "Internal pressure cancels in the horizontal forces and is left out of the uplift: add internal_pressure times the roof area."
+      ],
+      "limitations": [
+        "Symmetric gable and flat roofs up to 20 m whose eave height is less than the smaller plan dimension.",
+        "Every corner has to be taken in turn as the windward one; torsion follows from the end zones.",
+        "The code asks for only 70 % of the effective load for foundations, without the anchorages to the frame; that is not applied here.",
+        "Cladding, purlins and girts have higher values: mechanical/L-4312."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "National Building Code of Canada 2025, Volume 1, Division B",
+          "license_status": "method_cited",
+          "publisher": "National Research Council of Canada",
+          "section": "4.1.7.3, 4.1.7.6.(1) and (2), 4.1.7.7, Figure 4.1.7.6.-A, Tables 4.1.7.3, 4.1.7.6 and 4.1.7.7",
+          "note": "Pressure coefficients with gust effect for the main structure of low buildings, end zones, exposure and internal pressure. Read from the full text on Government of Canada Publications (publications.gc.ca)."
+        }
+      ],
+      "related": [
+        "mechanical/L-4312",
+        "mechanical/L-4301",
+        "mechanical/L-5211"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 5,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "NBCC 2025 low building wind",
+        "CgCp Canada",
+        "Figure 4.1.7.6.-A",
+        "metal building frame wind Canada",
+        "load case A load case B wind",
+        "end zone 1E 2E 3E 4E",
+        "加拿大低层建筑风荷载",
+        "加拿大门式刚架风荷载",
+        "轻钢厂房风荷载 加拿大"
+      ],
+      "group": "load-india",
+      "slug": "l-4311-nbc-low-building-wind",
+      "guidance": "Use this for the frames and the bracing of a low hall or shed in Canada. The pressure q comes from mechanical/L-5211. Every corner has to be taken in turn as the windward one, and both load cases have to be checked. For purlins, girts and cladding use mechanical/L-4312. It is part of the hosted service.",
+      "updated": "2026-12-24T01:39:21+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "25891f03f1bfa538",
+      "featured_case": "L-4311-V1",
+      "featured_cases": [
+        {
+          "id": "L-4311-V1",
+          "title": "Flat hall of 20 m by 50 m and 6 m high",
+          "kind": "hand_calculation",
+          "source": "NBC 2025 Table 4.1.7.6: C_e = (6/10)^0.2 = 0.903, z = min(2.0, 2.4) = 2.0 m, y = 6 m. F_A = 0.542·[(0.75 + 0.55)·44 + (1.15 + 0.8)·6]·6.",
+          "inputs": {
+            "reference_pressure": "0.6 kPa",
+            "eave_height": "6 m",
+            "span": "20 m",
+            "length": "50 m"
+          },
+          "expect": {
+            "warnings": [
+              "edition"
+            ],
+            "results": {
+              "a_1": {
+                "value": 0.406296203,
+                "unit": "kPa",
+                "rel_tol": 1e-06
+              },
+              "a_1e": {
+                "value": 0.622987511,
+                "unit": "kPa",
+                "rel_tol": 1e-06
+              },
+              "a_2": {
+                "value": -0.704246752,
+                "unit": "kPa",
+                "rel_tol": 1e-06
+              },
+              "a_2e": {
+                "value": -1.08345654,
+                "unit": "kPa",
+                "rel_tol": 1e-06
+              },
+              "a_3": {
+                "value": -0.37920979,
+                "unit": "kPa",
+                "rel_tol": 1e-06
+              },
+              "a_3e": {
+                "value": -0.541728271,
+                "unit": "kPa",
+                "rel_tol": 1e-06
+              },
+              "a_4": {
+                "value": -0.297950549,
+                "unit": "kPa",
+                "rel_tol": 1e-06
+              },
+              "a_4e": {
+                "value": -0.433382617,
+                "unit": "kPa",
+                "rel_tol": 1e-06
+              },
+              "b_1": {
+                "value": -0.46046903,
+                "unit": "kPa",
+                "rel_tol": 1e-06
+              },
+              "b_1e": {
+                "value": -0.487555444,
+                "unit": "kPa",
+                "rel_tol": 1e-06
+              },
+              "b_2": {
+                "value": -0.704246752,
+                "unit": "kPa",
+                "rel_tol": 1e-06
+              },
+              "b_2e": {
+                "value": -1.08345654,
+                "unit": "kPa",
+                "rel_tol": 1e-06
+              },
+              "b_3": {
+                "value": -0.37920979,
+                "unit": "kPa",
+                "rel_tol": 1e-06
+              },
+              "b_3e": {
+                "value": -0.541728271,
+                "unit": "kPa",
+                "rel_tol": 1e-06
+              },
+              "b_4": {
+                "value": -0.46046903,
+                "unit": "kPa",
+                "rel_tol": 1e-06
+              },
+              "b_4e": {
+                "value": -0.487555444,
+                "unit": "kPa",
+                "rel_tol": 1e-06
+              },
+              "b_5": {
+                "value": 0.406296203,
+                "unit": "kPa",
+                "rel_tol": 1e-06
+              },
+              "b_5e": {
+                "value": 0.622987511,
+                "unit": "kPa",
+                "rel_tol": 1e-06
+              },
+              "b_6": {
+                "value": -0.297950549,
+                "unit": "kPa",
+                "rel_tol": 1e-06
+              },
+              "b_6e": {
+                "value": -0.433382617,
+                "unit": "kPa",
+                "rel_tol": 1e-06
+              },
+              "transverse_force": {
+                "value": 223.950467,
+                "unit": "kN",
+                "rel_tol": 1e-06
+              },
+              "transverse_wall_force": {
+                "value": 223.950467,
+                "unit": "kN",
+                "rel_tol": 1e-06
+              },
+              "uplift": {
+                "value": 574.231967,
+                "unit": "kN",
+                "rel_tol": 1e-06
+              },
+              "longitudinal_force": {
+                "value": 88.7350908,
+                "unit": "kN",
+                "rel_tol": 1e-06
+              },
+              "longitudinal_uplift": {
+                "value": 574.231967,
+                "unit": "kN",
+                "rel_tol": 1e-06
+              },
+              "end_zone_length": {
+                "value": 6.0,
+                "unit": "m",
+                "rel_tol": 1e-06
+              },
+              "end_zone_width": {
+                "value": 2.0,
+                "unit": "m",
+                "rel_tol": 1e-06
+              },
+              "exposure_factor": {
+                "value": 0.902880451,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "reference_height": {
+                "value": 6.0,
+                "unit": "m",
+                "rel_tol": 1e-06
+              },
+              "internal_pressure": {
+                "value": 0.325036963,
+                "unit": "kPa",
+                "rel_tol": 1e-06
+              },
+              "internal_suction": {
+                "value": -0.487555444,
+                "unit": "kPa",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/L-4312",
+      "name": "Wind on cladding of a low building (NBC Canada 2025)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Outward and inward wind pressure on cladding, purlins, girts and fasteners of a low building in Canada, by zone and tributary area, for walls and for flat, gable, hip, multi-ridge, monoslope and sawtooth roofs, from the curves of the National Building Code 2025.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "reference_pressure",
+          "description": "1-in-500-year hourly wind pressure q of the place, from Table C-2 of the code (mechanical/L-5211).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 3.0,
+            "unit": "kPa"
+          },
+          "symbol_latex": "q"
+        },
+        {
+          "name": "zone",
+          "description": "Zone of the element. Walls: w, e near a corner. Roofs: r field, s edge and ridge strip, c corner; s_prime and c_prime as drawn for multi-ridge and monoslope roofs; c_first_span the corner of span A of a sawtooth roof; or, os, oc overhangs.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "w",
+            "e",
+            "r",
+            "s",
+            "c",
+            "s_prime",
+            "c_prime",
+            "c_first_span",
+            "or",
+            "os",
+            "oc"
+          ]
+        },
+        {
+          "name": "tributary_area",
+          "description": "Tributary area of the element.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "m^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m^2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "eave_height",
+          "description": "Height of the eaves, the low edge of the roof, above the ground.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "width",
+          "description": "One plan dimension of the building.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "length",
+          "description": "The other plan dimension.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "roof_shape",
+          "description": "Shape of the roof. A flat roof is a gable of 0 degrees.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "gable",
+            "hip",
+            "multi_ridge",
+            "monoslope",
+            "sawtooth"
+          ],
+          "default": {
+            "value": "gable",
+            "reason": "Flat and gable roofs."
+          }
+        },
+        {
+          "name": "roof_angle",
+          "description": "Slope of the roof.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Flat roof.",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "ridge_height",
+          "description": "Highest point of the roof above the ground; needed from 7 degrees.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H_r",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H_r"
+        },
+        {
+          "name": "parapet",
+          "description": "Parapet of 1 m or more around the whole roof.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "none_or_lower",
+            "at_least_1m"
+          ],
+          "default": {
+            "value": "none_or_lower",
+            "reason": "Safe side."
+          }
+        },
+        {
+          "name": "ribs",
+          "description": "Vertical ribs deeper than 1 m on the facade.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "none",
+            "deeper_than_1m"
+          ],
+          "default": {
+            "value": "none",
+            "reason": "Usual facade."
+          }
+        },
+        {
+          "name": "edge_distance",
+          "description": "Distance from the centre of a tributary area above 100 m² to the nearest roof edge, on an unobstructed nearly flat roof with low parapets.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "x"
+        },
+        {
+          "name": "terrain",
+          "description": "Open: level terrain with scattered obstructions or water. Rough: suburban, urban or wooded for at least 1 km upwind.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "open",
+            "rough"
+          ],
+          "default": {
+            "value": "open",
+            "reason": "Safe side."
+          }
+        },
+        {
+          "name": "openings",
+          "description": "Openings of the building: small and uniform (below 0.1 % of the surface), not uniform but closed during storms, or large ones likely to be open.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "small_uniform",
+            "not_uniform",
+            "large_open"
+          ],
+          "default": {
+            "value": "not_uniform",
+            "reason": "Usual building whose doors and windows are closed in a storm."
+          }
+        },
+        {
+          "name": "topographic_factor",
+          "description": "Topographic factor on hills and escarpments, 1.0 elsewhere.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_t",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Level ground.",
+            "unit": "1"
+          },
+          "symbol_latex": "C_t"
+        },
+        {
+          "name": "importance_category",
+          "description": "Importance category of the building.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "low",
+            "normal",
+            "high",
+            "post_disaster"
+          ],
+          "default": {
+            "value": "normal",
+            "reason": "Most buildings."
+          }
+        },
+        {
+          "name": "limit_state",
+          "description": "Limit state: ultimate or serviceability.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "ultimate",
+            "serviceability"
+          ],
+          "default": {
+            "value": "ultimate",
+            "reason": "Loads for strength."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "net_outward_pressure",
+          "description": "Outward design pressure with internal pressure, negative.",
+          "unit": "kPa",
+          "symbol": "p_n-",
+          "symbol_latex": "p_{n-}"
+        },
+        {
+          "name": "net_inward_pressure",
+          "description": "Inward design pressure with internal suction.",
+          "unit": "kPa",
+          "symbol": "p_n+",
+          "symbol_latex": "p_{n+}"
+        },
+        {
+          "name": "net_outward_force",
+          "description": "Outward force on the tributary area, negative.",
+          "unit": "kN",
+          "symbol": "F_n",
+          "symbol_latex": "F_n"
+        },
+        {
+          "name": "outward_pressure",
+          "description": "External suction.",
+          "unit": "kPa",
+          "symbol": "p-",
+          "symbol_latex": "p_{-}"
+        },
+        {
+          "name": "inward_pressure",
+          "description": "External pressure towards the surface.",
+          "unit": "kPa",
+          "symbol": "p+",
+          "symbol_latex": "p_{+}"
+        },
+        {
+          "name": "outward_coefficient",
+          "description": "Coefficient C_g·C_p of the suction.",
+          "unit": "1",
+          "symbol": "CgCp-",
+          "symbol_latex": "(C_g C_p)_{-}"
+        },
+        {
+          "name": "inward_coefficient",
+          "description": "Coefficient C_g·C_p of the pressure.",
+          "unit": "1",
+          "symbol": "CgCp+",
+          "symbol_latex": "(C_g C_p)_{+}"
+        },
+        {
+          "name": "internal_pressure",
+          "description": "Largest internal pressure, pushing outwards.",
+          "unit": "kPa",
+          "symbol": "p_i+",
+          "symbol_latex": "p_{i+}"
+        },
+        {
+          "name": "internal_suction",
+          "description": "Largest internal suction, pulling inwards.",
+          "unit": "kPa",
+          "symbol": "p_i-",
+          "symbol_latex": "p_{i-}"
+        },
+        {
+          "name": "end_zone_width",
+          "description": "Width of the end zone.",
+          "unit": "m",
+          "symbol": "z",
+          "symbol_latex": "z"
+        },
+        {
+          "name": "exposure_factor",
+          "description": "Exposure factor at the reference height.",
+          "unit": "1",
+          "symbol": "C_e",
+          "symbol_latex": "C_e"
+        },
+        {
+          "name": "reference_height",
+          "description": "Reference height, at least 6 m.",
+          "unit": "m",
+          "symbol": "h",
+          "symbol_latex": "h"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "importance_factor",
+          "description": "Importance factor.",
+          "unit": "1",
+          "symbol": "I_W",
+          "symbol_latex": "I_W"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "p = I_W q C_e C_t (C_g C_p), positive towards the surface",
+          "latex": "p = I_W q C_e C_t (C_g C_p)"
+        },
+        {
+          "text": "p_i = I_W q C_ei C_t C_gi C_pi, C_gi = 2.0",
+          "latex": "p_i = I_W q C_{ei} C_t C_{gi} C_{pi}, \\quad C_{gi} = 2.0"
+        },
+        {
+          "text": "p_n = p − p_i with the internal pressure that gives the larger value",
+          "latex": "p_n = p - p_i"
+        },
+        {
+          "text": "open: C_e = (h/10)^0.2 ≥ 0.9, rough: C_e = 0.7 (h/12)^0.3 ≥ 0.7, h ≥ 6 m",
+          "latex": "C_e = \\left(\\dfrac{h}{10}\\right)^{0.2} \\ge 0.9, \\quad 0.7 \\left(\\dfrac{h}{12}\\right)^{0.3} \\ge 0.7, \\quad h \\ge 6\\ \\text{m}"
+        },
+        {
+          "text": "z = min(0.1 b_min, 0.4 H) ≥ max(0.04 b_min, 1 m)",
+          "latex": "z = \\min(0.1 b_{\\min},\\ 0.4 H) \\ge \\max(0.04 b_{\\min},\\ 1\\ \\text{m})"
+        }
+      ],
+      "assumptions": [
+        "The curves were read from the lines of the figures in the code, to about 0.05. Between their corner points they are straight over the logarithm of the area.",
+        "The reduction for parapets of 1 m and more is used below 1 m² only, as the code words it.",
+        "In the end zone of a facade with deep ribs the local value of the code is used for every area.",
+        "In multi-ridge and sawtooth roofs between 7 and 10 degrees the coefficients of 7 degrees apply."
+      ],
+      "limitations": [
+        "Buildings up to 20 m whose eave height is less than the smaller plan dimension.",
+        "The zones have the width z, but 2z and 4z in some places of monoslope and sawtooth roofs: see the figure of the code.",
+        "On the lower level of stepped roofs the inward values of the walls apply beside the step.",
+        "Parapets, balcony guards and canopies are not included."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "National Building Code of Canada 2025, Volume 1, Division B",
+          "license_status": "method_cited",
+          "publisher": "National Research Council of Canada",
+          "section": "4.1.7.3, 4.1.7.6.(3) to (9), 4.1.7.7, Figures 4.1.7.6.-B, -C and -E to -H, Tables 4.1.7.3 and 4.1.7.7",
+          "note": "Pressure coefficients with gust effect for cladding and secondary members by zone and tributary area. Read from the full text on Government of Canada Publications (publications.gc.ca)."
+        }
+      ],
+      "related": [
+        "mechanical/L-4311",
+        "mechanical/L-4301",
+        "mechanical/L-5211"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 21,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 14,
+          "reject": 4
+        }
+      },
+      "keywords": [
+        "NBCC 2025 cladding wind",
+        "components and cladding Canada",
+        "Figure 4.1.7.6.-C",
+        "CgCp tributary area",
+        "purlin girt wind Canada",
+        "roof corner uplift Canada",
+        "加拿大围护结构风荷载",
+        "加拿大檩条墙梁风荷载",
+        "屋面角区风吸力 加拿大"
+      ],
+      "group": "load-india",
+      "slug": "l-4312-nbc-cladding-wind",
+      "guidance": "Use this for one element of the skin of a low building in Canada, such as a panel, a purlin, a girt or a fastener. Give its tributary area and its zone. Roof corners and edges have much higher suction than the field. For the main frames use mechanical/L-4311. It is part of the hosted service.",
+      "updated": "2026-12-24T01:39:21+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "ea3a18d22414a0c4",
+      "featured_case": "L-4312-V1",
+      "featured_cases": [
+        {
+          "id": "L-4312-V1",
+          "title": "Fastener in the corner of a flat roof",
+          "kind": "hand_calculation",
+          "source": "NBC 2025 Figure 4.1.7.6.-C, zone c at 1 m²: C_gC_p = -5.4 and +0.5; C_e = 0.903, internal ±: 2.0·0.30 and 2.0·(-0.45).",
+          "inputs": {
+            "reference_pressure": "0.6 kPa",
+            "tributary_area": "1 m^2",
+            "eave_height": "6 m",
+            "width": "20 m",
+            "length": "50 m",
+            "zone": "c"
+          },
+          "expect": {
+            "warnings": [
+              "edition",
+              "figure"
+            ],
+            "results": {
+              "outward_coefficient": {
+                "value": -5.4,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "outward_pressure": {
+                "value": -2.92533266,
+                "unit": "kPa",
+                "rel_tol": 1e-06
+              },
+              "net_outward_pressure": {
+                "value": -3.25036963,
+                "unit": "kPa",
+                "rel_tol": 1e-06
+              },
+              "net_outward_force": {
+                "value": -3.25036963,
+                "unit": "kN",
+                "rel_tol": 1e-06
+              },
+              "inward_coefficient": {
+                "value": 0.5,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "net_inward_pressure": {
+                "value": 0.758419579,
+                "unit": "kPa",
+                "rel_tol": 1e-06
+              },
+              "end_zone_width": {
+                "value": 2.0,
+                "unit": "m",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/L-8309",
+      "name": "Earthquake force on non-structural components (NBC Canada 2025)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Lateral earthquake force on cladding, parapets, ceilings, equipment, tanks, pipes, cable trays and racks in a building in Canada, and on their connections, with C_p, A_r and R_p from the table of the National Building Code 2025.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "component",
+          "description": "Component of Table 4.1.8.18. Hazardous: toxic or explosive contents, a flash point below 38 °C or firefighting fluids. Machinery counts as rigid only with a period up to 0.06 s; it includes fixtures, equipment, tanks and elevator machinery.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "wall_or_cladding_panel",
+            "cantilever_parapet_or_wall",
+            "ornament_or_appendage",
+            "tower_chimney_penthouse",
+            "cantilever_floor_or_balcony",
+            "suspended_ceiling_or_light",
+            "masonry_veneer_connection",
+            "access_floor",
+            "masonry_or_concrete_fence",
+            "machinery_rigid",
+            "machinery_flexible",
+            "hazardous_machinery_rigid",
+            "hazardous_machinery_flexible",
+            "flat_bottom_tank_at_grade",
+            "hazardous_flat_bottom_tank_at_grade",
+            "pipe_or_duct",
+            "hazardous_pipe_or_duct",
+            "cable_tray_bus_duct_conduit",
+            "rigid_ductile",
+            "rigid_non_ductile",
+            "flexible_ductile",
+            "flexible_non_ductile",
+            "elevator_rail",
+            "pallet_rack",
+            "hazardous_pallet_rack"
+          ]
+        },
+        {
+          "name": "weight",
+          "description": "Weight of the component, with contents.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_p",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "W_p"
+        },
+        {
+          "name": "peak_ground_acceleration",
+          "description": "Peak ground acceleration PGA(X) for the site designation X as a multiple of g, 2 % in 50 years, from the 2025 NBC Seismic Hazard Tool. It already includes the ground.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "PGA",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\text{PGA}"
+        },
+        {
+          "name": "component_height",
+          "description": "Height above grade of the level where the component is fixed; 0 at or below grade.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_x",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "h_x"
+        },
+        {
+          "name": "building_height",
+          "description": "Height of the building above grade.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_n",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h_n"
+        },
+        {
+          "name": "importance_category",
+          "description": "Importance category of the building.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "low",
+            "normal",
+            "high",
+            "post_disaster"
+          ],
+          "default": {
+            "value": "normal",
+            "reason": "Most buildings."
+          }
+        },
+        {
+          "name": "connection",
+          "description": "Connection: ductile, a shallow anchor in concrete (embedment below 8 diameters), or non-ductile such as adhesive or power-actuated fasteners.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "ductile",
+            "shallow_anchor",
+            "non_ductile"
+          ],
+          "default": {
+            "value": "ductile",
+            "reason": "R_p of the table."
+          }
+        },
+        {
+          "name": "building_period",
+          "description": "Lowest fundamental lateral period of the building, for the second expression of the height factor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_ao",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20.0,
+            "unit": "s"
+          },
+          "symbol_latex": "T_{ao}"
+        },
+        {
+          "name": "ductility_factor",
+          "description": "Ductility-related force modification factor R_d of the building in the direction of that period.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_do",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "symbol_latex": "R_{do}"
+        },
+        {
+          "name": "seismic_category",
+          "description": "Seismic Category of the building, 1 to 4 for SC1 to SC4 (mechanical/L-8303).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "SC",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 4.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "\\text{SC}"
+        },
+        {
+          "name": "elastic_deflection",
+          "description": "Deflection of the component from an elastic analysis under the force of this calculation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ_e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_e"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "component_force",
+          "description": "Specified lateral force on the component.",
+          "unit": "kN",
+          "symbol": "V_p",
+          "symbol_latex": "V_p"
+        },
+        {
+          "name": "connection_force",
+          "description": "Force for the connection to the structure.",
+          "unit": "kN",
+          "symbol": "V_pc",
+          "symbol_latex": "V_{pc}"
+        },
+        {
+          "name": "force_coefficient",
+          "description": "Force over the weight.",
+          "unit": "1",
+          "symbol": "V_p/W_p",
+          "symbol_latex": "V_p/W_p"
+        },
+        {
+          "name": "horizontal_force_factor",
+          "description": "Horizontal force factor, 0.7 to 4.0.",
+          "unit": "1",
+          "symbol": "S_p",
+          "symbol_latex": "S_p"
+        },
+        {
+          "name": "connection_force_factor",
+          "description": "Horizontal force factor of the connection.",
+          "unit": "1",
+          "symbol": "S_pc",
+          "symbol_latex": "S_{pc}"
+        },
+        {
+          "name": "height_factor",
+          "description": "Height factor used.",
+          "unit": "1",
+          "symbol": "A_x",
+          "symbol_latex": "A_x"
+        },
+        {
+          "name": "component_factor",
+          "description": "Component factor.",
+          "unit": "1",
+          "symbol": "C_p",
+          "symbol_latex": "C_p"
+        },
+        {
+          "name": "amplification_factor",
+          "description": "Force amplification factor.",
+          "unit": "1",
+          "symbol": "A_r",
+          "symbol_latex": "A_r"
+        },
+        {
+          "name": "response_factor",
+          "description": "Response modification factor.",
+          "unit": "1",
+          "symbol": "R_p",
+          "symbol_latex": "R_p"
+        },
+        {
+          "name": "importance_factor",
+          "description": "Earthquake importance factor.",
+          "unit": "1",
+          "symbol": "I_E",
+          "symbol_latex": "I_E"
+        },
+        {
+          "name": "deflection_factor",
+          "description": "Factor on deflections from an elastic analysis.",
+          "unit": "1",
+          "symbol": "R_p/I_E",
+          "symbol_latex": "R_p/I_E"
+        },
+        {
+          "name": "design_deflection",
+          "description": "Realistic deflection of the component.",
+          "unit": "mm",
+          "symbol": "δ_p",
+          "symbol_latex": "\\delta_p"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "simple_height_factor",
+          "description": "Height factor of the first expression.",
+          "unit": "1",
+          "symbol": "A_x1",
+          "symbol_latex": "A_{x1}"
+        },
+        {
+          "name": "refined_height_factor",
+          "description": "Height factor of the second expression.",
+          "unit": "1",
+          "symbol": "A_x2",
+          "symbol_latex": "A_{x2}"
+        },
+        {
+          "name": "table_category",
+          "description": "Category of Table 4.1.8.18.",
+          "unit": "1",
+          "symbol": "N_cat",
+          "symbol_latex": "N_{\\text{cat}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "V_p = PGA(X) I_E S_p W_p",
+          "latex": "V_p = PGA(X)\\, I_E S_p W_p"
+        },
+        {
+          "text": "S_p = C_p A_r A_x/R_p, 0.7 ≤ S_p ≤ 4.0",
+          "latex": "S_p = \\dfrac{C_p A_r A_x}{R_p}, \\quad 0.7 \\le S_p \\le 4.0"
+        },
+        {
+          "text": "A_x = 1 + 2.5 h_x/h_n, 1 at or below grade",
+          "latex": "A_x = 1 + 2.5 \\dfrac{h_x}{h_n}"
+        },
+        {
+          "text": "or A_x = {1 + (h_x/h_n)/T_ao + [1 − (0.4/T_ao)²](h_x/h_n)^10}/√(1.1 R_do/I_E), T_ao ≥ 0.4 s",
+          "latex": "A_x = \\dfrac{1 + \\frac{1}{T_{ao}} \\frac{h_x}{h_n} + \\left[1 - \\left(\\frac{0.4}{T_{ao}}\\right)^2\\right] \\left(\\frac{h_x}{h_n}\\right)^{10}}{\\sqrt{1.1 R_{do} / I_E}}, \\quad T_{ao} \\ge 0.4\\ \\text{s}"
+        },
+        {
+          "text": "δ_p = δ_e R_p/I_E",
+          "latex": "\\delta_p = \\delta_e \\dfrac{R_p}{I_E}"
+        }
+      ],
+      "assumptions": [
+        "The code gives two expressions for A_x and leaves the choice open. With building_period and ductility_factor the smaller of the two is used, otherwise the first.",
+        "Shallow anchors use R_p = 1.5 at most, non-ductile connections 1.0; for walls, parapets and ornaments a non-ductile connection also has C_p = 2.0."
+      ],
+      "limitations": [
+        "A tank or flexible equipment heavier than 10 % of the mass of its floor needs a rational analysis.",
+        "The weight of an access floor includes the permanent equipment, at least 25 % of the floor live load.",
+        "Friction from gravity does not count, except for some ballasted solar arrays.",
+        "Floors acting as diaphragms (category 4) have their own rules. Component and building deflections also have to be accommodated.",
+        "The hazard values of the site are not included."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "National Building Code of Canada 2025, Volume 1, Division B",
+          "license_status": "method_cited",
+          "publisher": "National Research Council of Canada",
+          "section": "4.1.8.5, 4.1.8.18.(1) to (9), Tables 4.1.8.5.-A and 4.1.8.18",
+          "note": "Lateral force, height factor, component factors, connections and deflections. Read from the full text on Government of Canada Publications (publications.gc.ca)."
+        }
+      ],
+      "related": [
+        "mechanical/L-8303",
+        "mechanical/L-6101",
+        "mechanical/L-8304"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 13,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 8,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "NBCC 2025 non-structural components",
+        "Vp = PGA IE Sp Wp",
+        "Sp = Cp Ar Ax / Rp",
+        "seismic restraint equipment Canada",
+        "Table 4.1.8.18",
+        "operational and functional components",
+        "加拿大非结构构件地震力",
+        "加拿大设备抗震支架",
+        "吊顶 管道 设备 地震力 加拿大"
+      ],
+      "group": "load-india",
+      "slug": "l-8309-nbc-nonstructural-components",
+      "guidance": "Use this for equipment, ceilings, cladding, pipes, tanks and racks in a building in Canada, and for their anchors. Take the peak ground acceleration for the site designation from the 2025 NBC Seismic Hazard Tool. The base shear of the building itself is in mechanical/L-8303. It is part of the hosted service.",
+      "updated": "2026-12-24T01:39:21+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "0be457770cc956a6",
+      "featured_case": "L-8309-V1",
+      "featured_cases": [
+        {
+          "id": "L-8309-V1",
+          "title": "Flexible machine of 20 kN on a roof",
+          "kind": "hand_calculation",
+          "source": "NBC 2025 4.1.8.18.(1): A_x = 1 + 2.5 = 3.5, S_p = 1.0·2.5·3.5/2.5 = 3.5, V_p = 0.4·1.0·3.5·20 = 28 kN.",
+          "inputs": {
+            "component": "machinery_flexible",
+            "weight": "20 kN",
+            "peak_ground_acceleration": 0.4,
+            "component_height": "20 m",
+            "building_height": "20 m"
+          },
+          "expect": {
+            "warnings": [
+              "edition"
+            ],
+            "results": {
+              "horizontal_force_factor": {
+                "value": 3.5,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "connection_force_factor": {
+                "value": 3.5,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "height_factor": {
+                "value": 3.5,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "component_force": {
+                "value": 28.0,
+                "unit": "kN",
+                "rel_tol": 1e-06
+              },
+              "connection_force": {
+                "value": 28.0,
+                "unit": "kN",
+                "rel_tol": 1e-06
+              },
+              "force_coefficient": {
+                "value": 1.4,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "importance_factor": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "component_factor": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "amplification_factor": {
+                "value": 2.5,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "response_factor": {
+                "value": 2.5,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "table_category": {
+                "value": 11.0,
+                "unit": "1",
+                "rel_tol": 1e-06
               }
             }
           }
