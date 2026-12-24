@@ -205,3 +205,53 @@ cases:
       value: 8.0
       unit: mm
   expect_error: out_of_scope
+- id: A-6203-R3
+  title: Half a rivet
+  kind: reject
+  source: Rivets are counted in whole numbers.
+  inputs:
+    diameter:
+      value: 6.0
+      unit: mm
+    cavity_distance:
+      value: 2.0
+      unit: mm
+    shear_stress:
+      value: 60.0
+      unit: MPa
+    bearing_stress:
+      value: 150.0
+      unit: MPa
+    thickness:
+      value: 3.0
+      unit: mm
+    edge_distance:
+      value: 9.0
+      unit: mm
+    rivets: 1.5
+  expect_error: out_of_scope
+- id: A-6203-R4
+  title: Three shear planes
+  kind: reject
+  source: The clause covers one or two shear planes.
+  inputs:
+    diameter:
+      value: 6.0
+      unit: mm
+    cavity_distance:
+      value: 2.0
+      unit: mm
+    shear_stress:
+      value: 60.0
+      unit: MPa
+    bearing_stress:
+      value: 150.0
+      unit: MPa
+    thickness:
+      value: 3.0
+      unit: mm
+    edge_distance:
+      value: 9.0
+      unit: mm
+    shear_planes: 3
+  expect_error: out_of_scope

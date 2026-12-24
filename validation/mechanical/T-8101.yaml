@@ -1,0 +1,756 @@
+calculation: mechanical/T-8101
+cases:
+- id: T-8101-P1
+  title: Chemical mixture in a small vertical tank in Denver
+  kind: published
+  source: 'AP-42, Section 7.1 (June 2026), worked example 1: 45.4 + 15.4 = 60.8 lb/yr. The example rounds the steps.'
+  inputs:
+    diameter:
+      value: 1.8288
+      unit: m
+    shell_height:
+      value: 3.6576
+      unit: m
+    liquid_level:
+      value: 2.4384
+      unit: m
+    roof_absorptance: 0.25
+    shell_absorptance: 0.58
+    throughput:
+      value: 31.9867295748
+      unit: m**3/year
+    highest_level:
+      value: 3.5052
+      unit: m
+    lowest_level:
+      value: 1.3716
+      unit: m
+    atmospheric_pressure:
+      value: 83.2886681015
+      unit: kPa
+    max_air_temperature:
+      value: 17.5
+      unit: degC
+    min_air_temperature:
+      value: 3.27777777778
+      unit: degC
+    insolation:
+      value: 16.9325836485
+      unit: MJ/(m**2*day)
+    liquid: chemicals
+    components:
+    - amount: 2812.0
+      molar_mass:
+        value: 78.11
+        unit: g/mol
+      antoine_a: 6.906
+      antoine_b: 1211.0
+      antoine_c: 220.79
+    - amount: 258.0
+      molar_mass:
+        value: 92.14
+        unit: g/mol
+      antoine_a: 7.017
+      antoine_b: 1377.6
+      antoine_c: 222.64
+    - amount: 101.0
+      molar_mass:
+        value: 84.16
+        unit: g/mol
+      antoine_a: 6.845
+      antoine_b: 1203.5
+      antoine_c: 222.86
+  expect:
+    no_warnings: true
+    results:
+      total_loss:
+        value: 27.5784161
+        unit: kg/year
+        rel_tol: 0.01
+      standing_loss:
+        value: 20.5930936
+        unit: kg/year
+        rel_tol: 0.012
+      working_loss:
+        value: 6.9853225
+        unit: kg/year
+        rel_tol: 0.01
+      expansion_factor:
+        value: 0.0961
+        unit: '1'
+        rel_tol: 0.005
+      saturation_factor:
+        value: 0.829
+        unit: '1'
+        rel_tol: 0.002
+      vapor_volume:
+        value: 3.252473
+        unit: m**3
+        rel_tol: 0.001
+      turnovers:
+        value: 5.7
+        unit: '1'
+        rel_tol: 0.005
+      vapor_mass_used:
+        value: 78.59
+        unit: g/mol
+        rel_tol: 0.002
+- id: T-8101-P2
+  title: The same tank on its side
+  kind: published
+  source: 'AP-42, Section 7.1 (June 2026), worked example 2: 85 + 16.1 = 101.3 lb/yr. The example rounds the steps,
+    and counts the fillings with the area of the upright tank.'
+  inputs:
+    diameter:
+      value: 1.8288
+      unit: m
+    roof_absorptance: 0.25
+    shell_absorptance: 0.58
+    throughput:
+      value: 31.9867295748
+      unit: m**3/year
+    atmospheric_pressure:
+      value: 83.2886681015
+      unit: kPa
+    max_air_temperature:
+      value: 17.5
+      unit: degC
+    min_air_temperature:
+      value: 3.27777777778
+      unit: degC
+    insolation:
+      value: 16.9325836485
+      unit: MJ/(m**2*day)
+    liquid: chemicals
+    components:
+    - amount: 2812.0
+      molar_mass:
+        value: 78.11
+        unit: g/mol
+      antoine_a: 6.906
+      antoine_b: 1211.0
+      antoine_c: 220.79
+    - amount: 258.0
+      molar_mass:
+        value: 92.14
+        unit: g/mol
+      antoine_a: 7.017
+      antoine_b: 1377.6
+      antoine_c: 222.64
+    - amount: 101.0
+      molar_mass:
+        value: 84.16
+        unit: g/mol
+      antoine_a: 6.845
+      antoine_b: 1203.5
+      antoine_c: 222.86
+    shape: horizontal
+    length:
+      value: 3.6576
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      total_loss:
+        value: 45.9489071
+        unit: kg/year
+        rel_tol: 0.012
+      standing_loss:
+        value: 38.5553515
+        unit: kg/year
+        rel_tol: 0.015
+      working_loss:
+        value: 7.30283716
+        unit: kg/year
+        rel_tol: 0.01
+      expansion_factor:
+        value: 0.108
+        unit: '1'
+        rel_tol: 0.01
+      saturation_factor:
+        value: 0.888
+        unit: '1'
+        rel_tol: 0.003
+      vapor_outage:
+        value: 0.719328
+        unit: m
+        rel_tol: 0.002
+- id: T-8101-V1
+  title: Gasoline in a dome roof tank of 80 ft
+  kind: hand_calculation
+  source: Equations 1-2 to 1-41 by hand in ft, psi and °R, with Figure 7.1-14b for the vapour pressure.
+  inputs:
+    diameter:
+      value: 24.384
+      unit: m
+    shell_height:
+      value: 9.7536
+      unit: m
+    liquid_level:
+      value: 4.572
+      unit: m
+    roof_absorptance: 0.25
+    shell_absorptance: 0.25
+    throughput:
+      value: 56633.693184
+      unit: m**3/year
+    highest_level:
+      value: 9.144
+      unit: m
+    lowest_level:
+      value: 0.6096
+      unit: m
+    atmospheric_pressure:
+      value: 101.325
+      unit: kPa
+    max_air_temperature:
+      value: 22.2222222222
+      unit: degC
+    min_air_temperature:
+      value: 10.0
+      unit: degC
+    insolation:
+      value: 15.8991395761
+      unit: MJ/(m**2*day)
+    liquid: refined_rvp
+    roof: dome
+    reid_vapor_pressure:
+      value: 62.0528156385
+      unit: kPa
+    vapor_molar_mass:
+      value: 66.0
+      unit: g/mol
+  expect:
+    no_warnings: true
+    results:
+      total_loss:
+        value: 75367.7101
+        unit: kg/year
+        rel_tol: 0.004
+      standing_loss:
+        value: 22925.3844
+        unit: kg/year
+        rel_tol: 0.004
+      working_loss:
+        value: 52442.3257
+        unit: kg/year
+        rel_tol: 0.004
+      vapor_outage:
+        value: 6.85410966
+        unit: m
+        rel_tol: 1.0e-06
+      turnovers:
+        value: 14.2102628
+        unit: '1'
+        rel_tol: 1.0e-06
+      vapor_pressure:
+        value: 33.9748112
+        unit: kPa
+        rel_tol: 0.004
+- id: T-8101-V2
+  title: Many fillings and a high vent setting
+  kind: hand_calculation
+  source: 'Equations 1-37 to 1-43: 100 fillings, vent at 1 psi.'
+  inputs:
+    diameter:
+      value: 24.384
+      unit: m
+    shell_height:
+      value: 9.7536
+      unit: m
+    liquid_level:
+      value: 4.572
+      unit: m
+    roof_absorptance: 0.25
+    shell_absorptance: 0.25
+    throughput:
+      value: 396435.852288
+      unit: m**3/year
+    highest_level:
+      value: 9.144
+      unit: m
+    lowest_level:
+      value: 0.6096
+      unit: m
+    atmospheric_pressure:
+      value: 101.325
+      unit: kPa
+    max_air_temperature:
+      value: 22.2222222222
+      unit: degC
+    min_air_temperature:
+      value: 10.0
+      unit: degC
+    insolation:
+      value: 15.8991395761
+      unit: MJ/(m**2*day)
+    liquid: refined_rvp
+    roof: dome
+    reid_vapor_pressure:
+      value: 62.0528156385
+      unit: kPa
+    vapor_molar_mass:
+      value: 66.0
+      unit: g/mol
+    vent_pressure:
+      value: 6.89475729317
+      unit: kPa
+    vent_vacuum:
+      value: 0.344737864658
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      working_loss:
+        value: 171896.343
+        unit: kg/year
+        rel_tol: 0.004
+      standing_loss:
+        value: 6972.90125
+        unit: kg/year
+        rel_tol: 0.02
+      turnover_factor:
+        value: 0.468259561
+        unit: '1'
+        rel_tol: 1.0e-06
+      vent_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 0.004
+- id: T-8101-V3
+  title: Few fillings and a high vent setting
+  kind: hand_calculation
+  source: Equation 1-43 lowers the working loss.
+  inputs:
+    diameter:
+      value: 24.384
+      unit: m
+    shell_height:
+      value: 9.7536
+      unit: m
+    liquid_level:
+      value: 4.572
+      unit: m
+    roof_absorptance: 0.25
+    shell_absorptance: 0.25
+    throughput:
+      value: 28316.846592
+      unit: m**3/year
+    highest_level:
+      value: 9.144
+      unit: m
+    lowest_level:
+      value: 0.6096
+      unit: m
+    atmospheric_pressure:
+      value: 101.325
+      unit: kPa
+    max_air_temperature:
+      value: 22.2222222222
+      unit: degC
+    min_air_temperature:
+      value: 10.0
+      unit: degC
+    insolation:
+      value: 15.8991395761
+      unit: MJ/(m**2*day)
+    liquid: refined_rvp
+    roof: dome
+    reid_vapor_pressure:
+      value: 62.0528156385
+      unit: kPa
+    vapor_molar_mass:
+      value: 66.0
+      unit: g/mol
+    vent_pressure:
+      value: 6.89475729317
+      unit: kPa
+    vent_vacuum:
+      value: 0.344737864658
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      working_loss:
+        value: 23786.1344
+        unit: kg/year
+        rel_tol: 0.004
+      vent_factor:
+        value: 0.907134995
+        unit: '1'
+        rel_tol: 0.004
+- id: T-8101-V4
+  title: Crude oil in a cone roof tank
+  kind: hand_calculation
+  source: K_P = 0.75, Figure 7.1-13b.
+  inputs:
+    diameter:
+      value: 24.384
+      unit: m
+    shell_height:
+      value: 9.7536
+      unit: m
+    liquid_level:
+      value: 4.572
+      unit: m
+    roof_absorptance: 0.25
+    shell_absorptance: 0.25
+    throughput:
+      value: 56633.693184
+      unit: m**3/year
+    highest_level:
+      value: 9.144
+      unit: m
+    lowest_level:
+      value: 0.6096
+      unit: m
+    atmospheric_pressure:
+      value: 101.325
+      unit: kPa
+    max_air_temperature:
+      value: 22.2222222222
+      unit: degC
+    min_air_temperature:
+      value: 10.0
+      unit: degC
+    insolation:
+      value: 15.8991395761
+      unit: MJ/(m**2*day)
+    liquid: crude_rvp
+    roof: cone
+    reid_vapor_pressure:
+      value: 27.5790291727
+      unit: kPa
+    vapor_molar_mass:
+      value: 50.0
+      unit: g/mol
+  expect:
+    no_warnings: true
+    results:
+      working_loss:
+        value: 13700.1841
+        unit: kg/year
+        rel_tol: 0.004
+      standing_loss:
+        value: 7529.95591
+        unit: kg/year
+        rel_tol: 0.004
+- id: T-8101-V5
+  title: Heated and insulated diesel tank
+  kind: hand_calculation
+  source: K_E = 0 because nothing swings, so only the working loss is left. Constants of No. 2 fuel oil in Table
+    7.1-2.
+  inputs:
+    diameter:
+      value: 24.384
+      unit: m
+    shell_height:
+      value: 9.7536
+      unit: m
+    liquid_level:
+      value: 4.572
+      unit: m
+    roof_absorptance: 0.25
+    shell_absorptance: 0.25
+    throughput:
+      value: 56633.693184
+      unit: m**3/year
+    highest_level:
+      value: 9.144
+      unit: m
+    lowest_level:
+      value: 0.6096
+      unit: m
+    atmospheric_pressure:
+      value: 101.325
+      unit: kPa
+    max_air_temperature:
+      value: 22.2222222222
+      unit: degC
+    min_air_temperature:
+      value: 10.0
+      unit: degC
+    insolation:
+      value: 15.8991395761
+      unit: MJ/(m**2*day)
+    liquid: constants
+    roof: dome
+    vapor_molar_mass:
+      value: 130.0
+      unit: g/mol
+    insulation: shell_and_roof
+    bulk_temperature:
+      value: 60.0
+      unit: degC
+    constant_a: 12.101
+    constant_b:
+      value: 4948.33333333
+      unit: K
+  expect:
+    no_warnings: true
+    results:
+      standing_loss:
+        value: 0.0
+        unit: kg/year
+        abs_tol: 1.0e-09
+      working_loss:
+        value: 1169.05422
+        unit: kg/year
+        rel_tol: 1.0e-06
+- id: T-8101-B1
+  title: No sun, no swing and no throughput
+  kind: boundary
+  source: Nothing breathes and nothing is pumped.
+  inputs:
+    diameter:
+      value: 24.384
+      unit: m
+    shell_height:
+      value: 9.7536
+      unit: m
+    liquid_level:
+      value: 4.572
+      unit: m
+    roof_absorptance: 0.25
+    shell_absorptance: 0.25
+    throughput:
+      value: 0.0
+      unit: m**3/year
+    highest_level:
+      value: 9.144
+      unit: m
+    lowest_level:
+      value: 0.6096
+      unit: m
+    atmospheric_pressure:
+      value: 101.325
+      unit: kPa
+    max_air_temperature:
+      value: 15.0
+      unit: degC
+    min_air_temperature:
+      value: 15.0
+      unit: degC
+    insolation:
+      value: 0.0
+      unit: MJ/(m**2*day)
+    liquid: refined_rvp
+    roof: dome
+    reid_vapor_pressure:
+      value: 62.0528156385
+      unit: kPa
+    vapor_molar_mass:
+      value: 66.0
+      unit: g/mol
+  expect:
+    no_warnings: true
+    results:
+      total_loss:
+        value: 0.0
+        unit: kg/year
+        abs_tol: 1.0e-09
+      expansion_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: T-8101-B2
+  title: Tank under the ground
+  kind: boundary
+  source: AP-42 sets the standing loss to 0. The working loss follows from the ground temperature.
+  inputs:
+    diameter:
+      value: 1.8288
+      unit: m
+    roof_absorptance: 0.25
+    shell_absorptance: 0.58
+    throughput:
+      value: 31.9867295748
+      unit: m**3/year
+    atmospheric_pressure:
+      value: 83.2886681015
+      unit: kPa
+    max_air_temperature:
+      value: 17.5
+      unit: degC
+    min_air_temperature:
+      value: 3.27777777778
+      unit: degC
+    insolation:
+      value: 16.9325836485
+      unit: MJ/(m**2*day)
+    liquid: chemicals
+    components:
+    - amount: 2812.0
+      molar_mass:
+        value: 78.11
+        unit: g/mol
+      antoine_a: 6.906
+      antoine_b: 1211.0
+      antoine_c: 220.79
+    - amount: 258.0
+      molar_mass:
+        value: 92.14
+        unit: g/mol
+      antoine_a: 7.017
+      antoine_b: 1377.6
+      antoine_c: 222.64
+    - amount: 101.0
+      molar_mass:
+        value: 84.16
+        unit: g/mol
+      antoine_a: 6.845
+      antoine_b: 1203.5
+      antoine_c: 222.86
+    shape: underground
+    length:
+      value: 3.6576
+      unit: m
+    bulk_temperature:
+      value: 12.0
+      unit: degC
+  expect:
+    no_warnings: true
+    results:
+      standing_loss:
+        value: 0.0
+        unit: kg/year
+        abs_tol: 1.0e-09
+      working_loss:
+        value: 6.79581182
+        unit: kg/year
+        rel_tol: 1.0e-06
+- id: T-8101-R1
+  title: Winter gasoline in the desert
+  kind: reject
+  source: The vapour pressure passes the air pressure.
+  inputs:
+    diameter:
+      value: 24.384
+      unit: m
+    shell_height:
+      value: 9.7536
+      unit: m
+    liquid_level:
+      value: 4.572
+      unit: m
+    roof_absorptance: 0.25
+    shell_absorptance: 0.25
+    throughput:
+      value: 56633.693184
+      unit: m**3/year
+    highest_level:
+      value: 9.144
+      unit: m
+    lowest_level:
+      value: 0.6096
+      unit: m
+    atmospheric_pressure:
+      value: 101.325
+      unit: kPa
+    max_air_temperature:
+      value: 48.0
+      unit: degC
+    min_air_temperature:
+      value: 30.0
+      unit: degC
+    insolation:
+      value: 15.8991395761
+      unit: MJ/(m**2*day)
+    liquid: refined_rvp
+    roof: dome
+    reid_vapor_pressure:
+      value: 103.0
+      unit: kPa
+    vapor_molar_mass:
+      value: 66.0
+      unit: g/mol
+  expect_error: out_of_scope
+- id: T-8101-R2
+  title: Level above the shell
+  kind: reject
+  source: 40 ft of liquid in a shell of 32 ft.
+  inputs:
+    diameter:
+      value: 24.384
+      unit: m
+    shell_height:
+      value: 9.7536
+      unit: m
+    liquid_level:
+      value: 12.192
+      unit: m
+    roof_absorptance: 0.25
+    shell_absorptance: 0.25
+    throughput:
+      value: 56633.693184
+      unit: m**3/year
+    highest_level:
+      value: 9.144
+      unit: m
+    lowest_level:
+      value: 0.6096
+      unit: m
+    atmospheric_pressure:
+      value: 101.325
+      unit: kPa
+    max_air_temperature:
+      value: 22.2222222222
+      unit: degC
+    min_air_temperature:
+      value: 10.0
+      unit: degC
+    insolation:
+      value: 15.8991395761
+      unit: MJ/(m**2*day)
+    liquid: refined_rvp
+    roof: dome
+    reid_vapor_pressure:
+      value: 62.0528156385
+      unit: kPa
+    vapor_molar_mass:
+      value: 66.0
+      unit: g/mol
+  expect_error: invalid_value
+- id: T-8101-R3
+  title: Gasoline without the molar mass of its vapour
+  kind: reject
+  source: Petroleum stocks need it.
+  inputs:
+    diameter:
+      value: 24.384
+      unit: m
+    shell_height:
+      value: 9.7536
+      unit: m
+    liquid_level:
+      value: 4.572
+      unit: m
+    roof_absorptance: 0.25
+    shell_absorptance: 0.25
+    throughput:
+      value: 56633.693184
+      unit: m**3/year
+    highest_level:
+      value: 9.144
+      unit: m
+    lowest_level:
+      value: 0.6096
+      unit: m
+    atmospheric_pressure:
+      value: 101.325
+      unit: kPa
+    max_air_temperature:
+      value: 22.2222222222
+      unit: degC
+    min_air_temperature:
+      value: 10.0
+      unit: degC
+    insolation:
+      value: 15.8991395761
+      unit: MJ/(m**2*day)
+    liquid: refined_rvp
+    roof: dome
+    reid_vapor_pressure:
+      value: 62.0528156385
+      unit: kPa
+  expect_error: missing_input

@@ -48,7 +48,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Hollow-end aluminium rivets in shear (US specification 1967)",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Allowable load of semi-tubular rivets in aluminium, which count as solid if the cavity ends "
             "far enough from the shear plane, by the US specification of 1967."
@@ -85,7 +85,7 @@ register(
             Param(
                 "shear_planes",
                 "Number of shear planes.",
-                kind="integer",
+                whole=True,
                 symbol="m",
                 hard_min=1,
                 hard_max=2,
@@ -95,7 +95,7 @@ register(
             Param(
                 "rivets",
                 "Number of rivets.",
-                kind="integer",
+                whole=True,
                 symbol="n",
                 hard_min=1,
                 hard_max=1000,
