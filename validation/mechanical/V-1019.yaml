@@ -4,13 +4,12 @@ cases:
     title: 16 mm longitudinal joint in a 2000 mm shell
     kind: published
     source: >-
-      GB 150.4-2011 6.5.1 Table 1: category A joint, 12 < thickness <= 50, b <= 3 mm. 6.5.2: E <= 16/10 + 2 =
+      GB/T 150.4-2024 6.5.1 Table 1: category A joint, 12 < thickness <= 50, b <= 3 mm. 6.5.2: E <= 16/10 + 2 =
       3.6 mm, template chord 2000/6 = 333 mm. 6.5.10: e <= 1 % x 2000 = 20 mm.
     inputs:
       plate_thickness: {value: 16, unit: mm}
       joint_category: A
       inside_diameter: {value: 2000, unit: mm}
-      construction: welded
     expect:
       no_warnings: true
       results:
@@ -29,7 +28,6 @@ cases:
       plate_thickness: {value: 60, unit: mm}
       joint_category: B
       inside_diameter: {value: 3000, unit: mm}
-      construction: welded
       opening_diameter: {value: 500, unit: mm}
       distance_to_opening: {value: 300, unit: mm}
       shell_length: {value: 40000, unit: mm}
@@ -42,6 +40,24 @@ cases:
         roundness_limit: {value: 25, unit: mm, rel_tol: 1.0e-6}
         straightness_limit: {value: 35, unit: mm, rel_tol: 1.0e-6}
         template_chord: {value: 500, unit: mm, rel_tol: 1.0e-6}
+  - id: V-1019-P3
+    title: Clad plate, 20 mm with 3 mm cladding, circumferential joint
+    kind: published
+    source: >-
+      GB/T 150.4-2024 6.5.1: for clad plate b is not more than 50 % of the cladding, 0.5 x 3 = 1.5 mm, and not
+      more than 2 mm; Table 1 alone would allow 20/4 = 5 mm. E <= 20/10 + 2 = 4 mm; e <= 1 % x 2400 = 24 mm.
+    inputs:
+      plate_thickness: {value: 20, unit: mm}
+      joint_category: B
+      inside_diameter: {value: 2400, unit: mm}
+      cladding_thickness: {value: 3, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        misalignment_limit: {value: 1.5, unit: mm, rel_tol: 1.0e-6}
+        peaking_limit: {value: 4, unit: mm, rel_tol: 1.0e-6}
+        roundness_limit: {value: 24, unit: mm, rel_tol: 1.0e-6}
+        template_chord: {value: 400, unit: mm, rel_tol: 1.0e-6}
   - id: V-1019-V1
     title: Thin shell with measured values over the limits
     kind: hand_calculation
@@ -52,7 +68,6 @@ cases:
       plate_thickness: {value: 8, unit: mm}
       joint_category: B
       inside_diameter: {value: 1200, unit: mm}
-      construction: welded
       shell_length: {value: 6000, unit: mm}
       measured_misalignment: {value: 2.5, unit: mm}
       measured_peaking: {value: 3, unit: mm}
@@ -69,18 +84,17 @@ cases:
     title: Thickness exactly 12 mm, where the two rules for A joints meet
     kind: boundary
     source: >-
-      12/4 = 3 mm, the same as the 3 mm of the next range. Forged-welded: e <= 0.1 % x 1500 = 1.5 mm.
+      12/4 = 3 mm, the same as the 3 mm of the next range. e <= 1 % x 1500 = 15 mm.
     inputs:
       plate_thickness: {value: 12, unit: mm}
       joint_category: A
       inside_diameter: {value: 1500, unit: mm}
-      construction: forged_welded
     expect:
       no_warnings: true
       results:
         misalignment_limit: {value: 3, unit: mm, rel_tol: 1.0e-6}
         peaking_limit: {value: 3.2, unit: mm, rel_tol: 1.0e-6}
-        roundness_limit: {value: 1.5, unit: mm, rel_tol: 1.0e-6}
+        roundness_limit: {value: 15, unit: mm, rel_tol: 1.0e-6}
         template_chord: {value: 300, unit: mm, rel_tol: 1.0e-6}
   - id: V-1019-R1
     title: Opening diameter without its distance
@@ -91,6 +105,5 @@ cases:
       plate_thickness: {value: 16, unit: mm}
       joint_category: A
       inside_diameter: {value: 2000, unit: mm}
-      construction: welded
       opening_diameter: {value: 500, unit: mm}
     expect_error: missing_input
