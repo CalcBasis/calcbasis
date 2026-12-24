@@ -1,0 +1,14 @@
+---
+/** Stress of concrete over its strain. Slots: sc, e0, eu. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 262" role="img" aria-label="Curve of the stress of concrete over its strain. It rises as a curve to the design strength and then stays level until the concrete crushes.">
+  <Defs />
+  <path d="M80 220 V80  M80 220 Q130 84 212 80 H336 V220 Z" fill="#f3ddd3" /><path d="M80 220 Q130 84 212 80 H336" fill="none" stroke="#b93a0a" stroke-width="3" />
+  <path d="M80 226 V36" stroke="#14232b" stroke-width="1.5" marker-end="url(#ah)" /><path d="M74 220 H404" stroke="#14232b" stroke-width="1.5" marker-end="url(#ah)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M74 80 H212 M212 80 V226 M336 80 V226" stroke-dasharray="6 4" /></g>
+  <g class="sym"><Sym s={l.sc} x={104} y={36} /><Sym s={l.e0} x={200} y={246} /><Sym s={l.eu} x={322} y={246} /></g><text x="270" y="70" text-anchor="middle" font-size="13" fill="#3a4a52">design strength</text><text x="392" y="246" text-anchor="middle" font-size="13" fill="#3a4a52">strain</text>
+</svg>

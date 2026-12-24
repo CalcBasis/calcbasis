@@ -1,0 +1,15 @@
+---
+/** A roof under a clear night sky. Slots: tk (sky), tf (air), td (dew point), ts (surface), q (radiation), h (air), qb (heat from behind). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 270" role="img" aria-label="A roof radiates to the cold sky and gets colder than the air.">
+  <Defs />
+
+  <rect x="20" y="16" width="420" height="70" fill="#2c4560" /><g fill="#f4efd9"><circle cx="60" cy="40" r="2" /><circle cx="110" cy="62" r="1.5" /><circle cx="300" cy="34" r="2" /><circle cx="360" cy="64" r="1.5" /><circle cx="410" cy="40" r="2" /><circle cx="330" cy="72" r="1" /><path d="M400 60 a14 14 0 1 1 -10 -20 a11 11 0 0 0 10 20 z" fill="none" /></g>
+  <rect x="100" y="176" width="260" height="14" fill="#6b7c85" /><rect x="100" y="190" width="260" height="22" fill="#f6ecc9" stroke="#14232b" stroke-width="2" /><g stroke="#b93a0a" stroke-width="1.5" fill="none"><path d="M150 172 q9 -10 0 -20 t0 -20 t0 -20 v-14" marker-end="url(#af)" /><path d="M210 172 q9 -10 0 -20 t0 -20 t0 -20 v-14" marker-end="url(#af)" /><path d="M270 172 q9 -10 0 -20 t0 -20 t0 -20 v-14" marker-end="url(#af)" /></g><g stroke="#2f6f8f" stroke-width="1.5" fill="none"><path d="M30 146 H86 Q112 146 124 168" marker-end="url(#ah)" /></g>{l.qb && <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="230" y1="248" x2="230" y2="218" marker-end="url(#af)" /></g>}
+  <rect x="196" y="34" width="70" height="30" rx="6" fill="#fff" />
+  <g class="sym"><Sym s={l.tk} x={231} y={54} anchor="middle" /><Sym s={l.ts} x={368} y={188} /><Sym s={l.tf} x={30} y={120} /><Sym s={l.td} x={400} y={120} anchor="middle" /><Sym s={l.h} x={70} y={166} anchor="middle" /><Sym s={l.q} x={290} y={126} /><Sym s={l.qb} x={240} y={246} /></g>
+</svg>

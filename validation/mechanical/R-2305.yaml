@@ -1,0 +1,295 @@
+calculation: mechanical/R-2305
+cases:
+- id: R-2305-V1
+  title: Beam at the bottom edge
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), G.0.11 and 9.2.11, by hand.
+  inputs:
+    load_type: point
+    bar_diameter:
+      value: 12.0
+      unit: mm
+    load:
+      value: 250.0
+      unit: kN
+    carried_width:
+      value: 250.0
+      unit: mm
+    carried_height:
+      value: 500.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      needed_steel:
+        value: 868.055556
+        unit: mm**2
+        rel_tol: 1.0e-06
+      hanger_count:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_stress:
+        value: 288.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      zone_length:
+        value: 750.0
+        unit: mm
+        rel_tol: 1.0e-06
+      hanger_distance:
+        value: 125.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2305-V2
+  title: Beam higher up
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), G.0.11 and 9.2.11, by hand.
+  inputs:
+    load_type: point
+    bar_diameter:
+      value: 12.0
+      unit: mm
+    legs:
+      value: 4.0
+      unit: '1'
+    load:
+      value: 400.0
+      unit: kN
+    carried_width:
+      value: 300.0
+      unit: mm
+    carried_height:
+      value: 600.0
+      unit: mm
+    depth_below:
+      value: 450.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      needed_steel:
+        value: 1388.88889
+        unit: mm**2
+        rel_tol: 1.0e-06
+      hanger_count:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_stress:
+        value: 288.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      zone_length:
+        value: 1200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      hanger_distance:
+        value: 225.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2305-V3
+  title: Inclined bars
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), G.0.11 and 9.2.11, by hand.
+  inputs:
+    load_type: point
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    load:
+      value: 400.0
+      unit: kN
+    carried_width:
+      value: 300.0
+      unit: mm
+    carried_height:
+      value: 600.0
+      unit: mm
+    depth_below:
+      value: 450.0
+      unit: mm
+    hanger: inclined
+  expect:
+    no_warnings: true
+    results:
+      needed_steel:
+        value: 1603.75075
+        unit: mm**2
+        rel_tol: 1.0e-06
+      hanger_count:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_stress:
+        value: 288.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-2305-V4
+  title: Floor along the bottom
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), G.0.11 and 9.2.11, by hand.
+  inputs:
+    load_type: line
+    bar_diameter:
+      value: 10.0
+      unit: mm
+    steel: HPB300
+    line_load:
+      value: 120.0
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      steel_per_metre:
+        value: 555.555556
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      spacing:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      design_stress:
+        value: 216.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-2305-B1
+  title: h_1 exactly half of the carried beam
+  kind: boundary
+  source: GB/T 50010-2010 (2024 edition), G.0.11 and 9.2.11, by hand.
+  inputs:
+    load_type: point
+    bar_diameter:
+      value: 12.0
+      unit: mm
+    load:
+      value: 250.0
+      unit: kN
+    carried_width:
+      value: 250.0
+      unit: mm
+    carried_height:
+      value: 500.0
+      unit: mm
+    depth_below:
+      value: 250.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      needed_steel:
+        value: 868.055556
+        unit: mm**2
+        rel_tol: 1.0e-06
+      hanger_count:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_stress:
+        value: 288.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      zone_length:
+        value: 750.0
+        unit: mm
+        rel_tol: 1.0e-06
+      hanger_distance:
+        value: 125.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2305-B2
+  title: HRB500 counts with 360 MPa, light line load
+  kind: boundary
+  source: GB/T 50010-2010 (2024 edition), G.0.11 and 9.2.11, by hand.
+  inputs:
+    load_type: line
+    bar_diameter:
+      value: 8.0
+      unit: mm
+    steel: HRB500
+    line_load:
+      value: 40.0
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      steel_per_metre:
+        value: 138.888889
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      spacing:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      design_stress:
+        value: 288.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-2305-B3
+  title: Many thin hangers
+  kind: boundary
+  source: GB/T 50010-2010 (2024 edition), G.0.11 and 9.2.11, by hand.
+  inputs:
+    load_type: point
+    bar_diameter:
+      value: 8.0
+      unit: mm
+    load:
+      value: 500.0
+      unit: kN
+    carried_width:
+      value: 250.0
+      unit: mm
+    carried_height:
+      value: 400.0
+      unit: mm
+  expect:
+    warnings:
+    - hangers_too_close
+    results:
+      needed_steel:
+        value: 1736.11111
+        unit: mm**2
+        rel_tol: 1.0e-06
+      hanger_count:
+        value: 18.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_stress:
+        value: 288.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      zone_length:
+        value: 650.0
+        unit: mm
+        rel_tol: 1.0e-06
+      hanger_distance:
+        value: 22.2222222
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2305-R1
+  title: Point load without its beam
+  kind: reject
+  source: The section is needed.
+  inputs:
+    load_type: point
+    bar_diameter:
+      value: 12.0
+      unit: mm
+    load:
+      value: 250.0
+      unit: kN
+    carried_width:
+      value: 250.0
+      unit: mm
+  expect_error: missing_input
+- id: R-2305-R2
+  title: Line load missing
+  kind: reject
+  source: It is needed.
+  inputs:
+    load_type: line
+    bar_diameter:
+      value: 10.0
+      unit: mm
+  expect_error: missing_input

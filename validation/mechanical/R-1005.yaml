@@ -1,0 +1,472 @@
+calculation: mechanical/R-1005
+cases:
+- id: R-1005-V1
+  title: Same pressure in two directions gives 1.2 times the strength
+  kind: hand_calculation
+  source: Load factor from a root search on the envelope. GB/T 50010-2010 (2024 edition), C.4.2 and C.4.3.
+  inputs:
+    compressive_strength:
+      value: 20.0
+      unit: MPa
+    tensile_strength:
+      value: 2.0
+      unit: MPa
+    stress_a:
+      value: 10.0
+      unit: MPa
+    stress_b:
+      value: 10.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      shear_parameter:
+        value: 0.142857143
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_factor:
+        value: 2.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 41.6666667
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_strength:
+        value: 24.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      smallest_strength:
+        value: 24.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      zone:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-1005-V2
+  title: Push and pull
+  kind: hand_calculation
+  source: Load factor from a root search on the envelope. GB/T 50010-2010 (2024 edition), C.4.2 and C.4.3.
+  inputs:
+    compressive_strength:
+      value: 20.1
+      unit: MPa
+    tensile_strength:
+      value: 2.01
+      unit: MPa
+    stress_a:
+      value: 8.0
+      unit: MPa
+    stress_b:
+      value: -0.8
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      shear_parameter:
+        value: 0.142857143
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_factor:
+        value: 1.25625
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 79.60199
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_strength:
+        value: 10.05
+        unit: MPa
+        rel_tol: 1.0e-06
+      smallest_strength:
+        value: -1.005
+        unit: MPa
+        rel_tol: 1.0e-06
+      zone:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-1005-V3
+  title: Pull in two directions
+  kind: hand_calculation
+  source: Load factor from a root search on the envelope. GB/T 50010-2010 (2024 edition), C.4.2 and C.4.3.
+  inputs:
+    compressive_strength:
+      value: 20.1
+      unit: MPa
+    tensile_strength:
+      value: 2.01
+      unit: MPa
+    stress_a:
+      value: -1.0
+      unit: MPa
+    stress_b:
+      value: -0.6
+      unit: MPa
+    poisson_ratio:
+      value: 0.18
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      shear_parameter:
+        value: 0.142857143
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_factor:
+        value: 1.87924345
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 53.2129033
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_strength:
+        value: -1.12754607
+        unit: MPa
+        rel_tol: 1.0e-06
+      smallest_strength:
+        value: -1.87924345
+        unit: MPa
+        rel_tol: 1.0e-06
+      zone:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-1005-V4
+  title: Two unequal pressures
+  kind: hand_calculation
+  source: Load factor from a root search on the envelope. GB/T 50010-2010 (2024 edition), C.4.2 and C.4.3.
+  inputs:
+    compressive_strength:
+      value: 26.8
+      unit: MPa
+    tensile_strength:
+      value: 2.39
+      unit: MPa
+    stress_a:
+      value: 20.0
+      unit: MPa
+    stress_b:
+      value: 8.0
+      unit: MPa
+    biaxial_factor:
+      value: 1.15
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      shear_parameter:
+        value: 0.115384615
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_factor:
+        value: 1.66898851
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 59.9165299
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_strength:
+        value: 33.3797702
+        unit: MPa
+        rel_tol: 1.0e-06
+      smallest_strength:
+        value: 13.3519081
+        unit: MPa
+        rel_tol: 1.0e-06
+      zone:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-1005-V5
+  title: Pressure from all sides
+  kind: hand_calculation
+  source: Load factor from a root search on the envelope. GB/T 50010-2010 (2024 edition), C.4.2 and C.4.3.
+  inputs:
+    compressive_strength:
+      value: 14.3
+      unit: MPa
+    tensile_strength:
+      value: 1.43
+      unit: MPa
+    stress_a:
+      value: 24.0
+      unit: MPa
+    stress_b:
+      value: 6.0
+      unit: MPa
+    stress_c:
+      value: 4.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      shear_parameter:
+        value: 0.142857143
+        unit: '1'
+        rel_tol: 1.0e-06
+      triaxial_gain:
+        value: 2.51172166
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_factor:
+        value: 1.49656749
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 66.8195727
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_strength:
+        value: 35.9176197
+        unit: MPa
+        rel_tol: 1.0e-06
+      smallest_strength:
+        value: 5.98626995
+        unit: MPa
+        rel_tol: 1.0e-06
+      zone:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-1005-V6
+  title: Pull from all sides
+  kind: hand_calculation
+  source: Load factor from a root search on the envelope. GB/T 50010-2010 (2024 edition), C.4.2 and C.4.3.
+  inputs:
+    compressive_strength:
+      value: 14.3
+      unit: MPa
+    tensile_strength:
+      value: 1.43
+      unit: MPa
+    stress_a:
+      value: -1.0
+      unit: MPa
+    stress_b:
+      value: -0.8
+      unit: MPa
+    stress_c:
+      value: -0.5
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      shear_parameter:
+        value: 0.142857143
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_factor:
+        value: 1.287
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 77.7000777
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_strength:
+        value: -0.6435
+        unit: MPa
+        rel_tol: 1.0e-06
+      smallest_strength:
+        value: -1.287
+        unit: MPa
+        rel_tol: 1.0e-06
+      zone:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-1005-B1
+  title: Push in one direction only
+  kind: boundary
+  source: Load factor from a root search on the envelope. GB/T 50010-2010 (2024 edition), C.4.2 and C.4.3.
+  inputs:
+    compressive_strength:
+      value: 20.1
+      unit: MPa
+    tensile_strength:
+      value: 2.01
+      unit: MPa
+    stress_a:
+      value: 20.1
+      unit: MPa
+    stress_b:
+      value: 0.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      shear_parameter:
+        value: 0.142857143
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_strength:
+        value: 20.1
+        unit: MPa
+        rel_tol: 1.0e-06
+      smallest_strength:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      zone:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-1005-B2
+  title: Triaxial gain at its cap
+  kind: boundary
+  source: Load factor from a root search on the envelope. GB/T 50010-2010 (2024 edition), C.4.2 and C.4.3.
+  inputs:
+    compressive_strength:
+      value: 14.3
+      unit: MPa
+    tensile_strength:
+      value: 1.43
+      unit: MPa
+    stress_a:
+      value: 42.9
+      unit: MPa
+    stress_b:
+      value: 20.0
+      unit: MPa
+    stress_c:
+      value: 20.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      shear_parameter:
+        value: 0.142857143
+        unit: '1'
+        rel_tol: 1.0e-06
+      triaxial_gain:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_strength:
+        value: 42.9
+        unit: MPa
+        rel_tol: 1.0e-06
+      smallest_strength:
+        value: 20.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      zone:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-1005-B3
+  title: Outside the envelope
+  kind: boundary
+  source: Load factor from a root search on the envelope. GB/T 50010-2010 (2024 edition), C.4.2 and C.4.3.
+  inputs:
+    compressive_strength:
+      value: 14.3
+      unit: MPa
+    tensile_strength:
+      value: 1.43
+      unit: MPa
+    stress_a:
+      value: 10.0
+      unit: MPa
+    stress_b:
+      value: -1.0
+      unit: MPa
+  expect:
+    warnings:
+    - outside_the_envelope
+    results:
+      shear_parameter:
+        value: 0.142857143
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_factor:
+        value: 0.715
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 139.86014
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_strength:
+        value: 7.15
+        unit: MPa
+        rel_tol: 1.0e-06
+      smallest_strength:
+        value: -0.715
+        unit: MPa
+        rel_tol: 1.0e-06
+      zone:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-1005-R1
+  title: Push and pull in three directions
+  kind: reject
+  source: The table of the code is not here.
+  inputs:
+    compressive_strength: &id001
+      value: 14.3
+      unit: MPa
+    tensile_strength: &id002
+      value: 1.43
+      unit: MPa
+    stress_a: &id003
+      value: 24.0
+      unit: MPa
+    stress_b:
+      value: 6.0
+      unit: MPa
+    stress_c:
+      value: -1.0
+      unit: MPa
+  expect_error: out_of_scope
+- id: R-1005-R2
+  title: Two small pressures beside a large one
+  kind: reject
+  source: Outside the triaxial formula.
+  inputs:
+    compressive_strength: *id001
+    tensile_strength: *id002
+    stress_a: *id003
+    stress_b:
+      value: 1.0
+      unit: MPa
+    stress_c:
+      value: 0.5
+      unit: MPa
+  expect_error: out_of_scope
+- id: R-1005-R3
+  title: No stress
+  kind: reject
+  source: At least one is needed.
+  inputs:
+    compressive_strength: *id001
+    tensile_strength: *id002
+    stress_a:
+      value: 0.0
+      unit: MPa
+    stress_b:
+      value: 0.0
+      unit: MPa
+  expect_error: invalid_value

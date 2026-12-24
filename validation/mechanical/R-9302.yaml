@@ -1,0 +1,470 @@
+calculation: mechanical/R-9302
+cases:
+- id: R-9302-V1
+  title: Lantern of 1 m radius on a dome
+  kind: hand_calculation
+  source: Formulas 5.2.2-1 to 5.2.2-9 of JGJ 22-2012 with the Kelvin functions of scipy; a load on a circle is the integral of rings over the circle.
+  inputs:
+    load:
+      value: 60.0
+      unit: kN
+    load_radius:
+      value: 1.0
+      unit: m
+    distance:
+      value: 1.0
+      unit: m
+    shell_radius:
+      value: 20.0
+      unit: m
+    thickness:
+      value: 100.0
+      unit: mm
+    edge_radius:
+      value: 8.0
+      unit: m
+    load_kind: ring
+    concrete: C30
+  expect:
+    no_warnings: true
+    results:
+      radial_force:
+        value: -59.0192541
+        unit: kN/m
+        rel_tol: 0.0001
+      hoop_force:
+        value: -46.7106214
+        unit: kN/m
+        rel_tol: 0.0001
+      radial_moment:
+        value: 1.71068884
+        unit: kN*m/m
+        rel_tol: 0.0001
+      hoop_moment:
+        value: 0.94933388
+        unit: kN*m/m
+        rel_tol: 0.0001
+      deflection:
+        value: 0.704865837
+        unit: mm
+        rel_tol: 0.0001
+      largest_tension:
+        value: 0.436220762
+        unit: MPa
+        rel_tol: 0.0001
+      characteristic_length:
+        value: 1.07456993
+        unit: m
+        rel_tol: 1.0e-06
+      least_edge_distance:
+        value: 3.2237098
+        unit: m
+        rel_tol: 1.0e-06
+- id: R-9302-V2
+  title: Outside the lantern
+  kind: hand_calculation
+  source: Formulas 5.2.2-1 to 5.2.2-9 of JGJ 22-2012 with the Kelvin functions of scipy; a load on a circle is the integral of rings over the circle.
+  inputs:
+    load:
+      value: 60.0
+      unit: kN
+    load_radius:
+      value: 1.0
+      unit: m
+    distance:
+      value: 2.0
+      unit: m
+    shell_radius:
+      value: 20.0
+      unit: m
+    thickness:
+      value: 100.0
+      unit: mm
+    edge_radius:
+      value: 8.0
+      unit: m
+    load_kind: ring
+    concrete: C30
+  expect:
+    no_warnings: true
+    results:
+      radial_force:
+        value: -40.2169731
+        unit: kN/m
+        rel_tol: 0.0001
+      hoop_force:
+        value: 1.05557756
+        unit: kN/m
+        rel_tol: 0.0001
+      radial_moment:
+        value: -0.719938635
+        unit: kN*m/m
+        rel_tol: 0.0001
+      hoop_moment:
+        value: 0.452878105
+        unit: kN*m/m
+        rel_tol: 0.0001
+      deflection:
+        value: 0.26107597
+        unit: mm
+        rel_tol: 0.0001
+      largest_tension:
+        value: 0.282282639
+        unit: MPa
+        rel_tol: 0.0001
+      characteristic_length:
+        value: 1.07456993
+        unit: m
+        rel_tol: 1.0e-06
+      least_edge_distance:
+        value: 3.2237098
+        unit: m
+        rel_tol: 1.0e-06
+- id: R-9302-V3
+  title: Equipment on a small circle, at its centre
+  kind: hand_calculation
+  source: Formulas 5.2.2-1 to 5.2.2-9 of JGJ 22-2012 with the Kelvin functions of scipy; a load on a circle is the integral of rings over the circle.
+  inputs:
+    load:
+      value: 20.0
+      unit: kN
+    load_radius:
+      value: 0.3
+      unit: m
+    distance:
+      value: 0.0
+      unit: m
+    shell_radius:
+      value: 25.0
+      unit: m
+    thickness:
+      value: 120.0
+      unit: mm
+    edge_radius:
+      value: 10.0
+      unit: m
+    load_kind: patch
+    concrete: C35
+    stiffness_factor:
+      value: 0.5
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      radial_force:
+        value: -34.5915058
+        unit: kN/m
+        rel_tol: 0.0001
+      hoop_force:
+        value: -34.5915058
+        unit: kN/m
+        rel_tol: 0.0001
+      radial_moment:
+        value: 2.79797958
+        unit: kN*m/m
+        rel_tol: 0.0001
+      hoop_moment:
+        value: 2.79797958
+        unit: kN*m/m
+        rel_tol: 0.0001
+      deflection:
+        value: 0.9151192
+        unit: mm
+        rel_tol: 0.0001
+      largest_tension:
+        value: 0.877562276
+        unit: MPa
+        rel_tol: 0.0001
+      characteristic_length:
+        value: 1.31607401
+        unit: m
+        rel_tol: 1.0e-06
+      least_edge_distance:
+        value: 3.94822204
+        unit: m
+        rel_tol: 1.0e-06
+- id: R-9302-V4
+  title: The same at the edge of the circle and beyond
+  kind: hand_calculation
+  source: Formulas 5.2.2-1 to 5.2.2-9 of JGJ 22-2012 with the Kelvin functions of scipy; a load on a circle is the integral of rings over the circle.
+  inputs:
+    load:
+      value: 20.0
+      unit: kN
+    load_radius:
+      value: 0.3
+      unit: m
+    distance:
+      value: 0.9
+      unit: m
+    shell_radius:
+      value: 25.0
+      unit: m
+    thickness:
+      value: 120.0
+      unit: mm
+    edge_radius:
+      value: 10.0
+      unit: m
+    load_kind: patch
+    concrete: C35
+  expect:
+    no_warnings: true
+    results:
+      radial_force:
+        value: -27.9784634
+        unit: kN/m
+        rel_tol: 0.0001
+      hoop_force:
+        value: -18.2007278
+        unit: kN/m
+        rel_tol: 0.0001
+      radial_moment:
+        value: -0.126572028
+        unit: kN*m/m
+        rel_tol: 0.0001
+      hoop_moment:
+        value: 1.13488289
+        unit: kN*m/m
+        rel_tol: 0.0001
+      deflection:
+        value: 0.305417931
+        unit: mm
+        rel_tol: 0.0001
+      largest_tension:
+        value: 0.321195137
+        unit: MPa
+        rel_tol: 0.0001
+      characteristic_length:
+        value: 1.31607401
+        unit: m
+        rel_tol: 1.0e-06
+      least_edge_distance:
+        value: 3.94822204
+        unit: m
+        rel_tol: 1.0e-06
+- id: R-9302-V5
+  title: Inside a wide loaded circle
+  kind: hand_calculation
+  source: Formulas 5.2.2-1 to 5.2.2-9 of JGJ 22-2012 with the Kelvin functions of scipy; a load on a circle is the integral of rings over the circle.
+  inputs:
+    load:
+      value: 100.0
+      unit: kN
+    load_radius:
+      value: 1.5
+      unit: m
+    distance:
+      value: 0.6
+      unit: m
+    shell_radius:
+      value: 30.0
+      unit: m
+    thickness:
+      value: 150.0
+      unit: mm
+    edge_radius:
+      value: 12.0
+      unit: m
+    load_kind: patch
+    concrete: C40
+  expect:
+    no_warnings: true
+    results:
+      radial_force:
+        value: -95.7928926
+        unit: kN/m
+        rel_tol: 0.0001
+      hoop_force:
+        value: -89.7704595
+        unit: kN/m
+        rel_tol: 0.0001
+      radial_moment:
+        value: 3.36036659
+        unit: kN*m/m
+        rel_tol: 0.0001
+      hoop_moment:
+        value: 3.70657355
+        unit: kN*m/m
+        rel_tol: 0.0001
+      deflection:
+        value: 1.14192832
+        unit: mm
+        rel_tol: 0.0001
+      largest_tension:
+        value: 0.389949884
+        unit: MPa
+        rel_tol: 0.0001
+      characteristic_length:
+        value: 1.6118549
+        unit: m
+        rel_tol: 1.0e-06
+      least_edge_distance:
+        value: 4.83556469
+        unit: m
+        rel_tol: 1.0e-06
+- id: R-9302-B1
+  title: Load at its least distance from the edge
+  kind: boundary
+  source: Formulas 5.2.2-1 to 5.2.2-9 of JGJ 22-2012 with the Kelvin functions of scipy; a load on a circle is the integral of rings over the circle.
+  inputs:
+    load:
+      value: 10.0
+      unit: kN
+    load_radius:
+      value: 0.5
+      unit: m
+    distance:
+      value: 0.5
+      unit: m
+    shell_radius:
+      value: 20.0
+      unit: m
+    thickness:
+      value: 80.0
+      unit: mm
+    edge_radius:
+      value: 2.8833739853
+      unit: m
+    load_kind: patch
+    concrete: C30
+  expect:
+    no_warnings: true
+    results:
+      radial_force:
+        value: -21.0149954
+        unit: kN/m
+        rel_tol: 0.0001
+      hoop_force:
+        value: -17.1184751
+        unit: kN/m
+        rel_tol: 0.0001
+      radial_moment:
+        value: 0.280066742
+        unit: kN*m/m
+        rel_tol: 0.0001
+      hoop_moment:
+        value: 0.610169295
+        unit: kN*m/m
+        rel_tol: 0.0001
+      deflection:
+        value: 0.31777892
+        unit: mm
+        rel_tol: 0.0001
+      largest_tension:
+        value: 0.358052776
+        unit: MPa
+        rel_tol: 0.0001
+      characteristic_length:
+        value: 0.961124566
+        unit: m
+        rel_tol: 1.0e-06
+      least_edge_distance:
+        value: 2.8833737
+        unit: m
+        rel_tol: 1.0e-06
+- id: R-9302-B2
+  title: Heavy point load cracks the shell
+  kind: boundary
+  source: Formulas 5.2.2-1 to 5.2.2-9 of JGJ 22-2012 with the Kelvin functions of scipy; a load on a circle is the integral of rings over the circle.
+  inputs:
+    load:
+      value: 80.0
+      unit: kN
+    load_radius:
+      value: 0.1
+      unit: m
+    distance:
+      value: 0.0
+      unit: m
+    shell_radius:
+      value: 20.0
+      unit: m
+    thickness:
+      value: 80.0
+      unit: mm
+    edge_radius:
+      value: 6.0
+      unit: m
+    load_kind: patch
+    concrete: C30
+  expect:
+    warnings:
+    - shell_cracks
+    results:
+      radial_force:
+        value: -214.057107
+        unit: kN/m
+        rel_tol: 0.0001
+      hoop_force:
+        value: -214.057107
+        unit: kN/m
+        rel_tol: 0.0001
+      radial_moment:
+        value: 16.1345444
+        unit: kN*m/m
+        rel_tol: 0.0001
+      hoop_moment:
+        value: 16.1345444
+        unit: kN*m/m
+        rel_tol: 0.0001
+      deflection:
+        value: 3.56761844
+        unit: mm
+        rel_tol: 0.0001
+      largest_tension:
+        value: 12.4504216
+        unit: MPa
+        rel_tol: 0.0001
+      characteristic_length:
+        value: 0.961124566
+        unit: m
+        rel_tol: 1.0e-06
+      least_edge_distance:
+        value: 2.8833737
+        unit: m
+        rel_tol: 1.0e-06
+- id: R-9302-R1
+  title: Load close to the edge
+  kind: reject
+  source: The formulas need three characteristic lengths.
+  inputs:
+    load: &id001
+      value: 20.0
+      unit: kN
+    load_radius: &id002
+      value: 0.3
+      unit: m
+    distance: &id003
+      value: 0.0
+      unit: m
+    shell_radius: &id004
+      value: 25.0
+      unit: m
+    thickness:
+      value: 120.0
+      unit: mm
+    edge_radius:
+      value: 2.0
+      unit: m
+    load_kind: patch
+    concrete: C35
+  expect_error: out_of_scope
+- id: R-9302-R2
+  title: Thick shell
+  kind: reject
+  source: The thickness was entered in the wrong unit.
+  inputs:
+    load: *id001
+    load_radius: *id002
+    distance: *id003
+    shell_radius: *id004
+    thickness:
+      value: 1.2
+      unit: m
+    edge_radius:
+      value: 10.0
+      unit: m
+    load_kind: patch
+    concrete: C35
+  expect_error: out_of_scope

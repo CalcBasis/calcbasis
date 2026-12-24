@@ -1,0 +1,14 @@
+---
+/** Corbel with its strut and tie. Slots: F, H, a, h, d, lp. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 300" role="img" aria-label="A corbel on a column. The load goes down along a sloping strut of concrete to the column, and bars at the top hold the strut.">
+  <Defs />
+  <path d="M90 14 H170 V86 H320 V160 L200 250 V290 H90 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M182 236 L262 98 L280 108 L196 244 Z" fill="#f3ddd3" stroke="#b93a0a" stroke-width="1.5" stroke-dasharray="6 4" fill-opacity="0.9" /><path d="M104 150 V108 Q104 100 112 100 H304" stroke="#2f6f8f" stroke-width="5" fill="none" /><rect x="244" y="78" width="52" height="8" fill="#8fa0a8" />
+  {l.F && <g><path d="M270 22 V74" stroke="#b93a0a" stroke-width="2.6" fill="none" marker-end="url(#af)" /></g>}{l.H && <g><path d="M300 82 H350" stroke="#b93a0a" stroke-width="2.6" fill="none" marker-end="url(#af)" /></g>}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.a && <g><path d="M174 82 V44" /><line x1="174" y1="52" x2="266" y2="52" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.h && <g><path d="M324 86 H424 M204 250 H424" /><line x1="414" y1="88" x2="414" y2="248" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.d && <g><path d="M324 100 H376" /><line x1="366" y1="102" x2="366" y2="248" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.lp && <g><path d="M244 74 V8 M296 74 V8" /><line x1="246" y1="14" x2="294" y2="14" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.a} x={192} y={46} /><Sym s={l.h} x={388} y={186} /><Sym s={l.d} x={344} y={200} /><Sym s={l.lp} x={306} y={18} /></g><g class="sym load"><Sym s={l.F} x={304} y={48} /><Sym s={l.H} x={356} y={78} /></g><text x="130" y="46" text-anchor="middle" font-size="13" fill="#3a4a52">column</text>
+</svg>

@@ -1,0 +1,14 @@
+---
+/** Floor strip that swings up and down. Slots: L, m, B, f. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 212" role="img" aria-label="A floor strip on two beams. Dashed lines show it at the top and at the bottom of its swing.">
+  <Defs />
+  <path d="M40 96 H400 V120 H40 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M52 120 V166 H84 V120 M356 120 V166 H388 V120" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M68 108 Q220 60 372 108 M68 108 Q220 156 372 108" fill="none" stroke="#b93a0a" stroke-width="2" stroke-dasharray="6 4" />
+  <circle cx="220" cy="52" r="7" fill="#8fa0a8" stroke="#14232b" stroke-width="1.5" /><circle cx="150" cy="60" r="7" fill="#8fa0a8" stroke="#14232b" stroke-width="1.5" /><circle cx="290" cy="60" r="7" fill="#8fa0a8" stroke="#14232b" stroke-width="1.5" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M68 170 V200 M372 170 V200" /><line x1="70" y1="192" x2="370" y2="192" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M220 88 V128" stroke="#b93a0a" stroke-width="1.5" marker-start="url(#af)" marker-end="url(#af)" /></g>
+  <g class="sym"><Sym s={l.L} x={214} y={184} /><Sym s={l.m} x={240} y={44} /><Sym s={l.B} x={316} y={90} /></g><g class="sym load"><Sym s={l.f} x={230} y={146} /></g>
+</svg>

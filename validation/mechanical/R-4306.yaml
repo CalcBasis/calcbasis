@@ -1,0 +1,398 @@
+calculation: mechanical/R-4306
+cases:
+- id: R-4306-V1
+  title: Frame of grade two
+  kind: hand_calculation
+  source: GB/T 50010, Table 11.4.17. λ_v = 0.15 at 0.7.
+  inputs:
+    seismic_grade: two
+    axial_ratio:
+      value: 0.7
+      unit: '1'
+    concrete: C40
+    tie_diameter:
+      value: 10
+      unit: mm
+    core_width:
+      value: 540.0
+      unit: mm
+    core_height:
+      value: 540.0
+      unit: mm
+    legs_width:
+      value: 4.0
+      unit: '1'
+    legs_height:
+      value: 4.0
+      unit: '1'
+    spacing:
+      value: 100.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      needed_ratio:
+        value: 0.795833333
+        unit: percent
+        rel_tol: 1.0e-06
+      characteristic:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_by_value:
+        value: 0.795833333
+        unit: percent
+        rel_tol: 1.0e-06
+      least_ratio:
+        value: 0.6
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 146.205592
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_ratio:
+        value: 1.16355283
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 68.3968368
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4306-V2
+  title: Between two columns of the table
+  kind: hand_calculation
+  source: GB/T 50010, Table 11.4.17. 0.11 + 0.5·0.02 = 0.12 at 0.45.
+  inputs:
+    seismic_grade: one
+    axial_ratio:
+      value: 0.45
+      unit: '1'
+    concrete: C40
+    tie_diameter:
+      value: 12
+      unit: mm
+    core_width:
+      value: 640.0
+      unit: mm
+    core_height:
+      value: 540.0
+      unit: mm
+    legs_width:
+      value: 5.0
+      unit: '1'
+    legs_height:
+      value: 4.0
+      unit: '1'
+    spacing:
+      value: 100.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      needed_ratio:
+        value: 0.8
+        unit: percent
+        rel_tol: 1.0e-06
+      characteristic:
+        value: 0.12
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_by_value:
+        value: 0.636666667
+        unit: percent
+        rel_tol: 1.0e-06
+      least_ratio:
+        value: 0.8
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 219.256987
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_ratio:
+        value: 1.7540559
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 45.6085807
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4306-V3
+  title: Spiral of grade one
+  kind: hand_calculation
+  source: GB/T 50010, Table 11.4.17.
+  inputs:
+    seismic_grade: one
+    axial_ratio:
+      value: 0.6
+      unit: '1'
+    concrete: C35
+    tie_form: spiral
+    tie_diameter:
+      value: 10
+      unit: mm
+    core_diameter:
+      value: 530.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      needed_ratio:
+        value: 0.8
+        unit: percent
+        rel_tol: 1.0e-06
+      characteristic:
+        value: 0.13
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_by_value:
+        value: 0.603055556
+        unit: percent
+        rel_tol: 1.0e-06
+      least_ratio:
+        value: 0.8
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 74.0941664
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-4306-V4
+  title: Ties of HRB500
+  kind: hand_calculation
+  source: GB/T 50010, Table 11.4.17. The full 435 MPa counts.
+  inputs:
+    seismic_grade: three
+    axial_ratio:
+      value: 0.8
+      unit: '1'
+    concrete: C60
+    stirrup_steel: HRB500
+  expect:
+    no_warnings: true
+    results:
+      needed_ratio:
+        value: 0.948275862
+        unit: percent
+        rel_tol: 1.0e-06
+      characteristic:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_by_value:
+        value: 0.948275862
+        unit: percent
+        rel_tol: 1.0e-06
+      least_ratio:
+        value: 0.4
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4306-V5
+  title: Transfer column in C80
+  kind: hand_calculation
+  source: GB/T 50010, Table 11.4.17. 0.13 + 0.02 + 0.02.
+  inputs:
+    seismic_grade: one
+    axial_ratio:
+      value: 0.5
+      unit: '1'
+    concrete: C80
+    transfer: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      needed_ratio:
+        value: 1.69527778
+        unit: percent
+        rel_tol: 1.0e-06
+      characteristic:
+        value: 0.17
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_by_value:
+        value: 1.69527778
+        unit: percent
+        rel_tol: 1.0e-06
+      least_ratio:
+        value: 1.5
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4306-B1
+  title: Low force, fixed ratio governs
+  kind: boundary
+  source: GB/T 50010, Table 11.4.17. 0.4 % at least.
+  inputs:
+    seismic_grade: four
+    axial_ratio:
+      value: 0.2
+      unit: '1'
+    concrete: C25
+  expect:
+    no_warnings: true
+    results:
+      needed_ratio:
+        value: 0.4
+        unit: percent
+        rel_tol: 1.0e-06
+      characteristic:
+        value: 0.06
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_by_value:
+        value: 0.278333333
+        unit: percent
+        rel_tol: 1.0e-06
+      least_ratio:
+        value: 0.4
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4306-B2
+  title: Short column at intensity 9
+  kind: boundary
+  source: GB/T 50010, Table 11.4.17. 1.5 %.
+  inputs:
+    seismic_grade: one
+    axial_ratio:
+      value: 0.4
+      unit: '1'
+    concrete: C40
+    shear_span_ratio:
+      value: 2.0
+      unit: '1'
+    intensity_9: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      needed_ratio:
+        value: 1.5
+        unit: percent
+        rel_tol: 1.0e-06
+      characteristic:
+        value: 0.11
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_by_value:
+        value: 0.583611111
+        unit: percent
+        rel_tol: 1.0e-06
+      least_ratio:
+        value: 1.5
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4306-B3
+  title: End of the table
+  kind: boundary
+  source: GB/T 50010, Table 11.4.17. λ_v = 0.24 at 1.05.
+  inputs:
+    seismic_grade: two
+    axial_ratio:
+      value: 1.05
+      unit: '1'
+    concrete: C40
+    tie_diameter:
+      value: 8
+      unit: mm
+    core_width:
+      value: 440.0
+      unit: mm
+    core_height:
+      value: 440.0
+      unit: mm
+    legs_width:
+      value: 3.0
+      unit: '1'
+    legs_height:
+      value: 3.0
+      unit: '1'
+    spacing:
+      value: 150.0
+      unit: mm
+  expect:
+    warnings:
+    - too_few_ties
+    results:
+      needed_ratio:
+        value: 1.27333333
+        unit: percent
+        rel_tol: 1.0e-06
+      characteristic:
+        value: 0.24
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_by_value:
+        value: 1.27333333
+        unit: percent
+        rel_tol: 1.0e-06
+      least_ratio:
+        value: 0.6
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 53.8302406
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_ratio:
+        value: 0.456958931
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 278.65378
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4306-B4
+  title: Single ties in C80
+  kind: boundary
+  source: GB/T 50010, Table 11.4.17. 0.15 + 0.03 at 0.7.
+  inputs:
+    seismic_grade: two
+    axial_ratio:
+      value: 0.7
+      unit: '1'
+    concrete: C80
+    crossed: 'no'
+  expect:
+    warnings:
+    - cross_the_ties
+    results:
+      needed_ratio:
+        value: 1.795
+        unit: percent
+        rel_tol: 1.0e-06
+      characteristic:
+        value: 0.18
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_by_value:
+        value: 1.795
+        unit: percent
+        rel_tol: 1.0e-06
+      least_ratio:
+        value: 0.6
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4306-R1
+  title: Beyond the table for grade one
+  kind: reject
+  source: It ends at 0.9.
+  inputs:
+    seismic_grade: one
+    axial_ratio:
+      value: 0.95
+      unit: '1'
+    concrete: C40
+  expect_error: out_of_scope
+- id: R-4306-R2
+  title: Ties without the core
+  kind: reject
+  source: The size of the core is needed.
+  inputs:
+    seismic_grade: two
+    axial_ratio:
+      value: 0.6
+      unit: '1'
+    concrete: C40
+    tie_diameter:
+      value: 10.0
+      unit: mm
+  expect_error: missing_input

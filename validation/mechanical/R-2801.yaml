@@ -1,0 +1,365 @@
+calculation: mechanical/R-2801
+cases:
+- id: R-2801-V1
+  title: Grade two, both senses
+  kind: hand_calculation
+  source: 'GB/T 50010, 11.3.2: 1.2·(420 + 210)/6.3 + 95 = 215 kN.'
+  inputs:
+    seismic_grade: two
+    system: other
+    clear_span:
+      value: 6.3
+      unit: m
+    gravity_shear:
+      value: 95.0
+      unit: kN
+    left_top:
+      value: 420.0
+      unit: kN*m
+    right_bottom:
+      value: 210.0
+      unit: kN*m
+    left_bottom:
+      value: 180.0
+      unit: kN*m
+    right_top:
+      value: 400.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      design_shear:
+        value: 215.0
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_shear:
+        value: 120.0
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_sum:
+        value: 630.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      sense:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-2801-V2
+  title: Grade three, the other sense governs
+  kind: hand_calculation
+  source: 'GB/T 50010, 11.3.2: 1.1·(150 + 390)/5.4 + 80 = 190 kN.'
+  inputs:
+    seismic_grade: three
+    system: other
+    clear_span:
+      value: 5.4
+      unit: m
+    gravity_shear:
+      value: 80.0
+      unit: kN
+    left_top:
+      value: 300.0
+      unit: kN*m
+    right_bottom:
+      value: 160.0
+      unit: kN*m
+    left_bottom:
+      value: 150.0
+      unit: kN*m
+    right_top:
+      value: 390.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      design_shear:
+        value: 190.0
+        unit: kN
+        rel_tol: 1.0e-06
+      sense:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-2801-V3
+  title: Grade one in a frame structure, real bars
+  kind: hand_calculation
+  source: 'GB/T 50010, 11.3.2: M = 400·A_s·(560 − 40)/0.75 for each end, times 1.1 over 6 m.'
+  inputs:
+    seismic_grade: one
+    system: frame
+    clear_span:
+      value: 6.0
+      unit: m
+    gravity_shear:
+      value: 110.0
+      unit: kN
+    left_top_steel:
+      value: 2454.0
+      unit: mm**2
+    right_bottom_steel:
+      value: 1520.0
+      unit: mm**2
+    left_bottom_steel:
+      value: 1520.0
+      unit: mm**2
+    right_top_steel:
+      value: 2281.0
+      unit: mm**2
+    effective_depth:
+      value: 560.0
+      unit: mm
+    compression_cover:
+      value: 40.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      design_shear:
+        value: 312.055822
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_sum:
+        value: 1102.12267
+        unit: kN*m
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-2801-V4
+  title: Grade one beside walls
+  kind: hand_calculation
+  source: 'GB/T 50010, 11.3.2: 1.3·(450 + 250)/6.5 + 100 = 240 kN.'
+  inputs:
+    seismic_grade: one
+    system: other
+    clear_span:
+      value: 6.5
+      unit: m
+    gravity_shear:
+      value: 100.0
+      unit: kN
+    left_top:
+      value: 450.0
+      unit: kN*m
+    right_bottom:
+      value: 250.0
+      unit: kN*m
+    left_bottom:
+      value: 240.0
+      unit: kN*m
+    right_top:
+      value: 440.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      design_shear:
+        value: 240.0
+        unit: kN
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.3
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-2801-B1
+  title: Grade one with the top in tension at both ends
+  kind: boundary
+  source: 'GB/T 50010, 11.3.2: the smaller moment counts as zero: 1.3·500/6.5 + 100.'
+  inputs:
+    seismic_grade: one
+    system: other
+    clear_span:
+      value: 6.5
+      unit: m
+    gravity_shear:
+      value: 100.0
+      unit: kN
+    left_top:
+      value: 500.0
+      unit: kN*m
+    right_bottom:
+      value: -120.0
+      unit: kN*m
+    left_bottom:
+      value: -60.0
+      unit: kN*m
+    right_top:
+      value: 300.0
+      unit: kN*m
+  expect:
+    results:
+      design_shear:
+        value: 200.0
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_sum:
+        value: 500.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-2801-B2
+  title: Grade two with the top in tension at both ends
+  kind: boundary
+  source: 'GB/T 50010, 11.3.2: the moments work against each other: 1.2·(500 − 120)/6 + 100.'
+  inputs:
+    seismic_grade: two
+    system: other
+    clear_span:
+      value: 6.0
+      unit: m
+    gravity_shear:
+      value: 100.0
+      unit: kN
+    left_top:
+      value: 500.0
+      unit: kN*m
+    right_bottom:
+      value: -120.0
+      unit: kN*m
+  expect:
+    warnings:
+    - one_sense
+    results:
+      design_shear:
+        value: 176.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-2801-B3
+  title: Grade four
+  kind: boundary
+  source: 'GB/T 50010, 11.3.2: the shear force of the combination counts.'
+  inputs:
+    seismic_grade: four
+    system: other
+    clear_span:
+      value: 6.0
+      unit: m
+    gravity_shear:
+      value: 100.0
+      unit: kN
+    left_top:
+      value: 200.0
+      unit: kN*m
+    right_bottom:
+      value: 100.0
+      unit: kN*m
+    left_bottom:
+      value: 100.0
+      unit: kN*m
+    right_top:
+      value: 200.0
+      unit: kN*m
+    combined_shear:
+      value: 140.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      design_shear:
+        value: 140.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-2801-B4
+  title: Grade one at intensity 9 with HRB500
+  kind: boundary
+  source: 'GB/T 50010, 11.3.2: f_yk = 500 MPa, also beside walls.'
+  inputs:
+    seismic_grade: one
+    system: other
+    clear_span:
+      value: 6.0
+      unit: m
+    gravity_shear:
+      value: 110.0
+      unit: kN
+    intensity_9: 'yes'
+    steel: HRB500
+    left_top_steel:
+      value: 1520.0
+      unit: mm**2
+    right_bottom_steel:
+      value: 1140.0
+      unit: mm**2
+    left_bottom_steel:
+      value: 1140.0
+      unit: mm**2
+    right_top_steel:
+      value: 1964.0
+      unit: mm**2
+    effective_depth:
+      value: 560.0
+      unit: mm
+    compression_cover:
+      value: 40.0
+      unit: mm
+  expect:
+    results:
+      design_shear:
+        value: 307.276444
+        unit: kN
+        rel_tol: 1.0e-06
+      sense:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-2801-R1
+  title: Grade one frame without its bars
+  kind: reject
+  source: The real bars are needed.
+  inputs:
+    seismic_grade: one
+    system: frame
+    clear_span:
+      value: 6.0
+      unit: m
+    gravity_shear:
+      value: 110.0
+      unit: kN
+    left_top:
+      value: 400.0
+      unit: kN*m
+    right_bottom:
+      value: 200.0
+      unit: kN*m
+  expect_error: missing_input
+- id: R-2801-R2
+  title: One end only
+  kind: reject
+  source: Both ends of a sense belong together.
+  inputs:
+    seismic_grade: two
+    system: other
+    clear_span:
+      value: 6.0
+      unit: m
+    gravity_shear:
+      value: 110.0
+      unit: kN
+    left_top:
+      value: 400.0
+      unit: kN*m
+  expect_error: missing_input
+- id: R-2801-R3
+  title: Grade four without the combination
+  kind: reject
+  source: combined_shear is missing.
+  inputs:
+    seismic_grade: four
+    system: other
+    clear_span:
+      value: 6.0
+      unit: m
+    gravity_shear:
+      value: 110.0
+      unit: kN
+    left_top:
+      value: 400.0
+      unit: kN*m
+    right_bottom:
+      value: 200.0
+      unit: kN*m
+  expect_error: missing_input

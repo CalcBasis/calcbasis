@@ -1,0 +1,526 @@
+calculation: mechanical/R-6004
+cases:
+- id: R-6004-V1
+  title: Grade one
+  kind: hand_calculation
+  source: GB/T 50010, 11.6.8 with Table 11.4.12-2.
+  inputs:
+    bar_diameter:
+      value: 25.0
+      unit: mm
+    tie_diameter:
+      value: 10.0
+      unit: mm
+    core_width:
+      value: 540.0
+      unit: mm
+    legs_width:
+      value: 4.0
+      unit: '1'
+    seismic_grade: one
+    concrete: C40
+    spacing:
+      value: 100.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      table_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_diameter:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      characteristic:
+        value: 0.12
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_by_value:
+        value: 0.636666667
+        unit: percent
+        rel_tol: 1.0e-06
+      least_ratio:
+        value: 0.6
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_ratio:
+        value: 0.636666667
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_ratio:
+        value: 1.16355283
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-6004-V2
+  title: Grade two, longer core
+  kind: hand_calculation
+  source: GB/T 50010, 11.6.8 with Table 11.4.12-2.
+  inputs:
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    tie_diameter:
+      value: 10.0
+      unit: mm
+    core_width:
+      value: 440.0
+      unit: mm
+    legs_width:
+      value: 4.0
+      unit: '1'
+    seismic_grade: two
+    concrete: C35
+    core_depth:
+      value: 640.0
+      unit: mm
+    legs_depth:
+      value: 5.0
+      unit: '1'
+    spacing:
+      value: 100.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      table_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_diameter:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-06
+      characteristic:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_by_value:
+        value: 0.463888889
+        unit: percent
+        rel_tol: 1.0e-06
+      least_ratio:
+        value: 0.5
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_ratio:
+        value: 0.5
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_ratio:
+        value: 1.38337177
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-6004-V3
+  title: Grade three
+  kind: hand_calculation
+  source: GB/T 50010, 11.6.8 with Table 11.4.12-2.
+  inputs:
+    bar_diameter:
+      value: 18.0
+      unit: mm
+    tie_diameter:
+      value: 8.0
+      unit: mm
+    core_width:
+      value: 450.0
+      unit: mm
+    legs_width:
+      value: 4.0
+      unit: '1'
+    seismic_grade: three
+    concrete: C40
+  expect:
+    no_warnings: true
+    results:
+      table_spacing:
+        value: 144.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_diameter:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-06
+      characteristic:
+        value: 0.08
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_by_value:
+        value: 0.424444444
+        unit: percent
+        rel_tol: 1.0e-06
+      least_ratio:
+        value: 0.4
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_ratio:
+        value: 0.424444444
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 144.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-6004-V4
+  title: Strong ties
+  kind: hand_calculation
+  source: GB/T 50010, 11.6.8 with Table 11.4.12-2. The fixed ratio decides.
+  inputs:
+    bar_diameter:
+      value: 25.0
+      unit: mm
+    tie_diameter:
+      value: 10.0
+      unit: mm
+    core_width:
+      value: 540.0
+      unit: mm
+    legs_width:
+      value: 4.0
+      unit: '1'
+    seismic_grade: one
+    concrete: C35
+    tie_steel: HRB500
+  expect:
+    no_warnings: true
+    results:
+      table_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_diameter:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      characteristic:
+        value: 0.12
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_by_value:
+        value: 0.460689655
+        unit: percent
+        rel_tol: 1.0e-06
+      least_ratio:
+        value: 0.6
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_ratio:
+        value: 0.6
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-6004-V5
+  title: Short column
+  kind: hand_calculation
+  source: GB/T 50010, 11.6.8 with Table 11.4.12-2. The ties are not below those of the column ends.
+  inputs:
+    bar_diameter:
+      value: 22.0
+      unit: mm
+    tie_diameter:
+      value: 10.0
+      unit: mm
+    core_width:
+      value: 440.0
+      unit: mm
+    legs_width:
+      value: 4.0
+      unit: '1'
+    seismic_grade: two
+    concrete: C40
+    shear_span_ratio:
+      value: 1.8
+      unit: '1'
+    column_ratio:
+      value: 1.2
+      unit: percent
+    spacing:
+      value: 80.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      table_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_diameter:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-06
+      characteristic:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_by_value:
+        value: 0.530555556
+        unit: percent
+        rel_tol: 1.0e-06
+      least_ratio:
+        value: 0.5
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_ratio:
+        value: 1.2
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_ratio:
+        value: 1.78499583
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-6004-B1
+  title: Grade four
+  kind: boundary
+  source: GB/T 50010, 11.6.8 with Table 11.4.12-2. No ratio by volume.
+  inputs:
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    tie_diameter:
+      value: 8.0
+      unit: mm
+    core_width:
+      value: 350.0
+      unit: mm
+    legs_width:
+      value: 3.0
+      unit: '1'
+    seismic_grade: four
+    concrete: C30
+    spacing:
+      value: 120.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      table_spacing:
+        value: 128.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_diameter:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 128.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_ratio:
+        value: 0.718078321
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-6004-B2
+  title: Concrete below C35
+  kind: boundary
+  source: 'GB/T 50010, 11.4.17: f_c = 16.7 MPa.'
+  inputs:
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    tie_diameter:
+      value: 8.0
+      unit: mm
+    core_width:
+      value: 440.0
+      unit: mm
+    legs_width:
+      value: 4.0
+      unit: '1'
+    seismic_grade: two
+    concrete: C30
+  expect:
+    no_warnings: true
+    results:
+      table_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_diameter:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-06
+      characteristic:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_by_value:
+        value: 0.463888889
+        unit: percent
+        rel_tol: 1.0e-06
+      least_ratio:
+        value: 0.5
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_ratio:
+        value: 0.5
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-6004-B3
+  title: Shear span ratio just above 2
+  kind: boundary
+  source: GB/T 50010, 11.6.8 with Table 11.4.12-2. No need for the ties of the column.
+  inputs:
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    tie_diameter:
+      value: 10.0
+      unit: mm
+    core_width:
+      value: 440.0
+      unit: mm
+    legs_width:
+      value: 4.0
+      unit: '1'
+    seismic_grade: three
+    concrete: C40
+    shear_span_ratio:
+      value: 2.01
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      table_spacing:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_diameter:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-06
+      characteristic:
+        value: 0.08
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_by_value:
+        value: 0.424444444
+        unit: percent
+        rel_tol: 1.0e-06
+      least_ratio:
+        value: 0.4
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_ratio:
+        value: 0.424444444
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-6004-B4
+  title: Ties too thin and too far apart
+  kind: boundary
+  source: GB/T 50010, 11.6.8 with Table 11.4.12-2.
+  inputs:
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    tie_diameter:
+      value: 8.0
+      unit: mm
+    core_width:
+      value: 540.0
+      unit: mm
+    legs_width:
+      value: 4.0
+      unit: '1'
+    seismic_grade: one
+    concrete: C40
+    spacing:
+      value: 150.0
+      unit: mm
+  expect:
+    warnings:
+    - thin_ties
+    - ties_too_far
+    results:
+      table_spacing:
+        value: 96.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_diameter:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      characteristic:
+        value: 0.12
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_by_value:
+        value: 0.636666667
+        unit: percent
+        rel_tol: 1.0e-06
+      least_ratio:
+        value: 0.6
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_ratio:
+        value: 0.636666667
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 96.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_ratio:
+        value: 0.496449209
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-6004-R1
+  title: Short column without its ties
+  kind: reject
+  source: The ratio of the column ends is needed.
+  inputs:
+    bar_diameter: &id001
+      value: 20.0
+      unit: mm
+    tie_diameter:
+      value: 10.0
+      unit: mm
+    core_width: &id002
+      value: 440.0
+      unit: mm
+    legs_width: &id003
+      value: 4.0
+      unit: '1'
+    seismic_grade: two
+    concrete: C35
+    shear_span_ratio:
+      value: 1.5
+      unit: '1'
+  expect_error: missing_input
+- id: R-6004-R2
+  title: Ties of zero diameter
+  kind: reject
+  source: A tie has a size.
+  inputs:
+    bar_diameter: *id001
+    tie_diameter:
+      value: 0.0
+      unit: mm
+    core_width: *id002
+    legs_width: *id003
+    seismic_grade: two
+    concrete: C35
+  expect_error: out_of_scope

@@ -9,7 +9,7 @@ import math
 
 from calcbasis import CalcError, Param, Source
 
-from ..unitops._common import ATMOSPHERE, PSYCHROLIB, G, one_of, positive, scope_error, share  # noqa: F401
+from ..unitops._common import ATMOSPHERE, PSYCHROLIB, WATER_HEAT, G, one_of, positive, scope_error, share  # noqa: F401
 
 R_GAS = 8.314462618  # kJ/(kmol·K), CODATA 2018 (exact)
 KELVIN = 273.15
@@ -132,4 +132,38 @@ WATER = Source(
     title="Density and vapour pressure of water, as implemented in mechanical/P-122",
     license_status="method_cited",
     note="Kell's equation for the density and IAPWS-IF97 for the vapour pressure; see the sources there.",
+)
+
+
+LINE = _own(
+    "Hydraulic grade line",
+    "Derived from the energy balance of a pipeline with an even loss per length between points of the ground profile.",
+)
+START = _own(
+    "Equation of rotation during a start",
+    "Solved in closed form for a constant torque of the motor and a load that follows the square of the speed.",
+)
+AIR_CUSHION = _own(
+    "Gas cushion of a pressure tank",
+    "Derived from the law of Boyle: the gas keeps its temperature between the two switching pressures.",
+)
+STEAM_IN_GAS = _own(
+    "Water vapour in a compressed gas",
+    "Derived from Dalton's law: the gas holds water up to the vapour pressure at its temperature; the rest condenses.",
+)
+MIXING = _own(
+    "Pressure after volumes are connected",
+    "Derived from the balance of mass and energy of ideal gases with equal specific heats in vessels without heat loss.",
+)
+SCREW = _own(
+    "Compression with a fixed built-in volume ratio",
+    "Derived from a compression without heat loss to the built-in volume, followed by the equalization with the line at constant volume.",
+)
+SOUND = _own(
+    "Addition and spreading of sound",
+    "Derived from the sum of the intensities of independent sources and the spreading of a point source over a sphere or a part of it.",
+)
+DUCT = _own(
+    "Friction in ducts",
+    "Darcy-Weisbach equation with the hydraulic diameter, solved for the size; the friction factor is that of mechanical/P-303.",
 )

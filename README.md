@@ -381,21 +381,51 @@ GB 55003-2021.
 </details>
 
 <details>
-<summary><b>🏢 Concrete structures</b> · 17 open, more being added</summary>
+<summary><b>🏢 Concrete structures</b> · 450 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Analysis of concrete beams and frames](https://calcbasis.com/calculations/mechanical/concrete-analysis/) | 1 |
-| [Concrete beams in bending](https://calcbasis.com/calculations/mechanical/concrete-bending/) | 5 |
-| [Concrete beams in shear](https://calcbasis.com/calculations/mechanical/concrete-shear/) | 4 |
-| [Concrete beams in torsion](https://calcbasis.com/calculations/mechanical/concrete-torsion/) | 4 |
-| [Cracks and deflection of concrete beams](https://calcbasis.com/calculations/mechanical/concrete-cracks/) | 3 |
+| [Strength, creep and shrinkage of concrete](https://calcbasis.com/calculations/mechanical/concrete-material/) | 12 |
+| [Prestressed concrete](https://calcbasis.com/calculations/mechanical/concrete-prestress/) | 49 |
+| [Tall concrete buildings](https://calcbasis.com/calculations/mechanical/concrete-tall/) | 16 |
+| [Precast and topped concrete](https://calcbasis.com/calculations/mechanical/concrete-precast/) | 21 |
+| [Concrete mix, durability and strength tests](https://calcbasis.com/calculations/mechanical/concrete-mix/) | 11 |
+| [Strengthening of concrete members](https://calcbasis.com/calculations/mechanical/concrete-strengthening/) | 21 |
+| [Concrete tank walls](https://calcbasis.com/calculations/mechanical/concrete-tanks/) | 7 |
+| [Concrete shells and silos](https://calcbasis.com/calculations/mechanical/concrete-shells/) | 16 |
+| [Formwork and shoring](https://calcbasis.com/calculations/mechanical/concrete-formwork/) | 5 |
+| [Concrete in a fire](https://calcbasis.com/calculations/mechanical/concrete-fire/) | 8 |
+| [Analysis of concrete beams and frames](https://calcbasis.com/calculations/mechanical/concrete-analysis/) | 20 |
+| [Concrete beams in bending](https://calcbasis.com/calculations/mechanical/concrete-bending/) | 21 |
+| [Concrete beams in shear](https://calcbasis.com/calculations/mechanical/concrete-shear/) | 19 |
+| [Concrete beams in torsion](https://calcbasis.com/calculations/mechanical/concrete-torsion/) | 10 |
+| [Cracks and deflection of concrete beams](https://calcbasis.com/calculations/mechanical/concrete-cracks/) | 13 |
+| [Concrete frames in earthquakes](https://calcbasis.com/calculations/mechanical/concrete-seismic/) | 26 |
+| [Concrete slabs](https://calcbasis.com/calculations/mechanical/concrete-slabs/) | 37 |
+| [Punching of concrete slabs](https://calcbasis.com/calculations/mechanical/concrete-punching/) | 14 |
+| [Concrete columns](https://calcbasis.com/calculations/mechanical/concrete-columns/) | 41 |
+| [Concrete walls and coupling beams](https://calcbasis.com/calculations/mechanical/concrete-walls/) | 50 |
+| [Concrete joints, corbels and bars](https://calcbasis.com/calculations/mechanical/concrete-joints/) | 33 |
 
-Reinforced concrete beams to GB/T 50010-2010 (2024 edition): the flange width of T-beams, bending of rectangular, T- and
+Reinforced concrete beams, slabs, columns and walls to GB/T 50010-2010 (2024 edition): the flange width of T-beams, bending of rectangular, T- and
 I-sections, the limit depth of the compressed zone, number and gaps of the bars, side bars, shear and stirrups, hanger
-steel, torsion alone and together with bending and shear, crack width, stiffness and long-term deflection.
+steel, torsion alone and together with bending and shear, crack width, stiffness and long-term deflection. Moment
+redistribution, deep beams, floor frequency, frame beams in earthquakes, slabs with their bars and yield lines, and
+punching with openings, shear steel and moments. Columns with ties or spirals, second-order moments, force with
+moment, tension members, shear, and the rules for frame columns in earthquakes.
+Shear walls to JGJ 3-2010 with force, moment, shear, sliding and buckling, their ends and spread bars, coupling beams,
+and the way frames and walls share a load.
+Joints of frames in earthquakes with their ties and bars, corbels, seismic anchorage and laps, bar areas, and other bars
+in place of planned ones.
+Beams, columns, walls, joints, corbels, strut-and-tie models, creep, shrinkage, anchorage and interfaces also to the Eurocodes, and beams, slabs,
+columns, walls and joints to the Indian standards.
+Prestressed concrete to GB/T 50010: losses, elongation, tendon profiles, transfer length, secondary moments, stresses,
+strength in bending and shear, anchors, cracks, deflection and a first estimate of the tendons.
+Two-way slabs by elastic theory, grids of beams, stairs, balconies, and punching to Eurocode 2 with and without shear steel.
+Checks of whole tall buildings to JGJ 3, topped beams and slabs, and precast members on the hook.
+Mix design and cube tests, strengthening with concrete, steel plates and carbon fibre, tank walls, thin shells and silos, formwork and shoring, and members in a fire.
 
 </details>
 
@@ -589,7 +619,7 @@ diffusion out of particles, percolation, supercritical extraction and solubility
 </details>
 
 <details>
-<summary><b>🔥 Heat transfer and insulation</b> · 25 open, more being added</summary>
+<summary><b>🔥 Heat transfer and insulation</b> · 53 open, more being added</summary>
 
 <br>
 
@@ -597,39 +627,50 @@ diffusion out of particles, percolation, supercritical extraction and solubility
 | --- | ---: |
 | [Heat conduction](https://calcbasis.com/calculations/mechanical/heat-conduction/) | 11 |
 | [Fins](https://calcbasis.com/calculations/mechanical/fins/) | 4 |
+| [Transient heating and cooling](https://calcbasis.com/calculations/mechanical/transient-heating/) | 13 |
+| [Freezing, melting and heat storage](https://calcbasis.com/calculations/mechanical/freezing-heat-storage/) | 5 |
+| [Thermal radiation](https://calcbasis.com/calculations/mechanical/thermal-radiation/) | 10 |
 | [Building envelope (GB 50176)](https://calcbasis.com/calculations/mechanical/building-thermal-gb/) | 10 |
 
-Conduction: plane walls, cylinders and spheres of several layers with films and contacts, conductivity that changes with
-temperature, bounds for walls with parallel paths, tapered supports, fasteners through insulation, and the highest
+Conduction: plane walls, cylinders and spheres of several layers with films and contacts, conductivity that changes
+with temperature, bounds for walls with parallel paths, tapered supports, fasteners through insulation, and the highest
 temperature of plates, rods, tubes and spheres with a heat source. Fins: temperature and heat flow, effectiveness and
-useful length, finned surfaces, rods between two temperatures. Buildings to GB 50176-2016: resistance and heat transfer
-coefficient, mixed walls, thermal bridges, thermal inertia, sol-air temperature, least resistance of walls, roofs,
-floors and basement walls, surface condensation, vapour pressure and condensation inside the wall.
+useful length, finned surfaces, rods between two temperatures. Heating and cooling over time: bodies with a heater,
+radiation or changing surroundings, plates, cylinders, spheres and short bodies, time to a wanted temperature, heat
+exchanged, thick bodies, contact, temperature waves and ground temperature. Freezing and melting of flat and round
+layers, freezing time of food, heat stores. Radiation: black body bands, view factors, enclosures of grey surfaces,
+reradiating walls, shields, combined coefficient, sunlit surfaces and the clear sky. Buildings to GB 50176-2016:
+resistance and heat transfer coefficient, mixed walls, thermal bridges, thermal inertia, sol-air temperature, least
+resistance of walls, roofs, floors and basement walls, surface condensation, vapour pressure and condensation inside
+the wall.
 
 </details>
 
 <details>
-<summary><b>🌀 Pumps, fans and compressors</b> · 26 open, more being added</summary>
+<summary><b>🌀 Pumps, fans and compressors</b> · 44 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Specific speed and test data of pumps and fans](https://calcbasis.com/calculations/mechanical/machine-selection/) | 4 |
-| [Centrifugal pumps](https://calcbasis.com/calculations/mechanical/centrifugal-pumps/) | 6 |
+| [Specific speed and test data of pumps and fans](https://calcbasis.com/calculations/mechanical/machine-selection/) | 6 |
+| [Centrifugal pumps](https://calcbasis.com/calculations/mechanical/centrifugal-pumps/) | 7 |
 | [Positive displacement and metering pumps](https://calcbasis.com/calculations/mechanical/displacement-pumps/) | 2 |
-| [Pump stations](https://calcbasis.com/calculations/mechanical/pump-stations/) | 2 |
-| [Fans](https://calcbasis.com/calculations/mechanical/fans-ducts/) | 3 |
-| [Gas compression](https://calcbasis.com/calculations/mechanical/gas-compression/) | 5 |
-| [Reciprocating compressors and lobe blowers](https://calcbasis.com/calculations/mechanical/displacement-compressors/) | 3 |
+| [Pump stations](https://calcbasis.com/calculations/mechanical/pump-stations/) | 7 |
+| [Fans](https://calcbasis.com/calculations/mechanical/fans-ducts/) | 5 |
+| [Gas compression](https://calcbasis.com/calculations/mechanical/gas-compression/) | 7 |
+| [Reciprocating compressors and lobe blowers](https://calcbasis.com/calculations/mechanical/displacement-compressors/) | 7 |
 | [Vacuum systems](https://calcbasis.com/calculations/mechanical/vacuum-systems/) | 1 |
+| [Expanders, drives and noise](https://calcbasis.com/calculations/mechanical/expanders-drives-noise/) | 2 |
 
 Specific speed in five systems, coefficients and test curves, efficiency of a pump set from site readings. Centrifugal
 pumps: speed control and impeller trimming against a system curve, height above the water at altitude, head from
 gauges, velocity triangles, blade pass frequency. Plunger pumps and metering pumps, wet wells and the run-down after a
 power failure. Fans: total and static pressure, altitude and hot gas, temperature rise. Compressors: work and
 discharge temperature, polytropic and isentropic efficiency, normal and standard flow, stages with intercooling,
-aeration blowers, reciprocating cylinders with their rod load, lobe blowers. Vacuum: effective pumping speed.
+aeration blowers, reciprocating cylinders with their rod load, lobe blowers, water condensed in
+intercoolers, screw compressors. Vacuum: effective pumping speed. Also hydraulic grade lines and booster stations,
+transfer between tanks, pump starting, fans on a duct system, expanders on gas let-down and noise of several machines.
 
 </details>
 

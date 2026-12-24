@@ -1,0 +1,398 @@
+calculation: mechanical/R-7502
+cases:
+- id: R-7502-V1
+  title: Top edge column of a hall, grade two
+  kind: hand_calculation
+  source: Hand calculation with Table 4.3.3 and the factors of 4.3.2 read by hand. JGJ/T 140-2019, 4.3.
+  inputs:
+    width:
+      value: 600.0
+      unit: mm
+    height:
+      value: 800.0
+      unit: mm
+    force:
+      value: 1200.0
+      unit: kN
+    prestress_force:
+      value: 1500.0
+      unit: kN
+    system: frame
+    seismic_grade: two
+    concrete: C40
+    steel: HRB400
+    beam_moments:
+      value: 900.0
+      unit: kN*m
+    tendon_area:
+      value: 840.0
+      unit: mm**2
+    tendon_strength:
+      value: 1320.0
+      unit: MPa
+    tendon_depth:
+      value: 650.0
+      unit: mm
+    bar_area:
+      value: 3927.0
+      unit: mm**2
+    bar_depth:
+      value: 755.0
+      unit: mm
+    all_bars:
+      value: 7854.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      axial_ratio:
+        value: 0.327225131
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 46.7464473
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_force:
+        value: 4617.6
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_factor:
+        value: 1.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_moments:
+        value: 1530.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      strength_ratio:
+        value: 0.403069529
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 2.27791667
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-7502-V2
+  title: 'Grade one in a frame structure: the real beam strength governs'
+  kind: hand_calculation
+  source: Hand calculation with Table 4.3.3 and the factors of 4.3.2 read by hand. JGJ/T 140-2019, 4.3.
+  inputs:
+    width:
+      value: 700.0
+      unit: mm
+    height:
+      value: 900.0
+      unit: mm
+    force:
+      value: 2500.0
+      unit: kN
+    prestress_force:
+      value: 2000.0
+      unit: kN
+    system: frame
+    seismic_grade: one
+    concrete: C50
+    steel: HRB400
+    beam_moments:
+      value: 1000.0
+      unit: kN*m
+    real_beam_moments:
+      value: 1600.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      axial_ratio:
+        value: 0.336700337
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 56.1167228
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_force:
+        value: 6331.8
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_factor:
+        value: 1.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_moments:
+        value: 1920.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-7502-V3
+  title: With walls, C65, dense ties, HRB500
+  kind: hand_calculation
+  source: Hand calculation with Table 4.3.3 and the factors of 4.3.2 read by hand. JGJ/T 140-2019, 4.3.
+  inputs:
+    width:
+      value: 600.0
+      unit: mm
+    height:
+      value: 700.0
+      unit: mm
+    force:
+      value: 6000.0
+      unit: kN
+    prestress_force:
+      value: 1200.0
+      unit: kN
+    system: with_walls
+    seismic_grade: three
+    concrete: C65
+    steel: HRB500
+    beam_moments:
+      value: 700.0
+      unit: kN*m
+    dense_ties: 'yes'
+    tendon_area:
+      value: 840.0
+      unit: mm**2
+    tendon_strength:
+      value: 1320.0
+      unit: MPa
+    tendon_depth:
+      value: 560.0
+      unit: mm
+    bar_area:
+      value: 2454.0
+      unit: mm**2
+    bar_depth:
+      value: 655.0
+      unit: mm
+    all_bars:
+      value: 6872.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      axial_ratio:
+        value: 0.596440596
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 62.7832207
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_force:
+        value: 10410.3
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_moments:
+        value: 840.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      strength_ratio:
+        value: 0.47035227
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 2.24308703
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-7502-B1
+  title: Ratio exactly at the limit
+  kind: boundary
+  source: Hand calculation with Table 4.3.3 and the factors of 4.3.2 read by hand. JGJ/T 140-2019, 4.3.
+  inputs:
+    width:
+      value: 500.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    force:
+      value: 3910.5
+      unit: kN
+    prestress_force:
+      value: 800.0
+      unit: kN
+    system: frame
+    seismic_grade: four
+    concrete: C40
+    steel: HRB400
+  expect:
+    no_warnings: true
+    results:
+      axial_ratio:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_force:
+        value: 3910.5
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-7502-B2
+  title: Too much prestress and too small a section
+  kind: boundary
+  source: Hand calculation with Table 4.3.3 and the factors of 4.3.2 read by hand. JGJ/T 140-2019, 4.3.
+  inputs:
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 400.0
+      unit: mm
+    force:
+      value: 1500.0
+      unit: kN
+    prestress_force:
+      value: 1800.0
+      unit: kN
+    system: frame
+    seismic_grade: two
+    concrete: C35
+    steel: HRB400
+    tendon_area:
+      value: 2240.0
+      unit: mm**2
+    tendon_strength:
+      value: 1320.0
+      unit: MPa
+    tendon_depth:
+      value: 320.0
+      unit: mm
+    bar_area:
+      value: 1256.0
+      unit: mm**2
+    bar_depth:
+      value: 360.0
+      unit: mm
+    all_bars:
+      value: 3770.0
+      unit: mm**2
+  expect:
+    warnings:
+    - weak_concrete
+    - above_limit
+    - too_much_prestress
+    - too_much_steel
+    results:
+      axial_ratio:
+        value: 1.36976048
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 195.680068
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_force:
+        value: -289.6
+        unit: kN
+        rel_tol: 1.0e-06
+      strength_ratio:
+        value: 0.853215139
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 7.48958333
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-7502-R1
+  title: Grade one without the real strength of the beams
+  kind: reject
+  source: It is needed for 4.3.2.
+  inputs:
+    width: &id001
+      value: 700.0
+      unit: mm
+    height: &id002
+      value: 900.0
+      unit: mm
+    force: &id003
+      value: 2500.0
+      unit: kN
+    prestress_force: &id004
+      value: 2000.0
+      unit: kN
+    system: frame
+    seismic_grade: one
+    concrete: C50
+    steel: HRB400
+    beam_moments: &id005
+      value: 1000.0
+      unit: kN*m
+  expect_error: missing_input
+- id: R-7502-R2
+  title: C80
+  kind: reject
+  source: The code has no limit above C70.
+  inputs:
+    width: *id001
+    height: *id002
+    force: *id003
+    prestress_force: *id004
+    system: frame
+    seismic_grade: one
+    concrete: C80
+    steel: HRB400
+    beam_moments: *id005
+    real_beam_moments: &id006
+      value: 1600.0
+      unit: kN*m
+  expect_error: out_of_scope
+- id: R-7502-R3
+  title: Tendon outside the section
+  kind: reject
+  source: The depth is above the height.
+  inputs:
+    width: *id001
+    height: *id002
+    force: *id003
+    prestress_force: *id004
+    system: frame
+    seismic_grade: one
+    concrete: C50
+    steel: HRB400
+    beam_moments: *id005
+    real_beam_moments: *id006
+    tendon_area:
+      value: 840.0
+      unit: mm**2
+    tendon_strength:
+      value: 1320.0
+      unit: MPa
+    tendon_depth:
+      value: 950.0
+      unit: mm
+    bar_area:
+      value: 2454.0
+      unit: mm**2
+    bar_depth:
+      value: 855.0
+      unit: mm
+    all_bars:
+      value: 6872.0
+      unit: mm**2
+  expect_error: invalid_value

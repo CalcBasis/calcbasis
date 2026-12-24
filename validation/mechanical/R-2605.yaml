@@ -1,0 +1,328 @@
+calculation: mechanical/R-2605
+cases:
+- id: R-2605-V1
+  title: Beam with four bars inside
+  kind: hand_calculation
+  source: Worked in inches, pounds and psi. ACI 318-95, 10.6. The number of bars is found by trial.
+  inputs:
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 540.0
+      unit: mm
+    bar_cover:
+      value: 60.0
+      unit: mm
+    bars:
+      value: 4.0
+      unit: '1'
+    yield_strength:
+      value: 414.0
+      unit: MPa
+    exposure: interior
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 66.0022534
+        unit: percent
+        rel_tol: 1.0e-06
+      z_factor:
+        value: 20227.8401
+        unit: kN/m
+        rel_tol: 1.0e-06
+      z_limit:
+        value: 30647.1962
+        unit: kN/m
+        rel_tol: 1.0e-06
+      service_stress:
+        value: 248.4
+        unit: MPa
+        rel_tol: 1.0e-06
+      area_per_bar:
+        value: 9000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      needed_bars:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-2605-V2
+  title: Two layers, stress from the moment
+  kind: hand_calculation
+  source: Worked in inches, pounds and psi. ACI 318-95, 10.6. The number of bars is found by trial.
+  inputs:
+    width:
+      value: 350.0
+      unit: mm
+    height:
+      value: 700.0
+      unit: mm
+    effective_depth:
+      value: 610.0
+      unit: mm
+    bar_cover:
+      value: 65.0
+      unit: mm
+    bars:
+      value: 8.0
+      unit: '1'
+    yield_strength:
+      value: 414.0
+      unit: MPa
+    exposure: exterior
+    moment:
+      value: 350.0
+      unit: kN*m
+    steel_area:
+      value: 4080.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 50.9205085
+        unit: percent
+        rel_tol: 1.0e-06
+      z_factor:
+        value: 12930.4439
+        unit: kN/m
+        rel_tol: 1.0e-06
+      z_limit:
+        value: 25393.3911
+        unit: kN/m
+        rel_tol: 1.0e-06
+      service_stress:
+        value: 161.643704
+        unit: MPa
+        rel_tol: 1.0e-06
+      area_per_bar:
+        value: 7875.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      needed_bars:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-2605-V3
+  title: High beam with skin steel
+  kind: hand_calculation
+  source: Worked in inches, pounds and psi. ACI 318-95, 10.6. The number of bars is found by trial.
+  inputs:
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 1200.0
+      unit: mm
+    effective_depth:
+      value: 1100.0
+      unit: mm
+    bar_cover:
+      value: 65.0
+      unit: mm
+    bars:
+      value: 8.0
+      unit: '1'
+    yield_strength:
+      value: 414.0
+      unit: MPa
+    exposure: interior
+    moment:
+      value: 900.0
+      unit: kN*m
+    steel_area:
+      value: 5100.0
+      unit: mm**2
+    arm_factor:
+      value: 0.9
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 50.3830177
+        unit: percent
+        rel_tol: 1.0e-06
+      z_factor:
+        value: 15440.9823
+        unit: kN/m
+        rel_tol: 1.0e-06
+      z_limit:
+        value: 30647.1962
+        unit: kN/m
+        rel_tol: 1.0e-06
+      service_stress:
+        value: 178.253119
+        unit: MPa
+        rel_tol: 1.0e-06
+      area_per_bar:
+        value: 10000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      needed_bars:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      skin_steel:
+        value: 338.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      skin_spacing:
+        value: 183.333333
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2605-B1
+  title: Few thick bars outside
+  kind: boundary
+  source: Worked in inches, pounds and psi. ACI 318-95, 10.6. The number of bars is found by trial.
+  inputs:
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 530.0
+      unit: mm
+    bar_cover:
+      value: 70.0
+      unit: mm
+    bars:
+      value: 2.0
+      unit: '1'
+    yield_strength:
+      value: 414.0
+      unit: MPa
+    exposure: exterior
+  expect:
+    warnings:
+    - bars_too_coarse
+    results:
+      utilization:
+        value: 122.419212
+        unit: percent
+        rel_tol: 1.0e-06
+      z_factor:
+        value: 31086.3893
+        unit: kN/m
+        rel_tol: 1.0e-06
+      z_limit:
+        value: 25393.3911
+        unit: kN/m
+        rel_tol: 1.0e-06
+      service_stress:
+        value: 248.4
+        unit: MPa
+        rel_tol: 1.0e-06
+      area_per_bar:
+        value: 28000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      needed_bars:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-2605-B2
+  title: Soft bars need no check
+  kind: boundary
+  source: Worked in inches, pounds and psi. ACI 318-95, 10.6. The number of bars is found by trial.
+  inputs:
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 440.0
+      unit: mm
+    bar_cover:
+      value: 60.0
+      unit: mm
+    bars:
+      value: 3.0
+      unit: '1'
+    yield_strength:
+      value: 275.0
+      unit: MPa
+    exposure: interior
+  expect:
+    warnings:
+    - not_required
+    results:
+      utilization:
+        value: 48.2544491
+        unit: percent
+        rel_tol: 1.0e-06
+      z_factor:
+        value: 14788.6357
+        unit: kN/m
+        rel_tol: 1.0e-06
+      z_limit:
+        value: 30647.1962
+        unit: kN/m
+        rel_tol: 1.0e-06
+      service_stress:
+        value: 165.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      area_per_bar:
+        value: 12000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      needed_bars:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-2605-R1
+  title: Cover beyond the centroid
+  kind: reject
+  source: The closest bar lies below the centroid.
+  inputs:
+    width: &id001
+      value: 300.0
+      unit: mm
+    height: &id002
+      value: 600.0
+      unit: mm
+    effective_depth: &id003
+      value: 540.0
+      unit: mm
+    bar_cover:
+      value: 80.0
+      unit: mm
+    bars: &id004
+      value: 4.0
+      unit: '1'
+    yield_strength: &id005
+      value: 414.0
+      unit: MPa
+    exposure: interior
+  expect_error: invalid_value
+- id: R-2605-R2
+  title: Factored moment
+  kind: reject
+  source: The bars would yield.
+  inputs:
+    width: *id001
+    height: *id002
+    effective_depth: *id003
+    bar_cover:
+      value: 60.0
+      unit: mm
+    bars: *id004
+    yield_strength: *id005
+    exposure: interior
+    moment:
+      value: 500.0
+      unit: kN*m
+    steel_area:
+      value: 1500.0
+      unit: mm**2
+  expect_error: out_of_scope

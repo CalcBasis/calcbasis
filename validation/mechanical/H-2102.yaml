@@ -1,0 +1,102 @@
+calculation: mechanical/H-2102
+cases:
+- id: H-2102-V1
+  title: Hand on hot stainless steel
+  kind: cross_check
+  source: Explicit finite volumes through both bodies over 20 s, 0.2 mm cells.
+  inputs:
+    temperature_1: 33 degC
+    conductivity_1: 0.6 W/(m*K)
+    density_1: 1000 kg/m**3
+    specific_heat_1: 3600 J/(kg*K)
+    temperature_2: 80 degC
+    conductivity_2: 16 W/(m*K)
+    density_2: 7900 kg/m**3
+    specific_heat_2: 500 J/(kg*K)
+    time: 20 s
+    depth: 5 mm
+  expect:
+    no_warnings: true
+    results:
+      contact_temperature:
+        value: 72.6667719
+        unit: degC
+        rel_tol: 0.001
+      heat_per_surface:
+        value: 294.006023
+        unit: kJ/m**2
+        rel_tol: 0.003
+      depth_temperature:
+        value: 35.1020588
+        unit: degC
+        rel_tol: 0.001
+      effusivity_1:
+        value: 1469.69385
+        unit: J/(m**2*K*s**0.5)
+        rel_tol: 1.0e-06
+- id: H-2102-V2
+  title: The same on wood, with a limit of 43 °C
+  kind: hand_calculation
+  source: The temperatures weigh with √(k·ρ·c).
+  inputs:
+    temperature_1: 33 degC
+    conductivity_1: 0.6 W/(m*K)
+    density_1: 1000 kg/m**3
+    specific_heat_1: 3600 J/(kg*K)
+    temperature_2: 80 degC
+    conductivity_2: 0.12 W/(m*K)
+    density_2: 500 kg/m**3
+    specific_heat_2: 2500 J/(kg*K)
+    contact_limit: 43 degC
+  expect:
+    no_warnings: true
+    results:
+      contact_temperature:
+        value: 42.8024224
+        unit: degC
+        rel_tol: 1.0e-06
+      limit_temperature_2:
+        value: 80.9473319
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-2102-B1
+  title: Same material
+  kind: boundary
+  source: The mean of both temperatures.
+  inputs:
+    temperature_1: 20 degC
+    conductivity_1: 0.6 W/(m*K)
+    density_1: 1000 kg/m**3
+    specific_heat_1: 3600 J/(kg*K)
+    temperature_2: 100 degC
+    conductivity_2: 0.6 W/(m*K)
+    density_2: 1000 kg/m**3
+    specific_heat_2: 3600 J/(kg*K)
+    contact_limit: 50 degC
+  expect:
+    warnings:
+    - limit_passed
+    results:
+      contact_temperature:
+        value: 60.0
+        unit: degC
+        rel_tol: 1.0e-06
+      limit_temperature_2:
+        value: 80.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-2102-R1
+  title: Depth without time
+  kind: reject
+  source: The time is needed.
+  inputs:
+    temperature_1: 33 degC
+    conductivity_1: 0.6 W/(m*K)
+    density_1: 1000 kg/m**3
+    specific_heat_1: 3600 J/(kg*K)
+    temperature_2: 80 degC
+    conductivity_2: 16 W/(m*K)
+    density_2: 7900 kg/m**3
+    specific_heat_2: 500 J/(kg*K)
+    depth: 5 mm
+  expect_error: missing_input

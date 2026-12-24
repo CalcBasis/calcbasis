@@ -1,0 +1,14 @@
+---
+/** Core drilled from a wall, and the spread of the core strengths. Slots: n, fm, f1, f2, Df. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 242" role="img" aria-label="Left: a core from the member. Right: the strengths scatter about their mean; the value that counts lies between two limits.">
+  <Defs />
+  <path d="M20 40 H120 V180 H20 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><ellipse cx="70" cy="86" rx="20" ry="20" fill="#fff" stroke="#14232b" stroke-width="1.5" /><path d="M54 126 H86 V166 H54 Z" fill="#cfd8dc" stroke="#14232b" stroke-width="1.5" />
+  <path d="M160 170 H430" stroke="#14232b" stroke-width="1.5" marker-end="url(#ah)" /><path d="M167 169 172 169 177 168 182 166 188 163 193 159 198 154 203 146 208 137 214 125 219 112 224 97 229 83 234 70 240 59 245 52 250 50 255 52 260 59 266 70 271 83 276 97 281 112 286 125 292 137 297 146 302 154 307 159 312 163 318 166 323 168 328 169 333 169" stroke="#2f6f8f" stroke-width="2.5" fill="none" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M250 50 V190 M208 88 V214 M190 130 V214" stroke-dasharray="6 4" /><line x1="178" y1="206" x2="190" y2="206" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="220" y1="206" x2="208" y2="206" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M82 146 L100 146" opacity="0" /></g>
+  <g class="sym"><Sym s={l.n} x={65} y={152} /><Sym s={l.fm} x={244} y={40} /><Sym s={l.f2} x={166} y={122} /><Sym s={l.f1} x={186} y={78} /><Sym s={l.Df} x={192} y={232} /></g>
+</svg>

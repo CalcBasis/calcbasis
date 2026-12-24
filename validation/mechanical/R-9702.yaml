@@ -1,0 +1,551 @@
+calculation: mechanical/R-9702
+cases:
+- id: R-9702-V1
+  title: Post with adjustable head
+  kind: hand_calculation
+  source: N = 1.35·15 + 1.26·4 = 25.29 kN; A = π·45.3·3 = 426.94 mm²; l_0/i = 1500/16.05 = 93.4. GB 50666-2011, 4.3.5 to 4.3.15 and GB 50017-2017, 8.1.1 and 8.2.1; φ as the root of its quadratic
+  inputs:
+    head: adjustable_head
+    dead_force:
+      value: 15.0
+      unit: kN
+    live_force:
+      value: 4.0
+      unit: kN
+    buckling_length:
+      value: 1500.0
+      unit: mm
+    diameter:
+      value: 48.3
+      unit: mm
+    wall_thickness:
+      value: 3.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      design_force:
+        value: 25.29
+        unit: kN
+        rel_tol: 1.0e-06
+      design_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      strength_utilization:
+        value: 28.8951956
+        unit: percent
+        rel_tol: 1.0e-06
+      stability_utilization:
+        value: 48.3179861
+        unit: percent
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 93.4518223
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.598021522
+        unit: '1'
+        rel_tol: 1.0e-06
+      area:
+        value: 426.942442
+        unit: mm**2
+        rel_tol: 1.0e-06
+      section_modulus:
+        value: 4554.69357
+        unit: mm**3
+        rel_tol: 1.0e-06
+      turning_radius:
+        value: 16.0510514
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 48.3179861
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-9702-V2
+  title: Coupler post of a low tower
+  kind: hand_calculation
+  source: GB 50666-2011, 4.3.5 to 4.3.15 and GB 50017-2017, 8.1.1 and 8.2.1; φ as the root of its quadratic
+  inputs:
+    head: coupler
+    dead_force:
+      value: 3.0
+      unit: kN
+    live_force:
+      value: 0.8
+      unit: kN
+    buckling_length:
+      value: 1500.0
+      unit: mm
+    diameter:
+      value: 48.3
+      unit: mm
+    wall_thickness:
+      value: 3.0
+      unit: mm
+    high_tower: 'no'
+  expect:
+    no_warnings: true
+    results:
+      design_force:
+        value: 5.058
+        unit: kN
+        rel_tol: 1.0e-06
+      design_moment:
+        value: 0.2529
+        unit: kN*m
+        rel_tol: 1.0e-06
+      strength_utilization:
+        value: 29.3315907
+        unit: percent
+        rel_tol: 1.0e-06
+      stability_utilization:
+        value: 34.3203192
+        unit: percent
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 93.4518223
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.598021522
+        unit: '1'
+        rel_tol: 1.0e-06
+      area:
+        value: 426.942442
+        unit: mm**2
+        rel_tol: 1.0e-06
+      section_modulus:
+        value: 4554.69357
+        unit: mm**3
+        rel_tol: 1.0e-06
+      turning_radius:
+        value: 16.0510514
+        unit: mm
+        rel_tol: 1.0e-06
+      coupler_limit:
+        value: 12.0
+        unit: kN
+        rel_tol: 1.0e-06
+      coupler_utilization:
+        value: 31.6666667
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 34.3203192
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-9702-V3
+  title: Ringlock post of Q355 with wind
+  kind: hand_calculation
+  source: GB 50666-2011, 4.3.5 to 4.3.15 and GB 50017-2017, 8.1.1 and 8.2.1; φ as the root of its quadratic
+  inputs:
+    head: adjustable_head
+    dead_force:
+      value: 45.0
+      unit: kN
+    live_force:
+      value: 10.0
+      unit: kN
+    buckling_length:
+      value: 1800.0
+      unit: mm
+    diameter:
+      value: 60.3
+      unit: mm
+    wall_thickness:
+      value: 3.2
+      unit: mm
+    wind_moment:
+      value: 0.15
+      unit: kN*m
+    design_strength:
+      value: 300.0
+      unit: MPa
+    yield_strength:
+      value: 355.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      design_force:
+        value: 73.35
+        unit: kN
+        rel_tol: 1.0e-06
+      design_moment:
+        value: 0.189
+        unit: kN*m
+        rel_tol: 1.0e-06
+      strength_utilization:
+        value: 49.63147
+        unit: percent
+        rel_tol: 1.0e-06
+      stability_utilization:
+        value: 98.351576
+        unit: percent
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 89.0226387
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.496302743
+        unit: '1'
+        rel_tol: 1.0e-06
+      area:
+        value: 574.03181
+        unit: mm**2
+        rel_tol: 1.0e-06
+      section_modulus:
+        value: 7783.81898
+        unit: mm**3
+        rel_tol: 1.0e-06
+      turning_radius:
+        value: 20.2195759
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 98.351576
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-9702-V4
+  title: Used tubes in a normal tower
+  kind: hand_calculation
+  source: GB 50666-2011, 4.3.5 to 4.3.15 and GB 50017-2017, 8.1.1 and 8.2.1; φ as the root of its quadratic
+  inputs:
+    head: adjustable_head
+    dead_force:
+      value: 12.0
+      unit: kN
+    live_force:
+      value: 3.0
+      unit: kN
+    buckling_length:
+      value: 1700.0
+      unit: mm
+    diameter:
+      value: 48.0
+      unit: mm
+    wall_thickness:
+      value: 2.8
+      unit: mm
+    eccentricity:
+      value: 10.0
+      unit: mm
+    importance:
+      value: 0.9
+      unit: '1'
+    reuse_factor:
+      value: 1.1
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      design_force:
+        value: 19.7802
+        unit: kN
+        rel_tol: 1.0e-06
+      design_moment:
+        value: 0.197802
+        unit: kN*m
+        rel_tol: 1.0e-06
+      strength_utilization:
+        value: 44.0235583
+        unit: percent
+        rel_tol: 1.0e-06
+      stability_utilization:
+        value: 73.1237543
+        unit: percent
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 106.175372
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.515950236
+        unit: '1'
+        rel_tol: 1.0e-06
+      area:
+        value: 397.599966
+        unit: mm**2
+        rel_tol: 1.0e-06
+      section_modulus:
+        value: 4247.03031
+        unit: mm**3
+        rel_tol: 1.0e-06
+      turning_radius:
+        value: 16.011246
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 73.1237543
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-9702-B1
+  title: Slenderness of 180
+  kind: boundary
+  source: GB 50666-2011, 4.3.5 to 4.3.15 and GB 50017-2017, 8.1.1 and 8.2.1; φ as the root of its quadratic
+  inputs:
+    head: adjustable_head
+    dead_force:
+      value: 5.0
+      unit: kN
+    live_force:
+      value: 1.0
+      unit: kN
+    buckling_length:
+      value: 2880.0
+      unit: mm
+    diameter:
+      value: 48.3
+      unit: mm
+    wall_thickness:
+      value: 3.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      design_force:
+        value: 8.01
+        unit: kN
+        rel_tol: 1.0e-06
+      design_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      strength_utilization:
+        value: 9.15185911
+        unit: percent
+        rel_tol: 1.0e-06
+      stability_utilization:
+        value: 40.484922
+        unit: percent
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 179.427499
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.22605599
+        unit: '1'
+        rel_tol: 1.0e-06
+      area:
+        value: 426.942442
+        unit: mm**2
+        rel_tol: 1.0e-06
+      section_modulus:
+        value: 4554.69357
+        unit: mm**3
+        rel_tol: 1.0e-06
+      turning_radius:
+        value: 16.0510514
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 40.484922
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-9702-B2
+  title: Coupler post with too much load
+  kind: boundary
+  source: GB 50666-2011, 4.3.5 to 4.3.15 and GB 50017-2017, 8.1.1 and 8.2.1; φ as the root of its quadratic
+  inputs:
+    head: coupler
+    dead_force:
+      value: 9.0
+      unit: kN
+    live_force:
+      value: 2.0
+      unit: kN
+    buckling_length:
+      value: 1500.0
+      unit: mm
+    diameter:
+      value: 48.3
+      unit: mm
+    wall_thickness:
+      value: 3.0
+      unit: mm
+  expect:
+    warnings:
+    - coupler_overloaded
+    - too_weak
+    results:
+      design_force:
+        value: 14.67
+        unit: kN
+        rel_tol: 1.0e-06
+      design_moment:
+        value: 1.467
+        unit: kN*m
+        rel_tol: 1.0e-06
+      strength_utilization:
+        value: 153.382833
+        unit: percent
+        rel_tol: 1.0e-06
+      stability_utilization:
+        value: 185.04302
+        unit: percent
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 93.4518223
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.598021522
+        unit: '1'
+        rel_tol: 1.0e-06
+      area:
+        value: 426.942442
+        unit: mm**2
+        rel_tol: 1.0e-06
+      section_modulus:
+        value: 4554.69357
+        unit: mm**3
+        rel_tol: 1.0e-06
+      turning_radius:
+        value: 16.0510514
+        unit: mm
+        rel_tol: 1.0e-06
+      coupler_limit:
+        value: 10.0
+        unit: kN
+        rel_tol: 1.0e-06
+      coupler_utilization:
+        value: 110.0
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 185.04302
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-9702-B3
+  title: Too slender
+  kind: boundary
+  source: GB 50666-2011, 4.3.5 to 4.3.15 and GB 50017-2017, 8.1.1 and 8.2.1; φ as the root of its quadratic
+  inputs:
+    head: adjustable_head
+    dead_force:
+      value: 2.0
+      unit: kN
+    live_force:
+      value: 0.5
+      unit: kN
+    buckling_length:
+      value: 3200.0
+      unit: mm
+    diameter:
+      value: 48.3
+      unit: mm
+    wall_thickness:
+      value: 3.0
+      unit: mm
+  expect:
+    warnings:
+    - too_slender
+    results:
+      design_force:
+        value: 3.33
+        unit: kN
+        rel_tol: 1.0e-06
+      design_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      strength_utilization:
+        value: 3.80470547
+        unit: percent
+        rel_tol: 1.0e-06
+      stability_utilization:
+        value: 20.3249998
+        unit: percent
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 199.363888
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.187193383
+        unit: '1'
+        rel_tol: 1.0e-06
+      area:
+        value: 426.942442
+        unit: mm**2
+        rel_tol: 1.0e-06
+      section_modulus:
+        value: 4554.69357
+        unit: mm**3
+        rel_tol: 1.0e-06
+      turning_radius:
+        value: 16.0510514
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 20.3249998
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-9702-R1
+  title: Post that buckles
+  kind: reject
+  source: The force is above the buckling force.
+  inputs:
+    head: adjustable_head
+    dead_force:
+      value: 60.0
+      unit: kN
+    live_force:
+      value: 20.0
+      unit: kN
+    buckling_length:
+      value: 2500.0
+      unit: mm
+    diameter:
+      value: 48.3
+      unit: mm
+    wall_thickness:
+      value: 3.0
+      unit: mm
+  expect_error: out_of_scope
+- id: R-9702-R2
+  title: Wall thicker than the tube
+  kind: reject
+  source: This cannot be.
+  inputs:
+    head: adjustable_head
+    dead_force:
+      value: 15.0
+      unit: kN
+    live_force:
+      value: 4.0
+      unit: kN
+    buckling_length:
+      value: 1500.0
+      unit: mm
+    diameter:
+      value: 48.3
+      unit: mm
+    wall_thickness:
+      value: 30.0
+      unit: mm
+  expect_error: invalid_value
+- id: R-9702-R3
+  title: No buckling length
+  kind: reject
+  source: It is needed.
+  inputs:
+    head: adjustable_head
+    dead_force:
+      value: 15.0
+      unit: kN
+    live_force:
+      value: 4.0
+      unit: kN
+    diameter:
+      value: 48.3
+      unit: mm
+    wall_thickness:
+      value: 3.0
+      unit: mm
+  expect_error: missing_input

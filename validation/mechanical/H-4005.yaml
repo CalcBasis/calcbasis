@@ -1,0 +1,91 @@
+calculation: mechanical/H-4005
+cases:
+- id: H-4005-P1
+  title: Strips with an insulated reflector
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, example 10.9 (b): 198 W/m and a reflector at 347 K.'
+  inputs:
+    temperature_1: 126.85 degC
+    temperature_2: 26.85 degC
+    area_1: 1 m**2
+    area_2: 1 m**2
+    emissivity_1: 0.3
+    emissivity_2: 0.5
+    view_factor: 0.2
+  expect:
+    no_warnings: true
+    results:
+      heat_flow:
+        value: 198.0
+        unit: W
+        rel_tol: 0.003
+      wall_temperature:
+        value: 73.85
+        unit: degC
+        rel_tol: 0.003
+- id: H-4005-V1
+  title: Heaters over a charge
+  kind: cross_check
+  source: Repeated reflection between the three surfaces.
+  inputs:
+    temperature_1: 1200 degC
+    temperature_2: 600 degC
+    area_1: 2 m**2
+    area_2: 3 m**2
+    emissivity_1: 0.9
+    emissivity_2: 0.7
+    view_factor: 0.35
+  expect:
+    no_warnings: true
+    results:
+      heat_flow:
+        value: 274834.501
+        unit: W
+        rel_tol: 1.0e-06
+      wall_temperature:
+        value: 973.738299
+        unit: degC
+        rel_tol: 1.0e-06
+      transfer_factor:
+        value: 0.587012767
+        unit: '1'
+        rel_tol: 1.0e-06
+      direct_flow:
+        value: 143883.301
+        unit: W
+        rel_tol: 1.0e-06
+- id: H-4005-B1
+  title: Plates close together
+  kind: boundary
+  source: With F = 1 the walls do not count.
+  inputs:
+    temperature_1: 126.85 degC
+    temperature_2: 26.85 degC
+    area_1: 1 m**2
+    area_2: 1 m**2
+    emissivity_1: 0.3
+    emissivity_2: 0.5
+    view_factor: 1
+  expect:
+    results:
+      heat_flow:
+        value: 228.99589
+        unit: W
+        rel_tol: 1.0e-06
+      gain:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-4005-R1
+  title: View factor against reciprocity
+  kind: reject
+  source: F_21 would be 1.6.
+  inputs:
+    temperature_1: 126.85 degC
+    temperature_2: 26.85 degC
+    area_1: 2 m**2
+    area_2: 1 m**2
+    emissivity_1: 0.3
+    emissivity_2: 0.5
+    view_factor: 0.8
+  expect_error: out_of_scope

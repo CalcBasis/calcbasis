@@ -1,0 +1,421 @@
+calculation: mechanical/R-8603
+cases:
+- id: R-8603-V1
+  title: Column with four angles pulled straight
+  kind: hand_calculation
+  source: By hand. GB 50367-2013, 7.4.1.
+  inputs:
+    force:
+      value: 1900.0
+      unit: kN
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 400.0
+      unit: mm
+    buckling_length:
+      value: 5.0
+      unit: m
+    old_concrete_strength:
+      value: 9.6
+      unit: MPa
+    bars:
+      value: 1256.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    struts:
+      value: 3000.0
+      unit: mm**2
+    strut_length:
+      value: 4.5
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 93.4637578
+        unit: percent
+        rel_tol: 1.0e-06
+      strength:
+        value: 2032.87354
+        unit: kN
+        rel_tol: 1.0e-06
+      old_strength:
+        value: 1622.5326
+        unit: kN
+        rel_tol: 1.0e-06
+      strut_force:
+        value: 277.4674
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_area:
+        value: 2028.56241
+        unit: mm**2
+        rel_tol: 1.0e-06
+      largest_preload:
+        value: 145.125
+        unit: MPa
+        rel_tol: 1.0e-06
+      used_preload:
+        value: 145.125
+        unit: MPa
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.9425
+        unit: '1'
+        rel_tol: 1.0e-06
+      side_pull:
+        value: 94.5791207
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-8603-V2
+  title: Struts pushed up with jacks
+  kind: hand_calculation
+  source: By hand. GB 50367-2013, 7.4.1.
+  inputs:
+    force:
+      value: 1900.0
+      unit: kN
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 400.0
+      unit: mm
+    buckling_length:
+      value: 5.0
+      unit: m
+    old_concrete_strength:
+      value: 9.6
+      unit: MPa
+    bars:
+      value: 1256.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    struts:
+      value: 3000.0
+      unit: mm**2
+    strut_length:
+      value: 4.5
+      unit: m
+    strut_stability:
+      value: 0.8
+      unit: '1'
+    preload:
+      value: 80.0
+      unit: MPa
+    method: jacking
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 93.4637578
+        unit: percent
+        rel_tol: 1.0e-06
+      strength:
+        value: 2032.87354
+        unit: kN
+        rel_tol: 1.0e-06
+      old_strength:
+        value: 1622.5326
+        unit: kN
+        rel_tol: 1.0e-06
+      strut_force:
+        value: 277.4674
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_area:
+        value: 2028.56241
+        unit: mm**2
+        rel_tol: 1.0e-06
+      largest_preload:
+        value: 129.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      used_preload:
+        value: 80.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.9425
+        unit: '1'
+        rel_tol: 1.0e-06
+      jacking:
+        value: 4.94174757
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-8603-V3
+  title: Struts of stronger steel
+  kind: hand_calculation
+  source: By hand. GB 50367-2013, 7.4.1.
+  inputs:
+    force:
+      value: 1700.0
+      unit: kN
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 400.0
+      unit: mm
+    buckling_length:
+      value: 4.2
+      unit: m
+    old_concrete_strength:
+      value: 11.9
+      unit: MPa
+    bars:
+      value: 1017.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    struts:
+      value: 2000.0
+      unit: mm**2
+    strut_length:
+      value: 4.0
+      unit: m
+    strut_strength:
+      value: 305.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 93.7250113
+        unit: percent
+        rel_tol: 1.0e-06
+      strength:
+        value: 1813.8168
+        unit: kN
+        rel_tol: 1.0e-06
+      old_strength:
+        value: 1435.0068
+        unit: kN
+        rel_tol: 1.0e-06
+      strut_force:
+        value: 264.9932
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_area:
+        value: 1399.08239
+        unit: mm**2
+        rel_tol: 1.0e-06
+      largest_preload:
+        value: 205.875
+        unit: MPa
+        rel_tol: 1.0e-06
+      used_preload:
+        value: 205.875
+        unit: MPa
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.92
+        unit: '1'
+        rel_tol: 1.0e-06
+      side_pull:
+        value: 99.7798496
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-8603-B1
+  title: The old column is just strong enough
+  kind: boundary
+  source: By hand. GB 50367-2013, 7.4.1.
+  inputs:
+    force:
+      value: 1710.0
+      unit: kN
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 400.0
+      unit: mm
+    buckling_length:
+      value: 3.2
+      unit: m
+    old_concrete_strength:
+      value: 10.0
+      unit: MPa
+    bars:
+      value: 1000.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    struts:
+      value: 1000.0
+      unit: mm**2
+    strut_length:
+      value: 3.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 92.177077
+        unit: percent
+        rel_tol: 1.0e-06
+      strength:
+        value: 1855.125
+        unit: kN
+        rel_tol: 1.0e-06
+      old_strength:
+        value: 1710.0
+        unit: kN
+        rel_tol: 1.0e-06
+      strut_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      needed_area:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      largest_preload:
+        value: 145.125
+        unit: MPa
+        rel_tol: 1.0e-06
+      used_preload:
+        value: 145.125
+        unit: MPa
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      side_pull:
+        value: 65.0527471
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-8603-B2
+  title: Struts too small and preload too high
+  kind: boundary
+  source: By hand. GB 50367-2013, 7.4.1.
+  inputs:
+    force:
+      value: 2600.0
+      unit: kN
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 400.0
+      unit: mm
+    buckling_length:
+      value: 5.0
+      unit: m
+    old_concrete_strength:
+      value: 9.6
+      unit: MPa
+    bars:
+      value: 1256.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    struts:
+      value: 2000.0
+      unit: mm**2
+    strut_length:
+      value: 4.5
+      unit: m
+    preload:
+      value: 170.0
+      unit: MPa
+  expect:
+    warnings:
+    - too_weak
+    - preload_too_high
+    results:
+      utilization:
+        value: 137.124059
+        unit: percent
+        rel_tol: 1.0e-06
+      strength:
+        value: 1896.09323
+        unit: kN
+        rel_tol: 1.0e-06
+      old_strength:
+        value: 1622.5326
+        unit: kN
+        rel_tol: 1.0e-06
+      strut_force:
+        value: 977.4674
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_area:
+        value: 7146.25798
+        unit: mm**2
+        rel_tol: 1.0e-06
+      largest_preload:
+        value: 145.125
+        unit: MPa
+        rel_tol: 1.0e-06
+      used_preload:
+        value: 170.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.9425
+        unit: '1'
+        rel_tol: 1.0e-06
+      side_pull:
+        value: 101.870437
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-8603-R1
+  title: Column too slender
+  kind: reject
+  source: The table ends at 50.
+  inputs:
+    force: &id001
+      value: 1900.0
+      unit: kN
+    width: &id002
+      value: 400.0
+      unit: mm
+    height: &id003
+      value: 400.0
+      unit: mm
+    buckling_length:
+      value: 21.0
+      unit: m
+    old_concrete_strength: &id004
+      value: 9.6
+      unit: MPa
+    bars: &id005
+      value: 1256.0
+      unit: mm**2
+    old_steel_strength: &id006
+      value: 300.0
+      unit: MPa
+    struts:
+      value: 3000.0
+      unit: mm**2
+    strut_length: &id007
+      value: 4.5
+      unit: m
+  expect_error: out_of_scope
+- id: R-8603-R2
+  title: No struts
+  kind: reject
+  source: Their area is needed.
+  inputs:
+    force: *id001
+    width: *id002
+    height: *id003
+    buckling_length:
+      value: 5.0
+      unit: m
+    old_concrete_strength: *id004
+    bars: *id005
+    old_steel_strength: *id006
+    strut_length: *id007
+  expect_error: missing_input

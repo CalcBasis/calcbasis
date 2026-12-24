@@ -1,0 +1,327 @@
+calculation: mechanical/R-2514
+cases:
+- id: R-2514-V1
+  title: Finished roof beam
+  kind: hand_calculation
+  source: Limits solved with scipy, torsion as an integral over the parabola. EN 1992-1-1, 5.9
+  inputs:
+    length:
+      value: 20.0
+      unit: m
+    restraint_distance:
+      value: 6.0
+      unit: m
+    height:
+      value: 1000.0
+      unit: mm
+    flange_width:
+      value: 500.0
+      unit: mm
+    situation: persistent
+    line_load:
+      value: 30.0
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_limit:
+        value: 39.6850263
+        unit: '1'
+        rel_tol: 1.0e-06
+      depth_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      depth_ratio_limit:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      longest_distance:
+        value: 19.8425131
+        unit: m
+        rel_tol: 1.0e-06
+      least_width:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bow:
+        value: 66.6666667
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 80.0
+        unit: percent
+        rel_tol: 1.0e-06
+      end_torsion:
+        value: 13.3333333
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-2514-V2
+  title: Precast girder while it is set up
+  kind: hand_calculation
+  source: Limits solved with scipy, torsion as an integral over the parabola. EN 1992-1-1, 5.9
+  inputs:
+    length:
+      value: 24.0
+      unit: m
+    restraint_distance:
+      value: 24.0
+      unit: m
+    height:
+      value: 1200.0
+      unit: mm
+    flange_width:
+      value: 350.0
+      unit: mm
+    situation: transient
+    line_load:
+      value: 15.0
+      unit: kN/m
+  expect:
+    warnings:
+    - second_order
+    results:
+      slenderness:
+        value: 68.5714286
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_limit:
+        value: 46.4223341
+        unit: '1'
+        rel_tol: 1.0e-06
+      depth_ratio:
+        value: 3.42857143
+        unit: '1'
+        rel_tol: 1.0e-06
+      depth_ratio_limit:
+        value: 3.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      longest_distance:
+        value: 16.2478169
+        unit: m
+        rel_tol: 1.0e-06
+      least_width:
+        value: 468.953966
+        unit: mm
+        rel_tol: 1.0e-06
+      bow:
+        value: 80.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 147.712152
+        unit: percent
+        rel_tol: 1.0e-06
+      end_torsion:
+        value: 9.6
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-2514-V3
+  title: Wide flange over the whole span
+  kind: hand_calculation
+  source: Limits solved with scipy, torsion as an integral over the parabola. EN 1992-1-1, 5.9
+  inputs:
+    length:
+      value: 18.0
+      unit: m
+    restraint_distance:
+      value: 18.0
+      unit: m
+    height:
+      value: 900.0
+      unit: mm
+    flange_width:
+      value: 400.0
+      unit: mm
+    situation: transient
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 45.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_limit:
+        value: 53.419998
+        unit: '1'
+        rel_tol: 1.0e-06
+      depth_ratio:
+        value: 2.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      depth_ratio_limit:
+        value: 3.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      longest_distance:
+        value: 21.3679992
+        unit: m
+        rel_tol: 1.0e-06
+      least_width:
+        value: 351.715474
+        unit: mm
+        rel_tol: 1.0e-06
+      bow:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 84.2381162
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2514-V4
+  title: Too deep in the building
+  kind: hand_calculation
+  source: Limits solved with scipy, torsion as an integral over the parabola. EN 1992-1-1, 5.9
+  inputs:
+    length:
+      value: 12.0
+      unit: m
+    restraint_distance:
+      value: 4.0
+      unit: m
+    height:
+      value: 1500.0
+      unit: mm
+    flange_width:
+      value: 400.0
+      unit: mm
+    situation: persistent
+  expect:
+    warnings:
+    - second_order
+    results:
+      slenderness:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_limit:
+        value: 32.1829795
+        unit: '1'
+        rel_tol: 1.0e-06
+      depth_ratio:
+        value: 3.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      depth_ratio_limit:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      longest_distance:
+        value: 12.8731918
+        unit: m
+        rel_tol: 1.0e-06
+      least_width:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bow:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 150.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2514-B1
+  title: Just at the limit of the height
+  kind: boundary
+  source: Limits solved with scipy, torsion as an integral over the parabola. EN 1992-1-1, 5.9
+  inputs:
+    length:
+      value: 10.0
+      unit: m
+    restraint_distance:
+      value: 8.0
+      unit: m
+    height:
+      value: 1400.0
+      unit: mm
+    flange_width:
+      value: 400.0
+      unit: mm
+    situation: transient
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_limit:
+        value: 46.1043629
+        unit: '1'
+        rel_tol: 1.0e-06
+      depth_ratio:
+        value: 3.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      depth_ratio_limit:
+        value: 3.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      longest_distance:
+        value: 18.4417452
+        unit: m
+        rel_tol: 1.0e-06
+      least_width:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bow:
+        value: 33.3333333
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2514-R1
+  title: Restraints further apart than the beam is long
+  kind: reject
+  source: They sit on the beam.
+  inputs:
+    length: &id001
+      value: 20.0
+      unit: m
+    restraint_distance:
+      value: 25.0
+      unit: m
+    height: &id002
+      value: 1000.0
+      unit: mm
+    flange_width: &id004
+      value: 500.0
+      unit: mm
+    situation: persistent
+  expect_error: invalid_value
+- id: R-2514-R2
+  title: No width
+  kind: reject
+  source: A beam has a width.
+  inputs:
+    length: *id001
+    restraint_distance: &id003
+      value: 6.0
+      unit: m
+    height: *id002
+    flange_width:
+      value: 0.0
+      unit: mm
+    situation: persistent
+  expect_error: out_of_scope
+- id: R-2514-R3
+  title: No height
+  kind: reject
+  source: It is needed.
+  inputs:
+    length: *id001
+    restraint_distance: *id003
+    flange_width: *id004
+    situation: persistent
+  expect_error: missing_input

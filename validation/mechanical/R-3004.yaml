@@ -1,0 +1,415 @@
+calculation: mechanical/R-3004
+cases:
+- id: R-3004-V1
+  title: Wheel in the middle of a simple slab
+  kind: hand_calculation
+  source: Table 14 read by hand, straight lines between its values, moment of a beam with a point load. IS 456:2000, 24.3.2.1.
+  inputs:
+    load:
+      value: 60.0
+      unit: kN
+    slab_width:
+      value: 4.0
+      unit: m
+    span:
+      value: 4.0
+      unit: m
+    load_place:
+      value: 2.0
+      unit: m
+    contact_width:
+      value: 0.4
+      unit: m
+    slab: simple
+  expect:
+    no_warnings: true
+    results:
+      factor:
+        value: 2.48
+        unit: '1'
+        rel_tol: 1.0e-06
+      width_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_width:
+        value: 2.88
+        unit: m
+        rel_tol: 1.0e-06
+      full_width:
+        value: 2.88
+        unit: m
+        rel_tol: 1.0e-06
+      moment:
+        value: 60.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_per_width:
+        value: 20.8333333
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+- id: R-3004-V2
+  title: Load near a support of a continuous slab
+  kind: hand_calculation
+  source: Table 14 read by hand, straight lines between its values, moment of a beam with a point load. IS 456:2000, 24.3.2.1.
+  inputs:
+    load:
+      value: 45.0
+      unit: kN
+    slab_width:
+      value: 3.3
+      unit: m
+    span:
+      value: 4.5
+      unit: m
+    load_place:
+      value: 1.2
+      unit: m
+    contact_width:
+      value: 0.3
+      unit: m
+    slab: continuous
+  expect:
+    no_warnings: true
+    results:
+      factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      width_ratio:
+        value: 0.733333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_width:
+        value: 2.06
+        unit: m
+        rel_tol: 1.0e-06
+      full_width:
+        value: 2.06
+        unit: m
+        rel_tol: 1.0e-06
+- id: R-3004-V3
+  title: Load on a balcony
+  kind: hand_calculation
+  source: Table 14 read by hand, straight lines between its values, moment of a beam with a point load. IS 456:2000, 24.3.2.1.
+  inputs:
+    load:
+      value: 20.0
+      unit: kN
+    slab_width:
+      value: 6.0
+      unit: m
+    span:
+      value: 1.5
+      unit: m
+    load_place:
+      value: 1.2
+      unit: m
+    contact_width:
+      value: 0.25
+      unit: m
+    slab: cantilever
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 1.69
+        unit: m
+        rel_tol: 1.0e-06
+      full_width:
+        value: 1.69
+        unit: m
+        rel_tol: 1.0e-06
+      moment:
+        value: 24.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_per_width:
+        value: 14.2011834
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+- id: R-3004-B1
+  title: 'Wide slab: the factor stays at its last value'
+  kind: boundary
+  source: Table 14 read by hand, straight lines between its values, moment of a beam with a point load. IS 456:2000, 24.3.2.1.
+  inputs:
+    load:
+      value: 60.0
+      unit: kN
+    slab_width:
+      value: 12.0
+      unit: m
+    span:
+      value: 4.0
+      unit: m
+    load_place:
+      value: 2.0
+      unit: m
+    contact_width:
+      value: 0.4
+      unit: m
+    slab: simple
+  expect:
+    no_warnings: true
+    results:
+      factor:
+        value: 2.48
+        unit: '1'
+        rel_tol: 1.0e-06
+      width_ratio:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_width:
+        value: 2.88
+        unit: m
+        rel_tol: 1.0e-06
+      full_width:
+        value: 2.88
+        unit: m
+        rel_tol: 1.0e-06
+      moment:
+        value: 60.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_per_width:
+        value: 20.8333333
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+- id: R-3004-B2
+  title: 'Narrow slab: its whole width carries the load'
+  kind: boundary
+  source: Table 14 read by hand, straight lines between its values, moment of a beam with a point load. IS 456:2000, 24.3.2.1.
+  inputs:
+    load:
+      value: 30.0
+      unit: kN
+    slab_width:
+      value: 1.0
+      unit: m
+    span:
+      value: 2.0
+      unit: m
+    load_place:
+      value: 1.0
+      unit: m
+    contact_width:
+      value: 0.6
+      unit: m
+    slab: simple
+  expect:
+    no_warnings: true
+    results:
+      factor:
+        value: 1.72
+        unit: '1'
+        rel_tol: 1.0e-06
+      width_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_width:
+        value: 1.0
+        unit: m
+        rel_tol: 1.0e-06
+      full_width:
+        value: 1.46
+        unit: m
+        rel_tol: 1.0e-06
+      moment:
+        value: 15.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_per_width:
+        value: 15.0
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+- id: R-3004-B3
+  title: Load at a free edge
+  kind: boundary
+  source: Table 14 read by hand, straight lines between its values, moment of a beam with a point load. IS 456:2000, 24.3.2.1.
+  inputs:
+    load:
+      value: 60.0
+      unit: kN
+    slab_width:
+      value: 4.0
+      unit: m
+    span:
+      value: 4.0
+      unit: m
+    load_place:
+      value: 2.0
+      unit: m
+    contact_width:
+      value: 0.4
+      unit: m
+    slab: simple
+    edge_distance:
+      value: 0.3
+      unit: m
+  expect:
+    warnings:
+    - near_edge
+    results:
+      factor:
+        value: 2.48
+        unit: '1'
+        rel_tol: 1.0e-06
+      width_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_width:
+        value: 1.74
+        unit: m
+        rel_tol: 1.0e-06
+      full_width:
+        value: 2.88
+        unit: m
+        rel_tol: 1.0e-06
+      moment:
+        value: 60.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_per_width:
+        value: 34.4827586
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+- id: R-3004-B4
+  title: Very narrow slab, ratio below the table
+  kind: boundary
+  source: Table 14 read by hand, straight lines between its values, moment of a beam with a point load. IS 456:2000, 24.3.2.1.
+  inputs:
+    load:
+      value: 5.0
+      unit: kN
+    slab_width:
+      value: 0.3
+      unit: m
+    span:
+      value: 5.0
+      unit: m
+    load_place:
+      value: 2.5
+      unit: m
+    contact_width:
+      value: 0.2
+      unit: m
+    slab: simple
+  expect:
+    no_warnings: true
+    results:
+      factor:
+        value: 0.24
+        unit: '1'
+        rel_tol: 1.0e-06
+      width_ratio:
+        value: 0.06
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_width:
+        value: 0.3
+        unit: m
+        rel_tol: 1.0e-06
+      full_width:
+        value: 0.5
+        unit: m
+        rel_tol: 1.0e-06
+      moment:
+        value: 6.25
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_per_width:
+        value: 20.8333333
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+- id: R-3004-B5
+  title: 'Short cantilever slab: one third of its width counts'
+  kind: boundary
+  source: Table 14 read by hand, straight lines between its values, moment of a beam with a point load. IS 456:2000, 24.3.2.1.
+  inputs:
+    load:
+      value: 20.0
+      unit: kN
+    slab_width:
+      value: 2.0
+      unit: m
+    span:
+      value: 1.5
+      unit: m
+    load_place:
+      value: 1.2
+      unit: m
+    contact_width:
+      value: 0.25
+      unit: m
+    slab: cantilever
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 0.666666667
+        unit: m
+        rel_tol: 1.0e-06
+      full_width:
+        value: 1.69
+        unit: m
+        rel_tol: 1.0e-06
+      moment:
+        value: 24.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_per_width:
+        value: 36.0
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+- id: R-3004-R1
+  title: Load beyond the middle
+  kind: reject
+  source: The distance is to the nearer support.
+  inputs:
+    load: &id001
+      value: 60.0
+      unit: kN
+    slab_width: &id002
+      value: 4.0
+      unit: m
+    span: &id003
+      value: 4.0
+      unit: m
+    load_place:
+      value: 2.5
+      unit: m
+    contact_width: &id005
+      value: 0.4
+      unit: m
+    slab: simple
+  expect_error: invalid_value
+- id: R-3004-R2
+  title: Load wider than the slab
+  kind: reject
+  source: The contact width is too large.
+  inputs:
+    load: *id001
+    slab_width: *id002
+    span: *id003
+    load_place: &id004
+      value: 2.0
+      unit: m
+    contact_width:
+      value: 4.5
+      unit: m
+    slab: simple
+  expect_error: invalid_value
+- id: R-3004-R3
+  title: No slab width
+  kind: reject
+  source: The width is needed.
+  inputs:
+    load: *id001
+    span: *id003
+    load_place: *id004
+    contact_width: *id005
+    slab: simple
+  expect_error: missing_input

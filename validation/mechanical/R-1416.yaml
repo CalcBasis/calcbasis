@@ -1,0 +1,368 @@
+calculation: mechanical/R-1416
+cases:
+- id: R-1416-V1
+  title: Six bays that cool by 20 K
+  kind: hand_calculation
+  source: Stiffness of each column from the slope-deflection equations, forces summed up over half of the building.
+  inputs:
+    bays: 6
+    column_base: fixed
+    bay_length:
+      value: 8.0
+      unit: m
+    storey_height:
+      value: 4.0
+      unit: m
+    column_depth:
+      value: 500.0
+      unit: mm
+    column_width:
+      value: 500.0
+      unit: mm
+    elastic_modulus:
+      value: 30000.0
+      unit: MPa
+    temperature_change:
+      value: 20.0
+      unit: K
+    stiffness_factor:
+      value: 0.5
+      unit: '1'
+    floor_area:
+      value: 600000.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      end_movement:
+        value: 4.8
+        unit: mm
+        rel_tol: 1.0e-06
+      column_shear:
+        value: 70.3125
+        unit: kN
+        rel_tol: 1.0e-06
+      column_moment:
+        value: 140.625
+        unit: kN*m
+        rel_tol: 1.0e-06
+      floor_force:
+        value: 140.625
+        unit: kN
+        rel_tol: 1.0e-06
+      free_strain:
+        value: 0.2
+        unit: mm/m
+        rel_tol: 1.0e-06
+      column_stiffness:
+        value: 14648.4375
+        unit: N/mm
+        rel_tol: 1.0e-06
+      floor_stress:
+        value: 0.234375
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-1416-V2
+  title: Five bays with shrinkage and cooling
+  kind: hand_calculation
+  source: Stiffness of each column from the slope-deflection equations, forces summed up over half of the building.
+  inputs:
+    bays: 5
+    column_base: fixed
+    bay_length:
+      value: 9.0
+      unit: m
+    storey_height:
+      value: 4.5
+      unit: m
+    column_depth:
+      value: 600.0
+      unit: mm
+    column_width:
+      value: 400.0
+      unit: mm
+    elastic_modulus:
+      value: 32500.0
+      unit: MPa
+    temperature_change:
+      value: 15.0
+      unit: K
+    shrinkage:
+      value: 0.2
+      unit: mm/m
+    stiffness_factor:
+      value: 0.4
+      unit: '1'
+    floor_area:
+      value: 800000.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      end_movement:
+        value: 7.875
+        unit: mm
+        rel_tol: 1.0e-06
+      column_shear:
+        value: 97.0666667
+        unit: kN
+        rel_tol: 1.0e-06
+      column_moment:
+        value: 218.4
+        unit: kN*m
+        rel_tol: 1.0e-06
+      floor_force:
+        value: 174.72
+        unit: kN
+        rel_tol: 1.0e-06
+      free_strain:
+        value: 0.35
+        unit: mm/m
+        rel_tol: 1.0e-06
+      column_stiffness:
+        value: 12325.9259
+        unit: N/mm
+        rel_tol: 1.0e-06
+      floor_stress:
+        value: 0.2184
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-1416-V3
+  title: Columns with a pinned foot
+  kind: hand_calculation
+  source: Stiffness of each column from the slope-deflection equations, forces summed up over half of the building.
+  inputs:
+    bays: 8
+    column_base: pinned
+    bay_length:
+      value: 7.5
+      unit: m
+    storey_height:
+      value: 5.0
+      unit: m
+    column_depth:
+      value: 500.0
+      unit: mm
+    column_width:
+      value: 500.0
+      unit: mm
+    elastic_modulus:
+      value: 30000.0
+      unit: MPa
+    temperature_change:
+      value: 25.0
+      unit: K
+  expect:
+    no_warnings: true
+    results:
+      end_movement:
+        value: 7.5
+        unit: mm
+        rel_tol: 1.0e-06
+      column_shear:
+        value: 28.125
+        unit: kN
+        rel_tol: 1.0e-06
+      column_moment:
+        value: 140.625
+        unit: kN*m
+        rel_tol: 1.0e-06
+      floor_force:
+        value: 70.3125
+        unit: kN
+        rel_tol: 1.0e-06
+      free_strain:
+        value: 0.25
+        unit: mm/m
+        rel_tol: 1.0e-06
+      column_stiffness:
+        value: 3750.0
+        unit: N/mm
+        rel_tol: 1.0e-06
+- id: R-1416-B1
+  title: One bay
+  kind: boundary
+  source: Stiffness of each column from the slope-deflection equations, forces summed up over half of the building.
+  inputs:
+    bays: 1
+    column_base: fixed
+    bay_length:
+      value: 10.0
+      unit: m
+    storey_height:
+      value: 4.0
+      unit: m
+    column_depth:
+      value: 400.0
+      unit: mm
+    column_width:
+      value: 400.0
+      unit: mm
+    elastic_modulus:
+      value: 30000.0
+      unit: MPa
+    temperature_change:
+      value: 10.0
+      unit: K
+  expect:
+    no_warnings: true
+    results:
+      end_movement:
+        value: 0.5
+        unit: mm
+        rel_tol: 1.0e-06
+      column_shear:
+        value: 6.0
+        unit: kN
+        rel_tol: 1.0e-06
+      column_moment:
+        value: 12.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      floor_force:
+        value: 6.0
+        unit: kN
+        rel_tol: 1.0e-06
+      free_strain:
+        value: 0.1
+        unit: mm/m
+        rel_tol: 1.0e-06
+      column_stiffness:
+        value: 12000.0
+        unit: N/mm
+        rel_tol: 1.0e-06
+- id: R-1416-B2
+  title: Stiff columns and a thin floor
+  kind: boundary
+  source: Stiffness of each column from the slope-deflection equations, forces summed up over half of the building.
+  inputs:
+    bays: 10
+    column_base: fixed
+    bay_length:
+      value: 8.0
+      unit: m
+    storey_height:
+      value: 3.0
+      unit: m
+    column_depth:
+      value: 1000.0
+      unit: mm
+    column_width:
+      value: 1000.0
+      unit: mm
+    elastic_modulus:
+      value: 30000.0
+      unit: MPa
+    temperature_change:
+      value: 25.0
+      unit: K
+    floor_area:
+      value: 300000.0
+      unit: mm**2
+  expect:
+    warnings:
+    - floor_gives_way
+    results:
+      end_movement:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      column_shear:
+        value: 11111.1111
+        unit: kN
+        rel_tol: 1.0e-06
+      column_moment:
+        value: 16666.6667
+        unit: kN*m
+        rel_tol: 1.0e-06
+      floor_force:
+        value: 33333.3333
+        unit: kN
+        rel_tol: 1.0e-06
+      free_strain:
+        value: 0.25
+        unit: mm/m
+        rel_tol: 1.0e-06
+      column_stiffness:
+        value: 1111111.11
+        unit: N/mm
+        rel_tol: 1.0e-06
+      floor_stress:
+        value: 111.111111
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-1416-R1
+  title: Nothing that moves the floor
+  kind: reject
+  source: Temperature or shrinkage is needed.
+  inputs:
+    bays: 6
+    column_base: fixed
+    bay_length:
+      value: 8.0
+      unit: m
+    storey_height:
+      value: 4.0
+      unit: m
+    column_depth:
+      value: 500.0
+      unit: mm
+    column_width:
+      value: 500.0
+      unit: mm
+    elastic_modulus:
+      value: 30000.0
+      unit: MPa
+  expect_error: missing_input
+- id: R-1416-R2
+  title: Half a bay
+  kind: reject
+  source: It must be a whole number.
+  inputs:
+    bays: 5.5
+    column_base: fixed
+    bay_length:
+      value: 8.0
+      unit: m
+    storey_height:
+      value: 4.0
+      unit: m
+    column_depth:
+      value: 500.0
+      unit: mm
+    column_width:
+      value: 500.0
+      unit: mm
+    elastic_modulus:
+      value: 30000.0
+      unit: MPa
+    temperature_change:
+      value: 20.0
+      unit: K
+  expect_error: out_of_scope
+- id: R-1416-R3
+  title: No bays
+  kind: reject
+  source: At least one is needed.
+  inputs:
+    bays: 0
+    column_base: fixed
+    bay_length:
+      value: 8.0
+      unit: m
+    storey_height:
+      value: 4.0
+      unit: m
+    column_depth:
+      value: 500.0
+      unit: mm
+    column_width:
+      value: 500.0
+      unit: mm
+    elastic_modulus:
+      value: 30000.0
+      unit: MPa
+    temperature_change:
+      value: 20.0
+      unit: K
+  expect_error: out_of_scope

@@ -1,0 +1,483 @@
+calculation: mechanical/R-8501
+cases:
+- id: R-8501-V1
+  title: Beam with a new layer below
+  kind: hand_calculation
+  source: GB 50367-2013, 5.2.3 to 5.2.5; depth from a scan of the balance of forces, moments about the top edge
+  inputs:
+    moment:
+      value: 220.0
+      unit: kN*m
+    first_moment:
+      value: 60.0
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    old_effective_depth:
+      value: 460.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    old_concrete_strength:
+      value: 11.9
+      unit: MPa
+    old_bars:
+      value: 1256.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    new_bars:
+      value: 763.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 89.3136761
+        unit: percent
+        rel_tol: 1.0e-05
+      strength:
+        value: 246.322858
+        unit: kN*m
+        rel_tol: 1.0e-05
+      old_strength:
+        value: 149.466111
+        unit: kN*m
+        rel_tol: 1.0e-05
+      gain:
+        value: 64.8018116
+        unit: percent
+        rel_tol: 0.0001
+      depth:
+        value: 209.751933
+        unit: mm
+        rel_tol: 1.0e-05
+      limit_ratio:
+        value: 0.459661403
+        unit: '1'
+        rel_tol: 1.0e-06
+      old_bar_stress:
+        value: 300.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      first_strain:
+        value: 0.610878525
+        unit: '1'
+        rel_tol: 1.0e-06
+      new_strain:
+        value: 0.823358012
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-8501-V2
+  title: Slab with a new layer below
+  kind: hand_calculation
+  source: x = (300·565 + 0.9·360·393)/(11.9·1000) = 24.944 mm; M_u = 324·393·(130 − 12.472) + 300·565·(80 − 12.472) = 26.411e6.
+  inputs:
+    moment:
+      value: 20.0
+      unit: kN*m
+    first_moment:
+      value: 5.0
+      unit: kN*m
+    width:
+      value: 1000.0
+      unit: mm
+    old_effective_depth:
+      value: 80.0
+      unit: mm
+    effective_depth:
+      value: 130.0
+      unit: mm
+    old_concrete_strength:
+      value: 11.9
+      unit: MPa
+    old_bars:
+      value: 565.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    new_bars:
+      value: 393.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      depth:
+        value: 24.9439
+        unit: mm
+        rel_tol: 1.0e-05
+      strength:
+        value: 26.4113
+        unit: kN*m
+        rel_tol: 1.0e-05
+      old_bar_stress:
+        value: 300.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-8501-V3
+  title: Beam with compression bars
+  kind: hand_calculation
+  source: GB 50367-2013, 5.2.3 to 5.2.5; depth from a scan of the balance of forces, moments about the top edge
+  inputs:
+    moment:
+      value: 260.0
+      unit: kN*m
+    first_moment:
+      value: 90.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    old_effective_depth:
+      value: 540.0
+      unit: mm
+    effective_depth:
+      value: 640.0
+      unit: mm
+    old_concrete_strength:
+      value: 11.9
+      unit: MPa
+    old_bars:
+      value: 1520.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    new_bars:
+      value: 760.0
+      unit: mm**2
+    top_bars:
+      value: 402.0
+      unit: mm**2
+    top_bar_edge:
+      value: 40.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 73.9417931
+        unit: percent
+        rel_tol: 1.0e-05
+      strength:
+        value: 351.627935
+        unit: kN*m
+        rel_tol: 1.0e-05
+      old_strength:
+        value: 225.660655
+        unit: kN*m
+        rel_tol: 1.0e-05
+      gain:
+        value: 55.8215516
+        unit: percent
+        rel_tol: 0.0001
+      depth:
+        value: 162.92437
+        unit: mm
+        rel_tol: 1.0e-05
+      limit_ratio:
+        value: 0.458643521
+        unit: '1'
+        rel_tol: 1.0e-06
+      old_bar_stress:
+        value: 300.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      first_strain:
+        value: 0.64499484
+        unit: '1'
+        rel_tol: 1.0e-06
+      new_strain:
+        value: 0.836104422
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-8501-V4
+  title: Shallow compression zone
+  kind: hand_calculation
+  source: GB 50367-2013, 5.2.3 to 5.2.5; depth from a scan of the balance of forces, moments about the top edge
+  inputs:
+    moment:
+      value: 150.0
+      unit: kN*m
+    first_moment:
+      value: 50.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    old_effective_depth:
+      value: 540.0
+      unit: mm
+    effective_depth:
+      value: 640.0
+      unit: mm
+    old_concrete_strength:
+      value: 14.3
+      unit: MPa
+    old_bars:
+      value: 763.0
+      unit: mm**2
+    old_steel_strength:
+      value: 360.0
+      unit: MPa
+    new_bars:
+      value: 509.0
+      unit: mm**2
+    top_bars:
+      value: 628.0
+      unit: mm**2
+    top_bar_edge:
+      value: 40.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 63.4814228
+        unit: percent
+        rel_tol: 1.0e-05
+      strength:
+        value: 236.2896
+        unit: kN*m
+        rel_tol: 1.0e-05
+      old_strength:
+        value: 137.34
+        unit: kN*m
+        rel_tol: 1.0e-05
+      gain:
+        value: 72.0471822
+        unit: percent
+        rel_tol: 0.0001
+      depth:
+        value: 49.7706294
+        unit: mm
+        rel_tol: 1.0e-05
+      limit_ratio:
+        value: 0.451640877
+        unit: '1'
+        rel_tol: 1.0e-06
+      old_bar_stress:
+        value: 360.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      first_strain:
+        value: 0.713843132
+        unit: '1'
+        rel_tol: 1.0e-06
+      new_strain:
+        value: 0.925352208
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-8501-B1
+  title: Too much steel
+  kind: boundary
+  source: GB 50367-2013, 5.2.3 to 5.2.5; depth from a scan of the balance of forces, moments about the top edge
+  inputs:
+    moment:
+      value: 300.0
+      unit: kN*m
+    first_moment:
+      value: 80.0
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    old_effective_depth:
+      value: 460.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    old_concrete_strength:
+      value: 9.6
+      unit: MPa
+    old_bars:
+      value: 1964.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    new_bars:
+      value: 1964.0
+      unit: mm**2
+  expect:
+    warnings:
+    - much_steel
+    - too_weak
+    results:
+      utilization:
+        value: 137.194481
+        unit: percent
+        rel_tol: 1.0e-05
+      strength:
+        value: 218.667688
+        unit: kN*m
+        rel_tol: 1.0e-05
+      old_strength:
+        value: 198.7077
+        unit: kN*m
+        rel_tol: 1.0e-05
+      gain:
+        value: 10.0448989
+        unit: percent
+        rel_tol: 0.0001
+      depth:
+        value: 262.964005
+        unit: mm
+        rel_tol: 1.0e-05
+      limit_ratio:
+        value: 0.46957858
+        unit: '1'
+        rel_tol: 1.0e-06
+      old_bar_stress:
+        value: 263.624509
+        unit: MPa
+        rel_tol: 1.0e-05
+      first_strain:
+        value: 0.520884879
+        unit: '1'
+        rel_tol: 1.0e-06
+      new_strain:
+        value: 0.702062229
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-8501-B2
+  title: Heavy load during the work
+  kind: boundary
+  source: GB 50367-2013, 5.2.3 to 5.2.5; depth from a scan of the balance of forces, moments about the top edge
+  inputs:
+    moment:
+      value: 100.0
+      unit: kN*m
+    first_moment:
+      value: 130.0
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    old_effective_depth:
+      value: 460.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    old_concrete_strength:
+      value: 11.9
+      unit: MPa
+    old_bars:
+      value: 942.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    new_bars:
+      value: 628.0
+      unit: mm**2
+    steel: HRB500
+  expect:
+    warnings:
+    - old_overloaded
+    results:
+      utilization:
+        value: 45.3017068
+        unit: percent
+        rel_tol: 1.0e-05
+      strength:
+        value: 220.742235
+        unit: kN*m
+        rel_tol: 1.0e-05
+      old_strength:
+        value: 116.573687
+        unit: kN*m
+        rel_tol: 1.0e-05
+      gain:
+        value: 89.3585422
+        unit: percent
+        rel_tol: 0.0001
+      depth:
+        value: 177.634286
+        unit: mm
+        rel_tol: 1.0e-05
+      limit_ratio:
+        value: 0.345726683
+        unit: '1'
+        rel_tol: 1.0e-06
+      old_bar_stress:
+        value: 300.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      first_strain:
+        value: 1.76476018
+        unit: '1'
+        rel_tol: 1.0e-06
+      new_strain:
+        value: 2.37858981
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-8501-R1
+  title: New bars above the old ones
+  kind: reject
+  source: The depth must grow.
+  inputs:
+    moment:
+      value: 180.0
+      unit: kN*m
+    first_moment:
+      value: 60.0
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    old_effective_depth:
+      value: 460.0
+      unit: mm
+    effective_depth:
+      value: 440.0
+      unit: mm
+    old_concrete_strength:
+      value: 9.6
+      unit: MPa
+    old_bars:
+      value: 1256.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    new_bars:
+      value: 942.0
+      unit: mm**2
+  expect_error: invalid_value
+- id: R-8501-R2
+  title: No new bars given
+  kind: reject
+  source: They are needed.
+  inputs:
+    moment:
+      value: 180.0
+      unit: kN*m
+    first_moment:
+      value: 60.0
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    old_effective_depth:
+      value: 460.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    old_concrete_strength:
+      value: 9.6
+      unit: MPa
+    old_bars:
+      value: 1256.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+  expect_error: missing_input

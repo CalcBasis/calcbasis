@@ -1,0 +1,186 @@
+calculation: mechanical/R-3209
+cases:
+- id: R-3209-V1
+  title: Drop panel under a slab of 200 mm
+  kind: hand_calculation
+  source: 'GB/T 50010, 9.1.12: h/4 = 50 mm; 600 + 4·200 = 1400 mm.'
+  inputs:
+    kind: drop
+    thickness:
+      value: 200.0
+      unit: mm
+    column_width:
+      value: 600.0
+      unit: mm
+    head_height:
+      value: 120.0
+      unit: mm
+    head_width:
+      value: 2400.0
+      unit: mm
+    head_depth:
+      value: 2400.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      least_height:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_width:
+        value: 1400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_depth:
+        value: 1400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      cone_width:
+        value: 1240.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-3209-V2
+  title: Column head on a rectangular column
+  kind: hand_calculation
+  source: 'GB/T 50010, 9.1.12: 500 + 1000 and 800 + 1000.'
+  inputs:
+    kind: head
+    thickness:
+      value: 250.0
+      unit: mm
+    column_width:
+      value: 500.0
+      unit: mm
+    column_depth:
+      value: 800.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      least_height:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_width:
+        value: 1500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_depth:
+        value: 1800.0
+        unit: mm
+        rel_tol: 1.0e-06
+      cone_width:
+        value: 1500.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-3209-V3
+  title: Tall column head
+  kind: hand_calculation
+  source: 'GB/T 50010, 9.1.12: the cone of 45° asks for 500 + 2·600.'
+  inputs:
+    kind: head
+    thickness:
+      value: 200.0
+      unit: mm
+    column_width:
+      value: 500.0
+      unit: mm
+    head_height:
+      value: 600.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      least_width:
+        value: 1700.0
+        unit: mm
+        rel_tol: 1.0e-06
+      cone_width:
+        value: 2100.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-3209-B1
+  title: Head of twice the thickness
+  kind: boundary
+  source: 'GB/T 50010, 9.1.12: 4·h and 2·h_a are equal.'
+  inputs:
+    kind: head
+    thickness:
+      value: 200.0
+      unit: mm
+    column_width:
+      value: 500.0
+      unit: mm
+    head_height:
+      value: 400.0
+      unit: mm
+    head_width:
+      value: 1300.0
+      unit: mm
+    head_depth:
+      value: 1300.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      least_width:
+        value: 1300.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-3209-B2
+  title: Drop panel too thin and too small
+  kind: boundary
+  source: 'GB/T 50010, 9.1.12: 40 mm is below h/4.'
+  inputs:
+    kind: drop
+    thickness:
+      value: 200.0
+      unit: mm
+    column_width:
+      value: 600.0
+      unit: mm
+    head_height:
+      value: 40.0
+      unit: mm
+    head_width:
+      value: 1200.0
+      unit: mm
+    head_depth:
+      value: 1500.0
+      unit: mm
+  expect:
+    warnings:
+    - too_low
+    - too_small
+    results:
+      least_width:
+        value: 1400.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-3209-R1
+  title: Unknown kind
+  kind: reject
+  source: head or drop.
+  inputs:
+    kind: cone
+    thickness:
+      value: 200.0
+      unit: mm
+    column_width:
+      value: 600.0
+      unit: mm
+  expect_error: invalid_value
+- id: R-3209-R2
+  title: Slab without thickness
+  kind: reject
+  source: The thickness must be above zero.
+  inputs:
+    kind: drop
+    thickness:
+      value: 0.0
+      unit: mm
+    column_width:
+      value: 600.0
+      unit: mm
+  expect_error: out_of_scope

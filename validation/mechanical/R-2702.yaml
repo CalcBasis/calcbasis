@@ -1,0 +1,787 @@
+calculation: mechanical/R-2702
+cases:
+- id: R-2702-V1
+  title: Beam with vertical links
+  kind: hand_calculation
+  source: IS 456:2000, 40.1 to 40.4, and the formula of SP 16, 4.1, which was checked against 25 values of Table 19.
+  inputs:
+    shear:
+      value: 250.0
+      unit: kN
+    width:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 550.0
+      unit: mm
+    steel_area:
+      value: 1885.0
+      unit: mm**2
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    link_strength:
+      value: 415.0
+      unit: MPa
+    link_area:
+      value: 157.0
+      unit: mm**2
+    link_spacing:
+      value: 125.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      shear_stress:
+        value: 1.51515152
+        unit: MPa
+        rel_tol: 1.0e-06
+      concrete_stress:
+        value: 0.673713704
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_limit:
+        value: 3.1
+        unit: MPa
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 111.162761
+        unit: kN
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 1.14242424
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_links:
+        value: 699.158962
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      minimum_links:
+        value: 332.363939
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      link_shear:
+        value: 249.41334
+        unit: kN
+        rel_tol: 1.0e-06
+      bent_shear:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      shear_strength:
+        value: 360.576101
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 69.3334914
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2702-V2
+  title: Links at 45 degrees
+  kind: hand_calculation
+  source: IS 456:2000, 40.1 to 40.4, and the formula of SP 16, 4.1, which was checked against 25 values of Table 19.
+  inputs:
+    shear:
+      value: 300.0
+      unit: kN
+    width:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 600.0
+      unit: mm
+    steel_area:
+      value: 2400.0
+      unit: mm**2
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    link_strength:
+      value: 415.0
+      unit: MPa
+    link_angle:
+      value: 45.0
+      unit: deg
+    link_area:
+      value: 157.0
+      unit: mm**2
+    link_spacing:
+      value: 200.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      shear_stress:
+        value: 1.66666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      concrete_stress:
+        value: 0.730551433
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_limit:
+        value: 3.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 131.499258
+        unit: kN
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 1.33333333
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_links:
+        value: 550.007005
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      minimum_links:
+        value: 332.363939
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      link_shear:
+        value: 240.493451
+        unit: kN
+        rel_tol: 1.0e-06
+      bent_shear:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      shear_strength:
+        value: 371.992709
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 80.646742
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2702-V3
+  title: Bent-up bars
+  kind: hand_calculation
+  source: IS 456:2000, 40.1 to 40.4, and the formula of SP 16, 4.1, which was checked against 25 values of Table 19. The bent bars count for no more than the links.
+  inputs:
+    shear:
+      value: 320.0
+      unit: kN
+    width:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    steel_area:
+      value: 1885.0
+      unit: mm**2
+    concrete_strength:
+      value: 20.0
+      unit: MPa
+    link_strength:
+      value: 415.0
+      unit: MPa
+    link_area:
+      value: 157.0
+      unit: mm**2
+    link_spacing:
+      value: 150.0
+      unit: mm
+    bent_area:
+      value: 628.0
+      unit: mm**2
+    bent_angle:
+      value: 45.0
+      unit: deg
+    bent_strength:
+      value: 415.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      shear_stress:
+        value: 1.9047619
+        unit: MPa
+        rel_tol: 1.0e-06
+      concrete_stress:
+        value: 0.648549599
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_limit:
+        value: 2.8
+        unit: MPa
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 108.956333
+        unit: kN
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 1.12202381
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_links:
+        value: 521.899587
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      minimum_links:
+        value: 332.363939
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      link_shear:
+        value: 211.62344
+        unit: kN
+        rel_tol: 1.0e-06
+      bent_shear:
+        value: 160.328967
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 470.4
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 68.0272109
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2702-V4
+  title: Depth that grows with the moment
+  kind: hand_calculation
+  source: IS 456:2000, 40.1 to 40.4, and the formula of SP 16, 4.1, which was checked against 25 values of Table 19.
+  inputs:
+    shear:
+      value: 260.0
+      unit: kN
+    width:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 600.0
+      unit: mm
+    steel_area:
+      value: 1900.0
+      unit: mm**2
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    link_strength:
+      value: 415.0
+      unit: MPa
+    link_area:
+      value: 157.0
+      unit: mm**2
+    link_spacing:
+      value: 150.0
+      unit: mm
+    moment:
+      value: 200.0
+      unit: kN*m
+    taper_angle:
+      value: 8.0
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      shear_stress:
+        value: 1.18418364
+        unit: MPa
+        rel_tol: 1.0e-06
+      concrete_stress:
+        value: 0.654420703
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_limit:
+        value: 3.1
+        unit: MPa
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 117.795727
+        unit: kN
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 1.05555556
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_links:
+        value: 440.18524
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      minimum_links:
+        value: 332.363939
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      link_shear:
+        value: 226.7394
+        unit: kN
+        rel_tol: 1.0e-06
+      bent_shear:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      shear_strength:
+        value: 344.535127
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 61.8668573
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2702-V5
+  title: Axial force
+  kind: hand_calculation
+  source: IS 456:2000, 40.1 to 40.4, and the formula of SP 16, 4.1, which was checked against 25 values of Table 19. δ = 1 + 3·600/4500.
+  inputs:
+    shear:
+      value: 200.0
+      unit: kN
+    width:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 450.0
+      unit: mm
+    steel_area:
+      value: 1500.0
+      unit: mm**2
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    link_strength:
+      value: 415.0
+      unit: MPa
+    link_area:
+      value: 100.0
+      unit: mm**2
+    link_spacing:
+      value: 150.0
+      unit: mm
+    axial_force:
+      value: 600.0
+      unit: kN
+    gross_area:
+      value: 150000.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      shear_stress:
+        value: 1.48148148
+        unit: MPa
+        rel_tol: 1.0e-06
+      concrete_stress:
+        value: 0.955673089
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_limit:
+        value: 3.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 129.015867
+        unit: kN
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 1.11111111
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_links:
+        value: 436.899371
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      minimum_links:
+        value: 332.363939
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      link_shear:
+        value: 108.315
+        unit: kN
+        rel_tol: 1.0e-06
+      bent_shear:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      shear_strength:
+        value: 237.330867
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 84.2705387
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2702-P1
+  title: Example 10 of SP 16
+  kind: published
+  source: 'SP 16:1980, Example 10: M15, p_t = 0.8, V_u = 180 kN: τ_v = 1.07, τ_c = 0.55 MPa, 92.8 kN for the concrete, 87.2 kN and 1.55 kN/cm for the links.'
+  inputs:
+    shear:
+      value: 180.0
+      unit: kN
+    width:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 562.5
+      unit: mm
+    steel_area:
+      value: 1350.0
+      unit: mm**2
+    concrete_strength:
+      value: 15.0
+      unit: MPa
+    link_strength:
+      value: 250.0
+      unit: MPa
+    link_area:
+      value: 100.5
+      unit: mm**2
+    link_spacing:
+      value: 140.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      shear_stress:
+        value: 1.07
+        unit: MPa
+        rel_tol: 0.005
+      concrete_stress:
+        value: 0.55
+        unit: MPa
+        rel_tol: 0.01
+      stress_limit:
+        value: 2.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 92.8
+        unit: kN
+        rel_tol: 0.01
+      needed_links:
+        value: 712.643678
+        unit: mm**2/m
+        rel_tol: 0.02
+- id: R-2702-B1
+  title: Stress just between the grades
+  kind: boundary
+  source: Table 20 for M20 counts for M24.
+  inputs:
+    shear:
+      value: 100.0
+      unit: kN
+    width:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 500.0
+      unit: mm
+    steel_area:
+      value: 1200.0
+      unit: mm**2
+    concrete_strength:
+      value: 24.0
+      unit: MPa
+    link_strength:
+      value: 415.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      stress_limit:
+        value: 2.8
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-2702-B2
+  title: Links not needed
+  kind: boundary
+  source: IS 456:2000, 40.1 to 40.4, and the formula of SP 16, 4.1, which was checked against 25 values of Table 19.
+  inputs:
+    shear:
+      value: 30.0
+      unit: kN
+    width:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 500.0
+      unit: mm
+    steel_area:
+      value: 1200.0
+      unit: mm**2
+    concrete_strength:
+      value: 20.0
+      unit: MPa
+    link_strength:
+      value: 415.0
+      unit: MPa
+  expect:
+    warnings:
+    - links_may_be_left_out
+    results:
+      shear_stress:
+        value: 0.2
+        unit: MPa
+        rel_tol: 1.0e-06
+      concrete_stress:
+        value: 0.573693885
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_limit:
+        value: 2.8
+        unit: MPa
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 86.0540827
+        unit: kN
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 0.8
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_links:
+        value: 0.0
+        unit: mm**2/m
+        abs_tol: 1.0e-09
+      minimum_links:
+        value: 332.363939
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2702-B3
+  title: Stress above the limit
+  kind: boundary
+  source: IS 456:2000, 40.1 to 40.4, and the formula of SP 16, 4.1, which was checked against 25 values of Table 19.
+  inputs:
+    shear:
+      value: 520.0
+      unit: kN
+    width:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 550.0
+      unit: mm
+    steel_area:
+      value: 2400.0
+      unit: mm**2
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    link_strength:
+      value: 415.0
+      unit: MPa
+    link_area:
+      value: 226.0
+      unit: mm**2
+    link_spacing:
+      value: 100.0
+      unit: mm
+  expect:
+    warnings:
+    - section_too_small
+    - too_weak
+    results:
+      shear_stress:
+        value: 3.15151515
+        unit: MPa
+        rel_tol: 1.0e-06
+      concrete_stress:
+        value: 0.734410492
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_limit:
+        value: 3.1
+        unit: MPa
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 121.177731
+        unit: kN
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 1.45454545
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_links:
+        value: 2008.39606
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      minimum_links:
+        value: 332.363939
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      link_shear:
+        value: 448.78515
+        unit: kN
+        rel_tol: 1.0e-06
+      bent_shear:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      shear_strength:
+        value: 511.5
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 101.661779
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2702-B4
+  title: Too few links, too far apart
+  kind: boundary
+  source: IS 456:2000, 40.1 to 40.4, and the formula of SP 16, 4.1, which was checked against 25 values of Table 19.
+  inputs:
+    shear:
+      value: 90.0
+      unit: kN
+    width:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 500.0
+      unit: mm
+    steel_area:
+      value: 1200.0
+      unit: mm**2
+    concrete_strength:
+      value: 20.0
+      unit: MPa
+    link_strength:
+      value: 415.0
+      unit: MPa
+    link_area:
+      value: 57.0
+      unit: mm**2
+    link_spacing:
+      value: 400.0
+      unit: mm
+  expect:
+    warnings:
+    - links_below_minimum
+    - links_too_far_apart
+    results:
+      shear_stress:
+        value: 0.6
+        unit: MPa
+        rel_tol: 1.0e-06
+      concrete_stress:
+        value: 0.573693885
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_limit:
+        value: 2.8
+        unit: MPa
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 86.0540827
+        unit: kN
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 0.8
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_links:
+        value: 332.363939
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      minimum_links:
+        value: 332.363939
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      link_shear:
+        value: 25.7248125
+        unit: kN
+        rel_tol: 1.0e-06
+      bent_shear:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      shear_strength:
+        value: 111.778895
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 80.5160937
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2702-R1
+  title: Axial force without the area
+  kind: reject
+  source: δ needs the gross area.
+  inputs:
+    shear: &id001
+      value: 250.0
+      unit: kN
+    width: &id002
+      value: 300.0
+      unit: mm
+    effective_depth: &id003
+      value: 550.0
+      unit: mm
+    steel_area: &id004
+      value: 1885.0
+      unit: mm**2
+    concrete_strength: &id005
+      value: 25.0
+      unit: MPa
+    link_strength: &id006
+      value: 415.0
+      unit: MPa
+    axial_force:
+      value: 300.0
+      unit: kN
+  expect_error: missing_input
+- id: R-2702-R2
+  title: Links without a spacing
+  kind: reject
+  source: Both are needed.
+  inputs:
+    shear: *id001
+    width: *id002
+    effective_depth: *id003
+    steel_area: *id004
+    concrete_strength: *id005
+    link_strength: *id006
+    link_area:
+      value: 157.0
+      unit: mm**2
+  expect_error: missing_input
+- id: R-2702-R3
+  title: Weak concrete
+  kind: reject
+  source: The rules start at M15.
+  inputs:
+    shear: *id001
+    width: *id002
+    effective_depth: *id003
+    steel_area: *id004
+    concrete_strength:
+      value: 10.0
+      unit: MPa
+    link_strength: *id006
+  expect_error: out_of_scope

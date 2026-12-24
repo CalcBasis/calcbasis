@@ -1,0 +1,308 @@
+calculation: mechanical/R-2303
+cases:
+- id: R-2303-V1
+  title: One span
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), G.0.5 and G.0.7, by hand.
+  inputs:
+    concrete: C30
+    shear:
+      value: 500.0
+      unit: kN
+    span:
+      value: 6.0
+      unit: m
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 4000.0
+      unit: mm
+    effective_depth:
+      value: 3600.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      crack_free_shear:
+        value: 904.5
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 55.2791598
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_width:
+        value: 160.0
+        unit: mm
+        rel_tol: 1.0e-06
+      slimness:
+        value: 16.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_width:
+        value: 160.0
+        unit: mm
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-2303-V2
+  title: Continuous beam of 2.4 times the height
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), G.0.5 and G.0.7, by hand.
+  inputs:
+    concrete: C40
+    shear:
+      value: 900.0
+      unit: kN
+    span:
+      value: 7.2
+      unit: m
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 3000.0
+      unit: mm
+    effective_depth:
+      value: 2700.0
+      unit: mm
+    system: continuous
+  expect:
+    no_warnings: true
+    results:
+      crack_free_shear:
+        value: 967.95
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 92.9800093
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_width:
+        value: 278.940028
+        unit: mm
+        rel_tol: 1.0e-06
+      slimness:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_width:
+        value: 140.0
+        unit: mm
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 2.4
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-2303-V3
+  title: Higher than wide
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), G.0.5 and G.0.7, by hand.
+  inputs:
+    concrete: C35
+    shear:
+      value: 300.0
+      unit: kN
+    span:
+      value: 3.0
+      unit: m
+    width:
+      value: 200.0
+      unit: mm
+    height:
+      value: 5000.0
+      unit: mm
+    effective_depth:
+      value: 2700.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      crack_free_shear:
+        value: 594.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 50.5050505
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_width:
+        value: 140.0
+        unit: mm
+        rel_tol: 1.0e-06
+      slimness:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_width:
+        value: 140.0
+        unit: mm
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-2303-B1
+  title: Span exactly twice the height, width exactly h/25
+  kind: boundary
+  source: GB/T 50010-2010 (2024 edition), G.0.5 and G.0.7, by hand.
+  inputs:
+    concrete: C30
+    shear:
+      value: 400.0
+      unit: kN
+    span:
+      value: 8.0
+      unit: m
+    width:
+      value: 160.0
+      unit: mm
+    height:
+      value: 4000.0
+      unit: mm
+    effective_depth:
+      value: 3600.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      crack_free_shear:
+        value: 578.88
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 69.0989497
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_width:
+        value: 160.0
+        unit: mm
+        rel_tol: 1.0e-06
+      slimness:
+        value: 25.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_width:
+        value: 160.0
+        unit: mm
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-2303-B2
+  title: Thin and cracked
+  kind: boundary
+  source: GB/T 50010-2010 (2024 edition), G.0.5 and G.0.7, by hand.
+  inputs:
+    concrete: C30
+    shear:
+      value: 500.0
+      unit: kN
+    span:
+      value: 6.0
+      unit: m
+    width:
+      value: 130.0
+      unit: mm
+    height:
+      value: 4000.0
+      unit: mm
+    effective_depth:
+      value: 3600.0
+      unit: mm
+  expect:
+    warnings:
+    - cracks_expected
+    - too_thin
+    results:
+      crack_free_shear:
+        value: 470.34
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 106.306076
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_width:
+        value: 160.0
+        unit: mm
+        rel_tol: 1.0e-06
+      slimness:
+        value: 30.7692308
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_width:
+        value: 160.0
+        unit: mm
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-2303-R1
+  title: Not a deep beam
+  kind: reject
+  source: One span ends at 2.
+  inputs:
+    concrete: C30
+    shear:
+      value: 500.0
+      unit: kN
+    span:
+      value: 9.0
+      unit: m
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 4000.0
+      unit: mm
+    effective_depth:
+      value: 3600.0
+      unit: mm
+  expect_error: out_of_scope
+- id: R-2303-R2
+  title: No shear force
+  kind: reject
+  source: It is needed.
+  inputs:
+    concrete: C30
+    span:
+      value: 6.0
+      unit: m
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 4000.0
+      unit: mm
+    effective_depth:
+      value: 3600.0
+      unit: mm
+  expect_error: missing_input
+- id: R-2303-R3
+  title: Effective depth above the height
+  kind: reject
+  source: This cannot be.
+  inputs:
+    concrete: C30
+    shear:
+      value: 500.0
+      unit: kN
+    span:
+      value: 6.0
+      unit: m
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 4000.0
+      unit: mm
+    effective_depth:
+      value: 4100.0
+      unit: mm
+  expect_error: invalid_value

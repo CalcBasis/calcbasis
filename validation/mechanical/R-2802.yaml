@@ -1,0 +1,443 @@
+calculation: mechanical/R-2802
+cases:
+- id: R-2802-V1
+  title: Beam with stirrups of 8 mm
+  kind: hand_calculation
+  source: GB/T 50010, 11.3.3 and 11.3.4 by hand, spacing by bisection.
+  inputs:
+    shear:
+      value: 215.0
+      unit: kN
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    clear_span:
+      value: 6.3
+      unit: m
+    stirrup_diameter:
+      value: 8.0
+      unit: mm
+    legs:
+      value: 2.0
+      unit: '1'
+    concrete: C30
+    spacing:
+      value: 100.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      concrete_share:
+        value: 98.9223529
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 471.058824
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 205.410603
+        unit: mm
+        rel_tol: 1.0e-06
+      stirrup_share:
+        value: 238.435794
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 337.358147
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 63.7304899
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2802-V2
+  title: Largest spacing for four legs
+  kind: hand_calculation
+  source: GB/T 50010, 11.3.3 and 11.3.4 by hand, spacing by bisection.
+  inputs:
+    shear:
+      value: 520.0
+      unit: kN
+    width:
+      value: 350.0
+      unit: mm
+    height:
+      value: 700.0
+      unit: mm
+    effective_depth:
+      value: 640.0
+      unit: mm
+    clear_span:
+      value: 7.2
+      unit: m
+    stirrup_diameter:
+      value: 10.0
+      unit: mm
+    legs:
+      value: 4.0
+      unit: '1'
+    concrete: C40
+  expect:
+    no_warnings: true
+    results:
+      concrete_share:
+        value: 189.266824
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 1006.68235
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 257.475352
+        unit: mm
+        rel_tol: 1.0e-06
+      stirrup_share:
+        value: 330.733176
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 520.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2802-V3
+  title: Separate beam with a point load
+  kind: hand_calculation
+  source: GB/T 50010, 11.3.3 and 11.3.4 by hand, spacing by bisection. λ = 2.5.
+  inputs:
+    shear:
+      value: 260.0
+      unit: kN
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 700.0
+      unit: mm
+    effective_depth:
+      value: 640.0
+      unit: mm
+    clear_span:
+      value: 6.0
+      unit: m
+    stirrup_diameter:
+      value: 10.0
+      unit: mm
+    legs:
+      value: 2.0
+      unit: '1'
+    concrete: C30
+    spacing:
+      value: 100.0
+      unit: mm
+    load_kind: concentrated
+    shear_span:
+      value: 1600.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      concrete_share:
+        value: 96.9035294
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 646.023529
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 261.059116
+        unit: mm
+        rel_tol: 1.0e-06
+      stirrup_share:
+        value: 425.778204
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 522.681734
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 49.743464
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2802-B1
+  title: Clear span of 2.5 times the height
+  kind: boundary
+  source: The section limit falls to 0.15.
+  inputs:
+    shear:
+      value: 300.0
+      unit: kN
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 800.0
+      unit: mm
+    effective_depth:
+      value: 740.0
+      unit: mm
+    clear_span:
+      value: 2.0
+      unit: m
+    stirrup_diameter:
+      value: 10.0
+      unit: mm
+    legs:
+      value: 2.0
+      unit: '1'
+    concrete: C30
+    spacing:
+      value: 100.0
+      unit: mm
+  expect:
+    warnings:
+    - shape
+    results:
+      concrete_share:
+        value: 156.862588
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 560.223529
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 343.939465
+        unit: mm
+        rel_tol: 1.0e-06
+      stirrup_share:
+        value: 492.306049
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 560.223529
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 53.5500536
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2802-B2
+  title: Web that crushes, C60
+  kind: boundary
+  source: V is above 0.20·β_c·f_c·b·h_0/γ_RE.
+  inputs:
+    shear:
+      value: 900.0
+      unit: kN
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 550.0
+      unit: mm
+    clear_span:
+      value: 6.0
+      unit: m
+    stirrup_diameter:
+      value: 12.0
+      unit: mm
+    legs:
+      value: 4.0
+      unit: '1'
+    concrete: C60
+    spacing:
+      value: 100.0
+      unit: mm
+  expect:
+    warnings:
+    - section_too_small
+    results:
+      concrete_share:
+        value: 138.6
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 830.392157
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 138.403081
+        unit: mm
+        rel_tol: 1.0e-06
+      stirrup_share:
+        value: 1053.80106
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 830.392157
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 108.382527
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2802-B3
+  title: Shear force that the concrete carries alone
+  kind: boundary
+  source: No largest spacing comes from the strength.
+  inputs:
+    shear:
+      value: 70.0
+      unit: kN
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    clear_span:
+      value: 6.3
+      unit: m
+    stirrup_diameter:
+      value: 8.0
+      unit: mm
+    legs:
+      value: 2.0
+      unit: '1'
+    concrete: C30
+  expect:
+    no_warnings: true
+    results:
+      concrete_share:
+        value: 98.9223529
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 471.058824
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-2802-B4
+  title: Stirrups too wide apart
+  kind: boundary
+  source: GB/T 50010, 11.3.3 and 11.3.4 by hand, spacing by bisection.
+  inputs:
+    shear:
+      value: 330.0
+      unit: kN
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    clear_span:
+      value: 6.3
+      unit: m
+    stirrup_diameter:
+      value: 8.0
+      unit: mm
+    legs:
+      value: 2.0
+      unit: '1'
+    concrete: C30
+    spacing:
+      value: 150.0
+      unit: mm
+  expect:
+    warnings:
+    - too_few_stirrups
+    results:
+      concrete_share:
+        value: 98.9223529
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 471.058824
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 103.184275
+        unit: mm
+        rel_tol: 1.0e-06
+      stirrup_share:
+        value: 158.957196
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 257.879549
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 127.96672
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2802-R1
+  title: Effective depth above the height
+  kind: reject
+  source: h_0 must be below h.
+  inputs:
+    shear:
+      value: 200.0
+      unit: kN
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 600.0
+      unit: mm
+    clear_span:
+      value: 6.0
+      unit: m
+    stirrup_diameter:
+      value: 8.0
+      unit: mm
+    legs:
+      value: 2.0
+      unit: '1'
+    concrete: C30
+  expect_error: invalid_value
+- id: R-2802-R2
+  title: Point load without its distance
+  kind: reject
+  source: shear_span is missing.
+  inputs:
+    shear:
+      value: 200.0
+      unit: kN
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    clear_span:
+      value: 6.0
+      unit: m
+    stirrup_diameter:
+      value: 8.0
+      unit: mm
+    legs:
+      value: 2.0
+      unit: '1'
+    concrete: C30
+    load_kind: concentrated
+  expect_error: missing_input

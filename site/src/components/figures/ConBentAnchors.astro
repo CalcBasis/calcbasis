@@ -1,0 +1,13 @@
+---
+/** Embedded plate with straight and bent anchor bars. Slots: V, As, Ab, th, la. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 224" role="img" aria-label="A steel plate lies in the face of the concrete. Straight bars stand on it, and bent bars run back into the concrete at a slope.">
+  <Defs />
+  <rect x="50" y="30" width="320" height="140" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="90" y="166" width="140" height="10" fill="#3a4a52" /><path d="M112 166 V84 M112 84 h-10 M160 166 V84 M160 84 h-10" stroke="#2f6f8f" stroke-width="5" fill="none" /><path d="M176 162 H222 L330 92" stroke="#2f6f8f" stroke-width="5" fill="none" /><line x1="150" y1="196" x2="84" y2="196" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M222 162 H300" stroke-dasharray="6 4" /><path d="M272 162 A50 50 0 0 0 264 135" /><path d="M222 162 L238 187 M330 92 L346 117" /><line x1="234" y1="181" x2="341" y2="111" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <text x="262" y="198" text-anchor="middle" font-size="13" fill="#3a4a52">steel plate</text><g class="sym"><Sym s={l.V} x={104} y={216} /><Sym s={l.As} x={118} y={76} /><Sym s={l.Ab} x={290} y={102} /><Sym s={l.th} x={278} y={154} /><Sym s={l.la} x={306} y={152} /></g>
+</svg>

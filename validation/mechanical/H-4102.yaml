@@ -1,0 +1,86 @@
+calculation: mechanical/H-4102
+cases:
+- id: H-4102-P1
+  title: Heater with a conical shade
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, examples 10.3 and 10.4: 0.192 to the opening, 0.808 to the shade, 0.0653 back, 0.09715
+    m².'
+  inputs:
+    diameter_1: 100 mm
+    diameter_2: 200 mm
+    height: 200 mm
+  expect:
+    no_warnings: true
+    results:
+      disc_1_to_2:
+        value: 0.192
+        unit: '1'
+        rel_tol: 0.002
+      disc_1_to_wall:
+        value: 0.808
+        unit: '1'
+        rel_tol: 0.001
+      wall_to_disc_1:
+        value: 0.0653
+        unit: '1'
+        rel_tol: 0.001
+      wall_area:
+        value: 0.09715
+        unit: m**2
+        rel_tol: 0.0001
+- id: H-4102-V1
+  title: Crucible that narrows
+  kind: cross_check
+  source: Integration over rings of both discs; the rest from sum and reciprocity.
+  inputs:
+    diameter_1: 300 mm
+    diameter_2: 200 mm
+    height: 250 mm
+  expect:
+    no_warnings: true
+    results:
+      disc_1_to_2:
+        value: 0.108027069
+        unit: '1'
+        rel_tol: 1.0e-07
+      disc_2_to_1:
+        value: 0.243060906
+        unit: '1'
+        rel_tol: 1.0e-07
+      wall_to_disc_1:
+        value: 0.314874511
+        unit: '1'
+        rel_tol: 1.0e-07
+      wall_to_disc_2:
+        value: 0.118758376
+        unit: '1'
+        rel_tol: 1.0e-07
+      wall_to_wall:
+        value: 0.566367113
+        unit: '1'
+        rel_tol: 1.0e-07
+      disc_2_to_wall:
+        value: 0.756939094
+        unit: '1'
+        rel_tol: 1.0e-07
+- id: H-4102-B1
+  title: Flat ring
+  kind: boundary
+  source: '100 mm across and 1 mm high: 1 − F ≈ 2·H/D.'
+  inputs:
+    diameter_1: 100 mm
+    height: 1 mm
+  expect:
+    results:
+      disc_1_to_wall:
+        value: 0.02
+        unit: '1'
+        rel_tol: 0.02
+- id: H-4102-R1
+  title: No height
+  kind: reject
+  source: The wall would vanish.
+  inputs:
+    diameter_1: 100 mm
+    height: 0 mm
+  expect_error: out_of_scope

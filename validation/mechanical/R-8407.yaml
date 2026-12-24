@@ -1,0 +1,425 @@
+calculation: mechanical/R-8407
+cases:
+- id: R-8407-V1
+  title: Beam with fire on both sides
+  kind: hand_calculation
+  source: EN 1992-1-2, Annex B.2 and Tables 3.1, 3.2a, by hand.
+  inputs:
+    member: beam_or_slab
+    hot_sides: two
+    thickness:
+      value: 300.0
+      unit: mm
+    middle_temperature:
+      value: 170.0
+      unit: degC
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    zone_1:
+      value: 720.0
+      unit: degC
+    zone_2:
+      value: 420.0
+      unit: degC
+    zone_3:
+      value: 260.0
+      unit: degC
+    zone_4:
+      value: 190.0
+      unit: degC
+    steel_area:
+      value: 1473.0
+      unit: mm**2
+    effective_depth:
+      value: 550.0
+      unit: mm
+    bar_temperature:
+      value: 480.0
+      unit: degC
+    moment:
+      value: 180.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      damaged_depth:
+        value: 45.3400259
+        unit: mm
+        rel_tol: 1.0e-06
+      reduced_thickness:
+        value: 209.319948
+        unit: mm
+        rel_tol: 1.0e-06
+      mean_factor:
+        value: 0.6733125
+        unit: '1'
+        rel_tol: 1.0e-06
+      middle_factor:
+        value: 0.965
+        unit: '1'
+        rel_tol: 1.0e-06
+      concrete_stress:
+        value: 28.95
+        unit: MPa
+        rel_tol: 1.0e-06
+      zones:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_factor:
+        value: 0.824
+        unit: '1'
+        rel_tol: 1.0e-06
+      block_depth:
+        value: 100.147653
+        unit: mm
+        rel_tol: 1.0e-06
+      bending_strength:
+        value: 303.393196
+        unit: kN*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 59.3289507
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-8407-V2
+  title: Column with fire on all sides
+  kind: hand_calculation
+  source: EN 1992-1-2, Annex B.2 and Tables 3.1, 3.2a, by hand.
+  inputs:
+    member: column_or_wall
+    hot_sides: two
+    thickness:
+      value: 400.0
+      unit: mm
+    middle_temperature:
+      value: 170.0
+      unit: degC
+    concrete_strength:
+      value: 40.0
+      unit: MPa
+    zone_1:
+      value: 780.0
+      unit: degC
+    zone_2:
+      value: 480.0
+      unit: degC
+    zone_3:
+      value: 310.0
+      unit: degC
+    zone_4:
+      value: 220.0
+      unit: degC
+    zone_5:
+      value: 180.0
+      unit: degC
+    length:
+      value: 400.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      damaged_depth:
+        value: 73.1938473
+        unit: mm
+        rel_tol: 1.0e-06
+      reduced_thickness:
+        value: 253.612305
+        unit: mm
+        rel_tol: 1.0e-06
+      mean_factor:
+        value: 0.67968
+        unit: '1'
+        rel_tol: 1.0e-06
+      middle_factor:
+        value: 0.965
+        unit: '1'
+        rel_tol: 1.0e-06
+      concrete_stress:
+        value: 38.6
+        unit: MPa
+        rel_tol: 1.0e-06
+      zones:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      concrete_force:
+        value: 2482.72118
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-8407-V3
+  title: Wall with fire on one side, limestone
+  kind: hand_calculation
+  source: EN 1992-1-2, Annex B.2 and Tables 3.1, 3.2a, by hand.
+  inputs:
+    member: column_or_wall
+    hot_sides: one
+    thickness:
+      value: 200.0
+      unit: mm
+    middle_temperature:
+      value: 70.0
+      unit: degC
+    concrete_strength:
+      value: 35.0
+      unit: MPa
+    zone_1:
+      value: 600.0
+      unit: degC
+    zone_2:
+      value: 300.0
+      unit: degC
+    zone_3:
+      value: 130.0
+      unit: degC
+    aggregate: calcareous
+    length:
+      value: 1000.0
+      unit: mm
+    hot_ends: 'no'
+  expect:
+    no_warnings: true
+    results:
+      damaged_depth:
+        value: 55.6662241
+        unit: mm
+        rel_tol: 1.0e-06
+      reduced_thickness:
+        value: 144.333776
+        unit: mm
+        rel_tol: 1.0e-06
+      mean_factor:
+        value: 0.778088889
+        unit: '1'
+        rel_tol: 1.0e-06
+      middle_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      concrete_stress:
+        value: 35.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      zones:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      concrete_force:
+        value: 5051.68216
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-8407-B1
+  title: Three zones, the least number
+  kind: boundary
+  source: EN 1992-1-2, Annex B.2 and Tables 3.1, 3.2a, by hand.
+  inputs:
+    member: beam_or_slab
+    hot_sides: two
+    thickness:
+      value: 200.0
+      unit: mm
+    middle_temperature:
+      value: 300.0
+      unit: degC
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    zone_1:
+      value: 800.0
+      unit: degC
+    zone_2:
+      value: 500.0
+      unit: degC
+    zone_3:
+      value: 350.0
+      unit: degC
+  expect:
+    no_warnings: true
+    results:
+      damaged_depth:
+        value: 43.2679739
+        unit: mm
+        rel_tol: 1.0e-06
+      reduced_thickness:
+        value: 113.464052
+        unit: mm
+        rel_tol: 1.0e-06
+      mean_factor:
+        value: 0.482222222
+        unit: '1'
+        rel_tol: 1.0e-06
+      middle_factor:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+      concrete_stress:
+        value: 21.25
+        unit: MPa
+        rel_tol: 1.0e-06
+      zones:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-8407-B2
+  title: Moment too large
+  kind: boundary
+  source: EN 1992-1-2, Annex B.2 and Tables 3.1, 3.2a, by hand.
+  inputs:
+    member: beam_or_slab
+    hot_sides: two
+    thickness:
+      value: 300.0
+      unit: mm
+    middle_temperature:
+      value: 170.0
+      unit: degC
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    zone_1:
+      value: 720.0
+      unit: degC
+    zone_2:
+      value: 420.0
+      unit: degC
+    zone_3:
+      value: 260.0
+      unit: degC
+    zone_4:
+      value: 190.0
+      unit: degC
+    steel_area:
+      value: 1473.0
+      unit: mm**2
+    effective_depth:
+      value: 550.0
+      unit: mm
+    bar_temperature:
+      value: 600.0
+      unit: degC
+    moment:
+      value: 250.0
+      unit: kN*m
+  expect:
+    warnings:
+    - overloaded
+    results:
+      damaged_depth:
+        value: 45.3400259
+        unit: mm
+        rel_tol: 1.0e-06
+      reduced_thickness:
+        value: 209.319948
+        unit: mm
+        rel_tol: 1.0e-06
+      mean_factor:
+        value: 0.6733125
+        unit: '1'
+        rel_tol: 1.0e-06
+      middle_factor:
+        value: 0.965
+        unit: '1'
+        rel_tol: 1.0e-06
+      concrete_stress:
+        value: 28.95
+        unit: MPa
+        rel_tol: 1.0e-06
+      zones:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_factor:
+        value: 0.47
+        unit: '1'
+        rel_tol: 1.0e-06
+      block_depth:
+        value: 57.1230545
+        unit: mm
+        rel_tol: 1.0e-06
+      bending_strength:
+        value: 180.498535
+        unit: kN*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 138.50528
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-8407-R1
+  title: Zones not in order
+  kind: reject
+  source: They get cooler inwards.
+  inputs:
+    member: beam_or_slab
+    hot_sides: two
+    thickness: &id001
+      value: 300.0
+      unit: mm
+    middle_temperature: &id002
+      value: 170.0
+      unit: degC
+    concrete_strength: &id003
+      value: 30.0
+      unit: MPa
+    zone_1: &id004
+      value: 720.0
+      unit: degC
+    zone_2:
+      value: 150.0
+      unit: degC
+    zone_3: &id005
+      value: 260.0
+      unit: degC
+    zone_4: &id006
+      value: 190.0
+      unit: degC
+  expect_error: invalid_value
+- id: R-8407-R2
+  title: Middle at 1200 °C
+  kind: reject
+  source: No strength is left.
+  inputs:
+    member: beam_or_slab
+    hot_sides: two
+    thickness:
+      value: 100.0
+      unit: mm
+    middle_temperature:
+      value: 1200.0
+      unit: degC
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    zone_1:
+      value: 1200.0
+      unit: degC
+    zone_2:
+      value: 1200.0
+      unit: degC
+    zone_3:
+      value: 1200.0
+      unit: degC
+  expect_error: out_of_scope
+- id: R-8407-R3
+  title: Bars without their temperature
+  kind: reject
+  source: It is needed.
+  inputs:
+    member: beam_or_slab
+    hot_sides: two
+    thickness: *id001
+    middle_temperature: *id002
+    concrete_strength: *id003
+    zone_1: *id004
+    zone_2:
+      value: 420.0
+      unit: degC
+    zone_3: *id005
+    zone_4: *id006
+    steel_area:
+      value: 1000.0
+      unit: mm**2
+    effective_depth:
+      value: 500.0
+      unit: mm
+  expect_error: missing_input

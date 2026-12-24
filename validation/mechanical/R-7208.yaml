@@ -1,0 +1,496 @@
+calculation: mechanical/R-7208
+cases:
+- id: R-7208-V1
+  title: Simple beam in class two
+  kind: hand_calculation
+  source: JGJ 92-2016, Annex A; the force at which the edge stress just meets the limit, by bisection.
+  inputs:
+    member: beam
+    place: simple
+    crack_width: own
+    concrete: C40
+    moment:
+      value: 800.0
+      unit: kN*m
+    section_area:
+      value: 350000.0
+      unit: mm**2
+    section_modulus:
+      value: 58000000.0
+      unit: mm**3
+    eccentricity:
+      value: 320.0
+      unit: mm
+    control_stress:
+      value: 1395.0
+      unit: MPa
+    stress_limit:
+      value: 2.39
+      unit: MPa
+    quasi_moment:
+      value: 600.0
+      unit: kN*m
+    quasi_limit:
+      value: 0.0
+      unit: MPa
+    strand_area:
+      value: 140.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      characteristic_force:
+        value: 1361.66471
+        unit: kN
+        rel_tol: 1.0e-06
+      used_limit:
+        value: 2.39
+        unit: MPa
+        rel_tol: 1.0e-06
+      effective_stress:
+        value: 976.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      quasi_force:
+        value: 1235.29412
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_force:
+        value: 1361.66471
+        unit: kN
+        rel_tol: 1.0e-06
+      tendon_area:
+        value: 1394.4339
+        unit: mm**2
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 3.89047059
+        unit: MPa
+        rel_tol: 1.0e-06
+      strands:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-7208-V2
+  title: Nominal tension for 0.2 mm
+  kind: hand_calculation
+  source: JGJ 92-2016, Annex A; the force at which the edge stress just meets the limit, by bisection. Tables A.0.3.
+  inputs:
+    member: beam
+    place: midspan
+    crack_width: '0.20'
+    concrete: C40
+    moment:
+      value: 1100.0
+      unit: kN*m
+    section_area:
+      value: 480000.0
+      unit: mm**2
+    section_modulus:
+      value: 80000000.0
+      unit: mm**3
+    eccentricity:
+      value: 350.0
+      unit: mm
+    control_stress:
+      value: 1395.0
+      unit: MPa
+    height:
+      value: 900.0
+      unit: mm
+    extra_bars:
+      value: 0.3
+      unit: percent
+    strand_area:
+      value: 140.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      characteristic_force:
+        value: 1834.83871
+        unit: kN
+        rel_tol: 1.0e-06
+      used_limit:
+        value: 4.65
+        unit: MPa
+        rel_tol: 1.0e-06
+      effective_stress:
+        value: 976.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      needed_force:
+        value: 1834.83871
+        unit: kN
+        rel_tol: 1.0e-06
+      tendon_area:
+        value: 1878.99509
+        unit: mm**2
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 3.82258065
+        unit: MPa
+        rel_tol: 1.0e-06
+      strands:
+        value: 14.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-7208-V3
+  title: Slab over a support with load balancing
+  kind: hand_calculation
+  source: JGJ 92-2016, Annex A; the force at which the edge stress just meets the limit, by bisection. N = q·l²/(8·f).
+  inputs:
+    member: slab
+    place: support
+    crack_width: own
+    concrete: C40
+    moment:
+      value: 60.0
+      unit: kN*m
+    section_area:
+      value: 220000.0
+      unit: mm**2
+    section_modulus:
+      value: 8070000.0
+      unit: mm**3
+    eccentricity:
+      value: 70.0
+      unit: mm
+    control_stress:
+      value: 1395.0
+      unit: MPa
+    stress_limit:
+      value: 2.39
+      unit: MPa
+    quasi_moment:
+      value: 48.0
+      unit: kN*m
+    quasi_limit:
+      value: 1.0
+      unit: MPa
+    balanced_load:
+      value: 7.0
+      unit: kN/m
+    span:
+      value: 8.4
+      unit: m
+    sag:
+      value: 130.0
+      unit: mm
+    strand_area:
+      value: 140.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      characteristic_force:
+        value: 325.385343
+        unit: kN
+        rel_tol: 1.0e-06
+      used_limit:
+        value: 2.39
+        unit: MPa
+        rel_tol: 1.0e-06
+      effective_stress:
+        value: 1116.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      quasi_force:
+        value: 329.296975
+        unit: kN
+        rel_tol: 1.0e-06
+      balancing_force:
+        value: 474.923077
+        unit: kN
+        rel_tol: 1.0e-06
+      balancing_area:
+        value: 425.558313
+        unit: mm**2
+        rel_tol: 1.0e-06
+      needed_force:
+        value: 329.296975
+        unit: kN
+        rel_tol: 1.0e-06
+      tendon_area:
+        value: 295.068974
+        unit: mm**2
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 1.49680443
+        unit: MPa
+        rel_tol: 1.0e-06
+      strands:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-7208-V4
+  title: Your own losses
+  kind: hand_calculation
+  source: JGJ 92-2016, Annex A; the force at which the edge stress just meets the limit, by bisection.
+  inputs:
+    member: beam
+    place: simple
+    crack_width: '0.15'
+    concrete: C50
+    moment:
+      value: 800.0
+      unit: kN*m
+    section_area:
+      value: 350000.0
+      unit: mm**2
+    section_modulus:
+      value: 58000000.0
+      unit: mm**3
+    eccentricity:
+      value: 320.0
+      unit: mm
+    control_stress:
+      value: 1302.0
+      unit: MPa
+    loss_share:
+      value: 22.0
+      unit: percent
+    height:
+      value: 500.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      characteristic_force:
+        value: 1045.82059
+        unit: kN
+        rel_tol: 1.0e-06
+      used_limit:
+        value: 5.035
+        unit: MPa
+        rel_tol: 1.0e-06
+      effective_stress:
+        value: 1015.56
+        unit: MPa
+        rel_tol: 1.0e-06
+      needed_force:
+        value: 1045.82059
+        unit: kN
+        rel_tol: 1.0e-06
+      tendon_area:
+        value: 1029.79695
+        unit: mm**2
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 2.98805882
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-7208-B1
+  title: Limit of a quarter of the concrete grade
+  kind: boundary
+  source: JGJ 92-2016, Annex A; the force at which the edge stress just meets the limit, by bisection. 40/4 = 10 MPa.
+  inputs:
+    member: beam
+    place: simple
+    crack_width: '0.20'
+    concrete: C40
+    moment:
+      value: 1100.0
+      unit: kN*m
+    section_area:
+      value: 350000.0
+      unit: mm**2
+    section_modulus:
+      value: 58000000.0
+      unit: mm**3
+    eccentricity:
+      value: 320.0
+      unit: mm
+    control_stress:
+      value: 1395.0
+      unit: MPa
+    height:
+      value: 400.0
+      unit: mm
+    extra_bars:
+      value: 2.0
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      characteristic_force:
+        value: 1070.58824
+        unit: kN
+        rel_tol: 1.0e-06
+      used_limit:
+        value: 10.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      effective_stress:
+        value: 976.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      needed_force:
+        value: 1070.58824
+        unit: kN
+        rel_tol: 1.0e-06
+      tendon_area:
+        value: 1096.35252
+        unit: mm**2
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 3.05882353
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-7208-B2
+  title: Load that needs no tendons
+  kind: boundary
+  source: The tension is below the limit already.
+  inputs:
+    member: beam
+    place: simple
+    crack_width: own
+    concrete: C40
+    moment:
+      value: 100.0
+      unit: kN*m
+    section_area:
+      value: 350000.0
+      unit: mm**2
+    section_modulus:
+      value: 58000000.0
+      unit: mm**3
+    eccentricity:
+      value: 320.0
+      unit: mm
+    control_stress:
+      value: 1395.0
+      unit: MPa
+    stress_limit:
+      value: 2.39
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      needed_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      tendon_area:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+- id: R-7208-B3
+  title: Slab with a low mean pressure
+  kind: boundary
+  source: JGJ 92-2016, Annex A; the force at which the edge stress just meets the limit, by bisection.
+  inputs:
+    member: slab
+    place: simple
+    crack_width: own
+    concrete: C40
+    moment:
+      value: 30.0
+      unit: kN*m
+    section_area:
+      value: 220000.0
+      unit: mm**2
+    section_modulus:
+      value: 8070000.0
+      unit: mm**3
+    eccentricity:
+      value: 70.0
+      unit: mm
+    control_stress:
+      value: 1395.0
+      unit: MPa
+    stress_limit:
+      value: 2.39
+      unit: MPa
+  expect:
+    warnings:
+    - mean_pressure
+    results:
+      characteristic_force:
+        value: 100.417299
+        unit: kN
+        rel_tol: 1.0e-06
+      used_limit:
+        value: 2.39
+        unit: MPa
+        rel_tol: 1.0e-06
+      effective_stress:
+        value: 1116.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      needed_force:
+        value: 100.417299
+        unit: kN
+        rel_tol: 1.0e-06
+      tendon_area:
+        value: 89.9796583
+        unit: mm**2
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 0.456442267
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-7208-R1
+  title: No tension limit
+  kind: reject
+  source: own needs stress_limit.
+  inputs:
+    member: beam
+    place: simple
+    crack_width: own
+    concrete: C40
+    moment: &id001
+      value: 800.0
+      unit: kN*m
+    section_area: &id002
+      value: 350000.0
+      unit: mm**2
+    section_modulus: &id003
+      value: 58000000.0
+      unit: mm**3
+    eccentricity: &id004
+      value: 320.0
+      unit: mm
+    control_stress: &id005
+      value: 1395.0
+      unit: MPa
+  expect_error: missing_input
+- id: R-7208-R2
+  title: Weak concrete for the table
+  kind: reject
+  source: It starts at C40.
+  inputs:
+    member: beam
+    place: simple
+    crack_width: '0.20'
+    concrete: C30
+    moment: *id001
+    section_area: *id002
+    section_modulus: *id003
+    eccentricity: *id004
+    control_stress: *id005
+  expect_error: out_of_scope
+- id: R-7208-R3
+  title: Balanced load without the sag
+  kind: reject
+  source: The parabola needs it.
+  inputs:
+    member: beam
+    place: simple
+    crack_width: own
+    concrete: C40
+    moment: *id001
+    section_area: *id002
+    section_modulus: *id003
+    eccentricity: *id004
+    control_stress: *id005
+    stress_limit:
+      value: 2.39
+      unit: MPa
+    balanced_load:
+      value: 10.0
+      unit: kN/m
+    span:
+      value: 15.0
+      unit: m
+  expect_error: missing_input

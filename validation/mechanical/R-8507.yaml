@@ -1,0 +1,530 @@
+calculation: mechanical/R-8507
+cases:
+- id: R-8507-V1
+  title: Beam with a mesh below
+  kind: hand_calculation
+  source: Balance of forces solved with scipy, tables read by hand. GB 50367-2013, 13.2.3, 13.2.4, 13.3.
+  inputs:
+    moment:
+      value: 140.0
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    depth:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 460.0
+      unit: mm
+    old_concrete_strength:
+      value: 11.9
+      unit: MPa
+    bars:
+      value: 1140.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    ropes:
+      value: 60.0
+      unit: mm**2
+    first_moment:
+      value: 40.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 88.9627482
+        unit: percent
+        rel_tol: 1.0e-06
+      strength:
+        value: 157.369239
+        unit: kN*m
+        rel_tol: 1.0e-06
+      section_strength:
+        value: 157.369239
+        unit: kN*m
+        rel_tol: 1.0e-06
+      old_strength:
+        value: 137.662185
+        unit: kN*m
+        rel_tol: 1.0e-06
+      rope_use:
+        value: 0.793622902
+        unit: '1'
+        rel_tol: 1.0e-06
+      lag_strain:
+        value: 0.421815408
+        unit: mm/m
+        rel_tol: 1.0e-06
+      depth:
+        value: 132.564407
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_depth:
+        value: 215.05
+        unit: mm
+        rel_tol: 1.0e-06
+      pretension:
+        value: 330.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-8507-V2
+  title: Bending and shear, U-shaped links
+  kind: hand_calculation
+  source: Balance of forces solved with scipy, tables read by hand. GB 50367-2013, 13.2.3, 13.2.4, 13.3.
+  inputs:
+    moment:
+      value: 140.0
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    depth:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 460.0
+      unit: mm
+    old_concrete_strength:
+      value: 11.9
+      unit: MPa
+    bars:
+      value: 1140.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    ropes:
+      value: 60.0
+      unit: mm**2
+    first_moment:
+      value: 40.0
+      unit: kN*m
+    shear:
+      value: 180.0
+      unit: kN
+    old_shear_strength:
+      value: 120.0
+      unit: kN
+    links:
+      value: 40.0
+      unit: mm**2
+    link_spacing:
+      value: 50.0
+      unit: mm
+    link_height:
+      value: 400.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 88.9627482
+        unit: percent
+        rel_tol: 1.0e-06
+      strength:
+        value: 157.369239
+        unit: kN*m
+        rel_tol: 1.0e-06
+      section_strength:
+        value: 157.369239
+        unit: kN*m
+        rel_tol: 1.0e-06
+      old_strength:
+        value: 137.662185
+        unit: kN*m
+        rel_tol: 1.0e-06
+      rope_use:
+        value: 0.793622902
+        unit: '1'
+        rel_tol: 1.0e-06
+      lag_strain:
+        value: 0.421815408
+        unit: mm/m
+        rel_tol: 1.0e-06
+      depth:
+        value: 132.564407
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_depth:
+        value: 215.05
+        unit: mm
+        rel_tol: 1.0e-06
+      pretension:
+        value: 330.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_utilization:
+        value: 69.0184049
+        unit: percent
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 260.8
+        unit: kN
+        rel_tol: 1.0e-06
+      rope_shear:
+        value: 140.8
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_limit:
+        value: 342.125
+        unit: kN
+        rel_tol: 1.0e-06
+      link_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-8507-V3
+  title: Closed links in a frame beam, point load
+  kind: hand_calculation
+  source: Balance of forces solved with scipy, tables read by hand. GB 50367-2013, 13.2.3, 13.2.4, 13.3.
+  inputs:
+    moment:
+      value: 150.0
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    depth:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 460.0
+      unit: mm
+    old_concrete_strength:
+      value: 11.9
+      unit: MPa
+    bars:
+      value: 1140.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    ropes:
+      value: 40.0
+      unit: mm**2
+    shear:
+      value: 170.0
+      unit: kN
+    old_shear_strength:
+      value: 120.0
+      unit: kN
+    links:
+      value: 40.0
+      unit: mm**2
+    link_spacing:
+      value: 40.0
+      unit: mm
+    link_height:
+      value: 500.0
+      unit: mm
+    wrap: closed
+    member: frame_or_cantilever
+    load: point
+    shear_ratio:
+      value: 2.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 98.3602624
+        unit: percent
+        rel_tol: 1.0e-06
+      strength:
+        value: 152.50061
+        unit: kN*m
+        rel_tol: 1.0e-06
+      section_strength:
+        value: 152.50061
+        unit: kN*m
+        rel_tol: 1.0e-06
+      old_strength:
+        value: 137.662185
+        unit: kN*m
+        rel_tol: 1.0e-06
+      rope_use:
+        value: 0.891094684
+        unit: '1'
+        rel_tol: 1.0e-06
+      lag_strain:
+        value: 0.0
+        unit: mm/m
+        abs_tol: 1.0e-09
+      depth:
+        value: 128.137199
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_depth:
+        value: 215.05
+        unit: mm
+        rel_tol: 1.0e-06
+      pretension:
+        value: 330.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_utilization:
+        value: 75.4158965
+        unit: percent
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 225.416667
+        unit: kN
+        rel_tol: 1.0e-06
+      rope_shear:
+        value: 105.416667
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_limit:
+        value: 342.125
+        unit: kN
+        rel_tol: 1.0e-06
+      link_factor:
+        value: 0.766666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-8507-V4
+  title: Gain above 30 %
+  kind: hand_calculation
+  source: Balance of forces solved with scipy, tables read by hand. GB 50367-2013, 13.2.3, 13.2.4, 13.3.
+  inputs:
+    moment:
+      value: 120.0
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    depth:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 460.0
+      unit: mm
+    old_concrete_strength:
+      value: 11.9
+      unit: MPa
+    bars:
+      value: 760.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    ropes:
+      value: 150.0
+      unit: mm**2
+    first_moment:
+      value: 20.0
+      unit: kN*m
+    rope_strength:
+      value: 1200.0
+      unit: MPa
+    rope_modulus:
+      value: 120000.0
+      unit: MPa
+    side_factor:
+      value: 1.18
+      unit: '1'
+  expect:
+    warnings:
+    - gain_capped
+    results:
+      utilization:
+        value: 96.010637
+        unit: percent
+        rel_tol: 1.0e-06
+      strength:
+        value: 124.986151
+        unit: kN*m
+        rel_tol: 1.0e-06
+      section_strength:
+        value: 154.636941
+        unit: kN*m
+        rel_tol: 1.0e-06
+      old_strength:
+        value: 96.1431933
+        unit: kN*m
+        rel_tol: 1.0e-06
+      rope_use:
+        value: 0.690723218
+        unit: '1'
+        rel_tol: 1.0e-06
+      lag_strain:
+        value: 0.272883295
+        unit: mm/m
+        rel_tol: 1.0e-06
+      depth:
+        value: 125.952811
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_depth:
+        value: 215.05
+        unit: mm
+        rel_tol: 1.0e-06
+      pretension:
+        value: 360.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-8507-B1
+  title: Load at the strength
+  kind: boundary
+  source: Balance of forces solved with scipy, tables read by hand. GB 50367-2013, 13.2.3, 13.2.4, 13.3.
+  inputs:
+    moment:
+      value: 157.369239191
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    depth:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 460.0
+      unit: mm
+    old_concrete_strength:
+      value: 11.9
+      unit: MPa
+    bars:
+      value: 1140.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    ropes:
+      value: 60.0
+      unit: mm**2
+    first_moment:
+      value: 40.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      strength:
+        value: 157.369239
+        unit: kN*m
+        rel_tol: 1.0e-06
+      section_strength:
+        value: 157.369239
+        unit: kN*m
+        rel_tol: 1.0e-06
+      old_strength:
+        value: 137.662185
+        unit: kN*m
+        rel_tol: 1.0e-06
+      rope_use:
+        value: 0.793622902
+        unit: '1'
+        rel_tol: 1.0e-06
+      lag_strain:
+        value: 0.421815408
+        unit: mm/m
+        rel_tol: 1.0e-06
+      depth:
+        value: 132.564407
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_depth:
+        value: 215.05
+        unit: mm
+        rel_tol: 1.0e-06
+      pretension:
+        value: 330.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-8507-R1
+  title: Shear without the spacing of the links
+  kind: reject
+  source: All values are needed.
+  inputs:
+    moment: &id001
+      value: 140.0
+      unit: kN*m
+    width: &id002
+      value: 250.0
+      unit: mm
+    depth: &id003
+      value: 500.0
+      unit: mm
+    effective_depth: &id004
+      value: 460.0
+      unit: mm
+    old_concrete_strength: &id005
+      value: 11.9
+      unit: MPa
+    bars: &id006
+      value: 1140.0
+      unit: mm**2
+    old_steel_strength: &id007
+      value: 300.0
+      unit: MPa
+    ropes: &id008
+      value: 60.0
+      unit: mm**2
+    first_moment: &id009
+      value: 40.0
+      unit: kN*m
+    shear: &id010
+      value: 180.0
+      unit: kN
+    old_shear_strength: &id011
+      value: 120.0
+      unit: kN
+    links: &id012
+      value: 40.0
+      unit: mm**2
+    link_height: &id013
+      value: 400.0
+      unit: mm
+  expect_error: missing_input
+- id: R-8507-R2
+  title: Point load without the ratio
+  kind: reject
+  source: It is needed.
+  inputs:
+    moment: *id001
+    width: *id002
+    depth: *id003
+    effective_depth: *id004
+    old_concrete_strength: *id005
+    bars: *id006
+    old_steel_strength: *id007
+    ropes: *id008
+    first_moment: *id009
+    shear: *id010
+    old_shear_strength: *id011
+    links: *id012
+    link_spacing: &id014
+      value: 50.0
+      unit: mm
+    link_height: *id013
+    load: point
+  expect_error: missing_input
+- id: R-8507-R3
+  title: Concrete below C15
+  kind: reject
+  source: The code asks for C15.
+  inputs:
+    moment: *id001
+    width: *id002
+    depth: *id003
+    effective_depth: *id004
+    old_concrete_strength:
+      value: 5.0
+      unit: MPa
+    bars: *id006
+    old_steel_strength: *id007
+    ropes: *id008
+    first_moment: *id009
+    shear: *id010
+    old_shear_strength: *id011
+    links: *id012
+    link_spacing: *id014
+    link_height: *id013
+  expect_error: out_of_scope

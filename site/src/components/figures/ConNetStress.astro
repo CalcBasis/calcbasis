@@ -1,0 +1,12 @@
+---
+/** Stress of the load less the prestress. Slots: sl, sp, sn. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="Three stress diagrams over the height of a section. The load pulls the bottom edge, the prestress presses it, and a small pull or push is left.">
+  <Defs />
+  <path d="M80 40 V200 M210 40 V200 M340 40 V200" stroke="#14232b" stroke-width="1.5" /><path d="M80 40 H36 L124 200 H80 Z" fill="#f3ddd3" stroke="#b93a0a" stroke-width="2" /><path d="M210 40 H204 L182 200 H210 Z" fill="#d8e6ee" stroke="#2f6f8f" stroke-width="2" /><path d="M340 40 H290 L356 200 H340 Z" fill="#f3ddd3" stroke="#b93a0a" stroke-width="2" /><text x="143" y="112" text-anchor="middle" font-size="13" fill="#3a4a52">+</text><text x="268" y="112" text-anchor="middle" font-size="13" fill="#3a4a52">=</text>
+  <g class="sym"><Sym s={l.sl} x={122} y={222} /><Sym s={l.sp} x={186} y={222} /><Sym s={l.sn} x={362} y={222} /></g><text x="80" y="28" text-anchor="middle" font-size="13" fill="#3a4a52">load</text><text x="204" y="28" text-anchor="middle" font-size="13" fill="#3a4a52">prestress</text><text x="340" y="28" text-anchor="middle" font-size="13" fill="#3a4a52">both</text>
+</svg>

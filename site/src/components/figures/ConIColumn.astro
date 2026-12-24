@@ -1,0 +1,15 @@
+---
+/** I-shaped column section with a force beside its middle. Slots: N, e, b, h, bf, hf, bt, ht, As, At. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="Left: the I-section with bars in both flanges. Right: the force acts beside the centroid.">
+  <Defs />
+  <path d="M60 40 H200 V74 H146 V170 H200 V204 H60 V170 H114 V74 H60 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><circle cx="76" cy="54" r="5" fill="#2f6f8f" /><circle cx="110" cy="54" r="5" fill="#2f6f8f" /><circle cx="150" cy="54" r="5" fill="#2f6f8f" /><circle cx="184" cy="54" r="5" fill="#2f6f8f" /><circle cx="76" cy="190" r="5" fill="#2f6f8f" /><circle cx="110" cy="190" r="5" fill="#2f6f8f" /><circle cx="150" cy="190" r="5" fill="#2f6f8f" /><circle cx="184" cy="190" r="5" fill="#2f6f8f" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M60 36 V14 M200 36 V14" /><line x1="62" y1="20" x2="198" y2="20" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M60 208 V232 M200 208 V232" /><line x1="62" y1="226" x2="198" y2="226" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M56 40 H8 M56 204 H8" /><line x1="16" y1="42" x2="16" y2="202" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M56 74 H34 M56 170 H34" /><line x1="42" y1="42" x2="42" y2="72" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="42" y1="172" x2="42" y2="202" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="96" y1="122" x2="113" y2="122" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="164" y1="122" x2="147" y2="122" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <rect x="280" y="40" width="70" height="164" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M264 122 H420" stroke="#14232b" stroke-width="1.2" stroke-dasharray="6 4" /><line x1="418" y1="60" x2="354" y2="60" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><path d="M284 190 H346 M284 54 H346" stroke="#2f6f8f" stroke-width="3" fill="none" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="392" y1="62" x2="392" y2="120" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.bf} x={130} y={12} /><Sym s={l.bt} x={130} y={244} /><Sym s={l.h} x={18} y={126} /><Sym s={l.hf} x={20} y={62} /><Sym s={l.ht} x={20} y={192} /><Sym s={l.b} x={168} y={128} /><Sym s={l.N} x={386} y={48} /><Sym s={l.e} x={398} y={96} /></g>{l.As && <g class="sym"><Sym s={l.As} x={204} y={196} /></g>}{l.At && <g class="sym"><Sym s={l.At} x={204} y={60} /></g>}
+</svg>

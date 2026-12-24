@@ -1,0 +1,300 @@
+calculation: mechanical/R-8610
+cases:
+- id: R-8610-V1
+  title: Square column
+  kind: hand_calculation
+  source: Area and length put together from straight parts and corners. GB 50367-2013, 14.2.1.
+  inputs:
+    shape: square
+    width:
+      value: 400.0
+      unit: mm
+    old_ratio:
+      value: 0.4
+      unit: percent
+    wire_spacing:
+      value: 15.0
+      unit: mm
+    needed_ratio:
+      value: 0.8
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      ratio:
+        value: 1.04014053
+        unit: percent
+        rel_tol: 1.0e-06
+      added_ratio:
+        value: 0.640140528
+        unit: percent
+        rel_tol: 1.0e-06
+      confined_area:
+        value: 159227.433
+        unit: mm**2
+        rel_tol: 1.0e-06
+      turn_length:
+        value: 1548.49556
+        unit: mm
+        rel_tol: 1.0e-06
+      wire_area:
+        value: 12.5663706
+        unit: mm**2
+        rel_tol: 1.0e-06
+      shape_factor:
+        value: 0.55
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 76.9126842
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_spacing:
+        value: 24.0052698
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-8610-V2
+  title: Round column
+  kind: hand_calculation
+  source: Area and length put together from straight parts and corners. GB 50367-2013, 14.2.1.
+  inputs:
+    shape: round
+    width:
+      value: 500.0
+      unit: mm
+    old_ratio:
+      value: 0.3
+      unit: percent
+    wire_spacing:
+      value: 20.0
+      unit: mm
+    needed_ratio:
+      value: 0.6
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      ratio:
+        value: 0.838558741
+        unit: percent
+        rel_tol: 1.0e-06
+      added_ratio:
+        value: 0.538558741
+        unit: percent
+        rel_tol: 1.0e-06
+      confined_area:
+        value: 196349.541
+        unit: mm**2
+        rel_tol: 1.0e-06
+      turn_length:
+        value: 1570.79633
+        unit: mm
+        rel_tol: 1.0e-06
+      wire_area:
+        value: 12.5663706
+        unit: mm**2
+        rel_tol: 1.0e-06
+      shape_factor:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 71.5513381
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_spacing:
+        value: 35.903916
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-8610-V3
+  title: Rectangular column
+  kind: hand_calculation
+  source: Area and length put together from straight parts and corners. GB 50367-2013, 14.2.1.
+  inputs:
+    shape: rectangle
+    width:
+      value: 400.0
+      unit: mm
+    old_ratio:
+      value: 0.4
+      unit: percent
+    wire_spacing:
+      value: 10.0
+      unit: mm
+    depth:
+      value: 500.0
+      unit: mm
+    stirrup_strength:
+      value: 300.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      ratio:
+        value: 0.78600533
+        unit: percent
+        rel_tol: 1.0e-06
+      added_ratio:
+        value: 0.38600533
+        unit: percent
+        rel_tol: 1.0e-06
+      confined_area:
+        value: 199227.433
+        unit: mm**2
+        rel_tol: 1.0e-06
+      turn_length:
+        value: 1748.49556
+        unit: mm
+        rel_tol: 1.0e-06
+      wire_area:
+        value: 12.5663706
+        unit: mm**2
+        rel_tol: 1.0e-06
+      shape_factor:
+        value: 0.35
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-8610-B1
+  title: Sides at the largest ratio
+  kind: boundary
+  source: Area and length put together from straight parts and corners. GB 50367-2013, 14.2.1.
+  inputs:
+    shape: rectangle
+    width:
+      value: 400.0
+      unit: mm
+    old_ratio:
+      value: 0.4
+      unit: percent
+    wire_spacing:
+      value: 10.0
+      unit: mm
+    depth:
+      value: 600.0
+      unit: mm
+    corner_radius:
+      value: 40.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      ratio:
+        value: 0.90853051
+        unit: percent
+        rel_tol: 1.0e-06
+      added_ratio:
+        value: 0.50853051
+        unit: percent
+        rel_tol: 1.0e-06
+      confined_area:
+        value: 238626.548
+        unit: mm**2
+        rel_tol: 1.0e-06
+      turn_length:
+        value: 1931.32741
+        unit: mm
+        rel_tol: 1.0e-06
+      wire_area:
+        value: 12.5663706
+        unit: mm**2
+        rel_tol: 1.0e-06
+      shape_factor:
+        value: 0.35
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-8610-B2
+  title: Too little wire
+  kind: boundary
+  source: Area and length put together from straight parts and corners. GB 50367-2013, 14.2.1.
+  inputs:
+    shape: square
+    width:
+      value: 400.0
+      unit: mm
+    old_ratio:
+      value: 0.4
+      unit: percent
+    wire_spacing:
+      value: 30.0
+      unit: mm
+    needed_ratio:
+      value: 0.9
+      unit: percent
+  expect:
+    warnings:
+    - too_little
+    results:
+      ratio:
+        value: 0.720070264
+        unit: percent
+        rel_tol: 1.0e-06
+      added_ratio:
+        value: 0.320070264
+        unit: percent
+        rel_tol: 1.0e-06
+      confined_area:
+        value: 159227.433
+        unit: mm**2
+        rel_tol: 1.0e-06
+      turn_length:
+        value: 1548.49556
+        unit: mm
+        rel_tol: 1.0e-06
+      wire_area:
+        value: 12.5663706
+        unit: mm**2
+        rel_tol: 1.0e-06
+      shape_factor:
+        value: 0.55
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 124.987803
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_spacing:
+        value: 19.2042159
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-8610-R1
+  title: Rectangle too long
+  kind: reject
+  source: 1.5 at most.
+  inputs:
+    shape: rectangle
+    width: &id001
+      value: 400.0
+      unit: mm
+    old_ratio: &id002
+      value: 0.4
+      unit: percent
+    wire_spacing: &id003
+      value: 10.0
+      unit: mm
+    depth:
+      value: 620.0
+      unit: mm
+  expect_error: out_of_scope
+- id: R-8610-R2
+  title: Rectangle without the other side
+  kind: reject
+  source: It is needed.
+  inputs:
+    shape: rectangle
+    width: *id001
+    old_ratio: *id002
+    wire_spacing: *id003
+  expect_error: missing_input
+- id: R-8610-R3
+  title: Square with two sides
+  kind: reject
+  source: They must be equal.
+  inputs:
+    shape: square
+    width: *id001
+    old_ratio: *id002
+    wire_spacing: *id003
+    depth:
+      value: 500.0
+      unit: mm
+  expect_error: invalid_value

@@ -1,0 +1,459 @@
+calculation: mechanical/R-2706
+cases:
+- id: R-2706-V1
+  title: Wall beam on two supports
+  kind: hand_calculation
+  source: IS 456:2000, 29 and 32.5, by hand.
+  inputs:
+    clear_span:
+      value: 4.5
+      unit: m
+    centre_span:
+      value: 5.0
+      unit: m
+    height:
+      value: 3500.0
+      unit: mm
+    width:
+      value: 300.0
+      unit: mm
+    span_moment:
+      value: 900.0
+      unit: kN*m
+    spans: simple
+  expect:
+    no_warnings: true
+    results:
+      effective_span:
+        value: 5.0
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 1.42857143
+        unit: '1'
+        rel_tol: 1.0e-06
+      lever_arm:
+        value: 2400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bottom_steel:
+        value: 862.068966
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bottom_zone:
+        value: 625.0
+        unit: mm
+        rel_tol: 1.0e-06
+      vertical_mesh:
+        value: 360.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      horizontal_mesh:
+        value: 600.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: R-2706-V2
+  title: Continuous beam with a hanging load
+  kind: hand_calculation
+  source: IS 456:2000, 29 and 32.5, by hand.
+  inputs:
+    clear_span:
+      value: 5.2
+      unit: m
+    centre_span:
+      value: 6.0
+      unit: m
+    height:
+      value: 3000.0
+      unit: mm
+    width:
+      value: 350.0
+      unit: mm
+    span_moment:
+      value: 700.0
+      unit: kN*m
+    spans: continuous
+    support_moment:
+      value: 980.0
+      unit: kN*m
+    hung_load:
+      value: 60.0
+      unit: kN/m
+    yield_strength:
+      value: 415.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      effective_span:
+        value: 5.98
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 1.99333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      lever_arm:
+        value: 2096.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bottom_steel:
+        value: 924.995058
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bottom_zone:
+        value: 451.0
+        unit: mm
+        rel_tol: 1.0e-06
+      vertical_mesh:
+        value: 420.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      horizontal_mesh:
+        value: 700.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      top_steel:
+        value: 1294.99308
+        unit: mm**2
+        rel_tol: 1.0e-06
+      upper_share:
+        value: 61.6666667
+        unit: percent
+        rel_tol: 1.0e-06
+      upper_steel:
+        value: 798.579067
+        unit: mm**2
+        rel_tol: 1.0e-06
+      upper_zone:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      middle_steel:
+        value: 496.414014
+        unit: mm**2
+        rel_tol: 1.0e-06
+      middle_zone:
+        value: 1800.0
+        unit: mm
+        rel_tol: 1.0e-06
+      hanger_steel:
+        value: 166.181969
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: R-2706-V3
+  title: High continuous wall, plain mesh
+  kind: hand_calculation
+  source: IS 456:2000, 29 and 32.5, by hand.
+  inputs:
+    clear_span:
+      value: 3.0
+      unit: m
+    centre_span:
+      value: 3.4
+      unit: m
+    height:
+      value: 4000.0
+      unit: mm
+    width:
+      value: 250.0
+      unit: mm
+    span_moment:
+      value: 400.0
+      unit: kN*m
+    spans: continuous
+    support_moment:
+      value: 520.0
+      unit: kN*m
+    mesh: other
+  expect:
+    no_warnings: true
+    results:
+      effective_span:
+        value: 3.4
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+      lever_arm:
+        value: 1700.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bottom_steel:
+        value: 540.906018
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bottom_zone:
+        value: 830.0
+        unit: mm
+        rel_tol: 1.0e-06
+      vertical_mesh:
+        value: 375.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      horizontal_mesh:
+        value: 625.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      top_steel:
+        value: 703.177823
+        unit: mm**2
+        rel_tol: 1.0e-06
+      spread_zone:
+        value: 3200.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2706-V4
+  title: High wall on two supports
+  kind: hand_calculation
+  source: IS 456:2000, 29 and 32.5, by hand.
+  inputs:
+    clear_span:
+      value: 3.0
+      unit: m
+    centre_span:
+      value: 3.3
+      unit: m
+    height:
+      value: 4500.0
+      unit: mm
+    width:
+      value: 250.0
+      unit: mm
+    span_moment:
+      value: 380.0
+      unit: kN*m
+    spans: simple
+  expect:
+    no_warnings: true
+    results:
+      effective_span:
+        value: 3.3
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 0.733333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      lever_arm:
+        value: 1980.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bottom_steel:
+        value: 441.193545
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bottom_zone:
+        value: 960.0
+        unit: mm
+        rel_tol: 1.0e-06
+      vertical_mesh:
+        value: 300.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      horizontal_mesh:
+        value: 500.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: R-2706-B1
+  title: Span equal to the height
+  kind: boundary
+  source: IS 456:2000, 29 and 32.5, by hand.
+  inputs:
+    clear_span:
+      value: 3.6
+      unit: m
+    centre_span:
+      value: 4.0
+      unit: m
+    height:
+      value: 4000.0
+      unit: mm
+    width:
+      value: 250.0
+      unit: mm
+    span_moment:
+      value: 500.0
+      unit: kN*m
+    spans: simple
+  expect:
+    no_warnings: true
+    results:
+      effective_span:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      lever_arm:
+        value: 2400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bottom_steel:
+        value: 478.927203
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bottom_zone:
+        value: 800.0
+        unit: mm
+        rel_tol: 1.0e-06
+      vertical_mesh:
+        value: 300.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      horizontal_mesh:
+        value: 500.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: R-2706-B2
+  title: Clear span equal to the height
+  kind: boundary
+  source: IS 456:2000, 29 and 32.5, by hand.
+  inputs:
+    clear_span:
+      value: 4.0
+      unit: m
+    centre_span:
+      value: 4.4
+      unit: m
+    height:
+      value: 4000.0
+      unit: mm
+    width:
+      value: 300.0
+      unit: mm
+    span_moment:
+      value: 500.0
+      unit: kN*m
+    spans: continuous
+    support_moment:
+      value: 650.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      effective_span:
+        value: 4.4
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      lever_arm:
+        value: 2080.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bottom_steel:
+        value: 552.608311
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bottom_zone:
+        value: 780.0
+        unit: mm
+        rel_tol: 1.0e-06
+      vertical_mesh:
+        value: 360.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      horizontal_mesh:
+        value: 600.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      top_steel:
+        value: 718.390805
+        unit: mm**2
+        rel_tol: 1.0e-06
+      upper_share:
+        value: 25.0
+        unit: percent
+        rel_tol: 1.0e-06
+      upper_steel:
+        value: 179.597701
+        unit: mm**2
+        rel_tol: 1.0e-06
+      upper_zone:
+        value: 800.0
+        unit: mm
+        rel_tol: 1.0e-06
+      middle_steel:
+        value: 538.793103
+        unit: mm**2
+        rel_tol: 1.0e-06
+      middle_zone:
+        value: 2400.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2706-R1
+  title: Slender beam
+  kind: reject
+  source: Not a deep beam.
+  inputs:
+    clear_span:
+      value: 6.0
+      unit: m
+    centre_span:
+      value: 6.5
+      unit: m
+    height:
+      value: 3000.0
+      unit: mm
+    width:
+      value: 300.0
+      unit: mm
+    span_moment:
+      value: 900.0
+      unit: kN*m
+    spans: simple
+  expect_error: out_of_scope
+- id: R-2706-R2
+  title: Support moment on a single span
+  kind: reject
+  source: There is none.
+  inputs:
+    clear_span:
+      value: 4.5
+      unit: m
+    centre_span:
+      value: 5.0
+      unit: m
+    height:
+      value: 3500.0
+      unit: mm
+    width:
+      value: 300.0
+      unit: mm
+    span_moment:
+      value: 900.0
+      unit: kN*m
+    spans: simple
+    support_moment:
+      value: 100.0
+      unit: kN*m
+  expect_error: invalid_value
+- id: R-2706-R3
+  title: Centre span below the clear span
+  kind: reject
+  source: It includes the supports.
+  inputs:
+    clear_span:
+      value: 4.5
+      unit: m
+    centre_span:
+      value: 4.4
+      unit: m
+    height:
+      value: 3500.0
+      unit: mm
+    width:
+      value: 300.0
+      unit: mm
+    span_moment:
+      value: 900.0
+      unit: kN*m
+    spans: simple
+  expect_error: invalid_value

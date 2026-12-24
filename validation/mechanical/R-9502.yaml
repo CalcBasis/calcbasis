@@ -1,0 +1,341 @@
+calculation: mechanical/R-9502
+cases:
+- id: R-9502-V1
+  title: Building with walls, stiffness given
+  kind: hand_calculation
+  source: 6.0e9/(100²·200000) = 3.0; F_1 = 1/(1 − 0.14/3) = 1.04895.
+  inputs:
+    system: walls
+    weight:
+      value: 200000.0
+      unit: kN
+    building_height:
+      value: 100.0
+      unit: m
+    bending_stiffness:
+      value: 6000000000.0
+      unit: kN*m**2
+  expect:
+    no_warnings: true
+    results:
+      ratio:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      drift_factor:
+        value: 1.048951
+        unit: '1'
+        rel_tol: 1.0e-06
+      force_factor:
+        value: 1.102941
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 46.66667
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-9502-V2
+  title: Stiffness from the top drift
+  kind: hand_calculation
+  source: JGJ 3-2010, 5.4.1 to 5.4.4; the stiffness by integrating the drift of a cantilever
+  inputs:
+    system: walls
+    weight:
+      value: 300000.0
+      unit: kN
+    building_height:
+      value: 120.0
+      unit: m
+    top_load:
+      value: 60.0
+      unit: kN/m
+    top_drift:
+      value: 45.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      ratio:
+        value: 5.86666668
+        unit: '1'
+        rel_tol: 1.0e-06
+      used_stiffness:
+        value: 25344000000.0
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      stability_limit:
+        value: 1.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      free_limit:
+        value: 2.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 23.8636363
+        unit: percent
+        rel_tol: 1.0e-06
+      drift_factor:
+        value: 1.02444703
+        unit: '1'
+        rel_tol: 1.0e-06
+      force_factor:
+        value: 1.05011933
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-9502-V3
+  title: Storey of a frame
+  kind: hand_calculation
+  source: JGJ 3-2010, 5.4.1 to 5.4.4 by hand.
+  inputs:
+    system: frame
+    weight:
+      value: 60000.0
+      unit: kN
+    storey_shear:
+      value: 3200.0
+      unit: kN
+    storey_drift:
+      value: 6.0
+      unit: mm
+    storey_height:
+      value: 3.6
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      ratio:
+        value: 32.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      storey_stiffness:
+        value: 533333.333
+        unit: kN/m
+        rel_tol: 1.0e-06
+      stability_limit:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      free_limit:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 31.25
+        unit: percent
+        rel_tol: 1.0e-06
+      drift_factor:
+        value: 1.03225806
+        unit: '1'
+        rel_tol: 1.0e-06
+      force_factor:
+        value: 1.06666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-9502-V4
+  title: Tower with second-order effects
+  kind: cross_check
+  source: JGJ 3-2010, 5.4.1 to 5.4.4; the stiffness by integrating the drift of a cantilever
+  inputs:
+    system: walls
+    weight:
+      value: 900000.0
+      unit: kN
+    building_height:
+      value: 180.0
+      unit: m
+    top_load:
+      value: 95.0
+      unit: kN/m
+    top_drift:
+      value: 160.0
+      unit: mm
+  expect:
+    warnings:
+    - second_order
+    results:
+      ratio:
+        value: 1.959375
+        unit: '1'
+        rel_tol: 1.0e-06
+      used_stiffness:
+        value: 57135375100.0
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      stability_limit:
+        value: 1.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      free_limit:
+        value: 2.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 71.4513555
+        unit: percent
+        rel_tol: 1.0e-06
+      drift_factor:
+        value: 1.0769495
+        unit: '1'
+        rel_tol: 1.0e-06
+      force_factor:
+        value: 1.16672869
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-9502-B1
+  title: Frame exactly at the limit for stability
+  kind: boundary
+  source: 'K = 1e6 kN/m: 1e6·3/300000 = 10.'
+  inputs:
+    system: frame
+    weight:
+      value: 300000.0
+      unit: kN
+    storey_shear:
+      value: 5000.0
+      unit: kN
+    storey_drift:
+      value: 5.0
+      unit: mm
+    storey_height:
+      value: 3.0
+      unit: m
+  expect:
+    warnings:
+    - second_order
+    results:
+      ratio:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      storey_stiffness:
+        value: 1000000.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      stability_limit:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      free_limit:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      drift_factor:
+        value: 1.11111111
+        unit: '1'
+        rel_tol: 1.0e-06
+      force_factor:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-9502-B2
+  title: Frame that is not stable
+  kind: boundary
+  source: JGJ 3-2010, 5.4.4.
+  inputs:
+    system: frame
+    weight:
+      value: 400000.0
+      unit: kN
+    storey_shear:
+      value: 5000.0
+      unit: kN
+    storey_drift:
+      value: 5.0
+      unit: mm
+    storey_height:
+      value: 3.0
+      unit: m
+  expect:
+    warnings:
+    - unstable
+    results:
+      ratio:
+        value: 7.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      storey_stiffness:
+        value: 1000000.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      stability_limit:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      free_limit:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 133.333333
+        unit: percent
+        rel_tol: 1.0e-06
+      drift_factor:
+        value: 1.15384615
+        unit: '1'
+        rel_tol: 1.0e-06
+      force_factor:
+        value: 1.36363636
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-9502-R1
+  title: Stiffness given twice
+  kind: reject
+  source: Only one way may be used.
+  inputs:
+    system: walls
+    weight:
+      value: 300000.0
+      unit: kN
+    building_height:
+      value: 120.0
+      unit: m
+    top_load:
+      value: 60.0
+      unit: kN/m
+    top_drift:
+      value: 45.0
+      unit: mm
+    bending_stiffness:
+      value: 6000000000.0
+      unit: kN*m**2
+  expect_error: missing_input
+- id: R-9502-R2
+  title: Frame without a drift
+  kind: reject
+  source: The storey stiffness is missing.
+  inputs:
+    system: frame
+    weight:
+      value: 60000.0
+      unit: kN
+    storey_shear:
+      value: 3200.0
+      unit: kN
+    storey_height:
+      value: 3.6
+      unit: m
+  expect_error: missing_input
+- id: R-9502-R3
+  title: Far too soft
+  kind: reject
+  source: The ratio is below 2.
+  inputs:
+    system: frame
+    weight:
+      value: 4000000.0
+      unit: kN
+    storey_shear:
+      value: 5000.0
+      unit: kN
+    storey_drift:
+      value: 5.0
+      unit: mm
+    storey_height:
+      value: 3.0
+      unit: m
+  expect_error: out_of_scope

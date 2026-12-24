@@ -1,0 +1,592 @@
+calculation: mechanical/R-1102
+cases:
+- id: R-1102-V1
+  title: Slab inside a building
+  kind: hand_calculation
+  source: EN 1992-1-1, 3.1.4 (6) and Annex B.2.
+  inputs:
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    humidity:
+      value: 50.0
+      unit: percent
+    area:
+      value: 200000.0
+      unit: mm**2
+    perimeter:
+      value: 2000.0
+      unit: mm
+    drying_age:
+      value: 7.0
+      unit: day
+    cement_class: normal
+    length:
+      value: 30.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      shrinkage:
+        value: 0.458097459
+        unit: mm/m
+        rel_tol: 1.0e-06
+      drying_shrinkage:
+        value: 0.408097459
+        unit: mm/m
+        rel_tol: 1.0e-06
+      own_shrinkage:
+        value: 0.05
+        unit: mm/m
+        rel_tol: 1.0e-06
+      final_shrinkage:
+        value: 0.459905036
+        unit: mm/m
+        rel_tol: 1.0e-06
+      basic_drying:
+        value: 0.482241219
+        unit: mm/m
+        rel_tol: 1.0e-06
+      notional_size:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      size_factor:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+      drying_share:
+        value: 0.995590253
+        unit: '1'
+        rel_tol: 1.0e-06
+      own_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      shortening:
+        value: 13.7429238
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-1102-V2
+  title: Rapid cement after one year
+  kind: hand_calculation
+  source: EN 1992-1-1, 3.1.4 (6) and Annex B.2.
+  inputs:
+    concrete_strength:
+      value: 50.0
+      unit: MPa
+    humidity:
+      value: 70.0
+      unit: percent
+    area:
+      value: 300000.0
+      unit: mm**2
+    perimeter:
+      value: 2400.0
+      unit: mm
+    drying_age:
+      value: 3.0
+      unit: day
+    cement_class: rapid
+    age:
+      value: 365.0
+      unit: day
+  expect:
+    no_warnings: true
+    results:
+      shrinkage:
+        value: 0.321897553
+        unit: mm/m
+        rel_tol: 1.0e-06
+      drying_shrinkage:
+        value: 0.224088153
+        unit: mm/m
+        rel_tol: 1.0e-06
+      own_shrinkage:
+        value: 0.0978093998
+        unit: mm/m
+        rel_tol: 1.0e-06
+      final_shrinkage:
+        value: 0.421965081
+        unit: mm/m
+        rel_tol: 1.0e-06
+      basic_drying:
+        value: 0.402456352
+        unit: mm/m
+        rel_tol: 1.0e-06
+      notional_size:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+      size_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      drying_share:
+        value: 0.696001418
+        unit: '1'
+        rel_tol: 1.0e-06
+      own_share:
+        value: 0.978093998
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-1102-V3
+  title: Thick wall with slow cement
+  kind: hand_calculation
+  source: EN 1992-1-1, 3.1.4 (6) and Annex B.2.
+  inputs:
+    concrete_strength:
+      value: 35.0
+      unit: MPa
+    humidity:
+      value: 80.0
+      unit: percent
+    area:
+      value: 1000000.0
+      unit: mm**2
+    perimeter:
+      value: 2000.0
+      unit: mm
+    drying_age:
+      value: 14.0
+      unit: day
+    cement_class: slow
+    age:
+      value: 3650.0
+      unit: day
+    length:
+      value: 12.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      shrinkage:
+        value: 0.167504074
+        unit: mm/m
+        rel_tol: 1.0e-06
+      drying_shrinkage:
+        value: 0.105004428
+        unit: mm/m
+        rel_tol: 1.0e-06
+      own_shrinkage:
+        value: 0.0624996466
+        unit: mm/m
+        rel_tol: 1.0e-06
+      final_shrinkage:
+        value: 0.204033928
+        unit: mm/m
+        rel_tol: 1.0e-06
+      basic_drying:
+        value: 0.202191326
+        unit: mm/m
+        rel_tol: 1.0e-06
+      notional_size:
+        value: 1000.0
+        unit: mm
+        rel_tol: 1.0e-06
+      size_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      drying_share:
+        value: 0.741902873
+        unit: '1'
+        rel_tol: 1.0e-06
+      own_share:
+        value: 0.999994345
+        unit: '1'
+        rel_tol: 1.0e-06
+      shortening:
+        value: 2.01004889
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-1102-P1
+  title: Table of the code, f_ck = 20 MPa, 40 % humidity
+  kind: published
+  source: 'EN 1992-1-1, Table 3.2: 0.58. The table is rounded.'
+  inputs:
+    concrete_strength:
+      value: 20.0
+      unit: MPa
+    humidity:
+      value: 40.0
+      unit: percent
+    area:
+      value: 100000.0
+      unit: mm**2
+    perimeter:
+      value: 1000.0
+      unit: mm
+    drying_age:
+      value: 3.0
+      unit: day
+    cement_class: normal
+  expect:
+    no_warnings: true
+    results:
+      basic_drying:
+        value: 0.58
+        unit: mm/m
+        rel_tol: 0.04
+- id: R-1102-P2
+  title: Table of the code, f_ck = 20 MPa, 80 % humidity
+  kind: published
+  source: 'EN 1992-1-1, Table 3.2: 0.30. The table is rounded.'
+  inputs:
+    concrete_strength:
+      value: 20.0
+      unit: MPa
+    humidity:
+      value: 80.0
+      unit: percent
+    area:
+      value: 100000.0
+      unit: mm**2
+    perimeter:
+      value: 1000.0
+      unit: mm
+    drying_age:
+      value: 3.0
+      unit: day
+    cement_class: normal
+  expect:
+    no_warnings: true
+    results:
+      basic_drying:
+        value: 0.3
+        unit: mm/m
+        rel_tol: 0.04
+- id: R-1102-P3
+  title: Table of the code, f_ck = 40 MPa, 40 % humidity
+  kind: published
+  source: 'EN 1992-1-1, Table 3.2: 0.46. The table is rounded.'
+  inputs:
+    concrete_strength:
+      value: 40.0
+      unit: MPa
+    humidity:
+      value: 40.0
+      unit: percent
+    area:
+      value: 100000.0
+      unit: mm**2
+    perimeter:
+      value: 1000.0
+      unit: mm
+    drying_age:
+      value: 3.0
+      unit: day
+    cement_class: normal
+  expect:
+    no_warnings: true
+    results:
+      basic_drying:
+        value: 0.46
+        unit: mm/m
+        rel_tol: 0.04
+- id: R-1102-P4
+  title: Table of the code, f_ck = 40 MPa, 80 % humidity
+  kind: published
+  source: 'EN 1992-1-1, Table 3.2: 0.24. The table is rounded.'
+  inputs:
+    concrete_strength:
+      value: 40.0
+      unit: MPa
+    humidity:
+      value: 80.0
+      unit: percent
+    area:
+      value: 100000.0
+      unit: mm**2
+    perimeter:
+      value: 1000.0
+      unit: mm
+    drying_age:
+      value: 3.0
+      unit: day
+    cement_class: normal
+  expect:
+    no_warnings: true
+    results:
+      basic_drying:
+        value: 0.24
+        unit: mm/m
+        rel_tol: 0.04
+- id: R-1102-P5
+  title: Table of the code, f_ck = 80 MPa, 40 % humidity
+  kind: published
+  source: 'EN 1992-1-1, Table 3.2: 0.28. The table is rounded.'
+  inputs:
+    concrete_strength:
+      value: 80.0
+      unit: MPa
+    humidity:
+      value: 40.0
+      unit: percent
+    area:
+      value: 100000.0
+      unit: mm**2
+    perimeter:
+      value: 1000.0
+      unit: mm
+    drying_age:
+      value: 3.0
+      unit: day
+    cement_class: normal
+  expect:
+    no_warnings: true
+    results:
+      basic_drying:
+        value: 0.28
+        unit: mm/m
+        rel_tol: 0.04
+- id: R-1102-P6
+  title: Table of the code, f_ck = 80 MPa, 80 % humidity
+  kind: published
+  source: 'EN 1992-1-1, Table 3.2: 0.15. The table is rounded.'
+  inputs:
+    concrete_strength:
+      value: 80.0
+      unit: MPa
+    humidity:
+      value: 80.0
+      unit: percent
+    area:
+      value: 100000.0
+      unit: mm**2
+    perimeter:
+      value: 1000.0
+      unit: mm
+    drying_age:
+      value: 3.0
+      unit: day
+    cement_class: normal
+  expect:
+    no_warnings: true
+    results:
+      basic_drying:
+        value: 0.15
+        unit: mm/m
+        rel_tol: 0.04
+- id: R-1102-B1
+  title: Thin member
+  kind: boundary
+  source: 'EN 1992-1-1, 3.1.4 (6) and Annex B.2. h_0 = 100 mm: k_h = 1.'
+  inputs:
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    humidity:
+      value: 60.0
+      unit: percent
+    area:
+      value: 50000.0
+      unit: mm**2
+    perimeter:
+      value: 1000.0
+      unit: mm
+    drying_age:
+      value: 3.0
+      unit: day
+    cement_class: normal
+  expect:
+    no_warnings: true
+    results:
+      shrinkage:
+        value: 0.481412652
+        unit: mm/m
+        rel_tol: 1.0e-06
+      drying_shrinkage:
+        value: 0.431412652
+        unit: mm/m
+        rel_tol: 1.0e-06
+      own_shrinkage:
+        value: 0.05
+        unit: mm/m
+        rel_tol: 1.0e-06
+      final_shrinkage:
+        value: 0.482088132
+        unit: mm/m
+        rel_tol: 1.0e-06
+      basic_drying:
+        value: 0.432088132
+        unit: mm/m
+        rel_tol: 1.0e-06
+      notional_size:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      size_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      drying_share:
+        value: 0.998436706
+        unit: '1'
+        rel_tol: 1.0e-06
+      own_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-1102-B2
+  title: Under water
+  kind: boundary
+  source: EN 1992-1-1, 3.1.4 (6) and Annex B.2. No drying at 100 %.
+  inputs:
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    humidity:
+      value: 100.0
+      unit: percent
+    area:
+      value: 100000.0
+      unit: mm**2
+    perimeter:
+      value: 1000.0
+      unit: mm
+    drying_age:
+      value: 3.0
+      unit: day
+    cement_class: normal
+  expect:
+    no_warnings: true
+    results:
+      shrinkage:
+        value: 0.05
+        unit: mm/m
+        rel_tol: 1.0e-06
+      drying_shrinkage:
+        value: 0.0
+        unit: mm/m
+        abs_tol: 1.0e-09
+      own_shrinkage:
+        value: 0.05
+        unit: mm/m
+        rel_tol: 1.0e-06
+      final_shrinkage:
+        value: 0.05
+        unit: mm/m
+        rel_tol: 1.0e-06
+      basic_drying:
+        value: 0.0
+        unit: mm/m
+        abs_tol: 1.0e-09
+      notional_size:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      size_factor:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+      drying_share:
+        value: 0.99559094
+        unit: '1'
+        rel_tol: 1.0e-06
+      own_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-1102-B3
+  title: End of curing
+  kind: boundary
+  source: EN 1992-1-1, 3.1.4 (6) and Annex B.2. Only the autogenous part is there.
+  inputs:
+    concrete_strength:
+      value: 40.0
+      unit: MPa
+    humidity:
+      value: 50.0
+      unit: percent
+    area:
+      value: 100000.0
+      unit: mm**2
+    perimeter:
+      value: 1000.0
+      unit: mm
+    drying_age:
+      value: 7.0
+      unit: day
+    cement_class: normal
+    age:
+      value: 7.0
+      unit: day
+  expect:
+    no_warnings: true
+    results:
+      shrinkage:
+        value: 0.0308170993
+        unit: mm/m
+        rel_tol: 1.0e-06
+      drying_shrinkage:
+        value: 0.0
+        unit: mm/m
+        abs_tol: 1.0e-09
+      own_shrinkage:
+        value: 0.0308170993
+        unit: mm/m
+        rel_tol: 1.0e-06
+      final_shrinkage:
+        value: 0.438553154
+        unit: mm/m
+        rel_tol: 1.0e-06
+      basic_drying:
+        value: 0.427709593
+        unit: mm/m
+        rel_tol: 1.0e-06
+      notional_size:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      size_factor:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+      drying_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      own_share:
+        value: 0.410894658
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-1102-R1
+  title: Air too dry
+  kind: reject
+  source: Table 3.2 starts at 20 %.
+  inputs:
+    concrete_strength: &id001
+      value: 30.0
+      unit: MPa
+    humidity:
+      value: 10.0
+      unit: percent
+    area: &id002
+      value: 200000.0
+      unit: mm**2
+    perimeter: &id003
+      value: 2000.0
+      unit: mm
+    drying_age: &id004
+      value: 7.0
+      unit: day
+    cement_class: normal
+  expect_error: out_of_scope
+- id: R-1102-R2
+  title: Age before the end of curing
+  kind: reject
+  source: age counts from casting.
+  inputs:
+    concrete_strength: *id001
+    humidity:
+      value: 50.0
+      unit: percent
+    area: *id002
+    perimeter: *id003
+    drying_age: *id004
+    cement_class: normal
+    age:
+      value: 3.0
+      unit: day
+  expect_error: invalid_value

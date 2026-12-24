@@ -1,0 +1,295 @@
+calculation: mechanical/R-1105
+cases:
+- id: R-1105-V1
+  title: Column stress that stays
+  kind: hand_calculation
+  source: Strains added up by hand. The stress that is left follows from the condition that the strain does not change.
+  inputs:
+    elastic_modulus:
+      value: 32000.0
+      unit: MPa
+    creep_coefficient:
+      value: 2.0
+      unit: '1'
+    stress:
+      value: 8.0
+      unit: MPa
+    shrinkage:
+      value: 0.3
+      unit: mm/m
+  expect:
+    no_warnings: true
+    results:
+      effective_modulus:
+        value: 10666.6667
+        unit: MPa
+        rel_tol: 1.0e-06
+      adjusted_modulus:
+        value: 12307.6923
+        unit: MPa
+        rel_tol: 1.0e-06
+      total_strain:
+        value: 1.05
+        unit: mm/m
+        rel_tol: 1.0e-06
+      elastic_strain:
+        value: 0.25
+        unit: mm/m
+        rel_tol: 1.0e-06
+      creep_strain:
+        value: 0.5
+        unit: mm/m
+        rel_tol: 1.0e-06
+      added_strain:
+        value: 0.0
+        unit: mm/m
+        abs_tol: 1.0e-09
+      relaxed_stress:
+        value: 1.84615385
+        unit: MPa
+        rel_tol: 1.0e-06
+      relaxed_share:
+        value: 23.0769231
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-1105-V2
+  title: Prestress that falls over time
+  kind: hand_calculation
+  source: Strains added up by hand. The stress that is left follows from the condition that the strain does not change.
+  inputs:
+    elastic_modulus:
+      value: 35000.0
+      unit: MPa
+    creep_coefficient:
+      value: 1.8
+      unit: '1'
+    stress:
+      value: 10.0
+      unit: MPa
+    added_stress:
+      value: -1.5
+      unit: MPa
+    ageing_factor:
+      value: 0.75
+      unit: '1'
+    shrinkage:
+      value: 0.35
+      unit: mm/m
+  expect:
+    no_warnings: true
+    results:
+      effective_modulus:
+        value: 12500.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      adjusted_modulus:
+        value: 14893.617
+        unit: MPa
+        rel_tol: 1.0e-06
+      total_strain:
+        value: 1.04928571
+        unit: mm/m
+        rel_tol: 1.0e-06
+      elastic_strain:
+        value: 0.285714286
+        unit: mm/m
+        rel_tol: 1.0e-06
+      creep_strain:
+        value: 0.514285714
+        unit: mm/m
+        rel_tol: 1.0e-06
+      added_strain:
+        value: -0.100714286
+        unit: mm/m
+        rel_tol: 1.0e-06
+      relaxed_stress:
+        value: 2.34042553
+        unit: MPa
+        rel_tol: 1.0e-06
+      relaxed_share:
+        value: 23.4042553
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-1105-V3
+  title: Stress that grows later
+  kind: hand_calculation
+  source: Strains added up by hand. The stress that is left follows from the condition that the strain does not change.
+  inputs:
+    elastic_modulus:
+      value: 30000.0
+      unit: MPa
+    creep_coefficient:
+      value: 2.5
+      unit: '1'
+    stress:
+      value: 3.0
+      unit: MPa
+    added_stress:
+      value: 2.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      effective_modulus:
+        value: 8571.42857
+        unit: MPa
+        rel_tol: 1.0e-06
+      adjusted_modulus:
+        value: 10000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      total_strain:
+        value: 0.55
+        unit: mm/m
+        rel_tol: 1.0e-06
+      elastic_strain:
+        value: 0.1
+        unit: mm/m
+        rel_tol: 1.0e-06
+      creep_strain:
+        value: 0.25
+        unit: mm/m
+        rel_tol: 1.0e-06
+      added_strain:
+        value: 0.2
+        unit: mm/m
+        rel_tol: 1.0e-06
+      relaxed_stress:
+        value: 0.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      relaxed_share:
+        value: 16.6666667
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-1105-B1
+  title: No creep
+  kind: boundary
+  source: Strains added up by hand. The stress that is left follows from the condition that the strain does not change.
+  inputs:
+    elastic_modulus:
+      value: 30000.0
+      unit: MPa
+    creep_coefficient:
+      value: 0.0
+      unit: '1'
+    stress:
+      value: 5.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      effective_modulus:
+        value: 30000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      adjusted_modulus:
+        value: 30000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      total_strain:
+        value: 0.166666667
+        unit: mm/m
+        rel_tol: 1.0e-06
+      elastic_strain:
+        value: 0.166666667
+        unit: mm/m
+        rel_tol: 1.0e-06
+      creep_strain:
+        value: 0.0
+        unit: mm/m
+        abs_tol: 1.0e-09
+      added_strain:
+        value: 0.0
+        unit: mm/m
+        abs_tol: 1.0e-09
+      relaxed_stress:
+        value: 5.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      relaxed_share:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-1105-B2
+  title: Ageing coefficient of 1
+  kind: boundary
+  source: Strains added up by hand. The stress that is left follows from the condition that the strain does not change.
+  inputs:
+    elastic_modulus:
+      value: 30000.0
+      unit: MPa
+    creep_coefficient:
+      value: 3.0
+      unit: '1'
+    stress:
+      value: 5.0
+      unit: MPa
+    ageing_factor:
+      value: 1.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      effective_modulus:
+        value: 7500.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      adjusted_modulus:
+        value: 7500.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      total_strain:
+        value: 0.666666667
+        unit: mm/m
+        rel_tol: 1.0e-06
+      elastic_strain:
+        value: 0.166666667
+        unit: mm/m
+        rel_tol: 1.0e-06
+      creep_strain:
+        value: 0.5
+        unit: mm/m
+        rel_tol: 1.0e-06
+      added_strain:
+        value: 0.0
+        unit: mm/m
+        abs_tol: 1.0e-09
+      relaxed_stress:
+        value: 1.25
+        unit: MPa
+        rel_tol: 1.0e-06
+      relaxed_share:
+        value: 25.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-1105-R1
+  title: Ageing coefficient above 1
+  kind: reject
+  source: It cannot be.
+  inputs:
+    elastic_modulus:
+      value: 30000.0
+      unit: MPa
+    creep_coefficient:
+      value: 2.0
+      unit: '1'
+    stress:
+      value: 5.0
+      unit: MPa
+    ageing_factor:
+      value: 1.2
+      unit: '1'
+  expect_error: out_of_scope
+- id: R-1105-R2
+  title: No modulus
+  kind: reject
+  source: It is needed.
+  inputs:
+    creep_coefficient:
+      value: 2.0
+      unit: '1'
+    stress:
+      value: 5.0
+      unit: MPa
+  expect_error: missing_input

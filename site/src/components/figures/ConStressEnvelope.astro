@@ -1,0 +1,16 @@
+---
+/** Envelope of the strength of concrete for two principal stresses. Slots: sa, sb, fc, ft. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 268" role="img" aria-label="Pressure to the right and up. Pressed from two sides, concrete is stronger. A small pull takes much of its strength.">
+  <Defs />
+  <path d="M40 200 H424 M150 262 V10" stroke="#14232b" stroke-width="1.5" />
+  <path d="M130 200 L150 50 C166 34 220 26 270 24 C324 22 330 26 328 80 C326 130 316 184 300 200 L150 220 C142 222 128 214 130 200 Z" fill="#f3ddd3" stroke="#b93a0a" stroke-width="2.5" />
+  <path d="M150 200 L302 48" stroke="#2f6f8f" stroke-width="1.5" stroke-dasharray="6 4" /><circle cx="230" cy="120" r="5" fill="#2f6f8f" /><path d="M150 200 L268 82" stroke="#2f6f8f" stroke-width="2" marker-end="url(#af)" />
+  <circle cx="300" cy="200" r="4" fill="#1c2b33" /><circle cx="150" cy="50" r="4" fill="#1c2b33" /><circle cx="150" cy="220" r="4" fill="#1c2b33" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M150 224 V250 M300 204 V250" /><line x1="152" y1="242" x2="298" y2="242" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.sa} x={392} y={190} /><Sym s={l.sb} x={164} y={20} /><Sym s={l.fc} x={212} y={236} /><Sym s={l.ft} x={108} y={226} /></g>
+</svg>

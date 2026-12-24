@@ -1,0 +1,298 @@
+calculation: mechanical/R-8413
+cases:
+- id: R-8413-V1
+  title: Damp beam, one of four bars bare
+  kind: hand_calculation
+  source: Moment of the pressed strips about the bars, factors read from the tables. EN 1992-1-2, 4.5, 6.2
+  inputs:
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    moisture:
+      value: 4.0
+      unit: percent
+    axis_distance:
+      value: 40.0
+      unit: mm
+    moment:
+      value: 90.0
+      unit: kN*m
+    width:
+      value: 220.0
+      unit: mm
+    effective_depth:
+      value: 450.0
+      unit: mm
+    bar_area:
+      value: 314.2
+      unit: mm**2
+    bars:
+      value: 4.0
+      unit: '1'
+    bar_temperature:
+      value: 500.0
+      unit: degC
+    bare_temperature:
+      value: 750.0
+      unit: degC
+  expect:
+    warnings:
+    - spalling
+    results:
+      moisture_use:
+        value: 133.333333
+        unit: percent
+        rel_tol: 1.0e-06
+      whole_strength:
+        value: 202.367719
+        unit: kN*m
+        rel_tol: 1.0e-06
+      spalled_strength:
+        value: 165.664976
+        unit: kN*m
+        rel_tol: 1.0e-06
+      strength_left:
+        value: 81.8633411
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 54.32651
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-8413-V2
+  title: Dry slab
+  kind: hand_calculation
+  source: Moment of the pressed strips about the bars, factors read from the tables. EN 1992-1-2, 4.5, 6.2
+  inputs:
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    moisture:
+      value: 2.0
+      unit: percent
+    axis_distance:
+      value: 30.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      moisture_use:
+        value: 66.6666667
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-8413-V3
+  title: Thick cover
+  kind: hand_calculation
+  source: Moment of the pressed strips about the bars, factors read from the tables. EN 1992-1-2, 4.5, 6.2
+  inputs:
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    moisture:
+      value: 2.5
+      unit: percent
+    axis_distance:
+      value: 75.0
+      unit: mm
+  expect:
+    warnings:
+    - mesh
+    results:
+      moisture_use:
+        value: 83.3333333
+        unit: percent
+        rel_tol: 1.0e-06
+      mesh_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      mesh_diameter:
+        value: 4.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-8413-V4
+  title: High strength with silica fume
+  kind: hand_calculation
+  source: Moment of the pressed strips about the bars, factors read from the tables. EN 1992-1-2, 4.5, 6.2
+  inputs:
+    concrete_strength:
+      value: 70.0
+      unit: MPa
+    moisture:
+      value: 2.0
+      unit: percent
+    axis_distance:
+      value: 45.0
+      unit: mm
+    silica_fume:
+      value: 8.0
+      unit: percent
+  expect:
+    warnings:
+    - high_strength
+    results:
+      moisture_use:
+        value: 66.6666667
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-8413-V5
+  title: Two bars, moment too large
+  kind: hand_calculation
+  source: Moment of the pressed strips about the bars, factors read from the tables. EN 1992-1-2, 4.5, 6.2
+  inputs:
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    moisture:
+      value: 3.5
+      unit: percent
+    axis_distance:
+      value: 35.0
+      unit: mm
+    moisture_limit:
+      value: 2.5
+      unit: percent
+    moment:
+      value: 80.0
+      unit: kN*m
+    width:
+      value: 200.0
+      unit: mm
+    effective_depth:
+      value: 400.0
+      unit: mm
+    bar_area:
+      value: 314.2
+      unit: mm**2
+    bars:
+      value: 2.0
+      unit: '1'
+    bar_temperature:
+      value: 450.0
+      unit: degC
+    bare_temperature:
+      value: 800.0
+      unit: degC
+  expect:
+    warnings:
+    - spalling
+    - overloaded
+    results:
+      moisture_use:
+        value: 140.0
+        unit: percent
+        rel_tol: 1.0e-06
+      whole_strength:
+        value: 105.338749
+        unit: kN*m
+        rel_tol: 1.0e-06
+      spalled_strength:
+        value: 60.7832992
+        unit: kN*m
+        rel_tol: 1.0e-06
+      strength_left:
+        value: 57.702697
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 131.6151
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-8413-B1
+  title: Moisture just at the limit and a cover of just 70 mm
+  kind: boundary
+  source: Moment of the pressed strips about the bars, factors read from the tables. EN 1992-1-2, 4.5, 6.2
+  inputs:
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    moisture:
+      value: 3.0
+      unit: percent
+    axis_distance:
+      value: 70.0
+      unit: mm
+  expect:
+    warnings:
+    - spalling
+    - mesh
+    results:
+      moisture_use:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      mesh_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      mesh_diameter:
+        value: 4.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-8413-R1
+  title: Bars without an area
+  kind: reject
+  source: All six values belong together.
+  inputs:
+    concrete_strength: &id001
+      value: 30.0
+      unit: MPa
+    moisture: &id002
+      value: 4.0
+      unit: percent
+    axis_distance: &id003
+      value: 40.0
+      unit: mm
+    width: &id004
+      value: 220.0
+      unit: mm
+    effective_depth: &id005
+      value: 450.0
+      unit: mm
+    bars: &id006
+      value: 4.0
+      unit: '1'
+    bar_temperature: &id007
+      value: 500.0
+      unit: degC
+    bare_temperature:
+      value: 750.0
+      unit: degC
+  expect_error: missing_input
+- id: R-8413-R2
+  title: Bare bar cooler than the others
+  kind: reject
+  source: It is the hotter one.
+  inputs:
+    concrete_strength: *id001
+    moisture: *id002
+    axis_distance: *id003
+    width: *id004
+    effective_depth: *id005
+    bar_area:
+      value: 314.2
+      unit: mm**2
+    bars: *id006
+    bar_temperature: *id007
+    bare_temperature:
+      value: 400.0
+      unit: degC
+  expect_error: invalid_value
+- id: R-8413-R3
+  title: Moment without a section
+  kind: reject
+  source: The section is needed.
+  inputs:
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    moisture:
+      value: 2.0
+      unit: percent
+    axis_distance:
+      value: 40.0
+      unit: mm
+    moment:
+      value: 50.0
+      unit: kN*m
+  expect_error: missing_input

@@ -1,0 +1,252 @@
+calculation: mechanical/R-6601
+cases:
+- id: R-6601-V1
+  title: Four bars of 20 mm
+  kind: hand_calculation
+  source: GB/T 50010, Appendix A lists 314.2 mm² and 2.47 kg/m for one bar and 1256 mm² for four.
+  inputs:
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    count:
+      value: 4.0
+      unit: '1'
+    length:
+      value: 6.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      bar_area:
+        value: 314.159265
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bar_mass:
+        value: 2.46615023
+        unit: kg/m
+        rel_tol: 1.0e-06
+      perimeter:
+        value: 62.8318531
+        unit: mm
+        rel_tol: 1.0e-06
+      area:
+        value: 1256.63706
+        unit: mm**2
+        rel_tol: 1.0e-06
+      group_mass:
+        value: 9.86460093
+        unit: kg/m
+        rel_tol: 1.0e-06
+      total_mass:
+        value: 59.1876056
+        unit: kg
+        rel_tol: 1.0e-06
+- id: R-6601-V2
+  title: Slab bars
+  kind: hand_calculation
+  source: GB/T 50010, Appendix A lists 78.5 mm² for 10 mm; 5 bars for each metre.
+  inputs:
+    bar_diameter:
+      value: 10.0
+      unit: mm
+    spacing:
+      value: 200.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      bar_area:
+        value: 78.5398163
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bar_mass:
+        value: 0.616537558
+        unit: kg/m
+        rel_tol: 1.0e-06
+      perimeter:
+        value: 31.4159265
+        unit: mm
+        rel_tol: 1.0e-06
+      area_per_metre:
+        value: 392.699082
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      mass_per_area:
+        value: 3.08268779
+        unit: kg/m**2
+        rel_tol: 1.0e-06
+- id: R-6601-V3
+  title: Number of bars for an area
+  kind: hand_calculation
+  source: 'GB/T 50010, Appendix A lists 490.9 mm² for 25 mm: 1800/490.9 = 3.67.'
+  inputs:
+    bar_diameter:
+      value: 25.0
+      unit: mm
+    needed_area:
+      value: 1800.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      bar_area:
+        value: 490.873852
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bar_mass:
+        value: 3.85335974
+        unit: kg/m
+        rel_tol: 1.0e-06
+      perimeter:
+        value: 78.5398163
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_count:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-6601-V4
+  title: Spacing for an area
+  kind: hand_calculation
+  source: '113.1 mm² each: 1000·113.1/600.'
+  inputs:
+    bar_diameter:
+      value: 12.0
+      unit: mm
+    needed_per_metre:
+      value: 600.0
+      unit: mm**2/m
+  expect:
+    no_warnings: true
+    results:
+      bar_area:
+        value: 113.097336
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bar_mass:
+        value: 0.887814084
+        unit: kg/m
+        rel_tol: 1.0e-06
+      perimeter:
+        value: 37.6991118
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_spacing:
+        value: 188.495559
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-6601-B1
+  title: Area of exactly three bars
+  kind: boundary
+  source: No fourth bar from rounding.
+  inputs:
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    needed_area:
+      value: 603.185789489
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      bar_area:
+        value: 201.06193
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bar_mass:
+        value: 1.57833615
+        unit: kg/m
+        rel_tol: 1.0e-06
+      perimeter:
+        value: 50.2654825
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_count:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-6601-B2
+  title: Length without a number
+  kind: boundary
+  source: One bar counts.
+  inputs:
+    bar_diameter:
+      value: 32.0
+      unit: mm
+    length:
+      value: 12.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      bar_area:
+        value: 804.247719
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bar_mass:
+        value: 6.3133446
+        unit: kg/m
+        rel_tol: 1.0e-06
+      perimeter:
+        value: 100.530965
+        unit: mm
+        rel_tol: 1.0e-06
+      total_mass:
+        value: 75.7601352
+        unit: kg
+        rel_tol: 1.0e-06
+- id: R-6601-B3
+  title: Thinnest usual bar
+  kind: boundary
+  source: GB/T 50010, Appendix A lists 28.3 mm² and 0.222 kg/m.
+  inputs:
+    bar_diameter:
+      value: 6.0
+      unit: mm
+    count:
+      value: 1.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      bar_area:
+        value: 28.2743339
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bar_mass:
+        value: 0.221953521
+        unit: kg/m
+        rel_tol: 1.0e-06
+      perimeter:
+        value: 18.8495559
+        unit: mm
+        rel_tol: 1.0e-06
+      area:
+        value: 28.2743339
+        unit: mm**2
+        rel_tol: 1.0e-06
+      group_mass:
+        value: 0.221953521
+        unit: kg/m
+        rel_tol: 1.0e-06
+- id: R-6601-R1
+  title: Spacing below the diameter
+  kind: reject
+  source: The bars would overlap.
+  inputs:
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    spacing:
+      value: 20.0
+      unit: mm
+  expect_error: invalid_value
+- id: R-6601-R2
+  title: Diameter of zero
+  kind: reject
+  source: A bar has a size.
+  inputs:
+    bar_diameter:
+      value: 0.0
+      unit: mm
+  expect_error: out_of_scope

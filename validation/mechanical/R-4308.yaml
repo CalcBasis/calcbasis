@@ -1,0 +1,463 @@
+calculation: mechanical/R-4308
+cases:
+- id: R-4308-V1
+  title: Frame column at a joint
+  kind: hand_calculation
+  source: Table 6.4.7 read by hand. JGJ 3-2010, 3.10.2 and 3.10.4.
+  inputs:
+    column_kind: frame
+    concrete: C50
+    area:
+      value: 810000.0
+      unit: mm**2
+    axial_ratio:
+      value: 0.55
+      unit: '1'
+    beam_moments:
+      value: 1200.0
+      unit: kN*m
+    moment_share:
+      value: 0.45
+      unit: '1'
+    end_moments:
+      value: 1500.0
+      unit: kN*m
+    clear_height:
+      value: 3.2
+      unit: m
+    gravity_force:
+      value: 8000.0
+      unit: kN
+    quake_force:
+      value: 1500.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      design_moment:
+        value: 907.2
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_factor:
+        value: 1.68
+        unit: '1'
+        rel_tol: 1.0e-06
+      tie_value:
+        value: 0.16
+        unit: '1'
+        rel_tol: 1.0e-06
+      tie_volume:
+        value: 1.02666667
+        unit: percent
+        rel_tol: 1.0e-06
+      least_bar_ratio:
+        value: 1.4
+        unit: percent
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 11340.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      axial_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_axial:
+        value: 9500.0
+        unit: kN
+        rel_tol: 1.0e-06
+      design_shear:
+        value: 787.5
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_factor:
+        value: 1.68
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-4308-V2
+  title: Foot of a transfer column
+  kind: hand_calculation
+  source: Table 6.4.7 read by hand. JGJ 3-2010, 3.10.2 and 3.10.4.
+  inputs:
+    column_kind: transfer
+    concrete: C60
+    area:
+      value: 1440000.0
+      unit: mm**2
+    axial_ratio:
+      value: 0.45
+      unit: '1'
+    end_place: transfer_end
+    combined_moment:
+      value: 1500.0
+      unit: kN*m
+    end_moments:
+      value: 4000.0
+      unit: kN*m
+    clear_height:
+      value: 5.0
+      unit: m
+    gravity_force:
+      value: 14000.0
+      unit: kN
+    quake_force:
+      value: 4000.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      design_moment:
+        value: 2700.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_factor:
+        value: 1.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      tie_value:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      tie_volume:
+        value: 1.6
+        unit: percent
+        rel_tol: 1.0e-06
+      least_bar_ratio:
+        value: 1.6
+        unit: percent
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 23040.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      axial_factor:
+        value: 1.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_axial:
+        value: 21200.0
+        unit: kN
+        rel_tol: 1.0e-06
+      design_shear:
+        value: 1344.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_factor:
+        value: 1.68
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-4308-V3
+  title: Corner column of C70 with spirals
+  kind: hand_calculation
+  source: Table 6.4.7 read by hand. JGJ 3-2010, 3.10.2 and 3.10.4.
+  inputs:
+    column_kind: frame
+    concrete: C70
+    area:
+      value: 1000000.0
+      unit: mm**2
+    axial_ratio:
+      value: 0.65
+      unit: '1'
+    corner: 'yes'
+    tie_form: spiral
+    beam_moments:
+      value: 1000.0
+      unit: kN*m
+    end_moments:
+      value: 1700.0
+      unit: kN*m
+    clear_height:
+      value: 3.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      design_moment:
+        value: 924.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_factor:
+        value: 1.68
+        unit: '1'
+        rel_tol: 1.0e-06
+      tie_value:
+        value: 0.19
+        unit: '1'
+        rel_tol: 1.0e-06
+      tie_volume:
+        value: 1.67833333
+        unit: percent
+        rel_tol: 1.0e-06
+      least_bar_ratio:
+        value: 1.6
+        unit: percent
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 16000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      axial_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_shear:
+        value: 1047.2
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_factor:
+        value: 1.68
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-4308-V4
+  title: Transfer column at an upper joint
+  kind: hand_calculation
+  source: Table 6.4.7 read by hand. JGJ 3-2010, 3.10.2 and 3.10.4.
+  inputs:
+    column_kind: transfer
+    concrete: C50
+    area:
+      value: 1000000.0
+      unit: mm**2
+    axial_ratio:
+      value: 0.25
+      unit: '1'
+    tie_form: spiral
+    beam_moments:
+      value: 900.0
+      unit: kN*m
+    moment_share:
+      value: 0.6
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      design_moment:
+        value: 907.2
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_factor:
+        value: 1.68
+        unit: '1'
+        rel_tol: 1.0e-06
+      tie_value:
+        value: 0.11
+        unit: '1'
+        rel_tol: 1.0e-06
+      tie_volume:
+        value: 1.6
+        unit: percent
+        rel_tol: 1.0e-06
+      least_bar_ratio:
+        value: 1.6
+        unit: percent
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 16000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      axial_factor:
+        value: 1.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-4308-B1
+  title: Low axial force, the least volume counts
+  kind: boundary
+  source: Table 6.4.7 read by hand. JGJ 3-2010, 3.10.2 and 3.10.4.
+  inputs:
+    column_kind: transfer
+    concrete: C30
+    area:
+      value: 1000000.0
+      unit: mm**2
+    axial_ratio:
+      value: 0.2
+      unit: '1'
+    beam_moments:
+      value: 900.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      design_moment:
+        value: 756.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_factor:
+        value: 1.68
+        unit: '1'
+        rel_tol: 1.0e-06
+      tie_value:
+        value: 0.13
+        unit: '1'
+        rel_tol: 1.0e-06
+      tie_volume:
+        value: 1.6
+        unit: percent
+        rel_tol: 1.0e-06
+      least_bar_ratio:
+        value: 1.6
+        unit: percent
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 16000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      axial_factor:
+        value: 1.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-4308-B2
+  title: The load combination governs
+  kind: boundary
+  source: Table 6.4.7 read by hand. JGJ 3-2010, 3.10.2 and 3.10.4.
+  inputs:
+    column_kind: frame
+    concrete: C40
+    area:
+      value: 640000.0
+      unit: mm**2
+    axial_ratio:
+      value: 0.3
+      unit: '1'
+    short_column: 'yes'
+    beam_moments:
+      value: 300.0
+      unit: kN*m
+    combined_moment:
+      value: 400.0
+      unit: kN*m
+  expect:
+    warnings:
+    - combination_governs
+    results:
+      design_moment:
+        value: 400.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_factor:
+        value: 1.68
+        unit: '1'
+        rel_tol: 1.0e-06
+      tie_value:
+        value: 0.12
+        unit: '1'
+        rel_tol: 1.0e-06
+      tie_volume:
+        value: 1.2
+        unit: percent
+        rel_tol: 1.0e-06
+      least_bar_ratio:
+        value: 1.4
+        unit: percent
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 8960.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      axial_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-4308-B3
+  title: End of the table
+  kind: boundary
+  source: Table 6.4.7 read by hand. JGJ 3-2010, 3.10.2 and 3.10.4.
+  inputs:
+    column_kind: frame
+    concrete: C50
+    area:
+      value: 810000.0
+      unit: mm**2
+    axial_ratio:
+      value: 0.9
+      unit: '1'
+    beam_moments:
+      value: 1200.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      design_moment:
+        value: 1008.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_factor:
+        value: 1.68
+        unit: '1'
+        rel_tol: 1.0e-06
+      tie_value:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      tie_volume:
+        value: 1.60416667
+        unit: percent
+        rel_tol: 1.0e-06
+      least_bar_ratio:
+        value: 1.4
+        unit: percent
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 11340.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      axial_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-4308-R1
+  title: Axial force ratio above the table
+  kind: reject
+  source: The table ends at 0.9.
+  inputs:
+    column_kind: frame
+    concrete: C50
+    area: &id001
+      value: 810000.0
+      unit: mm**2
+    axial_ratio:
+      value: 0.95
+      unit: '1'
+    beam_moments: &id002
+      value: 1200.0
+      unit: kN*m
+  expect_error: out_of_scope
+- id: R-4308-R2
+  title: Transfer end of a frame column
+  kind: reject
+  source: Only for transfer columns.
+  inputs:
+    column_kind: frame
+    concrete: C50
+    area: *id001
+    axial_ratio: &id003
+      value: 0.55
+      unit: '1'
+    beam_moments: *id002
+    end_place: transfer_end
+  expect_error: invalid_value
+- id: R-4308-R3
+  title: No moments of the beams
+  kind: reject
+  source: beam_moments is needed.
+  inputs:
+    column_kind: frame
+    concrete: C50
+    area: *id001
+    axial_ratio: *id003
+  expect_error: missing_input
+- id: R-4308-R4
+  title: Axial force with one part only
+  kind: reject
+  source: Both parts are needed.
+  inputs:
+    column_kind: frame
+    concrete: C50
+    area: *id001
+    axial_ratio: *id003
+    beam_moments: *id002
+    gravity_force:
+      value: 8000.0
+      unit: kN
+  expect_error: missing_input

@@ -1,0 +1,341 @@
+calculation: mechanical/R-3103
+cases:
+- id: R-3103-V1
+  title: Slab on three sides, simple supports
+  kind: hand_calculation
+  source: Work of the loads on the bent planes, added up over strips, against the work in the yield lines.
+  inputs:
+    case: free_edge
+    span_strength:
+      value: 12.0
+      unit: kN*m/m
+    free_length:
+      value: 5.0
+      unit: m
+    depth:
+      value: 4.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      collapse_load:
+        value: 7.78618397
+        unit: kPa
+        rel_tol: 1.0e-05
+      middle_line_load:
+        value: 7.78618397
+        unit: kPa
+        rel_tol: 1.0e-05
+      middle_line_start:
+        value: 3.04091246
+        unit: m
+        rel_tol: 0.002
+      corner_line_load:
+        value: 8.0
+        unit: kPa
+        rel_tol: 1.0e-05
+      corner_line_end:
+        value: 2.39999999
+        unit: m
+        rel_tol: 0.002
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-3103-V2
+  title: Wide slab with fixed sides and base
+  kind: hand_calculation
+  source: Work of the loads on the bent planes, added up over strips, against the work in the yield lines.
+  inputs:
+    case: free_edge
+    span_strength:
+      value: 10.0
+      unit: kN*m/m
+    free_length:
+      value: 8.0
+      unit: m
+    depth:
+      value: 3.0
+      unit: m
+    support_strength:
+      value: 14.0
+      unit: kN*m/m
+    base_strength:
+      value: 14.0
+      unit: kN*m/m
+    given_even_load:
+      value: 6.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      collapse_load:
+        value: 11.6770163
+        unit: kPa
+        rel_tol: 1.0e-05
+      middle_line_load:
+        value: 12.5
+        unit: kPa
+        rel_tol: 1.0e-05
+      middle_line_start:
+        value: 3.0
+        unit: m
+        rel_tol: 0.002
+      corner_line_load:
+        value: 11.6770163
+        unit: kPa
+        rel_tol: 1.0e-05
+      corner_line_end:
+        value: 2.80180546
+        unit: m
+        rel_tol: 0.002
+      governing:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 51.3829889
+        unit: percent
+        rel_tol: 1.0e-05
+- id: R-3103-V3
+  title: Railing load along the free edge
+  kind: hand_calculation
+  source: Work of the loads on the bent planes, added up over strips, against the work in the yield lines.
+  inputs:
+    case: free_edge
+    span_strength:
+      value: 9.0
+      unit: kN*m/m
+    free_length:
+      value: 4.0
+      unit: m
+    depth:
+      value: 3.0
+      unit: m
+    support_strength:
+      value: 12.0
+      unit: kN*m/m
+    base_strength:
+      value: 6.0
+      unit: kN*m/m
+    edge_load:
+      value: 4.0
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      collapse_load:
+        value: 18.1475139
+        unit: kPa
+        rel_tol: 1.0e-05
+      middle_line_load:
+        value: 18.1475139
+        unit: kPa
+        rel_tol: 1.0e-05
+      middle_line_start:
+        value: 2.22696138
+        unit: m
+        rel_tol: 0.002
+      corner_line_load:
+        value: 18.75
+        unit: kPa
+        rel_tol: 1.0e-05
+      corner_line_end:
+        value: 2.0
+        unit: m
+        rel_tol: 0.002
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-3103-V4
+  title: Load on a circle inside a slab
+  kind: hand_calculation
+  source: Cone, integral over the patch.
+  inputs:
+    case: single_load
+    span_strength:
+      value: 20.0
+      unit: kN*m/m
+    support_strength:
+      value: 25.0
+      unit: kN*m/m
+    patch_radius:
+      value: 0.2
+      unit: m
+    fan_radius:
+      value: 2.0
+      unit: m
+    given_force:
+      value: 200.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      collapse_force:
+        value: 302.939292
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 66.0198282
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-3103-B1
+  title: 'Point load without top bars: 2·π·m'
+  kind: boundary
+  source: Limit of the cone.
+  inputs:
+    case: single_load
+    span_strength:
+      value: 20.0
+      unit: kN*m/m
+  expect:
+    no_warnings: true
+    results:
+      collapse_force:
+        value: 125.663706
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-3103-B2
+  title: Load above the collapse load
+  kind: boundary
+  source: Work of the loads on the bent planes, added up over strips, against the work in the yield lines.
+  inputs:
+    case: free_edge
+    span_strength:
+      value: 12.0
+      unit: kN*m/m
+    free_length:
+      value: 5.0
+      unit: m
+    depth:
+      value: 4.0
+      unit: m
+    given_even_load:
+      value: 30.0
+      unit: kPa
+  expect:
+    warnings:
+    - overloaded
+    results:
+      collapse_load:
+        value: 7.78618397
+        unit: kPa
+        rel_tol: 1.0e-05
+      middle_line_load:
+        value: 7.78618397
+        unit: kPa
+        rel_tol: 1.0e-05
+      middle_line_start:
+        value: 3.04091246
+        unit: m
+        rel_tol: 0.002
+      corner_line_load:
+        value: 8.0
+        unit: kPa
+        rel_tol: 1.0e-05
+      corner_line_end:
+        value: 2.39999999
+        unit: m
+        rel_tol: 0.002
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 385.297857
+        unit: percent
+        rel_tol: 1.0e-05
+- id: R-3103-B3
+  title: Deep narrow slab
+  kind: boundary
+  source: Work of the loads on the bent planes, added up over strips, against the work in the yield lines.
+  inputs:
+    case: free_edge
+    span_strength:
+      value: 12.0
+      unit: kN*m/m
+    free_length:
+      value: 3.0
+      unit: m
+    depth:
+      value: 7.0
+      unit: m
+    support_strength:
+      value: 8.0
+      unit: kN*m/m
+  expect:
+    no_warnings: true
+    results:
+      collapse_load:
+        value: 22.7543915
+        unit: kPa
+        rel_tol: 1.0e-05
+      middle_line_load:
+        value: 22.7543915
+        unit: kPa
+        rel_tol: 1.0e-05
+      middle_line_start:
+        value: 2.29645537
+        unit: m
+        rel_tol: 0.002
+      corner_line_load:
+        value: 27.8911565
+        unit: kPa
+        rel_tol: 1.0e-05
+      corner_line_end:
+        value: 1.5
+        unit: m
+        rel_tol: 0.002
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-3103-R1
+  title: Edge load alone too heavy
+  kind: reject
+  source: No room is left for an even load.
+  inputs:
+    case: free_edge
+    span_strength:
+      value: 12.0
+      unit: kN*m/m
+    free_length:
+      value: 5.0
+      unit: m
+    depth:
+      value: 4.0
+      unit: m
+    edge_load:
+      value: 200.0
+      unit: kN/m
+  expect_error: out_of_scope
+- id: R-3103-R2
+  title: Patch as large as the cone
+  kind: reject
+  source: The patch must be smaller.
+  inputs:
+    case: single_load
+    span_strength:
+      value: 20.0
+      unit: kN*m/m
+    patch_radius:
+      value: 1.0
+      unit: m
+    fan_radius:
+      value: 0.8
+      unit: m
+  expect_error: invalid_value
+- id: R-3103-R3
+  title: Free edge without depth
+  kind: reject
+  source: Both lengths are needed.
+  inputs:
+    case: free_edge
+    span_strength:
+      value: 12.0
+      unit: kN*m/m
+    free_length:
+      value: 5.0
+      unit: m
+  expect_error: missing_input

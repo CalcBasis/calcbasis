@@ -1,0 +1,472 @@
+calculation: mechanical/R-5408
+cases:
+- id: R-5408-V1
+  title: One outrigger at the middle
+  kind: hand_calculation
+  source: 'Moments of the core integrated numerically, best level searched with scipy. Statics. '
+  inputs:
+    height:
+      value: 200.0
+      unit: m
+    wind_load:
+      value: 60.0
+      unit: kN/m
+    core_modulus:
+      value: 36.0
+      unit: GPa
+    core_inertia:
+      value: 900.0
+      unit: m**4
+    column_modulus:
+      value: 36.0
+      unit: GPa
+    column_area:
+      value: 4.0
+      unit: m**2
+    column_distance:
+      value: 40.0
+      unit: m
+    upper_level:
+      value: 100.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      sway:
+        value: 117.434508
+        unit: mm
+        rel_tol: 1.0e-05
+      free_sway:
+        value: 370.37037
+        unit: mm
+        rel_tol: 1.0e-05
+      sway_saving:
+        value: 68.2926829
+        unit: percent
+        rel_tol: 1.0e-05
+      sway_ratio:
+        value: 1703.07692
+        unit: '1'
+        rel_tol: 1.0e-05
+      upper_moment:
+        value: 546341.463
+        unit: kN*m
+        rel_tol: 1.0e-05
+      base_moment:
+        value: 653658.537
+        unit: kN*m
+        rel_tol: 1.0e-05
+      free_base_moment:
+        value: 1200000.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      largest_core_moment:
+        value: 653658.537
+        unit: kN*m
+        rel_tol: 1.0e-05
+      column_force:
+        value: 13658.5366
+        unit: kN
+        rel_tol: 1.0e-05
+      upper_column_force:
+        value: 13658.5366
+        unit: kN
+        rel_tol: 1.0e-05
+      best_level:
+        value: 108.917993
+        unit: m
+        rel_tol: 1.0e-05
+      best_sway:
+        value: 116.38524
+        unit: mm
+        rel_tol: 1.0e-05
+- id: R-5408-V2
+  title: Two outriggers
+  kind: hand_calculation
+  source: 'Moments of the core integrated numerically, best level searched with scipy. Statics. '
+  inputs:
+    height:
+      value: 240.0
+      unit: m
+    wind_load:
+      value: 70.0
+      unit: kN/m
+    core_modulus:
+      value: 38.0
+      unit: GPa
+    core_inertia:
+      value: 1500.0
+      unit: m**4
+    column_modulus:
+      value: 38.0
+      unit: GPa
+    column_area:
+      value: 6.0
+      unit: m**2
+    column_distance:
+      value: 45.0
+      unit: m
+    upper_level:
+      value: 170.0
+      unit: m
+    lower_level:
+      value: 90.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      sway:
+        value: 120.098059
+        unit: mm
+        rel_tol: 1.0e-05
+      free_sway:
+        value: 509.305263
+        unit: mm
+        rel_tol: 1.0e-05
+      sway_saving:
+        value: 76.4192386
+        unit: percent
+        rel_tol: 1.0e-05
+      sway_ratio:
+        value: 1998.36702
+        unit: '1'
+        rel_tol: 1.0e-05
+      upper_moment:
+        value: 354608.911
+        unit: kN*m
+        rel_tol: 1.0e-05
+      base_moment:
+        value: 929717.822
+        unit: kN*m
+        rel_tol: 1.0e-05
+      free_base_moment:
+        value: 2016000.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      largest_core_moment:
+        value: 929717.822
+        unit: kN*m
+        rel_tol: 1.0e-05
+      column_force:
+        value: 24139.604
+        unit: kN
+        rel_tol: 1.0e-05
+      upper_column_force:
+        value: 7880.19802
+        unit: kN
+        rel_tol: 1.0e-05
+      best_level:
+        value: 130.70159
+        unit: m
+        rel_tol: 1.0e-05
+      best_sway:
+        value: 150.426514
+        unit: mm
+        rel_tol: 1.0e-05
+      lower_moment:
+        value: 731673.267
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: R-5408-V3
+  title: Wind as a triangle, soft outriggers
+  kind: hand_calculation
+  source: 'Moments of the core integrated numerically, best level searched with scipy. Statics. '
+  inputs:
+    height:
+      value: 200.0
+      unit: m
+    wind_load:
+      value: 90.0
+      unit: kN/m
+    core_modulus:
+      value: 36.0
+      unit: GPa
+    core_inertia:
+      value: 900.0
+      unit: m**4
+    column_modulus:
+      value: 36.0
+      unit: GPa
+    column_area:
+      value: 4.0
+      unit: m**2
+    column_distance:
+      value: 40.0
+      unit: m
+    upper_level:
+      value: 130.0
+      unit: m
+    lower_level:
+      value: 65.0
+      unit: m
+    outrigger_softness:
+      value: 2.0e-09
+      unit: rad/(kN*m)
+    load_shape: triangle
+  expect:
+    no_warnings: true
+    results:
+      sway:
+        value: 173.51367
+        unit: mm
+        rel_tol: 1.0e-05
+      free_sway:
+        value: 407.407407
+        unit: mm
+        rel_tol: 1.0e-05
+      sway_saving:
+        value: 57.410281
+        unit: percent
+        rel_tol: 1.0e-05
+      sway_ratio:
+        value: 1152.64693
+        unit: '1'
+        rel_tol: 1.0e-05
+      upper_moment:
+        value: 281491.73
+        unit: kN*m
+        rel_tol: 1.0e-05
+      base_moment:
+        value: 676214.151
+        unit: kN*m
+        rel_tol: 1.0e-05
+      free_base_moment:
+        value: 1200000.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      largest_core_moment:
+        value: 676214.151
+        unit: kN*m
+        rel_tol: 1.0e-05
+      column_force:
+        value: 13094.6462
+        unit: kN
+        rel_tol: 1.0e-05
+      upper_column_force:
+        value: 7037.29325
+        unit: kN
+        rel_tol: 1.0e-05
+      best_level:
+        value: 137.131301
+        unit: m
+        rel_tol: 1.0e-05
+      best_sway:
+        value: 207.17622
+        unit: mm
+        rel_tol: 1.0e-05
+      lower_moment:
+        value: 242294.12
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: R-5408-V4
+  title: Soft outrigger
+  kind: hand_calculation
+  source: 'Moments of the core integrated numerically, best level searched with scipy. Statics. '
+  inputs:
+    height:
+      value: 180.0
+      unit: m
+    wind_load:
+      value: 50.0
+      unit: kN/m
+    core_modulus:
+      value: 34.5
+      unit: GPa
+    core_inertia:
+      value: 600.0
+      unit: m**4
+    column_modulus:
+      value: 34.5
+      unit: GPa
+    column_area:
+      value: 3.0
+      unit: m**2
+    column_distance:
+      value: 36.0
+      unit: m
+    upper_level:
+      value: 110.0
+      unit: m
+    outrigger_softness:
+      value: 5.0e-09
+      unit: rad/(kN*m)
+  expect:
+    no_warnings: true
+    results:
+      sway:
+        value: 194.168558
+        unit: mm
+        rel_tol: 1.0e-05
+      free_sway:
+        value: 316.956522
+        unit: mm
+        rel_tol: 1.0e-05
+      sway_saving:
+        value: 38.7396867
+        unit: percent
+        rel_tol: 1.0e-05
+      sway_ratio:
+        value: 927.029595
+        unit: '1'
+        rel_tol: 1.0e-05
+      upper_moment:
+        value: 184851.698
+        unit: kN*m
+        rel_tol: 1.0e-05
+      base_moment:
+        value: 625148.302
+        unit: kN*m
+        rel_tol: 1.0e-05
+      free_base_moment:
+        value: 810000.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      largest_core_moment:
+        value: 625148.302
+        unit: kN*m
+        rel_tol: 1.0e-05
+      column_force:
+        value: 5134.76938
+        unit: kN
+        rel_tol: 1.0e-05
+      upper_column_force:
+        value: 5134.76938
+        unit: kN
+        rel_tol: 1.0e-05
+      best_level:
+        value: 128.878076
+        unit: m
+        rel_tol: 1.0e-05
+      best_sway:
+        value: 191.418741
+        unit: mm
+        rel_tol: 1.0e-05
+- id: R-5408-B1
+  title: Outrigger at the top
+  kind: boundary
+  source: 'Moments of the core integrated numerically, best level searched with scipy. Statics. '
+  inputs:
+    height:
+      value: 200.0
+      unit: m
+    wind_load:
+      value: 60.0
+      unit: kN/m
+    core_modulus:
+      value: 36.0
+      unit: GPa
+    core_inertia:
+      value: 900.0
+      unit: m**4
+    column_modulus:
+      value: 36.0
+      unit: GPa
+    column_area:
+      value: 4.0
+      unit: m**2
+    column_distance:
+      value: 40.0
+      unit: m
+    upper_level:
+      value: 200.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      sway:
+        value: 177.657332
+        unit: mm
+        rel_tol: 1.0e-05
+      free_sway:
+        value: 370.37037
+        unit: mm
+        rel_tol: 1.0e-05
+      sway_saving:
+        value: 52.0325203
+        unit: percent
+        rel_tol: 1.0e-05
+      sway_ratio:
+        value: 1125.76271
+        unit: '1'
+        rel_tol: 1.0e-05
+      upper_moment:
+        value: 312195.122
+        unit: kN*m
+        rel_tol: 1.0e-05
+      base_moment:
+        value: 887804.878
+        unit: kN*m
+        rel_tol: 1.0e-05
+      free_base_moment:
+        value: 1200000.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      largest_core_moment:
+        value: 887804.878
+        unit: kN*m
+        rel_tol: 1.0e-05
+      column_force:
+        value: 7804.87805
+        unit: kN
+        rel_tol: 1.0e-05
+      upper_column_force:
+        value: 7804.87805
+        unit: kN
+        rel_tol: 1.0e-05
+      best_level:
+        value: 108.917993
+        unit: m
+        rel_tol: 1.0e-05
+      best_sway:
+        value: 116.38524
+        unit: mm
+        rel_tol: 1.0e-05
+- id: R-5408-R1
+  title: Outrigger above the roof
+  kind: reject
+  source: It must be in the building.
+  inputs:
+    height: &id001
+      value: 200.0
+      unit: m
+    wind_load: &id002
+      value: 60.0
+      unit: kN/m
+    core_modulus: &id003
+      value: 36.0
+      unit: GPa
+    core_inertia: &id004
+      value: 900.0
+      unit: m**4
+    column_modulus: &id005
+      value: 36.0
+      unit: GPa
+    column_area: &id006
+      value: 4.0
+      unit: m**2
+    column_distance: &id007
+      value: 40.0
+      unit: m
+    upper_level:
+      value: 210.0
+      unit: m
+  expect_error: invalid_value
+- id: R-5408-R2
+  title: Levels in the wrong order
+  kind: reject
+  source: The lower one comes second.
+  inputs:
+    height: *id001
+    wind_load: *id002
+    core_modulus: *id003
+    core_inertia: *id004
+    column_modulus: *id005
+    column_area: *id006
+    column_distance: *id007
+    upper_level:
+      value: 100.0
+      unit: m
+    lower_level:
+      value: 120.0
+      unit: m
+  expect_error: invalid_value

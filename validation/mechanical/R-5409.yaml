@@ -1,0 +1,226 @@
+calculation: mechanical/R-5409
+cases:
+- id: R-5409-V1
+  title: Column with a moderate earthquake
+  kind: hand_calculation
+  source: Hand calculation. JGJ 3-2010, 10.4.4 to 10.4.6, 3.11.3; GB 55008-2021, 4.4.13
+  inputs:
+    size:
+      value: 800.0
+      unit: mm
+    member: column
+    seismic: 'yes'
+    concrete: C40
+    gravity_effect:
+      value: 250.0
+      unit: kN*m
+    horizontal_effect:
+      value: 900.0
+      unit: kN*m
+    vertical_effect:
+      value: 100.0
+      unit: kN*m
+    strength:
+      value: 1300.0
+      unit: kN*m
+  expect:
+    warnings:
+    - grade_up
+    results:
+      least_size:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      total_effect:
+        value: 1190.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 91.5384615
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-5409-V2
+  title: Wall with enough bars
+  kind: hand_calculation
+  source: Hand calculation. JGJ 3-2010, 10.4.4 to 10.4.6, 3.11.3; GB 55008-2021, 4.4.13
+  inputs:
+    size:
+      value: 300.0
+      unit: mm
+    member: wall
+    seismic: 'yes'
+    concrete: C40
+    horizontal_bars:
+      value: 1570.0
+      unit: mm**2/m
+    vertical_bars:
+      value: 1570.0
+      unit: mm**2/m
+  expect:
+    warnings:
+    - grade_up
+    - cross_wall
+    results:
+      least_size:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_ratio:
+        value: 0.5
+        unit: percent
+        rel_tol: 1.0e-06
+      least_bars:
+        value: 1500.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 95.5414013
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-5409-V3
+  title: Wall without earthquakes
+  kind: hand_calculation
+  source: Hand calculation. JGJ 3-2010, 10.4.4 to 10.4.6, 3.11.3; GB 55008-2021, 4.4.13
+  inputs:
+    size:
+      value: 220.0
+      unit: mm
+    member: wall
+    seismic: 'no'
+    concrete: C30
+    horizontal_bars:
+      value: 700.0
+      unit: mm**2/m
+    vertical_bars:
+      value: 785.0
+      unit: mm**2/m
+  expect:
+    warnings:
+    - cross_wall
+    results:
+      least_size:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_ratio:
+        value: 0.3
+        unit: percent
+        rel_tol: 1.0e-06
+      least_bars:
+        value: 660.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 94.2857143
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-5409-V4
+  title: Column too small
+  kind: hand_calculation
+  source: Hand calculation. JGJ 3-2010, 10.4.4 to 10.4.6, 3.11.3; GB 55008-2021, 4.4.13
+  inputs:
+    size:
+      value: 500.0
+      unit: mm
+    member: column
+    seismic: 'yes'
+    concrete: C35
+  expect:
+    warnings:
+    - grade_up
+    - too_weak
+    results:
+      least_size:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 120.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-5409-B1
+  title: Thinnest wall with C30
+  kind: boundary
+  source: Hand calculation. JGJ 3-2010, 10.4.4 to 10.4.6, 3.11.3; GB 55008-2021, 4.4.13
+  inputs:
+    size:
+      value: 250.0
+      unit: mm
+    member: wall
+    seismic: 'yes'
+    concrete: C30
+    horizontal_bars:
+      value: 1250.0
+      unit: mm**2/m
+    vertical_bars:
+      value: 1250.0
+      unit: mm**2/m
+  expect:
+    warnings:
+    - grade_up
+    - cross_wall
+    results:
+      least_size:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_ratio:
+        value: 0.5
+        unit: percent
+        rel_tol: 1.0e-06
+      least_bars:
+        value: 1250.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-5409-R1
+  title: Concrete below C30
+  kind: reject
+  source: The code asks for C30.
+  inputs:
+    size:
+      value: 300.0
+      unit: mm
+    member: wall
+    seismic: 'yes'
+    concrete: C25
+  expect_error: out_of_scope
+- id: R-5409-R2
+  title: Strength without the effects
+  kind: reject
+  source: All three are needed.
+  inputs:
+    size:
+      value: 800.0
+      unit: mm
+    member: column
+    seismic: 'yes'
+    concrete: C40
+    strength:
+      value: 1300.0
+      unit: kN*m
+  expect_error: missing_input
+- id: R-5409-R3
+  title: Earthquake effects without earthquake design
+  kind: reject
+  source: They do not fit.
+  inputs:
+    size:
+      value: 800.0
+      unit: mm
+    member: column
+    seismic: 'no'
+    concrete: C40
+    gravity_effect:
+      value: 1.0
+      unit: kN*m
+    horizontal_effect:
+      value: 1.0
+      unit: kN*m
+    strength:
+      value: 5.0
+      unit: kN*m
+  expect_error: invalid_value

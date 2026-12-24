@@ -1,0 +1,549 @@
+calculation: mechanical/R-2607
+cases:
+- id: R-2607-V1
+  title: Simple beam, half of the bars cut
+  kind: hand_calculation
+  source: Moment line of an even load, lengths by hand. ACI 318-95, 12.10 to 12.12.
+  inputs:
+    bars: span
+    span:
+      value: 8.0
+      unit: m
+    effective_depth:
+      value: 540.0
+      unit: mm
+    bar_diameter:
+      value: 25.4
+      unit: mm
+    development_length:
+      value: 1200.0
+      unit: mm
+    continuing_share:
+      value: 50.0
+      unit: percent
+    member: simple
+    pressed_ends: 'yes'
+    end_embedment:
+      value: 150.0
+      unit: mm
+    nominal_moment:
+      value: 250.0
+      unit: kN*m
+    support_shear:
+      value: 180.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      extension:
+        value: 540.0
+        unit: mm
+        rel_tol: 1.0e-06
+      continuing_length:
+        value: 1200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_share:
+        value: 33.3333333
+        unit: percent
+        rel_tol: 1.0e-06
+      support_length:
+        value: 152.4
+        unit: mm
+        rel_tol: 1.0e-06
+      cutoff_distance:
+        value: 2828.42712
+        unit: mm
+        rel_tol: 1.0e-06
+      half_length:
+        value: 3368.42712
+        unit: mm
+        rel_tol: 1.0e-06
+      length_limit:
+        value: 1955.55556
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 61.3636364
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2607-V2
+  title: Top bars over an inner support
+  kind: hand_calculation
+  source: Moment line of an even load, lengths by hand. ACI 318-95, 12.10 to 12.12.
+  inputs:
+    bars: support
+    span:
+      value: 9.0
+      unit: m
+    effective_depth:
+      value: 600.0
+      unit: mm
+    bar_diameter:
+      value: 28.6
+      unit: mm
+    development_length:
+      value: 1400.0
+      unit: mm
+    continuing_share:
+      value: 40.0
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      extension:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      continuing_length:
+        value: 1400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_share:
+        value: 33.3333333
+        unit: percent
+        rel_tol: 1.0e-06
+      inflection_extension:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2607-V3
+  title: Continuous beam at the point of zero moment
+  kind: hand_calculation
+  source: Moment line of an even load, lengths by hand. ACI 318-95, 12.10 to 12.12.
+  inputs:
+    bars: span
+    span:
+      value: 7.5
+      unit: m
+    effective_depth:
+      value: 480.0
+      unit: mm
+    bar_diameter:
+      value: 22.2
+      unit: mm
+    development_length:
+      value: 900.0
+      unit: mm
+    continuing_share:
+      value: 30.0
+      unit: percent
+    member: continuous
+    place: inflection
+    end_embedment:
+      value: 700.0
+      unit: mm
+    nominal_moment:
+      value: 210.0
+      unit: kN*m
+    support_shear:
+      value: 190.0
+      unit: kN
+    shear_use:
+      value: 60.0
+      unit: percent
+    width:
+      value: 300.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      extension:
+        value: 480.0
+        unit: mm
+        rel_tol: 1.0e-06
+      continuing_length:
+        value: 900.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_share:
+        value: 25.0
+        unit: percent
+        rel_tol: 1.0e-06
+      support_length:
+        value: 152.4
+        unit: mm
+        rel_tol: 1.0e-06
+      length_limit:
+        value: 1585.26316
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 56.7729084
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_shear_use:
+        value: 66.6666667
+        unit: percent
+        rel_tol: 1.0e-06
+      extra_spacing:
+        value: 85.7142857
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_zone:
+        value: 360.0
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_stirrups:
+        value: 299.98944
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: R-2607-V4
+  title: Cut in the tension zone with spare bars
+  kind: hand_calculation
+  source: Moment line of an even load, lengths by hand. ACI 318-95, 12.10 to 12.12.
+  inputs:
+    bars: support
+    span:
+      value: 6.0
+      unit: m
+    effective_depth:
+      value: 450.0
+      unit: mm
+    bar_diameter:
+      value: 19.1
+      unit: mm
+    development_length:
+      value: 700.0
+      unit: mm
+    continuing_share:
+      value: 50.0
+      unit: percent
+    shear_use:
+      value: 74.0
+      unit: percent
+    moment_use:
+      value: 50.0
+      unit: percent
+    width:
+      value: 350.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      extension:
+        value: 450.0
+        unit: mm
+        rel_tol: 1.0e-06
+      continuing_length:
+        value: 700.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_share:
+        value: 33.3333333
+        unit: percent
+        rel_tol: 1.0e-06
+      inflection_extension:
+        value: 450.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_shear_use:
+        value: 75.0
+        unit: percent
+        rel_tol: 1.0e-06
+      extra_spacing:
+        value: 112.5
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_zone:
+        value: 337.5
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_stirrups:
+        value: 349.98768
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: R-2607-B1
+  title: Shear just at two thirds of the strength
+  kind: boundary
+  source: Moment line of an even load, lengths by hand. ACI 318-95, 12.10 to 12.12.
+  inputs:
+    bars: span
+    span:
+      value: 7.0
+      unit: m
+    effective_depth:
+      value: 500.0
+      unit: mm
+    bar_diameter:
+      value: 43.0
+      unit: mm
+    development_length:
+      value: 2000.0
+      unit: mm
+    continuing_share:
+      value: 50.0
+      unit: percent
+    member: continuous
+    shear_use:
+      value: 66.6666666667
+      unit: percent
+    moment_use:
+      value: 40.0
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      extension:
+        value: 516.0
+        unit: mm
+        rel_tol: 1.0e-06
+      continuing_length:
+        value: 2000.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_share:
+        value: 25.0
+        unit: percent
+        rel_tol: 1.0e-06
+      support_length:
+        value: 152.4
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_shear_use:
+        value: 66.6666667
+        unit: percent
+        rel_tol: 1.0e-06
+      extra_spacing:
+        value: 125.0
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_zone:
+        value: 375.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2607-B2
+  title: One third of the bars into a simple support
+  kind: boundary
+  source: Moment line of an even load, lengths by hand. ACI 318-95, 12.10 to 12.12.
+  inputs:
+    bars: span
+    span:
+      value: 10.0
+      unit: m
+    effective_depth:
+      value: 700.0
+      unit: mm
+    bar_diameter:
+      value: 22.2
+      unit: mm
+    development_length:
+      value: 900.0
+      unit: mm
+    continuing_share:
+      value: 33.3333333333
+      unit: percent
+    member: simple
+    end_embedment:
+      value: 300.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      extension:
+        value: 700.0
+        unit: mm
+        rel_tol: 1.0e-06
+      continuing_length:
+        value: 900.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_share:
+        value: 33.3333333
+        unit: percent
+        rel_tol: 1.0e-06
+      support_length:
+        value: 152.4
+        unit: mm
+        rel_tol: 1.0e-06
+      cutoff_distance:
+        value: 4082.4829
+        unit: mm
+        rel_tol: 1.0e-06
+      half_length:
+        value: 4782.4829
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2607-B3
+  title: Bars too thick for the support
+  kind: boundary
+  source: Moment line of an even load, lengths by hand. ACI 318-95, 12.10 to 12.12.
+  inputs:
+    bars: span
+    span:
+      value: 6.0
+      unit: m
+    effective_depth:
+      value: 440.0
+      unit: mm
+    bar_diameter:
+      value: 35.8
+      unit: mm
+    development_length:
+      value: 1900.0
+      unit: mm
+    continuing_share:
+      value: 50.0
+      unit: percent
+    member: simple
+    end_embedment:
+      value: 100.0
+      unit: mm
+    nominal_moment:
+      value: 200.0
+      unit: kN*m
+    support_shear:
+      value: 220.0
+      unit: kN
+  expect:
+    warnings:
+    - bars_too_thick
+    - continuing_bars_short
+    results:
+      extension:
+        value: 440.0
+        unit: mm
+        rel_tol: 1.0e-06
+      continuing_length:
+        value: 1900.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_share:
+        value: 33.3333333
+        unit: percent
+        rel_tol: 1.0e-06
+      support_length:
+        value: 152.4
+        unit: mm
+        rel_tol: 1.0e-06
+      cutoff_distance:
+        value: 2121.32034
+        unit: mm
+        rel_tol: 1.0e-06
+      half_length:
+        value: 2561.32034
+        unit: mm
+        rel_tol: 1.0e-06
+      length_limit:
+        value: 1009.09091
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 188.288288
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2607-B4
+  title: Too much shear at the cut
+  kind: boundary
+  source: Moment line of an even load, lengths by hand. ACI 318-95, 12.10 to 12.12.
+  inputs:
+    bars: span
+    span:
+      value: 7.0
+      unit: m
+    effective_depth:
+      value: 500.0
+      unit: mm
+    bar_diameter:
+      value: 25.4
+      unit: mm
+    development_length:
+      value: 1200.0
+      unit: mm
+    continuing_share:
+      value: 50.0
+      unit: percent
+    member: continuous
+    shear_use:
+      value: 80.0
+      unit: percent
+    width:
+      value: 300.0
+      unit: mm
+  expect:
+    warnings:
+    - cut_in_tension_zone
+    results:
+      extension:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      continuing_length:
+        value: 1200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_share:
+        value: 25.0
+        unit: percent
+        rel_tol: 1.0e-06
+      support_length:
+        value: 152.4
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_shear_use:
+        value: 66.6666667
+        unit: percent
+        rel_tol: 1.0e-06
+      extra_spacing:
+        value: 125.0
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_zone:
+        value: 375.0
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_stirrups:
+        value: 299.98944
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: R-2607-R1
+  title: Bars in the span without the kind of beam
+  kind: reject
+  source: member is needed.
+  inputs:
+    bars: span
+    span: &id001
+      value: 8.0
+      unit: m
+    effective_depth: &id002
+      value: 540.0
+      unit: mm
+    bar_diameter: &id003
+      value: 25.4
+      unit: mm
+    development_length: &id004
+      value: 1200.0
+      unit: mm
+    continuing_share: &id005
+      value: 50.0
+      unit: percent
+  expect_error: missing_input
+- id: R-2607-R2
+  title: Moment without shear force
+  kind: reject
+  source: Eq. (12-2) needs both.
+  inputs:
+    bars: span
+    span: *id001
+    effective_depth: *id002
+    bar_diameter: *id003
+    development_length: *id004
+    continuing_share: *id005
+    member: simple
+    nominal_moment:
+      value: 200.0
+      unit: kN*m
+  expect_error: missing_input
+- id: R-2607-R3
+  title: Top bars with a kind of beam
+  kind: reject
+  source: member belongs to the span.
+  inputs:
+    bars: support
+    span: *id001
+    effective_depth: *id002
+    bar_diameter: *id003
+    development_length: *id004
+    continuing_share: *id005
+    member: simple
+  expect_error: invalid_value

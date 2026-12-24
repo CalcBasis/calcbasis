@@ -1,0 +1,409 @@
+calculation: mechanical/R-4301
+cases:
+- id: R-4301-V1
+  title: Frame of grade two
+  kind: hand_calculation
+  source: 'GB/T 50010, 11.4.1: 1.5.'
+  inputs:
+    seismic_grade: two
+    system: frame
+    upper_moment:
+      value: 250.0
+      unit: kN*m
+    lower_moment:
+      value: 280.0
+      unit: kN*m
+    beam_moments:
+      value: 520.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      upper_design:
+        value: 367.924528
+        unit: kN*m
+        rel_tol: 1.0e-06
+      lower_design:
+        value: 412.075472
+        unit: kN*m
+        rel_tol: 1.0e-06
+      joint_sum:
+        value: 780.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      corner_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      raise_factor:
+        value: 1.47169811
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-4301-V2
+  title: Frame with walls, grade one
+  kind: hand_calculation
+  source: 'GB/T 50010, 11.4.1: 1.4.'
+  inputs:
+    seismic_grade: one
+    system: other
+    upper_moment:
+      value: 300.0
+      unit: kN*m
+    lower_moment:
+      value: 260.0
+      unit: kN*m
+    beam_moments:
+      value: 600.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      upper_design:
+        value: 450.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      lower_design:
+        value: 390.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      joint_sum:
+        value: 840.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      corner_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      raise_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-4301-V3
+  title: Frame of grade one with the real beams
+  kind: hand_calculation
+  source: 'GB/T 50010, 11.4.1-1: 1.2 times the real strength.'
+  inputs:
+    seismic_grade: one
+    system: frame
+    upper_moment:
+      value: 400.0
+      unit: kN*m
+    lower_moment:
+      value: 420.0
+      unit: kN*m
+    real_beam_moments:
+      value: 1100.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      upper_design:
+        value: 643.902439
+        unit: kN*m
+        rel_tol: 1.0e-06
+      lower_design:
+        value: 676.097561
+        unit: kN*m
+        rel_tol: 1.0e-06
+      joint_sum:
+        value: 1320.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      corner_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      raise_factor:
+        value: 1.6097561
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-4301-V4
+  title: Corner column of grade three
+  kind: hand_calculation
+  source: GB/T 50010, 1.3 and 1.1 (11.4.5).
+  inputs:
+    seismic_grade: three
+    system: frame
+    upper_moment:
+      value: 150.0
+      unit: kN*m
+    lower_moment:
+      value: 170.0
+      unit: kN*m
+    corner: 'yes'
+    beam_moments:
+      value: 300.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      upper_design:
+        value: 201.09375
+        unit: kN*m
+        rel_tol: 1.0e-06
+      lower_design:
+        value: 227.90625
+        unit: kN*m
+        rel_tol: 1.0e-06
+      joint_sum:
+        value: 390.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      corner_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      raise_factor:
+        value: 1.340625
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-4301-V5
+  title: Intensity 9 with walls
+  kind: hand_calculation
+  source: GB/T 50010, 11.4.1-1 also counts for grade one at intensity 9.
+  inputs:
+    seismic_grade: one
+    system: other
+    upper_moment:
+      value: 300.0
+      unit: kN*m
+    lower_moment:
+      value: 320.0
+      unit: kN*m
+    real_beam_moments:
+      value: 700.0
+      unit: kN*m
+    intensity_9: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      upper_design:
+        value: 406.451613
+        unit: kN*m
+        rel_tol: 1.0e-06
+      lower_design:
+        value: 433.548387
+        unit: kN*m
+        rel_tol: 1.0e-06
+      joint_sum:
+        value: 840.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      corner_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      raise_factor:
+        value: 1.35483871
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-4301-V6
+  title: Foot of the ground storey, grade one
+  kind: hand_calculation
+  source: 'GB/T 50010, 11.4.2: 1.7.'
+  inputs:
+    seismic_grade: one
+    system: frame
+    place: foot
+    upper_moment:
+      value: 480.0
+      unit: kN*m
+    corner: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      upper_design:
+        value: 897.6
+        unit: kN*m
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      corner_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-4301-V7
+  title: Foot of the ground storey, grade four
+  kind: hand_calculation
+  source: 'GB/T 50010, 11.4.2: 1.2.'
+  inputs:
+    seismic_grade: four
+    system: frame
+    place: foot
+    upper_moment:
+      value: 480.0
+      unit: kN*m
+    corner: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      upper_design:
+        value: 633.6
+        unit: kN*m
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      corner_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-4301-B1
+  title: Joint at the roof
+  kind: boundary
+  source: 'GB/T 50010, 11.4.1: nothing is raised at the top storey.'
+  inputs:
+    seismic_grade: two
+    system: frame
+    upper_moment:
+      value: 0.0
+      unit: kN*m
+    lower_moment:
+      value: 200.0
+      unit: kN*m
+    light_or_top: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      upper_design:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      lower_design:
+        value: 200.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      joint_sum:
+        value: 200.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      corner_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      raise_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-4301-B2
+  title: Analysis gives more
+  kind: boundary
+  source: GB/T 50010, The larger moments stay.
+  inputs:
+    seismic_grade: four
+    system: other
+    upper_moment:
+      value: 300.0
+      unit: kN*m
+    lower_moment:
+      value: 300.0
+      unit: kN*m
+    beam_moments:
+      value: 400.0
+      unit: kN*m
+  expect:
+    warnings:
+    - analysis_governs
+    results:
+      upper_design:
+        value: 300.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      lower_design:
+        value: 300.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      joint_sum:
+        value: 600.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      corner_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      raise_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-4301-B3
+  title: Foot in a frame with walls
+  kind: boundary
+  source: GB/T 50010, 11.4.2 holds only for frames alone.
+  inputs:
+    seismic_grade: two
+    system: other
+    place: foot
+    upper_moment:
+      value: 300.0
+      unit: kN*m
+  expect:
+    warnings:
+    - no_factor_at_foot
+    results:
+      upper_design:
+        value: 300.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-4301-R1
+  title: Grade one without the real beams
+  kind: reject
+  source: The real strength counts.
+  inputs:
+    seismic_grade: one
+    system: frame
+    upper_moment:
+      value: 300.0
+      unit: kN*m
+    lower_moment:
+      value: 300.0
+      unit: kN*m
+    beam_moments:
+      value: 500.0
+      unit: kN*m
+  expect_error: missing_input
+- id: R-4301-R2
+  title: Joint without the lower column
+  kind: reject
+  source: Both columns are needed.
+  inputs:
+    seismic_grade: two
+    system: frame
+    upper_moment:
+      value: 300.0
+      unit: kN*m
+  expect_error: missing_input

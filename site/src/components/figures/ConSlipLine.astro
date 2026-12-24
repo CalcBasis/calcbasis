@@ -1,0 +1,13 @@
+---
+/** Stress along a tendon before and after the wedges slip. Slots: s, ds, lf, x, sx. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 272" role="img" aria-label="Diagram of the stress along a tendon. The upper line falls slowly because of friction. After the slip, the stress next to the anchor lies lower and rises until it meets the upper line.">
+  <Defs />
+  <path d="M60 226 V24" stroke="#14232b" stroke-width="1.5" marker-end="url(#ah)" /><path d="M54 220 H410" stroke="#14232b" stroke-width="1.5" marker-end="url(#ah)" /><path d="M60 62 L390 128" stroke="#2f6f8f" stroke-width="3" /><path d="M60 150 L280 106" stroke="#b93a0a" stroke-width="3" /><path d="M60 62 L280 106 L60 150 Z" fill="#f3ddd3" opacity="0.6" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M280 110 V226" /><path d="M150 82 V226" /><line x1="62" y1="240" x2="278" y2="240" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="62" y1="204" x2="148" y2="204" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M150 84 V128" /></g>
+  <g class="sym"><Sym s={l.s} x={14} y={62} /><Sym s={l.lf} x={164} y={260} /><Sym s={l.x} x={100} y={194} /><Sym s={l.ds} x={88} y={112} /><Sym s={l.sx} x={172} y={150} /></g><text x="330" y="96" text-anchor="middle" font-size="13" fill="#3a4a52">before</text><text x="98" y="172" text-anchor="middle" font-size="13" fill="#3a4a52">after</text><text x="388" y="242" text-anchor="middle" font-size="13" fill="#3a4a52">distance</text>
+</svg>

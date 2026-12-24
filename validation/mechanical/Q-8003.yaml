@@ -1,0 +1,131 @@
+calculation: mechanical/Q-8003
+cases:
+- id: Q-8003-V1
+  title: Double acting first stage
+  kind: hand_calculation
+  source: The area per revolution is V_h/(60·N·s); both sides together have π/4·(2·D² − d²).
+  inputs:
+    normal_flow: 500 m**3/h
+    suction_pressure: 100 kPa
+    discharge_pressure: 300 kPa
+    suction_temperature: 20 degC
+    stroke: 200 mm
+    speed: 740 rpm
+    clearance: 0.06
+    expansion_exponent: 1.3
+    other_losses: 0.05
+    acting: double
+    rod_diameter: 50 mm
+    chosen_bore: 350 mm
+  expect:
+    no_warnings: true
+    results:
+      bore:
+        value: 214.566404
+        unit: mm
+        rel_tol: 1.0e-06
+      volumetric_efficiency:
+        value: 0.870309266
+        unit: '1'
+        rel_tol: 1.0e-06
+      suction_flow:
+        value: 543.720003
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      displacement:
+        value: 624.743438
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      piston_speed:
+        value: 4.93333333
+        unit: m/s
+        rel_tol: 1.0e-06
+      stroke_ratio:
+        value: 0.932112374
+        unit: '1'
+        rel_tol: 1.0e-06
+      chosen_flow:
+        value: 1353.57677
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: Q-8003-V2
+  title: Two single acting cylinders
+  kind: hand_calculation
+  source: 'Half the area each: D = √(4·A/(2·π)).'
+  inputs:
+    normal_flow: 500 m**3/h
+    suction_pressure: 100 kPa
+    discharge_pressure: 300 kPa
+    suction_temperature: 20 degC
+    stroke: 200 mm
+    speed: 740 rpm
+    clearance: 0.06
+    expansion_exponent: 1.3
+    other_losses: 0.05
+    cylinders: 2
+    chosen_bore: 300 mm
+  expect:
+    no_warnings: true
+    results:
+      bore:
+        value: 211.633508
+        unit: mm
+        rel_tol: 1.0e-06
+      chosen_flow:
+        value: 1004.71678
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: Q-8003-B1
+  title: No clearance, no losses
+  kind: boundary
+  source: '1 m³/min at 1000 rpm and 100 mm: area 0.01 m².'
+  inputs:
+    normal_flow: 60 m**3/h
+    suction_pressure: 101.325 kPa
+    discharge_pressure: 300 kPa
+    suction_temperature: 0 degC
+    stroke: 100 mm
+    speed: 1000 rpm
+    clearance: 0
+    expansion_exponent: 1.4
+  expect:
+    no_warnings: true
+    results:
+      volumetric_efficiency:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bore:
+        value: 112.837917
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Q-8003-R1
+  title: Clearance too large
+  kind: reject
+  source: Ratio 10 with 50 % clearance.
+  inputs:
+    normal_flow: 500 m**3/h
+    suction_pressure: 100 kPa
+    discharge_pressure: 1000 kPa
+    suction_temperature: 20 degC
+    stroke: 200 mm
+    speed: 740 rpm
+    clearance: 0.5
+    expansion_exponent: 1.3
+    other_losses: 0.05
+  expect_error: out_of_scope
+- id: Q-8003-R2
+  title: Pressures swapped
+  kind: reject
+  source: The discharge is below the suction.
+  inputs:
+    normal_flow: 500 m**3/h
+    suction_pressure: 100 kPa
+    discharge_pressure: 80 kPa
+    suction_temperature: 20 degC
+    stroke: 200 mm
+    speed: 740 rpm
+    clearance: 0.06
+    expansion_exponent: 1.3
+    other_losses: 0.05
+  expect_error: invalid_value

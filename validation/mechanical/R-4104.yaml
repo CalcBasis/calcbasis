@@ -1,0 +1,762 @@
+calculation: mechanical/R-4104
+cases:
+- id: R-4104-V1
+  title: Large eccentricity, equal bars
+  kind: cross_check
+  source: Bars found by bisection on the moment of the strength curve of GB/T 50010, 6.2.17.
+  inputs:
+    force:
+      value: 800.0
+      unit: kN
+    moment:
+      value: 350.0
+      unit: kN*m
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    tension_cover:
+      value: 40.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+  expect:
+    no_warnings: true
+    results:
+      far_steel:
+        value: 1467.88397
+        unit: mm**2
+        rel_tol: 1.0e-06
+      near_steel:
+        value: 1467.88397
+        unit: mm**2
+        rel_tol: 1.0e-06
+      total_steel:
+        value: 2935.76794
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 1.46788397
+        unit: percent
+        rel_tol: 1.0e-06
+      steel_by_force:
+        value: 2935.76794
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 1100.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      start_eccentricity:
+        value: 457.5
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_eccentricity:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      limit_depth:
+        value: 238.117647
+        unit: mm
+        rel_tol: 1.0e-06
+      small_eccentricity:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      block_depth:
+        value: 139.86014
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-4104-V2
+  title: Small eccentricity, equal bars
+  kind: cross_check
+  source: Bars found by bisection on the moment of the strength curve of GB/T 50010, 6.2.17.
+  inputs:
+    force:
+      value: 3200.0
+      unit: kN
+    moment:
+      value: 250.0
+      unit: kN*m
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    tension_cover:
+      value: 45.0
+      unit: mm
+    concrete: C35
+    steel: HRB400
+  expect:
+    no_warnings: true
+    results:
+      far_steel:
+        value: 804.660141
+        unit: mm**2
+        rel_tol: 1.0e-06
+      near_steel:
+        value: 804.660141
+        unit: mm**2
+        rel_tol: 1.0e-06
+      total_steel:
+        value: 1609.32028
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 0.670550118
+        unit: percent
+        rel_tol: 1.0e-06
+      steel_by_force:
+        value: 1609.32028
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 1320.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      start_eccentricity:
+        value: 98.125
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_eccentricity:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      limit_depth:
+        value: 287.294118
+        unit: mm
+        rel_tol: 1.0e-06
+      small_eccentricity:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      block_depth:
+        value: 436.958216
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-4104-V3
+  title: Combination with an earthquake
+  kind: cross_check
+  source: Bars found by bisection on the moment of the strength curve of GB/T 50010, 6.2.17. Force and moment times 0.80.
+  inputs:
+    force:
+      value: 1500.0
+      unit: kN
+    moment:
+      value: 520.0
+      unit: kN*m
+    width:
+      value: 500.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    tension_cover:
+      value: 45.0
+      unit: mm
+    concrete: C40
+    steel: HRB500
+    seismic_factor:
+      value: 0.8
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      far_steel:
+        value: 1207.6965
+        unit: mm**2
+        rel_tol: 1.0e-06
+      near_steel:
+        value: 1207.6965
+        unit: mm**2
+        rel_tol: 1.0e-06
+      total_steel:
+        value: 2415.39299
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 0.966157197
+        unit: percent
+        rel_tol: 1.0e-06
+      steel_by_force:
+        value: 2415.39299
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 1250.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      start_eccentricity:
+        value: 366.666667
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_eccentricity:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      limit_depth:
+        value: 219.39726
+        unit: mm
+        rel_tol: 1.0e-06
+      small_eccentricity:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      block_depth:
+        value: 125.65445
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-4104-V4
+  title: Large eccentricity, fewest bars
+  kind: cross_check
+  source: Bars found by bisection on the moment of the strength curve of GB/T 50010, 6.2.17. The near bars are chosen so that x = ξ_b·h_0.
+  inputs:
+    force:
+      value: 1200.0
+      unit: kN
+    moment:
+      value: 600.0
+      unit: kN*m
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    tension_cover:
+      value: 40.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+    layout: least
+  expect:
+    no_warnings: true
+    results:
+      far_steel:
+        value: 3172.49155
+        unit: mm**2
+        rel_tol: 1.0e-06
+      near_steel:
+        value: 2722.40004
+        unit: mm**2
+        rel_tol: 1.0e-06
+      total_steel:
+        value: 5894.89159
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 2.9474458
+        unit: percent
+        rel_tol: 1.0e-06
+      steel_by_force:
+        value: 5894.89159
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 1100.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      start_eccentricity:
+        value: 520.0
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_eccentricity:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      limit_depth:
+        value: 238.117647
+        unit: mm
+        rel_tol: 1.0e-06
+      small_eccentricity:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      block_depth:
+        value: 238.117647
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-4104-V5
+  title: Small eccentricity, fewest bars
+  kind: cross_check
+  source: Bars found by bisection on the moment of the strength curve of GB/T 50010, 6.2.17. The far bars stay at 0.20 %.
+  inputs:
+    force:
+      value: 3300.0
+      unit: kN
+    moment:
+      value: 200.0
+      unit: kN*m
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    tension_cover:
+      value: 45.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+    layout: least
+  expect:
+    no_warnings: true
+    results:
+      far_steel:
+        value: 480.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      near_steel:
+        value: 1299.90073
+        unit: mm**2
+        rel_tol: 1.0e-06
+      total_steel:
+        value: 1779.90073
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 0.741625304
+        unit: percent
+        rel_tol: 1.0e-06
+      steel_by_force:
+        value: 1779.90073
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 1320.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      start_eccentricity:
+        value: 80.6060606
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_eccentricity:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      limit_depth:
+        value: 287.294118
+        unit: mm
+        rel_tol: 1.0e-06
+      small_eccentricity:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      block_depth:
+        value: 489.919969
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-4104-V6
+  title: C80 with HRB500
+  kind: cross_check
+  source: Bars found by bisection on the moment of the strength curve of GB/T 50010, 6.2.17.
+  inputs:
+    force:
+      value: 6500.0
+      unit: kN
+    moment:
+      value: 900.0
+      unit: kN*m
+    width:
+      value: 600.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    tension_cover:
+      value: 50.0
+      unit: mm
+    concrete: C80
+    steel: HRB500
+  expect:
+    no_warnings: true
+    results:
+      far_steel:
+        value: 1080.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      near_steel:
+        value: 1080.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      total_steel:
+        value: 2160.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 0.6
+        unit: percent
+        rel_tol: 1.0e-06
+      steel_by_force:
+        value: 1552.70937
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 2160.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      start_eccentricity:
+        value: 158.461538
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_eccentricity:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      limit_depth:
+        value: 235.942029
+        unit: mm
+        rel_tol: 1.0e-06
+      small_eccentricity:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      block_depth:
+        value: 311.408463
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-4104-B1
+  title: Small load, least bars
+  kind: boundary
+  source: Bars found by bisection on the moment of the strength curve of GB/T 50010, 6.2.17. The least steel governs.
+  inputs:
+    force:
+      value: 300.0
+      unit: kN
+    moment:
+      value: 20.0
+      unit: kN*m
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 400.0
+      unit: mm
+    tension_cover:
+      value: 40.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+  expect:
+    no_warnings: true
+    results:
+      far_steel:
+        value: 440.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      near_steel:
+        value: 440.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      total_steel:
+        value: 880.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 0.55
+        unit: percent
+        rel_tol: 1.0e-06
+      steel_by_force:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      least_steel:
+        value: 880.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      start_eccentricity:
+        value: 86.6666667
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_eccentricity:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      limit_depth:
+        value: 186.352941
+        unit: mm
+        rel_tol: 1.0e-06
+      small_eccentricity:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: R-4104-B2
+  title: Little force, large moment
+  kind: boundary
+  source: Bars found by bisection on the moment of the strength curve of GB/T 50010, 6.2.17. x is below 2·a'_s.
+  inputs:
+    force:
+      value: 200.0
+      unit: kN
+    moment:
+      value: 250.0
+      unit: kN*m
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    tension_cover:
+      value: 40.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+  expect:
+    no_warnings: true
+    results:
+      far_steel:
+        value: 1402.1164
+        unit: mm**2
+        rel_tol: 1.0e-06
+      near_steel:
+        value: 1402.1164
+        unit: mm**2
+        rel_tol: 1.0e-06
+      total_steel:
+        value: 2804.2328
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 1.4021164
+        unit: percent
+        rel_tol: 1.0e-06
+      steel_by_force:
+        value: 2804.2328
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 1100.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      start_eccentricity:
+        value: 1270.0
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_eccentricity:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      limit_depth:
+        value: 238.117647
+        unit: mm
+        rel_tol: 1.0e-06
+      small_eccentricity:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: R-4104-B3
+  title: Very large force at a small eccentricity
+  kind: boundary
+  source: Bars found by bisection on the moment of the strength curve of GB/T 50010, 6.2.17. N is above f_c·b·h, so the far bars are checked as well.
+  inputs:
+    force:
+      value: 4500.0
+      unit: kN
+    moment:
+      value: 30.0
+      unit: kN*m
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    tension_cover:
+      value: 45.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+    layout: least
+  expect:
+    results:
+      far_steel:
+        value: 1810.13072
+        unit: mm**2
+        rel_tol: 1.0e-06
+      near_steel:
+        value: 2134.79461
+        unit: mm**2
+        rel_tol: 1.0e-06
+      total_steel:
+        value: 3944.92533
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 1.64371889
+        unit: percent
+        rel_tol: 1.0e-06
+      steel_by_force:
+        value: 3944.92533
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 1320.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      start_eccentricity:
+        value: 26.6666667
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_eccentricity:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      limit_depth:
+        value: 287.294118
+        unit: mm
+        rel_tol: 1.0e-06
+      small_eccentricity:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      block_depth:
+        value: 598.451565
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-4104-B4
+  title: Too many bars
+  kind: boundary
+  source: Bars found by bisection on the moment of the strength curve of GB/T 50010, 6.2.17.
+  inputs:
+    force:
+      value: 3000.0
+      unit: kN
+    moment:
+      value: 700.0
+      unit: kN*m
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    tension_cover:
+      value: 45.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+  expect:
+    warnings:
+    - too_much_steel
+    results:
+      far_steel:
+        value: 5763.94089
+        unit: mm**2
+        rel_tol: 1.0e-06
+      near_steel:
+        value: 5763.94089
+        unit: mm**2
+        rel_tol: 1.0e-06
+      total_steel:
+        value: 11527.8818
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 5.76394089
+        unit: percent
+        rel_tol: 1.0e-06
+      steel_by_force:
+        value: 11527.8818
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 1100.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      start_eccentricity:
+        value: 253.333333
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_eccentricity:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      limit_depth:
+        value: 235.529412
+        unit: mm
+        rel_tol: 1.0e-06
+      small_eccentricity:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      block_depth:
+        value: 300.975691
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-4104-R1
+  title: Hopeless load
+  kind: reject
+  source: Even 20 % of bars would not be enough.
+  inputs:
+    force:
+      value: 20000.0
+      unit: kN
+    moment:
+      value: 500.0
+      unit: kN*m
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    tension_cover:
+      value: 45.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+  expect_error: out_of_scope
+- id: R-4104-R2
+  title: Equal bars with different covers
+  kind: reject
+  source: The rule needs a symmetric section.
+  inputs:
+    force:
+      value: 1000.0
+      unit: kN
+    moment:
+      value: 100.0
+      unit: kN*m
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    tension_cover:
+      value: 45.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+    compression_cover:
+      value: 60.0
+      unit: mm
+  expect_error: invalid_value
+- id: R-4104-R3
+  title: Bars too deep
+  kind: reject
+  source: The near bars would not yield.
+  inputs:
+    force:
+      value: 1000.0
+      unit: kN
+    moment:
+      value: 100.0
+      unit: kN*m
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 300.0
+      unit: mm
+    tension_cover:
+      value: 70.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+  expect_error: out_of_scope

@@ -1,0 +1,444 @@
+calculation: mechanical/R-2504
+cases:
+- id: R-2504-V1
+  title: Flange in compression
+  kind: hand_calculation
+  source: EN 1992-1-1, (6.20) to (6.22), with ν·f_cd·sin 2θ/2 for the struts.
+  inputs:
+    flange: compression
+    moment_change:
+      value: 300.0
+      unit: kN*m
+    length:
+      value: 1500.0
+      unit: mm
+    lever_arm:
+      value: 500.0
+      unit: mm
+    side_share:
+      value: 40.0
+      unit: percent
+    flange_thickness:
+      value: 120.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      transverse_steel:
+        value: 184.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      steel_by_shear:
+        value: 184.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 1.33333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      side_force:
+        value: 240.0
+        unit: kN
+        rel_tol: 1.0e-06
+      free_stress:
+        value: 0.540674055
+        unit: MPa
+        rel_tol: 1.0e-06
+      cot_used:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      strut_angle:
+        value: 26.5650512
+        unit: deg
+        rel_tol: 1.0e-06
+      strut_utilization:
+        value: 31.5656566
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2504-V2
+  title: With bending of the slab
+  kind: hand_calculation
+  source: 'EN 1992-1-1, (6.20) to (6.22), with ν·f_cd·sin 2θ/2 for the struts. 6.2.4 (5): half of the shear steel and the bending steel.'
+  inputs:
+    flange: compression
+    moment_change:
+      value: 300.0
+      unit: kN*m
+    length:
+      value: 1500.0
+      unit: mm
+    lever_arm:
+      value: 500.0
+      unit: mm
+    side_share:
+      value: 40.0
+      unit: percent
+    flange_thickness:
+      value: 120.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    bending_steel:
+      value: 400.0
+      unit: mm**2/m
+  expect:
+    no_warnings: true
+    results:
+      transverse_steel:
+        value: 492.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      steel_by_shear:
+        value: 184.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 1.33333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      side_force:
+        value: 240.0
+        unit: kN
+        rel_tol: 1.0e-06
+      free_stress:
+        value: 0.540674055
+        unit: MPa
+        rel_tol: 1.0e-06
+      cot_used:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      strut_angle:
+        value: 26.5650512
+        unit: deg
+        rel_tol: 1.0e-06
+      strut_utilization:
+        value: 31.5656566
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2504-V3
+  title: Flange in tension over a support
+  kind: hand_calculation
+  source: EN 1992-1-1, (6.20) to (6.22), with ν·f_cd·sin 2θ/2 for the struts.
+  inputs:
+    flange: tension
+    moment_change:
+      value: 400.0
+      unit: kN*m
+    length:
+      value: 1000.0
+      unit: mm
+    lever_arm:
+      value: 550.0
+      unit: mm
+    side_share:
+      value: 30.0
+      unit: percent
+    flange_thickness:
+      value: 150.0
+      unit: mm
+    concrete_strength:
+      value: 35.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      transverse_steel:
+        value: 401.454545
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      steel_by_shear:
+        value: 401.454545
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 1.45454545
+        unit: MPa
+        rel_tol: 1.0e-06
+      side_force:
+        value: 218.181818
+        unit: kN
+        rel_tol: 1.0e-06
+      free_stress:
+        value: 0.599192989
+        unit: MPa
+        rel_tol: 1.0e-06
+      cot_used:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      strut_angle:
+        value: 38.6598083
+        unit: deg
+        rel_tol: 1.0e-06
+      strut_utilization:
+        value: 24.7659317
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2504-V4
+  title: High stress, steeper struts
+  kind: hand_calculation
+  source: EN 1992-1-1, (6.20) to (6.22), with ν·f_cd·sin 2θ/2 for the struts. Slope by bisection.
+  inputs:
+    flange: compression
+    moment_change:
+      value: 900.0
+      unit: kN*m
+    length:
+      value: 1200.0
+      unit: mm
+    lever_arm:
+      value: 500.0
+      unit: mm
+    side_share:
+      value: 45.0
+      unit: percent
+    flange_thickness:
+      value: 140.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      transverse_steel:
+        value: 1007.13202
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      steel_by_shear:
+        value: 1007.13202
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 4.82142857
+        unit: MPa
+        rel_tol: 1.0e-06
+      side_force:
+        value: 810.0
+        unit: kN
+        rel_tol: 1.0e-06
+      free_stress:
+        value: 0.540674055
+        unit: MPa
+        rel_tol: 1.0e-06
+      cot_used:
+        value: 1.54150594
+        unit: '1'
+        rel_tol: 1.0e-06
+      strut_angle:
+        value: 32.9721312
+        unit: deg
+        rel_tol: 1.0e-06
+      strut_utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2504-B1
+  title: Small stress
+  kind: boundary
+  source: 'EN 1992-1-1, 6.2.4 (6): 0.4·f_ctd = 0.54 MPa.'
+  inputs:
+    flange: compression
+    moment_change:
+      value: 60.0
+      unit: kN*m
+    length:
+      value: 1500.0
+      unit: mm
+    lever_arm:
+      value: 500.0
+      unit: mm
+    side_share:
+      value: 40.0
+      unit: percent
+    flange_thickness:
+      value: 120.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    bending_steel:
+      value: 300.0
+      unit: mm**2/m
+  expect:
+    warnings:
+    - no_extra_steel
+    results:
+      transverse_steel:
+        value: 300.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      steel_by_shear:
+        value: 36.8
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.266666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      side_force:
+        value: 48.0
+        unit: kN
+        rel_tol: 1.0e-06
+      free_stress:
+        value: 0.540674055
+        unit: MPa
+        rel_tol: 1.0e-06
+      cot_used:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      strut_angle:
+        value: 26.5650512
+        unit: deg
+        rel_tol: 1.0e-06
+      strut_utilization:
+        value: 6.31313131
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2504-B2
+  title: Edge beam with the flange on one side
+  kind: boundary
+  source: EN 1992-1-1, (6.20) to (6.22), with ν·f_cd·sin 2θ/2 for the struts.
+  inputs:
+    flange: compression
+    moment_change:
+      value: 200.0
+      unit: kN*m
+    length:
+      value: 1500.0
+      unit: mm
+    lever_arm:
+      value: 500.0
+      unit: mm
+    side_share:
+      value: 70.0
+      unit: percent
+    flange_thickness:
+      value: 120.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    warnings:
+    - large_share
+    results:
+      transverse_steel:
+        value: 214.666667
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      steel_by_shear:
+        value: 214.666667
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 1.55555556
+        unit: MPa
+        rel_tol: 1.0e-06
+      side_force:
+        value: 280.0
+        unit: kN
+        rel_tol: 1.0e-06
+      free_stress:
+        value: 0.540674055
+        unit: MPa
+        rel_tol: 1.0e-06
+      cot_used:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      strut_angle:
+        value: 26.5650512
+        unit: deg
+        rel_tol: 1.0e-06
+      strut_utilization:
+        value: 36.8265993
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2504-R1
+  title: Struts in the flange crush
+  kind: reject
+  source: The stress is above 5.28 MPa.
+  inputs:
+    flange: compression
+    moment_change:
+      value: 1500.0
+      unit: kN*m
+    length: &id001
+      value: 1500.0
+      unit: mm
+    lever_arm: &id002
+      value: 500.0
+      unit: mm
+    side_share: &id003
+      value: 40.0
+      unit: percent
+    flange_thickness: &id004
+      value: 120.0
+      unit: mm
+    concrete_strength: &id007
+      value: 30.0
+      unit: MPa
+    yield_strength: &id005
+      value: 500.0
+      unit: MPa
+  expect_error: out_of_scope
+- id: R-2504-R2
+  title: Concrete too weak
+  kind: reject
+  source: EN 1992-1-1 starts at C12/15.
+  inputs:
+    flange: compression
+    moment_change: &id006
+      value: 300.0
+      unit: kN*m
+    length: *id001
+    lever_arm: *id002
+    side_share: *id003
+    flange_thickness: *id004
+    concrete_strength:
+      value: 8.0
+      unit: MPa
+    yield_strength: *id005
+  expect_error: out_of_scope
+- id: R-2504-R3
+  title: Share above 100 %
+  kind: reject
+  source: One side cannot take more than the whole force.
+  inputs:
+    flange: compression
+    moment_change: *id006
+    length: *id001
+    lever_arm: *id002
+    side_share:
+      value: 120.0
+      unit: percent
+    flange_thickness: *id004
+    concrete_strength: *id007
+    yield_strength: *id005
+  expect_error: out_of_scope

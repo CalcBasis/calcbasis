@@ -1,0 +1,541 @@
+calculation: mechanical/R-3005
+cases:
+- id: R-3005-V1
+  title: Slab of 200 mm
+  kind: hand_calculation
+  source: f_ctm = 0.3·30^(2/3) = 2.896 MPa; 0.26·2.896/500·170000 = 256.05 mm²/m.
+  inputs:
+    thickness:
+      value: 200.0
+      unit: mm
+    effective_depth:
+      value: 170.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    steel_by_moment:
+      value: 520.0
+      unit: mm**2/m
+    bar_diameter:
+      value: 12.0
+      unit: mm
+    spacing:
+      value: 200.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      least_steel:
+        value: 256.05
+        unit: mm**2/m
+        rel_tol: 0.0002
+      steel:
+        value: 565.487
+        unit: mm**2/m
+        rel_tol: 1.0e-05
+      spacing_limit:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      cross_steel:
+        value: 113.097
+        unit: mm**2/m
+        rel_tol: 1.0e-05
+      support_steel:
+        value: 260.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: R-3005-V2
+  title: Zone of the largest moment
+  kind: hand_calculation
+  source: EN 1992-1-1, 9.3.1; f_ctm by its formula.
+  inputs:
+    thickness:
+      value: 180.0
+      unit: mm
+    effective_depth:
+      value: 150.0
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    steel_by_moment:
+      value: 780.0
+      unit: mm**2/m
+    bar_diameter:
+      value: 12.0
+      unit: mm
+    peak_zone: 'yes'
+    span:
+      value: 5.5
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      steel_needed:
+        value: 780.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 200.067186
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      most_steel:
+        value: 7200.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 144.996584
+        unit: mm
+        rel_tol: 1.0e-06
+      spacing_limit:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+      steel:
+        value: 780.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      cross_steel:
+        value: 156.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      cross_spacing:
+        value: 322.214631
+        unit: mm
+        rel_tol: 1.0e-06
+      support_steel:
+        value: 390.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      edge_steel:
+        value: 200.067186
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      inner_edge_steel:
+        value: 200.067186
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      edge_length:
+        value: 1.1
+        unit: m
+        rel_tol: 1.0e-06
+- id: R-3005-V3
+  title: 'Thin slab: 3·h decides'
+  kind: hand_calculation
+  source: EN 1992-1-1, 9.3.1; f_ctm by its formula.
+  inputs:
+    thickness:
+      value: 110.0
+      unit: mm
+    effective_depth:
+      value: 85.0
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    steel_by_moment:
+      value: 150.0
+      unit: mm**2/m
+    bar_diameter:
+      value: 8.0
+      unit: mm
+    cross_diameter:
+      value: 6.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      steel_needed:
+        value: 150.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 113.371405
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      most_steel:
+        value: 4400.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 330.0
+        unit: mm
+        rel_tol: 1.0e-06
+      spacing_limit:
+        value: 330.0
+        unit: mm
+        rel_tol: 1.0e-06
+      steel:
+        value: 152.319644
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      cross_steel:
+        value: 30.4639288
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      cross_spacing:
+        value: 385.0
+        unit: mm
+        rel_tol: 1.0e-06
+      support_steel:
+        value: 75.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      edge_steel:
+        value: 113.371405
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      inner_edge_steel:
+        value: 113.371405
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: R-3005-V4
+  title: High-strength concrete
+  kind: hand_calculation
+  source: EN 1992-1-1, 9.3.1; f_ctm by its formula.
+  inputs:
+    thickness:
+      value: 250.0
+      unit: mm
+    effective_depth:
+      value: 215.0
+      unit: mm
+    concrete_strength:
+      value: 60.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    steel_by_moment:
+      value: 900.0
+      unit: mm**2/m
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    spacing:
+      value: 200.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      steel_needed:
+        value: 900.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 486.860191
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      most_steel:
+        value: 10000.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 223.402144
+        unit: mm
+        rel_tol: 1.0e-06
+      spacing_limit:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      steel:
+        value: 1005.30965
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      cross_steel:
+        value: 201.06193
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      cross_spacing:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+      support_steel:
+        value: 450.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      edge_steel:
+        value: 486.860191
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      inner_edge_steel:
+        value: 486.860191
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: R-3005-B1
+  title: Lower limit 0.0013
+  kind: boundary
+  source: EN 1992-1-1, 9.3.1; f_ctm by its formula. For C20 the factor 0.26·f_ctm/f_yk is smaller.
+  inputs:
+    thickness:
+      value: 200.0
+      unit: mm
+    effective_depth:
+      value: 170.0
+      unit: mm
+    concrete_strength:
+      value: 20.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    steel_by_moment:
+      value: 100.0
+      unit: mm**2/m
+    bar_diameter:
+      value: 10.0
+      unit: mm
+    spacing:
+      value: 300.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      steel_needed:
+        value: 221.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 221.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      most_steel:
+        value: 8000.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 355.383784
+        unit: mm
+        rel_tol: 1.0e-06
+      spacing_limit:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      steel:
+        value: 261.799388
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      cross_steel:
+        value: 52.3598776
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      cross_spacing:
+        value: 450.0
+        unit: mm
+        rel_tol: 1.0e-06
+      support_steel:
+        value: 50.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      edge_steel:
+        value: 221.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      inner_edge_steel:
+        value: 221.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: R-3005-B2
+  title: Bars too far apart
+  kind: boundary
+  source: EN 1992-1-1, 9.3.1; f_ctm by its formula.
+  inputs:
+    thickness:
+      value: 120.0
+      unit: mm
+    effective_depth:
+      value: 95.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    steel_by_moment:
+      value: 300.0
+      unit: mm**2/m
+    bar_diameter:
+      value: 12.0
+      unit: mm
+    spacing:
+      value: 370.0
+      unit: mm
+  expect:
+    warnings:
+    - spacing_too_large
+    results:
+      steel_needed:
+        value: 300.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 143.085527
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      most_steel:
+        value: 4800.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 360.0
+        unit: mm
+        rel_tol: 1.0e-06
+      spacing_limit:
+        value: 360.0
+        unit: mm
+        rel_tol: 1.0e-06
+      steel:
+        value: 305.668474
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      cross_steel:
+        value: 61.1336949
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      cross_spacing:
+        value: 420.0
+        unit: mm
+        rel_tol: 1.0e-06
+      support_steel:
+        value: 150.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      edge_steel:
+        value: 143.085527
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      inner_edge_steel:
+        value: 143.085527
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: R-3005-B3
+  title: Too little steel
+  kind: boundary
+  source: EN 1992-1-1, 9.3.1; f_ctm by its formula.
+  inputs:
+    thickness:
+      value: 200.0
+      unit: mm
+    effective_depth:
+      value: 170.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    steel_by_moment:
+      value: 700.0
+      unit: mm**2/m
+    bar_diameter:
+      value: 12.0
+      unit: mm
+    spacing:
+      value: 200.0
+      unit: mm
+  expect:
+    warnings:
+    - too_little_steel
+    results:
+      steel_needed:
+        value: 700.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 256.047785
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      most_steel:
+        value: 8000.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 161.567622
+        unit: mm
+        rel_tol: 1.0e-06
+      spacing_limit:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      steel:
+        value: 565.486678
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      cross_steel:
+        value: 113.097336
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      cross_spacing:
+        value: 444.444444
+        unit: mm
+        rel_tol: 1.0e-06
+      support_steel:
+        value: 350.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      edge_steel:
+        value: 256.047785
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      inner_edge_steel:
+        value: 256.047785
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: R-3005-R1
+  title: Depth above the thickness
+  kind: reject
+  source: d must be below h.
+  inputs:
+    thickness:
+      value: 200.0
+      unit: mm
+    effective_depth:
+      value: 210.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    steel_by_moment:
+      value: 520.0
+      unit: mm**2/m
+    bar_diameter:
+      value: 12.0
+      unit: mm
+  expect_error: invalid_value
+- id: R-3005-R2
+  title: No moment steel
+  kind: reject
+  source: It is needed.
+  inputs:
+    thickness:
+      value: 200.0
+      unit: mm
+    effective_depth:
+      value: 170.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    bar_diameter:
+      value: 12.0
+      unit: mm
+  expect_error: missing_input

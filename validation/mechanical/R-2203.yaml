@@ -1,0 +1,586 @@
+calculation: mechanical/R-2203
+cases:
+- id: R-2203-V1
+  title: Box in torsion alone
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), 6.4.6 and 6.4.10, by hand.
+  inputs:
+    concrete: C40
+    steel: HRB400
+    stirrup_steel: HRB400
+    torsion:
+      value: 300.0
+      unit: kN*m
+    width:
+      value: 800.0
+      unit: mm
+    height:
+      value: 1000.0
+      unit: mm
+    wall_thickness:
+      value: 200.0
+      unit: mm
+    slab_thickness:
+      value: 200.0
+      unit: mm
+    effective_depth:
+      value: 950.0
+      unit: mm
+    core_cover:
+      value: 40.0
+      unit: mm
+    stirrup_diameter:
+      value: 12.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      outer_leg:
+        value: 721.554445
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      spacing:
+        value: 156.741236
+        unit: mm
+        rel_tol: 1.0e-06
+      torsion_bars:
+        value: 3224.40692
+        unit: mm**2
+        rel_tol: 1.0e-06
+      limit_use:
+        value: 39.7976511
+        unit: percent
+        rel_tol: 1.0e-06
+      torsion_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      wall_factor:
+        value: 0.625
+        unit: '1'
+        rel_tol: 1.0e-06
+      torsion_modulus:
+        value: 197333333.0
+        unit: mm**3
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 227.43
+        unit: kN
+        rel_tol: 1.0e-06
+      concrete_torsion:
+        value: 73.815
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear_steel:
+        value: 0.0
+        unit: mm**2/m
+        abs_tol: 1.0e-09
+      torsion_leg:
+        value: 721.554445
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      minimum_leg:
+        value: 532.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      minimum_bars:
+        value: 3224.40692
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-2203-V2
+  title: Box with shear and torsion
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), 6.4.6 and 6.4.10, by hand.
+  inputs:
+    concrete: C40
+    steel: HRB400
+    stirrup_steel: HRB400
+    torsion:
+      value: 250.0
+      unit: kN*m
+    width:
+      value: 800.0
+      unit: mm
+    height:
+      value: 1000.0
+      unit: mm
+    wall_thickness:
+      value: 180.0
+      unit: mm
+    slab_thickness:
+      value: 200.0
+      unit: mm
+    effective_depth:
+      value: 950.0
+      unit: mm
+    core_cover:
+      value: 40.0
+      unit: mm
+    stirrup_diameter:
+      value: 12.0
+      unit: mm
+    shear:
+      value: 600.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      outer_leg:
+        value: 1170.57362
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      spacing:
+        value: 96.6170206
+        unit: mm
+        rel_tol: 1.0e-06
+      torsion_bars:
+        value: 2332.59419
+        unit: mm**2
+        rel_tol: 1.0e-06
+      limit_use:
+        value: 71.0442721
+        unit: percent
+        rel_tol: 1.0e-06
+      torsion_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      wall_factor:
+        value: 0.5625
+        unit: '1'
+        rel_tol: 1.0e-06
+      torsion_modulus:
+        value: 190784000.0
+        unit: mm**3
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 204.687
+        unit: kN
+        rel_tol: 1.0e-06
+      concrete_torsion:
+        value: 64.228626
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear_steel:
+        value: 1155.88596
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      torsion_leg:
+        value: 592.630637
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      minimum_leg:
+        value: 532.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      minimum_bars:
+        value: 1645.44827
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-2203-V3
+  title: Point load beside the support
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), 6.4.6 and 6.4.10, by hand.
+  inputs:
+    concrete: C40
+    steel: HRB400
+    stirrup_steel: HRB400
+    torsion:
+      value: 200.0
+      unit: kN*m
+    width:
+      value: 700.0
+      unit: mm
+    height:
+      value: 900.0
+      unit: mm
+    wall_thickness:
+      value: 150.0
+      unit: mm
+    slab_thickness:
+      value: 150.0
+      unit: mm
+    effective_depth:
+      value: 850.0
+      unit: mm
+    core_cover:
+      value: 40.0
+      unit: mm
+    stirrup_diameter:
+      value: 12.0
+      unit: mm
+    shear:
+      value: 400.0
+      unit: kN
+    load_kind: concentrated
+    shear_span:
+      value: 2000.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      shear_span_ratio:
+        value: 2.35294118
+        unit: '1'
+        rel_tol: 1.0e-06
+      outer_leg:
+        value: 1131.02811
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      spacing:
+        value: 99.9951588
+        unit: mm
+        rel_tol: 1.0e-06
+      torsion_bars:
+        value: 2292.60962
+        unit: mm**2
+        rel_tol: 1.0e-06
+      limit_use:
+        value: 74.4032342
+        unit: percent
+        rel_tol: 1.0e-06
+      torsion_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      wall_factor:
+        value: 0.535714286
+        unit: '1'
+        rel_tol: 1.0e-06
+      torsion_modulus:
+        value: 126000000.0
+        unit: mm**3
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 113.79375
+        unit: kN
+        rel_tol: 1.0e-06
+      concrete_torsion:
+        value: 40.39875
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear_steel:
+        value: 935.314542
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      torsion_leg:
+        value: 663.370839
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      minimum_leg:
+        value: 465.5
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      minimum_bars:
+        value: 1517.47446
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-2203-B1
+  title: Small torsion, least steel
+  kind: boundary
+  source: GB/T 50010-2010 (2024 edition), 6.4.6 and 6.4.10, by hand.
+  inputs:
+    concrete: C40
+    steel: HRB400
+    stirrup_steel: HRB400
+    torsion:
+      value: 30.0
+      unit: kN*m
+    width:
+      value: 800.0
+      unit: mm
+    height:
+      value: 1000.0
+      unit: mm
+    wall_thickness:
+      value: 200.0
+      unit: mm
+    slab_thickness:
+      value: 200.0
+      unit: mm
+    effective_depth:
+      value: 950.0
+      unit: mm
+    core_cover:
+      value: 40.0
+      unit: mm
+    stirrup_diameter:
+      value: 10.0
+      unit: mm
+  expect:
+    warnings:
+    - smallest_steel_enough
+    - minimum_stirrups_govern
+    results:
+      outer_leg:
+        value: 532.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      spacing:
+        value: 147.631234
+        unit: mm
+        rel_tol: 1.0e-06
+      torsion_bars:
+        value: 3224.40692
+        unit: mm**2
+        rel_tol: 1.0e-06
+      limit_use:
+        value: 3.97976511
+        unit: percent
+        rel_tol: 1.0e-06
+      torsion_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      wall_factor:
+        value: 0.625
+        unit: '1'
+        rel_tol: 1.0e-06
+      torsion_modulus:
+        value: 197333333.0
+        unit: mm**3
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 227.43
+        unit: kN
+        rel_tol: 1.0e-06
+      concrete_torsion:
+        value: 73.815
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear_steel:
+        value: 0.0
+        unit: mm**2/m
+        abs_tol: 1.0e-09
+      torsion_leg:
+        value: 0.0
+        unit: mm**2/m
+        abs_tol: 1.0e-09
+      minimum_leg:
+        value: 532.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      minimum_bars:
+        value: 3224.40692
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-2203-B2
+  title: Walls of b/7, overloaded
+  kind: boundary
+  source: GB/T 50010-2010 (2024 edition), 6.4.6 and 6.4.10, by hand.
+  inputs:
+    concrete: C40
+    steel: HRB400
+    stirrup_steel: HRB400
+    torsion:
+      value: 700.0
+      unit: kN*m
+    width:
+      value: 840.0
+      unit: mm
+    height:
+      value: 900.0
+      unit: mm
+    wall_thickness:
+      value: 120.0
+      unit: mm
+    slab_thickness:
+      value: 150.0
+      unit: mm
+    effective_depth:
+      value: 850.0
+      unit: mm
+    core_cover:
+      value: 40.0
+      unit: mm
+    stirrup_diameter:
+      value: 14.0
+      unit: mm
+    shear:
+      value: 900.0
+      unit: kN
+  expect:
+    warnings:
+    - section_too_small
+    results:
+      outer_leg:
+        value: 3538.27558
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      spacing:
+        value: 43.5065151
+        unit: mm
+        rel_tol: 1.0e-06
+      torsion_bars:
+        value: 8597.17441
+        unit: mm**2
+        rel_tol: 1.0e-06
+      limit_use:
+        value: 241.416053
+        unit: percent
+        rel_tol: 1.0e-06
+      torsion_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      wall_factor:
+        value: 0.357142857
+        unit: '1'
+        rel_tol: 1.0e-06
+      torsion_modulus:
+        value: 146736000.0
+        unit: mm**3
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 122.094
+        unit: kN
+        rel_tol: 1.0e-06
+      concrete_torsion:
+        value: 31.36482
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear_steel:
+        value: 2542.17647
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      torsion_leg:
+        value: 2267.18734
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      minimum_leg:
+        value: 558.6
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      minimum_bars:
+        value: 4298.5872
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-2203-R1
+  title: Side walls too thin
+  kind: reject
+  source: They need a seventh of the width.
+  inputs:
+    concrete: C40
+    steel: HRB400
+    stirrup_steel: HRB400
+    torsion:
+      value: 300.0
+      unit: kN*m
+    width:
+      value: 800.0
+      unit: mm
+    height:
+      value: 1000.0
+      unit: mm
+    wall_thickness:
+      value: 100.0
+      unit: mm
+    slab_thickness:
+      value: 200.0
+      unit: mm
+    effective_depth:
+      value: 950.0
+      unit: mm
+    core_cover:
+      value: 40.0
+      unit: mm
+    stirrup_diameter:
+      value: 12.0
+      unit: mm
+  expect_error: out_of_scope
+- id: R-2203-R2
+  title: No hole
+  kind: reject
+  source: Top and bottom touch.
+  inputs:
+    concrete: C40
+    steel: HRB400
+    stirrup_steel: HRB400
+    torsion:
+      value: 300.0
+      unit: kN*m
+    width:
+      value: 800.0
+      unit: mm
+    height:
+      value: 1000.0
+      unit: mm
+    wall_thickness:
+      value: 200.0
+      unit: mm
+    slab_thickness:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 950.0
+      unit: mm
+    core_cover:
+      value: 40.0
+      unit: mm
+    stirrup_diameter:
+      value: 12.0
+      unit: mm
+  expect_error: invalid_value
+- id: R-2203-R3
+  title: Box lying flat
+  kind: reject
+  source: The width must be the shorter side.
+  inputs:
+    concrete: C40
+    steel: HRB400
+    stirrup_steel: HRB400
+    torsion:
+      value: 300.0
+      unit: kN*m
+    width:
+      value: 1200.0
+      unit: mm
+    height:
+      value: 1000.0
+      unit: mm
+    wall_thickness:
+      value: 200.0
+      unit: mm
+    slab_thickness:
+      value: 200.0
+      unit: mm
+    effective_depth:
+      value: 950.0
+      unit: mm
+    core_cover:
+      value: 40.0
+      unit: mm
+    stirrup_diameter:
+      value: 12.0
+      unit: mm
+  expect_error: out_of_scope
+- id: R-2203-R4
+  title: No torsion
+  kind: reject
+  source: It is needed.
+  inputs:
+    concrete: C40
+    steel: HRB400
+    stirrup_steel: HRB400
+    width:
+      value: 800.0
+      unit: mm
+    height:
+      value: 1000.0
+      unit: mm
+    wall_thickness:
+      value: 200.0
+      unit: mm
+    slab_thickness:
+      value: 200.0
+      unit: mm
+    effective_depth:
+      value: 950.0
+      unit: mm
+    core_cover:
+      value: 40.0
+      unit: mm
+    stirrup_diameter:
+      value: 12.0
+      unit: mm
+  expect_error: missing_input

@@ -1,0 +1,387 @@
+calculation: mechanical/R-9803
+cases:
+- id: R-9803-V1
+  title: Twenty results of a floor in C30
+  kind: hand_calculation
+  source: Quantiles of the t and the noncentral t distribution from scipy; four of them compared with the table of GB/T 50784-2013, 3.4.7.
+  inputs:
+    samples:
+      value: 20.0
+      unit: '1'
+    mean_strength:
+      value: 38.6
+      unit: MPa
+    deviation:
+      value: 2.6
+      unit: MPa
+    needed_strength:
+      value: 30.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      upper_value:
+        value: 35.5460856
+        unit: MPa
+        rel_tol: 1.0e-05
+      lower_value:
+        value: 32.3703956
+        unit: MPa
+        rel_tol: 1.0e-05
+      range:
+        value: 3.17568999
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowed_range:
+        value: 5.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      mean_upper:
+        value: 39.6052792
+        unit: MPa
+        rel_tol: 1.0e-05
+      mean_lower:
+        value: 37.5947208
+        unit: MPa
+        rel_tol: 1.0e-05
+      upper_factor:
+        value: 1.17458246
+        unit: '1'
+        rel_tol: 1.0e-05
+      lower_factor:
+        value: 2.39600168
+        unit: '1'
+        rel_tol: 1.0e-05
+      mean_factor:
+        value: 0.386645851
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 84.3974786
+        unit: percent
+        rel_tol: 1.0e-05
+- id: R-9803-V2
+  title: Fifty results, needed C40
+  kind: hand_calculation
+  source: Quantiles of the t and the noncentral t distribution from scipy; four of them compared with the table of GB/T 50784-2013, 3.4.7.
+  inputs:
+    samples:
+      value: 50.0
+      unit: '1'
+    mean_strength:
+      value: 47.5
+      unit: MPa
+    deviation:
+      value: 3.1
+      unit: MPa
+    needed_strength:
+      value: 40.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      upper_value:
+        value: 43.3788984
+        unit: MPa
+        rel_tol: 1.0e-05
+      lower_value:
+        value: 41.0985204
+        unit: MPa
+        rel_tol: 1.0e-05
+      range:
+        value: 2.28037796
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowed_range:
+        value: 5.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      mean_upper:
+        value: 48.2350103
+        unit: MPa
+        rel_tol: 1.0e-05
+      mean_lower:
+        value: 46.7649897
+        unit: MPa
+        rel_tol: 1.0e-05
+      upper_factor:
+        value: 1.32938762
+        unit: '1'
+        rel_tol: 1.0e-05
+      lower_factor:
+        value: 2.06499342
+        unit: '1'
+        rel_tol: 1.0e-05
+      mean_factor:
+        value: 0.237100101
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 92.2107327
+        unit: percent
+        rel_tol: 1.0e-05
+- id: R-9803-V3
+  title: Confidence 0.85
+  kind: hand_calculation
+  source: Quantiles of the t and the noncentral t distribution from scipy; four of them compared with the table of GB/T 50784-2013, 3.4.7.
+  inputs:
+    samples:
+      value: 15.0
+      unit: '1'
+    mean_strength:
+      value: 36.2
+      unit: MPa
+    deviation:
+      value: 1.9
+      unit: MPa
+    confidence: '0.85'
+  expect:
+    no_warnings: true
+    results:
+      upper_value:
+        value: 34.0834566
+        unit: MPa
+        rel_tol: 1.0e-05
+      lower_value:
+        value: 31.7749446
+        unit: MPa
+        rel_tol: 1.0e-05
+      range:
+        value: 2.30851197
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowed_range:
+        value: 5.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      mean_upper:
+        value: 37.0640598
+        unit: MPa
+        rel_tol: 1.0e-05
+      mean_lower:
+        value: 35.5401578
+        unit: MPa
+        rel_tol: 1.0e-05
+      upper_factor:
+        value: 1.11397021
+        unit: '1'
+        rel_tol: 1.0e-05
+      lower_factor:
+        value: 2.32897651
+        unit: '1'
+        rel_tol: 1.0e-05
+      mean_factor:
+        value: 0.454768322
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: R-9803-B1
+  title: 'Five results: the least number'
+  kind: boundary
+  source: Quantiles of the t and the noncentral t distribution from scipy; four of them compared with the table of GB/T 50784-2013, 3.4.7.
+  inputs:
+    samples:
+      value: 5.0
+      unit: '1'
+    mean_strength:
+      value: 40.0
+      unit: MPa
+    deviation:
+      value: 1.2
+      unit: MPa
+    needed_strength:
+      value: 35.0
+      unit: MPa
+  expect:
+    warnings:
+    - between
+    results:
+      upper_value:
+        value: 39.0186656
+        unit: MPa
+        rel_tol: 1.0e-05
+      lower_value:
+        value: 34.9567831
+        unit: MPa
+        rel_tol: 1.0e-05
+      range:
+        value: 4.06188253
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowed_range:
+        value: 5.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      mean_upper:
+        value: 41.144069
+        unit: MPa
+        rel_tol: 1.0e-05
+      mean_lower:
+        value: 38.855931
+        unit: MPa
+        rel_tol: 1.0e-05
+      upper_factor:
+        value: 0.817778635
+        unit: '1'
+        rel_tol: 1.0e-05
+      lower_factor:
+        value: 4.20268074
+        unit: '1'
+        rel_tol: 1.0e-05
+      mean_factor:
+        value: 0.953390866
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 89.7006585
+        unit: percent
+        rel_tol: 1.0e-05
+- id: R-9803-B2
+  title: 'Large scatter: no single value'
+  kind: boundary
+  source: Quantiles of the t and the noncentral t distribution from scipy; four of them compared with the table of GB/T 50784-2013, 3.4.7.
+  inputs:
+    samples:
+      value: 10.0
+      unit: '1'
+    mean_strength:
+      value: 33.0
+      unit: MPa
+    deviation:
+      value: 4.0
+      unit: MPa
+    needed_strength:
+      value: 30.0
+      unit: MPa
+  expect:
+    warnings:
+    - range_too_wide
+    - too_weak
+    results:
+      upper_value:
+        value: 28.9308046
+        unit: MPa
+        rel_tol: 1.0e-05
+      lower_value:
+        value: 21.3561463
+        unit: MPa
+        rel_tol: 1.0e-05
+      range:
+        value: 7.5746583
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowed_range:
+        value: 5.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      mean_upper:
+        value: 35.3187248
+        unit: MPa
+        rel_tol: 1.0e-05
+      mean_lower:
+        value: 30.6812752
+        unit: MPa
+        rel_tol: 1.0e-05
+      upper_factor:
+        value: 1.01729884
+        unit: '1'
+        rel_tol: 1.0e-05
+      lower_factor:
+        value: 2.91096341
+        unit: '1'
+        rel_tol: 1.0e-05
+      mean_factor:
+        value: 0.579681208
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 103.695699
+        unit: percent
+        rel_tol: 1.0e-05
+- id: R-9803-B3
+  title: No scatter at all
+  kind: boundary
+  source: Quantiles of the t and the noncentral t distribution from scipy; four of them compared with the table of GB/T 50784-2013, 3.4.7.
+  inputs:
+    samples:
+      value: 12.0
+      unit: '1'
+    mean_strength:
+      value: 30.0
+      unit: MPa
+    deviation:
+      value: 0.0
+      unit: MPa
+    needed_strength:
+      value: 30.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      upper_value:
+        value: 30.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      lower_value:
+        value: 30.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      range:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      allowed_range:
+        value: 5.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      mean_upper:
+        value: 30.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      mean_lower:
+        value: 30.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      upper_factor:
+        value: 1.06246784
+        unit: '1'
+        rel_tol: 1.0e-05
+      lower_factor:
+        value: 2.73634251
+        unit: '1'
+        rel_tol: 1.0e-05
+      mean_factor:
+        value: 0.518427292
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-05
+- id: R-9803-R1
+  title: Four results
+  kind: reject
+  source: The table starts at five.
+  inputs:
+    samples:
+      value: 4.0
+      unit: '1'
+    mean_strength: &id001
+      value: 38.6
+      unit: MPa
+    deviation:
+      value: 2.6
+      unit: MPa
+  expect_error: out_of_scope
+- id: R-9803-R2
+  title: Scatter of half the mean
+  kind: reject
+  source: The lower value would fall below zero.
+  inputs:
+    samples:
+      value: 6.0
+      unit: '1'
+    mean_strength: *id001
+    deviation:
+      value: 19.0
+      unit: MPa
+  expect_error: out_of_scope

@@ -1,0 +1,13 @@
+---
+/** Fatigue strength of bars over the number of cycles, on logarithmic axes. Slots: ds, rs, N, smax, smin. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 260" role="img" aria-label="Left: the more often the load comes, the smaller the stress range that the bars can take. Right: the pressure in the concrete moves between two values.">
+  <Defs />
+  <path d="M50 216 V30" stroke="#14232b" stroke-width="1.5" marker-end="url(#ah)" /><path d="M44 210 H240" stroke="#14232b" stroke-width="1.5" marker-end="url(#ah)" /><path d="M50 60 H82 L160 118 L236 146" stroke="#2f6f8f" stroke-width="3" fill="none" /><circle cx="160" cy="118" r="5" fill="#2f6f8f" /><path d="M160 118 V210 M50 118 H160" stroke="#14232b" stroke-width="1" stroke-dasharray="6 4" /><circle cx="160" cy="160" r="5" fill="#b93a0a" />
+  <path d="M280 216 V30" stroke="#14232b" stroke-width="1.5" marker-end="url(#ah)" /><path d="M274 210 H420" stroke="#14232b" stroke-width="1.5" marker-end="url(#ah)" /><path d="M280 160 C292 160 292 70 304 70 S316 160 328 160 S340 70 352 70 S364 160 376 160 S388 70 400 70" stroke="#b93a0a" stroke-width="3" fill="none" /><path d="M276 70 H412 M276 160 H412" stroke="#14232b" stroke-width="1" stroke-dasharray="6 4" />
+  <text x="140" y="230" text-anchor="middle" font-size="13" fill="#3a4a52">cycles</text><text x="350" y="230" text-anchor="middle" font-size="13" fill="#3a4a52">time</text><g class="sym"><Sym s={l.rs} x={56} y={110} /><Sym s={l.ds} x={170} y={176} /><Sym s={l.N} x={152} y={252} /><Sym s={l.smax} x={290} y={60} /><Sym s={l.smin} x={290} y={182} /></g>
+</svg>

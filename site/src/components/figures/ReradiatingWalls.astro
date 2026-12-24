@@ -1,0 +1,14 @@
+---
+/** A heater above a load in a furnace with insulated walls. Slots: t1, A1, t2, A2, tw, F, Q. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="Insulated walls send the radiation of the heater on to the load.">
+  <Defs />
+
+  <path d="M90 26 H370 V244 H90 Z M120 56 V214 H340 V56 Z" fill="#f6ecc9" stroke="#14232b" stroke-width="2" fill-rule="evenodd" /><rect x="160" y="60" width="140" height="14" fill="#d98f74" stroke="#14232b" stroke-width="2" /><rect x="160" y="192" width="140" height="22" fill="#d7dee2" stroke="#14232b" stroke-width="2" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><path d="M230 80 V186" marker-end="url(#af)" /><path d="M176 80 L124 126 L172 186" marker-end="url(#af)" /><path d="M284 80 L336 126 L288 186" marker-end="url(#af)" /></g>
+  <g class="sym"><Sym s={l.t1} x={230} y={48} anchor="middle" /><Sym s={l.A1} x={308} y={72} /><Sym s={l.t2} x={230} y={232} anchor="middle" /><Sym s={l.A2} x={308} y={206} /><Sym s={l.tw} x={382} y={130} /><Sym s={l.F} x={238} y={136} /><Sym s={l.Q} x={200} y={136} anchor="end" /></g>
+</svg>

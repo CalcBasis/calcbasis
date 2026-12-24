@@ -1,0 +1,647 @@
+calculation: mechanical/R-2206
+cases:
+- id: R-2206-V1
+  title: Corner column with torsion
+  kind: hand_calculation
+  source: W_t from the sand heap, the rest by hand. GB/T 50010-2010 (2024 edition), 6.4.14 to 6.4.19.
+  inputs:
+    axial_kind: compression
+    concrete: C30
+    steel: HRB400
+    stirrup_steel: HRB400
+    force:
+      value: 1500.0
+      unit: kN
+    shear:
+      value: 200.0
+      unit: kN
+    torsion:
+      value: 60.0
+      unit: kN*m
+    width:
+      value: 500.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 455.0
+      unit: mm
+    shear_span_ratio:
+      value: 2.5
+      unit: '1'
+    tie_diameter:
+      value: 10.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      outer_leg:
+        value: 552.032078
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      shear_steel:
+        value: 495.306777
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      torsion_leg:
+        value: 304.37869
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      torsion_bars:
+        value: 628.237616
+        unit: mm**2
+        rel_tol: 1.0e-06
+      torsion_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 118.86875
+        unit: kN
+        rel_tol: 1.0e-06
+      concrete_torsion:
+        value: 33.3666667
+        unit: kN*m
+        rel_tol: 1.0e-06
+      small_torsion:
+        value: 16.6833333
+        unit: kN*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 74.9404442
+        unit: percent
+        rel_tol: 1.0e-06
+      torsion_ignored:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      largest_spacing:
+        value: 142.274008
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2206-V2
+  title: Column in tension
+  kind: hand_calculation
+  source: W_t from the sand heap, the rest by hand. GB/T 50010-2010 (2024 edition), 6.4.14 to 6.4.19.
+  inputs:
+    axial_kind: tension
+    concrete: C35
+    steel: HRB400
+    stirrup_steel: HRB400
+    force:
+      value: 300.0
+      unit: kN
+    shear:
+      value: 180.0
+      unit: kN
+    torsion:
+      value: 50.0
+      unit: kN*m
+    width:
+      value: 500.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 555.0
+      unit: mm
+    shear_span_ratio:
+      value: 2.0
+      unit: '1'
+    tie_diameter:
+      value: 10.0
+      unit: mm
+    legs:
+      value: 4.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      outer_leg:
+        value: 484.324678
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      shear_steel:
+        value: 785.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      torsion_leg:
+        value: 288.074678
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      torsion_bars:
+        value: 663.724059
+        unit: mm**2
+        rel_tol: 1.0e-06
+      torsion_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 97.071875
+        unit: kN
+        rel_tol: 1.0e-06
+      concrete_torsion:
+        value: 18.93125
+        unit: kN*m
+        rel_tol: 1.0e-06
+      small_torsion:
+        value: 9.465625
+        unit: kN*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 43.1735282
+        unit: percent
+        rel_tol: 1.0e-06
+      torsion_ignored:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      largest_spacing:
+        value: 162.163565
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2206-V3
+  title: Small torsion is left out
+  kind: hand_calculation
+  source: W_t from the sand heap, the rest by hand. GB/T 50010-2010 (2024 edition), 6.4.14 to 6.4.19.
+  inputs:
+    axial_kind: compression
+    concrete: C30
+    steel: HRB400
+    stirrup_steel: HRB400
+    force:
+      value: 1500.0
+      unit: kN
+    shear:
+      value: 350.0
+      unit: kN
+    torsion:
+      value: 5.0
+      unit: kN*m
+    width:
+      value: 500.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 455.0
+      unit: mm
+    shear_span_ratio:
+      value: 2.5
+      unit: '1'
+    tie_diameter:
+      value: 10.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      outer_leg:
+        value: 342.681624
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      shear_steel:
+        value: 685.363248
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      torsion_leg:
+        value: 0.0
+        unit: mm**2/m
+        abs_tol: 1.0e-09
+      torsion_bars:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      torsion_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 237.7375
+        unit: kN
+        rel_tol: 1.0e-06
+      concrete_torsion:
+        value: 16.6833333
+        unit: kN*m
+        rel_tol: 1.0e-06
+      small_torsion:
+        value: 16.6833333
+        unit: kN*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 47.2296934
+        unit: percent
+        rel_tol: 1.0e-06
+      torsion_ignored:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 229.191795
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2206-V4
+  title: High axial force, counted up to 0.3·f_c·A
+  kind: hand_calculation
+  source: W_t from the sand heap, the rest by hand. GB/T 50010-2010 (2024 edition), 6.4.14 to 6.4.19.
+  inputs:
+    axial_kind: compression
+    concrete: C40
+    steel: HRB400
+    stirrup_steel: HRB400
+    force:
+      value: 5000.0
+      unit: kN
+    shear:
+      value: 250.0
+      unit: kN
+    torsion:
+      value: 90.0
+      unit: kN*m
+    width:
+      value: 500.0
+      unit: mm
+    height:
+      value: 700.0
+      unit: mm
+    effective_depth:
+      value: 650.0
+      unit: mm
+    shear_span_ratio:
+      value: 4.0
+      unit: '1'
+    tie_diameter:
+      value: 12.0
+      unit: mm
+    steel_ratio:
+      value: 1.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      outer_leg:
+        value: 324.04742
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      shear_steel:
+        value: 248.87687
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      torsion_leg:
+        value: 199.608985
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      torsion_bars:
+        value: 423.171048
+        unit: mm**2
+        rel_tol: 1.0e-06
+      torsion_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 191.762812
+        unit: kN
+        rel_tol: 1.0e-06
+      concrete_torsion:
+        value: 66.64
+        unit: kN*m
+        rel_tol: 1.0e-06
+      small_torsion:
+        value: 33.32
+        unit: kN*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 51.449859
+        unit: percent
+        rel_tol: 1.0e-06
+      torsion_ignored:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      largest_spacing:
+        value: 349.014769
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2206-B1
+  title: No shear force
+  kind: boundary
+  source: W_t from the sand heap, the rest by hand. GB/T 50010-2010 (2024 edition), 6.4.14 to 6.4.19.
+  inputs:
+    axial_kind: compression
+    concrete: C30
+    steel: HRB400
+    stirrup_steel: HRB400
+    force:
+      value: 1000.0
+      unit: kN
+    shear:
+      value: 0.0
+      unit: kN
+    torsion:
+      value: 60.0
+      unit: kN*m
+    width:
+      value: 500.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 455.0
+      unit: mm
+    shear_span_ratio:
+      value: 1.0
+      unit: '1'
+    tie_diameter:
+      value: 10.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      outer_leg:
+        value: 314.045285
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      shear_steel:
+        value: 0.0
+        unit: mm**2/m
+        abs_tol: 1.0e-09
+      torsion_leg:
+        value: 314.045285
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      torsion_bars:
+        value: 648.189468
+        unit: mm**2
+        rel_tol: 1.0e-06
+      torsion_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 177.329688
+        unit: kN
+        rel_tol: 1.0e-06
+      concrete_torsion:
+        value: 32.5208333
+        unit: kN*m
+        rel_tol: 1.0e-06
+      small_torsion:
+        value: 16.2604167
+        unit: kN*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 50.3496503
+        unit: percent
+        rel_tol: 1.0e-06
+      torsion_ignored:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      largest_spacing:
+        value: 250.090736
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2206-B2
+  title: Pull so large that the concrete gives nothing
+  kind: boundary
+  source: W_t from the sand heap, the rest by hand. GB/T 50010-2010 (2024 edition), 6.4.14 to 6.4.19.
+  inputs:
+    axial_kind: tension
+    concrete: C30
+    steel: HRB400
+    stirrup_steel: HRB400
+    force:
+      value: 1800.0
+      unit: kN
+    shear:
+      value: 150.0
+      unit: kN
+    torsion:
+      value: 40.0
+      unit: kN*m
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 455.0
+      unit: mm
+    shear_span_ratio:
+      value: 2.5
+      unit: '1'
+    tie_diameter:
+      value: 10.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      outer_leg:
+        value: 1053.54203
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      shear_steel:
+        value: 915.750916
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      torsion_leg:
+        value: 595.666568
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      torsion_bars:
+        value: 1086.49582
+        unit: mm**2
+        rel_tol: 1.0e-06
+      torsion_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      concrete_torsion:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      small_torsion:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      utilization:
+        value: 70.7334623
+        unit: percent
+        rel_tol: 1.0e-06
+      torsion_ignored:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      largest_spacing:
+        value: 74.5483468
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2206-B3
+  title: Section too small
+  kind: boundary
+  source: W_t from the sand heap, the rest by hand. GB/T 50010-2010 (2024 edition), 6.4.14 to 6.4.19.
+  inputs:
+    axial_kind: compression
+    concrete: C30
+    steel: HRB400
+    stirrup_steel: HRB400
+    force:
+      value: 1000.0
+      unit: kN
+    shear:
+      value: 600.0
+      unit: kN
+    torsion:
+      value: 120.0
+      unit: kN*m
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 455.0
+      unit: mm
+    shear_span_ratio:
+      value: 2.5
+      unit: '1'
+    tie_diameter:
+      value: 10.0
+      unit: mm
+  expect:
+    warnings:
+    - section_too_small
+    results:
+      outer_leg:
+        value: 2968.95968
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      shear_steel:
+        value: 3034.86159
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      torsion_leg:
+        value: 1451.52889
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      torsion_bars:
+        value: 2647.58869
+        unit: mm**2
+        rel_tol: 1.0e-06
+      torsion_factor:
+        value: 0.959016393
+        unit: '1'
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 102.889672
+        unit: kN
+        rel_tol: 1.0e-06
+      concrete_torsion:
+        value: 22.527423
+        unit: kN*m
+        rel_tol: 1.0e-06
+      small_torsion:
+        value: 11.7450667
+        unit: kN*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 235.254256
+        unit: percent
+        rel_tol: 1.0e-06
+      torsion_ignored:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      largest_spacing:
+        value: 26.4536487
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2206-R1
+  title: Effective depth above the height
+  kind: reject
+  source: Must be below.
+  inputs:
+    axial_kind: compression
+    concrete: C30
+    steel: HRB400
+    stirrup_steel: HRB400
+    force: &id001
+      value: 1500.0
+      unit: kN
+    shear: &id002
+      value: 200.0
+      unit: kN
+    torsion: &id003
+      value: 60.0
+      unit: kN*m
+    width: &id004
+      value: 500.0
+      unit: mm
+    height: &id005
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 500.0
+      unit: mm
+    shear_span_ratio: &id006
+      value: 2.5
+      unit: '1'
+    tie_diameter: &id007
+      value: 10.0
+      unit: mm
+  expect_error: invalid_value
+- id: R-2206-R2
+  title: No core inside the ties
+  kind: reject
+  source: Cover too large.
+  inputs:
+    axial_kind: compression
+    concrete: C30
+    steel: HRB400
+    stirrup_steel: HRB400
+    force: *id001
+    shear: *id002
+    torsion: *id003
+    width: *id004
+    height: *id005
+    effective_depth: &id008
+      value: 455.0
+      unit: mm
+    shear_span_ratio: *id006
+    tie_diameter: *id007
+    core_cover:
+      value: 250.0
+      unit: mm
+  expect_error: invalid_value
+- id: R-2206-R3
+  title: Steel ratio out of range
+  kind: reject
+  source: 0.6 to 1.7.
+  inputs:
+    axial_kind: compression
+    concrete: C30
+    steel: HRB400
+    stirrup_steel: HRB400
+    force: *id001
+    shear: *id002
+    torsion: *id003
+    width: *id004
+    height: *id005
+    effective_depth: *id008
+    shear_span_ratio: *id006
+    tie_diameter: *id007
+    steel_ratio:
+      value: 2.0
+      unit: '1'
+  expect_error: out_of_scope

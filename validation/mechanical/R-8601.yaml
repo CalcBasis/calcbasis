@@ -1,0 +1,727 @@
+calculation: mechanical/R-8601
+cases:
+- id: R-8601-V1
+  title: Beam with a plate below
+  kind: hand_calculation
+  source: x = (215·570 + 300·942)/(9.6·250) = 168.8125 mm; M_s = 405150·(500 − 84.40625) − 300·942·40 = 157.074e6; 1.4·M_u0 = 158.7e6 is larger.
+  inputs:
+    moment:
+      value: 140.0
+      unit: kN*m
+    first_moment:
+      value: 0.0
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    depth:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 460.0
+      unit: mm
+    old_concrete_strength:
+      value: 9.6
+      unit: MPa
+    old_tension_strength:
+      value: 1.1
+      unit: MPa
+    bars:
+      value: 942.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    plate_width:
+      value: 190.0
+      unit: mm
+    plate_thickness:
+      value: 3.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      depth:
+        value: 168.8125
+        unit: mm
+        rel_tol: 1.0e-06
+      plate_use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      section_strength:
+        value: 157.0738
+        unit: kN*m
+        rel_tol: 1.0e-06
+      extension:
+        value: 1372.727
+        unit: mm
+        rel_tol: 1.0e-05
+- id: R-8601-V2
+  title: Beam under load while glued
+  kind: hand_calculation
+  source: GB 50367-2013, 9.2.1 to 9.2.12; depth from a scan of the balance of forces, moments about the top edge
+  inputs:
+    moment:
+      value: 210.0
+      unit: kN*m
+    first_moment:
+      value: 90.0
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    depth:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 540.0
+      unit: mm
+    old_concrete_strength:
+      value: 11.9
+      unit: MPa
+    old_tension_strength:
+      value: 1.27
+      unit: MPa
+    bars:
+      value: 1256.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    bar_layers: two
+    plate_width:
+      value: 220.0
+      unit: mm
+    plate_thickness:
+      value: 3.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 86.2800133
+        unit: percent
+        rel_tol: 1.0e-05
+      strength:
+        value: 243.393565
+        unit: kN*m
+        rel_tol: 1.0e-05
+      section_strength:
+        value: 243.393565
+        unit: kN*m
+        rel_tol: 1.0e-05
+      old_strength:
+        value: 179.610111
+        unit: kN*m
+        rel_tol: 1.0e-05
+      largest_strength:
+        value: 251.454155
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lag_strain:
+        value: 0.775389243
+        unit: '1'
+        rel_tol: 1.0e-06
+      depth:
+        value: 174.352941
+        unit: mm
+        rel_tol: 1.0e-05
+      largest_depth:
+        value: 252.45
+        unit: mm
+        rel_tol: 1.0e-06
+      extension:
+        value: 1215.74803
+        unit: mm
+        rel_tol: 1.0e-06
+      bond_strength:
+        value: 0.635
+        unit: MPa
+        rel_tol: 1.0e-06
+      plate_use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_stress:
+        value: 215.0
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: R-8601-V3
+  title: Slab
+  kind: hand_calculation
+  source: GB 50367-2013, 9.2.1 to 9.2.12; depth from a scan of the balance of forces, moments about the top edge
+  inputs:
+    moment:
+      value: 22.0
+      unit: kN*m
+    first_moment:
+      value: 8.0
+      unit: kN*m
+    width:
+      value: 1000.0
+      unit: mm
+    depth:
+      value: 120.0
+      unit: mm
+    effective_depth:
+      value: 100.0
+      unit: mm
+    old_concrete_strength:
+      value: 11.9
+      unit: MPa
+    old_tension_strength:
+      value: 1.27
+      unit: MPa
+    bars:
+      value: 654.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    plate_width:
+      value: 150.0
+      unit: mm
+    plate_thickness:
+      value: 2.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 89.7799809
+        unit: percent
+        rel_tol: 1.0e-05
+      strength:
+        value: 24.5043492
+        unit: kN*m
+        rel_tol: 1.0e-05
+      section_strength:
+        value: 24.5043492
+        unit: kN*m
+        rel_tol: 1.0e-05
+      old_strength:
+        value: 18.0025866
+        unit: kN*m
+        rel_tol: 1.0e-05
+      largest_strength:
+        value: 25.2036212
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lag_strain:
+        value: 0.564220183
+        unit: '1'
+        rel_tol: 1.0e-06
+      depth:
+        value: 21.907563
+        unit: mm
+        rel_tol: 1.0e-05
+      largest_depth:
+        value: 46.75
+        unit: mm
+        rel_tol: 1.0e-06
+      extension:
+        value: 877.165354
+        unit: mm
+        rel_tol: 1.0e-06
+      bond_strength:
+        value: 0.635
+        unit: MPa
+        rel_tol: 1.0e-06
+      plate_use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_stress:
+        value: 215.0
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: R-8601-V4
+  title: Plates on both faces
+  kind: hand_calculation
+  source: GB 50367-2013, 9.2.1 to 9.2.12; depth from a scan of the balance of forces, moments about the top edge
+  inputs:
+    moment:
+      value: 260.0
+      unit: kN*m
+    first_moment:
+      value: 50.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    depth:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 555.0
+      unit: mm
+    old_concrete_strength:
+      value: 9.6
+      unit: MPa
+    old_tension_strength:
+      value: 1.1
+      unit: MPa
+    bars:
+      value: 1473.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    top_bars:
+      value: 402.0
+      unit: mm**2
+    top_bar_edge:
+      value: 40.0
+      unit: mm
+    plate_width:
+      value: 180.0
+      unit: mm
+    plate_thickness:
+      value: 3.0
+      unit: mm
+    top_plate:
+      value: 300.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 90.9252701
+        unit: percent
+        rel_tol: 1.0e-05
+      strength:
+        value: 285.949109
+        unit: kN*m
+        rel_tol: 1.0e-05
+      section_strength:
+        value: 285.949109
+        unit: kN*m
+        rel_tol: 1.0e-05
+      old_strength:
+        value: 222.507984
+        unit: kN*m
+        rel_tol: 1.0e-05
+      largest_strength:
+        value: 311.511178
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lag_strain:
+        value: 0.323898236
+        unit: '1'
+        rel_tol: 1.0e-06
+      depth:
+        value: 129.479167
+        unit: mm
+        rel_tol: 1.0e-05
+      largest_depth:
+        value: 259.4625
+        unit: mm
+        rel_tol: 1.0e-06
+      extension:
+        value: 1372.72727
+        unit: mm
+        rel_tol: 1.0e-06
+      bond_strength:
+        value: 0.55
+        unit: MPa
+        rel_tol: 1.0e-06
+      plate_use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_stress:
+        value: 215.0
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: R-8601-V5
+  title: Shallow compression zone
+  kind: hand_calculation
+  source: GB 50367-2013, 9.2.1 to 9.2.12; depth from a scan of the balance of forces, moments about the top edge
+  inputs:
+    moment:
+      value: 112.0
+      unit: kN*m
+    first_moment:
+      value: 30.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    depth:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 460.0
+      unit: mm
+    old_concrete_strength:
+      value: 14.3
+      unit: MPa
+    old_tension_strength:
+      value: 1.43
+      unit: MPa
+    bars:
+      value: 763.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    top_bars:
+      value: 628.0
+      unit: mm**2
+    top_bar_edge:
+      value: 40.0
+      unit: mm
+    plate_width:
+      value: 120.0
+      unit: mm
+    plate_thickness:
+      value: 2.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 93.4314363
+        unit: percent
+        rel_tol: 1.0e-05
+      strength:
+        value: 119.874
+        unit: kN*m
+        rel_tol: 1.0e-05
+      section_strength:
+        value: 119.874
+        unit: kN*m
+        rel_tol: 1.0e-05
+      old_strength:
+        value: 96.138
+        unit: kN*m
+        rel_tol: 1.0e-05
+      largest_strength:
+        value: 134.5932
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lag_strain:
+        value: 0.386489259
+        unit: '1'
+        rel_tol: 1.0e-06
+      depth:
+        value: 80.0
+        unit: mm
+        rel_tol: 1.0e-05
+      largest_depth:
+        value: 215.05
+        unit: mm
+        rel_tol: 1.0e-06
+      extension:
+        value: 801.398601
+        unit: mm
+        rel_tol: 1.0e-06
+      bond_strength:
+        value: 0.715
+        unit: MPa
+        rel_tol: 1.0e-06
+      plate_use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_stress:
+        value: 215.0
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: R-8601-B1
+  title: Gain above 40 %
+  kind: boundary
+  source: GB 50367-2013, 9.2.1 to 9.2.12; depth from a scan of the balance of forces, moments about the top edge
+  inputs:
+    moment:
+      value: 100.0
+      unit: kN*m
+    first_moment:
+      value: 20.0
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    depth:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 460.0
+      unit: mm
+    old_concrete_strength:
+      value: 14.3
+      unit: MPa
+    old_tension_strength:
+      value: 1.43
+      unit: MPa
+    bars:
+      value: 509.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    plate_width:
+      value: 240.0
+      unit: mm
+    plate_thickness:
+      value: 5.0
+      unit: mm
+  expect:
+    warnings:
+    - gain_capped
+    results:
+      utilization:
+        value: 106.640303
+        unit: percent
+        rel_tol: 1.0e-05
+      strength:
+        value: 93.7731768
+        unit: kN*m
+        rel_tol: 1.0e-05
+      section_strength:
+        value: 175.651162
+        unit: kN*m
+        rel_tol: 1.0e-05
+      old_strength:
+        value: 66.9808406
+        unit: kN*m
+        rel_tol: 1.0e-05
+      largest_strength:
+        value: 93.7731768
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lag_strain:
+        value: 0.331539535
+        unit: '1'
+        rel_tol: 1.0e-06
+      depth:
+        value: 114.881119
+        unit: mm
+        rel_tol: 1.0e-05
+      largest_depth:
+        value: 215.05
+        unit: mm
+        rel_tol: 1.0e-06
+      extension:
+        value: 1703.4965
+        unit: mm
+        rel_tol: 1.0e-06
+      bond_strength:
+        value: 0.715
+        unit: MPa
+        rel_tol: 1.0e-06
+      plate_use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_stress:
+        value: 215.0
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: R-8601-B2
+  title: Too much plate
+  kind: boundary
+  source: GB 50367-2013, 9.2.1 to 9.2.12; depth from a scan of the balance of forces, moments about the top edge
+  inputs:
+    moment:
+      value: 200.0
+      unit: kN*m
+    first_moment:
+      value: 20.0
+      unit: kN*m
+    width:
+      value: 200.0
+      unit: mm
+    depth:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 460.0
+      unit: mm
+    old_concrete_strength:
+      value: 9.6
+      unit: MPa
+    old_tension_strength:
+      value: 1.1
+      unit: MPa
+    bars:
+      value: 1256.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    plate_width:
+      value: 200.0
+      unit: mm
+    plate_thickness:
+      value: 12.0
+      unit: mm
+  expect:
+    warnings:
+    - much_steel
+    - too_weak
+    - thick_plate
+    results:
+      utilization:
+        value: 136.07353
+        unit: percent
+        rel_tol: 1.0e-05
+      strength:
+        value: 146.979358
+        unit: kN*m
+        rel_tol: 1.0e-05
+      section_strength:
+        value: 146.979358
+        unit: kN*m
+        rel_tol: 1.0e-05
+      old_strength:
+        value: 136.3545
+        unit: kN*m
+        rel_tol: 1.0e-05
+      largest_strength:
+        value: 190.8963
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lag_strain:
+        value: 0.203475492
+        unit: '1'
+        rel_tol: 1.0e-06
+      depth:
+        value: 215.05
+        unit: mm
+        rel_tol: 1.0e-05
+      largest_depth:
+        value: 215.05
+        unit: mm
+        rel_tol: 1.0e-06
+      extension:
+        value: 4890.90909
+        unit: mm
+        rel_tol: 1.0e-06
+      bond_strength:
+        value: 0.55
+        unit: MPa
+        rel_tol: 1.0e-06
+      plate_use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_stress:
+        value: 215.0
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: R-8601-R1
+  title: Plate wider than the beam
+  kind: reject
+  source: It does not fit.
+  inputs:
+    moment:
+      value: 140.0
+      unit: kN*m
+    first_moment:
+      value: 0.0
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    depth:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 460.0
+      unit: mm
+    old_concrete_strength:
+      value: 9.6
+      unit: MPa
+    old_tension_strength:
+      value: 1.1
+      unit: MPa
+    bars:
+      value: 942.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    plate_width:
+      value: 300.0
+      unit: mm
+    plate_thickness:
+      value: 3.0
+      unit: mm
+  expect_error: invalid_value
+- id: R-8601-R2
+  title: Bars below the section
+  kind: reject
+  source: The depth is too small.
+  inputs:
+    moment:
+      value: 140.0
+      unit: kN*m
+    first_moment:
+      value: 0.0
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    depth:
+      value: 450.0
+      unit: mm
+    effective_depth:
+      value: 460.0
+      unit: mm
+    old_concrete_strength:
+      value: 9.6
+      unit: MPa
+    old_tension_strength:
+      value: 1.1
+      unit: MPa
+    bars:
+      value: 942.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    plate_width:
+      value: 200.0
+      unit: mm
+    plate_thickness:
+      value: 3.0
+      unit: mm
+  expect_error: invalid_value
+- id: R-8601-R3
+  title: No bars given
+  kind: reject
+  source: They are needed.
+  inputs:
+    moment:
+      value: 140.0
+      unit: kN*m
+    first_moment:
+      value: 0.0
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    depth:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 460.0
+      unit: mm
+    old_concrete_strength:
+      value: 9.6
+      unit: MPa
+    old_tension_strength:
+      value: 1.1
+      unit: MPa
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    plate_width:
+      value: 200.0
+      unit: mm
+    plate_thickness:
+      value: 3.0
+      unit: mm
+  expect_error: missing_input

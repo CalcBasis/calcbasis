@@ -1,0 +1,110 @@
+calculation: mechanical/H-4101
+cases:
+- id: H-4101-V1
+  title: Floor and ceiling
+  kind: cross_check
+  source: Contour integral of ln r along the edges of both rectangles with Gauss points.
+  inputs:
+    arrangement: parallel
+    width: 3 m
+    length: 2 m
+    distance: 1.5 m
+  expect:
+    no_warnings: true
+    results:
+      view_factor:
+        value: 0.341693914
+        unit: '1'
+        rel_tol: 1.0e-06
+      view_factor_back:
+        value: 0.341693914
+        unit: '1'
+        rel_tol: 1.0e-06
+      to_rest:
+        value: 0.658306086
+        unit: '1'
+        rel_tol: 1.0e-06
+      exchange_area:
+        value: 2.05016348
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: H-4101-V2
+  title: Floor and wall
+  kind: cross_check
+  source: The same contour integral; the common edge limits its accuracy.
+  inputs:
+    arrangement: perpendicular
+    width: 3 m
+    length: 2 m
+    height: 1.5 m
+  expect:
+    no_warnings: true
+    results:
+      view_factor:
+        value: 0.19959796
+        unit: '1'
+        rel_tol: 0.001
+      view_factor_back:
+        value: 0.266130614
+        unit: '1'
+        rel_tol: 0.001
+      area_2:
+        value: 4.5
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: H-4101-P1
+  title: Two squares half as wide as long
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, example 10.2: 0.245 for w/l = h/l = 1/2, read from a chart.'
+  inputs:
+    arrangement: perpendicular
+    width: 2 m
+    length: 1 m
+    height: 1 m
+  expect:
+    no_warnings: true
+    results:
+      view_factor:
+        value: 0.245
+        unit: '1'
+        rel_tol: 0.03
+- id: H-4101-B1
+  title: Cube
+  kind: boundary
+  source: 'The six faces of a cube close the space: F_parallel + 4·F_perpendicular = 1, so 0.200044 beside 0.199825.'
+  inputs:
+    arrangement: perpendicular
+    width: 1 m
+    length: 1 m
+    height: 1 m
+  expect:
+    results:
+      view_factor:
+        value: 0.200043775
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: H-4101-B2
+  title: Plates almost touching
+  kind: boundary
+  source: The factor tends to 1 less the slit at the edges.
+  inputs:
+    arrangement: parallel
+    width: 1 m
+    length: 1 m
+    distance: 2 mm
+  expect:
+    results:
+      view_factor:
+        value: 0.996
+        unit: '1'
+        rel_tol: 0.001
+- id: H-4101-R1
+  title: Parallel with a height
+  kind: reject
+  source: It needs a distance.
+  inputs:
+    arrangement: parallel
+    width: 1 m
+    length: 1 m
+    height: 1 m
+  expect_error: missing_input

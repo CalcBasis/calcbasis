@@ -1,0 +1,311 @@
+calculation: mechanical/R-2902
+cases:
+- id: R-2902-V1
+  title: Beam of 800 mm on a column of 500 mm
+  kind: hand_calculation
+  source: GB/T 50011-2010 (2024 edition), 6.3.2 and D.2.3, by hand.
+  inputs:
+    seismic_grade: two
+    width:
+      value: 800.0
+      unit: mm
+    height:
+      value: 450.0
+      unit: mm
+    column_width:
+      value: 500.0
+      unit: mm
+    column_bar:
+      value: 25.0
+      unit: mm
+    top_bars:
+      value: 4000.0
+      unit: mm**2
+    top_bars_inside:
+      value: 2800.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      largest_width:
+        value: 950.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_height:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      width_utilization:
+        value: 84.2105263
+        unit: percent
+        rel_tol: 1.0e-06
+      height_utilization:
+        value: 88.8888889
+        unit: percent
+        rel_tol: 1.0e-06
+      column_width_used:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      joint_width:
+        value: 650.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bars_through_column:
+        value: 2400.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      share_inside:
+        value: 70.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2902-V2
+  title: Round column
+  kind: hand_calculation
+  source: GB/T 50011-2010 (2024 edition), 6.3.2 and D.2.3, by hand.
+  inputs:
+    seismic_grade: three
+    width:
+      value: 700.0
+      unit: mm
+    height:
+      value: 400.0
+      unit: mm
+    column_width:
+      value: 600.0
+      unit: mm
+    column_bar:
+      value: 22.0
+      unit: mm
+    column_shape: circle
+  expect:
+    no_warnings: true
+    results:
+      largest_width:
+        value: 880.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_height:
+        value: 352.0
+        unit: mm
+        rel_tol: 1.0e-06
+      width_utilization:
+        value: 79.5454545
+        unit: percent
+        rel_tol: 1.0e-06
+      height_utilization:
+        value: 88.0
+        unit: percent
+        rel_tol: 1.0e-06
+      column_width_used:
+        value: 480.0
+        unit: mm
+        rel_tol: 1.0e-06
+      joint_width:
+        value: 590.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2902-V3
+  title: 'Small column: twice its width governs'
+  kind: hand_calculation
+  source: GB/T 50011-2010 (2024 edition), 6.3.2 and D.2.3, by hand.
+  inputs:
+    seismic_grade: four
+    width:
+      value: 550.0
+      unit: mm
+    height:
+      value: 450.0
+      unit: mm
+    column_width:
+      value: 300.0
+      unit: mm
+    column_bar:
+      value: 20.0
+      unit: mm
+    top_bars:
+      value: 3000.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      largest_width:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_height:
+        value: 320.0
+        unit: mm
+        rel_tol: 1.0e-06
+      width_utilization:
+        value: 91.6666667
+        unit: percent
+        rel_tol: 1.0e-06
+      height_utilization:
+        value: 71.1111111
+        unit: percent
+        rel_tol: 1.0e-06
+      column_width_used:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      joint_width:
+        value: 425.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bars_through_column:
+        value: 1800.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-2902-B1
+  title: Both limits just met
+  kind: boundary
+  source: GB/T 50011-2010 (2024 edition), 6.3.2 and D.2.3, by hand.
+  inputs:
+    seismic_grade: two
+    width:
+      value: 900.0
+      unit: mm
+    height:
+      value: 400.0
+      unit: mm
+    column_width:
+      value: 500.0
+      unit: mm
+    column_bar:
+      value: 25.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      largest_width:
+        value: 900.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_height:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      width_utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      height_utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      column_width_used:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      joint_width:
+        value: 700.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2902-B2
+  title: Everything out of range
+  kind: boundary
+  source: GB/T 50011-2010 (2024 edition), 6.3.2 and D.2.3, by hand.
+  inputs:
+    seismic_grade: one
+    width:
+      value: 1000.0
+      unit: mm
+    height:
+      value: 350.0
+      unit: mm
+    column_width:
+      value: 500.0
+      unit: mm
+    column_bar:
+      value: 25.0
+      unit: mm
+    top_bars:
+      value: 4000.0
+      unit: mm**2
+    top_bars_inside:
+      value: 2000.0
+      unit: mm**2
+  expect:
+    warnings:
+    - too_wide
+    - too_flat
+    - grade_one
+    - too_few_bars_inside
+    results:
+      largest_width:
+        value: 850.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_height:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      width_utilization:
+        value: 117.647059
+        unit: percent
+        rel_tol: 1.0e-06
+      height_utilization:
+        value: 114.285714
+        unit: percent
+        rel_tol: 1.0e-06
+      column_width_used:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      joint_width:
+        value: 750.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bars_through_column:
+        value: 2400.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      share_inside:
+        value: 50.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2902-R1
+  title: Beam as wide as the column
+  kind: reject
+  source: Then it is an ordinary beam.
+  inputs:
+    seismic_grade: two
+    width:
+      value: 500.0
+      unit: mm
+    height:
+      value: 450.0
+      unit: mm
+    column_width:
+      value: 500.0
+      unit: mm
+    column_bar:
+      value: 25.0
+      unit: mm
+  expect_error: out_of_scope
+- id: R-2902-R2
+  title: More bars inside than there are
+  kind: reject
+  source: This cannot be.
+  inputs:
+    seismic_grade: two
+    width:
+      value: 800.0
+      unit: mm
+    height:
+      value: 450.0
+      unit: mm
+    column_width:
+      value: 500.0
+      unit: mm
+    column_bar:
+      value: 25.0
+      unit: mm
+    top_bars:
+      value: 2000.0
+      unit: mm**2
+    top_bars_inside:
+      value: 2800.0
+      unit: mm**2
+  expect_error: invalid_value

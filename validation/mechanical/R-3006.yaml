@@ -1,0 +1,288 @@
+calculation: mechanical/R-3006
+cases:
+- id: R-3006-V1
+  title: Continuous slab with Grade 60
+  kind: hand_calculation
+  source: Table 9.5(a) read by hand. ACI 318-95, 9.5.2.1, 7.12.2.
+  inputs:
+    span:
+      value: 4.5
+      unit: m
+    yield_strength:
+      value: 414.0
+      unit: MPa
+    member: slab
+    support: both_ends_continuous
+    height:
+      value: 175.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      least_thickness:
+        value: 160.714286
+        unit: mm
+        rel_tol: 1.0e-06
+      span_part:
+        value: 28.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      light_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_ratio:
+        value: 0.18
+        unit: percent
+        rel_tol: 1.0e-06
+      temperature_steel:
+        value: 315.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      temperature_spacing:
+        value: 457.2
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-3006-V2
+  title: Beam with Grade 40 on simple supports
+  kind: hand_calculation
+  source: Table 9.5(a) read by hand. ACI 318-95, 9.5.2.1, 7.12.2.
+  inputs:
+    span:
+      value: 6.0
+      unit: m
+    yield_strength:
+      value: 276.0
+      unit: MPa
+    member: beam
+    support: simple
+  expect:
+    no_warnings: true
+    results:
+      least_thickness:
+        value: 300.114059
+        unit: mm
+        rel_tol: 1.0e-06
+      span_part:
+        value: 16.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_factor:
+        value: 0.800304156
+        unit: '1'
+        rel_tol: 1.0e-06
+      light_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-3006-V3
+  title: Slab with stronger bars
+  kind: hand_calculation
+  source: Table 9.5(a) read by hand. ACI 318-95, 9.5.2.1, 7.12.2.
+  inputs:
+    span:
+      value: 4.0
+      unit: m
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    member: slab
+    support: one_end_continuous
+    height:
+      value: 200.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      least_thickness:
+        value: 187.531448
+        unit: mm
+        rel_tol: 1.0e-06
+      span_part:
+        value: 24.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_factor:
+        value: 1.12518869
+        unit: '1'
+        rel_tol: 1.0e-06
+      light_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_ratio:
+        value: 0.148926758
+        unit: percent
+        rel_tol: 1.0e-06
+      temperature_steel:
+        value: 297.853515
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      temperature_spacing:
+        value: 457.2
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-3006-V4
+  title: Lightweight slab with Grade 50
+  kind: hand_calculation
+  source: Table 9.5(a) read by hand. ACI 318-95, 9.5.2.1, 7.12.2.
+  inputs:
+    span:
+      value: 3.6
+      unit: m
+    yield_strength:
+      value: 345.0
+      unit: MPa
+    member: slab
+    support: simple
+    unit_weight:
+      value: 17.0
+      unit: kN/m**3
+  expect:
+    no_warnings: true
+    results:
+      least_thickness:
+        value: 179.717715
+        unit: mm
+        rel_tol: 1.0e-06
+      span_part:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_factor:
+        value: 0.900380195
+        unit: '1'
+        rel_tol: 1.0e-06
+      light_factor:
+        value: 1.10890017
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_ratio:
+        value: 0.2
+        unit: percent
+        rel_tol: 1.0e-06
+      temperature_steel:
+        value: 359.43543
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      temperature_spacing:
+        value: 457.2
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-3006-B1
+  title: Cantilever thinner than the table
+  kind: boundary
+  source: Table 9.5(a) read by hand. ACI 318-95, 9.5.2.1, 7.12.2.
+  inputs:
+    span:
+      value: 2.0
+      unit: m
+    yield_strength:
+      value: 414.0
+      unit: MPa
+    member: slab
+    support: cantilever
+    height:
+      value: 150.0
+      unit: mm
+  expect:
+    warnings:
+    - calculate_deflection
+    results:
+      least_thickness:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      span_part:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      light_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_ratio:
+        value: 0.18
+        unit: percent
+        rel_tol: 1.0e-06
+      temperature_steel:
+        value: 270.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      temperature_spacing:
+        value: 457.2
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-3006-B2
+  title: The lower limit of the weight factor
+  kind: boundary
+  source: Table 9.5(a) read by hand. ACI 318-95, 9.5.2.1, 7.12.2.
+  inputs:
+    span:
+      value: 5.0
+      unit: m
+    yield_strength:
+      value: 414.0
+      unit: MPa
+    member: beam
+    support: both_ends_continuous
+    unit_weight:
+      value: 18.7
+      unit: kN/m**3
+  expect:
+    no_warnings: true
+    results:
+      least_thickness:
+        value: 259.52381
+        unit: mm
+        rel_tol: 1.0e-06
+      span_part:
+        value: 21.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      light_factor:
+        value: 1.09
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-3006-R1
+  title: Normal weight entered as lightweight
+  kind: reject
+  source: 24 kN/m³ is not lightweight concrete.
+  inputs:
+    span:
+      value: 4.5
+      unit: m
+    yield_strength: &id001
+      value: 414.0
+      unit: MPa
+    member: slab
+    support: both_ends_continuous
+    height: &id002
+      value: 175.0
+      unit: mm
+    unit_weight:
+      value: 24.0
+      unit: kN/m**3
+  expect_error: out_of_scope
+- id: R-3006-R2
+  title: No span
+  kind: reject
+  source: The span is needed.
+  inputs:
+    yield_strength: *id001
+    member: slab
+    support: both_ends_continuous
+    height: *id002
+  expect_error: missing_input

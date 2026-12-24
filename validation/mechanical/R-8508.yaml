@@ -1,0 +1,423 @@
+calculation: mechanical/R-8508
+cases:
+- id: R-8508-V1
+  title: 20 mm bar in C30, wide spacing
+  kind: hand_calculation
+  source: By hand from GB 50367-2013, 15.2.2 to 15.2.5 and 15.3.1, tables read by hand.
+  inputs:
+    diameter:
+      value: 20.0
+      unit: mm
+    spacing:
+      value: 150.0
+      unit: mm
+    edge_distance:
+      value: 80.0
+      unit: mm
+    cover:
+      value: 40.0
+      unit: mm
+    stirrup_diameter:
+      value: 8.0
+      unit: mm
+    concrete: C30
+    member: other
+    seismic_zone: low
+    given_depth:
+      value: 400.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      depth:
+        value: 352.0
+        unit: mm
+        rel_tol: 1.0e-06
+      depth_over_diameter:
+        value: 17.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      basic_depth:
+        value: 320.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_force:
+        value: 113.097336
+        unit: kN
+        rel_tol: 1.0e-06
+      bond_strength:
+        value: 4.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      splitting_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      seismic_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      member_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_tension_depth:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_compression_depth:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 88.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-8508-V2
+  title: 25 mm bar in C40, important member
+  kind: hand_calculation
+  source: By hand from GB 50367-2013, 15.2.2 to 15.2.5 and 15.3.1, tables read by hand.
+  inputs:
+    diameter:
+      value: 25.0
+      unit: mm
+    spacing:
+      value: 130.0
+      unit: mm
+    edge_distance:
+      value: 65.0
+      unit: mm
+    cover:
+      value: 30.0
+      unit: mm
+    stirrup_diameter:
+      value: 6.0
+      unit: mm
+    concrete: C40
+    member: important
+    seismic_zone: high
+    given_depth:
+      value: 600.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      depth:
+        value: 543.375
+        unit: mm
+        rel_tol: 1.0e-06
+      depth_over_diameter:
+        value: 21.735
+        unit: '1'
+        rel_tol: 1.0e-06
+      basic_depth:
+        value: 472.5
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_force:
+        value: 176.714587
+        unit: kN
+        rel_tol: 1.0e-06
+      bond_strength:
+        value: 4.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      splitting_factor:
+        value: 1.05
+        unit: '1'
+        rel_tol: 1.0e-06
+      seismic_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      member_factor:
+        value: 1.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_tension_depth:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_compression_depth:
+        value: 283.5
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 90.5625
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-8508-V3
+  title: Cantilever slab in C25, moist hole
+  kind: hand_calculation
+  source: By hand from GB 50367-2013, 15.2.2 to 15.2.5 and 15.3.1, tables read by hand.
+  inputs:
+    diameter:
+      value: 12.0
+      unit: mm
+    spacing:
+      value: 150.0
+      unit: mm
+    edge_distance:
+      value: 75.0
+      unit: mm
+    cover:
+      value: 25.0
+      unit: mm
+    stirrup_diameter:
+      value: 6.0
+      unit: mm
+    concrete: C25
+    member: cantilever
+    seismic_zone: high
+    moist_hole: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      depth:
+        value: 660.0
+        unit: mm
+        rel_tol: 1.0e-06
+      depth_over_diameter:
+        value: 55.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      basic_depth:
+        value: 320.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_force:
+        value: 40.7150408
+        unit: kN
+        rel_tol: 1.0e-06
+      bond_strength:
+        value: 2.7
+        unit: MPa
+        rel_tol: 1.0e-06
+      splitting_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      seismic_factor:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      member_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_tension_depth:
+        value: 180.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_compression_depth:
+        value: 288.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-8508-B1
+  title: '28 mm bar: factor between the columns, C35 counts as C30'
+  kind: boundary
+  source: By hand from GB 50367-2013, 15.2.2 to 15.2.5 and 15.3.1, tables read by hand.
+  inputs:
+    diameter:
+      value: 28.0
+      unit: mm
+    spacing:
+      value: 170.0
+      unit: mm
+    edge_distance:
+      value: 90.0
+      unit: mm
+    cover:
+      value: 25.0
+      unit: mm
+    stirrup_diameter:
+      value: 8.0
+      unit: mm
+    concrete: C35
+    member: other
+    seismic_zone: low
+    steel: HRB500
+  expect:
+    no_warnings: true
+    results:
+      depth:
+        value: 665.55
+        unit: mm
+        rel_tol: 1.0e-06
+      depth_over_diameter:
+        value: 23.7696429
+        unit: '1'
+        rel_tol: 1.0e-06
+      basic_depth:
+        value: 665.55
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_force:
+        value: 267.85219
+        unit: kN
+        rel_tol: 1.0e-06
+      bond_strength:
+        value: 4.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      splitting_factor:
+        value: 1.09285714
+        unit: '1'
+        rel_tol: 1.0e-06
+      seismic_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      member_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_tension_depth:
+        value: 280.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_compression_depth:
+        value: 399.33
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-8508-B2
+  title: Fast glue of class B in C50 and warm use, hole too short
+  kind: boundary
+  source: By hand from GB 50367-2013, 15.2.2 to 15.2.5 and 15.3.1, tables read by hand.
+  inputs:
+    diameter:
+      value: 16.0
+      unit: mm
+    spacing:
+      value: 160.0
+      unit: mm
+    edge_distance:
+      value: 80.0
+      unit: mm
+    cover:
+      value: 35.0
+      unit: mm
+    stirrup_diameter:
+      value: 8.0
+      unit: mm
+    concrete: C50
+    member: other
+    seismic_zone: low
+    adhesive: B
+    fast_glue: 'yes'
+    temperature_factor:
+      value: 1.2
+      unit: '1'
+    given_depth:
+      value: 300.0
+      unit: mm
+  expect:
+    warnings:
+    - too_short
+    results:
+      depth:
+        value: 432.0
+        unit: mm
+        rel_tol: 1.0e-06
+      depth_over_diameter:
+        value: 27.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      basic_depth:
+        value: 360.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_force:
+        value: 72.3822947
+        unit: kN
+        rel_tol: 1.0e-06
+      bond_strength:
+        value: 3.2
+        unit: MPa
+        rel_tol: 1.0e-06
+      splitting_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      seismic_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      member_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_tension_depth:
+        value: 160.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_compression_depth:
+        value: 216.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 144.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-8508-R1
+  title: Bars too close
+  kind: reject
+  source: The spacing is below 5·d = 100 mm.
+  inputs:
+    diameter: &id001
+      value: 20.0
+      unit: mm
+    spacing:
+      value: 90.0
+      unit: mm
+    edge_distance: &id002
+      value: 80.0
+      unit: mm
+    cover: &id004
+      value: 40.0
+      unit: mm
+    stirrup_diameter: &id003
+      value: 8.0
+      unit: mm
+    concrete: C30
+    member: other
+    seismic_zone: low
+  expect_error: out_of_scope
+- id: R-8508-R2
+  title: Cover of 20 mm
+  kind: reject
+  source: The table starts at 25 mm.
+  inputs:
+    diameter: *id001
+    spacing:
+      value: 150.0
+      unit: mm
+    edge_distance: *id002
+    cover:
+      value: 20.0
+      unit: mm
+    stirrup_diameter: *id003
+    concrete: C30
+    member: other
+    seismic_zone: low
+  expect_error: out_of_scope
+- id: R-8508-R3
+  title: 36 mm bar
+  kind: reject
+  source: The table ends at 32 mm.
+  inputs:
+    diameter:
+      value: 36.0
+      unit: mm
+    spacing:
+      value: 300.0
+      unit: mm
+    edge_distance:
+      value: 200.0
+      unit: mm
+    cover: *id004
+    stirrup_diameter: *id003
+    concrete: C30
+    member: other
+    seismic_zone: low
+  expect_error: out_of_scope

@@ -1,0 +1,14 @@
+---
+/** Temperature of young concrete in steps, and its strength over the age. Slots: T1, t1, T2, t2, fc, tT. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 246" role="img" aria-label="Left: the temperature falls from one period to the next. Right: the strength at the age that counts at 20 degrees.">
+  <Defs />
+  <path d="M44 196 V20" stroke="#14232b" stroke-width="1.5" marker-end="url(#ah)" /><path d="M38 190 H210" stroke="#14232b" stroke-width="1.5" marker-end="url(#ah)" /><path d="M44 76 H104 V190 H44 Z M104 118 H190 V190 H104 Z" fill="#f3ddd3" stroke="#b93a0a" stroke-width="2" />
+  <path d="M262 196 V20" stroke="#14232b" stroke-width="1.5" marker-end="url(#ah)" /><path d="M256 190 H430" stroke="#14232b" stroke-width="1.5" marker-end="url(#ah)" /><path d="M262 190 C270 100 300 66 424 52" stroke="#2f6f8f" stroke-width="3" fill="none" /><circle cx="318" cy="83" r="5" fill="#b93a0a" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M104 196 V224 M44 196 V224 M190 196 V224" /><line x1="46" y1="214" x2="102" y2="214" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="106" y1="214" x2="188" y2="214" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M318 88 V190 M313 83 H262" stroke-dasharray="6 4" /></g>
+  <g class="sym"><Sym s={l.T1} x={62} y={68} /><Sym s={l.T2} x={138} y={110} /><Sym s={l.t1} x={66} y={234} /><Sym s={l.t2} x={138} y={234} /><Sym s={l.fc} x={220} y={88} /><Sym s={l.tT} x={308} y={210} /></g>
+</svg>

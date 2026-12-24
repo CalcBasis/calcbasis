@@ -1,0 +1,297 @@
+calculation: mechanical/R-7402
+cases:
+- id: R-7402-V1
+  title: Deviator in the span, level on one side
+  kind: hand_calculation
+  source: Sum of the two pulls as vectors; JGJ 369-2016, 9.4.6; JGJ 92-2016, 5.1.18
+  inputs:
+    tendon_area:
+      value: 1680.0
+      unit: mm**2
+    tendon_strength:
+      value: 1860.0
+      unit: MPa
+    control_stress:
+      value: 1116.0
+      unit: MPa
+    angle_in:
+      value: 8.0
+      unit: deg
+    steel: HRB400
+  expect:
+    no_warnings: true
+    results:
+      bend_angle:
+        value: 8.0
+        unit: deg
+        rel_tol: 1.0e-06
+      deviator_strength_force:
+        value: 435.950058
+        unit: kN
+        rel_tol: 1.0e-06
+      deviator_service_force:
+        value: 261.570035
+        unit: kN
+        rel_tol: 1.0e-06
+      across_force:
+        value: 434.888106
+        unit: kN
+        rel_tol: 1.0e-06
+      along_force:
+        value: 30.4103388
+        unit: kN
+        rel_tol: 1.0e-06
+      anchor_stressing_force:
+        value: 2249.856
+        unit: kN
+        rel_tol: 1.0e-06
+      anchor_force:
+        value: 3124.8
+        unit: kN
+        rel_tol: 1.0e-06
+      holding_bars:
+        value: 1208.02252
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-7402-V2
+  title: Bend over an inner support with a saddle
+  kind: hand_calculation
+  source: Sum of the two pulls as vectors; JGJ 369-2016, 9.4.6; JGJ 92-2016, 5.1.18
+  inputs:
+    tendon_area:
+      value: 2660.0
+      unit: mm**2
+    tendon_strength:
+      value: 1860.0
+      unit: MPa
+    control_stress:
+      value: 1209.0
+      unit: MPa
+    angle_in:
+      value: 6.0
+      unit: deg
+    steel: HRB400
+    angle_out:
+      value: 9.0
+      unit: deg
+    saddle_radius:
+      value: 3.0
+      unit: m
+    saddle_width:
+      value: 100.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      bend_angle:
+        value: 15.0
+        unit: deg
+        rel_tol: 1.0e-06
+      deviator_strength_force:
+        value: 1291.58278
+        unit: kN
+        rel_tol: 1.0e-06
+      deviator_service_force:
+        value: 839.528805
+        unit: kN
+        rel_tol: 1.0e-06
+      across_force:
+        value: 1291.14018
+        unit: kN
+        rel_tol: 1.0e-06
+      along_force:
+        value: 33.8096956
+        unit: kN
+        rel_tol: 1.0e-06
+      anchor_stressing_force:
+        value: 3859.128
+        unit: kN
+        rel_tol: 1.0e-06
+      anchor_force:
+        value: 4947.6
+        unit: kN
+        rel_tol: 1.0e-06
+      holding_bars:
+        value: 3586.50051
+        unit: mm**2
+        rel_tol: 1.0e-06
+      line_pressure:
+        value: 1649.2
+        unit: N/mm
+        rel_tol: 1.0e-06
+      bent_length:
+        value: 785.398163
+        unit: mm
+        rel_tol: 1.0e-06
+      bearing_stress:
+        value: 16.492
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-7402-V3
+  title: Equal slopes on both sides
+  kind: hand_calculation
+  source: Sum of the two pulls as vectors; JGJ 369-2016, 9.4.6; JGJ 92-2016, 5.1.18
+  inputs:
+    tendon_area:
+      value: 1400.0
+      unit: mm**2
+    tendon_strength:
+      value: 1720.0
+      unit: MPa
+    control_stress:
+      value: 1000.0
+      unit: MPa
+    angle_in:
+      value: 10.0
+      unit: deg
+    steel: HRB500
+    angle_out:
+      value: 10.0
+      unit: deg
+    saddle_radius:
+      value: 2.5
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      bend_angle:
+        value: 20.0
+        unit: deg
+        rel_tol: 1.0e-06
+      deviator_strength_force:
+        value: 836.289624
+        unit: kN
+        rel_tol: 1.0e-06
+      deviator_service_force:
+        value: 486.214897
+        unit: kN
+        rel_tol: 1.0e-06
+      across_force:
+        value: 836.289624
+        unit: kN
+        rel_tol: 1.0e-06
+      along_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      anchor_stressing_force:
+        value: 1680.0
+        unit: kN
+        rel_tol: 1.0e-06
+      anchor_force:
+        value: 2408.0
+        unit: kN
+        rel_tol: 1.0e-06
+      holding_bars:
+        value: 1922.50488
+        unit: mm**2
+        rel_tol: 1.0e-06
+      line_pressure:
+        value: 963.2
+        unit: N/mm
+        rel_tol: 1.0e-06
+      bent_length:
+        value: 872.664626
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-7402-B1
+  title: High stress at the jack counts for the anchor
+  kind: boundary
+  source: Sum of the two pulls as vectors; JGJ 369-2016, 9.4.6; JGJ 92-2016, 5.1.18
+  inputs:
+    tendon_area:
+      value: 1000.0
+      unit: mm**2
+    tendon_strength:
+      value: 1000.0
+      unit: MPa
+    control_stress:
+      value: 900.0
+      unit: MPa
+    angle_in:
+      value: 5.0
+      unit: deg
+    steel: HRB400
+  expect:
+    no_warnings: true
+    results:
+      bend_angle:
+        value: 5.0
+        unit: deg
+        rel_tol: 1.0e-06
+      deviator_strength_force:
+        value: 87.2387747
+        unit: kN
+        rel_tol: 1.0e-06
+      deviator_service_force:
+        value: 78.5148973
+        unit: kN
+        rel_tol: 1.0e-06
+      across_force:
+        value: 87.1557427
+        unit: kN
+        rel_tol: 1.0e-06
+      along_force:
+        value: 3.80530191
+        unit: kN
+        rel_tol: 1.0e-06
+      anchor_stressing_force:
+        value: 1080.0
+        unit: kN
+        rel_tol: 1.0e-06
+      anchor_force:
+        value: 1080.0
+        unit: kN
+        rel_tol: 1.0e-06
+      holding_bars:
+        value: 242.099285
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-7402-R1
+  title: Straight tendon
+  kind: reject
+  source: It gives no force.
+  inputs:
+    tendon_area: &id001
+      value: 1680.0
+      unit: mm**2
+    tendon_strength: &id002
+      value: 1860.0
+      unit: MPa
+    control_stress: &id003
+      value: 1116.0
+      unit: MPa
+    angle_in:
+      value: 0.0
+      unit: deg
+    steel: HRB400
+  expect_error: invalid_value
+- id: R-7402-R2
+  title: Saddle width without a radius
+  kind: reject
+  source: The pressure needs both.
+  inputs:
+    tendon_area: *id001
+    tendon_strength: *id002
+    control_stress: *id003
+    angle_in: &id004
+      value: 8.0
+      unit: deg
+    steel: HRB400
+    saddle_width:
+      value: 80.0
+      unit: mm
+  expect_error: missing_input
+- id: R-7402-R3
+  title: Stress at the jack above the strength
+  kind: reject
+  source: The tendon would break.
+  inputs:
+    tendon_area: *id001
+    tendon_strength: *id002
+    control_stress:
+      value: 1900.0
+      unit: MPa
+    angle_in: *id004
+    steel: HRB400
+  expect_error: invalid_value

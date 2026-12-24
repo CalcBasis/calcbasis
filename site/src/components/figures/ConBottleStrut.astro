@@ -1,0 +1,14 @@
+---
+/** Strut that spreads between two loads. Slots: F, a, b, H, T. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 300" role="img" aria-label="A block pressed at the top and at the bottom. The pressure spreads in the middle, which pulls the block apart sideways.">
+  <Defs />
+  <rect x="110" y="50" width="220" height="200" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M190 50 C190 100 140 110 140 150 C140 190 190 200 190 250 H250 C250 200 300 190 300 150 C300 110 250 100 250 50 Z" fill="#f3ddd3" stroke="#b93a0a" stroke-width="1.5" stroke-dasharray="6 4" /><path d="M130 100 H310 M130 114 H310 M130 186 H310 M130 200 H310" stroke="#2f6f8f" stroke-width="3" />
+  <path d="M220 8 V46" stroke="#b93a0a" stroke-width="2.6" fill="none" marker-end="url(#af)" /><path d="M220 292 V254" stroke="#b93a0a" stroke-width="2.6" fill="none" marker-end="url(#af)" />{l.T && <g><path d="M310 107 H344" stroke="#2f6f8f" stroke-width="2.6" marker-end="url(#ah)" /><path d="M130 107 H96" stroke="#2f6f8f" stroke-width="2.6" marker-end="url(#ah)" /></g>}
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M190 46 V22 M250 46 V22" /><line x1="192" y1="30" x2="248" y2="30" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M334 50 H410 M334 250 H410" /><line x1="400" y1="52" x2="400" y2="248" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M110 254 V282 M330 254 V282" /><line x1="112" y1="274" x2="212" y2="274" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="228" y1="274" x2="328" y2="274" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.a} x={258} y={34} /><Sym s={l.H} x={406} y={154} /><Sym s={l.b} x={336} y={290} /></g><g class="sym load"><Sym s={l.F} x={228} y={14} /><Sym s={l.T} x={350} y={112} /></g>
+</svg>
