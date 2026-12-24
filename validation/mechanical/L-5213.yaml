@@ -1,0 +1,355 @@
+calculation: mechanical/L-5213
+cases:
+- id: L-5213-V1
+  title: 'Flat arch: rise 3 m, span 30 m'
+  kind: hand_calculation
+  source: 'NBC 2025 4.1.6.10.(3): h/b = 0.1, R = (225 + 9)/6 = 39 m, edge slope 22.62° ≤ 30°; C_a = F_ws·x·3/(0.03·0.8·900)
+    = F_ws·0.13889·x.'
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    span: 30 m
+    rise: 3 m
+    arch_length: 60 m
+    distance: 10 m
+  expect:
+    warnings:
+    - edition
+    results:
+      edge_angle:
+        value: 22.6198649
+        unit: deg
+        rel_tol: 2.0e-06
+      arc_radius:
+        value: 39.0
+        unit: m
+        rel_tol: 2.0e-06
+      balanced_load:
+        value: 2.5
+        unit: kPa
+        rel_tol: 2.0e-06
+      unbalanced_factor:
+        value: 1.50841263
+        unit: '1'
+        rel_tol: 2.0e-06
+      unbalanced_load:
+        value: 3.51682527
+        unit: kPa
+        rel_tol: 2.0e-06
+      largest_position:
+        value: 15.0
+        unit: m
+        rel_tol: 2.0e-06
+      largest_unbalanced_load:
+        value: 5.0252379
+        unit: kPa
+        rel_tol: 2.0e-06
+      balanced_load_at_point:
+        value: 2.5
+        unit: kPa
+        rel_tol: 2.0e-06
+      slope_at_point:
+        value: 14.8571655
+        unit: deg
+        rel_tol: 2.0e-06
+- id: L-5213-V2
+  title: 'Steep arch: rise 6 m, span 30 m'
+  kind: hand_calculation
+  source: 'NBC 2025 4.1.6.10.(4): h/b = 0.2 > 0.12, R = 21.75 m, edge slope 43.60°, x_30 = 10.875 m; C_a = 2·F_ws/(C_b·C_w)
+    beyond x_30; at the edge C_s = (70 - 43.60)/40.'
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    span: 30 m
+    rise: 6 m
+    arch_length: 60 m
+  expect:
+    warnings:
+    - edition
+    results:
+      edge_angle:
+        value: 43.602819
+        unit: deg
+        rel_tol: 2.0e-06
+      position_30_degrees:
+        value: 10.875
+        unit: m
+        rel_tol: 2.0e-06
+      unbalanced_factor:
+        value: 2.71514274
+        unit: '1'
+        rel_tol: 2.0e-06
+      largest_position:
+        value: 10.875
+        unit: m
+        rel_tol: 2.0e-06
+      largest_unbalanced_load:
+        value: 5.93028548
+        unit: kPa
+        rel_tol: 2.0e-06
+      unbalanced_load:
+        value: 4.08360572
+        unit: kPa
+        rel_tol: 2.0e-06
+      balanced_load_at_point:
+        value: 1.81985905
+        unit: kPa
+        rel_tol: 2.0e-06
+- id: L-5213-V3
+  title: The same arch between the peak and 30 degrees
+  kind: hand_calculation
+  source: 'NBC 2025 4.1.6.10.(4)(b)(i): C_a = F_ws·2·5/(0.8·10.875).'
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    span: 30 m
+    rise: 6 m
+    arch_length: 60 m
+    distance: 5 m
+  expect:
+    warnings:
+    - edition
+    results:
+      unbalanced_factor:
+        value: 1.24834149
+        unit: '1'
+        rel_tol: 2.0e-06
+      unbalanced_load:
+        value: 2.99668298
+        unit: kPa
+        rel_tol: 2.0e-06
+- id: L-5213-V4
+  title: Arch of h/b = 0.13 with an edge slope below 30 degrees
+  kind: hand_calculation
+  source: 'NBC 2025 4.1.6.10.(3): h/b above 0.12: C_a = F_ws·4·12/(C_b·C_w·40).'
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    span: 40 m
+    rise: 5.2 m
+    arch_length: 50 m
+    distance: 12 m
+  expect:
+    warnings:
+    - edition
+    results:
+      unbalanced_factor:
+        value: 1.62908564
+        unit: '1'
+        rel_tol: 2.0e-06
+      unbalanced_load:
+        value: 3.75817129
+        unit: kPa
+        rel_tol: 2.0e-06
+      arc_radius:
+        value: 41.0615385
+        unit: m
+        rel_tol: 2.0e-06
+- id: L-5213-V5
+  title: Dome of 30 m, point off the axis
+  kind: hand_calculation
+  source: 'NBC 2025 4.1.6.10.(7): C_a(10, 5) = C_a(10, 0)·(1 - 5/15); l_c = 30 m.'
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    roof_shape: dome
+    span: 30 m
+    rise: 3 m
+    distance: 10 m
+    cross_distance: 5 m
+  expect:
+    warnings:
+    - edition
+    results:
+      unbalanced_factor:
+        value: 1.00560842
+        unit: '1'
+        rel_tol: 2.0e-06
+      unbalanced_load:
+        value: 2.51121684
+        unit: kPa
+        rel_tol: 2.0e-06
+      slope_at_point:
+        value: 16.6590203
+        unit: deg
+        rel_tol: 2.0e-06
+- id: L-5213-V6
+  title: Slippery flat arch, exposed
+  kind: hand_calculation
+  source: 'NBC 2025 4.1.6.2.(6), 4.1.6.10.(8), (9): C_w = 0.804 only in the uniform case; at the edge C_s = (60 - 22.62)/45
+    = 0.8307.'
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    span: 30 m
+    rise: 3 m
+    arch_length: 60 m
+    surface: slippery
+    exposure: exposed
+  expect:
+    warnings:
+    - edition
+    results:
+      exposure_factor:
+        value: 0.804047332
+        unit: '1'
+        rel_tol: 2.0e-06
+      balanced_load:
+        value: 2.10809466
+        unit: kPa
+        rel_tol: 2.0e-06
+      unbalanced_load:
+        value: 4.25897786
+        unit: kPa
+        rel_tol: 2.0e-06
+      balanced_load_at_point:
+        value: 1.83579546
+        unit: kPa
+        rel_tol: 2.0e-06
+- id: L-5213-B1
+  title: Rise-to-span ratio of exactly 0.05
+  kind: boundary
+  source: 'NBC 2025 4.1.6.10.(2): no unbalanced case.'
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    span: 30 m
+    rise: 1.5 m
+    arch_length: 60 m
+  expect:
+    warnings:
+    - edition
+    - no_unbalanced_case
+    results:
+      balanced_load:
+        value: 2.5
+        unit: kPa
+        rel_tol: 2.0e-06
+      rise_ratio:
+        value: 0.05
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-5213-B2
+  title: 'Half circle: slope of 90 degrees at the edge'
+  kind: boundary
+  source: 'NBC 2025 4.1.6.2.(5)(c): C_s = 0 above 70°, so the edge carries nothing.'
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    span: 30 m
+    rise: 15 m
+    arch_length: 60 m
+  expect:
+    warnings:
+    - edition
+    results:
+      edge_angle:
+        value: 90.0
+        unit: deg
+        rel_tol: 2.0e-06
+      unbalanced_load:
+        value: 0.0
+        unit: kPa
+        abs_tol: 1.0e-09
+      position_30_degrees:
+        value: 7.5
+        unit: m
+        rel_tol: 2.0e-06
+      largest_unbalanced_load:
+        value: 5.93028548
+        unit: kPa
+        rel_tol: 2.0e-06
+      largest_position:
+        value: 7.5
+        unit: m
+        rel_tol: 2.0e-06
+- id: L-5213-B3
+  title: Rise-to-span ratio of exactly 0.12
+  kind: boundary
+  source: 'NBC 2025 4.1.6.10.(3): both expressions agree: 0.12/0.03 = 4.'
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    span: 30 m
+    rise: 3.6 m
+    arch_length: 60 m
+    distance: 7.5 m
+  expect:
+    warnings:
+    - edition
+    results:
+      unbalanced_factor:
+        value: 1.35757137
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-5213-R1
+  title: Rise above half the span
+  kind: reject
+  source: NBC 2025 4.1.6.10.
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    span: 30 m
+    rise: 16 m
+    arch_length: 60 m
+  expect_error: out_of_scope
+- id: L-5213-R2
+  title: Point outside the roof
+  kind: reject
+  source: NBC 2025 4.1.6.10.
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    span: 30 m
+    rise: 3 m
+    arch_length: 60 m
+    distance: 16 m
+  expect_error: invalid_value
+- id: L-5213-R3
+  title: Arch without a length
+  kind: reject
+  source: 'NBC 2025 4.1.6.2.(2): l_c needs both dimensions.'
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    span: 30 m
+    rise: 3 m
+  expect_error: missing_input
+- id: L-5213-R4
+  title: Cross distance for an arch
+  kind: reject
+  source: NBC 2025 4.1.6.10.(7) is for domes.
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    span: 30 m
+    rise: 3 m
+    arch_length: 60 m
+    cross_distance: 2 m
+  expect_error: conflicting_inputs

@@ -1,0 +1,73 @@
+calculation: mechanical/H-1103
+cases:
+- id: H-1103-V1
+  title: Pile of grain as a ball
+  kind: cross_check
+  source: Integration of the heat flux q·r/3 over the radius; the greatest size by bisection.
+  inputs:
+    outer_diameter: 3 m
+    heat_source: 20 W/m**3
+    conductivity: 0.12 W/(m*K)
+    fluid_temperature: 15 degC
+    coefficient: 5 W/(m**2*K)
+    diameter: 1.5 m
+    temperature_limit: 60 degC
+  expect:
+    warnings:
+    - too_hot
+    results:
+      surface_temperature:
+        value: 17.0
+        unit: degC
+        rel_tol: 1.0e-06
+      highest_temperature:
+        value: 79.5
+        unit: degC
+        rel_tol: 1.0e-06
+      heat_flow:
+        value: 282.743339
+        unit: W
+        rel_tol: 1.0e-06
+      diameter_temperature:
+        value: 63.875
+        unit: degC
+        rel_tol: 1.0e-06
+      largest_diameter:
+        value: 2498.03692
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_heat_source:
+        value: 13.9534884
+        unit: W/m**3
+        rel_tol: 1.0e-06
+- id: H-1103-B1
+  title: Known surface temperature
+  kind: boundary
+  source: The rise is q·r²/(6·k) = 1e6 x 0.0001/6.
+  inputs:
+    outer_diameter: 20 mm
+    heat_source: 1e6 W/m**3
+    conductivity: 1 W/(m*K)
+    fluid_temperature: 0 degC
+    temperature_limit: 200 degC
+  expect:
+    results:
+      highest_temperature:
+        value: 16.6666667
+        unit: degC
+        rel_tol: 1.0e-06
+      largest_diameter:
+        value: 69.2820323
+        unit: mm
+        rel_tol: 1.0e-06
+- id: H-1103-R1
+  title: Limit below the coolant
+  kind: reject
+  source: No heat source can meet it.
+  inputs:
+    outer_diameter: 20 mm
+    heat_source: 1e6 W/m**3
+    conductivity: 1 W/(m*K)
+    fluid_temperature: 50 degC
+    temperature_limit: 40 degC
+  expect_error: out_of_scope

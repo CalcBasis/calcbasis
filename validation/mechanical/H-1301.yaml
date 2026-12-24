@@ -1,0 +1,206 @@
+calculation: mechanical/H-1301
+cases:
+- id: H-1301-P1
+  title: Aluminium rod with a convective tip
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, example 4.8: mL = 0.8656 and a tip at 111.4 °C.'
+  inputs:
+    section: pin
+    diameter: 20 mm
+    length: 80 mm
+    conductivity: 205 W/(m*K)
+    coefficient: 120 W/(m**2*K)
+    root_temperature: 150 degC
+    fluid_temperature: 26 degC
+    tip: convective
+  expect:
+    no_warnings: true
+    results:
+      fin_number:
+        value: 0.8656
+        unit: '1'
+        rel_tol: 0.0001
+      end_temperature:
+        value: 111.4
+        unit: degC
+        rel_tol: 0.001
+- id: H-1301-P2
+  title: The same with an insulated tip
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, example 4.8: a tip at 114.7 °C.'
+  inputs:
+    section: pin
+    diameter: 20 mm
+    length: 80 mm
+    conductivity: 205 W/(m*K)
+    coefficient: 120 W/(m**2*K)
+    root_temperature: 150 degC
+    fluid_temperature: 26 degC
+    tip: insulated
+  expect:
+    no_warnings: true
+    results:
+      end_temperature:
+        value: 114.7
+        unit: degC
+        rel_tol: 0.001
+- id: H-1301-V1
+  title: Steel plate fin
+  kind: cross_check
+  source: Runge-Kutta solution of the fin equation with the slope at the root found by superposition.
+  inputs:
+    tip: convective
+    section: plate
+    thickness: 2 mm
+    width: 50 mm
+    length: 40 mm
+    conductivity: 15 W/(m*K)
+    coefficient: 60 W/(m**2*K)
+    tip_coefficient: 30 W/(m**2*K)
+    root_temperature: 100 degC
+    fluid_temperature: 20 degC
+    position: 15 mm
+  expect:
+    no_warnings: true
+    results:
+      heat_flow:
+        value: 7.65667039
+        unit: W
+        rel_tol: 1.0e-06
+      end_temperature:
+        value: 31.6969843
+        unit: degC
+        rel_tol: 1.0e-06
+      position_temperature:
+        value: 51.370244
+        unit: degC
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 0.378893032
+        unit: '1'
+        rel_tol: 1.0e-06
+      effectiveness:
+        value: 15.9513966
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 10.4484059
+        unit: K/W
+        rel_tol: 1.0e-06
+- id: H-1301-V2
+  title: Tip held at 30 °C
+  kind: cross_check
+  source: Runge-Kutta solution as before.
+  inputs:
+    tip: temperature
+    tip_temperature: 30 degC
+    section: plate
+    thickness: 2 mm
+    width: 50 mm
+    length: 40 mm
+    conductivity: 15 W/(m*K)
+    coefficient: 60 W/(m**2*K)
+    root_temperature: 100 degC
+    fluid_temperature: 20 degC
+    position: 30 mm
+  expect:
+    no_warnings: true
+    results:
+      heat_flow:
+        value: 7.68169693
+        unit: W
+        rel_tol: 1.0e-06
+      end_temperature:
+        value: 30.0
+        unit: degC
+        rel_tol: 1.0e-06
+      position_temperature:
+        value: 33.5891557
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-1301-P3
+  title: Long lead wire
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, example 4.9: a wire of 0.62 mm with k = 16 and h = 23 has 2150 K/W.'
+  inputs:
+    tip: infinite
+    section: pin
+    diameter: 0.62 mm
+    conductivity: 16 W/(m*K)
+    coefficient: 23 W/(m**2*K)
+    root_temperature: 70 degC
+    fluid_temperature: 35 degC
+    position: 10 mm
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 2150.0
+        unit: K/W
+        rel_tol: 0.003
+      position_temperature:
+        value: 48.3607582
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-1301-B1
+  title: Thick fin of a poor conductor
+  kind: boundary
+  source: Bi = 50 x 0.05/(4 x 0.2) is far above 0.1.
+  inputs:
+    tip: insulated
+    section: pin
+    diameter: 50 mm
+    length: 100 mm
+    conductivity: 0.2 W/(m*K)
+    coefficient: 50 W/(m**2*K)
+    root_temperature: 100 degC
+    fluid_temperature: 0 degC
+  expect:
+    warnings:
+    - thick_fin
+    results:
+      biot:
+        value: 3.125
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-1301-R1
+  title: Tip temperature missing
+  kind: reject
+  source: The condition needs it.
+  inputs:
+    section: pin
+    diameter: 20 mm
+    length: 80 mm
+    conductivity: 205 W/(m*K)
+    coefficient: 120 W/(m**2*K)
+    root_temperature: 150 degC
+    fluid_temperature: 26 degC
+    tip: temperature
+  expect_error: missing_input
+- id: H-1301-R2
+  title: Pin without diameter
+  kind: reject
+  source: The section is unknown.
+  inputs:
+    section: pin
+    length: 80 mm
+    conductivity: 205 W/(m*K)
+    coefficient: 120 W/(m**2*K)
+    root_temperature: 150 degC
+    fluid_temperature: 26 degC
+    tip: insulated
+  expect_error: missing_input
+- id: H-1301-R3
+  title: No temperature difference
+  kind: reject
+  source: No heat flows.
+  inputs:
+    section: pin
+    diameter: 20 mm
+    length: 80 mm
+    conductivity: 205 W/(m*K)
+    coefficient: 120 W/(m**2*K)
+    root_temperature: 150 degC
+    fluid_temperature: 150 degC
+    tip: insulated
+  expect_error: out_of_scope

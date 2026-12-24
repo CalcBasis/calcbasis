@@ -1,0 +1,269 @@
+calculation: mechanical/R-2106
+cases:
+- id: R-2106-V1
+  title: Beam of 600 mm with high shear
+  kind: hand_calculation
+  source: 'GB/T 50010, Table 9.2.9: 250 mm; 0.24·1.43/360.'
+  inputs:
+    shear:
+      value: 220.0
+      unit: kN
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    stirrup_diameter:
+      value: 8.0
+      unit: mm
+    spacing:
+      value: 200.0
+      unit: mm
+    concrete: C30
+  expect:
+    warnings:
+    - strength_check
+    results:
+      largest_spacing:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_diameter:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-06
+      minimum_ratio:
+        value: 0.0953333333
+        unit: percent
+        rel_tol: 1.0e-06
+      extent:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_level:
+        value: 1.0989011
+        unit: '1'
+        rel_tol: 1.0e-06
+      stirrup_ratio:
+        value: 0.20106193
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2106-V2
+  title: Low beam with an even load
+  kind: hand_calculation
+  source: '9.2.9: 200 mm, stirrups over a quarter of the span at each end.'
+  inputs:
+    shear:
+      value: 20.0
+      unit: kN
+    width:
+      value: 200.0
+      unit: mm
+    height:
+      value: 250.0
+      unit: mm
+    effective_depth:
+      value: 215.0
+      unit: mm
+    span:
+      value: 3.6
+      unit: m
+    concrete: C30
+  expect:
+    no_warnings: true
+    results:
+      largest_spacing:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      extent:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_length:
+        value: 0.9
+        unit: m
+        rel_tol: 1.0e-06
+      minimum_ratio:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+- id: R-2106-V3
+  title: Six compression bars of 20 to 25 mm
+  kind: hand_calculation
+  source: 'More than five bars above 18 mm: 10·20 = 200 mm; 25/4 = 6.25 mm; 500 mm wide.'
+  inputs:
+    shear:
+      value: 100.0
+      unit: kN
+    width:
+      value: 500.0
+      unit: mm
+    height:
+      value: 700.0
+      unit: mm
+    effective_depth:
+      value: 640.0
+      unit: mm
+    thinnest_compression_bar:
+      value: 20.0
+      unit: mm
+    thickest_compression_bar:
+      value: 25.0
+      unit: mm
+    compression_bars:
+      value: 6.0
+      unit: '1'
+    concrete: C30
+  expect:
+    no_warnings: true
+    results:
+      largest_spacing:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_diameter:
+        value: 6.25
+        unit: mm
+        rel_tol: 1.0e-06
+      several_stirrups:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-2106-B1
+  title: Height of 800 mm
+  kind: boundary
+  source: The step to 8 mm stirrups lies above 800 mm.
+  inputs:
+    shear:
+      value: 100.0
+      unit: kN
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 800.0
+      unit: mm
+    effective_depth:
+      value: 740.0
+      unit: mm
+    concrete: C30
+  expect:
+    results:
+      largest_spacing:
+        value: 350.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_diameter:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2106-B2
+  title: Very low beam
+  kind: boundary
+  source: Below 150 mm no stirrups are asked for.
+  inputs:
+    shear:
+      value: 5.0
+      unit: kN
+    width:
+      value: 150.0
+      unit: mm
+    height:
+      value: 140.0
+      unit: mm
+    effective_depth:
+      value: 115.0
+      unit: mm
+    concrete: C30
+  expect:
+    results:
+      extent:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: R-2106-B3
+  title: Height above 800 mm
+  kind: boundary
+  source: 400 mm and 8 mm.
+  inputs:
+    shear:
+      value: 100.0
+      unit: kN
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 801.0
+      unit: mm
+    effective_depth:
+      value: 740.0
+      unit: mm
+    concrete: C30
+  expect:
+    results:
+      largest_spacing:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_diameter:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2106-R1
+  title: Compression bars without their number
+  kind: reject
+  source: The three values belong together.
+  inputs:
+    shear:
+      value: 100.0
+      unit: kN
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 540.0
+      unit: mm
+    thinnest_compression_bar:
+      value: 20.0
+      unit: mm
+    thickest_compression_bar:
+      value: 20.0
+      unit: mm
+    concrete: C30
+  expect_error: missing_input
+- id: R-2106-R2
+  title: Diameters the wrong way round
+  kind: reject
+  source: d_1 above d_2.
+  inputs:
+    shear:
+      value: 100.0
+      unit: kN
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 540.0
+      unit: mm
+    thinnest_compression_bar:
+      value: 25.0
+      unit: mm
+    thickest_compression_bar:
+      value: 20.0
+      unit: mm
+    compression_bars:
+      value: 3.0
+      unit: '1'
+    concrete: C30
+  expect_error: invalid_value

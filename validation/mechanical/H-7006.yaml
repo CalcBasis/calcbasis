@@ -1,0 +1,73 @@
+calculation: mechanical/H-7006
+cases:
+- id: H-7006-V1
+  title: Dark flat roof at noon
+  kind: hand_calculation
+  source: 34 + 0.85 x 950/19.
+  inputs:
+    outdoor_temperature: 34 degC
+    irradiance: 950 W/m**2
+    absorptance: 0.85
+    transmittance: 0.5 W/(m**2*K)
+  expect:
+    no_warnings: true
+    results:
+      solar_rise:
+        value: 42.5
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      sol_air_temperature:
+        value: 76.5
+        unit: degC
+        rel_tol: 1.0e-06
+      heat_gain:
+        value: 25.25
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      solar_gain:
+        value: 21.25
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: H-7006-V2
+  title: White wall in wind
+  kind: hand_calculation
+  source: 30 + 0.3 x 500/23.
+  inputs:
+    outdoor_temperature: 30 degC
+    irradiance: 500 W/m**2
+    absorptance: 0.3
+    outer_coefficient: 23 W/(m**2*K)
+  expect:
+    no_warnings: true
+    results:
+      sol_air_temperature:
+        value: 36.5217391
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-7006-B1
+  title: Shade
+  kind: boundary
+  source: Without sun it is the air temperature.
+  inputs:
+    outdoor_temperature: 30 degC
+    irradiance: 0 W/m**2
+    absorptance: 0.3
+  expect:
+    results:
+      sol_air_temperature:
+        value: 30.0
+        unit: degC
+        rel_tol: 1.0e-06
+      solar_rise:
+        value: 0.0
+        unit: delta_degC
+        abs_tol: 1.0e-09
+- id: H-7006-R1
+  title: Absorptance above one
+  kind: reject
+  source: No surface takes up more than falls on it.
+  inputs:
+    outdoor_temperature: 30 degC
+    irradiance: 500 W/m**2
+    absorptance: 1.2
+  expect_error: out_of_scope

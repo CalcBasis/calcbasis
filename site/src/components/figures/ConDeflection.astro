@@ -1,0 +1,14 @@
+---
+/** Beam that sags under its load. Slots: f, L, M, f0. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 272" role="img" aria-label="A beam on two supports. It sags at midspan, and the bending moment is largest there.">
+  <Defs />
+  <path d="M50 82 H390" stroke="#3a4a52" stroke-width="1.2" stroke-dasharray="6 4" /><path d="M40 70 Q220 150 400 70 V94 Q220 174 40 94 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M50 100 L36 124 H64 Z M390 100 L376 124 H404 Z" fill="#8fa0a8" stroke="#14232b" stroke-width="1.5" /><path d="M90 20 H350" stroke="#b93a0a" stroke-width="1.5" /><line x1="90" y1="20" x2="90" y2="64" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="155" y1="20" x2="155" y2="64" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="220" y1="20" x2="220" y2="64" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="285" y1="20" x2="285" y2="64" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="350" y1="20" x2="350" y2="64" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M50 212 Q220 300 390 212 Z" fill="#f3ddd3" stroke="#b93a0a" stroke-width="1.5" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M50 128 V196 M390 128 V196" /><line x1="52" y1="186" x2="388" y2="186" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M40 82 Q220 162 400 82" stroke-dasharray="6 4" /><line x1="220" y1="84" x2="220" y2="121" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.L} x={214} y={178} /><Sym s={l.f} x={228} y={104} /></g><g class="sym load"><Sym s={l.M} x={208} y={240} /></g>
+</svg>

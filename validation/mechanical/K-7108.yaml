@@ -1,0 +1,320 @@
+calculation: mechanical/K-7108
+cases:
+- id: K-7108-V1
+  title: Bridge crane starts against the wind
+  kind: cross_check
+  source: Acceleration raised until the first wheel slips, in the script of this page.
+  inputs:
+    motion: starting
+    drive: separate
+    wheels:
+    - load:
+        value: 150.0
+        unit: kN
+    - load:
+        value: 150.0
+        unit: kN
+    - load:
+        value: 62.0
+        unit: kN
+    - load:
+        value: 64.0
+        unit: kN
+    mass:
+      value: 90.0
+      unit: t
+    acceleration:
+      value: 0.25
+      unit: m/s**2
+    travel_resistance:
+      value: 6.0
+      unit: kN
+    wind_force:
+      value: 8.0
+      unit: kN
+    friction:
+      value: 0.14
+      unit: '1'
+    speed:
+      value: 80.0
+      unit: m/min
+    safety:
+      value: 1.1
+      unit: '1'
+  expect:
+    warnings:
+    - wheels_slip
+    results:
+      wheel_force:
+        value: 36.5
+        unit: kN
+        rel_tol: 1.0e-06
+      slip_safety:
+        value: 0.951232877
+        unit: '1'
+        rel_tol: 1.0e-06
+      grip_limit:
+        value: 34.72
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_acceleration:
+        value: 0.230222222
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      weakest_wheel:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_friction:
+        value: 0.147177419
+        unit: '1'
+        rel_tol: 1.0e-06
+      all_wheels_safety:
+        value: 1.6339726
+        unit: '1'
+        rel_tol: 1.0e-06
+      shortest_time:
+        value: 5.79150579
+        unit: s
+        rel_tol: 1.0e-06
+- id: K-7108-V2
+  title: The same with one shaft
+  kind: cross_check
+  source: Acceleration raised until the first wheel slips, in the script of this page.
+  inputs:
+    motion: starting
+    drive: shared
+    wheels:
+    - load:
+        value: 150.0
+        unit: kN
+    - load:
+        value: 150.0
+        unit: kN
+    - load:
+        value: 62.0
+        unit: kN
+    - load:
+        value: 64.0
+        unit: kN
+    mass:
+      value: 90.0
+      unit: t
+    acceleration:
+      value: 0.25
+      unit: m/s**2
+    travel_resistance:
+      value: 6.0
+      unit: kN
+    wind_force:
+      value: 8.0
+      unit: kN
+    friction:
+      value: 0.14
+      unit: '1'
+    speed:
+      value: 80.0
+      unit: m/min
+    safety:
+      value: 1.1
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      wheel_force:
+        value: 36.5
+        unit: kN
+        rel_tol: 1.0e-06
+      slip_safety:
+        value: 1.6339726
+        unit: '1'
+        rel_tol: 1.0e-06
+      grip_limit:
+        value: 59.64
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_acceleration:
+        value: 0.507111111
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      weakest_wheel:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_friction:
+        value: 0.0856807512
+        unit: '1'
+        rel_tol: 1.0e-06
+      all_wheels_safety:
+        value: 1.6339726
+        unit: '1'
+        rel_tol: 1.0e-06
+      shortest_time:
+        value: 2.62927257
+        unit: s
+        rel_tol: 1.0e-06
+- id: K-7108-V3
+  title: Braking with wind from behind
+  kind: cross_check
+  source: Acceleration raised until the first wheel slips, in the script of this page.
+  inputs:
+    motion: braking
+    drive: separate
+    wheels:
+    - load:
+        value: 150.0
+        unit: kN
+    - load:
+        value: 150.0
+        unit: kN
+    - load:
+        value: 62.0
+        unit: kN
+    - load:
+        value: 64.0
+        unit: kN
+    mass:
+      value: 90.0
+      unit: t
+    acceleration:
+      value: 0.25
+      unit: m/s**2
+    travel_resistance:
+      value: 6.0
+      unit: kN
+    wind_force:
+      value: -20.0
+      unit: kN
+    friction:
+      value: 0.14
+      unit: '1'
+    speed:
+      value: 80.0
+      unit: m/min
+    safety:
+      value: 1.1
+      unit: '1'
+  expect:
+    warnings:
+    - wheels_slip
+    results:
+      wheel_force:
+        value: 36.5
+        unit: kN
+        rel_tol: 1.0e-06
+      slip_safety:
+        value: 0.951232877
+        unit: '1'
+        rel_tol: 1.0e-06
+      grip_limit:
+        value: 34.72
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_acceleration:
+        value: 0.230222222
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      weakest_wheel:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_friction:
+        value: 0.147177419
+        unit: '1'
+        rel_tol: 1.0e-06
+      all_wheels_safety:
+        value: 1.6339726
+        unit: '1'
+        rel_tol: 1.0e-06
+      shortest_time:
+        value: 5.79150579
+        unit: s
+        rel_tol: 1.0e-06
+- id: K-7108-B1
+  title: Even wheel loads
+  kind: boundary
+  source: All wheels slip together, so a_max = μ·g if all wheels are driven and nothing resists.
+  inputs:
+    motion: starting
+    drive: separate
+    wheels:
+    - load:
+        value: 100.0
+        unit: kN
+    - load:
+        value: 100.0
+        unit: kN
+    - load:
+        value: 100.0
+        unit: kN
+    - load:
+        value: 100.0
+        unit: kN
+    mass:
+      value: 40.7886485191
+      unit: t
+    acceleration:
+      value: 0.25
+      unit: m/s**2
+    friction:
+      value: 0.14
+      unit: '1'
+    speed:
+      value: 80.0
+      unit: m/min
+    safety:
+      value: 1.1
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      largest_acceleration:
+        value: 1.372931
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      slip_safety:
+        value: 5.491724
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-7108-R1
+  title: Resistance stops the crane alone
+  kind: reject
+  source: Resistance and wind already slow it down faster.
+  inputs:
+    motion: braking
+    drive: separate
+    wheels:
+    - load:
+        value: 150.0
+        unit: kN
+    - load:
+        value: 150.0
+        unit: kN
+    - load:
+        value: 62.0
+        unit: kN
+    - load:
+        value: 64.0
+        unit: kN
+    mass:
+      value: 90.0
+      unit: t
+    acceleration:
+      value: 0.25
+      unit: m/s**2
+    travel_resistance:
+      value: 6.0
+      unit: kN
+    wind_force:
+      value: 40.0
+      unit: kN
+    friction:
+      value: 0.14
+      unit: '1'
+    speed:
+      value: 80.0
+      unit: m/min
+    safety:
+      value: 1.1
+      unit: '1'
+  expect_error: invalid_value

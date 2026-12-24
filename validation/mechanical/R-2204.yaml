@@ -1,0 +1,316 @@
+calculation: mechanical/R-2204
+cases:
+- id: R-2204-V1
+  title: Edge beam of 250 × 500 mm
+  kind: cross_check
+  source: GB/T 50010, 6.4.8; the stirrup leg by bisection.
+  inputs:
+    shear:
+      value: 150.0
+      unit: kN
+    torsion:
+      value: 20.0
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 460.0
+      unit: mm
+    core_cover:
+      value: 35.0
+      unit: mm
+    stirrup_diameter:
+      value: 10.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+  expect:
+    no_warnings: true
+    results:
+      torsion_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 57.5575
+        unit: kN
+        rel_tol: 1.0e-06
+      concrete_torsion:
+        value: 6.51692708
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear_steel:
+        value: 558.227657
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      torsion_leg:
+        value: 368.106556
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      outer_leg:
+        value: 647.220385
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      torsion_bars:
+        value: 538.907998
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bar_levels:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      spacing:
+        value: 121.349417
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2204-V2
+  title: Beam with a point load and four legs
+  kind: cross_check
+  source: 6.4.8-4 and 6.4.8-5 with λ = 2.34; the inner legs only help in shear.
+  inputs:
+    shear:
+      value: 280.0
+      unit: kN
+    torsion:
+      value: 35.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 700.0
+      unit: mm
+    effective_depth:
+      value: 640.0
+      unit: mm
+    core_cover:
+      value: 38.0
+      unit: mm
+    stirrup_diameter:
+      value: 10.0
+      unit: mm
+    legs:
+      value: 4.0
+      unit: '1'
+    shear_span:
+      value: 1500.0
+      unit: mm
+    concrete: C35
+    steel: HRB400
+    load_kind: concentrated
+  expect:
+    results:
+      shear_span_ratio:
+        value: 2.34375
+        unit: '1'
+        rel_tol: 1.0e-06
+      torsion_factor:
+        value: 0.855996433
+        unit: '1'
+        rel_tol: 1.0e-06
+      outer_leg:
+        value: 530.706977
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      torsion_bars:
+        value: 686.128016
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-2204-V3
+  title: Much torsion, little shear
+  kind: hand_calculation
+  source: β_t is capped at 1.
+  inputs:
+    shear:
+      value: 60.0
+      unit: kN
+    torsion:
+      value: 30.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 460.0
+      unit: mm
+    core_cover:
+      value: 35.0
+      unit: mm
+    stirrup_diameter:
+      value: 10.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+  expect:
+    results:
+      torsion_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      concrete_torsion:
+        value: 9.009
+        unit: kN*m
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 69.069
+        unit: kN
+        rel_tol: 1.0e-06
+      outer_leg:
+        value: 448.50002
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: R-2204-B1
+  title: Little torsion
+  kind: boundary
+  source: β_t stops at 0.5, so the shear strength has no reduction.
+  inputs:
+    shear:
+      value: 300.0
+      unit: kN
+    torsion:
+      value: 4.0
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    core_cover:
+      value: 35.0
+      unit: mm
+    stirrup_diameter:
+      value: 10.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+  expect:
+    results:
+      torsion_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 140.14
+        unit: kN
+        rel_tol: 1.0e-06
+      torsion_leg:
+        value: 0.0
+        unit: mm**2/m
+        abs_tol: 1.0e-09
+      shear_steel:
+        value: 792.956349
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: R-2204-B2
+  title: Smallest steel is enough
+  kind: boundary
+  source: 0.28·1.43/360·125 mm; √(T/(V·b)) = √0.4.
+  inputs:
+    shear:
+      value: 30.0
+      unit: kN
+    torsion:
+      value: 3.0
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 460.0
+      unit: mm
+    core_cover:
+      value: 35.0
+      unit: mm
+    stirrup_diameter:
+      value: 8.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+  expect:
+    warnings:
+    - smallest_steel_enough
+    - minimum_stirrups_govern
+    results:
+      outer_leg:
+        value: 139.027778
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      torsion_bars:
+        value: 188.419044
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-2204-R1
+  title: Open stirrup
+  kind: reject
+  source: One leg cannot carry torsion.
+  inputs:
+    shear:
+      value: 150.0
+      unit: kN
+    torsion:
+      value: 20.0
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 460.0
+      unit: mm
+    core_cover:
+      value: 35.0
+      unit: mm
+    stirrup_diameter:
+      value: 10.0
+      unit: mm
+    legs:
+      value: 1.0
+      unit: '1'
+    concrete: C30
+    steel: HRB400
+  expect_error: invalid_value
+- id: R-2204-R2
+  title: Web too thin
+  kind: reject
+  source: h_0/b = 6.4.
+  inputs:
+    shear:
+      value: 150.0
+      unit: kN
+    torsion:
+      value: 20.0
+      unit: kN*m
+    width:
+      value: 150.0
+      unit: mm
+    height:
+      value: 1000.0
+      unit: mm
+    effective_depth:
+      value: 960.0
+      unit: mm
+    core_cover:
+      value: 35.0
+      unit: mm
+    stirrup_diameter:
+      value: 10.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+  expect_error: out_of_scope

@@ -1,0 +1,144 @@
+calculation: mechanical/H-1004
+cases:
+- id: H-1004-V1
+  title: Refractory lining, plane
+  kind: cross_check
+  source: Simpson integration of the conductivity; the middle by bisection on the integral.
+  inputs:
+    shape: plane
+    area: 2 m**2
+    temperature_1: 900 degC
+    temperature_2: 100 degC
+    thickness: 200 mm
+    conductivity_0: 0.3 W/(m*K)
+    conductivity_slope: 2e-4 W/(m*K**2)
+    conductivity_square: 1e-7 W/(m*K**3)
+  expect:
+    no_warnings: true
+    results:
+      mean_conductivity:
+        value: 0.430333333
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      heat_flow:
+        value: 3442.66667
+        unit: W
+        rel_tol: 1.0e-06
+      middle_temperature:
+        value: 555.375014
+        unit: degC
+        rel_tol: 1.0e-06
+      constant_middle_temperature:
+        value: 500.0
+        unit: degC
+        rel_tol: 1.0e-06
+      conductivity_1:
+        value: 0.561
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+- id: H-1004-V2
+  title: The same as a cylinder of 1 m
+  kind: cross_check
+  source: The integral over ln(r_2/r_1).
+  inputs:
+    shape: cylinder
+    inner_diameter: 1 m
+    temperature_1: 900 degC
+    temperature_2: 100 degC
+    thickness: 200 mm
+    conductivity_0: 0.3 W/(m*K)
+    conductivity_slope: 2e-4 W/(m*K**2)
+    conductivity_square: 1e-7 W/(m*K**3)
+  expect:
+    no_warnings: true
+    results:
+      heat_flow:
+        value: 6428.73624
+        unit: W
+        rel_tol: 1.0e-06
+      middle_temperature:
+        value: 522.382934
+        unit: degC
+        rel_tol: 1.0e-06
+      flux_2:
+        value: 1461.6645
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: H-1004-V3
+  title: The same as a sphere of 1 m
+  kind: cross_check
+  source: The integral over 1/r_1 − 1/r_2.
+  inputs:
+    shape: sphere
+    inner_diameter: 1 m
+    temperature_1: 900 degC
+    temperature_2: 100 degC
+    thickness: 200 mm
+    conductivity_0: 0.3 W/(m*K)
+    conductivity_slope: 2e-4 W/(m*K**2)
+    conductivity_square: 1e-7 W/(m*K**3)
+  expect:
+    no_warnings: true
+    results:
+      heat_flow:
+        value: 7570.81942
+        unit: W
+        rel_tol: 1.0e-06
+      middle_temperature:
+        value: 488.92413
+        unit: degC
+        rel_tol: 1.0e-06
+      flux_1:
+        value: 2409.86667
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: H-1004-B1
+  title: Constant conductivity
+  kind: boundary
+  source: Without the two terms the middle has the mean temperature.
+  inputs:
+    shape: plane
+    temperature_1: 100 degC
+    temperature_2: 0 degC
+    thickness: 100 mm
+    conductivity_0: 0.04 W/(m*K)
+  expect:
+    results:
+      heat_flow:
+        value: 40.0
+        unit: W
+        rel_tol: 1.0e-06
+      middle_temperature:
+        value: 50.0
+        unit: degC
+        rel_tol: 1.0e-06
+      mean_conductivity:
+        value: 0.04
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+- id: H-1004-R1
+  title: Conductivity falls below zero
+  kind: reject
+  source: 0.3 − 0.0005 x 900 is negative.
+  inputs:
+    temperature_1: 900 degC
+    temperature_2: 100 degC
+    thickness: 200 mm
+    conductivity_0: 0.3 W/(m*K)
+    conductivity_slope: -5e-4 W/(m*K**2)
+    conductivity_square: 0 W/(m*K**3)
+    shape: plane
+  expect_error: out_of_scope
+- id: H-1004-R2
+  title: Cylinder without its diameter
+  kind: reject
+  source: The radii are needed.
+  inputs:
+    shape: cylinder
+    temperature_1: 900 degC
+    temperature_2: 100 degC
+    thickness: 200 mm
+    conductivity_0: 0.3 W/(m*K)
+    conductivity_slope: 2e-4 W/(m*K**2)
+    conductivity_square: 1e-7 W/(m*K**3)
+  expect_error: missing_input

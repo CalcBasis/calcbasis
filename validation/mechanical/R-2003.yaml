@@ -1,0 +1,181 @@
+calculation: mechanical/R-2003
+cases:
+- id: R-2003-V1
+  title: C30 with HRB400
+  kind: hand_calculation
+  source: 'GB/T 50010, 6.2.7-1 with plane strains: ε_cu/(ε_cu + ε_y) times 0.8.'
+  inputs:
+    concrete: C30
+    steel: HRB400
+  expect:
+    no_warnings: true
+    results:
+      limit_depth:
+        value: 0.517647059
+        unit: '1'
+        rel_tol: 1.0e-06
+      ultimate_strain:
+        value: 0.0033
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_ratio:
+        value: 2.05620915
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2003-V2
+  title: Bars above the limit depth
+  kind: hand_calculation
+  source: Neutral axis at 375 mm; strain by similar triangles; the straight line through (ξ_b, f_y) and (β_1, 0).
+  inputs:
+    concrete: C30
+    steel: HRB400
+    bar_depth:
+      value: 460.0
+      unit: mm
+    block_depth:
+      value: 300.0
+      unit: mm
+  expect:
+    warnings:
+    - steel_not_yielding
+    results:
+      neutral_axis:
+        value: 375.0
+        unit: mm
+        rel_tol: 1.0e-06
+      steel_stress:
+        value: 149.6
+        unit: MPa
+        rel_tol: 1.0e-06
+      steel_stress_linear:
+        value: 188.478261
+        unit: MPa
+        rel_tol: 1.0e-06
+      limit_block:
+        value: 238.117647
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2003-V3
+  title: Strand in C60
+  kind: hand_calculation
+  source: 'GB/T 50010, 6.2.7-3: the strain of the strand grows by 0.002 + (1320 − 900)/195 000; β_1 = 0.78.'
+  inputs:
+    concrete: C60
+    steel: prestressed
+    strength:
+      value: 1320.0
+      unit: MPa
+    modulus:
+      value: 195000.0
+      unit: MPa
+    zero_stress:
+      value: 900.0
+      unit: MPa
+  expect:
+    results:
+      limit_depth:
+        value: 0.339414226
+        unit: '1'
+        rel_tol: 1.0e-06
+      ultimate_strain:
+        value: 0.0032
+        unit: '1'
+        rel_tol: 1.0e-06
+      block_depth_factor:
+        value: 0.78
+        unit: '1'
+        rel_tol: 1.0e-06
+      block_stress_factor:
+        value: 0.98
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-2003-V4
+  title: Cold worked bars without a yield point
+  kind: hand_calculation
+  source: 'GB/T 50010, 6.2.7-2: 0.8/(1 + 0.002/0.0033 + 360/(200 000·0.0033)).'
+  inputs:
+    concrete: C40
+    steel: no_yield_point
+    strength:
+      value: 360.0
+      unit: MPa
+    modulus:
+      value: 200000.0
+      unit: MPa
+  expect:
+    results:
+      limit_depth:
+        value: 0.371830986
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-2003-B1
+  title: Block exactly at the limit
+  kind: boundary
+  source: Both formulas give f_y at x = ξ_b·h_0.
+  inputs:
+    concrete: C30
+    steel: HRB400
+    bar_depth:
+      value: 500.0
+      unit: mm
+    block_depth:
+      value: 258.823529386
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      steel_stress:
+        value: 360.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      steel_stress_linear:
+        value: 360.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-2003-B2
+  title: Bars near the compressed edge
+  kind: boundary
+  source: The compression stops at the design strength.
+  inputs:
+    concrete: C30
+    steel: HRB400
+    bar_depth:
+      value: 40.0
+      unit: mm
+    block_depth:
+      value: 200.0
+      unit: mm
+  expect:
+    warnings:
+    - steel_not_yielding
+    results:
+      steel_stress:
+        value: -360.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      steel_stress_linear:
+        value: -360.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-2003-R1
+  title: Strand without its data
+  kind: reject
+  source: No strength given.
+  inputs:
+    concrete: C40
+    steel: prestressed
+  expect_error: missing_input
+- id: R-2003-R2
+  title: Own strength for a named grade
+  kind: reject
+  source: HRB400 has its own strength.
+  inputs:
+    concrete: C40
+    steel: HRB400
+    strength:
+      value: 400.0
+      unit: MPa
+    modulus:
+      value: 200000.0
+      unit: MPa
+  expect_error: invalid_value

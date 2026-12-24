@@ -1,0 +1,133 @@
+calculation: mechanical/H-1001
+cases:
+- id: H-1001-P1
+  title: Tea kettle over a flame
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, example 2.10: h of 200 and 5000, 1 mm of aluminium with k = 160: U = 192.1 W/(m²·K).'
+  inputs:
+    temperature_1: 1000 degC
+    temperature_2: 100 degC
+    layers:
+    - thickness: 1 mm
+      conductivity: 160 W/(m*K)
+    coefficient_1: 200 W/(m**2*K)
+    coefficient_2: 5000 W/(m**2*K)
+  expect:
+    no_warnings: true
+    results:
+      transmittance:
+        value: 192.1
+        unit: W/(m**2*K)
+        rel_tol: 0.0003
+- id: H-1001-P2
+  title: Two steel slabs with a contact
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, example 2.9 with 3 cm slabs, k = 18 and h_c = 3000: 2 x 0.03/18 + 1/3000 = 0.0036667
+    m²·K/W.'
+  inputs:
+    temperature_1: 100 degC
+    temperature_2: 0 degC
+    layers:
+    - thickness: 30 mm
+      conductivity: 18 W/(m*K)
+      contact_resistance: 0.0003333333333 m**2*K/W
+    - thickness: 30 mm
+      conductivity: 18 W/(m*K)
+  expect:
+    no_warnings: true
+    results:
+      total_resistance:
+        value: 0.00366666667
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      interface_1:
+        value: 54.5454545
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-1001-V1
+  title: Furnace wall of three layers
+  kind: hand_calculation
+  source: R = 1/10 + 0.23/1.1 + 0.115/0.2 + 0.01/45 + 1/12.
+  inputs:
+    temperature_1: 800 degC
+    temperature_2: 25 degC
+    layers:
+    - thickness: 230 mm
+      conductivity: 1.1 W/(m*K)
+    - thickness: 115 mm
+      conductivity: 0.2 W/(m*K)
+    - thickness: 10 mm
+      conductivity: 45 W/(m*K)
+    coefficient_1: 10 W/(m**2*K)
+    coefficient_2: 12 W/(m**2*K)
+    area: 8 m**2
+  expect:
+    no_warnings: true
+    results:
+      heat_flux:
+        value: 800.912346
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      heat_flow:
+        value: 6407.29877
+        unit: W
+        rel_tol: 1.0e-06
+      surface_1:
+        value: 719.908765
+        unit: degC
+        rel_tol: 1.0e-06
+      interface_1:
+        value: 552.445275
+        unit: degC
+        rel_tol: 1.0e-06
+      interface_2:
+        value: 91.920676
+        unit: degC
+        rel_tol: 1.0e-06
+      surface_2:
+        value: 91.7426955
+        unit: degC
+        rel_tol: 1.0e-06
+      largest_layer:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_share:
+        value: 0.594225289
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-1001-B1
+  title: One layer with known surfaces
+  kind: boundary
+  source: q = k·Δt/d = 0.04 x 50/0.1, from side 2 to side 1.
+  inputs:
+    temperature_1: 0 degC
+    temperature_2: 50 degC
+    layers:
+    - thickness: 100 mm
+      conductivity: 0.04 W/(m*K)
+  expect:
+    results:
+      heat_flux:
+        value: -20.0
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      surface_1:
+        value: 0.0
+        unit: degC
+        abs_tol: 1.0e-09
+      surface_2:
+        value: 50.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-1001-R1
+  title: Layer without conductivity
+  kind: reject
+  source: Zero would stop all heat.
+  inputs:
+    temperature_1: 0 degC
+    temperature_2: 50 degC
+    layers:
+    - thickness: 100 mm
+      conductivity: 0 W/(m*K)
+  expect_error: out_of_scope

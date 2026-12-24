@@ -1,0 +1,97 @@
+calculation: mechanical/H-7005
+cases:
+- id: H-7005-P1
+  title: Reinforced concrete
+  kind: published
+  source: 'GB 50176-2016 table B.1: λ = 1.74, c = 0.92, ρ = 2500 and S = 17.20. The formula gives 17.06.'
+  inputs:
+    layers:
+    - thickness: 200 mm
+      conductivity: 1.74 W/(m*K)
+      density: 2500 kg/m**3
+      specific_heat: 0.92 kJ/(kg*K)
+  expect:
+    no_warnings: true
+    results:
+      storage_1:
+        value: 17.2
+        unit: W/(m**2*K)
+        rel_tol: 0.01
+      inertia_1:
+        value: 1.97701149
+        unit: '1'
+        rel_tol: 0.01
+- id: H-7005-V1
+  title: Insulated concrete wall
+  kind: hand_calculation
+  source: In SI units S = √(2·π·λ·ρ·c/86400 s).
+  inputs:
+    layers: &id001
+    - thickness: 20 mm
+      conductivity: 0.93 W/(m*K)
+      density: 1800 kg/m**3
+      specific_heat: 1.05 kJ/(kg*K)
+    - thickness: 200 mm
+      conductivity: 1.74 W/(m*K)
+      density: 2500 kg/m**3
+      specific_heat: 0.92 kJ/(kg*K)
+    - thickness: 80 mm
+      conductivity: 0.039 W/(m*K)
+      density: 20 kg/m**3
+      specific_heat: 1.38 kJ/(kg*K)
+      correction: 1.2
+  expect:
+    no_warnings: true
+    results:
+      storage_1:
+        value: 11.3059078
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      storage_2:
+        value: 17.0597085
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      storage_3:
+        value: 0.306485922
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      inertia:
+        value: 2.72793139
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_capacity:
+        value: 500.008
+        unit: kJ/(m**2*K)
+        rel_tol: 1.0e-06
+      layer_resistance:
+        value: 1.84584961
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+- id: H-7005-B1
+  title: Air layer
+  kind: boundary
+  source: It adds resistance but no inertia.
+  inputs:
+    layers:
+    - thickness: 20 mm
+      conductivity: 0.111 W/(m*K)
+      density: 1.2 kg/m**3
+      specific_heat: 0 kJ/(kg*K)
+  expect:
+    results:
+      inertia:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      layer_resistance:
+        value: 0.18018018
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+- id: H-7005-R1
+  title: No period
+  kind: reject
+  source: The swing needs a duration.
+  inputs:
+    layers: *id001
+    period: 0 hour
+  expect_error: out_of_scope

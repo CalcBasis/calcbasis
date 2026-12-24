@@ -1,0 +1,294 @@
+calculation: mechanical/R-2401
+cases:
+- id: R-2401-V1
+  title: Beam with bars of 20 and 16 mm
+  kind: hand_calculation
+  source: GB/T 50010, 7.1.2 and 7.1.4-3; d_eq = (2·400 + 2·256)/(2·20 + 2·16) = 18.2 mm.
+  inputs:
+    moment:
+      value: 90.0
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 460.0
+      unit: mm
+    cover:
+      value: 28.0
+      unit: mm
+    concrete: C30
+    bars:
+    - diameter:
+        value: 20.0
+        unit: mm
+      count:
+        value: 2.0
+        unit: '1'
+    - diameter:
+        value: 16.0
+        unit: mm
+      count:
+        value: 2.0
+        unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      crack_width:
+        value: 0.216370359
+        unit: mm
+        rel_tol: 1.0e-06
+      steel_stress:
+        value: 218.243696
+        unit: MPa
+        rel_tol: 1.0e-06
+      strain_factor:
+        value: 0.736901875
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_diameter:
+        value: 18.2222222
+        unit: mm
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 1.64870782
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2401-V2
+  title: Inverted T-beam
+  kind: hand_calculation
+  source: A_te = 0.5·250·700 + (650 − 250)·125.
+  inputs:
+    moment:
+      value: 300.0
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 700.0
+      unit: mm
+    effective_depth:
+      value: 630.0
+      unit: mm
+    cover:
+      value: 30.0
+      unit: mm
+    tension_flange_width:
+      value: 650.0
+      unit: mm
+    tension_flange_height:
+      value: 125.0
+      unit: mm
+    concrete: C35
+    bars:
+    - diameter:
+        value: 25.0
+        unit: mm
+      count:
+        value: 6.0
+        unit: '1'
+  expect:
+    results:
+      tension_area:
+        value: 137500.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      crack_width:
+        value: 0.196656734
+        unit: mm
+        rel_tol: 1.0e-06
+      steel_stress:
+        value: 185.840474
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-2401-V3
+  title: Plain bars, crane and mesh
+  kind: hand_calculation
+  source: ν = 0.7, ψ = 1 and the factors 0.85·0.7.
+  inputs:
+    moment:
+      value: 120.0
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 555.0
+      unit: mm
+    cover:
+      value: 40.0
+      unit: mm
+    concrete: C30
+    bars:
+    - diameter:
+        value: 16.0
+        unit: mm
+      count:
+        value: 4.0
+        unit: '1'
+    bar_surface: plain
+    repeated_load: 'yes'
+    crane_beam: 'yes'
+    surface_mesh: 'yes'
+  expect:
+    results:
+      reduction:
+        value: 0.595
+        unit: '1'
+        rel_tol: 1.0e-06
+      strain_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_diameter:
+        value: 22.8571429
+        unit: mm
+        rel_tol: 1.0e-06
+      crack_width:
+        value: 0.410098479
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2401-B1
+  title: Little steel
+  kind: boundary
+  source: ρ_te is taken as 1 %.
+  inputs:
+    moment:
+      value: 40.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 550.0
+      unit: mm
+    cover:
+      value: 25.0
+      unit: mm
+    concrete: C30
+    bars:
+    - diameter:
+        value: 14.0
+        unit: mm
+      count:
+        value: 3.0
+        unit: '1'
+  expect:
+    results:
+      steel_ratio:
+        value: 1.0
+        unit: percent
+        rel_tol: 1.0e-06
+      crack_width:
+        value: 0.103741278
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2401-B2
+  title: Small moment
+  kind: boundary
+  source: ψ stops at 0.2.
+  inputs:
+    moment:
+      value: 15.0
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 460.0
+      unit: mm
+    cover:
+      value: 28.0
+      unit: mm
+    concrete: C30
+    bars:
+    - diameter:
+        value: 20.0
+        unit: mm
+      count:
+        value: 2.0
+        unit: '1'
+  expect:
+    results:
+      strain_factor:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      crack_width:
+        value: 0.0240685697
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2401-R1
+  title: Effective depth above the height
+  kind: reject
+  source: h_0 must be below h.
+  inputs:
+    moment:
+      value: 90.0
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 510.0
+      unit: mm
+    cover:
+      value: 28.0
+      unit: mm
+    concrete: C30
+    bars:
+    - diameter:
+        value: 20.0
+        unit: mm
+      count:
+        value: 4.0
+        unit: '1'
+  expect_error: invalid_value
+- id: R-2401-R2
+  title: Flange without thickness
+  kind: reject
+  source: Both sizes belong together.
+  inputs:
+    moment:
+      value: 90.0
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 460.0
+      unit: mm
+    cover:
+      value: 28.0
+      unit: mm
+    tension_flange_width:
+      value: 500.0
+      unit: mm
+    concrete: C30
+    bars:
+    - diameter:
+        value: 20.0
+        unit: mm
+      count:
+        value: 4.0
+        unit: '1'
+  expect_error: missing_input

@@ -1,0 +1,361 @@
+calculation: mechanical/T-8104
+cases:
+- id: T-8104-P1
+  title: Fixed roof tank in Denver
+  kind: published
+  source: AP-42, Section 7.1 (June 2026), worked example 1, steps 4b and 4c. The example rounds to 0.1 °R and prints
+    0.13 for the factor 0.013 in one line.
+  inputs:
+    tank_type: fixed_roof
+    diameter:
+      value: 1.8288
+      unit: m
+    shell_height:
+      value: 3.6576
+      unit: m
+    roof_absorptance: 0.25
+    shell_absorptance: 0.58
+    max_air_temperature:
+      value: 17.5
+      unit: degC
+    min_air_temperature:
+      value: 3.27777777778
+      unit: degC
+    insolation:
+      value: 16.9325836485
+      unit: MJ/(m**2*day)
+  expect:
+    no_warnings: true
+    results:
+      surface_temperature:
+        value: 12.5388889
+        unit: degC
+        rel_tol: 0.012
+      vapor_temperature:
+        value: 13.2388889
+        unit: degC
+        rel_tol: 0.005
+      vapor_range:
+        value: 17.7611111
+        unit: delta_degC
+        rel_tol: 0.002
+      bulk_temperature_used:
+        value: 11.8277778
+        unit: degC
+        rel_tol: 0.012
+      surface_maximum:
+        value: 16.9777778
+        unit: degC
+        rel_tol: 0.012
+      surface_minimum:
+        value: 8.1
+        unit: degC
+        rel_tol: 0.012
+- id: T-8104-P2
+  title: External pontoon roof in Newark
+  kind: published
+  source: 'AP-42, Section 7.1 (June 2026), worked example 3, step 6: 517.86 °R.'
+  inputs:
+    tank_type: external_pontoon_roof
+    diameter:
+      value: 6.096
+      unit: m
+    shell_height:
+      value: 12.96924
+      unit: m
+    roof_absorptance: 0.25
+    shell_absorptance: 0.25
+    max_air_temperature:
+      value: 17.2777777778
+      unit: degC
+    min_air_temperature:
+      value: 8.66666666667
+      unit: degC
+    insolation:
+      value: 13.9231036573
+      unit: MJ/(m**2*day)
+  expect:
+    no_warnings: true
+    results:
+      surface_temperature:
+        value: 14.55
+        unit: degC
+        rel_tol: 0.012
+      bulk_temperature_used:
+        value: 13.6833333
+        unit: degC
+        rel_tol: 0.012
+- id: T-8104-P3
+  title: Internal floating roof in Tulsa
+  kind: published
+  source: 'AP-42, Section 7.1 (June 2026), worked example 4, step 6: 522.82 °R.'
+  inputs:
+    tank_type: internal_floating_roof
+    diameter:
+      value: 21.336
+      unit: m
+    shell_height:
+      value: 10.668
+      unit: m
+    roof_absorptance: 0.25
+    shell_absorptance: 0.25
+    max_air_temperature:
+      value: 21.5555555556
+      unit: degC
+    min_air_temperature:
+      value: 10.6111111111
+      unit: degC
+    insolation:
+      value: 15.9786352739
+      unit: MJ/(m**2*day)
+  expect:
+    no_warnings: true
+    results:
+      surface_temperature:
+        value: 17.3055556
+        unit: degC
+        rel_tol: 0.012
+      bulk_temperature_used:
+        value: 16.6861111
+        unit: degC
+        rel_tol: 0.012
+- id: T-8104-X1
+  title: Half as high as wide, one paint
+  kind: cross_check
+  source: Equations 1-30, 1-35 and 1-7, the rounded forms for H_S/D = 0.5, in °R.
+  inputs:
+    tank_type: fixed_roof
+    diameter:
+      value: 20.0
+      unit: m
+    shell_height:
+      value: 10.0
+      unit: m
+    roof_absorptance: 0.6
+    shell_absorptance: 0.6
+    max_air_temperature:
+      value: 26.6666666667
+      unit: degC
+    min_air_temperature:
+      value: 15.5555555556
+      unit: degC
+    insolation:
+      value: 17.0347924029
+      unit: MJ/(m**2*day)
+  expect:
+    no_warnings: true
+    results:
+      surface_temperature:
+        value: 24.5111111
+        unit: degC
+        rel_tol: 0.02
+      vapor_temperature:
+        value: 26.0611111
+        unit: degC
+        rel_tol: 0.02
+      vapor_range:
+        value: 17.7777778
+        unit: delta_degC
+        rel_tol: 0.04
+- id: T-8104-V1
+  title: Insulated shell, bare roof
+  kind: hand_calculation
+  source: Equations 1-31, 1-36 and 1-8 with a bulk of 90 °F.
+  inputs:
+    tank_type: fixed_roof_shell_insulated
+    diameter:
+      value: 1.8288
+      unit: m
+    shell_height:
+      value: 3.6576
+      unit: m
+    roof_absorptance: 0.25
+    shell_absorptance: 0.58
+    max_air_temperature:
+      value: 26.6666666667
+      unit: degC
+    min_air_temperature:
+      value: 15.5555555556
+      unit: degC
+    insolation:
+      value: 17.0347924029
+      unit: MJ/(m**2*day)
+    bulk_temperature:
+      value: 32.2222222222
+      unit: degC
+  expect:
+    no_warnings: true
+    results:
+      surface_temperature:
+        value: 29.9305556
+        unit: degC
+        rel_tol: 1.0e-06
+      vapor_temperature:
+        value: 27.6388889
+        unit: degC
+        rel_tol: 1.0e-06
+      vapor_range:
+        value: 10.8333333
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: T-8104-V2
+  title: External double deck roof
+  kind: hand_calculation
+  source: Equations 2-10 and 2-11, by hand.
+  inputs:
+    tank_type: external_double_deck
+    diameter:
+      value: 20.0
+      unit: m
+    shell_height:
+      value: 16.0
+      unit: m
+    roof_absorptance: 0.25
+    shell_absorptance: 0.4
+    max_air_temperature:
+      value: 26.6666666667
+      unit: degC
+    min_air_temperature:
+      value: 15.5555555556
+      unit: degC
+    insolation:
+      value: 17.0347924029
+      unit: MJ/(m**2*day)
+  expect:
+    no_warnings: true
+    results:
+      surface_temperature:
+        value: 23.8005218
+        unit: degC
+        rel_tol: 1.0e-06
+      bulk_temperature_used:
+        value: 22.2745549
+        unit: degC
+        rel_tol: 1.0e-06
+- id: T-8104-B1
+  title: No sun and no daily swing
+  kind: boundary
+  source: Everything has the temperature of the air.
+  inputs:
+    tank_type: fixed_roof
+    diameter:
+      value: 1.8288
+      unit: m
+    shell_height:
+      value: 3.6576
+      unit: m
+    roof_absorptance: 0.25
+    shell_absorptance: 0.58
+    max_air_temperature:
+      value: 15.0
+      unit: degC
+    min_air_temperature:
+      value: 15.0
+      unit: degC
+    insolation:
+      value: 0.0
+      unit: MJ/(m**2*day)
+  expect:
+    no_warnings: true
+    results:
+      surface_temperature:
+        value: 15.0
+        unit: degC
+        rel_tol: 1.0e-06
+      vapor_temperature:
+        value: 15.0
+        unit: degC
+        rel_tol: 1.0e-06
+      vapor_range:
+        value: 0.0
+        unit: delta_degC
+        abs_tol: 1.0e-09
+- id: T-8104-B2
+  title: Fully insulated tank
+  kind: boundary
+  source: Surface and vapour have the temperature of the bulk.
+  inputs:
+    tank_type: fixed_roof_insulated
+    diameter:
+      value: 1.8288
+      unit: m
+    shell_height:
+      value: 3.6576
+      unit: m
+    roof_absorptance: 0.25
+    shell_absorptance: 0.58
+    max_air_temperature:
+      value: 17.5
+      unit: degC
+    min_air_temperature:
+      value: 3.27777777778
+      unit: degC
+    insolation:
+      value: 16.9325836485
+      unit: MJ/(m**2*day)
+    bulk_temperature:
+      value: 60.0
+      unit: degC
+  expect:
+    no_warnings: true
+    results:
+      surface_temperature:
+        value: 60.0
+        unit: degC
+        rel_tol: 1.0e-06
+      vapor_temperature:
+        value: 60.0
+        unit: degC
+        rel_tol: 1.0e-06
+      vapor_range:
+        value: 0.0
+        unit: delta_degC
+        abs_tol: 1.0e-09
+- id: T-8104-R1
+  title: Insulated tank without bulk temperature
+  kind: reject
+  source: AP-42 has no estimate for it.
+  inputs:
+    tank_type: fixed_roof_insulated
+    diameter:
+      value: 1.8288
+      unit: m
+    shell_height:
+      value: 3.6576
+      unit: m
+    roof_absorptance: 0.25
+    shell_absorptance: 0.58
+    max_air_temperature:
+      value: 17.5
+      unit: degC
+    min_air_temperature:
+      value: 3.27777777778
+      unit: degC
+    insolation:
+      value: 16.9325836485
+      unit: MJ/(m**2*day)
+  expect_error: missing_input
+- id: T-8104-R2
+  title: Maximum below minimum
+  kind: reject
+  source: Air temperatures swapped.
+  inputs:
+    tank_type: fixed_roof
+    diameter:
+      value: 1.8288
+      unit: m
+    shell_height:
+      value: 3.6576
+      unit: m
+    roof_absorptance: 0.25
+    shell_absorptance: 0.58
+    max_air_temperature:
+      value: 5.0
+      unit: degC
+    min_air_temperature:
+      value: 15.0
+      unit: degC
+    insolation:
+      value: 16.9325836485
+      unit: MJ/(m**2*day)
+  expect_error: invalid_value

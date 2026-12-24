@@ -4,9 +4,11 @@ from calcbasis.registry import default_registry as _registry
 
 from . import (  # noqa: F401  (import registers the calculations)
     aluminium,
+    concrete,
     cranes,
     fluidpower,
     foundations,
+    heat,
     loads,
     machine,
     piping,

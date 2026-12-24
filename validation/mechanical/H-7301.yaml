@@ -1,0 +1,108 @@
+calculation: mechanical/H-7301
+cases:
+- id: H-7301-V1
+  title: Wall with R = 0.8
+  kind: hand_calculation
+  source: 18 − 0.11 x 28/0.95; dew point by bisection.
+  inputs:
+    outdoor_temperature: -10 degC
+    resistance: 0.8 m**2*K/W
+  expect:
+    no_warnings: true
+    results:
+      surface_temperature:
+        value: 14.7578947
+        unit: degC
+        rel_tol: 1.0e-06
+      dew_point:
+        value: 10.1281051
+        unit: degC
+        rel_tol: 1.0e-06
+      margin:
+        value: 4.62978966
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      largest_humidity:
+        value: 0.813372192
+        unit: '1'
+        rel_tol: 1.0e-06
+      surface_humidity:
+        value: 0.737669674
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_resistance:
+        value: 0.241265385
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+- id: H-7301-P1
+  title: Dew point after table B.8
+  kind: published
+  source: 'GB 50176-2016 table B.8: 1238.0 Pa saturates at 10.12 °C.'
+  inputs:
+    outdoor_temperature: -10 degC
+    resistance: 2 m**2*K/W
+  expect:
+    no_warnings: true
+    results:
+      dew_point:
+        value: 10.12
+        unit: degC
+        rel_tol: 0.002
+- id: H-7301-B1
+  title: Cold bridge
+  kind: boundary
+  source: 8 °C at the corner lies below the dew point.
+  inputs:
+    outdoor_temperature: -10 degC
+    bridge_temperature: 8 degC
+  expect:
+    warnings:
+    - condensation
+    results:
+      margin:
+        value: -2.12810508
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      surface_humidity:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-7301-B2
+  title: Mild weather
+  kind: boundary
+  source: Above 0.9 °C the check is not required.
+  inputs:
+    outdoor_temperature: 5 degC
+    resistance: 1 m**2*K/W
+  expect:
+    warnings:
+    - not_required
+    results:
+      surface_temperature:
+        value: 16.7565217
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-7301-B3
+  title: Close to the dew point
+  kind: boundary
+  source: Dry, but above 80 % at the surface.
+  inputs:
+    outdoor_temperature: -10 degC
+    bridge_temperature: 12 degC
+  expect:
+    warnings:
+    - mould
+    results:
+      surface_humidity:
+        value: 0.883062015
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-7301-R1
+  title: Resistance and bridge
+  kind: reject
+  source: One surface at a time.
+  inputs:
+    outdoor_temperature: -10 degC
+    bridge_temperature: 8 degC
+    resistance: 1 m**2*K/W
+  expect_error: invalid_value

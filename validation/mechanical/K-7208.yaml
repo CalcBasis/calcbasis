@@ -1,0 +1,272 @@
+calculation: mechanical/K-7208
+cases:
+- id: K-7208-V1
+  title: Eight wheels on a quay beam
+  kind: cross_check
+  source: Strips of load added up on 400 000 points, in the script of this page.
+  inputs:
+    wheel_load:
+      value: 500.0
+      unit: kN
+    wheels:
+      value: 8
+      unit: '1'
+    wheel_spacing:
+      value: 1.2
+      unit: m
+    spread_depth:
+      value: 900.0
+      unit: mm
+    group_distance:
+      value: 14.0
+      unit: m
+    allowed_load:
+      value: 450.0
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      spread_length:
+        value: 1.801
+        unit: m
+        rel_tol: 1.0e-06
+      peak_load:
+        value: 555.247085
+        unit: kN/m
+        rel_tol: 1.0e-06
+      layers:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      group_length:
+        value: 10.201
+        unit: m
+        rel_tol: 1.0e-06
+      group_load:
+        value: 392.119656
+        unit: kN/m
+        rel_tol: 0.0001
+      mean_load:
+        value: 285.715186
+        unit: kN/m
+        rel_tol: 0.0001
+      utilization:
+        value: 87.1377013
+        unit: percent
+        rel_tol: 0.0001
+      allowed_wheel_load:
+        value: 573.804441
+        unit: kN
+        rel_tol: 0.0001
+- id: K-7208-V2
+  title: Shallow rail beam, no overlap
+  kind: cross_check
+  source: Strips of load added up on 400 000 points, in the script of this page.
+  inputs:
+    wheel_load:
+      value: 500.0
+      unit: kN
+    wheels:
+      value: 8
+      unit: '1'
+    wheel_spacing:
+      value: 1.2
+      unit: m
+    spread_depth:
+      value: 400.0
+      unit: mm
+    spread_angle:
+      value: 30.0
+      unit: deg
+    contact_length:
+      value: 20.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      spread_length:
+        value: 0.481880215
+        unit: m
+        rel_tol: 1.0e-06
+      peak_load:
+        value: 1037.60226
+        unit: kN/m
+        rel_tol: 1.0e-06
+      layers:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      group_length:
+        value: 8.88188022
+        unit: m
+        rel_tol: 1.0e-06
+      group_load:
+        value: 450.355696
+        unit: kN/m
+        rel_tol: 0.0001
+- id: K-7208-V3
+  title: Too much load for the quay
+  kind: cross_check
+  source: Strips of load added up on 400 000 points, in the script of this page.
+  inputs:
+    wheel_load:
+      value: 700.0
+      unit: kN
+    wheels:
+      value: 8
+      unit: '1'
+    wheel_spacing:
+      value: 1.2
+      unit: m
+    spread_depth:
+      value: 900.0
+      unit: mm
+    group_distance:
+      value: 9.0
+      unit: m
+    allowed_load:
+      value: 450.0
+      unit: kN/m
+  expect:
+    warnings:
+    - groups_overlap
+    - too_much_load
+    results:
+      spread_length:
+        value: 1.801
+        unit: m
+        rel_tol: 1.0e-06
+      peak_load:
+        value: 777.345919
+        unit: kN/m
+        rel_tol: 1.0e-06
+      layers:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      group_length:
+        value: 10.201
+        unit: m
+        rel_tol: 1.0e-06
+      group_load:
+        value: 548.967518
+        unit: kN/m
+        rel_tol: 0.0001
+      mean_load:
+        value: 548.967518
+        unit: kN/m
+        rel_tol: 0.0001
+      utilization:
+        value: 121.992782
+        unit: percent
+        rel_tol: 0.0001
+      allowed_wheel_load:
+        value: 573.804441
+        unit: kN
+        rel_tol: 0.0001
+- id: K-7208-B1
+  title: One wheel
+  kind: boundary
+  source: q = P/b
+  inputs:
+    wheel_load:
+      value: 500.0
+      unit: kN
+    wheels:
+      value: 1
+      unit: '1'
+    wheel_spacing:
+      value: 1.2
+      unit: m
+    spread_depth:
+      value: 900.0
+      unit: mm
+    contact_length:
+      value: 200.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      group_load:
+        value: 250.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      peak_load:
+        value: 250.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      layers:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-7208-B2
+  title: Strips that just touch
+  kind: boundary
+  source: b = s, so the load is even at P/s.
+  inputs:
+    wheel_load:
+      value: 500.0
+      unit: kN
+    wheels:
+      value: 8
+      unit: '1'
+    wheel_spacing:
+      value: 1.2
+      unit: m
+    spread_depth:
+      value: 500.0
+      unit: mm
+    contact_length:
+      value: 200.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      peak_load:
+        value: 416.666667
+        unit: kN/m
+        rel_tol: 1.0e-06
+      group_load:
+        value: 416.666667
+        unit: kN/m
+        rel_tol: 1.0e-06
+      layers:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-7208-R1
+  title: No depth
+  kind: reject
+  source: The load needs a depth to spread.
+  inputs:
+    wheel_load:
+      value: 500.0
+      unit: kN
+    wheels:
+      value: 8
+      unit: '1'
+    wheel_spacing:
+      value: 1.2
+      unit: m
+    spread_depth:
+      value: 0.0
+      unit: mm
+  expect_error: out_of_scope
+- id: K-7208-R2
+  title: One and a half wheels
+  kind: reject
+  source: Wheels are counted in whole numbers.
+  inputs:
+    wheel_load:
+      value: 500.0
+      unit: kN
+    wheels:
+      value: 1.5
+      unit: '1'
+    wheel_spacing:
+      value: 1.2
+      unit: m
+    spread_depth:
+      value: 900.0
+      unit: mm
+  expect_error: out_of_scope
