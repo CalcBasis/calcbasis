@@ -1,0 +1,195 @@
+calculation: mechanical/A-5005
+cases:
+- id: A-5005-V1
+  title: Small deflection of a square plate
+  kind: published
+  source: 'Timoshenko and Woinowsky-Krieger, table 8: w = 0.00406·p·a⁴/D, M = 0.0479·p·a²; the membrane part is
+    below 0.1 % here.'
+  inputs:
+    long_side:
+      value: 500.0
+      unit: mm
+    short_side:
+      value: 500.0
+      unit: mm
+    thickness:
+      value: 10.0
+      unit: mm
+    pressure:
+      value: 2.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      small_deflection:
+        value: 0.07917
+        unit: mm
+        rel_tol: 0.003
+      small_stress:
+        value: 1.437
+        unit: MPa
+        rel_tol: 0.002
+      deflection:
+        value: 0.07917
+        unit: mm
+        rel_tol: 0.004
+- id: A-5005-V2
+  title: Small deflection, sides 2 to 1
+  kind: published
+  source: 'The same table: 0.01013 and 0.1017, 0.0464.'
+  inputs:
+    long_side:
+      value: 1000.0
+      unit: mm
+    short_side:
+      value: 500.0
+      unit: mm
+    thickness:
+      value: 10.0
+      unit: mm
+    pressure:
+      value: 1.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      small_deflection:
+        value: 0.0987675
+        unit: mm
+        rel_tol: 0.002
+      small_stress:
+        value: 1.5255
+        unit: MPa
+        rel_tol: 0.002
+      stress_long:
+        value: 0.696
+        unit: MPa
+        rel_tol: 0.01
+- id: A-5005-V3
+  title: Large deflection, supports that slide
+  kind: cross_check
+  source: 'Fourier solution of the von Karman equations with 16 terms: 1.467 times the thickness.'
+  inputs:
+    long_side:
+      value: 500.0
+      unit: mm
+    short_side:
+      value: 500.0
+      unit: mm
+    thickness:
+      value: 3.0
+      unit: mm
+    pressure:
+      value: 5.4432
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 4.39950649
+        unit: mm
+        rel_tol: 0.03
+- id: A-5005-V4
+  title: Large deflection, held edges, sides 1.5 to 1
+  kind: cross_check
+  source: The same solution with edges that cannot move.
+  inputs:
+    long_side:
+      value: 750.0
+      unit: mm
+    short_side:
+      value: 500.0
+      unit: mm
+    thickness:
+      value: 3.0
+      unit: mm
+    pressure:
+      value: 1.8144
+      unit: kPa
+    edges: held
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 2.40753699
+        unit: mm
+        rel_tol: 0.05
+      stress:
+        value: 15.5136484
+        unit: MPa
+        rel_tol: 0.12
+- id: A-5005-V5
+  title: Long plate
+  kind: hand_calculation
+  source: 'Sides 10 to 1 act as a strip: 5·p·b⁴/(384·D), membrane action not counted.'
+  inputs:
+    long_side:
+      value: 4000.0
+      unit: mm
+    short_side:
+      value: 400.0
+      unit: mm
+    thickness:
+      value: 3.0
+      unit: mm
+    pressure:
+      value: 1.0
+      unit: kPa
+  expect:
+    warnings:
+    - membrane_ignored
+    results:
+      deflection:
+        value: 1.92592593
+        unit: mm
+        rel_tol: 0.002
+      stress:
+        value: 13.3333333
+        unit: MPa
+        rel_tol: 0.002
+- id: A-5005-B1
+  title: No load
+  kind: boundary
+  source: No deflection.
+  inputs:
+    long_side:
+      value: 500.0
+      unit: mm
+    short_side:
+      value: 500.0
+      unit: mm
+    thickness:
+      value: 3.0
+      unit: mm
+    pressure:
+      value: 0.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+- id: A-5005-R1
+  title: Foil
+  kind: reject
+  source: '0.5 mm under 5 kPa over 1 m: load number far above 400.'
+  inputs:
+    long_side:
+      value: 1000.0
+      unit: mm
+    short_side:
+      value: 1000.0
+      unit: mm
+    thickness:
+      value: 0.5
+      unit: mm
+    pressure:
+      value: 5.0
+      unit: kPa
+  expect_error: out_of_scope

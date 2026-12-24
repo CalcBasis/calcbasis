@@ -1,0 +1,221 @@
+calculation: mechanical/A-1308
+cases:
+- id: A-1308-V1
+  title: Two flat bars against the bimetal formula
+  kind: cross_check
+  source: Curvature by the formula of Timoshenko for a bimetal strip; the force follows from N·z = κ·ΣEI.
+  inputs:
+    temperature_change:
+      value: 50.0
+      unit: delta_degC
+    length:
+      value: 4000.0
+      unit: mm
+    aluminium_area:
+      value: 2000.0
+      unit: mm**2
+    aluminium_inertia:
+      value: 66666.6666667
+      unit: mm**4
+    aluminium_depth:
+      value: 20.0
+      unit: mm
+    steel_area:
+      value: 1000.0
+      unit: mm**2
+    steel_inertia:
+      value: 8333.33333333
+      unit: mm**4
+    steel_depth:
+      value: 10.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      sag:
+        value: 54.7465438
+        unit: mm
+        rel_tol: 1.0e-06
+      force:
+        value: 11.7096774
+        unit: kN
+        rel_tol: 1.0e-06
+      free_difference:
+        value: 2.2
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-1308-V2
+  title: Balance of the stresses
+  kind: cross_check
+  source: 'Sum of forces zero: mean stresses −N/A_1 and N/A_2; spread ±E·κ·h/2; cooling by 50 K changes all signs.'
+  inputs:
+    temperature_change:
+      value: -50.0
+      unit: delta_degC
+    length:
+      value: 4000.0
+      unit: mm
+    aluminium_area:
+      value: 2000.0
+      unit: mm**2
+    aluminium_inertia:
+      value: 66666.6666667
+      unit: mm**4
+    aluminium_depth:
+      value: 20.0
+      unit: mm
+    steel_area:
+      value: 1000.0
+      unit: mm**2
+    steel_inertia:
+      value: 8333.33333333
+      unit: mm**4
+    steel_depth:
+      value: 10.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      aluminium_outer_stress:
+        value: -13.3064516
+        unit: MPa
+        rel_tol: 1.0e-06
+      aluminium_joint_stress:
+        value: 25.016129
+        unit: MPa
+        rel_tol: 1.0e-06
+      steel_joint_stress:
+        value: -40.4516129
+        unit: MPa
+        rel_tol: 1.0e-06
+      steel_outer_stress:
+        value: 17.0322581
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-1308-V3
+  title: Held straight
+  kind: hand_calculation
+  source: 'EA = 1.4·10⁸ and 2.1·10⁸ N: N = 5.5·10⁻⁴·8.4·10⁷ = 46.2 kN; moment 46.2·0.015 kN·m.'
+  inputs:
+    temperature_change:
+      value: 50.0
+      unit: delta_degC
+    length:
+      value: 4000.0
+      unit: mm
+    aluminium_area:
+      value: 2000.0
+      unit: mm**2
+    aluminium_inertia:
+      value: 66666.6666667
+      unit: mm**4
+    aluminium_depth:
+      value: 20.0
+      unit: mm
+    steel_area:
+      value: 1000.0
+      unit: mm**2
+    steel_inertia:
+      value: 8333.33333333
+      unit: mm**4
+    steel_depth:
+      value: 10.0
+      unit: mm
+    bending: prevented
+  expect:
+    no_warnings: true
+    results:
+      force:
+        value: 46.2
+        unit: kN
+        rel_tol: 1.0e-06
+      holding_moment:
+        value: 0.693
+        unit: kN*m
+        rel_tol: 1.0e-06
+      sag:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      aluminium_outer_stress:
+        value: -23.1
+        unit: MPa
+        rel_tol: 1.0e-06
+      steel_joint_stress:
+        value: 46.2
+        unit: MPa
+        rel_tol: 1.0e-06
+      length_change:
+        value: 3.28
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-1308-B1
+  title: No change of temperature
+  kind: boundary
+  source: No forces.
+  inputs:
+    temperature_change:
+      value: 0.0
+      unit: delta_degC
+    length:
+      value: 4000.0
+      unit: mm
+    aluminium_area:
+      value: 2000.0
+      unit: mm**2
+    aluminium_inertia:
+      value: 66666.6666667
+      unit: mm**4
+    aluminium_depth:
+      value: 20.0
+      unit: mm
+    steel_area:
+      value: 1000.0
+      unit: mm**2
+    steel_inertia:
+      value: 8333.33333333
+      unit: mm**4
+    steel_depth:
+      value: 10.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      sag:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: A-1308-R1
+  title: Temperature change in a fire
+  kind: reject
+  source: 600 K is outside the range for elastic parts.
+  inputs:
+    temperature_change:
+      value: 600.0
+      unit: delta_degC
+    length:
+      value: 4000.0
+      unit: mm
+    aluminium_area:
+      value: 2000.0
+      unit: mm**2
+    aluminium_inertia:
+      value: 66666.6666667
+      unit: mm**4
+    aluminium_depth:
+      value: 20.0
+      unit: mm
+    steel_area:
+      value: 1000.0
+      unit: mm**2
+    steel_inertia:
+      value: 8333.33333333
+      unit: mm**4
+    steel_depth:
+      value: 10.0
+      unit: mm
+  expect_error: out_of_scope

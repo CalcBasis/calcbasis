@@ -1,0 +1,238 @@
+calculation: mechanical/A-3504
+cases:
+- id: A-3504-V1
+  title: Web without a stiffener
+  kind: hand_calculation
+  source: 1.73·36 = 62.28; 150 mm of web.
+  inputs:
+    load:
+      value: 50.0
+      unit: kN
+    overall_depth:
+      value: 200.0
+      unit: mm
+    clear_depth:
+      value: 180.0
+      unit: mm
+    web_thickness:
+      value: 5.0
+      unit: mm
+    stiff_bearing:
+      value: 50.0
+      unit: mm
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      web_slenderness:
+        value: 62.28
+        unit: '1'
+        rel_tol: 1.0e-06
+      web_stress:
+        value: 87.6560122
+        unit: MPa
+        rel_tol: 1.0e-06
+      bearing_width:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      web_load:
+        value: 65.7420092
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-3504-V2
+  title: Bearing stiffener at a support
+  kind: hand_calculation
+  source: 0.7·180/21 = 6 is on the flat part; 0.75·100000/(138.75·1000).
+  inputs:
+    load:
+      value: 100.0
+      unit: kN
+    overall_depth:
+      value: 200.0
+      unit: mm
+    clear_depth:
+      value: 180.0
+      unit: mm
+    web_thickness:
+      value: 5.0
+      unit: mm
+    stiff_bearing:
+      value: 50.0
+      unit: mm
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+    stiffener_area:
+      value: 1000.0
+      unit: mm**2
+    stiffener_radius:
+      value: 21.0
+      unit: mm
+  expect:
+    warnings:
+    - stiffener_needed
+    results:
+      stiffener_slenderness:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffener_stress:
+        value: 138.75
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.540540541
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3504-V3
+  title: Stiffness against twisting
+  kind: hand_calculation
+  source: 200³·10/250·50/100 = 160000 mm⁴; 200/3.5.
+  inputs:
+    load:
+      value: 50.0
+      unit: kN
+    overall_depth:
+      value: 200.0
+      unit: mm
+    clear_depth:
+      value: 180.0
+      unit: mm
+    web_thickness:
+      value: 5.0
+      unit: mm
+    stiff_bearing:
+      value: 50.0
+      unit: mm
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+    flange_thickness:
+      value: 10.0
+      unit: mm
+    total_load:
+      value: 100.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      torsion_inertia:
+        value: 160000.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      seat_width:
+        value: 57.1428571
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-3504-V4
+  title: Very long bearing
+  kind: hand_calculation
+  source: Only 100 mm count.
+  inputs:
+    load:
+      value: 50.0
+      unit: kN
+    overall_depth:
+      value: 200.0
+      unit: mm
+    clear_depth:
+      value: 180.0
+      unit: mm
+    web_thickness:
+      value: 5.0
+      unit: mm
+    stiff_bearing:
+      value: 300.0
+      unit: mm
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+  expect:
+    warnings:
+    - stiff_length
+    results:
+      bearing_width:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-3504-B1
+  title: Load just at the strength of the web
+  kind: boundary
+  source: R = R_w.
+  inputs:
+    load:
+      value: 65.7420091748
+      unit: kN
+    overall_depth:
+      value: 200.0
+      unit: mm
+    clear_depth:
+      value: 180.0
+      unit: mm
+    web_thickness:
+      value: 5.0
+      unit: mm
+    stiff_bearing:
+      value: 50.0
+      unit: mm
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      web_utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3504-R1
+  title: Reaction above the total load
+  kind: reject
+  source: 50 of 40 kN.
+  inputs:
+    load:
+      value: 50.0
+      unit: kN
+    overall_depth:
+      value: 200.0
+      unit: mm
+    clear_depth:
+      value: 180.0
+      unit: mm
+    web_thickness:
+      value: 5.0
+      unit: mm
+    stiff_bearing:
+      value: 50.0
+      unit: mm
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+    flange_thickness:
+      value: 10.0
+      unit: mm
+    total_load:
+      value: 40.0
+      unit: kN
+  expect_error: invalid_value

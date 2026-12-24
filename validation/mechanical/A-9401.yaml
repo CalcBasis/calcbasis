@@ -1,0 +1,268 @@
+calculation: mechanical/A-9401
+cases:
+- id: A-9401-V1
+  title: Mullion hung from the floor, 3.6 m
+  kind: hand_calculation
+  source: 3.33 + 76.19 MPa; 5·q·l⁴/(384·E·I) = 9.37 mm against 20 mm.
+  inputs:
+    moment:
+      value: 4.0
+      unit: kN*m
+    design_strength:
+      value: 140.0
+      unit: MPa
+    net_area:
+      value: 1500.0
+      unit: mm**2
+    net_modulus:
+      value: 50000.0
+      unit: mm**3
+    span:
+      value: 3.6
+      unit: m
+    axial_force:
+      value: 5.0
+      unit: kN
+    characteristic_load:
+      value: 1.2
+      unit: kN/m
+    inertia:
+      value: 4000000.0
+      unit: mm**4
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 79.5238095
+        unit: MPa
+        rel_tol: 1.0e-06
+      deflection:
+        value: 9.37285714
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection_limit:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.568027211
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9401-V2
+  title: Mullion standing on its foot
+  kind: hand_calculation
+  source: λ = 72; N_E = π²·E·A/(1.1·λ²) = 193.8 kN.
+  inputs:
+    moment:
+      value: 4.0
+      unit: kN*m
+    design_strength:
+      value: 140.0
+      unit: MPa
+    net_area:
+      value: 1500.0
+      unit: mm**2
+    net_modulus:
+      value: 50000.0
+      unit: mm**3
+    span:
+      value: 3.6
+      unit: m
+    axial_force:
+      value: 8.0
+      unit: kN
+    axial_kind: compression
+    gross_area:
+      value: 1600.0
+      unit: mm**2
+    gross_modulus:
+      value: 52000.0
+      unit: mm**3
+    radius_of_gyration:
+      value: 50.0
+      unit: mm
+    buckling_length:
+      value: 3.6
+      unit: m
+    column_factor:
+      value: 0.6
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 72.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      euler_force:
+        value: 193.847449
+        unit: kN
+        rel_tol: 1.0e-06
+      stability_stress:
+        value: 84.0947181
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.600676558
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9401-V3
+  title: Cantilever at a parapet
+  kind: hand_calculation
+  source: q·l⁴/(8·E·I) against 2·900/180 = 10 mm.
+  inputs:
+    moment:
+      value: 0.5
+      unit: kN*m
+    design_strength:
+      value: 140.0
+      unit: MPa
+    net_area:
+      value: 1000.0
+      unit: mm**2
+    net_modulus:
+      value: 20000.0
+      unit: mm**3
+    span:
+      value: 0.9
+      unit: m
+    support: cantilever
+    characteristic_load:
+      value: 0.8
+      unit: kN/m
+    inertia:
+      value: 1000000.0
+      unit: mm**4
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 0.937285714
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection_limit:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stress:
+        value: 23.8095238
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-9401-B1
+  title: Slenderness of just 150
+  kind: boundary
+  source: The limit is met; everything else is small.
+  inputs:
+    moment:
+      value: 0.1
+      unit: kN*m
+    design_strength:
+      value: 140.0
+      unit: MPa
+    net_area:
+      value: 1500.0
+      unit: mm**2
+    net_modulus:
+      value: 50000.0
+      unit: mm**3
+    span:
+      value: 3.6
+      unit: m
+    axial_force:
+      value: 0.1
+      unit: kN
+    axial_kind: compression
+    gross_area:
+      value: 1500.0
+      unit: mm**2
+    radius_of_gyration:
+      value: 24.0
+      unit: mm
+    buckling_length:
+      value: 3.6
+      unit: m
+    column_factor:
+      value: 0.2
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 150.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9401-R1
+  title: Compression without the stability factor
+  kind: reject
+  source: column_factor is missing.
+  inputs:
+    moment:
+      value: 4.0
+      unit: kN*m
+    design_strength:
+      value: 140.0
+      unit: MPa
+    net_area:
+      value: 1500.0
+      unit: mm**2
+    net_modulus:
+      value: 50000.0
+      unit: mm**3
+    span:
+      value: 3.6
+      unit: m
+    axial_force:
+      value: 8.0
+      unit: kN
+    axial_kind: compression
+    gross_area:
+      value: 1600.0
+      unit: mm**2
+    radius_of_gyration:
+      value: 50.0
+      unit: mm
+    buckling_length:
+      value: 3.6
+      unit: m
+  expect_error: missing_input
+- id: A-9401-R2
+  title: More than the buckling force
+  kind: reject
+  source: 300 kN.
+  inputs:
+    moment:
+      value: 4.0
+      unit: kN*m
+    design_strength:
+      value: 140.0
+      unit: MPa
+    net_area:
+      value: 1500.0
+      unit: mm**2
+    net_modulus:
+      value: 50000.0
+      unit: mm**3
+    span:
+      value: 3.6
+      unit: m
+    axial_force:
+      value: 300.0
+      unit: kN
+    axial_kind: compression
+    gross_area:
+      value: 1600.0
+      unit: mm**2
+    radius_of_gyration:
+      value: 50.0
+      unit: mm
+    buckling_length:
+      value: 3.6
+      unit: m
+    column_factor:
+      value: 0.6
+      unit: '1'
+  expect_error: out_of_scope

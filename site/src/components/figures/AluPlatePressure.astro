@@ -1,0 +1,21 @@
+---
+/** Flat plate under even pressure. Slots: a (long side), b (short side), t, p (pressure), w (deflection). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 250" role="img" aria-label="Left, a rectangular plate from the front, held along its four edges. Right, a cut across it: the pressure bends the plate between its supports.">
+  <Defs />
+  <rect x="30" y="50" width="210" height="130" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <rect x="38" y="58" width="194" height="114" fill="none" stroke="#14232b" stroke-width="1" stroke-dasharray="5 4" />
+  <path d="M296 90 Q366 136 436 90 L436 97 Q366 143 296 97 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="1.5" />
+  <path d="M300 98 L292 114 H308 Z M432 98 L424 114 H440 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  <path d="M296 46 H436" stroke="#b93a0a" stroke-width="1.5" /><line x1="306" y1="46" x2="306" y2="84" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" /><line x1="336" y1="46" x2="336" y2="100" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" /><line x1="366" y1="46" x2="366" y2="108" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" /><line x1="396" y1="46" x2="396" y2="100" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" /><line x1="426" y1="46" x2="426" y2="84" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    <path d="M30 186 V214 M240 186 V214 M246 50 H270 M246 180 H270" /><line x1="32" y1="206" x2="238" y2="206" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="262" y1="52" x2="262" y2="178" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <path d="M300 97 H432" stroke-dasharray="5 4" /><line x1="366" y1="160" x2="366" y2="124" marker-end="url(#ah)" />
+  </g>
+  <g class="sym"><Sym s={l.a} x={135} y={226} anchor="middle" /><Sym s={l.b} x={256} y={120} anchor="end" /><Sym s={l.w} x={366} y={178} anchor="middle" /></g>
+  <g class="sym load"><Sym s={l.p} x={366} y={36} anchor="middle" /></g>
+</svg>

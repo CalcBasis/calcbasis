@@ -1,0 +1,154 @@
+calculation: mechanical/A-3208
+cases:
+- id: A-3208-V1
+  title: Formed sheet with a good lip
+  kind: hand_calculation
+  source: b/3 = 20 mm; 22 mm is there. b/t = 30 as a plate held along both edges.
+  inputs:
+    width:
+      value: 60.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+    lip_width:
+      value: 22.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      required_size:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      size_ratio:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 127.884742
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-3208-V2
+  title: Lip too small
+  kind: hand_calculation
+  source: '10 mm: outstand with 182/30 ksi.'
+  inputs:
+    width:
+      value: 60.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+    lip_width:
+      value: 10.0
+      unit: mm
+  expect:
+    warnings:
+    - lip_too_small
+    results:
+      allowable_stress:
+        value: 41.8160098
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_with_lip:
+        value: 127.884742
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-3208-V3
+  title: A plain lip as a radius of gyration
+  kind: cross_check
+  source: A lip of width b_L has r = b_L/√3 about its foot, so b/3 gives 0.19·b, close to b/5. Here 5 % more.
+  inputs:
+    width:
+      value: 60.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+    lip_radius:
+      value: 12.124355653
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      required_size:
+        value: 12.0
+        unit: mm
+        rel_tol: 1.0e-06
+      size_ratio:
+        value: 1.01036297
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3208-B1
+  title: Bulb just large enough
+  kind: boundary
+  source: r_L = b/5.
+  inputs:
+    width:
+      value: 60.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+    lip_radius:
+      value: 12.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      size_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 127.884742
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-3208-R1
+  title: No lip
+  kind: reject
+  source: Neither width nor radius.
+  inputs:
+    width:
+      value: 60.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect_error: invalid_value

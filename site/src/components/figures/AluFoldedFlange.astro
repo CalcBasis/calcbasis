@@ -1,0 +1,17 @@
+---
+/** Flange of a sheet between two webs with a folded stiffener. Slots: bp (flat part), bs (around the stiffener), t (sheet). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 200" role="img" aria-label="A thin sheet: a wide flat flange between two sloping webs, with a small folded groove in its middle.">
+  <Defs />
+  <path d="M40 170 L80 60 H205 L220 90 H240 L255 60 H380 L420 170" fill="none" stroke="#14232b" stroke-width="5" stroke-linejoin="round" />
+  <path d="M203 70 L214 98 H246 L257 70" fill="none" stroke="#b93a0a" stroke-width="1.6" stroke-dasharray="5 4" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    <path d="M80 54 V22 M205 54 V22" /><line x1="82" y1="30" x2="203" y2="30" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="310" y1="34" x2="310" y2="56" marker-end="url(#ah)" /><line x1="310" y1="86" x2="310" y2="64" marker-end="url(#ah)" />
+  </g>
+  <g class="sym"><Sym s={l.bp} x={142} y={22} anchor="middle" /><Sym s={l.t} x={310} y={104} anchor="middle" /></g>
+  <g class="sym load"><Sym s={l.bs} x={230} y={120} anchor="middle" /></g>
+</svg>

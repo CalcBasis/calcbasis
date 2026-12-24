@@ -1,0 +1,397 @@
+calculation: mechanical/A-5207
+cases:
+- id: A-5207-V1
+  title: Girder with equal flanges
+  kind: hand_calculation
+  source: p = 300 + 2·100 = 500 mm; I_x by integration along the folds; M_Rd = 250·15·1015·200/1.1.
+  inputs:
+    moment:
+      value: 400.0
+      unit: kN*m
+    shear:
+      value: 300.0
+      unit: kN
+    web_depth:
+      value: 1000.0
+      unit: mm
+    web_thickness:
+      value: 4.0
+      unit: mm
+    flat_1:
+      value: 150.0
+      unit: mm
+    flat_2:
+      value: 150.0
+      unit: mm
+    slanted:
+      value: 125.0
+      unit: mm
+    corrugation_depth:
+      value: 75.0
+      unit: mm
+    upper_width:
+      value: 250.0
+      unit: mm
+    upper_thickness:
+      value: 15.0
+      unit: mm
+    lower_width:
+      value: 250.0
+      unit: mm
+    lower_thickness:
+      value: 15.0
+      unit: mm
+    flange_strength:
+      value: 200.0
+      unit: MPa
+    web_strength:
+      value: 200.0
+      unit: MPa
+    haz_proof_factor:
+      value: 0.8
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      corrugation_length:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      corrugation_inertia:
+        value: 2156250.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      critical_shear_stress:
+        value: 458.638056
+        unit: MPa
+        rel_tol: 1.0e-06
+      local_slenderness:
+        value: 0.70156076
+        unit: '1'
+        rel_tol: 1.0e-06
+      local_factor:
+        value: 0.718049561
+        unit: '1'
+        rel_tol: 1.0e-06
+      overall_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_resistance:
+        value: 301.502623
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_resistance:
+        value: 692.045455
+        unit: kN*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.995016218
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-5207-V2
+  title: Shallow folds of unequal width
+  kind: cross_check
+  source: Integration along the folds for the second moment of area; ρ_g governs.
+  inputs:
+    moment:
+      value: 100.0
+      unit: kN*m
+    shear:
+      value: 50.0
+      unit: kN
+    web_depth:
+      value: 1500.0
+      unit: mm
+    web_thickness:
+      value: 3.0
+      unit: mm
+    flat_1:
+      value: 100.0
+      unit: mm
+    flat_2:
+      value: 60.0
+      unit: mm
+    slanted:
+      value: 50.0
+      unit: mm
+    corrugation_depth:
+      value: 30.0
+      unit: mm
+    upper_width:
+      value: 250.0
+      unit: mm
+    upper_thickness:
+      value: 15.0
+      unit: mm
+    lower_width:
+      value: 250.0
+      unit: mm
+    lower_thickness:
+      value: 15.0
+      unit: mm
+    flange_strength:
+      value: 200.0
+      unit: MPa
+    web_strength:
+      value: 200.0
+      unit: MPa
+    haz_proof_factor:
+      value: 1.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      corrugation_length:
+        value: 240.0
+        unit: mm
+        rel_tol: 1.0e-06
+      corrugation_inertia:
+        value: 126346.154
+        unit: mm**4
+        rel_tol: 1.0e-06
+      overall_slenderness:
+        value: 1.59463615
+        unit: '1'
+        rel_tol: 1.0e-06
+      overall_factor:
+        value: 0.49295656
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_resistance:
+        value: 232.861584
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-5207-V3
+  title: Sideways bending and buckling of the flange
+  kind: hand_calculation
+  source: 'σ_x = f_o/γ/4: ρ_z = 1 − 0.4·0.5 = 0.8; χ_LT = 0.7: M_Rd = 0.56 of the full value.'
+  inputs:
+    moment:
+      value: 300.0
+      unit: kN*m
+    shear:
+      value: 100.0
+      unit: kN
+    web_depth:
+      value: 1000.0
+      unit: mm
+    web_thickness:
+      value: 4.0
+      unit: mm
+    flat_1:
+      value: 150.0
+      unit: mm
+    flat_2:
+      value: 150.0
+      unit: mm
+    slanted:
+      value: 125.0
+      unit: mm
+    corrugation_depth:
+      value: 75.0
+      unit: mm
+    upper_width:
+      value: 250.0
+      unit: mm
+    upper_thickness:
+      value: 15.0
+      unit: mm
+    lower_width:
+      value: 250.0
+      unit: mm
+    lower_thickness:
+      value: 15.0
+      unit: mm
+    flange_strength:
+      value: 200.0
+      unit: MPa
+    web_strength:
+      value: 200.0
+      unit: MPa
+    haz_proof_factor:
+      value: 0.8
+      unit: '1'
+    lateral_factor:
+      value: 0.7
+      unit: '1'
+    transverse_stress:
+      value: 45.4545454545
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      transverse_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_resistance:
+        value: 387.545455
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: A-5207-B1
+  title: Very soft weld zone governs the web
+  kind: boundary
+  source: ρ_o = 0.4 is below both buckling factors.
+  inputs:
+    moment:
+      value: 100.0
+      unit: kN*m
+    shear:
+      value: 100.0
+      unit: kN
+    web_depth:
+      value: 1000.0
+      unit: mm
+    web_thickness:
+      value: 4.0
+      unit: mm
+    flat_1:
+      value: 150.0
+      unit: mm
+    flat_2:
+      value: 150.0
+      unit: mm
+    slanted:
+      value: 125.0
+      unit: mm
+    corrugation_depth:
+      value: 75.0
+      unit: mm
+    upper_width:
+      value: 250.0
+      unit: mm
+    upper_thickness:
+      value: 15.0
+      unit: mm
+    lower_width:
+      value: 250.0
+      unit: mm
+    lower_thickness:
+      value: 15.0
+      unit: mm
+    flange_strength:
+      value: 200.0
+      unit: MPa
+    web_strength:
+      value: 200.0
+      unit: MPa
+    haz_proof_factor:
+      value: 0.4
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      shear_factor:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_resistance:
+        value: 167.956442
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-5207-R1
+  title: Fold deeper than its sloping part
+  kind: reject
+  source: 75 mm deep with 70 mm of metal.
+  inputs:
+    moment:
+      value: 400.0
+      unit: kN*m
+    shear:
+      value: 300.0
+      unit: kN
+    web_depth:
+      value: 1000.0
+      unit: mm
+    web_thickness:
+      value: 4.0
+      unit: mm
+    flat_1:
+      value: 150.0
+      unit: mm
+    flat_2:
+      value: 150.0
+      unit: mm
+    slanted:
+      value: 70.0
+      unit: mm
+    corrugation_depth:
+      value: 75.0
+      unit: mm
+    upper_width:
+      value: 250.0
+      unit: mm
+    upper_thickness:
+      value: 15.0
+      unit: mm
+    lower_width:
+      value: 250.0
+      unit: mm
+    lower_thickness:
+      value: 15.0
+      unit: mm
+    flange_strength:
+      value: 200.0
+      unit: MPa
+    web_strength:
+      value: 200.0
+      unit: MPa
+    haz_proof_factor:
+      value: 0.8
+      unit: '1'
+  expect_error: invalid_value
+- id: A-5207-R2
+  title: Sideways bending above the strength
+  kind: reject
+  source: 190 MPa against 181.8 MPa.
+  inputs:
+    moment:
+      value: 400.0
+      unit: kN*m
+    shear:
+      value: 300.0
+      unit: kN
+    web_depth:
+      value: 1000.0
+      unit: mm
+    web_thickness:
+      value: 4.0
+      unit: mm
+    flat_1:
+      value: 150.0
+      unit: mm
+    flat_2:
+      value: 150.0
+      unit: mm
+    slanted:
+      value: 125.0
+      unit: mm
+    corrugation_depth:
+      value: 75.0
+      unit: mm
+    upper_width:
+      value: 250.0
+      unit: mm
+    upper_thickness:
+      value: 15.0
+      unit: mm
+    lower_width:
+      value: 250.0
+      unit: mm
+    lower_thickness:
+      value: 15.0
+      unit: mm
+    flange_strength:
+      value: 200.0
+      unit: MPa
+    web_strength:
+      value: 200.0
+      unit: MPa
+    haz_proof_factor:
+      value: 0.8
+      unit: '1'
+    transverse_stress:
+      value: 190.0
+      unit: MPa
+  expect_error: invalid_value

@@ -1,0 +1,237 @@
+calculation: mechanical/A-4303
+cases:
+- id: A-4303-V1
+  title: Uniform compression and shear
+  kind: hand_calculation
+  source: 2.5·10⁵/100² = 25; U = 10/25 + (15/33.99)².
+  inputs:
+    depth:
+      value: 200.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    compression_stress:
+      value: 10.0
+      unit: MPa
+    stress_ratio:
+      value: 1.0
+      unit: '1'
+    buckling_coefficient:
+      value: 250000.0
+      unit: MPa
+    shear_stress:
+      value: 15.0
+      unit: MPa
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      allowable_compression:
+        value: 25.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowable_shear:
+        value: 34.0224089
+        unit: MPa
+        rel_tol: 1.0e-06
+      exponent:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.594380368
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-4303-V2
+  title: Pure bending and shear
+  kind: hand_calculation
+  source: 14.4·10⁵/10⁴ = 144; n = 2.
+  inputs:
+    depth:
+      value: 200.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    compression_stress:
+      value: 72.0
+      unit: MPa
+    stress_ratio:
+      value: -1.0
+      unit: '1'
+    buckling_coefficient:
+      value: 1440000.0
+      unit: MPa
+    shear_stress:
+      value: 17.0112044398
+      unit: MPa
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      allowable_compression:
+        value: 144.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-4303-V3
+  title: Zero stress at one edge
+  kind: hand_calculation
+  source: 4.8·10⁵/10⁴ = 48; n = 1.41.
+  inputs:
+    depth:
+      value: 200.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    compression_stress:
+      value: 45.0
+      unit: MPa
+    stress_ratio:
+      value: 0.0
+      unit: '1'
+    buckling_coefficient:
+      value: 480000.0
+      unit: MPa
+    shear_stress:
+      value: 20.0
+      unit: MPa
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      exponent:
+        value: 1.41
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.25858343
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-4303-V4
+  title: Elastic plate theory for uniform stress
+  kind: cross_check
+  source: 4·π²·E/(12·(1 − 0.33²))·(t/b)².
+  inputs:
+    depth:
+      value: 200.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    compression_stress:
+      value: 10.0
+      unit: MPa
+    stress_ratio:
+      value: 1.0
+      unit: '1'
+    buckling_coefficient:
+      value: 250000.0
+      unit: MPa
+    shear_stress:
+      value: 0.0
+      unit: MPa
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      allowable_compression:
+        value: 25.4373151
+        unit: MPa
+        rel_tol: 0.02
+- id: A-4303-B1
+  title: Thick plate
+  kind: boundary
+  source: The permissible stress without buckling, 138.75, governs.
+  inputs:
+    depth:
+      value: 100.0
+      unit: mm
+    thickness:
+      value: 10.0
+      unit: mm
+    compression_stress:
+      value: 138.75
+      unit: MPa
+    stress_ratio:
+      value: 1.0
+      unit: '1'
+    buckling_coefficient:
+      value: 250000.0
+      unit: MPa
+    shear_stress:
+      value: 0.0
+      unit: MPa
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      allowable_compression:
+        value: 138.75
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-4303-R1
+  title: Coefficient read with the printed axis
+  kind: reject
+  source: 2.5·10⁴ is ten times too small.
+  inputs:
+    depth:
+      value: 200.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    compression_stress:
+      value: 10.0
+      unit: MPa
+    stress_ratio:
+      value: 1.0
+      unit: '1'
+    buckling_coefficient:
+      value: 25000.0
+      unit: MPa
+    shear_stress:
+      value: 0.0
+      unit: MPa
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+  expect_error: invalid_value

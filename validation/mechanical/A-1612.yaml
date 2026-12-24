@@ -1,0 +1,214 @@
+calculation: mechanical/A-1612
+cases:
+- id: A-1612-V1
+  title: Plain channel
+  kind: hand_calculation
+  source: '2.2·150/5 = 66; parts: 5.1·60/5 = 61.2.'
+  inputs:
+    coefficient:
+      value: 2.2
+      unit: '1'
+    web_depth:
+      value: 150.0
+      unit: mm
+    web_thickness:
+      value: 5.0
+      unit: mm
+    flange_width:
+      value: 60.0
+      unit: mm
+    flange_thickness:
+      value: 5.0
+      unit: mm
+    edges: plain
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 66.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      width_ratio:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      thickness_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 78.0532599
+        unit: MPa
+        rel_tol: 1.0e-06
+      simple_slenderness:
+        value: 61.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      simple_stress:
+        value: 90.7770516
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-1612-V2
+  title: Lipped channel
+  kind: hand_calculation
+  source: 1.7·120/4 = 51, on the straight line.
+  inputs:
+    coefficient:
+      value: 1.7
+      unit: '1'
+    web_depth:
+      value: 120.0
+      unit: mm
+    web_thickness:
+      value: 4.0
+      unit: mm
+    flange_width:
+      value: 60.0
+      unit: mm
+    flange_thickness:
+      value: 4.0
+      unit: mm
+    edges: lipped
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+    stress:
+      value: 110.0
+      unit: MPa
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      slenderness:
+        value: 51.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 100.270602
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.09703142
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1612-V3
+  title: Narrow flanges
+  kind: cross_check
+  source: With m = 1.6 the result is the web alone, 1.6·150/5 = 48.
+  inputs:
+    coefficient:
+      value: 1.6
+      unit: '1'
+    web_depth:
+      value: 150.0
+      unit: mm
+    web_thickness:
+      value: 5.0
+      unit: mm
+    flange_width:
+      value: 10.0
+      unit: mm
+    flange_thickness:
+      value: 5.0
+      unit: mm
+    edges: plain
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 48.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 102.955211
+        unit: MPa
+        rel_tol: 1.0e-06
+      simple_stress:
+        value: 102.955211
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-1612-B1
+  title: Flange as wide as the web
+  kind: boundary
+  source: b/a = 1.
+  inputs:
+    coefficient:
+      value: 5.0
+      unit: '1'
+    web_depth:
+      value: 100.0
+      unit: mm
+    web_thickness:
+      value: 5.0
+      unit: mm
+    flange_width:
+      value: 100.0
+      unit: mm
+    flange_thickness:
+      value: 5.0
+      unit: mm
+    edges: plain
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      width_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 34.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-1612-R1
+  title: Flange wider than the web
+  kind: reject
+  source: b/a = 1.2.
+  inputs:
+    coefficient:
+      value: 5.0
+      unit: '1'
+    web_depth:
+      value: 100.0
+      unit: mm
+    web_thickness:
+      value: 5.0
+      unit: mm
+    flange_width:
+      value: 120.0
+      unit: mm
+    flange_thickness:
+      value: 5.0
+      unit: mm
+    edges: plain
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+  expect_error: out_of_scope

@@ -1,0 +1,302 @@
+calculation: mechanical/A-1303
+cases:
+- id: A-1303-V1
+  title: Two lines
+  kind: hand_calculation
+  source: 'ε_max = 0.04; slope 50/(0.04 − 0.00285714) = 1346.15 MPa; at 0.02: 200 + 1346.15·0.0171429 MPa.'
+  inputs:
+    model: bilinear
+    strain:
+      value: 0.02
+      unit: '1'
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    ultimate_strength:
+      value: 250.0
+      unit: MPa
+    ultimate_strain:
+      value: 0.08
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 223.076923
+        unit: MPa
+        rel_tol: 1.0e-06
+      first_modulus:
+        value: 1346.15385
+        unit: MPa
+        rel_tol: 1.0e-06
+      strain_limit:
+        value: 0.04
+        unit: '1'
+        rel_tol: 1.0e-06
+      strain_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1303-V2
+  title: Three lines, third line
+  kind: hand_calculation
+  source: Knees at 140/70000 = 0.002 and 0.00485714; slopes 60/0.00285714 = 21000 MPa and 50/(0.04 − 0.00485714)
+    MPa.
+  inputs:
+    model: trilinear
+    strain:
+      value: 0.03
+      unit: '1'
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    ultimate_strength:
+      value: 250.0
+      unit: MPa
+    ultimate_strain:
+      value: 0.08
+      unit: '1'
+    proportional_limit:
+      value: 140.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 235.772358
+        unit: MPa
+        rel_tol: 1.0e-06
+      first_modulus:
+        value: 21000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      second_modulus:
+        value: 1422.76423
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-1303-V3
+  title: Three lines, second line, estimated strain at rupture
+  kind: hand_calculation
+  source: ε_u = 0.30 − 0.22·200/400 = 0.19. Stress 140 + 21000·0.001 = 161 MPa.
+  inputs:
+    model: trilinear
+    strain:
+      value: 0.003
+      unit: '1'
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    ultimate_strength:
+      value: 250.0
+      unit: MPa
+    proportional_limit:
+      value: 140.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 161.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      strain_limit:
+        value: 0.095
+        unit: '1'
+        rel_tol: 1.0e-06
+      secant_modulus:
+        value: 53666.6667
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-1303-V4
+  title: Smooth curve in its second region
+  kind: hand_calculation
+  source: 'x = 1: σ = f_o·(−0.2 + 1.85 − 1 + 0.2) = 0.85·200 = 170 MPa.'
+  inputs:
+    model: continuous
+    strain:
+      value: 0.00285714285714
+      unit: '1'
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    ultimate_strength:
+      value: 250.0
+      unit: MPa
+    ultimate_strain:
+      value: 0.08
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 170.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-1303-V5
+  title: Smooth curve in its third region
+  kind: hand_calculation
+  source: 'x = 3: σ = 200·(1.25 − 1.5·0.25/3) = 225 MPa.'
+  inputs:
+    model: continuous
+    strain:
+      value: 0.00857142857143
+      unit: '1'
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    ultimate_strength:
+      value: 250.0
+      unit: MPa
+    ultimate_strain:
+      value: 0.08
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 225.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      secant_modulus:
+        value: 26250.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-1303-V6
+  title: Flat line without hardening
+  kind: hand_calculation
+  source: The stress stays at f_o.
+  inputs:
+    model: bilinear
+    strain:
+      value: 0.03
+      unit: '1'
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    ultimate_strength:
+      value: 250.0
+      unit: MPa
+    ultimate_strain:
+      value: 0.08
+      unit: '1'
+    hardening: 'no'
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 200.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      first_modulus:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+- id: A-1303-B1
+  title: End of the smooth curve's second region
+  kind: boundary
+  source: 'x = 1.5: −0.2 + 2.775 − 2.25 + 0.675 = 1, so σ = f_o.'
+  inputs:
+    model: continuous
+    strain:
+      value: 0.00428571428571
+      unit: '1'
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    ultimate_strength:
+      value: 250.0
+      unit: MPa
+    ultimate_strain:
+      value: 0.08
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 200.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-1303-B2
+  title: Strong alloy, strain at rupture from E.3
+  kind: boundary
+  source: 'f_o = 400 MPa: ε_u = 0.08.'
+  inputs:
+    model: bilinear
+    strain:
+      value: 0.04
+      unit: '1'
+    proof_strength:
+      value: 400.0
+      unit: MPa
+    ultimate_strength:
+      value: 450.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 450.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      strain_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1303-R1
+  title: Strain above the end of the model
+  kind: reject
+  source: 0.05 is above half of 0.08.
+  inputs:
+    model: bilinear
+    strain:
+      value: 0.05
+      unit: '1'
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    ultimate_strength:
+      value: 250.0
+      unit: MPa
+    ultimate_strain:
+      value: 0.08
+      unit: '1'
+  expect_error: out_of_scope
+- id: A-1303-R2
+  title: Three lines without the proportional limit
+  kind: reject
+  source: f_0.01 is missing.
+  inputs:
+    model: trilinear
+    strain:
+      value: 0.01
+      unit: '1'
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    ultimate_strength:
+      value: 250.0
+      unit: MPa
+    ultimate_strain:
+      value: 0.08
+      unit: '1'
+  expect_error: missing_input
+- id: A-1303-R3
+  title: Smooth curve without hardening
+  kind: reject
+  source: There is no such model.
+  inputs:
+    model: continuous
+    strain:
+      value: 0.01
+      unit: '1'
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    ultimate_strength:
+      value: 250.0
+      unit: MPa
+    ultimate_strain:
+      value: 0.08
+      unit: '1'
+    hardening: 'no'
+  expect_error: invalid_value

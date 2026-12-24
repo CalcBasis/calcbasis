@@ -1,0 +1,141 @@
+calculation: mechanical/A-1608
+cases:
+- id: A-1608-V1
+  title: Two flanges and a web
+  kind: hand_calculation
+  source: (2·600·100 + 800·60)/2000 = 84 MPa.
+  inputs:
+    elements:
+    - element_area:
+        value: 600.0
+        unit: mm**2
+      element_stress:
+        value: 100.0
+        unit: MPa
+    - element_area:
+        value: 600.0
+        unit: mm**2
+      element_stress:
+        value: 100.0
+        unit: MPa
+    - element_area:
+        value: 800.0
+        unit: mm**2
+      element_stress:
+        value: 60.0
+        unit: MPa
+    stress:
+      value: 70.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 84.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowable_force:
+        value: 168.0
+        unit: kN
+        rel_tol: 1.0e-06
+      lowest_stress:
+        value: 60.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.833333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1608-V2
+  title: The column governs
+  kind: hand_calculation
+  source: 75 MPa is below 84 MPa.
+  inputs:
+    elements:
+    - element_area:
+        value: 1200.0
+        unit: mm**2
+      element_stress:
+        value: 100.0
+        unit: MPa
+    - element_area:
+        value: 800.0
+        unit: mm**2
+      element_stress:
+        value: 60.0
+        unit: MPa
+    member_stress:
+      value: 75.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 75.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      average_stress:
+        value: 84.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowable_force:
+        value: 150.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-1608-V3
+  title: Sum of the forces
+  kind: cross_check
+  source: 'Each part carries its area times its stress: 45 + 32 + 9 kN.'
+  inputs:
+    elements:
+    - element_area:
+        value: 500.0
+        unit: mm**2
+      element_stress:
+        value: 90.0
+        unit: MPa
+    - element_area:
+        value: 400.0
+        unit: mm**2
+      element_stress:
+        value: 80.0
+        unit: MPa
+    - element_area:
+        value: 150.0
+        unit: mm**2
+      element_stress:
+        value: 60.0
+        unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      allowable_force:
+        value: 86.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-1608-B1
+  title: One part only
+  kind: boundary
+  source: The average is the value of the part.
+  inputs:
+    elements:
+    - element_area:
+        value: 500.0
+        unit: mm**2
+      element_stress:
+        value: 90.0
+        unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 90.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-1608-R1
+  title: No parts
+  kind: reject
+  source: An empty table.
+  inputs:
+    elements: []
+  expect_error: invalid_value

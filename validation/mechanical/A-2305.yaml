@@ -1,0 +1,215 @@
+calculation: mechanical/A-2305
+cases:
+- id: A-2305-V1
+  title: One cross weld in the middle
+  kind: hand_calculation
+  source: L_h/L = 50.8/1800, L/r = 60.
+  inputs:
+    length:
+      value: 1800.0
+      unit: mm
+    radius_gyration:
+      value: 30.0
+      unit: mm
+    weld_length:
+      value: 50.8
+      unit: mm
+    welded_yield:
+      value: 20.0
+      unit: ksi
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      increased_slenderness:
+        value: 87.1232907
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress_weld:
+        value: 46.4340911
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_parent:
+        value: 87.0498031
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 46.4340911
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-2305-V2
+  title: Long weld on 30 % of the area
+  kind: hand_calculation
+  source: L_h = L; mean of both stresses by area.
+  inputs:
+    length:
+      value: 1800.0
+      unit: mm
+    radius_gyration:
+      value: 30.0
+      unit: mm
+    weld_length:
+      value: 1800.0
+      unit: mm
+    welded_yield:
+      value: 20.0
+      unit: ksi
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+    area:
+      value: 2000.0
+      unit: mm**2
+    haz_area:
+      value: 600.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      increased_slenderness:
+        value: 110.459686
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 69.6008712
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-2305-V3
+  title: Weld on 10 % of the area
+  kind: hand_calculation
+  source: Below 15 % the weld does not count.
+  inputs:
+    length:
+      value: 1800.0
+      unit: mm
+    radius_gyration:
+      value: 30.0
+      unit: mm
+    weld_length:
+      value: 1800.0
+      unit: mm
+    welded_yield:
+      value: 20.0
+      unit: ksi
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+    area:
+      value: 2000.0
+      unit: mm**2
+    haz_area:
+      value: 200.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 87.0498031
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowable_force:
+        value: 174.099606
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-2305-B1
+  title: Slender column
+  kind: boundary
+  source: 'L/r = √(250 000/20) = 111.8: no increase.'
+  inputs:
+    length:
+      value: 3354.10196625
+      unit: mm
+    radius_gyration:
+      value: 30.0
+      unit: mm
+    weld_length:
+      value: 50.8
+      unit: mm
+    welded_yield:
+      value: 20.0
+      unit: ksi
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      increased_slenderness:
+        value: 111.803399
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 28.1965178
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-2305-R1
+  title: Weld zone longer than the column
+  kind: reject
+  source: 2000 of 1800 mm.
+  inputs:
+    length:
+      value: 1800.0
+      unit: mm
+    radius_gyration:
+      value: 30.0
+      unit: mm
+    weld_length:
+      value: 2000.0
+      unit: mm
+    welded_yield:
+      value: 20.0
+      unit: ksi
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect_error: invalid_value
+- id: A-2305-R2
+  title: Soft area without the whole area
+  kind: reject
+  source: area is missing.
+  inputs:
+    length:
+      value: 1800.0
+      unit: mm
+    radius_gyration:
+      value: 30.0
+      unit: mm
+    weld_length:
+      value: 50.8
+      unit: mm
+    welded_yield:
+      value: 20.0
+      unit: ksi
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+    haz_area:
+      value: 200.0
+      unit: mm**2
+  expect_error: invalid_value

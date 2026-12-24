@@ -1,0 +1,20 @@
+---
+/** Standing seam roof from the eaves, and one seam in detail. Slots: a (seam spacing), ap (pan), t. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 260" role="img" aria-label="Above, sheets between upright folded seams on a deck. Below, one seam in detail with a cleat inside the fold that is nailed to the deck.">
+  <Defs />
+  <rect x="30" y="84" width="400" height="12" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <path d="M34 80 H90 V52 M94 52 V80 H226 V52 M230 52 V80 H362 V52 M366 52 V80 H426" fill="none" stroke="#14232b" stroke-width="3" />
+  <path d="M88 52 H98 M224 52 H234 M360 52 H370" stroke="#14232b" stroke-width="4" />
+  <rect x="120" y="232" width="220" height="14" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" /><path d="M124 226 H222 V146 H246 V166" fill="none" stroke="#14232b" stroke-width="4" /><path d="M336 226 H238 V158 H230 V170" fill="none" stroke="#14232b" stroke-width="4" />
+  <path d="M230 178 V222 H262" fill="none" stroke="#b93a0a" stroke-width="3" /><path d="M254 216 V240" stroke="#14232b" stroke-width="2.4" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    <path d="M92 46 V14 M228 46 V14" /><line x1="94" y1="22" x2="226" y2="22" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="236" y1="66" x2="360" y2="66" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="318" y1="190" x2="240" y2="200" marker-end="url(#ah)" /><line x1="150" y1="196" x2="160" y2="222" marker-end="url(#ah)" />
+  </g>
+  <g class="sym"><Sym s={l.a} x={160} y={16} anchor="middle" /><Sym s={l.ap} x={298} y={58} anchor="middle" /><Sym s={l.t} x={146} y={190} anchor="middle" /></g>
+  <g class="note"><text x="324" y="194" text-anchor="start">cleat</text></g>
+</svg>
