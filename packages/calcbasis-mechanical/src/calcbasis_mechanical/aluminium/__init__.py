@@ -194,6 +194,7 @@ from . import (  # noqa: F401  (import registers the calculations)
     a7011_fatigue_low_cycle,
     a7012_fatigue_castings,
     a7013_fatigue_bonded,
+    a7014_fatigue_weld_improvement,
     a7103_aa_load_cycles,
     a7106_is_fatigue_stress,
     a7107_is_fatigue_damage,

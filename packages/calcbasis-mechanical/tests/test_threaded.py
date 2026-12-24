@@ -212,6 +212,7 @@ def test_pack_registers_open_calculations_with_sources():
         "mechanical/A-7011",
         "mechanical/A-7012",
         "mechanical/A-7013",
+        "mechanical/A-7014",
         "mechanical/A-7103",
         "mechanical/A-7106",
         "mechanical/A-7107",

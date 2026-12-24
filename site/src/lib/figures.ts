@@ -619,6 +619,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { C: 'Δσ_C', D: 'Δσ_D', L: 'Δσ_L', m1: 'm_1' },
     caption: 'Read from the stress range to the number of cycles, or back. Below the cut-off limit a cycle does no damage.',
   },
+  'mechanical/A-7014': {
+    figure: 'alu-sn', title: 'Curve after the treatment',
+    labels: { C: 'Δσ_C,i', D: 'Δσ_D,i', L: 'Δσ_L,i', m1: 'm_i' },
+    caption: 'The curve keeps its strength at 100 000 cycles and falls more slowly from there.',
+  },
   'mechanical/A-7013': {
     figure: 'bonded-lap', title: 'Glued lap joint',
     labels: { F: 'Δ q', l: 'L', t: 't' },

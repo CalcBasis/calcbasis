@@ -292,7 +292,7 @@ crane runway beams (EN 1993-6), stainless steel (EN 1993-1-4) and fire design (E
 </details>
 
 <details>
-<summary><b>🪟 Aluminium structures</b> · 259 open, 31 hosted, more being added</summary>
+<summary><b>🪟 Aluminium structures</b> · 260 open, 34 hosted, more being added</summary>
 
 <br>
 
@@ -305,7 +305,7 @@ crane runway beams (EN 1993-6), stainless steel (EN 1993-1-4) and fire design (E
 | [Aluminium: beam-columns and frames](https://calcbasis.com/calculations/mechanical/aluminium-combined/) | 17 |
 | [Aluminium: plate girders and flat panels](https://calcbasis.com/calculations/mechanical/aluminium-girders/) | 19 |
 | [Aluminium: bolts, rivets and welds](https://calcbasis.com/calculations/mechanical/aluminium-joints/) | 35 |
-| [Aluminium: fatigue](https://calcbasis.com/calculations/mechanical/aluminium-fatigue/) | 16 |
+| [Aluminium: fatigue](https://calcbasis.com/calculations/mechanical/aluminium-fatigue/) | 17 |
 | [Aluminium: fire](https://calcbasis.com/calculations/mechanical/aluminium-fire/) | 11 |
 | [Aluminium: roof and wall panels](https://calcbasis.com/calculations/mechanical/aluminium-panels/) | 18 |
 | [Aluminium: shells and tanks](https://calcbasis.com/calculations/mechanical/aluminium-shells/) | 8 |

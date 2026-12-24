@@ -30,6 +30,12 @@ def cite(*titles, note=None, year=None):
             "Specifications for Aluminum Sheet Metal Work in Building Construction, second edition, 1971",
             "Aluminum Sheet Metal Work in Building Construction (ASM 35), fourth edition, 2000",
         ),
+        (
+            "Aluminum Standards and Data 1982, seventh edition",
+            None,
+            "Aluminum Standards and Data 1982",
+            "Aluminum Standards and Data 2024",
+        ),
         ("ISO 9083:2001, Calculation of load capacity", None, "ISO 9083:2001", None),
         (
             "ANSI/AISC 360, section E3",

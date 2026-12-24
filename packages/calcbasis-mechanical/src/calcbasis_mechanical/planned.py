@@ -6543,6 +6543,42 @@ _PLANNED = (
         keywords=("NBCC 2025 non-structural components", "Vp = PGA IE Sp Wp", "Sp = Cp Ar Ax / Rp", "seismic restraint equipment Canada", "Table 4.1.8.18", "operational and functional components", "加拿大非结构构件地震力", "加拿大设备抗震支架", "吊顶 管道 设备 地震力 加拿大",),
         related=("mechanical/L-8303", "mechanical/L-6101", "mechanical/L-8304",),
     ),
+    PlannedCalculation(
+        id="mechanical/A-1305",
+        name="Typical strength of aluminium alloys in long service at high temperature",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Typical tensile strength, yield strength and elongation of 52 aluminium alloys and tempers from 24 to 371 °C after up to 10 000 hours at temperature, with the ratios to room temperature."
+        ),
+        methods=("Aluminum Standards and Data 1982, table 2.2",),
+        keywords=("aluminum strength at elevated temperature", "6061-T6 yield strength at 200 °C", "aluminium alloy tensile strength 300 F 400 F", "aluminium long term service temperature strength loss", "Aluminum Standards and Data table 2.2", "铝合金 高温 长期使用 强度", "6061-T6 200度 屈服强度", "铝合金 工作温度 强度下降",),
+        related=("mechanical/A-1307", "mechanical/A-8001", "mechanical/A-1301",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-1307",
+        name="Typical strength of aluminium alloys at low temperature",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Typical tensile strength, yield strength and elongation of 50 aluminium alloys and tempers from 24 °C down to −196 °C, with the ratios to room temperature. The strength grows as the metal gets colder."
+        ),
+        methods=("Aluminum Standards and Data 1982, table 2.2",),
+        keywords=("aluminum cryogenic strength", "5083-O strength at -196 °C", "aluminium alloy low temperature tensile strength", "aluminium liquid nitrogen temperature yield strength", "铝合金 低温 强度提高", "5083 液氮温度 强度", "铝合金 深冷 抗拉强度",),
+        related=("mechanical/A-1305", "mechanical/A-1301",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-9702",
+        name="Smallest bend radius of aluminium sheet and plate in cold forming",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Recommended smallest inside radius for a cold bend of 90 degrees in aluminium sheet and plate up to 12.7 mm, for 25 alloys by temper and thickness, with a check of a chosen radius."
+        ),
+        methods=("Aluminum Standards and Data 1982, table 7.6",),
+        keywords=("aluminum minimum bend radius", "6061-T6 bend radius sheet", "5052-H32 minimum inside bend radius", "press brake aluminium cold bending cracking", "Aluminum Standards and Data table 7.6", "铝板 最小折弯半径", "铝板 冷弯 内半径", "5052-H32 折弯 开裂",),
+        related=("mechanical/A-9701", "mechanical/A-1107",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

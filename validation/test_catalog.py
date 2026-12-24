@@ -272,6 +272,9 @@ def test_schema_2_fields_for_the_website():
 def test_published_slugs_never_change():
     """A slug is a public URL. Add new ones here; never edit or remove a line."""
     frozen = {
+        "mechanical/A-1305": "a-1305-aluminium-strength-high-temperature",
+        "mechanical/A-1307": "a-1307-aluminium-strength-low-temperature",
+        "mechanical/A-9702": "a-9702-aluminium-minimum-bend-radius",
         "mechanical/A-6111": "a-6111-en-aluminium-end-plate",
         "mechanical/A-8105": "a-8105-external-column-fire",
         "mechanical/A-9207": "a-9207-stiffened-aluminium-cylinder",
@@ -496,6 +499,7 @@ def test_published_slugs_never_change():
         "mechanical/A-7011": "a-7011-en-low-cycle-fatigue",
         "mechanical/A-7012": "a-7012-en-fatigue-castings",
         "mechanical/A-7013": "a-7013-en-fatigue-bonded-joints",
+        "mechanical/A-7014": "a-7014-en-weld-toe-improvement",
         "mechanical/A-7103": "a-7103-aa-load-cycles",
         "mechanical/A-7106": "a-7106-is-fatigue-stress",
         "mechanical/A-7107": "a-7107-is-fatigue-damage",

@@ -119,6 +119,33 @@ ALUMINIUM_GROUPS = {
 }
 
 ALUMINIUM = {
+    "mechanical/A-1305": {
+        "group": "aluminium-basis",
+        "slug": "a-1305-aluminium-strength-high-temperature",
+        "guidance": (
+            "Use this to see whether an alloy still makes sense for a part that stays hot for years. Heat- "
+            "treated alloys such as 6061-T6 lose strength fast above 150 °C; 2219 and 2618 hold out longer. "
+            "It is part of the hosted service."
+        ),
+    },
+    "mechanical/A-1307": {
+        "group": "aluminium-basis",
+        "slug": "a-1307-aluminium-strength-low-temperature",
+        "guidance": (
+            "Use this for tanks and pipes with cold liquids. Aluminium gets stronger in the cold and does "
+            "not turn brittle as plain steel does, so the room temperature strength is the safe value. It is "
+            "part of the hosted service."
+        ),
+    },
+    "mechanical/A-9702": {
+        "group": "aluminium-basis",
+        "slug": "a-9702-aluminium-minimum-bend-radius",
+        "guidance": (
+            "Use this before you draw a bent part. If the radius is too large for the drawing, a softer "
+            "temper such as 5052-H32 in place of 6061-T6 usually helps more than thinner sheet. It is part "
+            "of the hosted service."
+        ),
+    },
     "mechanical/A-6111": {
         "group": "aluminium-joints",
         "slug": "a-6111-en-aluminium-end-plate",
@@ -3683,6 +3710,24 @@ ALUMINIUM = {
             r"U = \frac{\gamma_{Ff} \Delta\tau}{\Delta\tau_{Rd}}",
         ],
     },
+    "mechanical/A-7014": {
+        "group": "aluminium-fatigue",
+        "slug": "a-7014-en-weld-toe-improvement",
+        "featured_case": "A-7014-V1",
+        "guidance": (
+            "Use this when one weld toe limits the life of a structure that is already designed or built. The gain in "
+            "life is much larger than the gain in strength. Moving the weld to a place with less stress is cheaper if "
+            "you still can."
+        ),
+        "formulas_latex": [
+            r"\Delta\sigma_{C,i} = k_i \Delta\sigma_C",
+            r"\Delta\sigma_5 = \Delta\sigma_C \cdot 20^{1/m_1}",
+            r"m_i = \frac{\ln 20}{\ln (\Delta\sigma_5 / \Delta\sigma_{C,i})}",
+            r"\Delta\sigma_R = \Delta\sigma_5 \left( \frac{10^5}{N} \right)^{1/m_i}, \quad 10^5 \le N \le 2 \cdot 10^6",
+            r"N_i = 10^5 \left( \frac{\Delta\sigma_5}{\Delta\sigma_d} \right)^{m_i}, \quad \Delta\sigma_d = \gamma_{Ff} \gamma_{Mf} \Delta\sigma",
+            r"d_g = d_u + 0.5 \text{ mm} \le d_{max} = \min(2 \text{ mm}, 0.05 t)",
+        ],
+    },
     "mechanical/A-7103": {
         "group": "aluminium-fatigue",
         "slug": "a-7103-aa-load-cycles",
@@ -5259,10 +5304,13 @@ ALUMINIUM_SYMBOLS = {
     "Δσ_5": r"\Delta \sigma_5",
     "Δσ_C": r"\Delta \sigma_C",
     "Δσ_C,R": r"\Delta \sigma_{C,R}",
+    "Δσ_C,i": r"\Delta \sigma_{C,i}",
     "Δσ_D": r"\Delta \sigma_D",
+    "Δσ_D,i": r"\Delta \sigma_{D,i}",
     "Δσ_E": r"\Delta \sigma_E",
     "Δσ_Ed": r"\Delta \sigma_{Ed}",
     "Δσ_L": r"\Delta \sigma_L",
+    "Δσ_L,i": r"\Delta \sigma_{L,i}",
     "Δσ_R": r"\Delta \sigma_R",
     "Δσ_Rd": r"\Delta \sigma_{Rd}",
     "Δσ_ref": r"\Delta \sigma_{ref}",

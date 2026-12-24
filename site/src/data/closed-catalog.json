@@ -296536,6 +296536,935 @@
           }
         }
       ]
+    },
+    {
+      "id": "mechanical/A-1305",
+      "name": "Typical strength of aluminium alloys in long service at high temperature",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Typical tensile strength, yield strength and elongation of 52 aluminium alloys and tempers from 24 to 371 °C after up to 10 000 hours at temperature, with the ratios to room temperature.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "alloy",
+          "description": "Alloy and temper. The stretched tempers T651, T7351, T7651, T851, and T451 or T351 go with T6, T73, T76, T81 and T4.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "1100-O",
+            "1100-H14",
+            "1100-H18",
+            "2011-T3",
+            "2014-T6",
+            "2017-T4",
+            "2024-T3",
+            "2024-T4",
+            "2024-T6",
+            "2024-T81",
+            "2024-T861",
+            "2117-T4",
+            "2219-T62",
+            "2219-T81",
+            "2618-T61",
+            "3003-O",
+            "3003-H14",
+            "3003-H18",
+            "3004-O",
+            "3004-H34",
+            "3004-H38",
+            "4032-T6",
+            "5050-O",
+            "5050-H34",
+            "5050-H38",
+            "5052-O",
+            "5052-H34",
+            "5052-H38",
+            "5083-O",
+            "5086-O",
+            "5154-O",
+            "5254-O",
+            "5454-O",
+            "5454-H32",
+            "5454-H34",
+            "5456-O",
+            "5652-O",
+            "5652-H34",
+            "5652-H38",
+            "6053-T6",
+            "6061-T6",
+            "6063-T1",
+            "6063-T5",
+            "6063-T6",
+            "6101-T6",
+            "6151-T6",
+            "6262-T651",
+            "6262-T9",
+            "7075-T6",
+            "7075-T73",
+            "7178-T6",
+            "7178-T76"
+          ]
+        },
+        {
+          "name": "temperature",
+          "description": "Temperature of the metal in service.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "θ",
+          "unit": "degC",
+          "range": {
+            "hard_min": 23.0,
+            "hard_min_exclusive": false,
+            "hard_max": 371.2,
+            "unit": "degC"
+          },
+          "symbol_latex": "\\theta"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "tensile_strength",
+          "description": "Typical tensile strength at this temperature.",
+          "unit": "MPa",
+          "symbol": "f_u,θ",
+          "symbol_latex": "f_{u,\\theta}"
+        },
+        {
+          "name": "proof_strength",
+          "description": "Typical yield strength (0.2 % offset) at this temperature.",
+          "unit": "MPa",
+          "symbol": "f_o,θ",
+          "symbol_latex": "f_{o,\\theta}"
+        },
+        {
+          "name": "tensile_ratio",
+          "description": "Tensile strength over that at 24 °C.",
+          "unit": "1",
+          "symbol": "k_u",
+          "symbol_latex": "k_{u}"
+        },
+        {
+          "name": "proof_ratio",
+          "description": "Yield strength over that at 24 °C.",
+          "unit": "1",
+          "symbol": "k_o",
+          "symbol_latex": "k_{o}"
+        },
+        {
+          "name": "elongation",
+          "description": "Typical elongation on 2 inches, in percent, where the table gives it.",
+          "unit": "1",
+          "symbol": "A",
+          "symbol_latex": "A"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "room_tensile",
+          "description": "Typical tensile strength at 24 °C.",
+          "unit": "MPa",
+          "symbol": "f_u",
+          "symbol_latex": "f_u"
+        },
+        {
+          "name": "room_proof",
+          "description": "Typical yield strength at 24 °C.",
+          "unit": "MPa",
+          "symbol": "f_o",
+          "symbol_latex": "f_{o}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "f_u,θ, f_o,θ, A = table 2.2 (alloy, θ), on a straight line between the printed temperatures",
+          "latex": "f_{u,\\theta}, f_{o,\\theta}, A = \\text{table 2.2 (alloy, } \\theta \\text{)}"
+        },
+        {
+          "text": "k_u = f_u,θ/f_u, k_o = f_o,θ/f_o",
+          "latex": "k_u = \\frac{f_{u,\\theta}}{f_u}, \\quad k_o = \\frac{f_{o,\\theta}}{f_o}"
+        }
+      ],
+      "assumptions": [
+        "The strengths are the lowest during 10 000 hours at the temperature without load, tested at the temperature.",
+        "Between the printed temperatures of 24, 100, 149, 204, 260, 316 and 371 °C the values follow straight lines."
+      ],
+      "limitations": [
+        "These are typical values, averages over sizes and products. The table says that they are not for design. Use the ratios to compare alloys, and take design values from the code that applies.",
+        "The data are those of 1982. The current edition of Aluminum Standards and Data is that of 2024; it was not read here.",
+        "For a short fire use A-8001: a fire lasts minutes, and the metal then keeps more strength.",
+        "The strength after cooling down is not given."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Aluminum Standards and Data 1982, seventh edition",
+          "license_status": "method_cited",
+          "publisher": "The Aluminum Association",
+          "section": "Table 2.2 and its notes",
+          "note": "Typical tensile properties at various temperatures. Table cited; not reproduced. Read from page images of the public copy at law.resource.org on 2026-12-24."
+        }
+      ],
+      "related": [
+        "mechanical/A-1307",
+        "mechanical/A-8001",
+        "mechanical/A-1301"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 15,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 2,
+          "published": 8,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "aluminum strength at elevated temperature",
+        "6061-T6 yield strength at 200 °C",
+        "aluminium alloy tensile strength 300 F 400 F",
+        "aluminium long term service temperature strength loss",
+        "Aluminum Standards and Data table 2.2",
+        "铝合金 高温 长期使用 强度",
+        "6061-T6 200度 屈服强度",
+        "铝合金 工作温度 强度下降"
+      ],
+      "group": "aluminium-basis",
+      "slug": "a-1305-aluminium-strength-high-temperature",
+      "guidance": "Use this to see whether an alloy still makes sense for a part that stays hot for years. Heat-treated alloys such as 6061-T6 lose strength fast above 150 °C; 2219 and 2618 hold out longer. It is part of the hosted service.",
+      "updated": "2026-12-24T15:22:39+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "357066fdd401ef26",
+      "featured_case": "A-1305-P1",
+      "featured_cases": [
+        {
+          "id": "A-1305-P1",
+          "title": "6061-T6 at 149 °C",
+          "kind": "published",
+          "source": "Aluminum Standards and Data 1982, table 2.2, 6061-T6, 300 °F: 34 and 31 ksi, 20 %; at 75 °F 45 and 40 ksi. 1 ksi = 6.894757 MPa.",
+          "inputs": {
+            "alloy": "6061-T6",
+            "temperature": "148.8888889 degC"
+          },
+          "expect": {
+            "warnings": [
+              "typical_values",
+              "creep_not_covered"
+            ],
+            "results": {
+              "tensile_strength": {
+                "value": 234.42175,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "proof_strength": {
+                "value": 213.73748,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "elongation": {
+                "value": 20.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "tensile_ratio": {
+                "value": 0.75555556,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "proof_ratio": {
+                "value": 0.775,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "room_tensile": {
+                "value": 310.26408,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "room_proof": {
+                "value": 275.79029,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        },
+        {
+          "id": "A-1305-H1",
+          "title": "6061-T6 at 200 °C, between two printed temperatures",
+          "kind": "hand_calculation",
+          "source": "200 °C = 392 °F lies 0.920000 of the way from 300 to 400 °F. Table 2.2: (34, 31, 20) and (19, 15, 28) (ksi, ksi, %), at room temperature (45, 40) ksi. Straight line between them.",
+          "inputs": {
+            "alloy": "6061-T6",
+            "temperature": "200 degC"
+          },
+          "expect": {
+            "warnings": [
+              "typical_values",
+              "creep_not_covered"
+            ],
+            "results": {
+              "tensile_strength": {
+                "value": 139.2741,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "proof_strength": {
+                "value": 112.24665,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "elongation": {
+                "value": 27.36,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "tensile_ratio": {
+                "value": 0.44888889,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "proof_ratio": {
+                "value": 0.407,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "room_tensile": {
+                "value": 310.26408,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "room_proof": {
+                "value": 275.79029,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/A-1307",
+      "name": "Typical strength of aluminium alloys at low temperature",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Typical tensile strength, yield strength and elongation of 50 aluminium alloys and tempers from 24 °C down to −196 °C, with the ratios to room temperature. The strength grows as the metal gets colder.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "alloy",
+          "description": "Alloy and temper. The stretched tempers T651, T7351, T7651, T851, and T451 or T351 go with T6, T73, T76, T81 and T4.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "1100-O",
+            "1100-H14",
+            "1100-H18",
+            "2014-T6",
+            "2017-T4",
+            "2024-T3",
+            "2024-T4",
+            "2024-T6",
+            "2024-T81",
+            "2024-T861",
+            "2117-T4",
+            "2219-T62",
+            "2219-T81",
+            "2618-T61",
+            "3003-O",
+            "3003-H14",
+            "3003-H18",
+            "3004-O",
+            "3004-H34",
+            "3004-H38",
+            "4032-T6",
+            "5050-O",
+            "5050-H34",
+            "5050-H38",
+            "5052-O",
+            "5052-H34",
+            "5052-H38",
+            "5083-O",
+            "5086-O",
+            "5154-O",
+            "5254-O",
+            "5454-O",
+            "5454-H32",
+            "5454-H34",
+            "5456-O",
+            "5652-O",
+            "5652-H34",
+            "5652-H38",
+            "6061-T6",
+            "6063-T1",
+            "6063-T5",
+            "6063-T6",
+            "6101-T6",
+            "6151-T6",
+            "6262-T651",
+            "6262-T9",
+            "7075-T6",
+            "7075-T73",
+            "7178-T6",
+            "7178-T76"
+          ]
+        },
+        {
+          "name": "temperature",
+          "description": "Temperature of the metal.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "θ",
+          "unit": "degC",
+          "range": {
+            "hard_min": -196.0,
+            "hard_min_exclusive": false,
+            "hard_max": 24.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "\\theta"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "tensile_strength",
+          "description": "Typical tensile strength at this temperature.",
+          "unit": "MPa",
+          "symbol": "f_u,θ",
+          "symbol_latex": "f_{u,\\theta}"
+        },
+        {
+          "name": "proof_strength",
+          "description": "Typical yield strength (0.2 % offset) at this temperature.",
+          "unit": "MPa",
+          "symbol": "f_o,θ",
+          "symbol_latex": "f_{o,\\theta}"
+        },
+        {
+          "name": "tensile_ratio",
+          "description": "Tensile strength over that at 24 °C.",
+          "unit": "1",
+          "symbol": "k_u",
+          "symbol_latex": "k_{u}"
+        },
+        {
+          "name": "proof_ratio",
+          "description": "Yield strength over that at 24 °C.",
+          "unit": "1",
+          "symbol": "k_o",
+          "symbol_latex": "k_{o}"
+        },
+        {
+          "name": "elongation",
+          "description": "Typical elongation on 2 inches, in percent, where the table gives it.",
+          "unit": "1",
+          "symbol": "A",
+          "symbol_latex": "A"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "room_tensile",
+          "description": "Typical tensile strength at 24 °C.",
+          "unit": "MPa",
+          "symbol": "f_u",
+          "symbol_latex": "f_u"
+        },
+        {
+          "name": "room_proof",
+          "description": "Typical yield strength at 24 °C.",
+          "unit": "MPa",
+          "symbol": "f_o",
+          "symbol_latex": "f_{o}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "f_u,θ, f_o,θ, A = table 2.2 (alloy, θ), on a straight line between the printed temperatures",
+          "latex": "f_{u,\\theta}, f_{o,\\theta}, A = \\text{table 2.2 (alloy, } \\theta \\text{)}"
+        },
+        {
+          "text": "k_u = f_u,θ/f_u, k_o = f_o,θ/f_o",
+          "latex": "k_u = \\frac{f_{u,\\theta}}{f_u}, \\quad k_o = \\frac{f_{o,\\theta}}{f_o}"
+        }
+      ],
+      "assumptions": [
+        "Between the printed temperatures of −196, −80, −28 and 24 °C the values follow straight lines."
+      ],
+      "limitations": [
+        "These are typical values, averages over sizes and products. The table says that they are not for design. Use the ratios to compare alloys, and take design values from the code that applies.",
+        "The data are those of 1982. The current edition of Aluminum Standards and Data is that of 2024; it was not read here.",
+        "Codes such as EN 1999-1-1 allow no higher design strength in the cold.",
+        "Fracture toughness is not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Aluminum Standards and Data 1982, seventh edition",
+          "license_status": "method_cited",
+          "publisher": "The Aluminum Association",
+          "section": "Table 2.2 and its notes",
+          "note": "Typical tensile properties at various temperatures. Table cited; not reproduced. Read from page images of the public copy at law.resource.org on 2026-12-24."
+        }
+      ],
+      "related": [
+        "mechanical/A-1305",
+        "mechanical/A-1301"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 13,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "published": 7,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "aluminum cryogenic strength",
+        "5083-O strength at -196 °C",
+        "aluminium alloy low temperature tensile strength",
+        "aluminium liquid nitrogen temperature yield strength",
+        "铝合金 低温 强度提高",
+        "5083 液氮温度 强度",
+        "铝合金 深冷 抗拉强度"
+      ],
+      "group": "aluminium-basis",
+      "slug": "a-1307-aluminium-strength-low-temperature",
+      "guidance": "Use this for tanks and pipes with cold liquids. Aluminium gets stronger in the cold and does not turn brittle as plain steel does, so the room temperature strength is the safe value. It is part of the hosted service.",
+      "updated": "2026-12-24T15:22:39+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "f0a7b8860e47311c",
+      "featured_case": "A-1307-P1",
+      "featured_cases": [
+        {
+          "id": "A-1307-P1",
+          "title": "6061-T6 at -196 °C",
+          "kind": "published",
+          "source": "Aluminum Standards and Data 1982, table 2.2, 6061-T6, -320 °F: 60 and 47 ksi, 22 %; at 75 °F 45 and 40 ksi. 1 ksi = 6.894757 MPa.",
+          "inputs": {
+            "alloy": "6061-T6",
+            "temperature": "-195.5555556 degC"
+          },
+          "expect": {
+            "warnings": [
+              "typical_values"
+            ],
+            "results": {
+              "tensile_strength": {
+                "value": 413.68544,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "proof_strength": {
+                "value": 324.05359,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "elongation": {
+                "value": 22.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "tensile_ratio": {
+                "value": 1.3333333,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "proof_ratio": {
+                "value": 1.175,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "room_tensile": {
+                "value": 310.26408,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "room_proof": {
+                "value": 275.79029,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        },
+        {
+          "id": "A-1307-H1",
+          "title": "5083-O at the temperature of liquefied natural gas",
+          "kind": "hand_calculation",
+          "source": "-162 °C = -259.6 °F lies 0.290385 of the way from -320 to -112 °F. Table 2.2: (59, 24, 36) and (43, 21, 30) (ksi, ksi, %), at room temperature (42, 21) ksi. Straight line between them.",
+          "inputs": {
+            "alloy": "5083-O",
+            "temperature": "-162 degC"
+          },
+          "expect": {
+            "warnings": [
+              "typical_values"
+            ],
+            "results": {
+              "tensile_strength": {
+                "value": 374.75658,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "proof_strength": {
+                "value": 159.46778,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "elongation": {
+                "value": 34.257692,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "tensile_ratio": {
+                "value": 1.2941392,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "proof_ratio": {
+                "value": 1.1013736,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "room_tensile": {
+                "value": 289.57981,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "room_proof": {
+                "value": 144.7899,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/A-9702",
+      "name": "Smallest bend radius of aluminium sheet and plate in cold forming",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Recommended smallest inside radius for a cold bend of 90 degrees in aluminium sheet and plate up to 12.7 mm, for 25 alloys by temper and thickness, with a check of a chosen radius.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "alloy",
+          "description": "Alloy.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "1100",
+            "2014",
+            "2024",
+            "2036",
+            "3003",
+            "3004",
+            "3105",
+            "5005",
+            "5050",
+            "5052",
+            "5083",
+            "5086",
+            "5154",
+            "5252",
+            "5254",
+            "5454",
+            "5456",
+            "5457",
+            "5652",
+            "5657",
+            "6061",
+            "7072",
+            "7075",
+            "7178"
+          ]
+        },
+        {
+          "name": "temper",
+          "description": "Temper.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "O",
+            "H12",
+            "H14",
+            "H16",
+            "H18",
+            "T3",
+            "T4",
+            "T6",
+            "T361",
+            "T81",
+            "T861",
+            "H32",
+            "H34",
+            "H36",
+            "H38",
+            "H25",
+            "H321",
+            "H28"
+          ]
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the sheet or plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "inside_radius",
+          "description": "Inside radius that you plan, for a check.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "minimum_radius",
+          "description": "Smallest recommended inside radius.",
+          "unit": "mm",
+          "symbol": "r_min",
+          "symbol_latex": "r_{\\min}"
+        },
+        {
+          "name": "radius_factor",
+          "description": "Smallest radius over the thickness.",
+          "unit": "1",
+          "symbol": "k_r",
+          "symbol_latex": "k_r"
+        },
+        {
+          "name": "radius_margin",
+          "description": "Planned radius less the smallest one; negative is too tight.",
+          "unit": "mm",
+          "symbol": "Δr",
+          "symbol_latex": "\\Delta r"
+        },
+        {
+          "name": "outer_strain",
+          "description": "Strain of the outer face at the planned radius, or else at the smallest one, in percent.",
+          "unit": "1",
+          "symbol": "ε",
+          "symbol_latex": "\\varepsilon"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "table_thickness",
+          "description": "Thickness of the table that was used.",
+          "unit": "mm",
+          "symbol": "t_tab",
+          "symbol_latex": "t_{\\mathrm{tab}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "k_r = table 7.6 (alloy, temper, t_tab), with t_tab the next printed thickness from t upward",
+          "latex": "k_r = \\text{table 7.6 (alloy, temper, } t_{tab} \\text{)}"
+        },
+        {
+          "text": "r_min = k_r·t",
+          "latex": "r_{min} = k_r t"
+        },
+        {
+          "text": "Δr = r − r_min",
+          "latex": "\\Delta r = r - r_{min}"
+        },
+        {
+          "text": "ε = 100·t/(2·r + t)",
+          "latex": "\\varepsilon = \\frac{100 t}{2 r + t}"
+        }
+      ],
+      "assumptions": [
+        "A standard press brake with air bend dies and a bend of 90 degrees.",
+        "Between two printed thicknesses the factor of the thicker one is used, on the safe side.",
+        "For the strain the neutral layer lies at mid thickness."
+      ],
+      "limitations": [
+        "The data are those of 1982. The current edition of Aluminum Standards and Data is that of 2024; it was not read here.",
+        "Other ways of bending may need larger radii or allow smaller ones. Tool design and wear matter too.",
+        "Painted sheet needs larger radii. Alclad sheet of heat-treatable alloys takes slightly smaller ones.",
+        "Temper H112 can usually be bent like H14 or H34."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Aluminum Standards and Data 1982, seventh edition",
+          "license_status": "method_cited",
+          "publisher": "The Aluminum Association",
+          "section": "Table 7.6 and its notes",
+          "note": "Recommended bend radii. Table cited; not reproduced. Read from page images of the public copy at law.resource.org on 2026-12-24."
+        }
+      ],
+      "related": [
+        "mechanical/A-9701",
+        "mechanical/A-1107"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 17,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 2,
+          "published": 8,
+          "reject": 4
+        }
+      },
+      "keywords": [
+        "aluminum minimum bend radius",
+        "6061-T6 bend radius sheet",
+        "5052-H32 minimum inside bend radius",
+        "press brake aluminium cold bending cracking",
+        "Aluminum Standards and Data table 7.6",
+        "铝板 最小折弯半径",
+        "铝板 冷弯 内半径",
+        "5052-H32 折弯 开裂"
+      ],
+      "group": "aluminium-basis",
+      "slug": "a-9702-aluminium-minimum-bend-radius",
+      "guidance": "Use this before you draw a bent part. If the radius is too large for the drawing, a softer temper such as 5052-H32 in place of 6061-T6 usually helps more than thinner sheet. It is part of the hosted service.",
+      "updated": "2026-12-24T15:22:39+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "90dd83fb163c1582",
+      "featured_case": "A-9702-P1",
+      "featured_cases": [
+        {
+          "id": "A-9702-P1",
+          "title": "6061-T6, 3.175 mm",
+          "kind": "published",
+          "source": "Aluminum Standards and Data 1982, table 7.6: 6061-T6, column 1/8 in: 2.5·t. r_min = 2.5·3.175 = 7.9375 mm.",
+          "inputs": {
+            "alloy": "6061",
+            "temper": "T6",
+            "thickness": "3.175 mm"
+          },
+          "expect": {
+            "warnings": [
+              "heat_treated"
+            ],
+            "results": {
+              "minimum_radius": {
+                "value": 7.9375,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "radius_factor": {
+                "value": 2.5,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "table_thickness": {
+                "value": 3.175,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "outer_strain": {
+                "value": 16.666667,
+                "unit": "1",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        },
+        {
+          "id": "A-9702-H1",
+          "title": "Planned radius of 8 mm on 3 mm sheet",
+          "kind": "hand_calculation",
+          "source": "Aluminum Standards and Data 1982, table 7.6: 5052-H34, column 1/8 in: 2·t. r_min = 2·3 = 6 mm.",
+          "inputs": {
+            "alloy": "5052",
+            "temper": "H34",
+            "thickness": "3 mm",
+            "inside_radius": "8 mm"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "minimum_radius": {
+                "value": 6.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "radius_factor": {
+                "value": 2.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "table_thickness": {
+                "value": 3.175,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "outer_strain": {
+                "value": 15.789474,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "radius_margin": {
+                "value": 2.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
     }
   ]
 }
