@@ -5032,6 +5032,234 @@ _PLANNED = (
         related=("mechanical/M-1312", "mechanical/M-1314", "mechanical/M-1316", "mechanical/M-1310",),
     ),
     PlannedCalculation(
+        id="mechanical/D-2102",
+        name="Multiple effect evaporator with forward feed: steam and areas",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Complete design of a forward feed evaporator with two to five effects of equal area: live steam, steam economy, vapour, temperatures and mass fractions of every effect and the heating surface, from the heat balances with steam properties and boiling point rise."
+        ),
+        methods=("Heat balances with steam properties, equal areas",),
+        keywords=("triple effect evaporator", "double effect evaporator", "forward feed evaporator", "multiple effect evaporator design", "equal area evaporator", "evaporator steam consumption effects", "三效蒸发器", "双效蒸发器", "并流蒸发", "多效蒸发计算", "等面积蒸发器",),
+        related=("mechanical/D-2103", "mechanical/D-2101", "mechanical/D-2001", "mechanical/D-2105",),
+    ),
+    PlannedCalculation(
+        id="mechanical/D-2103",
+        name="Multiple effect evaporator with backward, mixed or parallel feed",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Complete design of an evaporator with two to five effects of equal area in which the liquid runs against the vapour, in any mixed order, or enters every effect on its own: steam, economy, vapour, temperatures, mass fractions and heating surface, with forward feed for comparison."
+        ),
+        methods=("Heat balances with steam properties, any liquid path",),
+        keywords=("backward feed evaporator", "mixed feed evaporator", "parallel feed evaporator", "multiple effect evaporator feed arrangement", "backward versus forward feed", "逆流蒸发", "平流蒸发", "错流蒸发", "多效蒸发加料方式", "逆流加料",),
+        related=("mechanical/D-2102", "mechanical/D-2101", "mechanical/D-2106",),
+    ),
+    PlannedCalculation(
+        id="mechanical/D-3207",
+        name="Crystallizers in series: crystal size distribution",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Mean, median and Sauter size, width of the distribution and magma density of the crystals leaving up to five mixed crystallizers in series, from the residence time, growth rate and nucleation rate of each stage."
+        ),
+        methods=("Population balance of stirred stages in series",),
+        keywords=("MSMPR cascade", "crystallizers in series", "multistage crystallizer size distribution", "crystal size distribution cascade", "continuous crystallization stages", "多级串联结晶器", "多级MSMPR", "晶体粒度分布", "结晶器串联",),
+        related=("mechanical/D-3201", "mechanical/D-3202", "mechanical/D-3208", "mechanical/D-3206",),
+    ),
+    PlannedCalculation(
+        id="mechanical/D-3208",
+        name="Crystallizer with fines destruction and classified product removal",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Size distribution of a mixed crystallizer that dissolves its fines and lets coarse crystals leave faster: mean and median size, width, nucleation rate it needs, mass dissolved again, and the plain crystallizer for comparison."
+        ),
+        methods=("Population balance with size dependent removal",),
+        keywords=("fines destruction", "fines dissolving crystallizer", "classified product removal", "DTB crystallizer size distribution", "R-z crystallizer model", "clear liquor advance", "细晶消除", "分级排料", "细晶溶解", "DTB结晶器粒度", "晶体粒度分布",),
+        related=("mechanical/D-3201", "mechanical/D-3207", "mechanical/D-3202", "mechanical/D-3206",),
+    ),
+    PlannedCalculation(
+        id="mechanical/D-3211",
+        name="Batch cooling crystallizer: supersaturation, size and yield over the batch",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Simulates a stirred batch crystallizer during cooling with the moments of the population balance: peak supersaturation, yield, growth of the seeds, share and size of new crystals and width of the distribution, for linear or controlled cooling."
+        ),
+        methods=("Moments of the population balance, integrated over the batch",),
+        keywords=("batch crystallization simulation", "population balance moments", "seeded cooling crystallization", "cooling profile crystallizer", "batch crystallizer nucleation growth", "method of moments", "间歇结晶", "矩方法", "粒数衡算", "降温曲线", "加晶种冷却结晶",),
+        related=("mechanical/D-3209", "mechanical/D-3302", "mechanical/D-3104", "mechanical/D-3101",),
+    ),
+    PlannedCalculation(
+        id="mechanical/D-4208",
+        name="Rotary dryer: complete design in counter flow",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "From the material and the gas temperatures to the whole dryer: gas flow, heater duty, shell diameter, heat transfer in three zones, length, speed, flights, residence time and filling, with checks of every step."
+        ),
+        methods=("Heat balance, transfer units and residence time",),
+        keywords=("rotary dryer design", "rotary drum dryer sizing", "direct heat rotary dryer", "rotary dryer diameter and length", "rotary kiln dryer design", "转筒干燥器设计", "回转干燥机设计", "转筒干燥器尺寸", "滚筒烘干机选型", "回转圆筒干燥",),
+        related=("mechanical/D-4201", "mechanical/D-4202", "mechanical/D-4203", "mechanical/D-4204", "mechanical/D-4207",),
+    ),
+    PlannedCalculation(
+        id="mechanical/D-4305",
+        name="Deep bed corn drying: simulation layer by layer",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Simulates hot air drying of shelled corn in a fixed bed, a crossflow column or a concurrent flow dryer: average, lowest and highest moisture, time to a target, grain temperature, exhaust air and heat per water."
+        ),
+        methods=("Thompson, Peart and Foster 1968",),
+        keywords=("deep bed drying simulation", "corn dryer", "grain dryer", "maize drying time", "crossflow grain dryer", "concurrent flow grain dryer", "Thompson drying model", "深床干燥模拟", "玉米干燥", "粮食烘干机", "谷物干燥时间", "横流烘干", "顺流烘干",),
+        related=("mechanical/D-1104", "mechanical/D-4007", "mechanical/D-4004", "mechanical/D-1001",),
+    ),
+    PlannedCalculation(
+        id="mechanical/D-2104",
+        name="Multiple effect evaporator with preheaters and condensate flash",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Forward feed evaporator with two to five effects of equal area in which vapour from the effects preheats the feed and the condensate flashes from one effect to the next. The result is compared with the plain evaporator."
+        ),
+        methods=("Heat balances with vapour bleeding and condensate flash",),
+        keywords=("evaporator feed preheater", "vapour bleeding evaporator", "condensate flash evaporator", "evaporator heat recovery", "steam economy improvement", "extra steam", "多效蒸发预热器", "抽汽预热", "冷凝水闪蒸", "额外蒸汽", "蒸发器节能",),
+        related=("mechanical/D-2102", "mechanical/D-2103", "mechanical/D-2108", "mechanical/D-2201",),
+    ),
+    PlannedCalculation(
+        id="mechanical/D-2204",
+        name="Multistage flash plant, stage by stage: steam, brine flows and areas",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Balance of every stage of a multistage flash plant for seawater, with brine circulation and heat rejection stages or once-through: gain ratio, circulation, cooling water and the areas of condensers and brine heater, with the properties of seawater and its boiling point rise."
+        ),
+        methods=("Stage by stage balances with seawater properties",),
+        keywords=("multistage flash design", "MSF stage by stage", "MSF heat transfer area", "heat rejection section", "heat recovery section", "once-through MSF", "brine recirculation MSF", "多级闪蒸设计", "多级闪蒸逐级计算", "热排放段", "热回收段", "闪蒸海水淡化传热面积",),
+        related=("mechanical/D-2202", "mechanical/D-2201", "mechanical/D-2205", "mechanical/D-1201",),
+    ),
+    PlannedCalculation(
+        id="mechanical/D-2205",
+        name="Multiple effect distillation of seawater: gain ratio and area",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Low temperature multiple effect distillation with the same feed to each effect: distillate per steam, heating surface per effect and per distillate, brine, condenser and cooling water. Brine and distillate flash from effect to effect."
+        ),
+        methods=("Balances of every effect with equal areas",),
+        keywords=("multiple effect distillation", "MED desalination", "low temperature MED", "MED gain output ratio", "MED specific area", "seawater evaporator effects", "低温多效蒸馏", "多效蒸馏海水淡化", "多效造水比", "LT-MED", "比传热面积",),
+        related=("mechanical/D-2204", "mechanical/D-2102", "mechanical/D-2303", "mechanical/D-1201",),
+    ),
+    PlannedCalculation(
+        id="mechanical/D-2302",
+        name="Evaporator with mechanical vapour recompression: heat balance and area",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Complete balance of a single effect evaporator with vapour compressor and feed preheater: heating surface, power per tonne of water, live steam needed on top or vapour to vent, and the temperature of the preheated feed."
+        ),
+        methods=("Heat balance of evaporator, compressor and preheater",),
+        keywords=("MVR evaporator design", "mechanical vapor recompression evaporator", "mechanical vapour compression distillation", "MVR heat balance", "MVR power consumption", "vapour compressor evaporator", "MVR蒸发器计算", "机械蒸汽再压缩蒸发器", "MVR热平衡", "MVR吨水电耗", "蒸汽压缩机蒸发", "MVR换热面积",),
+        related=("mechanical/D-2301", "mechanical/D-2303", "mechanical/D-2101", "mechanical/D-2102",),
+    ),
+    PlannedCalculation(
+        id="mechanical/D-5104",
+        name="Countercurrent extraction with partly miscible liquids (Hunter-Nash)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Ideal stages of a countercurrent extraction in a ternary system, or the raffinate for a number of stages, from measured tie lines. Solvent that dissolves in the raffinate and carrier that passes into the extract are part of the balances."
+        ),
+        methods=("Hunter and Nash, solved as balances",),
+        keywords=("Hunter-Nash method", "ternary extraction stages", "triangular diagram extraction", "tie lines", "partially miscible solvent", "countercurrent extraction stages", "Hunter-Nash", "三元体系萃取", "三角相图萃取级数", "部分互溶萃取", "联结线", "逆流萃取级数",),
+        related=("mechanical/D-5103", "mechanical/D-5106", "mechanical/D-5102",),
+    ),
+    PlannedCalculation(
+        id="mechanical/D-6003",
+        name="Countercurrent leaching with variable underflow, stage by stage",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Ideal stages of a countercurrent leaching cascade, or its recovery for a number of stages, when the solids keep more or less solution as it gets richer. Each stage is balanced one after the other."
+        ),
+        methods=("Stage by stage balances of solution and solute",),
+        keywords=("variable underflow leaching", "leaching stages stage by stage", "solid liquid extraction stages", "solution retained by solids", "oil extraction stages", "变底流浸取", "逐级浸取计算", "固液萃取级数", "底流含液量", "油脂浸出级数",),
+        related=("mechanical/D-6002", "mechanical/D-6001", "mechanical/D-6005",),
+    ),
+    PlannedCalculation(
+        id="mechanical/D-4502",
+        name="Agitated contact dryer under vacuum: drying time by the penetration model",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Drying time, drying rates and end temperature of a granular bed that is mixed on a heated wall, as in paddle, disc, tray and drum dryers under vacuum. Between two mixings a drying front moves into the bed."
+        ),
+        methods=("Penetration model with a drying front between two mixings",),
+        keywords=("vacuum contact dryer", "paddle dryer drying time", "agitated vacuum dryer", "penetration model", "conduction dryer", "indirect dryer", "rake dryer", "真空耙式干燥", "桨叶干燥机", "搅拌真空干燥时间", "渗透模型", "传导干燥", "圆盘干燥机",),
+        related=("mechanical/D-4501", "mechanical/D-4503", "mechanical/D-4505",),
+    ),
+    PlannedCalculation(
+        id="mechanical/D-5109",
+        name="Metal solvent extraction and stripping circuit",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Steady state of a closed solvent extraction circuit: raffinate, loaded and stripped organic phase, rich electrolyte and every mixer-settler stage, from the isotherms, the flows and the stage efficiencies."
+        ),
+        methods=("Stage balances of both sections, coupled by the organic phase",),
+        keywords=("solvent extraction circuit", "extraction and stripping", "copper solvent extraction", "mixer-settler", "McCabe-Thiele extraction stripping", "stripped organic", "loaded organic", "hydrometallurgy", "萃取与反萃回路", "溶剂萃取", "反萃取", "铜萃取", "混合澄清槽", "负载有机相", "湿法冶金",),
+        related=("mechanical/D-5102", "mechanical/D-5103", "mechanical/D-5104",),
+    ),
+    PlannedCalculation(
+        id="mechanical/D-6102",
+        name="Supercritical extraction curve with broken and intact cells",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Extract over time from a fixed bed of milled plant material in supercritical carbon dioxide: constant rate, falling rate and slow diffusion from intact cells, with the time for a wanted yield."
+        ),
+        methods=("Broken and intact cell model after Sovová (1994)",),
+        keywords=("supercritical extraction curve", "Sovova model", "broken and intact cells", "SFE kinetics", "supercritical CO2 extraction time", "extraction yield curve", "超临界萃取曲线", "Sovová模型", "破碎与完整细胞模型", "超临界CO2萃取时间", "萃取动力学",),
+        related=("mechanical/D-6101", "mechanical/D-6103",),
+    ),
+    PlannedCalculation(
+        id="mechanical/D-2006",
+        name="Typical overall heat transfer coefficients of evaporators",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Range of the overall heat transfer coefficient for seven kinds of evaporator, and the range of the heating surface for a given duty. For a first estimate only."
+        ),
+        methods=("Table of typical values, NPTEL design of evaporators",),
+        keywords=("evaporator heat transfer coefficient", "typical U value evaporator", "overall heat transfer coefficient range", "falling film evaporator U", "calandria U value", "蒸发器传热系数", "典型总传热系数", "蒸发器K值", "升膜蒸发器", "降膜蒸发器", "刮膜蒸发器",),
+        related=("mechanical/D-2001", "mechanical/D-2009", "mechanical/D-2405",),
+    ),
+    PlannedCalculation(
+        id="mechanical/D-2406",
+        name="Circulation of a natural circulation evaporator",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Flow that circulates by itself through the heated tubes and the downtake of a calandria or long tube evaporator, with the inlet velocity, the vapour at the tube exit and where boiling starts."
+        ),
+        methods=("Balance of driving head and losses, integrated up the tube",),
+        keywords=("natural circulation evaporator", "calandria circulation", "circulation velocity", "standard evaporator", "Robert evaporator", "thermosiphon evaporator", "circulation ratio", "自然循环蒸发器", "循环速度", "中央循环管蒸发器", "标准式蒸发器", "外加热式蒸发器", "循环倍率",),
+        related=("mechanical/D-2405", "mechanical/D-2403", "mechanical/D-2001",),
+    ),
+    PlannedCalculation(
+        id="mechanical/D-5311",
+        name="Height of an extraction column with axial mixing",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Height of a countercurrent extraction column for a wanted raffinate when both phases mix along the column, from the diffusion model, next to the height for plug flow."
+        ),
+        methods=("Diffusion model with dispersion in both phases",),
+        keywords=("axial mixing extraction column", "axial dispersion", "backmixing", "diffusion model", "Peclet number column height", "extraction column scale-up", "轴向混合", "轴向返混", "萃取塔高", "扩散模型", "萃取塔放大", "表观传质单元高度",),
+        related=("mechanical/D-5310", "mechanical/D-5305", "mechanical/D-5103",),
+    ),
+    PlannedCalculation(
         id="mechanical/M-1112",
         name="Friction coefficients of material pairs, dry and greasy",
         tier="cloud",
