@@ -1,0 +1,160 @@
+calculation: mechanical/C-7002
+cases:
+- id: C-7002-V1
+  title: Three equal sides
+  kind: hand_calculation
+  source: 600/3·(1.8 − √3/4·0.5).
+  inputs:
+    pile_load:
+      value: 600.0
+      unit: kN
+    spacing:
+      value: 1.8
+      unit: m
+    column_x:
+      value: 0.5
+      unit: m
+    effective_depth:
+      value: 700.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 316.69873
+        unit: kN*m
+        rel_tol: 1.0e-06
+      steel:
+        value: 1396.37888
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: C-7002-V2
+  title: Two long sides
+  kind: hand_calculation
+  source: α = 0.75; √(4 − α²).
+  inputs:
+    pile_load:
+      value: 600.0
+      unit: kN
+    spacing:
+      value: 1.8
+      unit: m
+    short_spacing:
+      value: 1.35
+      unit: m
+    column_x:
+      value: 0.6
+      unit: m
+    column_y:
+      value: 0.4
+      unit: m
+    effective_depth:
+      value: 700.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      spacing_ratio:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment:
+        value: 327.638407
+        unit: kN*m
+        rel_tol: 1.0e-06
+      base_moment:
+        value: 221.45761
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: C-7002-B1
+  title: Both formulas for equal sides
+  kind: boundary
+  source: With α = 1 the factor 0.75/√3 is √3/4.
+  inputs:
+    pile_load:
+      value: 600.0
+      unit: kN
+    spacing:
+      value: 1.8
+      unit: m
+    short_spacing:
+      value: 1.8
+      unit: m
+    column_x:
+      value: 0.5
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 316.69873
+        unit: kN*m
+        rel_tol: 1.0e-06
+      base_moment:
+        value: 316.69873
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: C-7002-B2
+  title: Short side of half the long side
+  kind: boundary
+  source: α = 0.5 is still allowed.
+  inputs:
+    pile_load:
+      value: 300.0
+      unit: kN
+    spacing:
+      value: 2.0
+      unit: m
+    short_spacing:
+      value: 1.0
+      unit: m
+    column_x:
+      value: 0.4
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 184.508067
+        unit: kN*m
+        rel_tol: 1.0e-06
+      base_moment:
+        value: 84.5080666
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: C-7002-R1
+  title: Very short base
+  kind: reject
+  source: α = 0.4 needs a two-pile cap.
+  inputs:
+    pile_load:
+      value: 300.0
+      unit: kN
+    spacing:
+      value: 2.0
+      unit: m
+    short_spacing:
+      value: 0.8
+      unit: m
+    column_x:
+      value: 0.4
+      unit: m
+  expect_error: out_of_scope
+- id: C-7002-R2
+  title: Long column on equal sides
+  kind: reject
+  source: The formula is for a square column.
+  inputs:
+    pile_load:
+      value: 300.0
+      unit: kN
+    spacing:
+      value: 2.0
+      unit: m
+    column_x:
+      value: 0.4
+      unit: m
+    column_y:
+      value: 0.6
+      unit: m
+  expect_error: invalid_value

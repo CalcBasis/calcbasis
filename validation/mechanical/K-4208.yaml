@@ -1,0 +1,340 @@
+calculation: mechanical/K-4208
+cases:
+- id: K-4208-V1
+  title: Load only
+  kind: cross_check
+  source: Shape from a root search, forces from three equations solved as a matrix, and the moment at the boom foot
+    from the change of height of all masses, in the script of this page.
+  inputs:
+    boom_length:
+      value: 28.0
+      unit: m
+    front_length:
+      value: 10.7
+      unit: m
+    rear_length:
+      value: 3.3
+      unit: m
+    tie_length:
+      value: 26.5
+      unit: m
+    tie_back:
+      value: 5.0
+      unit: m
+    tie_height:
+      value: 5.0
+      unit: m
+    jib_angle:
+      value: 170.0
+      unit: deg
+    boom_angle:
+      value: 60.0
+      unit: deg
+    load_mass:
+      value: 16.0
+      unit: t
+  expect:
+    no_warnings: true
+    results:
+      head_radius:
+        value: 23.9466659
+        unit: m
+        rel_tol: 1.0e-06
+      head_height:
+        value: 20.3048759
+        unit: m
+        rel_tol: 1.0e-06
+      jib_slope:
+        value: -21.6282383
+        unit: deg
+        rel_tol: 1.0e-06
+      total_pull:
+        value: 475.569291
+        unit: kN
+        rel_tol: 1.0e-06
+      tie_force:
+        value: 475.569291
+        unit: kN
+        rel_tol: 1.0e-06
+      joint_force:
+        value: 607.399669
+        unit: kN
+        rel_tol: 1.0e-06
+      boom_axial:
+        value: 607.212503
+        unit: kN
+        rel_tol: 1.0e-06
+      jib_moment:
+        value: 1560.69554
+        unit: kN*m
+        rel_tol: 1.0e-06
+      foot_moment:
+        value: 422.172517
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: K-4208-V2
+  title: Low boom with own weight, side force and ropes
+  kind: cross_check
+  source: Shape from a root search, forces from three equations solved as a matrix, and the moment at the boom foot
+    from the change of height of all masses, in the script of this page.
+  inputs:
+    boom_length:
+      value: 28.0
+      unit: m
+    front_length:
+      value: 10.7
+      unit: m
+    rear_length:
+      value: 3.3
+      unit: m
+    tie_length:
+      value: 26.5
+      unit: m
+    tie_back:
+      value: 5.0
+      unit: m
+    tie_height:
+      value: 5.0
+      unit: m
+    jib_angle:
+      value: 170.0
+      unit: deg
+    boom_angle:
+      value: 48.0
+      unit: deg
+    load_mass:
+      value: 16.0
+      unit: t
+    load_factor:
+      value: 1.3
+      unit: '1'
+    side_force:
+      value: 25.0
+      unit: kN
+    jib_mass:
+      value: 6.0
+      unit: t
+    jib_center:
+      value: 1.5
+      unit: m
+    boom_mass:
+      value: 14.0
+      unit: t
+    boom_center:
+      value: 12.5
+      unit: m
+    rope_pull:
+      value: 100.0
+      unit: kN
+    drive_lever:
+      value: 4.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      head_radius:
+        value: 29.3777205
+        unit: m
+        rel_tol: 1.0e-06
+      head_height:
+        value: 19.6960821
+        unit: m
+        rel_tol: 1.0e-06
+      jib_slope:
+        value: -5.9651027
+        unit: deg
+        rel_tol: 1.0e-06
+      total_pull:
+        value: 824.484395
+        unit: kN
+        rel_tol: 1.0e-06
+      tie_force:
+        value: 724.484395
+        unit: kN
+        rel_tol: 1.0e-06
+      joint_force:
+        value: 995.415661
+        unit: kN
+        rel_tol: 1.0e-06
+      boom_axial:
+        value: 993.158694
+        unit: kN
+        rel_tol: 1.0e-06
+      jib_moment:
+        value: 2230.73287
+        unit: kN*m
+        rel_tol: 1.0e-06
+      foot_moment:
+        value: 3024.15934
+        unit: kN*m
+        rel_tol: 1.0e-05
+      drive_force:
+        value: 756.039836
+        unit: kN
+        rel_tol: 1.0e-05
+- id: K-4208-V3
+  title: Straight jib with hoist ropes that pull more than the tie needs
+  kind: cross_check
+  source: Shape from a root search, forces from three equations solved as a matrix, and the moment at the boom foot
+    from the change of height of all masses, in the script of this page.
+  inputs:
+    boom_length:
+      value: 20.0
+      unit: m
+    front_length:
+      value: 8.0
+      unit: m
+    rear_length:
+      value: 3.0
+      unit: m
+    tie_length:
+      value: 18.5
+      unit: m
+    tie_back:
+      value: 3.0
+      unit: m
+    tie_height:
+      value: 4.0
+      unit: m
+    jib_angle:
+      value: 180.0
+      unit: deg
+    boom_angle:
+      value: 70.0
+      unit: deg
+    load_mass:
+      value: 10.0
+      unit: t
+    jib_mass:
+      value: 3.0
+      unit: t
+    jib_center:
+      value: 1.0
+      unit: m
+    rope_pull:
+      value: 400.0
+      unit: kN
+  expect:
+    warnings:
+    - tie_compressed
+    results:
+      head_radius:
+        value: 12.6806904
+        unit: m
+        rel_tol: 1.0e-06
+      head_height:
+        value: 13.3265824
+        unit: m
+        rel_tol: 1.0e-06
+      jib_slope:
+        value: -43.1105924
+        unit: deg
+        rel_tol: 1.0e-06
+      total_pull:
+        value: 209.090325
+        unit: kN
+        rel_tol: 1.0e-06
+      tie_force:
+        value: -190.909675
+        unit: kN
+        rel_tol: 1.0e-06
+      joint_force:
+        value: 329.411558
+        unit: kN
+        rel_tol: 1.0e-06
+      boom_axial:
+        value: 328.26465
+        unit: kN
+        rel_tol: 1.0e-06
+      jib_moment:
+        value: 594.214182
+        unit: kN*m
+        rel_tol: 1.0e-06
+      foot_moment:
+        value: 549.288411
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: K-4208-B1
+  title: Right angles everywhere
+  kind: boundary
+  source: 'Boom upright, jib level, tie bar parallel to the boom: Z = P·f/r, compression P·(1 + f/r).'
+  inputs:
+    boom_length:
+      value: 20.0
+      unit: m
+    front_length:
+      value: 8.0
+      unit: m
+    rear_length:
+      value: 4.0
+      unit: m
+    tie_length:
+      value: 20.0
+      unit: m
+    tie_back:
+      value: 4.0
+      unit: m
+    tie_height:
+      value: 0.0
+      unit: m
+    jib_angle:
+      value: 180.0
+      unit: deg
+    boom_angle:
+      value: 90.0
+      unit: deg
+    load_mass:
+      value: 16.0
+      unit: t
+  expect:
+    no_warnings: true
+    results:
+      total_pull:
+        value: 313.8128
+        unit: kN
+        rel_tol: 1.0e-06
+      boom_axial:
+        value: 470.7192
+        unit: kN
+        rel_tol: 1.0e-06
+      joint_force:
+        value: 470.7192
+        unit: kN
+        rel_tol: 1.0e-06
+      head_radius:
+        value: 8.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: K-4208-R1
+  title: Tie bar too short
+  kind: reject
+  source: The tie bar cannot reach the jib.
+  inputs:
+    boom_length:
+      value: 28.0
+      unit: m
+    front_length:
+      value: 10.7
+      unit: m
+    rear_length:
+      value: 3.3
+      unit: m
+    tie_length:
+      value: 15.0
+      unit: m
+    tie_back:
+      value: 5.0
+      unit: m
+    tie_height:
+      value: 5.0
+      unit: m
+    jib_angle:
+      value: 170.0
+      unit: deg
+    boom_angle:
+      value: 60.0
+      unit: deg
+    load_mass:
+      value: 16.0
+      unit: t
+  expect_error: out_of_scope

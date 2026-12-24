@@ -1,0 +1,15 @@
+---
+/** Shaking table on its concrete block, section. Slots: Fv, a, h, G. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 326" role="img" aria-label="A table with a test body moves up and down on pistons. A heavy block of concrete holds the pistons.">
+  <Defs />
+  <rect x="10" y="130" width="420" height="180" fill="#efe6d5" /><path d="M10 130 H60 M380 130 H430" fill="none" stroke="#5c4a1e" stroke-width="2" /><path d="M60 120 H130 V160 H310 V120 H380 V280 H60 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="160" y="112" width="16" height="48" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /><rect x="165" y="92" width="6" height="22" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /><rect x="212" y="112" width="16" height="48" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /><rect x="217" y="92" width="6" height="22" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /><rect x="264" y="112" width="16" height="48" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /><rect x="269" y="92" width="6" height="22" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /><rect x="140" y="80" width="160" height="12" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /><rect x="190" y="40" width="60" height="40" fill="#ffffff" stroke="#3a4a52" stroke-width="1.6" /><path d="M190 60 H250 M220 40 V80" stroke="#3a4a52" stroke-width="1.2" />
+  {l.Fv && <g><line x1="330" y1="92" x2="330" y2="50" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="330" y1="64" x2="330" y2="106" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}{l.G && <line x1="220" y1="190" x2="220" y2="240" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.a && <g><path d="M60 284 V318 M380 284 V318" stroke-dasharray="4 4" /><line x1="62" y1="311" x2="378" y2="311" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.h && <g><path d="M384 120 H414 M384 280 H414" stroke-dasharray="4 4" /><line x1="406" y1="122" x2="406" y2="278" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.a} x={214} y={304} /><Sym s={l.h} x={414} y={206} /></g><g class="sym load"><Sym s={l.Fv} x={340} y={82} /><Sym s={l.G} x={230} y={226} /></g>
+</svg>

@@ -1,0 +1,124 @@
+calculation: mechanical/C-9505
+cases:
+- id: C-9505-V1
+  title: C40 after three days
+  kind: hand_calculation
+  source: 2.39·(1 − e^−0.9)/1.15.
+  inputs:
+    age:
+      value: 3.0
+      unit: day
+    grade: C40
+    self_stress:
+      value: 0.9
+      unit: MPa
+    external_stress:
+      value: 0.4
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      strength:
+        value: 1.41829851
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowed_stress:
+        value: 1.23330305
+        unit: MPa
+        rel_tol: 1.0e-06
+      self_utilization:
+        value: 72.9747645
+        unit: percent
+        rel_tol: 1.0e-06
+      external_utilization:
+        value: 32.4332287
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 72.9747645
+        unit: percent
+        rel_tol: 1.0e-06
+      safety:
+        value: 1.57588724
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-9505-V2
+  title: C35 after twenty days, stress from the ground
+  kind: hand_calculation
+  source: 2.20·(1 − e^−6).
+  inputs:
+    age:
+      value: 20.0
+      unit: day
+    grade: C35
+    external_stress:
+      value: 1.5
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      strength:
+        value: 2.19454675
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 78.6039306
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-9505-B1
+  title: Just at the limit
+  kind: boundary
+  source: The stress equals the strength over 1.15.
+  inputs:
+    age:
+      value: 1000.0
+      unit: day
+    tensile_strength:
+      value: 2.3
+      unit: MPa
+    self_stress:
+      value: 2.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      safety:
+        value: 1.15
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-9505-B2
+  title: Too much stress
+  kind: boundary
+  source: Cracks are likely.
+  inputs:
+    age:
+      value: 1000.0
+      unit: day
+    tensile_strength:
+      value: 2.3
+      unit: MPa
+    self_stress:
+      value: 2.2
+      unit: MPa
+  expect:
+    warnings:
+    - cracks_likely
+    results:
+      utilization:
+        value: 110.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-9505-R1
+  title: No stress
+  kind: reject
+  source: Nothing to check.
+  inputs:
+    age:
+      value: 3.0
+      unit: day
+    grade: C40
+  expect_error: missing_input

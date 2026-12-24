@@ -80,8 +80,8 @@ Numbers from the catalog on 2026-12-23. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **3,338** in total: 2,868 open source, 470 closed source in the hosted service |
-| **Verification cases** | **19,235**: 1,639 from published literature, 8,082 hand calculations, 976 cross-checks, 3,728 boundary and 4,810 reject cases |
+| **Calculations** | **3,742** in total: 3,269 open source, 473 closed source in the hosted service |
+| **Verification cases** | **21,980**: 1,723 from published literature, 8,983 hand calculations, 1,364 cross-checks, 4,362 boundary and 5,548 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 14 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -219,18 +219,18 @@ automatic bleeder vents, the boil-off of cold tanks, and hopper pressures (EN 19
 </details>
 
 <details>
-<summary><b>🪝 Cranes</b> · 70 open, more being added</summary>
+<summary><b>🪝 Cranes</b> · 119 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Crane duty and loads](https://calcbasis.com/calculations/mechanical/crane-loads/) | 8 |
-| [Crane strength and buckling](https://calcbasis.com/calculations/mechanical/crane-members/) | 8 |
-| [Crane girders and wheel loads](https://calcbasis.com/calculations/mechanical/crane-girders/) | 16 |
-| [Booms, jibs and ropes of cranes](https://calcbasis.com/calculations/mechanical/crane-booms/) | 14 |
-| [Tower crane masts and ties](https://calcbasis.com/calculations/mechanical/crane-towers/) | 13 |
-| [Crane stability and supports](https://calcbasis.com/calculations/mechanical/crane-stability/) | 11 |
+| [Crane duty and loads](https://calcbasis.com/calculations/mechanical/crane-loads/) | 13 |
+| [Crane strength and buckling](https://calcbasis.com/calculations/mechanical/crane-members/) | 12 |
+| [Crane girders and wheel loads](https://calcbasis.com/calculations/mechanical/crane-girders/) | 25 |
+| [Booms, jibs and ropes of cranes](https://calcbasis.com/calculations/mechanical/crane-booms/) | 29 |
+| [Tower crane masts and ties](https://calcbasis.com/calculations/mechanical/crane-towers/) | 19 |
+| [Crane stability and supports](https://calcbasis.com/calculations/mechanical/crane-stability/) | 21 |
 
 Group of a crane from its loads and lifts (ISO 4301-1), side forces from skewing, buffers and end stops, wind in service on
 the crane, its hook load, girders, frames and lattice towers with shielding (ISO 4302), wheel loads of bridge cranes,
@@ -247,6 +247,19 @@ two ties, chords under trolley wheels, climbing, gin poles and shear legs, balla
 Friction grip bolts (IS 807 annex A), largest girder moments, box girders with an offset rail, sideways buckling of booms on
 ropes, stresses and stepped column buckling of telescopic booms, tower crane foot loads and load curves, crawler mats and
 corner loads of portal slewing cranes, from statics.
+Equivalent stress range from the load history, section properties of box girders and lattice booms, booms in the luffing
+plane, anchor bolts of jib crane columns, tipping about every edge and rated load from tipping load, from statics, and
+walkways with hand rails (IS 807).
+Swing of the hook load, two cranes that collide, corner loads on uneven rails, folding booms, stiff-leg derricks, storm
+tie-downs, tower cranes that turn with the wind, and girders strengthened with plates, from statics and dynamics.
+Lifting a load off the ground, temperature forces in frames, combined stress, trolleys beside the girder, level-luffing
+jibs, jib cranes on walls and below ceilings, legs of quay cranes and towers of cable cranes, from statics and dynamics.
+Deflection of gantries with their legs, raising a boom, forces in double-lever jibs, tower cranes on cross bases and
+inside buildings, bridge launching girders, stacker crane masts and rails on the ground, from statics.
+Slewing inertia, decay of girder vibration, turning a jib by hand, luffing tower crane jibs, outrigger beams, driving with
+a load, slewing columns and roller turntables, from statics and dynamics.
+Side movement of gantries, articulated jibs, flat-top jibs, tower heads, two ship derricks on one hook, floating cranes,
+storm anchor pins and hook blocks, from statics.
 
 </details>
 
@@ -316,26 +329,38 @@ extrusions, profiles with thermal breaks, aluminium fixed to steel, lattice dome
 </details>
 
 <details>
-<summary><b>🧱 Concrete foundations</b> · 95 open, more being added</summary>
+<summary><b>🧱 Concrete foundations</b> · 440 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Soil properties and field tests](https://calcbasis.com/calculations/mechanical/foundation-soil/) | 7 |
-| [Soil pressure and bearing capacity](https://calcbasis.com/calculations/mechanical/foundation-bearing/) | 19 |
-| [Stress in the ground](https://calcbasis.com/calculations/mechanical/foundation-stress/) | 6 |
-| [Sliding, uplift and floating](https://calcbasis.com/calculations/mechanical/foundation-stability/) | 6 |
-| [Earthquakes and liquefaction](https://calcbasis.com/calculations/mechanical/foundation-seismic/) | 3 |
-| [Settlement and consolidation](https://calcbasis.com/calculations/mechanical/foundation-settlement/) | 11 |
-| [Concrete and reinforcement](https://calcbasis.com/calculations/mechanical/foundation-concrete/) | 13 |
-| [Spread footings](https://calcbasis.com/calculations/mechanical/foundation-footings/) | 30 |
+| [Soil properties and field tests](https://calcbasis.com/calculations/mechanical/foundation-soil/) | 17 |
+| [Soil pressure and bearing capacity](https://calcbasis.com/calculations/mechanical/foundation-bearing/) | 32 |
+| [Stress in the ground](https://calcbasis.com/calculations/mechanical/foundation-stress/) | 10 |
+| [Sliding, uplift and floating](https://calcbasis.com/calculations/mechanical/foundation-stability/) | 14 |
+| [Earthquakes and liquefaction](https://calcbasis.com/calculations/mechanical/foundation-seismic/) | 12 |
+| [Settlement and consolidation](https://calcbasis.com/calculations/mechanical/foundation-settlement/) | 36 |
+| [Concrete and reinforcement](https://calcbasis.com/calculations/mechanical/foundation-concrete/) | 20 |
+| [Spread footings](https://calcbasis.com/calculations/mechanical/foundation-footings/) | 64 |
+| [Rafts and elastic ground](https://calcbasis.com/calculations/mechanical/foundation-rafts/) | 22 |
+| [Basement walls, uplift slabs and tanks](https://calcbasis.com/calculations/mechanical/foundation-basements/) | 9 |
+| [Pile foundations](https://calcbasis.com/calculations/mechanical/foundation-piles/) | 64 |
+| [Laterally loaded piles](https://calcbasis.com/calculations/mechanical/foundation-lateral-piles/) | 10 |
+| [Strength of piles](https://calcbasis.com/calculations/mechanical/foundation-pile-bodies/) | 15 |
+| [Pile caps and anchors](https://calcbasis.com/calculations/mechanical/foundation-pile-caps/) | 25 |
+| [Machine foundations](https://calcbasis.com/calculations/mechanical/foundation-machines/) | 46 |
+| [Treated ground](https://calcbasis.com/calculations/mechanical/foundation-ground-treatment/) | 16 |
+| [Mass concrete and site work](https://calcbasis.com/calculations/mechanical/foundation-mass-concrete/) | 10 |
+| [Anchors and grout in concrete](https://calcbasis.com/calculations/mechanical/foundation-anchor-bolts/) | 8 |
+| [Foundations of equipment and tower cranes](https://calcbasis.com/calculations/mechanical/foundation-equipment/) | 4 |
+| [Retaining walls](https://calcbasis.com/calculations/mechanical/foundation-retaining-walls/) | 6 |
 
 Soil properties and the correction of blow counts, soil pressure below rectangular, strip, round, ring-shaped and eight-sided footings with one edge lifting off, bearing capacity corrected for width and depth,
 from the shear strength and on rock, after Terzaghi, Meyerhof and Brinch Hansen and to IS 6403, weak layers below the footing, stress in the ground, settlement by layers,
 with neighbours, on sand and on clay, consolidation over time, tilt and its limits for towers, safety against sliding,
 overturning, uplift and floating, the check in an earthquake and a first check for liquefaction, the least depth and the frost depth, the strength of concrete and bars with bending, shear, local pressure, anchorage and laps to GB/T 50010, Eurocode 2, ACI 318-95, IS 456 and the Hong Kong code, the height of footings without reinforcement, and
-punching, shear, bending moments, bars and detailing of reinforced footings below walls and columns, to GB 50007-2011 and
+punching, shear, bending moments, bars and detailing of reinforced footings below walls and columns, round and ring-shaped slabs below chimneys, the modulus of subgrade reaction, beams on elastic ground, the stiffness and layout of rafts, punching, shear, moments and bars of rafts, basement walls with their pressure, steel and cracks, slabs against ground water, empty tanks that may float, and piles with their loads, number, spacing, axial capacity, group effect, downdrag, uplift, settlement, lateral load, the strength, steel and lifting of the pile itself, pile caps, anchors that hold a foundation down, foundations of machines that shake, treated ground, mass concrete, anchors in concrete, bases of equipment and tower cranes, and retaining walls, to GB 50007-2011 and
 GB 55003-2021.
 
 </details>
@@ -660,7 +685,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 2,868 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 3,269 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

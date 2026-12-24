@@ -1,0 +1,372 @@
+calculation: mechanical/C-6003
+cases:
+- id: C-6003-V1
+  title: Nine piles, four diameters apart
+  kind: hand_calculation
+  source: 's_a = √(36/9) = 2 m = 4·d; B_c/l = 0.3: η_c = 0.14.'
+  inputs:
+    pile_capacity:
+      value: 1000.0
+      unit: kN
+    soil_capacity:
+      value: 150.0
+      unit: kPa
+    cap_area:
+      value: 36.0
+      unit: m**2
+    pile_count:
+      value: 9.0
+      unit: '1'
+    cap_width:
+      value: 6.0
+      unit: m
+    pile_length:
+      value: 20.0
+      unit: m
+    pile_size:
+      value: 0.5
+      unit: m
+    soil_condition: normal
+    load:
+      value: 1100.0
+      unit: kN
+  expect:
+    warnings:
+    - overloaded
+    results:
+      capacity:
+        value: 1079.87666
+        unit: kN
+        rel_tol: 1.0e-06
+      cap_factor:
+        value: 0.14
+        unit: '1'
+        rel_tol: 1.0e-06
+      net_area:
+        value: 3.80365046
+        unit: m**2
+        rel_tol: 1.0e-06
+      spacing_ratio:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      gain:
+        value: 7.98766596
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 101.863485
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6003-V2
+  title: Middle of the range, given spacing
+  kind: hand_calculation
+  source: 's_a/d = 3.6: low 0.06 + 0.6·0.08 = 0.108, high 0.08 + 0.6·0.09 = 0.134.'
+  inputs:
+    pile_capacity:
+      value: 1000.0
+      unit: kN
+    soil_capacity:
+      value: 150.0
+      unit: kPa
+    cap_area:
+      value: 36.0
+      unit: m**2
+    pile_count:
+      value: 9.0
+      unit: '1'
+    cap_width:
+      value: 6.0
+      unit: m
+    pile_length:
+      value: 20.0
+      unit: m
+    pile_size:
+      value: 0.5
+      unit: m
+    soil_condition: normal
+    spacing:
+      value: 1.8
+      unit: m
+    range_place:
+      value: 0.5
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      cap_factor:
+        value: 0.121
+        unit: '1'
+        rel_tol: 1.0e-06
+      cap_part:
+        value: 69.0362558
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6003-V3
+  title: Earthquake, short square piles
+  kind: hand_calculation
+  source: 's_a = 2.5 m = 6.25·d: 0.5; B_c/l = 1; ζ_a = 1.3: 1.3/1.25 = 1.04.'
+  inputs:
+    pile_capacity:
+      value: 500.0
+      unit: kN
+    soil_capacity:
+      value: 180.0
+      unit: kPa
+    cap_area:
+      value: 25.0
+      unit: m**2
+    pile_count:
+      value: 4.0
+      unit: '1'
+    cap_width:
+      value: 5.0
+      unit: m
+    pile_length:
+      value: 5.0
+      unit: m
+    shape: square
+    pile_size:
+      value: 0.4
+      unit: m
+    soil_condition: normal
+    seismic_factor:
+      value: 1.3
+      unit: '1'
+    load:
+      value: 900.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 1070.024
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 67.2882104
+        unit: percent
+        rel_tol: 1.0e-06
+      width_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6003-V4
+  title: Single row below a strip on soft ground
+  kind: hand_calculation
+  source: 's_a/d = 5, B_c = 2·d: 0.38·0.8 = 0.304.'
+  inputs:
+    pile_capacity:
+      value: 600.0
+      unit: kN
+    soil_capacity:
+      value: 80.0
+      unit: kPa
+    cap_area:
+      value: 2.0
+      unit: m**2
+    pile_count:
+      value: 1.0
+      unit: '1'
+    cap_width:
+      value: 0.8
+      unit: m
+    pile_length:
+      value: 15.0
+      unit: m
+    pile_size:
+      value: 0.4
+      unit: m
+    spacing:
+      value: 2.0
+      unit: m
+    layout: single_row
+    soil_condition: soft
+  expect:
+    no_warnings: true
+    results:
+      cap_factor:
+        value: 0.304
+        unit: '1'
+        rel_tol: 1.0e-06
+      cap_part:
+        value: 45.5838587
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6003-V5
+  title: Grouted bored piles
+  kind: hand_calculation
+  source: 'The low end counts: s_a/d = 5, B_c/l = 0.5: 0.26.'
+  inputs:
+    pile_capacity:
+      value: 5000.0
+      unit: kN
+    soil_capacity:
+      value: 200.0
+      unit: kPa
+    cap_area:
+      value: 100.0
+      unit: m**2
+    pile_count:
+      value: 4.0
+      unit: '1'
+    cap_width:
+      value: 10.0
+      unit: m
+    pile_length:
+      value: 20.0
+      unit: m
+    pile_size:
+      value: 1.0
+      unit: m
+    soil_condition: grouted
+    range_place:
+      value: 1.0
+      unit: '1'
+  expect:
+    warnings:
+    - low_end_used
+    results:
+      cap_factor:
+        value: 0.26
+        unit: '1'
+        rel_tol: 1.0e-06
+      cap_part:
+        value: 1259.1593
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6003-B1
+  title: Narrow strip
+  kind: boundary
+  source: 'B_c < 1.5·d: the row for several rows, 0.22 for s_a/d = 5 and B_c/l ≤ 0.4.'
+  inputs:
+    pile_capacity:
+      value: 600.0
+      unit: kN
+    soil_capacity:
+      value: 80.0
+      unit: kPa
+    cap_area:
+      value: 1.0
+      unit: m**2
+    pile_count:
+      value: 1.0
+      unit: '1'
+    cap_width:
+      value: 0.5
+      unit: m
+    pile_length:
+      value: 15.0
+      unit: m
+    pile_size:
+      value: 0.4
+      unit: m
+    spacing:
+      value: 2.0
+      unit: m
+    layout: single_row
+    soil_condition: normal
+  expect:
+    no_warnings: true
+    results:
+      cap_factor:
+        value: 0.22
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6003-B2
+  title: Soil that liquefies
+  kind: boundary
+  source: The pile alone is left.
+  inputs:
+    pile_capacity:
+      value: 1000.0
+      unit: kN
+    soil_capacity:
+      value: 150.0
+      unit: kPa
+    cap_area:
+      value: 36.0
+      unit: m**2
+    pile_count:
+      value: 9.0
+      unit: '1'
+    cap_width:
+      value: 6.0
+      unit: m
+    pile_length:
+      value: 20.0
+      unit: m
+    pile_size:
+      value: 0.5
+      unit: m
+    soil_condition: no_support
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 1000.0
+        unit: kN
+        rel_tol: 1.0e-06
+      cap_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+- id: C-6003-R1
+  title: Piles too close
+  kind: reject
+  source: s_a/d = 2.
+  inputs:
+    pile_capacity:
+      value: 1000.0
+      unit: kN
+    soil_capacity:
+      value: 150.0
+      unit: kPa
+    cap_area:
+      value: 36.0
+      unit: m**2
+    pile_count:
+      value: 9.0
+      unit: '1'
+    cap_width:
+      value: 6.0
+      unit: m
+    pile_length:
+      value: 20.0
+      unit: m
+    pile_size:
+      value: 0.5
+      unit: m
+    soil_condition: normal
+    spacing:
+      value: 1.0
+      unit: m
+  expect_error: out_of_scope
+- id: C-6003-R2
+  title: Piles fill the cap
+  kind: reject
+  source: A/n < A_ps.
+  inputs:
+    pile_capacity:
+      value: 1000.0
+      unit: kN
+    soil_capacity:
+      value: 150.0
+      unit: kPa
+    cap_area:
+      value: 1.5
+      unit: m**2
+    pile_count:
+      value: 9.0
+      unit: '1'
+    cap_width:
+      value: 6.0
+      unit: m
+    pile_length:
+      value: 20.0
+      unit: m
+    pile_size:
+      value: 0.5
+      unit: m
+    soil_condition: normal
+  expect_error: invalid_value

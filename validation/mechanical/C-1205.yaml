@@ -1,0 +1,186 @@
+calculation: mechanical/C-1205
+cases:
+- id: C-1205-V1
+  title: Vane of 65 by 130 mm
+  kind: hand_calculation
+  source: 'GEC 5, equation 14: s_u = 6·T/(7·π·D³) with 30 − 2 N·m. μ = 2.5·40^(−0.3) = 0.827.'
+  inputs:
+    torque:
+      value: 30.0
+      unit: N*m
+    rod_torque:
+      value: 2.0
+      unit: N*m
+    remoulded_torque:
+      value: 9.0
+      unit: N*m
+    vane_diameter:
+      value: 65.0
+      unit: mm
+    plasticity_index:
+      value: 40.0
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      undrained_strength:
+        value: 27.8177051
+        unit: kPa
+        rel_tol: 1.0e-06
+      sensitivity:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      remoulded_strength:
+        value: 6.95442628
+        unit: kPa
+        rel_tol: 1.0e-06
+      correction:
+        value: 0.826650649
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 22.995524
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-1205-V2
+  title: Short vane by IS 4434
+  kind: hand_calculation
+  source: K = π·(D²·H/2 + D³/6) with 5 and 7.5 cm.
+  inputs:
+    torque:
+      value: 20.0
+      unit: N*m
+    vane_diameter:
+      value: 50.0
+      unit: mm
+    vane_height:
+      value: 75.0
+      unit: mm
+    plasticity_index:
+      value: 60.0
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      vane_constant:
+        value: 359.974158
+        unit: cm**3
+        rel_tol: 1.0e-06
+      undrained_strength:
+        value: 55.5595438
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-1205-V3
+  title: Unconfined compression
+  kind: hand_calculation
+  source: Radius of the Mohr circle.
+  inputs:
+    unconfined_strength:
+      value: 90.0
+      unit: kPa
+    remoulded_unconfined:
+      value: 30.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      undrained_strength:
+        value: 45.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 45.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      correction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      sensitivity:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1205-B1
+  title: Clay of low plasticity
+  kind: boundary
+  source: 2.5·10^(−0.3) = 1.25 is cut to 1.1.
+  inputs:
+    torque:
+      value: 30.0
+      unit: N*m
+    vane_diameter:
+      value: 65.0
+      unit: mm
+    plasticity_index:
+      value: 10.0
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      correction:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 32.7851525
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-1205-B2
+  title: No plasticity index
+  kind: boundary
+  source: The strength stays as measured.
+  inputs:
+    torque:
+      value: 30.0
+      unit: N*m
+    vane_diameter:
+      value: 65.0
+      unit: mm
+  expect:
+    warnings:
+    - not_corrected
+    results:
+      undrained_strength:
+        value: 29.8046841
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-1205-R1
+  title: Two tests at once
+  kind: reject
+  source: One of the two.
+  inputs:
+    torque:
+      value: 30.0
+      unit: N*m
+    vane_diameter:
+      value: 65.0
+      unit: mm
+    unconfined_strength:
+      value: 80.0
+      unit: kPa
+  expect_error: invalid_value
+- id: C-1205-R2
+  title: No vane size
+  kind: reject
+  source: The diameter is needed.
+  inputs:
+    torque:
+      value: 30.0
+      unit: N*m
+  expect_error: missing_input
+- id: C-1205-R3
+  title: Only rod friction
+  kind: reject
+  source: Nothing is left for the soil.
+  inputs:
+    torque:
+      value: 3.0
+      unit: N*m
+    rod_torque:
+      value: 3.0
+      unit: N*m
+    vane_diameter:
+      value: 65.0
+      unit: mm
+  expect_error: invalid_value

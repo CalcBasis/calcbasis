@@ -345,7 +345,7 @@ register(
             "In the dynamic procedure the internal pressure uses the same exposure curve as the external one.",
         ),
         limitations=(
-            "The combined coefficients C_p·C_g for low buildings (4.1.7.6) and for cladding are not included.",
+            "The combined coefficients C_p·C_g for low buildings and for cladding (4.1.7.6) are in mechanical/L-4311 and L-4312.",
             "The partial loading cases of 4.1.7.9 have to be formed from these pressures.",
             "Terrain that changes near the building needs an interpolation between open and rough.",
             "The place values q are not included; the 1-in-50-year values of older editions are lower and need other load factors.",
@@ -358,8 +358,8 @@ register(
         ),
         related=(
             "mechanical/L-5211",
-            "mechanical/L-2404",
-            "mechanical/L-4005",
+            "mechanical/L-4311",
+            "mechanical/L-4312",
             "mechanical/L-4303",
             "mechanical/L-3005",
         ),

@@ -9,14 +9,14 @@ CALC_ID = "mechanical/V-1307"
 LIMITS = {"liquid": 0.9, "gas": 0.8, "gas_liquid": 0.8}
 
 GB150 = Source(
-    title="GB/T 150.1-2011 Pressure vessels, Part 1: General requirements, 4.6.2.1 and 4.6.3 (stress check in the "
+    title="GB/T 150.1-2024 Pressure vessels, Part 1: General requirements, 5.6.2.1 and 5.6.3 (stress check in the "
     "pressure test)",
     license_status="method_cited",
-    note="4.6.3 limits the maximum general membrane stress σ_T of a shell in the test to 0.9·R_eL·φ in a "
-    "hydraulic test and 0.8·R_eL·φ in a pneumatic or combined test, R_eL being the yield strength at test "
-    "temperature; 4.6.2.1 has the liquid column counted when a vertical vessel is tested lying down. Both were "
-    "read in the public copy at law.resource.org (2011 edition; the 2024 edition was not read). The clause "
-    "gives no formula for σ_T; the mean-diameter membrane stresses used here are thin-shell theory.",
+    note="5.6.3 asks for this check before the test when the test pressure is above the minimum of 5.6.2.2 or 5.6.2.3. "
+    "It limits the maximum general membrane stress σ_T of a shell to 0.9·R_eL·φ in a hydraulic test and 0.8·R_eL·φ in a "
+    "pneumatic or combined test, R_eL being the yield or 0.2 % proof strength at test temperature; 5.6.2.1 has the "
+    "liquid column counted when a vertical vessel is tested lying down. Read from the page images on 2026-12-23. The "
+    "clause gives no formula for σ_T; the mean-diameter membrane stresses used here are thin-shell theory.",
 )
 THEORY = Source(
     title="Membrane theory of thin shells of revolution",
@@ -69,7 +69,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Test-condition stress check of shell components with liquid head (GB/T 150.1)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "General membrane stress of each cylinder and sphere of a vessel at the test pressure plus its liquid "
             "head, checked against 0.9·R_eL·φ (hydraulic) or 0.8·R_eL·φ (pneumatic), with the governing "

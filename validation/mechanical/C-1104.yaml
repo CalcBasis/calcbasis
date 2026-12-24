@@ -1,0 +1,188 @@
+calculation: mechanical/C-1104
+cases:
+- id: C-1104-V1
+  title: Fairly hard rock, two velocities
+  kind: hand_calculation
+  source: '(3200/4000)² = 0.64: between 0.55 and 0.75. 45 MPa lies between 30 and 60.'
+  inputs:
+    rock_strength:
+      value: 45.0
+      unit: MPa
+    mass_velocity:
+      value: 3200.0
+      unit: m/s
+    block_velocity:
+      value: 4000.0
+      unit: m/s
+  expect:
+    no_warnings: true
+    results:
+      hardness_class:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      integrity_class:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      integrity_index_used:
+        value: 0.64
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1104-V2
+  title: Soft and broken
+  kind: hand_calculation
+  source: 10 MPa is soft; 0.25 is broken.
+  inputs:
+    rock_strength:
+      value: 10.0
+      unit: MPa
+    integrity_index:
+      value: 0.25
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      hardness_class:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      integrity_class:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1104-V3
+  title: Hard and intact
+  kind: hand_calculation
+  source: Above both upper limits.
+  inputs:
+    rock_strength:
+      value: 80.0
+      unit: MPa
+    integrity_index:
+      value: 0.9
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      hardness_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      integrity_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1104-B1
+  title: On the limits 30 MPa and 0.55
+  kind: boundary
+  source: The table says 30 ≥ f_rk > 15 for fairly soft rock.
+  inputs:
+    rock_strength:
+      value: 30.0
+      unit: MPa
+    integrity_index:
+      value: 0.55
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      hardness_class:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      integrity_class:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1104-B2
+  title: 5 MPa and just 0.15
+  kind: boundary
+  source: 5 MPa is extremely soft; 0.15 is still broken.
+  inputs:
+    rock_strength:
+      value: 5.0
+      unit: MPa
+    integrity_index:
+      value: 0.15
+      unit: '1'
+  expect:
+    warnings:
+    - very_poor_rock
+    results:
+      hardness_class:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      integrity_class:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1104-B3
+  title: Extremely broken
+  kind: boundary
+  source: Below 0.15.
+  inputs:
+    rock_strength:
+      value: 61.0
+      unit: MPa
+    integrity_index:
+      value: 0.1
+      unit: '1'
+  expect:
+    warnings:
+    - very_poor_rock
+    results:
+      hardness_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      integrity_class:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1104-R1
+  title: Only one velocity
+  kind: reject
+  source: Two velocities are needed.
+  inputs:
+    rock_strength:
+      value: 45.0
+      unit: MPa
+    mass_velocity:
+      value: 3200.0
+      unit: m/s
+  expect_error: missing_input
+- id: C-1104-R2
+  title: Mass faster than the rock
+  kind: reject
+  source: The index would be above 1.
+  inputs:
+    rock_strength:
+      value: 45.0
+      unit: MPa
+    mass_velocity:
+      value: 4200.0
+      unit: m/s
+    block_velocity:
+      value: 4000.0
+      unit: m/s
+  expect_error: invalid_value
+- id: C-1104-R3
+  title: Index and velocities
+  kind: reject
+  source: One or the other.
+  inputs:
+    rock_strength:
+      value: 45.0
+      unit: MPa
+    integrity_index:
+      value: 0.5
+      unit: '1'
+    mass_velocity:
+      value: 3200.0
+      unit: m/s
+    block_velocity:
+      value: 4000.0
+      unit: m/s
+  expect_error: invalid_value

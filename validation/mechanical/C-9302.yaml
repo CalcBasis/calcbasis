@@ -1,0 +1,256 @@
+calculation: mechanical/C-9302
+cases:
+- id: C-9302-V1
+  title: Stone columns in triangles
+  kind: hand_calculation
+  source: d_e = 1.68 m, m = 0.64/2.8224; f = (1 + 2·m)·100.
+  inputs:
+    column_type: granular
+    diameter:
+      value: 0.8
+      unit: m
+    pattern: triangle
+    spacing:
+      value: 1.6
+      unit: m
+    soil_capacity:
+      value: 100.0
+      unit: kPa
+    stress_ratio:
+      value: 3.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      served_diameter:
+        value: 1.68
+        unit: m
+        rel_tol: 1.0e-06
+      replacement_ratio:
+        value: 0.22675737
+        unit: '1'
+        rel_tol: 1.0e-06
+      composite_capacity:
+        value: 145.351474
+        unit: kPa
+        rel_tol: 1.0e-06
+      corrected_capacity:
+        value: 145.351474
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-9302-V2
+  title: Soil cement columns in rectangles with depth
+  kind: hand_calculation
+  source: d_e² = 1.13²·1.2·1.0. f = 0.9·m·120/A_p + 0.5·(1 − m)·80, then 18·1.5.
+  inputs:
+    column_type: bonded
+    diameter:
+      value: 0.5
+      unit: m
+    pattern: rectangle
+    spacing:
+      value: 1.2
+      unit: m
+    spacing_2:
+      value: 1.0
+      unit: m
+    soil_capacity:
+      value: 80.0
+      unit: kPa
+    column_capacity:
+      value: 120.0
+      unit: kN
+    column_factor:
+      value: 0.9
+      unit: '1'
+    soil_factor:
+      value: 0.5
+      unit: '1'
+    depth:
+      value: 2.0
+      unit: m
+    soil_unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    pressure:
+      value: 100.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      replacement_ratio:
+        value: 0.163155559
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_part:
+        value: 89.7419994
+        unit: kPa
+        rel_tol: 1.0e-06
+      soil_part:
+        value: 33.4737776
+        unit: kPa
+        rel_tol: 1.0e-06
+      composite_capacity:
+        value: 123.215777
+        unit: kPa
+        rel_tol: 1.0e-06
+      corrected_capacity:
+        value: 150.215777
+        unit: kPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 66.5709035
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-9302-X1
+  title: Share of the area from a plan of 3600 columns
+  kind: cross_check
+  source: Area of 3600 columns over the area of their triangle grid. The factor 1.05 of the standard is rounded.
+  inputs:
+    column_type: granular
+    diameter:
+      value: 0.8
+      unit: m
+    pattern: triangle
+    spacing:
+      value: 1.6
+      unit: m
+    soil_capacity:
+      value: 100.0
+      unit: kPa
+    stress_ratio:
+      value: 1.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      replacement_ratio:
+        value: 0.226724921
+        unit: '1'
+        rel_tol: 0.002
+      composite_capacity:
+        value: 100.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-9302-B1
+  title: Depth of half a metre
+  kind: boundary
+  source: The gain starts below 0.5 m.
+  inputs:
+    column_type: granular
+    diameter:
+      value: 0.5
+      unit: m
+    pattern: square
+    spacing:
+      value: 2.0
+      unit: m
+    soil_capacity:
+      value: 100.0
+      unit: kPa
+    stress_ratio:
+      value: 2.0
+      unit: '1'
+    depth:
+      value: 0.5
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      corrected_capacity:
+        value: 104.894667
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-9302-B2
+  title: Too much pressure
+  kind: boundary
+  source: 200 kPa on about 105 kPa.
+  inputs:
+    column_type: granular
+    diameter:
+      value: 0.5
+      unit: m
+    pattern: square
+    spacing:
+      value: 2.0
+      unit: m
+    soil_capacity:
+      value: 100.0
+      unit: kPa
+    stress_ratio:
+      value: 2.0
+      unit: '1'
+    pressure:
+      value: 200.0
+      unit: kPa
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 190.667463
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-9302-R1
+  title: Bonded column without its capacity
+  kind: reject
+  source: column_capacity is missing.
+  inputs:
+    column_type: bonded
+    diameter:
+      value: 0.5
+      unit: m
+    pattern: square
+    spacing:
+      value: 1.0
+      unit: m
+    soil_capacity:
+      value: 80.0
+      unit: kPa
+    column_factor:
+      value: 0.9
+      unit: '1'
+    soil_factor:
+      value: 0.5
+      unit: '1'
+  expect_error: missing_input
+- id: C-9302-R2
+  title: Columns that overlap
+  kind: reject
+  source: Spacing below the diameter.
+  inputs:
+    column_type: granular
+    diameter:
+      value: 0.8
+      unit: m
+    pattern: square
+    spacing:
+      value: 0.7
+      unit: m
+    soil_capacity:
+      value: 80.0
+      unit: kPa
+    stress_ratio:
+      value: 2.0
+      unit: '1'
+  expect_error: invalid_value
+- id: C-9302-R3
+  title: Bonded columns without factors
+  kind: reject
+  source: No safe default exists.
+  inputs:
+    column_type: bonded
+    diameter:
+      value: 0.5
+      unit: m
+    pattern: square
+    spacing:
+      value: 1.0
+      unit: m
+    soil_capacity:
+      value: 80.0
+      unit: kPa
+    column_capacity:
+      value: 100.0
+      unit: kN
+  expect_error: missing_input

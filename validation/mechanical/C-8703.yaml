@@ -1,0 +1,298 @@
+calculation: mechanical/C-8703
+cases:
+- id: C-8703-V1
+  title: Six anchors, all pulled
+  kind: hand_calculation
+  source: 'N/n = 10; M·y/Σy² = 1.8e3·150/(4·150²) = 3 kN: 13 kN; e_N = M/N = 30 mm.'
+  inputs:
+    tension:
+      value: 60.0
+      unit: kN
+    moment:
+      value: 1.8
+      unit: kN*m
+    rows:
+    - y:
+        value: -150.0
+        unit: mm
+      count:
+        value: 2.0
+        unit: '1'
+    - y:
+        value: 0.0
+        unit: mm
+      count:
+        value: 2.0
+        unit: '1'
+    - y:
+        value: 150.0
+        unit: mm
+      count:
+        value: 2.0
+        unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      highest_tension:
+        value: 13.0
+        unit: kN
+        rel_tol: 1.0e-06
+      group_tension:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+      state:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      compression:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      tension_count:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-8703-V2
+  title: Lower row pressed
+  kind: hand_calculation
+  source: (20·0.15 + 12)·300/(2·(150² + 300²)) = 20 kN and 10 kN; N_g = 60; e_N = (20 − 10)·0.5·150·2/60 = 25 mm,
+    equation (5.2.4-2) with both anchors of a row.
+  inputs:
+    tension:
+      value: 20.0
+      unit: kN
+    moment:
+      value: 12.0
+      unit: kN*m
+    rows:
+    - y:
+        value: 0.0
+        unit: mm
+      count:
+        value: 2.0
+        unit: '1'
+    - y:
+        value: 150.0
+        unit: mm
+      count:
+        value: 2.0
+        unit: '1'
+    - y:
+        value: 300.0
+        unit: mm
+      count:
+        value: 2.0
+        unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      highest_tension:
+        value: 20.0
+        unit: kN
+        rel_tol: 1.0e-06
+      group_tension:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-06
+      state:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      compression:
+        value: 40.0
+        unit: kN
+        rel_tol: 1.0e-06
+      tension_count:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-8703-V3
+  title: Pure tension
+  kind: hand_calculation
+  source: 1.1·40/4 = 11 kN.
+  inputs:
+    tension:
+      value: 40.0
+      unit: kN
+    rows:
+    - y:
+        value: 0.0
+        unit: mm
+      count:
+        value: 2.0
+        unit: '1'
+    - y:
+        value: 200.0
+        unit: mm
+      count:
+        value: 2.0
+        unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      highest_tension:
+        value: 11.0
+        unit: kN
+        rel_tol: 1.0e-06
+      elastic_tension:
+        value: 10.0
+        unit: kN
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      group_tension:
+        value: 40.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-8703-V4
+  title: Two rows under bending
+  kind: hand_calculation
+  source: 6000/200/2 = 15 kN each in the pulled row.
+  inputs:
+    tension:
+      value: 0.0
+      unit: kN
+    moment:
+      value: 6.0
+      unit: kN*m
+    rows:
+    - y:
+        value: 0.0
+        unit: mm
+      count:
+        value: 2.0
+        unit: '1'
+    - y:
+        value: 200.0
+        unit: mm
+      count:
+        value: 2.0
+        unit: '1'
+  expect:
+    warnings:
+    - one_row_pulled
+    results:
+      highest_tension:
+        value: 15.0
+        unit: kN
+        rel_tol: 1.0e-06
+      group_tension:
+        value: 30.0
+        unit: kN
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      compression:
+        value: 30.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-8703-V5
+  title: Tension beside the centre
+  kind: hand_calculation
+  source: '30 kN at y = 120 mm in place of 100: M_c = 0.6 kN·m; 7.5 + 600/(4·100) = 9 kN.'
+  inputs:
+    tension:
+      value: 30.0
+      unit: kN
+    load_y:
+      value: 120.0
+      unit: mm
+    rows:
+    - y:
+        value: 0.0
+        unit: mm
+      count:
+        value: 2.0
+        unit: '1'
+    - y:
+        value: 200.0
+        unit: mm
+      count:
+        value: 2.0
+        unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      highest_tension:
+        value: 9.0
+        unit: kN
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      centre_y:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-8703-B1
+  title: Lower row just without load
+  kind: boundary
+  source: 'N/n = M·y/Σy²: 10 = M·100/(4·100²), M = 4 kN·m; the upper row has 20 kN.'
+  inputs:
+    tension:
+      value: 40.0
+      unit: kN
+    moment:
+      value: 4.0
+      unit: kN*m
+    rows:
+    - y:
+        value: 0.0
+        unit: mm
+      count:
+        value: 2.0
+        unit: '1'
+    - y:
+        value: 200.0
+        unit: mm
+      count:
+        value: 2.0
+        unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      highest_tension:
+        value: 20.0
+        unit: kN
+        rel_tol: 1.0e-06
+      group_tension:
+        value: 40.0
+        unit: kN
+        rel_tol: 1.0e-06
+      state:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-8703-R1
+  title: One row with a moment
+  kind: reject
+  source: No lever.
+  inputs:
+    tension:
+      value: 10.0
+      unit: kN
+    moment:
+      value: 1.0
+      unit: kN*m
+    rows:
+    - y:
+        value: 0.0
+        unit: mm
+      count:
+        value: 4.0
+        unit: '1'
+  expect_error: out_of_scope

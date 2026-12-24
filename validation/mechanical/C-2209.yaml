@@ -1,0 +1,180 @@
+calculation: mechanical/C-2209
+cases:
+- id: C-2209-V1
+  title: Sound granite
+  kind: published
+  source: 'FHWA NHI-06-089, Table 8-9: 7.7 MPa, range from 5.8 MPa.'
+  inputs:
+    method: fhwa_rock_type
+    rock_type: massive_crystalline
+    pressure:
+      value: 3000.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      allowable_pressure:
+        value: 7700.0
+        unit: kPa
+        rel_tol: 0.006
+      lower_value:
+        value: 5800.0
+        unit: kPa
+        rel_tol: 0.01
+      utilization:
+        value: 39.1601965
+        unit: percent
+        rel_tol: 1.0e-05
+- id: C-2209-V2
+  title: Limestone without cavities
+  kind: published
+  source: 'FHWA NHI-06-089, Table 8-9: 1.9 MPa, range from 1.4 MPa.'
+  inputs:
+    method: fhwa_rock_type
+    rock_type: sedimentary
+  expect:
+    no_warnings: true
+    results:
+      allowable_pressure:
+        value: 1900.0
+        unit: kPa
+        rel_tol: 0.01
+      lower_value:
+        value: 1400.0
+        unit: kPa
+        rel_tol: 0.03
+- id: C-2209-V3
+  title: RQD of 75 %
+  kind: published
+  source: 'FHWA NHI-06-089, Table 8-10: 12 MPa (240 ksf).'
+  inputs:
+    method: rqd
+    rqd:
+      value: 75.0
+      unit: percent
+    rock_strength:
+      value: 60.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      allowable_pressure:
+        value: 12000.0
+        unit: kPa
+        rel_tol: 0.05
+- id: C-2209-V4
+  title: RQD of 90 %, weak rock
+  kind: hand_calculation
+  source: 19 MPa from the table, but the rock has only 15 MPa.
+  inputs:
+    method: rqd
+    rqd:
+      value: 90.0
+      unit: percent
+    rock_strength:
+      value: 15.0
+      unit: MPa
+    pressure:
+      value: 16000.0
+      unit: kPa
+  expect:
+    warnings:
+    - rock_strength_governs
+    - pressure_too_high
+    results:
+      allowable_pressure:
+        value: 15000.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      table_value:
+        value: 19152.1036
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-2209-V5
+  title: Dense sand in Hong Kong
+  kind: published
+  source: 'Code of Practice for Foundations 2017, Table 2.1, category 4(b): 300 kPa dry, 150 kPa submerged.'
+  inputs:
+    method: hong_kong
+    hk_category: 4b
+  expect:
+    no_warnings: true
+    results:
+      allowable_pressure:
+        value: 150.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-2209-V6
+  title: Category 1(c) rock
+  kind: published
+  source: 'Table 2.1: 5000 kPa.'
+  inputs:
+    method: hong_kong
+    hk_category: 1c
+    ground_water: dry
+    pressure:
+      value: 4000.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      allowable_pressure:
+        value: 5000.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 80.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-2209-B1
+  title: Small footing on schist
+  kind: boundary
+  source: '0.6 m wide: 0.6 of the value.'
+  inputs:
+    method: fhwa_rock_type
+    rock_type: foliated_metamorphic
+    least_width:
+      value: 0.6
+      unit: m
+  expect:
+    warnings:
+    - small_footing
+    results:
+      allowable_pressure:
+        value: 2010.97088
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-2209-B2
+  title: RQD of 0
+  kind: boundary
+  source: 1 MPa.
+  inputs:
+    method: rqd
+    rqd:
+      value: 0.0
+      unit: percent
+  expect:
+    warnings:
+    - rock_strength_unknown
+    results:
+      allowable_pressure:
+        value: 957.60518
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-2209-R1
+  title: No kind of rock
+  kind: reject
+  source: rock_type is needed.
+  inputs:
+    method: fhwa_rock_type
+  expect_error: missing_input
+- id: C-2209-R2
+  title: RQD above 100 %
+  kind: reject
+  source: Not possible.
+  inputs:
+    method: rqd
+    rqd:
+      value: 110.0
+      unit: percent
+  expect_error: out_of_scope

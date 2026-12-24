@@ -1,0 +1,185 @@
+calculation: mechanical/C-3004
+cases:
+- id: C-3004-V1
+  title: 'Worked example of the standard: box foundation 64.8 m by 12.8 m'
+  kind: published
+  source: 'GB 50007-2011, commentary on 5.3.10: total rebound 21.58 mm with 108 kPa and four layers.'
+  inputs:
+    removed_pressure:
+      value: 108.0
+      unit: kPa
+    width:
+      value: 12.8
+      unit: m
+    length:
+      value: 64.8
+      unit: m
+    layers:
+    - thickness:
+        value: 1.8
+        unit: m
+      modulus:
+        value: 28.7
+        unit: MPa
+    - thickness:
+        value: 3.1
+        unit: m
+      modulus:
+        value: 22.3
+        unit: MPa
+    - thickness:
+        value: 1.0
+        unit: m
+      modulus:
+        value: 280.0
+        unit: MPa
+    - thickness:
+        value: 1.0
+        unit: m
+      modulus:
+        value: 280.0
+        unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      rebound:
+        value: 21.58
+        unit: mm
+        rel_tol: 0.01
+      calculation_depth:
+        value: 6.9
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-3004-V2
+  title: Corner of a pit, two layers
+  kind: cross_check
+  source: Point loads of Boussinesq summed over the area, then over the depth.
+  inputs:
+    removed_pressure:
+      value: 90.0
+      unit: kPa
+    width:
+      value: 10.0
+      unit: m
+    length:
+      value: 20.0
+      unit: m
+    experience_factor:
+      value: 0.8
+      unit: '1'
+    point: corner
+    layers:
+    - thickness:
+        value: 4.0
+        unit: m
+      modulus:
+        value: 20.0
+        unit: MPa
+    - thickness:
+        value: 6.0
+        unit: m
+      modulus:
+        value: 60.0
+        unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      calculated_rebound:
+        value: 6.49098853
+        unit: mm
+        rel_tol: 0.0001
+      rebound:
+        value: 5.19279082
+        unit: mm
+        rel_tol: 0.0001
+      mean_modulus:
+        value: 32.4474264
+        unit: MPa
+        rel_tol: 0.0001
+      stress_at_bottom:
+        value: 17.9946965
+        unit: kPa
+        rel_tol: 0.0001
+- id: C-3004-V3
+  title: Middle of the short side
+  kind: cross_check
+  source: Point loads of Boussinesq summed over the area, then over the depth.
+  inputs:
+    removed_pressure:
+      value: 100.0
+      unit: kPa
+    width:
+      value: 10.0
+      unit: m
+    length:
+      value: 20.0
+      unit: m
+    point: middle_of_width
+    layers:
+    - thickness:
+        value: 6.0
+        unit: m
+      modulus:
+        value: 30.0
+        unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      rebound:
+        value: 9.1479488
+        unit: mm
+        rel_tol: 0.0001
+- id: C-3004-B1
+  title: Very wide pit, thin layer
+  kind: boundary
+  source: 'The stress hardly drops: s = p·h/E = 100·1/50.'
+  inputs:
+    removed_pressure:
+      value: 100.0
+      unit: kPa
+    width:
+      value: 500.0
+      unit: m
+    length:
+      value: 500.0
+      unit: m
+    layers:
+    - thickness:
+        value: 1.0
+        unit: m
+      modulus:
+        value: 50.0
+        unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      rebound:
+        value: 2.0
+        unit: mm
+        rel_tol: 0.0001
+      stress_at_bottom:
+        value: 100.0
+        unit: kPa
+        rel_tol: 0.0001
+- id: C-3004-R1
+  title: No weight removed
+  kind: reject
+  source: The removed pressure must be positive.
+  inputs:
+    removed_pressure:
+      value: 0.0
+      unit: kPa
+    width:
+      value: 10.0
+      unit: m
+    length:
+      value: 20.0
+      unit: m
+    layers:
+    - thickness:
+        value: 1.0
+        unit: m
+      modulus:
+        value: 50.0
+        unit: MPa
+  expect_error: out_of_scope

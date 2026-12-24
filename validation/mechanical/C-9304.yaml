@@ -1,0 +1,315 @@
+calculation: mechanical/C-9304
+cases:
+- id: C-9304-V1
+  title: Raft on columns that end inside a layer
+  kind: cross_check
+  source: The stress over the modulus is summed over 400 000 slices; above 10 m the modulus counts 1.8 times.
+  inputs:
+    pressure:
+      value: 120.0
+      unit: kPa
+    width:
+      value: 12.0
+      unit: m
+    length:
+      value: 20.0
+      unit: m
+    layers:
+    - thickness:
+        value: 3.0
+        unit: m
+      modulus:
+        value: 5.0
+        unit: MPa
+    - thickness:
+        value: 5.0
+        unit: m
+      modulus:
+        value: 7.0
+        unit: MPa
+    - thickness:
+        value: 12.0
+        unit: m
+      modulus:
+        value: 12.0
+        unit: MPa
+    treated_depth:
+      value: 10.0
+      unit: m
+    composite_capacity:
+      value: 270.0
+      unit: kPa
+    natural_capacity:
+      value: 150.0
+      unit: kPa
+    bottom: rock
+  expect:
+    no_warnings: true
+    results:
+      modulus_ratio:
+        value: 1.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      calculated_settlement:
+        value: 120.429656
+        unit: mm
+        rel_tol: 1.0e-05
+      mean_modulus:
+        value: 11.7404332
+        unit: MPa
+        rel_tol: 1.0e-05
+      used_factor:
+        value: 0.522233755
+        unit: '1'
+        rel_tol: 1.0e-05
+      settlement:
+        value: 62.8924315
+        unit: mm
+        rel_tol: 2.0e-05
+      untreated_settlement:
+        value: 188.380447
+        unit: mm
+        rel_tol: 1.0e-05
+- id: C-9304-X2
+  title: Corner with a local factor
+  kind: cross_check
+  source: Slices as before; the factor is given.
+  inputs:
+    pressure:
+      value: 150.0
+      unit: kPa
+    width:
+      value: 3.0
+      unit: m
+    length:
+      value: 4.0
+      unit: m
+    layers:
+    - thickness:
+        value: 2.0
+        unit: m
+      modulus:
+        value: 6.0
+        unit: MPa
+    - thickness:
+        value: 10.0
+        unit: m
+      modulus:
+        value: 9.0
+        unit: MPa
+    treated_depth:
+      value: 4.0
+      unit: m
+    composite_capacity:
+      value: 200.0
+      unit: kPa
+    natural_capacity:
+      value: 100.0
+      unit: kPa
+    point: corner
+    experience_factor:
+      value: 0.6
+      unit: '1'
+    bottom: rock
+  expect:
+    no_warnings: true
+    results:
+      calculated_settlement:
+        value: 19.4111386
+        unit: mm
+        rel_tol: 1.0e-05
+      settlement:
+        value: 11.6466832
+        unit: mm
+        rel_tol: 1.0e-05
+- id: C-9304-B1
+  title: Columns that do not help
+  kind: boundary
+  source: The ratio is 1, so nothing changes.
+  inputs:
+    pressure:
+      value: 150.0
+      unit: kPa
+    width:
+      value: 3.0
+      unit: m
+    length:
+      value: 4.0
+      unit: m
+    layers:
+    - thickness:
+        value: 2.0
+        unit: m
+      modulus:
+        value: 6.0
+        unit: MPa
+    - thickness:
+        value: 10.0
+        unit: m
+      modulus:
+        value: 9.0
+        unit: MPa
+    treated_depth:
+      value: 4.0
+      unit: m
+    composite_capacity:
+      value: 100.0
+      unit: kPa
+    natural_capacity:
+      value: 100.0
+      unit: kPa
+    bottom: rock
+  expect:
+    no_warnings: true
+    results:
+      modulus_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      calculated_settlement:
+        value: 70.9225458
+        unit: mm
+        rel_tol: 1.0e-05
+      untreated_settlement:
+        value: 70.9225458
+        unit: mm
+        rel_tol: 1.0e-05
+- id: C-9304-B2
+  title: Stiff ground
+  kind: boundary
+  source: 'The mean modulus is above 35 MPa: ψ stays at 0.2.'
+  inputs:
+    pressure:
+      value: 150.0
+      unit: kPa
+    width:
+      value: 3.0
+      unit: m
+    length:
+      value: 4.0
+      unit: m
+    layers:
+    - thickness:
+        value: 12.0
+        unit: m
+      modulus:
+        value: 30.0
+        unit: MPa
+    treated_depth:
+      value: 10.0
+      unit: m
+    composite_capacity:
+      value: 300.0
+      unit: kPa
+    natural_capacity:
+      value: 150.0
+      unit: kPa
+    bottom: rock
+  expect:
+    warnings:
+    - modulus_outside_table
+    results:
+      used_factor:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-9304-B3
+  title: Layers end too early
+  kind: boundary
+  source: The last slice gives far more than 2.5 %.
+  inputs:
+    pressure:
+      value: 150.0
+      unit: kPa
+    width:
+      value: 10.0
+      unit: m
+    length:
+      value: 10.0
+      unit: m
+    layers:
+    - thickness:
+        value: 6.0
+        unit: m
+      modulus:
+        value: 5.0
+        unit: MPa
+    treated_depth:
+      value: 4.0
+      unit: m
+    composite_capacity:
+      value: 200.0
+      unit: kPa
+    natural_capacity:
+      value: 100.0
+      unit: kPa
+  expect:
+    warnings:
+    - layers_too_shallow
+    results:
+      calculation_depth:
+        value: 6.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-9304-R1
+  title: No soil below the columns
+  kind: reject
+  source: The layers must reach deeper than the columns.
+  inputs:
+    pressure:
+      value: 150.0
+      unit: kPa
+    width:
+      value: 3.0
+      unit: m
+    length:
+      value: 4.0
+      unit: m
+    layers:
+    - thickness:
+        value: 4.0
+        unit: m
+      modulus:
+        value: 5.0
+        unit: MPa
+    treated_depth:
+      value: 4.0
+      unit: m
+    composite_capacity:
+      value: 200.0
+      unit: kPa
+    natural_capacity:
+      value: 100.0
+      unit: kPa
+  expect_error: missing_input
+- id: C-9304-R2
+  title: Ground weaker than before
+  kind: reject
+  source: composite below natural.
+  inputs:
+    pressure:
+      value: 150.0
+      unit: kPa
+    width:
+      value: 3.0
+      unit: m
+    length:
+      value: 4.0
+      unit: m
+    layers:
+    - thickness:
+        value: 9.0
+        unit: m
+      modulus:
+        value: 5.0
+        unit: MPa
+    treated_depth:
+      value: 4.0
+      unit: m
+    composite_capacity:
+      value: 90.0
+      unit: kPa
+    natural_capacity:
+      value: 100.0
+      unit: kPa
+  expect_error: invalid_value

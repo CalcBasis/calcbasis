@@ -1,0 +1,223 @@
+calculation: mechanical/K-2010
+cases:
+- id: K-2010-V1
+  title: Web below the wheel
+  kind: cross_check
+  source: Principal stresses from a matrix eigenvalue solver, and from them σ_v = √{[(σ_1 − σ_2)² + σ_1² + σ_2²]/2}.
+  inputs:
+    points:
+    - length_stress:
+        value: 130.0
+        unit: MPa
+      cross_stress:
+        value: 0.0
+        unit: MPa
+      shear_stress:
+        value: 0.0
+        unit: MPa
+    - length_stress:
+        value: 110.0
+        unit: MPa
+      cross_stress:
+        value: -70.0
+        unit: MPa
+      shear_stress:
+        value: 40.0
+        unit: MPa
+    - length_stress:
+        value: 0.0
+        unit: MPa
+      cross_stress:
+        value: 0.0
+        unit: MPa
+      shear_stress:
+        value: 75.0
+        unit: MPa
+    yield_strength:
+      value: 235.0
+      unit: MPa
+    safety:
+      value: 1.5
+      unit: '1'
+  expect:
+    warnings:
+    - stress_too_high
+    results:
+      governing_point:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_stress:
+        value: 171.75564
+        unit: MPa
+        rel_tol: 1.0e-06
+      first_principal:
+        value: 118.488578
+        unit: MPa
+        rel_tol: 1.0e-06
+      second_principal:
+        value: -78.488578
+        unit: MPa
+        rel_tol: 1.0e-06
+      largest_shear:
+        value: 98.488578
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 156.666667
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-2010-V2
+  title: The same with an increase of 10 %
+  kind: hand_calculation
+  source: U = σ_v/(1.1·355/1.5).
+  inputs:
+    points:
+    - length_stress:
+        value: 130.0
+        unit: MPa
+      cross_stress:
+        value: 0.0
+        unit: MPa
+      shear_stress:
+        value: 0.0
+        unit: MPa
+    - length_stress:
+        value: 110.0
+        unit: MPa
+      cross_stress:
+        value: -70.0
+        unit: MPa
+      shear_stress:
+        value: 40.0
+        unit: MPa
+    - length_stress:
+        value: 0.0
+        unit: MPa
+      cross_stress:
+        value: 0.0
+        unit: MPa
+      shear_stress:
+        value: 75.0
+        unit: MPa
+    yield_strength:
+      value: 355.0
+      unit: MPa
+    safety:
+      value: 1.5
+      unit: '1'
+    combined_factor:
+      value: 1.1
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 65.975278
+        unit: percent
+        rel_tol: 1.0e-06
+      yield_safety:
+        value: 2.06688991
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-2010-V3
+  title: Two pulls
+  kind: cross_check
+  source: Both principal stresses are pulls, so half of the larger one is the largest shear stress.
+  inputs:
+    points:
+    - length_stress:
+        value: 120.0
+        unit: MPa
+      cross_stress:
+        value: 60.0
+        unit: MPa
+      shear_stress:
+        value: 30.0
+        unit: MPa
+    yield_strength:
+      value: 235.0
+      unit: MPa
+    safety:
+      value: 1.5
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      equivalent_stress:
+        value: 116.1895
+        unit: MPa
+        rel_tol: 1.0e-06
+      first_principal:
+        value: 132.426407
+        unit: MPa
+        rel_tol: 1.0e-06
+      second_principal:
+        value: 47.5735931
+        unit: MPa
+        rel_tol: 1.0e-06
+      largest_shear:
+        value: 66.2132034
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 76.5957447
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-2010-B1
+  title: Pure shear at the limit
+  kind: boundary
+  source: σ_v = √3·τ = 240/1.5 MPa for τ = 160/√3 MPa.
+  inputs:
+    points:
+    - length_stress:
+        value: 0.0
+        unit: MPa
+      cross_stress:
+        value: 0.0
+        unit: MPa
+      shear_stress:
+        value: 92.3760430703
+        unit: MPa
+    yield_strength:
+      value: 240.0
+      unit: MPa
+    safety:
+      value: 1.5
+      unit: '1'
+  expect:
+    results:
+      equivalent_stress:
+        value: 160.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      first_principal:
+        value: 92.3760431
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-2010-R1
+  title: No yield strength
+  kind: reject
+  source: The yield strength must be above zero.
+  inputs:
+    points:
+    - length_stress:
+        value: 100.0
+        unit: MPa
+      cross_stress:
+        value: 0.0
+        unit: MPa
+      shear_stress:
+        value: 0.0
+        unit: MPa
+    yield_strength:
+      value: 0.0
+      unit: MPa
+    safety:
+      value: 1.5
+      unit: '1'
+  expect_error: out_of_scope

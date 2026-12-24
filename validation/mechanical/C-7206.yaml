@@ -1,0 +1,259 @@
+calculation: mechanical/C-7206
+cases:
+- id: C-7206-V1
+  title: Class A with prestress
+  kind: hand_calculation
+  source: 300 kN on 31 416 mm² against 10 MPa.
+  inputs:
+    design_class: A
+    anchor_diameter:
+      value: 200.0
+      unit: mm
+    service_load:
+      value: 300.0
+      unit: kN
+    prestress:
+      value: 10.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      grout_stress:
+        value: 9.54929659
+        unit: MPa
+        rel_tol: 1.0e-06
+      net_stress:
+        value: -0.450703414
+        unit: MPa
+        rel_tol: 1.0e-06
+      least_prestress:
+        value: 9.54929659
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 95.4929659
+        unit: percent
+        rel_tol: 1.0e-06
+      protection_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      protection_layers:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-7206-V2
+  title: Class B, too little prestress
+  kind: hand_calculation
+  source: 9.55 MPa against 6 + 2.01.
+  inputs:
+    design_class: B
+    anchor_diameter:
+      value: 200.0
+      unit: mm
+    service_load:
+      value: 300.0
+      unit: kN
+    prestress:
+      value: 6.0
+      unit: MPa
+    grout_strength:
+      value: 2.01
+      unit: MPa
+  expect:
+    warnings:
+    - may_crack
+    results:
+      utilization:
+        value: 119.217186
+        unit: percent
+        rel_tol: 1.0e-06
+      least_prestress:
+        value: 7.53929659
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: C-7206-V3
+  title: Class C with three bars of 28 mm
+  kind: hand_calculation
+  source: σ_s = 350 kN/1847 mm² = 189.5 MPa, ρ_te = 7.26 %.
+  inputs:
+    design_class: C
+    anchor_diameter:
+      value: 180.0
+      unit: mm
+    service_load:
+      value: 350.0
+      unit: kN
+    grout_strength:
+      value: 2.01
+      unit: MPa
+    bar_count:
+      value: 3.0
+      unit: '1'
+    bar_diameter:
+      value: 28.0
+      unit: mm
+    cover:
+      value: 40.0
+      unit: mm
+  expect:
+    warnings:
+    - cracks_too_wide
+    results:
+      steel_stress:
+        value: 189.47017
+        unit: MPa
+        rel_tol: 1.0e-06
+      effective_ratio:
+        value: 7.25925926
+        unit: percent
+        rel_tol: 1.0e-06
+      strain_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      crack_width:
+        value: 0.273324254
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 136.662127
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-7206-V4
+  title: Class C, temporary anchor
+  kind: hand_calculation
+  source: Two bars of 22 mm with 80 kN.
+  inputs:
+    design_class: C
+    anchor_diameter:
+      value: 150.0
+      unit: mm
+    service_load:
+      value: 80.0
+      unit: kN
+    grout_strength:
+      value: 2.01
+      unit: MPa
+    bar_count:
+      value: 2.0
+      unit: '1'
+    bar_diameter:
+      value: 22.0
+      unit: mm
+    cover:
+      value: 30.0
+      unit: mm
+    use: temporary
+  expect:
+    no_warnings: true
+    results:
+      crack_width:
+        value: 0.112854307
+        unit: mm
+        rel_tol: 1.0e-06
+      protection_class:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      protection_layers:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-7206-B1
+  title: Prestress equal to the pull
+  kind: boundary
+  source: Class A is just met.
+  inputs:
+    design_class: A
+    anchor_diameter:
+      value: 200.0
+      unit: mm
+    service_load:
+      value: 314.159265359
+      unit: kN
+    prestress:
+      value: 10.0
+      unit: MPa
+    ground: harmless
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      net_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      protection_class:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-7206-R1
+  title: Class A without prestress
+  kind: reject
+  source: prestress is missing.
+  inputs:
+    design_class: A
+    anchor_diameter:
+      value: 200.0
+      unit: mm
+    service_load:
+      value: 300.0
+      unit: kN
+  expect_error: missing_input
+- id: C-7206-R2
+  title: Class C with prestress
+  kind: reject
+  source: The formula is for anchors without prestress.
+  inputs:
+    design_class: C
+    anchor_diameter:
+      value: 200.0
+      unit: mm
+    service_load:
+      value: 300.0
+      unit: kN
+    prestress:
+      value: 5.0
+      unit: MPa
+    grout_strength:
+      value: 2.01
+      unit: MPa
+    bar_count:
+      value: 3.0
+      unit: '1'
+    bar_diameter:
+      value: 28.0
+      unit: mm
+    cover:
+      value: 40.0
+      unit: mm
+  expect_error: invalid_value
+- id: C-7206-R3
+  title: Bars fill the hole
+  kind: reject
+  source: Six bars of 40 mm in 100 mm.
+  inputs:
+    design_class: C
+    anchor_diameter:
+      value: 100.0
+      unit: mm
+    service_load:
+      value: 300.0
+      unit: kN
+    grout_strength:
+      value: 2.01
+      unit: MPa
+    bar_count:
+      value: 6.0
+      unit: '1'
+    bar_diameter:
+      value: 40.0
+      unit: mm
+    cover:
+      value: 20.0
+      unit: mm
+  expect_error: invalid_value

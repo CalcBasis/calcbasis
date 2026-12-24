@@ -1,0 +1,385 @@
+calculation: mechanical/C-6902
+cases:
+- id: C-6902-V1
+  title: Factor m from a lateral test, long pile
+  kind: cross_check
+  source: Movement worked out first with m = 8 MN/m4 at 100 kN; the calculation must find 8 again.
+  inputs:
+    test: lateral
+    readings:
+    - load:
+        value: 50.0
+        unit: kN
+      movement:
+        value: 2.66750459123
+        unit: mm
+    - load:
+        value: 100.0
+        unit: kN
+      movement:
+        value: 8.0025137737
+        unit: mm
+    - load:
+        value: 150.0
+        unit: kN
+      movement:
+        value: 24.0075413211
+        unit: mm
+    rigidity:
+      value: 120.0
+      unit: MN*m**2
+    pile_size:
+      value: 0.8
+      unit: m
+    pile_length:
+      value: 20.0
+      unit: m
+    allowed_movement:
+      value: 8.0025137737
+      unit: mm
+    cracks_allowed: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      growth_factor:
+        value: 8.0
+        unit: MN/m**4
+        rel_tol: 1.0e-06
+      deformation_factor:
+        value: 0.633461222
+        unit: 1/m
+        rel_tol: 1.0e-06
+      shift_factor:
+        value: 2.441
+        unit: '1'
+        rel_tol: 1.0e-06
+      characteristic_value:
+        value: 75.0
+        unit: kN
+        rel_tol: 1.0e-06
+      working_width:
+        value: 1.53
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-6902-V2
+  title: Short stiff pile, governed by its crack
+  kind: cross_check
+  source: The same way with m = 5; α·h lies between two rows.
+  inputs:
+    test: lateral
+    readings:
+    - load:
+        value: 150.0
+        unit: kN
+      movement:
+        value: 3.09771427417
+        unit: mm
+    - load:
+        value: 300.0
+        unit: kN
+      movement:
+        value: 12.3908570967
+        unit: mm
+    - load:
+        value: 450.0
+        unit: kN
+      movement:
+        value: 37.17257129
+        unit: mm
+    rigidity:
+      value: 900.0
+      unit: MN*m**2
+    pile_size:
+      value: 1.2
+      unit: m
+    pile_length:
+      value: 9.0
+      unit: m
+    allowed_movement:
+      value: 12.3908570967
+      unit: mm
+    cracking_load:
+      value: 250.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      growth_factor:
+        value: 5.0
+        unit: MN/m**4
+        rel_tol: 1.0e-05
+      reduced_length:
+        value: 3.65191824
+        unit: '1'
+        rel_tol: 1.0e-05
+      shift_factor:
+        value: 2.48346597
+        unit: '1'
+        rel_tol: 1.0e-05
+      characteristic_value:
+        value: 187.5
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6902-V3
+  title: Uplift with a steep rise
+  kind: hand_calculation
+  source: '9 → 40 mm after a step of 4 mm: 800 kN, half of it 400, crack at 350.'
+  inputs:
+    test: uplift
+    readings:
+    - load:
+        value: 400.0
+        unit: kN
+      movement:
+        value: 2.0
+        unit: mm
+    - load:
+        value: 600.0
+        unit: kN
+      movement:
+        value: 5.0
+        unit: mm
+    - load:
+        value: 800.0
+        unit: kN
+      movement:
+        value: 9.0
+        unit: mm
+    - load:
+        value: 1000.0
+        unit: kN
+      movement:
+        value: 40.0
+        unit: mm
+    cracking_load:
+      value: 350.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      ultimate_load:
+        value: 800.0
+        unit: kN
+        rel_tol: 1.0e-06
+      characteristic_value:
+        value: 350.0
+        unit: kN
+        rel_tol: 1.0e-06
+      criterion:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6902-V4
+  title: Uplift limited by the bars
+  kind: hand_calculation
+  source: Bars reach their strength at 700 kN.
+  inputs:
+    test: uplift
+    readings:
+    - load:
+        value: 400.0
+        unit: kN
+      movement:
+        value: 2.0
+        unit: mm
+    - load:
+        value: 600.0
+        unit: kN
+      movement:
+        value: 5.0
+        unit: mm
+    - load:
+        value: 800.0
+        unit: kN
+      movement:
+        value: 9.0
+        unit: mm
+    - load:
+        value: 1000.0
+        unit: kN
+      movement:
+        value: 40.0
+        unit: mm
+    bar_strength:
+      value: 700.0
+      unit: kN
+    cracks_allowed: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      ultimate_load:
+        value: 700.0
+        unit: kN
+        rel_tol: 1.0e-06
+      characteristic_value:
+        value: 350.0
+        unit: kN
+        rel_tol: 1.0e-06
+      criterion:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6902-B1
+  title: 'Little steel: the critical load decides'
+  kind: boundary
+  source: 0.5 % of steel although cracks are allowed.
+  inputs:
+    test: lateral
+    readings:
+    - load:
+        value: 20.0
+        unit: kN
+      movement:
+        value: 1.0
+        unit: mm
+    - load:
+        value: 40.0
+        unit: kN
+      movement:
+        value: 3.0
+        unit: mm
+    - load:
+        value: 60.0
+        unit: kN
+      movement:
+        value: 7.0
+        unit: mm
+    - load:
+        value: 80.0
+        unit: kN
+      movement:
+        value: 14.0
+        unit: mm
+    rigidity:
+      value: 100.0
+      unit: MN*m**2
+    pile_size:
+      value: 0.6
+      unit: m
+    pile_length:
+      value: 12.0
+      unit: m
+    cracks_allowed: 'yes'
+    steel_ratio:
+      value: 0.5
+      unit: percent
+    cracking_load:
+      value: 40.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      characteristic_value:
+        value: 30.0
+        unit: kN
+        rel_tol: 1.0e-06
+      load_at_limit:
+        value: 55.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6902-B2
+  title: Pulled out by more than 100 mm
+  kind: boundary
+  source: No steep step, but 110 mm at 1000 kN.
+  inputs:
+    test: uplift
+    readings:
+    - load:
+        value: 400.0
+        unit: kN
+      movement:
+        value: 20.0
+        unit: mm
+    - load:
+        value: 600.0
+        unit: kN
+      movement:
+        value: 45.0
+        unit: mm
+    - load:
+        value: 800.0
+        unit: kN
+      movement:
+        value: 75.0
+        unit: mm
+    - load:
+        value: 1000.0
+        unit: kN
+      movement:
+        value: 110.0
+        unit: mm
+    cracks_allowed: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      ultimate_load:
+        value: 800.0
+        unit: kN
+        rel_tol: 1.0e-06
+      criterion:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6902-R1
+  title: Very short pile
+  kind: reject
+  source: α·h below 2.4.
+  inputs:
+    test: lateral
+    readings:
+    - load:
+        value: 20.0
+        unit: kN
+      movement:
+        value: 1.0
+        unit: mm
+    - load:
+        value: 40.0
+        unit: kN
+      movement:
+        value: 3.0
+        unit: mm
+    - load:
+        value: 60.0
+        unit: kN
+      movement:
+        value: 7.0
+        unit: mm
+    rigidity:
+      value: 2000.0
+      unit: MN*m**2
+    pile_size:
+      value: 1.0
+      unit: m
+    pile_length:
+      value: 4.0
+      unit: m
+    cracks_allowed: 'yes'
+  expect_error: out_of_scope
+- id: C-6902-R2
+  title: Lateral test without the pile
+  kind: reject
+  source: EI is missing.
+  inputs:
+    test: lateral
+    readings:
+    - load:
+        value: 20.0
+        unit: kN
+      movement:
+        value: 1.0
+        unit: mm
+    - load:
+        value: 40.0
+        unit: kN
+      movement:
+        value: 3.0
+        unit: mm
+    - load:
+        value: 60.0
+        unit: kN
+      movement:
+        value: 7.0
+        unit: mm
+    cracks_allowed: 'yes'
+  expect_error: missing_input

@@ -1,0 +1,116 @@
+calculation: mechanical/C-8104
+cases:
+- id: C-8104-V1
+  title: Both orders
+  kind: hand_calculation
+  source: '30 and 40 µm: 50 µm; the velocities 30·ω and 80·ω.'
+  inputs:
+    speed:
+      value: 600.0
+      unit: rpm
+    first_order:
+    - displacement:
+        value: 18.0
+        unit: um
+    - displacement:
+        value: 12.0
+        unit: um
+    second_order:
+    - displacement:
+        value: 25.0
+        unit: um
+    - displacement:
+        value: 15.0
+        unit: um
+  expect:
+    no_warnings: true
+    results:
+      displacement:
+        value: 50.0
+        unit: um
+        rel_tol: 1.0e-06
+      velocity:
+        value: 5.36835588
+        unit: mm/s
+        rel_tol: 1.0e-06
+      first_sum:
+        value: 30.0
+        unit: um
+        rel_tol: 1.0e-06
+      second_sum:
+        value: 40.0
+        unit: um
+        rel_tol: 1.0e-06
+      largest_displacement:
+        value: 70.0
+        unit: um
+        rel_tol: 1.0e-06
+      largest_velocity:
+        value: 6.91150384
+        unit: mm/s
+        rel_tol: 1.0e-06
+- id: C-8104-V2
+  title: Bound of the velocity in time
+  kind: cross_check
+  source: Largest value of ω·(60·cos t + 2·20·cos 2t) over one turn.
+  inputs:
+    speed:
+      value: 300.0
+      unit: rpm
+    first_order:
+    - displacement:
+        value: 60.0
+        unit: um
+    second_order:
+    - displacement:
+        value: 20.0
+        unit: um
+  expect:
+    no_warnings: true
+    results:
+      largest_velocity:
+        value: 3.14159265
+        unit: mm/s
+        rel_tol: 1.0e-06
+      displacement:
+        value: 63.2455532
+        unit: um
+        rel_tol: 1.0e-06
+- id: C-8104-B1
+  title: First order alone
+  kind: boundary
+  source: The sum of the parts.
+  inputs:
+    speed:
+      value: 600.0
+      unit: rpm
+    first_order:
+    - displacement:
+        value: 10.0
+        unit: um
+    - displacement:
+        value: 20.0
+        unit: um
+    - displacement:
+        value: 30.0
+        unit: um
+  expect:
+    no_warnings: true
+    results:
+      displacement:
+        value: 60.0
+        unit: um
+        rel_tol: 1.0e-06
+      velocity:
+        value: 3.76991118
+        unit: mm/s
+        rel_tol: 1.0e-06
+- id: C-8104-R1
+  title: Nothing to add
+  kind: reject
+  source: Both tables are missing.
+  inputs:
+    speed:
+      value: 600.0
+      unit: rpm
+  expect_error: missing_input

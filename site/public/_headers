@@ -1,9 +1,14 @@
+# Content-Security-Policy: scripts are the site's own files, the one inline script in Base.astro (by hash) and the
+# Cloudflare Web Analytics beacon, which Cloudflare adds at the edge and which reports to /cdn-cgi/rum on this site.
+# KaTeX positions symbols with style attributes, hence style-src-attr; browsers that do not know that directive use
+# style-src. One KaTeX font is a data: address. scripts/check-site.mjs checks every page against the policy.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Strict-Transport-Security: max-age=31536000
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Content-Security-Policy: default-src 'none'; script-src 'self' 'sha256-1KexuLaNVIObeUrmBml5tgFXsjdhLFcT+v9Ummy5WL4=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; style-src-elem 'self'; style-src-attr 'unsafe-inline'; font-src 'self' data:; img-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests
 
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable

@@ -1,0 +1,15 @@
+---
+/** Pit where a falling weight breaks scrap iron, section. Slots: G0, H, hf, G, Kz, uz. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 326" role="img" aria-label="A heavy ball falls into a pit onto scrap iron. A thick layer of iron lies below the scrap.">
+  <Defs />
+  <rect x="10" y="150" width="420" height="170" fill="#efe6d5" /><path d="M10 150 H430" fill="none" stroke="#5c4a1e" stroke-width="2" /><path d="M104 130 H140 V262 H300 V130 H336 V292 H104 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="140" y="212" width="160" height="50" fill="#9aa8af" stroke="#3a4a52" stroke-width="1.8" /><path d="M140 229 H300 M140 245 H300 M190 212 V229 M250 212 V229 M220 229 V245 M170 245 V262 M270 245 V262" stroke="#3a4a52" stroke-width="1.1" />
+  <path d="M150 212 L166 194 L182 206 L196 188 L214 204 L232 190 L250 206 L268 192 L290 212 Z" fill="#c79a5b" stroke="#7a5520" stroke-width="1.6" /><circle cx="220" cy="34" r="20" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" />
+  {l.G0 && <line x1="220" y1="58" x2="220" y2="110" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}{l.Kz && <g><path d="M140 292 V296 L147 297.5 L133 300.5 L147 303.5 L133 306.5 L147 309.5 L133 312.5 L140 314 V318" fill="none" stroke="#3a4a52" stroke-width="2" /><path d="M220 292 V296 L227 297.5 L213 300.5 L227 303.5 L213 306.5 L227 309.5 L213 312.5 L220 314 V318" fill="none" stroke="#3a4a52" stroke-width="2" /><path d="M300 292 V296 L307 297.5 L293 300.5 L307 303.5 L293 306.5 L307 309.5 L293 312.5 L300 314 V318" fill="none" stroke="#3a4a52" stroke-width="2" /></g>}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.H && <g><path d="M242 34 H64 M150 196 H64" stroke-dasharray="4 4" /><line x1="74" y1="36" x2="74" y2="194" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.hf && <g><path d="M340 212 H378 M340 262 H378" stroke="none" /><path d="M300 212 H376 M336 262 H376" /><line x1="366" y1="214" x2="366" y2="260" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.uz && <g><path d="M400 270 V300" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.H} x={56} y={120} /><Sym s={l.hf} x={386} y={242} /></g><g class="sym load"><Sym s={l.G0} x={254} y={90} /><Sym s={l.G} x={120} y={222} /><Sym s={l.Kz} x={256} y={312} /><Sym s={l.uz} x={414} y={290} /></g>
+</svg>

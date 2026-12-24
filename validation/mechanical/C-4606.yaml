@@ -1,0 +1,360 @@
+calculation: mechanical/C-4606
+cases:
+- id: C-4606-V1
+  title: Cone under 800 kN
+  kind: hand_calculation
+  source: 'Column cut: the load outside r₁, 800·(1 − 1/36) kN, over 2π·r₁·cos α. Ring at the edge: p·r₂/cos α.'
+  inputs:
+    shape: cone
+    axial_load:
+      value: 800.0
+      unit: kN
+    reach:
+      value: 1.5
+      unit: m
+    rise:
+      value: 1.2
+      unit: m
+    column_radius:
+      value: 0.25
+      unit: m
+    thickness:
+      value: 0.2
+      unit: m
+    steel_stress:
+      value: 230.0
+      unit: MPa
+    concrete_strength:
+      value: 11.9
+      unit: MPa
+    allowed_pressure:
+      value: 150.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      contact_pressure:
+        value: 113.176848
+        unit: kPa
+        rel_tol: 1.0e-06
+      meridian_force:
+        value: 792.624679
+        unit: kN/m
+        rel_tol: 1.0e-06
+      hoop_force:
+        value: 271.757033
+        unit: kN/m
+        rel_tol: 1.0e-06
+      steel_area:
+        value: 1181.55232
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      concrete_stress:
+        value: 3.9631234
+        unit: MPa
+        rel_tol: 1.0e-06
+      soil_utilization:
+        value: 75.4512323
+        unit: percent
+        rel_tol: 1.0e-06
+      rise_ratio:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-4606-V2
+  title: Same cone with vertical pressure
+  kind: hand_calculation
+  source: Only p·sin²α acts square to the shell, so the ring force falls by sin²α.
+  inputs:
+    shape: cone
+    pressure_kind: vertical
+    axial_load:
+      value: 800.0
+      unit: kN
+    reach:
+      value: 1.5
+      unit: m
+    rise:
+      value: 1.2
+      unit: m
+    column_radius:
+      value: 0.25
+      unit: m
+    thickness:
+      value: 0.2
+      unit: m
+    steel_stress:
+      value: 230.0
+      unit: MPa
+  expect:
+    warnings:
+    - minimum_steel_governs
+    results:
+      hoop_force:
+        value: 165.705508
+        unit: kN/m
+        rel_tol: 1.0e-06
+      meridian_force:
+        value: 792.624679
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: C-4606-V3
+  title: Ultimate load of the cone
+  kind: cross_check
+  source: 'Work of a cone that turns about a hinge at the column: rings, ring beam and hinge against the soil pressure.'
+  inputs:
+    shape: cone
+    axial_load:
+      value: 800.0
+      unit: kN
+    reach:
+      value: 1.5
+      unit: m
+    rise:
+      value: 1.2
+      unit: m
+    column_radius:
+      value: 0.25
+      unit: m
+    thickness:
+      value: 0.2
+      unit: m
+    steel_stress:
+      value: 230.0
+      unit: MPa
+    tension_strength:
+      value: 300.0
+      unit: kN/m
+    edge_strength:
+      value: 60.0
+      unit: kN
+    hinge_moment:
+      value: 20.0
+      unit: kN*m/m
+  expect:
+    no_warnings: true
+    results:
+      ultimate_load:
+        value: 1553.82834
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-4606-V4
+  title: Cone with a moment of 100 kN·m
+  kind: cross_check
+  source: The moment of the linear pressure about the level of the cut, over π·r₁²·cos α, added to the central force.
+  inputs:
+    shape: cone
+    axial_load:
+      value: 800.0
+      unit: kN
+    moment:
+      value: 100.0
+      unit: kN*m
+    reach:
+      value: 1.5
+      unit: m
+    rise:
+      value: 1.2
+      unit: m
+    column_radius:
+      value: 0.25
+      unit: m
+    thickness:
+      value: 0.2
+      unit: m
+    steel_stress:
+      value: 230.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      meridian_force:
+        value: 2013.22475
+        unit: kN/m
+        rel_tol: 1.0e-06
+      hoop_force:
+        value: 362.342711
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: C-4606-V5
+  title: Hypar 2 by 2 m, vertical pressure
+  kind: hand_calculation
+  source: 't = 150/(2·0.6) = 125 kN/m; the vertical parts of four ridge beams carry the column: 4·C·f/√(a² + f²)
+    = 8·t·f = 600 kN.'
+  inputs:
+    shape: hypar
+    pressure_kind: vertical
+    axial_load:
+      value: 600.0
+      unit: kN
+    reach:
+      value: 1.0
+      unit: m
+    rise:
+      value: 0.6
+      unit: m
+    thickness:
+      value: 0.15
+      unit: m
+    steel_stress:
+      value: 200.0
+      unit: MPa
+  expect:
+    warnings:
+    - minimum_steel_governs
+    results:
+      shell_shear:
+        value: 125.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      edge_beam_tension:
+        value: 125.0
+        unit: kN
+        rel_tol: 1.0e-06
+      ridge_compression:
+        value: 291.547595
+        unit: kN
+        rel_tol: 1.0e-06
+      steel_area:
+        value: 625.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      concrete_stress:
+        value: 0.833333333
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: C-4606-V6
+  title: Hypar with normal pressure and ultimate load
+  kind: hand_calculation
+  source: N_x = 1.5·p·∫dx/√(1/k² + a² + x²); 8·N·f + 12·N_b·f/a + 6·M_r/a = 960 + 360 + 60 = 1380 against 4·N·f
+    + 8·N_b·f/a + 8/√2·M_r/a.
+  inputs:
+    shape: hypar
+    axial_load:
+      value: 600.0
+      unit: kN
+    reach:
+      value: 1.0
+      unit: m
+    rise:
+      value: 0.6
+      unit: m
+    thickness:
+      value: 0.15
+      unit: m
+    steel_stress:
+      value: 200.0
+      unit: MPa
+    tension_strength:
+      value: 200.0
+      unit: kN/m
+    edge_strength:
+      value: 50.0
+      unit: kN
+    ridge_moment:
+      value: 10.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      shell_shear:
+        value: 163.935963
+        unit: kN/m
+        rel_tol: 1.0e-06
+      corner_direct_force:
+        value: 111.181386
+        unit: kN/m
+        rel_tol: 1.0e-06
+      steel_area:
+        value: 1375.58674
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      ultimate_load:
+        value: 776.568542
+        unit: kN
+        rel_tol: 1.0e-06
+      failure_factor:
+        value: 0.562730828
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-4606-B1
+  title: Rise equal to the radius, 150 mm shell
+  kind: boundary
+  source: f/r₂ = 1 and 150 mm are just inside the rules.
+  inputs:
+    shape: cone
+    axial_load:
+      value: 800.0
+      unit: kN
+    reach:
+      value: 1.2
+      unit: m
+    rise:
+      value: 1.2
+      unit: m
+    column_radius:
+      value: 0.2
+      unit: m
+    thickness:
+      value: 0.15
+      unit: m
+    steel_stress:
+      value: 140.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      rise_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-4606-R1
+  title: Hypar with a moment
+  kind: reject
+  source: Only a central load.
+  inputs:
+    shape: hypar
+    axial_load:
+      value: 600.0
+      unit: kN
+    moment:
+      value: 50.0
+      unit: kN*m
+    reach:
+      value: 1.0
+      unit: m
+    rise:
+      value: 0.6
+      unit: m
+    thickness:
+      value: 0.15
+      unit: m
+    steel_stress:
+      value: 140.0
+      unit: MPa
+  expect_error: out_of_scope
+- id: C-4606-R2
+  title: Column wider than the cone
+  kind: reject
+  source: r₁ > r₂.
+  inputs:
+    shape: cone
+    axial_load:
+      value: 600.0
+      unit: kN
+    reach:
+      value: 1.0
+      unit: m
+    rise:
+      value: 0.6
+      unit: m
+    column_radius:
+      value: 1.1
+      unit: m
+    thickness:
+      value: 0.15
+      unit: m
+    steel_stress:
+      value: 140.0
+      unit: MPa
+  expect_error: invalid_value

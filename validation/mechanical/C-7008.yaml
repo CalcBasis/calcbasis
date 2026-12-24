@@ -1,0 +1,325 @@
+calculation: mechanical/C-7008
+cases:
+- id: C-7008-V1
+  title: Two bored piles, l_0/h below 2
+  kind: hand_calculation
+  source: M = 2000·(2.4 − 0.6)/2; h_0 = 0.9·1200; the pressed part by bisection.
+  inputs:
+    pile_load:
+      value: 2000.0
+      unit: kN
+    spacing:
+      value: 2.4
+      unit: m
+    pile_size:
+      value: 0.8
+      unit: m
+    column_x:
+      value: 0.6
+      unit: m
+    height:
+      value: 1200.0
+      unit: mm
+    cap_width:
+      value: 1.2
+      unit: m
+    concrete: C30
+    vertical_steel:
+      value: 1800.0
+      unit: mm**2/m
+    side_steel:
+      value: 2400.0
+      unit: mm**2/m
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 1800.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      span:
+        value: 2.024
+        unit: m
+        rel_tol: 1.0e-06
+      lever_arm:
+        value: 843.1776
+        unit: mm
+        rel_tol: 1.0e-06
+      steel_area:
+        value: 5929.9488
+        unit: mm**2
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 2594.592
+        unit: kN
+        rel_tol: 1.0e-06
+      vertical_shear:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      side_shear:
+        value: 466.56
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_limit:
+        value: 3706.56
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 65.3348805
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-7008-V2
+  title: Longer cap with ties and side bars
+  kind: hand_calculation
+  source: 'l_0/h = 2.898: all three parts of the shear strength.'
+  inputs:
+    pile_load:
+      value: 800.0
+      unit: kN
+    spacing:
+      value: 3.0
+      unit: m
+    pile_size:
+      value: 0.6
+      unit: m
+    column_x:
+      value: 0.6
+      unit: m
+    height:
+      value: 1000.0
+      unit: mm
+    cap_width:
+      value: 1.0
+      unit: m
+    concrete: C25
+    tie_strength:
+      value: 300.0
+      unit: MPa
+    vertical_steel:
+      value: 1500.0
+      unit: mm**2/m
+    side_steel:
+      value: 2000.0
+      unit: mm**2/m
+  expect:
+    no_warnings: true
+    results:
+      span_ratio:
+        value: 2.898
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_span_ratio:
+        value: 1.06666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      lever_arm:
+        value: 741.8952
+        unit: mm
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 967.862903
+        unit: kN
+        rel_tol: 1.0e-06
+      vertical_shear:
+        value: 121.23
+        unit: kN
+        rel_tol: 1.0e-06
+      side_shear:
+        value: 189.18
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_capacity:
+        value: 1278.2729
+        unit: kN
+        rel_tol: 1.0e-06
+      steel_area:
+        value: 3594.39806
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: C-7008-V3
+  title: Very high and thin cap
+  kind: hand_calculation
+  source: 'l_0 < h: z = 0.6·l_0. h_0/b = 1620/300 = 5.4 lowers the limit: (12 − 2.1)/60. Square piles.'
+  inputs:
+    pile_load:
+      value: 900.0
+      unit: kN
+    spacing:
+      value: 1.8
+      unit: m
+    pile_shape: square
+    pile_size:
+      value: 0.4
+      unit: m
+    column_x:
+      value: 0.4
+      unit: m
+    height:
+      value: 1800.0
+      unit: mm
+    cap_width:
+      value: 0.3
+      unit: m
+    concrete: C30
+  expect:
+    warnings:
+    - little_vertical_steel
+    - little_side_steel
+    results:
+      lever_arm:
+        value: 966.0
+        unit: mm
+        rel_tol: 1.0e-06
+      steel_by_moment:
+        value: 1811.5942
+        unit: mm**2
+        rel_tol: 1.0e-06
+      minimum_steel:
+        value: 1080.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_area:
+        value: 1811.5942
+        unit: mm**2
+        rel_tol: 1.0e-06
+      shear_limit:
+        value: 1146.717
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-7008-V4
+  title: Heavy load on a narrow cap
+  kind: hand_calculation
+  source: The pressed part is higher than 0.2·h_0; the strength against shear is exceeded.
+  inputs:
+    pile_load:
+      value: 3500.0
+      unit: kN
+    spacing:
+      value: 2.4
+      unit: m
+    pile_size:
+      value: 0.8
+      unit: m
+    column_x:
+      value: 0.6
+      unit: m
+    height:
+      value: 1200.0
+      unit: mm
+    cap_width:
+      value: 0.6
+      unit: m
+    concrete: C30
+  expect:
+    warnings:
+    - shear_exceeded
+    results:
+      lever_arm:
+        value: 713.770086
+        unit: mm
+        rel_tol: 1.0e-06
+      steel_area:
+        value: 12258.8494
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: C-7008-B1
+  title: Span of twice the height
+  kind: boundary
+  source: '1.15·(2.4 − 0.4) = 2.3 m on 1150 mm: h_0 = 0.9·h and λ = 0.25.'
+  inputs:
+    pile_load:
+      value: 100.0
+      unit: kN
+    spacing:
+      value: 2.4
+      unit: m
+    pile_shape: square
+    pile_size:
+      value: 0.4
+      unit: m
+    column_x:
+      value: 0.4
+      unit: m
+    height:
+      value: 1150.0
+      unit: mm
+    cap_width:
+      value: 0.6
+      unit: m
+    concrete: C30
+    steel: HRB500
+  expect:
+    warnings:
+    - minimum_steel_governs
+    results:
+      span_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 1035.0
+        unit: mm
+        rel_tol: 1.0e-06
+      shear_span_ratio:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      lever_arm:
+        value: 819.72
+        unit: mm
+        rel_tol: 1.0e-06
+      steel_area:
+        value: 1380.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: C-7008-R1
+  title: Long beam
+  kind: reject
+  source: l_0/h above 5.
+  inputs:
+    pile_load:
+      value: 1000.0
+      unit: kN
+    spacing:
+      value: 6.0
+      unit: m
+    pile_size:
+      value: 0.6
+      unit: m
+    column_x:
+      value: 0.6
+      unit: m
+    height:
+      value: 1000.0
+      unit: mm
+    cap_width:
+      value: 1.0
+      unit: m
+    concrete: C30
+  expect_error: out_of_scope
+- id: C-7008-R2
+  title: Column over the piles
+  kind: reject
+  source: The clear span is shorter than the column.
+  inputs:
+    pile_load:
+      value: 1000.0
+      unit: kN
+    spacing:
+      value: 1.2
+      unit: m
+    pile_size:
+      value: 0.6
+      unit: m
+    column_x:
+      value: 1.0
+      unit: m
+    height:
+      value: 1000.0
+      unit: mm
+    cap_width:
+      value: 1.0
+      unit: m
+    concrete: C30
+  expect_error: out_of_scope

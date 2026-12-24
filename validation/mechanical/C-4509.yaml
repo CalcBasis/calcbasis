@@ -1,0 +1,214 @@
+calculation: mechanical/C-4509
+cases:
+- id: C-4509-V1
+  title: Four loops, three count
+  kind: hand_calculation
+  source: 90 kN/3/sin 60° = 34.64 kN on two legs of 20 mm.
+  inputs:
+    weight:
+      value: 90.0
+      unit: kN
+    loop_count:
+      value: 4.0
+      unit: '1'
+    steel: hpb300
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    sling_angle:
+      value: 60.0
+      unit: deg
+    embedment_depth:
+      value: 600.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      loop_force:
+        value: 34.6410162
+        unit: kN
+        rel_tol: 1.0e-06
+      stress:
+        value: 55.1328895
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 84.8198301
+        unit: percent
+        rel_tol: 1.0e-06
+      counted_loops:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_depth:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_weight:
+        value: 106.107263
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-4509-V2
+  title: Two loops, upright slings, round steel
+  kind: hand_calculation
+  source: '30/2 = 15 kN on two legs of 16 mm: 37.3 MPa of 50.'
+  inputs:
+    weight:
+      value: 30.0
+      unit: kN
+    loop_count:
+      value: 2.0
+      unit: '1'
+    steel: q235b
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    sling_angle:
+      value: 90.0
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 37.3019398
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowed_stress:
+        value: 50.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      least_diameter:
+        value: 13.819766
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-4509-V3
+  title: Six loops of which three count
+  kind: hand_calculation
+  source: 60/3 = 20 kN.
+  inputs:
+    weight:
+      value: 60.0
+      unit: kN
+    loop_count:
+      value: 6.0
+      unit: '1'
+    working_loops:
+      value: 3.0
+      unit: '1'
+    steel: hpb300
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    sling_angle:
+      value: 90.0
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      loop_force:
+        value: 20.0
+        unit: kN
+        rel_tol: 1.0e-06
+      stress:
+        value: 49.7359197
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: C-4509-B1
+  title: Depth of exactly 30 diameters, flat angle limit
+  kind: boundary
+  source: 45 degrees and 480 mm for 16 mm.
+  inputs:
+    weight:
+      value: 20.0
+      unit: kN
+    loop_count:
+      value: 2.0
+      unit: '1'
+    steel: hpb300
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    sling_angle:
+      value: 45.0
+      unit: deg
+    embedment_depth:
+      value: 480.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      loop_force:
+        value: 14.1421356
+        unit: kN
+        rel_tol: 1.0e-06
+      least_depth:
+        value: 480.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-4509-W1
+  title: Overloaded
+  kind: boundary
+  source: '60 kN on two loops of 16 mm: 74.6 MPa.'
+  inputs:
+    weight:
+      value: 60.0
+      unit: kN
+    loop_count:
+      value: 2.0
+      unit: '1'
+    steel: hpb300
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    sling_angle:
+      value: 90.0
+      unit: deg
+  expect:
+    warnings:
+    - overloaded
+    results:
+      stress:
+        value: 74.6038796
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: C-4509-R1
+  title: Four loops counted in full
+  kind: reject
+  source: The standard counts three.
+  inputs:
+    weight:
+      value: 60.0
+      unit: kN
+    loop_count:
+      value: 4.0
+      unit: '1'
+    working_loops:
+      value: 4.0
+      unit: '1'
+    steel: hpb300
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    sling_angle:
+      value: 90.0
+      unit: deg
+  expect_error: invalid_value
+- id: C-4509-R2
+  title: Six loops without a number that count
+  kind: reject
+  source: It is not certain how they share the load.
+  inputs:
+    weight:
+      value: 60.0
+      unit: kN
+    loop_count:
+      value: 6.0
+      unit: '1'
+    steel: hpb300
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    sling_angle:
+      value: 90.0
+      unit: deg
+  expect_error: missing_input

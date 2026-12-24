@@ -1,0 +1,280 @@
+calculation: mechanical/C-6301
+cases:
+- id: C-6301-P1
+  title: 'Example 9-6: the clay part of a shaft in clay on sand'
+  kind: published
+  source: 'FHWA NHI-06-089, Example 9-6: 112 tons from 5 ft to 32 ft with α = 0.55. The clay ends above the tip,
+    so nothing is left out at the bottom.'
+  inputs:
+    shaft_diameter:
+      value: 0.9144
+      unit: m
+    layers:
+    - thickness:
+        value: 9.7536
+        unit: m
+      undrained_strength:
+        value: 76.608414368
+        unit: kPa
+    tip_strength:
+      value: 0.0
+      unit: kPa
+    bottom_exclusion:
+      value: 0.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      side_resistance:
+        value: 996.401642
+        unit: kN
+        rel_tol: 0.002
+      counted_length:
+        value: 8.2296
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-6301-V1
+  title: Shaft of 1 m in two clays
+  kind: cross_check
+  source: The shaft is cut into 400000 slices.
+  inputs:
+    shaft_diameter:
+      value: 1.0
+      unit: m
+    layers:
+    - thickness:
+        value: 6.0
+        unit: m
+      undrained_strength:
+        value: 60.0
+        unit: kPa
+    - thickness:
+        value: 12.0
+        unit: m
+      undrained_strength:
+        value: 120.0
+        unit: kPa
+    tip_strength:
+      value: 150.0
+      unit: kPa
+    safety_factor:
+      value: 2.5
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      side_resistance:
+        value: 2636.18268
+        unit: kN
+        rel_tol: 2.0e-05
+      tip_resistance:
+        value: 1060.28752
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_factor:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      ultimate_capacity:
+        value: 3696.4702
+        unit: kN
+        rel_tol: 2.0e-05
+      uplift_capacity:
+        value: 1845.32788
+        unit: kN
+        rel_tol: 2.0e-05
+- id: C-6301-V2
+  title: Strong clay with a lower α, weight counted
+  kind: cross_check
+  source: The shaft is cut into 400000 slices. α = 0.55 − 0.1·(200/101 − 1.5).
+  inputs:
+    shaft_diameter:
+      value: 2.0
+      unit: m
+    layers:
+    - thickness:
+        value: 5.0
+        unit: m
+      undrained_strength:
+        value: 100.0
+        unit: kPa
+    - thickness:
+        value: 15.0
+        unit: m
+      undrained_strength:
+        value: 200.0
+        unit: kPa
+    tip_strength:
+      value: 220.0
+      unit: kPa
+    shaft_weight:
+      value: 900.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      side_resistance:
+        value: 9401.70934
+        unit: kN
+        rel_tol: 2.0e-05
+      tip_resistance:
+        value: 6220.35345
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_factor:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      ultimate_capacity:
+        value: 14722.0628
+        unit: kN
+        rel_tol: 2.0e-05
+      uplift_capacity:
+        value: 7481.19654
+        unit: kN
+        rel_tol: 2.0e-05
+- id: C-6301-V3
+  title: Soft soil at the tip
+  kind: cross_check
+  source: The shaft is cut into 400000 slices. N_c = 9·0.67.
+  inputs:
+    shaft_diameter:
+      value: 0.9
+      unit: m
+    layers:
+    - thickness:
+        value: 12.0
+        unit: m
+      undrained_strength:
+        value: 30.0
+        unit: kPa
+    tip_strength:
+      value: 20.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      side_resistance:
+        value: 417.634531
+        unit: kN
+        rel_tol: 2.0e-05
+      tip_resistance:
+        value: 76.722405
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_factor:
+        value: 6.03
+        unit: '1'
+        rel_tol: 1.0e-06
+      ultimate_capacity:
+        value: 494.356936
+        unit: kN
+        rel_tol: 2.0e-05
+      uplift_capacity:
+        value: 292.344172
+        unit: kN
+        rel_tol: 2.0e-05
+- id: C-6301-B1
+  title: Largest tip pressure
+  kind: boundary
+  source: 9·500 kPa is cut to 80 ksf.
+  inputs:
+    shaft_diameter:
+      value: 1.0
+      unit: m
+    layers:
+    - thickness:
+        value: 15.0
+        unit: m
+      undrained_strength:
+        value: 150.0
+        unit: kPa
+    tip_strength:
+      value: 500.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      unit_tip:
+        value: 3830.4
+        unit: kPa
+        rel_tol: 1.0e-05
+      bearing_factor:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6301-B2
+  title: Depth of 2.5 diameters
+  kind: boundary
+  source: 6·(1 + 0.2·2.5) = 9 is just reached; 2.5 m less 3.048 m leaves no side.
+  inputs:
+    shaft_diameter:
+      value: 1.0
+      unit: m
+    layers:
+    - thickness:
+        value: 2.5
+        unit: m
+      undrained_strength:
+        value: 100.0
+        unit: kPa
+    tip_strength:
+      value: 100.0
+      unit: kPa
+  expect:
+    warnings:
+    - no_side_resistance
+    results:
+      bearing_factor:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      side_resistance:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      tip_resistance:
+        value: 706.858347
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6301-R1
+  title: Clay as strong as rock
+  kind: reject
+  source: 300 kPa is above 2.5·101 kPa.
+  inputs:
+    shaft_diameter:
+      value: 1.0
+      unit: m
+    layers:
+    - thickness:
+        value: 10.0
+        unit: m
+      undrained_strength:
+        value: 300.0
+        unit: kPa
+    tip_strength:
+      value: 300.0
+      unit: kPa
+  expect_error: out_of_scope
+- id: C-6301-R2
+  title: Weight above the capacity
+  kind: reject
+  source: Nothing is left.
+  inputs:
+    shaft_diameter:
+      value: 1.0
+      unit: m
+    layers:
+    - thickness:
+        value: 10.0
+        unit: m
+      undrained_strength:
+        value: 20.0
+        unit: kPa
+    tip_strength:
+      value: 0.0
+      unit: kPa
+    shaft_weight:
+      value: 1000.0
+      unit: kN
+  expect_error: invalid_value

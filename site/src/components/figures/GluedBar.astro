@@ -1,0 +1,14 @@
+---
+/** Reinforcing bar glued into a hole in concrete, section. Slots: N, ld, d, D, c, h. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 292" role="img" aria-label="A ribbed bar sits in a drilled hole. Adhesive fills the room around it.">
+  <Defs />
+  <path d="M120 40 H360 V240 H120 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="120" y="118" width="190" height="28" fill="#cfd8d0" stroke="#5c7a62" stroke-width="1.2" /><rect x="30" y="125" width="278" height="14" fill="#7c8a91" stroke="#14232b" stroke-width="1.2" /><path d="M44 123 l4 18 M57 123 l4 18 M70 123 l4 18 M83 123 l4 18 M96 123 l4 18 M109 123 l4 18 M122 123 l4 18 M135 123 l4 18 M148 123 l4 18 M161 123 l4 18 M174 123 l4 18 M187 123 l4 18 M200 123 l4 18 M213 123 l4 18 M226 123 l4 18 M239 123 l4 18 M252 123 l4 18 M265 123 l4 18 M278 123 l4 18 M291 123 l4 18" fill="none" stroke="#14232b" stroke-width="1.5" />
+  {l.N && <line x1="26" y1="132" x2="2" y2="132" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.ld && <g><path d="M120 244 V284 M310 150 V284" /><line x1="122" y1="276" x2="308" y2="276" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.h && <g><path d="M120 36 V14 M360 36 V14" /><line x1="122" y1="22" x2="358" y2="22" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.c && <g><path d="M190 132 H100" stroke-dasharray="10 4 2 4" /><line x1="230" y1="42" x2="230" y2="130" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.D && <g><path d="M312 118 H396 M312 146 H396" /><path d="M388 96 V116 M388 168 V148" marker-end="url(#ah)" /></g>}{l.d && <g><path d="M28 125 H12 M28 139 H12" stroke-width="0" /><path d="M76 98 V123 M76 166 V141" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.ld} x={206} y={268} /><Sym s={l.h} x={232} y={16} /><Sym s={l.c} x={238} y={90} /><Sym s={l.D} x={396} y={138} /><Sym s={l.d} x={84} y={108} /></g><g class="sym load"><Sym s={l.N} x={6} y={114} /></g>
+</svg>

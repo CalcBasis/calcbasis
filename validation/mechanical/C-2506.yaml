@@ -1,0 +1,250 @@
+calculation: mechanical/C-2506
+cases:
+- id: C-2506-V1
+  title: Clean sand on the curve
+  kind: hand_calculation
+  source: N_1 = 17.4 at 100 kPa gives 0.20; C_M = 1.
+  inputs:
+    depth:
+      value: 8.0
+      unit: m
+    acceleration_ratio:
+      value: 0.15
+      unit: '1'
+    soil_factor:
+      value: 1.2
+      unit: '1'
+    magnitude:
+      value: 7.5
+      unit: '1'
+    total_stress:
+      value: 150.0
+      unit: kPa
+    effective_stress:
+      value: 100.0
+      unit: kPa
+    blow_count:
+      value: 17.4
+      unit: '1'
+    fines_content:
+      value: 3.0
+      unit: percent
+  expect:
+    warnings:
+    - susceptible
+    results:
+      normalized_blow_count:
+        value: 17.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      seismic_shear_stress:
+        value: 17.55
+        unit: kPa
+        rel_tol: 1.0e-06
+      resistance_ratio:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      safety_factor:
+        value: 1.13960114
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 109.6875
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-2506-V2
+  title: Fines of 10 %, magnitude 6.5
+  kind: hand_calculation
+  source: Between 0.20 at 17.4 and the point of the 15 % curve; energy 72 %.
+  inputs:
+    depth:
+      value: 8.0
+      unit: m
+    acceleration_ratio:
+      value: 0.2
+      unit: '1'
+    soil_factor:
+      value: 1.15
+      unit: '1'
+    magnitude:
+      value: 6.5
+      unit: '1'
+    total_stress:
+      value: 150.0
+      unit: kPa
+    effective_stress:
+      value: 100.0
+      unit: kPa
+    blow_count:
+      value: 14.5
+      unit: '1'
+    fines_content:
+      value: 10.0
+      unit: percent
+    energy_ratio:
+      value: 72.0
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      normalized_blow_count:
+        value: 17.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance_ratio:
+        value: 0.391153226
+        unit: '1'
+        rel_tol: 1.0e-06
+      seismic_shear_stress:
+        value: 22.425
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-2506-V3
+  title: Shallow point
+  kind: hand_calculation
+  source: '2 m deep: 0.75·N, root limited to 2.'
+  inputs:
+    depth:
+      value: 2.0
+      unit: m
+    acceleration_ratio:
+      value: 0.25
+      unit: '1'
+    soil_factor:
+      value: 1.2
+      unit: '1'
+    magnitude:
+      value: 7.0
+      unit: '1'
+    total_stress:
+      value: 36.0
+      unit: kPa
+    effective_stress:
+      value: 20.0
+      unit: kPa
+    blow_count:
+      value: 6.0
+      unit: '1'
+    fines_content:
+      value: 5.0
+      unit: percent
+  expect:
+    warnings:
+    - susceptible
+    results:
+      normalized_blow_count:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance_ratio:
+        value: 0.13
+        unit: '1'
+        rel_tol: 1.0e-06
+      safety_factor:
+        value: 0.37037037
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-2506-B1
+  title: Weak earthquake, clean dense sand
+  kind: boundary
+  source: 'α·S = 0.14 and N_1 = 32: the check may be left out; the curve ends at 0.5.'
+  inputs:
+    depth:
+      value: 8.0
+      unit: m
+    acceleration_ratio:
+      value: 0.1
+      unit: '1'
+    soil_factor:
+      value: 1.4
+      unit: '1'
+    magnitude:
+      value: 7.5
+      unit: '1'
+    total_stress:
+      value: 150.0
+      unit: kPa
+    effective_stress:
+      value: 100.0
+      unit: kPa
+    blow_count:
+      value: 32.0
+      unit: '1'
+    fines_content:
+      value: 2.0
+      unit: percent
+  expect:
+    warnings:
+    - not_needed
+    - curve_end
+    - dashed_curve
+    results:
+      check_needed:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      resistance_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-2506-R1
+  title: Below 20 m
+  kind: reject
+  source: 25 m.
+  inputs:
+    depth:
+      value: 25.0
+      unit: m
+    acceleration_ratio:
+      value: 0.1
+      unit: '1'
+    soil_factor:
+      value: 1.4
+      unit: '1'
+    magnitude:
+      value: 7.5
+      unit: '1'
+    total_stress:
+      value: 450.0
+      unit: kPa
+    effective_stress:
+      value: 250.0
+      unit: kPa
+    blow_count:
+      value: 20.0
+      unit: '1'
+    fines_content:
+      value: 2.0
+      unit: percent
+  expect_error: out_of_scope
+- id: C-2506-R2
+  title: Effective above total stress
+  kind: reject
+  source: Not possible.
+  inputs:
+    depth:
+      value: 5.0
+      unit: m
+    acceleration_ratio:
+      value: 0.1
+      unit: '1'
+    soil_factor:
+      value: 1.4
+      unit: '1'
+    magnitude:
+      value: 7.5
+      unit: '1'
+    total_stress:
+      value: 50.0
+      unit: kPa
+    effective_stress:
+      value: 60.0
+      unit: kPa
+    blow_count:
+      value: 20.0
+      unit: '1'
+    fines_content:
+      value: 2.0
+      unit: percent
+  expect_error: invalid_value

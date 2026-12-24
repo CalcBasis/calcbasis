@@ -1,0 +1,283 @@
+calculation: mechanical/C-9404
+cases:
+- id: C-9404-V1
+  title: FHWA NHI-06-089, Example 10-3
+  kind: published
+  source: The manual prints K_a = 0.35, P_a = 9564 lb/ft, W = 28 113 lb/ft, FS = 1.72, d = 5.55 ft, e = 1.0 ft,
+    3318 and 1227 psf, FS_bc = 6.03, with rounded steps.
+  inputs:
+    stem_height:
+      value: 5.4864
+      unit: m
+    stem_top:
+      value: 0.48768
+      unit: m
+    stem_bottom:
+      value: 0.70104
+      unit: m
+    base_thickness:
+      value: 0.70104
+      unit: m
+    toe:
+      value: 0.70104
+      unit: m
+    heel:
+      value: 2.5908
+      unit: m
+    friction_angle:
+      value: 30.0
+      unit: deg
+    backfill_slope:
+      value: 10.0
+      unit: deg
+    soil_unit_weight:
+      value: 18.06505836
+      unit: kN/m**3
+    concrete_unit_weight:
+      value: 23.5631196
+      unit: kN/m**3
+    base_friction_angle:
+      value: 28.5
+      unit: deg
+    ultimate_capacity:
+      value: 957.60518
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      base_width:
+        value: 3.99288
+        unit: m
+        rel_tol: 1.0e-06
+      pressure_height:
+        value: 6.64464
+        unit: m
+        rel_tol: 0.001
+      earth_coefficient:
+        value: 0.35
+        unit: '1'
+        rel_tol: 0.005
+      earth_pressure:
+        value: 139.579006
+        unit: kN/m
+        rel_tol: 0.005
+      wall_weight:
+        value: 410.272555
+        unit: kN/m
+        rel_tol: 0.005
+      sliding_safety:
+        value: 1.72
+        unit: '1'
+        rel_tol: 0.005
+      resultant_from_toe:
+        value: 1.69164
+        unit: m
+        rel_tol: 0.005
+      eccentricity:
+        value: 0.3048
+        unit: m
+        rel_tol: 0.02
+      largest_pressure:
+        value: 158.866699
+        unit: kPa
+        rel_tol: 0.01
+      smallest_pressure:
+        value: 58.7490778
+        unit: kPa
+        rel_tol: 0.01
+      bearing_safety:
+        value: 6.03
+        unit: '1'
+        rel_tol: 0.01
+- id: C-9404-V2
+  title: Level ground with a surcharge
+  kind: hand_calculation
+  source: K_a = tan²(45° − φ/2). The surcharge pushes at half the height.
+  inputs:
+    stem_height:
+      value: 5.0
+      unit: m
+    stem_top:
+      value: 0.3
+      unit: m
+    stem_bottom:
+      value: 0.3
+      unit: m
+    base_thickness:
+      value: 0.5
+      unit: m
+    toe:
+      value: 0.7
+      unit: m
+    heel:
+      value: 2.6
+      unit: m
+    friction_angle:
+      value: 32.0
+      unit: deg
+    soil_unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    concrete_unit_weight:
+      value: 24.0
+      unit: kN/m**3
+    surcharge:
+      value: 10.0
+      unit: kPa
+    base_friction_angle:
+      value: 28.0
+      unit: deg
+    base_adhesion:
+      value: 5.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      earth_coefficient:
+        value: 0.307258525
+        unit: '1'
+        rel_tol: 1.0e-06
+      earth_pressure:
+        value: 100.550352
+        unit: kN/m
+        rel_tol: 1.0e-06
+      wall_weight:
+        value: 313.2
+        unit: kN/m
+        rel_tol: 1.0e-06
+      resultant_from_toe:
+        value: 1.42633058
+        unit: m
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 0.373669422
+        unit: m
+        rel_tol: 1.0e-06
+      sliding_safety:
+        value: 1.8352138
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-9404-B1
+  title: Resultant outside the middle third, on rock
+  kind: boundary
+  source: 'No tension below the base: q_max = 2·V/(3·d).'
+  inputs:
+    stem_height:
+      value: 5.0
+      unit: m
+    stem_top:
+      value: 0.3
+      unit: m
+    stem_bottom:
+      value: 0.3
+      unit: m
+    base_thickness:
+      value: 0.5
+      unit: m
+    toe:
+      value: 0.3
+      unit: m
+    heel:
+      value: 2.0
+      unit: m
+    friction_angle:
+      value: 30.0
+      unit: deg
+    soil_unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    concrete_unit_weight:
+      value: 24.0
+      unit: kN/m**3
+    base_friction_angle:
+      value: 30.0
+      unit: deg
+    ground: rock
+  expect:
+    no_warnings: true
+    results:
+      horizontal_force:
+        value: 90.75
+        unit: kN/m
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 0.578377832
+        unit: m
+        rel_tol: 1.0e-06
+      smallest_pressure:
+        value: 0.0
+        unit: kPa
+        abs_tol: 1.0e-09
+      largest_pressure:
+        value: 228.374359
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-9404-R1
+  title: Backfill too steep
+  kind: reject
+  source: The slope equals the friction angle.
+  inputs:
+    stem_height:
+      value: 5.0
+      unit: m
+    stem_top:
+      value: 0.3
+      unit: m
+    stem_bottom:
+      value: 0.3
+      unit: m
+    base_thickness:
+      value: 0.5
+      unit: m
+    toe:
+      value: 0.3
+      unit: m
+    heel:
+      value: 2.0
+      unit: m
+    friction_angle:
+      value: 30.0
+      unit: deg
+    backfill_slope:
+      value: 30.0
+      unit: deg
+    soil_unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    base_friction_angle:
+      value: 30.0
+      unit: deg
+  expect_error: out_of_scope
+- id: C-9404-R2
+  title: Stem thicker at the top
+  kind: reject
+  source: Swap the values.
+  inputs:
+    stem_height:
+      value: 5.0
+      unit: m
+    stem_top:
+      value: 0.5
+      unit: m
+    stem_bottom:
+      value: 0.3
+      unit: m
+    base_thickness:
+      value: 0.5
+      unit: m
+    toe:
+      value: 0.3
+      unit: m
+    heel:
+      value: 2.0
+      unit: m
+    friction_angle:
+      value: 30.0
+      unit: deg
+    soil_unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    base_friction_angle:
+      value: 30.0
+      unit: deg
+  expect_error: invalid_value

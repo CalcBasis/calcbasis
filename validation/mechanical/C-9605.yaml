@@ -1,0 +1,240 @@
+calculation: mechanical/C-9605
+cases:
+- id: C-9605-V1
+  title: Lower the high side
+  kind: hand_calculation
+  source: '0.009 − 0.003 = 0.006: 72 mm over 12 m, 24 mm at 4 m, 18 days at 4 mm a day. The top leans 180 mm now
+    and 60 mm after.'
+  inputs:
+    method: lower
+    tilt:
+      value: 0.009
+      unit: '1'
+    target_tilt:
+      value: 0.003
+      unit: '1'
+    building_width:
+      value: 12.0
+      unit: m
+    building_height:
+      value: 20.0
+      unit: m
+    distance:
+      value: 4.0
+      unit: m
+    lowering_rate:
+      value: 4.0
+      unit: mm/day
+  expect:
+    no_warnings: true
+    results:
+      largest_movement:
+        value: 72.0
+        unit: mm
+        rel_tol: 1.0e-06
+      movement_at_distance:
+        value: 24.0
+        unit: mm
+        rel_tol: 1.0e-06
+      duration:
+        value: 18.0
+        unit: day
+        rel_tol: 1.0e-06
+      lean_now:
+        value: 180.0
+        unit: mm
+        rel_tol: 1.0e-06
+      lean_after:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-06
+      top_movement:
+        value: 120.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-9605-V2
+  title: Jacks below a masonry wall
+  kind: hand_calculation
+  source: n ≥ 2·900/(0.8·320) = 7.03, so 8 jacks; 9 m of wall need 6. Lift 0.008·10 m + 100 mm.
+  inputs:
+    method: jack
+    tilt:
+      value: 0.01
+      unit: '1'
+    target_tilt:
+      value: 0.002
+      unit: '1'
+    building_width:
+      value: 10.0
+      unit: m
+    building_height:
+      value: 18.0
+      unit: m
+    even_lift:
+      value: 100.0
+      unit: mm
+    support_load:
+      value: 900.0
+      unit: kN
+    jack_rating:
+      value: 320.0
+      unit: kN
+    wall_length:
+      value: 9.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      jack_count:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      jack_work_load:
+        value: 256.0
+        unit: kN
+        rel_tol: 1.0e-06
+      load_per_jack:
+        value: 112.5
+        unit: kN
+        rel_tol: 1.0e-06
+      jack_spacing:
+        value: 1.125
+        unit: m
+        rel_tol: 1.0e-06
+      largest_lift:
+        value: 180.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-9605-V3
+  title: Spacing sets the number
+  kind: hand_calculation
+  source: 2·300/256 = 2.3, but 12 m need 8 jacks.
+  inputs:
+    method: jack
+    tilt:
+      value: 0.01
+      unit: '1'
+    target_tilt:
+      value: 0.0
+      unit: '1'
+    building_width:
+      value: 10.0
+      unit: m
+    building_height:
+      value: 18.0
+      unit: m
+    support_load:
+      value: 300.0
+      unit: kN
+    jack_rating:
+      value: 320.0
+      unit: kN
+    wall_length:
+      value: 12.0
+      unit: m
+  expect:
+    warnings:
+    - spacing_governs
+    results:
+      jack_count:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      jack_spacing:
+        value: 1.5
+        unit: m
+        rel_tol: 1.0e-06
+      largest_lift:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-9605-B1
+  title: Fastest rate and exact number of jacks
+  kind: boundary
+  source: 5 mm a day; 2·640/256 = 5.
+  inputs:
+    method: jack
+    tilt:
+      value: 0.08
+      unit: '1'
+    target_tilt:
+      value: 0.0
+      unit: '1'
+    building_width:
+      value: 10.0
+      unit: m
+    building_height:
+      value: 18.0
+      unit: m
+    support_load:
+      value: 640.0
+      unit: kN
+    jack_rating:
+      value: 320.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      largest_lift:
+        value: 800.0
+        unit: mm
+        rel_tol: 1.0e-06
+      jack_count:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-9605-W1
+  title: Too fast
+  kind: boundary
+  source: 8 mm a day.
+  inputs:
+    method: lower
+    tilt:
+      value: 0.009
+      unit: '1'
+    target_tilt:
+      value: 0.004
+      unit: '1'
+    overcorrection:
+      value: 0.001
+      unit: '1'
+    building_width:
+      value: 12.0
+      unit: m
+    building_height:
+      value: 20.0
+      unit: m
+    lowering_rate:
+      value: 8.0
+      unit: mm/day
+  expect:
+    warnings:
+    - too_fast
+    results:
+      largest_movement:
+        value: 72.0
+        unit: mm
+        rel_tol: 1.0e-06
+      duration:
+        value: 9.0
+        unit: day
+        rel_tol: 1.0e-06
+- id: C-9605-R1
+  title: Tilt below the target
+  kind: reject
+  source: Nothing to correct.
+  inputs:
+    method: lower
+    tilt:
+      value: 0.003
+      unit: '1'
+    target_tilt:
+      value: 0.004
+      unit: '1'
+    building_width:
+      value: 12.0
+      unit: m
+    building_height:
+      value: 20.0
+      unit: m
+  expect_error: out_of_scope

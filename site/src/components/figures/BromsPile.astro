@@ -1,0 +1,16 @@
+---
+/** Short pile with a horizontal load above the ground, pressure of the soil in clay and in sand. Slots: P, e, L, B, z0, a. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 354" role="img" aria-label="Two short piles with a load high above the ground. In clay the soil pushes evenly and turns its direction near the toe. In sand the pressure grows with depth.">
+  <Defs />
+  <rect x="10" y="150" width="420" height="190" fill="#efe6d5" /><path d="M10 150 H430" stroke="#7d6b45" stroke-width="2" />
+  <path d="M132 186 H176 V286 H132 Z M108 286 H64 V320 H108 Z" fill="#f4c9b8" stroke="#b93a0a" stroke-width="1.5" /><path d="M332 150 L388 320 H332 Z" fill="#f4c9b8" stroke="#b93a0a" stroke-width="1.5" />
+  <rect x="108" y="40" width="24" height="280" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="308" y="40" width="24" height="280" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <line x1="40" y1="54" x2="104" y2="54" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="240" y1="54" x2="304" y2="54" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="176" y1="206" x2="134" y2="206" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="176" y1="236" x2="134" y2="236" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="176" y1="266" x2="134" y2="266" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="66" y1="303" x2="106" y2="303" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="364" y1="250" x2="334" y2="250" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="378" y1="290" x2="334" y2="290" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="268" y1="316" x2="306" y2="316" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.e && <g><path d="M136 54 H200" /><line x1="192" y1="56" x2="192" y2="148" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}<path d="M136 320 H228" /><line x1="218" y1="152" x2="218" y2="318" marker-start="url(#ah)" marker-end="url(#ah)" />{l.z0 && <g><line x1="34" y1="152" x2="34" y2="254" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M26 256 H104" /></g>}<line x1="108" y1="130" x2="132" y2="130" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <text x="146" y="30" text-anchor="middle" font-size="13" fill="#3a4a52">clay</text><text x="346" y="30" text-anchor="middle" font-size="13" fill="#3a4a52">sand</text><g class="sym"><Sym s={l.e} x={200} y={106} /><Sym s={l.L} x={224} y={240} /><Sym s={l.z0} x={40} y={212} /><Sym s={l.B} x={138} y={134} /></g><g class="sym load"><Sym s={l.P} x={44} y={44} /></g>
+</svg>

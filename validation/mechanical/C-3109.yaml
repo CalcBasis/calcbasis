@@ -1,0 +1,172 @@
+calculation: mechanical/C-3109
+cases:
+- id: C-3109-V1
+  title: Square raft, half a width deep
+  kind: cross_check
+  source: Mindlin's solution summed over all pairs of points of the base.
+  inputs:
+    immediate_settlement:
+      value: 20.0
+      unit: mm
+    consolidation_settlement:
+      value: 50.0
+      unit: mm
+    width:
+      value: 10.0
+      unit: m
+    length:
+      value: 10.0
+      unit: m
+    depth:
+      value: 5.0
+      unit: m
+    foundation: rigid
+  expect:
+    no_warnings: true
+    results:
+      depth_factor:
+        value: 0.850064631
+        unit: '1'
+        rel_tol: 0.0002
+      settlement:
+        value: 47.6036194
+        unit: mm
+        rel_tol: 0.0002
+      uncorrected_settlement:
+        value: 70.0
+        unit: mm
+        rel_tol: 1.0e-06
+      depth_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-3109-V2
+  title: Long base, other Poisson's ratio
+  kind: cross_check
+  source: Mindlin's solution summed over all pairs of points of the base.
+  inputs:
+    immediate_settlement:
+      value: 30.0
+      unit: mm
+    width:
+      value: 27.0
+      unit: m
+    length:
+      value: 3.0
+      unit: m
+    depth:
+      value: 2.0
+      unit: m
+    poisson_ratio:
+      value: 0.3
+      unit: '1'
+    foundation: flexible
+  expect:
+    no_warnings: true
+    results:
+      depth_factor:
+        value: 0.864448167
+        unit: '1'
+        rel_tol: 0.0005
+      settlement:
+        value: 25.933445
+        unit: mm
+        rel_tol: 0.0005
+- id: C-3109-V3
+  title: Figure 12 of the code
+  kind: published
+  source: 'IS 8009-1, Figure 12: the curves of all shapes meet at about 0.75 for D/√(L·B) = 0.9.'
+  inputs:
+    immediate_settlement:
+      value: 100.0
+      unit: mm
+    width:
+      value: 4.0
+      unit: m
+    length:
+      value: 100.0
+      unit: m
+    depth:
+      value: 18.0
+      unit: m
+    foundation: flexible
+  expect:
+    no_warnings: true
+    results:
+      depth_factor:
+        value: 0.75
+        unit: '1'
+        rel_tol: 0.02
+- id: C-3109-B1
+  title: At the surface
+  kind: boundary
+  source: No depth factor.
+  inputs:
+    immediate_settlement:
+      value: 30.0
+      unit: mm
+    width:
+      value: 5.0
+      unit: m
+    length:
+      value: 5.0
+      unit: m
+    depth:
+      value: 0.0
+      unit: m
+    foundation: rigid
+  expect:
+    no_warnings: true
+    results:
+      depth_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      settlement:
+        value: 24.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-3109-B2
+  title: Very deep
+  kind: boundary
+  source: The factor goes to one half.
+  inputs:
+    immediate_settlement:
+      value: 30.0
+      unit: mm
+    width:
+      value: 1.0
+      unit: m
+    length:
+      value: 1.0
+      unit: m
+    depth:
+      value: 1000.0
+      unit: m
+    foundation: flexible
+  expect:
+    no_warnings: true
+    results:
+      depth_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 0.001
+- id: C-3109-R1
+  title: Longer than the curves
+  kind: reject
+  source: L/B above 100.
+  inputs:
+    immediate_settlement:
+      value: 30.0
+      unit: mm
+    width:
+      value: 1.0
+      unit: m
+    length:
+      value: 150.0
+      unit: m
+    depth:
+      value: 1.0
+      unit: m
+    foundation: flexible
+  expect_error: out_of_scope

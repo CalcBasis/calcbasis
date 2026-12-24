@@ -1,0 +1,145 @@
+calculation: mechanical/C-1206
+cases:
+- id: C-1206-V1
+  title: All index values
+  kind: hand_calculation
+  source: 0.009·40, 0.007·43, 0.3·0.83, 0.01·38. Figure 74 gives 28.5° at 30 %.
+  inputs:
+    liquid_limit:
+      value: 50.0
+      unit: percent
+    water_content:
+      value: 38.0
+      unit: percent
+    void_ratio:
+      value: 1.1
+      unit: '1'
+    plasticity_index:
+      value: 30.0
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      index_undisturbed:
+        value: 0.36
+        unit: '1'
+        rel_tol: 1.0e-06
+      index_remoulded:
+        value: 0.301
+        unit: '1'
+        rel_tol: 1.0e-06
+      index_void_ratio:
+        value: 0.249
+        unit: '1'
+        rel_tol: 1.0e-06
+      index_water_content:
+        value: 0.38
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_index:
+        value: 0.38
+        unit: '1'
+        rel_tol: 1.0e-06
+      recompression_index:
+        value: 0.076
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_angle:
+        value: 28.5
+        unit: deg
+        rel_tol: 1.0e-06
+      strength_ratio:
+        value: 0.23857938
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_at_rest:
+        value: 0.52284124
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1206-V2
+  title: Overconsolidated clay
+  kind: hand_calculation
+  source: Half way between 28.5 and 26.9°; OCR = 4.
+  inputs:
+    plasticity_index:
+      value: 35.0
+      unit: percent
+    overconsolidation_ratio:
+      value: 4.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      friction_angle:
+        value: 27.7
+        unit: deg
+        rel_tol: 1.0e-06
+      strength_ratio:
+        value: 0.70456879
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_at_rest:
+        value: 1.01940036
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1206-B1
+  title: End of the figure
+  kind: boundary
+  source: 100 % is the last point.
+  inputs:
+    plasticity_index:
+      value: 100.0
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      friction_angle:
+        value: 21.2
+        unit: deg
+        rel_tol: 1.0e-06
+- id: C-1206-B2
+  title: Only the void ratio
+  kind: boundary
+  source: 0.3·(0.57 − 0.27).
+  inputs:
+    void_ratio:
+      value: 0.57
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      largest_index:
+        value: 0.09
+        unit: '1'
+        rel_tol: 1.0e-06
+      recompression_index:
+        value: 0.018
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1206-R1
+  title: Nothing given
+  kind: reject
+  source: One index at least.
+  inputs:
+    overconsolidation_ratio:
+      value: 2.0
+      unit: '1'
+  expect_error: missing_input
+- id: C-1206-R2
+  title: Beyond the figure
+  kind: reject
+  source: Very plastic clay.
+  inputs:
+    plasticity_index:
+      value: 150.0
+      unit: percent
+  expect_error: out_of_scope
+- id: C-1206-R3
+  title: Not a clay
+  kind: reject
+  source: w_L = 9 %.
+  inputs:
+    liquid_limit:
+      value: 9.0
+      unit: percent
+  expect_error: out_of_scope

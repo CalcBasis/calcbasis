@@ -1,0 +1,235 @@
+calculation: mechanical/C-1306
+cases:
+- id: C-1306-V1
+  title: Strip footing at one width
+  kind: hand_calculation
+  source: 'At z = b/2 the angles are 45° on both sides: (π/2 + 1)/π = 0.8183.'
+  inputs:
+    load:
+      value: 100.0
+      unit: kPa
+    crest_width:
+      value: 2.0
+      unit: m
+    depth:
+      value: 1.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 81.8309886
+        unit: kPa
+        rel_tol: 1.0e-06
+      stress_factor:
+        value: 0.818309886
+        unit: '1'
+        rel_tol: 1.0e-06
+      line_load:
+        value: 200.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: C-1306-V2
+  title: Embankment off the centre
+  kind: cross_check
+  source: Line loads summed by numerical integration.
+  inputs:
+    load:
+      value: 80.0
+      unit: kPa
+    crest_width:
+      value: 10.0
+      unit: m
+    slope_width:
+      value: 6.0
+      unit: m
+    depth:
+      value: 5.0
+      unit: m
+    distance:
+      value: 7.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 47.6326515
+        unit: kPa
+        rel_tol: 1.0e-06
+      stress_centre:
+        value: 73.4987404
+        unit: kPa
+        rel_tol: 1.0e-06
+      stress_crest_edge:
+        value: 61.4187179
+        unit: kPa
+        rel_tol: 1.0e-06
+      stress_toe:
+        value: 17.3928865
+        unit: kPa
+        rel_tol: 1.0e-06
+      line_load:
+        value: 1280.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: C-1306-V3
+  title: Triangular fill
+  kind: cross_check
+  source: No crest. Line loads summed by numerical integration.
+  inputs:
+    load:
+      value: 60.0
+      unit: kPa
+    crest_width:
+      value: 0.0
+      unit: m
+    slope_width:
+      value: 8.0
+      unit: m
+    depth:
+      value: 3.0
+      unit: m
+    distance:
+      value: 2.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 40.7857075
+        unit: kPa
+        rel_tol: 1.0e-06
+      stress_centre:
+        value: 46.2959699
+        unit: kPa
+        rel_tol: 1.0e-06
+      stress_crest_edge:
+        value: 46.2959699
+        unit: kPa
+        rel_tol: 1.0e-06
+      stress_toe:
+        value: 6.62425996
+        unit: kPa
+        rel_tol: 1.0e-06
+      line_load:
+        value: 480.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: C-1306-V4
+  title: Outside the toe
+  kind: cross_check
+  source: Line loads summed by numerical integration.
+  inputs:
+    load:
+      value: 80.0
+      unit: kPa
+    crest_width:
+      value: 10.0
+      unit: m
+    slope_width:
+      value: 6.0
+      unit: m
+    depth:
+      value: 4.0
+      unit: m
+    distance:
+      value: 15.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 2.72685374
+        unit: kPa
+        rel_tol: 1.0e-06
+      stress_centre:
+        value: 76.0718325
+        unit: kPa
+        rel_tol: 1.0e-06
+      stress_crest_edge:
+        value: 64.5402811
+        unit: kPa
+        rel_tol: 1.0e-06
+      stress_toe:
+        value: 14.815828
+        unit: kPa
+        rel_tol: 1.0e-06
+      line_load:
+        value: 1280.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: C-1306-B1
+  title: Edge of a strip near the surface
+  kind: boundary
+  source: Just below the edge the stress is half the pressure.
+  inputs:
+    load:
+      value: 100.0
+      unit: kPa
+    crest_width:
+      value: 4.0
+      unit: m
+    depth:
+      value: 0.001
+      unit: m
+    distance:
+      value: 2.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 50.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-1306-B2
+  title: Very deep
+  kind: boundary
+  source: 'Like a line load: 2·P/(π·z).'
+  inputs:
+    load:
+      value: 100.0
+      unit: kPa
+    crest_width:
+      value: 1.0
+      unit: m
+    depth:
+      value: 200.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 0.318309886
+        unit: kPa
+        rel_tol: 0.0001
+- id: C-1306-R1
+  title: No width
+  kind: reject
+  source: Nothing is loaded.
+  inputs:
+    load:
+      value: 100.0
+      unit: kPa
+    crest_width:
+      value: 0.0
+      unit: m
+    depth:
+      value: 2.0
+      unit: m
+  expect_error: missing_input
+- id: C-1306-R2
+  title: At the surface
+  kind: reject
+  source: The depth must be above zero.
+  inputs:
+    load:
+      value: 100.0
+      unit: kPa
+    crest_width:
+      value: 2.0
+      unit: m
+    depth:
+      value: 0.0
+      unit: m
+  expect_error: out_of_scope

@@ -1,0 +1,226 @@
+calculation: mechanical/K-3410
+cases:
+- id: K-3410-V1
+  title: Frame with stiff legs and an overhang
+  kind: cross_check
+  source: Plane frame model with beam elements in the script of this page.
+  inputs:
+    legs: stiff
+    load:
+      value: 300.0
+      unit: kN
+    span:
+      value: 30.0
+      unit: m
+    overhang:
+      value: 8.0
+      unit: m
+    height:
+      value: 12.0
+      unit: m
+    girder_inertia:
+      value: 1500000.0
+      unit: cm**4
+    leg_inertia:
+      value: 600000.0
+      unit: cm**4
+    elastic_modulus:
+      value: 206.0
+      unit: GPa
+  expect:
+    no_warnings: true
+    results:
+      corner_moment:
+        value: 674.999913
+        unit: kN*m
+        rel_tol: 1.0e-05
+      side_force:
+        value: 56.2499928
+        unit: kN
+        rel_tol: 1.0e-05
+      middle_deflection:
+        value: 30.0364289
+        unit: mm
+        rel_tol: 1.0e-05
+      middle_ratio:
+        value: 998.787175
+        unit: '1'
+        rel_tol: 1.0e-05
+      corner_rotation:
+        value: 4.27184695
+        unit: mrad
+        rel_tol: 1.0e-05
+      end_deflection:
+        value: 50.7444005
+        unit: mm
+        rel_tol: 1.0e-05
+      end_ratio:
+        value: 157.652863
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: K-3410-V2
+  title: The same with hinged legs and limits
+  kind: cross_check
+  source: Plane frame model with beam elements in the script of this page.
+  inputs:
+    legs: hinged
+    load:
+      value: 300.0
+      unit: kN
+    span:
+      value: 30.0
+      unit: m
+    overhang:
+      value: 8.0
+      unit: m
+    height:
+      value: 12.0
+      unit: m
+    girder_inertia:
+      value: 1500000.0
+      unit: cm**4
+    leg_inertia:
+      value: 600000.0
+      unit: cm**4
+    elastic_modulus:
+      value: 206.0
+      unit: GPa
+    least_ratio:
+      value: 700.0
+      unit: '1'
+    least_end_ratio:
+      value: 350.0
+      unit: '1'
+  expect:
+    warnings:
+    - too_soft
+    - overhang_too_soft
+    results:
+      corner_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      middle_deflection:
+        value: 54.6116505
+        unit: mm
+        rel_tol: 1.0e-05
+      corner_rotation:
+        value: 7.76699029
+        unit: mrad
+        rel_tol: 1.0e-05
+      end_deflection:
+        value: 78.7055016
+        unit: mm
+        rel_tol: 1.0e-05
+- id: K-3410-V3
+  title: Aluminium frame with slim legs
+  kind: cross_check
+  source: Plane frame model with beam elements in the script of this page.
+  inputs:
+    legs: stiff
+    load:
+      value: 80.0
+      unit: kN
+    span:
+      value: 22.0
+      unit: m
+    overhang:
+      value: 5.0
+      unit: m
+    height:
+      value: 9.0
+      unit: m
+    girder_inertia:
+      value: 400000.0
+      unit: cm**4
+    leg_inertia:
+      value: 50000.0
+      unit: cm**4
+    elastic_modulus:
+      value: 70.0
+      unit: GPa
+  expect:
+    no_warnings: true
+    results:
+      corner_moment:
+        value: 69.1428564
+        unit: kN*m
+        rel_tol: 1.0e-05
+      side_force:
+        value: 7.6825396
+        unit: kN
+        rel_tol: 1.0e-05
+      middle_deflection:
+        value: 48.4411602
+        unit: mm
+        rel_tol: 1.0e-05
+      end_deflection:
+        value: 51.9387868
+        unit: mm
+        rel_tol: 1.0e-05
+- id: K-3410-B1
+  title: Rigid legs
+  kind: boundary
+  source: 'The girder is then clamped at both corners: f = P·l³/(192·E·I), M = P·l/8.'
+  inputs:
+    legs: stiff
+    load:
+      value: 300.0
+      unit: kN
+    span:
+      value: 30.0
+      unit: m
+    overhang:
+      value: 0.0
+      unit: m
+    height:
+      value: 12.0
+      unit: m
+    girder_inertia:
+      value: 1500000.0
+      unit: cm**4
+    leg_inertia:
+      value: 1.0e+16
+      unit: cm**4
+    elastic_modulus:
+      value: 206.0
+      unit: GPa
+  expect:
+    no_warnings: true
+    results:
+      corner_moment:
+        value: 1125.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_deflection:
+        value: 13.6529126
+        unit: mm
+        rel_tol: 1.0e-06
+- id: K-3410-R1
+  title: No load
+  kind: reject
+  source: The load must be above zero.
+  inputs:
+    legs: stiff
+    load:
+      value: 0.0
+      unit: kN
+    span:
+      value: 30.0
+      unit: m
+    overhang:
+      value: 8.0
+      unit: m
+    height:
+      value: 12.0
+      unit: m
+    girder_inertia:
+      value: 1500000.0
+      unit: cm**4
+    leg_inertia:
+      value: 600000.0
+      unit: cm**4
+    elastic_modulus:
+      value: 206.0
+      unit: GPa
+  expect_error: out_of_scope

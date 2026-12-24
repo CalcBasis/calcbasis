@@ -1,0 +1,230 @@
+calculation: mechanical/C-6809
+cases:
+- id: C-6809-V1
+  title: Square pile lifted at two points
+  kind: cross_check
+  source: Moments of a beam on 20 000 points; the best place is found by making the largest moments equal.
+  inputs:
+    pile_length:
+      value: 12.0
+      unit: m
+    pile_size:
+      value: 0.4
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      best_distance:
+        value: 2.4853454
+        unit: m
+        rel_tol: 0.0001
+      largest_moment:
+        value: 18.5275652
+        unit: kN*m
+        rel_tol: 0.0002
+      rope_force:
+        value: 36.0
+        unit: kN
+        rel_tol: 1.0e-06
+      design_weight:
+        value: 6.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 1.73695924
+        unit: MPa
+        rel_tol: 0.0002
+- id: C-6809-V2
+  title: The same pile lifted at one point
+  kind: cross_check
+  source: Moments of a beam on 20 000 points; the best place is found by making the largest moments equal.
+  inputs:
+    lift: one_point
+    pile_length:
+      value: 12.0
+      unit: m
+    pile_size:
+      value: 0.4
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      best_distance:
+        value: 3.51487659
+        unit: m
+        rel_tol: 0.0001
+      largest_moment:
+        value: 37.0564098
+        unit: kN*m
+        rel_tol: 0.0002
+      ground_force:
+        value: 21.0873639
+        unit: kN
+        rel_tol: 0.0001
+      rope_force:
+        value: 50.9126361
+        unit: kN
+        rel_tol: 0.0001
+- id: C-6809-V3
+  title: Long pile lifted at three points
+  kind: cross_check
+  source: Moments of a beam on 20 000 points; the best place is found by making the largest moments equal. The middle
+    support does not sink.
+  inputs:
+    lift: three_point
+    pile_length:
+      value: 30.0
+      unit: m
+    weight:
+      value: 8.0
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      best_distance:
+        value: 4.34829003
+        unit: m
+        rel_tol: 0.0002
+      largest_moment:
+        value: 113.41758
+        unit: kN*m
+        rel_tol: 0.001
+      span_moment:
+        value: 56.7327535
+        unit: kN*m
+        rel_tol: 0.001
+      middle_force:
+        value: 127.824229
+        unit: kN
+        rel_tol: 0.0003
+      rope_force:
+        value: 116.087886
+        unit: kN
+        rel_tol: 0.0003
+- id: C-6809-V4
+  title: Three points at a chosen place
+  kind: cross_check
+  source: Beam on 20 000 points. The middle support does not sink.
+  inputs:
+    lift: three_point
+    pile_length:
+      value: 30.0
+      unit: m
+    weight:
+      value: 8.0
+      unit: kN/m
+    lifting_distance:
+      value: 3.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      middle_moment:
+        value: 188.937568
+        unit: kN*m
+        rel_tol: 0.001
+      end_moment:
+        value: 54.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      span_moment:
+        value: 99.7734332
+        unit: kN*m
+        rel_tol: 0.001
+      middle_force:
+        value: 166.5
+        unit: kN
+        rel_tol: 0.001
+- id: C-6809-V5
+  title: Pipe pile against its cracking moment
+  kind: hand_calculation
+  source: 'q·a²/2 = q·(L − 2·a)²/8 − q·a²/2 at a = 0.2071·L: M = 0.02145·q·L².'
+  inputs:
+    pile_length:
+      value: 15.0
+      unit: m
+    shape: round
+    pile_size:
+      value: 0.5
+      unit: m
+    inner_diameter:
+      value: 0.3
+      unit: m
+    allowed_moment:
+      value: 118.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      largest_moment:
+        value: 22.7395723
+        unit: kN*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 19.270824
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6809-B1
+  title: Lifted at the ends
+  kind: boundary
+  source: 'a very small: M = q·L²/8.'
+  inputs:
+    pile_length:
+      value: 10.0
+      unit: m
+    weight:
+      value: 4.0
+      unit: kN/m
+    lifting_distance:
+      value: 1.0e-06
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      span_moment:
+        value: 75.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      end_moment:
+        value: 3.0e-12
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: C-6809-R1
+  title: Lifting point in the middle
+  kind: reject
+  source: It must lie before the middle.
+  inputs:
+    pile_length:
+      value: 10.0
+      unit: m
+    weight:
+      value: 4.0
+      unit: kN/m
+    lifting_distance:
+      value: 5.0
+      unit: m
+  expect_error: out_of_scope
+- id: C-6809-R2
+  title: No weight
+  kind: reject
+  source: weight or pile_size is needed.
+  inputs:
+    pile_length:
+      value: 10.0
+      unit: m
+  expect_error: missing_input
+- id: C-6809-R3
+  title: Hollow square pile
+  kind: reject
+  source: Give its weight instead.
+  inputs:
+    pile_length:
+      value: 10.0
+      unit: m
+    pile_size:
+      value: 0.5
+      unit: m
+    inner_diameter:
+      value: 0.3
+      unit: m
+  expect_error: invalid_value

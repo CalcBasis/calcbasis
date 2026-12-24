@@ -1,0 +1,14 @@
+---
+/** Plate held by rows of anchors under tension and bending, section. Slots: N, M, Nh, Ni, C, y, e. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 310" role="img" aria-label="A steel plate is held to concrete by three rows of anchors. The bending loads the right row most.">
+  <Defs />
+  <rect x="10" y="150" width="420" height="150" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="90" y="132" width="260" height="18" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /><rect x="196" y="60" width="48" height="72" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /><path d="M112 120 V236 M104 236 H120" stroke="#14232b" stroke-width="5" /><rect x="101" y="120" width="22" height="12" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /><path d="M220 120 V236 M212 236 H228" stroke="#14232b" stroke-width="5" /><rect x="209" y="120" width="22" height="12" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /><path d="M328 120 V236 M320 236 H336" stroke="#14232b" stroke-width="5" /><rect x="317" y="120" width="22" height="12" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" />
+  {l.N && <line x1="220" y1="54" x2="220" y2="12" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}{l.M && <path d="M162 110 A58 58 0 0 1 272.2 84.5" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}{l.Nh && <path d="M328 114 V44" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}{l.Ni && <path d="M262 114 V84" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}{l.C && <line x1="98" y1="100" x2="98" y2="128" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.y && <g><path d="M112 240 V282 M328 240 V282" /><line x1="114" y1="272" x2="326" y2="272" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.y} x={220} y={264} /></g><g class="sym load"><Sym s={l.N} x={236} y={24} /><Sym s={l.M} x={152} y={66} /><Sym s={l.Nh} x={352} y={60} /><Sym s={l.Ni} x={284} y={92} /><Sym s={l.C} x={78} y={112} /></g>
+</svg>

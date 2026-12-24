@@ -1,0 +1,476 @@
+calculation: mechanical/C-8704
+cases:
+- id: C-8704-V1
+  title: One undercut anchor far from edges
+  kind: hand_calculation
+  source: N_0 = 7·√30·100^1.5 = 38.34 kN; 640·157/1.3 for the bolt.
+  inputs:
+    anchor_type: undercut
+    group_tension:
+      value: 10.0
+      unit: kN
+    embedment:
+      value: 100.0
+      unit: mm
+    member_thickness:
+      value: 300.0
+      unit: mm
+    cube_strength:
+      value: 30.0
+      unit: MPa
+    bolt_yield:
+      value: 640.0
+      unit: MPa
+    bolt_area:
+      value: 157.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      cone_characteristic:
+        value: 38.340579
+        unit: kN
+        rel_tol: 1.0e-06
+      cone_resistance:
+        value: 12.780193
+        unit: kN
+        rel_tol: 1.0e-06
+      cone_utilization:
+        value: 78.2460796
+        unit: percent
+        rel_tol: 1.0e-06
+      steel_resistance:
+        value: 77.2923077
+        unit: kN
+        rel_tol: 1.0e-06
+      steel_utilization:
+        value: 12.9378981
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 78.2460796
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-8704-V2
+  title: Two expansion anchors along an edge
+  kind: hand_calculation
+  source: A = (150 + 200 + 150)·(120 + 150) mm²; ψ_s = 0.94. Splitting with c_cr = 300 mm and the factor 1.5.
+  inputs:
+    anchor_type: expansion
+    group_tension:
+      value: 20.0
+      unit: kN
+    count_1:
+      value: 2.0
+      unit: '1'
+    spacing_1:
+      value: 200.0
+      unit: mm
+    edge_2:
+      value: 120.0
+      unit: mm
+    embedment:
+      value: 100.0
+      unit: mm
+    member_thickness:
+      value: 400.0
+      unit: mm
+    cube_strength:
+      value: 30.0
+      unit: MPa
+    bolt_yield:
+      value: 640.0
+      unit: MPa
+    bolt_area:
+      value: 157.0
+      unit: mm**2
+  expect:
+    warnings:
+    - layout_too_tight
+    results:
+      cone_characteristic:
+        value: 54.0602164
+        unit: kN
+        rel_tol: 1.0e-06
+      cone_resistance:
+        value: 18.0200721
+        unit: kN
+        rel_tol: 1.0e-06
+      split_resistance:
+        value: 14.6716616
+        unit: kN
+        rel_tol: 1.0e-06
+      steel_utilization:
+        value: 14.2316879
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 136.317212
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-8704-V3
+  title: Four anchors, uncracked, off the centre, earthquake
+  kind: hand_calculation
+  source: f_cu = 0.95·50; k = 0.8; ψ_ec = 1/(1 + 40/240); non-structural.
+  inputs:
+    anchor_type: undercut
+    member: non_structural
+    seismic: 'yes'
+    concrete_state: uncracked
+    group_tension:
+      value: 30.0
+      unit: kN
+    highest_tension:
+      value: 10.0
+      unit: kN
+    count_1:
+      value: 2.0
+      unit: '1'
+    count_2:
+      value: 2.0
+      unit: '1'
+    spacing_1:
+      value: 100.0
+      unit: mm
+    spacing_2:
+      value: 100.0
+      unit: mm
+    eccentricity_1:
+      value: 20.0
+      unit: mm
+    embedment:
+      value: 80.0
+      unit: mm
+    member_thickness:
+      value: 200.0
+      unit: mm
+    dense_bars: 'no'
+    cube_strength:
+      value: 50.0
+      unit: MPa
+    bolt_yield:
+      value: 640.0
+      unit: MPa
+    bolt_area:
+      value: 84.3
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      cone_characteristic:
+        value: 83.1373969
+        unit: kN
+        rel_tol: 1.0e-06
+      cone_resistance:
+        value: 36.9499542
+        unit: kN
+        rel_tol: 1.0e-06
+      steel_resistance:
+        value: 35.968
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-8704-V4
+  title: Four bonded anchors
+  kind: hand_calculation
+  source: s_cr = 20·16·√(4/7.5) = 233.7 mm; ψ_g from √4 = 2.
+  inputs:
+    anchor_type: bonded
+    group_tension:
+      value: 10.0
+      unit: kN
+    count_1:
+      value: 2.0
+      unit: '1'
+    count_2:
+      value: 2.0
+      unit: '1'
+    spacing_1:
+      value: 200.0
+      unit: mm
+    spacing_2:
+      value: 200.0
+      unit: mm
+    embedment:
+      value: 160.0
+      unit: mm
+    member_thickness:
+      value: 650.0
+      unit: mm
+    bolt_diameter:
+      value: 16.0
+      unit: mm
+    cube_strength:
+      value: 30.0
+      unit: MPa
+    bolt_yield:
+      value: 640.0
+      unit: MPa
+    bolt_area:
+      value: 157.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      bond_used:
+        value: 1.3
+        unit: MPa
+        rel_tol: 1.0e-06
+      bond_characteristic:
+        value: 38.5780666
+        unit: kN
+        rel_tol: 1.0e-06
+      bond_resistance:
+        value: 12.8593555
+        unit: kN
+        rel_tol: 1.0e-06
+      cone_characteristic:
+        value: 155.730613
+        unit: kN
+        rel_tol: 1.0e-06
+      bond_utilization:
+        value: 77.7643948
+        unit: percent
+        rel_tol: 1.0e-06
+      sustained_utilization:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+- id: C-8704-V5
+  title: Bonded anchor with permanent load in an earthquake case
+  kind: hand_calculation
+  source: τ = 2.0·0.4·0.8 MPa, then k = 0.7.
+  inputs:
+    anchor_type: bonded
+    environment: indoor
+    seismic: 'yes'
+    group_tension:
+      value: 1.0
+      unit: kN
+    sustained_tension:
+      value: 0.5
+      unit: kN
+    embedment:
+      value: 160.0
+      unit: mm
+    member_thickness:
+      value: 650.0
+      unit: mm
+    bolt_diameter:
+      value: 16.0
+      unit: mm
+    cube_strength:
+      value: 30.0
+      unit: MPa
+    bolt_yield:
+      value: 640.0
+      unit: MPa
+    bolt_area:
+      value: 157.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      bond_used:
+        value: 0.64
+        unit: MPa
+        rel_tol: 1.0e-06
+      bond_resistance:
+        value: 1.20100993
+        unit: kN
+        rel_tol: 1.0e-06
+      sustained_utilization:
+        value: 52.9857099
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-8704-B1
+  title: Three near edges
+  kind: boundary
+  source: The largest near edge of 120 mm gives h = 0.8·100 mm; the reach is then 120 mm.
+  inputs:
+    anchor_type: undercut
+    group_tension:
+      value: 5.0
+      unit: kN
+    count_1:
+      value: 2.0
+      unit: '1'
+    spacing_1:
+      value: 150.0
+      unit: mm
+    edge_1:
+      value: 90.0
+      unit: mm
+    edge_1_far:
+      value: 120.0
+      unit: mm
+    edge_2:
+      value: 80.0
+      unit: mm
+    embedment:
+      value: 100.0
+      unit: mm
+    member_thickness:
+      value: 300.0
+      unit: mm
+    splitting: not_needed
+    cube_strength:
+      value: 30.0
+      unit: MPa
+    bolt_yield:
+      value: 640.0
+      unit: MPa
+    bolt_area:
+      value: 157.0
+      unit: mm**2
+  expect:
+    warnings:
+    - layout_too_tight
+    results:
+      cone_characteristic:
+        value: 27.7772137
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-8704-B2
+  title: Overloaded
+  kind: boundary
+  source: Three times the cone resistance.
+  inputs:
+    anchor_type: undercut
+    group_tension:
+      value: 38.3405790254
+      unit: kN
+    embedment:
+      value: 100.0
+      unit: mm
+    member_thickness:
+      value: 300.0
+      unit: mm
+    cube_strength:
+      value: 30.0
+      unit: MPa
+    bolt_yield:
+      value: 640.0
+      unit: MPa
+    bolt_area:
+      value: 157.0
+      unit: mm**2
+  expect:
+    warnings:
+    - anchor_overloaded
+    results:
+      cone_utilization:
+        value: 300.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-8704-B3
+  title: Shallow anchor between close bars
+  kind: boundary
+  source: ψ_re = 0.5 + 60/200 = 0.8.
+  inputs:
+    anchor_type: undercut
+    group_tension:
+      value: 1.0
+      unit: kN
+    embedment:
+      value: 60.0
+      unit: mm
+    member_thickness:
+      value: 120.0
+      unit: mm
+    cube_strength:
+      value: 30.0
+      unit: MPa
+    bolt_yield:
+      value: 640.0
+      unit: MPa
+    bolt_area:
+      value: 157.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      cone_characteristic:
+        value: 14.2552727
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-8704-R1
+  title: Member too thin
+  kind: reject
+  source: Below twice the embedment.
+  inputs:
+    anchor_type: undercut
+    group_tension:
+      value: 1.0
+      unit: kN
+    embedment:
+      value: 100.0
+      unit: mm
+    member_thickness:
+      value: 150.0
+      unit: mm
+    cube_strength:
+      value: 30.0
+      unit: MPa
+    bolt_yield:
+      value: 640.0
+      unit: MPa
+    bolt_area:
+      value: 157.0
+      unit: mm**2
+  expect_error: out_of_scope
+- id: C-8704-R2
+  title: Two anchors without spacing
+  kind: reject
+  source: spacing_1 is missing.
+  inputs:
+    anchor_type: undercut
+    group_tension:
+      value: 1.0
+      unit: kN
+    count_1:
+      value: 2.0
+      unit: '1'
+    embedment:
+      value: 100.0
+      unit: mm
+    member_thickness:
+      value: 250.0
+      unit: mm
+    cube_strength:
+      value: 30.0
+      unit: MPa
+    bolt_yield:
+      value: 640.0
+      unit: MPa
+    bolt_area:
+      value: 157.0
+      unit: mm**2
+  expect_error: missing_input
+- id: C-8704-R3
+  title: Deep bonded anchor without an approval
+  kind: reject
+  source: More than 20 diameters.
+  inputs:
+    anchor_type: bonded
+    group_tension:
+      value: 1.0
+      unit: kN
+    embedment:
+      value: 250.0
+      unit: mm
+    member_thickness:
+      value: 600.0
+      unit: mm
+    bolt_diameter:
+      value: 12.0
+      unit: mm
+    cube_strength:
+      value: 30.0
+      unit: MPa
+    bolt_yield:
+      value: 640.0
+      unit: MPa
+    bolt_area:
+      value: 157.0
+      unit: mm**2
+  expect_error: out_of_scope

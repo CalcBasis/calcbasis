@@ -28,7 +28,7 @@ The site is live at calcbasis.com. `cloudflare.config.ts` names the Worker and a
 
 Each calculation page also answers at its short id, for example `/calculations/mechanical/w-900/`. Cloudflare allows 2000 static rules in `_redirects`, so the first 1900 have a rule. All have a small redirect page written by `scripts/short-id-pages.mjs`, which serves the rest and the addresses without the final slash.
 
-`public/_headers` sets long-lived caching for hashed assets and a few security headers.
+`public/_headers` sets long-lived caching for hashed assets and the security headers, including the Content-Security-Policy. `scripts/check-site.mjs` fails the build when a page holds something the policy would block, and prints the new hash after an edit of the inline script in `Base.astro`. `www` only redirects, through a rule on the zone, so its headers are set in the Cloudflare dashboard.
 
 ## Content rules
 

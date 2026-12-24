@@ -1,0 +1,441 @@
+calculation: mechanical/C-6107
+cases:
+- id: C-6107-V1
+  title: Single cone, square pile of 20 m
+  kind: hand_calculation
+  source: First 6 m with 15 kPa, then clay with 0.05·800 and 0.025·2000 + 25, sand with 0.02·6000 ≤ 100 kPa. α =
+    0.80 at 20 m.
+  inputs:
+    head_depth:
+      value: 0.0
+      unit: m
+    cone: single
+    pile_size:
+      value: 0.4
+      unit: m
+    cone_above:
+      value: 6000.0
+      unit: kPa
+    cone_below:
+      value: 8000.0
+      unit: kPa
+    load:
+      value: 700.0
+      unit: kN
+    layers:
+    - thickness:
+        value: 10.0
+        unit: m
+      reading:
+        value: 800.0
+        unit: kPa
+      soil:
+        value: 1.0
+        unit: '1'
+      weak_below:
+        value: 0.0
+        unit: kPa
+    - thickness:
+        value: 8.0
+        unit: m
+      reading:
+        value: 2000.0
+        unit: kPa
+      soil:
+        value: 1.0
+        unit: '1'
+      weak_below:
+        value: 0.0
+        unit: kPa
+    - thickness:
+        value: 2.0
+        unit: m
+      reading:
+        value: 6000.0
+        unit: kPa
+      soil:
+        value: 4.0
+        unit: '1'
+      weak_below:
+        value: 0.0
+        unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      ultimate_capacity:
+        value: 2576.0
+        unit: kN
+        rel_tol: 1.0e-06
+      side_part:
+        value: 1680.0
+        unit: kN
+        rel_tol: 1.0e-06
+      tip_part:
+        value: 896.0
+        unit: kN
+        rel_tol: 1.0e-06
+      tip_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      cone_at_tip:
+        value: 7000.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 54.3478261
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6107-V2
+  title: Hard sand below the tip, soft clay on the way
+  kind: hand_calculation
+  source: 'The head is 2 m deep. Sand over clay: p/p_sl = 7.5 gives η_s = 0.5; clay below: 0.016·3000 + 20.45. 25
+    MPa below counts 5/6; β between 1 and 5/6 at p_2/p_1 = 6.94. α = 0.9.'
+  inputs:
+    head_depth:
+      value: 2.0
+      unit: m
+    cone: single
+    shape: round
+    pile_size:
+      value: 0.5
+      unit: m
+    cone_above:
+      value: 3000.0
+      unit: kPa
+    cone_below:
+      value: 25000.0
+      unit: kPa
+    layers:
+    - thickness:
+        value: 4.0
+        unit: m
+      reading:
+        value: 900.0
+        unit: kPa
+      soil:
+        value: 1.0
+        unit: '1'
+      weak_below:
+        value: 0.0
+        unit: kPa
+    - thickness:
+        value: 8.0
+        unit: m
+      reading:
+        value: 4000.0
+        unit: kPa
+      soil:
+        value: 4.0
+        unit: '1'
+      weak_below:
+        value: 533.333333333
+        unit: kPa
+    - thickness:
+        value: 10.0
+        unit: m
+      reading:
+        value: 3000.0
+        unit: kPa
+      soil:
+        value: 2.0
+        unit: '1'
+      weak_below:
+        value: 0.0
+        unit: kPa
+    - thickness:
+        value: 12.0
+        unit: m
+      reading:
+        value: 9000.0
+        unit: kPa
+      soil:
+        value: 3.0
+        unit: '1'
+      weak_below:
+        value: 0.0
+        unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      side_part:
+        value: 3557.06828
+        unit: kN
+        rel_tol: 1.0e-06
+      cone_at_tip:
+        value: 10566.358
+        unit: kPa
+        rel_tol: 1.0e-06
+      tip_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      tip_part:
+        value: 1867.22959
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6107-V3
+  title: Double cone, tip in sand
+  kind: hand_calculation
+  source: 10.04·30^0.45 and 5.05·90^0.55 kPa; α = 1/2.
+  inputs:
+    head_depth:
+      value: 0.0
+      unit: m
+    cone: double
+    pile_size:
+      value: 0.4
+      unit: m
+    cone_above:
+      value: 9000.0
+      unit: kPa
+    cone_below:
+      value: 11000.0
+      unit: kPa
+    layers:
+    - thickness:
+        value: 12.0
+        unit: m
+      reading:
+        value: 30.0
+        unit: kPa
+      soil:
+        value: 2.0
+        unit: '1'
+      weak_below:
+        value: 0.0
+        unit: kPa
+    - thickness:
+        value: 6.0
+        unit: m
+      reading:
+        value: 90.0
+        unit: kPa
+      soil:
+        value: 4.0
+        unit: '1'
+      weak_below:
+        value: 0.0
+        unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      side_part:
+        value: 1466.68138
+        unit: kN
+        rel_tol: 1.0e-06
+      tip_part:
+        value: 800.0
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 1133.34069
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6107-V4
+  title: Double cone, tip in clay
+  kind: hand_calculation
+  source: α = 2/3; one soil with f_s = 45 kPa.
+  inputs:
+    head_depth:
+      value: 0.0
+      unit: m
+    cone: double
+    shape: round
+    pile_size:
+      value: 0.6
+      unit: m
+    cone_above:
+      value: 2000.0
+      unit: kPa
+    cone_below:
+      value: 2600.0
+      unit: kPa
+    layers:
+    - thickness:
+        value: 20.0
+        unit: m
+      reading:
+        value: 45.0
+        unit: kPa
+      soil:
+        value: 1.0
+        unit: '1'
+      weak_below:
+        value: 0.0
+        unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      tip_part:
+        value: 433.539786
+        unit: kN
+        rel_tol: 1.0e-06
+      mean_side_resistance:
+        value: 55.677451
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-6107-B1
+  title: Softer below the tip
+  kind: boundary
+  source: 'p_1 > p_2: p_2 alone counts. Limit of 125 kPa in clay above 4000 kPa.'
+  inputs:
+    head_depth:
+      value: 0.0
+      unit: m
+    cone: single
+    pile_size:
+      value: 0.3
+      unit: m
+    cone_above:
+      value: 9000.0
+      unit: kPa
+    cone_below:
+      value: 5000.0
+      unit: kPa
+    layers:
+    - thickness:
+        value: 6.0
+        unit: m
+      reading:
+        value: 1000.0
+        unit: kPa
+      soil:
+        value: 1.0
+        unit: '1'
+      weak_below:
+        value: 0.0
+        unit: kPa
+    - thickness:
+        value: 6.0
+        unit: m
+      reading:
+        value: 5000.0
+        unit: kPa
+      soil:
+        value: 1.0
+        unit: '1'
+      weak_below:
+        value: 0.0
+        unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      cone_at_tip:
+        value: 5000.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      side_part:
+        value: 1008.0
+        unit: kN
+        rel_tol: 1.0e-06
+      tip_factor:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6107-B2
+  title: Pile of 60 m
+  kind: boundary
+  source: 'The end of the table: α = 0.9.'
+  inputs:
+    head_depth:
+      value: 0.0
+      unit: m
+    cone: single
+    pile_size:
+      value: 0.5
+      unit: m
+    cone_above:
+      value: 5000.0
+      unit: kPa
+    cone_below:
+      value: 5000.0
+      unit: kPa
+    layers:
+    - thickness:
+        value: 60.0
+        unit: m
+      reading:
+        value: 1000.0
+        unit: kPa
+      soil:
+        value: 1.0
+        unit: '1'
+      weak_below:
+        value: 0.0
+        unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      tip_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_side_resistance:
+        value: 46.5
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-6107-R1
+  title: Longer than 60 m
+  kind: reject
+  source: The table ends.
+  inputs:
+    head_depth:
+      value: 0.0
+      unit: m
+    cone: single
+    pile_size:
+      value: 0.5
+      unit: m
+    cone_above:
+      value: 5000.0
+      unit: kPa
+    cone_below:
+      value: 5000.0
+      unit: kPa
+    layers:
+    - thickness:
+        value: 61.0
+        unit: m
+      reading:
+        value: 1000.0
+        unit: kPa
+      soil:
+        value: 1.0
+        unit: '1'
+      weak_below:
+        value: 0.0
+        unit: kPa
+  expect_error: out_of_scope
+- id: C-6107-R2
+  title: Load of zero size
+  kind: reject
+  source: A pile needs a size.
+  inputs:
+    head_depth:
+      value: 0.0
+      unit: m
+    cone: single
+    pile_size:
+      value: 0.0
+      unit: m
+    cone_above:
+      value: 5000.0
+      unit: kPa
+    cone_below:
+      value: 5000.0
+      unit: kPa
+    layers:
+    - thickness:
+        value: 20.0
+        unit: m
+      reading:
+        value: 1000.0
+        unit: kPa
+      soil:
+        value: 1.0
+        unit: '1'
+      weak_below:
+        value: 0.0
+        unit: kPa
+  expect_error: out_of_scope

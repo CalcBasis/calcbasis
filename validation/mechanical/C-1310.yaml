@@ -1,0 +1,277 @@
+calculation: mechanical/C-1310
+cases:
+- id: C-1310-V1
+  title: One pile, 2 m below its tip
+  kind: cross_check
+  source: The solution of Mindlin for a point load, integrated over the base and the surface of the shaft.
+  inputs:
+    pile_load:
+      value: 1000.0
+      unit: kN
+    pile_length:
+      value: 20.0
+      unit: m
+    pile_diameter:
+      value: 0.8
+      unit: m
+    tip_share:
+      value: 0.3
+      unit: '1'
+    even_share:
+      value: 0.2
+      unit: '1'
+    depth:
+      value: 22.0
+      unit: m
+    piles:
+    - distance:
+        value: 0.0
+        unit: m
+      count:
+        value: 1.0
+        unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 19.3573256
+        unit: kPa
+        rel_tol: 0.0001
+      tip_stress:
+        value: 14.5244857
+        unit: kPa
+        rel_tol: 0.0001
+      even_shaft_stress:
+        value: 0.968694948
+        unit: kPa
+        rel_tol: 0.0001
+      rising_shaft_stress:
+        value: 3.86414491
+        unit: kPa
+        rel_tol: 0.0001
+- id: C-1310-V2
+  title: Middle pile of a group of nine
+  kind: cross_check
+  source: The solution of Mindlin for a point load, integrated over the base and the surface of the shaft.
+  inputs:
+    pile_load:
+      value: 1200.0
+      unit: kN
+    pile_length:
+      value: 18.0
+      unit: m
+    pile_diameter:
+      value: 0.6
+      unit: m
+    tip_share:
+      value: 0.15
+      unit: '1'
+    poisson:
+      value: 0.4
+      unit: '1'
+    depth:
+      value: 21.0
+      unit: m
+    piles:
+    - distance:
+        value: 0.0
+        unit: m
+      count:
+        value: 1.0
+        unit: '1'
+    - distance:
+        value: 2.4
+        unit: m
+      count:
+        value: 4.0
+        unit: '1'
+    - distance:
+        value: 3.3941125497
+        unit: m
+      count:
+        value: 4.0
+        unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 42.5360397
+        unit: kPa
+        rel_tol: 0.0001
+      tip_stress:
+        value: 12.1371118
+        unit: kPa
+        rel_tol: 0.0001
+      even_shaft_stress:
+        value: 0.0
+        unit: kPa
+        abs_tol: 1.0e-09
+- id: C-1310-V3
+  title: Beside a pile with even shaft resistance
+  kind: cross_check
+  source: The solution of Mindlin for a point load, integrated over the base and the surface of the shaft.
+  inputs:
+    pile_load:
+      value: 800.0
+      unit: kN
+    pile_length:
+      value: 15.0
+      unit: m
+    pile_diameter:
+      value: 0.5
+      unit: m
+    tip_share:
+      value: 0.0
+      unit: '1'
+    even_share:
+      value: 1.0
+      unit: '1'
+    poisson:
+      value: 0.3
+      unit: '1'
+    depth:
+      value: 9.0
+      unit: m
+    piles:
+    - distance:
+        value: 3.0
+        unit: m
+      count:
+        value: 1.0
+        unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 1.58311638
+        unit: kPa
+        rel_tol: 0.0001
+      tip_stress:
+        value: 0.0
+        unit: kPa
+        abs_tol: 1.0e-09
+- id: C-1310-B1
+  title: All load at the tip
+  kind: boundary
+  source: The shaft carries nothing.
+  inputs:
+    pile_load:
+      value: 1000.0
+      unit: kN
+    pile_length:
+      value: 20.0
+      unit: m
+    pile_diameter:
+      value: 1.0
+      unit: m
+    tip_share:
+      value: 1.0
+      unit: '1'
+    depth:
+      value: 25.0
+      unit: m
+    piles:
+    - distance:
+        value: 0.0
+        unit: m
+      count:
+        value: 1.0
+        unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 8.19337809
+        unit: kPa
+        rel_tol: 0.0001
+      rising_shaft_stress:
+        value: 0.0
+        unit: kPa
+        abs_tol: 1.0e-09
+- id: C-1310-R1
+  title: Point inside the pile
+  kind: reject
+  source: Depth above the tip on the axis.
+  inputs:
+    pile_load:
+      value: 1000.0
+      unit: kN
+    pile_length:
+      value: 20.0
+      unit: m
+    pile_diameter:
+      value: 1.0
+      unit: m
+    tip_share:
+      value: 0.3
+      unit: '1'
+    depth:
+      value: 10.0
+      unit: m
+    piles:
+    - distance:
+        value: 0.0
+        unit: m
+      count:
+        value: 1.0
+        unit: '1'
+  expect_error: invalid_value
+- id: C-1310-R2
+  title: Shares above 1
+  kind: reject
+  source: 0.7 + 0.5.
+  inputs:
+    pile_load:
+      value: 1000.0
+      unit: kN
+    pile_length:
+      value: 20.0
+      unit: m
+    pile_diameter:
+      value: 1.0
+      unit: m
+    tip_share:
+      value: 0.7
+      unit: '1'
+    even_share:
+      value: 0.5
+      unit: '1'
+    depth:
+      value: 25.0
+      unit: m
+    piles:
+    - distance:
+        value: 0.0
+        unit: m
+      count:
+        value: 1.0
+        unit: '1'
+  expect_error: invalid_value
+- id: C-1310-R3
+  title: Point too close to the tip
+  kind: reject
+  source: 1 cm below a pile of 1 m.
+  inputs:
+    pile_load:
+      value: 1000.0
+      unit: kN
+    pile_length:
+      value: 20.0
+      unit: m
+    pile_diameter:
+      value: 1.0
+      unit: m
+    tip_share:
+      value: 0.7
+      unit: '1'
+    depth:
+      value: 20.01
+      unit: m
+    piles:
+    - distance:
+        value: 0.0
+        unit: m
+      count:
+        value: 1.0
+        unit: '1'
+  expect_error: out_of_scope

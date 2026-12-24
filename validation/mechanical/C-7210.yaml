@@ -1,0 +1,225 @@
+calculation: mechanical/C-7210
+cases:
+- id: C-7210-R2
+  title: Too much steel for the layout
+  kind: reject
+  source: '0.12 % of 24 m² = 28 800 mm² with 4 bars of 14 mm each: 47 anchors by area; the search over all grids
+    finds none, so the hole must be small.'
+  inputs:
+    length:
+      value: 6.0
+      unit: m
+    width:
+      value: 4.0
+      unit: m
+    bar_diameter:
+      value: 14.0
+      unit: mm
+    bars_per_anchor:
+      value: 4.0
+      unit: '1'
+    hole_diameter:
+      value: 150.0
+      unit: mm
+    steel_strength:
+      value: 360.0
+      unit: MPa
+    bolt_strength:
+      value: 1500.0
+      unit: kN
+  expect_error: out_of_scope
+- id: C-7210-V1
+  title: Cages of six bars of 16 mm
+  kind: cross_check
+  source: 24 anchors by area; the best grid from trying every pair of rows and columns.
+  inputs:
+    length:
+      value: 6.0
+      unit: m
+    width:
+      value: 4.0
+      unit: m
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    bars_per_anchor:
+      value: 6.0
+      unit: '1'
+    hole_diameter:
+      value: 100.0
+      unit: mm
+    steel_strength:
+      value: 360.0
+      unit: MPa
+    bolt_strength:
+      value: 1500.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      anchors_needed:
+        value: 24.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      anchor_count:
+        value: 24.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      count_x:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      count_y:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      spacing_x:
+        value: 1.12
+        unit: m
+        rel_tol: 1.0e-06
+      spacing_y:
+        value: 1.2
+        unit: m
+        rel_tol: 1.0e-06
+      steel_needed:
+        value: 28800.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      rock_depth:
+        value: 1.5
+        unit: m
+        rel_tol: 1.0e-06
+      foundation_depth:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      total_strength:
+        value: 10423.0504
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-7210-V2
+  title: Single bars, bolts govern
+  kind: cross_check
+  source: '1200 kN of bolts over 113.1 kN per bar of 20 mm: 11 bars; 0.05 % of 4.32 m² = 2160 mm²; grid by trial.'
+  inputs:
+    kind: bar
+    length:
+      value: 2.4
+      unit: m
+    width:
+      value: 1.8
+      unit: m
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    hole_diameter:
+      value: 70.0
+      unit: mm
+    steel_strength:
+      value: 360.0
+      unit: MPa
+    bolt_strength:
+      value: 1200.0
+      unit: kN
+    steel_ratio:
+      value: 0.05
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      anchors_needed:
+        value: 11.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      anchor_count:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      spacing_x:
+        value: 0.676666667
+        unit: m
+        rel_tol: 1.0e-06
+      spacing_y:
+        value: 0.715
+        unit: m
+        rel_tol: 1.0e-06
+      rock_depth:
+        value: 1.4
+        unit: m
+        rel_tol: 1.0e-06
+      foundation_depth:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_spacing:
+        value: 0.42
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-7210-B1
+  title: Span of exactly 1.2 m
+  kind: boundary
+  source: 'Two rows are enough: spacing 1.2 m; 3.14 mm² per mm² of ratio: 0.05 % of 1.6² = 1280 mm², 4 bars of 20.2
+    mm give 1281.9.'
+  inputs:
+    kind: bar
+    length:
+      value: 1.6
+      unit: m
+    width:
+      value: 1.6
+      unit: m
+    bar_diameter:
+      value: 20.2
+      unit: mm
+    hole_diameter:
+      value: 100.0
+      unit: mm
+    steel_strength:
+      value: 360.0
+      unit: MPa
+    bolt_strength:
+      value: 0.0
+      unit: kN
+    steel_ratio:
+      value: 0.05
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      anchor_count:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      spacing_x:
+        value: 1.2
+        unit: m
+        rel_tol: 1.0e-06
+      anchors_needed:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-7210-R1
+  title: Base too small
+  kind: reject
+  source: 0.6 m has no room for two rows.
+  inputs:
+    kind: bar
+    length:
+      value: 0.6
+      unit: m
+    width:
+      value: 2.0
+      unit: m
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    hole_diameter:
+      value: 70.0
+      unit: mm
+    steel_strength:
+      value: 360.0
+      unit: MPa
+    bolt_strength:
+      value: 0.0
+      unit: kN
+  expect_error: out_of_scope

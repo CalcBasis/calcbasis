@@ -1,4 +1,4 @@
-"""mechanical/G-7205 — GB 50018 design strength including the cold-forming effect (clause 4.2.2, appendix C)."""
+"""mechanical/G-7205 — GB/T 50018 design strength including the cold-forming effect (clause 4.2.2, appendix A)."""
 
 from __future__ import annotations
 
@@ -10,25 +10,25 @@ CALC_ID = "mechanical/G-7205"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 GB_50018 = Source(
-    title="GB 50018-2002, Technical code of cold-formed thin-wall steel structures (冷弯薄壁型钢结构技术规范)",
-    publisher="Ministry of Construction of the PRC",
+    title="GB/T 50018-2025, Standard for design of cold-formed steel structures (冷弯型钢结构技术标准)",
+    publisher="Ministry of Housing and Urban-Rural Development of the PRC",
     license_status="method_cited",
-    section="4.2.2, 4.2.3, appendix C, expressions (C.0.1-1) and (C.0.1-2)",
+    section="4.2.2, 4.2.3, appendix A, expressions (A.0.1) and (A.0.2)",
     note="f' = [1 + η(12γ − 10)t/l · Σθ_i/(2π)]·f. η = 1.7 for square and rectangular tubes made by high-frequency "
     "welding a round tube and then reshaping it; η = 1.0 for round tubes, tubes formed otherwise and open "
-    "sections. γ = f_u/f_y, 1.58 for Q235 and 1.48 for Q345. θ_i is the angle of the i-th corner in radians; l is "
+    "sections. γ = f_u/f_y, 1.58 for Q235 and 1.48 for Q355. θ_i is the angle of the i-th corner in radians; l is "
     "the centreline length, A/t or l' + ½Σθ_i(2r_i + t) with l' the total flat width. f' may be used only for "
     "the strength of fully effective members in tension, compression or bending (4.2.2), and not after "
-    "annealing, welding or hot-dip galvanizing (4.2.3, replaced in 2022 by GB 55006-2021). Method cited; text "
-    "not reproduced. Checked against a public online copy of the text of GB 50018-2002 on 2026-12-20.",
+    "annealing, welding or hot-dip galvanizing, where 4.2.3 refers to GB 55006. Method cited; text not reproduced. "
+    "Checked against the text of GB/T 50018-2025 on 2026-12-23.",
 )
 
-GAMMA = {"Q235": 1.58, "Q345": 1.48}
+GAMMA = {"Q235": 1.58, "Q355": 1.48}
 FORMING = {"round_to_square_tube": 1.7, "other": 1.0}
 
 
 def cold_work_factor(eta: float, gamma: float, t: float, length: float, angle_sum: float) -> float:
-    """f'/f by (C.0.1-1); angle_sum Σθ in radians."""
+    """f'/f by (A.0.1); angle_sum Σθ in radians."""
     return 1.0 + eta * (12.0 * gamma - 10.0) * t / length * angle_sum / (2.0 * math.pi)
 
 
@@ -42,7 +42,7 @@ def _formula(v, ctx):
             raise CalcError(
                 "missing_input",
                 "For other steels the ratio γ = f_u/f_y is needed.",
-                hint="Give strength_ratio, or choose Q235 or Q345.",
+                hint="Give strength_ratio, or choose Q235 or Q355.",
             )
     else:
         gamma = GAMMA[grade]
@@ -57,7 +57,7 @@ def _formula(v, ctx):
         if r is None:
             raise CalcError(
                 "missing_input",
-                "With the flat width l', the inner corner radius is needed for (C.0.1-2).",
+                "With the flat width l', the inner corner radius is needed for (A.0.2).",
                 hint="Give inner_radius, or give the section area instead.",
             )
         length = flat + 0.5 * angle_sum * (2.0 * r + t)
@@ -85,15 +85,16 @@ def _formula(v, ctx):
 register(
     Calculation(
         id=CALC_ID,
-        name="Design strength including the cold-forming effect of cold-formed sections (GB 50018 appendix C)",
-        version="1.0.0",
+        name="Design strength including the cold-forming effect of cold-formed sections (GB/T 50018 appendix A)",
+        version="2.0.0",
         summary=(
-            "Raised design strength f' of a cold-formed thin-walled section by GB 50018-2002 appendix C, from the "
+            "Raised design strength f' of a cold-formed thin-walled section by GB/T 50018-2025 appendix A, from the "
             "corner angles, thickness and centreline length, the forming factor η and the ratio γ = f_u/f_y; "
             "usable only for the strength of fully effective members (clause 4.2.2)."
         ),
         keywords=(
             "GB 50018 cold work strength",
+            "GB/T 50018-2025 appendix A",
             "cold-forming effect design strength",
             "corner strength enhancement",
             "冷弯效应",
@@ -113,9 +114,9 @@ register(
             ),
             Param(
                 "steel_grade",
-                "Q235 (γ = 1.58), Q345 (γ = 1.48) or other (give γ).",
+                "Q235 (γ = 1.58), Q355 (γ = 1.48) or other (give γ).",
                 kind="choice",
-                choices=("Q235", "Q345", "other"),
+                choices=("Q235", "Q355", "other"),
             ),
             Param("strength_ratio", "γ = f_u/f_y for other steels.", symbol="γ", required=False, hard_min=1.0),
             Param("corners", "Number n of corners in the section.", symbol="n", hard_min=1.0, whole=True),
@@ -150,13 +151,13 @@ register(
             Output("strength_ratio_used", "γ = f_u/f_y.", "1", "γ", intermediate=True),
         ),
         formulas=(
-            "f' = [1 + η(12γ − 10)·t/l·Σθ_i/(2π)]·f (C.0.1-1)",
-            "l = A/t, or l = l' + ½Σθ_i(2r_i + t) (C.0.1-2)",
-            "η = 1.7 (round-to-square tubes), 1.0 otherwise; γ = 1.58 (Q235), 1.48 (Q345)",
+            "f' = [1 + η(12γ − 10)·t/l·Σθ_i/(2π)]·f (A.0.1)",
+            "l = A/t, or l = l' + ½Σθ_i(2r_i + t) (A.0.2)",
+            "η = 1.7 (round-to-square tubes), 1.0 otherwise; γ = 1.58 (Q235), 1.48 (Q355)",
         ),
         assumptions=(
             "All corners have the same angle and inner radius.",
-            "f is entered by the user; table 4.2.1 of GB 50018 was replaced in 2022 by GB 55006-2021.",
+            "f is entered by the user, from table 4.2.1 of GB/T 50018-2025.",
         ),
         limitations=(
             "Only for the strength checks of fully effective members in tension, compression or bending, not for "

@@ -1,0 +1,337 @@
+calculation: mechanical/C-4402
+cases:
+- id: C-4402-V1
+  title: Heavy column at the property line
+  kind: cross_check
+  source: Widths from two linear equations, forces from 400 000 slices of the footing.
+  inputs:
+    service_load_1:
+      value: 1200.0
+      unit: kN
+    design_load_1:
+      value: 1600.0
+      unit: kN
+    service_load_2:
+      value: 800.0
+      unit: kN
+    design_load_2:
+      value: 1050.0
+      unit: kN
+    spacing:
+      value: 5.0
+      unit: m
+    edge_distance_1:
+      value: 0.3
+      unit: m
+    edge_distance_2:
+      value: 0.8
+      unit: m
+    net_allowable_pressure:
+      value: 180.0
+      unit: kPa
+    column_length_1:
+      value: 500.0
+      unit: mm
+    column_length_2:
+      value: 400.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      width_1:
+        value: 3.16521843
+        unit: m
+        rel_tol: 1.0e-06
+      width_2:
+        value: 0.47776882
+        unit: m
+        rel_tol: 1.0e-06
+      footing_area:
+        value: 11.1111111
+        unit: m**2
+        rel_tol: 1.0e-06
+      resultant:
+        value: 2.3
+        unit: m
+        rel_tol: 1.0e-06
+      design_pressure:
+        value: 242.577479
+        unit: kPa
+        rel_tol: 1.0e-06
+      top_moment:
+        value: 1411.76859
+        unit: kN*m
+        rel_tol: 0.0001
+      top_place:
+        value: 2.5571505
+        unit: m
+        rel_tol: 0.0001
+      bottom_moment:
+        value: 23.6460458
+        unit: kN*m
+        rel_tol: 0.0001
+      face_shear:
+        value: 1194.6692
+        unit: kN
+        rel_tol: 0.0001
+- id: C-4402-V2
+  title: Wide end at column 2, given area
+  kind: cross_check
+  source: The same summation with 14 m2 and other load factors.
+  inputs:
+    service_load_1:
+      value: 900.0
+      unit: kN
+    design_load_1:
+      value: 1200.0
+      unit: kN
+    service_load_2:
+      value: 1300.0
+      unit: kN
+    design_load_2:
+      value: 1900.0
+      unit: kN
+    spacing:
+      value: 4.5
+      unit: m
+    edge_distance_1:
+      value: 0.6
+      unit: m
+    edge_distance_2:
+      value: 0.3
+      unit: m
+    net_allowable_pressure:
+      value: 200.0
+      unit: kPa
+    column_length_1:
+      value: 450.0
+      unit: mm
+    column_length_2:
+      value: 600.0
+      unit: mm
+    area:
+      value: 14.0
+      unit: m**2
+  expect:
+    no_warnings: true
+    results:
+      width_1:
+        value: 0.982042649
+        unit: m
+        rel_tol: 1.0e-06
+      width_2:
+        value: 4.20314254
+        unit: m
+        rel_tol: 1.0e-06
+      footing_area:
+        value: 14.0
+        unit: m**2
+        rel_tol: 1.0e-06
+      resultant:
+        value: 3.25909091
+        unit: m
+        rel_tol: 1.0e-06
+      design_pressure:
+        value: 243.587299
+        unit: kPa
+        rel_tol: 1.0e-06
+      top_moment:
+        value: 1460.73479
+        unit: kN*m
+        rel_tol: 0.0001
+      top_place:
+        value: 3.0684825
+        unit: m
+        rel_tol: 0.0001
+      bottom_moment:
+        value: 14.04396
+        unit: kN*m
+        rel_tol: 0.0001
+      face_shear:
+        value: 1319.24621
+        unit: kN
+        rel_tol: 0.0001
+- id: C-4402-V3
+  title: Equal loads make a rectangle
+  kind: hand_calculation
+  source: '20 m2 over 6 m: 3.333 m at both ends; q·B = 333.3 kN/m, M at the middle 333.3·3²/2 − 1000·2 = −500.'
+  inputs:
+    service_load_1:
+      value: 1000.0
+      unit: kN
+    design_load_1:
+      value: 1000.0
+      unit: kN
+    service_load_2:
+      value: 1000.0
+      unit: kN
+    design_load_2:
+      value: 1000.0
+      unit: kN
+    spacing:
+      value: 4.0
+      unit: m
+    edge_distance_1:
+      value: 1.0
+      unit: m
+    edge_distance_2:
+      value: 1.0
+      unit: m
+    net_allowable_pressure:
+      value: 100.0
+      unit: kPa
+    column_length_1:
+      value: 400.0
+      unit: mm
+    column_length_2:
+      value: 400.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      width_1:
+        value: 3.33333333
+        unit: m
+        rel_tol: 1.0e-06
+      width_2:
+        value: 3.33333333
+        unit: m
+        rel_tol: 1.0e-06
+      top_moment:
+        value: 500.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      top_place:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+      service_pressure:
+        value: 100.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      face_shear:
+        value: 600.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-4402-B1
+  title: Area too small
+  kind: boundary
+  source: Needs 20 m2.
+  inputs:
+    service_load_1:
+      value: 1000.0
+      unit: kN
+    design_load_1:
+      value: 1000.0
+      unit: kN
+    service_load_2:
+      value: 1000.0
+      unit: kN
+    design_load_2:
+      value: 1000.0
+      unit: kN
+    spacing:
+      value: 4.0
+      unit: m
+    edge_distance_1:
+      value: 1.0
+      unit: m
+    edge_distance_2:
+      value: 1.0
+      unit: m
+    net_allowable_pressure:
+      value: 100.0
+      unit: kPa
+    column_length_1:
+      value: 400.0
+      unit: mm
+    column_length_2:
+      value: 400.0
+      unit: mm
+    area:
+      value: 19.0
+      unit: m**2
+  expect:
+    warnings:
+    - soil_pressure_exceeded
+    results:
+      footing_area:
+        value: 19.0
+        unit: m**2
+        rel_tol: 1.0e-06
+      service_pressure:
+        value: 105.263158
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-4402-R1
+  title: Resultant beyond a third
+  kind: reject
+  source: Column 1 carries 90 % close to the end.
+  inputs:
+    service_load_1:
+      value: 1800.0
+      unit: kN
+    design_load_1:
+      value: 2400.0
+      unit: kN
+    service_load_2:
+      value: 200.0
+      unit: kN
+    design_load_2:
+      value: 270.0
+      unit: kN
+    spacing:
+      value: 5.0
+      unit: m
+    edge_distance_1:
+      value: 0.3
+      unit: m
+    edge_distance_2:
+      value: 0.3
+      unit: m
+    net_allowable_pressure:
+      value: 150.0
+      unit: kPa
+    column_length_1:
+      value: 400.0
+      unit: mm
+    column_length_2:
+      value: 400.0
+      unit: mm
+  expect_error: out_of_scope
+- id: C-4402-R2
+  title: Column over the end
+  kind: reject
+  source: 0.1 m to the middle of a 500 mm column.
+  inputs:
+    service_load_1:
+      value: 1200.0
+      unit: kN
+    design_load_1:
+      value: 1600.0
+      unit: kN
+    service_load_2:
+      value: 800.0
+      unit: kN
+    design_load_2:
+      value: 1050.0
+      unit: kN
+    spacing:
+      value: 5.0
+      unit: m
+    edge_distance_1:
+      value: 0.1
+      unit: m
+    edge_distance_2:
+      value: 0.8
+      unit: m
+    net_allowable_pressure:
+      value: 180.0
+      unit: kPa
+    column_length_1:
+      value: 500.0
+      unit: mm
+    column_length_2:
+      value: 400.0
+      unit: mm
+  expect_error: invalid_value

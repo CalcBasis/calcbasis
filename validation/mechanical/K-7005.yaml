@@ -1,0 +1,280 @@
+calculation: mechanical/K-7005
+cases:
+- id: K-7005-V1
+  title: Crane at 12 m radius
+  kind: hand_calculation
+  source: M_G = 60·3.5 = 210 t·m, M_b = 5·5.5 = 27.5 t·m, m_K = 182.5/9.5 t, 75 % of it.
+  inputs:
+    crane_mass:
+      value: 60.0
+      unit: t
+    crane_center:
+      value: 1.0
+      unit: m
+    boom_mass:
+      value: 5.0
+      unit: t
+    boom_center:
+      value: 8.0
+      unit: m
+    edge_distance:
+      value: 2.5
+      unit: m
+    radius:
+      value: 12.0
+      unit: m
+    percentage:
+      value: 75.0
+      unit: percent
+    tackle_mass:
+      value: 0.5
+      unit: t
+  expect:
+    no_warnings: true
+    results:
+      holding_moment:
+        value: 210.0
+        unit: t*m
+        rel_tol: 1.0e-06
+      boom_moment:
+        value: 27.5
+        unit: t*m
+        rel_tol: 1.0e-06
+      tipping_load:
+        value: 19.2105263
+        unit: t
+        rel_tol: 1.0e-06
+      stability_load:
+        value: 14.4078947
+        unit: t
+        rel_tol: 1.0e-06
+      rated_load:
+        value: 14.4078947
+        unit: t
+        rel_tol: 1.0e-06
+      net_load:
+        value: 13.9078947
+        unit: t
+        rel_tol: 1.0e-06
+      tipping_share:
+        value: 75.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-7005-V2
+  title: Center of the crane in front of the axis
+  kind: cross_check
+  source: Load at which the sum of moments about the tipping edge is zero, by a root search.
+  inputs:
+    crane_mass:
+      value: 38.0
+      unit: t
+    crane_center:
+      value: -0.4
+      unit: m
+    boom_mass:
+      value: 7.5
+      unit: t
+    boom_center:
+      value: 11.0
+      unit: m
+    edge_distance:
+      value: 3.1
+      unit: m
+    radius:
+      value: 20.0
+      unit: m
+    percentage:
+      value: 85.0
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      tipping_load:
+        value: 2.56508876
+        unit: t
+        rel_tol: 1.0e-06
+      rated_load:
+        value: 2.18032544
+        unit: t
+        rel_tol: 1.0e-06
+- id: K-7005-V3
+  title: Strength governs
+  kind: hand_calculation
+  source: At 5 m the crane tips at 182.5/2.5 = 73 t, but the boom carries only 40 t.
+  inputs:
+    crane_mass:
+      value: 60.0
+      unit: t
+    crane_center:
+      value: 1.0
+      unit: m
+    boom_mass:
+      value: 5.0
+      unit: t
+    boom_center:
+      value: 8.0
+      unit: m
+    edge_distance:
+      value: 2.5
+      unit: m
+    radius:
+      value: 5.0
+      unit: m
+    percentage:
+      value: 75.0
+      unit: percent
+    strength_load:
+      value: 40.0
+      unit: t
+  expect:
+    warnings:
+    - strength_governs
+    results:
+      tipping_load:
+        value: 73.0
+        unit: t
+        rel_tol: 1.0e-06
+      stability_load:
+        value: 54.75
+        unit: t
+        rel_tol: 1.0e-06
+      rated_load:
+        value: 40.0
+        unit: t
+        rel_tol: 1.0e-06
+      tipping_share:
+        value: 54.7945205
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-7005-V4
+  title: Heavy tackle at a long radius
+  kind: hand_calculation
+  source: m_K = 182.5/57.5 t, 75 % of it is 2.38 t. A hook block of 2.5 t uses it up.
+  inputs:
+    crane_mass:
+      value: 60.0
+      unit: t
+    crane_center:
+      value: 1.0
+      unit: m
+    boom_mass:
+      value: 5.0
+      unit: t
+    boom_center:
+      value: 8.0
+      unit: m
+    edge_distance:
+      value: 2.5
+      unit: m
+    radius:
+      value: 60.0
+      unit: m
+    percentage:
+      value: 75.0
+      unit: percent
+    tackle_mass:
+      value: 2.5
+      unit: t
+  expect:
+    warnings:
+    - no_load_left
+    results:
+      net_load:
+        value: -0.119565217
+        unit: t
+        rel_tol: 1.0e-06
+- id: K-7005-B1
+  title: Boom center above the edge
+  kind: boundary
+  source: 'The boom then has no moment about the edge: m_K = 210/9.5 t.'
+  inputs:
+    crane_mass:
+      value: 60.0
+      unit: t
+    crane_center:
+      value: 1.0
+      unit: m
+    boom_mass:
+      value: 5.0
+      unit: t
+    boom_center:
+      value: 2.5
+      unit: m
+    edge_distance:
+      value: 2.5
+      unit: m
+    radius:
+      value: 12.0
+      unit: m
+    percentage:
+      value: 100.0
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      boom_moment:
+        value: 0.0
+        unit: t*m
+        abs_tol: 1.0e-09
+      tipping_load:
+        value: 22.1052632
+        unit: t
+        rel_tol: 1.0e-06
+      rated_load:
+        value: 22.1052632
+        unit: t
+        rel_tol: 1.0e-06
+- id: K-7005-R1
+  title: Load inside the edge
+  kind: reject
+  source: A load at 2.5 m cannot tip the crane.
+  inputs:
+    crane_mass:
+      value: 60.0
+      unit: t
+    crane_center:
+      value: 1.0
+      unit: m
+    boom_mass:
+      value: 5.0
+      unit: t
+    boom_center:
+      value: 8.0
+      unit: m
+    edge_distance:
+      value: 2.5
+      unit: m
+    radius:
+      value: 2.5
+      unit: m
+    percentage:
+      value: 75.0
+      unit: percent
+  expect_error: out_of_scope
+- id: K-7005-R2
+  title: Crane tips without load
+  kind: reject
+  source: The boom of 50 t weighs more than the crane can hold.
+  inputs:
+    crane_mass:
+      value: 60.0
+      unit: t
+    crane_center:
+      value: 1.0
+      unit: m
+    boom_mass:
+      value: 50.0
+      unit: t
+    boom_center:
+      value: 8.0
+      unit: m
+    edge_distance:
+      value: 2.5
+      unit: m
+    radius:
+      value: 12.0
+      unit: m
+    percentage:
+      value: 75.0
+      unit: percent
+  expect_error: invalid_value

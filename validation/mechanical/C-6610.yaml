@@ -1,0 +1,172 @@
+calculation: mechanical/C-6610
+cases:
+- id: C-6610-V1
+  title: Three by three group at three diameters
+  kind: hand_calculation
+  source: '0.8, 0.4, 0.3: mean 0.5.'
+  inputs:
+    pile_diameter:
+      value: 0.6
+      unit: m
+    spacing:
+      value: 1.8
+      unit: m
+    row_count:
+      value: 3.0
+      unit: '1'
+    piles_per_row:
+      value: 3.0
+      unit: '1'
+    side_spacing:
+      value: 3.0
+      unit: m
+    single_resistance:
+      value: 100.0
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      mean_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      first_row:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      second_row:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      later_rows:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      group_resistance:
+        value: 450.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      front_resistance:
+        value: 80.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: C-6610-V2
+  title: Four rows at four diameters
+  kind: hand_calculation
+  source: 'Half way: 0.9, 0.625, 0.5, 0.5.'
+  inputs:
+    pile_diameter:
+      value: 0.5
+      unit: m
+    spacing:
+      value: 2.0
+      unit: m
+    row_count:
+      value: 4.0
+      unit: '1'
+    side_spacing:
+      value: 1.5
+      unit: m
+    soil: clay
+  expect:
+    no_warnings: true
+    results:
+      mean_factor:
+        value: 0.63125
+        unit: '1'
+        rel_tol: 1.0e-06
+      side_ratio:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6610-V3
+  title: Close piles across the load
+  kind: hand_calculation
+  source: Two rows at 5 diameters; 3 diameters across in sand.
+  inputs:
+    pile_diameter:
+      value: 0.5
+      unit: m
+    spacing:
+      value: 2.5
+      unit: m
+    row_count:
+      value: 2.0
+      unit: '1'
+    side_spacing:
+      value: 1.5
+      unit: m
+  expect:
+    warnings:
+    - side_by_side
+    results:
+      mean_factor:
+        value: 0.925
+        unit: '1'
+        rel_tol: 1.0e-06
+      second_row:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6610-B1
+  title: Wide spacing
+  kind: boundary
+  source: The values for 5 diameters stay.
+  inputs:
+    pile_diameter:
+      value: 0.5
+      unit: m
+    spacing:
+      value: 4.0
+      unit: m
+    row_count:
+      value: 3.0
+      unit: '1'
+  expect:
+    warnings:
+    - wide_spacing
+    results:
+      mean_factor:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+      spacing_ratio:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6610-B2
+  title: Single row
+  kind: boundary
+  source: No pile stands in front.
+  inputs:
+    pile_diameter:
+      value: 0.5
+      unit: m
+    spacing:
+      value: 1.5
+      unit: m
+    row_count:
+      value: 1.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      mean_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6610-R1
+  title: Rows too close
+  kind: reject
+  source: 2.5 diameters.
+  inputs:
+    pile_diameter:
+      value: 0.6
+      unit: m
+    spacing:
+      value: 1.5
+      unit: m
+    row_count:
+      value: 3.0
+      unit: '1'
+  expect_error: out_of_scope

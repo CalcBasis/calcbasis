@@ -1,0 +1,232 @@
+calculation: mechanical/C-6208
+cases:
+- id: C-6208-V1
+  title: Single pile in clay from the α method
+  kind: hand_calculation
+  source: 0.25·800 = 200 kN.
+  inputs:
+    shaft_resistance:
+      value: 800.0
+      unit: kN
+    basis: alpha_method
+    load:
+      value: 150.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      factored_resistance:
+        value: 200.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 75.0
+        unit: percent
+        rel_tol: 1.0e-06
+      used_factor:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6208-V2
+  title: 'Group in sand: volume of the block in slices'
+  kind: cross_check
+  source: The pile is cut into 200000 slices. Each side moves out by a quarter of the height.
+  inputs:
+    shaft_resistance:
+      value: 1000.0
+      unit: kN
+    basis: load_test
+    pile_count:
+      value: 12.0
+      unit: '1'
+    group_width:
+      value: 2.4
+      unit: m
+    group_length:
+      value: 3.6
+      unit: m
+    pile_length:
+      value: 12.0
+      unit: m
+    unit_weight:
+      value: 10.0
+      unit: kN/m**3
+    soil: sand
+  expect:
+    no_warnings: true
+    results:
+      block_weight:
+        value: 4636.8
+        unit: kN
+        rel_tol: 1.0e-06
+      block_factored:
+        value: 2318.4
+        unit: kN
+        rel_tol: 1.0e-06
+      sum_of_piles:
+        value: 7200.0
+        unit: kN
+        rel_tol: 1.0e-06
+      factored_resistance:
+        value: 2318.4
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6208-V3
+  title: Group in clay with a cap
+  kind: hand_calculation
+  source: 2·10·5·40 = 4000 kN; 9·6·10 + 150 = 690 kN; half of 4690 kN.
+  inputs:
+    shaft_resistance:
+      value: 600.0
+      unit: kN
+    basis: dynamic_test
+    pile_count:
+      value: 9.0
+      unit: '1'
+    group_width:
+      value: 2.0
+      unit: m
+    group_length:
+      value: 3.0
+      unit: m
+    pile_length:
+      value: 10.0
+      unit: m
+    unit_weight:
+      value: 9.0
+      unit: kN/m**3
+    side_strength:
+      value: 40.0
+      unit: kPa
+    cap_weight:
+      value: 150.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      block_weight:
+        value: 690.0
+        unit: kN
+        rel_tol: 1.0e-06
+      block_resistance:
+        value: 4690.0
+        unit: kN
+        rel_tol: 1.0e-06
+      block_factored:
+        value: 2345.0
+        unit: kN
+        rel_tol: 1.0e-06
+      sum_of_piles:
+        value: 2700.0
+        unit: kN
+        rel_tol: 1.0e-06
+      factored_resistance:
+        value: 2345.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6208-V4
+  title: Own factor and too much load
+  kind: hand_calculation
+  source: 0.4·500 = 200 kN.
+  inputs:
+    shaft_resistance:
+      value: 500.0
+      unit: kN
+    basis: nordlund
+    uplift_factor:
+      value: 0.4
+      unit: '1'
+    load:
+      value: 260.0
+      unit: kN
+  expect:
+    warnings:
+    - overloaded
+    results:
+      factored_resistance:
+        value: 200.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 130.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6208-B1
+  title: Both limits equal
+  kind: boundary
+  source: 0.35·4·R_s = 0.5·(2·8·3.2·30 + 8·2.56·10).
+  inputs:
+    shaft_resistance:
+      value: 621.714285714
+      unit: kN
+    basis: nordlund
+    pile_count:
+      value: 4.0
+      unit: '1'
+    group_width:
+      value: 1.6
+      unit: m
+    group_length:
+      value: 1.6
+      unit: m
+    pile_length:
+      value: 8.0
+      unit: m
+    unit_weight:
+      value: 10.0
+      unit: kN/m**3
+    side_strength:
+      value: 30.0
+      unit: kPa
+  expect:
+    results:
+      sum_of_piles:
+        value: 870.4
+        unit: kN
+        rel_tol: 1.0e-06
+      block_factored:
+        value: 870.4
+        unit: kN
+        rel_tol: 1.0e-06
+      factored_resistance:
+        value: 870.4
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6208-R1
+  title: Group without its size
+  kind: reject
+  source: The block is needed.
+  inputs:
+    shaft_resistance:
+      value: 500.0
+      unit: kN
+    basis: nordlund
+    pile_count:
+      value: 4.0
+      unit: '1'
+  expect_error: missing_input
+- id: C-6208-R2
+  title: Group in clay without strength
+  kind: reject
+  source: side_strength is missing.
+  inputs:
+    shaft_resistance:
+      value: 500.0
+      unit: kN
+    basis: nordlund
+    pile_count:
+      value: 4.0
+      unit: '1'
+    group_width:
+      value: 1.6
+      unit: m
+    group_length:
+      value: 1.6
+      unit: m
+    pile_length:
+      value: 8.0
+      unit: m
+    unit_weight:
+      value: 10.0
+      unit: kN/m**3
+  expect_error: missing_input

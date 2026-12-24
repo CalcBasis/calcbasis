@@ -1,0 +1,226 @@
+calculation: mechanical/C-2504
+cases:
+- id: C-2504-V1
+  title: Intensity 8, sand at 6 m, both tests
+  kind: hand_calculation
+  source: 11.8·(1 − 0.065·(1 − 2))·(1 − 0.05·(3 − 2)) = 11.8·1.065·0.95 = 11.94 MPa; 95·√(6 − 0.4788)·(1 − 0.185/6)
+    = 216.3 m/s.
+  inputs:
+    intensity: '8'
+    depth:
+      value: 6.0
+      unit: m
+    water_depth:
+      value: 1.0
+      unit: m
+    cone_resistance:
+      value: 9.0
+      unit: MPa
+    cover_thickness:
+      value: 3.0
+      unit: m
+    friction_ratio:
+      value: 0.3
+      unit: percent
+    shear_wave_speed:
+      value: 250.0
+      unit: m/s
+  expect:
+    warnings:
+    - liquefies
+    results:
+      critical_cone:
+        value: 11.93865
+        unit: MPa
+        rel_tol: 1.0e-06
+      water_factor:
+        value: 1.065
+        unit: '1'
+        rel_tol: 1.0e-06
+      cover_factor:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-06
+      soil_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cone_utilization:
+        value: 132.651667
+        unit: percent
+        rel_tol: 1.0e-06
+      critical_speed:
+        value: 216.34099
+        unit: m/s
+        rel_tol: 1.0e-06
+      speed_utilization:
+        value: 86.5363962
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-2504-V2
+  title: Intensity 7, silt, single bridge cone, lower end of the table
+  kind: hand_calculation
+  source: 5·1·0.9·0.6 = 2.7 MPa; 45·√(10 − 1.33)·(1 − 0.037)·√(3/12) = 63.8 m/s.
+  inputs:
+    intensity: '7'
+    soil: silt
+    depth:
+      value: 10.0
+      unit: m
+    water_depth:
+      value: 2.0
+      unit: m
+    cone: single_bridge
+    position: 0
+    cone_resistance:
+      value: 3.6
+      unit: MPa
+    cover_thickness:
+      value: 4.0
+      unit: m
+    friction_ratio:
+      value: 0.8
+      unit: percent
+    shear_wave_speed:
+      value: 150.0
+      unit: m/s
+    clay_content:
+      value: 12.0
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      critical_cone:
+        value: 2.7
+        unit: MPa
+        rel_tol: 1.0e-06
+      cone_utilization:
+        value: 75.0
+        unit: percent
+        rel_tol: 1.0e-06
+      soil_factor:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_speed:
+        value: 63.7996585
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: C-2504-V3
+  title: Intensity 9 under standing water, deep foundation, middle of the table
+  kind: hand_calculation
+  source: (16.4 + 18.2)/2·1.13·1·0.45 = 8.80 MPa.
+  inputs:
+    intensity: '9'
+    soil: silt
+    depth:
+      value: 12.0
+      unit: m
+    water_depth:
+      value: 0.0
+      unit: m
+    position: 0.5
+    cone_resistance:
+      value: 8.0
+      unit: MPa
+    cover_thickness:
+      value: 1.0
+      unit: m
+    friction_ratio:
+      value: 1.5
+      unit: percent
+    surface_water: 'yes'
+    deep_foundation: 'yes'
+  expect:
+    warnings:
+    - liquefies
+    results:
+      critical_cone:
+        value: 8.79705
+        unit: MPa
+        rel_tol: 1.0e-06
+      basic_cone:
+        value: 17.3
+        unit: MPa
+        rel_tol: 1.0e-06
+      water_factor:
+        value: 1.13
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-2504-B1
+  title: Water and cover at 2 m, speed at the limit
+  kind: boundary
+  source: 'All factors are 1: 4.6 to 5.5 MPa.'
+  inputs:
+    intensity: '7'
+    depth:
+      value: 8.0
+      unit: m
+    water_depth:
+      value: 2.0
+      unit: m
+    cone_resistance:
+      value: 5.5
+      unit: MPa
+    cover_thickness:
+      value: 2.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      critical_cone:
+        value: 5.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      cone_utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-2504-R1
+  title: Point above the water
+  kind: reject
+  source: Dry soil.
+  inputs:
+    intensity: '7'
+    depth:
+      value: 2.0
+      unit: m
+    water_depth:
+      value: 3.0
+      unit: m
+    cone_resistance:
+      value: 5.0
+      unit: MPa
+    cover_thickness:
+      value: 2.0
+      unit: m
+  expect_error: out_of_scope
+- id: C-2504-R2
+  title: Shear wave speed at 18 m
+  kind: reject
+  source: The formula ends at 15 m.
+  inputs:
+    intensity: '7'
+    depth:
+      value: 18.0
+      unit: m
+    water_depth:
+      value: 3.0
+      unit: m
+    shear_wave_speed:
+      value: 200.0
+      unit: m/s
+  expect_error: out_of_scope
+- id: C-2504-R3
+  title: No measurement
+  kind: reject
+  source: Neither test is given.
+  inputs:
+    intensity: '7'
+    depth:
+      value: 8.0
+      unit: m
+    water_depth:
+      value: 3.0
+      unit: m
+  expect_error: missing_input

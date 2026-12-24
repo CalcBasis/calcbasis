@@ -1,0 +1,232 @@
+calculation: mechanical/C-1207
+cases:
+- id: C-1207-V1
+  title: Embankment example of GEC 5
+  kind: published
+  source: 'FHWA GEC 5, Appendix A: 1.87·204² = 77,822 kPa, E_0 = 171,208 kPa, reduction 0.34 at a safety of 4, E
+    = 58,210 kPa.'
+  inputs:
+    shear_wave_velocity:
+      value: 204.0
+      unit: m/s
+    unit_weight:
+      value: 18.3384355
+      unit: kN/m**3
+    strain_level: footing
+    load_ratio:
+      value: 0.25
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      small_strain_modulus:
+        value: 77.822
+        unit: MPa
+        rel_tol: 0.0001
+      small_strain_young:
+        value: 171.208
+        unit: MPa
+        rel_tol: 0.0001
+      reduction:
+        value: 0.34
+        unit: '1'
+        rel_tol: 0.002
+      young_modulus:
+        value: 58.21
+        unit: MPa
+        rel_tol: 0.002
+- id: C-1207-V2
+  title: Earthquake with 0.15 g
+  kind: hand_calculation
+  source: 'Half way between 0.1 and 0.2: G ratio 0.65, damping 4.5 %.'
+  inputs:
+    shear_wave_velocity:
+      value: 200.0
+      unit: m/s
+    unit_weight:
+      value: 19.0
+      unit: kN/m**3
+    strain_level: earthquake
+    acceleration_ratio:
+      value: 0.15
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      small_strain_modulus:
+        value: 77.4984322
+        unit: MPa
+        rel_tol: 1.0e-06
+      reduction:
+        value: 0.65
+        unit: '1'
+        rel_tol: 1.0e-06
+      damping_ratio:
+        value: 0.045
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_modulus:
+        value: 50.3739809
+        unit: MPa
+        rel_tol: 1.0e-06
+      wave_velocity:
+        value: 161.245155
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: C-1207-V3
+  title: From blow counts, deeper below the block
+  kind: hand_calculation
+  source: 15560·20^0.68 kPa, raised by √1.44.
+  inputs:
+    spt_n60:
+      value: 20.0
+      unit: '1'
+    unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    poisson_ratio:
+      value: 0.3
+      unit: '1'
+    pressure_ratio:
+      value: 1.44
+      unit: '1'
+    strain_level: small
+  expect:
+    no_warnings: true
+    results:
+      small_strain_modulus:
+        value: 143.182927
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_modulus:
+        value: 143.182927
+        unit: MPa
+        rel_tol: 1.0e-06
+      young_modulus:
+        value: 372.27561
+        unit: MPa
+        rel_tol: 1.0e-06
+      reduction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1207-V4
+  title: From a cone test
+  kind: hand_calculation
+  source: 1634·10000^0.25·100^0.375 = 16340·5.623.
+  inputs:
+    cone_resistance:
+      value: 10.0
+      unit: MPa
+    effective_stress:
+      value: 100.0
+      unit: kPa
+    unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    strain_level: small
+  expect:
+    no_warnings: true
+    results:
+      small_strain_modulus:
+        value: 91.8865725
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: C-1207-B1
+  title: Strongest earthquake of the table
+  kind: boundary
+  source: 0.36 and 10 %.
+  inputs:
+    shear_wave_velocity:
+      value: 200.0
+      unit: m/s
+    unit_weight:
+      value: 19.0
+      unit: kN/m**3
+    strain_level: earthquake
+    acceleration_ratio:
+      value: 0.3
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      reduction:
+        value: 0.36
+        unit: '1'
+        rel_tol: 1.0e-06
+      damping_ratio:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1207-B2
+  title: Weak earthquake, stiff ground
+  kind: boundary
+  source: Below 0.1 the values for 0.1 stay.
+  inputs:
+    shear_wave_velocity:
+      value: 500.0
+      unit: m/s
+    unit_weight:
+      value: 20.0
+      unit: kN/m**3
+    strain_level: earthquake
+    acceleration_ratio:
+      value: 0.04
+      unit: '1'
+  expect:
+    warnings:
+    - stiff_ground
+    results:
+      reduction:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      damping_ratio:
+        value: 0.03
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1207-R1
+  title: Two tests
+  kind: reject
+  source: One of the three.
+  inputs:
+    shear_wave_velocity:
+      value: 200.0
+      unit: m/s
+    spt_n60:
+      value: 20.0
+      unit: '1'
+    unit_weight:
+      value: 19.0
+      unit: kN/m**3
+    strain_level: small
+  expect_error: invalid_value
+- id: C-1207-R2
+  title: Beyond the table
+  kind: reject
+  source: 0.4 g.
+  inputs:
+    shear_wave_velocity:
+      value: 200.0
+      unit: m/s
+    unit_weight:
+      value: 19.0
+      unit: kN/m**3
+    strain_level: earthquake
+    acceleration_ratio:
+      value: 0.4
+      unit: '1'
+  expect_error: out_of_scope
+- id: C-1207-R3
+  title: Footing without its load
+  kind: reject
+  source: The load ratio is needed.
+  inputs:
+    shear_wave_velocity:
+      value: 200.0
+      unit: m/s
+    unit_weight:
+      value: 19.0
+      unit: kN/m**3
+    strain_level: footing
+  expect_error: missing_input

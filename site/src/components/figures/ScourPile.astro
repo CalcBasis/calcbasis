@@ -1,0 +1,15 @@
+---
+/** Pile in a river before and after a flood, section. Slots: Q, h0, zg, zl, lu, le, fs, qt. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 336" role="img" aria-label="The flood takes the river bed away. Around the pile the hole is deeper. The upper part of the pile has no soil.">
+  <Defs />
+  <rect x="10" y="60" width="420" height="120" fill="#cfe3ee" stroke="none" /><path d="M10 60 H430" stroke="#2f6f8f" stroke-width="1.6" fill="none" /><path d="M10 180 H150 C180 180 184 226 204 226 H236 C256 226 260 180 290 180 H430 V330 H10 Z" fill="#efe6d5" stroke="#5c4a1e" stroke-width="2" /><path d="M10 140 H430" stroke="#7d6b45" stroke-width="1.8" stroke-dasharray="7 5" />
+  <path d="M40 96 H100 M50 112 H110 M330 96 H390" stroke="#2f6f8f" stroke-width="1.6" fill="none" marker-end="url(#ah)" />
+  <rect x="202" y="40" width="36" height="260" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="160" y="20" width="120" height="24" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M203 44 H237" stroke="#dfe5e7" stroke-width="4" />{l.Q && <line x1="220" y1="0" x2="220" y2="18" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}{l.fs && <g><line x1="192" y1="276" x2="192" y2="242" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="248" y1="276" x2="248" y2="242" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}{l.qt && <g><line x1="212" y1="330" x2="212" y2="304" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="228" y1="330" x2="228" y2="304" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.h0 && <g><path d="M198 44 H122" stroke-dasharray="4 4" /><line x1="132" y1="46" x2="132" y2="138" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.zg && <g><line x1="300" y1="142" x2="300" y2="178" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.zl && <g><path d="M236 226 H312" stroke-dasharray="4 4" /><line x1="300" y1="182" x2="300" y2="224" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.lu && <g><path d="M284 44 H372 M314 226 H372" stroke-dasharray="4 4" /><line x1="362" y1="46" x2="362" y2="224" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.le && <g><path d="M242 300 H372" stroke-dasharray="4 4" /><line x1="362" y1="228" x2="362" y2="298" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.h0} x={104} y={90} /><Sym s={l.zg} x={308} y={166} /><Sym s={l.zl} x={308} y={210} /><Sym s={l.lu} x={370} y={118} /><Sym s={l.le} x={370} y={270} /></g><g class="sym load"><Sym s={l.Q} x={230} y={14} /><Sym s={l.fs} x={256} y={266} /><Sym s={l.qt} x={242} y={318} /></g>
+</svg>

@@ -1,0 +1,230 @@
+calculation: mechanical/C-9308
+cases:
+- id: C-9308-V1
+  title: Loess, 40 cm holes, 12 m deep
+  kind: hand_calculation
+  source: '0.93·1.70 = 1.581 t/m³; s = 0.38·√(1.581/0.281) = 0.901 m; margin 12/2 = 6 m: 32 m by 22 m; water 704·12·1.3·(17
+    − 10)/100·1.1.'
+  inputs:
+    diameter:
+      value: 0.4
+      unit: m
+    dry_density:
+      value: 1.3
+      unit: t/m**3
+    max_dry_density:
+      value: 1.7
+      unit: t/m**3
+    depth:
+      value: 12.0
+      unit: m
+    length:
+      value: 20.0
+      unit: m
+    width:
+      value: 10.0
+      unit: m
+    water_content:
+      value: 10.0
+      unit: percent
+    optimum_water_content:
+      value: 17.0
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      largest_spacing:
+        value: 0.901356037
+        unit: m
+        rel_tol: 1.0e-06
+      reached_factor:
+        value: 0.93
+        unit: '1'
+        rel_tol: 1.0e-06
+      margin:
+        value: 6.0
+        unit: m
+        rel_tol: 1.0e-06
+      treated_area:
+        value: 704.0
+        unit: m**2
+        rel_tol: 1.0e-06
+      column_count:
+        value: 1001.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      fill_volume:
+        value: 1.50796447
+        unit: m**3
+        rel_tol: 1.0e-06
+      added_water:
+        value: 845.6448
+        unit: t
+        rel_tol: 1.0e-06
+- id: C-9308-V2
+  title: Own spacing, by the area of the soil
+  kind: hand_calculation
+  source: 'Triangle of side 1 m: 0.8660 m² for each column, of which π/4·0.45² is pushed aside. The dry density
+    grows by 0.8660/(0.8660 − 0.1590); the factor 0.95 of the standard rounds 0.9523.'
+  inputs:
+    diameter:
+      value: 0.45
+      unit: m
+    dry_density:
+      value: 1.35
+      unit: t/m**3
+    max_dry_density:
+      value: 1.75
+      unit: t/m**3
+    spacing:
+      value: 1.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      reached_density:
+        value: 1.65369676
+        unit: t/m**3
+        rel_tol: 0.002
+      spacing_ratio:
+        value: 2.22222222
+        unit: '1'
+        rel_tol: 1.0e-06
+      area_per_column:
+        value: 0.865901475
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: C-9308-V3
+  title: 'Thin layer: margin of 2 m'
+  kind: hand_calculation
+  source: 'max(3/2, 2) = 2 m: 14 m by 10 m.'
+  inputs:
+    diameter:
+      value: 0.4
+      unit: m
+    dry_density:
+      value: 1.4
+      unit: t/m**3
+    max_dry_density:
+      value: 1.7
+      unit: t/m**3
+    spacing:
+      value: 0.9
+      unit: m
+    depth:
+      value: 3.0
+      unit: m
+    length:
+      value: 10.0
+      unit: m
+    width:
+      value: 6.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      margin:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+      treated_area:
+        value: 140.0
+        unit: m**2
+        rel_tol: 1.0e-06
+      column_count:
+        value: 200.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      reached_density:
+        value: 1.70372596
+        unit: t/m**3
+        rel_tol: 1.0e-06
+- id: C-9308-B1
+  title: Spacing of three diameters
+  kind: boundary
+  source: 'The upper end of the range: 1/(1 − (0.95/3)²) = 1.1114.'
+  inputs:
+    diameter:
+      value: 0.4
+      unit: m
+    dry_density:
+      value: 1.5
+      unit: t/m**3
+    max_dry_density:
+      value: 1.7
+      unit: t/m**3
+    spacing:
+      value: 1.2
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      reached_factor:
+        value: 0.98069484
+        unit: '1'
+        rel_tol: 1.0e-06
+      spacing_ratio:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-9308-W1
+  title: Columns too far apart
+  kind: boundary
+  source: 1.3/(1 − 0.38²/1.44) = 1.445 t/m³ is 0.85 of the largest one.
+  inputs:
+    diameter:
+      value: 0.4
+      unit: m
+    dry_density:
+      value: 1.3
+      unit: t/m**3
+    max_dry_density:
+      value: 1.7
+      unit: t/m**3
+    spacing:
+      value: 1.2
+      unit: m
+  expect:
+    warnings:
+    - too_far_apart
+    results:
+      reached_factor:
+        value: 0.849935528
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-9308-R1
+  title: Soil is dense already
+  kind: reject
+  source: 0.93·1.7 = 1.581 is below 1.6.
+  inputs:
+    diameter:
+      value: 0.4
+      unit: m
+    dry_density:
+      value: 1.6
+      unit: t/m**3
+    max_dry_density:
+      value: 1.7
+      unit: t/m**3
+  expect_error: out_of_scope
+- id: C-9308-R2
+  title: Water without the area
+  kind: reject
+  source: The water needs the treated volume.
+  inputs:
+    diameter:
+      value: 0.4
+      unit: m
+    dry_density:
+      value: 1.3
+      unit: t/m**3
+    max_dry_density:
+      value: 1.7
+      unit: t/m**3
+    water_content:
+      value: 10.0
+      unit: percent
+    optimum_water_content:
+      value: 17.0
+      unit: percent
+  expect_error: missing_input

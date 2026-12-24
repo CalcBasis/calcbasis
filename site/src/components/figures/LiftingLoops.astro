@@ -1,0 +1,15 @@
+---
+/** Precast part that hangs from loops, with a loop in detail. Slots: Gk, T, al, d, ln. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 268" role="img" aria-label="A concrete part hangs from a hook by two slings. A detail shows the loop of round bar in the concrete.">
+  <Defs />
+  <path d="M130 14 V40" stroke="#3a4a52" stroke-width="3" /><path d="M130 40 L56 142 M130 40 L204 142" stroke="#3a4a52" stroke-width="2.4" /><rect x="20" y="160" width="220" height="60" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M48 160 V150 A8 8 0 0 1 64 150 V160 M196 160 V150 A8 8 0 0 1 212 150 V160" stroke="#b93a0a" stroke-width="3.5" fill="none" />
+  {l.Gk && <line x1="130" y1="190" x2="130" y2="250" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}{l.T && <line x1="62" y1="134" x2="84" y2="104" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}
+  <rect x="280" y="110" width="150" height="150" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M326 238 A8 8 0 0 1 312 232 M326 238 Q332 236 332 226 V86 A24 24 0 0 1 380 86 V226 Q380 236 386 238 A8 8 0 0 0 400 232" stroke="#b93a0a" stroke-width="8" fill="none" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.al && <g><path d="M66 142 H112" stroke-dasharray="4 3" /><path d="M94 142 A38 38 0 0 0 78 111" /></g>}{l.ln && <g><path d="M326 242 H276" stroke="none" /><line x1="298" y1="112" x2="298" y2="240" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.d && <g><path d="M308 90 H326 M356 90 H338" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.al} x={106} y={134} /><Sym s={l.ln} x={312} y={186} /><Sym s={l.d} x={294} y={94} /></g><g class="sym load"><Sym s={l.Gk} x={152} y={244} /><Sym s={l.T} x={52} y={108} /></g>
+</svg>

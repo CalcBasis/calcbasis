@@ -1,0 +1,170 @@
+calculation: mechanical/C-8115
+cases:
+- id: C-8115-V1
+  title: Stiff foundation of a slow machine
+  kind: hand_calculation
+  source: '5 Hz: free from 12.5 Hz on and up to 3.33 Hz.'
+  inputs:
+    natural_frequencies:
+    - frequency:
+        value: 13.0
+        unit: Hz
+    - frequency:
+        value: 20.0
+        unit: Hz
+    - frequency:
+        value: 15.0
+        unit: Hz
+    lowest_speed:
+      value: 300.0
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      modes_too_close:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      worst_natural_frequency:
+        value: 13.0
+        unit: Hz
+        rel_tol: 1.0e-06
+      worst_ratio:
+        value: 0.384615385
+        unit: '1'
+        rel_tol: 1.0e-06
+      free_above:
+        value: 12.5
+        unit: Hz
+        rel_tol: 1.0e-06
+      free_below:
+        value: 3.33333333
+        unit: Hz
+        rel_tol: 1.0e-06
+- id: C-8115-V2
+  title: Two orders and a mode between them
+  kind: hand_calculation
+  source: 5 to 10 Hz; 8 Hz lies inside, 20 Hz is below 25 Hz.
+  inputs:
+    natural_frequencies:
+    - frequency:
+        value: 8.0
+        unit: Hz
+    - frequency:
+        value: 20.0
+        unit: Hz
+    - frequency:
+        value: 30.0
+        unit: Hz
+    lowest_speed:
+      value: 300.0
+      unit: rpm
+    highest_speed:
+      value: 600.0
+      unit: rpm
+  expect:
+    warnings:
+    - near_resonance
+    results:
+      modes_too_close:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      worst_natural_frequency:
+        value: 8.0
+        unit: Hz
+        rel_tol: 1.0e-06
+      worst_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-8115-V3
+  title: Fan on soft springs
+  kind: hand_calculation
+  source: 25 Hz over 5 Hz.
+  inputs:
+    natural_frequencies:
+    - frequency:
+        value: 3.0
+        unit: Hz
+    - frequency:
+        value: 5.0
+        unit: Hz
+    lowest_speed:
+      value: 1500.0
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      modes_too_close:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      worst_natural_frequency:
+        value: 5.0
+        unit: Hz
+        rel_tol: 1.0e-06
+      worst_ratio:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-8115-B1
+  title: 20 percent at the limit
+  kind: boundary
+  source: 10/0.8 = 12.5 Hz and 10/1.25 = 8 Hz.
+  inputs:
+    natural_frequencies:
+    - frequency:
+        value: 12.5
+        unit: Hz
+    - frequency:
+        value: 8.0
+        unit: Hz
+    lowest_speed:
+      value: 600.0
+      unit: rpm
+    rule: is2974_4
+  expect:
+    no_warnings: true
+    results:
+      modes_too_close:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      free_above:
+        value: 12.5
+        unit: Hz
+        rel_tol: 1.0e-06
+      free_below:
+        value: 8.0
+        unit: Hz
+        rel_tol: 1.0e-06
+- id: C-8115-R1
+  title: Speeds in the wrong order
+  kind: reject
+  source: highest_speed is below lowest_speed.
+  inputs:
+    natural_frequencies:
+    - frequency:
+        value: 12.0
+        unit: Hz
+    lowest_speed:
+      value: 600.0
+      unit: rpm
+    highest_speed:
+      value: 300.0
+      unit: rpm
+  expect_error: invalid_value
+- id: C-8115-R2
+  title: Natural frequency of zero
+  kind: reject
+  source: It must be above zero.
+  inputs:
+    natural_frequencies:
+    - frequency:
+        value: 0.0
+        unit: Hz
+    lowest_speed:
+      value: 600.0
+      unit: rpm
+  expect_error: invalid_value

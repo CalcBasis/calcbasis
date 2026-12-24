@@ -1,0 +1,361 @@
+calculation: mechanical/C-4502
+cases:
+- id: C-4502-V1
+  title: Pedestal of 500 mm with 8 bars No. 8
+  kind: cross_check
+  source: Moment strength from fibres of concrete.
+  inputs:
+    load:
+      value: 1500.0
+      unit: kN
+    moment:
+      value: 150.0
+      unit: kN*m
+    depth:
+      value: 500.0
+      unit: mm
+    width:
+      value: 500.0
+      unit: mm
+    steel_cover:
+      value: 65.0
+      unit: mm
+    bar_diameter:
+      value: 25.4
+      unit: mm
+    bar_count:
+      value: 8.0
+      unit: '1'
+    concrete_strength:
+      value: 27.6
+      unit: MPa
+    yield_strength:
+      value: 414.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      axial_strength:
+        value: 4170.94513
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_utilization:
+        value: 35.963072
+        unit: percent
+        rel_tol: 1.0e-06
+      steel_area:
+        value: 4053.65983
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 1.62146393
+        unit: percent
+        rel_tol: 1.0e-06
+      minimum_steel:
+        value: 2500.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      minimum_dowels:
+        value: 1250.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tie_diameter:
+        value: 9.525
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_spacing:
+        value: 406.4
+        unit: mm
+        rel_tol: 1.0e-06
+      first_tie:
+        value: 203.2
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-4502-V2
+  title: 'The same pedestal: moment strength'
+  kind: cross_check
+  source: Fibres, so within 0.1 %.
+  inputs:
+    load:
+      value: 1500.0
+      unit: kN
+    moment:
+      value: 150.0
+      unit: kN*m
+    depth:
+      value: 500.0
+      unit: mm
+    width:
+      value: 500.0
+      unit: mm
+    steel_cover:
+      value: 65.0
+      unit: mm
+    bar_diameter:
+      value: 25.4
+      unit: mm
+    bar_count:
+      value: 8.0
+      unit: '1'
+    concrete_strength:
+      value: 27.6
+      unit: MPa
+    yield_strength:
+      value: 414.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      moment_strength:
+        value: 451.334162
+        unit: kN*m
+        rel_tol: 0.001
+      moment_utilization:
+        value: 33.2347987
+        unit: percent
+        rel_tol: 0.001
+- id: C-4502-V3
+  title: Thick bars and little load
+  kind: cross_check
+  source: Bars above No. 10 need ties No. 4; the smaller side of 400 mm limits the spacing.
+  inputs:
+    load:
+      value: 400.0
+      unit: kN
+    moment:
+      value: 200.0
+      unit: kN*m
+    depth:
+      value: 600.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+    steel_cover:
+      value: 70.0
+      unit: mm
+    bar_diameter:
+      value: 36.0
+      unit: mm
+    bar_count:
+      value: 4.0
+      unit: '1'
+    concrete_strength:
+      value: 34.5
+      unit: MPa
+    yield_strength:
+      value: 414.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      moment_strength:
+        value: 382.187065
+        unit: kN*m
+        rel_tol: 0.001
+      tie_diameter:
+        value: 12.7
+        unit: mm
+        rel_tol: 0.001
+      tie_spacing:
+        value: 400.0
+        unit: mm
+        rel_tol: 0.001
+- id: C-4502-B1
+  title: Oversized pedestal
+  kind: boundary
+  source: 0.8 % steel, between 0.5 % and 1 %.
+  inputs:
+    load:
+      value: 500.0
+      unit: kN
+    moment:
+      value: 0.0
+      unit: kN*m
+    depth:
+      value: 800.0
+      unit: mm
+    width:
+      value: 800.0
+      unit: mm
+    steel_cover:
+      value: 70.0
+      unit: mm
+    bar_diameter:
+      value: 25.4
+      unit: mm
+    bar_count:
+      value: 10.0
+      unit: '1'
+    concrete_strength:
+      value: 27.6
+      unit: MPa
+    yield_strength:
+      value: 414.0
+      unit: MPa
+  expect:
+    warnings:
+    - oversized_section
+    results:
+      steel_ratio:
+        value: 0.791730436
+        unit: percent
+        rel_tol: 1.0e-06
+      moment_utilization:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+- id: C-4502-B2
+  title: Too much load and thin ties
+  kind: boundary
+  source: The axial limit is passed.
+  inputs:
+    load:
+      value: 5000.0
+      unit: kN
+    moment:
+      value: 0.0
+      unit: kN*m
+    depth:
+      value: 500.0
+      unit: mm
+    width:
+      value: 500.0
+      unit: mm
+    steel_cover:
+      value: 65.0
+      unit: mm
+    bar_diameter:
+      value: 25.4
+      unit: mm
+    bar_count:
+      value: 8.0
+      unit: '1'
+    concrete_strength:
+      value: 27.6
+      unit: MPa
+    tie_diameter:
+      value: 8.0
+      unit: mm
+    yield_strength:
+      value: 414.0
+      unit: MPa
+  expect:
+    warnings:
+    - not_strong_enough
+    - thin_ties
+    results:
+      axial_utilization:
+        value: 119.876907
+        unit: percent
+        rel_tol: 1.0e-06
+      tie_spacing:
+        value: 384.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-4502-B3
+  title: Almost no steel
+  kind: boundary
+  source: Below 0.5 %.
+  inputs:
+    load:
+      value: 500.0
+      unit: kN
+    moment:
+      value: 0.0
+      unit: kN*m
+    depth:
+      value: 800.0
+      unit: mm
+    width:
+      value: 800.0
+      unit: mm
+    steel_cover:
+      value: 70.0
+      unit: mm
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    bar_count:
+      value: 4.0
+      unit: '1'
+    concrete_strength:
+      value: 27.6
+      unit: MPa
+    yield_strength:
+      value: 414.0
+      unit: MPa
+  expect:
+    warnings:
+    - too_little_steel
+    results:
+      minimum_dowels:
+        value: 3200.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: C-4502-R1
+  title: Yield strength in ksi
+  kind: reject
+  source: 60 MPa is no bar steel.
+  inputs:
+    load:
+      value: 500.0
+      unit: kN
+    moment:
+      value: 0.0
+      unit: kN*m
+    depth:
+      value: 500.0
+      unit: mm
+    width:
+      value: 500.0
+      unit: mm
+    steel_cover:
+      value: 65.0
+      unit: mm
+    bar_diameter:
+      value: 25.4
+      unit: mm
+    bar_count:
+      value: 8.0
+      unit: '1'
+    concrete_strength:
+      value: 27.6
+      unit: MPa
+    yield_strength:
+      value: 60.0
+      unit: MPa
+  expect_error: out_of_scope
+- id: C-4502-R2
+  title: Cover beyond the middle
+  kind: reject
+  source: 260 mm in a depth of 500 mm.
+  inputs:
+    load:
+      value: 500.0
+      unit: kN
+    moment:
+      value: 0.0
+      unit: kN*m
+    depth:
+      value: 500.0
+      unit: mm
+    width:
+      value: 500.0
+      unit: mm
+    steel_cover:
+      value: 260.0
+      unit: mm
+    bar_diameter:
+      value: 25.4
+      unit: mm
+    bar_count:
+      value: 8.0
+      unit: '1'
+    concrete_strength:
+      value: 27.6
+      unit: MPa
+    yield_strength:
+      value: 414.0
+      unit: MPa
+  expect_error: invalid_value

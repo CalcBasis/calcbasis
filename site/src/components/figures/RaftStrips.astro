@@ -1,0 +1,14 @@
+---
+/** Plan of a raft with column strip and middle strips. Slots: l1, l2, bs, c1, c2. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 292" role="img" aria-label="Plan of a raft on columns. The shaded band along the columns is the column strip. The middle strips lie on both sides.">
+  <Defs />
+  <rect x="20" y="40" width="340" height="240" fill="#f3f5f6" stroke="#8fa0a8" stroke-width="1.5" /><rect x="20" y="110" width="340" height="100" fill="#f4c9b8" />
+  <rect x="67" y="47" width="26" height="26" fill="#3a4a52" /><rect x="67" y="147" width="26" height="26" fill="#3a4a52" /><rect x="67" y="247" width="26" height="26" fill="#3a4a52" /><rect x="287" y="47" width="26" height="26" fill="#3a4a52" /><rect x="287" y="147" width="26" height="26" fill="#3a4a52" /><rect x="287" y="247" width="26" height="26" fill="#3a4a52" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M80 40 V14 M300 40 V14" /><line x1="82" y1="20" x2="298" y2="20" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M20 110 H360 M20 210 H360" stroke-dasharray="7 4" /><path d="M360 60 H424 M360 260 H424" /><line x1="416" y1="62" x2="416" y2="258" marker-start="url(#ah)" marker-end="url(#ah)" />{l.bs && <g><line x1="200" y1="112" x2="200" y2="208" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.c1 && <g><path d="M67 177 V200 M93 177 V200" /><line x1="69" y1="194" x2="91" y2="194" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.c2 && <g><path d="M317 147 H344 M317 173 H344" /><line x1="336" y1="149" x2="336" y2="171" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.l1} x={184} y={14} /><Sym s={l.l2} x={394} y={154} /><Sym s={l.bs} x={208} y={166} /><Sym s={l.c1} x={100} y={200} /><Sym s={l.c2} x={340} y={166} /></g>
+</svg>

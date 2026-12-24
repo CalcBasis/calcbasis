@@ -1,0 +1,216 @@
+calculation: mechanical/C-7013
+cases:
+- id: C-7013-V1
+  title: Three circles below a chimney
+  kind: cross_check
+  source: Each of the 56 piles placed on its circle and loaded with N/n + M·x/Σx²; the strip moments by adding the
+    circles outside and inside the wall.
+  inputs:
+    load:
+      value: 42000.0
+      unit: kN
+    cap_weight:
+      value: 18000.0
+      unit: kN
+    moment:
+      value: 60000.0
+      unit: kN*m
+    pile_capacity:
+      value: 1300.0
+      unit: kN
+    wall_outer_radius:
+      value: 6.5
+      unit: m
+    wall_inner_radius:
+      value: 6.0
+      unit: m
+    design_load:
+      value: 52000.0
+      unit: kN
+    design_moment:
+      value: 85000.0
+      unit: kN*m
+    rings:
+    - radius:
+        value: 5.0
+        unit: m
+      count:
+        value: 12.0
+        unit: '1'
+    - radius:
+        value: 7.0
+        unit: m
+      count:
+        value: 20.0
+        unit: '1'
+    - radius:
+        value: 9.0
+        unit: m
+      count:
+        value: 24.0
+        unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      max_load:
+        value: 1406.41616
+        unit: kN
+        rel_tol: 1.0e-06
+      min_load:
+        value: 736.440978
+        unit: kN
+        rel_tol: 1.0e-06
+      mean_load:
+        value: 1071.42857
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 90.1548823
+        unit: percent
+        rel_tol: 1.0e-06
+      outer_moment:
+        value: 2379.12185
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      outer_shear:
+        value: 1460.03493
+        unit: kN/m
+        rel_tol: 1.0e-06
+      inner_moment:
+        value: 379.495117
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      inner_shear:
+        value: 379.495117
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: C-7013-V2
+  title: One circle of eight piles
+  kind: hand_calculation
+  source: N = 8000/8 ± 6000·3/(8·9/2) = 1000 ± 500 kN.
+  inputs:
+    load:
+      value: 7000.0
+      unit: kN
+    cap_weight:
+      value: 1000.0
+      unit: kN
+    moment:
+      value: 6000.0
+      unit: kN*m
+    pile_capacity:
+      value: 1250.0
+      unit: kN
+    rings:
+    - radius:
+        value: 3.0
+        unit: m
+      count:
+        value: 8.0
+        unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      max_load:
+        value: 1500.0
+        unit: kN
+        rel_tol: 1.0e-06
+      min_load:
+        value: 500.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      pile_count:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-7013-V3
+  title: Outer piles pulled
+  kind: hand_calculation
+  source: 1000 ± 15000·3/36 = 1000 ± 1250 kN.
+  inputs:
+    load:
+      value: 7000.0
+      unit: kN
+    cap_weight:
+      value: 1000.0
+      unit: kN
+    moment:
+      value: 15000.0
+      unit: kN*m
+    rings:
+    - radius:
+        value: 3.0
+        unit: m
+      count:
+        value: 8.0
+        unit: '1'
+  expect:
+    warnings:
+    - pile_in_tension
+    results:
+      max_load:
+        value: 2250.0
+        unit: kN
+        rel_tol: 1.0e-06
+      min_load:
+        value: -250.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-7013-B1
+  title: No moment
+  kind: boundary
+  source: All piles carry the mean.
+  inputs:
+    load:
+      value: 2400.0
+      unit: kN
+    moment:
+      value: 0.0
+      unit: kN*m
+    rings:
+    - radius:
+        value: 2.0
+        unit: m
+      count:
+        value: 4.0
+        unit: '1'
+    - radius:
+        value: 4.0
+        unit: m
+      count:
+        value: 8.0
+        unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      max_load:
+        value: 200.0
+        unit: kN
+        rel_tol: 1.0e-06
+      min_load:
+        value: 200.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-7013-R1
+  title: Two piles on a circle
+  kind: reject
+  source: The formula needs at least three.
+  inputs:
+    load:
+      value: 2400.0
+      unit: kN
+    moment:
+      value: 0.0
+      unit: kN*m
+    rings:
+    - radius:
+        value: 2.0
+        unit: m
+      count:
+        value: 2.0
+        unit: '1'
+  expect_error: invalid_value

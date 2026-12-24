@@ -1,0 +1,201 @@
+calculation: mechanical/K-4310
+cases:
+- id: K-4310-V1
+  title: Jib square to the wall
+  kind: hand_calculation
+  source: M_x = 12·g, H = 4·g. Each wheel takes g, and with the jib along the wall 1·g ± 1.5·g.
+  inputs:
+    load_mass:
+      value: 2.0
+      unit: t
+    reach:
+      value: 6.0
+      unit: m
+    rail_distance:
+      value: 3.0
+      unit: m
+    wheel_base:
+      value: 8.0
+      unit: m
+  expect:
+    warnings:
+    - wheel_lifts
+    results:
+      cross_moment:
+        value: 117.6798
+        unit: kN*m
+        rel_tol: 1.0e-06
+      side_force:
+        value: 39.2266
+        unit: kN
+        rel_tol: 1.0e-06
+      roller_load:
+        value: 19.6133
+        unit: kN
+        rel_tol: 1.0e-06
+      first_wheel:
+        value: 9.80665
+        unit: kN
+        rel_tol: 1.0e-06
+      second_wheel:
+        value: 9.80665
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_wheel:
+        value: 24.516625
+        unit: kN
+        rel_tol: 1.0e-06
+      smallest_wheel:
+        value: -4.903325
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-4310-V2
+  title: Own weights and offsets
+  kind: cross_check
+  source: Balance of forces and moments with each mass at its place, and a search over 1801 jib angles, in the script
+    of this page.
+  inputs:
+    load_mass:
+      value: 3.0
+      unit: t
+    reach:
+      value: 7.0
+      unit: m
+    rail_distance:
+      value: 3.5
+      unit: m
+    wheel_base:
+      value: 6.0
+      unit: m
+    load_factor:
+      value: 1.2
+      unit: '1'
+    jib_angle:
+      value: 35.0
+      unit: deg
+    jib_mass:
+      value: 0.9
+      unit: t
+    jib_center:
+      value: 3.1
+      unit: m
+    frame_mass:
+      value: 2.5
+      unit: t
+    frame_offset:
+      value: 0.25
+      unit: m
+    axis_offset:
+      value: 0.4
+      unit: m
+  expect:
+    warnings:
+    - wheel_lifts
+    results:
+      first_wheel:
+        value: 60.5632626
+        unit: kN
+        rel_tol: 1.0e-06
+      second_wheel:
+        value: 8.08328743
+        unit: kN
+        rel_tol: 1.0e-06
+      side_force:
+        value: 71.0367548
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_wheel:
+        value: 80.0712972
+        unit: kN
+        rel_tol: 1.0e-06
+      smallest_wheel:
+        value: -11.4247472
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_roller:
+        value: 42.6098942
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-4310-V3
+  title: Jib turned the other way
+  kind: hand_calculation
+  source: 'At −30° the second wheel takes more: g ± 12·g·0.5/8. H = 12·g·cos 30°/3.'
+  inputs:
+    load_mass:
+      value: 2.0
+      unit: t
+    reach:
+      value: 6.0
+      unit: m
+    rail_distance:
+      value: 3.0
+      unit: m
+    wheel_base:
+      value: 8.0
+      unit: m
+    jib_angle:
+      value: -30.0
+      unit: deg
+  expect:
+    results:
+      first_wheel:
+        value: 2.4516625
+        unit: kN
+        rel_tol: 1.0e-06
+      second_wheel:
+        value: 17.1616375
+        unit: kN
+        rel_tol: 1.0e-06
+      side_force:
+        value: 33.9712321
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-4310-B1
+  title: Wheel just stays on the rail
+  kind: boundary
+  source: b = 2·R, so the hook along the wall stands above one wheel.
+  inputs:
+    load_mass:
+      value: 2.0
+      unit: t
+    reach:
+      value: 6.0
+      unit: m
+    rail_distance:
+      value: 3.0
+      unit: m
+    wheel_base:
+      value: 12.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      smallest_wheel:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      largest_wheel:
+        value: 19.6133
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-4310-R1
+  title: Jib through the wall
+  kind: reject
+  source: The angle must stay within 90° to each side.
+  inputs:
+    load_mass:
+      value: 2.0
+      unit: t
+    reach:
+      value: 6.0
+      unit: m
+    rail_distance:
+      value: 3.0
+      unit: m
+    wheel_base:
+      value: 8.0
+      unit: m
+    jib_angle:
+      value: 120.0
+      unit: deg
+  expect_error: out_of_scope

@@ -1,0 +1,263 @@
+calculation: mechanical/C-5007
+cases:
+- id: C-5007-V1
+  title: Thin raft with close columns
+  kind: hand_calculation
+  source: K is only 0.004, but 6 m is below 1.75/λ.
+  inputs:
+    size:
+      value: 20.0
+      unit: m
+    thickness:
+      value: 1000.0
+      unit: mm
+    concrete_modulus:
+      value: 30000.0
+      unit: MPa
+    soil_modulus:
+      value: 10.0
+      unit: MPa
+    subgrade_modulus:
+      value: 8.0
+      unit: MPa/m
+    column_spacing:
+      value: 6.0
+      unit: m
+    load_change:
+      value: 10.0
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      relative_stiffness:
+        value: 0.03125
+        unit: '1'
+        rel_tol: 1.0e-06
+      characteristic:
+        value: 0.168179283
+        unit: 1/m
+        rel_tol: 1.0e-06
+      limit_spacing:
+        value: 10.4055623
+        unit: m
+        rel_tol: 1.0e-06
+      spacing_use:
+        value: 57.6614685
+        unit: percent
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 0.166666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_thickness:
+        value: 1000.0
+        unit: mm
+        rel_tol: 1.0e-06
+      rigid:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-5007-V2
+  title: Round raft
+  kind: hand_calculation
+  source: 30000/(12·20)·(1.5/9)³ = 0.5787.
+  inputs:
+    size:
+      value: 9.0
+      unit: m
+    thickness:
+      value: 1500.0
+      unit: mm
+    concrete_modulus:
+      value: 30000.0
+      unit: MPa
+    soil_modulus:
+      value: 20.0
+      unit: MPa
+    body: round_raft
+  expect:
+    no_warnings: true
+    results:
+      relative_stiffness:
+        value: 0.578703704
+        unit: '1'
+        rel_tol: 1.0e-06
+      rigid:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-5007-V3
+  title: Building and raft together
+  kind: hand_calculation
+  source: 4·10⁹ kN·m² over 15 MPa · 20³ m³ · 40 m = 0.8333.
+  inputs:
+    size:
+      value: 20.0
+      unit: m
+    thickness:
+      value: 800.0
+      unit: mm
+    concrete_modulus:
+      value: 30000.0
+      unit: MPa
+    soil_modulus:
+      value: 15.0
+      unit: MPa
+    body: building
+    building_stiffness:
+      value: 4000000000.0
+      unit: kN*m**2
+    other_side:
+      value: 40.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      relative_stiffness:
+        value: 0.833333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      rigid:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-5007-B1
+  title: Relative stiffness of exactly 0.5
+  kind: boundary
+  source: The rule asks for more than 0.5.
+  inputs:
+    size:
+      value: 10.0
+      unit: m
+    thickness:
+      value: 1000.0
+      unit: mm
+    concrete_modulus:
+      value: 6000.0
+      unit: MPa
+    soil_modulus:
+      value: 1.0
+      unit: MPa
+  expect:
+    warnings:
+    - flexible_foundation
+    results:
+      relative_stiffness:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      rigid:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: C-5007-B2
+  title: Close columns with very different loads
+  kind: boundary
+  source: The rule for the spacing does not hold above 20 %.
+  inputs:
+    size:
+      value: 20.0
+      unit: m
+    thickness:
+      value: 1000.0
+      unit: mm
+    concrete_modulus:
+      value: 30000.0
+      unit: MPa
+    soil_modulus:
+      value: 10.0
+      unit: MPa
+    subgrade_modulus:
+      value: 8.0
+      unit: MPa/m
+    column_spacing:
+      value: 6.0
+      unit: m
+    load_change:
+      value: 35.0
+      unit: percent
+  expect:
+    warnings:
+    - uneven_columns
+    - flexible_foundation
+    results:
+      rigid:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: C-5007-B3
+  title: Thin raft with wide spans
+  kind: boundary
+  source: Both rules fail.
+  inputs:
+    size:
+      value: 30.0
+      unit: m
+    thickness:
+      value: 500.0
+      unit: mm
+    concrete_modulus:
+      value: 30000.0
+      unit: MPa
+    soil_modulus:
+      value: 20.0
+      unit: MPa
+    subgrade_modulus:
+      value: 30.0
+      unit: MPa/m
+    column_spacing:
+      value: 9.0
+      unit: m
+  expect:
+    warnings:
+    - below_gb50007
+    - flexible_foundation
+    results:
+      rigid:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      needed_thickness:
+        value: 1500.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-5007-R1
+  title: Building without its stiffness
+  kind: reject
+  source: The rule needs EI and the other side.
+  inputs:
+    size:
+      value: 20.0
+      unit: m
+    thickness:
+      value: 800.0
+      unit: mm
+    concrete_modulus:
+      value: 30000.0
+      unit: MPa
+    soil_modulus:
+      value: 15.0
+      unit: MPa
+    body: building
+  expect_error: missing_input
+- id: C-5007-R2
+  title: Spacing without subgrade modulus
+  kind: reject
+  source: Both are needed.
+  inputs:
+    size:
+      value: 20.0
+      unit: m
+    thickness:
+      value: 800.0
+      unit: mm
+    concrete_modulus:
+      value: 30000.0
+      unit: MPa
+    soil_modulus:
+      value: 15.0
+      unit: MPa
+    column_spacing:
+      value: 6.0
+      unit: m
+  expect_error: missing_input

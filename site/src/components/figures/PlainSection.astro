@@ -1,0 +1,15 @@
+---
+/** Block of plain concrete with a force beside its middle, and the stress in the section. Slots: N, M, V, e, h, b. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 304" role="img" aria-label="A force presses on a block beside the middle. The block is pressed on one side only.">
+  <Defs />
+  <rect x="110" y="90" width="200" height="120" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M210 40 V240" stroke="#3a4a52" stroke-width="1" stroke-dasharray="6 5" fill="none" />
+  {l.N && <line x1="256" y1="34" x2="256" y2="86" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}{l.V && <line x1="48" y1="112" x2="104" y2="112" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}{l.M && <path d="M150 70 A64 40 0 0 1 226 62" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}
+  <rect x="202" y="214" width="108" height="30" fill="#f4c9b8" stroke="#b93a0a" stroke-width="1.5" /><line x1="216" y1="270" x2="216" y2="247" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="240" y1="270" x2="240" y2="247" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="264" y1="270" x2="264" y2="247" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="288" y1="270" x2="288" y2="247" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.e && <g><path d="M256 90 V120" /><line x1="212" y1="112" x2="254" y2="112" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.h && <g><path d="M110 214 V300 M310 246 V300" /><line x1="112" y1="292" x2="308" y2="292" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.e} x={226} y={134} /><Sym s={l.h} x={200} y={286} /></g><g class="sym load"><Sym s={l.N} x={264} y={48} /><Sym s={l.V} x={58} y={102} /><Sym s={l.M} x={128} y={58} /></g><text x="330" y="164" text-anchor="start" font-size="13" fill="#3a4a52">plain concrete</text><text x="322" y="234" text-anchor="start" font-size="13" fill="#3a4a52">pressed part</text>
+</svg>

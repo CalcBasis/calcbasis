@@ -1,0 +1,225 @@
+calculation: mechanical/C-3110
+cases:
+- id: C-3110-V1
+  title: Square footing 3 m on sandstone, RQD 80 %
+  kind: hand_calculation
+  source: α = 0.0231·80 − 1.32 = 0.528; 1.12·1000·3·0.96/(0.528·14.69·10⁶) = 0.416 mm.
+  inputs:
+    pressure:
+      value: 1000.0
+      unit: kPa
+    width:
+      value: 3.0
+      unit: m
+    intact_modulus:
+      value: 14.69
+      unit: GPa
+    rqd:
+      value: 80.0
+      unit: percent
+    allowed_settlement:
+      value: 5.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      modulus_factor:
+        value: 0.528
+        unit: '1'
+        rel_tol: 1.0e-06
+      mass_modulus:
+        value: 7.75632
+        unit: GPa
+        rel_tol: 1.0e-06
+      shape_factor:
+        value: 1.12
+        unit: '1'
+        rel_tol: 1.0e-06
+      settlement:
+        value: 0.415867319
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 8.31734637
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-3110-V2
+  title: Strip-like footing 2 by 10 m on shale, broken rock
+  kind: hand_calculation
+  source: α = 0.15; C_d = 1.83 for the average; 1.83·600·2·(1 − 0.09²)/(0.15·9.79·10⁶).
+  inputs:
+    pressure:
+      value: 600.0
+      unit: kPa
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 10.0
+      unit: m
+    point: average
+    intact_modulus:
+      value: 9.79
+      unit: GPa
+    rqd:
+      value: 40.0
+      unit: percent
+    poisson_ratio: 0.09
+  expect:
+    warnings:
+    - poor_rock
+    results:
+      modulus_factor:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      shape_factor:
+        value: 1.83
+        unit: '1'
+        rel_tol: 1.0e-06
+      settlement:
+        value: 1.4832907
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-3110-V3
+  title: 'Rectangle 2 to 1: factor of the table against theory'
+  kind: hand_calculation
+  source: 'Boussinesq for the centre: 2/π·(asinh(2) + 2·asinh(1/2)) = 1.532; the table has 1.52.'
+  inputs:
+    pressure:
+      value: 1000.0
+      unit: kPa
+    width:
+      value: 1.0
+      unit: m
+    length:
+      value: 2.0
+      unit: m
+    intact_modulus:
+      value: 10.0
+      unit: GPa
+    rqd:
+      value: 100.0
+      unit: percent
+    poisson_ratio: 0
+  expect:
+    no_warnings: true
+    results:
+      shape_factor:
+        value: 1.53174481
+        unit: '1'
+        rel_tol: 0.01
+      settlement:
+        value: 0.154721698
+        unit: mm
+        rel_tol: 0.01
+- id: C-3110-V4
+  title: Rigid round shaft base
+  kind: hand_calculation
+  source: C_d = 0.79, close to π/4; edge and centre settle the same.
+  inputs:
+    pressure:
+      value: 5000.0
+      unit: kPa
+    width:
+      value: 1.5
+      unit: m
+    shape: circle
+    point: rigid
+    intact_modulus:
+      value: 40.0
+      unit: GPa
+    rqd:
+      value: 90.0
+      unit: percent
+    poisson_ratio: 0.25
+    allowed_settlement:
+      value: 0.1
+      unit: mm
+  expect:
+    warnings:
+    - settles_too_much
+    results:
+      settlement:
+        value: 0.182960721
+        unit: mm
+        rel_tol: 1.0e-06
+      modulus_factor:
+        value: 0.759
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-3110-B1
+  title: Long strip at the end of the table
+  kind: boundary
+  source: C_d = 4 at a ratio of 100.
+  inputs:
+    pressure:
+      value: 100.0
+      unit: kPa
+    width:
+      value: 1.0
+      unit: m
+    length:
+      value: 100.0
+      unit: m
+    intact_modulus:
+      value: 10.0
+      unit: GPa
+    rqd:
+      value: 100.0
+      unit: percent
+    poisson_ratio: 0
+  expect:
+    no_warnings: true
+    results:
+      shape_factor:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      settlement:
+        value: 0.0404040404
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-3110-R1
+  title: Rigid rectangle
+  kind: reject
+  source: The table has no value.
+  inputs:
+    pressure:
+      value: 100.0
+      unit: kPa
+    width:
+      value: 1.0
+      unit: m
+    length:
+      value: 2.0
+      unit: m
+    point: rigid
+    intact_modulus:
+      value: 10.0
+      unit: GPa
+    rqd:
+      value: 100.0
+      unit: percent
+  expect_error: out_of_scope
+- id: C-3110-R2
+  title: Length shorter than width
+  kind: reject
+  source: The sides are swapped.
+  inputs:
+    pressure:
+      value: 100.0
+      unit: kPa
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 1.0
+      unit: m
+    intact_modulus:
+      value: 10.0
+      unit: GPa
+    rqd:
+      value: 100.0
+      unit: percent
+  expect_error: invalid_value

@@ -1,0 +1,258 @@
+calculation: mechanical/C-6706
+cases:
+- id: C-6706-V1
+  title: Group in sand, US units by hand
+  kind: hand_calculation
+  source: '2000 kip on 16 ft by 25 ft: 5 ksf; I_f = 1 − 48/192 = 0.75; 5·4·0.75/25 = 0.6 in.'
+  inputs:
+    load:
+      value: 8896.44323052
+      unit: kN
+    group_width:
+      value: 4.8768
+      unit: m
+    group_length:
+      value: 7.62
+      unit: m
+    pile_length:
+      value: 14.6304
+      unit: m
+    blow_count:
+      value: 25.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      soil_settlement:
+        value: 15.24
+        unit: mm
+        rel_tol: 1.0e-06
+      influence_factor:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure:
+        value: 239.401295
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-6706-V2
+  title: The same group with the FHWA formula
+  kind: hand_calculation
+  source: 'Four times as much: 2.4 in.'
+  inputs:
+    load:
+      value: 8896.44323052
+      unit: kN
+    group_width:
+      value: 4.8768
+      unit: m
+    group_length:
+      value: 7.62
+      unit: m
+    pile_length:
+      value: 14.6304
+      unit: m
+    formula: fhwa
+    blow_count:
+      value: 25.0
+      unit: '1'
+  expect:
+    warnings:
+    - four_times
+    results:
+      soil_settlement:
+        value: 60.96
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-6706-V3
+  title: Cone resistance
+  kind: hand_calculation
+  source: 200 kPa·4 m·0.75/(2·10 000 kPa) = 30 mm, and 3 mm of the piles.
+  inputs:
+    load:
+      value: 4800.0
+      unit: kN
+    group_width:
+      value: 4.0
+      unit: m
+    group_length:
+      value: 6.0
+      unit: m
+    pile_length:
+      value: 12.0
+      unit: m
+    pile_shortening:
+      value: 3.0
+      unit: mm
+    allowed_settlement:
+      value: 25.0
+      unit: mm
+    cone_resistance:
+      value: 10.0
+      unit: MPa
+  expect:
+    warnings:
+    - settles_too_much
+    results:
+      soil_settlement:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+      settlement:
+        value: 33.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 132.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6706-V4
+  title: Silty sand, sides swapped
+  kind: hand_calculation
+  source: Twice 0.6 in.
+  inputs:
+    load:
+      value: 8896.44323052
+      unit: kN
+    group_width:
+      value: 7.62
+      unit: m
+    group_length:
+      value: 4.8768
+      unit: m
+    pile_length:
+      value: 14.6304
+      unit: m
+    soil: silty_sand
+    blow_count:
+      value: 25.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      soil_settlement:
+        value: 30.48
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-6706-B1
+  title: Deep group
+  kind: boundary
+  source: 'D = 6·B: I_f reaches 0.5.'
+  inputs:
+    load:
+      value: 4800.0
+      unit: kN
+    group_width:
+      value: 4.0
+      unit: m
+    group_length:
+      value: 6.0
+      unit: m
+    pile_length:
+      value: 24.0
+      unit: m
+    cone_resistance:
+      value: 10.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      influence_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      soil_settlement:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-6706-B2
+  title: Very deep group
+  kind: boundary
+  source: I_f stays at 0.5.
+  inputs:
+    load:
+      value: 4800.0
+      unit: kN
+    group_width:
+      value: 4.0
+      unit: m
+    group_length:
+      value: 6.0
+      unit: m
+    pile_length:
+      value: 60.0
+      unit: m
+    cone_resistance:
+      value: 10.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      influence_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6706-R1
+  title: No test
+  kind: reject
+  source: A blow count or a cone resistance is needed.
+  inputs:
+    load:
+      value: 4800.0
+      unit: kN
+    group_width:
+      value: 4.0
+      unit: m
+    group_length:
+      value: 6.0
+      unit: m
+    pile_length:
+      value: 60.0
+      unit: m
+  expect_error: missing_input
+- id: C-6706-R2
+  title: Both tests
+  kind: reject
+  source: Only one may be given.
+  inputs:
+    load:
+      value: 4800.0
+      unit: kN
+    group_width:
+      value: 4.0
+      unit: m
+    group_length:
+      value: 6.0
+      unit: m
+    pile_length:
+      value: 60.0
+      unit: m
+    blow_count:
+      value: 20.0
+      unit: '1'
+    cone_resistance:
+      value: 10.0
+      unit: MPa
+  expect_error: missing_input
+- id: C-6706-R3
+  title: FHWA formula with a cone test
+  kind: reject
+  source: It belongs to blow counts.
+  inputs:
+    load:
+      value: 4800.0
+      unit: kN
+    group_width:
+      value: 4.0
+      unit: m
+    group_length:
+      value: 6.0
+      unit: m
+    pile_length:
+      value: 60.0
+      unit: m
+    formula: fhwa
+    cone_resistance:
+      value: 10.0
+      unit: MPa
+  expect_error: invalid_value

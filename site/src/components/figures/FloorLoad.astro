@@ -1,0 +1,15 @@
+---
+/** Goods on the floor of a hall beside a column footing that leans. Slots: q, p, b, d, sg, bq. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 284" role="img" aria-label="Goods lie on the floor on the inner side of a column. The footing sinks more on that side and the column leans inward.">
+  <Defs />
+  <rect x="10" y="110" width="420" height="170" fill="#efe6d5" /><path d="M10 110 H430" fill="none" stroke="#5c4a1e" stroke-width="2" />
+  <g transform="rotate(4 130 176)"><rect x="90" y="160" width="80" height="20" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="121" y="16" width="18" height="144" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /></g><path d="M130 160 V14" stroke="#3a4a52" stroke-width="1" stroke-dasharray="6 5" fill="none" />
+  {l.q && <g><rect x="176" y="72" width="240" height="38" fill="#e2d0a6" stroke="#7d6b45" stroke-width="1.5" /><line x1="210" y1="112" x2="210" y2="142" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="260" y1="112" x2="260" y2="142" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="310" y1="112" x2="310" y2="142" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="360" y1="112" x2="360" y2="142" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="404" y1="112" x2="404" y2="142" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}{l.p && <g><rect x="20" y="94" width="64" height="16" fill="#efe6d5" stroke="#7d6b45" stroke-width="1.5" /><line x1="50" y1="112" x2="50" y2="136" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}{l.sg && <line x1="172" y1="190" x2="172" y2="226" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.b && <g><path d="M91 184 V252 M169 230 V252" /><line x1="92" y1="244" x2="168" y2="244" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.d && <g><path d="M14 172 H86" /><line x1="26" y1="112" x2="26" y2="170" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.bq && <g><path d="M172 256 V274 M418 114 V274" /><line x1="174" y1="266" x2="416" y2="266" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.d} x={32} y={152} /><Sym s={l.sg} x={182} y={222} /><Sym s={l.b} x={120} y={236} /><Sym s={l.bq} x={288} y={258} /></g><g class="sym load"><Sym s={l.q} x={300} y={90} /><Sym s={l.p} x={52} y={80} /></g>
+</svg>

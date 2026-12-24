@@ -1,0 +1,15 @@
+---
+/** Foot of a steel column inside a block of concrete, section. Slots: M, V, hs, ce, He, Lr, As, De. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 -14 440 344" role="img" aria-label="A steel column stands on a base plate. Reinforced concrete surrounds its foot.">
+  <Defs />
+  <rect x="20" y="250" width="400" height="70" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="120" y="60" width="200" height="190" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="176" y="14" width="88" height="230" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /><path d="M190 14 V244 M250 14 V244" stroke="#3a4a52" stroke-width="1.5" /><rect x="156" y="242" width="128" height="8" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" />
+  <path d="M134 70 V300 H122" fill="none" stroke="#b93a0a" stroke-width="3" /><path d="M306 70 V300 H318" fill="none" stroke="#b93a0a" stroke-width="3" /><path d="M126 74 H176 M264 74 H314" stroke="#14232b" stroke-width="2" /><path d="M126 82 H176 M264 82 H314" stroke="#14232b" stroke-width="2" /><path d="M126 90 H176 M264 90 H314" stroke="#14232b" stroke-width="2" /><path d="M126 122 H176 M264 122 H314" stroke="#14232b" stroke-width="2" /><path d="M126 154 H176 M264 154 H314" stroke="#14232b" stroke-width="2" /><path d="M126 186 H176 M264 186 H314" stroke="#14232b" stroke-width="2" /><path d="M126 218 H176 M264 218 H314" stroke="#14232b" stroke-width="2" />
+  {l.M && <path d="M186 150 A34 34 0 0 1 250.6 135.0" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}{l.V && <line x1="110" y1="34" x2="172" y2="34" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.He && <g><path d="M324 60 H404" /><line x1="390" y1="62" x2="390" y2="248" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.Lr && <g><path d="M324 82 H360" /><line x1="346" y1="84" x2="346" y2="248" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.hs && <g><line x1="178" y1="24" x2="262" y2="24" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.ce && <g><path d="M120 56 V44" /><line x1="122" y1="50" x2="174" y2="50" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.He} x={408} y={160} /><Sym s={l.Lr} x={362} y={190} /><Sym s={l.hs} x={212} y={6} /><Sym s={l.ce} x={100} y={54} /></g><g class="sym load"><Sym s={l.M} x={212} y={150} /><Sym s={l.V} x={96} y={28} /><Sym s={l.As} x={96} y={180} /></g>
+</svg>
