@@ -232,7 +232,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/A-7011`](#mechanicala-7011) | Aluminium fatigue with few cycles (EN 1999-1-3) | `open` | available | 1.0.0 | 4 |
 | [`mechanical/A-7012`](#mechanicala-7012) | Fatigue strength of aluminium castings (EN 1999-1-3) | `open` | available | 1.0.0 | 4 |
 | [`mechanical/A-7013`](#mechanicala-7013) | Fatigue of bonded aluminium lap joints (EN 1999-1-3) | `open` | available | 1.0.0 | 4 |
-| [`mechanical/A-7014`](#mechanicala-7014) | Fatigue strength of aluminium welds after toe treatment (EN 1999-1-3) | `open` | available | 1.0.0 | 14 |
+| [`mechanical/A-7014`](#mechanicala-7014) | Fatigue strength of aluminium joints after toe grinding or peening (EN 1999-1-3) | `open` | available | 1.0.0 | 14 |
 | [`mechanical/A-7015`](#mechanicala-7015) | Damage tolerant aluminium: crack inspection interval (EN 1999-1-3) | `cloud` | hosted | — | — |
 | [`mechanical/A-7016`](#mechanicala-7016) | Crack growth life of aluminium under a load spectrum (EN 1999-1-3) | `cloud` | hosted | — | — |
 | [`mechanical/A-7103`](#mechanicala-7103) | When aluminium structures need a fatigue check (US specification 1967) | `open` | available | 1.0.0 | 6 |
@@ -17423,7 +17423,7 @@ Related: `mechanical/A-7006`, `mechanical/M-8301`
 
 ## mechanical/A-7014
 
-**Fatigue strength of aluminium welds after toe treatment (EN 1999-1-3)**
+**Fatigue strength of aluminium joints after toe grinding or peening (EN 1999-1-3)**
 
 Tier `open` · version 1.0.0 · verified by test cases, open to community checking
 
