@@ -220162,6 +220162,3619 @@
           }
         }
       ]
+    },
+    {
+      "id": "mechanical/D-2104",
+      "name": "Multiple effect evaporator with preheaters and condensate flash",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Forward feed evaporator with two to five effects of equal area in which vapour from the effects preheats the feed and the condensate flashes from one effect to the next. The result is compared with the plain evaporator.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "feed_flow",
+          "description": "Mass flow of the feed solution.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F",
+          "unit": "kg/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/h"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "feed_fraction",
+          "description": "Mass fraction of the solute in the feed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x_F",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "x_{F}"
+        },
+        {
+          "name": "product_fraction",
+          "description": "Mass fraction of the solute in the concentrate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x_P",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "x_{P}"
+        },
+        {
+          "name": "feed_temperature",
+          "description": "Temperature of the feed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_F",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 340.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{F}"
+        },
+        {
+          "name": "steam_temperature",
+          "description": "Saturation temperature of the live steam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_0",
+          "unit": "degC",
+          "range": {
+            "hard_min": 10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 340.0,
+            "unit": "degC",
+            "reason": "range of the steam properties"
+          },
+          "symbol_latex": "T_0"
+        },
+        {
+          "name": "condenser_temperature",
+          "description": "Saturation temperature at the pressure of the last effect.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_c",
+          "unit": "degC",
+          "range": {
+            "hard_min": 10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 340.0,
+            "unit": "degC",
+            "reason": "range of the steam properties"
+          },
+          "symbol_latex": "T_c"
+        },
+        {
+          "name": "coefficient_1",
+          "description": "Heat transfer coefficient of effect 1. Live steam enters here.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "U_1",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "U_1"
+        },
+        {
+          "name": "coefficient_2",
+          "description": "Heat transfer coefficient of effect 2.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "U_2",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "U_2"
+        },
+        {
+          "name": "coefficient_3",
+          "description": "Heat transfer coefficient of effect 3.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "U_3",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "U_{3}"
+        },
+        {
+          "name": "coefficient_4",
+          "description": "Heat transfer coefficient of effect 4.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "U_4",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "U_4"
+        },
+        {
+          "name": "coefficient_5",
+          "description": "Heat transfer coefficient of effect 5.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "U_5",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "U_{5}"
+        },
+        {
+          "name": "feed_specific_heat",
+          "description": "Specific heat of the feed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_F",
+          "unit": "J/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "J/(kg*K)"
+          },
+          "default": {
+            "value": 4186.0,
+            "reason": "water, for a thin solution",
+            "unit": "J/(kg*K)"
+          },
+          "symbol_latex": "c_{F}"
+        },
+        {
+          "name": "product_specific_heat",
+          "description": "Specific heat of the concentrate. Between both it is taken as linear in the mass fraction.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_P",
+          "unit": "J/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "J/(kg*K)"
+          },
+          "default": {
+            "value": 4186.0,
+            "reason": "water, for a thin solution",
+            "unit": "J/(kg*K)"
+          },
+          "symbol_latex": "c_{P}"
+        },
+        {
+          "name": "product_boiling_point_rise",
+          "description": "Boiling point rise of the concentrate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E_P",
+          "unit": "delta_degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "delta_degC"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "large molecules",
+            "unit": "delta_degC"
+          },
+          "symbol_latex": "E_{P}"
+        },
+        {
+          "name": "rise_exponent",
+          "description": "Exponent of the mass fraction in the boiling point rise.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "rise in proportion to the mass fraction",
+            "unit": "1"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "preheaters",
+          "description": "Number of preheaters. The first is heated by the vapour of effect 1, the next by that of effect 2, and so on; the feed passes the coldest one first.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m",
+          "unit": "1",
+          "range": {
+            "hard_min": 0,
+            "hard_min_exclusive": false,
+            "hard_max": 5,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "m"
+        },
+        {
+          "name": "preheater_approach",
+          "description": "Difference between the condensing vapour and the feed that leaves a preheater.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ",
+          "unit": "delta_degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 50.0,
+            "unit": "delta_degC"
+          },
+          "default": {
+            "value": 5.0,
+            "reason": "usual size of a preheater",
+            "unit": "delta_degC"
+          },
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "condensate_flash",
+          "description": "Whether the condensate of the vapours flashes from effect to effect.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "yes",
+            "no"
+          ],
+          "default": {
+            "value": "yes",
+            "reason": "the purpose of this calculation"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "area_per_effect",
+          "description": "Heating surface of every effect.",
+          "unit": "m**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "total_area",
+          "description": "Heating surface of all effects, without the preheaters.",
+          "unit": "m**2",
+          "symbol": "ΣA",
+          "symbol_latex": "\\Sigma A"
+        },
+        {
+          "name": "steam_flow",
+          "description": "Live steam to effect 1.",
+          "unit": "kg/h",
+          "symbol": "S",
+          "symbol_latex": "S"
+        },
+        {
+          "name": "steam_economy",
+          "description": "Water evaporated per live steam.",
+          "unit": "1",
+          "symbol": "e",
+          "symbol_latex": "e"
+        },
+        {
+          "name": "evaporation",
+          "description": "Water evaporated in all effects.",
+          "unit": "kg/h",
+          "symbol": "W",
+          "symbol_latex": "W"
+        },
+        {
+          "name": "product_flow",
+          "description": "Concentrate.",
+          "unit": "kg/h",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "preheated_feed",
+          "description": "Temperature of the feed that enters effect 1.",
+          "unit": "degC",
+          "symbol": "t_F'",
+          "symbol_latex": "t_{\\mathrm{F'}}"
+        },
+        {
+          "name": "vapor_to_preheaters",
+          "description": "Vapour bled to all preheaters.",
+          "unit": "kg/h",
+          "symbol": "ΣB",
+          "symbol_latex": "\\Sigma B"
+        },
+        {
+          "name": "flash_vapor",
+          "description": "Vapour made by the flashing condensate.",
+          "unit": "kg/h",
+          "symbol": "Σf",
+          "symbol_latex": "\\Sigma f"
+        },
+        {
+          "name": "condenser_vapor",
+          "description": "Vapour of the last effect that goes to the condenser.",
+          "unit": "kg/h",
+          "symbol": "V_c",
+          "symbol_latex": "V_c"
+        },
+        {
+          "name": "steam_saved",
+          "description": "Share of the live steam that they save.",
+          "unit": "1",
+          "symbol": "s",
+          "symbol_latex": "s"
+        },
+        {
+          "name": "useful_difference",
+          "description": "Temperature difference left for the heat transfer.",
+          "unit": "delta_degC",
+          "symbol": "ΔT_u",
+          "symbol_latex": "\\Delta T_u"
+        },
+        {
+          "name": "vapor_1",
+          "description": "Water evaporated in effect 1.",
+          "unit": "kg/h",
+          "symbol": "V_1",
+          "symbol_latex": "V_{1}"
+        },
+        {
+          "name": "vapor_2",
+          "description": "Water evaporated in effect 2.",
+          "unit": "kg/h",
+          "symbol": "V_2",
+          "symbol_latex": "V_{2}"
+        },
+        {
+          "name": "vapor_3",
+          "description": "Water evaporated in effect 3.",
+          "unit": "kg/h",
+          "symbol": "V_3",
+          "symbol_latex": "V_{3}"
+        },
+        {
+          "name": "vapor_4",
+          "description": "Water evaporated in effect 4.",
+          "unit": "kg/h",
+          "symbol": "V_4",
+          "symbol_latex": "V_{4}"
+        },
+        {
+          "name": "vapor_5",
+          "description": "Water evaporated in effect 5.",
+          "unit": "kg/h",
+          "symbol": "V_5",
+          "symbol_latex": "V_{5}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "plain_steam_flow",
+          "description": "Live steam without preheaters and flash.",
+          "unit": "kg/h",
+          "symbol": "S_0",
+          "symbol_latex": "S_{0}"
+        },
+        {
+          "name": "plain_area_per_effect",
+          "description": "Heating surface of every effect without them.",
+          "unit": "m**2",
+          "symbol": "A_0",
+          "symbol_latex": "A_{0}"
+        },
+        {
+          "name": "solution_temperature_1",
+          "description": "Boiling solution in effect 1.",
+          "unit": "degC",
+          "symbol": "t_1",
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "solution_temperature_2",
+          "description": "Boiling solution in effect 2.",
+          "unit": "degC",
+          "symbol": "t_2",
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "solution_temperature_3",
+          "description": "Boiling solution in effect 3.",
+          "unit": "degC",
+          "symbol": "t_3",
+          "symbol_latex": "t_3"
+        },
+        {
+          "name": "solution_temperature_4",
+          "description": "Boiling solution in effect 4.",
+          "unit": "degC",
+          "symbol": "t_4",
+          "symbol_latex": "t_4"
+        },
+        {
+          "name": "solution_temperature_5",
+          "description": "Boiling solution in effect 5.",
+          "unit": "degC",
+          "symbol": "t_5",
+          "symbol_latex": "t_5"
+        },
+        {
+          "name": "outlet_fraction_1",
+          "description": "Solute in the liquid leaving effect 1.",
+          "unit": "1",
+          "symbol": "x_1",
+          "symbol_latex": "x_1"
+        },
+        {
+          "name": "outlet_fraction_2",
+          "description": "Solute in the liquid leaving effect 2.",
+          "unit": "1",
+          "symbol": "x_2",
+          "symbol_latex": "x_{2}"
+        },
+        {
+          "name": "outlet_fraction_3",
+          "description": "Solute in the liquid leaving effect 3.",
+          "unit": "1",
+          "symbol": "x_3",
+          "symbol_latex": "x_{3}"
+        },
+        {
+          "name": "outlet_fraction_4",
+          "description": "Solute in the liquid leaving effect 4.",
+          "unit": "1",
+          "symbol": "x_4",
+          "symbol_latex": "x_{4}"
+        },
+        {
+          "name": "outlet_fraction_5",
+          "description": "Solute in the liquid leaving effect 5.",
+          "unit": "1",
+          "symbol": "x_5",
+          "symbol_latex": "x_{5}"
+        },
+        {
+          "name": "duty_1",
+          "description": "Heat transferred in effect 1.",
+          "unit": "kW",
+          "symbol": "Q_1",
+          "symbol_latex": "Q_{1}"
+        },
+        {
+          "name": "duty_2",
+          "description": "Heat transferred in effect 2.",
+          "unit": "kW",
+          "symbol": "Q_2",
+          "symbol_latex": "Q_{2}"
+        },
+        {
+          "name": "duty_3",
+          "description": "Heat transferred in effect 3.",
+          "unit": "kW",
+          "symbol": "Q_3",
+          "symbol_latex": "Q_{3}"
+        },
+        {
+          "name": "duty_4",
+          "description": "Heat transferred in effect 4.",
+          "unit": "kW",
+          "symbol": "Q_4",
+          "symbol_latex": "Q_{4}"
+        },
+        {
+          "name": "duty_5",
+          "description": "Heat transferred in effect 5.",
+          "unit": "kW",
+          "symbol": "Q_5",
+          "symbol_latex": "Q_{5}"
+        },
+        {
+          "name": "bled_vapor_1",
+          "description": "Vapour of effect 1 used in its preheater.",
+          "unit": "kg/h",
+          "symbol": "B_1",
+          "symbol_latex": "B_{1}"
+        },
+        {
+          "name": "bled_vapor_2",
+          "description": "Vapour of effect 2 used in its preheater.",
+          "unit": "kg/h",
+          "symbol": "B_2",
+          "symbol_latex": "B_{2}"
+        },
+        {
+          "name": "bled_vapor_3",
+          "description": "Vapour of effect 3 used in its preheater.",
+          "unit": "kg/h",
+          "symbol": "B_3",
+          "symbol_latex": "B_{3}"
+        },
+        {
+          "name": "bled_vapor_4",
+          "description": "Vapour of effect 4 used in its preheater.",
+          "unit": "kg/h",
+          "symbol": "B_4",
+          "symbol_latex": "B_{4}"
+        },
+        {
+          "name": "bled_vapor_5",
+          "description": "Vapour of effect 5 used in its preheater.",
+          "unit": "kg/h",
+          "symbol": "B_5",
+          "symbol_latex": "B_{5}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "W = F·(1 − x_F/x_P) = ΣV_i",
+          "latex": "W = F \\left( 1 - \\frac{x_F}{x_P} \\right) = \\sum V_i"
+        },
+        {
+          "text": "B_i = F·c_F·(t_i' − t_(i+1)')/λ_i, t_i' = T_i − δ in the preheater of effect i",
+          "latex": "B_i = \\frac{F c_F (t'_i - t'_{i+1})}{\\lambda_i}, \\quad t'_i = T_i - \\delta"
+        },
+        {
+          "text": "f_i = (V_1 + … + V_(i−1))·(h_w,(i−1) − h_w,i)/r_i",
+          "latex": "f_i = \\frac{h_{w,i-1} - h_{w,i}}{r_i} \\sum_{j<i} V_j"
+        },
+        {
+          "text": "Q_i = (V_(i−1) − B_(i−1))·λ_(i−1) + f_(i−1)·r_(i−1), Q_1 = S·r_0",
+          "latex": "Q_i = (V_{i-1} - B_{i-1}) \\lambda_{i-1} + f_{i-1} r_{i-1}, \\quad Q_1 = S\\, r_0"
+        },
+        {
+          "text": "Q_i = V_i·r_s,i + L_(i−1)·c·(t_i − t_(i−1)) = U_i·A·ΔT_i",
+          "latex": "Q_i = V_i r_{s,i} + L_{i-1} c\\, (t_i - t_{i-1}) = U_i A\\, \\Delta T_i"
+        },
+        {
+          "text": "E_i = E_P·(x_i/x_P)^k, t_i = T_i + E_i",
+          "latex": "E_i = E_P \\left( \\frac{x_i}{x_P} \\right)^k, \\quad t_i = T_i + E_i"
+        }
+      ],
+      "assumptions": [
+        "Every effect has the same heating surface, and its liquid is fully mixed.",
+        "All condensate of vapour, that of the preheaters too, is collected at the temperature of its effect and flashes into the vapour line of the next one. The condensate of the live steam returns to the boiler.",
+        "The vapour is superheated by the boiling point rise and gives up this heat too. Heat losses and the heat of dilution are left out."
+      ],
+      "limitations": [
+        "The heating surface of the preheaters is not calculated.",
+        "The flash of the condensate into the condenser saves nothing and is not counted."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NPTEL course 103103027, Module 3: process design of evaporators",
+          "license_status": "method_cited",
+          "publisher": "NPTEL (Indian Institutes of Technology)",
+          "section": "Sections 4, 5.3 and 7.2",
+          "url": "https://archive.nptel.ac.in/content/storage2/courses/103103027/pdf/mod3.pdf",
+          "note": "Read for the split of the temperature difference between effects of equal area, for the steam economy of about 0.8 per effect and for Dühring's rule."
+        },
+        {
+          "title": "NPTEL course 103107096, Module 4, Lecture 2: multiple effect evaporators",
+          "license_status": "method_cited",
+          "publisher": "NPTEL (Indian Institutes of Technology)",
+          "section": "Equations 22.1 to 22.6 and the equations with boiling point rise",
+          "url": "https://archive.nptel.ac.in/content/storage2/courses/103107096/module4/lecture2/lecture2.pdf",
+          "note": "Read for the balances of heat, water and solute of each effect."
+        },
+        {
+          "title": "Heat balances with flashing of brine and condensate",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Balances of mass, salt and heat of every stage or effect. Liquid that enters a lower pressure boils until it has the temperature there. No empirical constant is used apart from the properties of water and seawater."
+        },
+        {
+          "title": "IAPWS Industrial Formulation 1997 for water and steam, as implemented in mechanical/P-123",
+          "license_status": "method_cited",
+          "publisher": "International Association for the Properties of Water and Steam",
+          "url": "http://www.iapws.org/relguide/IF97-Rev.html",
+          "note": "Used for the boiling temperature, the latent heat and the enthalpy of the vapour."
+        }
+      ],
+      "related": [
+        "mechanical/D-2102",
+        "mechanical/D-2103",
+        "mechanical/D-2108",
+        "mechanical/D-2201"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 3,
+          "hand_calculation": 1,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "evaporator feed preheater",
+        "vapour bleeding evaporator",
+        "condensate flash evaporator",
+        "evaporator heat recovery",
+        "steam economy improvement",
+        "extra steam",
+        "多效蒸发预热器",
+        "抽汽预热",
+        "冷凝水闪蒸",
+        "额外蒸汽",
+        "蒸发器节能"
+      ],
+      "group": "evaporators",
+      "slug": "d-2104-evaporator-preheaters-condensate-flash",
+      "guidance": "Use this to see how much steam preheaters and flash pots save on a forward feed evaporator, next to the plain plant. Start with one preheater per effect and flashing on, then take away what saves little. Vapour bled from an early effect saves less than vapour from a late one. It is part of the hosted service.",
+      "updated": "2026-12-24T00:02:53+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "97319a9fb11074e9",
+      "featured_case": "D-2104-H1",
+      "featured_cases": [
+        {
+          "id": "D-2104-H1",
+          "title": "Two effects, feed heated to the boiling point by vapour of effect 1",
+          "kind": "hand_calculation",
+          "source": "At t_1 = 88.20 °C the steam table gives r = 2287.2 kJ/kg; r = 2202.1 at 120 °C and 2357.7 at 60 °C. Preheater: B_1 = 8000 x 4.186 x 28.20/2287.2 = 412.9 kg/h. Effect 2: (V_1 - 412.9) x 2287.2 + (8000 - V_1) x 4.186 x 28.20 = V_2 x 2357.7 with V_1 + V_2 = 7000 gives V_1 = 3645.8. Effect 1 only evaporates: S = 3645.8 x 2287.2/2202.1 = 3786.6 kg/h. Areas: 36.42 and 36.42 m², equal, so t_1 is right.",
+          "inputs": {
+            "feed_flow": "8000 kg/h",
+            "feed_fraction": 0.05,
+            "product_fraction": 0.4,
+            "feed_temperature": "60 degC",
+            "steam_temperature": "120 degC",
+            "condenser_temperature": "60 degC",
+            "coefficient_1": "2000 W/(m**2*K)",
+            "coefficient_2": "2000 W/(m**2*K)",
+            "preheaters": 1,
+            "preheater_approach": "0 delta_degC"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "steam_flow": {
+                "value": 3786.56679,
+                "unit": "kg/h",
+                "rel_tol": 0.0003
+              },
+              "vapor_1": {
+                "value": 3645.77268,
+                "unit": "kg/h",
+                "rel_tol": 0.0003
+              },
+              "vapor_2": {
+                "value": 3354.22732,
+                "unit": "kg/h",
+                "rel_tol": 0.0003
+              },
+              "bled_vapor_1": {
+                "value": 412.880758,
+                "unit": "kg/h",
+                "rel_tol": 0.0003
+              },
+              "area_per_effect": {
+                "value": 36.4186009,
+                "unit": "m**2",
+                "rel_tol": 0.0003
+              },
+              "preheated_feed": {
+                "value": 88.1992983,
+                "unit": "degC",
+                "rel_tol": 0.0003
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/D-2204",
+      "name": "Multistage flash plant, stage by stage: steam, brine flows and areas",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Balance of every stage of a multistage flash plant for seawater, with brine circulation and heat rejection stages or once-through: gain ratio, circulation, cooling water and the areas of condensers and brine heater, with the properties of seawater and its boiling point rise.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "distillate_flow",
+          "description": "Distillate wanted.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "kg/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/h"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "recovery_stages",
+          "description": "Number of stages that preheat the brine.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "j_r",
+          "unit": "1",
+          "range": {
+            "hard_min": 1,
+            "hard_min_exclusive": false,
+            "hard_max": 50,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "j_{r}"
+        },
+        {
+          "name": "rejection_stages",
+          "description": "Number of stages cooled by seawater. With 0 the plant is once-through.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "j_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0,
+            "hard_min_exclusive": false,
+            "hard_max": 10,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "j_c"
+        },
+        {
+          "name": "top_brine_temperature",
+          "description": "Temperature of the brine after the brine heater.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_0",
+          "unit": "degC",
+          "range": {
+            "hard_min": 20.0,
+            "hard_min_exclusive": false,
+            "hard_max": 140.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{0}"
+        },
+        {
+          "name": "last_stage_temperature",
+          "description": "Temperature of the brine in the last stage.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_n",
+          "unit": "degC",
+          "range": {
+            "hard_min": 10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 120.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{n}"
+        },
+        {
+          "name": "steam_temperature",
+          "description": "Condensing temperature of the heating steam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_S",
+          "unit": "degC",
+          "range": {
+            "hard_min": 20.0,
+            "hard_min_exclusive": false,
+            "hard_max": 250.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{S}"
+        },
+        {
+          "name": "seawater_temperature",
+          "description": "Temperature of the seawater.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_sw",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{\\mathrm{sw}}"
+        },
+        {
+          "name": "feed_salinity",
+          "description": "Salt in the seawater, by mass.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.08,
+            "unit": "1"
+          },
+          "symbol_latex": "S_{f}"
+        },
+        {
+          "name": "blowdown_salinity",
+          "description": "Salt in the brine of the last stage. Needed with rejection stages.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_b",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.12,
+            "unit": "1"
+          },
+          "symbol_latex": "S_{b}"
+        },
+        {
+          "name": "stage_loss",
+          "description": "Temperature lost between the brine and the condensing vapour apart from the boiling point rise: lack of equilibrium and the pressure loss of the demister.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ",
+          "unit": "delta_degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "delta_degC"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "losses not counted",
+            "unit": "delta_degC"
+          },
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "recovery_coefficient",
+          "description": "Overall coefficient of the condensers that preheat the brine.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "U_r",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "U_{r}"
+        },
+        {
+          "name": "rejection_coefficient",
+          "description": "Overall coefficient of the condensers cooled by seawater.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "U_c",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "default": {
+            "value": 2000.0,
+            "reason": "a round value; without effect if there are no rejection stages",
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "U_c"
+        },
+        {
+          "name": "heater_coefficient",
+          "description": "Overall coefficient of the brine heater.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "U_h",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "U_{h}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "gain_ratio",
+          "description": "Distillate per kg of steam.",
+          "unit": "1",
+          "symbol": "R_G",
+          "symbol_latex": "R_{G}"
+        },
+        {
+          "name": "steam_flow",
+          "description": "Heating steam.",
+          "unit": "kg/h",
+          "symbol": "S",
+          "symbol_latex": "S"
+        },
+        {
+          "name": "circulation_flow",
+          "description": "Brine through the brine heater.",
+          "unit": "kg/h",
+          "symbol": "R",
+          "symbol_latex": "R"
+        },
+        {
+          "name": "circulation_salinity",
+          "description": "Salt in the brine that enters stage 1.",
+          "unit": "1",
+          "symbol": "S_r",
+          "symbol_latex": "S_r"
+        },
+        {
+          "name": "makeup_flow",
+          "description": "Seawater fed in.",
+          "unit": "kg/h",
+          "symbol": "F",
+          "symbol_latex": "F"
+        },
+        {
+          "name": "blowdown_flow",
+          "description": "Brine discharged.",
+          "unit": "kg/h",
+          "symbol": "B",
+          "symbol_latex": "B"
+        },
+        {
+          "name": "blowdown_salinity_result",
+          "description": "Salt in the brine discharged.",
+          "unit": "1",
+          "symbol": "S_n",
+          "symbol_latex": "S_{n}"
+        },
+        {
+          "name": "cooling_water_flow",
+          "description": "Seawater through the rejection stages, the make-up included.",
+          "unit": "kg/h",
+          "symbol": "M_c",
+          "symbol_latex": "M_c"
+        },
+        {
+          "name": "heater_duty",
+          "description": "Heat of the brine heater.",
+          "unit": "kW",
+          "symbol": "Q_h",
+          "symbol_latex": "Q_{h}"
+        },
+        {
+          "name": "heater_area",
+          "description": "Surface of the brine heater.",
+          "unit": "m**2",
+          "symbol": "A_h",
+          "symbol_latex": "A_{h}"
+        },
+        {
+          "name": "recovery_area",
+          "description": "Surface of all condensers that preheat the brine.",
+          "unit": "m**2",
+          "symbol": "A_r",
+          "symbol_latex": "A_r"
+        },
+        {
+          "name": "rejection_area",
+          "description": "Surface of all condensers cooled by seawater.",
+          "unit": "m**2",
+          "symbol": "A_c",
+          "symbol_latex": "A_c"
+        },
+        {
+          "name": "specific_area",
+          "description": "All surfaces per distillate.",
+          "unit": "m**2*s/kg",
+          "symbol": "a",
+          "symbol_latex": "a"
+        },
+        {
+          "name": "smallest_difference",
+          "description": "Smallest difference between vapour and brine in a condenser.",
+          "unit": "delta_degC",
+          "symbol": "δ_min",
+          "symbol_latex": "\\delta_{min}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "heater_inlet_temperature",
+          "description": "Brine that enters the brine heater.",
+          "unit": "degC",
+          "symbol": "t_1'",
+          "symbol_latex": "t_{\\mathrm{1'}}"
+        },
+        {
+          "name": "stage_drop",
+          "description": "Temperature drop of the brine per stage.",
+          "unit": "delta_degC",
+          "symbol": "Δt",
+          "symbol_latex": "\\Delta t"
+        },
+        {
+          "name": "first_stage_distillate",
+          "description": "Distillate of stage 1.",
+          "unit": "kg/h",
+          "symbol": "D_1",
+          "symbol_latex": "D_{1}"
+        },
+        {
+          "name": "last_stage_distillate",
+          "description": "Distillate of the last stage.",
+          "unit": "kg/h",
+          "symbol": "D_n",
+          "symbol_latex": "D_{n}"
+        },
+        {
+          "name": "first_vapor_temperature",
+          "description": "Saturation temperature in stage 1.",
+          "unit": "degC",
+          "symbol": "T_1",
+          "symbol_latex": "T_1"
+        },
+        {
+          "name": "last_vapor_temperature",
+          "description": "Saturation temperature in the last stage.",
+          "unit": "degC",
+          "symbol": "T_n",
+          "symbol_latex": "T_{n}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Δt = (t_0 − t_n)/n, n = j_r + j_c, t_i = t_(i−1) − Δt",
+          "latex": "\\Delta t = \\frac{t_0 - t_n}{n}, \\quad n = j_r + j_c, \\quad t_i = t_{i-1} - \\Delta t"
+        },
+        {
+          "text": "D_i = R_(i−1)·c·Δt/[h_v(T_i) − h_w(t_i)], R_i = R_(i−1) − D_i",
+          "latex": "D_i = \\frac{R_{i-1} c\\, \\Delta t}{h_v(T_i) - h_w(t_i)}, \\quad R_i = R_{i-1} - D_i"
+        },
+        {
+          "text": "p_s(T_i) = p_s(t_i)·a_w(S_i), T_c,i = T_i − δ",
+          "latex": "p_s(T_i) = p_s(t_i)\\, a_w(S_i), \\quad T_{c,i} = T_i - \\delta"
+        },
+        {
+          "text": "Q_i = D_i·[h_v(T_i) − h_w(T_c,i)] + (D_1 + … + D_(i−1))·[h_w(T_c,(i−1)) − h_w(T_c,i)]",
+          "latex": "Q_i = D_i [h_v(T_i) - h_w(T_{c,i})] + [h_w(T_{c,i-1}) - h_w(T_{c,i})] \\sum_{j<i} D_j"
+        },
+        {
+          "text": "R·c·(t_i' − t_(i+1)') = Q_i, A_i = Q_i/(U·Δt_m)",
+          "latex": "R\\, c\\, (t'_i - t'_{i+1}) = Q_i, \\quad A_i = \\frac{Q_i}{U\\, \\Delta t_m}"
+        },
+        {
+          "text": "S_r = S_b·(1 − D/R), F = D·S_b/(S_b − S_f)",
+          "latex": "S_r = S_b \\left( 1 - \\frac{D}{R} \\right), \\quad F = \\frac{D S_b}{S_b - S_f}"
+        },
+        {
+          "text": "S·r(t_S) = R·c·(t_0 − t_1'), R_G = D/S",
+          "latex": "S\\, r(t_S) = R\\, c\\, (t_0 - t'_1), \\quad R_G = \\frac{D}{S}"
+        }
+      ],
+      "assumptions": [
+        "The brine drops by the same temperature in every stage.",
+        "Seawater leaves the rejection stages, and make-up enters the last stage, at the temperature of that stage; brine enters the recovery stages at this temperature.",
+        "The distillate runs from stage to stage and flashes there. Vented gases and heat losses are left out."
+      ],
+      "limitations": [
+        "The lack of equilibrium must be given in stage_loss; it is not calculated from the brine level.",
+        "Areas differ from stage to stage. A plant with equal areas settles at slightly different temperatures."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Heat balances with flashing of brine and condensate",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Balances of mass, salt and heat of every stage or effect. Liquid that enters a lower pressure boils until it has the temperature there. No empirical constant is used apart from the properties of water and seawater."
+        },
+        {
+          "title": "Thermophysical properties of seawater after Sharqawy, Lienhard and Zubair (2010) and Nayar et al. (2016)",
+          "license_status": "method_cited",
+          "publisher": "WaterTAP 1.9.0, open source library of the National Alliance for Water Innovation",
+          "year": 2026,
+          "section": "seawater_prop_pack.py; equations 8, 9, 13, 22, 23, 36, 37, 49 and 54 of the 2010 paper, 5, 6, 25 and 26 of the 2016 paper",
+          "url": "https://watertap.readthedocs.io/en/stable/technical_reference/property_models/seawater.html",
+          "note": "The constants were read from the source of the library. The papers themselves were not opened. The results were compared with the IAPWS formulation for seawater."
+        },
+        {
+          "title": "IAPWS Industrial Formulation 1997 for water and steam, as implemented in mechanical/P-123",
+          "license_status": "method_cited",
+          "publisher": "International Association for the Properties of Water and Steam",
+          "url": "http://www.iapws.org/relguide/IF97-Rev.html",
+          "note": "Used for the boiling temperature, the latent heat and the enthalpy of the vapour."
+        }
+      ],
+      "related": [
+        "mechanical/D-2202",
+        "mechanical/D-2201",
+        "mechanical/D-2205",
+        "mechanical/D-1201"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 3,
+          "cross_check": 3,
+          "hand_calculation": 1,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "multistage flash design",
+        "MSF stage by stage",
+        "MSF heat transfer area",
+        "heat rejection section",
+        "heat recovery section",
+        "once-through MSF",
+        "brine recirculation MSF",
+        "多级闪蒸设计",
+        "多级闪蒸逐级计算",
+        "热排放段",
+        "热回收段",
+        "闪蒸海水淡化传热面积"
+      ],
+      "group": "evaporators",
+      "slug": "d-2204-multistage-flash-stages",
+      "guidance": "Use this after the quick estimate of mechanical/D-2202 to get the flows and the areas of a multistage flash plant. More stages save area; a hotter top brine saves steam. Watch the smallest difference in the condensers: below about 2 °C the area grows fast. It is part of the hosted service.",
+      "updated": "2026-12-24T00:02:53+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "b0f984b6b9c8b2e8",
+      "featured_case": "D-2204-H1",
+      "featured_cases": [
+        {
+          "id": "D-2204-H1",
+          "title": "One stage with fresh water",
+          "kind": "hand_calculation",
+          "source": "c = 4.1812 kJ/(kg K), r = 2394.0 kJ/kg at 45 °C. Brine: 10000 x 2394.0/(4.1812 x 15) = 381713 kg/h. The condenser warms it by 14.99 °C, from 20 to 34.99 °C. Heater: 381713 x 4.1808 x 25.01/3600 = 11089 kW, steam = 11089 x 3600/2308.1 = 17296 kg/h.",
+          "inputs": {
+            "distillate_flow": "10000 kg/h",
+            "recovery_stages": 1,
+            "rejection_stages": 0,
+            "top_brine_temperature": "60 degC",
+            "last_stage_temperature": "45 degC",
+            "steam_temperature": "80 degC",
+            "seawater_temperature": "20 degC",
+            "feed_salinity": 0.0,
+            "stage_loss": "0 delta_degC",
+            "recovery_coefficient": "2500 W/(m**2*K)",
+            "rejection_coefficient": "2300 W/(m**2*K)",
+            "heater_coefficient": "2000 W/(m**2*K)"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "circulation_flow": {
+                "value": 381712.926,
+                "unit": "kg/h",
+                "rel_tol": 0.0003
+              },
+              "heater_inlet_temperature": {
+                "value": 34.9852523,
+                "unit": "degC",
+                "rel_tol": 0.0003
+              },
+              "heater_duty": {
+                "value": 11088.9481,
+                "unit": "kW",
+                "rel_tol": 0.0003
+              },
+              "steam_flow": {
+                "value": 17295.9608,
+                "unit": "kg/h",
+                "rel_tol": 0.0003
+              },
+              "gain_ratio": {
+                "value": 0.578169672,
+                "unit": "1",
+                "rel_tol": 0.0003
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/D-2205",
+      "name": "Multiple effect distillation of seawater: gain ratio and area",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Low temperature multiple effect distillation with the same feed to each effect: distillate per steam, heating surface per effect and per distillate, brine, condenser and cooling water. Brine and distillate flash from effect to effect.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "distillate_flow",
+          "description": "Distillate wanted.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "kg/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/h"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "effects",
+          "description": "Number of effects.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 2,
+            "hard_min_exclusive": false,
+            "hard_max": 16,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n"
+        },
+        {
+          "name": "steam_temperature",
+          "description": "Condensing temperature of the steam in effect 1.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_S",
+          "unit": "degC",
+          "range": {
+            "hard_min": 30.0,
+            "hard_min_exclusive": false,
+            "hard_max": 130.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{S}"
+        },
+        {
+          "name": "last_effect_temperature",
+          "description": "Temperature of the brine in the last effect.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_n",
+          "unit": "degC",
+          "range": {
+            "hard_min": 15.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{n}"
+        },
+        {
+          "name": "feed_temperature",
+          "description": "Seawater fed to the effects, warmed in the condenser.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_F",
+          "unit": "degC",
+          "range": {
+            "hard_min": 5.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{F}"
+        },
+        {
+          "name": "seawater_temperature",
+          "description": "Temperature of the seawater.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_sw",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{\\mathrm{sw}}"
+        },
+        {
+          "name": "feed_salinity",
+          "description": "Salt in the seawater, by mass.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.08,
+            "unit": "1"
+          },
+          "symbol_latex": "S_{f}"
+        },
+        {
+          "name": "brine_salinity",
+          "description": "Salt in the brine that leaves the last effect.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_b",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.12,
+            "unit": "1"
+          },
+          "symbol_latex": "S_{b}"
+        },
+        {
+          "name": "first_coefficient",
+          "description": "Overall coefficient of effect 1.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "U_1",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "U_1"
+        },
+        {
+          "name": "last_coefficient",
+          "description": "Overall coefficient of the last effect; the effects between lie on a straight line. If left out, all have that of effect 1.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "U_n",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "U_{n}"
+        },
+        {
+          "name": "condenser_coefficient",
+          "description": "Overall coefficient of the condenser.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "U_c",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "U_c"
+        },
+        {
+          "name": "vapor_loss",
+          "description": "Temperature lost by the vapour on its way to the next effect (demister, ducts), without the boiling point rise.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ",
+          "unit": "delta_degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "delta_degC"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "losses not counted",
+            "unit": "delta_degC"
+          },
+          "symbol_latex": "\\delta"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "gain_ratio",
+          "description": "Distillate per kg of steam.",
+          "unit": "1",
+          "symbol": "R_G",
+          "symbol_latex": "R_{G}"
+        },
+        {
+          "name": "steam_flow",
+          "description": "Steam to effect 1.",
+          "unit": "kg/h",
+          "symbol": "S",
+          "symbol_latex": "S"
+        },
+        {
+          "name": "area_per_effect",
+          "description": "Heating surface of every effect.",
+          "unit": "m**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "evaporator_area",
+          "description": "Heating surface of all effects.",
+          "unit": "m**2",
+          "symbol": "ΣA",
+          "symbol_latex": "\\Sigma A"
+        },
+        {
+          "name": "condenser_area",
+          "description": "Surface of the condenser.",
+          "unit": "m**2",
+          "symbol": "A_c",
+          "symbol_latex": "A_c"
+        },
+        {
+          "name": "specific_area",
+          "description": "All surfaces per distillate.",
+          "unit": "m**2*s/kg",
+          "symbol": "a",
+          "symbol_latex": "a"
+        },
+        {
+          "name": "feed_flow",
+          "description": "Seawater fed to all effects.",
+          "unit": "kg/h",
+          "symbol": "F",
+          "symbol_latex": "F"
+        },
+        {
+          "name": "brine_flow",
+          "description": "Brine discharged.",
+          "unit": "kg/h",
+          "symbol": "B",
+          "symbol_latex": "B"
+        },
+        {
+          "name": "cooling_water_flow",
+          "description": "Seawater through the condenser, the feed included.",
+          "unit": "kg/h",
+          "symbol": "M_c",
+          "symbol_latex": "M_c"
+        },
+        {
+          "name": "rejected_cooling_water",
+          "description": "Warm seawater that goes back to the sea.",
+          "unit": "kg/h",
+          "symbol": "M_x",
+          "symbol_latex": "M_x"
+        },
+        {
+          "name": "condenser_duty",
+          "description": "Heat of the condenser.",
+          "unit": "kW",
+          "symbol": "Q_c",
+          "symbol_latex": "Q_{c}"
+        },
+        {
+          "name": "heat_per_distillate",
+          "description": "Heat of the steam per distillate.",
+          "unit": "kJ/kg",
+          "symbol": "e_D",
+          "symbol_latex": "e_{D}"
+        },
+        {
+          "name": "highest_salinity",
+          "description": "Greatest salt content of the brine in any effect.",
+          "unit": "1",
+          "symbol": "S_max",
+          "symbol_latex": "S_{max}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "useful_difference",
+          "description": "Temperature difference left for the heat transfer.",
+          "unit": "delta_degC",
+          "symbol": "ΔT_u",
+          "symbol_latex": "\\Delta T_u"
+        },
+        {
+          "name": "first_effect_temperature",
+          "description": "Brine in effect 1.",
+          "unit": "degC",
+          "symbol": "t_1",
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "first_effect_distillate",
+          "description": "Water evaporated in effect 1.",
+          "unit": "kg/h",
+          "symbol": "D_1",
+          "symbol_latex": "D_{1}"
+        },
+        {
+          "name": "last_effect_distillate",
+          "description": "Water evaporated in the last effect.",
+          "unit": "kg/h",
+          "symbol": "D_n",
+          "symbol_latex": "D_{n}"
+        },
+        {
+          "name": "flashed_distillate",
+          "description": "Vapour made again by flashing distillate.",
+          "unit": "kg/h",
+          "symbol": "Σf",
+          "symbol_latex": "\\Sigma f"
+        },
+        {
+          "name": "last_vapor_temperature",
+          "description": "Saturation temperature in the last effect.",
+          "unit": "degC",
+          "symbol": "T_n",
+          "symbol_latex": "T_{n}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "F = D·S_b/(S_b − S_f), F_i = F/n, B_i = B_(i−1) + F_i − D_i",
+          "latex": "F = \\frac{D S_b}{S_b - S_f}, \\quad F_i = \\frac{F}{n}, \\quad B_i = B_{i-1} + F_i - D_i"
+        },
+        {
+          "text": "Q_i + B_(i−1)·c·(t_(i−1) − t_i) = D_i·[h_v(T_i) − h_w(t_i)] + F_i·c·(t_i − t_F)",
+          "latex": "Q_i + B_{i-1} c\\, (t_{i-1} - t_i) = D_i [h_v(T_i) - h_w(t_i)] + F_i c\\, (t_i - t_F)"
+        },
+        {
+          "text": "f_i = (D_1 + … + D_(i−1))·[h_w(T_c,i) − h_w(T_i)]/r(T_i), T_c,i = T_(i−1) − δ",
+          "latex": "f_i = \\frac{h_w(T_{c,i}) - h_w(T_i)}{r(T_i)} \\sum_{j<i} D_j, \\quad T_{c,i} = T_{i-1} - \\delta"
+        },
+        {
+          "text": "Q_(i+1) = D_i·[h_v(T_i) − h_w(T_c,(i+1))] + f_i·[h_vs(T_i) − h_w(T_c,(i+1))], Q_1 = S·r(T_S)",
+          "latex": "Q_{i+1} = D_i [h_v(T_i) - h_w(T_{c,i+1})] + f_i [h_{vs}(T_i) - h_w(T_{c,i+1})], \\quad Q_1 = S\\, r(T_S)"
+        },
+        {
+          "text": "Q_i = U_i·A·(T_c,i − t_i) with the same A everywhere",
+          "latex": "Q_i = U_i A\\, (T_{c,i} - t_i)"
+        },
+        {
+          "text": "p_s(T_i) = p_s(t_i)·a_w(S_i), R_G = D/S",
+          "latex": "p_s(T_i) = p_s(t_i)\\, a_w(S_i), \\quad R_G = \\frac{D}{S}"
+        },
+        {
+          "text": "M_c·c·(t_F − t_sw) = Q_c",
+          "latex": "M_c c\\, (t_F - t_{sw}) = Q_c"
+        }
+      ],
+      "assumptions": [
+        "All effects have the same heating surface and receive the same feed at the temperature the condenser gives it.",
+        "Brine runs from effect to effect and flashes there; the distillate does the same. Both reach equilibrium.",
+        "The vapour is superheated by the boiling point rise and gives up this heat too. Vented gases and heat losses are left out."
+      ],
+      "limitations": [
+        "Preheaters between the effects and a steam ejector are not part of the balance; for the ejector see mechanical/D-2303.",
+        "The coefficients are inputs; dry patches and scale reduce them."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Heat balances with flashing of brine and condensate",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Balances of mass, salt and heat of every stage or effect. Liquid that enters a lower pressure boils until it has the temperature there. No empirical constant is used apart from the properties of water and seawater."
+        },
+        {
+          "title": "Thermophysical properties of seawater after Sharqawy, Lienhard and Zubair (2010) and Nayar et al. (2016)",
+          "license_status": "method_cited",
+          "publisher": "WaterTAP 1.9.0, open source library of the National Alliance for Water Innovation",
+          "year": 2026,
+          "section": "seawater_prop_pack.py; equations 8, 9, 13, 22, 23, 36, 37, 49 and 54 of the 2010 paper, 5, 6, 25 and 26 of the 2016 paper",
+          "url": "https://watertap.readthedocs.io/en/stable/technical_reference/property_models/seawater.html",
+          "note": "The constants were read from the source of the library. The papers themselves were not opened. The results were compared with the IAPWS formulation for seawater."
+        },
+        {
+          "title": "IAPWS Industrial Formulation 1997 for water and steam, as implemented in mechanical/P-123",
+          "license_status": "method_cited",
+          "publisher": "International Association for the Properties of Water and Steam",
+          "url": "http://www.iapws.org/relguide/IF97-Rev.html",
+          "note": "Used for the boiling temperature, the latent heat and the enthalpy of the vapour."
+        }
+      ],
+      "related": [
+        "mechanical/D-2204",
+        "mechanical/D-2102",
+        "mechanical/D-2303",
+        "mechanical/D-1201"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 3,
+          "hand_calculation": 1,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "multiple effect distillation",
+        "MED desalination",
+        "low temperature MED",
+        "MED gain output ratio",
+        "MED specific area",
+        "seawater evaporator effects",
+        "低温多效蒸馏",
+        "多效蒸馏海水淡化",
+        "多效造水比",
+        "LT-MED",
+        "比传热面积"
+      ],
+      "group": "evaporators",
+      "slug": "d-2205-multiple-effect-distillation-seawater",
+      "guidance": "Use this to choose the number of effects of a low temperature plant for seawater. Each effect adds a little less than 1 kg of distillate per kg of steam and takes some of the temperature difference, so the area rises steeply at the end. Keep the first effect at or below about 70 °C against scale. It is part of the hosted service.",
+      "updated": "2026-12-24T00:02:53+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "9334f4b1a92856b1",
+      "featured_case": "D-2205-H1",
+      "featured_cases": [
+        {
+          "id": "D-2205-H1",
+          "title": "Two effects with nearly fresh water",
+          "kind": "hand_calculation",
+          "source": "Feed 20000 kg/h, half to each effect. Effect 1 at 69.51 °C: S x 2308.1 = 5162.1 x 2334.3 + 1234093 kJ/h, S = 5755.4 kg/h. Effect 2 at 60 °C: 5162.1 x 2334.3 + 192587 (flash of brine) = D_2 x 2357.7 + 836182, D_2 = 4837.9 kg/h, and D_1 + D_2 = 10000. Areas: 175.93 and 175.93 m², equal.",
+          "inputs": {
+            "distillate_flow": "10000 kg/h",
+            "effects": 2,
+            "steam_temperature": "80 degC",
+            "last_effect_temperature": "60 degC",
+            "feed_temperature": "40 degC",
+            "seawater_temperature": "20 degC",
+            "feed_salinity": 1e-06,
+            "brine_salinity": 2e-06,
+            "first_coefficient": "2000 W/(m**2*K)",
+            "condenser_coefficient": "2000 W/(m**2*K)",
+            "vapor_loss": "0 delta_degC"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "steam_flow": {
+                "value": 5755.44393,
+                "unit": "kg/h",
+                "rel_tol": 0.0003
+              },
+              "first_effect_distillate": {
+                "value": 5162.10816,
+                "unit": "kg/h",
+                "rel_tol": 0.0003
+              },
+              "last_effect_distillate": {
+                "value": 4837.89184,
+                "unit": "kg/h",
+                "rel_tol": 0.0003
+              },
+              "area_per_effect": {
+                "value": 175.929305,
+                "unit": "m**2",
+                "rel_tol": 0.0003
+              },
+              "gain_ratio": {
+                "value": 1.73748543,
+                "unit": "1",
+                "rel_tol": 0.0003
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/D-2302",
+      "name": "Evaporator with mechanical vapour recompression: heat balance and area",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Complete balance of a single effect evaporator with vapour compressor and feed preheater: heating surface, power per tonne of water, live steam needed on top or vapour to vent, and the temperature of the preheated feed.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "feed_flow",
+          "description": "Feed solution.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F",
+          "unit": "kg/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/h"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "feed_fraction",
+          "description": "Mass fraction of the solute in the feed. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x_F",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "x_{F}"
+        },
+        {
+          "name": "product_fraction",
+          "description": "Mass fraction of the solute in the concentrate. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x_P",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "x_{P}"
+        },
+        {
+          "name": "feed_temperature",
+          "description": "Temperature of the feed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_F",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 340.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{F}"
+        },
+        {
+          "name": "boiling_temperature",
+          "description": "Temperature of the boiling concentrate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_B",
+          "unit": "degC",
+          "range": {
+            "hard_min": 5.0,
+            "hard_min_exclusive": false,
+            "hard_max": 250.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_B"
+        },
+        {
+          "name": "boiling_point_rise",
+          "description": "Boiling point rise of the concentrate. The vapour condenses colder by this much before compression.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "delta_degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "delta_degC"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "temperature_lift",
+          "description": "Difference between the condensing compressed vapour and the boiling concentrate, which drives the heat transfer.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ΔT",
+          "unit": "delta_degC",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "delta_degC"
+          },
+          "symbol_latex": "\\Delta T"
+        },
+        {
+          "name": "heat_transfer_coefficient",
+          "description": "Overall coefficient of the heating surface.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "U",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "U"
+        },
+        {
+          "name": "isentropic_efficiency",
+          "description": "Isentropic efficiency of the compressor or fan.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "η_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_s"
+        },
+        {
+          "name": "drive_efficiency",
+          "description": "Efficiency of motor, gear and converter together.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "electric power equal to the shaft power",
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_d"
+        },
+        {
+          "name": "suction_loss",
+          "description": "Pressure lost between the separator and the compressor, as a share of the pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ζ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no loss",
+            "unit": "1"
+          },
+          "symbol_latex": "\\zeta"
+        },
+        {
+          "name": "preheater_approach",
+          "description": "Smallest difference in the preheater, in which product and condensate warm the feed. Leave it out if there is no preheater.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ",
+          "unit": "delta_degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "delta_degC"
+          },
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "loss_share",
+          "description": "Heat lost to the surroundings, as a share of the duty.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ε",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.3,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "insulated plant",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varepsilon"
+        },
+        {
+          "name": "feed_specific_heat",
+          "description": "Specific heat of the feed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_F",
+          "unit": "J/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 6000.0,
+            "unit": "J/(kg*K)"
+          },
+          "default": {
+            "value": 4186.0,
+            "reason": "water, for a thin solution",
+            "unit": "J/(kg*K)"
+          },
+          "symbol_latex": "c_{F}"
+        },
+        {
+          "name": "product_specific_heat",
+          "description": "Specific heat of the concentrate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_P",
+          "unit": "J/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 6000.0,
+            "unit": "J/(kg*K)"
+          },
+          "default": {
+            "value": 4186.0,
+            "reason": "water",
+            "unit": "J/(kg*K)"
+          },
+          "symbol_latex": "c_{P}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "heating_surface",
+          "description": "Heating surface of the evaporator.",
+          "unit": "m**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "duty",
+          "description": "Heat transferred in the evaporator.",
+          "unit": "kW",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "evaporation",
+          "description": "Water evaporated.",
+          "unit": "kg/h",
+          "symbol": "W",
+          "symbol_latex": "W"
+        },
+        {
+          "name": "product_flow",
+          "description": "Concentrate.",
+          "unit": "kg/h",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "shaft_power",
+          "description": "Power at the shaft of the compressor.",
+          "unit": "kW",
+          "symbol": "P_s",
+          "symbol_latex": "P_{s}"
+        },
+        {
+          "name": "electric_power",
+          "description": "Power taken by the drive.",
+          "unit": "kW",
+          "symbol": "P_e",
+          "symbol_latex": "P_{e}"
+        },
+        {
+          "name": "specific_energy",
+          "description": "Electric energy per tonne of water evaporated.",
+          "unit": "kW*hour/tonne",
+          "symbol": "e",
+          "symbol_latex": "e"
+        },
+        {
+          "name": "makeup_steam",
+          "description": "Live steam needed on top of the compressed vapour.",
+          "unit": "kg/h",
+          "symbol": "S",
+          "symbol_latex": "S"
+        },
+        {
+          "name": "vented_vapor",
+          "description": "Vapour that is not needed and leaves before the compressor.",
+          "unit": "kg/h",
+          "symbol": "V_x",
+          "symbol_latex": "V_x"
+        },
+        {
+          "name": "preheated_feed",
+          "description": "Temperature of the feed that enters the evaporator.",
+          "unit": "degC",
+          "symbol": "t_F'",
+          "symbol_latex": "t_{\\mathrm{F'}}"
+        },
+        {
+          "name": "preheater_duty",
+          "description": "Heat transferred in the preheater.",
+          "unit": "kW",
+          "symbol": "Q_h",
+          "symbol_latex": "Q_{h}"
+        },
+        {
+          "name": "pressure_ratio",
+          "description": "Pressure ratio of the compressor.",
+          "unit": "1",
+          "symbol": "π",
+          "symbol_latex": "\\pi"
+        },
+        {
+          "name": "performance_coefficient",
+          "description": "Heat transferred per electric energy.",
+          "unit": "1",
+          "symbol": "COP",
+          "symbol_latex": "\\mathrm{COP}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "compressed_vapor",
+          "description": "Vapour through the compressor.",
+          "unit": "kg/h",
+          "symbol": "V_c",
+          "symbol_latex": "V_c"
+        },
+        {
+          "name": "condensate_flow",
+          "description": "Condensate, with that of the live steam.",
+          "unit": "kg/h",
+          "symbol": "C",
+          "symbol_latex": "C"
+        },
+        {
+          "name": "suction_pressure",
+          "description": "Absolute pressure at the suction.",
+          "unit": "kPa",
+          "symbol": "p_1",
+          "symbol_latex": "p_{1}"
+        },
+        {
+          "name": "discharge_pressure",
+          "description": "Absolute pressure at which the vapour condenses.",
+          "unit": "kPa",
+          "symbol": "p_2",
+          "symbol_latex": "p_{2}"
+        },
+        {
+          "name": "single_effect_steam",
+          "description": "Live steam that would be needed without the compressor.",
+          "unit": "kg/h",
+          "symbol": "S_0",
+          "symbol_latex": "S_{0}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "W = F·(1 − x_F/x_P), P = F − W",
+          "latex": "W = F \\left( 1 - \\frac{x_F}{x_P} \\right), \\quad P = F - W"
+        },
+        {
+          "text": "Q·(1 − ε) = W·[h_v − h_w(t_B)] + F·c_F·(t_B − t_F')",
+          "latex": "Q (1 - \\varepsilon) = W [h_v - h_w(t_B)] + F c_F (t_B - t'_F)"
+        },
+        {
+          "text": "Q = (W − V_x)·[h_2 − h_w(T_2)] + S·r(T_2), T_2 = t_B + ΔT, only one of V_x and S above zero",
+          "latex": "Q = (W - V_x) [h_2 - h_w(T_2)] + S\\, r(T_2), \\quad T_2 = t_B + \\Delta T"
+        },
+        {
+          "text": "h_2 = h_1 + (h_s − h_1)/η_s, P_e = (W − V_x)·(h_2 − h_1)/η_d",
+          "latex": "h_2 = h_1 + \\frac{h_s - h_1}{\\eta_s}, \\quad P_e = \\frac{(W - V_x)(h_2 - h_1)}{\\eta_d}"
+        },
+        {
+          "text": "F·c_F·(t_F' − t_F) = P·c_P·(t_B − t_F − δ) + C·[h_w(T_2) − h_w(t_F + δ)], t_F' ≤ t_B − δ",
+          "latex": "F c_F (t'_F - t_F) = P c_P (t_B - t_F - \\delta) + C [h_w(T_2) - h_w(t_F + \\delta)]"
+        },
+        {
+          "text": "A = Q/(U·ΔT)",
+          "latex": "A = \\frac{Q}{U\\, \\Delta T}"
+        }
+      ],
+      "assumptions": [
+        "The superheat after the compressor is taken away by spraying condensate, so that all heat is transferred at the condensing temperature.",
+        "Live steam enters the heating side as dry saturated vapour at the pressure there.",
+        "The liquid in the evaporator is fully mixed and has the composition of the concentrate."
+      ],
+      "limitations": [
+        "The heat of dilution and the heat carried off with vented gases are left out.",
+        "The coefficient is an input; it falls as the concentrate gets thicker."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Heat balance of an evaporator with vapour recompression",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Balances of mass and heat of the evaporator, the compressor and the preheater. The compressed vapour, the live steam and the feed must cover the evaporation, the heat of the product and the losses."
+        },
+        {
+          "title": "IAPWS Industrial Formulation 1997 for water and steam, as implemented in mechanical/P-123",
+          "license_status": "method_cited",
+          "publisher": "International Association for the Properties of Water and Steam",
+          "url": "http://www.iapws.org/relguide/IF97-Rev.html",
+          "note": "Used for the boiling temperature, the latent heat and the enthalpy of the vapour."
+        }
+      ],
+      "related": [
+        "mechanical/D-2301",
+        "mechanical/D-2303",
+        "mechanical/D-2101",
+        "mechanical/D-2102"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 3,
+          "hand_calculation": 1,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "MVR evaporator design",
+        "mechanical vapor recompression evaporator",
+        "mechanical vapour compression distillation",
+        "MVR heat balance",
+        "MVR power consumption",
+        "vapour compressor evaporator",
+        "MVR蒸发器计算",
+        "机械蒸汽再压缩蒸发器",
+        "MVR热平衡",
+        "MVR吨水电耗",
+        "蒸汽压缩机蒸发",
+        "MVR换热面积"
+      ],
+      "group": "evaporators",
+      "slug": "d-2302-mvr-evaporator-heat-balance",
+      "guidance": "Use this to size an evaporator with a vapour compressor and to see whether it runs without live steam. A small lift saves power and costs heating surface. If much live steam is needed, preheat the feed further with the condensate and the product. It is part of the hosted service.",
+      "updated": "2026-12-24T00:02:53+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "c61649cee5aa3b25",
+      "featured_case": "D-2302-H1",
+      "featured_cases": [
+        {
+          "id": "D-2302-H1",
+          "title": "Boiling at 100 °C, condensing at 110 °C, ideal compressor",
+          "kind": "hand_calculation",
+          "source": "Steam table: h_v = 2675.57, h_w = 419.10 kJ/kg at 100 °C, h_w = 461.36 at 110 °C, h_s = 2736.78 kJ/kg after compression with constant entropy. W = 1000 kg/h, Q = 1000 x 2256.47/3600 = 626.8 kW. Each kg gives 2275.42 kJ, so V_x = 1000 x (1 - 2256.47/2275.42) = 8.33 kg/h. P = 991.67 x 61.21/3600 = 16.86 kW, A = 626.8 x 1000/(2000 x 10) = 31.34 m².",
+          "inputs": {
+            "feed_flow": "2000 kg/h",
+            "feed_fraction": 0.1,
+            "product_fraction": 0.2,
+            "feed_temperature": "100 degC",
+            "boiling_temperature": "100 degC",
+            "boiling_point_rise": "0 delta_degC",
+            "temperature_lift": "10 delta_degC",
+            "heat_transfer_coefficient": "2000 W/(m**2*K)",
+            "isentropic_efficiency": 1.0,
+            "drive_efficiency": 1.0,
+            "suction_loss": 0.0,
+            "loss_share": 0.0,
+            "feed_specific_heat": "4186 J/(kg*K)",
+            "product_specific_heat": "4186 J/(kg*K)"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "duty": {
+                "value": 626.798021,
+                "unit": "kW",
+                "rel_tol": 0.0003
+              },
+              "vented_vapor": {
+                "value": 8.3261865,
+                "unit": "kg/h",
+                "rel_tol": 0.002
+              },
+              "electric_power": {
+                "value": 16.8611424,
+                "unit": "kW",
+                "rel_tol": 0.001
+              },
+              "heating_surface": {
+                "value": 31.339901,
+                "unit": "m**2",
+                "rel_tol": 0.0003
+              },
+              "makeup_steam": {
+                "value": 0.0,
+                "unit": "kg/h",
+                "rel_tol": 1e-06
+              },
+              "evaporation": {
+                "value": 1000.0,
+                "unit": "kg/h",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/D-5104",
+      "name": "Countercurrent extraction with partly miscible liquids (Hunter-Nash)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Ideal stages of a countercurrent extraction in a ternary system, or the raffinate for a number of stages, from measured tie lines. Solvent that dissolves in the raffinate and carrier that passes into the extract are part of the balances.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "feed_flow",
+          "description": "Feed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F",
+          "unit": "kg/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/h"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "feed_solute",
+          "description": "Mass fraction of the solute in the feed. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x_F",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "x_{F}"
+        },
+        {
+          "name": "feed_solvent",
+          "description": "Mass fraction of solvent already in the feed. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_SF",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "feed without solvent",
+            "unit": "1"
+          },
+          "symbol_latex": "x_{\\mathrm{SF}}"
+        },
+        {
+          "name": "solvent_flow",
+          "description": "Fresh solvent.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "kg/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/h"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "solvent_solute",
+          "description": "Mass fraction of solute in the fresh solvent. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "y_AS",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "solvent without solute",
+            "unit": "1"
+          },
+          "symbol_latex": "y_{\\mathrm{AS}}"
+        },
+        {
+          "name": "solvent_purity",
+          "description": "Mass fraction of solvent in the fresh solvent. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "y_SS",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "pure solvent",
+            "unit": "1"
+          },
+          "symbol_latex": "y_{\\mathrm{SS}}"
+        },
+        {
+          "name": "raffinate_target",
+          "description": "Mass fraction of solute wanted in the raffinate, with its solvent. Give this or the stages. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_N",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "x_{N}"
+        },
+        {
+          "name": "stage_count",
+          "description": "Number of ideal stages. Give this or the raffinate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 30,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n"
+        },
+        {
+          "name": "raffinate_solute_1",
+          "description": "Tie line 1: mass fraction of solute in the raffinate phase. Take the line without solute as the first one. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x_A1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "x_{\\mathrm{A1}}"
+        },
+        {
+          "name": "raffinate_solvent_1",
+          "description": "Tie line 1: mass fraction of solvent in the raffinate phase. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x_S1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "x_{\\mathrm{S1}}"
+        },
+        {
+          "name": "extract_solute_1",
+          "description": "Tie line 1: mass fraction of solute in the extract phase. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "y_A1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "y_{\\mathrm{A1}}"
+        },
+        {
+          "name": "extract_solvent_1",
+          "description": "Tie line 1: mass fraction of solvent in the extract phase. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "y_S1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "y_{\\mathrm{S1}}"
+        },
+        {
+          "name": "raffinate_solute_2",
+          "description": "Tie line 2: mass fraction of solute in the raffinate phase. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x_A2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "x_{\\mathrm{A2}}"
+        },
+        {
+          "name": "raffinate_solvent_2",
+          "description": "Tie line 2: mass fraction of solvent in the raffinate phase. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x_S2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "x_{\\mathrm{S2}}"
+        },
+        {
+          "name": "extract_solute_2",
+          "description": "Tie line 2: mass fraction of solute in the extract phase. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "y_A2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "y_{\\mathrm{A2}}"
+        },
+        {
+          "name": "extract_solvent_2",
+          "description": "Tie line 2: mass fraction of solvent in the extract phase. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "y_S2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "y_{\\mathrm{S2}}"
+        },
+        {
+          "name": "raffinate_solute_3",
+          "description": "Tie line 3: mass fraction of solute in the raffinate phase. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x_A3",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "x_{\\mathrm{A3}}"
+        },
+        {
+          "name": "raffinate_solvent_3",
+          "description": "Tie line 3: mass fraction of solvent in the raffinate phase. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x_S3",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "x_{\\mathrm{S3}}"
+        },
+        {
+          "name": "extract_solute_3",
+          "description": "Tie line 3: mass fraction of solute in the extract phase. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "y_A3",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "y_{\\mathrm{A3}}"
+        },
+        {
+          "name": "extract_solvent_3",
+          "description": "Tie line 3: mass fraction of solvent in the extract phase. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "y_S3",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "y_{\\mathrm{S3}}"
+        },
+        {
+          "name": "raffinate_solute_4",
+          "description": "Tie line 4: mass fraction of solute in the raffinate phase. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_A4",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "x_{\\mathrm{A4}}"
+        },
+        {
+          "name": "raffinate_solvent_4",
+          "description": "Tie line 4: mass fraction of solvent in the raffinate phase. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_S4",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "x_{\\mathrm{S4}}"
+        },
+        {
+          "name": "extract_solute_4",
+          "description": "Tie line 4: mass fraction of solute in the extract phase. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "y_A4",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "y_{\\mathrm{A4}}"
+        },
+        {
+          "name": "extract_solvent_4",
+          "description": "Tie line 4: mass fraction of solvent in the extract phase. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "y_S4",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "y_{\\mathrm{S4}}"
+        },
+        {
+          "name": "raffinate_solute_5",
+          "description": "Tie line 5: mass fraction of solute in the raffinate phase. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_A5",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "x_{\\mathrm{A5}}"
+        },
+        {
+          "name": "raffinate_solvent_5",
+          "description": "Tie line 5: mass fraction of solvent in the raffinate phase. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_S5",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "x_{\\mathrm{S5}}"
+        },
+        {
+          "name": "extract_solute_5",
+          "description": "Tie line 5: mass fraction of solute in the extract phase. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "y_A5",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "y_{\\mathrm{A5}}"
+        },
+        {
+          "name": "extract_solvent_5",
+          "description": "Tie line 5: mass fraction of solvent in the extract phase. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "y_S5",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "y_{\\mathrm{S5}}"
+        },
+        {
+          "name": "raffinate_solute_6",
+          "description": "Tie line 6: mass fraction of solute in the raffinate phase. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_A6",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "x_{\\mathrm{A6}}"
+        },
+        {
+          "name": "raffinate_solvent_6",
+          "description": "Tie line 6: mass fraction of solvent in the raffinate phase. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_S6",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "x_{\\mathrm{S6}}"
+        },
+        {
+          "name": "extract_solute_6",
+          "description": "Tie line 6: mass fraction of solute in the extract phase. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "y_A6",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "y_{\\mathrm{A6}}"
+        },
+        {
+          "name": "extract_solvent_6",
+          "description": "Tie line 6: mass fraction of solvent in the extract phase. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "y_S6",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "y_{\\mathrm{S6}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stages",
+          "description": "Ideal stages, whole number.",
+          "unit": "1",
+          "symbol": "N",
+          "symbol_latex": "N"
+        },
+        {
+          "name": "stages_exact",
+          "description": "Ideal stages with the part of the last one that is needed.",
+          "unit": "1",
+          "symbol": "N_x",
+          "symbol_latex": "N_{x}"
+        },
+        {
+          "name": "extract_flow",
+          "description": "Extract with its solvent.",
+          "unit": "kg/h",
+          "symbol": "E_1",
+          "symbol_latex": "E_{1}"
+        },
+        {
+          "name": "raffinate_flow",
+          "description": "Raffinate with its solvent.",
+          "unit": "kg/h",
+          "symbol": "R_N",
+          "symbol_latex": "R_{N}"
+        },
+        {
+          "name": "extract_solute_result",
+          "description": "Mass fraction of solute in the extract.",
+          "unit": "1",
+          "symbol": "y_A,E",
+          "symbol_latex": "y_{A,E}"
+        },
+        {
+          "name": "extract_solvent_result",
+          "description": "Mass fraction of solvent in the extract.",
+          "unit": "1",
+          "symbol": "y_S,E",
+          "symbol_latex": "y_{S,E}"
+        },
+        {
+          "name": "raffinate_solute_result",
+          "description": "Mass fraction of solute in the raffinate.",
+          "unit": "1",
+          "symbol": "x_A,N",
+          "symbol_latex": "x_{A,N}"
+        },
+        {
+          "name": "raffinate_solvent_result",
+          "description": "Mass fraction of solvent in the raffinate.",
+          "unit": "1",
+          "symbol": "x_S,N",
+          "symbol_latex": "x_{S,N}"
+        },
+        {
+          "name": "extracted_share",
+          "description": "Share of the solute of the feed that leaves with the extract.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "solvent_free_extract",
+          "description": "Mass fraction of solute in the extract after the solvent is taken out.",
+          "unit": "1",
+          "symbol": "y'",
+          "symbol_latex": "\\mathrm{y'}"
+        },
+        {
+          "name": "solvent_in_raffinate",
+          "description": "Solvent that leaves with the raffinate.",
+          "unit": "kg/h",
+          "symbol": "m_SR",
+          "symbol_latex": "m_{\\mathrm{SR}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "mixture_solute",
+          "description": "Solute in feed and solvent taken together.",
+          "unit": "1",
+          "symbol": "z_A",
+          "symbol_latex": "z_{A}"
+        },
+        {
+          "name": "mixture_solvent",
+          "description": "Solvent in feed and solvent taken together.",
+          "unit": "1",
+          "symbol": "z_S",
+          "symbol_latex": "z_S"
+        },
+        {
+          "name": "stage_raffinate_1",
+          "description": "Solute in the raffinate of stage 1.",
+          "unit": "1",
+          "symbol": "x_1",
+          "symbol_latex": "x_1"
+        },
+        {
+          "name": "stage_raffinate_2",
+          "description": "Solute in the raffinate of stage 2.",
+          "unit": "1",
+          "symbol": "x_2",
+          "symbol_latex": "x_{2}"
+        },
+        {
+          "name": "stage_raffinate_3",
+          "description": "Solute in the raffinate of stage 3.",
+          "unit": "1",
+          "symbol": "x_3",
+          "symbol_latex": "x_{3}"
+        },
+        {
+          "name": "stage_raffinate_4",
+          "description": "Solute in the raffinate of stage 4.",
+          "unit": "1",
+          "symbol": "x_4",
+          "symbol_latex": "x_{4}"
+        },
+        {
+          "name": "stage_raffinate_5",
+          "description": "Solute in the raffinate of stage 5.",
+          "unit": "1",
+          "symbol": "x_5",
+          "symbol_latex": "x_{5}"
+        },
+        {
+          "name": "stage_extract_1",
+          "description": "Solute in the extract of stage 1.",
+          "unit": "1",
+          "symbol": "y_1",
+          "symbol_latex": "y_1"
+        },
+        {
+          "name": "stage_extract_2",
+          "description": "Solute in the extract of stage 2.",
+          "unit": "1",
+          "symbol": "y_2",
+          "symbol_latex": "y_2"
+        },
+        {
+          "name": "stage_extract_3",
+          "description": "Solute in the extract of stage 3.",
+          "unit": "1",
+          "symbol": "y_3",
+          "symbol_latex": "y_3"
+        },
+        {
+          "name": "stage_extract_4",
+          "description": "Solute in the extract of stage 4.",
+          "unit": "1",
+          "symbol": "y_4",
+          "symbol_latex": "y_4"
+        },
+        {
+          "name": "stage_extract_5",
+          "description": "Solute in the extract of stage 5.",
+          "unit": "1",
+          "symbol": "y_5",
+          "symbol_latex": "y_5"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "F + S = E_1 + R_N, F·x_F + S·y_AS = E_1·y_A,E + R_N·x_A,N, the same for the solvent",
+          "latex": "F + S = E_1 + R_N, \\quad F x_F + S y_S = E_1 y_1 + R_N x_N"
+        },
+        {
+          "text": "R_n − E_(n+1) = F − E_1 for each of the three components",
+          "latex": "R_n - E_{n+1} = F - E_1"
+        },
+        {
+          "text": "x_n and y_n lie on one tie line; both phases lie on the solubility curve",
+          "latex": "y_n = f(x_n) \\text{ on a tie line}"
+        },
+        {
+          "text": "η = 1 − R_N·x_A,N/(F·x_F)",
+          "latex": "\\eta = 1 - \\frac{R_N x_N}{F x_F}"
+        }
+      ],
+      "assumptions": [
+        "Each stage reaches equilibrium at the temperature of the tie lines, and the phases separate completely.",
+        "Between the tie lines, both branches of the solubility curve and the partner compositions follow a smooth curve through the points that does not overshoot."
+      ],
+      "limitations": [
+        "Nothing is calculated beyond the first and the last tie line.",
+        "Systems in which the solute content does not rise in both phases from line to line are not covered.",
+        "Real stages reach less than equilibrium: divide by the stage efficiency."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Hunter and Nash's construction as balances",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "The construction in the triangular diagram, written as balances of mass, solute and solvent: the difference of the two streams between any two stages is the same."
+        },
+        {
+          "title": "CE 407 Separations, lecture 16b: liquid-liquid extraction with partly miscible liquids",
+          "license_status": "method_cited",
+          "publisher": "University at Buffalo",
+          "section": "Example with isopropyl ether, acetic acid and water",
+          "url": "https://wwwcourses.sens.buffalo.edu/ce407/notes/ce407_notes_Lecture16b.pdf",
+          "note": "Read for the construction with the difference point and for the tie lines and results of the example, which is used as a verification case."
+        }
+      ],
+      "related": [
+        "mechanical/D-5103",
+        "mechanical/D-5106",
+        "mechanical/D-5102"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 3,
+          "published": 1,
+          "reject": 4
+        }
+      },
+      "keywords": [
+        "Hunter-Nash method",
+        "ternary extraction stages",
+        "triangular diagram extraction",
+        "tie lines",
+        "partially miscible solvent",
+        "countercurrent extraction stages",
+        "Hunter-Nash",
+        "三元体系萃取",
+        "三角相图萃取级数",
+        "部分互溶萃取",
+        "联结线",
+        "逆流萃取级数"
+      ],
+      "group": "extraction-leaching",
+      "slug": "d-5104-hunter-nash-ternary-extraction",
+      "guidance": "Use this when solvent and carrier dissolve in each other, so that the simple equations with constant flows no longer hold. Enter measured tie lines from low to high solute, at the temperature of the plant. Take more solvent if the stages run into a pinch. It is part of the hosted service.",
+      "updated": "2026-12-24T00:02:53+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "6524ba3c69cef797",
+      "featured_case": "D-5104-P1",
+      "featured_cases": [
+        {
+          "id": "D-5104-P1",
+          "title": "Acetic acid from isopropyl ether with water",
+          "kind": "published",
+          "source": "University at Buffalo, CE 407 lecture 16b, example with ether, acetic acid and water: raffinate 775.9 and extract 574.1 of 1350, extract with 39 % acid and 56 % water, 2.5 stages, read from the diagram, so 4 % is allowed for flows and compositions.",
+          "inputs": {
+            "feed_flow": "1000 kg/h",
+            "feed_solute": 0.3,
+            "solvent_flow": "350 kg/h",
+            "raffinate_solute_1": 0.02,
+            "raffinate_solvent_1": 0.01,
+            "extract_solute_1": 0.06,
+            "extract_solvent_1": 0.92,
+            "raffinate_solute_2": 0.05,
+            "raffinate_solvent_2": 0.02,
+            "extract_solute_2": 0.13,
+            "extract_solvent_2": 0.84,
+            "raffinate_solute_3": 0.11,
+            "raffinate_solvent_3": 0.04,
+            "extract_solute_3": 0.26,
+            "extract_solvent_3": 0.71,
+            "raffinate_solute_4": 0.22,
+            "raffinate_solvent_4": 0.07,
+            "extract_solute_4": 0.37,
+            "extract_solvent_4": 0.59,
+            "raffinate_solute_5": 0.31,
+            "raffinate_solvent_5": 0.11,
+            "extract_solute_5": 0.44,
+            "extract_solvent_5": 0.45,
+            "raffinate_solute_6": 0.36,
+            "raffinate_solvent_6": 0.15,
+            "extract_solute_6": 0.46,
+            "extract_solvent_6": 0.37,
+            "raffinate_target": 0.095
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "stages": {
+                "value": 3.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "stages_exact": {
+                "value": 2.5,
+                "unit": "1",
+                "rel_tol": 0.08
+              },
+              "raffinate_flow": {
+                "value": 775.9,
+                "unit": "kg/h",
+                "rel_tol": 0.04
+              },
+              "extract_flow": {
+                "value": 574.1,
+                "unit": "kg/h",
+                "rel_tol": 0.04
+              },
+              "extract_solute_result": {
+                "value": 0.39,
+                "unit": "1",
+                "rel_tol": 0.04
+              },
+              "extract_solvent_result": {
+                "value": 0.56,
+                "unit": "1",
+                "rel_tol": 0.04
+              },
+              "mixture_solute": {
+                "value": 0.22,
+                "unit": "1",
+                "rel_tol": 0.02
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/D-6003",
+      "name": "Countercurrent leaching with variable underflow, stage by stage",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Ideal stages of a countercurrent leaching cascade, or its recovery for a number of stages, when the solids keep more or less solution as it gets richer. Each stage is balanced one after the other.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "solid_flow",
+          "description": "Insoluble solids.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "B",
+          "unit": "kg/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/h"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "solute_flow",
+          "description": "Solute that enters with the feed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_A",
+          "unit": "kg/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/h"
+          },
+          "symbol_latex": "m_{A}"
+        },
+        {
+          "name": "feed_solvent",
+          "description": "Solvent that already enters with the feed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_S",
+          "unit": "kg/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kg/h"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "dry feed",
+            "unit": "kg/h"
+          },
+          "symbol_latex": "m_{S}"
+        },
+        {
+          "name": "retention",
+          "description": "Solution kept per kg of insoluble solids when it is pure solvent.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_0",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "k_{0}"
+        },
+        {
+          "name": "retention_slope",
+          "description": "Second term of the retention k_0 + k_1·x + k_2·x², with the mass fraction x of solute in the solution.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_1",
+          "unit": "1",
+          "default": {
+            "value": 0.0,
+            "reason": "constant underflow",
+            "unit": "1"
+          },
+          "symbol_latex": "k_1"
+        },
+        {
+          "name": "retention_curvature",
+          "description": "Third term of the retention.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_2",
+          "unit": "1",
+          "default": {
+            "value": 0.0,
+            "reason": "straight line",
+            "unit": "1"
+          },
+          "symbol_latex": "k_2"
+        },
+        {
+          "name": "wash_flow",
+          "description": "Fresh solvent to the last stage.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "kg/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/h"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "wash_concentration",
+          "description": "Mass fraction of solute in the fresh solvent. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "y_S",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "pure solvent",
+            "unit": "1"
+          },
+          "symbol_latex": "y_S"
+        },
+        {
+          "name": "stage_count",
+          "description": "Number of ideal stages. Give this or the recovery.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 200,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n"
+        },
+        {
+          "name": "wanted_recovery",
+          "description": "Share of the solute of the feed that should not leave with the solids.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.9999,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_w"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stages",
+          "description": "Ideal stages, whole number.",
+          "unit": "1",
+          "symbol": "N",
+          "symbol_latex": "N"
+        },
+        {
+          "name": "stages_exact",
+          "description": "Ideal stages with the part of the last one that is needed.",
+          "unit": "1",
+          "symbol": "N_x",
+          "symbol_latex": "N_{x}"
+        },
+        {
+          "name": "recovery",
+          "description": "Share of the solute of the feed that does not leave with the solids.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "product_concentration",
+          "description": "Mass fraction of solute in the product solution.",
+          "unit": "1",
+          "symbol": "y_1",
+          "symbol_latex": "y_1"
+        },
+        {
+          "name": "product_flow",
+          "description": "Overflow of the first stage.",
+          "unit": "kg/h",
+          "symbol": "V_1",
+          "symbol_latex": "V_{1}"
+        },
+        {
+          "name": "final_underflow_concentration",
+          "description": "Mass fraction of solute in the solution that leaves with the solids.",
+          "unit": "1",
+          "symbol": "x_N",
+          "symbol_latex": "x_{N}"
+        },
+        {
+          "name": "solute_lost",
+          "description": "Solute that leaves with the solids.",
+          "unit": "kg/h",
+          "symbol": "m_l",
+          "symbol_latex": "m_{l}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "first_underflow",
+          "description": "Solution kept by the solids after stage 1.",
+          "unit": "kg/h",
+          "symbol": "L_1",
+          "symbol_latex": "L_1"
+        },
+        {
+          "name": "last_underflow",
+          "description": "Solution kept by the solids after the last stage.",
+          "unit": "kg/h",
+          "symbol": "L_N",
+          "symbol_latex": "L_{N}"
+        },
+        {
+          "name": "stage_concentration_1",
+          "description": "Mass fraction of solute in stage 1.",
+          "unit": "1",
+          "symbol": "x_1",
+          "symbol_latex": "x_1"
+        },
+        {
+          "name": "stage_concentration_2",
+          "description": "Mass fraction of solute in stage 2.",
+          "unit": "1",
+          "symbol": "x_2",
+          "symbol_latex": "x_{2}"
+        },
+        {
+          "name": "stage_concentration_3",
+          "description": "Mass fraction of solute in stage 3.",
+          "unit": "1",
+          "symbol": "x_3",
+          "symbol_latex": "x_{3}"
+        },
+        {
+          "name": "stage_concentration_4",
+          "description": "Mass fraction of solute in stage 4.",
+          "unit": "1",
+          "symbol": "x_4",
+          "symbol_latex": "x_{4}"
+        },
+        {
+          "name": "stage_concentration_5",
+          "description": "Mass fraction of solute in stage 5.",
+          "unit": "1",
+          "symbol": "x_5",
+          "symbol_latex": "x_{5}"
+        },
+        {
+          "name": "stage_concentration_6",
+          "description": "Mass fraction of solute in stage 6.",
+          "unit": "1",
+          "symbol": "x_6",
+          "symbol_latex": "x_{6}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "L(x) = B·(k_0 + k_1·x + k_2·x²)",
+          "latex": "L(x) = B (k_0 + k_1 x + k_2 x^2)"
+        },
+        {
+          "text": "V_1 = L_F + S − L_N, V_1·y_1 = m_A + S·y_S − L_N·x_N",
+          "latex": "V_1 = L_F + S - L_N, \\quad V_1 y_1 = m_A + S y_S - L_N x_N"
+        },
+        {
+          "text": "V_(n+1) = L_n + V_1 − L_F, V_(n+1)·y_(n+1) = L_n·x_n + V_1·y_1 − m_A",
+          "latex": "V_{n+1} = L_n + V_1 - L_F, \\quad V_{n+1} y_{n+1} = L_n x_n + V_1 y_1 - m_A"
+        },
+        {
+          "text": "x_n = y_n, m_l = L_N·x_N, η = 1 − m_l/m_A",
+          "latex": "x_n = y_n, \\quad m_l = L_N x_N, \\quad \\eta = 1 - \\frac{m_l}{m_A}"
+        }
+      ],
+      "assumptions": [
+        "All solute dissolves in stage 1, and the solids do not adsorb it.",
+        "The solution kept by the solids has the composition of the overflow of the same stage.",
+        "With a wanted recovery, the last whole stage does a little more than needed; the flows are those of the wanted recovery."
+      ],
+      "limitations": [
+        "Slow diffusion out of the particles makes real stages poorer: divide by the efficiency from tests.",
+        "Measure the retention with solutions of different strength; the polynomial must hold up to the solution of the feed."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Stage by stage balances of a leaching cascade",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Balances of solution and solute around the first n stages, with the solution kept by the solids as a polynomial of its solute content. No empirical constant is used."
+        },
+        {
+          "title": "CE 407 Separations, lecture 13: leaching",
+          "license_status": "method_cited",
+          "publisher": "University at Buffalo",
+          "section": "Stages with variable underflow",
+          "url": "https://wwwcourses.sens.buffalo.edu/ce407/notes/ce407_notes_Lecture13.pdf",
+          "note": "Read for the procedure: the underflow follows from a table of the solution retained by the solids."
+        },
+        {
+          "title": "Worked examples of Geankoplis, Transport Processes and Unit Operations, chapter 12 (Python companion)",
+          "license_status": "method_cited",
+          "publisher": "FOSSEE, Indian Institute of Technology Bombay",
+          "section": "Example 12.10-1",
+          "url": "https://tbc-python.fossee.in/convert-notebook/TRANSPORT_PROCESSES_AND_UNIT_OPERATIONS/GeankoplisChapter12.ipynb",
+          "note": "Read for the table and the results of the example, which is used as a verification case. The book itself was not read."
+        }
+      ],
+      "related": [
+        "mechanical/D-6002",
+        "mechanical/D-6001",
+        "mechanical/D-6005"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 3,
+          "cross_check": 3,
+          "hand_calculation": 1,
+          "published": 1,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "variable underflow leaching",
+        "leaching stages stage by stage",
+        "solid liquid extraction stages",
+        "solution retained by solids",
+        "oil extraction stages",
+        "变底流浸取",
+        "逐级浸取计算",
+        "固液萃取级数",
+        "底流含液量",
+        "油脂浸出级数"
+      ],
+      "group": "extraction-leaching",
+      "slug": "d-6003-leaching-variable-underflow",
+      "guidance": "Use this when thick solution clings to the solids, as with oil or sugar, so that the first stages carry more solution than the last. Measure the retention with solutions of different strength and fit the polynomial. With constant retention the result is that of mechanical/D-6002. It is part of the hosted service.",
+      "updated": "2026-12-24T00:02:53+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "e881bf75bad5ab1b",
+      "featured_case": "D-6003-P1",
+      "featured_cases": [
+        {
+          "id": "D-6003-P1",
+          "title": "Oil from meal with benzene",
+          "kind": "published",
+          "source": "Worked examples of Geankoplis, chapter 12 (Python companion, FOSSEE), example 12.10-1: 1014.0 kg/h of solution with 11.83 % oil leaves with the solids, 1166.0 kg/h with 60.0 % oil is the product, 4 stages. The table of the example (N = 2.00 to 1.61 kg solids per kg solution) is entered as a fitted polynomial for 1/N.",
+          "inputs": {
+            "solid_flow": "2000 kg/h",
+            "solute_flow": "800 kg/h",
+            "feed_solvent": "50 kg/h",
+            "retention": 0.4987,
+            "retention_slope": 0.0542,
+            "retention_curvature": 0.1754,
+            "wash_flow": "1330 kg/h",
+            "wash_concentration": 0.015037593984962405,
+            "wanted_recovery": 0.85
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "stages": {
+                "value": 4.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "product_flow": {
+                "value": 1166.0,
+                "unit": "kg/h",
+                "rel_tol": 0.002
+              },
+              "product_concentration": {
+                "value": 0.6,
+                "unit": "1",
+                "rel_tol": 0.002
+              },
+              "final_underflow_concentration": {
+                "value": 0.1183,
+                "unit": "1",
+                "rel_tol": 0.002
+              },
+              "last_underflow": {
+                "value": 1014.0,
+                "unit": "kg/h",
+                "rel_tol": 0.002
+              },
+              "solute_lost": {
+                "value": 120.0,
+                "unit": "kg/h",
+                "rel_tol": 1e-09
+              }
+            }
+          }
+        },
+        {
+          "id": "D-6003-H1",
+          "title": "Two stages with constant underflow",
+          "kind": "hand_calculation",
+          "source": "L = 1000 kg/h, R = S/L = 2, g_2 = 1/(1 + R) = 1/3. V_1 = 2000 + 200 + 800 - 1000 = 2000 kg/h. z_1 = 200/(2000 + 1000/3) = 0.0857143, x_2 = 0.0285714, lost 28.5714 kg/h, recovery 0.857143.",
+          "inputs": {
+            "solid_flow": "1000 kg/h",
+            "solute_flow": "200 kg/h",
+            "feed_solvent": "800 kg/h",
+            "retention": 1,
+            "retention_slope": 0,
+            "retention_curvature": 0,
+            "wash_flow": "2000 kg/h",
+            "wash_concentration": 0,
+            "stage_count": 2
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "product_concentration": {
+                "value": 0.0857142857,
+                "unit": "1",
+                "rel_tol": 1e-09
+              },
+              "final_underflow_concentration": {
+                "value": 0.0285714286,
+                "unit": "1",
+                "rel_tol": 1e-09
+              },
+              "solute_lost": {
+                "value": 28.5714286,
+                "unit": "kg/h",
+                "rel_tol": 1e-09
+              },
+              "recovery": {
+                "value": 0.857142857,
+                "unit": "1",
+                "rel_tol": 1e-09
+              },
+              "product_flow": {
+                "value": 2000.0,
+                "unit": "kg/h",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
     }
   ]
 }

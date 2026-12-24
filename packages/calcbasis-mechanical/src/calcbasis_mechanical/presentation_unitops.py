@@ -150,6 +150,65 @@ UNITOPS_SYMBOLS = {
 }
 
 UNITOPS = {
+    "mechanical/D-2104": {
+        "group": "evaporators",
+        "slug": "d-2104-evaporator-preheaters-condensate-flash",
+        "guidance": (
+            "Use this to see how much steam preheaters and flash pots save on a forward feed evaporator, "
+            "next to the plain plant. Start with one preheater per effect and flashing on, then take away "
+            "what saves little. Vapour bled from an early effect saves less than vapour from a late one. It "
+            "is part of the hosted service."
+        ),
+    },
+    "mechanical/D-2204": {
+        "group": "evaporators",
+        "slug": "d-2204-multistage-flash-stages",
+        "guidance": (
+            "Use this after the quick estimate of mechanical/D-2202 to get the flows and the areas of a "
+            "multistage flash plant. More stages save area; a hotter top brine saves steam. Watch the "
+            "smallest difference in the condensers: below about 2 °C the area grows fast. It is part of the "
+            "hosted service."
+        ),
+    },
+    "mechanical/D-2205": {
+        "group": "evaporators",
+        "slug": "d-2205-multiple-effect-distillation-seawater",
+        "guidance": (
+            "Use this to choose the number of effects of a low temperature plant for seawater. Each effect "
+            "adds a little less than 1 kg of distillate per kg of steam and takes some of the temperature "
+            "difference, so the area rises steeply at the end. Keep the first effect at or below about 70 °C "
+            "against scale. It is part of the hosted service."
+        ),
+    },
+    "mechanical/D-2302": {
+        "group": "evaporators",
+        "slug": "d-2302-mvr-evaporator-heat-balance",
+        "guidance": (
+            "Use this to size an evaporator with a vapour compressor and to see whether it runs without live "
+            "steam. A small lift saves power and costs heating surface. If much live steam is needed, "
+            "preheat the feed further with the condensate and the product. It is part of the hosted service."
+        ),
+    },
+    "mechanical/D-5104": {
+        "group": "extraction-leaching",
+        "slug": "d-5104-hunter-nash-ternary-extraction",
+        "guidance": (
+            "Use this when solvent and carrier dissolve in each other, so that the simple equations with "
+            "constant flows no longer hold. Enter measured tie lines from low to high solute, at the "
+            "temperature of the plant. Take more solvent if the stages run into a pinch. It is part of the "
+            "hosted service."
+        ),
+    },
+    "mechanical/D-6003": {
+        "group": "extraction-leaching",
+        "slug": "d-6003-leaching-variable-underflow",
+        "guidance": (
+            "Use this when thick solution clings to the solids, as with oil or sugar, so that the first "
+            "stages carry more solution than the last. Measure the retention with solutions of different "
+            "strength and fit the polynomial. With constant retention the result is that of "
+            "mechanical/D-6002. It is part of the hosted service."
+        ),
+    },
     "mechanical/D-2102": {
         "group": "evaporators",
         "slug": "d-2102-multiple-effect-forward-feed",

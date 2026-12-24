@@ -5091,6 +5091,78 @@ _PLANNED = (
         keywords=("deep bed drying simulation", "corn dryer", "grain dryer", "maize drying time", "crossflow grain dryer", "concurrent flow grain dryer", "Thompson drying model", "深床干燥模拟", "玉米干燥", "粮食烘干机", "谷物干燥时间", "横流烘干", "顺流烘干",),
         related=("mechanical/D-1104", "mechanical/D-4007", "mechanical/D-4004", "mechanical/D-1001",),
     ),
+    PlannedCalculation(
+        id="mechanical/D-2104",
+        name="Multiple effect evaporator with preheaters and condensate flash",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Forward feed evaporator with two to five effects of equal area in which vapour from the effects preheats the feed and the condensate flashes from one effect to the next. The result is compared with the plain evaporator."
+        ),
+        methods=("Heat balances with vapour bleeding and condensate flash",),
+        keywords=("evaporator feed preheater", "vapour bleeding evaporator", "condensate flash evaporator", "evaporator heat recovery", "steam economy improvement", "extra steam", "多效蒸发预热器", "抽汽预热", "冷凝水闪蒸", "额外蒸汽", "蒸发器节能",),
+        related=("mechanical/D-2102", "mechanical/D-2103", "mechanical/D-2108", "mechanical/D-2201",),
+    ),
+    PlannedCalculation(
+        id="mechanical/D-2204",
+        name="Multistage flash plant, stage by stage: steam, brine flows and areas",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Balance of every stage of a multistage flash plant for seawater, with brine circulation and heat rejection stages or once-through: gain ratio, circulation, cooling water and the areas of condensers and brine heater, with the properties of seawater and its boiling point rise."
+        ),
+        methods=("Stage by stage balances with seawater properties",),
+        keywords=("multistage flash design", "MSF stage by stage", "MSF heat transfer area", "heat rejection section", "heat recovery section", "once-through MSF", "brine recirculation MSF", "多级闪蒸设计", "多级闪蒸逐级计算", "热排放段", "热回收段", "闪蒸海水淡化传热面积",),
+        related=("mechanical/D-2202", "mechanical/D-2201", "mechanical/D-2205", "mechanical/D-1201",),
+    ),
+    PlannedCalculation(
+        id="mechanical/D-2205",
+        name="Multiple effect distillation of seawater: gain ratio and area",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Low temperature multiple effect distillation with the same feed to each effect: distillate per steam, heating surface per effect and per distillate, brine, condenser and cooling water. Brine and distillate flash from effect to effect."
+        ),
+        methods=("Balances of every effect with equal areas",),
+        keywords=("multiple effect distillation", "MED desalination", "low temperature MED", "MED gain output ratio", "MED specific area", "seawater evaporator effects", "低温多效蒸馏", "多效蒸馏海水淡化", "多效造水比", "LT-MED", "比传热面积",),
+        related=("mechanical/D-2204", "mechanical/D-2102", "mechanical/D-2303", "mechanical/D-1201",),
+    ),
+    PlannedCalculation(
+        id="mechanical/D-2302",
+        name="Evaporator with mechanical vapour recompression: heat balance and area",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Complete balance of a single effect evaporator with vapour compressor and feed preheater: heating surface, power per tonne of water, live steam needed on top or vapour to vent, and the temperature of the preheated feed."
+        ),
+        methods=("Heat balance of evaporator, compressor and preheater",),
+        keywords=("MVR evaporator design", "mechanical vapor recompression evaporator", "mechanical vapour compression distillation", "MVR heat balance", "MVR power consumption", "vapour compressor evaporator", "MVR蒸发器计算", "机械蒸汽再压缩蒸发器", "MVR热平衡", "MVR吨水电耗", "蒸汽压缩机蒸发", "MVR换热面积",),
+        related=("mechanical/D-2301", "mechanical/D-2303", "mechanical/D-2101", "mechanical/D-2102",),
+    ),
+    PlannedCalculation(
+        id="mechanical/D-5104",
+        name="Countercurrent extraction with partly miscible liquids (Hunter-Nash)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Ideal stages of a countercurrent extraction in a ternary system, or the raffinate for a number of stages, from measured tie lines. Solvent that dissolves in the raffinate and carrier that passes into the extract are part of the balances."
+        ),
+        methods=("Hunter and Nash, solved as balances",),
+        keywords=("Hunter-Nash method", "ternary extraction stages", "triangular diagram extraction", "tie lines", "partially miscible solvent", "countercurrent extraction stages", "Hunter-Nash", "三元体系萃取", "三角相图萃取级数", "部分互溶萃取", "联结线", "逆流萃取级数",),
+        related=("mechanical/D-5103", "mechanical/D-5106", "mechanical/D-5102",),
+    ),
+    PlannedCalculation(
+        id="mechanical/D-6003",
+        name="Countercurrent leaching with variable underflow, stage by stage",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Ideal stages of a countercurrent leaching cascade, or its recovery for a number of stages, when the solids keep more or less solution as it gets richer. Each stage is balanced one after the other."
+        ),
+        methods=("Stage by stage balances of solution and solute",),
+        keywords=("variable underflow leaching", "leaching stages stage by stage", "solid liquid extraction stages", "solution retained by solids", "oil extraction stages", "变底流浸取", "逐级浸取计算", "固液萃取级数", "底流含液量", "油脂浸出级数",),
+        related=("mechanical/D-6002", "mechanical/D-6001", "mechanical/D-6005",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
