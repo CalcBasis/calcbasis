@@ -1,0 +1,128 @@
+calculation: mechanical/H-7302
+cases:
+- id: H-7302-V1
+  title: Concrete with polystyrene outside
+  kind: hand_calculation
+  source: Sums of the resistances of heat and vapour.
+  inputs:
+    layers: &id001
+    - thickness: 20 mm
+      conductivity: 0.93 W/(m*K)
+      permeability: 2.1e-05 g/(m*hour*Pa)
+    - thickness: 200 mm
+      conductivity: 1.74 W/(m*K)
+      permeability: 1.58e-05 g/(m*hour*Pa)
+    - thickness: 80 mm
+      conductivity: 0.039 W/(m*K)
+      permeability: 1.62e-05 g/(m*hour*Pa)
+    - thickness: 20 mm
+      conductivity: 0.93 W/(m*K)
+      permeability: 2.1e-05 g/(m*hour*Pa)
+    outdoor_temperature: -2 degC
+    outdoor_humidity: 0.5
+  expect:
+    no_warnings: true
+    results:
+      vapor_resistance:
+        value: 19501.2614
+        unit: m**2*hour*Pa/g
+        rel_tol: 1.0e-06
+      indoor_pressure:
+        value: 1238.57498
+        unit: Pa
+        rel_tol: 1.0e-06
+      outdoor_pressure:
+        value: 258.858386
+        unit: Pa
+        rel_tol: 1.0e-06
+      vapor_flow:
+        value: 0.0502386271
+        unit: g/(m**2*hour)
+        rel_tol: 1.0e-06
+      temperature_2:
+        value: 15.9107815
+        unit: degC
+        rel_tol: 1.0e-06
+      pressure_2:
+        value: 554.796683
+        unit: Pa
+        rel_tol: 1.0e-06
+      temperature_3:
+        value: -1.47859906
+        unit: degC
+        rel_tol: 1.0e-06
+      pressure_3:
+        value: 306.704697
+        unit: Pa
+        rel_tol: 1.0e-06
+      saturation_3:
+        value: 540.730705
+        unit: Pa
+        rel_tol: 1.0e-06
+      worst_interface:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      worst_ratio:
+        value: 0.618918411
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-7302-P1
+  title: Vapour resistance of concrete
+  kind: published
+  source: 'GB 50176-2016 table B.8: 610.6 Pa at 0 °C and 2063.3 Pa at 18 °C.'
+  inputs:
+    layers:
+    - thickness: 200 mm
+      conductivity: 1.74 W/(m*K)
+      permeability: 1.58e-05 g/(m*hour*Pa)
+    outdoor_temperature: 0 degC
+    outdoor_humidity: 1
+    indoor_humidity: 1
+  expect:
+    no_warnings: true
+    results:
+      vapor_resistance:
+        value: 12658.2278
+        unit: m**2*hour*Pa/g
+        rel_tol: 1.0e-06
+      indoor_pressure:
+        value: 2063.3
+        unit: Pa
+        rel_tol: 0.001
+      outdoor_pressure:
+        value: 610.6
+        unit: Pa
+        rel_tol: 0.001
+- id: H-7302-B1
+  title: Insulation on the warm side
+  kind: boundary
+  source: The vapour meets cold concrete.
+  inputs:
+    layers:
+    - thickness: 80 mm
+      conductivity: 0.039 W/(m*K)
+      permeability: 1.62e-05 g/(m*hour*Pa)
+    - thickness: 200 mm
+      conductivity: 1.74 W/(m*K)
+      permeability: 1.58e-05 g/(m*hour*Pa)
+    outdoor_temperature: -15 degC
+    outdoor_humidity: 0.7
+  expect:
+    warnings:
+    - condensation
+    results:
+      worst_ratio:
+        value: 4.56492636
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-7302-R1
+  title: Room too hot
+  kind: reject
+  source: The saturation pressure holds up to 100 °C.
+  inputs:
+    layers: *id001
+    outdoor_temperature: -2 degC
+    outdoor_humidity: 0.5
+    indoor_temperature: 150 degC
+  expect_error: out_of_scope

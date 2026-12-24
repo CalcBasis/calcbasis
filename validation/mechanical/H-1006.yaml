@@ -1,0 +1,120 @@
+calculation: mechanical/H-1006
+cases:
+- id: H-1006-V1
+  title: Tapered legs of a cold tank
+  kind: cross_check
+  source: Simpson integration of dx/(k·A).
+  inputs:
+    area_1: 2000 mm**2
+    area_2: 500 mm**2
+    length: 300 mm
+    conductivity: 15 W/(m*K)
+    temperature_1: 20 degC
+    temperature_2: -160 degC
+    taper: diameter
+    count: 4
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 20.0
+        unit: K/W
+        rel_tol: 1.0e-06
+      heat_flow:
+        value: 9.0
+        unit: W
+        rel_tol: 1.0e-06
+      total_heat_flow:
+        value: 36.0
+        unit: W
+        rel_tol: 1.0e-06
+      middle_temperature:
+        value: -40.0
+        unit: degC
+        rel_tol: 1.0e-06
+      equivalent_area:
+        value: 1000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      largest_flux:
+        value: 18000.0
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: H-1006-V2
+  title: The same as wedges
+  kind: cross_check
+  source: Simpson integration of dx/(k·A).
+  inputs:
+    area_1: 2000 mm**2
+    area_2: 500 mm**2
+    length: 300 mm
+    conductivity: 15 W/(m*K)
+    temperature_1: 20 degC
+    temperature_2: -160 degC
+    taper: area
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 18.4839248
+        unit: K/W
+        rel_tol: 1.0e-06
+      middle_temperature:
+        value: -41.0264715
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-1006-B1
+  title: Constant section
+  kind: boundary
+  source: Both tapers give k·A·Δt/L.
+  inputs:
+    area_1: 2000 mm**2
+    area_2: 2000 mm**2
+    length: 300 mm
+    conductivity: 15 W/(m*K)
+    temperature_1: 20 degC
+    temperature_2: -160 degC
+    taper: area
+  expect:
+    results:
+      heat_flow:
+        value: 18.0
+        unit: W
+        rel_tol: 1.0e-06
+      middle_temperature:
+        value: -70.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-1006-B2
+  title: Steep cone
+  kind: boundary
+  source: From 100 x 100 mm to a point of 1 mm² over 50 mm.
+  inputs:
+    area_1: 10000 mm**2
+    area_2: 1 mm**2
+    length: 50 mm
+    conductivity: 15 W/(m*K)
+    temperature_1: 20 degC
+    temperature_2: -160 degC
+    taper: diameter
+  expect:
+    warnings:
+    - steep_taper
+    results:
+      equivalent_area:
+        value: 100.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: H-1006-R1
+  title: Pointed end
+  kind: reject
+  source: No heat passes through an area of zero.
+  inputs:
+    area_1: 2000 mm**2
+    area_2: 0 mm**2
+    length: 300 mm
+    conductivity: 15 W/(m*K)
+    temperature_1: 20 degC
+    temperature_2: -160 degC
+    taper: diameter
+  expect_error: out_of_scope
