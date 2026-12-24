@@ -53,6 +53,25 @@ function check(condition, label, detail) {
 	}
 }
 
+// Security headers on every kind of response: JSON, event stream, preflight, unknown path.
+for (const [label, path, options] of [
+	["GET /", "/", {}],
+	["GET /healthz", "/healthz", {}],
+	["unknown path", "/nope", {}],
+	["OPTIONS /mcp", "/mcp", { method: "OPTIONS" }],
+	["GET /mcp", "/mcp", { headers: { accept: "text/event-stream" } }],
+	["POST /mcp", "/mcp", {
+		method: "POST",
+		headers: { "content-type": "application/json", accept: "application/json, text/event-stream", ...selfTest },
+		body: JSON.stringify({ jsonrpc: "2.0", id: 0, method: "tools/list", params: {} }),
+	}],
+]) {
+	const { headers, body } = await fetch(base + path, options);
+	await body?.cancel();
+	const sent = { hsts: headers.get("strict-transport-security"), nosniff: headers.get("x-content-type-options") };
+	check(/^max-age=31536000\b/.test(sent.hsts ?? "") && sent.nosniff === "nosniff", `security headers on ${label}`, sent);
+}
+
 const started = Date.now();
 const init = await rpc("initialize", {
 	protocolVersion: "2025-06-18",
