@@ -5643,6 +5643,222 @@ _PLANNED = (
         keywords=("NBC 2025 Table C-2", "NBCC climatic data", "ground snow load by city Canada", "hourly wind pressure by city Canada", "Ss Sr q50 Toronto Montreal Vancouver Calgary", "1/500 wind pressure", "1/1000 snow load", "Canadian design temperature January July", "加拿大城市雪压风压", "加拿大气候设计数据", "多伦多 温哥华 蒙特利尔 雪荷载 风压",),
         related=("mechanical/L-8303", "mechanical/L-5201",),
     ),
+    PlannedCalculation(
+        id="mechanical/C-2002",
+        name="Soil pressure under a rectangular footing with moments in both directions",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Largest pressure, corner pressures, zero line and part in contact of a rectangular footing with biaxial eccentricity, also where a corner or a side lifts off and the usual formula no longer holds."
+        ),
+        methods=("Balance of a rigid rectangular base without tension",),
+        keywords=("biaxial eccentric footing", "double eccentricity", "partial contact", "neutral axis under footing", "corner uplift footing", "双向偏心基础", "基底零应力区", "基底压力 双向弯矩", "角点脱开",),
+        related=("mechanical/C-2001", "mechanical/C-2107", "mechanical/C-2009", "mechanical/C-4107",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-2006",
+        name="Soil pressure under a base of any polygon with moments in both directions",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Largest, smallest and mean soil pressure under a rigid base of any outline, such as L, T, trapezoid or triangle, also with an opening, for an off-centre load and moments in both directions, with lift-off."
+        ),
+        methods=("Balance of a rigid base of any outline without tension",),
+        keywords=("irregular footing soil pressure", "polygon footing", "L-shaped footing pressure", "triangular footing", "trapezoidal footing biaxial", "footing with opening bearing pressure", "biaxial bending no tension base", "异形基础 基底压力", "任意形状基础 双向偏心", "多边形基础", "L形基础 基底反力", "零应力区",),
+        related=("mechanical/C-2002", "mechanical/C-2001", "mechanical/C-2005", "mechanical/C-6006",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-2107",
+        name="Size of a rectangular footing from the bearing capacity (GB 50007)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Smallest base of an isolated footing that keeps the mean and the largest soil pressure within the corrected bearing capacity, for a centred load or moments in one or both directions, with the weight of the footing and the width correction of the capacity found along the way."
+        ),
+        methods=("GB 50007-2011, 5.2",),
+        keywords=("footing size", "required footing area", "size spread footing", "allowable bearing pressure footing dimensions", "biaxial moment footing size", "基础底面尺寸", "由承载力求基础面积", "独立基础 底面积", "偏心受压基础尺寸",),
+        related=("mechanical/C-2101", "mechanical/C-2002", "mechanical/C-2104", "mechanical/C-4107",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-2404",
+        name="Overall stability with slip circles for footings near slopes and on soft ground (GB 50007)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Smallest safety factor of all slip circles through layered ground below a footing, a slope or both, with ground water, by the simple slice method or Bishop's method, and the place of the critical circle."
+        ),
+        methods=("GB 50007-2011, 5.4, slices and Bishop",),
+        keywords=("slip circle", "slope stability footing", "overall stability of foundation", "Fellenius slices", "Bishop simplified", "footing at top of slope", "global stability soft clay", "圆弧滑动面法", "地基整体稳定性", "坡顶建筑 稳定", "瑞典条分法", "毕肖普法", "软土地基 整体滑动",),
+        related=("mechanical/C-2405", "mechanical/C-2406", "mechanical/C-2101", "mechanical/C-9512",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-3202",
+        name="Settlement over time of clay in several layers",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Degree of consolidation and settlement at any time for clay in several layers with their own stiffness, consolidation coefficient and added stress, with drainage at one or both faces and a load that grows over time."
+        ),
+        methods=("One-dimensional consolidation through layers, solved step by step",),
+        keywords=("consolidation multi-layer", "layered clay consolidation time", "settlement time curve", "Terzaghi consolidation numerical", "time rate of settlement layers", "ramp loading consolidation", "多层土固结", "成层地基 固结度", "沉降与时间关系", "沉降随时间发展曲线", "工后沉降",),
+        related=("mechanical/C-3201", "mechanical/C-3203", "mechanical/C-3204", "mechanical/C-3001",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-4107",
+        name="Complete design of an isolated footing (GB 50007)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Isolated footing below one column in one step: size of the base and height if they are not given, soil pressure against the corrected bearing capacity, punching or shear at the column, bending moments, bars in both directions and, with soil layers, the settlement."
+        ),
+        methods=("GB 50007-2011, chapters 5 and 8",),
+        keywords=("isolated footing design", "spread footing design", "pad footing complete", "footing size and reinforcement", "column footing GB 50007", "独立基础设计", "柱下独立基础 成套", "独立基础 配筋 冲切 沉降", "扩展基础 计算书",),
+        related=("mechanical/C-2107", "mechanical/C-4101", "mechanical/C-4102", "mechanical/C-4103", "mechanical/C-4104", "mechanical/C-3001",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-4406",
+        name="Strip footing beam below columns on elastic soil (GB 50007)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Moments, shears, soil pressure and settlement of a strip footing beam of T shape below any number of columns, on springs that only push, with the bars at the bottom and the top and the stirrups at the column faces."
+        ),
+        methods=("GB 50007-2011, 8.3, beam on springs",),
+        keywords=("strip footing beam", "beam on elastic foundation several columns", "grade beam under columns", "combined footing elastic", "Winkler foundation beam design", "柱下条形基础", "弹性地基梁法", "基础梁 内力 配筋", "条形基础梁 基床系数",),
+        related=("mechanical/C-5004", "mechanical/C-4404", "mechanical/C-4405", "mechanical/C-4408", "mechanical/C-5001",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-4609",
+        name="Eight-sided foundation of a tower (GB 50135)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Eight-sided slab with a pedestal below a tower or stack in one step: width and height if they are not given, soil pressure with lift-off, tipping and sliding, punching, bars at the bottom and the top, and the anchor bolts."
+        ),
+        methods=("GB 50135-2019, chapter 7",),
+        keywords=("octagonal foundation design", "octagon tower footing", "process tower foundation", "stack foundation", "vertical vessel octagonal foundation", "八边形塔基础", "塔基础设计 成套", "高耸结构基础", "八角形基础 配筋",),
+        related=("mechanical/C-2005", "mechanical/C-2009", "mechanical/C-4601", "mechanical/C-4603", "mechanical/C-8601", "mechanical/V-6105",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-5005",
+        name="Beam on elastic soil with changing stiffness and lift-off",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Moments, shears, soil pressure and settlement of a beam on springs that only push, where soil stiffness, width and bending stiffness change from part to part, for any point loads, moments and line loads."
+        ),
+        methods=("Beam elements on springs that only press",),
+        keywords=("beam on elastic foundation numerical", "variable subgrade modulus beam", "compression only springs beam", "grade beam over soft spot", "beam over void", "Winkler beam finite element", "弹性地基梁 数值解", "变基床系数", "分段基床系数 地基梁", "只受压弹簧", "地基梁 脱空",),
+        related=("mechanical/C-5004", "mechanical/C-4406", "mechanical/C-5001", "mechanical/C-5002",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-6006",
+        name="Loads of any pile group with piles that lift off",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Load on the piles below a rigid cap for any layout and moments in both directions when the piles cannot pull, or pull only up to a limit, so that the pressed piles take over the rest. The piles may differ in stiffness."
+        ),
+        methods=("Balance of a rigid cap on piles with limited tension",),
+        keywords=("pile group no tension", "pile uplift redistribution", "piles lift off cap", "biaxial moment pile group", "irregular pile layout", "nonlinear pile group load", "群桩 双向偏心", "桩受拉脱开", "不能受拉的桩 内力重分布", "任意布桩 桩顶反力", "桩顶最大反力 拉桩退出工作",),
+        related=("mechanical/C-6001", "mechanical/C-6002", "mechanical/C-2006", "mechanical/C-6605",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-6102",
+        name="Side and tip resistance of piles from soil data (JGJ 94 tables)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Ultimate side and tip resistance of precast, slurry bored and dry bored piles for a soil and its liquidity index, void ratio or blow count, as a range and as a value read between the ends of the class."
+        ),
+        methods=("JGJ 94-2008, Tables 5.3.5-1 and 5.3.5-2",),
+        keywords=("pile side resistance table", "pile tip resistance table", "ultimate skin friction by soil type", "end bearing by soil type", "JGJ 94 table 5.3.5", "qsik qpk", "桩侧阻力标准值 表", "桩端阻力标准值 表", "极限侧阻力 经验值", "极限端阻力 经验值",),
+        related=("mechanical/C-6101", "mechanical/C-6103", "mechanical/C-6501", "mechanical/C-7012",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-6604",
+        name="Bending of a laterally loaded pile along its depth (m method)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Movement, turn, bending moment, shear and soil pressure of a single pile under a lateral load and a moment, at any depth and at their largest values, with a free or a fixed head, a free height above the ground, and a tip in soil, on rock or in rock."
+        ),
+        methods=("JGJ 94-2008, Appendix C",),
+        keywords=("laterally loaded pile", "m method", "pile bending moment along depth", "pile deflection lateral load", "beam on elastic foundation pile", "subgrade reaction pile", "m法 桩身内力", "水平受荷桩 弯矩", "桩身位移 沿深度", "桩身最大弯矩位置",),
+        related=("mechanical/C-6601", "mechanical/C-6602", "mechanical/C-6608", "mechanical/C-6612", "mechanical/C-6803",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-7012",
+        name="Complete design of a pile cap below one column (JGJ 94)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Rectangular pile cap with any symmetric pile pattern in one step: pile loads against their capacity, punching by the column and by the corner piles, shear at every row of piles, bending moments and bars in both directions, with the smallest height if none is given."
+        ),
+        methods=("JGJ 94-2008, 5.9",),
+        keywords=("pile cap design", "pile cap punching shear bending", "pile cap thickness", "four pile cap", "nine pile cap", "JGJ 94 pile cap", "承台设计 成套", "桩基承台 冲切 受剪 配筋", "柱下多桩承台", "承台厚度 计算",),
+        related=("mechanical/C-6001", "mechanical/C-7001", "mechanical/C-7003", "mechanical/C-7004", "mechanical/C-7006", "mechanical/C-7010",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-8105",
+        name="Block foundation of a reciprocating compressor (GB 50040)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Whole vibration design of a rigid block below a reciprocating compressor, on natural ground or on piles: centre of gravity, stiffness, damping, natural frequencies, and displacement and velocity in three directions from all forces of the first and second order."
+        ),
+        methods=("GB 50040-2020, chapters 3 and 5",),
+        keywords=("reciprocating compressor foundation", "compressor block foundation design", "machine foundation vibration package", "block foundation six degrees of freedom", "往复式压缩机基础", "活塞式压缩机基础", "压缩机基础 动力计算", "大块式基础 成套计算", "一谐 二谐 扰力",),
+        related=("mechanical/L-9011", "mechanical/C-8001", "mechanical/C-8004", "mechanical/C-8101", "mechanical/C-8103", "mechanical/C-8104",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-8601",
+        name="Foundation of a vertical vessel for all its load cases (GB 50135)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Eight-sided, round or square foundation below a column or a vertical vessel, checked for erection, operation, water test, shutdown and earthquake together, each with its own limit for the lift-off. Finds width and height if they are left out."
+        ),
+        methods=("GB 50135-2019 and GB 50007-2011",),
+        keywords=("vertical vessel foundation", "process column foundation", "distillation column footing", "vessel foundation empty operating test", "tower foundation load cases", "塔器基础设计", "立式容器基础", "塔器 空重 操作 试水 检修", "石油化工塔基础",),
+        related=("mechanical/C-4609", "mechanical/C-2009", "mechanical/C-2501", "mechanical/C-4107", "mechanical/V-6105",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-8602",
+        name="Piers and footings of a horizontal vessel on two saddles (GB 50007, GB 51006)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Two equal piers with footings below a horizontal vessel or heat exchanger, checked for operation with thermal friction, the empty vessel, bundle pulling, water test and earthquake together: soil pressure in both directions, tipping, sliding, footing and bars of footing and pier. Finds the size if it is left out."
+        ),
+        methods=("GB 50007-2011 and GB 51006-2014",),
+        keywords=("horizontal vessel foundation", "heat exchanger pier design", "saddle pier footing", "bundle pull foundation", "exchanger foundation thermal friction", "卧式容器基础", "卧式容器支墩", "换热器基础 抽芯力", "鞍座支墩 热胀推力", "卧式设备基础设计",),
+        related=("mechanical/C-8603", "mechanical/C-2002", "mechanical/C-4107", "mechanical/C-4501", "mechanical/V-6010", "mechanical/L-5406",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-9402",
+        name="Complete design of a cantilever retaining wall (GB 50330, GB 50007)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Reinforced concrete cantilever wall in one step: length of the heel if it is not given, sliding, tipping, eccentricity and soil pressure, then moment, shear, bars and crack width of stem, toe and heel."
+        ),
+        methods=("GB 50330-2013 and GB 50007-2011",),
+        keywords=("cantilever retaining wall design", "reinforced concrete retaining wall", "retaining wall stem toe heel", "L-shaped retaining wall", "retaining wall reinforcement", "悬臂式挡墙设计", "钢筋混凝土挡土墙 成套", "挡墙 立板 墙趾板 墙踵板 配筋", "悬臂挡土墙 计算书",),
+        related=("mechanical/C-9401", "mechanical/C-9404", "mechanical/C-1403", "mechanical/C-1406", "mechanical/C-1414", "mechanical/L-1301",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-9503",
+        name="Temperature through mass concrete over time (GB 50496)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Temperature through the thickness of mass concrete on the ground, day by day, with the heat of the cement, insulation on top and the cooling into the soil: peak, difference between core and surface, and cooling speed."
+        ),
+        methods=("GB 50496-2018, Appendix B",),
+        keywords=("mass concrete temperature history", "core temperature of thick slab", "one-dimensional finite difference concrete temperature", "core to surface temperature difference", "cooling rate mass concrete", "大体积混凝土 温度场", "一维差分法", "里表温差", "降温速率", "温升峰值", "混凝土中心温度",),
+        related=("mechanical/C-9501", "mechanical/C-9506", "mechanical/C-9504", "mechanical/C-9505",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

@@ -161,6 +161,183 @@ FOUNDATION_GROUPS = {
 }
 
 FOUNDATIONS = {
+    "mechanical/C-2002": {
+        "group": "foundation-bearing",
+        "slug": "c-2002-biaxial-base-pressure",
+        "guidance": (
+            "Use this when a rectangular footing has moments in both directions, or when a corner may lift "
+            "off. It finds the real contact area, where the usual formula with two section moduli would give "
+            "tension. For a moment in one direction mechanical/C-2001 is enough. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/C-2006": {
+        "group": "foundation-bearing",
+        "slug": "c-2006-polygon-base-pressure",
+        "guidance": (
+            "Use this for a rigid base with an outline that is not a rectangle, a circle or an octagon, or "
+            "for a base with an opening. For a rectangle use mechanical/C-2002, which needs less input. "
+            "Enter the corners in order; the results tell which corner is pressed most. It is part of the "
+            "hosted service."
+        ),
+    },
+    "mechanical/C-2107": {
+        "group": "foundation-bearing",
+        "slug": "c-2107-footing-size-from-capacity",
+        "guidance": (
+            "Use this to find the size of an isolated footing from the column loads and the bearing "
+            "capacity. It solves for the size with the weight of the footing and the width correction "
+            "included. Then check settlement and weak layers, and design height and steel with "
+            "mechanical/C-4107. It is part of the hosted service."
+        ),
+    },
+    "mechanical/C-2404": {
+        "group": "foundation-stability",
+        "slug": "c-2404-slip-circle-stability",
+        "guidance": (
+            "Use this to check that a footing near a slope, a building on soft ground or a slope by itself "
+            "does not slide along a circle. It searches for the worst circle by itself. For the distance "
+            "from the edge of a stable slope alone use mechanical/C-2405, for a long thin slope of sand "
+            "mechanical/C-2406. It is part of the hosted service."
+        ),
+    },
+    "mechanical/C-3202": {
+        "group": "foundation-settlement",
+        "slug": "c-3202-layered-consolidation",
+        "guidance": (
+            "Use this when the clay has layers with different stiffness or permeability, when the added "
+            "stress falls with depth, or when the load grows over months. For one even layer "
+            "mechanical/C-3201 is enough, for vertical drains use mechanical/C-3204. It is part of the "
+            "hosted service."
+        ),
+    },
+    "mechanical/C-4107": {
+        "group": "foundation-footings",
+        "slug": "c-4107-isolated-footing-design",
+        "guidance": (
+            "Use this for the whole design of a footing below one column in one step. It finds the base and "
+            "the height if you leave them out, and gives soil pressure, punching or shear, moments, bars and "
+            "settlement. The single steps are free: mechanical/C-4101 to C-4104. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/C-4406": {
+        "group": "foundation-footings",
+        "slug": "c-4406-strip-beam-elastic-soil",
+        "guidance": (
+            "Use this for a strip footing beam below several columns when the simple straight-line pressure "
+            "of mechanical/C-4404 does not hold: soft or uneven spacing, unequal loads or a slender beam. It "
+            "gives moments and shears along the beam, lift-off, and the steel at the bottom, the top and in "
+            "the stirrups. It is part of the hosted service."
+        ),
+    },
+    "mechanical/C-4609": {
+        "group": "foundation-footings",
+        "slug": "c-4609-octagonal-tower-foundation",
+        "guidance": (
+            "Use this for the eight-sided slab below a stack, a mast or a process tower when one load case "
+            "decides. It finds width and height if you leave them out, and gives soil pressure with lift- "
+            "off, punching, bars at the bottom and the top, and the anchor bolts. For several states of a "
+            "vessel together use mechanical/C-8601. It is part of the hosted service."
+        ),
+    },
+    "mechanical/C-5005": {
+        "group": "foundation-rafts",
+        "slug": "c-5005-beam-on-varied-soil",
+        "guidance": (
+            "Use this for a foundation beam when the soil or the section changes along it, over a soft spot "
+            "or a hole, or when the ends may lift. For an even beam mechanical/C-5004 is enough. For a strip "
+            "footing with bars to the Chinese code use mechanical/C-4406. It is part of the hosted service."
+        ),
+    },
+    "mechanical/C-6006": {
+        "group": "foundation-piles",
+        "slug": "c-6006-pile-group-uplift",
+        "guidance": (
+            "Use this when a large moment would pull some piles that are not tied to the cap, or that may "
+            "pull only up to a limit. The other piles then carry more than the usual formula says. If all "
+            "piles stay pressed, mechanical/C-6001 gives the same loads. It is part of the hosted service."
+        ),
+    },
+    "mechanical/C-6102": {
+        "group": "foundation-piles",
+        "slug": "c-6102-pile-resistance-tables",
+        "guidance": (
+            "Use this to read the side and tip resistance of a pile for each soil layer from the tables of "
+            "JGJ 94, with the place inside the range found from the soil index. Then add the layers up with "
+            "mechanical/C-6101, or with mechanical/C-6103 for piles of 0.8 m and more. Load tests always "
+            "come first. It is part of the hosted service."
+        ),
+    },
+    "mechanical/C-6604": {
+        "group": "foundation-lateral-piles",
+        "slug": "c-6604-lateral-pile-m-method",
+        "guidance": (
+            "Use this for the moments, shears and movements along a pile with a lateral load, with a free or "
+            "a fixed head and with the head at or above the ground. It solves the equation of the m method "
+            "directly, so no table factors are needed. For large movements use p-y curves, "
+            "mechanical/C-6608. It is part of the hosted service."
+        ),
+    },
+    "mechanical/C-7012": {
+        "group": "foundation-pile-caps",
+        "slug": "c-7012-pile-cap-design",
+        "guidance": (
+            "Use this for the whole design of a rectangular pile cap below one column with a symmetric pile "
+            "pattern. It finds the smallest height if you leave it out, and gives pile loads, punching, "
+            "corner punching, shear and bars. For other shapes take the single steps, mechanical/C-7001 to "
+            "C-7006. It is part of the hosted service."
+        ),
+    },
+    "mechanical/C-8105": {
+        "group": "foundation-machines",
+        "slug": "c-8105-compressor-block-foundation",
+        "guidance": (
+            "Use this for the whole vibration check of a rigid block below a reciprocating compressor. It "
+            "takes the block as boxes and the machine as point masses, finds stiffness and damping of the "
+            "ground or of piles, and adds the effects of all forces of the first and second order. The "
+            "forces come from the maker or from mechanical/L-9011. It is part of the hosted service."
+        ),
+    },
+    "mechanical/C-8601": {
+        "group": "foundation-equipment",
+        "slug": "c-8601-vertical-vessel-foundation",
+        "guidance": (
+            "Use this for the foundation of a column or a vertical vessel with its load cases in operation, "
+            "water test, shutdown and earthquake. Each state has its own limit for the lift-off. The slab "
+            "may have eight sides or be round or square. Take the loads on top of the pedestal from the "
+            "design of the vessel. It is part of the hosted service."
+        ),
+    },
+    "mechanical/C-8602": {
+        "group": "foundation-equipment",
+        "slug": "c-8602-horizontal-vessel-piers",
+        "guidance": (
+            "Use this for the two piers and footings below a horizontal vessel or a heat exchanger on "
+            "saddles. It puts thermal friction, wind, bundle pulling, water test and earthquake together for "
+            "the fixed and the sliding pier, and finds the size of the footings if you leave it out. The "
+            "pulling load alone is mechanical/C-8603. It is part of the hosted service."
+        ),
+    },
+    "mechanical/C-9402": {
+        "group": "foundation-retaining-walls",
+        "slug": "c-9402-cantilever-wall-design",
+        "guidance": (
+            "Use this for the whole design of a reinforced concrete cantilever wall with drained backfill. "
+            "It finds the heel if you leave it out, checks sliding, tipping and soil pressure, and gives "
+            "bars with their spacing and crack width for stem, toe and heel. For stability alone use "
+            "mechanical/C-9401 or mechanical/C-9404. It is part of the hosted service."
+        ),
+    },
+    "mechanical/C-9503": {
+        "group": "foundation-mass-concrete",
+        "slug": "c-9503-mass-concrete-temperature",
+        "guidance": (
+            "Use this to see how hot a thick slab gets day by day, and whether core and surface drift too "
+            "far apart. Get the heat from mechanical/C-9501 and the insulation from mechanical/C-9506 first. "
+            "The stresses then follow from mechanical/C-9504. It is part of the hosted service."
+        ),
+    },
     "mechanical/C-1001": {
         "group": "foundation-settlement",
         "slug": "c-1001-settlement-check-needed",
