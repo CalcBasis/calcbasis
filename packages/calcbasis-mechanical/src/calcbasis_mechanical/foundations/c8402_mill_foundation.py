@@ -45,6 +45,9 @@ register(
         version="1.0.0",
         summary="Ground pressure below the foundation of a horizontal mill, with the overturning moment from the grinding media that are lifted on one side, to GB 50040-2020, 8.2.7.",
         keywords=(
+            "钢球 推力 基础",
+            "球磨机推力",
+            "balls of a mill push on its foundation",
             "mill foundation",
             "ball mill",
             "rod mill",

@@ -70,6 +70,9 @@ register(
         version="1.0.0",
         summary="Nominal tip resistance of a pile driven to rock from the core strength and the rock quality designation, or from the strength of the rock mass with bearing capacity factors, to FHWA GEC 12, 7.2.1.4.",
         keywords=(
+            "桩打到岩石上",
+            "桩打到岩石",
+            "driven pile hits rock",
             "driven pile",
             "pile on rock",
             "H-pile",

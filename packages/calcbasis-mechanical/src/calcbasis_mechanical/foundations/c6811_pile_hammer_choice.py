@@ -69,6 +69,9 @@ register(
         version="1.0.0",
         summary="Size of the diesel hammer for a precast concrete pile or a steel pipe pile from the ultimate capacity and the size of the pile, with the usual set for the last blows, to JGJ 94-2008, Appendix H.",
         keywords=(
+            "打桩选多大的锤",
+            "选锤",
+            "which hammer to drive piles",
             "diesel hammer",
             "pile hammer",
             "hammer size",

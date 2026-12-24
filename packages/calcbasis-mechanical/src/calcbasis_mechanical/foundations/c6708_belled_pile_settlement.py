@@ -88,6 +88,9 @@ register(
         version="1.0.0",
         summary="Settlement of one large bored pile with an enlarged base from the shortening of the shaft and the compression of the soil below the base, to JGJ/T 225-2010, 6.2.6.",
         keywords=(
+            "大底桩沉降",
+            "大底桩会沉多少",
+            "pile with a wide foot sink",
             "belled pile",
             "under-reamed pile",
             "large diameter pile",

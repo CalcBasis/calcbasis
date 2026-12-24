@@ -77,6 +77,8 @@ register(
         version="1.0.0",
         summary="Nominal resistance of an open steel pipe pile as the smaller one of the plugged and the unplugged case, and the change of a measured resistance with the time after driving, to FHWA GEC 12, 7.10.7 and 7.2.4.",
         keywords=(
+            "钢管桩里面的土",
+            "soil inside an open pipe pile",
             "open pipe pile",
             "soil plug",
             "plugging",

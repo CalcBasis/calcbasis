@@ -307,28 +307,28 @@ sheeting (EN 1999-1-4).
 </details>
 
 <details>
-<summary><b>🧱 Concrete foundations</b> · 391 open, more being added</summary>
+<summary><b>🧱 Concrete foundations</b> · 404 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
 | [Soil properties and field tests](https://calcbasis.com/calculations/mechanical/foundation-soil/) | 17 |
-| [Soil pressure and bearing capacity](https://calcbasis.com/calculations/mechanical/foundation-bearing/) | 30 |
+| [Soil pressure and bearing capacity](https://calcbasis.com/calculations/mechanical/foundation-bearing/) | 31 |
 | [Stress in the ground](https://calcbasis.com/calculations/mechanical/foundation-stress/) | 9 |
 | [Sliding, uplift and floating](https://calcbasis.com/calculations/mechanical/foundation-stability/) | 14 |
 | [Earthquakes and liquefaction](https://calcbasis.com/calculations/mechanical/foundation-seismic/) | 10 |
-| [Settlement and consolidation](https://calcbasis.com/calculations/mechanical/foundation-settlement/) | 33 |
+| [Settlement and consolidation](https://calcbasis.com/calculations/mechanical/foundation-settlement/) | 34 |
 | [Concrete and reinforcement](https://calcbasis.com/calculations/mechanical/foundation-concrete/) | 20 |
 | [Spread footings](https://calcbasis.com/calculations/mechanical/foundation-footings/) | 55 |
 | [Rafts and elastic ground](https://calcbasis.com/calculations/mechanical/foundation-rafts/) | 20 |
 | [Basement walls, uplift slabs and tanks](https://calcbasis.com/calculations/mechanical/foundation-basements/) | 6 |
-| [Pile foundations](https://calcbasis.com/calculations/mechanical/foundation-piles/) | 53 |
+| [Pile foundations](https://calcbasis.com/calculations/mechanical/foundation-piles/) | 57 |
 | [Laterally loaded piles](https://calcbasis.com/calculations/mechanical/foundation-lateral-piles/) | 9 |
-| [Strength of piles](https://calcbasis.com/calculations/mechanical/foundation-pile-bodies/) | 14 |
+| [Strength of piles](https://calcbasis.com/calculations/mechanical/foundation-pile-bodies/) | 15 |
 | [Pile caps and anchors](https://calcbasis.com/calculations/mechanical/foundation-pile-caps/) | 25 |
-| [Machine foundations](https://calcbasis.com/calculations/mechanical/foundation-machines/) | 36 |
-| [Treated ground](https://calcbasis.com/calculations/mechanical/foundation-ground-treatment/) | 15 |
+| [Machine foundations](https://calcbasis.com/calculations/mechanical/foundation-machines/) | 41 |
+| [Treated ground](https://calcbasis.com/calculations/mechanical/foundation-ground-treatment/) | 16 |
 | [Mass concrete and site work](https://calcbasis.com/calculations/mechanical/foundation-mass-concrete/) | 10 |
 | [Anchors and grout in concrete](https://calcbasis.com/calculations/mechanical/foundation-anchor-bolts/) | 7 |
 | [Foundations of equipment and tower cranes](https://calcbasis.com/calculations/mechanical/foundation-equipment/) | 4 |

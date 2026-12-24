@@ -125,6 +125,9 @@ register(
         version="1.0.0",
         summary="Pressure below a footing in ground that is kept frozen, with the help of the soil frozen to its sides, and the area of the vents of a ventilated crawl space, to JGJ 118-2011, 6.2 and Appendix E.",
         keywords=(
+            "冻土上的房子 通风孔",
+            "房子开多少通风孔",
+            "vents of a house on frozen ground",
             "permafrost",
             "frozen ground",
             "adfreeze",

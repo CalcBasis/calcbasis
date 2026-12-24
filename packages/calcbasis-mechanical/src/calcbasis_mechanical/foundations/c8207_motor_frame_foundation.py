@@ -75,6 +75,9 @@ register(
         version="1.0.0",
         summary="Horizontal vibration at the edge of the top slab of a frame foundation that carries an electric motor, from sliding and twisting of the slab, with the stiffness of the frames and of the ground, to GB 50040-2020, 4.3.2 and 4.3.3.",
         keywords=(
+            "大电机 框架基础 横向振动",
+            "电机基础振多大",
+            "big motor slab shakes sideways",
             "motor foundation",
             "frame foundation",
             "table-top foundation",

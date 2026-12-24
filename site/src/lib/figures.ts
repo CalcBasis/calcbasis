@@ -11,7 +11,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'pipe-anchors' | 'surge-line' | 'guided-cantilever' | 'expansion-loop' | 'flex-layout'
   | 'pipe-span' | 'insulated-pipe' | 'pump-suction' | 'nozzle' | 'relief-valve'
   | 'i-section' | 'box-section' | 'column-buckling' | 'beam-ltb' | 'alu-haz' | 'alu-plates' | 'alu-plate-stress' | 'alu-channel' | 'alu-load-height' | 'alu-weld-section' | 'alu-ribs' | 'alu-truss-lengths' | 'alu-panel' | 'alu-clip' | 'alu-curve' | 'alu-web-load' | 'alu-sn' | 'alu-hot-strength' | 'alu-fire-heating' | 'alu-fire-section' | 'alu-sheet-screw' | 'alu-stagger' | 'alu-built-up' | 'alu-shear-lag' | 'alu-girder' | 'alu-rib-plate' | 'alu-pin'
-  | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'tank-level' | 'tank-shapes' | 'tank-courses' | 'tank-stress' | 'tank-bottom-edge' | 'tank-shell-load' | 'tank-roof' | 'tank-girder' | 'tank-wind' | 'tank-bottom-plates' | 'tank-rolling-ladder' | 'tank-strap' | 'tank-dike' | 'tank-gap' | 'tank-horizontal' | 'tank-buried' | 'tank-small-vertical' | 'tank-sphere' | 'tank-proportions' | 'tank-hot-corner' | 'tank-bleeder' | 'tank-cold' | 'silo-hopper' | 'tank-plates' | 'tank-volume' | 'tank-roof-loads' | 'tank-ringwall' | 'tank-level-survey' | 'tank-footing' | 'tank-walkway' | 'silo-pressure' | 'tank-alarms' | 'tank-holding-time' | 'tank-nozzle-move' | 'tank-water-test' | 'tank-rafter-load' | 'tank-girder-ring' | 'tank-roof-column' | 'tank-wall-panel' | 'tank-lift' | 'tank-opening' | 'tank-opening-gaps' | 'tank-rafters' | 'tank-floating-roof' | 'tank-roof-drain' | 'tank-roof-legs' | 'tank-internal-roof' | 'tank-vents' | 'tank-corroded-area' | 'tank-thickness-time' | 'tank-bottom-corrosion' | 'tank-fracture-curve' | 'tank-repair' | 'tank-hot-tap' | 'tank-shape-errors' | 'tank-pressure' | 'tank-roof-joint' | 'tank-flood' | 'tank-ring-section' | 'tank-spectrum' | 'tank-seismic' | 'tank-slosh' | 'tank-dynamic-hoop' | 'tank-uplift' | 'tank-buckle' | 'tank-anchor' | 'tank-slide' | 'flat-cover' | 'exchanger-temps'
+  | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'motor-frames' | 'two-machine-slab' | 'crusher-walls' | 'mill-foundation' | 'shaking-table' | 'load-cell-test' | 'displacement-pile' | 'pile-on-rock' | 'thaw-footing' | 'vented-footing' | 'tank-level' | 'tank-shapes' | 'tank-courses' | 'tank-stress' | 'tank-bottom-edge' | 'tank-shell-load' | 'tank-roof' | 'tank-girder' | 'tank-wind' | 'tank-bottom-plates' | 'tank-rolling-ladder' | 'tank-strap' | 'tank-dike' | 'tank-gap' | 'tank-horizontal' | 'tank-buried' | 'tank-small-vertical' | 'tank-sphere' | 'tank-proportions' | 'tank-hot-corner' | 'tank-bleeder' | 'tank-cold' | 'silo-hopper' | 'tank-plates' | 'tank-volume' | 'tank-roof-loads' | 'tank-ringwall' | 'tank-level-survey' | 'tank-footing' | 'tank-walkway' | 'silo-pressure' | 'tank-alarms' | 'tank-holding-time' | 'tank-nozzle-move' | 'tank-water-test' | 'tank-rafter-load' | 'tank-girder-ring' | 'tank-roof-column' | 'tank-wall-panel' | 'tank-lift' | 'tank-opening' | 'tank-opening-gaps' | 'tank-rafters' | 'tank-floating-roof' | 'tank-roof-drain' | 'tank-roof-legs' | 'tank-internal-roof' | 'tank-vents' | 'tank-corroded-area' | 'tank-thickness-time' | 'tank-bottom-corrosion' | 'tank-fracture-curve' | 'tank-repair' | 'tank-hot-tap' | 'tank-shape-errors' | 'tank-pressure' | 'tank-roof-joint' | 'tank-flood' | 'tank-ring-section' | 'tank-spectrum' | 'tank-seismic' | 'tank-slosh' | 'tank-dynamic-hoop' | 'tank-uplift' | 'tank-buckle' | 'tank-anchor' | 'tank-slide' | 'flat-cover' | 'exchanger-temps'
   | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'crane-spectrum' | 'crane-skew' | 'crane-buffer' | 'crane-hook-wind' | 'crane-wind-girders' | 'crane-tower' | 'crane-box' | 'crane-deflection' | 'crane-wheel-loads' | 'crane-outriggers' | 'crane-pad' | 'crane-tipping' | 'crane-mobile' | 'crane-drift' | 'tank-level' | 'tank-shapes' | 'tank-courses' | 'tank-stress' | 'tank-bottom-edge' | 'tank-shell-load' | 'tank-roof' | 'tank-girder' | 'tank-wind' | 'tank-bottom-plates' | 'tank-rolling-ladder' | 'tank-strap' | 'tank-dike' | 'tank-gap' | 'tank-horizontal' | 'tank-buried' | 'tank-small-vertical' | 'tank-sphere' | 'tank-proportions' | 'tank-hot-corner' | 'tank-bleeder' | 'tank-cold' | 'silo-hopper' | 'tank-plates' | 'tank-volume' | 'tank-roof-loads' | 'tank-ringwall' | 'tank-level-survey' | 'tank-footing' | 'tank-walkway' | 'silo-pressure' | 'tank-alarms' | 'tank-holding-time' | 'tank-nozzle-move' | 'tank-water-test' | 'tank-rafter-load' | 'tank-girder-ring' | 'tank-roof-column' | 'tank-wall-panel' | 'tank-lift' | 'tank-opening' | 'tank-opening-gaps' | 'tank-rafters' | 'tank-floating-roof' | 'tank-roof-drain' | 'tank-roof-legs' | 'tank-internal-roof' | 'tank-vents' | 'tank-corroded-area' | 'tank-thickness-time' | 'tank-bottom-corrosion' | 'tank-fracture-curve' | 'tank-repair' | 'tank-hot-tap' | 'tank-shape-errors' | 'tank-pressure' | 'tank-roof-joint' | 'tank-flood' | 'tank-ring-section' | 'tank-spectrum' | 'tank-seismic' | 'tank-slosh' | 'tank-dynamic-hoop' | 'tank-uplift' | 'tank-buckle' | 'tank-anchor' | 'tank-slide' | 'flat-cover' | 'exchanger-temps'
   | 'i-section' | 'box-section' | 'column-buckling' | 'beam-ltb'
   | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'crane-spectrum' | 'crane-skew' | 'crane-buffer' | 'crane-hook-wind' | 'crane-wind-girders' | 'crane-tower' | 'crane-box' | 'crane-deflection' | 'crane-wheel-loads' | 'crane-outriggers' | 'crane-pad' | 'crane-tipping' | 'crane-mobile' | 'crane-drift' | 'crane-equalizer' | 'crane-gantry-frame' | 'crane-overhang-girder' | 'crane-lattice-boom' | 'crane-boom-overlap' | 'crane-luffing-cylinder' | 'crane-a-frame' | 'crane-wall-jib' | 'crane-mast-panel' | 'crane-mast-ties' | 'crane-tie-rods' | 'crane-crawler-pressure' | 'crane-tandem-lift' | 'crane-cableway' | 'crane-friction-bolts' | 'crane-girder-moments' | 'crane-offset-rail' | 'crane-boom-sideways' | 'crane-boom-forces' | 'crane-stepped-boom' | 'crane-mast-foot' | 'crane-load-curve' | 'crane-crawler-mats' | 'crane-portal-corners' | 'crane-girder-frequency' | 'crane-gantry-corners' | 'crane-boom-section' | 'crane-pillar-jib' | 'crane-jib-two-ties' | 'crane-chord-bending' | 'crane-climbing-balance' | 'crane-gin-pole' | 'crane-ballast-range' | 'crane-slewing-ring' | 'crane-trolley-wheels' | 'crane-boom-geometry' | 'crane-mast-sway' | 'crane-jib-single-tie' | 'crane-jib-chords' | 'crane-counterweight' | 'crane-four-ties' | 'crane-guyed-derrick' | 'crane-travel-inertia' | 'crane-slewing' | 'crane-stress' | 'crane-weld-joint' | 'crane-fatigue' | 'crane-panel' | 'crane-strut' | 'crane-built-up' | 'crane-taper' | 'crane-box-stress' | 'crane-wheel-spread' | 'crane-rail-diaphragms' | 'crane-wheel-base' | 'crane-end-carriage' | 'tank-level' | 'tank-shapes' | 'tank-courses' | 'tank-stress' | 'tank-bottom-edge' | 'tank-shell-load' | 'tank-roof' | 'tank-girder' | 'tank-wind' | 'tank-bottom-plates' | 'tank-rolling-ladder' | 'tank-strap' | 'tank-dike' | 'tank-gap' | 'tank-horizontal' | 'tank-buried' | 'tank-small-vertical' | 'tank-sphere' | 'tank-proportions' | 'tank-hot-corner' | 'tank-bleeder' | 'tank-cold' | 'silo-hopper' | 'tank-plates' | 'tank-volume' | 'tank-roof-loads' | 'tank-ringwall' | 'tank-level-survey' | 'tank-footing' | 'tank-walkway' | 'silo-pressure' | 'tank-alarms' | 'tank-holding-time' | 'tank-nozzle-move' | 'tank-water-test' | 'tank-rafter-load' | 'tank-girder-ring' | 'tank-roof-column' | 'tank-wall-panel' | 'tank-lift' | 'tank-opening' | 'tank-opening-gaps' | 'tank-rafters' | 'tank-floating-roof' | 'tank-roof-drain' | 'tank-roof-legs' | 'tank-internal-roof' | 'tank-vents' | 'tank-corroded-area' | 'tank-thickness-time' | 'tank-bottom-corrosion' | 'tank-fracture-curve' | 'tank-repair' | 'tank-hot-tap' | 'tank-shape-errors' | 'tank-pressure' | 'tank-roof-joint' | 'tank-flood' | 'tank-ring-section' | 'tank-spectrum' | 'tank-seismic' | 'tank-slosh' | 'tank-dynamic-hoop' | 'tank-uplift' | 'tank-buckle' | 'tank-anchor' | 'tank-slide' | 'flat-cover' | 'exchanger-temps'
@@ -4328,6 +4328,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { N: 'N', b: 'b', l: 'l_i', L: 'L', Rs: 'R_s', Rp: 'R_p', n: 'N_t' },
     caption: 'The method counts blows between 3 and 50. Higher counts add nothing.',
   },
+  'mechanical/C-6206': {
+    figure: 'pile-on-rock', title: 'Pile that stands on rock',
+    labels: { N: 'R_n', b: 'b', D: 'D', qp: 'q_p', ga: 'γ', core: 'RQD' },
+    caption: 'The rock below the tip carries the load. Few cracks in the core mean strong rock.',
+  },
   'mechanical/C-6207': {
     figure: 'pile-block', title: 'Group of piles and its block',
     labels: { N: 'N', D: 'D', B: 'B', s: 's', b: 'b', q1: 's_u1', q2: 's_u2' },
@@ -4337,6 +4342,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'pile-block', title: 'Group of piles in sand that is pulled up',
     labels: { T: 'N_t', D: 'D', B: 'B', W: 'W_g' },
     caption: 'In sand the lifted block widens upward by 1 in 4. In clay its sides are upright and held by the strength s_u.',
+  },
+  'mechanical/C-6209': {
+    figure: 'open-pile', title: 'Open pipe with soil inside',
+    labels: { N: 'R_n', d: 'D', t: 't', hb: 'L_p', qs: 'f_so', qp: 'q_p' },
+    caption: 'The soil inside can stick to the pipe and act as a closed foot.',
   },
   'mechanical/C-6210': {
     figure: 'driving-stress', title: 'Waves in a pile under a blow',
@@ -4372,6 +4382,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'auger-pile', title: 'Finished pile and the screw',
     labels: { N: 'N', D: 'D', zh: 'z_h', l: 'l_i', L: 'L', Rs: 'R_s', Rb: 'R_b' },
     caption: 'The concrete flows down through the hollow stem while the screw comes up.',
+  },
+  'mechanical/C-6306': {
+    figure: 'displacement-pile', title: 'Screw tool and finished pile',
+    labels: { N: 'N_k', D: 'D', dL: 'Δ L', fs: 'N', qp: 'q_p' },
+    caption: 'The tool pushes the soil aside and makes it denser. The pile then gets friction in each layer and pressure at its tip.',
   },
   'mechanical/C-6308': {
     figure: 'micropile-parts', title: 'Micropile and its two cross sections',
@@ -4518,6 +4533,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { P: 'P', B: 'B', D: 'D_p', z: 'z_r', p: 'p', H: 'H_i' },
     caption: 'The red line is the raft. Below it the load spreads by 1 to each side for every 2 of depth.',
   },
+  'mechanical/C-6708': {
+    figure: 'layered-pile', title: 'Pile with a wide foot',
+    labels: { N: 'N_k', d: 'd', D: 'D', l: 'L', qs: 'q_sk', qp: 'p_b' },
+    caption: 'Friction holds the shaft. The rest of the load goes through the wide foot into the soil.',
+  },
   'mechanical/C-6709': {
     figure: 'frame-settlement', title: 'Two points that sink by different amounts',
     labels: { s1: 's_1', s2: 's_2', l: 'l_0' },
@@ -4568,6 +4588,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { sc: 'σ_p', st: 'σ_t' },
     caption: 'The blow sends a push down the pile. A pull can come back.',
   },
+  'mechanical/C-6811': {
+    figure: 'pile-hammer', title: 'Hammer and pile',
+    labels: { Wh: 'M_r', P: 'F_i', s: 'e_b', L: 'L' },
+    caption: 'The falling part of the hammer has the mass M_r. At the end each blow moves the pile only by e_b.',
+  },
   'mechanical/C-6812': {
     figure: 'pile-cage', title: 'Bored pile with its cage',
     labels: { d: 'd', L: 'L', Ls: 'L_s', Ld: 'L_d', db: 'd_b' },
@@ -4607,6 +4632,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'low-strain', title: 'Hammer test and its record',
     labels: { L: 'L', x: 'x', dt: 'Δ t_x', dT: 'Δ T' },
     caption: 'The weak place sends back a small early peak. The foot of the pile sends back the last one.',
+  },
+  'mechanical/C-6906': {
+    figure: 'load-cell-test', title: 'Test with a jack inside the pile',
+    labels: { W: 'W', Lu: 'L_u', Qu: 'Q_uu', Qd: 'Q_ud', sd: 's_d' },
+    caption: 'The jack uses the upper part of the pile to push on the lower part. The curves show how far each part moves.',
   },
   'mechanical/C-7001': {
     figure: 'cap-moment', title: 'Plan of the cap',
@@ -4793,6 +4823,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { u1: 'u_1', u2: 'u_2', u: 'u' },
     caption: 'The second order swings twice as fast. The red line is the sum.',
   },
+  'mechanical/C-8106': {
+    figure: 'two-machine-slab', title: 'Two machines on one slab',
+    labels: { hd: 'h_d', L1: 'L_1', H0: 'H_0', u: 'u' },
+    caption: 'The slab between the blocks must be thick, or each block moves on its own.',
+  },
   'mechanical/C-8107': {
     figure: 'machine-block', title: 'Machine on its block',
     labels: { Fz: 'F_v', p: 'p', m: 'm_f' },
@@ -4858,6 +4893,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { G: 'M_m', Fz: 'M_v', Fx: 'M_E' },
     caption: 'Each load bends the frame. The labels name the moment that comes from the weight of the machine, from the vibration and from an earthquake.',
   },
+  'mechanical/C-8207': {
+    figure: 'motor-frames', title: 'Slab on cross frames, from above',
+    labels: { Fv: 'F_v', l0: 'l_0', lp: 'l_ψ', ld: 'l_d', ux: 'u_x', up: 'u_ψ' },
+    caption: 'The motor pushes the slab sideways. The slab moves by u_x and turns by u_ψ.',
+  },
   'mechanical/C-8301': {
     figure: 'hammer-block', title: 'Forging hammer on its block',
     labels: { G0: 'G_0', H: 'H', G: 'G', uz: 'u_z', Kz: 'K_z', bh: 'b_h' },
@@ -4887,6 +4927,21 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'machine-block', title: 'Press on its foundation',
     labels: { Fz: 'F_vz', Fx: 'F_vx', M: 'M_φ', h0: 'h_0', h1: 'h_1', h2: 'h_2', m: 'm', Kz: 'K_z', Kx: 'K_x', Kr: 'K_φ' },
     caption: 'The press pushes at the start. The ground below acts like springs.',
+  },
+  'mechanical/C-8401': {
+    figure: 'crusher-walls', title: 'Crusher on walls',
+    labels: { G: 'G_k', Fv: 'F_v', hw: 'h_w', tw: 't_w', ts: 't_s', tr: 't_r', lc: 'l_c', ls: 'l_s' },
+    caption: 'The slab carries the machine, the walls carry the slab, and the raft spreads the load on the soil.',
+  },
+  'mechanical/C-8402': {
+    figure: 'mill-foundation', title: 'Mill on its foundation',
+    labels: { G: 'G_k', Px: 'P_x', hr: 'h_r', b: 'b', pmax: 'p_max', pmin: 'p_min' },
+    caption: 'The balls gather on one side and push the drum sideways. The soil below that edge gets more pressure.',
+  },
+  'mechanical/C-8403': {
+    figure: 'shaking-table', title: 'Table that shakes, on its block',
+    labels: { Fv: 'F_v', a: 'a', h: 'h', G: 'G' },
+    caption: 'The heavy block takes the push of the pistons and hardly moves.',
   },
   'mechanical/C-8404': {
     figure: 'machine-tool-block', title: 'Lathe on its block',
@@ -5017,6 +5072,16 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'slope-footing-depth', title: 'Footing near a slope',
     labels: { d: 'd_min', lp: 'l_p', da: 'd_a', be: 'β' },
     caption: 'The weather changes the soil down to the dashed line at the depth d_a.',
+  },
+  'mechanical/C-9206': {
+    figure: 'thaw-footing', title: 'Footing above frozen ground',
+    labels: { p0: 'p_0', b: 'b', h: 'h', zd: 'z_d', dm: 'd_min', S: 'S' },
+    caption: 'The blue ground is frozen. Below a warm building it thaws in layers and the footing sinks.',
+  },
+  'mechanical/C-9207': {
+    figure: 'vented-footing', title: 'House above a cold space',
+    labels: { F: 'F_k', M: 'M_k', v: 'v', hb: 'h_b', L: 'L', fca: 'f_ca', pmax: 'p_max', pmin: 'p_min' },
+    caption: 'Wind through the openings keeps the ground cold. The frozen soil grips the sides of the footing and takes part of the moment.',
   },
   'mechanical/C-9208': {
     figure: 'fill-layers', title: 'Fill in layers',

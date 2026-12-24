@@ -4084,6 +4084,23 @@ FOUNDATIONS = {
             r"\eta = \frac{N}{R_a}",
         ],
     },
+    "mechanical/C-6206": {
+        "group": "foundation-piles",
+        "slug": "c-6206-driven-pile-on-rock",
+        "featured_case": "C-6206-V1",
+        "guidance": (
+            "Use this for a pile that you drive down to rock. The result gives how much the rock below the "
+            "tip can carry. It also shows if the pile itself is the weaker part."
+        ),
+        "formulas_latex": [
+            r"RQD \le 70\,\%:\quad k_r = 0.33",
+            r"RQD \text{ from 70 to 100 \%}:\quad k_r = 0.33 + 0.47\,\frac{RQD - 70}{30}",
+            r"q_{p1} = k_r\,q_u",
+            r"q_{p2} = P_s\,s_u\,N_c + \gamma\,D\,N_q + P_t\,b\,N_\gamma\,\frac{\gamma}{2}",
+            r"\text{round: } P_s = 1.2,\ P_t = 0.7;\quad \text{square: } P_s = 1.25,\ P_t = 0.8",
+            r"R_p = q_p\,A_p,\quad P_n = F_y\,A_p",
+        ],
+    },
     "mechanical/C-6207": {
         "group": "foundation-piles",
         "slug": "c-6207-pile-group-efficiency",
@@ -4119,6 +4136,24 @@ FOUNDATIONS = {
             r"\text{clay: } R_{ug} = 2 D (B + Z) s_u + W_g, \quad W_g = \gamma B Z D + W_c",
             r"\text{sand: } R_{ug} = W_g, \quad W_g = \gamma \left( B Z D + \frac{(B + Z) D^2}{4} + \frac{D^3}{12} \right) + W_c",
             r"\eta = \frac{N_t}{R_r}",
+        ],
+    },
+    "mechanical/C-6209": {
+        "group": "foundation-piles",
+        "slug": "c-6209-open-pipe-pile-plug",
+        "featured_case": "C-6209-V1",
+        "guidance": (
+            "Use this for a steel pipe pile that is open at its foot. Soil can fill the pipe and stick, or "
+            "the pipe can cut through the soil. The result gives the load for both cases and the gain in the "
+            "days after driving."
+        ),
+        "formulas_latex": [
+            r"R_{so} = f_{so}\,\pi\,D\,L,\quad R_{si} = r_i\,f_{so}\,\pi\,d_i\,L_p,\quad d_i = D - 2\,t",
+            r"R_{pl} = R_{so} + q_p\,\frac{\pi\,D^2}{4}",
+            r"R_{un} = R_{so} + R_{si} + q_p\,\frac{\pi\,(D^2 - d_i^2)}{4} - \gamma_p\,\frac{\pi\,d_i^2}{4}\,L_p",
+            r"R_n = \min(R_{pl},\ R_{un})",
+            r"k_t = 1 + A_1\,\log\frac{t_d}{t_0} \text{, sand: } A_1 = 0.2,\ t_0 = 0.5 \text{ days, clay: } A_1 = 0.6,\ t_0 = 1 \text{ day}",
+            r"R_t = k_t\,R_0",
         ],
     },
     "mechanical/C-6210": {
@@ -4248,6 +4283,24 @@ FOUNDATIONS = {
             r"\text{sand: } q_p = 0.6 \text{ tsf} \cdot N_t, \; N_t \le 75",
             r"R_a = \varphi R_n \text{ or } \frac{R_n}{F_S}",
             r"\eta = \frac{N}{R_a}",
+        ],
+    },
+    "mechanical/C-6306": {
+        "group": "foundation-piles",
+        "slug": "c-6306-drilled-displacement-pile",
+        "featured_case": "C-6306-V1",
+        "guidance": (
+            "Use this for a pile made with a thick screw that pushes the soil aside. The soil gets denser, so "
+            "the pile carries more. The result gives the load from test values of the soil."
+        ),
+        "formulas_latex": [
+            r"\text{SPT, kPa: } f_s = 5\,N + 50\,g,\ N \le 50",
+            r"\text{CPT, kPa: } f_s = 10\,q_c + 50\,g,\ q_c \text{ in MPa},\ \le 20",
+            r"f_s \le 160 + 50\,g",
+            r"\text{SPT, kPa: } q_p = 190\,N_t + 1340\,g_t",
+            r"\text{CPT, kPa: } q_p = 400\,q_c + 1340\,g_t",
+            r"q_p \le 7200 + 1420\,g_t",
+            r"R_T = \pi\,D\,\sum f_s\,\Delta L + q_p\,\frac{\pi\,D^2}{4},\quad R_{all} = \frac{R_T}{F_S}",
         ],
     },
     "mechanical/C-6308": {
@@ -4803,6 +4856,22 @@ FOUNDATIONS = {
             r"S_s = \frac{P_1 + P_b}{2} \cdot \frac{D_p}{A E}",
         ],
     },
+    "mechanical/C-6708": {
+        "group": "foundation-settlement",
+        "slug": "c-6708-belled-pile-settlement",
+        "featured_case": "C-6708-V1",
+        "guidance": (
+            "Use this for a pile with a wide foot. The shaft gets a little shorter and the soil below the "
+            "foot gives way. The result gives how far the pile goes down."
+        ),
+        "formulas_latex": [
+            r"p_b = \frac{N_k + G_{fk} - \pi\,d\,q_{sk}\,L}{A_p} - \gamma_0\,l_m,\quad A_p = \frac{\pi\,D^2}{4}",
+            r"s_1 = \frac{Q\,L}{E_c\,A_{ps}},\quad A_{ps} = \frac{\pi\,d^2}{4}",
+            r"s_2 = \frac{D\,I_\rho\,p_b}{2\,E_0}",
+            r"E_0 = \beta_0\,E_s \text{ without a plate test}",
+            r"s = s_1 + s_2",
+        ],
+    },
     "mechanical/C-6709": {
         "group": "foundation-piles",
         "slug": "c-6709-pile-settlement-limits",
@@ -5012,6 +5081,22 @@ FOUNDATIONS = {
             r"F_p = \sigma_p\,A",
         ],
     },
+    "mechanical/C-6811": {
+        "group": "foundation-pile-bodies",
+        "slug": "c-6811-diesel-hammer-choice",
+        "featured_case": "C-6811-V1",
+        "guidance": (
+            "Use this to choose a diesel hammer before you drive piles. The size of the pile and the load it "
+            "must carry both count. The result gives the hammer and how far the pile should still move at the "
+            "end."
+        ),
+        "formulas_latex": [
+            r"M_Q:\ \text{smallest hammer whose range of capacity reaches } Q_{uk}",
+            r"M_d:\ \text{smallest hammer whose range of pile size reaches } d",
+            r"M_r = \max(M_Q,\ M_d)",
+            r"e_b = \frac{e_1}{10}",
+        ],
+    },
     "mechanical/C-6812": {
         "group": "foundation-pile-bodies",
         "slug": "c-6812-bored-pile-minimum-steel",
@@ -5153,6 +5238,22 @@ FOUNDATIONS = {
             r"x = \frac{c\,\Delta t_x}{2} \text{, or } x = \frac{c}{2\,\Delta f'}",
             r"\Delta x = x\,e_c",
             r"\Delta T = \frac{2\,L}{c},\quad \Delta f = \frac{c}{2\,L}",
+        ],
+    },
+    "mechanical/C-6906": {
+        "group": "foundation-piles",
+        "slug": "c-6906-bidirectional-pile-test",
+        "featured_case": "C-6906-V1",
+        "guidance": (
+            "Use this for a pile test with a flat jack inside the pile. The jack pushes the upper part up and "
+            "the lower part down. The result gives the load that the whole pile can carry."
+        ),
+        "formulas_latex": [
+            r"\text{compression: } Q_u = \frac{Q_{uu} - W}{\gamma_1} + Q_{um} + Q_{ud}",
+            r"\text{tension: } Q_u = \frac{Q_{uu}}{\gamma_2}",
+            r"R_a = \frac{Q_u}{2}",
+            r"Q = \frac{Q_{u,s} - W}{\gamma_1} + Q_{d,s}",
+            r"\Delta s = \left(\frac{Q_{u,s} - W}{\gamma_1} + 2\,Q_{d,s}\right)\frac{L_u}{2\,E_p\,A_p},\quad s = s_d + \Delta s",
         ],
     },
     "mechanical/C-7001": {
@@ -5837,6 +5938,21 @@ FOUNDATIONS = {
             r"u_m = u_1 + u_2, \quad v_m = \omega (u_1 + 2 u_2)",
         ],
     },
+    "mechanical/C-8106": {
+        "group": "foundation-machines",
+        "slug": "c-8106-machines-on-one-slab",
+        "featured_case": "C-8106-V1",
+        "guidance": (
+            "Use this when two or three machines of the same kind stand on one long slab. A thick slab lets "
+            "you treat them as one stiff block. The result shows if the slab is thick enough and the machine "
+            "slow enough."
+        ),
+        "formulas_latex": [
+            r"h_{min} = \max(r_{min}\,L_1,\ 0.6\ \text{m},\ 0.15\,H_0)",
+            r"n_{max} = 1.3\cdot 60\,f_n",
+            r"u = \sqrt{\sum u_i^2}",
+        ],
+    },
     "mechanical/C-8107": {
         "group": "foundation-machines",
         "slug": "c-8107-no-dynamic-calculation",
@@ -6089,6 +6205,25 @@ FOUNDATIONS = {
             r"M_0 = \frac{70\,P}{n},\quad F_0 = \frac{2\,M_0}{l},\quad F_a = 100\,A_t",
         ],
     },
+    "mechanical/C-8207": {
+        "group": "foundation-machines",
+        "slug": "c-8207-motor-frame-foundation",
+        "featured_case": "C-8207-V1",
+        "guidance": (
+            "Use this for a large motor on a slab with several cross frames. The motor pushes the slab "
+            "sideways, so it moves and turns. The result gives how far a point on the slab moves."
+        ),
+        "formulas_latex": [
+            r"\delta = \frac{h\,I_b}{0.9\,s\,I_c}",
+            r"K_{xj} = \frac{12\,E_c\,I_c}{h^3}\cdot\frac{1 + 6\,\delta}{2 + 3\,\delta}",
+            r"K_{sx} = \frac{1}{\frac{1}{K_x} + \frac{h_4^2}{K_\varphi} + \frac{1}{\sum K_{xj}}},\quad K_{s\psi} = \sum K_{xj}\,l_0^2",
+            r"m_e = m_m + m_s + 0.3\,m_c,\quad J_w = 0.1\,m_e\,l_d^2",
+            r"\omega_x = \sqrt{\frac{K_{sx}}{m_e}},\quad \omega_\psi = \sqrt{\frac{K_{s\psi}}{J_w}},\quad \omega = \frac{2\,\pi\,n}{60}",
+            r"u_x = \frac{F_v}{K_{sx}\,\sqrt{\left(1 - \frac{\omega^2}{\omega_x^2}\right)^2 + \frac{\omega^2}{64\,\omega_x^2}}}",
+            r"u_\psi = \frac{F_v\,l_\psi}{2\,K_{s\psi}\,\sqrt{\left(1 - \frac{\omega^2}{\omega_\psi^2}\right)^2 + \frac{\omega^2}{64\,\omega_\psi^2}}}",
+            r"u = u_x + u_\psi\,l_\psi",
+        ],
+    },
     "mechanical/C-8301": {
         "group": "foundation-machines",
         "slug": "c-8301-hammer-foundation-vibration",
@@ -6203,6 +6338,53 @@ FOUNDATIONS = {
             r"u_{ze} = u_z + (|u_1| + |u_2|)\,l_x,\quad u_{xe} = |u_1|\,(h_1 + \rho_1) + |u_2\,(h_1 - \rho_2)|",
             r"u_z = 1.2\,\frac{F_H}{K_z} \cdot \frac{\omega_z^2}{\omega_m^2 - \omega_z^2},\quad \omega_m^2 = \frac{K_1}{m_1} \text{ (forging)}",
             r"u_\psi = \frac{0.6\,M_\psi\,\eta_\psi}{K_\psi},\quad \omega_\psi^2 = \frac{K_\psi}{J_\psi},\quad u_c = u_\psi\,l_x \text{ (screw)}",
+        ],
+    },
+    "mechanical/C-8401": {
+        "group": "foundation-machines",
+        "slug": "c-8401-crusher-foundation",
+        "featured_case": "C-8401-V1",
+        "guidance": (
+            "Use this for a machine that breaks stone. The result gives the pressure on the soil. It also "
+            "gives the least sizes of the walls and slabs below the machine."
+        ),
+        "formulas_latex": [
+            r"p_k = \frac{G_k + k_v\,F_v}{A}",
+            r"t_w = \max\left(0.4\ \text{m},\ \frac{h_w}{6}\right) \text{ along the force},\quad \max\left(0.5\ \text{m},\ \frac{h_w}{4}\right) \text{ across it}",
+            r"t_s = \max\left(0.5\ \text{m},\ \frac{l_s}{6}\right)",
+            r"t_r = \max(0.6\ \text{m},\ t_w) \text{, and 0.8 m or more for several crushers}",
+            r"l_c = 2.5\,t_r",
+        ],
+    },
+    "mechanical/C-8402": {
+        "group": "foundation-machines",
+        "slug": "c-8402-mill-foundation",
+        "featured_case": "C-8402-V1",
+        "guidance": (
+            "Use this for a mill that grinds with steel balls. The balls lift to one side and push the "
+            "foundation sideways. The result gives the pressure on the soil at both edges."
+        ),
+        "formulas_latex": [
+            r"P_x = 0.15\,W_r",
+            r"M_k = P_x\,h_r + M_0",
+            r"p_{max},\ p_{min} = \frac{G_k}{b\,l} \pm \frac{6\,M_k}{l\,b^2} \text{ as long as } e = \frac{M_k}{G_k} \le \frac{b}{6}",
+            r"p_{max} = \frac{2\,G_k}{3\,l\left(\frac{b}{2} - e\right)} \text{ if } e > \frac{b}{6}",
+        ],
+    },
+    "mechanical/C-8403": {
+        "group": "foundation-machines",
+        "slug": "c-8403-shaking-table-foundation",
+        "featured_case": "C-8403-V1",
+        "guidance": (
+            "Use this for the block below a table that shakes things for a test. The block must be much "
+            "heavier than the force of the table. The result gives the weight and the thickness that you "
+            "need."
+        ),
+        "formulas_latex": [
+            r"G = \gamma_c\,a\,b\,h",
+            r"G_{min} = 10\,F_v \text{ (hydraulic, vertical)},\ 15\,F_v \text{ (hydraulic, several directions)},\ 3.5\,F_v \text{ (electrodynamic)}",
+            r"h_{min} = \max\left(2.0\ \text{m or}\ 1.0\ \text{m},\ \frac{G_{min}}{\gamma_c\,a\,b}\right)",
+            r"r_s = \frac{\max(a, b)}{\min(a, b)},\quad r_h = \frac{h}{\min(a, b)},\quad P_v = \beta_d\,F_v",
         ],
     },
     "mechanical/C-8404": {
@@ -6664,6 +6846,42 @@ FOUNDATIONS = {
             r"\text{flat: } d_{min} = \max(d_s, 1\,\mathrm{m})",
             r"\text{slope: } d_{min} = d_s + (10\,\mathrm{m} - l_p)\tan\beta + 0.30\,\mathrm{m}",
             r"f_a = f_{ak} + \gamma_m\,(d - 1\,\mathrm{m})",
+        ],
+    },
+    "mechanical/C-9206": {
+        "group": "foundation-ground-treatment",
+        "slug": "c-9206-permafrost-thaw-settlement",
+        "featured_case": "C-9206-V1",
+        "guidance": (
+            "Use this for a building on ground that is frozen all year. A warm building thaws the ground and "
+            "then sinks. The result gives how deep the ground thaws and how far the footing sinks."
+        ),
+        "formulas_latex": [
+            r"z_0 = 0.134\,\sqrt{\Sigma T_m} + 0.882 \text{ in the northeast},\quad 0.195\,\sqrt{\Sigma T_m} + 0.882 \text{ in Qinghai and Tibet}",
+            r"\text{northeast: } \Sigma T_m = \frac{7532.8 - 90.96\,L_a - 93.57\,H/100}{30}",
+            r"\text{Qinghai: } \Sigma T_m = \frac{10722.7 - 141.25\,L_a - 114.00\,H/100}{30}",
+            r"\text{Tibet: } \Sigma T_m = \frac{9757.7 - 71.81\,L_a - 140.48\,H/100}{30}",
+            r"z_d = z_0\,\psi_s\,\psi_w\,\psi_t\,\psi_c,\quad d_{min} = z_d + 1\ \text{m, grade C: } z_d",
+            r"p_{0i} = \frac{\alpha_i + \alpha_{i-1}}{2}\,p_0",
+            r"S = \sum \delta_0\,(h - \Delta_i) + \sum m_v\,(h - \Delta_i)\,p_{ci} + \sum m_v\,(h - \Delta_i)\,p_{0i} + \sum \Delta_i",
+        ],
+    },
+    "mechanical/C-9207": {
+        "group": "foundation-bearing",
+        "slug": "c-9207-permafrost-footing-vents",
+        "featured_case": "C-9207-V1",
+        "guidance": (
+            "Use this for a house on frozen ground with a cold space below the floor. The result gives the "
+            "pressure below a footing. It also gives how much opening the wind needs to keep the ground "
+            "frozen."
+        ),
+        "formulas_latex": [
+            r"M_c = f_{ca}\,h_b\,L\,(b + 0.5\,L),\quad M_b = \max(M_k - M_c,\ 0)",
+            r"p_{max},\ p_{min} = \frac{F_k + G_k}{b\,L} \pm \frac{6\,M_b}{b\,L^2}",
+            r"p_k \le f_a,\quad p_{max} \le 1.2\,f_a",
+            r"\eta_w = 1 - \frac{t_\alpha\,\delta}{\sqrt{n}}",
+            r"\mu = \eta_f\,\eta_n\,\mu_1\,\frac{2\,\sqrt{1 + \eta_b}}{v\,\eta_w} \text{, louvres: } \eta_b = 2 \text{, wire mesh: } \eta_b = 0",
+            r"A_v = A\,\mu",
         ],
     },
     "mechanical/C-9208": {
@@ -7410,8 +7628,10 @@ FOUNDATION_SYMBOLS = {
     "G_all": r"G_{all}",
     "G_bk": r"G_{bk}",
     "G_ci": r"G_{ci}",
+    "G_fk": r"G_{fk}",
     "G_gi": r"G_{gi}",
     "G_gp": r"G_{gp}",
+    "G_min": r"G_{min}",
     "H_cr": r"H_{cr}",
     "H_e1": r"H_{e1}",
     "H_e2": r"H_{e2}",
@@ -7421,6 +7641,7 @@ FOUNDATION_SYMBOLS = {
     "I_s1": r"I_{s1}",
     "I_s2": r"I_{s2}",
     "I_zp": r"I_{zp}",
+    "I_ρ": r"I_{\rho}",
     "I_ψ": r"I_{\psi}",
     "J_pθ": r"J_{p\theta}",
     "J_pφ": r"J_{p\varphi}",
@@ -7449,6 +7670,8 @@ FOUNDATION_SYMBOLS = {
     "K_rx0": r"K_{rx0}",
     "K_ry": r"K_{ry}",
     "K_ry0": r"K_{ry0}",
+    "K_sx": r"K_{sx}",
+    "K_sψ": r"K_{s\psi}",
     "K_x0": r"K_{x0}",
     "K_xj": r"K_{xj}",
     "K_y0": r"K_{y0}",
@@ -7567,16 +7790,20 @@ FOUNDATION_SYMBOLS = {
     "Q_sr": r"Q_{sr}",
     "Q_tk": r"Q_{tk}",
     "Q_tr": r"Q_{tr}",
+    "Q_ud": r"Q_{ud}",
     "Q_uk": r"Q_{uk}",
+    "Q_um": r"Q_{um}",
     "Q_un": r"Q_{un}",
     "Q_up": r"Q_{up}",
     "Q_us": r"Q_{us}",
+    "Q_uu": r"Q_{uu}",
     "R_2d": r"R_{2d}",
     "R_E1": r"R_{E1}",
     "R_E2": r"R_{E2}",
     "R_a1": r"R_{a1}",
     "R_a2": r"R_{a2}",
     "R_aE": r"R_{aE}",
+    "R_all": r"R_{all}",
     "R_bb": r"R_{bb}",
     "R_bs": r"R_{bs}",
     "R_ep": r"R_{ep}",
@@ -7585,8 +7812,11 @@ FOUNDATION_SYMBOLS = {
     "R_max": r"R_{max}",
     "R_mc": r"R_{mc}",
     "R_ng": r"R_{ng}",
+    "R_pl": r"R_{pl}",
     "R_sc": r"R_{sc}",
     "R_sg": r"R_{sg}",
+    "R_si": r"R_{si}",
+    "R_so": r"R_{so}",
     "R_ss": r"R_{ss}",
     "R_t1": r"R_{t1}",
     "R_t2": r"R_{t2}",
@@ -7594,6 +7824,7 @@ FOUNDATION_SYMBOLS = {
     "R_tk": r"R_{tk}",
     "R_tkl": r"R_{tkl}",
     "R_ug": r"R_{ug}",
+    "R_un": r"R_{un}",
     "S_ik": r"S_{ik}",
     "S_max": r"S_{max}",
     "S_oed": r"S_{oed}",
@@ -7716,6 +7947,7 @@ FOUNDATION_SYMBOLS = {
     "f_rk0": r"f_{rk0}",
     "f_si": r"f_{si}",
     "f_sk": r"f_{sk}",
+    "f_so": r"f_{so}",
     "f_spa": r"f_{spa}",
     "f_spk": r"f_{spk}",
     "f_spk1": r"f_{spk1}",
@@ -7770,6 +8002,7 @@ FOUNDATION_SYMBOLS = {
     "l_tr": r"l_{tr}",
     "l_v1": r"l_{v1}",
     "l_v2": r"l_{v2}",
+    "l_ψ": r"l_{\psi}",
     "m_g1": r"m_{g1}",
     "m_g2": r"m_{g2}",
     "m_px": r"m_{px}",
@@ -7777,12 +8010,14 @@ FOUNDATION_SYMBOLS = {
     "m_vi": r"m_{vi}",
     "m_θ": r"m_{\theta}",
     "n_b0": r"n_{b0}",
+    "n_max": r"n_{max}",
     "n_min": r"n_{min}",
     "n_s2": r"n_{s2}",
     "n_u2": r"n_{u2}",
     "p_01": r"p_{01}",
     "p_02": r"p_{02}",
     "p_0i": r"p_{0i}",
+    "p_c0": r"p_{c0}",
     "p_cz": r"p_{cz}",
     "p_kmax": r"p_{kmax}",
     "p_kmin": r"p_{kmin}",
@@ -7810,10 +8045,13 @@ FOUNDATION_SYMBOLS = {
     "q_net": r"q_{net}",
     "q_ns": r"q_{ns}",
     "q_nu": r"q_{nu}",
+    "q_p1": r"q_{p1}",
+    "q_p2": r"q_{p2}",
     "q_pa": r"q_{pa}",
     "q_pk": r"q_{pk}",
     "q_sa": r"q_{sa}",
     "q_si": r"q_{si}",
+    "q_sk": r"q_{sk}",
     "q_sm": r"q_{sm}",
     "q_sr": r"q_{sr}",
     "q_ss": r"q_{ss}",
@@ -7898,13 +8136,6 @@ FOUNDATION_SYMBOLS = {
     "z_n/b": r"z_n / b",
     "z_sn": r"z_{sn}",
     "Δ": r"\Delta",
-    "ΔT": r"\Delta T",
-    "ΔT_i": r"\Delta T_i",
-    "Δf": r"\Delta f",
-    "Δf'": r"\Delta f'",
-    "Δs_lim": r"\Delta s_{lim}",
-    "Δt_x": r"\Delta t_x",
-    "Δx": r"\Delta x",
     "ΔA": r"\Delta A",
     "ΔB": r"\Delta B",
     "ΔF": r"\Delta F",
@@ -7913,9 +8144,11 @@ FOUNDATION_SYMBOLS = {
     "ΔM": r"\Delta M",
     "ΔN": r"\Delta N",
     "ΔR": r"\Delta R",
+    "ΔT": r"\Delta T",
     "ΔT_1": r"\Delta T_1",
     "ΔT_2": r"\Delta T_2",
     "ΔT_c": r"\Delta T_c",
+    "ΔT_i": r"\Delta T_i",
     "ΔT_m": r"\Delta T_m",
     "ΔT_s": r"\Delta T_s",
     "ΔV_0": r"\Delta V_0",
@@ -7924,10 +8157,13 @@ FOUNDATION_SYMBOLS = {
     "Δ_a": r"\Delta_a",
     "Δ_b": r"\Delta_b",
     "Δ_d": r"\Delta_d",
+    "Δ_i": r"\Delta_i",
     "Δ_r": r"\Delta_r",
     "Δ_s": r"\Delta_s",
     "Δ_zs": r"\Delta_{zs}",
     "Δd_i": r"\Delta d_i",
+    "Δf": r"\Delta f",
+    "Δf'": r"\Delta f'",
     "Δf_b": r"\Delta f_b",
     "Δf_d": r"\Delta f_d",
     "Δf_v": r"\Delta f_v",
@@ -7939,7 +8175,10 @@ FOUNDATION_SYMBOLS = {
     "Δp_i": r"\Delta p_i",
     "Δs": r"\Delta s",
     "Δs_a": r"\Delta s_a",
+    "Δs_lim": r"\Delta s_{lim}",
+    "Δt_x": r"\Delta t_x",
     "Δw_1": r"\Delta w_1",
+    "Δx": r"\Delta x",
     "Δz": r"\Delta z",
     "Δκ": r"\Delta \kappa",
     "Δσ_e": r"\Delta \sigma_e",
@@ -7952,6 +8191,7 @@ FOUNDATION_SYMBOLS = {
     "ΣG_g": r"\Sigma G_g",
     "ΣK_x": r"\Sigma K_x",
     "ΣK_y": r"\Sigma K_y",
+    "ΣT_m": r"\Sigma T_m",
     "α": r"\alpha",
     "α_0": r"\alpha_0",
     "α_1": r"\alpha_1",
@@ -7967,6 +8207,7 @@ FOUNDATION_SYMBOLS = {
     "α_d": r"\alpha_d",
     "α_e": r"\alpha_e",
     "α_f": r"\alpha_f",
+    "α_f·f_a": r"\alpha_{f·f_a}",
     "α_h": r"\alpha_h",
     "α_i": r"\alpha_i",
     "α_m": r"\alpha_m",
@@ -7991,6 +8232,7 @@ FOUNDATION_SYMBOLS = {
     "β_1y": r"\beta_{1y}",
     "β_c": r"\beta_c",
     "β_cor": r"\beta_{cor}",
+    "β_d": r"\beta_d",
     "β_e": r"\beta_e",
     "β_gz": r"\beta_{gz}",
     "β_h": r"\beta_h",
@@ -8011,6 +8253,8 @@ FOUNDATION_SYMBOLS = {
     "γ": r"\gamma",
     "γ'": r"\gamma '",
     "γ_0": r"\gamma_0",
+    "γ_1": r"\gamma_1",
+    "γ_2": r"\gamma_2",
     "γ_E": r"\gamma_E",
     "γ_F": r"\gamma_F",
     "γ_G": r"\gamma_G",
@@ -8043,6 +8287,7 @@ FOUNDATION_SYMBOLS = {
     "γ_Ω": r"\gamma_Ω",
     "γ_φ": r"\gamma_{\varphi}",
     "δ": r"\delta",
+    "δ_0": r"\delta_0",
     "δ_1": r"\delta_1",
     "δ_10": r"\delta_{10}",
     "δ_1h": r"\delta_{1h}",

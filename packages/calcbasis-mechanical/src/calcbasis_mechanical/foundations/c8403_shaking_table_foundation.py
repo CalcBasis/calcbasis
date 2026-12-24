@@ -67,6 +67,8 @@ register(
         version="1.0.0",
         summary="Checks the block below a hydraulic or an electrodynamic vibration test table: its weight against the exciting force, its thickness and the ratios of its sides, to GB 50040-2020, chapter 9.",
         keywords=(
+            "振动台下面的混凝土块",
+            "block below a shaking table",
             "shaking table",
             "vibration test table",
             "shaker foundation",

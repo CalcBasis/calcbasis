@@ -149,6 +149,9 @@ register(
         version="1.0.0",
         summary="Design thaw depth and least depth of a footing in permafrost, and the settlement when the frozen soil below a footing thaws, layer by layer with the ice in it, to JGJ 118-2011, 5.2 and 6.3.",
         keywords=(
+            "冻土上的暖房子",
+            "房子 冻土 沉降",
+            "warm house sinks into frozen ground",
             "permafrost",
             "thaw depth",
             "thaw settlement",

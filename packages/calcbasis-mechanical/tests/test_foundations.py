@@ -1613,7 +1613,7 @@ def test_tie_beam_without_load_leaves_equal_piers_under_equal_push_with_equal_mo
         "horizontal_1": q(40.0, "kN"),
         "horizontal_2": q(40.0, "kN"),
         "tie_beam": "yes",
-        "span": q(5.0, "m"),
+        "column_spacing": q(5.0, "m"),
         "pier_side": q(600.0, "mm"),
         "pier_width": q(600.0, "mm"),
         "beam_height": q(500.0, "mm"),
@@ -1776,3 +1776,54 @@ def test_echo_time_and_frequency_step_give_the_same_depth():
     time = out("C-6905", wave_speed=speed, defect_time=q(5.0, "ms"))
     step = out("C-6905", wave_speed=speed, defect_frequency_step=q(200.0, "Hz"))
     assert time["defect_depth"] == pytest.approx(step["defect_depth"], rel=1e-9)
+
+
+def test_mill_and_frozen_footing_share_the_pressure_below_a_base():
+    mill = out(
+        "C-8402",
+        media_weight=q(800.0, "kN"),
+        bearing_height=q(7.0, "m"),
+        weight=q(6000.0, "kN"),
+        base_width=q(6.0, "m"),
+        base_length=q(10.0, "m"),
+    )
+    footing = out(
+        "C-9207",
+        load=q(6000.0, "kN"),
+        moment=q(840.0, "kN*m"),
+        base_width=q(10.0, "m"),
+        base_length=q(6.0, "m"),
+        allowed_pressure=q(200.0, "kPa"),
+    )
+    assert mill["largest_pressure"] == pytest.approx(footing["largest_pressure"], rel=1e-9)
+    assert mill["smallest_pressure"] == pytest.approx(footing["smallest_pressure"], rel=1e-9)
+
+
+def test_slow_motor_moves_the_frame_like_a_steady_force():
+    frames = [
+        {
+            "beam_inertia": q(0.05, "m**4"),
+            "column_inertia": q(0.02, "m**4"),
+            "column_height": q(6.0, "m"),
+            "column_spacing": q(5.0, "m"),
+            "distance": q(x, "m"),
+        }
+        for x in (4.0, -4.0)
+    ]
+    result = out(
+        "C-8207",
+        force=q(10.0, "kN"),
+        speed=q(1.0, "rpm"),
+        frames=frames,
+        elastic_modulus=q(30000.0, "MPa"),
+        sliding_stiffness=q(8e5, "kN/m"),
+        rocking_stiffness=q(9e6, "kN*m"),
+        total_height=q(7.0, "m"),
+        machine_mass=q(20.0, "t"),
+        slab_mass=q(60.0, "t"),
+        column_mass=q(30.0, "t"),
+        slab_length=q(8.0, "m"),
+        control_distance=q(4.0, "m"),
+    )
+    steady = 10.0 / result["total_stiffness"]
+    assert result["slab_displacement"] == pytest.approx(steady * 1e6, rel=1e-3)

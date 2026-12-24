@@ -61,6 +61,8 @@ register(
         version="1.0.0",
         summary="Side and tip resistance of a drilled displacement pile in sand and gravel from SPT blow counts or cone resistance, by the method of NeSmith in FHWA GEC 8, 5.4.2.",
         keywords=(
+            "把土挤开的螺旋桩",
+            "screw pile that pushes the soil aside",
             "drilled displacement pile",
             "screw pile",
             "auger pressure grouted displacement",

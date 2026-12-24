@@ -70,6 +70,8 @@ register(
         version="1.0.0",
         summary="Checks if a combined foundation for two or three reciprocating machines of the same kind may be calculated as one rigid block, from the thickness of the base slab, the gap and the frequency, and adds up the vibration of the machines, to GB 50040-2020, 5.2.6 and 5.2.7.",
         keywords=(
+            "两台压缩机放在一块底板上",
+            "two compressors on one slab",
             "combined foundation",
             "several machines",
             "common base slab",

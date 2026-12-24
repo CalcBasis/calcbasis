@@ -47,6 +47,9 @@ register(
         version="1.0.0",
         summary="Mean ground pressure below a crusher with the vibration load, and the least thickness of the walls, the top slab and the raft of a wall foundation, to GB 50040-2020, 8.1.",
         keywords=(
+            "碎石机 墙厚",
+            "破碎机下面的墙",
+            "walls below a stone crusher",
             "crusher foundation",
             "jaw crusher",
             "hammer crusher",

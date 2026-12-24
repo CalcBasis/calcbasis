@@ -65,6 +65,9 @@ register(
         version="1.0.0",
         summary="Ultimate capacity of a pile from a test with a load cell in the shaft, in compression or in tension, and one point of the equivalent curve at the pile head, to JGJ/T 403-2017.",
         keywords=(
+            "荷载箱放在桩里",
+            "荷载箱 承载力",
+            "test a pile with a jack inside it",
             "bidirectional load test",
             "self-balanced test",
             "Osterberg cell",
