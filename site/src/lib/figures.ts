@@ -4274,7 +4274,7 @@ export const FIGURES: Record<string, FigureSpec> = {
   },
   'mechanical/K-1204': {
     figure: 'crane-load-swing', title: 'Load that lags behind the trolley',
-    labels: { dv: 'Δv', l: 'l', b: 'β_max', x: 'x_max', mQ: 'm_Q' },
+    labels: { dv: 'Δ v', l: 'l', b: 'β_max', x: 'x_max', mQ: 'm_Q' },
     caption: 'While the trolley speeds up, the load stays behind. Afterwards it swings on to both sides.',
   },
   'mechanical/K-1205': {
