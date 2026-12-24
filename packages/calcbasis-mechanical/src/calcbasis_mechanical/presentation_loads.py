@@ -4960,7 +4960,7 @@ LOADS = {
         "featured_case": "L-8008-V1",
         "guidance": (
             "Use this to check saturated sand and silt for liquefaction by the standard penetration test and "
-            "to grade a borehole by its liquefaction index. Give each SPT point with the thickness and mid- "
+            "to grade a borehole by its liquefaction index. Give each SPT point with the thickness and mid-"
             "depth of the soil it represents."
         ),
         "formulas_latex": [

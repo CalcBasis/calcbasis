@@ -1,0 +1,304 @@
+calculation: mechanical/K-7008
+cases:
+- id: K-7008-V1
+  title: Travelling jib crane
+  kind: cross_check
+  source: Moments of the factored loads of table 21 about both edges in the script of this page.
+  inputs:
+    crane_mass:
+      value: 120.0
+      unit: t
+    front_arm:
+      value: 3.2
+      unit: m
+    rear_arm:
+      value: 2.0
+      unit: m
+    load_mass:
+      value: 10.0
+      unit: t
+    load_arm:
+      value: 17.0
+      unit: m
+    loaded_inertia_moment:
+      value: 280.0
+      unit: kN*m
+    empty_inertia_moment:
+      value: 150.0
+      unit: kN*m
+    service_wind_moment:
+      value: 350.0
+      unit: kN*m
+    storm_wind_moment:
+      value: 1500.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 76.4953441
+        unit: percent
+        rel_tol: 1.0e-06
+      governing:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      front_moment:
+        value: 3765.7536
+        unit: kN*m
+        rel_tol: 1.0e-06
+      rear_moment:
+        value: 2353.596
+        unit: kN*m
+        rel_tol: 1.0e-06
+      largest_load:
+        value: 13.9328052
+        unit: t
+        rel_tol: 1.0e-08
+      static_utilization:
+        value: 66.40625
+        unit: percent
+        rel_tol: 1.0e-06
+      loaded_utilization:
+        value: 76.4953441
+        unit: percent
+        rel_tol: 1.0e-06
+      empty_utilization:
+        value: 30.4940878
+        unit: percent
+        rel_tol: 1.0e-06
+      storm_utilization:
+        value: 70.1054896
+        unit: percent
+        rel_tol: 1.0e-06
+      sling_utilization:
+        value: 48.9940878
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-7008-V2
+  title: Storm on the short side
+  kind: cross_check
+  source: Moments of the factored loads of table 21 about both edges in the script of this page.
+  inputs:
+    crane_mass:
+      value: 120.0
+      unit: t
+    front_arm:
+      value: 3.2
+      unit: m
+    rear_arm:
+      value: 1.4
+      unit: m
+    load_mass:
+      value: 10.0
+      unit: t
+    load_arm:
+      value: 17.0
+      unit: m
+    loaded_inertia_moment:
+      value: 280.0
+      unit: kN*m
+    empty_inertia_moment:
+      value: 150.0
+      unit: kN*m
+    service_wind_moment:
+      value: 350.0
+      unit: kN*m
+    storm_wind_moment:
+      value: 1700.0
+      unit: kN*m
+  expect:
+    warnings:
+    - not_stable
+    results:
+      utilization:
+        value: 113.504126
+        unit: percent
+        rel_tol: 1.0e-06
+      governing:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      front_moment:
+        value: 3765.7536
+        unit: kN*m
+        rel_tol: 1.0e-06
+      rear_moment:
+        value: 1647.5172
+        unit: kN*m
+        rel_tol: 1.0e-06
+      largest_load:
+        value: 13.9328052
+        unit: t
+        rel_tol: 1.0e-08
+      static_utilization:
+        value: 66.40625
+        unit: percent
+        rel_tol: 1.0e-06
+      loaded_utilization:
+        value: 76.4953441
+        unit: percent
+        rel_tol: 1.0e-06
+      empty_utilization:
+        value: 43.2058397
+        unit: percent
+        rel_tol: 1.0e-06
+      storm_utilization:
+        value: 113.504126
+        unit: percent
+        rel_tol: 1.0e-06
+      sling_utilization:
+        value: 68.9201254
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-7008-V3
+  title: Long reach with a small load
+  kind: cross_check
+  source: Moments of the factored loads of table 21 about both edges in the script of this page.
+  inputs:
+    crane_mass:
+      value: 120.0
+      unit: t
+    front_arm:
+      value: 3.2
+      unit: m
+    rear_arm:
+      value: 2.6
+      unit: m
+    load_mass:
+      value: 4.0
+      unit: t
+    load_arm:
+      value: 48.0
+      unit: m
+    loaded_inertia_moment:
+      value: 280.0
+      unit: kN*m
+    empty_inertia_moment:
+      value: 150.0
+      unit: kN*m
+    service_wind_moment:
+      value: 350.0
+      unit: kN*m
+    storm_wind_moment:
+      value: 1500.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 84.2297191
+        unit: percent
+        rel_tol: 1.0e-06
+      governing:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      front_moment:
+        value: 3765.7536
+        unit: kN*m
+        rel_tol: 1.0e-06
+      rear_moment:
+        value: 3059.6748
+        unit: kN*m
+        rel_tol: 1.0e-06
+      largest_load:
+        value: 4.93453516
+        unit: t
+        rel_tol: 1.0e-08
+      static_utilization:
+        value: 75.0
+        unit: percent
+        rel_tol: 1.0e-06
+      loaded_utilization:
+        value: 84.2297191
+        unit: percent
+        rel_tol: 1.0e-06
+      empty_utilization:
+        value: 23.2390419
+        unit: percent
+        rel_tol: 1.0e-06
+      storm_utilization:
+        value: 53.9272997
+        unit: percent
+        rel_tol: 1.0e-06
+      sling_utilization:
+        value: 37.0339137
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-7008-B1
+  title: Static check just met
+  kind: boundary
+  source: 1.5·20 t·12.8 m equals 120 t·3.2 m, and without wind and inertia the static check counts.
+  inputs:
+    crane_mass:
+      value: 120.0
+      unit: t
+    front_arm:
+      value: 3.2
+      unit: m
+    rear_arm:
+      value: 3.2
+      unit: m
+    load_mass:
+      value: 20.0
+      unit: t
+    load_arm:
+      value: 12.8
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      static_utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_load:
+        value: 20.0
+        unit: t
+        rel_tol: 1.0e-06
+      storm_utilization:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+- id: K-7008-R1
+  title: Crane without mass
+  kind: reject
+  source: The crane mass must be above zero.
+  inputs:
+    crane_mass:
+      value: 0.0
+      unit: t
+    front_arm:
+      value: 3.2
+      unit: m
+    rear_arm:
+      value: 2.0
+      unit: m
+    load_mass:
+      value: 10.0
+      unit: t
+    load_arm:
+      value: 17.0
+      unit: m
+    loaded_inertia_moment:
+      value: 280.0
+      unit: kN*m
+    empty_inertia_moment:
+      value: 150.0
+      unit: kN*m
+    service_wind_moment:
+      value: 350.0
+      unit: kN*m
+    storm_wind_moment:
+      value: 1500.0
+      unit: kN*m
+  expect_error: out_of_scope

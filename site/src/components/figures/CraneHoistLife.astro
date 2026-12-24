@@ -1,0 +1,12 @@
+---
+/** Used life of a hoist over the years. Slots: S, D, Dr, t. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 268" role="img" aria-label="Used hours of a hoist grow year by year until they reach the design life.">
+  <Defs />
+  <path d="M60 20 V240 H410" fill="none" stroke="#14232b" stroke-width="2" /><path d="M60 240 L120 214 L190 196 L250 142" fill="none" stroke="#14232b" stroke-width="3" /><path d="M250.0 142.0 L382.0 60.0" fill="none" stroke="#14232b" stroke-width="2.4" stroke-dasharray="6 4"/><path d="M60.0 60.0 L400.0 60.0" fill="none" stroke="#b93a0a" stroke-width="2" /><circle cx="120" cy="214" r="4" fill="#ffffff" stroke="#14232b" stroke-width="2" /><circle cx="190" cy="196" r="4" fill="#ffffff" stroke="#14232b" stroke-width="2" /><circle cx="250" cy="142" r="5" fill="#ffffff" stroke="#14232b" stroke-width="2" />  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M250 148 V240 M250 142 H300 M382 60 V240" stroke-dasharray="4 4" /><line x1="292" y1="64" x2="292" y2="140" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="236" y1="146" x2="236" y2="238" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="252" y1="226" x2="380" y2="226" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.S} x={220} y={230} /><Sym s={l.Dr} x={298} y={88} /><Sym s={l.Y} x={312} y={218} /></g><g class="sym load"><Sym s={l.D} x={40} y={64} /></g><g class="note"><text x="70" y="34" text-anchor="start">hours at full load</text><text x="406" y="258" text-anchor="end">years</text><text x="250" y="258" text-anchor="middle">today</text><text x="290" y="52" text-anchor="start">assessment due</text></g>
+</svg>
