@@ -113,8 +113,7 @@ ALUMINIUM_GROUPS = {
         "name": "Aluminium: bridges, decks and walkways",
         "name_zh": "铝合金桥梁、桥面与走道",
         "description": (
-            "Aluminium footbridges, hollow deck panels, wheel loads, gratings, ladders and vibration from "
-            "walking."
+            "Aluminium footbridges, hollow deck panels, wheel loads, gratings, ladders and vibration from walking."
         ),
     },
 }
@@ -4249,7 +4248,7 @@ ALUMINIUM = {
     },
     "mechanical/A-9605": {
         "group": "aluminium-decks",
-        "slug": "a-9605-grating",
+        "slug": "a-9605-bar-grating",
         "featured_case": "A-9605-V1",
         "guidance": (
             "Use this for aluminium gratings, walkway planks and platform decking. Enter the values of one "

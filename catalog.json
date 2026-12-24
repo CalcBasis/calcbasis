@@ -557,6 +557,11 @@
       "name_zh": "铝合金模板与临时结构",
       "description": "Aluminium formwork: panels, corner forms, walers, ties, deflection limits and overall stability, and trusses for stages and exhibitions."
     },
+    "aluminium-decks": {
+      "name": "Aluminium: bridges, decks and walkways",
+      "name_zh": "铝合金桥梁、桥面与走道",
+      "description": "Aluminium footbridges, hollow deck panels, wheel loads, gratings, ladders and vibration from walking."
+    },
     "crane-loads": {
       "name": "Crane duty and loads",
       "name_zh": "起重机工作级别与载荷",
@@ -724,7 +729,7 @@
     }
   },
   "counts": {
-    "available": 2810,
+    "available": 2824,
     "hosted": 415,
     "planned": 0
   },
@@ -4672,6 +4677,286 @@
         }
       ],
       "featured_case": "A-1302-V1"
+    },
+    {
+      "id": "mechanical/A-1303",
+      "name": "Aluminium stress-strain models with lines or a smooth curve (EN 1999-1-1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Stress at a given strain by the material models of annex E of Eurocode 9, with two lines, three lines or a smooth curve, for frame and finite element analysis.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "model",
+          "description": "bilinear: two lines; trilinear: three lines; continuous: smooth curve in three regions.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "bilinear",
+            "trilinear",
+            "continuous"
+          ]
+        },
+        {
+          "name": "strain",
+          "description": "Total strain at which the stress is needed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ε",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varepsilon"
+        },
+        {
+          "name": "proof_strength",
+          "description": "0.2 % proof strength, characteristic value.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_o",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{o}"
+        },
+        {
+          "name": "ultimate_strength",
+          "description": "Tensile strength, characteristic value.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_u",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_u"
+        },
+        {
+          "name": "ultimate_strain",
+          "description": "Strain at rupture ε_u. Without a value the estimate of clause E.3 is used, which is an upper bound.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ε_u",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.6,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varepsilon_u"
+        },
+        {
+          "name": "proportional_limit",
+          "description": "Three lines only: 0.01 % proof strength.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_0.01",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{0.01}"
+        },
+        {
+          "name": "hardening",
+          "description": "no for a flat line after the proof strength.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "yes",
+            "no"
+          ],
+          "default": {
+            "value": "yes",
+            "reason": "Aluminium hardens; the flat line is the simpler, safe choice."
+          }
+        },
+        {
+          "name": "youngs_modulus",
+          "description": "Elastic modulus of the aluminium.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 70000.0,
+            "reason": "Value of GB 50429 and EN 1999-1-1 for all wrought alloys.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stress",
+          "description": "Stress at this strain.",
+          "unit": "MPa",
+          "symbol": "σ",
+          "symbol_latex": "\\sigma"
+        },
+        {
+          "name": "secant_modulus",
+          "description": "Stress over strain.",
+          "unit": "MPa",
+          "symbol": "E_s",
+          "symbol_latex": "E_s"
+        },
+        {
+          "name": "strain_limit",
+          "description": "Largest strain of the model.",
+          "unit": "1",
+          "symbol": "ε_max",
+          "symbol_latex": "\\varepsilon_{max}"
+        },
+        {
+          "name": "strain_ratio",
+          "description": "Strain over the largest strain.",
+          "unit": "1",
+          "symbol": "r_ε",
+          "symbol_latex": "r_{\\varepsilon}"
+        },
+        {
+          "name": "first_modulus",
+          "description": "Slope of the second line.",
+          "unit": "MPa",
+          "symbol": "E_1",
+          "symbol_latex": "E_{1}"
+        },
+        {
+          "name": "second_modulus",
+          "description": "Slope of the third line.",
+          "unit": "MPa",
+          "symbol": "E_2",
+          "symbol_latex": "E_2"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "ultimate_strain_used",
+          "description": "Strain at rupture used.",
+          "unit": "1",
+          "symbol": "ε_u'",
+          "symbol_latex": "\\varepsilon_{u'}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "ε_max = 0.5·ε_u; without a value ε_u = 0.30 − 0.22·f_o/(400 MPa), at least 0.08",
+          "latex": "\\varepsilon_{max} = 0.5 \\varepsilon_u; \\quad \\varepsilon_u = 0.30 - 0.22 \\frac{f_o}{400} \\ge 0.08 \\text{ if not given}"
+        },
+        {
+          "text": "two lines: E up to f_o, then E_1 = (f_u − f_o)/(ε_max − f_o/E)",
+          "latex": "\\text{two lines: } E_1 = \\frac{f_u - f_o}{\\varepsilon_{max} - f_o / E}"
+        },
+        {
+          "text": "three lines: E up to f_0.01, then E_1 = (f_o − f_0.01)/(ε_e − f_0.01/E)",
+          "latex": "\\text{three lines: } E_1 = \\frac{f_o - f_{0.01}}{\\varepsilon_e - f_{0.01} / E}"
+        },
+        {
+          "text": "ε_e = f_o/E + 0.002, then E_2 = (f_u − f_o)/(ε_max − ε_e)",
+          "latex": "\\varepsilon_e = \\frac{f_o}{E} + 0.002, \\quad E_2 = \\frac{f_u - f_o}{\\varepsilon_{max} - \\varepsilon_e}"
+        },
+        {
+          "text": "no hardening: the last line is flat at f_o",
+          "latex": "\\text{no hardening: } \\sigma = f_o \\text{ on the last line}"
+        },
+        {
+          "text": "smooth, x = ε·E/f_o ≤ 0.5: σ = E·ε",
+          "latex": "x = \\frac{\\varepsilon E}{f_o} \\le 0.5: \\; \\sigma = E \\varepsilon"
+        },
+        {
+          "text": "0.5 < x ≤ 1.5: σ = f_o·(−0.2 + 1.85·x − x² + 0.2·x³)",
+          "latex": "0.5 < x \\le 1.5: \\; \\sigma = f_o (-0.2 + 1.85 x - x^2 + 0.2 x^3)"
+        },
+        {
+          "text": "x > 1.5: σ = f_o·(f_u/f_o − 1.5·(f_u/f_o − 1)/x)",
+          "latex": "x > 1.5: \\; \\sigma = f_o \\left[ \\frac{f_u}{f_o} - \\frac{1.5}{x} \\left( \\frac{f_u}{f_o} - 1 \\right) \\right]"
+        }
+      ],
+      "assumptions": [
+        "The curve is the same in tension and compression.",
+        "The code leaves open the strain at f_o in the model with three lines. It is taken from the meaning of the 0.2 % proof strength."
+      ],
+      "limitations": [
+        "Based on EN 1999-1-1:2007 with amendment A1:2009. A newer edition (EN 1999-1-1:2023) exists, and national annexes may change the partial factors. Check which edition applies to your project.",
+        "The strain at rupture from clause E.3 must not be used to judge the ductility of an alloy.",
+        "Stresses are characteristic values without partial factors.",
+        "Soft zones at welds need a curve of their own."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1999-1-1:2007+A1:2009, Eurocode 9: Design of aluminium structures, general structural rules",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "Annex E, E.2.1, E.2.2.1 and E.3",
+          "note": "Piecewise linear and continuous models. Method cited; text not reproduced. Read from page images of a public online copy on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/A-1302",
+        "mechanical/A-1304",
+        "mechanical/A-3105"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 6,
+          "reject": 3
+        },
+        "file": "validation/mechanical/A-1303.yaml"
+      },
+      "name_zh": "铝合金双折线、三折线与光滑应力应变模型（EN 1999-1-1）",
+      "keywords": [
+        "bilinear stress strain model aluminium Eurocode 9",
+        "trilinear aluminum material model annex E",
+        "elastic hardening modulus aluminium finite element",
+        "铝合金 双线性 三折线 本构模型",
+        "EN 1999 附录 E 应力应变 硬化模量",
+        "aluminium bilinear trilinear material model annex E",
+        "铝合金双折线三折线本构模型"
+      ],
+      "group": "aluminium-basis",
+      "slug": "a-1303-en-curve-models",
+      "guidance": "Use this to feed a frame or finite element program with a simple aluminium material. Two lines are enough for most frames; the smooth curve suits detailed models.",
+      "updated": "2026-12-24T00:22:55+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 560,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/560"
+            }
+          ]
+        }
+      ],
+      "featured_case": "A-1303-V1"
     },
     {
       "id": "mechanical/A-1304",
@@ -16057,6 +16342,208 @@
       "featured_case": "A-2205-V1"
     },
     {
+      "id": "mechanical/A-2206",
+      "name": "Buckling length of aluminium struts and columns (EN 1999-1-1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Buckling length factor for six end conditions by table 6.8 of Eurocode 9, with the buckling length and slenderness.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "ends",
+          "description": "Ends of the member. fixed_fixed: held and restrained in direction at both ends; fixed_pinned: direction restrained at one end; pinned_pinned: free to rotate; sway_fixed: held at one end, both ends restrained in direction; sway_partial: one end fixed, the other not held and only partly restrained in direction; cantilever: one end fixed, the other free.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "fixed_fixed",
+            "fixed_pinned",
+            "pinned_pinned",
+            "sway_fixed",
+            "sway_partial",
+            "cantilever"
+          ]
+        },
+        {
+          "name": "length",
+          "description": "Length between points of lateral support; for a cantilever its length.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "radius",
+          "description": "Radius of gyration of the gross section about the axis of buckling.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "i"
+        },
+        {
+          "name": "proof_strength",
+          "description": "0.2 % proof strength, characteristic value.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_o",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{o}"
+        },
+        {
+          "name": "area_ratio",
+          "description": "Effective over gross area; below 1 for class 4 sections (A-2201).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_eff/A",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Sections of class 1 to 3.",
+            "unit": "1"
+          },
+          "symbol_latex": "A_{\\mathrm{eff/A}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "length_factor",
+          "description": "Buckling length factor.",
+          "unit": "1",
+          "symbol": "k",
+          "symbol_latex": "k"
+        },
+        {
+          "name": "buckling_length",
+          "description": "Buckling length.",
+          "unit": "mm",
+          "symbol": "L_cr",
+          "symbol_latex": "L_{cr}"
+        },
+        {
+          "name": "slenderness",
+          "description": "Buckling length over radius of gyration.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "relative_slenderness",
+          "description": "Relative slenderness for the column curve (A-2202).",
+          "unit": "1",
+          "symbol": "λ_rel",
+          "symbol_latex": "\\lambda_{rel}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "k = 0.7 (fixed_fixed), 0.85 (fixed_pinned), 1.0 (pinned_pinned)",
+          "latex": "k = 0.7 \\text{ (fixed, fixed)}, \\; 0.85 \\text{ (fixed, pinned)}, \\; 1.0 \\text{ (pinned, pinned)}"
+        },
+        {
+          "text": "k = 1.25 (sway_fixed), 1.5 (sway_partial), 2.1 (cantilever)",
+          "latex": "k = 1.25 \\text{ (sway, fixed)}, \\; 1.5 \\text{ (sway, partly fixed)}, \\; 2.1 \\text{ (cantilever)}"
+        },
+        {
+          "text": "L_cr = k·L, λ = L_cr/i",
+          "latex": "L_{cr} = k L, \\quad \\lambda = \\frac{L_{cr}}{i}"
+        },
+        {
+          "text": "λ_rel = λ/π·√(A_eff/A·f_o/E)",
+          "latex": "\\bar{\\lambda} = \\frac{\\lambda}{\\pi} \\sqrt{\\frac{A_{eff}}{A} \\frac{f_o}{E}}"
+        }
+      ],
+      "assumptions": [
+        "The factors for fixed ends are larger than in theory, because real joints deform.",
+        "The member has the same section and the same force over its length."
+      ],
+      "limitations": [
+        "Based on EN 1999-1-1:2007 with amendment A1:2009. A newer edition (EN 1999-1-1:2023) exists, and national annexes may change the partial factors. Check which edition applies to your project.",
+        "Members of frames that can sway need the stiffness of the beams (A-4402) or a second-order analysis.",
+        "Twisting of open sections is a separate check (A-2204, A-2207)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1999-1-1:2007+A1:2009, Eurocode 9: Design of aluminium structures, general structural rules",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "6.3.1.3(2) and table 6.8",
+          "note": "Buckling length factors. Method cited; text not reproduced. Read from page images of a public online copy on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/A-2202",
+        "mechanical/A-2203",
+        "mechanical/A-2402"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 2
+        },
+        "file": "validation/mechanical/A-2206.yaml"
+      },
+      "name_zh": "欧标铝合金构件计算长度系数（EN 1999-1-1）",
+      "keywords": [
+        "buckling length factor k aluminium Eurocode 9",
+        "effective length aluminum column end conditions",
+        "EN 1999 table 6.8 k factor",
+        "铝合金 计算长度系数 欧标",
+        "欧标铝合金柱 端部约束 计算长度",
+        "aluminium column effective length factor k table 6.8",
+        "欧标铝合金计算长度系数"
+      ],
+      "group": "aluminium-members",
+      "slug": "a-2206-en-buckling-length",
+      "guidance": "Use this as the first step of a column check. Pick the end condition that the real joints can give, and choose the softer one if you are not sure.",
+      "updated": "2026-12-24T00:22:55+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 560,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/560"
+            }
+          ]
+        }
+      ],
+      "featured_case": "A-2206-V1"
+    },
+    {
       "id": "mechanical/A-2207",
       "name": "Torsional buckling slenderness of aluminium angles, tees and channels (EN 1999-1-1)",
       "version": "1.0.0",
@@ -19518,6 +20005,205 @@
         }
       ],
       "featured_case": "A-2502-V1"
+    },
+    {
+      "id": "mechanical/A-2503",
+      "name": "Connection spacing of closely spaced aluminium members (EN 1999-1-1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Largest distance between the packing plates, bolts or welds of double angles, double channels and star-shaped angles, so that Eurocode 9 lets them count as one member.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "arrangement",
+          "description": "side_by_side: parts in contact or joined through packing plates by bolts or welds; star: two angles corner to corner, joined by pairs of battens in two directions.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "side_by_side",
+            "star"
+          ]
+        },
+        {
+          "name": "minimum_radius",
+          "description": "Smallest radius of gyration of one part or one angle.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "i_min",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "i_{\\min}"
+        },
+        {
+          "name": "length",
+          "description": "Length of the member.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "spacing",
+          "description": "Actual distance between the centres of neighbouring connections.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "radius_0",
+          "description": "Star of unequal angles: radius of gyration of the pair about the 0-0 axis, parallel to the longer legs in figure 6.21.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "i_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "i_0"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "spacing_limit",
+          "description": "Largest distance between connections.",
+          "unit": "mm",
+          "symbol": "s_max",
+          "symbol_latex": "s_{\\max}"
+        },
+        {
+          "name": "spaces_needed",
+          "description": "Fewest equal spaces over the length.",
+          "unit": "1",
+          "symbol": "n",
+          "symbol_latex": "n"
+        },
+        {
+          "name": "even_spacing",
+          "description": "Distance between connections with that number of spaces.",
+          "unit": "mm",
+          "symbol": "s_n",
+          "symbol_latex": "s_{n}"
+        },
+        {
+          "name": "utilization",
+          "description": "Actual over largest distance; at most 1.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "radius_y",
+          "description": "Radius of gyration for buckling about the y axis.",
+          "unit": "mm",
+          "symbol": "i_y",
+          "symbol_latex": "i_y"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "s_max = 15·i_min (side_by_side), 70·i_min (star)",
+          "latex": "s_{max} = 15 i_{min} \\text{ (side by side)}, \\; 70 i_{min} \\text{ (star)}"
+        },
+        {
+          "text": "n = L/s_max, rounded up; s_n = L/n",
+          "latex": "n = \\left\\lceil \\frac{L}{s_{max}} \\right\\rceil, \\quad s_n = \\frac{L}{n}"
+        },
+        {
+          "text": "U = s/s_max",
+          "latex": "U = \\frac{s}{s_{max}}"
+        },
+        {
+          "text": "star of unequal angles: i_y = 0.87·i_0",
+          "latex": "i_y = 0.87 i_0"
+        }
+      ],
+      "assumptions": [
+        "There is a connection at both ends of the member.",
+        "With U ≤ 1 the pair buckles as one member, and no extra slenderness for shear is needed."
+      ],
+      "limitations": [
+        "Based on EN 1999-1-1:2007 with amendment A1:2009. A newer edition (EN 1999-1-1:2023) exists, and national annexes may change the partial factors. Check which edition applies to your project.",
+        "The connections must still carry the shear force of a battened member (A-2502).",
+        "This does not check the strength of the member: go on with A-2203."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1999-1-1:2007+A1:2009, Eurocode 9: Design of aluminium structures, general structural rules",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "6.4.4 and table 6.10",
+          "note": "Closely spaced built-up members. Method cited; text not reproduced. Read from page images of a public online copy on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/A-2502",
+        "mechanical/A-2203",
+        "mechanical/A-2501"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/A-2503.yaml"
+      },
+      "name_zh": "铝合金双角铝填板与星形缀板间距（EN 1999-1-1）",
+      "keywords": [
+        "closely spaced built-up aluminium members Eurocode 9",
+        "double angle packing plate spacing aluminum strut",
+        "star battened angles 70 i min EN 1999",
+        "铝合金 双角钢 填板间距 欧标",
+        "欧标铝合金 紧靠组合构件 连接间距",
+        "aluminium double angle star angles connection spacing",
+        "铝合金双角铝填板间距"
+      ],
+      "group": "aluminium-members",
+      "slug": "a-2503-en-close-members",
+      "guidance": "Use this for struts made of two angles or channels. With connections this close the pair is checked as one member, without the extra slenderness of battened columns.",
+      "updated": "2026-12-24T00:22:55+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 560,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/560"
+            }
+          ]
+        }
+      ],
+      "featured_case": "A-2503-V1"
     },
     {
       "id": "mechanical/A-2504",
@@ -29426,6 +30112,362 @@
       "featured_case": "A-3704-V1"
     },
     {
+      "id": "mechanical/A-3705",
+      "name": "Natural frequency and walking vibration of aluminium beams",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "First natural frequency of an aluminium beam with and without people on it, the step rate that can excite it, and the acceleration at resonance.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "support",
+          "description": "Supports of the beam.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "pinned_pinned",
+            "fixed_pinned",
+            "fixed_fixed",
+            "cantilever"
+          ],
+          "default": {
+            "value": "pinned_pinned",
+            "reason": "Single span on two supports."
+          }
+        },
+        {
+          "name": "span",
+          "description": "Span or length of the cantilever.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "inertia",
+          "description": "Second moment of area of one beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I"
+        },
+        {
+          "name": "mass",
+          "description": "Mass per length that one beam always carries, with its own.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m",
+          "unit": "kg/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "people_mass",
+          "description": "Mass per length of the people on it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_p",
+          "unit": "kg/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kg/m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Empty deck.",
+            "unit": "kg/m"
+          },
+          "symbol_latex": "m_p"
+        },
+        {
+          "name": "damping",
+          "description": "Damping ratio of the structure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ζ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.3,
+            "unit": "1"
+          },
+          "symbol_latex": "\\zeta"
+        },
+        {
+          "name": "force_amplitude",
+          "description": "Amplitude of the harmonic of the walking force that meets the natural frequency, acting where the mode is largest.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_h",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N"
+          },
+          "symbol_latex": "F_h"
+        },
+        {
+          "name": "slowest_step",
+          "description": "Slowest step rate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_1",
+          "unit": "Hz",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "Hz"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Range for walking in EN 1991-2, 5.7.",
+            "unit": "Hz"
+          },
+          "symbol_latex": "f_{1}"
+        },
+        {
+          "name": "fastest_step",
+          "description": "Fastest step rate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_2",
+          "unit": "Hz",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "Hz"
+          },
+          "default": {
+            "value": 3.0,
+            "reason": "Range for walking in EN 1991-2, 5.7.",
+            "unit": "Hz"
+          },
+          "symbol_latex": "f_2"
+        },
+        {
+          "name": "frequency_limit",
+          "description": "Lowest natural frequency wanted.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_min",
+          "unit": "Hz",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "Hz"
+          },
+          "symbol_latex": "f_{min}"
+        },
+        {
+          "name": "acceleration_limit",
+          "description": "Largest acceleration allowed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a_lim",
+          "unit": "m/s**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s**2"
+          },
+          "symbol_latex": "a_{lim}"
+        },
+        {
+          "name": "youngs_modulus",
+          "description": "Elastic modulus of the aluminium.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 70000.0,
+            "reason": "Value of GB 50429 and EN 1999-1-1 for all wrought alloys.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "frequency",
+          "description": "Natural frequency without people.",
+          "unit": "Hz",
+          "symbol": "f",
+          "symbol_latex": "f"
+        },
+        {
+          "name": "frequency_loaded",
+          "description": "Natural frequency with people.",
+          "unit": "Hz",
+          "symbol": "f_p",
+          "symbol_latex": "f_p"
+        },
+        {
+          "name": "harmonic",
+          "description": "Lowest harmonic of walking that can reach f.",
+          "unit": "1",
+          "symbol": "h",
+          "symbol_latex": "h"
+        },
+        {
+          "name": "critical_step_rate",
+          "description": "Step rate whose harmonic h meets f.",
+          "unit": "Hz",
+          "symbol": "f_s",
+          "symbol_latex": "f_s"
+        },
+        {
+          "name": "modal_mass",
+          "description": "Mass that moves in the first mode.",
+          "unit": "kg",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "acceleration",
+          "description": "Peak acceleration at resonance.",
+          "unit": "m/s**2",
+          "symbol": "a",
+          "symbol_latex": "a"
+        },
+        {
+          "name": "inertia_needed",
+          "description": "Second moment of area needed for f_min.",
+          "unit": "mm**4",
+          "symbol": "I_req",
+          "symbol_latex": "I_{req}"
+        },
+        {
+          "name": "utilization",
+          "description": "Largest utilization; at most 1.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "f = β²/(2·π·L²)·√(E·I/m), f_p likewise with m + m_p",
+          "latex": "f = \\frac{\\beta^2}{2 \\pi L^2} \\sqrt{\\frac{E I}{m}}, \\quad f_p = \\frac{\\beta^2}{2 \\pi L^2} \\sqrt{\\frac{E I}{m + m_p}}"
+        },
+        {
+          "text": "β = π (pinned), 3.9266 (fixed and pinned), 4.7300 (fixed), 1.8751 (cantilever)",
+          "latex": "\\beta = \\pi \\text{ (pinned)}, \\; 3.9266 \\text{ (fixed, pinned)}, \\; 4.7300 \\text{ (fixed)}, \\; 1.8751 \\text{ (cantilever)}"
+        },
+        {
+          "text": "h = f/f_2, rounded up, at least 1; f_s = f/h",
+          "latex": "h = \\left\\lceil \\frac{f}{f_2} \\right\\rceil \\ge 1, \\quad f_s = \\frac{f}{h}"
+        },
+        {
+          "text": "M = μ·m·L; μ = 0.5, 0.4390, 0.3965, 0.25 in the same order",
+          "latex": "M = \\mu m L, \\quad \\mu = 0.5, \\; 0.4390, \\; 0.3965, \\; 0.25"
+        },
+        {
+          "text": "a = F_h/(2·ζ·M)",
+          "latex": "a = \\frac{F_h}{2 \\zeta M}"
+        },
+        {
+          "text": "I_req = I·(f_min/f)²",
+          "latex": "I_{req} = I \\left( \\frac{f_{min}}{f} \\right)^2"
+        },
+        {
+          "text": "U = max(f_min/f, a/a_lim)",
+          "latex": "U = \\max \\left( \\frac{f_{min}}{f}, \\frac{a}{a_{lim}} \\right)"
+        }
+      ],
+      "assumptions": [
+        "The beam has the same section and mass over its length.",
+        "The walker stays where the mode is largest until the vibration is fully built up. This is on the safe side for a single person who walks across."
+      ],
+      "limitations": [
+        "Aluminium decks are light: a few people change the frequency and can shake the deck.",
+        "Groups in step, jumping and sideways motion are not covered. For footbridges see G-8111.",
+        "Floors with beams and girders are softer than one beam (G-8101)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Euler-Bernoulli beam and single-mode resonance (own derivation)",
+          "license_status": "own_derivation",
+          "note": "The roots β solve the frequency equations of the uniform beam; the mass shares are the integrals of the squared mode shapes with a largest value of 1. Resonance of one mode under a harmonic force gives a = F/(2·ζ·M). The clause on vibration, EN 1999-1-1 7.2.3, leaves the limits to the project."
+        }
+      ],
+      "related": [
+        "mechanical/G-8101",
+        "mechanical/G-8111",
+        "mechanical/A-3704"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 3,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/A-3705.yaml"
+      },
+      "name_zh": "铝合金梁自振与行走加速度",
+      "keywords": [
+        "natural frequency aluminium beam walkway",
+        "walking vibration aluminum platform resonance",
+        "aluminium beam acceleration people damping",
+        "铝合金梁 自振 行走共振",
+        "铝平台 走道 振动 加速度",
+        "aluminium beam natural frequency walking acceleration",
+        "铝合金梁自振频率行走加速度"
+      ],
+      "group": "aluminium-decks",
+      "slug": "a-3705-beam-vibration",
+      "guidance": "Use this for walkways, platforms and stage beams of aluminium. They are light, so people can make them swing even when strength and deflection are fine.",
+      "updated": "2026-12-24T00:22:55+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 560,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/560"
+            }
+          ]
+        }
+      ],
+      "featured_case": "A-3705-V1"
+    },
+    {
       "id": "mechanical/A-4002",
       "name": "Aluminium member in compression and bending in one plane (GB 50429)",
       "version": "1.0.0",
@@ -36133,6 +37175,327 @@
       "featured_case": "A-5101-V1"
     },
     {
+      "id": "mechanical/A-5103",
+      "name": "Aluminium plating with many stiffeners in shear (EN 1999-1-1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Shear resistance of an aluminium plate with three or more parallel stiffeners by Eurocode 9: yielding, buckling between the stiffeners and buckling of the whole field.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shear",
+          "description": "Design shear force across the width b, at the end of the stiffeners.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V_Ed",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "V_{Ed}"
+        },
+        {
+          "name": "length",
+          "description": "Length of the stiffeners between cross supports.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "width",
+          "description": "Width across the stiffeners between held edges.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "pitch",
+          "description": "Distance between neighbouring stiffeners.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "inertia",
+          "description": "Second moment of area of the plate and all stiffeners over the width b, for bending out of the plane.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_y",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_y"
+        },
+        {
+          "name": "net_area",
+          "description": "Net area b·t less holes, with ρ_o in soft zones. Holes below 20 % of the area may be ignored.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_net",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{net}"
+        },
+        {
+          "name": "critical_stress",
+          "description": "Your own elastic shear buckling stress of the whole field, for example from A-5104. It helps if L is much larger than b.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "τ_cr,own",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\tau_{cr,own}"
+        },
+        {
+          "name": "proof_strength",
+          "description": "0.2 % proof strength, characteristic value.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_o",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{o}"
+        },
+        {
+          "name": "gamma_m1",
+          "description": "Partial factor for yielding and buckling.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M1",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.1,
+            "reason": "Recommended value; a national annex may set another.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{M1}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Load over resistance; at most 1.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "resistance",
+          "description": "Lowest resistance.",
+          "unit": "kN",
+          "symbol": "V_Rd",
+          "symbol_latex": "V_{Rd}"
+        },
+        {
+          "name": "yield_resistance",
+          "description": "Resistance to yielding.",
+          "unit": "kN",
+          "symbol": "V_y,Rd",
+          "symbol_latex": "V_{y,Rd}"
+        },
+        {
+          "name": "buckling_resistance",
+          "description": "Resistance to shear buckling.",
+          "unit": "kN",
+          "symbol": "V_b,Rd",
+          "symbol_latex": "V_{b,Rd}"
+        },
+        {
+          "name": "local_factor",
+          "description": "Factor for buckling between stiffeners.",
+          "unit": "1",
+          "symbol": "ρ_l",
+          "symbol_latex": "\\rho_l"
+        },
+        {
+          "name": "overall_factor",
+          "description": "Factor for buckling of the whole field.",
+          "unit": "1",
+          "symbol": "ρ_g",
+          "symbol_latex": "\\rho_g"
+        },
+        {
+          "name": "critical_shear_stress",
+          "description": "Elastic shear buckling stress of the whole field.",
+          "unit": "MPa",
+          "symbol": "τ_cr",
+          "symbol_latex": "\\tau_{cr}"
+        },
+        {
+          "name": "local_slenderness",
+          "description": "Slenderness of the plate between stiffeners.",
+          "unit": "1",
+          "symbol": "λ_l",
+          "symbol_latex": "\\lambda_l"
+        },
+        {
+          "name": "overall_slenderness",
+          "description": "Slenderness of the whole field.",
+          "unit": "1",
+          "symbol": "λ_g",
+          "symbol_latex": "\\lambda_g"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "V_y,Rd = A_net·f_o/(√3·γ_M1)",
+          "latex": "V_{y,Rd} = \\frac{A_{net} f_o}{\\sqrt{3} \\gamma_{M1}}"
+        },
+        {
+          "text": "B_y = E·t³/10.9, B_x = E·I_y/b",
+          "latex": "B_y = \\frac{E t^3}{10.9}, \\quad B_x = \\frac{E I_y}{b}"
+        },
+        {
+          "text": "τ_cr = 32.4/(t·L²)·(B_y·B_x³)^0.25",
+          "latex": "\\tau_{cr} = \\frac{32.4}{t L^2} \\sqrt[4]{B_y B_x^3}"
+        },
+        {
+          "text": "λ_l = 0.35·p/t·√(f_o/E), ρ_l = 1.15/(0.9 + λ_l) ≤ 1",
+          "latex": "\\lambda_l = 0.35 \\frac{p}{t} \\sqrt{\\frac{f_o}{E}}, \\quad \\rho_l = \\frac{1.15}{0.9 + \\lambda_l} \\le 1"
+        },
+        {
+          "text": "λ_g = √(f_o/(√3·τ_cr)), ρ_g = 1.5/(0.5 + λ_g²) ≤ 1",
+          "latex": "\\lambda_g = \\sqrt{\\frac{f_o}{\\sqrt{3} \\tau_{cr}}}, \\quad \\rho_g = \\frac{1.5}{0.5 + \\lambda_g^2} \\le 1"
+        },
+        {
+          "text": "V_b,Rd = min(ρ_l; ρ_g)·b·t·f_o/(√3·γ_M1)",
+          "latex": "V_{b,Rd} = \\min(\\rho_l, \\rho_g) \\frac{b t f_o}{\\sqrt{3} \\gamma_{M1}}"
+        },
+        {
+          "text": "U = V_Ed/min(V_y,Rd; V_b,Rd)",
+          "latex": "U = \\frac{V_{Ed}}{\\min(V_{y,Rd}, V_{b,Rd})}"
+        }
+      ],
+      "assumptions": [
+        "The stiffeners and the plate are joined to the framing at both ends.",
+        "The stiffeners run through at any cross stiffener.",
+        "The shear flow is the same along all edges, so the force along the length is L/b times as large."
+      ],
+      "limitations": [
+        "Based on EN 1999-1-1:2007 with amendment A1:2009. A newer edition (EN 1999-1-1:2023) exists, and national annexes may change the partial factors. Check which edition applies to your project.",
+        "With L much larger than b the formula for τ_cr is on the safe side.",
+        "For corrugated or hollow panels take τ_cr from A-5104.",
+        "With compression or bending at the same time, a combined check is needed."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1999-1-1:2007+A1:2009, Eurocode 9: Design of aluminium structures, general structural rules",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "6.6.5, 6.5.5(2) and 6.8.2",
+          "note": "Multi-stiffened plating in shear. Method cited; text not reproduced. Read from page images of a public online copy on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/A-5104",
+        "mechanical/A-5101",
+        "mechanical/A-5003"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/A-5103.yaml"
+      },
+      "name_zh": "欧标铝合金多肋板受剪（EN 1999-1-1）",
+      "keywords": [
+        "multi-stiffened plating shear aluminium Eurocode 9",
+        "stiffened panel shear buckling aluminum",
+        "EN 1999 6.6.5 stiffened plate shear",
+        "铝合金 多道加劲板 受剪",
+        "欧标铝合金 加劲板 剪切屈曲",
+        "aluminium stiffened plating shear buckling Eurocode 9",
+        "欧标铝合金多肋板受剪"
+      ],
+      "group": "aluminium-girders",
+      "slug": "a-5103-en-stiffened-shear",
+      "guidance": "Use this for decks, side walls and large web panels with many ribs in one direction. If the whole field buckles first, stiffer ribs help; if the plate between them does, move the ribs closer.",
+      "updated": "2026-12-24T00:22:55+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 560,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/560"
+            }
+          ]
+        }
+      ],
+      "featured_case": "A-5103-V1"
+    },
+    {
       "id": "mechanical/A-5104",
       "name": "Buckling load of ribbed and hollow aluminium panels (EN 1999-1-1)",
       "version": "1.0.0",
@@ -36462,6 +37825,345 @@
         }
       ],
       "featured_case": "A-5104-V1"
+    },
+    {
+      "id": "mechanical/A-5105",
+      "name": "Stiffness of hollow extruded aluminium deck panels",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Bending, twisting and shear stiffness per width of a hollow aluminium deck with two sheets and upright or sloping webs, treated as an orthotropic plate.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "webs",
+          "description": "upright: webs at right angles to the sheets; inclined: a zigzag of sloping webs that meet at the sheets.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "upright",
+            "inclined"
+          ]
+        },
+        {
+          "name": "upper_thickness",
+          "description": "Thickness of the upper sheet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "lower_thickness",
+          "description": "Thickness of the lower sheet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Thickness of a web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "sheet_distance",
+          "description": "Distance between the middles of the two sheets.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "pitch",
+          "description": "upright: distance between webs; inclined: distance between neighbouring joints on the same sheet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "wave_width",
+          "description": "Width over which the panel bends across the webs, such as the distance between hinged edges, to count the shear deformation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{w}"
+        },
+        {
+          "name": "youngs_modulus",
+          "description": "Elastic modulus of the aluminium.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 70000.0,
+            "reason": "Value of GB 50429 and EN 1999-1-1 for all wrought alloys.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "poisson_ratio",
+          "description": "Poisson ratio.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.49,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.3,
+            "reason": "Value of GB 50429 and EN 1999-1-1.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\nu"
+        },
+        {
+          "name": "density",
+          "description": "Density.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 2700.0,
+            "reason": "Value of GB 50429 and EN 1999-1-1.",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stiffness_along",
+          "description": "Bending stiffness along the webs, per width.",
+          "unit": "kN*m",
+          "symbol": "D_x",
+          "symbol_latex": "D_{x}"
+        },
+        {
+          "name": "stiffness_across",
+          "description": "Bending stiffness across the webs, per width, without shear deformation.",
+          "unit": "kN*m",
+          "symbol": "D_y",
+          "symbol_latex": "D_{y}"
+        },
+        {
+          "name": "effective_across",
+          "description": "The same with shear deformation, for a half wave of width b_w.",
+          "unit": "kN*m",
+          "symbol": "D_y,eff",
+          "symbol_latex": "D_{y,eff}"
+        },
+        {
+          "name": "stiffness_twist",
+          "description": "Twisting stiffness of the closed cells, per width.",
+          "unit": "kN*m",
+          "symbol": "H",
+          "symbol_latex": "H"
+        },
+        {
+          "name": "shear_stiffness_across",
+          "description": "Shear stiffness across the webs, per width.",
+          "unit": "kN/m",
+          "symbol": "S_y",
+          "symbol_latex": "S_y"
+        },
+        {
+          "name": "inertia",
+          "description": "Second moment of area along the webs, per width.",
+          "unit": "mm**4/mm",
+          "symbol": "I_x",
+          "symbol_latex": "I_x"
+        },
+        {
+          "name": "modulus_upper",
+          "description": "Section modulus at the upper face, per width.",
+          "unit": "mm**3/mm",
+          "symbol": "W_1",
+          "symbol_latex": "W_1"
+        },
+        {
+          "name": "modulus_lower",
+          "description": "Section modulus at the lower face, per width.",
+          "unit": "mm**3/mm",
+          "symbol": "W_2",
+          "symbol_latex": "W_2"
+        },
+        {
+          "name": "area",
+          "description": "Area per width.",
+          "unit": "mm**2/mm",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "mass",
+          "description": "Mass per area.",
+          "unit": "kg/m**2",
+          "symbol": "m",
+          "symbol_latex": "m"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "A_w = t_w·h/p (upright), 2·t_w·√(h² + p²/4)/p (inclined), A = t_1 + t_2 + A_w",
+          "latex": "A_w = \\frac{t_w h}{p} \\text{ (upright)}, \\; \\frac{2 t_w \\sqrt{h^2 + p^2/4}}{p} \\text{ (inclined)}, \\quad A = t_1 + t_2 + A_w"
+        },
+        {
+          "text": "z = (t_1 + A_w/2)·h/A",
+          "latex": "z = \\frac{(t_1 + A_w/2) h}{A}"
+        },
+        {
+          "text": "I_x = t_1·(h − z)² + t_2·z² + A_w·((h/2 − z)² + h²/12) + (t_1³ + t_2³)/12, D_x = E·I_x",
+          "latex": "I_x = t_1 (h - z)^2 + t_2 z^2 + A_w \\left[ \\left( \\frac{h}{2} - z \\right)^2 + \\frac{h^2}{12} \\right] + \\frac{t_1^3 + t_2^3}{12}, \\quad D_x = E I_x"
+        },
+        {
+          "text": "D_y = E·(t_1·t_2·h²/(t_1 + t_2) + (t_1³ + t_2³)/12)",
+          "latex": "D_y = E \\left( \\frac{t_1 t_2 h^2}{t_1 + t_2} + \\frac{t_1^3 + t_2^3}{12} \\right)"
+        },
+        {
+          "text": "H = E/(1 + ν)·t_1·t_2·h²/(t_1 + t_2)",
+          "latex": "H = \\frac{E}{1 + \\nu} \\frac{t_1 t_2 h^2}{t_1 + t_2}"
+        },
+        {
+          "text": "inclined: S_y = E·t_w·sin²θ·cosθ, tan θ = 2·h/p",
+          "latex": "\\text{inclined: } S_y = E t_w \\sin^2 \\theta \\cos \\theta, \\quad \\tan \\theta = \\frac{2 h}{p}"
+        },
+        {
+          "text": "upright: a_i = p²/(12·D_i) + 2·c, c = h·p/(6·D_w), D = E·t³/(12·(1 − ν²)) of each wall",
+          "latex": "\\text{upright: } a_i = \\frac{p^2}{12 D_i} + 2 c, \\quad c = \\frac{h p}{6 D_w}, \\quad D = \\frac{E t^3}{12 (1 - \\nu^2)}"
+        },
+        {
+          "text": "upright: S_y = (a_1 + a_2 + 2·c)/(a_1·a_2 − c²)",
+          "latex": "\\text{upright: } S_y = \\frac{a_1 + a_2 + 2 c}{a_1 a_2 - c^2}"
+        },
+        {
+          "text": "D_y,eff = D_y/(1 + π²·D_y/(S_y·b_w²))",
+          "latex": "D_{y,eff} = \\frac{D_y}{1 + \\frac{\\pi^2 D_y}{S_y b_w^2}}"
+        }
+      ],
+      "assumptions": [
+        "The panel is much wider than one cell, and all joints of the walls are rigid.",
+        "H is the value in the plate equation D_x·w,xxxx + 2·H·w,xxyy + D_y·w,yyyy = p."
+      ],
+      "limitations": [
+        "Upright webs make the panel soft in shear across the webs. Always enter b_w for such panels.",
+        "Joints between panels (tongue and groove, bolts) can be weaker than the panel. Then D_y is smaller or zero.",
+        "Buckling of the sheets under the wheel or in compression is a separate check (A-9602, A-1605)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Orthotropic plate with two sheets and webs (own derivation)",
+          "license_status": "own_derivation",
+          "note": "Bending from the areas about the common centroid. Twist from the closed shear flow around a wide cell section (Bredt), with half of the torque carried by the twisting moments along each direction. Shear across upright webs from a frame with points of zero moment at the middle of the sheet panels; across sloping webs from the lattice of web members."
+        }
+      ],
+      "related": [
+        "mechanical/A-5104",
+        "mechanical/A-9602",
+        "mechanical/A-5005"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/A-5105.yaml"
+      },
+      "name_zh": "挤压铝桥面板等效刚度",
+      "keywords": [
+        "hollow extruded aluminium deck equivalent stiffness",
+        "orthotropic plate Dx Dy H aluminum bridge deck",
+        "multi-cell panel transverse shear stiffness",
+        "铝合金 桥面板 等效刚度",
+        "多腔挤压板 正交异性 刚度",
+        "aluminium hollow extruded deck orthotropic plate stiffness",
+        "挤压铝桥面板等效刚度"
+      ],
+      "group": "aluminium-decks",
+      "slug": "a-5105-deck-stiffness",
+      "guidance": "Use this to turn a hollow extruded deck into a flat plate for a calculation or a finite element model. Sloping webs make the panel much stiffer in shear across the webs than upright ones.",
+      "updated": "2026-12-24T00:22:55+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 560,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/560"
+            }
+          ]
+        }
+      ],
+      "featured_case": "A-5105-V1"
     },
     {
       "id": "mechanical/A-5201",
@@ -38231,6 +39933,495 @@
         }
       ],
       "featured_case": "A-5206-V1"
+    },
+    {
+      "id": "mechanical/A-5207",
+      "name": "Aluminium girders with corrugated webs (EN 1999-1-1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Bending and shear resistance of an aluminium plate girder with a trapezoidal corrugated web by Eurocode 9. The flanges carry the moment, the web carries the shear.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "moment",
+          "description": "Design bending moment.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_Ed",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{Ed}"
+        },
+        {
+          "name": "shear",
+          "description": "Design shear force.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V_Ed",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "V_{Ed}"
+        },
+        {
+          "name": "web_depth",
+          "description": "Depth of the web between the flanges.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_w"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Thickness of the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "flat_1",
+          "description": "Width of the flat part on one side.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a_0"
+        },
+        {
+          "name": "flat_2",
+          "description": "Width of the flat part on the other side.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a_1"
+        },
+        {
+          "name": "slanted",
+          "description": "Width of the sloping part, along the metal.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a_2"
+        },
+        {
+          "name": "corrugation_depth",
+          "description": "Distance between the middles of the two flat parts, across the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "upper_width",
+          "description": "Width of the compression flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_1"
+        },
+        {
+          "name": "upper_thickness",
+          "description": "Thickness of the compression flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "lower_width",
+          "description": "Width of the tension flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_2"
+        },
+        {
+          "name": "lower_thickness",
+          "description": "Thickness of the tension flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "flange_strength",
+          "description": "Proof strength of the flanges, with ρ_o if welds soften them.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_o,f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{o,f}"
+        },
+        {
+          "name": "web_strength",
+          "description": "Proof strength of the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_o,w",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{o,w}"
+        },
+        {
+          "name": "haz_proof_factor",
+          "description": "Factor on the proof strength in the soft zone, table 3.2 (A-1203).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_o",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\rho_o"
+        },
+        {
+          "name": "lateral_factor",
+          "description": "Reduction for buckling sideways (A-3102).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "χ_LT",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "The compression flange is held sideways.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\chi_{LT}"
+        },
+        {
+          "name": "transverse_stress",
+          "description": "Stress in the flange from its sideways bending by the shear flow of the web.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_x",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Section with small shear.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_x"
+        },
+        {
+          "name": "gamma_m1",
+          "description": "Partial factor for yielding and buckling.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M1",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.1,
+            "reason": "Recommended value; a national annex may set another.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{M1}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Largest utilization; at most 1.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "moment_resistance",
+          "description": "Bending resistance.",
+          "unit": "kN*m",
+          "symbol": "M_Rd",
+          "symbol_latex": "M_{Rd}"
+        },
+        {
+          "name": "shear_resistance",
+          "description": "Shear resistance.",
+          "unit": "kN",
+          "symbol": "V_Rd",
+          "symbol_latex": "V_{Rd}"
+        },
+        {
+          "name": "moment_utilization",
+          "description": "Moment over resistance.",
+          "unit": "1",
+          "symbol": "U_M",
+          "symbol_latex": "U_M"
+        },
+        {
+          "name": "shear_utilization",
+          "description": "Shear force over resistance.",
+          "unit": "1",
+          "symbol": "U_V",
+          "symbol_latex": "U_{V}"
+        },
+        {
+          "name": "shear_factor",
+          "description": "Smallest factor on the shear resistance.",
+          "unit": "1",
+          "symbol": "ρ_c",
+          "symbol_latex": "\\rho_c"
+        },
+        {
+          "name": "local_factor",
+          "description": "Factor for buckling of one fold.",
+          "unit": "1",
+          "symbol": "ρ_l",
+          "symbol_latex": "\\rho_l"
+        },
+        {
+          "name": "overall_factor",
+          "description": "Factor for buckling over several folds.",
+          "unit": "1",
+          "symbol": "ρ_g",
+          "symbol_latex": "\\rho_g"
+        },
+        {
+          "name": "transverse_factor",
+          "description": "Factor for sideways bending of the flange.",
+          "unit": "1",
+          "symbol": "ρ_z",
+          "symbol_latex": "\\rho_z"
+        },
+        {
+          "name": "critical_shear_stress",
+          "description": "Elastic buckling stress over several folds.",
+          "unit": "MPa",
+          "symbol": "τ_cr",
+          "symbol_latex": "\\tau_{cr}"
+        },
+        {
+          "name": "corrugation_inertia",
+          "description": "Second moment of area of one corrugation.",
+          "unit": "mm**4",
+          "symbol": "I_x",
+          "symbol_latex": "I_x"
+        },
+        {
+          "name": "corrugation_length",
+          "description": "Length of one corrugation.",
+          "unit": "mm",
+          "symbol": "p",
+          "symbol_latex": "p"
+        },
+        {
+          "name": "local_slenderness",
+          "description": "Slenderness of the widest fold.",
+          "unit": "1",
+          "symbol": "λ_l",
+          "symbol_latex": "\\lambda_l"
+        },
+        {
+          "name": "overall_slenderness",
+          "description": "Slenderness over several folds.",
+          "unit": "1",
+          "symbol": "λ_g",
+          "symbol_latex": "\\lambda_g"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "p = a_0 + a_1 + 2·√(a_2² − d²), s = a_0 + a_1 + 2·a_2",
+          "latex": "p = a_0 + a_1 + 2 \\sqrt{a_2^2 - d^2}, \\quad s = a_0 + a_1 + 2 a_2"
+        },
+        {
+          "text": "z = (a_0 + a_2)·d/s, I_x = t_w·((a_0 + 2·a_2/3)·d² − s·z²)",
+          "latex": "z = \\frac{(a_0 + a_2) d}{s}, \\quad I_x = t_w \\left[ \\left( a_0 + \\frac{2 a_2}{3} \\right) d^2 - s z^2 \\right]"
+        },
+        {
+          "text": "B_x = p/s·E·t_w³/10.9, B_z = E·I_x/p, τ_cr = 32.4/(t_w·h_w²)·(B_x·B_z³)^0.25",
+          "latex": "B_x = \\frac{p}{s} \\frac{E t_w^3}{10.9}, \\quad B_z = \\frac{E I_x}{p}, \\quad \\tau_{cr} = \\frac{32.4}{t_w h_w^2} \\sqrt[4]{B_x B_z^3}"
+        },
+        {
+          "text": "λ_l = 0.35·a_max/t_w·√(f_o,w/E), ρ_l = 1.15/(0.9 + λ_l) ≤ 1",
+          "latex": "\\lambda_l = 0.35 \\frac{a_{max}}{t_w} \\sqrt{\\frac{f_{o,w}}{E}}, \\quad \\rho_l = \\frac{1.15}{0.9 + \\lambda_l} \\le 1"
+        },
+        {
+          "text": "λ_g = √(f_o,w/(√3·τ_cr)), ρ_g = 1.5/(0.5 + λ_g²) ≤ 1",
+          "latex": "\\lambda_g = \\sqrt{\\frac{f_{o,w}}{\\sqrt{3} \\tau_{cr}}}, \\quad \\rho_g = \\frac{1.5}{0.5 + \\lambda_g^2} \\le 1"
+        },
+        {
+          "text": "ρ_c = min(ρ_l; ρ_g; ρ_o), V_Rd = ρ_c·t_w·h_w·f_o,w/(√3·γ_M1)",
+          "latex": "\\rho_c = \\min(\\rho_l, \\rho_g, \\rho_o), \\quad V_{Rd} = \\rho_c t_w h_w \\frac{f_{o,w}}{\\sqrt{3} \\gamma_{M1}}"
+        },
+        {
+          "text": "ρ_z = 1 − 0.4·√(σ_x·γ_M1/f_o,f), h_f = h_w + (t_1 + t_2)/2",
+          "latex": "\\rho_z = 1 - 0.4 \\sqrt{\\frac{\\sigma_x \\gamma_{M1}}{f_{o,f}}}, \\quad h_f = h_w + \\frac{t_1 + t_2}{2}"
+        },
+        {
+          "text": "M_Rd = min(b_2·t_2; χ_LT·b_1·t_1)·h_f·ρ_z·f_o,f/γ_M1",
+          "latex": "M_{Rd} = \\min(b_2 t_2, \\chi_{LT} b_1 t_1) h_f \\rho_z \\frac{f_{o,f}}{\\gamma_{M1}}"
+        },
+        {
+          "text": "U = max(M_Ed/M_Rd; V_Ed/V_Rd)",
+          "latex": "U = \\max \\left( \\frac{M_{Ed}}{M_{Rd}}, \\frac{V_{Ed}}{V_{Rd}} \\right)"
+        }
+      ],
+      "assumptions": [
+        "The web carries no lengthwise stress, because its folds open and close.",
+        "The edges of the web are hinged at the flanges.",
+        "The flanges are not weakened by local buckling: check the outstand with A-1503."
+      ],
+      "limitations": [
+        "Based on EN 1999-1-1:2007 with amendment A1:2009. A newer edition (EN 1999-1-1:2023) exists, and national annexes may change the partial factors. Check which edition applies to your project.",
+        "Openings in the web are not covered.",
+        "For loads at the flange use the rules for flat webs (A-5204), which are safe here.",
+        "The second moment of area of the corrugation is an own derivation from the fold geometry."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1999-1-1:2007+A1:2009, Eurocode 9: Design of aluminium structures, general structural rules",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "6.8.1 and 6.8.2",
+          "note": "Members with corrugated webs. Method cited; text not reproduced. Read from page images of a public online copy on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/A-5201",
+        "mechanical/A-5203",
+        "mechanical/G-5410"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/A-5207.yaml"
+      },
+      "name_zh": "欧标铝合金波纹腹板梁（EN 1999-1-1）",
+      "keywords": [
+        "corrugated web girder aluminium Eurocode 9",
+        "trapezoidal corrugated web shear buckling aluminum",
+        "EN 1999 6.8 corrugated web beam",
+        "铝合金 波纹腹板梁",
+        "欧标铝合金 波形腹板 受弯 受剪",
+        "aluminium trapezoidal corrugated web girder",
+        "铝合金波纹腹板梁"
+      ],
+      "group": "aluminium-girders",
+      "slug": "a-5207-en-corrugated-girder",
+      "guidance": "Use this for girders with a thin folded web, which need few stiffeners. The flanges take the whole moment, so size them first, then choose the folds for the shear force.",
+      "updated": "2026-12-24T00:22:55+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 560,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/560"
+            }
+          ]
+        }
+      ],
+      "featured_case": "A-5207-V1"
     },
     {
       "id": "mechanical/A-5208",
@@ -49598,6 +51789,797 @@
         }
       ],
       "featured_case": "A-6413-V2"
+    },
+    {
+      "id": "mechanical/A-6501",
+      "name": "Bonded aluminium lap joints in shear (EN 1999-1-1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Check of a glued aluminium joint in shear by annex M of Eurocode 9, with the strengths for three families of adhesive or your own test value.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "force",
+          "description": "Design shear force of the joint.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_Ed",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "F_{Ed}"
+        },
+        {
+          "name": "width",
+          "description": "Width of the joint across the force.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "lap",
+          "description": "Lap length along the force.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "adhesive",
+          "description": "epoxy_1c: one-component modified epoxy, cured hot; epoxy_2c: two-component modified epoxy, cured cold; acrylic_2c: two-component modified acrylic, cured cold; tested: your own test value.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "epoxy_1c",
+            "epoxy_2c",
+            "acrylic_2c",
+            "tested"
+          ]
+        },
+        {
+          "name": "tested_strength",
+          "description": "Characteristic shear strength from tests on the real alloy, surface treatment and ageing.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_v,test",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{v,test}"
+        },
+        {
+          "name": "glue_lines",
+          "description": "Glued faces: 1 for a single lap, 2 for a double lap.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1,
+            "reason": "Single lap.",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "gamma_ma",
+          "description": "Partial factor for bonded joints; at least 3.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_Ma",
+          "unit": "1",
+          "range": {
+            "hard_min": 3.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 3.0,
+            "reason": "Lowest value in table 8.1.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{Ma}"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the part, to compare the joint with it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "proof_strength",
+          "description": "0.2 % proof strength, characteristic value.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_o",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{o}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Stress over design strength; at most 1.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "shear_stress",
+          "description": "Mean shear stress in the glue.",
+          "unit": "MPa",
+          "symbol": "τ",
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "design_shear_strength",
+          "description": "Design shear strength of the glue.",
+          "unit": "MPa",
+          "symbol": "f_v,d",
+          "symbol_latex": "f_{v,d}"
+        },
+        {
+          "name": "resistance",
+          "description": "Resistance of the joint.",
+          "unit": "kN",
+          "symbol": "F_Rd",
+          "symbol_latex": "F_{Rd}"
+        },
+        {
+          "name": "lap_needed",
+          "description": "Lap length needed.",
+          "unit": "mm",
+          "symbol": "L_req",
+          "symbol_latex": "L_{req}"
+        },
+        {
+          "name": "member_ratio",
+          "description": "Resistance of the joint over the yield force of the part; above 1 the part yields first.",
+          "unit": "1",
+          "symbol": "r_y",
+          "symbol_latex": "r_y"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "f_v,adh = 35 (epoxy_1c), 25 (epoxy_2c), 20 (acrylic_2c) MPa, or f_v,test",
+          "latex": "f_{v,adh} = 35, \\; 25, \\; 20 \\text{ MPa, or from tests}"
+        },
+        {
+          "text": "f_v,d = f_v,adh/γ_Ma",
+          "latex": "f_{v,d} = \\frac{f_{v,adh}}{\\gamma_{Ma}}"
+        },
+        {
+          "text": "τ = F_Ed/(n·b·L), U = τ/f_v,d",
+          "latex": "\\tau = \\frac{F_{Ed}}{n b L}, \\quad U = \\frac{\\tau}{f_{v,d}}"
+        },
+        {
+          "text": "F_Rd = f_v,d·n·b·L, L_req = F_Ed/(n·b·f_v,d)",
+          "latex": "F_{Rd} = f_{v,d} n b L, \\quad L_{req} = \\frac{F_{Ed}}{n b f_{v,d}}"
+        },
+        {
+          "text": "r_y = F_Rd/(b·t·f_o)",
+          "latex": "r_y = \\frac{F_{Rd}}{b t f_o}"
+        }
+      ],
+      "assumptions": [
+        "The joint passes only shear. Peeling and tension across the glue are kept away by the design.",
+        "The surfaces are treated as the adhesive needs."
+      ],
+      "limitations": [
+        "Based on EN 1999-1-1:2007 with amendment A1:2009. A newer edition (EN 1999-1-1:2023) exists, and national annexes may change the partial factors. Check which edition applies to your project.",
+        "The code does not accept glue for main joints without extensive tests, also for ageing and fatigue.",
+        "The stress peaks at the ends of the lap. A longer lap helps only while it is short: compare M-8302.",
+        "Heat makes glue soft. This check holds for normal temperature."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1999-1-1:2007+A1:2009, Eurocode 9: Design of aluminium structures, general structural rules",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "Annex M and table 8.1",
+          "note": "Adhesive bonded connections. Method cited; text not reproduced. Read from page images of a public online copy on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/M-8301",
+        "mechanical/M-8302",
+        "mechanical/A-7013"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/A-6501.yaml"
+      },
+      "name_zh": "欧标铝合金胶接搭接（EN 1999-1-1）",
+      "keywords": [
+        "adhesive bonded aluminium joint Eurocode 9",
+        "bonded lap joint shear strength aluminum epoxy",
+        "EN 1999 annex M adhesive strength",
+        "铝合金 胶接接头 抗剪",
+        "欧标铝合金 结构胶 剪切强度",
+        "aluminium adhesive bonded lap annex M",
+        "欧标铝合金胶接搭接"
+      ],
+      "group": "aluminium-joints",
+      "slug": "a-6501-en-bonded-joint",
+      "guidance": "Use this for bonded stiffeners, sleeves and laps that carry shear only. The partial factor of 3 covers ageing and scatter; tests on the real joint are still needed.",
+      "updated": "2026-12-24T00:22:55+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 560,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/560"
+            }
+          ]
+        }
+      ],
+      "featured_case": "A-6501-V1"
+    },
+    {
+      "id": "mechanical/A-6502",
+      "name": "Aluminium joints with welds and bolts together (EN 1999-1-1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Resistance of an aluminium joint in which welds and bolts share a shear force, by the rule for hybrid connections in Eurocode 9.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "force",
+          "description": "Design shear force of the joint.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_Ed",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "F_{Ed}"
+        },
+        {
+          "name": "weld_resistance",
+          "description": "Design resistance of the welds, with the soft zone beside them (A-6406, A-6407).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_w,Rd",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "F_{w,Rd}"
+        },
+        {
+          "name": "bolts",
+          "description": "preloaded_after: high-strength bolts, slip-resistant at the ultimate limit state (category C), tightened after welding; preloaded_before: the same, tightened before welding; clearance: normal bolts in clearance holes; tested: share known from tests or load-slip curves.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "preloaded_after",
+            "preloaded_before",
+            "clearance",
+            "tested"
+          ]
+        },
+        {
+          "name": "bolt_count",
+          "description": "Number of bolts.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n"
+        },
+        {
+          "name": "bolt_resistance",
+          "description": "Design resistance of one bolt; for preloaded bolts the slip resistance at the ultimate limit state (A-6105).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_s,Rd",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "F_{s,Rd}"
+        },
+        {
+          "name": "tested_share",
+          "description": "tested: part of the bolt resistance that acts when the welds reach their resistance.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η_b",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_b"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Force over resistance; at most 1.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "resistance",
+          "description": "Resistance of the joint.",
+          "unit": "kN",
+          "symbol": "F_Rd",
+          "symbol_latex": "F_{Rd}"
+        },
+        {
+          "name": "bolt_group_resistance",
+          "description": "Resistance of all bolts.",
+          "unit": "kN",
+          "symbol": "F_b",
+          "symbol_latex": "F_b"
+        },
+        {
+          "name": "counted_share",
+          "description": "Part of it that counts.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "weld_part",
+          "description": "Part of the resistance from the welds.",
+          "unit": "1",
+          "symbol": "r_w",
+          "symbol_latex": "r_{w}"
+        },
+        {
+          "name": "weld_utilization",
+          "description": "Utilization if the welds were alone.",
+          "unit": "1",
+          "symbol": "U_w",
+          "symbol_latex": "U_{w}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "F_b = n·F_s,Rd",
+          "latex": "F_b = n F_{s,Rd}"
+        },
+        {
+          "text": "η = 1 (preloaded_after), 0 (preloaded_before, clearance), η_b (tested)",
+          "latex": "\\eta = 1 \\text{ (tightened after welding)}, \\; 0 \\text{ (before, or clearance)}, \\; \\eta_b \\text{ (tested)}"
+        },
+        {
+          "text": "F_Rd = F_w,Rd + η·F_b",
+          "latex": "F_{Rd} = F_{w,Rd} + \\eta F_b"
+        },
+        {
+          "text": "U = F_Ed/F_Rd, r_w = F_w,Rd/F_Rd, U_w = F_Ed/F_w,Rd",
+          "latex": "U = \\frac{F_{Ed}}{F_{Rd}}, \\quad r_w = \\frac{F_{w,Rd}}{F_{Rd}}, \\quad U_w = \\frac{F_{Ed}}{F_{w,Rd}}"
+        }
+      ],
+      "assumptions": [
+        "Welds and bolts lie so that both take the force without turning.",
+        "Each resistance already holds its own partial factor."
+      ],
+      "limitations": [
+        "Based on EN 1999-1-1:2007 with amendment A1:2009. A newer edition (EN 1999-1-1:2023) exists, and national annexes may change the partial factors. Check which edition applies to your project.",
+        "If the bolts are not counted, they can replace the welds only in a joint designed for bolts alone.",
+        "Welding heat near the bolts softens the plates and can loosen a preload."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1999-1-1:2007+A1:2009, Eurocode 9: Design of aluminium structures, general structural rules",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "8.7",
+          "note": "Hybrid connections. Method cited; text not reproduced. Read from page images of a public online copy on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/A-6105",
+        "mechanical/A-6406",
+        "mechanical/A-6407"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/A-6502.yaml"
+      },
+      "name_zh": "欧标铝合金栓焊混合连接（EN 1999-1-1）",
+      "keywords": [
+        "hybrid connection welds and bolts aluminium Eurocode 9",
+        "bolts and welds sharing load aluminum joint",
+        "EN 1999 8.7 hybrid connections",
+        "铝合金 栓焊混合连接",
+        "欧标铝合金 焊缝与螺栓共同受力",
+        "aluminium hybrid connection weld and preloaded bolts",
+        "铝合金栓焊混合连接"
+      ],
+      "group": "aluminium-joints",
+      "slug": "a-6502-en-hybrid-joint",
+      "guidance": "Use this when a welded joint is strengthened with bolts, or the other way round. Only preloaded bolts that are tightened after welding work together with the welds.",
+      "updated": "2026-12-24T00:22:55+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 560,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/560"
+            }
+          ]
+        }
+      ],
+      "featured_case": "A-6502-V1"
+    },
+    {
+      "id": "mechanical/A-6503",
+      "name": "Classes of aluminium beam joints: rigid, full strength, ductile (EN 1999-1-1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Compares a joint with the member it connects and says by annex L of Eurocode 9 if the joint must be part of the model for elastic, plastic or hardening analysis.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "analysis",
+          "description": "Global analysis: elastic, plastic (perfectly plastic after yielding) or hardening.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "elastic",
+            "plastic",
+            "hardening"
+          ]
+        },
+        {
+          "name": "joint_stiffness",
+          "description": "Initial stiffness of the joint over the length it takes up.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_j",
+          "unit": "kN*m/rad",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m/rad"
+          },
+          "symbol_latex": "S_j"
+        },
+        {
+          "name": "joint_moment",
+          "description": "Moment resistance of the joint.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_j",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_j"
+        },
+        {
+          "name": "joint_rotation",
+          "description": "Rotation of the joint when it breaks.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "θ_j",
+          "unit": "rad",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rad"
+          },
+          "symbol_latex": "\\theta_j"
+        },
+        {
+          "name": "elastic_moment",
+          "description": "Elastic moment of the member.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_e",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_e"
+        },
+        {
+          "name": "ultimate_moment",
+          "description": "Ultimate moment of the member.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_u",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_u"
+        },
+        {
+          "name": "elastic_rotation",
+          "description": "Rotation of the same length of the member at M_e.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "θ_e",
+          "unit": "rad",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rad"
+          },
+          "symbol_latex": "\\theta_e"
+        },
+        {
+          "name": "ultimate_rotation",
+          "description": "Rotation of the same length of the member at M_u.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "θ_u",
+          "unit": "rad",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rad"
+          },
+          "symbol_latex": "\\theta_u"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "in_model",
+          "description": "1 if the joint must be part of the model, 0 if it may be ignored.",
+          "unit": "1",
+          "symbol": "i_m",
+          "symbol_latex": "i_{m}"
+        },
+        {
+          "name": "rigid",
+          "description": "1 if rigid, 0 if semi-rigid.",
+          "unit": "1",
+          "symbol": "i_r",
+          "symbol_latex": "i_{r}"
+        },
+        {
+          "name": "full_strength",
+          "description": "1 if full strength, 0 if partial strength.",
+          "unit": "1",
+          "symbol": "i_s",
+          "symbol_latex": "i_s"
+        },
+        {
+          "name": "elastic_restored",
+          "description": "1 if the joint carries the elastic moment of the member.",
+          "unit": "1",
+          "symbol": "i_e",
+          "symbol_latex": "i_{e}"
+        },
+        {
+          "name": "ductility_class",
+          "description": "2 ductile, 1 semi-ductile, 0 brittle.",
+          "unit": "1",
+          "symbol": "i_d",
+          "symbol_latex": "i_{d}"
+        },
+        {
+          "name": "fully_restoring",
+          "description": "1 if the joint matches the member in stiffness, strength and rotation.",
+          "unit": "1",
+          "symbol": "i_f",
+          "symbol_latex": "i_{f}"
+        },
+        {
+          "name": "stiffness_ratio",
+          "description": "Stiffness over that of the member.",
+          "unit": "1",
+          "symbol": "r_S",
+          "symbol_latex": "r_{S}"
+        },
+        {
+          "name": "strength_ratio",
+          "description": "Resistance over the ultimate moment of the member.",
+          "unit": "1",
+          "symbol": "r_M",
+          "symbol_latex": "r_{M}"
+        },
+        {
+          "name": "elastic_strength_ratio",
+          "description": "Resistance over the elastic moment of the member.",
+          "unit": "1",
+          "symbol": "r_e",
+          "symbol_latex": "r_{e}"
+        },
+        {
+          "name": "rotation_ratio",
+          "description": "Rotation over the ultimate rotation of the member.",
+          "unit": "1",
+          "symbol": "r_θ",
+          "symbol_latex": "r_{\\theta}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "rigid: r_S = S_j·θ_e/M_e ≥ 1",
+          "latex": "\\text{rigid: } r_S = \\frac{S_j \\theta_e}{M_e} \\ge 1"
+        },
+        {
+          "text": "full strength: r_M = M_j/M_u ≥ 1; elastic strength restored: r_e = M_j/M_e ≥ 1",
+          "latex": "\\text{full strength: } r_M = \\frac{M_j}{M_u} \\ge 1; \\quad \\text{elastic strength restored: } r_e = \\frac{M_j}{M_e} \\ge 1"
+        },
+        {
+          "text": "ductile: r_θ = θ_j/θ_u ≥ 1; brittle: θ_j < θ_e; otherwise semi-ductile",
+          "latex": "\\text{ductile: } r_\\theta = \\frac{\\theta_j}{\\theta_u} \\ge 1; \\quad \\text{brittle: } \\theta_j < \\theta_e"
+        },
+        {
+          "text": "elastic analysis: ignore the joint if it is rigid and restores the elastic strength",
+          "latex": "\\text{elastic: ignore the joint if } r_S \\ge 1 \\text{ and } r_e \\ge 1"
+        },
+        {
+          "text": "plastic analysis: ignore it if full strength, or ductile with elastic strength restored",
+          "latex": "\\text{plastic: ignore it if } r_M \\ge 1, \\text{ or } r_e \\ge 1 \\text{ and } r_\\theta \\ge 1"
+        },
+        {
+          "text": "hardening analysis: ignore it if rigid, full strength and ductile",
+          "latex": "\\text{hardening: ignore it if } r_S \\ge 1, \\; r_M \\ge 1, \\; r_\\theta \\ge 1"
+        }
+      ],
+      "assumptions": [
+        "The joint and the piece of member it replaces have the same length, so their curves can be compared."
+      ],
+      "limitations": [
+        "Based on EN 1999-1-1:2007 with amendment A1:2009. A newer edition (EN 1999-1-1:2023) exists, and national annexes may change the partial factors. Check which edition applies to your project.",
+        "The code does not name the case of a partial-strength joint that restores the elastic strength but is not ductile. For plastic analysis such a joint is put into the model here.",
+        "The curve of the joint must come from tests or from a proven model.",
+        "These classes differ from those of EN 1993-1-8, which compare the joint with the beam span."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1999-1-1:2007+A1:2009, Eurocode 9: Design of aluminium structures, general structural rules",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "Annex L, L.2 to L.7 and table L.1",
+          "note": "Classification of connections. Method cited; text not reproduced. Read from page images of a public online copy on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/A-4404",
+        "mechanical/A-6110",
+        "mechanical/A-3105"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 6,
+          "reject": 1
+        },
+        "file": "validation/mechanical/A-6503.yaml"
+      },
+      "name_zh": "欧标铝合金节点分类（EN 1999-1-1）",
+      "keywords": [
+        "joint classification aluminium Eurocode 9 annex L",
+        "semi-rigid partial strength joint aluminum frame",
+        "rigid full strength ductile connection EN 1999",
+        "铝合金 节点分类 刚度 强度 延性",
+        "欧标铝合金 半刚性节点 整体分析",
+        "aluminium joint class rigid full strength ductile",
+        "铝合金节点刚度强度延性分类"
+      ],
+      "group": "aluminium-joints",
+      "slug": "a-6503-en-joint-class",
+      "guidance": "Use this before a frame analysis to decide if a joint needs a spring in the model. Compare the joint with a piece of the member of the same length.",
+      "updated": "2026-12-24T00:22:55+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 560,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/560"
+            }
+          ]
+        }
+      ],
+      "featured_case": "A-6503-V2"
     },
     {
       "id": "mechanical/A-7001",
@@ -67198,6 +70180,851 @@
       "featured_case": "A-9508-V2"
     },
     {
+      "id": "mechanical/A-9601",
+      "name": "First size of an aluminium footbridge: strength, deflection, frequency",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Second moment of area and section modulus that each main girder of a single-span aluminium footbridge needs for strength, deflection under people and natural frequency.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "span",
+          "description": "Span between the supports.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "width",
+          "description": "Width of the deck.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "B",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "girders",
+          "description": "Number of equal main girders.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 2,
+            "reason": "Bridge with two main girders.",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "dead_load",
+          "description": "Weight of the bridge per deck area, with girders, deck and railings.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "g",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "g"
+        },
+        {
+          "name": "people_load",
+          "description": "Load of people per deck area, characteristic value.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "symbol_latex": "q"
+        },
+        {
+          "name": "gamma_g",
+          "description": "Partial factor for the weight, from your code.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "γ_G",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_G"
+        },
+        {
+          "name": "gamma_q",
+          "description": "Partial factor for the people, from your code.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "γ_Q",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_Q"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design strength of the girder in bending, with welds and buckling.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_d",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{d}"
+        },
+        {
+          "name": "deflection_ratio",
+          "description": "Deflection limit under people as a part of the span: 250 stands for L/250.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 50.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2000.0,
+            "unit": "1"
+          },
+          "symbol_latex": "n_{d}"
+        },
+        {
+          "name": "frequency_limit",
+          "description": "Lowest natural frequency wanted, empty bridge.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_min",
+          "unit": "Hz",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "Hz"
+          },
+          "default": {
+            "value": 5.0,
+            "reason": "Below 5 Hz EN 1990, A2.4.3.2 asks for a check of the comfort (G-8111).",
+            "unit": "Hz"
+          },
+          "symbol_latex": "f_{min}"
+        },
+        {
+          "name": "inertia",
+          "description": "Second moment of area of one girder, to check it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I"
+        },
+        {
+          "name": "section_modulus",
+          "description": "Section modulus of one girder, to check it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "youngs_modulus",
+          "description": "Elastic modulus of the aluminium.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 70000.0,
+            "reason": "Value of GB 50429 and EN 1999-1-1 for all wrought alloys.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "inertia_needed",
+          "description": "Second moment of area needed for one girder.",
+          "unit": "mm**4",
+          "symbol": "I_req",
+          "symbol_latex": "I_{req}"
+        },
+        {
+          "name": "modulus_needed",
+          "description": "Section modulus needed for one girder.",
+          "unit": "mm**3",
+          "symbol": "W_req",
+          "symbol_latex": "W_{req}"
+        },
+        {
+          "name": "inertia_deflection",
+          "description": "Second moment of area for the deflection.",
+          "unit": "mm**4",
+          "symbol": "I_d",
+          "symbol_latex": "I_d"
+        },
+        {
+          "name": "inertia_frequency",
+          "description": "Second moment of area for the frequency.",
+          "unit": "mm**4",
+          "symbol": "I_f",
+          "symbol_latex": "I_f"
+        },
+        {
+          "name": "balanced_depth",
+          "description": "Depth of a symmetric girder that just meets both values.",
+          "unit": "mm",
+          "symbol": "h_b",
+          "symbol_latex": "h_b"
+        },
+        {
+          "name": "design_moment",
+          "description": "Design moment of one girder.",
+          "unit": "kN*m",
+          "symbol": "M_Ed",
+          "symbol_latex": "M_{Ed}"
+        },
+        {
+          "name": "mass",
+          "description": "Mass per length on one girder, empty bridge.",
+          "unit": "kg/m",
+          "symbol": "m",
+          "symbol_latex": "m"
+        },
+        {
+          "name": "frequency",
+          "description": "Natural frequency of the given girder.",
+          "unit": "Hz",
+          "symbol": "f",
+          "symbol_latex": "f"
+        },
+        {
+          "name": "deflection",
+          "description": "Deflection of the given girder under people.",
+          "unit": "mm",
+          "symbol": "w",
+          "symbol_latex": "w"
+        },
+        {
+          "name": "utilization",
+          "description": "Largest utilization of the given girder; at most 1.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "g_1 = g·B/n, q_1 = q·B/n, m = g_1/(9.80665 m/s²)",
+          "latex": "g_1 = \\frac{g B}{n}, \\quad q_1 = \\frac{q B}{n}, \\quad m = \\frac{g_1}{9.80665}"
+        },
+        {
+          "text": "M_Ed = (γ_G·g_1 + γ_Q·q_1)·L²/8, W_req = M_Ed/f_d",
+          "latex": "M_{Ed} = (\\gamma_G g_1 + \\gamma_Q q_1) \\frac{L^2}{8}, \\quad W_{req} = \\frac{M_{Ed}}{f_d}"
+        },
+        {
+          "text": "I_d = 5·q_1·L³·n_d/(384·E)",
+          "latex": "I_d = \\frac{5 q_1 L^3 n_d}{384 E}"
+        },
+        {
+          "text": "I_f = m·(2·L²·f_min/π)²/E, I_req = max(I_d; I_f)",
+          "latex": "I_f = \\frac{m}{E} \\left( \\frac{2 L^2 f_{min}}{\\pi} \\right)^2, \\quad I_{req} = \\max(I_d, I_f)"
+        },
+        {
+          "text": "h_b = 2·I_req/W_req",
+          "latex": "h_b = \\frac{2 I_{req}}{W_{req}}"
+        },
+        {
+          "text": "f = π/(2·L²)·√(E·I/m), w = 5·q_1·L⁴/(384·E·I)",
+          "latex": "f = \\frac{\\pi}{2 L^2} \\sqrt{\\frac{E I}{m}}, \\quad w = \\frac{5 q_1 L^4}{384 E I}"
+        },
+        {
+          "text": "U = max(I_d/I; f_min/f; M_Ed/(W·f_d))",
+          "latex": "U = \\max \\left( \\frac{I_d}{I}, \\frac{f_{min}}{f}, \\frac{M_{Ed}}{W f_d} \\right)"
+        }
+      ],
+      "assumptions": [
+        "One span on two supports, with the load spread evenly over all girders.",
+        "The girders have the same section over the span."
+      ],
+      "limitations": [
+        "This is a first size. Uneven load, wind, sideways stiffness, single loads, fatigue and joints need their own checks.",
+        "A bridge below the frequency limit can still be fine if its acceleration is checked."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Simple beam under even load with its first natural frequency (own derivation)",
+          "license_status": "own_derivation",
+          "note": "Bending moment, deflection and frequency of the uniform beam on two supports, solved for the section. The limit of 5 Hz is the value in EN 1990:2002+A1:2005, A2.4.3.2(2), read for G-8111."
+        }
+      ],
+      "related": [
+        "mechanical/G-8111",
+        "mechanical/A-3705",
+        "mechanical/A-9306"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/A-9601.yaml"
+      },
+      "name_zh": "铝合金人行桥主梁初选",
+      "keywords": [
+        "aluminium footbridge preliminary design",
+        "pedestrian bridge girder natural frequency deflection aluminum",
+        "footbridge 5 Hz required inertia",
+        "铝合金 人行天桥 初选",
+        "铝合金天桥 主梁 惯性矩 自振频率",
+        "aluminium pedestrian bridge first design",
+        "铝合金人行桥初选"
+      ],
+      "group": "aluminium-decks",
+      "slug": "a-9601-footbridge-first-size",
+      "guidance": "Use this at the start of a footbridge design. Aluminium has a third of the stiffness of steel, so deflection or frequency nearly always decides the depth of the girders.",
+      "updated": "2026-12-24T00:22:55+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 560,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/560"
+            }
+          ]
+        }
+      ],
+      "featured_case": "A-9601-V1"
+    },
+    {
+      "id": "mechanical/A-9602",
+      "name": "Wheel loads on aluminium deck plates and panels",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Bending moments, stresses and deflection of an aluminium deck sheet or hollow deck panel under one or more wheels, as a plate on four hinged edges.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "section",
+          "description": "sheet: plain plate, such as the upper sheet between two webs; panel: hollow or ribbed panel with its own stiffnesses (A-5105).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "sheet",
+            "panel"
+          ]
+        },
+        {
+          "name": "length",
+          "description": "Side of the plate along x; for a panel, the direction of the ribs.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "width",
+          "description": "Side of the plate along y.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "patch_length",
+          "description": "Side of the wheel patch along x, after spreading through the surfacing.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_x",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "c_x"
+        },
+        {
+          "name": "patch_width",
+          "description": "Side of the wheel patch along y.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_y",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "c_{y}"
+        },
+        {
+          "name": "wheels",
+          "description": "Wheels on the plate; all patches have the same size.",
+          "kind": "table",
+          "required": true,
+          "symbol": "i",
+          "row_fields": [
+            {
+              "name": "x",
+              "description": "Middle of the patch from one corner, along x.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "x_i",
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "mm"
+              },
+              "symbol_latex": "x_{i}"
+            },
+            {
+              "name": "y",
+              "description": "Middle of the patch from the same corner, along y.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "y_i",
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "mm"
+              },
+              "symbol_latex": "y_{i}"
+            },
+            {
+              "name": "load",
+              "description": "Wheel load.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "P_i",
+              "unit": "kN",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "kN"
+              },
+              "symbol_latex": "P_{i}"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 8,
+          "symbol_latex": "i"
+        },
+        {
+          "name": "impact_factor",
+          "description": "Factor for impact and partial safety on the wheel load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "The wheel loads already hold these factors.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "thickness",
+          "description": "sheet: thickness.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "stiffness_along",
+          "description": "panel: bending stiffness along the ribs, per width.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_x",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "D_{x}"
+        },
+        {
+          "name": "stiffness_across",
+          "description": "panel: bending stiffness across the ribs, per width, with shear deformation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_y",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "D_{y}"
+        },
+        {
+          "name": "stiffness_twist",
+          "description": "panel: twisting stiffness, per width.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "modulus_along",
+          "description": "panel: section modulus along the ribs, per width.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_x",
+          "unit": "mm**3/mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3/mm"
+          },
+          "symbol_latex": "W_x"
+        },
+        {
+          "name": "modulus_across",
+          "description": "panel: section modulus across the ribs, per width.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_y",
+          "unit": "mm**3/mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3/mm"
+          },
+          "symbol_latex": "W_y"
+        },
+        {
+          "name": "continuity_factor",
+          "description": "Factor on the moments for sheets that run on over their supports.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Hinged edges, which is on the safe side at midspan.",
+            "unit": "1"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "design_strength",
+          "description": "Strength for the check of the stress.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_d",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{d}"
+        },
+        {
+          "name": "deflection_limit",
+          "description": "Deflection limit.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w_lim",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "w_{lim}"
+        },
+        {
+          "name": "youngs_modulus",
+          "description": "Elastic modulus of the aluminium.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 70000.0,
+            "reason": "Value of GB 50429 and EN 1999-1-1 for all wrought alloys.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "poisson_ratio",
+          "description": "sheet: Poisson ratio.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.49,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.3,
+            "reason": "Value of GB 50429 and EN 1999-1-1.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\nu"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "deflection",
+          "description": "Largest deflection under a wheel.",
+          "unit": "mm",
+          "symbol": "w",
+          "symbol_latex": "w"
+        },
+        {
+          "name": "moment_along",
+          "description": "Largest moment along x, per width.",
+          "unit": "kN*m/m",
+          "symbol": "m_x",
+          "symbol_latex": "m_x"
+        },
+        {
+          "name": "moment_across",
+          "description": "Largest moment along y, per width.",
+          "unit": "kN*m/m",
+          "symbol": "m_y",
+          "symbol_latex": "m_{y}"
+        },
+        {
+          "name": "stress_along",
+          "description": "Bending stress along x.",
+          "unit": "MPa",
+          "symbol": "σ_x",
+          "symbol_latex": "\\sigma_x"
+        },
+        {
+          "name": "stress_across",
+          "description": "Bending stress along y.",
+          "unit": "MPa",
+          "symbol": "σ_y",
+          "symbol_latex": "\\sigma_y"
+        },
+        {
+          "name": "utilization",
+          "description": "Largest utilization; at most 1.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "sheet: D_x = D_y = H = E·t³/(12·(1 − ν²)), W_x = W_y = t²/6; panel: ν = 0",
+          "latex": "\\text{sheet: } D_x = D_y = H = \\frac{E t^3}{12 (1 - \\nu^2)}, \\quad W_x = W_y = \\frac{t^2}{6}; \\quad \\text{panel: } \\nu = 0"
+        },
+        {
+          "text": "α = m·π/a, β = n·π/b",
+          "latex": "\\alpha = \\frac{m \\pi}{a}, \\quad \\beta = \\frac{n \\pi}{b}"
+        },
+        {
+          "text": "q_mn = 16/(π²·c_x·c_y·m·n)·sin(α·c_x/2)·sin(β·c_y/2)·Σ φ·P_i·sin(α·x_i)·sin(β·y_i)",
+          "latex": "q_{mn} = \\frac{16}{\\pi^2 c_x c_y m n} \\sin \\frac{\\alpha c_x}{2} \\sin \\frac{\\beta c_y}{2} \\sum \\varphi P_i \\sin \\alpha x_i \\sin \\beta y_i"
+        },
+        {
+          "text": "w_mn = q_mn/(D_x·α⁴ + 2·H·α²·β² + D_y·β⁴)",
+          "latex": "w_{mn} = \\frac{q_{mn}}{D_x \\alpha^4 + 2 H \\alpha^2 \\beta^2 + D_y \\beta^4}"
+        },
+        {
+          "text": "w = Σ Σ w_mn·sin(α·x)·sin(β·y)",
+          "latex": "w = \\sum \\sum w_{mn} \\sin \\alpha x \\sin \\beta y"
+        },
+        {
+          "text": "m_x = c·D_x·Σ Σ (α² + ν·β²)·w_mn·sin(α·x)·sin(β·y), m_y likewise",
+          "latex": "m_x = c D_x \\sum \\sum (\\alpha^2 + \\nu \\beta^2) w_{mn} \\sin \\alpha x \\sin \\beta y, \\; m_y \\text{ likewise}"
+        },
+        {
+          "text": "σ_x = m_x/W_x, σ_y = m_y/W_y",
+          "latex": "\\sigma_x = \\frac{m_x}{W_x}, \\quad \\sigma_y = \\frac{m_y}{W_y}"
+        },
+        {
+          "text": "U = max(σ_x/f_d; σ_y/f_d; w/w_lim)",
+          "latex": "U = \\max \\left( \\frac{\\sigma_x}{f_d}, \\frac{\\sigma_y}{f_d}, \\frac{w}{w_{lim}} \\right)"
+        }
+      ],
+      "assumptions": [
+        "All four edges are hinged and do not sink. The wheel load is even over its patch.",
+        "Small deflections: no membrane action.",
+        "The results are taken at the middle of each wheel, where the moments are largest or nearly so."
+      ],
+      "limitations": [
+        "Over continuous supports there are also hogging moments. They can govern fatigue at the welds to the webs.",
+        "Bending of the whole bridge adds stresses in the same sheet.",
+        "The panel must have strong joints to its neighbours if the width covers several panels."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Navier series for an orthotropic plate under patch loads (own derivation)",
+          "license_status": "own_derivation",
+          "note": "Double sine series of Navier with the patch load expanded into the same series; at least 8 terms per patch length are used (compare Timoshenko and Woinowsky-Krieger, Theory of Plates and Shells)."
+        }
+      ],
+      "related": [
+        "mechanical/A-5105",
+        "mechanical/A-5005",
+        "mechanical/G-9202"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 3,
+          "published": 1,
+          "reject": 3
+        },
+        "file": "validation/mechanical/A-9602.yaml"
+      },
+      "name_zh": "铝桥面板车轮局部弯曲",
+      "keywords": [
+        "wheel load aluminium deck plate bending",
+        "patch load orthotropic plate aluminum bridge deck",
+        "local bending deck sheet between webs wheel",
+        "铝合金 桥面板 车轮 局部弯曲",
+        "铝桥面 轮载 正交异性板 弯矩",
+        "aluminium deck sheet wheel patch load bending",
+        "铝桥面板车轮局部弯曲"
+      ],
+      "group": "aluminium-decks",
+      "slug": "a-9602-deck-wheel-load",
+      "guidance": "Use this for the top sheet of a deck between two webs, or for a whole hollow panel between its beams. Add the stress of the bridge as a whole before you check fatigue.",
+      "updated": "2026-12-24T00:22:55+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 560,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/560"
+            }
+          ]
+        }
+      ],
+      "featured_case": "A-9602-V2"
+    },
+    {
       "id": "mechanical/A-9603",
       "name": "Aluminium railing posts and handrail (GB 50429)",
       "version": "1.0.0",
@@ -67600,6 +71427,708 @@
         }
       ],
       "featured_case": "A-9603-V1"
+    },
+    {
+      "id": "mechanical/A-9604",
+      "name": "Leaning aluminium ladder: rails and grip of the foot",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Bending stress and deflection of the side rails of an aluminium ladder that leans on a wall, and the friction its foot needs so that it does not slide.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "length",
+          "description": "Length along the ladder from its foot to the upper support.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "angle",
+          "description": "Angle between ladder and ground.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": 30.0,
+            "hard_min_exclusive": true,
+            "hard_max": 89.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "load",
+          "description": "Weight of the user with tools.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "weight",
+          "description": "Weight of the ladder.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Small against the user.",
+            "unit": "N"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "load_position",
+          "description": "Distance along the ladder from its foot to the user. Without a value: half way, which gives the largest moment.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "x"
+        },
+        {
+          "name": "rail_modulus",
+          "description": "Section modulus of one side rail.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "rail_inertia",
+          "description": "Second moment of area of one side rail.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design strength of the rail, or the allowed stress if load_factor is 1.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_d",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{d}"
+        },
+        {
+          "name": "rail_share",
+          "description": "Part of the load that one rail takes.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "κ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.5,
+            "reason": "The user stands in the middle between the rails.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\kappa"
+        },
+        {
+          "name": "load_factor",
+          "description": "Factor on the loads for the stress.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Stress under the real loads.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma"
+        },
+        {
+          "name": "friction",
+          "description": "Friction coefficient between foot and ground, to check sliding.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "youngs_modulus",
+          "description": "Elastic modulus of the aluminium.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 70000.0,
+            "reason": "Value of GB 50429 and EN 1999-1-1 for all wrought alloys.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Largest utilization; at most 1.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "rail_moment",
+          "description": "Largest moment in one rail.",
+          "unit": "kN*m",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "rail_stress",
+          "description": "Bending stress in one rail.",
+          "unit": "MPa",
+          "symbol": "σ",
+          "symbol_latex": "\\sigma"
+        },
+        {
+          "name": "deflection",
+          "description": "Deflection at the middle, across the ladder.",
+          "unit": "mm",
+          "symbol": "w",
+          "symbol_latex": "w"
+        },
+        {
+          "name": "wall_push",
+          "description": "Force on the wall.",
+          "unit": "N",
+          "symbol": "H_w",
+          "symbol_latex": "H_{w}"
+        },
+        {
+          "name": "foot_force",
+          "description": "Upright force on the ground.",
+          "unit": "N",
+          "symbol": "V_f",
+          "symbol_latex": "V_f"
+        },
+        {
+          "name": "friction_needed",
+          "description": "Friction coefficient needed with the user at x.",
+          "unit": "1",
+          "symbol": "μ_x",
+          "symbol_latex": "\\mu_x"
+        },
+        {
+          "name": "friction_at_top",
+          "description": "Friction coefficient needed with the user at the top.",
+          "unit": "1",
+          "symbol": "μ_L",
+          "symbol_latex": "\\mu_L"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "P_n = γ·P·cos α, g = γ·G·cos α/L, F = P_n·(1 − x/L) + g·L/2",
+          "latex": "P_n = \\gamma P \\cos \\alpha, \\quad g = \\frac{\\gamma G \\cos \\alpha}{L}, \\quad F = P_n \\left( 1 - \\frac{x}{L} \\right) + \\frac{g L}{2}"
+        },
+        {
+          "text": "M = κ·max(F·s − g·s²/2 − P_n·⟨s − x⟩), σ = M/W",
+          "latex": "M = \\kappa \\max_s \\left( F s - \\frac{g s^2}{2} - P_n \\langle s - x \\rangle \\right), \\quad \\sigma = \\frac{M}{W}"
+        },
+        {
+          "text": "w = κ·cos α·(P·e·(3·L² − 4·e²)/48 + 5·G·L³/384)/(E·I), e = min(x; L − x)",
+          "latex": "w = \\frac{\\kappa \\cos \\alpha}{E I} \\left[ \\frac{P e (3 L^2 - 4 e^2)}{48} + \\frac{5 G L^3}{384} \\right], \\quad e = \\min(x, L - x)"
+        },
+        {
+          "text": "H_w = (P·x + G·L/2)·cos α/(L·sin α), V_f = P + G",
+          "latex": "H_w = \\frac{(P x + G L / 2) \\cos \\alpha}{L \\sin \\alpha}, \\quad V_f = P + G"
+        },
+        {
+          "text": "μ_x = H_w/V_f, μ_L = (P + G/2)/((P + G)·tan α)",
+          "latex": "\\mu_x = \\frac{H_w}{V_f}, \\quad \\mu_L = \\frac{P + G/2}{(P + G) \\tan \\alpha}"
+        },
+        {
+          "text": "U = max(σ/f_d; μ_L/μ)",
+          "latex": "U = \\max \\left( \\frac{\\sigma}{f_d}, \\frac{\\mu_L}{\\mu} \\right)"
+        }
+      ],
+      "assumptions": [
+        "The wall is smooth: it pushes at a right angle and gives no friction.",
+        "The rails bend as beams on two supports; the rungs do not help."
+      ],
+      "limitations": [
+        "Rungs, joints, twisting, buckling of thin rails and use as a scaffold are not covered.",
+        "Standards for ladders ask for load tests. This calculation does not replace them.",
+        "Extension ladders are weaker at the lap: use the values of the weaker part."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Statics of a leaning ladder with a smooth wall (own derivation)",
+          "license_status": "own_derivation",
+          "note": "Equilibrium of the ladder and bending of its rails under the parts of the loads across the ladder."
+        }
+      ],
+      "related": [
+        "mechanical/G-9205",
+        "mechanical/A-3704",
+        "mechanical/A-9603"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/A-9604.yaml"
+      },
+      "name_zh": "斜靠铝梯的梯梁与防滑",
+      "keywords": [
+        "aluminium ladder side rail bending",
+        "leaning ladder friction foot slide",
+        "portable aluminum ladder load deflection",
+        "铝合金梯子 梯梁 受弯",
+        "铝梯 斜靠 防滑 摩擦系数",
+        "aluminium ladder side rail foot friction",
+        "铝合金梯子梯梁防滑"
+      ],
+      "group": "aluminium-decks",
+      "slug": "a-9604-leaning-ladder",
+      "guidance": "Use this to check the side rails of a ladder and the angle at which its foot holds. The need for grip is largest when the user stands at the top.",
+      "updated": "2026-12-24T00:22:55+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 560,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/560"
+            }
+          ]
+        }
+      ],
+      "featured_case": "A-9604-V1"
+    },
+    {
+      "id": "mechanical/A-9605",
+      "name": "Aluminium gratings and planks: stress, deflection and largest span",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Checks the bearing bars of an aluminium grating or the ribs of an aluminium plank under even and single loads, and gives the largest load and the largest span.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "span",
+          "description": "Clear span of the bearing bars plus half a bearing at each end.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "pitch",
+          "description": "Distance between bearing bars or ribs.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "bar_modulus",
+          "description": "Section modulus of one bar, or of one rib with its part of the plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "bar_inertia",
+          "description": "Second moment of area of the same.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I"
+        },
+        {
+          "name": "even_load",
+          "description": "Even load with the weight of the grating.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Single load only.",
+            "unit": "kPa"
+          },
+          "symbol_latex": "q"
+        },
+        {
+          "name": "point_load",
+          "description": "Single load at midspan.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Even load only.",
+            "unit": "kN"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "load_width",
+          "description": "Width of the single load across the bars; needed with it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_P",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{P}"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design strength of the bars, or the allowed stress if load_factor is 1.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_d",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{d}"
+        },
+        {
+          "name": "load_factor",
+          "description": "Factor on the loads for the stress.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Allowed stress with the real loads.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma"
+        },
+        {
+          "name": "deflection_ratio",
+          "description": "Deflection limit as a part of the span: 200 stands for L/200.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "n_{d}"
+        },
+        {
+          "name": "deflection_limit",
+          "description": "Deflection limit as a length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w_lim",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "w_{lim}"
+        },
+        {
+          "name": "youngs_modulus",
+          "description": "Elastic modulus of the aluminium.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 70000.0,
+            "reason": "Value of GB 50429 and EN 1999-1-1 for all wrought alloys.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Largest utilization; at most 1.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "stress",
+          "description": "Bending stress in one bar.",
+          "unit": "MPa",
+          "symbol": "σ",
+          "symbol_latex": "\\sigma"
+        },
+        {
+          "name": "deflection",
+          "description": "Deflection at midspan.",
+          "unit": "mm",
+          "symbol": "w",
+          "symbol_latex": "w"
+        },
+        {
+          "name": "strength_utilization",
+          "description": "Stress over strength.",
+          "unit": "1",
+          "symbol": "U_σ",
+          "symbol_latex": "U_{\\sigma}"
+        },
+        {
+          "name": "deflection_utilization",
+          "description": "Deflection over limit.",
+          "unit": "1",
+          "symbol": "U_w",
+          "symbol_latex": "U_{w}"
+        },
+        {
+          "name": "bars_loaded",
+          "description": "Bars that carry the single load.",
+          "unit": "1",
+          "symbol": "n_b",
+          "symbol_latex": "n_b"
+        },
+        {
+          "name": "largest_even_load",
+          "description": "Largest even load on this span without a single load.",
+          "unit": "kPa",
+          "symbol": "q_max",
+          "symbol_latex": "q_{max}"
+        },
+        {
+          "name": "largest_span",
+          "description": "Largest span for the given loads.",
+          "unit": "mm",
+          "symbol": "L_max",
+          "symbol_latex": "L_{max}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "n_b = b_P/s, rounded down, at least 1",
+          "latex": "n_b = \\left\\lfloor \\frac{b_P}{s} \\right\\rfloor \\ge 1"
+        },
+        {
+          "text": "M = γ·(q·s·L²/8 + P·L/(4·n_b)), σ = M/W",
+          "latex": "M = \\gamma \\left( \\frac{q s L^2}{8} + \\frac{P L}{4 n_b} \\right), \\quad \\sigma = \\frac{M}{W}"
+        },
+        {
+          "text": "w = 5·q·s·L⁴/(384·E·I) + P·L³/(48·E·I·n_b)",
+          "latex": "w = \\frac{5 q s L^4}{384 E I} + \\frac{P L^3}{48 E I n_b}"
+        },
+        {
+          "text": "U_σ = σ/f_d, U_w = w/min(L/n_d; w_lim), U = max(U_σ; U_w)",
+          "latex": "U_\\sigma = \\frac{\\sigma}{f_d}, \\quad U_w = \\frac{w}{\\min(L / n_d, w_{lim})}, \\quad U = \\max(U_\\sigma, U_w)"
+        },
+        {
+          "text": "q_max = min(8·f_d·W/(γ·s·L²); 384·E·I·min(L/n_d; w_lim)/(5·s·L⁴))",
+          "latex": "q_{max} = \\min \\left( \\frac{8 f_d W}{\\gamma s L^2}, \\frac{384 E I \\min(L / n_d, w_{lim})}{5 s L^4} \\right)"
+        },
+        {
+          "text": "L_max: span at which U = 1",
+          "latex": "L_{max}: \\; U(L_{max}) = 1"
+        }
+      ],
+      "assumptions": [
+        "Each bar is a beam on two supports.",
+        "Only bars that lie fully in the load width count. Cross bars share the load further, which is left out."
+      ],
+      "limitations": [
+        "Thin bars can tip over sideways. The cross bars must hold them, or lower the strength (A-3102).",
+        "Clips at the supports must stop the grating from moving and lifting.",
+        "A flat tread plate without ribs is covered by A-5005."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Beam on two supports for each bearing bar (own derivation)",
+          "license_status": "own_derivation",
+          "note": "Bending moment and deflection of a beam under an even load and a load at midspan; the largest span follows by trial."
+        }
+      ],
+      "related": [
+        "mechanical/G-9201",
+        "mechanical/A-5005",
+        "mechanical/A-3704"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/A-9605.yaml"
+      },
+      "name_zh": "铝格栅板与走道板跨度",
+      "keywords": [
+        "aluminium grating load span",
+        "aluminum bar grating I-bar deflection",
+        "aluminium plank walkway maximum span",
+        "铝格栅板 承载 挠度",
+        "铝合金 走道板 最大跨度",
+        "aluminium bar grating plank span load",
+        "铝格栅板走道板跨度"
+      ],
+      "group": "aluminium-decks",
+      "slug": "a-9605-grating",
+      "guidance": "Use this for aluminium gratings, walkway planks and platform decking. Enter the values of one bearing bar from the maker, and check the deflection first, because it usually decides.",
+      "updated": "2026-12-24T00:22:55+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 560,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/560"
+            }
+          ]
+        }
+      ],
+      "featured_case": "A-9605-V1"
     },
     {
       "id": "mechanical/A-9701",
@@ -340692,7 +345221,7 @@
             "hard_min_exclusive": true,
             "unit": "1"
           },
-          "symbol_latex": "λ_{g}"
+          "symbol_latex": "\\lambda_g"
         },
         {
           "name": "part_radius",
@@ -508739,7 +513268,7 @@
           "description": "Vertical correlation factor.",
           "unit": "1",
           "symbol": "ρ_z",
-          "symbol_latex": "\\rho_{z}"
+          "symbol_latex": "\\rho_z"
         },
         {
           "name": "horizontal_correlation_factor",
@@ -848582,7 +853111,7 @@
           "description": "Design resistance per unit length, f_vw,d · a (when the throat is given).",
           "unit": "N/mm",
           "symbol": "F_w,Rd",
-          "symbol_latex": "F_{w,\\mathrm{Rd}}"
+          "symbol_latex": "F_{w,Rd}"
         },
         {
           "name": "required_throat",

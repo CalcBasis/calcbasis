@@ -495,7 +495,7 @@ def test_published_slugs_never_change():
         "mechanical/A-9602": "a-9602-deck-wheel-load",
         "mechanical/A-9603": "a-9603-gb-aluminium-railing",
         "mechanical/A-9604": "a-9604-leaning-ladder",
-        "mechanical/A-9605": "a-9605-grating",
+        "mechanical/A-9605": "a-9605-bar-grating",
         "mechanical/A-9701": "a-9701-aluminium-takeoff",
         "mechanical/A-9706": "a-9706-steel-to-aluminium",
         "mechanical/B-01": "b-01-metric-thread-geometry",

@@ -62,7 +62,7 @@ register(
             "stiffened panel shear buckling aluminum",
             "EN 1999 6.6.5 stiffened plate shear",
             "铝合金 多道加劲板 受剪",
-            "欧标铝合金 加劲板 剪切屈曲",
+            "多道加劲肋 铝板 抗剪 承载力",
         ),
         inputs=(
             load("shear", "Design shear force across the width b, at the end of the stiffeners.", "kN", "V_Ed"),

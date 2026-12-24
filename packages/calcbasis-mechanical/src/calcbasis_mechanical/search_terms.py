@@ -404,7 +404,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/A-6410": ("aluminium butt fillet weld effective length IS 8147", "印标铝合金焊缝许用荷载"),
     "mechanical/A-6412": ("aluminium fillet weld size equal strength EN 1999", "欧标铝合金等强角焊缝焊脚"),
     "mechanical/A-6413": ("aluminium weld group in-plane torsion EN 1999", "欧标铝合金偏心焊缝群"),
-    "mechanical/A-6501": ("aluminium adhesive bonded lap annex M", "欧标铝合金胶接搭接"),
+    "mechanical/A-6501": ("aluminium adhesive bonded glue annex M", "欧标铝合金胶接搭接"),
     "mechanical/A-6502": ("aluminium hybrid connection weld and preloaded bolts", "铝合金栓焊混合连接"),
     "mechanical/A-6503": ("aluminium joint class rigid full strength ductile", "铝合金节点刚度强度延性分类"),
     "mechanical/A-7001": ("fatigue category aluminium extrusion no weld", "铝型材无焊缝疲劳类别"),

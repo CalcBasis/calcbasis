@@ -45,7 +45,7 @@ def _formula(v, ctx):
 register(
     Calculation(
         id=CALC_ID,
-        name="Bonded aluminium lap joints in shear (EN 1999-1-1)",
+        name="Glued aluminium joints in shear (EN 1999-1-1)",
         version="1.0.0",
         summary=(
             "Check of a glued aluminium joint in shear by annex M of Eurocode 9, with the strengths for "
@@ -53,7 +53,7 @@ register(
         ),
         keywords=(
             "adhesive bonded aluminium joint Eurocode 9",
-            "bonded lap joint shear strength aluminum epoxy",
+            "glued aluminum shear strength epoxy",
             "EN 1999 annex M adhesive strength",
             "铝合金 胶接接头 抗剪",
             "欧标铝合金 结构胶 剪切强度",
