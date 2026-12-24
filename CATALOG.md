@@ -8688,7 +8688,7 @@ When to use: Use this for a column under a centred load. It compares buckling of
 
 - Aluminum Design Manual 2015, errata 1 (March 2015) (The Aluminum Association). Status: method_cited. Member buckling, welds and the factor for lrfd. Method cited; text not reproduced. Read online on 2026-12-24. <https://www.aluminum.org/sites/default/files/2021-10/ADM2015Errata%231.pdf>
 - Designing Aluminum Structures, lecture slides (R. Kissell) (Trinity Consultants). Status: method_cited. Ranges, interaction and a worked column. Method cited; text not reproduced. Read online on 2026-12-24. <https://cdn.fs.pathlms.com/oTJthtsTqW3sAlG6ZuII>
-- ADM 2020 Aluminum Member Design, example report (Aluminum Design Manual 2020) (SkyCiv). Status: method_cited. Average strength of the plates and the interaction check. Method cited; text not reproduced. Read online on 2026-12-24. <https://skyciv.com/wp-content/uploads/2026/04/ADM2020AluminumMemberDesignReport_Example_ASD.pdf>
+- ADM 2020 Aluminum Member Design, example report to the Aluminum Design Manual 2020 (SkyCiv). Status: method_cited. Average strength of the plates and the interaction check. Method cited; text not reproduced. Read online on 2026-12-24. <https://skyciv.com/wp-content/uploads/2026/04/ADM2020AluminumMemberDesignReport_Example_ASD.pdf>
 
 **Verification**: 14 cases (2 boundary, 4 hand_calculation, 5 published, 3 reject), in [`validation/mechanical/A-2302.yaml`](validation/mechanical/A-2302.yaml).
 
@@ -10595,7 +10595,7 @@ When to use: Use this for the moment that a section can carry when the beam is h
 
 - Designing Aluminum Structures, lecture slides (R. Kissell) (Trinity Consultants). Status: method_cited. Yielding, rupture, weighted average and a worked beam. Method cited; text not reproduced. Read online on 2026-12-24. <https://cdn.fs.pathlms.com/oTJthtsTqW3sAlG6ZuII>
 - Aluminum Design Manual 2020, errata 2 (January 2021) (The Aluminum Association). Status: method_cited. Plastic modulus and the methods for local buckling. Method cited; text not reproduced. Read online on 2026-12-24. <https://www.aluminum.org/sites/default/files/2021-10/ADM2020_Erratum2_January2021.pdf>
-- ADM 2020 Aluminum Member Design, example report (Aluminum Design Manual 2020) (SkyCiv). Status: method_cited. Worked example. Method cited; text not reproduced. Read online on 2026-12-24. <https://skyciv.com/wp-content/uploads/2026/04/ADM2020AluminumMemberDesignReport_Example_ASD.pdf>
+- ADM 2020 Aluminum Member Design, example report to the Aluminum Design Manual 2020 (SkyCiv). Status: method_cited. Worked example. Method cited; text not reproduced. Read online on 2026-12-24. <https://skyciv.com/wp-content/uploads/2026/04/ADM2020AluminumMemberDesignReport_Example_ASD.pdf>
 
 **Verification**: 9 cases (1 boundary, 3 hand_calculation, 3 published, 2 reject), in [`validation/mechanical/A-3205.yaml`](validation/mechanical/A-3205.yaml).
 
@@ -11429,7 +11429,7 @@ When to use: Use this for the web of a beam without stiffeners, for flanges that
 - Designing Aluminum Structures, lecture slides (R. Kissell) (Trinity Consultants). Status: method_cited. Ranges for webs and a worked web. Method cited; text not reproduced. Read online on 2026-12-24. <https://cdn.fs.pathlms.com/oTJthtsTqW3sAlG6ZuII>
 - Aluminum Design Manual 2020, errata 1 (May 2020) (The Aluminum Association). Status: method_cited. Allowable stresses for webs, flanges and pipes. Method cited; text not reproduced. Read online on 2026-12-24. <https://www.aluminum.org/sites/default/files/2021-11/Erratum%201_Parts%20I_II_VI_Final%20(2)_Correct%20Document.pdf>
 - Aluminum Design Manual 2015, errata 3 (November 2015) (The Aluminum Association). Status: method_cited. Ranges for pipes and their shear area. Method cited; text not reproduced. Read online on 2026-12-24. <https://www.aluminum.org/sites/default/files/2021-10/ADM2015Errata%233version2.1.pdf>
-- ADM 2020 Aluminum Member Design, example report (Aluminum Design Manual 2020) (SkyCiv). Status: method_cited. Worked example. Method cited; text not reproduced. Read online on 2026-12-24. <https://skyciv.com/wp-content/uploads/2026/04/ADM2020AluminumMemberDesignReport_Example_ASD.pdf>
+- ADM 2020 Aluminum Member Design, example report to the Aluminum Design Manual 2020 (SkyCiv). Status: method_cited. Worked example. Method cited; text not reproduced. Read online on 2026-12-24. <https://skyciv.com/wp-content/uploads/2026/04/ADM2020AluminumMemberDesignReport_Example_ASD.pdf>
 
 **Verification**: 14 cases (1 boundary, 4 hand_calculation, 7 published, 2 reject), in [`validation/mechanical/A-3405.yaml`](validation/mechanical/A-3405.yaml).
 
@@ -12990,7 +12990,7 @@ When to use: Use this as the last step for a member with several forces at once.
 
 **Methods and sources**
 
-- ADM 2020 Aluminum Member Design, example report (Aluminum Design Manual 2020) (SkyCiv). Status: method_cited. Interaction formulas with a worked example. Method cited; text not reproduced. Read online on 2026-12-24. <https://skyciv.com/wp-content/uploads/2026/04/ADM2020AluminumMemberDesignReport_Example_ASD.pdf>
+- ADM 2020 Aluminum Member Design, example report to the Aluminum Design Manual 2020 (SkyCiv). Status: method_cited. Interaction formulas with a worked example. Method cited; text not reproduced. Read online on 2026-12-24. <https://skyciv.com/wp-content/uploads/2026/04/ADM2020AluminumMemberDesignReport_Example_ASD.pdf>
 
 **Verification**: 8 cases (2 boundary, 2 hand_calculation, 2 published, 2 reject), in [`validation/mechanical/A-4203.yaml`](validation/mechanical/A-4203.yaml).
 
@@ -16766,7 +16766,7 @@ When to use: Use this for the screws that hold a pressure plate or retainer in t
 
 **Methods and sources**
 
-- Screw Chase Pull-Out Strength: Old and New Design Equations (J. C. LaBelle, T. A. Dolby), Light Metal Age, April 2019 (Light Metal Age). Status: method_cited. Gives the equation that was approved for the 2020 Aluminum Design Manual. Method cited; text not reproduced. Read online on 2026-12-24. <https://www.lightmetalage.com/news/industry-news/extrusion/screw-chase-pull-out-strength-old-and-new-design-equations/>
+- Screw Chase Pull-Out Strength: Old and New Design Equations (J. C. LaBelle, T. A. Dolby), Light Metal Age, April 2019 (Light Metal Age). Status: method_cited. Method cited; text not reproduced. Read in this article on the equation for the Aluminum Design Manual 2020. Read online on 2026-12-24. <https://www.lightmetalage.com/news/industry-news/extrusion/screw-chase-pull-out-strength-old-and-new-design-equations/>
 
 **Verification**: 12 cases (3 boundary, 1 cross_check, 3 hand_calculation, 5 reject), in [`validation/mechanical/A-6206.yaml`](validation/mechanical/A-6206.yaml).
 
