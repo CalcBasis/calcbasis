@@ -710,7 +710,7 @@
   },
   "counts": {
     "available": 2739,
-    "hosted": 449,
+    "hosted": 468,
     "planned": 0
   },
   "engine_changes": [
@@ -84977,10 +84977,10 @@
           "note": "Constants read on the original pages, in °F and Btu/lb, and converted here."
         },
         {
-          "title": "Solubility and temperature",
+          "title": "Heat of vaporization from a vapour pressure curve",
           "license_status": "own_derivation",
           "publisher": "CalcBasis",
-          "note": "Derived from the relation of van 't Hoff with a constant heat of solution and the gas constant 8.314463 J/(mol·K); the line runs through the two measured points."
+          "note": "Derived from the relation of Clausius and Clapeyron: at constant moisture, the ratio of the heats of bound and free water is the slope of ln p of the solid over ln p of pure water."
         },
         {
           "title": "IAPWS Industrial Formulation 1997 for water and steam, as implemented in mechanical/P-123",
@@ -85028,8 +85028,21 @@
       "group": "drying",
       "slug": "d-1106-bound-water-heat",
       "guidance": "Use this for the heat of a dryer that takes grain or another solid to a low moisture. The latent heat of free water alone is too low there. The isotherm itself is in mechanical/D-1103.",
-      "updated": "2026-12-23T22:29:55+00:00",
+      "updated": "2026-12-23T22:54:22+00:00",
       "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "verification",
+          "summary": "Source note: the derivation from the relation of Clausius and Clapeyron is cited; a note on solubility stood there by mistake. No change to results.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 555,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/555"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-23",
@@ -88041,6 +88054,49 @@
       "featured_case": "D-2005-V1"
     },
     {
+      "id": "mechanical/D-2006",
+      "name": "Typical overall heat transfer coefficients of evaporators",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Range of the overall heat transfer coefficient for seven kinds of evaporator, and the range of the heating surface for a given duty. For a first estimate only.",
+      "methods": [
+        "Table of typical values, NPTEL design of evaporators"
+      ],
+      "related": [
+        "mechanical/D-2001",
+        "mechanical/D-2009",
+        "mechanical/D-2405"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "蒸发器典型总传热系数范围",
+      "keywords": [
+        "evaporator heat transfer coefficient",
+        "typical U value evaporator",
+        "overall heat transfer coefficient range",
+        "falling film evaporator U",
+        "calandria U value",
+        "蒸发器传热系数",
+        "典型总传热系数",
+        "蒸发器K值",
+        "升膜蒸发器",
+        "降膜蒸发器",
+        "刮膜蒸发器"
+      ],
+      "group": "evaporators",
+      "slug": "d-2006-evaporator-heat-transfer-ranges",
+      "guidance": "Use this only to get a first size or to check a quotation. If your value lies far outside the range, look for scale, air in the steam or a boiling point rise that was left out. It is part of the hosted service.",
+      "updated": "2026-12-24T01:10:51+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/D-2007",
       "name": "Evaporation from a pool or an open tank",
       "version": "1.0.0",
@@ -89653,6 +89709,136 @@
         }
       ],
       "featured_case": "D-2101-V1"
+    },
+    {
+      "id": "mechanical/D-2102",
+      "name": "Multiple effect evaporator with forward feed: steam and areas",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Complete design of a forward feed evaporator with two to five effects of equal area: live steam, steam economy, vapour, temperatures and mass fractions of every effect and the heating surface, from the heat balances with steam properties and boiling point rise.",
+      "methods": [
+        "Heat balances with steam properties, equal areas"
+      ],
+      "related": [
+        "mechanical/D-2103",
+        "mechanical/D-2101",
+        "mechanical/D-2001",
+        "mechanical/D-2105"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "多效蒸发器整体设计（并流加料）",
+      "keywords": [
+        "triple effect evaporator",
+        "double effect evaporator",
+        "forward feed evaporator",
+        "multiple effect evaporator design",
+        "equal area evaporator",
+        "evaporator steam consumption effects",
+        "三效蒸发器",
+        "双效蒸发器",
+        "并流蒸发",
+        "多效蒸发计算",
+        "等面积蒸发器"
+      ],
+      "group": "evaporators",
+      "slug": "d-2102-multiple-effect-forward-feed",
+      "guidance": "Use this for the first complete design of a double to quintuple effect evaporator. Take the coefficients from similar plants, effect by effect, since they fall as the solution thickens. Then compare the number of effects: each one saves steam and costs heating surface. It is part of the hosted service.",
+      "updated": "2026-12-24T01:10:51+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "id": "mechanical/D-2103",
+      "name": "Multiple effect evaporator with backward, mixed or parallel feed",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Complete design of an evaporator with two to five effects of equal area in which the liquid runs against the vapour, in any mixed order, or enters every effect on its own: steam, economy, vapour, temperatures, mass fractions and heating surface, with forward feed for comparison.",
+      "methods": [
+        "Heat balances with steam properties, any liquid path"
+      ],
+      "related": [
+        "mechanical/D-2102",
+        "mechanical/D-2101",
+        "mechanical/D-2106"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "逆流、错流与平流加料的多效蒸发器",
+      "keywords": [
+        "backward feed evaporator",
+        "mixed feed evaporator",
+        "parallel feed evaporator",
+        "multiple effect evaporator feed arrangement",
+        "backward versus forward feed",
+        "逆流蒸发",
+        "平流蒸发",
+        "错流蒸发",
+        "多效蒸发加料方式",
+        "逆流加料"
+      ],
+      "group": "evaporators",
+      "slug": "d-2103-evaporator-feed-arrangements",
+      "guidance": "Use this when the feed is cold or the concentrate is viscous, where backward or mixed feed often beats forward feed. The result shows forward feed next to it. Give coefficients that suit the chosen path, since the thick liquid then boils in a hotter effect. It is part of the hosted service.",
+      "updated": "2026-12-24T01:10:51+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "id": "mechanical/D-2104",
+      "name": "Multiple effect evaporator with preheaters and condensate flash",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Forward feed evaporator with two to five effects of equal area in which vapour from the effects preheats the feed and the condensate flashes from one effect to the next. The result is compared with the plain evaporator.",
+      "methods": [
+        "Heat balances with vapour bleeding and condensate flash"
+      ],
+      "related": [
+        "mechanical/D-2102",
+        "mechanical/D-2103",
+        "mechanical/D-2108",
+        "mechanical/D-2201"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "带预热器和冷凝水闪蒸的多效蒸发器",
+      "keywords": [
+        "evaporator feed preheater",
+        "vapour bleeding evaporator",
+        "condensate flash evaporator",
+        "evaporator heat recovery",
+        "steam economy improvement",
+        "extra steam",
+        "多效蒸发预热器",
+        "抽汽预热",
+        "冷凝水闪蒸",
+        "额外蒸汽",
+        "蒸发器节能"
+      ],
+      "group": "evaporators",
+      "slug": "d-2104-evaporator-preheaters-condensate-flash",
+      "guidance": "Use this to see how much steam preheaters and flash pots save on a forward feed evaporator, next to the plain plant. Start with one preheater per effect and flashing on, then take away what saves little. Vapour bled from an early effect saves less than vapour from a late one. It is part of the hosted service.",
+      "updated": "2026-12-24T01:10:51+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/D-2105",
@@ -91790,6 +91976,95 @@
       "featured_case": "D-2202-V1"
     },
     {
+      "id": "mechanical/D-2204",
+      "name": "Multistage flash plant, stage by stage: steam, brine flows and areas",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Balance of every stage of a multistage flash plant for seawater, with brine circulation and heat rejection stages or once-through: gain ratio, circulation, cooling water and the areas of condensers and brine heater, with the properties of seawater and its boiling point rise.",
+      "methods": [
+        "Stage by stage balances with seawater properties"
+      ],
+      "related": [
+        "mechanical/D-2202",
+        "mechanical/D-2201",
+        "mechanical/D-2205",
+        "mechanical/D-1201"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "多级闪蒸装置逐级计算（循环盐水与传热面积）",
+      "keywords": [
+        "multistage flash design",
+        "MSF stage by stage",
+        "MSF heat transfer area",
+        "heat rejection section",
+        "heat recovery section",
+        "once-through MSF",
+        "brine recirculation MSF",
+        "多级闪蒸设计",
+        "多级闪蒸逐级计算",
+        "热排放段",
+        "热回收段",
+        "闪蒸海水淡化传热面积"
+      ],
+      "group": "evaporators",
+      "slug": "d-2204-multistage-flash-stages",
+      "guidance": "Use this after the quick estimate of mechanical/D-2202 to get the flows and the areas of a multistage flash plant. More stages save area; a hotter top brine saves steam. Watch the smallest difference in the condensers: below about 2 °C the area grows fast. It is part of the hosted service.",
+      "updated": "2026-12-24T01:10:51+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "id": "mechanical/D-2205",
+      "name": "Multiple effect distillation of seawater: gain ratio and area",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Low temperature multiple effect distillation with the same feed to each effect: distillate per steam, heating surface per effect and per distillate, brine, condenser and cooling water. Brine and distillate flash from effect to effect.",
+      "methods": [
+        "Balances of every effect with equal areas"
+      ],
+      "related": [
+        "mechanical/D-2204",
+        "mechanical/D-2102",
+        "mechanical/D-2303",
+        "mechanical/D-1201"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "低温多效蒸馏的造水比与传热面积",
+      "keywords": [
+        "multiple effect distillation",
+        "MED desalination",
+        "low temperature MED",
+        "MED gain output ratio",
+        "MED specific area",
+        "seawater evaporator effects",
+        "低温多效蒸馏",
+        "多效蒸馏海水淡化",
+        "多效造水比",
+        "LT-MED",
+        "比传热面积"
+      ],
+      "group": "evaporators",
+      "slug": "d-2205-multiple-effect-distillation-seawater",
+      "guidance": "Use this to choose the number of effects of a low temperature plant for seawater. Each effect adds a little less than 1 kg of distillate per kg of steam and takes some of the temperature difference, so the area rises steeply at the end. Keep the first effect at or below about 70 °C against scale. It is part of the hosted service.",
+      "updated": "2026-12-24T01:10:51+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/D-2206",
       "name": "Brine blowdown and concentration factor of a desalination plant",
       "version": "1.0.0",
@@ -92397,6 +92672,51 @@
         }
       ],
       "featured_case": "D-2301-V1"
+    },
+    {
+      "id": "mechanical/D-2302",
+      "name": "Evaporator with mechanical vapour recompression: heat balance and area",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Complete balance of a single effect evaporator with vapour compressor and feed preheater: heating surface, power per tonne of water, live steam needed on top or vapour to vent, and the temperature of the preheated feed.",
+      "methods": [
+        "Heat balance of evaporator, compressor and preheater"
+      ],
+      "related": [
+        "mechanical/D-2301",
+        "mechanical/D-2303",
+        "mechanical/D-2101",
+        "mechanical/D-2102"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "机械蒸汽再压缩（MVR）蒸发器热平衡与面积",
+      "keywords": [
+        "MVR evaporator design",
+        "mechanical vapor recompression evaporator",
+        "mechanical vapour compression distillation",
+        "MVR heat balance",
+        "MVR power consumption",
+        "vapour compressor evaporator",
+        "MVR蒸发器计算",
+        "机械蒸汽再压缩蒸发器",
+        "MVR热平衡",
+        "MVR吨水电耗",
+        "蒸汽压缩机蒸发",
+        "MVR换热面积"
+      ],
+      "group": "evaporators",
+      "slug": "d-2302-mvr-evaporator-heat-balance",
+      "guidance": "Use this to size an evaporator with a vapour compressor and to see whether it runs without live steam. A small lift saves power and costs heating surface. If much live steam is needed, preheat the feed further with the condensate and the product. It is part of the hosted service.",
+      "updated": "2026-12-24T01:10:51+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/D-2303",
@@ -94594,6 +94914,51 @@
         }
       ],
       "featured_case": "D-2405-V1"
+    },
+    {
+      "id": "mechanical/D-2406",
+      "name": "Circulation of a natural circulation evaporator",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Flow that circulates by itself through the heated tubes and the downtake of a calandria or long tube evaporator, with the inlet velocity, the vapour at the tube exit and where boiling starts.",
+      "methods": [
+        "Balance of driving head and losses, integrated up the tube"
+      ],
+      "related": [
+        "mechanical/D-2405",
+        "mechanical/D-2403",
+        "mechanical/D-2001"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "自然循环蒸发器的循环速度",
+      "keywords": [
+        "natural circulation evaporator",
+        "calandria circulation",
+        "circulation velocity",
+        "standard evaporator",
+        "Robert evaporator",
+        "thermosiphon evaporator",
+        "circulation ratio",
+        "自然循环蒸发器",
+        "循环速度",
+        "中央循环管蒸发器",
+        "标准式蒸发器",
+        "外加热式蒸发器",
+        "循环倍率"
+      ],
+      "group": "evaporators",
+      "slug": "d-2406-natural-circulation-evaporator",
+      "guidance": "Use this to check the downtake and the liquid level of a calandria. Try several levels: a low level gives a high vapour share and a dry tube end, a high level moves the start of boiling up. If the losses at the exit dominate, use more tubes; if those in the downtake do, widen it. It is part of the hosted service.",
+      "updated": "2026-12-24T01:10:51+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/D-2408",
@@ -99554,6 +99919,92 @@
       "featured_case": "D-3206-V1"
     },
     {
+      "id": "mechanical/D-3207",
+      "name": "Crystallizers in series: crystal size distribution",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Mean, median and Sauter size, width of the distribution and magma density of the crystals leaving up to five mixed crystallizers in series, from the residence time, growth rate and nucleation rate of each stage.",
+      "methods": [
+        "Population balance of stirred stages in series"
+      ],
+      "related": [
+        "mechanical/D-3201",
+        "mechanical/D-3202",
+        "mechanical/D-3208",
+        "mechanical/D-3206"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "多级串联结晶器的粒度分布",
+      "keywords": [
+        "MSMPR cascade",
+        "crystallizers in series",
+        "multistage crystallizer size distribution",
+        "crystal size distribution cascade",
+        "continuous crystallization stages",
+        "多级串联结晶器",
+        "多级MSMPR",
+        "晶体粒度分布",
+        "结晶器串联"
+      ],
+      "group": "crystallization",
+      "slug": "d-3207-crystallizer-cascade",
+      "guidance": "Use this to see what several stirred crystallizers in a row bring over a single one. More stages narrow the size distribution, but only as long as the later stages make few new nuclei. Take the rates of growth and nucleation from measurements in each stage. It is part of the hosted service.",
+      "updated": "2026-12-24T01:10:51+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "id": "mechanical/D-3208",
+      "name": "Crystallizer with fines destruction and classified product removal",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Size distribution of a mixed crystallizer that dissolves its fines and lets coarse crystals leave faster: mean and median size, width, nucleation rate it needs, mass dissolved again, and the plain crystallizer for comparison.",
+      "methods": [
+        "Population balance with size dependent removal"
+      ],
+      "related": [
+        "mechanical/D-3201",
+        "mechanical/D-3207",
+        "mechanical/D-3202",
+        "mechanical/D-3206"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "带细晶消除和分级排料的结晶器",
+      "keywords": [
+        "fines destruction",
+        "fines dissolving crystallizer",
+        "classified product removal",
+        "DTB crystallizer size distribution",
+        "R-z crystallizer model",
+        "clear liquor advance",
+        "细晶消除",
+        "分级排料",
+        "细晶溶解",
+        "DTB结晶器粒度",
+        "晶体粒度分布"
+      ],
+      "group": "crystallization",
+      "slug": "d-3208-fines-and-classified-removal",
+      "guidance": "Use this to judge a fines loop or a classifying leg on a crystallizer. Dissolving fines makes larger crystals; taking coarse crystals out faster makes the product more even but finer. Give the nucleation order if you know it, since the growth rate then settles at a new value. It is part of the hosted service.",
+      "updated": "2026-12-24T01:10:51+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/D-3209",
       "name": "Seed crystals for a product size",
       "version": "1.0.0",
@@ -99810,6 +100261,50 @@
         }
       ],
       "featured_case": "D-3209-V1"
+    },
+    {
+      "id": "mechanical/D-3211",
+      "name": "Batch cooling crystallizer: supersaturation, size and yield over the batch",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Simulates a stirred batch crystallizer during cooling with the moments of the population balance: peak supersaturation, yield, growth of the seeds, share and size of new crystals and width of the distribution, for linear or controlled cooling.",
+      "methods": [
+        "Moments of the population balance, integrated over the batch"
+      ],
+      "related": [
+        "mechanical/D-3209",
+        "mechanical/D-3302",
+        "mechanical/D-3104",
+        "mechanical/D-3101"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "间歇冷却结晶过程模拟（矩方法）",
+      "keywords": [
+        "batch crystallization simulation",
+        "population balance moments",
+        "seeded cooling crystallization",
+        "cooling profile crystallizer",
+        "batch crystallizer nucleation growth",
+        "method of moments",
+        "间歇结晶",
+        "矩方法",
+        "粒数衡算",
+        "降温曲线",
+        "加晶种冷却结晶"
+      ],
+      "group": "crystallization",
+      "slug": "d-3211-batch-crystallizer-simulation",
+      "guidance": "Use this to compare cooling curves and seed loads before a trial in the plant. Aim for a small share of new crystals: seed more, or cool slowly at first and faster at the end. The kinetic constants must come from tests with the same solution. It is part of the hosted service.",
+      "updated": "2026-12-24T01:10:51+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/D-3301",
@@ -110064,6 +110559,50 @@
       "featured_case": "D-4207-V1"
     },
     {
+      "id": "mechanical/D-4208",
+      "name": "Rotary dryer: complete design in counter flow",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "From the material and the gas temperatures to the whole dryer: gas flow, heater duty, shell diameter, heat transfer in three zones, length, speed, flights, residence time and filling, with checks of every step.",
+      "methods": [
+        "Heat balance, transfer units and residence time"
+      ],
+      "related": [
+        "mechanical/D-4201",
+        "mechanical/D-4202",
+        "mechanical/D-4203",
+        "mechanical/D-4204",
+        "mechanical/D-4207"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "转筒干燥器整机设计（逆流直接加热）",
+      "keywords": [
+        "rotary dryer design",
+        "rotary drum dryer sizing",
+        "direct heat rotary dryer",
+        "rotary dryer diameter and length",
+        "rotary kiln dryer design",
+        "转筒干燥器设计",
+        "回转干燥机设计",
+        "转筒干燥器尺寸",
+        "滚筒烘干机选型",
+        "回转圆筒干燥"
+      ],
+      "group": "drying",
+      "slug": "d-4208-rotary-dryer-design",
+      "guidance": "Use this to size a direct heat rotary dryer in one run, from the feed to the shell, the flights and the filling. Round the diameter and length to a standard shell and run it again. If the filling falls outside 5 to 15 %, change the slope or the speed. It is part of the hosted service.",
+      "updated": "2026-12-24T01:10:51+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/D-4210",
       "name": "Steam tube rotary dryer: heating surface and tubes",
       "version": "1.0.0",
@@ -111471,6 +112010,52 @@
         }
       ],
       "featured_case": "D-4303-V1"
+    },
+    {
+      "id": "mechanical/D-4305",
+      "name": "Deep bed corn drying: simulation layer by layer",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Simulates hot air drying of shelled corn in a fixed bed, a crossflow column or a concurrent flow dryer: average, lowest and highest moisture, time to a target, grain temperature, exhaust air and heat per water.",
+      "methods": [
+        "Thompson, Peart and Foster 1968"
+      ],
+      "related": [
+        "mechanical/D-1104",
+        "mechanical/D-4007",
+        "mechanical/D-4004",
+        "mechanical/D-1001"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "玉米深床干燥逐层模拟",
+      "keywords": [
+        "deep bed drying simulation",
+        "corn dryer",
+        "grain dryer",
+        "maize drying time",
+        "crossflow grain dryer",
+        "concurrent flow grain dryer",
+        "Thompson drying model",
+        "深床干燥模拟",
+        "玉米干燥",
+        "粮食烘干机",
+        "谷物干燥时间",
+        "横流烘干",
+        "顺流烘干"
+      ],
+      "group": "drying",
+      "slug": "d-4305-corn-drying-simulation",
+      "guidance": "Use this to find the drying time of shelled corn and how unevenly a bed dries. The layer at the air inlet overdries while the last one is still wet, so look at both and not only at the average. Check the grain temperature against the limit for the use of the corn. It is part of the hosted service.",
+      "updated": "2026-12-24T01:10:51+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/D-4306",
@@ -113086,6 +113671,51 @@
         }
       ],
       "featured_case": "D-4405-V1"
+    },
+    {
+      "id": "mechanical/D-4502",
+      "name": "Agitated contact dryer under vacuum: drying time by the penetration model",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Drying time, drying rates and end temperature of a granular bed that is mixed on a heated wall, as in paddle, disc, tray and drum dryers under vacuum. Between two mixings a drying front moves into the bed.",
+      "methods": [
+        "Penetration model with a drying front between two mixings"
+      ],
+      "related": [
+        "mechanical/D-4501",
+        "mechanical/D-4503",
+        "mechanical/D-4505"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "搅拌真空接触干燥时间（渗透模型）",
+      "keywords": [
+        "vacuum contact dryer",
+        "paddle dryer drying time",
+        "agitated vacuum dryer",
+        "penetration model",
+        "conduction dryer",
+        "indirect dryer",
+        "rake dryer",
+        "真空耙式干燥",
+        "桨叶干燥机",
+        "搅拌真空干燥时间",
+        "渗透模型",
+        "传导干燥",
+        "圆盘干燥机"
+      ],
+      "group": "drying",
+      "slug": "d-4502-agitated-contact-dryer",
+      "guidance": "Use this to size a paddle, disc or tray dryer under vacuum, or to see what limits it. If the coefficient of the bed is far below the contact coefficient, mix faster or use a thinner bed; a hotter wall helps in both cases. Fit the mixing number to one drying test before you scale up. It is part of the hosted service.",
+      "updated": "2026-12-24T01:10:51+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/D-4503",
@@ -117200,6 +117830,50 @@
       "featured_case": "D-5103-V1"
     },
     {
+      "id": "mechanical/D-5104",
+      "name": "Countercurrent extraction with partly miscible liquids (Hunter-Nash)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Ideal stages of a countercurrent extraction in a ternary system, or the raffinate for a number of stages, from measured tie lines. Solvent that dissolves in the raffinate and carrier that passes into the extract are part of the balances.",
+      "methods": [
+        "Hunter and Nash, solved as balances"
+      ],
+      "related": [
+        "mechanical/D-5103",
+        "mechanical/D-5106",
+        "mechanical/D-5102"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "部分互溶三元体系逆流萃取级数（Hunter-Nash）",
+      "keywords": [
+        "Hunter-Nash method",
+        "ternary extraction stages",
+        "triangular diagram extraction",
+        "tie lines",
+        "partially miscible solvent",
+        "countercurrent extraction stages",
+        "Hunter-Nash",
+        "三元体系萃取",
+        "三角相图萃取级数",
+        "部分互溶萃取",
+        "联结线",
+        "逆流萃取级数"
+      ],
+      "group": "extraction-leaching",
+      "slug": "d-5104-hunter-nash-ternary-extraction",
+      "guidance": "Use this when solvent and carrier dissolve in each other, so that the simple equations with constant flows no longer hold. Enter measured tie lines from low to high solute, at the temperature of the plant. Take more solvent if the stages run into a pinch. It is part of the hosted service.",
+      "updated": "2026-12-24T01:10:51+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/D-5106",
       "name": "Countercurrent extraction stages with a curved equilibrium line",
       "version": "1.0.0",
@@ -117807,6 +118481,53 @@
         }
       ],
       "featured_case": "D-5108-V1"
+    },
+    {
+      "id": "mechanical/D-5109",
+      "name": "Metal solvent extraction and stripping circuit",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Steady state of a closed solvent extraction circuit: raffinate, loaded and stripped organic phase, rich electrolyte and every mixer-settler stage, from the isotherms, the flows and the stage efficiencies.",
+      "methods": [
+        "Stage balances of both sections, coupled by the organic phase"
+      ],
+      "related": [
+        "mechanical/D-5102",
+        "mechanical/D-5103",
+        "mechanical/D-5104"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "金属萃取与反萃回路（稳态平衡）",
+      "keywords": [
+        "solvent extraction circuit",
+        "extraction and stripping",
+        "copper solvent extraction",
+        "mixer-settler",
+        "McCabe-Thiele extraction stripping",
+        "stripped organic",
+        "loaded organic",
+        "hydrometallurgy",
+        "萃取与反萃回路",
+        "溶剂萃取",
+        "反萃取",
+        "铜萃取",
+        "混合澄清槽",
+        "负载有机相",
+        "湿法冶金"
+      ],
+      "group": "extraction-leaching",
+      "slug": "d-5109-extraction-stripping-circuit",
+      "guidance": "Use this to balance a copper or similar metal circuit: change the flows and the stages and watch the raffinate and the rich electrolyte together. The stripped organic phase sets the lowest raffinate, so more acid in the electrolyte often helps more than another extraction stage. It is part of the hosted service.",
+      "updated": "2026-12-24T01:10:51+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/D-5110",
@@ -120207,6 +120928,50 @@
       "featured_case": "D-5310-V1"
     },
     {
+      "id": "mechanical/D-5311",
+      "name": "Height of an extraction column with axial mixing",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Height of a countercurrent extraction column for a wanted raffinate when both phases mix along the column, from the diffusion model, next to the height for plug flow.",
+      "methods": [
+        "Diffusion model with dispersion in both phases"
+      ],
+      "related": [
+        "mechanical/D-5310",
+        "mechanical/D-5305",
+        "mechanical/D-5103"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "轴向混合修正后的萃取塔高（扩散模型）",
+      "keywords": [
+        "axial mixing extraction column",
+        "axial dispersion",
+        "backmixing",
+        "diffusion model",
+        "Peclet number column height",
+        "extraction column scale-up",
+        "轴向混合",
+        "轴向返混",
+        "萃取塔高",
+        "扩散模型",
+        "萃取塔放大",
+        "表观传质单元高度"
+      ],
+      "group": "extraction-leaching",
+      "slug": "d-5311-axial-mixing-column-height",
+      "guidance": "Use this when you scale up a column: put in the dispersion coefficients of the large diameter and compare the height with that for plug flow. If mixing takes most of the height, better baffles or several narrow columns help more than a taller one. It is part of the hosted service.",
+      "updated": "2026-12-24T01:10:51+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/D-6001",
       "name": "Leaching of a solid in one stage, with repeated washes",
       "version": "1.0.0",
@@ -120793,6 +121558,48 @@
         }
       ],
       "featured_case": "D-6002-V1"
+    },
+    {
+      "id": "mechanical/D-6003",
+      "name": "Countercurrent leaching with variable underflow, stage by stage",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Ideal stages of a countercurrent leaching cascade, or its recovery for a number of stages, when the solids keep more or less solution as it gets richer. Each stage is balanced one after the other.",
+      "methods": [
+        "Stage by stage balances of solution and solute"
+      ],
+      "related": [
+        "mechanical/D-6002",
+        "mechanical/D-6001",
+        "mechanical/D-6005"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "变底流多级逆流浸取（逐级计算）",
+      "keywords": [
+        "variable underflow leaching",
+        "leaching stages stage by stage",
+        "solid liquid extraction stages",
+        "solution retained by solids",
+        "oil extraction stages",
+        "变底流浸取",
+        "逐级浸取计算",
+        "固液萃取级数",
+        "底流含液量",
+        "油脂浸出级数"
+      ],
+      "group": "extraction-leaching",
+      "slug": "d-6003-leaching-variable-underflow",
+      "guidance": "Use this when thick solution clings to the solids, as with oil or sugar, so that the first stages carry more solution than the last. Measure the retention with solutions of different strength and fit the polynomial. With constant retention the result is that of mechanical/D-6002. It is part of the hosted service.",
+      "updated": "2026-12-24T01:10:51+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/D-6005",
@@ -122287,6 +123094,48 @@
         }
       ],
       "featured_case": "D-6101-V1"
+    },
+    {
+      "id": "mechanical/D-6102",
+      "name": "Supercritical extraction curve with broken and intact cells",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Extract over time from a fixed bed of milled plant material in supercritical carbon dioxide: constant rate, falling rate and slow diffusion from intact cells, with the time for a wanted yield.",
+      "methods": [
+        "Broken and intact cell model after Sovová (1994)"
+      ],
+      "related": [
+        "mechanical/D-6101",
+        "mechanical/D-6103"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "超临界萃取曲线（破碎与完整细胞模型）",
+      "keywords": [
+        "supercritical extraction curve",
+        "Sovova model",
+        "broken and intact cells",
+        "SFE kinetics",
+        "supercritical CO2 extraction time",
+        "extraction yield curve",
+        "超临界萃取曲线",
+        "Sovová模型",
+        "破碎与完整细胞模型",
+        "超临界CO2萃取时间",
+        "萃取动力学"
+      ],
+      "group": "extraction-leaching",
+      "slug": "d-6102-supercritical-extraction-curve",
+      "guidance": "Fit the two parameters and the share in broken cells to a small test, then use this to choose the time of a batch. Stop soon after the falling rate ends: later the solvent leaves almost empty. When you scale up, keep the same solvent per solid and time, or enter the transfer coefficients. It is part of the hosted service.",
+      "updated": "2026-12-24T01:10:51+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/D-6103",
@@ -271686,7 +272535,7 @@
       "group": "steel-plates",
       "slug": "g-5106-gb-post-buckling-moment",
       "guidance": "Use this with G-5105 for welded I-beams whose web is slender in bending. Part of the compressed web is taken as ineffective, which lowers the section modulus slightly; for most girders the loss is a few percent. Where high moment and high shear occur at the same section, the interaction limits them: shear up to half of V_u does not reduce the moment resistance, and a moment the flanges can carry alone does not reduce the shear resistance.",
-      "updated": "2026-12-20T09:16:56+00:00",
+      "updated": "2026-12-22T11:16:03+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -517963,7 +518812,7 @@
       "group": "fits-tolerances",
       "slug": "m-1004-choose-preferred-fit",
       "guidance": "Use this when you know how much play or how much interference a joint may have, but not which fit to write on the drawing. If no preferred fit stays inside your limits, take a finer tolerance class or sort the parts by size. It is part of the hosted service.",
-      "updated": "2026-12-24T01:02:51+00:00",
+      "updated": "2026-12-24T01:10:51+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -518009,7 +518858,7 @@
       "group": "fits-tolerances",
       "slug": "m-1005-inch-fits",
       "guidance": "Use this to write the limits of an inch fit on a drawing or to check finished parts. Take RC for parts that turn or slide, LC, LT or LN to locate parts that stand still, and FN to hold a hub by shrinking or pressing. It is part of the hosted service.",
-      "updated": "2026-12-24T01:02:51+00:00",
+      "updated": "2026-12-24T01:10:51+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -518054,7 +518903,7 @@
       "group": "fits-tolerances",
       "slug": "m-1006-preferred-metric-fits",
       "guidance": "Use this to write the limits of a common fit on a drawing or to check finished parts. Take the hole basis unless one plain shaft carries several parts with different fits. Give your measured sizes to see whether both parts are good. It is part of the hosted service.",
-      "updated": "2026-12-24T01:02:51+00:00",
+      "updated": "2026-12-24T01:10:51+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -521049,7 +521898,7 @@
       "group": "machine-fatigue",
       "slug": "m-1106-sae-steel-strength",
       "guidance": "Use this to look up what strength a common SAE steel reaches in a bar of your size. Compare conditions before you choose the steel, because a thick bar gains much less from quenching than a thin one. The values are typical, so use the standard or the certificate for the final check. It is part of the hosted service.",
-      "updated": "2026-12-24T01:02:51+00:00",
+      "updated": "2026-12-24T01:10:51+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -521997,7 +522846,7 @@
       "group": "machine-fatigue",
       "slug": "m-1112-friction-coefficients",
       "guidance": "Use this to look up a friction coefficient for two materials. Take the lowest static value where friction has to hold a part, and the highest sliding value where a drive has to overcome it. The values are laboratory values, so test the real pair where safety depends on it. It is part of the hosted service.",
-      "updated": "2026-12-24T01:02:51+00:00",
+      "updated": "2026-12-24T01:10:51+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -538427,7 +539276,7 @@
       "group": "shafts",
       "slug": "m-2017-shaft-steels",
       "guidance": "Use this to choose a steel for a shaft and to get a first allowable stress. Find the fatigue factor with the shaft fatigue calculations, because surface, size and notches often take away more than half of the strength of a polished specimen. Use the values of the material certificate for the final check. It is part of the hosted service.",
-      "updated": "2026-12-24T01:02:51+00:00",
+      "updated": "2026-12-24T01:10:51+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -538793,7 +539642,7 @@
       "group": "shafts",
       "slug": "m-2021-shaft-system-check",
       "guidance": "Use this when a gear shaft has to be judged as a whole. From one torque it works out the gear forces, the bearing loads, the fatigue safety of every section you list, the life of both bearings and the pressure on the key, and tells which part limits the torque. For more than one gear use mechanical/M-2003 and check the parts one by one. It is part of the hosted service.",
-      "updated": "2026-12-24T01:02:51+00:00",
+      "updated": "2026-12-24T01:10:51+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -543236,7 +544085,7 @@
       "group": "shafts",
       "slug": "m-2202-inch-parallel-key",
       "guidance": "Use this for inch shafts and bores in North America. The dimensions S and T are the ones to measure in the shop, because the bottom of a keyseat cannot be reached from the edge. Check the stress of the key too if you know the torque. It is part of the hosted service.",
-      "updated": "2026-12-24T01:02:51+00:00",
+      "updated": "2026-12-24T01:10:51+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -544438,7 +545287,7 @@
       "group": "shafts",
       "slug": "m-2207-parallel-key-method-b",
       "guidance": "Use this when the simple check of a key is too coarse: for long keys, stepped hubs, an interference fit or high torque peaks. Take the key sizes from the parallel key table first. Check the fatigue strength of the shaft at the end of the keyway as well. It is part of the hosted service.",
-      "updated": "2026-12-24T01:02:51+00:00",
+      "updated": "2026-12-24T01:10:51+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -546697,7 +547546,7 @@
       "group": "shafts",
       "slug": "m-2310-involute-spline-strength",
       "guidance": "Use this to judge an involute spline as a whole. It checks the wear of the tooth sides, the shear of the teeth, the shaft under the teeth and the hub around them, and takes shock, misalignment, starts and running time from tables. For a quick pressure check use mechanical/M-2307; crowned teeth are in mechanical/M-2313. It is part of the hosted service.",
-      "updated": "2026-12-24T01:02:51+00:00",
+      "updated": "2026-12-24T01:10:51+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -568329,7 +569178,7 @@
       "group": "plain-bearings",
       "slug": "m-3304-iso-7902-journal-bearing",
       "guidance": "Use this to size a pressure-lubricated or self-cooled journal bearing in steady running: turbines, motors, gearboxes, rolls. It finds the temperature at which friction heat and cooling agree. For ε below 0.2 or widths outside 0.25 to 1.5 diameters take mechanical/M-3306. It is part of the hosted service.",
-      "updated": "2026-12-24T01:02:51+00:00",
+      "updated": "2026-12-24T01:10:51+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -568372,7 +569221,7 @@
       "group": "plain-bearings",
       "slug": "m-3305-smallest-allowed-oil-film",
       "guidance": "Use this after the bearing calculation to see whether the film is thick enough. The table is quick; the formula shows how much roughness, tilt, bending and waviness each take. The larger value counts. It is part of the hosted service.",
-      "updated": "2026-12-24T01:02:51+00:00",
+      "updated": "2026-12-24T01:10:51+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -577037,7 +577886,7 @@
       "group": "cylindrical-gears",
       "slug": "m-4007-gear-contact-ratio",
       "guidance": "Use this to see how many teeth share the load on average. A spur gear pair should stay above about 1.2 so that the next tooth takes over in time. Give the profile shifts, and the real tip diameters if the gears are already drawn. With a face width the overlap ratio of helical teeth is added.",
-      "updated": "2026-12-22T10:46:22+00:00",
+      "updated": "2026-12-22T11:16:03+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -584932,7 +585781,7 @@
       "group": "cylindrical-gears",
       "slug": "m-4205-gear-application-factor",
       "guidance": "Use this to choose the application factor before you rate a gear. Name the machines, or give the class of their shocks when a machine is not in the list. A measured torque or a load spectrum is better than the table. It is part of the hosted service.",
-      "updated": "2026-12-24T01:02:51+00:00",
+      "updated": "2026-12-24T01:10:51+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -585331,7 +586180,7 @@
       "group": "cylindrical-gears",
       "slug": "m-4215-thin-gear-rim-stress",
       "guidance": "Use this for internal gears, planets and rims thinner than about 3.5 modules, where a crack can run through the rim instead of the tooth. Get the root stress and the moment arm from the gear root calculations first. Make the rim thicker when the safety is too small. It is part of the hosted service.",
-      "updated": "2026-12-24T01:02:51+00:00",
+      "updated": "2026-12-24T01:10:51+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -585376,7 +586225,7 @@
       "group": "cylindrical-gears",
       "slug": "m-4216-gear-load-spectrum-life",
       "guidance": "Use this when a gear runs with changing torque and one application factor would be too rough. Rate the gear once at a reference torque, then enter the torque classes with their load cycles. Do it for pinion and wheel, because their numbers of cycles differ. It is part of the hosted service.",
-      "updated": "2026-12-24T01:02:51+00:00",
+      "updated": "2026-12-24T01:10:51+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -585421,7 +586270,7 @@
       "group": "cylindrical-gears",
       "slug": "m-4217-gear-static-strength",
       "guidance": "Use this for starting torques, emergency stops and short circuits that happen only a few times in the life of a gear. Take the two stresses from the normal gear rating. Loads that come back more than a thousand times belong in a load spectrum. It is part of the hosted service.",
-      "updated": "2026-12-24T01:02:51+00:00",
+      "updated": "2026-12-24T01:10:51+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -585466,7 +586315,7 @@
       "group": "cylindrical-gears",
       "slug": "m-4218-tooth-flank-fracture",
       "guidance": "Use this for case-hardened gears with large teeth or a thin case, where a crack can start inside the tooth and not at the surface. Take the contact pressure from the rating against pitting, with all load factors. Then check the pitch point and both ends of single tooth contact, and look at the depth of the highest exposure. It is part of the hosted service.",
-      "updated": "2026-12-24T01:02:51+00:00",
+      "updated": "2026-12-24T01:10:51+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -589635,7 +590484,7 @@
       "group": "cylindrical-gears",
       "slug": "m-4403-gear-micropitting",
       "guidance": "Use this when hardened gears run with thin oil films, as in wind turbines and mills, and a grey, frosted flank is a risk. Read the failure load stage of the micropitting test from the data sheet of the oil. Compare designs and oils with the safety factor; do not take it as proof. It is part of the hosted service.",
-      "updated": "2026-12-24T01:02:51+00:00",
+      "updated": "2026-12-24T01:10:51+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -590510,7 +591359,7 @@
       "group": "cylindrical-gears",
       "slug": "m-4406-slow-speed-gear-wear",
       "guidance": "Use this for gears that run slower than about 0.5 m/s, such as final stages, ring gears and winches, where the oil film is too thin to keep the teeth apart. Give the torque of one mesh and the oil viscosity at the working temperature. Then compare the life with the planned service, and use a thicker oil or a harder pair when it is too short. It is part of the hosted service.",
-      "updated": "2026-12-24T01:02:51+00:00",
+      "updated": "2026-12-24T01:10:51+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -592973,7 +593822,7 @@
       "group": "bevel-worm-gears",
       "slug": "m-4502-spiral-bevel-geometry",
       "guidance": "Use this to lay out a spiral or Zerol bevel gear set that is face-milled with parallel tooth depth, and to see which cutter and machine settings belong to it. Start with the numbers of teeth, the gear diameter and a cutter radius a little smaller than the mean cone distance. For a pinion with few teeth, try a positive profile shift against undercut. The maker of the gears adds the crowning. It is part of the hosted service.",
-      "updated": "2026-12-24T01:02:51+00:00",
+      "updated": "2026-12-24T01:10:51+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -593898,7 +594747,7 @@
       "group": "bevel-worm-gears",
       "slug": "m-4506-spiral-bevel-contact-strength",
       "guidance": "Use this to check the flanks of spiral bevel gears against pitting. Work out the tooth geometry first, and take the load factors from the design or from measurements. Check the tooth root as well, because it often decides for hard gears. It is part of the hosted service.",
-      "updated": "2026-12-24T01:02:51+00:00",
+      "updated": "2026-12-24T01:10:51+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -593943,7 +594792,7 @@
       "group": "bevel-worm-gears",
       "slug": "m-4507-spiral-bevel-root-strength",
       "guidance": "Use this to check the teeth of spiral bevel gears against breakage. Use the same geometry and torque as for the contact strength. The tool data matter much, because a larger tip radius of the tool lowers the stress in the root. It is part of the hosted service.",
-      "updated": "2026-12-24T01:02:51+00:00",
+      "updated": "2026-12-24T01:10:51+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -593990,7 +594839,7 @@
       "group": "bevel-worm-gears",
       "slug": "m-4509-bevel-gear-scuffing",
       "guidance": "Use this to check whether the oil film of a spiral bevel gear pair may break down under a peak load. Get the tip reliefs from the gear maker, or give the crowning of the tools. The strength against pitting and tooth breakage is in mechanical/M-4506 and mechanical/M-4507; cylindrical gears are in mechanical/M-4401. It is part of the hosted service.",
-      "updated": "2026-12-24T01:02:51+00:00",
+      "updated": "2026-12-24T01:10:51+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -595903,7 +596752,7 @@
       "group": "bevel-worm-gears",
       "slug": "m-4607-agma-worm-gear-rating",
       "guidance": "Use this for the torque and power that a worm gear pair with a bronze wheel can carry against wear by the American method, for example to judge a gearbox from its main dimensions. Check bending, worm deflection and heat separately with mechanical/M-4603, mechanical/M-4604 and mechanical/M-4605. It is part of the hosted service.",
-      "updated": "2026-12-24T01:02:51+00:00",
+      "updated": "2026-12-24T01:10:51+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -596305,7 +597154,7 @@
       "group": "bevel-worm-gears",
       "slug": "m-4609-globoid-worm-geometry",
       "guidance": "Use this for the first layout of a double-enveloping worm gear, where worm and gear wrap around each other and more teeth share the load than in a common worm gear. Start with the centre distance and the ratio, and keep the worm diameter in its usual range. Then check the start angle of meshing and give the dimensions to the maker of the gears. It is part of the hosted service.",
-      "updated": "2026-12-24T01:02:51+00:00",
+      "updated": "2026-12-24T01:10:51+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -599108,7 +599957,7 @@
       "group": "gear-trains",
       "slug": "m-4708-planetary-gear-strength",
       "guidance": "Use this to rate a planetary stage as a whole: it checks the flanks and the tooth roots of sun, planets and ring in one step, counts the load cycles from the speeds and allows for planets that are bent both ways. Get the load factors from mechanical/M-4208 to mechanical/M-4210 and the load sharing from mechanical/M-4705. Thin rims need mechanical/M-4215. It is part of the hosted service.",
-      "updated": "2026-12-24T01:02:51+00:00",
+      "updated": "2026-12-24T01:10:51+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -602536,7 +603385,7 @@
       "group": "springs",
       "slug": "m-5010-standard-wire-diameter",
       "guidance": "Use this after a spring calculation gave you a wire diameter that nobody sells. Pick the grade of the wire first, because the grades start and end at different sizes. Then run the spring again with the standard diameter and look at the spread of the rate. It is part of the hosted service.",
-      "updated": "2026-12-24T01:02:51+00:00",
+      "updated": "2026-12-24T01:10:51+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -609218,7 +610067,7 @@
       "group": "springs",
       "slug": "m-5304-torsion-spring-tolerances",
       "guidance": "Use this when you write the drawing of a torsion spring or judge a delivered one. Choose the grade that your function needs, because grade 1 costs more. Specify either the torque or the free angle with a tolerance, not both. It is part of the hosted service.",
-      "updated": "2026-12-24T01:02:51+00:00",
+      "updated": "2026-12-24T01:10:51+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -611908,7 +612757,7 @@
       "group": "springs",
       "slug": "m-5406-disc-spring-fatigue-life",
       "guidance": "Use this when a disc spring works between two loads, for example in a clutch, a brake or a punch. It takes the stresses at the lower face at both deflections, finds the point that fails first and reads the life from the strength diagram for the thickness. Deflections are those of one disc. It is part of the hosted service.",
-      "updated": "2026-12-24T01:02:51+00:00",
+      "updated": "2026-12-24T01:10:51+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -629919,7 +630768,7 @@
       "group": "ropes-hoists",
       "slug": "m-6408-wire-rope-bending-life",
       "guidance": "Use this to choose sheaves and rope for a hoist, or to plan when a rope has to be replaced. Count how often the most used part of the rope bends in one trip. A larger sheave helps more than a stronger rope. Keep the inspections that the rules ask for. It is part of the hosted service.",
-      "updated": "2026-12-24T01:02:51+00:00",
+      "updated": "2026-12-24T01:10:51+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -657550,7 +658399,7 @@
       "group": "seals",
       "slug": "m-8213-hydraulic-seal-groove",
       "guidance": "Use this to draw the groove of a rod or piston seal in a hydraulic cylinder. Start with the standard duty. If the clearance that you can hold is too large, take the heavy duty row, a tighter fit behind the seal, or a stiffer guide. It is part of the hosted service.",
-      "updated": "2026-12-24T01:02:51+00:00",
+      "updated": "2026-12-24T01:10:51+00:00",
       "changes": [
         {
           "version": "1.0.0",
