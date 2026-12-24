@@ -1,0 +1,259 @@
+calculation: mechanical/C-4407
+cases:
+- id: C-4407-V1
+  title: Inner node
+  kind: cross_check
+  source: Finite elements of two long beams on springs with the same settlement at the node.
+  inputs:
+    node: inner
+    column_load:
+      value: 1500.0
+      unit: kN
+    subgrade_modulus:
+      value: 20.0
+      unit: MN/m**3
+    width_x:
+      value: 2.0
+      unit: m
+    bending_stiffness_x:
+      value: 900.0
+      unit: MN*m**2
+    width_y:
+      value: 1.5
+      unit: m
+    bending_stiffness_y:
+      value: 500.0
+      unit: MN*m**2
+  expect:
+    no_warnings: true
+    results:
+      load_x:
+        value: 884.543793
+        unit: kN
+        rel_tol: 0.0001
+      load_y:
+        value: 615.456207
+        unit: kN
+        rel_tol: 0.0001
+      settlement:
+        value: 3.58978515
+        unit: mm
+        rel_tol: 0.0001
+      moment_x:
+        value: 681.114055
+        unit: kN*m
+        rel_tol: 0.001
+      moment_y:
+        value: 439.65731
+        unit: kN*m
+        rel_tol: 0.001
+      double_area:
+        value: 3.0
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: C-4407-V2
+  title: Edge node with an overhang of 0.8 m
+  kind: cross_check
+  source: The same with strip y ending 0.8 m beyond the column.
+  inputs:
+    node: edge
+    column_load:
+      value: 1200.0
+      unit: kN
+    subgrade_modulus:
+      value: 30.0
+      unit: MN/m**3
+    width_x:
+      value: 1.8
+      unit: m
+    bending_stiffness_x:
+      value: 700.0
+      unit: MN*m**2
+    width_y:
+      value: 1.8
+      unit: m
+    bending_stiffness_y:
+      value: 700.0
+      unit: MN*m**2
+    overhang_y:
+      value: 0.8
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      load_x:
+        value: 830.567302
+        unit: kN
+        rel_tol: 0.0001
+      load_y:
+        value: 369.432698
+        unit: kN
+        rel_tol: 0.0001
+      settlement:
+        value: 2.86589316
+        unit: mm
+        rel_tol: 0.0001
+      moment_x:
+        value: 557.193354
+        unit: kN*m
+        rel_tol: 0.001
+      moment_y:
+        value: 58.2025916
+        unit: kN*m
+        rel_tol: 0.001
+- id: C-4407-V3
+  title: Corner node with two overhangs
+  kind: cross_check
+  source: The same with both strips ending.
+  inputs:
+    node: corner
+    column_load:
+      value: 800.0
+      unit: kN
+    subgrade_modulus:
+      value: 15.0
+      unit: MN/m**3
+    width_x:
+      value: 2.2
+      unit: m
+    bending_stiffness_x:
+      value: 1000.0
+      unit: MN*m**2
+    width_y:
+      value: 1.6
+      unit: m
+    bending_stiffness_y:
+      value: 600.0
+      unit: MN*m**2
+    overhang_x:
+      value: 1.2
+      unit: m
+    overhang_y:
+      value: 0.5
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      load_x:
+        value: 541.578785
+        unit: kN
+        rel_tol: 0.0001
+      load_y:
+        value: 258.421215
+        unit: kN
+        rel_tol: 0.0001
+      settlement:
+        value: 4.97787782
+        unit: mm
+        rel_tol: 0.0001
+      moment_x:
+        value: 141.614964
+        unit: kN*m
+        rel_tol: 0.001
+      moment_y:
+        value: 16.4614004
+        unit: kN*m
+        rel_tol: 0.001
+- id: C-4407-B1
+  title: Edge node without an overhang
+  kind: boundary
+  source: 'Equal strips: a beam loaded at its end is 4 times as soft, so strip x takes 4/5. No moment at the free
+    end.'
+  inputs:
+    node: edge
+    column_load:
+      value: 1000.0
+      unit: kN
+    subgrade_modulus:
+      value: 20.0
+      unit: MN/m**3
+    width_x:
+      value: 2.0
+      unit: m
+    bending_stiffness_x:
+      value: 640.0
+      unit: MN*m**2
+    width_y:
+      value: 2.0
+      unit: m
+    bending_stiffness_y:
+      value: 640.0
+      unit: MN*m**2
+    overhang_y:
+      value: 0.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      share_x:
+        value: 80.0
+        unit: percent
+        rel_tol: 1.0e-06
+      load_y:
+        value: 200.0
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_y:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      characteristic_x:
+        value: 2.82842712
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-4407-R1
+  title: Overhang missing
+  kind: reject
+  source: A corner needs both.
+  inputs:
+    node: corner
+    column_load:
+      value: 1000.0
+      unit: kN
+    subgrade_modulus:
+      value: 20.0
+      unit: MN/m**3
+    width_x:
+      value: 2.0
+      unit: m
+    bending_stiffness_x:
+      value: 640.0
+      unit: MN*m**2
+    width_y:
+      value: 2.0
+      unit: m
+    bending_stiffness_y:
+      value: 640.0
+      unit: MN*m**2
+    overhang_x:
+      value: 1.0
+      unit: m
+  expect_error: missing_input
+- id: C-4407-R2
+  title: Overhang at an inner node
+  kind: reject
+  source: Both strips run through.
+  inputs:
+    node: inner
+    column_load:
+      value: 1000.0
+      unit: kN
+    subgrade_modulus:
+      value: 20.0
+      unit: MN/m**3
+    width_x:
+      value: 2.0
+      unit: m
+    bending_stiffness_x:
+      value: 640.0
+      unit: MN*m**2
+    width_y:
+      value: 2.0
+      unit: m
+    bending_stiffness_y:
+      value: 640.0
+      unit: MN*m**2
+    overhang_x:
+      value: 1.0
+      unit: m
+  expect_error: invalid_value

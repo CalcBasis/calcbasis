@@ -1,0 +1,16 @@
+---
+/** Plasticity chart with the A-line. Slots: wl, ip, ia. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 262" role="img" aria-label="Chart of the plasticity index over the liquid limit. A sloping line parts clay above from silt below.">
+  <Defs />
+  <path d="M148.39999999999998 215.4 L400.0 35.3 V230 H60 L148.39999999999998 230 Z" fill="#efe6d5" /><path d="M148.39999999999998 215.4 L400.0 35.3 V30 H264.0 Z" fill="#dfe8ec" />
+  <path d="M60 24 V230 H412" fill="none" stroke="#14232b" stroke-width="1.5" /><path d="M141.6 220.3 L400.0 35.3" fill="none" stroke="#b93a0a" stroke-width="2.5" /><path d="M230.0 230 V60" stroke="#3a4a52" stroke-width="1" stroke-dasharray="6 5" fill="none" />
+  <text x="300" y="52" text-anchor="middle" font-size="13" fill="#3a4a52">clay</text><text x="330" y="196" text-anchor="middle" font-size="13" fill="#3a4a52">silt</text><text x="68" y="20" text-anchor="start" font-size="13" fill="#3a4a52">plasticity index</text><text x="412" y="250" text-anchor="end" font-size="13" fill="#3a4a52">liquid limit</text><text x="230.0" y="250" text-anchor="middle" font-size="13" fill="#3a4a52">50 %</text>
+  <circle cx="284.4" cy="83.3" r="5" fill="#14232b" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M60 83.3 H284.4 V230" stroke-dasharray="6 5" /></g>
+  <g class="sym"><Sym s={l.ip} x={22} y={88} /><Sym s={l.wl} x={276} y={250} /></g><g class="sym load"><Sym s={l.ia} x={376} y={84} /></g>
+</svg>

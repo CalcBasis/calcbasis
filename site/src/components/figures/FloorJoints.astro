@@ -1,0 +1,15 @@
+---
+/** Concrete floor on ground with a saw cut, section and plan. Slots: h, L, As, mu, W. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 332" role="img" aria-label="A concrete floor lies on the ground. Saw cuts make lines where the floor may crack when it shrinks.">
+  <Defs />
+  <rect x="10" y="86" width="420" height="66" fill="#efe6d5" /><path d="M10 86 H430" fill="none" stroke="#5c4a1e" stroke-width="2" /><rect x="10" y="42" width="420" height="44" fill="#dfe5e7" stroke="#14232b" stroke-width="1.6" /><rect x="108" y="42" width="4" height="14" fill="#14232b" stroke="none" /><path d="M110 56 l3 8 l-5 8 l3 14" stroke="#b93a0a" stroke-width="1.6" fill="none" /><rect x="328" y="42" width="4" height="14" fill="#14232b" stroke="none" /><path d="M330 56 l3 8 l-5 8 l3 14" stroke="#b93a0a" stroke-width="1.6" fill="none" />
+  {l.As && <path d="M118 62 H322 M18 62 H102 M338 62 H394" stroke="#b93a0a" stroke-width="2.6" />}{l.mu && <g><line x1="150" y1="97" x2="124" y2="97" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="184" y1="97" x2="158" y2="97" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="218" y1="97" x2="192" y2="97" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="232" y1="97" x2="258" y2="97" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="266" y1="97" x2="292" y2="97" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="298" y1="97" x2="324" y2="97" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}
+  <rect x="60" y="190" width="320" height="130" fill="#eef1f2" stroke="#14232b" stroke-width="2" /><path d="M167 190 V320 M273 190 V320 M60 255 H380" stroke="#14232b" stroke-width="1.4" stroke-dasharray="7 4" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.L && <g><path d="M110 40 V14 M330 40 V14" stroke-dasharray="4 4" /><line x1="112" y1="22" x2="328" y2="22" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.h && <g><line x1="400" y1="44" x2="400" y2="84" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.W && <g><line x1="152" y1="192" x2="152" y2="253" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.L} x={214} y={16} /><Sym s={l.h} x={408} y={70} /><Sym s={l.W} x={128} y={228} /></g><g class="sym load"><Sym s={l.As} x={236} y={78} /><Sym s={l.mu} x={206} y={124} /></g>
+</svg>

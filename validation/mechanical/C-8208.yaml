@@ -1,0 +1,174 @@
+calculation: mechanical/C-8208
+cases:
+- id: C-8208-V1
+  title: 'Example of Annex C: 3000 rpm'
+  kind: published
+  source: 'IS 2974 Part 3, Annex C: G6.3 at 314.16 rad/s gives e = 0.02 mm.'
+  inputs:
+    speed:
+      value: 3000.0
+      unit: rpm
+    rotor_mass:
+      value: 20000.0
+      unit: kg
+  expect:
+    no_warnings: true
+    results:
+      design_grade:
+        value: 6.3
+        unit: mm/s
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 20.0
+        unit: um
+        rel_tol: 0.003
+      unbalance_force:
+        value: 39.5840674
+        unit: kN
+        rel_tol: 1.0e-06
+      design_force:
+        value: 79.1681349
+        unit: kN
+        rel_tol: 1.0e-06
+      operating_frequency:
+        value: 50.0
+        unit: Hz
+        rel_tol: 1.0e-06
+- id: C-8208-V2
+  title: Short circuit at a generator of 60 MW
+  kind: cross_check
+  source: Largest value of the torque in 4 million time steps.
+  inputs:
+    speed:
+      value: 3000.0
+      unit: rpm
+    generator_power:
+      value: 60000.0
+      unit: kW
+    seat_distance:
+      value: 4.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      normal_torque:
+        value: 190.985932
+        unit: kN*m
+        rel_tol: 1.0e-06
+      torque_ratio:
+        value: 13.732489
+        unit: '1'
+        rel_tol: 1.0e-07
+      short_circuit_torque:
+        value: 2622.71221
+        unit: kN*m
+        rel_tol: 1.0e-07
+      seat_force:
+        value: 655.678053
+        unit: kN
+        rel_tol: 1.0e-07
+- id: C-8208-V3
+  title: Frequencies of a low tuned foundation
+  kind: hand_calculation
+  source: 'Nearest: 38 Hz, 0.76 times 50 Hz; highest 58 Hz, 1.16 times.'
+  inputs:
+    speed:
+      value: 3000.0
+      unit: rpm
+    frequencies:
+    - frequency:
+        value: 3.0
+        unit: Hz
+    - frequency:
+        value: 12.0
+        unit: Hz
+    - frequency:
+        value: 24.0
+        unit: Hz
+    - frequency:
+        value: 38.0
+        unit: Hz
+    - frequency:
+        value: 61.5
+        unit: Hz
+  expect:
+    warnings:
+    - margin_below_preferred
+    results:
+      nearest_ratio:
+        value: 1.23
+        unit: '1'
+        rel_tol: 1.0e-06
+      highest_ratio:
+        value: 1.23
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-8208-V4
+  title: Resonance and too few modes
+  kind: hand_calculation
+  source: 52 Hz is 1.04 times the speed.
+  inputs:
+    speed:
+      value: 3000.0
+      unit: rpm
+    frequencies:
+    - frequency:
+        value: 3.0
+        unit: Hz
+    - frequency:
+        value: 52.0
+        unit: Hz
+    soil_pressure:
+      value: 170.0
+      unit: kPa
+    allowed_pressure:
+      value: 200.0
+      unit: kPa
+  expect:
+    warnings:
+    - resonance_near
+    - more_modes_needed
+    - soil_overloaded
+    results:
+      nearest_ratio:
+        value: 1.04
+        unit: '1'
+        rel_tol: 1.0e-06
+      soil_utilization:
+        value: 106.25
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-8208-B1
+  title: Frequency at 1.5 times the speed
+  kind: boundary
+  source: Half as much again is the preferred distance.
+  inputs:
+    speed:
+      value: 1500.0
+      unit: rpm
+    frequencies:
+    - frequency:
+        value: 5.0
+        unit: Hz
+    - frequency:
+        value: 37.5
+        unit: Hz
+  expect:
+    no_warnings: true
+    results:
+      nearest_ratio:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-8208-R1
+  title: No speed
+  kind: reject
+  source: Speed of zero.
+  inputs:
+    speed:
+      value: 0.0
+      unit: rpm
+    rotor_mass:
+      value: 1000.0
+      unit: kg
+  expect_error: out_of_scope

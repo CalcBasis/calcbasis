@@ -1,0 +1,425 @@
+calculation: mechanical/C-5402
+cases:
+- id: C-5402-V1
+  title: Basement wall of 6 by 4 m
+  kind: cross_check
+  source: Finite element plate (12-term rectangular elements, 24 by 24 and 48 by 48 on half the wall, extrapolated).
+    Steel by bisection.
+  inputs:
+    length:
+      value: 6.0
+      unit: m
+    wall_height:
+      value: 4.0
+      unit: m
+    top_pressure:
+      value: 10.0
+      unit: kPa
+    base_pressure:
+      value: 60.0
+      unit: kPa
+    height:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 250.0
+      unit: mm
+    top_edge: pinned
+    side_edges: fixed
+    base_edge: fixed
+    concrete: C30
+    steel: HRB400
+  expect:
+    results:
+      minimum_steel:
+        value: 600.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      base_moment:
+        value: 57.8230249
+        unit: kN*m/m
+        rel_tol: 0.003
+      base_steel:
+        value: 664.725554
+        unit: mm**2/m
+        rel_tol: 0.0039000000000000003
+      top_moment:
+        value: 0.0
+        unit: kN*m/m
+        abs_tol: 1.0e-09
+      side_moment:
+        value: 40.5758983
+        unit: kN*m/m
+        rel_tol: 0.003
+      side_steel:
+        value: 600.0
+        unit: mm**2/m
+        rel_tol: 0.0039000000000000003
+      vertical_span_moment:
+        value: 23.6781578
+        unit: kN*m/m
+        rel_tol: 0.003
+      vertical_span_steel:
+        value: 600.0
+        unit: mm**2/m
+        rel_tol: 0.0039000000000000003
+      horizontal_span_moment:
+        value: 14.0018955
+        unit: kN*m/m
+        rel_tol: 0.003
+      horizontal_span_steel:
+        value: 600.0
+        unit: mm**2/m
+        rel_tol: 0.0039000000000000003
+- id: C-5402-V2
+  title: Wall with a free top
+  kind: cross_check
+  source: Finite element plate (12-term rectangular elements, 24 by 24 and 48 by 48 on half the wall, extrapolated).
+    Steel by bisection. The sideways moment peaks at the free corner.
+  inputs:
+    length:
+      value: 8.0
+      unit: m
+    wall_height:
+      value: 4.0
+      unit: m
+    top_pressure:
+      value: 0.0
+      unit: kPa
+    base_pressure:
+      value: 50.0
+      unit: kPa
+    height:
+      value: 350.0
+      unit: mm
+    effective_depth:
+      value: 300.0
+      unit: mm
+    top_edge: free
+    side_edges: fixed
+    base_edge: fixed
+    concrete: C30
+    steel: HRB400
+  expect:
+    results:
+      minimum_steel:
+        value: 700.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      base_moment:
+        value: 68.8125258
+        unit: kN*m/m
+        rel_tol: 0.003
+      base_steel:
+        value: 700.0
+        unit: mm**2/m
+        rel_tol: 0.0039000000000000003
+      top_moment:
+        value: 0.0
+        unit: kN*m/m
+        abs_tol: 1.0e-09
+      side_moment:
+        value: 54.6545085
+        unit: kN*m/m
+        rel_tol: 0.01
+      side_steel:
+        value: 700.0
+        unit: mm**2/m
+        rel_tol: 0.013000000000000001
+      vertical_span_moment:
+        value: 12.8849525
+        unit: kN*m/m
+        rel_tol: 0.003
+      vertical_span_steel:
+        value: 700.0
+        unit: mm**2/m
+        rel_tol: 0.0039000000000000003
+      horizontal_span_moment:
+        value: 22.0915151
+        unit: kN*m/m
+        rel_tol: 0.003
+      horizontal_span_steel:
+        value: 700.0
+        unit: mm**2/m
+        rel_tol: 0.0039000000000000003
+- id: C-5402-V3
+  title: Square wall fixed on all sides
+  kind: cross_check
+  source: Finite element plate (12-term rectangular elements, 24 by 24 and 48 by 48 on half the wall, extrapolated).
+    Steel by bisection.
+  inputs:
+    length:
+      value: 5.0
+      unit: m
+    wall_height:
+      value: 5.0
+      unit: m
+    top_pressure:
+      value: 20.0
+      unit: kPa
+    base_pressure:
+      value: 80.0
+      unit: kPa
+    height:
+      value: 400.0
+      unit: mm
+    effective_depth:
+      value: 350.0
+      unit: mm
+    top_edge: fixed
+    side_edges: fixed
+    base_edge: fixed
+    concrete: C35
+    steel: HRB400
+  expect:
+    results:
+      minimum_steel:
+        value: 800.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      base_moment:
+        value: 75.8211828
+        unit: kN*m/m
+        rel_tol: 0.003
+      base_steel:
+        value: 800.0
+        unit: mm**2/m
+        rel_tol: 0.0039000000000000003
+      top_moment:
+        value: 52.5070054
+        unit: kN*m/m
+        rel_tol: 0.003
+      top_steel:
+        value: 800.0
+        unit: mm**2/m
+        rel_tol: 0.0039000000000000003
+      side_moment:
+        value: 65.1906088
+        unit: kN*m/m
+        rel_tol: 0.003
+      side_steel:
+        value: 800.0
+        unit: mm**2/m
+        rel_tol: 0.0039000000000000003
+      vertical_span_moment:
+        value: 27.6051682
+        unit: kN*m/m
+        rel_tol: 0.003
+      vertical_span_steel:
+        value: 800.0
+        unit: mm**2/m
+        rel_tol: 0.0039000000000000003
+      horizontal_span_moment:
+        value: 26.599418
+        unit: kN*m/m
+        rel_tol: 0.003
+      horizontal_span_steel:
+        value: 800.0
+        unit: mm**2/m
+        rel_tol: 0.0039000000000000003
+- id: C-5402-V4
+  title: Square plate held but free to turn, even load
+  kind: cross_check
+  source: Double sine series of Navier with 10000 terms.
+  inputs:
+    length:
+      value: 4.0
+      unit: m
+    wall_height:
+      value: 4.0
+      unit: m
+    top_pressure:
+      value: 30.0
+      unit: kPa
+    base_pressure:
+      value: 30.0
+      unit: kPa
+    height:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 250.0
+      unit: mm
+    top_edge: pinned
+    side_edges: pinned
+    base_edge: pinned
+    concrete: C30
+    steel: HRB400
+  expect:
+    warnings:
+    - minimum_steel_governs
+    results:
+      vertical_span_moment:
+        value: 21.2173545
+        unit: kN*m/m
+        rel_tol: 0.0001
+      horizontal_span_moment:
+        value: 21.2173545
+        unit: kN*m/m
+        rel_tol: 0.0001
+      base_moment:
+        value: 0.0
+        unit: kN*m/m
+        abs_tol: 1.0e-09
+      side_moment:
+        value: 0.0
+        unit: kN*m/m
+        abs_tol: 1.0e-09
+- id: C-5402-B1
+  title: Length of four times the height
+  kind: boundary
+  source: Finite element plate (12-term rectangular elements, 24 by 24 and 48 by 48 on half the wall, extrapolated).
+    Steel by bisection. A strip from top to base gives 10·4²/8 + 50·4²/15 = 73.33 at the base.
+  inputs:
+    length:
+      value: 16.0
+      unit: m
+    wall_height:
+      value: 4.0
+      unit: m
+    top_pressure:
+      value: 10.0
+      unit: kPa
+    base_pressure:
+      value: 60.0
+      unit: kPa
+    height:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 250.0
+      unit: mm
+    top_edge: pinned
+    side_edges: fixed
+    base_edge: fixed
+    concrete: C30
+    steel: HRB400
+  expect:
+    results:
+      minimum_steel:
+        value: 600.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      base_moment:
+        value: 73.3333333
+        unit: kN*m/m
+        rel_tol: 0.003
+      base_steel:
+        value: 852.028449
+        unit: mm**2/m
+        rel_tol: 0.0039000000000000003
+      top_moment:
+        value: 0.0
+        unit: kN*m/m
+        abs_tol: 1.0e-09
+      side_moment:
+        value: 42.070853
+        unit: kN*m/m
+        rel_tol: 0.003
+      side_steel:
+        value: 600.0
+        unit: mm**2/m
+        rel_tol: 0.0039000000000000003
+      vertical_span_moment:
+        value: 34.8043277
+        unit: kN*m/m
+        rel_tol: 0.003
+      vertical_span_steel:
+        value: 600.0
+        unit: mm**2/m
+        rel_tol: 0.0039000000000000003
+      horizontal_span_moment:
+        value: 10.9272524
+        unit: kN*m/m
+        rel_tol: 0.003
+      horizontal_span_steel:
+        value: 600.0
+        unit: mm**2/m
+        rel_tol: 0.0039000000000000003
+- id: C-5402-R1
+  title: Very long wall
+  kind: reject
+  source: Above four times the height the wall is a strip.
+  inputs:
+    length:
+      value: 17.0
+      unit: m
+    wall_height:
+      value: 4.0
+      unit: m
+    top_pressure:
+      value: 10.0
+      unit: kPa
+    base_pressure:
+      value: 60.0
+      unit: kPa
+    height:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 250.0
+      unit: mm
+    top_edge: pinned
+    side_edges: fixed
+    base_edge: fixed
+    concrete: C30
+    steel: HRB400
+  expect_error: out_of_scope
+- id: C-5402-R2
+  title: Wall far too thin
+  kind: reject
+  source: The concrete would crush first.
+  inputs:
+    length:
+      value: 8.0
+      unit: m
+    wall_height:
+      value: 6.0
+      unit: m
+    top_pressure:
+      value: 60.0
+      unit: kPa
+    base_pressure:
+      value: 200.0
+      unit: kPa
+    height:
+      value: 200.0
+      unit: mm
+    effective_depth:
+      value: 150.0
+      unit: mm
+    top_edge: pinned
+    side_edges: fixed
+    base_edge: fixed
+    concrete: C30
+    steel: HRB400
+  expect_error: out_of_scope
+- id: C-5402-R3
+  title: No pressure
+  kind: reject
+  source: Nothing to calculate.
+  inputs:
+    length:
+      value: 6.0
+      unit: m
+    wall_height:
+      value: 4.0
+      unit: m
+    top_pressure:
+      value: 0.0
+      unit: kPa
+    base_pressure:
+      value: 0.0
+      unit: kPa
+    height:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 250.0
+      unit: mm
+    top_edge: pinned
+    side_edges: fixed
+    base_edge: fixed
+    concrete: C30
+    steel: HRB400
+  expect_error: missing_input

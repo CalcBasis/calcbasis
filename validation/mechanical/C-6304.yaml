@@ -1,0 +1,188 @@
+calculation: mechanical/C-6304
+cases:
+- id: C-6304-V1
+  title: Example 9-6 of the manual
+  kind: published
+  source: 'FHWA NHI-06-089, Example 9-6: 304 tons on the side and 106 tons at the base, all read from the sand figures.
+    At 150 tons the shaft of 3 ft settles about 0.15 % of its diameter.'
+  inputs:
+    diameter:
+      value: 0.9144
+      unit: m
+    load:
+      value: 1334.46648458
+      unit: kN
+    sand_side:
+      value: 2704.51874208
+      unit: kN
+    base:
+      value: 943.022982435
+      unit: kN
+    base_soil: sand
+  expect:
+    no_warnings: true
+    results:
+      settlement_ratio:
+        value: 0.15
+        unit: percent
+        rel_tol: 0.04
+      settlement:
+        value: 1.3716
+        unit: mm
+        rel_tol: 0.04
+- id: C-6304-V2
+  title: One percent in clay
+  kind: hand_calculation
+  source: 0.94·2000 + 0.584·500 = 2172 kN at 1 % of 1.2 m.
+  inputs:
+    diameter:
+      value: 1.2
+      unit: m
+    load:
+      value: 2172.0
+      unit: kN
+    clay_side:
+      value: 2000.0
+      unit: kN
+    base:
+      value: 500.0
+      unit: kN
+    base_soil: clay
+    allowed_settlement:
+      value: 20.0
+      unit: mm
+  expect:
+    warnings:
+    - settles_too_much
+    results:
+      settlement:
+        value: 12.0
+        unit: mm
+        rel_tol: 1.0e-06
+      settlement_ratio:
+        value: 1.0
+        unit: percent
+        rel_tol: 1.0e-06
+      side_load:
+        value: 1880.0
+        unit: kN
+        rel_tol: 1.0e-06
+      base_load:
+        value: 292.0
+        unit: kN
+        rel_tol: 1.0e-06
+      side_share:
+        value: 86.5561694
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6304-V3
+  title: Sand along the side, range of the curves
+  kind: hand_calculation
+  source: '600 of 1000 kN: mean between 0.2 and 0.25 %, lowest curve between 0.35 and 0.4 %, highest below 0.05
+    %.'
+  inputs:
+    diameter:
+      value: 1.0
+      unit: m
+    load:
+      value: 600.0
+      unit: kN
+    sand_side:
+      value: 1000.0
+      unit: kN
+    allowed_settlement:
+      value: 5.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      settlement:
+        value: 2.15116279
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_settlement:
+        value: 3.83561644
+        unit: mm
+        rel_tol: 1.0e-06
+      least_settlement:
+        value: 0.461538462
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 76.7123288
+        unit: percent
+        rel_tol: 1.0e-06
+      load_at_allowed:
+        value: 904.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6304-V4
+  title: Gravel and sand below
+  kind: hand_calculation
+  source: 0.632·1500 + 0.286·1000 = 1234 kN at 1 % of 0.9 m.
+  inputs:
+    diameter:
+      value: 0.9
+      unit: m
+    load:
+      value: 1234.0
+      unit: kN
+    gravel_side:
+      value: 1500.0
+      unit: kN
+    base:
+      value: 1000.0
+      unit: kN
+    base_soil: sand
+  expect:
+    no_warnings: true
+    results:
+      settlement:
+        value: 9.0
+        unit: mm
+        rel_tol: 1.0e-06
+      base_load:
+        value: 286.0
+        unit: kN
+        rel_tol: 1.0e-06
+      side_load:
+        value: 948.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6304-B1
+  title: Load close to the peak of the side
+  kind: boundary
+  source: 0.958 of the side at 0.7 %; the lowest curve never reaches it.
+  inputs:
+    diameter:
+      value: 1.0
+      unit: m
+    load:
+      value: 958.0
+      unit: kN
+    clay_side:
+      value: 1000.0
+      unit: kN
+  expect:
+    warnings:
+    - may_fail
+    results:
+      settlement:
+        value: 7.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-6304-R1
+  title: More load than the shaft carries
+  kind: reject
+  source: Side and base together give less.
+  inputs:
+    diameter:
+      value: 1.0
+      unit: m
+    load:
+      value: 2000.0
+      unit: kN
+    clay_side:
+      value: 1000.0
+      unit: kN
+  expect_error: out_of_scope

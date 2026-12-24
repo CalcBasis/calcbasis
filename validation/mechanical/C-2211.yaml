@@ -1,0 +1,228 @@
+calculation: mechanical/C-2211
+cases:
+- id: C-2211-V1
+  title: Tower leg in firm clay
+  kind: hand_calculation
+  source: Prism, side wedges and corner pyramids at 30°; F_S = 1.5.
+  inputs:
+    uplift:
+      value: 300.0
+      unit: kN
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 2.0
+      unit: m
+    depth:
+      value: 2.5
+      unit: m
+    footing_weight:
+      value: 50.0
+      unit: kN
+    concrete_volume:
+      value: 2.0
+      unit: m**3
+    unit_weight:
+      value: 17.0
+      unit: kN/m**3
+    soil: cohesive
+  expect:
+    no_warnings: true
+    results:
+      earth_volume:
+        value: 31.3782012
+        unit: m**3
+        rel_tol: 1.0e-06
+      soil_weight:
+        value: 499.42942
+        unit: kN
+        rel_tol: 1.0e-06
+      allowable_uplift:
+        value: 366.28628
+        unit: kN
+        rel_tol: 1.0e-06
+      top_width:
+        value: 4.88675135
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-2211-V2
+  title: Undercut pad in sand
+  kind: hand_calculation
+  source: 20° and F_S = 1.
+  inputs:
+    uplift:
+      value: 300.0
+      unit: kN
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 3.0
+      unit: m
+    depth:
+      value: 2.0
+      unit: m
+    footing_weight:
+      value: 60.0
+      unit: kN
+    concrete_volume:
+      value: 2.4
+      unit: m**3
+    unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    soil: non_cohesive
+    undercut: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      allowable_uplift:
+        value: 389.264356
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 77.0684486
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-2211-V3
+  title: Water 1 m below the ground
+  kind: hand_calculation
+  source: Buoyancy on the frustum of 1.5 m height below the water.
+  inputs:
+    uplift:
+      value: 200.0
+      unit: kN
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 2.0
+      unit: m
+    depth:
+      value: 2.5
+      unit: m
+    footing_weight:
+      value: 50.0
+      unit: kN
+    concrete_volume:
+      value: 2.0
+      unit: m**3
+    unit_weight:
+      value: 19.0
+      unit: kN/m**3
+    soil: non_cohesive
+    water_depth:
+      value: 1.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      soil_weight:
+        value: 280.513677
+        unit: kN
+        rel_tol: 1.0e-06
+      allowable_uplift:
+        value: 220.342451
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-2211-B1
+  title: Vertical sides
+  kind: boundary
+  source: 'cone_angle 0: only the prism.'
+  inputs:
+    uplift:
+      value: 20.0
+      unit: kN
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 2.0
+      unit: m
+    depth:
+      value: 1.0
+      unit: m
+    footing_weight:
+      value: 30.0
+      unit: kN
+    concrete_volume:
+      value: 1.0
+      unit: m**3
+    unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    soil: cohesive
+    cone_angle:
+      value: 0.0
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      earth_volume:
+        value: 4.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      allowable_uplift:
+        value: 56.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-2211-R1
+  title: Angle above the standard
+  kind: reject
+  source: 25° in sand.
+  inputs:
+    uplift:
+      value: 20.0
+      unit: kN
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 2.0
+      unit: m
+    depth:
+      value: 1.0
+      unit: m
+    footing_weight:
+      value: 30.0
+      unit: kN
+    concrete_volume:
+      value: 1.0
+      unit: m**3
+    unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    soil: non_cohesive
+    cone_angle:
+      value: 25.0
+      unit: deg
+  expect_error: out_of_scope
+- id: C-2211-R2
+  title: Footing larger than the earth body
+  kind: reject
+  source: Check the volume.
+  inputs:
+    uplift:
+      value: 20.0
+      unit: kN
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 2.0
+      unit: m
+    depth:
+      value: 1.0
+      unit: m
+    footing_weight:
+      value: 30.0
+      unit: kN
+    concrete_volume:
+      value: 10.0
+      unit: m**3
+    unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    soil: non_cohesive
+  expect_error: invalid_value

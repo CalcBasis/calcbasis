@@ -1,0 +1,14 @@
+---
+/** House on ground that is treated to some depth and beyond its edge, section. Slots: tz, af, zs, b. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 338" role="img" aria-label="A house stands on a block of treated soil that is wider than the house. Below it lies soil that is not treated.">
+  <Defs />
+  <rect x="10" y="110" width="420" height="220" fill="#efe6d5" /><rect x="10" y="290" width="420" height="40" fill="#d9d4cb" stroke="#5c5548" stroke-width="2" /><rect x="82" y="136" width="276" height="96" fill="#cdbb94" stroke="#7a5520" stroke-width="1.5" stroke-dasharray="7 5" /><path d="M10 110 H430" fill="none" stroke="#5c4a1e" stroke-width="2" />
+  <path d="M130 110 V56 L220 18 L310 56 V110 Z" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /><rect x="120" y="110" width="40" height="26" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="280" y="110" width="40" height="26" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.tz && <g><line x1="220" y1="138" x2="220" y2="230" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.af && <g><path d="M320 140 V262 M358 236 V262" /><line x1="322" y1="254" x2="356" y2="254" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.b && <g><path d="M120 140 V174 M160 140 V174" /><line x1="122" y1="166" x2="158" y2="166" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.zs && <g><path d="M78 136 H36" /><line x1="48" y1="138" x2="48" y2="288" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.tz} x={240} y={190} /><Sym s={l.af} x={372} y={274} /><Sym s={l.b} x={140} y={186} /><Sym s={l.zs} x={30} y={220} /></g>
+</svg>

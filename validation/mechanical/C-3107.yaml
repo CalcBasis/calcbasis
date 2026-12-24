@@ -1,0 +1,170 @@
+calculation: mechanical/C-3107
+cases:
+- id: C-3107-V1
+  title: Measured index, two layers
+  kind: hand_calculation
+  source: 'One and a half steps: 1000·(3·0.02/2 + 2·0.03/2.5)·lg(50/5).'
+  inputs:
+    primary_end:
+      value: 5.0
+      unit: year
+    time:
+      value: 50.0
+      unit: year
+    index_kind: measured
+    layers:
+    - thickness:
+        value: 3.0
+        unit: m
+      void_ratio:
+        value: 1.0
+        unit: '1'
+      index:
+        value: 0.02
+        unit: '1'
+    - thickness:
+        value: 2.0
+        unit: m
+      void_ratio:
+        value: 1.5
+        unit: '1'
+      index:
+        value: 0.03
+        unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      settlement:
+        value: 54.0
+        unit: mm
+        rel_tol: 1.0e-06
+      log_cycles:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      strain:
+        value: 1.08
+        unit: percent
+        rel_tol: 1.0e-06
+      rate_at_end:
+        value: 0.46903804
+        unit: mm/year
+        rel_tol: 1.0e-06
+- id: C-3107-V2
+  title: Estimated from the compression index
+  kind: hand_calculation
+  source: C_α = 0.05·0.4 = 0.02.
+  inputs:
+    primary_end:
+      value: 1.0
+      unit: year
+    time:
+      value: 100.0
+      unit: year
+    index_kind: inorganic_clay
+    layers:
+    - thickness:
+        value: 4.0
+        unit: m
+      void_ratio:
+        value: 1.0
+        unit: '1'
+      index:
+        value: 0.4
+        unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      settlement:
+        value: 80.0
+        unit: mm
+        rel_tol: 1.0e-06
+      settlement_per_cycle:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+      index_ratio:
+        value: 0.05
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-3107-V3
+  title: Peat
+  kind: hand_calculation
+  source: C_α = 0.07·4 = 0.28; 2 m, e = 7.
+  inputs:
+    primary_end:
+      value: 0.5
+      unit: year
+    time:
+      value: 50.0
+      unit: year
+    index_kind: peat
+    layers:
+    - thickness:
+        value: 2.0
+        unit: m
+      void_ratio:
+        value: 7.0
+        unit: '1'
+      index:
+        value: 4.0
+        unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      settlement:
+        value: 140.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-3107-B1
+  title: Just after the primary consolidation
+  kind: boundary
+  source: lg(1.001).
+  inputs:
+    primary_end:
+      value: 1.0
+      unit: year
+    time:
+      value: 1.001
+      unit: year
+    index_kind: organic_clay
+    layers:
+    - thickness:
+        value: 4.0
+        unit: m
+      void_ratio:
+        value: 1.0
+        unit: '1'
+      index:
+        value: 0.5
+        unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      settlement:
+        value: 0.0260446488
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-3107-R1
+  title: Before the end of the primary consolidation
+  kind: reject
+  source: The time must be later.
+  inputs:
+    primary_end:
+      value: 5.0
+      unit: year
+    time:
+      value: 4.0
+      unit: year
+    index_kind: measured
+    layers:
+    - thickness:
+        value: 3.0
+        unit: m
+      void_ratio:
+        value: 1.0
+        unit: '1'
+      index:
+        value: 0.02
+        unit: '1'
+  expect_error: invalid_value

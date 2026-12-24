@@ -1,0 +1,586 @@
+calculation: mechanical/C-6404
+cases:
+- id: C-6404-V1
+  title: Bored pile in sand of 35°
+  kind: cross_check
+  source: The pile is cut into 200000 slices. The stress stops growing at the critical depth. N_q = 50 from Figure
+    1.
+  inputs:
+    pile_size:
+      value: 0.5
+      unit: m
+    layers:
+    - thickness:
+        value: 10.0
+        unit: m
+      unit_weight:
+        value: 9.0
+        unit: kN/m**3
+      cohesion:
+        value: 0.0
+        unit: kPa
+      wall_angle:
+        value: 30.0
+        unit: deg
+      pressure_factor:
+        value: 1.0
+        unit: '1'
+    tip_angle:
+      value: 35.0
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      friction_part:
+        value: 401.728219
+        unit: kN
+        rel_tol: 0.0002
+      adhesion_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      tip_part:
+        value: 794.344775
+        unit: kN
+        rel_tol: 0.0002
+      ultimate_load:
+        value: 1196.07299
+        unit: kN
+        rel_tol: 0.0002
+      safe_load:
+        value: 478.429197
+        unit: kN
+        rel_tol: 0.0002
+      critical_depth:
+        value: 8.75
+        unit: m
+        rel_tol: 1.0e-06
+      tip_stress:
+        value: 78.75
+        unit: kPa
+        rel_tol: 0.0002
+      n_q:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6404-V2
+  title: Bored pile in two clays
+  kind: hand_calculation
+  source: α = 1 at 42 kPa and 0.441 at 100 kPa from Figure 2; tip 9·100·π·0.09.
+  inputs:
+    pile_size:
+      value: 0.6
+      unit: m
+    layers:
+    - thickness:
+        value: 6.0
+        unit: m
+      unit_weight:
+        value: 8.0
+        unit: kN/m**3
+      cohesion:
+        value: 42.0
+        unit: kPa
+      wall_angle:
+        value: 0.0
+        unit: deg
+      pressure_factor:
+        value: 0.0
+        unit: '1'
+    - thickness:
+        value: 9.0
+        unit: m
+      unit_weight:
+        value: 9.0
+        unit: kN/m**3
+      cohesion:
+        value: 100.0
+        unit: kPa
+      wall_angle:
+        value: 0.0
+        unit: deg
+      pressure_factor:
+        value: 0.0
+        unit: '1'
+    tip_cohesion:
+      value: 100.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      adhesion_part:
+        value: 1223.14768
+        unit: kN
+        rel_tol: 1.0e-06
+      tip_part:
+        value: 254.469005
+        unit: kN
+        rel_tol: 1.0e-06
+      ultimate_load:
+        value: 1477.61669
+        unit: kN
+        rel_tol: 1.0e-06
+      safe_load:
+        value: 591.046675
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6404-V3
+  title: Clay above sand of 32°
+  kind: cross_check
+  source: The pile is cut into 200000 slices. The stress stops growing at the critical depth. α = 0.735, N_q = 29.1.
+  inputs:
+    pile_size:
+      value: 0.75
+      unit: m
+    layers:
+    - thickness:
+        value: 7.0
+        unit: m
+      unit_weight:
+        value: 8.0
+        unit: kN/m**3
+      cohesion:
+        value: 60.0
+        unit: kPa
+      wall_angle:
+        value: 0.0
+        unit: deg
+      pressure_factor:
+        value: 0.0
+        unit: '1'
+    - thickness:
+        value: 8.0
+        unit: m
+      unit_weight:
+        value: 10.0
+        unit: kN/m**3
+      cohesion:
+        value: 0.0
+        unit: kPa
+      wall_angle:
+        value: 28.0
+        unit: deg
+      pressure_factor:
+        value: 1.2
+        unit: '1'
+    load:
+      value: 1500.0
+      unit: kN
+    tip_angle:
+      value: 32.0
+      unit: deg
+  expect:
+    warnings:
+    - overloaded
+    results:
+      friction_part:
+        value: 1086.93783
+        unit: kN
+        rel_tol: 0.0002
+      adhesion_part:
+        value: 727.357239
+        unit: kN
+        rel_tol: 1.0e-06
+      tip_part:
+        value: 1412.78872
+        unit: kN
+        rel_tol: 0.0002
+      ultimate_load:
+        value: 3227.08379
+        unit: kN
+        rel_tol: 0.0002
+      safe_load:
+        value: 1290.83352
+        unit: kN
+        rel_tol: 0.0002
+      critical_depth:
+        value: 12.0
+        unit: m
+        rel_tol: 1.0e-06
+      tip_stress:
+        value: 105.999812
+        unit: kPa
+        rel_tol: 0.0002
+- id: C-6404-V4
+  title: Own factor N_q for a square pile
+  kind: hand_calculation
+  source: 15·0.3 = 4.5 m, 40.5 kPa; mean stress (20.25·4.5 + 40.5·7.5)/12.
+  inputs:
+    pile_size:
+      value: 0.3
+      unit: m
+    layers:
+    - thickness:
+        value: 12.0
+        unit: m
+      unit_weight:
+        value: 9.0
+        unit: kN/m**3
+      cohesion:
+        value: 0.0
+        unit: kPa
+      wall_angle:
+        value: 27.0
+        unit: deg
+      pressure_factor:
+        value: 1.0
+        unit: '1'
+    shape: square
+    bearing_factor:
+      value: 25.0
+      unit: '1'
+    tip_angle:
+      value: 30.0
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      tip_stress:
+        value: 40.5
+        unit: kPa
+        rel_tol: 1.0e-06
+      friction_part:
+        value: 241.438634
+        unit: kN
+        rel_tol: 1.0e-06
+      n_q:
+        value: 25.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6404-V5
+  title: Blow counts in sand
+  kind: hand_calculation
+  source: 13·4/0.5 = 104; 104·30·A_p and 15·π·0.5·12/0.5.
+  inputs:
+    pile_size:
+      value: 0.5
+      unit: m
+    layers:
+    - thickness:
+        value: 12.0
+        unit: m
+      unit_weight:
+        value: 9.0
+        unit: kN/m**3
+      cohesion:
+        value: 0.0
+        unit: kPa
+      wall_angle:
+        value: 0.0
+        unit: deg
+      pressure_factor:
+        value: 0.0
+        unit: '1'
+    method: blow_count
+    tip_blows:
+      value: 30.0
+      unit: '1'
+    shaft_blows:
+      value: 15.0
+      unit: '1'
+    bearing_length:
+      value: 4.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      tip_part:
+        value: 612.610567
+        unit: kN
+        rel_tol: 1.0e-06
+      shaft_part:
+        value: 565.486678
+        unit: kN
+        rel_tol: 1.0e-06
+      ultimate_load:
+        value: 1178.09725
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6404-V6
+  title: Blow counts in fine silt
+  kind: hand_calculation
+  source: 10·3/0.5 = 60; 60·20·A_p and 10·π·0.5·12/0.6.
+  inputs:
+    pile_size:
+      value: 0.5
+      unit: m
+    layers:
+    - thickness:
+        value: 12.0
+        unit: m
+      unit_weight:
+        value: 9.0
+        unit: kN/m**3
+      cohesion:
+        value: 0.0
+        unit: kPa
+      wall_angle:
+        value: 0.0
+        unit: deg
+      pressure_factor:
+        value: 0.0
+        unit: '1'
+    method: blow_count
+    tip_blows:
+      value: 20.0
+      unit: '1'
+    shaft_blows:
+      value: 10.0
+      unit: '1'
+    fine_soil: 'yes'
+    bearing_length:
+      value: 3.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      tip_part:
+        value: 235.619449
+        unit: kN
+        rel_tol: 1.0e-06
+      shaft_part:
+        value: 314.159265
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6404-B1
+  title: Bearing length of ten diameters
+  kind: boundary
+  source: 13·10 = 130, the largest value.
+  inputs:
+    pile_size:
+      value: 0.5
+      unit: m
+    layers:
+    - thickness:
+        value: 12.0
+        unit: m
+      unit_weight:
+        value: 9.0
+        unit: kN/m**3
+      cohesion:
+        value: 0.0
+        unit: kPa
+      wall_angle:
+        value: 0.0
+        unit: deg
+      pressure_factor:
+        value: 0.0
+        unit: '1'
+    method: blow_count
+    tip_blows:
+      value: 30.0
+      unit: '1'
+    shaft_blows:
+      value: 15.0
+      unit: '1'
+    bearing_length:
+      value: 5.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      tip_part:
+        value: 765.763209
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6404-B2
+  title: Sand of 40°
+  kind: boundary
+  source: The critical depth reaches 20 diameters.
+  inputs:
+    pile_size:
+      value: 0.5
+      unit: m
+    layers:
+    - thickness:
+        value: 20.0
+        unit: m
+      unit_weight:
+        value: 9.0
+        unit: kN/m**3
+      cohesion:
+        value: 0.0
+        unit: kPa
+      wall_angle:
+        value: 38.0
+        unit: deg
+      pressure_factor:
+        value: 1.0
+        unit: '1'
+    tip_angle:
+      value: 40.0
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      critical_depth:
+        value: 10.0
+        unit: m
+        rel_tol: 1.0e-06
+      n_q:
+        value: 129.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      tip_stress:
+        value: 90.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-6404-B3
+  title: Low safety factor
+  kind: boundary
+  source: 2.0 is below the 2.5 of the code.
+  inputs:
+    pile_size:
+      value: 0.5
+      unit: m
+    layers:
+    - thickness:
+        value: 10.0
+        unit: m
+      unit_weight:
+        value: 9.0
+        unit: kN/m**3
+      cohesion:
+        value: 40.0
+        unit: kPa
+      wall_angle:
+        value: 0.0
+        unit: deg
+      pressure_factor:
+        value: 0.0
+        unit: '1'
+    safety_factor:
+      value: 2.0
+      unit: '1'
+    tip_cohesion:
+      value: 40.0
+      unit: kPa
+  expect:
+    warnings:
+    - low_safety_factor
+    results:
+      adhesion_part:
+        value: 628.318531
+        unit: kN
+        rel_tol: 1.0e-06
+      safe_load:
+        value: 349.502183
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6404-R1
+  title: Loose soil outside Figure 1
+  kind: reject
+  source: The figure starts at 25°.
+  inputs:
+    pile_size:
+      value: 0.5
+      unit: m
+    layers:
+    - thickness:
+        value: 10.0
+        unit: m
+      unit_weight:
+        value: 9.0
+        unit: kN/m**3
+      cohesion:
+        value: 0.0
+        unit: kPa
+      wall_angle:
+        value: 20.0
+        unit: deg
+      pressure_factor:
+        value: 1.0
+        unit: '1'
+    tip_angle:
+      value: 22.0
+      unit: deg
+  expect_error: out_of_scope
+- id: C-6404-R2
+  title: Clay outside Figure 2
+  kind: reject
+  source: 250 kPa.
+  inputs:
+    pile_size:
+      value: 0.5
+      unit: m
+    layers:
+    - thickness:
+        value: 10.0
+        unit: m
+      unit_weight:
+        value: 9.0
+        unit: kN/m**3
+      cohesion:
+        value: 250.0
+        unit: kPa
+      wall_angle:
+        value: 0.0
+        unit: deg
+      pressure_factor:
+        value: 0.0
+        unit: '1'
+    tip_cohesion:
+      value: 250.0
+      unit: kPa
+  expect_error: out_of_scope
+- id: C-6404-R3
+  title: No blow counts
+  kind: reject
+  source: Both are needed.
+  inputs:
+    pile_size:
+      value: 0.5
+      unit: m
+    layers:
+    - thickness:
+        value: 10.0
+        unit: m
+      unit_weight:
+        value: 9.0
+        unit: kN/m**3
+      cohesion:
+        value: 0.0
+        unit: kPa
+      wall_angle:
+        value: 0.0
+        unit: deg
+      pressure_factor:
+        value: 0.0
+        unit: '1'
+    method: blow_count
+  expect_error: missing_input
+- id: C-6404-R4
+  title: Bearing length above the pile length
+  kind: reject
+  source: 15 m of a 12 m pile.
+  inputs:
+    pile_size:
+      value: 0.5
+      unit: m
+    layers:
+    - thickness:
+        value: 12.0
+        unit: m
+      unit_weight:
+        value: 9.0
+        unit: kN/m**3
+      cohesion:
+        value: 0.0
+        unit: kPa
+      wall_angle:
+        value: 0.0
+        unit: deg
+      pressure_factor:
+        value: 0.0
+        unit: '1'
+    method: blow_count
+    tip_blows:
+      value: 30.0
+      unit: '1'
+    shaft_blows:
+      value: 15.0
+      unit: '1'
+    bearing_length:
+      value: 15.0
+      unit: m
+  expect_error: invalid_value

@@ -1,0 +1,118 @@
+calculation: mechanical/C-8003
+cases:
+- id: C-8003-V1
+  title: Block on clay
+  kind: hand_calculation
+  source: 'm_r = 115.2/(1.8·64) = 1: 0.16 and half of it.'
+  inputs:
+    mass:
+      value: 115.2
+      unit: t
+    base_area:
+      value: 16.0
+      unit: m**2
+    soil_density:
+      value: 1.8
+      unit: t/m**3
+    soil: clay
+  expect:
+    no_warnings: true
+    results:
+      mass_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      vertical_damping:
+        value: 0.16
+        unit: '1'
+        rel_tol: 1.0e-06
+      coupled_damping:
+        value: 0.08
+        unit: '1'
+        rel_tol: 1.0e-06
+      torsional_damping:
+        value: 0.08
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-8003-V2
+  title: Embedded block on sand
+  kind: hand_calculation
+  source: 'm_r = 0.64: 0.11/0.8; δ_d = 0.25: 1.25 and 1.5.'
+  inputs:
+    mass:
+      value: 73.728
+      unit: t
+    base_area:
+      value: 16.0
+      unit: m**2
+    soil_density:
+      value: 1.8
+      unit: t/m**3
+    soil: silt_or_sand
+    embedment_depth:
+      value: 1.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      mass_ratio:
+        value: 0.64
+        unit: '1'
+        rel_tol: 1.0e-06
+      vertical_damping:
+        value: 0.171875
+        unit: '1'
+        rel_tol: 1.0e-06
+      coupled_damping:
+        value: 0.103125
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-8003-B1
+  title: Deep block
+  kind: boundary
+  source: δ_d stops at 0.6.
+  inputs:
+    mass:
+      value: 115.2
+      unit: t
+    base_area:
+      value: 16.0
+      unit: m**2
+    soil_density:
+      value: 1.8
+      unit: t/m**3
+    soil: clay
+    embedment_depth:
+      value: 5.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      vertical_factor:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      other_factor:
+        value: 2.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      vertical_damping:
+        value: 0.256
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-8003-R1
+  title: Mass typed in kilograms as tonnes too small
+  kind: reject
+  source: A block of 0.5 t on 16 m² gives damping above critical.
+  inputs:
+    mass:
+      value: 0.5
+      unit: t
+    base_area:
+      value: 16.0
+      unit: m**2
+    soil_density:
+      value: 1.8
+      unit: t/m**3
+    soil: clay
+  expect_error: out_of_scope

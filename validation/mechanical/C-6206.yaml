@@ -1,0 +1,208 @@
+calculation: mechanical/C-6206
+cases:
+- id: C-6206-V1
+  title: H-pile on hard limestone
+  kind: hand_calculation
+  source: 'RQD 85 %: 0.33 + 0.47·15/30 = 0.565; ·50 MPa = 28.25 MPa; ·0.008 m² = 226 kN; steel 345 MPa·0.008 = 2760
+    kN.'
+  inputs:
+    toe_area:
+      value: 0.008
+      unit: m**2
+    core_strength:
+      value: 50.0
+      unit: MPa
+    rqd:
+      value: 85.0
+      unit: percent
+    pile_strength:
+      value: 345.0
+      unit: MPa
+    rock: other
+  expect:
+    no_warnings: true
+    results:
+      share_of_core_strength:
+        value: 0.565
+        unit: '1'
+        rel_tol: 1.0e-06
+      unit_tip:
+        value: 28.25
+        unit: MPa
+        rel_tol: 1.0e-06
+      tip_resistance:
+        value: 226.0
+        unit: kN
+        rel_tol: 1.0e-06
+      structural_resistance:
+        value: 2760.0
+        unit: kN
+        rel_tol: 1.0e-06
+      nominal_resistance:
+        value: 226.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6206-V2
+  title: Square concrete pile, both methods
+  kind: hand_calculation
+  source: 1.25·1500·10 + 14·1·4 + 0.8·0.4·5·14/2 = 18817.2 kPa; cores 0.33·20 = 6.6 MPa.
+  inputs:
+    toe_area:
+      value: 0.16
+      unit: m**2
+    core_strength:
+      value: 20.0
+      unit: MPa
+    rqd:
+      value: 50.0
+      unit: percent
+    undrained_strength:
+      value: 1500.0
+      unit: kPa
+    factor_c:
+      value: 10.0
+      unit: '1'
+    factor_q:
+      value: 4.0
+      unit: '1'
+    factor_gamma:
+      value: 5.0
+      unit: '1'
+    rock_unit_weight:
+      value: 14.0
+      unit: kN/m**3
+    rock_penetration:
+      value: 1.0
+      unit: m
+    pile_width:
+      value: 0.4
+      unit: m
+    pile_shape: square
+    pile_strength:
+      value: 30.0
+      unit: MPa
+    rock: shale_or_other_laminated
+  expect:
+    warnings:
+    - relaxation
+    results:
+      unit_from_mass:
+        value: 18.8172
+        unit: MPa
+        rel_tol: 1.0e-06
+      unit_from_core:
+        value: 6.6
+        unit: MPa
+        rel_tol: 1.0e-06
+      unit_tip:
+        value: 6.6
+        unit: MPa
+        rel_tol: 1.0e-06
+      tip_resistance:
+        value: 1056.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6206-V3
+  title: Round pile, strength of the rock mass only
+  kind: hand_calculation
+  source: 1.2·800·9 + 0.7·0.5·6·12/2 = 8652.6 kPa; pile of 5 MPa.
+  inputs:
+    toe_area:
+      value: 0.2
+      unit: m**2
+    undrained_strength:
+      value: 800.0
+      unit: kPa
+    factor_c:
+      value: 9.0
+      unit: '1'
+    factor_q:
+      value: 3.0
+      unit: '1'
+    factor_gamma:
+      value: 6.0
+      unit: '1'
+    rock_unit_weight:
+      value: 12.0
+      unit: kN/m**3
+    pile_width:
+      value: 0.5
+      unit: m
+    pile_strength:
+      value: 5.0
+      unit: MPa
+    rock: other
+  expect:
+    warnings:
+    - pile_governs
+    results:
+      unit_from_mass:
+        value: 8.6526
+        unit: MPa
+        rel_tol: 1.0e-06
+      tip_resistance:
+        value: 1730.52
+        unit: kN
+        rel_tol: 1.0e-06
+      nominal_resistance:
+        value: 1000.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6206-B1
+  title: RQD of 100 %
+  kind: boundary
+  source: 0.33 + 0.47 = 0.80.
+  inputs:
+    toe_area:
+      value: 0.01
+      unit: m**2
+    core_strength:
+      value: 40.0
+      unit: MPa
+    rqd:
+      value: 100.0
+      unit: percent
+    rock: other
+  expect:
+    no_warnings: true
+    results:
+      share_of_core_strength:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      tip_resistance:
+        value: 320.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6206-B2
+  title: RQD of 70 %
+  kind: boundary
+  source: 0.33.
+  inputs:
+    toe_area:
+      value: 0.01
+      unit: m**2
+    core_strength:
+      value: 40.0
+      unit: MPa
+    rqd:
+      value: 70.0
+      unit: percent
+    rock: other
+  expect:
+    no_warnings: true
+    results:
+      share_of_core_strength:
+        value: 0.33
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6206-R1
+  title: No strength
+  kind: reject
+  source: One method needs data.
+  inputs:
+    toe_area:
+      value: 0.01
+      unit: m**2
+    rock: other
+  expect_error: missing_input

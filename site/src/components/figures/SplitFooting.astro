@@ -1,0 +1,16 @@
+---
+/** Column footing on rock that splits, section. Slots: N, c, b, H, Fs, h. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 306" role="img" aria-label="A column stands on a high footing on rock. The load spreads, and bars across the middle hold the footing together.">
+  <Defs />
+  <rect x="10" y="250" width="420" height="50" fill="#d8c08a" stroke="none" /><path d="M110 90 H330 V250 H110 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="184" y="24" width="72" height="66" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M192 92 Q196 150 140 246 M248 92 Q244 150 300 246 M220 92 V246" stroke="#2f6f8f" stroke-width="1.6" stroke-dasharray="6 4" fill="none" />
+  <path d="M124 130 H316 M124 162 H316 M124 194 H316 M124 226 H316" stroke="#b93a0a" stroke-width="2.4" />
+  {l.N && <line x1="220" y1="2" x2="220" y2="40" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}{l.Fs && <g><line x1="106" y1="162" x2="62" y2="162" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="334" y1="162" x2="378" y2="162" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.c && <g><path d="M184 60 H160 M256 60 H280" stroke="none" /><line x1="186" y1="72" x2="254" y2="72" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.b && <g><path d="M110 254 V288 M330 254 V288" /><line x1="112" y1="280" x2="328" y2="280" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.H && <g><path d="M334 90 H412 M334 250 H412" /><line x1="402" y1="92" x2="402" y2="248" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.c} x={266} y={62} /><Sym s={l.b} x={220} y={272} /><Sym s={l.H} x={418} y={200} /></g><g class="sym load"><Sym s={l.N} x={240} y={18} /><Sym s={l.Fs} x={74} y={150} /></g>
+</svg>

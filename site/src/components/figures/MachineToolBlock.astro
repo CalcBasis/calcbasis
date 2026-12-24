@@ -1,0 +1,15 @@
+---
+/** Machine tool on its concrete block, section. Slots: Gm, L, h, t, lb, p. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 316" role="img" aria-label="A lathe stands on a thick block of concrete in the floor.">
+  <Defs />
+  <rect x="10" y="170" width="420" height="140" fill="#efe6d5" /><path d="M10 170 H70 M370 170 H430" fill="none" stroke="#5c4a1e" stroke-width="2" /><rect x="70" y="162" width="300" height="84" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M66 162 V246 M374 162 V246" stroke="#5c4a1e" stroke-width="3" stroke-dasharray="3 3" />
+  <path d="M100 162 V124 H150 V162 Z M290 162 V124 H340 V162 Z" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /><rect x="94" y="104" width="252" height="20" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /><rect x="100" y="52" width="66" height="52" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /><rect x="286" y="72" width="44" height="32" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /><path d="M166 80 H286" stroke="#7c8a91" stroke-width="12" /><rect x="206" y="90" width="30" height="14" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /><circle cx="133" cy="78" r="12" fill="#ffffff" stroke="#3a4a52" stroke-width="1.6" />
+  {l.Gm && <line x1="220" y1="18" x2="220" y2="62" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}{l.p && <g><line x1="110" y1="282" x2="110" y2="252" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="165" y1="282" x2="165" y2="252" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="275" y1="282" x2="275" y2="252" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="330" y1="282" x2="330" y2="252" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.L && <g><path d="M94 100 V24 M346 100 V24" stroke-dasharray="4 4" /><line x1="96" y1="34" x2="344" y2="34" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.h && <g><path d="M96 52 H40 M66 162 H40" stroke-dasharray="4 4" /><line x1="50" y1="54" x2="50" y2="160" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.t && <g><path d="M374 246 H412 M374 162 H412" /><line x1="402" y1="164" x2="402" y2="244" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.lb && <g><path d="M70 250 V304 M370 250 V304" stroke-dasharray="4 4" /><line x1="72" y1="297" x2="368" y2="297" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.L} x={300} y={26} /><Sym s={l.h} x={34} y={112} /><Sym s={l.t} x={416} y={210} /><Sym s={l.lb} x={220} y={288} /></g><g class="sym load"><Sym s={l.Gm} x={246} y={60} /><Sym s={l.p} x={298} y={272} /></g>
+</svg>

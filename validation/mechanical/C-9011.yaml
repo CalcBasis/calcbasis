@@ -1,0 +1,415 @@
+calculation: mechanical/C-9011
+cases:
+- id: C-9011-V1
+  title: Four legs, clay
+  kind: hand_calculation
+  source: P = 300/4 ± 3000/(6·√2); earth cone as a frustum (A_1 + A_2 + √(A_1·A_2))·D/3 with 30°.
+  inputs:
+    tower: microwave
+    leg_spacing:
+      value: 6.0
+      unit: m
+    load:
+      value: 300.0
+      unit: kN
+    moment:
+      value: 3000.0
+      unit: kN*m
+    horizontal_load:
+      value: 120.0
+      unit: kN
+    pad_side:
+      value: 3.0
+      unit: m
+    pad_height:
+      value: 0.5
+      unit: m
+    depth:
+      value: 2.5
+      unit: m
+    concrete_volume:
+      value: 5.5
+      unit: m**3
+    footing_weight:
+      value: 132.0
+      unit: kN
+    unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    soil: cohesive
+    base_friction:
+      value: 0.4
+      unit: '1'
+    friction_angle:
+      value: 25.0
+      unit: deg
+    safe_pressure:
+      value: 200.0
+      unit: kPa
+    settlement:
+      value: 10.0
+      unit: mm
+    settlement_difference:
+      value: 8.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      compression:
+        value: 428.553391
+        unit: kN
+        rel_tol: 1.0e-06
+      uplift:
+        value: 278.553391
+        unit: kN
+        rel_tol: 1.0e-06
+      shear:
+        value: 30.0
+        unit: kN
+        rel_tol: 1.0e-06
+      uplift_resistance:
+        value: 952.711432
+        unit: kN
+        rel_tol: 1.0e-06
+      uplift_safety:
+        value: 3.42021122
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_uplift_safety:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      sliding_safety:
+        value: 7.11537823
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 96.2837101
+        unit: kPa
+        rel_tol: 1.0e-06
+      edge_pressure:
+        value: 112.950377
+        unit: kPa
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 0.0865497739
+        unit: m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 66.6666667
+        unit: percent
+        rel_tol: 1.0e-06
+      settlement_limit:
+        value: 16.0
+        unit: mm
+        rel_tol: 1.0e-06
+      difference_limit:
+        value: 12.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-9011-V2
+  title: Three legs, sand, undercut
+  kind: hand_calculation
+  source: 'Legs at 2/3 and −1/3 of the height of the triangle: the moment gives M·x/Σx².'
+  inputs:
+    tower: radar
+    legs: '3'
+    leg_spacing:
+      value: 5.0
+      unit: m
+    load:
+      value: 240.0
+      unit: kN
+    moment:
+      value: 900.0
+      unit: kN*m
+    horizontal_load:
+      value: 15.0
+      unit: kN
+    pad_side:
+      value: 2.0
+      unit: m
+    pad_height:
+      value: 0.4
+      unit: m
+    depth:
+      value: 2.0
+      unit: m
+    concrete_volume:
+      value: 2.5
+      unit: m**3
+    footing_weight:
+      value: 60.0
+      unit: kN
+    unit_weight:
+      value: 17.0
+      unit: kN/m**3
+    soil: sand
+    undercut: 'yes'
+    base_friction:
+      value: 0.5
+      unit: '1'
+    safe_pressure:
+      value: 300.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      compression:
+        value: 287.846097
+        unit: kN
+        rel_tol: 1.0e-06
+      uplift:
+        value: 127.846097
+        unit: kN
+        rel_tol: 1.0e-06
+      uplift_resistance:
+        value: 276.521916
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_uplift_safety:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      uplift_safety:
+        value: 2.1629281
+        unit: '1'
+        rel_tol: 1.0e-06
+      sliding_safety:
+        value: 2.56539031
+        unit: '1'
+        rel_tol: 1.0e-06
+      settlement_limit:
+        value: 12.0
+        unit: mm
+        rel_tol: 1.0e-06
+      difference_limit:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-9011-V3
+  title: Uplift and pressure too high
+  kind: hand_calculation
+  source: 'M doubled: P_t = 632 kN.'
+  inputs:
+    tower: tv
+    leg_spacing:
+      value: 6.0
+      unit: m
+    load:
+      value: 300.0
+      unit: kN
+    moment:
+      value: 6000.0
+      unit: kN*m
+    horizontal_load:
+      value: 120.0
+      unit: kN
+    pad_side:
+      value: 3.0
+      unit: m
+    pad_height:
+      value: 0.5
+      unit: m
+    depth:
+      value: 2.5
+      unit: m
+    concrete_volume:
+      value: 5.5
+      unit: m**3
+    footing_weight:
+      value: 132.0
+      unit: kN
+    unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    soil: cohesive
+    base_friction:
+      value: 0.4
+      unit: '1'
+    friction_angle:
+      value: 25.0
+      unit: deg
+    safe_pressure:
+      value: 130.0
+      unit: kPa
+    settlement:
+      value: 60.0
+      unit: mm
+  expect:
+    warnings:
+    - uplift_too_high
+    - pressure_too_high
+    - settlement_too_large
+    results:
+      uplift:
+        value: 632.106781
+        unit: kN
+        rel_tol: 1.0e-06
+      uplift_safety:
+        value: 1.50720014
+        unit: '1'
+        rel_tol: 1.0e-06
+      settlement_limit:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+      difference_limit:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-9011-B1
+  title: No wind
+  kind: boundary
+  source: No uplift, no shear.
+  inputs:
+    tower: microwave
+    leg_spacing:
+      value: 6.0
+      unit: m
+    load:
+      value: 300.0
+      unit: kN
+    moment:
+      value: 0.0
+      unit: kN*m
+    horizontal_load:
+      value: 0.0
+      unit: kN
+    pad_side:
+      value: 3.0
+      unit: m
+    pad_height:
+      value: 0.5
+      unit: m
+    depth:
+      value: 2.5
+      unit: m
+    concrete_volume:
+      value: 5.5
+      unit: m**3
+    footing_weight:
+      value: 132.0
+      unit: kN
+    unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    soil: cohesive
+    base_friction:
+      value: 0.4
+      unit: '1'
+    friction_angle:
+      value: 25.0
+      unit: deg
+    safe_pressure:
+      value: 200.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      compression:
+        value: 75.0
+        unit: kN
+        rel_tol: 1.0e-06
+      uplift:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      eccentricity:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+- id: C-9011-R1
+  title: Pad sticks out
+  kind: reject
+  source: t = 3 m, D = 2.5 m.
+  inputs:
+    tower: microwave
+    leg_spacing:
+      value: 6.0
+      unit: m
+    load:
+      value: 300.0
+      unit: kN
+    moment:
+      value: 3000.0
+      unit: kN*m
+    horizontal_load:
+      value: 120.0
+      unit: kN
+    pad_side:
+      value: 3.0
+      unit: m
+    pad_height:
+      value: 3.0
+      unit: m
+    depth:
+      value: 2.5
+      unit: m
+    concrete_volume:
+      value: 5.5
+      unit: m**3
+    footing_weight:
+      value: 132.0
+      unit: kN
+    unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    soil: cohesive
+    base_friction:
+      value: 0.4
+      unit: '1'
+    friction_angle:
+      value: 25.0
+      unit: deg
+    safe_pressure:
+      value: 200.0
+      unit: kPa
+  expect_error: invalid_value
+- id: C-9011-R2
+  title: Concrete larger than the pit
+  kind: reject
+  source: V_c = 25 m³ > 22.5 m³.
+  inputs:
+    tower: microwave
+    leg_spacing:
+      value: 6.0
+      unit: m
+    load:
+      value: 300.0
+      unit: kN
+    moment:
+      value: 3000.0
+      unit: kN*m
+    horizontal_load:
+      value: 120.0
+      unit: kN
+    pad_side:
+      value: 3.0
+      unit: m
+    pad_height:
+      value: 0.5
+      unit: m
+    depth:
+      value: 2.5
+      unit: m
+    concrete_volume:
+      value: 25.0
+      unit: m**3
+    footing_weight:
+      value: 132.0
+      unit: kN
+    unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    soil: cohesive
+    base_friction:
+      value: 0.4
+      unit: '1'
+    friction_angle:
+      value: 25.0
+      unit: deg
+    safe_pressure:
+      value: 200.0
+      unit: kPa
+  expect_error: invalid_value

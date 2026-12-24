@@ -1,0 +1,124 @@
+calculation: mechanical/C-8503
+cases:
+- id: C-8503-V1
+  title: Soft clay, 30 Hz
+  kind: hand_calculation
+  source: 150/30 = 5 m; 0.6·5 = 3 m; with 4 m down to 0.6·150/4 = 22.5 Hz.
+  inputs:
+    frequency:
+      value: 30.0
+      unit: Hz
+    shear_wave_speed:
+      value: 150.0
+      unit: m/s
+    depth:
+      value: 4.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      wave_length:
+        value: 5.0
+        unit: m
+        rel_tol: 1.0e-06
+      needed_depth:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 75.0
+        unit: percent
+        rel_tol: 1.0e-06
+      lowest_frequency:
+        value: 22.5
+        unit: Hz
+        rel_tol: 1.0e-06
+- id: C-8503-V2
+  title: From the shear modulus, trench too shallow
+  kind: hand_calculation
+  source: √(72000/1.8) = 200 m/s; 200/50 = 4 m; 2.4 m.
+  inputs:
+    frequency:
+      value: 50.0
+      unit: Hz
+    shear_modulus:
+      value: 72.0
+      unit: MPa
+    density:
+      value: 1.8
+      unit: t/m**3
+    depth:
+      value: 2.0
+      unit: m
+  expect:
+    warnings:
+    - too_shallow
+    results:
+      wave_speed:
+        value: 200.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      needed_depth:
+        value: 2.4
+        unit: m
+        rel_tol: 1.0e-06
+      lowest_frequency:
+        value: 60.0
+        unit: Hz
+        rel_tol: 1.0e-06
+- id: C-8503-V3
+  title: 'Slow machine: no practical trench'
+  kind: hand_calculation
+  source: 0.6·180/10 = 10.8 m.
+  inputs:
+    frequency:
+      value: 10.0
+      unit: Hz
+    shear_wave_speed:
+      value: 180.0
+      unit: m/s
+  expect:
+    warnings:
+    - hard_to_build
+    results:
+      needed_depth:
+        value: 10.8
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-8503-B1
+  title: Trench just deep enough
+  kind: boundary
+  source: 0.6·200/40 = 3 m.
+  inputs:
+    frequency:
+      value: 40.0
+      unit: Hz
+    shear_wave_speed:
+      value: 200.0
+      unit: m/s
+    depth:
+      value: 3.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      lowest_frequency:
+        value: 40.0
+        unit: Hz
+        rel_tol: 1.0e-06
+- id: C-8503-R1
+  title: No speed and no modulus
+  kind: reject
+  source: The soil is not described.
+  inputs:
+    frequency:
+      value: 30.0
+      unit: Hz
+    density:
+      value: 1.8
+      unit: t/m**3
+  expect_error: missing_input

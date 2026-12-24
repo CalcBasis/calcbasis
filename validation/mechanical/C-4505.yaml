@@ -1,0 +1,281 @@
+calculation: mechanical/C-4505
+cases:
+- id: C-4505-V1
+  title: Light crane building
+  kind: hand_calculation
+  source: 'h = 800: 250 mm. h_3 = 1500: 16 mm bars, 4 between the corners; 0.05 % of 1500·1000.'
+  inputs:
+    column_depth:
+      value: 800.0
+      unit: mm
+    wall_thickness:
+      value: 275.0
+      unit: mm
+    pedestal_height:
+      value: 3.0
+      unit: m
+    pedestal_length:
+      value: 1500.0
+      unit: mm
+    pedestal_width:
+      value: 1000.0
+      unit: mm
+    crane_capacity:
+      value: 300.0
+      unit: kN
+    rail_level:
+      value: 9.0
+      unit: m
+    wind_pressure:
+      value: 0.4
+      unit: kPa
+    intensity: '7'
+  expect:
+    no_warnings: true
+    results:
+      least_wall:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+      wall_utilization:
+        value: 90.9090909
+        unit: percent
+        rel_tol: 1.0e-06
+      long_side_bar:
+        value: 16.0
+        unit: mm
+        rel_tol: 1.0e-06
+      long_side_count:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      long_side_steel:
+        value: 804.247719
+        unit: mm**2
+        rel_tol: 1.0e-06
+      short_side_steel:
+        value: 750.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      short_side_count:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      tie_spacing:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      corner_bar:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-4505-V2
+  title: Pedestal of 6 m with a heavy crane
+  kind: hand_calculation
+  source: 1 + (1.6³ − 1)/40 = 1.0774 ≤ 1.1; stiffness ratio 40 ≥ 10.
+  inputs:
+    column_depth:
+      value: 1200.0
+      unit: mm
+    wall_thickness:
+      value: 400.0
+      unit: mm
+    pedestal_height:
+      value: 6.0
+      unit: m
+    pedestal_length:
+      value: 2200.0
+      unit: mm
+    pedestal_width:
+      value: 1200.0
+      unit: mm
+    crane_capacity:
+      value: 1000.0
+      unit: kN
+    rail_level:
+      value: 16.0
+      unit: m
+    wind_pressure:
+      value: 0.55
+      unit: kPa
+    intensity: '8'
+    stiffness_ratio:
+      value: 40.0
+      unit: '1'
+    column_height:
+      value: 10.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      least_wall:
+        value: 350.0
+        unit: mm
+        rel_tol: 1.0e-06
+      displacement_ratio:
+        value: 1.0774
+        unit: '1'
+        rel_tol: 1.0e-06
+      long_side_count:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      short_side_steel:
+        value: 1320.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tie_spacing:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-4505-V3
+  title: Pedestal too soft
+  kind: hand_calculation
+  source: 1 + (1.6³ − 1)/20 = 1.1548 > 1.1.
+  inputs:
+    column_depth:
+      value: 1000.0
+      unit: mm
+    wall_thickness:
+      value: 300.0
+      unit: mm
+    pedestal_height:
+      value: 6.0
+      unit: m
+    pedestal_length:
+      value: 1800.0
+      unit: mm
+    pedestal_width:
+      value: 1000.0
+      unit: mm
+    crane_capacity:
+      value: 0.0
+      unit: kN
+    rail_level:
+      value: 0.0
+      unit: m
+    wind_pressure:
+      value: 0.4
+      unit: kPa
+    intensity: none
+    stiffness_ratio:
+      value: 20.0
+      unit: '1'
+    column_height:
+      value: 10.0
+      unit: m
+  expect:
+    warnings:
+    - pedestal_too_soft
+    results:
+      displacement_ratio:
+        value: 1.1548
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_wall:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-4505-B1
+  title: At the limits of the table
+  kind: boundary
+  source: h = 1600, wall 400, h_3 = 2550; pedestal exactly 5 m, crane exactly 750 kN.
+  inputs:
+    column_depth:
+      value: 1600.0
+      unit: mm
+    wall_thickness:
+      value: 400.0
+      unit: mm
+    pedestal_height:
+      value: 5.0
+      unit: m
+    pedestal_length:
+      value: 2550.0
+      unit: mm
+    pedestal_width:
+      value: 1500.0
+      unit: mm
+    crane_capacity:
+      value: 750.0
+      unit: kN
+    rail_level:
+      value: 14.0
+      unit: m
+    wind_pressure:
+      value: 0.5
+      unit: kPa
+    intensity: '6'
+  expect:
+    no_warnings: true
+    results:
+      least_wall:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      wall_utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-4505-R1
+  title: Small column
+  kind: reject
+  source: 600 mm is not above 600 mm.
+  inputs:
+    column_depth:
+      value: 600.0
+      unit: mm
+    wall_thickness:
+      value: 250.0
+      unit: mm
+    pedestal_height:
+      value: 3.0
+      unit: m
+    pedestal_length:
+      value: 1300.0
+      unit: mm
+    pedestal_width:
+      value: 900.0
+      unit: mm
+    crane_capacity:
+      value: 0.0
+      unit: kN
+    rail_level:
+      value: 0.0
+      unit: m
+    wind_pressure:
+      value: 0.4
+      unit: kPa
+    intensity: '6'
+  expect_error: out_of_scope
+- id: C-4505-R2
+  title: Stiffness missing
+  kind: reject
+  source: A crane of 1000 kN needs the ratio.
+  inputs:
+    column_depth:
+      value: 800.0
+      unit: mm
+    wall_thickness:
+      value: 250.0
+      unit: mm
+    pedestal_height:
+      value: 3.0
+      unit: m
+    pedestal_length:
+      value: 1500.0
+      unit: mm
+    pedestal_width:
+      value: 1000.0
+      unit: mm
+    crane_capacity:
+      value: 1000.0
+      unit: kN
+    rail_level:
+      value: 9.0
+      unit: m
+    wind_pressure:
+      value: 0.4
+      unit: kPa
+    intensity: '6'
+  expect_error: missing_input

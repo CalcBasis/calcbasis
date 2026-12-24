@@ -1,0 +1,448 @@
+calculation: mechanical/C-7001
+cases:
+- id: C-7001-V1
+  title: Four piles below a square column
+  kind: hand_calculation
+  source: Two piles of 500 kN with an arm of 0.9 − 0.25 m; M/(0.9·360·700).
+  inputs:
+    piles:
+    - x:
+        value: 0.9
+        unit: m
+      y:
+        value: 0.9
+        unit: m
+      force:
+        value: 500.0
+        unit: kN
+    - x:
+        value: -0.9
+        unit: m
+      y:
+        value: 0.9
+        unit: m
+      force:
+        value: 500.0
+        unit: kN
+    - x:
+        value: 0.9
+        unit: m
+      y:
+        value: -0.9
+        unit: m
+      force:
+        value: 500.0
+        unit: kN
+    - x:
+        value: -0.9
+        unit: m
+      y:
+        value: -0.9
+        unit: m
+      force:
+        value: 500.0
+        unit: kN
+    column_x:
+      value: 0.5
+      unit: m
+    effective_depth:
+      value: 700.0
+      unit: mm
+    height:
+      value: 800.0
+      unit: mm
+    cap_x:
+      value: 2.6
+      unit: m
+    cap_y:
+      value: 2.6
+      unit: m
+  expect:
+    warnings:
+    - minimum_steel_x
+    - minimum_steel_y
+    results:
+      moment_x:
+        value: 650.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_y:
+        value: 650.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      steel_by_moment_x:
+        value: 2865.9612
+        unit: mm**2
+        rel_tol: 1.0e-06
+      minimum_steel_x:
+        value: 3120.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_x:
+        value: 3120.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: C-7001-V2
+  title: Six piles with different loads
+  kind: hand_calculation
+  source: Along x 600·(1.5 − 0.3) + 640·(1.5 − 0.3) on the heavy side; across, three piles at 0.8 m.
+  inputs:
+    piles:
+    - x:
+        value: 1.5
+        unit: m
+      y:
+        value: 0.8
+        unit: m
+      force:
+        value: 600.0
+        unit: kN
+    - x:
+        value: 0.0
+        unit: m
+      y:
+        value: 0.8
+        unit: m
+      force:
+        value: 550.0
+        unit: kN
+    - x:
+        value: -1.5
+        unit: m
+      y:
+        value: 0.8
+        unit: m
+      force:
+        value: 500.0
+        unit: kN
+    - x:
+        value: 1.5
+        unit: m
+      y:
+        value: -0.8
+        unit: m
+      force:
+        value: 640.0
+        unit: kN
+    - x:
+        value: 0.0
+        unit: m
+      y:
+        value: -0.8
+        unit: m
+      force:
+        value: 590.0
+        unit: kN
+    - x:
+        value: -1.5
+        unit: m
+      y:
+        value: -0.8
+        unit: m
+      force:
+        value: 540.0
+        unit: kN
+    column_x:
+      value: 0.6
+      unit: m
+    column_y:
+      value: 0.4
+      unit: m
+    effective_depth:
+      value: 800.0
+      unit: mm
+    height:
+      value: 900.0
+      unit: mm
+    cap_x:
+      value: 4.0
+      unit: m
+    cap_y:
+      value: 2.6
+      unit: m
+  expect:
+    warnings:
+    - minimum_steel_y
+    results:
+      moment_x:
+        value: 1488.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      other_moment_x:
+        value: 1248.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_y:
+        value: 1062.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      other_moment_y:
+        value: 990.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      steel_x:
+        value: 5740.74074
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_y:
+        value: 5400.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: C-7001-V3
+  title: Round column
+  kind: hand_calculation
+  source: 0.8·0.7 = 0.56 m (JGJ 94).
+  inputs:
+    piles:
+    - x:
+        value: 0.9
+        unit: m
+      y:
+        value: 0.9
+        unit: m
+      force:
+        value: 500.0
+        unit: kN
+    - x:
+        value: -0.9
+        unit: m
+      y:
+        value: 0.9
+        unit: m
+      force:
+        value: 500.0
+        unit: kN
+    - x:
+        value: 0.9
+        unit: m
+      y:
+        value: -0.9
+        unit: m
+      force:
+        value: 500.0
+        unit: kN
+    - x:
+        value: -0.9
+        unit: m
+      y:
+        value: -0.9
+        unit: m
+      force:
+        value: 500.0
+        unit: kN
+    column_shape: round
+    column_x:
+      value: 0.7
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      moment_x:
+        value: 620.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: C-7001-V4
+  title: Round column to GB 50007
+  kind: hand_calculation
+  source: 0.886·0.7 m.
+  inputs:
+    piles:
+    - x:
+        value: 0.9
+        unit: m
+      y:
+        value: 0.9
+        unit: m
+      force:
+        value: 500.0
+        unit: kN
+    - x:
+        value: -0.9
+        unit: m
+      y:
+        value: 0.9
+        unit: m
+      force:
+        value: 500.0
+        unit: kN
+    - x:
+        value: 0.9
+        unit: m
+      y:
+        value: -0.9
+        unit: m
+      force:
+        value: 500.0
+        unit: kN
+    - x:
+        value: -0.9
+        unit: m
+      y:
+        value: -0.9
+        unit: m
+      force:
+        value: 500.0
+        unit: kN
+    column_shape: round
+    column_x:
+      value: 0.7
+      unit: m
+    code: gb50007
+  expect:
+    no_warnings: true
+    results:
+      moment_x:
+        value: 589.9
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: C-7001-B1
+  title: Piles below the face in one direction
+  kind: boundary
+  source: y = 0.25 m lies on the face, so there is no moment across.
+  inputs:
+    piles:
+    - x:
+        value: 0.9
+        unit: m
+      y:
+        value: 0.25
+        unit: m
+      force:
+        value: 500.0
+        unit: kN
+    - x:
+        value: -0.9
+        unit: m
+      y:
+        value: 0.25
+        unit: m
+      force:
+        value: 500.0
+        unit: kN
+    - x:
+        value: 0.9
+        unit: m
+      y:
+        value: -0.25
+        unit: m
+      force:
+        value: 500.0
+        unit: kN
+    - x:
+        value: -0.9
+        unit: m
+      y:
+        value: -0.25
+        unit: m
+      force:
+        value: 500.0
+        unit: kN
+    column_x:
+      value: 0.5
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      moment_x:
+        value: 650.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_y:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+- id: C-7001-R1
+  title: All piles below the column
+  kind: reject
+  source: No pile lies beyond the faces.
+  inputs:
+    piles:
+    - x:
+        value: 0.2
+        unit: m
+      y:
+        value: 0.2
+        unit: m
+      force:
+        value: 500.0
+        unit: kN
+    - x:
+        value: -0.2
+        unit: m
+      y:
+        value: 0.2
+        unit: m
+      force:
+        value: 500.0
+        unit: kN
+    - x:
+        value: 0.2
+        unit: m
+      y:
+        value: -0.2
+        unit: m
+      force:
+        value: 500.0
+        unit: kN
+    - x:
+        value: -0.2
+        unit: m
+      y:
+        value: -0.2
+        unit: m
+      force:
+        value: 500.0
+        unit: kN
+    column_x:
+      value: 0.5
+      unit: m
+  expect_error: out_of_scope
+- id: C-7001-R2
+  title: Steel with half of the sizes
+  kind: reject
+  source: height is missing.
+  inputs:
+    piles:
+    - x:
+        value: 0.9
+        unit: m
+      y:
+        value: 0.9
+        unit: m
+      force:
+        value: 500.0
+        unit: kN
+    - x:
+        value: -0.9
+        unit: m
+      y:
+        value: 0.9
+        unit: m
+      force:
+        value: 500.0
+        unit: kN
+    - x:
+        value: 0.9
+        unit: m
+      y:
+        value: -0.9
+        unit: m
+      force:
+        value: 500.0
+        unit: kN
+    - x:
+        value: -0.9
+        unit: m
+      y:
+        value: -0.9
+        unit: m
+      force:
+        value: 500.0
+        unit: kN
+    column_x:
+      value: 0.5
+      unit: m
+    effective_depth:
+      value: 700.0
+      unit: mm
+  expect_error: missing_input

@@ -1,0 +1,197 @@
+calculation: mechanical/C-9512
+cases:
+- id: C-9512-V1
+  title: Supported excavation of 10 m
+  kind: hand_calculation
+  source: K_b = (18.5·9·N_q + 14·N_c)/(18.2·19 + 20); uplift 4·19/(6·10); boiling (2·7 + 0.8·8)·9/(8·10).
+  inputs:
+    safety_grade: '2'
+    excavation_depth:
+      value: 10.0
+      unit: m
+    embedded_depth:
+      value: 9.0
+      unit: m
+    cohesion:
+      value: 14.0
+      unit: kPa
+    friction_angle:
+      value: 18.0
+      unit: deg
+    unit_weight_inside:
+      value: 18.5
+      unit: kN/m**3
+    unit_weight_outside:
+      value: 18.2
+      unit: kN/m**3
+    surcharge:
+      value: 20.0
+      unit: kPa
+    confined_head:
+      value: 6.0
+      unit: m
+    cover_thickness:
+      value: 4.0
+      unit: m
+    cover_unit_weight:
+      value: 19.0
+      unit: kN/m**3
+    head_difference:
+      value: 8.0
+      unit: m
+    cutoff_depth:
+      value: 7.0
+      unit: m
+    aquifer_depth:
+      value: 8.0
+      unit: m
+    effective_unit_weight:
+      value: 9.0
+      unit: kN/m**3
+  expect:
+    no_warnings: true
+    results:
+      heave_safety:
+        value: 2.894609
+        unit: '1'
+        rel_tol: 1.0e-06
+      heave_needed:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      uplift_safety:
+        value: 1.26666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_head:
+        value: 6.90909091
+        unit: m
+        rel_tol: 1.0e-06
+      seepage_safety:
+        value: 2.295
+        unit: '1'
+        rel_tol: 1.0e-06
+      seepage_needed:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_cutoff_depth:
+        value: 3.46666667
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-9512-V2
+  title: Soft clay, undrained
+  kind: hand_calculation
+  source: 'GB 50007: (5.14·35 + 17.5·8)/(17.5·16 + 10) = 1.103, below 1.60.'
+  inputs:
+    safety_grade: '3'
+    excavation_depth:
+      value: 8.0
+      unit: m
+    embedded_depth:
+      value: 8.0
+      unit: m
+    cohesion:
+      value: 35.0
+      unit: kPa
+    friction_angle:
+      value: 0.0
+      unit: deg
+    unit_weight_inside:
+      value: 17.5
+      unit: kN/m**3
+    unit_weight_outside:
+      value: 17.5
+      unit: kN/m**3
+    surcharge:
+      value: 10.0
+      unit: kPa
+  expect:
+    warnings:
+    - heave_too_low
+    results:
+      heave_safety:
+        value: 1.10310345
+        unit: '1'
+        rel_tol: 1.0e-06
+      heave_needed:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-9512-V3
+  title: Weak layer below the wall
+  kind: hand_calculation
+  source: D_w = 11 m in place of l_d = 8 m; φ = 10°.
+  inputs:
+    safety_grade: '1'
+    excavation_depth:
+      value: 9.0
+      unit: m
+    embedded_depth:
+      value: 8.0
+      unit: m
+    weak_layer_depth:
+      value: 11.0
+      unit: m
+    cohesion:
+      value: 20.0
+      unit: kPa
+    friction_angle:
+      value: 10.0
+      unit: deg
+    unit_weight_inside:
+      value: 18.5
+      unit: kN/m**3
+    unit_weight_outside:
+      value: 18.0
+      unit: kN/m**3
+  expect:
+    no_warnings: true
+    results:
+      heave_safety:
+        value: 1.86065464
+        unit: '1'
+        rel_tol: 1.0e-06
+      heave_needed:
+        value: 1.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-9512-B1
+  title: Head at the limit
+  kind: boundary
+  source: 5·20/(1.1·10) = 9.0909 m gives 1.1.
+  inputs:
+    safety_grade: '2'
+    excavation_depth:
+      value: 8.0
+      unit: m
+    confined_head:
+      value: 9.09090909091
+      unit: m
+    cover_thickness:
+      value: 5.0
+      unit: m
+    cover_unit_weight:
+      value: 20.0
+      unit: kN/m**3
+  expect:
+    no_warnings: true
+    results:
+      uplift_safety:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_head:
+        value: 9.09090909
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-9512-R1
+  title: Nothing to check
+  kind: reject
+  source: Only the depth is given.
+  inputs:
+    safety_grade: '2'
+    excavation_depth:
+      value: 8.0
+      unit: m
+  expect_error: missing_input

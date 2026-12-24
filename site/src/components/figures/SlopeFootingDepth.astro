@@ -1,0 +1,14 @@
+---
+/** Footing near the crest of a gentle slope, section. Slots: d, lp, be, da, ds. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 316" role="img" aria-label="A footing stands on level ground near the top of a gentle slope. Dashed lines show how deep the weather reaches.">
+  <Defs />
+  <path d="M10 70 H300 L430 130 V310 H10 Z" fill="#efe6d5" /><path d="M10 70 H300 L430 130" fill="none" stroke="#5c4a1e" stroke-width="2" /><rect x="110" y="30" width="36" height="110" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="84" y="140" width="88" height="30" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  {l.da && <path d="M10 270 H290 L430 306" fill="none" stroke="#2f6f8f" stroke-width="2" stroke-dasharray="9 5" />}{l.ds && <path d="M10 160 H84 M172 160 H290 L430 206" fill="none" stroke="#2f6f8f" stroke-width="2" stroke-dasharray="3 5" />}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.d && <g><path d="M80 170 H46" /><line x1="56" y1="72" x2="56" y2="168" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.lp && <g><path d="M172 136 V26 M300 66 V26" /><line x1="174" y1="36" x2="298" y2="36" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.da && <g><line x1="236" y1="72" x2="236" y2="268" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.be && <g><path d="M300 70 H400" stroke-dasharray="5 4" /><path d="M372 70 A72 72 0 0 1 365 100" /></g>}</g>
+  <g class="sym"><Sym s={l.d} x={14} y={124} /><Sym s={l.lp} x={236} y={26} /><Sym s={l.da} x={252} y={220} /><Sym s={l.be} x={392} y={94} /></g>
+</svg>

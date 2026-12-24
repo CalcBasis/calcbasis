@@ -1,0 +1,434 @@
+calculation: mechanical/C-6601
+cases:
+- id: C-6601-V1
+  title: Bored pile with little steel
+  kind: cross_check
+  source: 'α·h is above 4: ν_M = 0.768, and a beam on springs gives the same moment and movement within 1 %.'
+  inputs:
+    pile_type: bored
+    shape: round
+    pile_size:
+      value: 0.8
+      unit: m
+    pile_length:
+      value: 20.0
+      unit: m
+    steel_ratio:
+      value: 0.5
+      unit: percent
+    cover:
+      value: 50.0
+      unit: mm
+    concrete_modulus:
+      value: 30000.0
+      unit: MPa
+    tensile_strength:
+      value: 1.43
+      unit: MPa
+    soil_growth:
+      value: 10.0
+      unit: MN/m**4
+    head: pinned
+  expect:
+    warnings:
+    - tests_decide
+    results:
+      resistance:
+        value: 100.506308
+        unit: kN
+        rel_tol: 1.0e-06
+      governed_by:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      deformation_factor:
+        value: 0.504514576
+        unit: 1/m
+        rel_tol: 1.0e-06
+      moment_factor:
+        value: 0.767737076
+        unit: '1'
+        rel_tol: 0.01
+      movement_factor:
+        value: 2.4404492
+        unit: '1'
+        rel_tol: 0.01
+      working_width:
+        value: 1.53
+        unit: m
+        rel_tol: 1.0e-06
+      section_modulus:
+        value: 0.0524462714
+        unit: m**3
+        rel_tol: 1.0e-06
+      rigidity:
+        value: 468082.972
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+- id: C-6601-V2
+  title: Large bored pile fixed in a cap
+  kind: cross_check
+  source: The movement decides. A beam on springs gives ν_x = 0.94 and ν_M = 0.926 within 2 %.
+  inputs:
+    pile_type: bored
+    shape: round
+    pile_size:
+      value: 1.2
+      unit: m
+    pile_length:
+      value: 20.0
+      unit: m
+    steel_ratio:
+      value: 1.0
+      unit: percent
+    cover:
+      value: 60.0
+      unit: mm
+    concrete_modulus:
+      value: 31500.0
+      unit: MPa
+    tensile_strength:
+      value: 1.57
+      unit: MPa
+    soil_growth:
+      value: 20.0
+      unit: MN/m**4
+    head: fixed
+    allowed_movement:
+      value: 6.0
+      unit: mm
+    load:
+      value: 900.0
+      unit: kN
+  expect:
+    warnings:
+    - tests_decide
+    results:
+      resistance:
+        value: 1020.9525
+        unit: kN
+        rel_tol: 1.0e-06
+      governed_by:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_factor:
+        value: 0.925954063
+        unit: '1'
+        rel_tol: 0.02
+      movement_factor:
+        value: 0.939548819
+        unit: '1'
+        rel_tol: 0.02
+      working_width:
+        value: 1.98
+        unit: m
+        rel_tol: 1.0e-06
+      movement_at_resistance:
+        value: 4.5
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 88.152975
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6601-V3
+  title: Square precast pile, permanent load
+  kind: hand_calculation
+  source: 0.8·0.75·α³·EI·0.01/ν_x with b_0 = 1.1 m.
+  inputs:
+    pile_type: precast
+    shape: square
+    pile_size:
+      value: 0.4
+      unit: m
+    pile_length:
+      value: 12.0
+      unit: m
+    steel_ratio:
+      value: 1.2
+      unit: percent
+    cover:
+      value: 40.0
+      unit: mm
+    concrete_modulus:
+      value: 36000.0
+      unit: MPa
+    tensile_strength:
+      value: 1.89
+      unit: MPa
+    soil_growth:
+      value: 6.0
+      unit: MN/m**4
+    head: pinned
+    load_case: permanent
+  expect:
+    results:
+      working_width:
+        value: 1.1
+        unit: m
+        rel_tol: 1.0e-06
+      resistance:
+        value: 38.1247555
+        unit: kN
+        rel_tol: 1.0e-06
+      section_modulus:
+        value: 0.0114130489
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: C-6601-V4
+  title: Square bored pile with compression, earthquake
+  kind: hand_calculation
+  source: 1.25·[1 + 0.5·2000/(1.75·1430·A_n)]; b_0 = 2.0 m at a side of 1 m.
+  inputs:
+    pile_type: bored
+    shape: square
+    pile_size:
+      value: 1.0
+      unit: m
+    pile_length:
+      value: 20.0
+      unit: m
+    steel_ratio:
+      value: 0.4
+      unit: percent
+    cover:
+      value: 50.0
+      unit: mm
+    concrete_modulus:
+      value: 30000.0
+      unit: MPa
+    tensile_strength:
+      value: 1.43
+      unit: MPa
+    soil_growth:
+      value: 10.0
+      unit: MN/m**4
+    head: pinned
+    head_load:
+      value: 2000.0
+      unit: kN
+    load_case: earthquake
+  expect:
+    results:
+      working_width:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+      resistance:
+        value: 391.697636
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6601-V5
+  title: Pile that is also pulled up
+  kind: hand_calculation
+  source: 1 − 300/(2·1430·A_n).
+  inputs:
+    pile_type: bored
+    shape: round
+    pile_size:
+      value: 0.6
+      unit: m
+    pile_length:
+      value: 20.0
+      unit: m
+    steel_ratio:
+      value: 0.5
+      unit: percent
+    cover:
+      value: 50.0
+      unit: mm
+    concrete_modulus:
+      value: 30000.0
+      unit: MPa
+    tensile_strength:
+      value: 1.43
+      unit: MPa
+    soil_growth:
+      value: 10.0
+      unit: MN/m**4
+    head: pinned
+    head_tension:
+      value: 300.0
+      unit: kN
+  expect:
+    results:
+      resistance:
+        value: 33.038022
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6601-B1
+  title: Steel of exactly 0.65 %
+  kind: boundary
+  source: From here on the movement decides.
+  inputs:
+    pile_type: bored
+    shape: round
+    pile_size:
+      value: 0.8
+      unit: m
+    pile_length:
+      value: 20.0
+      unit: m
+    steel_ratio:
+      value: 0.65
+      unit: percent
+    cover:
+      value: 50.0
+      unit: mm
+    concrete_modulus:
+      value: 30000.0
+      unit: MPa
+    tensile_strength:
+      value: 1.43
+      unit: MPa
+    soil_growth:
+      value: 10.0
+      unit: MN/m**4
+    head: pinned
+  expect:
+    results:
+      governed_by:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 185.605612
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6601-B2
+  title: α·h = 2.4, the end of the table
+  kind: boundary
+  source: The first row of Table 5.7.2.
+  inputs:
+    pile_type: bored
+    shape: round
+    pile_size:
+      value: 0.8
+      unit: m
+    pile_length:
+      value: 4.75704789528
+      unit: m
+    steel_ratio:
+      value: 0.5
+      unit: percent
+    cover:
+      value: 50.0
+      unit: mm
+    concrete_modulus:
+      value: 30000.0
+      unit: MPa
+    tensile_strength:
+      value: 1.43
+      unit: MPa
+    soil_growth:
+      value: 10.0
+      unit: MN/m**4
+    head: pinned
+  expect:
+    results:
+      moment_factor:
+        value: 0.601
+        unit: '1'
+        rel_tol: 1.0e-06
+      movement_factor:
+        value: 3.526
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduced_depth:
+        value: 2.4
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6601-R1
+  title: Too short
+  kind: reject
+  source: α·h is below 2.4.
+  inputs:
+    pile_type: bored
+    shape: round
+    pile_size:
+      value: 0.8
+      unit: m
+    pile_length:
+      value: 3.0
+      unit: m
+    steel_ratio:
+      value: 0.5
+      unit: percent
+    cover:
+      value: 50.0
+      unit: mm
+    concrete_modulus:
+      value: 30000.0
+      unit: MPa
+    tensile_strength:
+      value: 1.43
+      unit: MPa
+    soil_growth:
+      value: 10.0
+      unit: MN/m**4
+    head: pinned
+  expect_error: out_of_scope
+- id: C-6601-R2
+  title: Tension that cracks the pile
+  kind: reject
+  source: 1000/(2·1430·A_n) is above 1.
+  inputs:
+    pile_type: bored
+    shape: round
+    pile_size:
+      value: 0.6
+      unit: m
+    pile_length:
+      value: 20.0
+      unit: m
+    steel_ratio:
+      value: 0.5
+      unit: percent
+    cover:
+      value: 50.0
+      unit: mm
+    concrete_modulus:
+      value: 30000.0
+      unit: MPa
+    tensile_strength:
+      value: 1.43
+      unit: MPa
+    soil_growth:
+      value: 10.0
+      unit: MN/m**4
+    head: pinned
+    head_tension:
+      value: 1000.0
+      unit: kN
+  expect_error: out_of_scope
+- id: C-6601-R3
+  title: Cover larger than the pile
+  kind: reject
+  source: Nothing is left inside.
+  inputs:
+    pile_type: bored
+    shape: round
+    pile_size:
+      value: 0.6
+      unit: m
+    pile_length:
+      value: 20.0
+      unit: m
+    steel_ratio:
+      value: 0.5
+      unit: percent
+    cover:
+      value: 350.0
+      unit: mm
+    concrete_modulus:
+      value: 30000.0
+      unit: MPa
+    tensile_strength:
+      value: 1.43
+      unit: MPa
+    soil_growth:
+      value: 10.0
+      unit: MN/m**4
+    head: pinned
+  expect_error: invalid_value

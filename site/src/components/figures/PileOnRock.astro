@@ -1,0 +1,15 @@
+---
+/** Driven pile that stands on rock, section. Slots: N, b, D, qp, ga, core. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 326" role="img" aria-label="A pile goes through soft soil and stands on rock. Beside it is a core of the rock.">
+  <Defs />
+  <rect x="10" y="50" width="420" height="150" fill="#efe6d5" /><rect x="10" y="200" width="420" height="120" fill="#d8c08a" stroke="none" /><path d="M10 50 H430" fill="none" stroke="#5c4a1e" stroke-width="2" /><path d="M10 200 H430" stroke="#5c4a1e" stroke-width="1.8" /><path d="M30 250 L140 236 M60 300 L190 284 M250 300 L420 270 M270 230 L330 222" stroke="#8a7a55" stroke-width="1.4" />
+  <rect x="178" y="30" width="44" height="204" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />{l.N && <line x1="200" y1="0" x2="200" y2="26" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}{l.qp && <g><line x1="186" y1="272" x2="186" y2="238" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="200" y1="272" x2="200" y2="238" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="214" y1="272" x2="214" y2="238" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}
+  <rect x="340" y="82" width="34" height="42" fill="#ffffff" stroke="#3a4a52" stroke-width="1.8" /><rect x="340" y="126" width="34" height="30" fill="#ffffff" stroke="#3a4a52" stroke-width="1.8" /><rect x="340" y="158" width="34" height="10" fill="#ffffff" stroke="#3a4a52" stroke-width="1.8" /><rect x="340" y="170" width="34" height="24" fill="#ffffff" stroke="#3a4a52" stroke-width="1.8" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.b && <g><path d="M178 26 V8" stroke="none" /><line x1="180" y1="120" x2="220" y2="120" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.D && <g><path d="M174 234 H122" stroke-dasharray="4 4" /><line x1="132" y1="202" x2="132" y2="232" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.b} x={230} y={125} /><Sym s={l.D} x={112} y={224} /><Sym s={l.ga} x={44} y={280} /><Sym s={l.core} x={382} y={142} /></g><g class="sym load"><Sym s={l.N} x={210} y={16} /><Sym s={l.qp} x={226} y={268} /></g>
+</svg>

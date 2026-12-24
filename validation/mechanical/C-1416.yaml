@@ -1,0 +1,311 @@
+calculation: mechanical/C-1416
+cases:
+- id: C-1416-V1
+  title: Footing in wet ground, C30
+  kind: hand_calculation
+  source: 20 mm for durability; a footing on blinding needs 40 mm.
+  inputs:
+    code: gb50010
+    exposure: two_a
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      cover:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+      durability_cover:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      minimum_strength:
+        value: 25.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      water_ratio:
+        value: 0.55
+        unit: '1'
+        rel_tol: 1.0e-06
+      chloride:
+        value: 0.2
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-1416-V2
+  title: Beam near de-icing salt for 100 years
+  kind: hand_calculation
+  source: 1.4·50 = 70 mm.
+  inputs:
+    code: gb50010
+    exposure: three_b
+    bar_diameter:
+      value: 25.0
+      unit: mm
+    concrete_strength:
+      value: 40.0
+      unit: MPa
+    member: beam
+    surface: formwork
+    service_life: '100'
+    given_cover:
+      value: 60.0
+      unit: mm
+  expect:
+    warnings:
+    - long_life
+    - cover_too_small
+    results:
+      cover:
+        value: 70.0
+        unit: mm
+        rel_tol: 1.0e-06
+      minimum_strength:
+        value: 40.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      cover_reserve:
+        value: -10.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-1416-V3
+  title: 'Eurocode 2: footing in class XC2'
+  kind: hand_calculation
+  source: 'S4: 25 + 10 = 35 mm, below 40 mm on blinding.'
+  inputs:
+    code: en1992
+    exposure: XC2
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      cover:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+      durability_cover:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-06
+      structural_class:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      minimum_strength:
+        value: 25.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: C-1416-V4
+  title: 'Eurocode 2: sea water, 100 years, strong concrete'
+  kind: hand_calculation
+  source: 'S4 + 2 − 1 = S5: 50 + 10 = 60 mm.'
+  inputs:
+    code: en1992
+    exposure: XS3
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    concrete_strength:
+      value: 45.0
+      unit: MPa
+    member: column
+    surface: formwork
+    service_life: '100'
+  expect:
+    no_warnings: true
+    results:
+      cover:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-06
+      structural_class:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      durability_cover:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-1416-V5
+  title: 'IS 456: footing in severe exposure'
+  kind: hand_calculation
+  source: 45 mm, but 50 mm for a footing.
+  inputs:
+    code: is456
+    exposure: severe
+    bar_diameter:
+      value: 16.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      cover:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+      durability_cover:
+        value: 45.0
+        unit: mm
+        rel_tol: 1.0e-06
+      minimum_strength:
+        value: 30.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      water_ratio:
+        value: 0.45
+        unit: '1'
+        rel_tol: 1.0e-06
+      cement_content:
+        value: 320.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+- id: C-1416-V6
+  title: 'IS 456: slab in very severe exposure, M40'
+  kind: hand_calculation
+  source: 50 − 5 mm from M35 on.
+  inputs:
+    code: is456
+    exposure: very_severe
+    bar_diameter:
+      value: 12.0
+      unit: mm
+    concrete_strength:
+      value: 40.0
+      unit: MPa
+    member: slab_or_wall
+    surface: formwork
+  expect:
+    no_warnings: true
+    results:
+      cover:
+        value: 45.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-1416-B1
+  title: C25 adds 5 mm, thick bar decides
+  kind: boundary
+  source: 20 + 5 = 25 mm, bar of 32 mm.
+  inputs:
+    code: gb50010
+    exposure: two_a
+    bar_diameter:
+      value: 32.0
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    member: slab_or_wall
+    surface: formwork
+  expect:
+    no_warnings: true
+    results:
+      cover:
+        value: 32.0
+        unit: mm
+        rel_tol: 1.0e-06
+      durability_cover:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-1416-B2
+  title: 'Eurocode 2: class cannot fall below S1'
+  kind: boundary
+  source: '4 − 3 = 1: 10 mm; coarse aggregate adds 5 mm to the bar.'
+  inputs:
+    code: en1992
+    exposure: XC1
+    bar_diameter:
+      value: 12.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    member: slab_or_wall
+    surface: formwork
+    slab_geometry: 'yes'
+    quality_control: special
+    aggregate_size:
+      value: 40.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      cover:
+        value: 27.0
+        unit: mm
+        rel_tol: 1.0e-06
+      structural_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      durability_cover:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-1416-B3
+  title: Footing cast on bare soil
+  kind: boundary
+  source: 70 mm (GB) with concrete that is too weak.
+  inputs:
+    code: gb50010
+    exposure: two_b
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    surface: soil
+  expect:
+    warnings:
+    - concrete_too_weak
+    results:
+      cover:
+        value: 70.0
+        unit: mm
+        rel_tol: 1.0e-06
+      durability_cover:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-1416-B4
+  title: 'Eurocode 2: straight on soil'
+  kind: boundary
+  source: 75 mm.
+  inputs:
+    code: en1992
+    exposure: XC2
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    surface: soil
+  expect:
+    no_warnings: true
+    results:
+      cover:
+        value: 75.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-1416-R1
+  title: Exposure of another code
+  kind: reject
+  source: XC2 is not a class of GB/T 50010.
+  inputs:
+    code: gb50010
+    exposure: XC2
+    bar_diameter:
+      value: 16.0
+      unit: mm
+  expect_error: invalid_value

@@ -1,0 +1,317 @@
+calculation: mechanical/C-6803
+cases:
+- id: C-6803-V1
+  title: Bored pile in bending
+  kind: cross_check
+  source: The section is cut into 20 000 slices and the steel is a thin ring; the balance is found by bisection.
+  inputs:
+    diameter:
+      value: 800.0
+      unit: mm
+    bar_circle:
+      value: 680.0
+      unit: mm
+    concrete: C30
+    steel_area:
+      value: 5000.0
+      unit: mm**2
+    moment:
+      value: 400.0
+      unit: kN*m
+  expect:
+    warnings:
+    - least_steel
+    results:
+      moment_capacity:
+        value: 554.178064
+        unit: kN*m
+        rel_tol: 0.0001
+      compressed_share:
+        value: 0.268975
+        unit: '1'
+        rel_tol: 0.0001
+      utilization:
+        value: 72.1789667
+        unit: percent
+        rel_tol: 0.0001
+      steel_ratio:
+        value: 0.994718394
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6803-V2
+  title: Pile with compression and a moment
+  kind: cross_check
+  source: The section is cut into 20 000 slices and the steel is a thin ring; the balance is found by bisection.
+    e_a = 1000/30 mm.
+  inputs:
+    diameter:
+      value: 1000.0
+      unit: mm
+    bar_circle:
+      value: 860.0
+      unit: mm
+    concrete: C35
+    steel_area:
+      value: 8000.0
+      unit: mm**2
+    axial_load:
+      value: 3000.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      moment_capacity:
+        value: 1743.01452
+        unit: kN*m
+        rel_tol: 0.0001
+      extra_eccentricity:
+        value: 33.3333333
+        unit: mm
+        rel_tol: 1.0e-06
+      compressed_share:
+        value: 0.37233646
+        unit: '1'
+        rel_tol: 0.0001
+- id: C-6803-V3
+  title: Steel for a given moment
+  kind: cross_check
+  source: The section is cut into 20 000 slices and the steel is a thin ring; the balance is found by bisection.
+  inputs:
+    diameter:
+      value: 800.0
+      unit: mm
+    bar_circle:
+      value: 680.0
+      unit: mm
+    concrete: C30
+    moment:
+      value: 600.0
+      unit: kN*m
+  expect:
+    warnings:
+    - least_steel
+    results:
+      steel_needed:
+        value: 5466.19049
+        unit: mm**2
+        rel_tol: 0.0002
+      ratio_needed:
+        value: 1.08746405
+        unit: percent
+        rel_tol: 0.0002
+- id: C-6803-V4
+  title: Uplift pile with a moment
+  kind: cross_check
+  source: The section is cut into 20 000 slices and the steel is a thin ring; the balance is found by bisection.
+    The tension takes away 500/(360·4) of the moment.
+  inputs:
+    diameter:
+      value: 600.0
+      unit: mm
+    bar_circle:
+      value: 480.0
+      unit: mm
+    concrete: C30
+    steel_area:
+      value: 4000.0
+      unit: mm**2
+    tension:
+      value: 500.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      moment_capacity:
+        value: 201.230163
+        unit: kN*m
+        rel_tol: 0.0001
+- id: C-6803-V5
+  title: The same pile with plane strains
+  kind: cross_check
+  source: Plane sections, parabola and rectangle for the concrete, 720 bars. The simple formula differs by less
+    than 5 %.
+  inputs:
+    diameter:
+      value: 800.0
+      unit: mm
+    bar_circle:
+      value: 680.0
+      unit: mm
+    concrete: C30
+    steel_area:
+      value: 5000.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      moment_capacity:
+        value: 546.405522
+        unit: kN*m
+        rel_tol: 0.05
+- id: C-6803-V6
+  title: High strength and a slender pile
+  kind: cross_check
+  source: The section is cut into 20 000 slices and the steel is a thin ring; the balance is found by bisection.
+    α_1 = 0.98 for C60; the eccentricity grows by 1.1.
+  inputs:
+    diameter:
+      value: 1000.0
+      unit: mm
+    bar_circle:
+      value: 860.0
+      unit: mm
+    concrete: C60
+    steel: HRB500
+    steel_area:
+      value: 8000.0
+      unit: mm**2
+    axial_load:
+      value: 8000.0
+      unit: kN
+    second_order_factor:
+      value: 1.1
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      moment_capacity:
+        value: 2473.34982
+        unit: kN*m
+        rel_tol: 0.0001
+- id: C-6803-B1
+  title: No steel in tension
+  kind: boundary
+  source: 'α = 0.625: α_t is just zero. e_a = 20 mm for a pile below 600 mm.'
+  inputs:
+    diameter:
+      value: 500.0
+      unit: mm
+    bar_circle:
+      value: 400.0
+      unit: mm
+    concrete: C30
+    steel_area:
+      value: 2000.0
+      unit: mm**2
+    axial_load:
+      value: 2520.86236469
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      compressed_share:
+        value: 0.625
+        unit: '1'
+        rel_tol: 0.0001
+      moment_capacity:
+        value: 109.395909
+        unit: kN*m
+        rel_tol: 0.0001
+      extra_eccentricity:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-6803-B2
+  title: No moment
+  kind: boundary
+  source: No steel is needed.
+  inputs:
+    diameter:
+      value: 500.0
+      unit: mm
+    bar_circle:
+      value: 400.0
+      unit: mm
+    concrete: C30
+    moment:
+      value: 0.0
+      unit: kN*m
+  expect:
+    warnings:
+    - least_steel
+    results:
+      steel_needed:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+- id: C-6803-B3
+  title: Moment far too large
+  kind: boundary
+  source: Even 8 % of steel does not help.
+  inputs:
+    diameter:
+      value: 500.0
+      unit: mm
+    bar_circle:
+      value: 400.0
+      unit: mm
+    concrete: C30
+    moment:
+      value: 5000.0
+      unit: kN*m
+    steel_area:
+      value: 3000.0
+      unit: mm**2
+  expect:
+    warnings:
+    - too_much_steel
+    - overloaded
+    results:
+      steel_ratio:
+        value: 1.52788745
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6803-R1
+  title: Too much compression
+  kind: reject
+  source: More than α_1·f_c·A + f_y·A_s.
+  inputs:
+    diameter:
+      value: 500.0
+      unit: mm
+    bar_circle:
+      value: 400.0
+      unit: mm
+    concrete: C30
+    steel_area:
+      value: 2000.0
+      unit: mm**2
+    axial_load:
+      value: 3600.0
+      unit: kN
+  expect_error: out_of_scope
+- id: C-6803-R2
+  title: Pressed and pulled
+  kind: reject
+  source: Only one can act.
+  inputs:
+    diameter:
+      value: 500.0
+      unit: mm
+    bar_circle:
+      value: 400.0
+      unit: mm
+    concrete: C30
+    steel_area:
+      value: 2000.0
+      unit: mm**2
+    axial_load:
+      value: 100.0
+      unit: kN
+    tension:
+      value: 100.0
+      unit: kN
+  expect_error: invalid_value
+- id: C-6803-R3
+  title: Neither steel nor moment
+  kind: reject
+  source: One of them is needed.
+  inputs:
+    diameter:
+      value: 500.0
+      unit: mm
+    bar_circle:
+      value: 400.0
+      unit: mm
+    concrete: C30
+  expect_error: missing_input

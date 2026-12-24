@@ -1,0 +1,370 @@
+calculation: mechanical/C-9009
+cases:
+- id: C-9009-V1
+  title: JGJ 196-2010 example, 7 m square
+  kind: published
+  source: The commentary prints G = 1715 kN, e = 1.10 m, 47.3 and 91.8 kPa.
+  inputs:
+    shape: rectangle
+    width:
+      value: 7.0
+      unit: m
+    vertical_load:
+      value: 605.0
+      unit: kN
+    moment:
+      value: 2388.0
+      unit: kN*m
+    horizontal_load:
+      value: 112.0
+      unit: kN
+    height:
+      value: 1.4
+      unit: m
+    mast_width:
+      value: 1.6
+      unit: m
+    soil_capacity:
+      value: 120.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      foundation_weight:
+        value: 1715.0
+        unit: kN
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 1.1
+        unit: m
+        rel_tol: 0.005
+      mean_pressure:
+        value: 47.3
+        unit: kPa
+        rel_tol: 0.002
+      largest_pressure:
+        value: 91.8
+        unit: kPa
+        rel_tol: 0.002
+      contact:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-9009-V2
+  title: JGJ 196-2010 example, 6 m square
+  kind: published
+  source: The commentary prints 1260 kN, e = 1.36 m, 51.8 and 126 kPa (a = 1.64 m).
+  inputs:
+    shape: rectangle
+    width:
+      value: 6.0
+      unit: m
+    vertical_load:
+      value: 605.0
+      unit: kN
+    moment:
+      value: 2388.0
+      unit: kN*m
+    horizontal_load:
+      value: 112.0
+      unit: kN
+    height:
+      value: 1.4
+      unit: m
+    mast_width:
+      value: 1.6
+      unit: m
+    soil_capacity:
+      value: 120.0
+      unit: kPa
+  expect:
+    warnings:
+    - corner_not_covered
+    results:
+      foundation_weight:
+        value: 1260.0
+        unit: kN
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 1.36
+        unit: m
+        rel_tol: 0.005
+      mean_pressure:
+        value: 51.8
+        unit: kPa
+        rel_tol: 0.002
+      largest_pressure:
+        value: 126.0
+        unit: kPa
+        rel_tol: 0.008
+- id: C-9009-X1
+  title: Cross of 8 m
+  kind: cross_check
+  source: Plane pressure without tension on a grid of 1400 by 1400 points.
+  inputs:
+    shape: cross
+    width:
+      value: 8.0
+      unit: m
+    arm_width:
+      value: 2.0
+      unit: m
+    vertical_load:
+      value: 605.0
+      unit: kN
+    moment:
+      value: 2388.0
+      unit: kN*m
+    horizontal_load:
+      value: 112.0
+      unit: kN
+    height:
+      value: 1.4
+      unit: m
+    mast_width:
+      value: 1.6
+      unit: m
+    soil_capacity:
+      value: 120.0
+      unit: kPa
+  expect:
+    warnings:
+    - soil_overloaded
+    results:
+      mean_pressure:
+        value: 56.6071429
+        unit: kPa
+        rel_tol: 1.0e-06
+      largest_pressure:
+        value: 203.059606
+        unit: kPa
+        rel_tol: 0.002
+      contact:
+        value: 64.2682491
+        unit: percent
+        rel_tol: 0.003
+- id: C-9009-X2
+  title: Cross that lifts off
+  kind: cross_check
+  source: Plane pressure without tension on a grid of 1400 by 1400 points. The moment at the crossing of the arms
+    from 300 000 strips.
+  inputs:
+    shape: cross
+    width:
+      value: 8.0
+      unit: m
+    arm_width:
+      value: 2.0
+      unit: m
+    vertical_load:
+      value: 605.0
+      unit: kN
+    moment:
+      value: 3400.0
+      unit: kN*m
+    horizontal_load:
+      value: 112.0
+      unit: kN
+    height:
+      value: 1.4
+      unit: m
+    mast_width:
+      value: 1.6
+      unit: m
+    soil_capacity:
+      value: 120.0
+      unit: kPa
+  expect:
+    warnings:
+    - overturning
+    results:
+      largest_pressure:
+        value: 310.79831
+        unit: kPa
+        rel_tol: 0.002
+      contact:
+        value: 51.8428543
+        unit: percent
+        rel_tol: 0.003
+      section_moment:
+        value: 2440.46884
+        unit: kN*m
+        rel_tol: 0.003
+      eccentricity_use:
+        value: 112.201893
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-9009-V3
+  title: Bending at the mast and pressure at the corner
+  kind: hand_calculation
+  source: 'Net pressure without the foundation: M = 1.35·7·2.7²/6·(2·p_1 + p_2).'
+  inputs:
+    shape: rectangle
+    width:
+      value: 7.0
+      unit: m
+    vertical_load:
+      value: 605.0
+      unit: kN
+    moment:
+      value: 2388.0
+      unit: kN*m
+    horizontal_load:
+      value: 112.0
+      unit: kN
+    height:
+      value: 1.4
+      unit: m
+    mast_width:
+      value: 1.6
+      unit: m
+    soil_capacity:
+      value: 120.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      section_moment:
+        value: 1564.35032
+        unit: kN*m
+        rel_tol: 1.0e-06
+      corner_pressure:
+        value: 104.191506
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-9009-B1
+  title: Resultant just at a quarter of the width
+  kind: boundary
+  source: M chosen so that e = b/4.
+  inputs:
+    shape: rectangle
+    width:
+      value: 6.0
+      unit: m
+    height:
+      value: 1.0
+      unit: m
+    mast_width:
+      value: 1.6
+      unit: m
+    vertical_load:
+      value: 600.0
+      unit: kN
+    moment:
+      value: 2250.0
+      unit: kN*m
+    soil_capacity:
+      value: 300.0
+      unit: kPa
+  expect:
+    warnings:
+    - corner_not_covered
+    results:
+      eccentricity_use:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      contact:
+        value: 75.0
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_pressure:
+        value: 111.111111
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-9009-B2
+  title: Too small for the crane
+  kind: boundary
+  source: 5 m square on weak soil.
+  inputs:
+    shape: rectangle
+    width:
+      value: 5.0
+      unit: m
+    vertical_load:
+      value: 605.0
+      unit: kN
+    moment:
+      value: 2388.0
+      unit: kN*m
+    horizontal_load:
+      value: 112.0
+      unit: kN
+    height:
+      value: 1.4
+      unit: m
+    mast_width:
+      value: 1.6
+      unit: m
+    soil_capacity:
+      value: 80.0
+      unit: kPa
+  expect:
+    warnings:
+    - overturning
+    - soil_overloaded
+    results:
+      foundation_weight:
+        value: 875.0
+        unit: kN
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 1.71945946
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-9009-R1
+  title: Tips over
+  kind: reject
+  source: The resultant leaves the slab.
+  inputs:
+    shape: rectangle
+    width:
+      value: 3.5
+      unit: m
+    vertical_load:
+      value: 605.0
+      unit: kN
+    moment:
+      value: 2388.0
+      unit: kN*m
+    horizontal_load:
+      value: 112.0
+      unit: kN
+    height:
+      value: 1.4
+      unit: m
+    mast_width:
+      value: 1.6
+      unit: m
+    soil_capacity:
+      value: 120.0
+      unit: kPa
+  expect_error: out_of_scope
+- id: C-9009-R2
+  title: Cross without a width of the arms
+  kind: reject
+  source: arm_width is missing.
+  inputs:
+    shape: cross
+    width:
+      value: 8.0
+      unit: m
+    vertical_load:
+      value: 605.0
+      unit: kN
+    moment:
+      value: 2388.0
+      unit: kN*m
+    horizontal_load:
+      value: 112.0
+      unit: kN
+    height:
+      value: 1.4
+      unit: m
+    mast_width:
+      value: 1.6
+      unit: m
+    soil_capacity:
+      value: 120.0
+      unit: kPa
+  expect_error: missing_input

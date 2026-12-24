@@ -1,0 +1,342 @@
+calculation: mechanical/C-8305
+cases:
+- id: C-8305-V1
+  title: Drop hammer of 2 t
+  kind: cross_check
+  source: Modes and starting speeds of the two masses from a 2 by 2 eigenvalue solution.
+  inputs:
+    tup_mass:
+      value: 2.0
+      unit: t
+    anvil_mass:
+      value: 40.0
+      unit: t
+    block_mass:
+      value: 150.0
+      unit: t
+    drop:
+      value: 1.5
+      unit: m
+    anvil_area:
+      value: 4.0
+      unit: m**2
+    pad_modulus:
+      value: 300.0
+      unit: MPa
+    pad_thickness:
+      value: 600.0
+      unit: mm
+    base_area:
+      value: 30.0
+      unit: m**2
+    subgrade_modulus:
+      value: 50000.0
+      unit: kN/m**3
+    allowable_pressure:
+      value: 200.0
+      unit: kPa
+    pad_strength:
+      value: 3.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      lower_frequency:
+        value: 13.8815051
+        unit: Hz
+        rel_tol: 1.0e-06
+      higher_frequency:
+        value: 40.8026819
+        unit: Hz
+        rel_tol: 1.0e-06
+      anvil_displacement:
+        value: 1.28205828
+        unit: mm
+        rel_tol: 1.0e-06
+      block_displacement:
+        value: 1.08699721
+        unit: mm
+        rel_tol: 1.0e-06
+      anvil_displacement_both:
+        value: 2.45784406
+        unit: mm
+        rel_tol: 1.0e-06
+      block_displacement_both:
+        value: 1.45680518
+        unit: mm
+        rel_tol: 1.0e-06
+      anvil_speed:
+        value: 0.413258365
+        unit: m/s
+        rel_tol: 1.0e-06
+      single_mass_displacement:
+        value: 1.01742144
+        unit: mm
+        rel_tol: 1.0e-06
+      pad_stress:
+        value: 1.0221403
+        unit: MPa
+        rel_tol: 1.0e-06
+      soil_pressure:
+        value: 140.442585
+        unit: kPa
+        rel_tol: 1.0e-06
+      least_block_thickness:
+        value: 1.25
+        unit: m
+        rel_tol: 1.0e-06
+      block_ratio:
+        value: 3.75
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-8305-V2
+  title: Steam hammer of 3 t on springs
+  kind: cross_check
+  source: The same with 7.6·G·r and springs in a row.
+  inputs:
+    tup_mass:
+      value: 3.0
+      unit: t
+    anvil_mass:
+      value: 60.0
+      unit: t
+    block_mass:
+      value: 260.0
+      unit: t
+    drop:
+      value: 1.2
+      unit: m
+    steam_pressure:
+      value: 700.0
+      unit: kPa
+    piston_area:
+      value: 0.2
+      unit: m**2
+    restitution:
+      value: 0.5
+      unit: '1'
+    anvil_area:
+      value: 5.0
+      unit: m**2
+    pad_modulus:
+      value: 250.0
+      unit: MPa
+    pad_thickness:
+      value: 700.0
+      unit: mm
+    base_area:
+      value: 40.0
+      unit: m**2
+    shear_modulus:
+      value: 60.0
+      unit: MPa
+    support_stiffness:
+      value: 5000000.0
+      unit: kN/m
+  expect:
+    warnings:
+    - anvil_moves_too_much
+    results:
+      lower_frequency:
+        value: 9.7277113
+        unit: Hz
+        rel_tol: 1.0e-06
+      higher_frequency:
+        value: 30.8678069
+        unit: Hz
+        rel_tol: 1.0e-06
+      anvil_displacement:
+        value: 2.05006243
+        unit: mm
+        rel_tol: 1.0e-06
+      block_displacement:
+        value: 1.79273419
+        unit: mm
+        rel_tol: 1.0e-06
+      anvil_displacement_both:
+        value: 4.1909394
+        unit: mm
+        rel_tol: 1.0e-06
+      block_displacement_both:
+        value: 2.35769822
+        unit: mm
+        rel_tol: 1.0e-06
+      anvil_speed:
+        value: 0.540521022
+        unit: m/s
+        rel_tol: 1.0e-06
+      single_mass_displacement:
+        value: 1.7021315
+        unit: mm
+        rel_tol: 1.0e-06
+      anvil_limit:
+        value: 2.0
+        unit: mm
+        rel_tol: 1.0e-06
+      block_limit:
+        value: 1.5
+        unit: mm
+        rel_tol: 1.0e-06
+      ground_stiffness_used:
+        value: 1227622.93
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: C-8305-V3
+  title: Movement in time
+  kind: cross_check
+  source: Largest movement of anvil and block in 3 s of time steps; it comes close to the sum of both modes.
+  inputs:
+    tup_mass:
+      value: 2.0
+      unit: t
+    anvil_mass:
+      value: 40.0
+      unit: t
+    block_mass:
+      value: 150.0
+      unit: t
+    drop:
+      value: 1.5
+      unit: m
+    anvil_area:
+      value: 4.0
+      unit: m**2
+    pad_modulus:
+      value: 300.0
+      unit: MPa
+    pad_thickness:
+      value: 600.0
+      unit: mm
+    base_area:
+      value: 30.0
+      unit: m**2
+    ground_stiffness:
+      value: 1500000.0
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      anvil_displacement_both:
+        value: 2.45782231
+        unit: mm
+        rel_tol: 0.02
+      block_displacement_both:
+        value: 1.45644097
+        unit: mm
+        rel_tol: 0.02
+- id: C-8305-B1
+  title: Pad of steel
+  kind: boundary
+  source: 'With a very stiff pad anvil and block move together: V_1·m_a/(m_a + m_b)/ω_b.'
+  inputs:
+    tup_mass:
+      value: 1.0
+      unit: t
+    anvil_mass:
+      value: 20.0
+      unit: t
+    block_mass:
+      value: 80.0
+      unit: t
+    impact_speed:
+      value: 5.0
+      unit: m/s
+    restitution:
+      value: 0.0
+      unit: '1'
+    anvil_area:
+      value: 4.0
+      unit: m**2
+    pad_modulus:
+      value: 200000000.0
+      unit: MPa
+    pad_thickness:
+      value: 100.0
+      unit: mm
+    base_area:
+      value: 20.0
+      unit: m**2
+    ground_stiffness:
+      value: 1000000.0
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      block_displacement:
+        value: 0.476190476
+        unit: mm
+        rel_tol: 0.0001
+      block_limit:
+        value: 1.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_block_thickness:
+        value: 1.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-8305-R1
+  title: Two values for the ground
+  kind: reject
+  source: Only one is allowed.
+  inputs:
+    tup_mass:
+      value: 1.0
+      unit: t
+    anvil_mass:
+      value: 20.0
+      unit: t
+    block_mass:
+      value: 80.0
+      unit: t
+    impact_speed:
+      value: 5.0
+      unit: m/s
+    anvil_area:
+      value: 4.0
+      unit: m**2
+    pad_modulus:
+      value: 300.0
+      unit: MPa
+    pad_thickness:
+      value: 100.0
+      unit: mm
+    base_area:
+      value: 20.0
+      unit: m**2
+    ground_stiffness:
+      value: 1000000.0
+      unit: kN/m
+    shear_modulus:
+      value: 50.0
+      unit: MPa
+  expect_error: invalid_value
+- id: C-8305-R2
+  title: No drop
+  kind: reject
+  source: The speed is not known.
+  inputs:
+    tup_mass:
+      value: 1.0
+      unit: t
+    anvil_mass:
+      value: 20.0
+      unit: t
+    block_mass:
+      value: 80.0
+      unit: t
+    anvil_area:
+      value: 4.0
+      unit: m**2
+    pad_modulus:
+      value: 300.0
+      unit: MPa
+    pad_thickness:
+      value: 100.0
+      unit: mm
+    base_area:
+      value: 20.0
+      unit: m**2
+    ground_stiffness:
+      value: 1000000.0
+      unit: kN/m
+  expect_error: missing_input

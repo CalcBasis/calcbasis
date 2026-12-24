@@ -1,0 +1,248 @@
+calculation: mechanical/C-2503
+cases:
+- id: C-2503-V1
+  title: Class C on severe liquefaction
+  kind: hand_calculation
+  source: Index 20; 10 − 2 = 8 m; max(8/2, 3/5); partial max(7, 3).
+  inputs:
+    building_class: c
+    liquefaction_index:
+      value: 20.0
+      unit: '1'
+    liquefaction_depth:
+      value: 10.0
+      unit: m
+    base_depth:
+      value: 2.0
+      unit: m
+    base_width:
+      value: 3.0
+      unit: m
+    characteristic_depth:
+      value: 7.0
+      unit: m
+  expect:
+    warnings:
+    - measure
+    results:
+      liquefaction_grade:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      measure_level:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      full_treatment_depth:
+        value: 8.0
+        unit: m
+        rel_tol: 1.0e-06
+      full_treatment_side:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-06
+      deep_base_depth:
+        value: 10.5
+        unit: m
+        rel_tol: 1.0e-06
+      pile_embedment:
+        value: 1.5
+        unit: m
+        rel_tol: 1.0e-06
+      partial_treatment_depth:
+        value: 7.0
+        unit: m
+        rel_tol: 1.0e-06
+      partial_treatment_side:
+        value: 3.5
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-2503-V2
+  title: Centre of a wide raft, class B, moderate
+  kind: hand_calculation
+  source: max(5/2, 30/5) = 6 m; remaining index 4.
+  inputs:
+    building_class: b
+    liquefaction_index:
+      value: 10.0
+      unit: '1'
+    liquefaction_depth:
+      value: 9.0
+      unit: m
+    base_depth:
+      value: 4.0
+      unit: m
+    base_width:
+      value: 30.0
+      unit: m
+    foundation: raft_centre
+    bearing_layer: dense_or_hard
+  expect:
+    warnings:
+    - measure
+    results:
+      liquefaction_grade:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      measure_level:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      full_treatment_side:
+        value: 6.0
+        unit: m
+        rel_tol: 1.0e-06
+      remaining_index_limit:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      pile_embedment:
+        value: 0.8
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-2503-V3
+  title: Class D, moderate
+  kind: hand_calculation
+  source: No measure is needed.
+  inputs:
+    building_class: d
+    liquefaction_index:
+      value: 12.0
+      unit: '1'
+    liquefaction_depth:
+      value: 9.0
+      unit: m
+    base_depth:
+      value: 1.0
+      unit: m
+    base_width:
+      value: 2.0
+      unit: m
+    characteristic_depth:
+      value: 8.0
+      unit: m
+  expect:
+    warnings:
+    - measure
+    results:
+      measure_level:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      partial_treatment_depth:
+        value: 8.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-2503-B1
+  title: Index at 6, class A
+  kind: boundary
+  source: 6 still counts as slight.
+  inputs:
+    building_class: a
+    liquefaction_index:
+      value: 6.0
+      unit: '1'
+    liquefaction_depth:
+      value: 9.0
+      unit: m
+    base_depth:
+      value: 1.0
+      unit: m
+    base_width:
+      value: 20.0
+      unit: m
+    foundation: raft_edge
+  expect:
+    warnings:
+    - measure
+    - special_study
+    results:
+      liquefaction_grade:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      measure_level:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      remaining_index_limit:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-2503-B2
+  title: Index at 18, class C
+  kind: boundary
+  source: 18 still counts as moderate.
+  inputs:
+    building_class: c
+    liquefaction_index:
+      value: 18.0
+      unit: '1'
+    liquefaction_depth:
+      value: 6.0
+      unit: m
+    base_depth:
+      value: 1.0
+      unit: m
+    base_width:
+      value: 2.0
+      unit: m
+    characteristic_depth:
+      value: 8.0
+      unit: m
+  expect:
+    warnings:
+    - measure
+    results:
+      liquefaction_grade:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      measure_level:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      partial_treatment_depth:
+        value: 5.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-2503-R1
+  title: Base below the layer
+  kind: reject
+  source: Nothing is left to treat.
+  inputs:
+    building_class: c
+    liquefaction_index:
+      value: 10.0
+      unit: '1'
+    liquefaction_depth:
+      value: 5.0
+      unit: m
+    base_depth:
+      value: 6.0
+      unit: m
+    base_width:
+      value: 10.0
+      unit: m
+    foundation: raft_edge
+  expect_error: out_of_scope
+- id: C-2503-R2
+  title: Characteristic depth missing
+  kind: reject
+  source: A pad needs it.
+  inputs:
+    building_class: c
+    liquefaction_index:
+      value: 10.0
+      unit: '1'
+    liquefaction_depth:
+      value: 5.0
+      unit: m
+    base_depth:
+      value: 1.0
+      unit: m
+    base_width:
+      value: 2.0
+      unit: m
+  expect_error: missing_input

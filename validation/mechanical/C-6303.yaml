@@ -1,0 +1,244 @@
+calculation: mechanical/C-6303
+cases:
+- id: C-6303-V1
+  title: Intact rock, side only
+  kind: hand_calculation
+  source: q_sr = 0.65·√(101.5·20 000) kPa.
+  inputs:
+    socket_diameter:
+      value: 1.0
+      unit: m
+    socket_length:
+      value: 3.0
+      unit: m
+    rock_strength:
+      value: 20.0
+      unit: MPa
+    concrete_strength:
+      value: 28.0
+      unit: MPa
+    joint_factor:
+      value: 1.0
+      unit: '1'
+    safety_factor:
+      value: 2.5
+      unit: '1'
+    load:
+      value: 3000.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      nominal_resistance:
+        value: 8728.35704
+        unit: kN
+        rel_tol: 1.0e-06
+      unit_side:
+        value: 926.107445
+        unit: kPa
+        rel_tol: 1.0e-06
+      governed_by:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 85.9268241
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6303-V2
+  title: Open joints with an RQD of 85 %
+  kind: hand_calculation
+  source: 'Half way between 0.10 and 0.60: 0.35.'
+  inputs:
+    socket_diameter:
+      value: 1.2
+      unit: m
+    socket_length:
+      value: 4.0
+      unit: m
+    rock_strength:
+      value: 30.0
+      unit: MPa
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    rqd:
+      value: 85.0
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      joint_factor_used:
+        value: 0.35
+        unit: '1'
+        rel_tol: 1.0e-06
+      side_resistance:
+        value: 5986.40589
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6303-V3
+  title: 'Strong rock: the concrete governs, side and tip'
+  kind: hand_calculation
+  source: q_tr = 2.5·60 MPa.
+  inputs:
+    socket_diameter:
+      value: 1.0
+      unit: m
+    socket_length:
+      value: 2.0
+      unit: m
+    rock_strength:
+      value: 60.0
+      unit: MPa
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    rqd:
+      value: 100.0
+      unit: percent
+    joints: closed
+    count: both
+    rock_below: sound
+  expect:
+    warnings:
+    - side_and_tip
+    results:
+      unit_side:
+        value: 1035.4196
+        unit: kPa
+        rel_tol: 1.0e-06
+      governed_by:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      tip_resistance:
+        value: 117809.725
+        unit: kN
+        rel_tol: 1.0e-06
+      nominal_resistance:
+        value: 124315.458
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6303-V4
+  title: Tip only
+  kind: hand_calculation
+  source: 2.5·10 MPa on 0.8 m.
+  inputs:
+    socket_diameter:
+      value: 0.8
+      unit: m
+    socket_length:
+      value: 2.0
+      unit: m
+    rock_strength:
+      value: 10.0
+      unit: MPa
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    joint_factor:
+      value: 0.5
+      unit: '1'
+    count: tip
+    rock_below: sound
+  expect:
+    no_warnings: true
+    results:
+      nominal_resistance:
+        value: 12566.3706
+        unit: kN
+        rel_tol: 1.0e-06
+      unit_tip:
+        value: 25000.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-6303-B1
+  title: Lowest RQD of the table
+  kind: boundary
+  source: '20 %: 0.05.'
+  inputs:
+    socket_diameter:
+      value: 1.0
+      unit: m
+    socket_length:
+      value: 3.0
+      unit: m
+    rock_strength:
+      value: 20.0
+      unit: MPa
+    concrete_strength:
+      value: 28.0
+      unit: MPa
+    rqd:
+      value: 20.0
+      unit: percent
+    joints: closed
+  expect:
+    no_warnings: true
+    results:
+      joint_factor_used:
+        value: 0.05
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6303-R1
+  title: Broken rock
+  kind: reject
+  source: RQD of 10 %.
+  inputs:
+    socket_diameter:
+      value: 1.0
+      unit: m
+    socket_length:
+      value: 3.0
+      unit: m
+    rock_strength:
+      value: 20.0
+      unit: MPa
+    concrete_strength:
+      value: 28.0
+      unit: MPa
+    rqd:
+      value: 10.0
+      unit: percent
+  expect_error: out_of_scope
+- id: C-6303-R2
+  title: Short socket with a tip
+  kind: reject
+  source: 1.5 diameters are not more than 1.5.
+  inputs:
+    socket_diameter:
+      value: 1.0
+      unit: m
+    socket_length:
+      value: 1.5
+      unit: m
+    rock_strength:
+      value: 20.0
+      unit: MPa
+    concrete_strength:
+      value: 28.0
+      unit: MPa
+    joint_factor:
+      value: 1.0
+      unit: '1'
+    count: tip
+    rock_below: sound
+  expect_error: out_of_scope
+- id: C-6303-R3
+  title: No joint data
+  kind: reject
+  source: joint_factor and rqd are missing.
+  inputs:
+    socket_diameter:
+      value: 1.0
+      unit: m
+    socket_length:
+      value: 3.0
+      unit: m
+    rock_strength:
+      value: 20.0
+      unit: MPa
+    concrete_strength:
+      value: 28.0
+      unit: MPa
+  expect_error: missing_input

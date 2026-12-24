@@ -1,0 +1,238 @@
+calculation: mechanical/C-8709
+cases:
+- id: C-8709-V1
+  title: Square pocket with a bolt
+  kind: hand_calculation
+  source: τ = 120000/(4·150·600) = 0.333 MPa; T_1 = 120/8 = 15 kN; A_v = 120000/360.
+  inputs:
+    bolt_pull:
+      value: 120.0
+      unit: kN
+    steel_strength:
+      value: 360.0
+      unit: MPa
+    pocket_side:
+      value: 150.0
+      unit: mm
+    pocket_depth:
+      value: 600.0
+      unit: mm
+    bond_strength:
+      value: 0.5
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      bond_stress:
+        value: 0.333333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      bond_utilization:
+        value: 66.6666667
+        unit: percent
+        rel_tol: 1.0e-06
+      tie_force:
+        value: 15.0
+        unit: kN
+        rel_tol: 1.0e-06
+      tie_area:
+        value: 41.6666667
+        unit: mm**2
+        rel_tol: 1.0e-06
+      hanger_area:
+        value: 333.333333
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: C-8709-V2
+  title: Round pocket, struts at 30°
+  kind: cross_check
+  source: Radial push N·tan θ/(2π) per radian, summed over half a circle and shared by two ties.
+  inputs:
+    bolt_pull:
+      value: 90.0
+      unit: kN
+    steel_strength:
+      value: 300.0
+      unit: MPa
+    pocket_shape: round
+    pocket_side:
+      value: 200.0
+      unit: mm
+    pocket_depth:
+      value: 500.0
+      unit: mm
+    strut_angle:
+      value: 30.0
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      tie_force:
+        value: 8.26993343
+        unit: kN
+        rel_tol: 1.0e-06
+      bond_stress:
+        value: 0.286478898
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: C-8709-V3
+  title: Shear key with hairpins
+  kind: hand_calculation
+  source: σ = 200000/(200·100) = 10 MPa; M = 200·(30 + 50) mm; e = 80 − 50 = 30 mm; T = 200·(1 + 30/300) = 220 kN.
+  inputs:
+    shear:
+      value: 200.0
+      unit: kN
+    steel_strength:
+      value: 360.0
+      unit: MPa
+    key_width:
+      value: 200.0
+      unit: mm
+    key_depth:
+      value: 130.0
+      unit: mm
+    grout_gap:
+      value: 30.0
+      unit: mm
+    bearing_strength:
+      value: 12.0
+      unit: MPa
+    hairpin_depth:
+      value: 80.0
+      unit: mm
+    strut_arm:
+      value: 300.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      key_bearing:
+        value: 10.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      bearing_utilization:
+        value: 83.3333333
+        unit: percent
+        rel_tol: 1.0e-06
+      key_moment:
+        value: 16.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      hairpin_force:
+        value: 220.0
+        unit: kN
+        rel_tol: 1.0e-06
+      hairpin_area:
+        value: 611.111111
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: C-8709-V4
+  title: Bond and bearing too high
+  kind: hand_calculation
+  source: τ = 0.75 MPa over 0.5; σ = 15 over 12 MPa.
+  inputs:
+    bolt_pull:
+      value: 90.0
+      unit: kN
+    shear:
+      value: 150.0
+      unit: kN
+    steel_strength:
+      value: 360.0
+      unit: MPa
+    pocket_side:
+      value: 100.0
+      unit: mm
+    pocket_depth:
+      value: 300.0
+      unit: mm
+    bond_strength:
+      value: 0.5
+      unit: MPa
+    key_width:
+      value: 100.0
+      unit: mm
+    key_depth:
+      value: 100.0
+      unit: mm
+    bearing_strength:
+      value: 12.0
+      unit: MPa
+  expect:
+    warnings:
+    - bond_too_high
+    - bearing_too_high
+    results:
+      bond_utilization:
+        value: 150.0
+        unit: percent
+        rel_tol: 1.0e-06
+      bearing_utilization:
+        value: 125.0
+        unit: percent
+        rel_tol: 1.0e-06
+      hairpin_force:
+        value: 150.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-8709-B1
+  title: Hairpins above the middle of the key
+  kind: boundary
+  source: e counts as 0.
+  inputs:
+    shear:
+      value: 100.0
+      unit: kN
+    steel_strength:
+      value: 360.0
+      unit: MPa
+    key_width:
+      value: 200.0
+      unit: mm
+    key_depth:
+      value: 200.0
+      unit: mm
+    hairpin_depth:
+      value: 60.0
+      unit: mm
+    strut_arm:
+      value: 300.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      hairpin_force:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-8709-R1
+  title: No load
+  kind: reject
+  source: Neither pull nor shear.
+  inputs:
+    steel_strength:
+      value: 360.0
+      unit: MPa
+  expect_error: missing_input
+- id: C-8709-R2
+  title: Key inside the grout
+  kind: reject
+  source: h_k = 30 mm, t_g = 40 mm.
+  inputs:
+    shear:
+      value: 100.0
+      unit: kN
+    steel_strength:
+      value: 360.0
+      unit: MPa
+    key_width:
+      value: 200.0
+      unit: mm
+    key_depth:
+      value: 30.0
+      unit: mm
+    grout_gap:
+      value: 40.0
+      unit: mm
+  expect_error: missing_input

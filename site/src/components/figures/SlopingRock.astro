@@ -1,0 +1,14 @@
+---
+/** Footing on soil over a sloping rock face. Slots: b, h, i, sz. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 296" role="img" aria-label="A footing stands on soil. Below it the rock slopes, so the soil is thicker on one side.">
+  <Defs />
+  <rect x="10" y="90" width="420" height="190" fill="#efe6d5" /><path d="M10 250 L430 150 V290 H10 Z" fill="#c9c3b8" stroke="none" /><path d="M10 250 L430 150" fill="none" stroke="#5c5548" stroke-width="1.8" /><path d="M10 90 H430" fill="none" stroke="#5c4a1e" stroke-width="2" /><rect x="150" y="90" width="140" height="24" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="204" y="40" width="32" height="50" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><line x1="220" y1="4" x2="220" y2="36" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <text x="80" y="282" text-anchor="middle" font-size="13" fill="#3a4a52">rock</text><text x="60" y="180" text-anchor="middle" font-size="13" fill="#3a4a52">soil</text>
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.b && <g><path d="M150 86 V62 M290 86 V62" /><line x1="152" y1="70" x2="202" y2="70" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="238" y1="70" x2="288" y2="70" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.h && <g><path d="M220 118 V196" /><line x1="220" y1="118" x2="220" y2="197" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.i && <g><path d="M330 174 H410" stroke-dasharray="5 4" /></g>}</g>
+  {l.sz && <line x1="130" y1="96" x2="130" y2="132" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}<g class="sym"><Sym s={l.h} x={230} y={166} /><Sym s={l.i} x={414} y={180} /></g><g class="sym load"><Sym s={l.b} x={312} y={72} /><Sym s={l.sz} x={98} y={120} /></g>
+</svg>

@@ -1,0 +1,274 @@
+calculation: mechanical/C-4510
+cases:
+- id: C-4510-V1
+  title: H-column of 600 mm without a basement
+  kind: cross_check
+  source: 'D = 600 + 2·250 = 1100, B = 300 + 2·225... with one cover of 225: 1050 by 750 mm; the depth of the pressed
+    zone by root finding; V_e = 900/1.4 = 642.9 kN beside a steel column of 300 mm.'
+  inputs:
+    section: h_section
+    steel_depth:
+      value: 640.0
+      unit: mm
+    steel_width:
+      value: 290.0
+      unit: mm
+    cover:
+      value: 230.0
+      unit: mm
+    encasement_height:
+      value: 1600.0
+      unit: mm
+    moment:
+      value: 900.0
+      unit: kN*m
+    shear:
+      value: 300.0
+      unit: kN
+    concrete: C30
+    bar_steel: HRB400
+    edge_distance:
+      value: 60.0
+      unit: mm
+    bar_diameter:
+      value: 25.0
+      unit: mm
+  expect:
+    warnings:
+    - cover_too_thin
+    results:
+      bar_area_moment:
+        value: 2505.12041
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bar_area_least:
+        value: 1650.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bar_area:
+        value: 2505.12041
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bar_count:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      encasement_shear:
+        value: 600.0
+        unit: kN
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 478.8784
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_limit:
+        value: 1710.28
+        unit: kN
+        rel_tol: 1.0e-06
+      tie_area:
+        value: 58.4711111
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_height:
+        value: 1536.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_depth:
+        value: 1228.8
+        unit: mm
+        rel_tol: 1.0e-06
+      least_embedment:
+        value: 625.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-4510-V2
+  title: Pipe with deep basement
+  kind: hand_calculation
+  source: Cover 180, height 2.5·500 = 1250; V_e = 300/1.15.
+  inputs:
+    section: pipe
+    steel_depth:
+      value: 500.0
+      unit: mm
+    steel_width:
+      value: 500.0
+      unit: mm
+    cover:
+      value: 180.0
+      unit: mm
+    encasement_height:
+      value: 1250.0
+      unit: mm
+    basement: more
+    moment:
+      value: 300.0
+      unit: kN*m
+    shear:
+      value: 100.0
+      unit: kN
+    concrete: C40
+    bar_steel: HRB400
+    tie_steel: HRB400
+    edge_distance:
+      value: 60.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      encasement_shear:
+        value: 260.869565
+        unit: kN
+        rel_tol: 1.0e-06
+      least_height:
+        value: 1250.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_width:
+        value: 860.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_area_moment:
+        value: 1056.96964
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bar_area:
+        value: 1580.895
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tie_area:
+        value: 41.04
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: C-4510-V3
+  title: One basement, column shear governs
+  kind: hand_calculation
+  source: The shear of 500 kN is more than 200/0.9; width 1.1 times.
+  inputs:
+    section: box
+    steel_depth:
+      value: 400.0
+      unit: mm
+    steel_width:
+      value: 400.0
+      unit: mm
+    cover:
+      value: 260.0
+      unit: mm
+    encasement_height:
+      value: 1000.0
+      unit: mm
+    basement: one
+    moment:
+      value: 200.0
+      unit: kN*m
+    shear:
+      value: 500.0
+      unit: kN
+    concrete: C30
+    bar_steel: HRB500
+    edge_distance:
+      value: 60.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      encasement_shear:
+        value: 500.0
+        unit: kN
+        rel_tol: 1.0e-06
+      least_depth:
+        value: 836.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_height:
+        value: 1000.0
+        unit: mm
+        rel_tol: 1.0e-06
+      encasement_depth:
+        value: 920.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-4510-B1
+  title: Concrete exactly as large as needed
+  kind: boundary
+  source: 'H-section: 160 mm counts more than 0.3·300; height 600.'
+  inputs:
+    section: h_section
+    steel_depth:
+      value: 300.0
+      unit: mm
+    steel_width:
+      value: 300.0
+      unit: mm
+    cover:
+      value: 160.0
+      unit: mm
+    encasement_height:
+      value: 600.0
+      unit: mm
+    basement: more
+    moment:
+      value: 50.0
+      unit: kN*m
+    shear:
+      value: 50.0
+      unit: kN
+    concrete: C30
+    bar_steel: HRB400
+    edge_distance:
+      value: 60.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      least_depth:
+        value: 620.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_width:
+        value: 620.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_height:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      force_arm:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      encasement_shear:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-4510-R1
+  title: Moment far too large
+  kind: reject
+  source: The concrete would be crushed.
+  inputs:
+    section: h_section
+    steel_depth:
+      value: 300.0
+      unit: mm
+    steel_width:
+      value: 300.0
+      unit: mm
+    cover:
+      value: 160.0
+      unit: mm
+    encasement_height:
+      value: 600.0
+      unit: mm
+    basement: more
+    moment:
+      value: 1500.0
+      unit: kN*m
+    shear:
+      value: 50.0
+      unit: kN
+    concrete: C30
+    bar_steel: HRB400
+    edge_distance:
+      value: 60.0
+      unit: mm
+  expect_error: out_of_scope

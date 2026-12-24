@@ -1,0 +1,14 @@
+---
+/** Rope of a mast with an anchor plate in the ground. Slots: F, th, b, ht, G, a0. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 306" role="img" aria-label="A rope runs from a mast down into the ground to a slanted plate. The earth above the plate holds it.">
+  <Defs />
+  <rect x="10" y="110" width="420" height="180" fill="#efe6d5" /><path d="M10 110 H430" fill="none" stroke="#5c4a1e" stroke-width="2" /><path d="M236 226 L176 110 H396 L300 262 Z" fill="#e2d0a6" stroke="#7d6b45" stroke-width="1.2" stroke-dasharray="5 4" />
+  <path d="M268 242 L128 20" stroke="#14232b" stroke-width="2.5" fill="none" /><g transform="rotate(32 268 246)"><rect x="230" y="242" width="76" height="13" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /></g>{l.F && <line x1="152" y1="58" x2="130" y2="23" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}{l.G && <line x1="300" y1="150" x2="300" y2="196" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.ht && <g><path d="M272 247 H414" /><line x1="404" y1="112" x2="404" y2="245" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.th && <g><path d="M184 110 H120 M150 110 A35 35 0 0 1 166 80" /></g>}{l.a0 && <g><path d="M236 226 V150" stroke-dasharray="5 4" /></g>}{l.b && <g><path d="M231 239 L222 254 M296 279 L287 294" /><line x1="226" y1="247" x2="291" y2="287" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.ht} x={410} y={188} /><Sym s={l.th} x={128} y={98} /><Sym s={l.b} x={238} y={288} /><Sym s={l.a0} x={242} y={170} /></g><g class="sym load"><Sym s={l.F} x={160} y={36} /><Sym s={l.G} x={308} y={178} /></g>
+</svg>

@@ -1,0 +1,13 @@
+---
+/** Plan of a pile group that is pushed to the right: every row stands in the shadow of the next one. Slots: H, s, st, B, p1, p2, p3. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 316" role="img" aria-label="Seen from above, nine piles move to the right. The front row pushes on fresh soil. The rows behind it push on soil that the front rows have already loosened.">
+  <Defs />
+  <rect x="76" y="30" width="354" height="240" fill="#efe6d5" /><path d="M140 63 L186 40 V260 L140 237 Z" fill="#cdbb91" stroke="none" opacity="0.55" /><path d="M230 63 L276 40 V260 L230 237 Z" fill="#cdbb91" stroke="none" opacity="0.55" /><path d="M320 63 L366 40 V260 L320 237 Z" fill="#cdbb91" stroke="none" opacity="0.55" /><circle cx="140" cy="80" r="17" fill="#dfe4e7" stroke="#14232b" stroke-width="2" /><circle cx="140" cy="150" r="17" fill="#dfe4e7" stroke="#14232b" stroke-width="2" /><circle cx="140" cy="220" r="17" fill="#dfe4e7" stroke="#14232b" stroke-width="2" /><circle cx="230" cy="80" r="17" fill="#dfe4e7" stroke="#14232b" stroke-width="2" /><circle cx="230" cy="150" r="17" fill="#dfe4e7" stroke="#14232b" stroke-width="2" /><circle cx="230" cy="220" r="17" fill="#dfe4e7" stroke="#14232b" stroke-width="2" /><circle cx="320" cy="80" r="17" fill="#dfe4e7" stroke="#14232b" stroke-width="2" /><circle cx="320" cy="150" r="17" fill="#dfe4e7" stroke="#14232b" stroke-width="2" /><circle cx="320" cy="220" r="17" fill="#dfe4e7" stroke="#14232b" stroke-width="2" />{l.H && <line x1="16" y1="150" x2="72" y2="150" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.s && <g><path d="M230 240 V292 M320 240 V292" /><line x1="232" y1="284" x2="318" y2="284" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.st && <g><path d="M120 80 H92 M120 150 H92" /><line x1="100" y1="82" x2="100" y2="148" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.B && <g><path d="M123 224 V292 M157 224 V292" /><line x1="104" y1="284" x2="122" y2="284" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="176" y1="284" x2="158" y2="284" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.s} x={270} y={304} /><Sym s={l.st} x={80} y={118} /><Sym s={l.B} x={134} y={308} /></g><g class="sym load"><Sym s={l.H} x={30} y={138} /><Sym s={l.p1} x={314} y={24} /><Sym s={l.p2} x={224} y={24} /><Sym s={l.p3} x={134} y={24} /></g><text x="420" y="154" text-anchor="end" font-size="13" fill="#3a4a52">front</text>
+</svg>

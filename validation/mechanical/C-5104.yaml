@@ -1,0 +1,315 @@
+calculation: mechanical/C-5104
+cases:
+- id: C-5104-V1
+  title: Beside an inner column
+  kind: hand_calculation
+  source: 300·(9/2 − 1/2 − 1.13) = 861 kN/m.
+  inputs:
+    net_pressure:
+      value: 300.0
+      unit: kPa
+    height:
+      value: 1200.0
+      unit: mm
+    effective_depth:
+      value: 1130.0
+      unit: mm
+    tensile_strength:
+      value: 1.43
+      unit: MPa
+    place: inner_support
+    span:
+      value: 9.0
+      unit: m
+    support_size:
+      value: 1.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      shear:
+        value: 861.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      capacity:
+        value: 1037.56522
+        unit: kN/m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 82.982735
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-5104-V2
+  title: Across the corner of a raft
+  kind: cross_check
+  source: Area behind the 45 degree line and its length summed over 2000 strips.
+  inputs:
+    net_pressure:
+      value: 280.0
+      unit: kPa
+    height:
+      value: 1200.0
+      unit: mm
+    effective_depth:
+      value: 1100.0
+      unit: mm
+    tensile_strength:
+      value: 1.57
+      unit: MPa
+    place: corner_column
+    corner_x:
+      value: 1.3
+      unit: m
+    corner_y:
+      value: 1.3
+      unit: m
+    panel_x:
+      value: 5.0
+      unit: m
+    panel_y:
+      value: 4.5
+      unit: m
+  expect:
+    results:
+      shear:
+        value: 792.837293
+        unit: kN/m
+        rel_tol: 0.002
+      pressed_area:
+        value: 13.8653494
+        unit: m**2
+        rel_tol: 0.0001
+      section_length:
+        value: 5.87605735
+        unit: m
+        rel_tol: 0.002
+- id: C-5104-V3
+  title: Corner line that leaves the panel at the side
+  kind: cross_check
+  source: s = 4.980 m is above x_p = 3.5 m.
+  inputs:
+    net_pressure:
+      value: 280.0
+      unit: kPa
+    height:
+      value: 1500.0
+      unit: mm
+    effective_depth:
+      value: 1400.0
+      unit: mm
+    tensile_strength:
+      value: 1.57
+      unit: MPa
+    place: corner_column
+    corner_x:
+      value: 1.5
+      unit: m
+    corner_y:
+      value: 1.5
+      unit: m
+    panel_x:
+      value: 3.5
+      unit: m
+    panel_y:
+      value: 5.0
+      unit: m
+  expect:
+    results:
+      pressed_area:
+        value: 6.19535354
+        unit: m**2
+        rel_tol: 0.0001
+      section_length:
+        value: 4.94974747
+        unit: m
+        rel_tol: 0.002
+- id: C-5104-V4
+  title: Between a core and the edge columns
+  kind: hand_calculation
+  source: (500·80 − 24000)/10 = 1600 kN/m; h_0 counts as 2000 mm in the factor.
+  inputs:
+    net_pressure:
+      value: 500.0
+      unit: kPa
+    height:
+      value: 2500.0
+      unit: mm
+    effective_depth:
+      value: 2400.0
+      unit: mm
+    tensile_strength:
+      value: 1.71
+      unit: MPa
+    place: beside_core
+    loaded_area:
+      value: 80.0
+      unit: m**2
+    column_loads:
+      value: 24000.0
+      unit: kN
+    strip_width:
+      value: 10.0
+      unit: m
+  expect:
+    warnings:
+    - mesh_in_the_middle
+    results:
+      shear:
+        value: 1600.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      capacity:
+        value: 2284.65375
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: C-5104-B1
+  title: Raft of exactly 2000 mm
+  kind: boundary
+  source: No mesh is asked for up to 2000 mm. h_0 is 1930 mm.
+  inputs:
+    net_pressure:
+      value: 400.0
+      unit: kPa
+    height:
+      value: 2000.0
+      unit: mm
+    effective_depth:
+      value: 1930.0
+      unit: mm
+    tensile_strength:
+      value: 1.57
+      unit: MPa
+    place: inner_support
+    span:
+      value: 12.0
+      unit: m
+    support_size:
+      value: 1.2
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      shear:
+        value: 1388.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      depth_factor:
+        value: 0.80238568
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-5104-B2
+  title: Column so close that nothing is left
+  kind: boundary
+  source: The section at h_0 lies past the middle of the bay.
+  inputs:
+    net_pressure:
+      value: 400.0
+      unit: kPa
+    height:
+      value: 1500.0
+      unit: mm
+    effective_depth:
+      value: 1400.0
+      unit: mm
+    tensile_strength:
+      value: 1.57
+      unit: MPa
+    place: inner_support
+    span:
+      value: 4.0
+      unit: m
+    support_size:
+      value: 1.2
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      shear:
+        value: 0.0
+        unit: kN/m
+        abs_tol: 1.0e-09
+      utilization:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+- id: C-5104-R1
+  title: Corner without its sizes
+  kind: reject
+  source: Four sizes are needed.
+  inputs:
+    net_pressure:
+      value: 280.0
+      unit: kPa
+    height:
+      value: 1200.0
+      unit: mm
+    effective_depth:
+      value: 1100.0
+      unit: mm
+    tensile_strength:
+      value: 1.57
+      unit: MPa
+    place: corner_column
+    corner_x:
+      value: 1.3
+      unit: m
+  expect_error: missing_input
+- id: C-5104-R2
+  title: Edge columns carry it all
+  kind: reject
+  source: The balance would be negative.
+  inputs:
+    net_pressure:
+      value: 300.0
+      unit: kPa
+    height:
+      value: 1200.0
+      unit: mm
+    effective_depth:
+      value: 1100.0
+      unit: mm
+    tensile_strength:
+      value: 1.57
+      unit: MPa
+    place: beside_core
+    loaded_area:
+      value: 80.0
+      unit: m**2
+    column_loads:
+      value: 25000.0
+      unit: kN
+    strip_width:
+      value: 10.0
+      unit: m
+  expect_error: out_of_scope
+- id: C-5104-R3
+  title: Sizes of two places
+  kind: reject
+  source: span does not belong to beside_core.
+  inputs:
+    net_pressure:
+      value: 500.0
+      unit: kPa
+    height:
+      value: 1200.0
+      unit: mm
+    effective_depth:
+      value: 1100.0
+      unit: mm
+    tensile_strength:
+      value: 1.57
+      unit: MPa
+    place: beside_core
+    loaded_area:
+      value: 80.0
+      unit: m**2
+    column_loads:
+      value: 24000.0
+      unit: kN
+    strip_width:
+      value: 10.0
+      unit: m
+    span:
+      value: 9.0
+      unit: m
+  expect_error: invalid_value

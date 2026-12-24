@@ -1,0 +1,498 @@
+calculation: mechanical/C-3009
+cases:
+- id: C-3009-V1
+  title: 'Worked example of the standard: workshop column'
+  kind: published
+  source: 'GB 50007-2011, commentary on 7.5.5: q_eq = 24.7 kPa from rounded rows, settlement 77.3 mm; Table 7.5.5
+    gives 80 mm.'
+  inputs:
+    width:
+      value: 3.5
+      unit: m
+    footing_depth:
+      value: 1.7
+      unit: m
+    load_length:
+      value: 60.0
+      unit: m
+    allowed_settlement:
+      value: 80.0
+      unit: mm
+    loads:
+    - inside:
+        value: 15.2
+        unit: kPa
+      outside:
+        value: 9.5
+        unit: kPa
+    - inside:
+        value: 35.2
+        unit: kPa
+      outside:
+        value: 9.5
+        unit: kPa
+    - inside:
+        value: 35.2
+        unit: kPa
+      outside:
+        value: 9.5
+        unit: kPa
+    - inside:
+        value: 35.2
+        unit: kPa
+      outside:
+        value: 4.8
+        unit: kPa
+    - inside:
+        value: 35.2
+        unit: kPa
+      outside:
+        value: 0.0
+        unit: kPa
+    - inside:
+        value: 35.2
+        unit: kPa
+      outside:
+        value: 0.0
+        unit: kPa
+    - inside:
+        value: 35.2
+        unit: kPa
+      outside:
+        value: 0.0
+        unit: kPa
+    - inside:
+        value: 35.2
+        unit: kPa
+      outside:
+        value: 0.0
+        unit: kPa
+    - inside:
+        value: 35.2
+        unit: kPa
+      outside:
+        value: 0.0
+        unit: kPa
+    - inside:
+        value: 15.2
+        unit: kPa
+      outside:
+        value: 0.0
+        unit: kPa
+    - inside:
+        value: 15.2
+        unit: kPa
+      outside:
+        value: 0.0
+        unit: kPa
+    layers:
+    - thickness:
+        value: 31.0
+        unit: m
+      modulus:
+        value: 4.0
+        unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      equivalent_load:
+        value: 24.7
+        unit: kPa
+        rel_tol: 0.005
+      settlement:
+        value: 77.3
+        unit: mm
+        rel_tol: 0.005
+      utilization:
+        value: 0.96625
+        unit: '1'
+        rel_tol: 0.005
+      load_width:
+        value: 17.5
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-3009-V2
+  title: Allowed value from the tilt of 0.008
+  kind: cross_check
+  source: Point loads of Boussinesq summed over the area, then over the depth. The printed table gives 80 mm.
+  inputs:
+    width:
+      value: 3.5
+      unit: m
+    footing_depth:
+      value: 1.7
+      unit: m
+    load_length:
+      value: 60.0
+      unit: m
+    loads:
+    - inside:
+        value: 15.2
+        unit: kPa
+      outside:
+        value: 9.5
+        unit: kPa
+    - inside:
+        value: 35.2
+        unit: kPa
+      outside:
+        value: 9.5
+        unit: kPa
+    - inside:
+        value: 35.2
+        unit: kPa
+      outside:
+        value: 9.5
+        unit: kPa
+    - inside:
+        value: 35.2
+        unit: kPa
+      outside:
+        value: 4.8
+        unit: kPa
+    - inside:
+        value: 35.2
+        unit: kPa
+      outside:
+        value: 0.0
+        unit: kPa
+    - inside:
+        value: 35.2
+        unit: kPa
+      outside:
+        value: 0.0
+        unit: kPa
+    - inside:
+        value: 35.2
+        unit: kPa
+      outside:
+        value: 0.0
+        unit: kPa
+    - inside:
+        value: 35.2
+        unit: kPa
+      outside:
+        value: 0.0
+        unit: kPa
+    - inside:
+        value: 35.2
+        unit: kPa
+      outside:
+        value: 0.0
+        unit: kPa
+    - inside:
+        value: 15.2
+        unit: kPa
+      outside:
+        value: 0.0
+        unit: kPa
+    - inside:
+        value: 15.2
+        unit: kPa
+      outside:
+        value: 0.0
+        unit: kPa
+    layers:
+    - thickness:
+        value: 31.0
+        unit: m
+      modulus:
+        value: 4.0
+        unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      allowed:
+        value: 78.1862984
+        unit: mm
+        rel_tol: 0.0001
+      settlement:
+        value: 77.0188493
+        unit: mm
+        rel_tol: 0.0001
+      equivalent_load:
+        value: 24.596
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-3009-V3
+  title: Short load, even on both strips
+  kind: cross_check
+  source: 'a/(5b) = 0.67: the second row of factors, 0.8·20·(0.52 + 0.40). Point loads of Boussinesq summed over
+    the area, then over the depth.'
+  inputs:
+    width:
+      value: 3.0
+      unit: m
+    footing_depth:
+      value: 2.0
+      unit: m
+    load_length:
+      value: 10.0
+      unit: m
+    allowed_settlement:
+      value: 60.0
+      unit: mm
+    loads:
+    - inside:
+        value: 20.0
+        unit: kPa
+      outside:
+        value: 0.0
+        unit: kPa
+    - inside:
+        value: 20.0
+        unit: kPa
+      outside:
+        value: 0.0
+        unit: kPa
+    layers:
+    - thickness:
+        value: 30.0
+        unit: m
+      modulus:
+        value: 5.0
+        unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      equivalent_load:
+        value: 14.72
+        unit: kPa
+        rel_tol: 1.0e-06
+      settlement:
+        value: 19.6873244
+        unit: mm
+        rel_tol: 0.0001
+- id: C-3009-B1
+  title: Too much load
+  kind: boundary
+  source: Six times the load of the example.
+  inputs:
+    width:
+      value: 3.5
+      unit: m
+    footing_depth:
+      value: 1.7
+      unit: m
+    load_length:
+      value: 60.0
+      unit: m
+    allowed_settlement:
+      value: 80.0
+      unit: mm
+    loads:
+    - inside:
+        value: 150.0
+        unit: kPa
+      outside:
+        value: 0.0
+        unit: kPa
+    - inside:
+        value: 150.0
+        unit: kPa
+      outside:
+        value: 0.0
+        unit: kPa
+    - inside:
+        value: 150.0
+        unit: kPa
+      outside:
+        value: 0.0
+        unit: kPa
+    - inside:
+        value: 150.0
+        unit: kPa
+      outside:
+        value: 0.0
+        unit: kPa
+    - inside:
+        value: 150.0
+        unit: kPa
+      outside:
+        value: 0.0
+        unit: kPa
+    - inside:
+        value: 150.0
+        unit: kPa
+      outside:
+        value: 0.0
+        unit: kPa
+    - inside:
+        value: 150.0
+        unit: kPa
+      outside:
+        value: 0.0
+        unit: kPa
+    - inside:
+        value: 150.0
+        unit: kPa
+      outside:
+        value: 0.0
+        unit: kPa
+    - inside:
+        value: 150.0
+        unit: kPa
+      outside:
+        value: 0.0
+        unit: kPa
+    - inside:
+        value: 150.0
+        unit: kPa
+      outside:
+        value: 0.0
+        unit: kPa
+    - inside:
+        value: 150.0
+        unit: kPa
+      outside:
+        value: 0.0
+        unit: kPa
+    layers:
+    - thickness:
+        value: 31.0
+        unit: m
+      modulus:
+        value: 4.0
+        unit: MPa
+  expect:
+    warnings:
+    - settlement_too_large
+    results:
+      equivalent_load:
+        value: 156.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-3009-B2
+  title: Layers end too early
+  kind: boundary
+  source: 8 m are not enough for a load 17.5 m wide.
+  inputs:
+    width:
+      value: 3.5
+      unit: m
+    footing_depth:
+      value: 1.7
+      unit: m
+    load_length:
+      value: 60.0
+      unit: m
+    allowed_settlement:
+      value: 80.0
+      unit: mm
+    loads:
+    - inside:
+        value: 15.2
+        unit: kPa
+      outside:
+        value: 9.5
+        unit: kPa
+    - inside:
+        value: 35.2
+        unit: kPa
+      outside:
+        value: 9.5
+        unit: kPa
+    - inside:
+        value: 35.2
+        unit: kPa
+      outside:
+        value: 9.5
+        unit: kPa
+    - inside:
+        value: 35.2
+        unit: kPa
+      outside:
+        value: 4.8
+        unit: kPa
+    - inside:
+        value: 35.2
+        unit: kPa
+      outside:
+        value: 0.0
+        unit: kPa
+    - inside:
+        value: 35.2
+        unit: kPa
+      outside:
+        value: 0.0
+        unit: kPa
+    - inside:
+        value: 35.2
+        unit: kPa
+      outside:
+        value: 0.0
+        unit: kPa
+    - inside:
+        value: 35.2
+        unit: kPa
+      outside:
+        value: 0.0
+        unit: kPa
+    - inside:
+        value: 35.2
+        unit: kPa
+      outside:
+        value: 0.0
+        unit: kPa
+    - inside:
+        value: 15.2
+        unit: kPa
+      outside:
+        value: 0.0
+        unit: kPa
+    - inside:
+        value: 15.2
+        unit: kPa
+      outside:
+        value: 0.0
+        unit: kPa
+    layers:
+    - thickness:
+        value: 8.0
+        unit: m
+      modulus:
+        value: 4.0
+        unit: MPa
+  expect:
+    warnings:
+    - layers_too_shallow
+    results:
+      calculation_depth:
+        value: 8.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-3009-R1
+  title: More load outside
+  kind: reject
+  source: The footing tilts outwards.
+  inputs:
+    width:
+      value: 3.5
+      unit: m
+    footing_depth:
+      value: 1.7
+      unit: m
+    load_length:
+      value: 60.0
+      unit: m
+    loads:
+    - inside:
+        value: 5.0
+        unit: kPa
+      outside:
+        value: 20.0
+        unit: kPa
+    - inside:
+        value: 5.0
+        unit: kPa
+      outside:
+        value: 20.0
+        unit: kPa
+    layers:
+    - thickness:
+        value: 31.0
+        unit: m
+      modulus:
+        value: 4.0
+        unit: MPa
+  expect_error: out_of_scope

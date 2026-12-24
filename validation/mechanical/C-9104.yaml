@@ -1,0 +1,235 @@
+calculation: mechanical/C-9104
+cases:
+- id: C-9104-V1
+  title: Short pile in two layers
+  kind: hand_calculation
+  source: T_uk = π·0.3·(0.7·40·1.0 + 0.6·55·1.2) = 63.7 kN; R = T_uk/2 + 4.
+  inputs:
+    kind: pile
+    uplift:
+      value: 20.0
+      unit: kN
+    diameter:
+      value: 0.3
+      unit: m
+    layers:
+    - thickness:
+        value: 1.5
+        unit: m
+      side_resistance:
+        value: 40.0
+        unit: kPa
+      uplift_factor:
+        value: 0.7
+        unit: '1'
+    - thickness:
+        value: 1.2
+        unit: m
+      side_resistance:
+        value: 55.0
+        unit: kPa
+      uplift_factor:
+        value: 0.6
+        unit: '1'
+    loose_depth:
+      value: 0.5
+      unit: m
+    weight:
+      value: 4.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      friction:
+        value: 63.711499
+        unit: kN
+        rel_tol: 1.0e-06
+      uplift_capacity:
+        value: 35.8557495
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 55.7790599
+        unit: percent
+        rel_tol: 1.0e-06
+      pile_length:
+        value: 2.7
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-9104-V2
+  title: Block with wind
+  kind: hand_calculation
+  source: 'G = 60 + 10 = 70 kN; N = 45 kN; tipping: 70·1/(12·0.6 + 3 + 25·(1 + 0.1)).'
+  inputs:
+    kind: block
+    uplift:
+      value: 25.0
+      unit: kN
+    horizontal_load:
+      value: 12.0
+      unit: kN
+    push_height:
+      value: 0.6
+      unit: m
+    moment:
+      value: 3.0
+      unit: kN*m
+    weight:
+      value: 60.0
+      unit: kN
+    soil_weight:
+      value: 10.0
+      unit: kN
+    width:
+      value: 2.0
+      unit: m
+    post_offset:
+      value: 0.1
+      unit: m
+    friction:
+      value: 0.45
+      unit: '1'
+    soil_push:
+      value: 2.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      net_load:
+        value: 45.0
+        unit: kN
+        rel_tol: 1.0e-06
+      uplift_ratio:
+        value: 2.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      sliding_ratio:
+        value: 1.85416667
+        unit: '1'
+        rel_tol: 1.0e-06
+      tipping_ratio:
+        value: 1.85676393
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 0.282222222
+        unit: m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 86.1714286
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-9104-V3
+  title: Block that is too light
+  kind: hand_calculation
+  source: G/T = 1.2, sliding 0.4·5/8 = 0.25.
+  inputs:
+    kind: block
+    uplift:
+      value: 25.0
+      unit: kN
+    horizontal_load:
+      value: 8.0
+      unit: kN
+    push_height:
+      value: 0.5
+      unit: m
+    weight:
+      value: 30.0
+      unit: kN
+    width:
+      value: 1.2
+      unit: m
+    friction:
+      value: 0.4
+      unit: '1'
+  expect:
+    warnings:
+    - lifts
+    - slides
+    - tips
+    - partial_contact
+    results:
+      uplift_ratio:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      sliding_ratio:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      tipping_ratio:
+        value: 0.947368421
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-9104-B1
+  title: Loose soil over the whole pile
+  kind: boundary
+  source: Only the weight holds.
+  inputs:
+    kind: pile
+    uplift:
+      value: 5.0
+      unit: kN
+    diameter:
+      value: 0.2
+      unit: m
+    layers:
+    - thickness:
+        value: 1.0
+        unit: m
+      side_resistance:
+        value: 40.0
+        unit: kPa
+      uplift_factor:
+        value: 0.7
+        unit: '1'
+    loose_depth:
+      value: 1.0
+      unit: m
+    weight:
+      value: 5.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      friction:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-9104-R1
+  title: Pile without layers
+  kind: reject
+  source: The friction is missing.
+  inputs:
+    kind: pile
+    uplift:
+      value: 5.0
+      unit: kN
+    diameter:
+      value: 0.2
+      unit: m
+  expect_error: missing_input
+- id: C-9104-R2
+  title: Sliding without a friction factor
+  kind: reject
+  source: A horizontal load needs it.
+  inputs:
+    kind: block
+    uplift:
+      value: 5.0
+      unit: kN
+    horizontal_load:
+      value: 5.0
+      unit: kN
+    weight:
+      value: 30.0
+      unit: kN
+    width:
+      value: 1.0
+      unit: m
+  expect_error: missing_input

@@ -1,0 +1,323 @@
+calculation: mechanical/C-6603
+cases:
+- id: C-6603-V1
+  title: Nine piles with the help of the cap
+  kind: hand_calculation
+  source: η_i = 3^0.495/2.65; η_r = 2.05; η_l = 6000·0.01·7.4·1.5²/(2·9·80); η_b = 0.3·1000/720.
+  inputs:
+    single_resistance:
+      value: 80.0
+      unit: kN
+    governed_by: movement
+    rows_along:
+      value: 3.0
+      unit: '1'
+    piles_across:
+      value: 3.0
+      unit: '1'
+    spacing:
+      value: 2.4
+      unit: m
+    pile_size:
+      value: 0.8
+      unit: m
+    reduced_depth:
+      value: 5.0
+      unit: '1'
+    load_case: usual
+    cap_width:
+      value: 6.4
+      unit: m
+    cap_height:
+      value: 1.5
+      unit: m
+    soil_growth:
+      value: 6000.0
+      unit: kN/m**4
+    movement:
+      value: 10.0
+      unit: mm
+    cap_soil_load:
+      value: 1000.0
+      unit: kN
+    friction_factor:
+      value: 0.3
+      unit: '1'
+    load:
+      value: 1000.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      mutual_factor:
+        value: 0.650023634
+        unit: '1'
+        rel_tol: 1.0e-06
+      hold_factor:
+        value: 2.05
+        unit: '1'
+        rel_tol: 1.0e-06
+      front_factor:
+        value: 0.69375
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_factor:
+        value: 0.416666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      group_factor:
+        value: 2.44296512
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 195.437209
+        unit: kN
+        rel_tol: 1.0e-06
+      group_resistance:
+        value: 1758.93488
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 56.8525879
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6603-V2
+  title: Bored piles whose strength decides
+  kind: hand_calculation
+  source: 'αh = 3.25 lies between 1.82 and 2.00: 1.91.'
+  inputs:
+    single_resistance:
+      value: 120.0
+      unit: kN
+    governed_by: strength
+    rows_along:
+      value: 2.0
+      unit: '1'
+    piles_across:
+      value: 4.0
+      unit: '1'
+    spacing:
+      value: 4.0
+      unit: m
+    pile_size:
+      value: 1.0
+      unit: m
+    reduced_depth:
+      value: 3.25
+      unit: '1'
+    load_case: usual
+    cap_width:
+      value: 0.0
+      unit: m
+    cap_height:
+      value: 0.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      hold_factor:
+        value: 1.91
+        unit: '1'
+        rel_tol: 1.0e-06
+      mutual_factor:
+        value: 0.779968831
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 178.768856
+        unit: kN
+        rel_tol: 1.0e-06
+      front_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: C-6603-V3
+  title: Earthquake
+  kind: hand_calculation
+  source: 's_a/d = 3: no friction below the cap.'
+  inputs:
+    single_resistance:
+      value: 80.0
+      unit: kN
+    governed_by: movement
+    rows_along:
+      value: 3.0
+      unit: '1'
+    piles_across:
+      value: 3.0
+      unit: '1'
+    spacing:
+      value: 2.4
+      unit: m
+    pile_size:
+      value: 0.8
+      unit: m
+    reduced_depth:
+      value: 5.0
+      unit: '1'
+    load_case: earthquake
+    cap_width:
+      value: 6.4
+      unit: m
+    cap_height:
+      value: 1.5
+      unit: m
+    soil_growth:
+      value: 6000.0
+      unit: kN/m**4
+    cap_soil_load:
+      value: 1000.0
+      unit: kN
+  expect:
+    warnings:
+    - no_base_friction
+    results:
+      base_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      group_factor:
+        value: 1.74879845
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6603-B1
+  title: Wide spacing in an earthquake
+  kind: boundary
+  source: 's_a/d = 7: the friction counts; η_i of two piles stays at 1.'
+  inputs:
+    single_resistance:
+      value: 80.0
+      unit: kN
+    governed_by: movement
+    rows_along:
+      value: 1.0
+      unit: '1'
+    piles_across:
+      value: 2.0
+      unit: '1'
+    spacing:
+      value: 5.6
+      unit: m
+    pile_size:
+      value: 0.8
+      unit: m
+    reduced_depth:
+      value: 5.0
+      unit: '1'
+    load_case: earthquake
+    cap_width:
+      value: 6.4
+      unit: m
+    cap_height:
+      value: 1.5
+      unit: m
+    cap_soil_load:
+      value: 400.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      base_factor:
+        value: 0.625
+        unit: '1'
+        rel_tol: 1.0e-06
+      mutual_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6603-R1
+  title: Short stiff pile
+  kind: reject
+  source: αh = 2.
+  inputs:
+    single_resistance:
+      value: 80.0
+      unit: kN
+    governed_by: movement
+    rows_along:
+      value: 3.0
+      unit: '1'
+    piles_across:
+      value: 3.0
+      unit: '1'
+    spacing:
+      value: 2.4
+      unit: m
+    pile_size:
+      value: 0.8
+      unit: m
+    reduced_depth:
+      value: 2.0
+      unit: '1'
+    load_case: usual
+    cap_width:
+      value: 6.4
+      unit: m
+    cap_height:
+      value: 1.5
+      unit: m
+  expect_error: out_of_scope
+- id: C-6603-R2
+  title: One pile
+  kind: reject
+  source: No group.
+  inputs:
+    single_resistance:
+      value: 80.0
+      unit: kN
+    governed_by: movement
+    rows_along:
+      value: 1.0
+      unit: '1'
+    piles_across:
+      value: 1.0
+      unit: '1'
+    spacing:
+      value: 2.4
+      unit: m
+    pile_size:
+      value: 0.8
+      unit: m
+    reduced_depth:
+      value: 5.0
+      unit: '1'
+    load_case: usual
+    cap_width:
+      value: 6.4
+      unit: m
+    cap_height:
+      value: 1.5
+      unit: m
+  expect_error: out_of_scope
+- id: C-6603-R3
+  title: Piles overlap
+  kind: reject
+  source: Spacing 0.8 m.
+  inputs:
+    single_resistance:
+      value: 80.0
+      unit: kN
+    governed_by: movement
+    rows_along:
+      value: 3.0
+      unit: '1'
+    piles_across:
+      value: 3.0
+      unit: '1'
+    spacing:
+      value: 0.8
+      unit: m
+    pile_size:
+      value: 0.8
+      unit: m
+    reduced_depth:
+      value: 5.0
+      unit: '1'
+    load_case: usual
+    cap_width:
+      value: 6.4
+      unit: m
+    cap_height:
+      value: 1.5
+      unit: m
+  expect_error: invalid_value

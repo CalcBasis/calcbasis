@@ -1,0 +1,229 @@
+calculation: mechanical/C-9303
+cases:
+- id: C-9303-V1
+  title: Column in two layers
+  kind: hand_calculation
+  source: R_a = 0.4π·260 + 800·0.04π = 136π; f = 4·0.9·3400 kPa.
+  inputs:
+    diameter:
+      value: 0.4
+      unit: m
+    layers:
+    - thickness:
+        value: 4.0
+        unit: m
+      shaft_resistance:
+        value: 20.0
+        unit: kPa
+    - thickness:
+        value: 6.0
+        unit: m
+      shaft_resistance:
+        value: 30.0
+        unit: kPa
+    tip_resistance:
+      value: 800.0
+      unit: kPa
+    column_factor:
+      value: 0.9
+      unit: '1'
+    cube_strength:
+      value: 15.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      column_capacity:
+        value: 427.256601
+        unit: kN
+        rel_tol: 1.0e-06
+      shaft_part:
+        value: 326.725636
+        unit: kN
+        rel_tol: 1.0e-06
+      tip_part:
+        value: 100.530965
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_strength:
+        value: 12.24
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 81.6
+        unit: percent
+        rel_tol: 1.0e-06
+      capacity_from_strength:
+        value: 523.598776
+        unit: kN
+        rel_tol: 1.0e-06
+      column_length:
+        value: 10.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-9303-V2
+  title: With the gain from the depth
+  kind: hand_calculation
+  source: k_d = 1 + 18·2/360 = 1.1.
+  inputs:
+    diameter:
+      value: 0.4
+      unit: m
+    layers:
+    - thickness:
+        value: 4.0
+        unit: m
+      shaft_resistance:
+        value: 20.0
+        unit: kPa
+    - thickness:
+        value: 6.0
+        unit: m
+      shaft_resistance:
+        value: 30.0
+        unit: kPa
+    tip_resistance:
+      value: 800.0
+      unit: kPa
+    column_factor:
+      value: 0.9
+      unit: '1'
+    depth:
+      value: 2.5
+      unit: m
+    soil_unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    corrected_capacity:
+      value: 360.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      depth_increase:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_strength:
+        value: 13.464
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: C-9303-B1
+  title: Tip that does not count
+  kind: boundary
+  source: Only the shaft carries.
+  inputs:
+    diameter:
+      value: 0.5
+      unit: m
+    layers:
+    - thickness:
+        value: 8.0
+        unit: m
+      shaft_resistance:
+        value: 12.0
+        unit: kPa
+    tip_resistance:
+      value: 100.0
+      unit: kPa
+    tip_factor:
+      value: 0.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      column_capacity:
+        value: 150.796447
+        unit: kN
+        rel_tol: 1.0e-06
+      tip_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      needed_strength:
+        value: 3.072
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: C-9303-B2
+  title: Weak mix
+  kind: boundary
+  source: It needs 13.6 MPa.
+  inputs:
+    diameter:
+      value: 0.4
+      unit: m
+    layers:
+    - thickness:
+        value: 4.0
+        unit: m
+      shaft_resistance:
+        value: 20.0
+        unit: kPa
+    - thickness:
+        value: 6.0
+        unit: m
+      shaft_resistance:
+        value: 30.0
+        unit: kPa
+    tip_resistance:
+      value: 800.0
+      unit: kPa
+    cube_strength:
+      value: 10.0
+      unit: MPa
+  expect:
+    warnings:
+    - weak_column
+    results:
+      needed_strength:
+        value: 13.6
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 136.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-9303-R1
+  title: Depth without the capacity of the ground
+  kind: reject
+  source: corrected_capacity is missing.
+  inputs:
+    diameter:
+      value: 0.4
+      unit: m
+    layers:
+    - thickness:
+        value: 4.0
+        unit: m
+      shaft_resistance:
+        value: 20.0
+        unit: kPa
+    tip_resistance:
+      value: 800.0
+      unit: kPa
+    depth:
+      value: 2.5
+      unit: m
+    soil_unit_weight:
+      value: 18.0
+      unit: kN/m**3
+  expect_error: missing_input
+- id: C-9303-R2
+  title: No resistance at all
+  kind: reject
+  source: Shaft and tip are zero.
+  inputs:
+    diameter:
+      value: 0.4
+      unit: m
+    layers:
+    - thickness:
+        value: 4.0
+        unit: m
+      shaft_resistance:
+        value: 0.0
+        unit: kPa
+    tip_resistance:
+      value: 0.0
+      unit: kPa
+  expect_error: invalid_value

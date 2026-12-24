@@ -1,0 +1,414 @@
+calculation: mechanical/C-6405
+cases:
+- id: C-6405-V1
+  title: One bulb in clay
+  kind: hand_calculation
+  source: 'D 0.3 m, bulb 0.75 m: tip 9·70·0.0707, bulb 9·60·0.3711, stem 0.5·40·π·0.3·3.5 kN; divided by 2.5, and
+    by 3 without the tip.'
+  inputs:
+    soil: clay
+    stem_diameter:
+      value: 0.3
+      unit: m
+    bulb_diameter:
+      value: 0.75
+      unit: m
+    bulb_count:
+      value: 1.0
+      unit: '1'
+    pile_length:
+      value: 3.5
+      unit: m
+    first_bulb_depth:
+      value: 3.0
+      unit: m
+    cohesion_tip:
+      value: 70.0
+      unit: kPa
+    cohesion_bulbs:
+      value: 60.0
+      unit: kPa
+    cohesion_stem:
+      value: 40.0
+      unit: kPa
+    load:
+      value: 100.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      tip_part:
+        value: 44.5320759
+        unit: kN
+        rel_tol: 1.0e-06
+      bulb_part:
+        value: 200.394341
+        unit: kN
+        rel_tol: 1.0e-06
+      stem_part:
+        value: 65.9734457
+        unit: kN
+        rel_tol: 1.0e-06
+      bulb_shaft:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      safe_load:
+        value: 124.359945
+        unit: kN
+        rel_tol: 1.0e-06
+      safe_uplift:
+        value: 88.7892624
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 80.4117434
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6405-V2
+  title: Two bulbs in clay
+  kind: hand_calculation
+  source: 'Bulbs at 3 and 4 m: the cylinder between them carries 60·π·0.75·1 kN, the stem 3.5 m.'
+  inputs:
+    soil: clay
+    stem_diameter:
+      value: 0.3
+      unit: m
+    bulb_diameter:
+      value: 0.75
+      unit: m
+    bulb_count:
+      value: 2.0
+      unit: '1'
+    pile_length:
+      value: 4.5
+      unit: m
+    first_bulb_depth:
+      value: 3.0
+      unit: m
+    bulb_spacing:
+      value: 1.0
+      unit: m
+    cohesion_tip:
+      value: 70.0
+      unit: kPa
+    cohesion_bulbs:
+      value: 60.0
+      unit: kPa
+    cohesion_stem:
+      value: 40.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      bulb_shaft:
+        value: 141.371669
+        unit: kN
+        rel_tol: 1.0e-06
+      stem_part:
+        value: 65.9734457
+        unit: kN
+        rel_tol: 1.0e-06
+      ultimate_load:
+        value: 452.271532
+        unit: kN
+        rel_tol: 1.0e-06
+      last_bulb_depth:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-6405-V3
+  title: One bulb in sand of 30°
+  kind: hand_calculation
+  source: N_q 29.6 from Figure 2 (near the line of 30), N_γ 22.4; the friction is the integral of 1.75·γ·z·tan 30°
+    over the stem.
+  inputs:
+    soil: sand
+    stem_diameter:
+      value: 0.3
+      unit: m
+    bulb_diameter:
+      value: 0.75
+      unit: m
+    bulb_count:
+      value: 1.0
+      unit: '1'
+    pile_length:
+      value: 3.5
+      unit: m
+    first_bulb_depth:
+      value: 3.0
+      unit: m
+    friction_angle:
+      value: 30.0
+      unit: deg
+    unit_weight:
+      value: 17.0
+      unit: kN/m**3
+    uplift_load:
+      value: 100.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      n_q:
+        value: 29.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      n_gamma:
+        value: 22.4024863
+        unit: '1'
+        rel_tol: 1.0e-06
+      tip_part:
+        value: 128.529915
+        unit: kN
+        rel_tol: 1.0e-06
+      bulb_part:
+        value: 613.212567
+        unit: kN
+        rel_tol: 1.0e-06
+      stem_part:
+        value: 99.1524759
+        unit: kN
+        rel_tol: 1.0e-06
+      safe_uplift:
+        value: 237.455014
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6405-V4
+  title: Compaction pile with two bulbs of twice the stem
+  kind: hand_calculation
+  source: φ_1 = (30 + 40)/2 = 35°, K = 3 and a factor of 2.25.
+  inputs:
+    soil: sand
+    compaction_pile: 'yes'
+    stem_diameter:
+      value: 0.3
+      unit: m
+    bulb_diameter:
+      value: 0.6
+      unit: m
+    bulb_count:
+      value: 2.0
+      unit: '1'
+    pile_length:
+      value: 4.0
+      unit: m
+    first_bulb_depth:
+      value: 2.5
+      unit: m
+    bulb_spacing:
+      value: 0.8
+      unit: m
+    friction_angle:
+      value: 30.0
+      unit: deg
+    unit_weight:
+      value: 17.0
+      unit: kN/m**3
+  expect:
+    no_warnings: true
+    results:
+      used_angle:
+        value: 35.0
+        unit: deg
+        rel_tol: 1.0e-06
+      stem_part:
+        value: 191.168539
+        unit: kN
+        rel_tol: 1.0e-06
+      ultimate_load:
+        value: 1833.78389
+        unit: kN
+        rel_tol: 1.0e-06
+      safe_load:
+        value: 815.01506
+        unit: kN
+        rel_tol: 1.0e-06
+      used_safety_factor:
+        value: 2.25
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6405-B1
+  title: Bulbs just 1.5 diameters apart
+  kind: boundary
+  source: The largest spacing of the formula; own safety factor of 3.
+  inputs:
+    soil: clay
+    stem_diameter:
+      value: 0.3
+      unit: m
+    bulb_diameter:
+      value: 0.75
+      unit: m
+    bulb_count:
+      value: 2.0
+      unit: '1'
+    pile_length:
+      value: 4.5
+      unit: m
+    first_bulb_depth:
+      value: 3.0
+      unit: m
+    bulb_spacing:
+      value: 1.125
+      unit: m
+    cohesion_tip:
+      value: 70.0
+      unit: kPa
+    cohesion_bulbs:
+      value: 60.0
+      unit: kPa
+    cohesion_stem:
+      value: 0.0
+      unit: kPa
+    safety_factor:
+      value: 3.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      safe_load:
+        value: 134.656515
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6405-W1
+  title: Three bulbs, wide, and overloaded
+  kind: boundary
+  source: More than two bulbs, 3.33 stem diameters wide; 900 kN of load.
+  inputs:
+    soil: clay
+    stem_diameter:
+      value: 0.3
+      unit: m
+    bulb_diameter:
+      value: 1.0
+      unit: m
+    bulb_count:
+      value: 3.0
+      unit: '1'
+    pile_length:
+      value: 7.0
+      unit: m
+    first_bulb_depth:
+      value: 3.0
+      unit: m
+    bulb_spacing:
+      value: 1.5
+      unit: m
+    cohesion_tip:
+      value: 70.0
+      unit: kPa
+    cohesion_bulbs:
+      value: 60.0
+      unit: kPa
+    cohesion_stem:
+      value: 40.0
+      unit: kPa
+    load:
+      value: 900.0
+      unit: kN
+    uplift_load:
+      value: 900.0
+      unit: kN
+  expect:
+    warnings:
+    - many_bulbs
+    - bulb_size
+    - overloaded
+    - pulled_out
+    results:
+      bulb_shaft:
+        value: 565.486678
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6405-R1
+  title: Bulbs too far apart
+  kind: reject
+  source: 2 m for bulbs of 0.75 m.
+  inputs:
+    soil: clay
+    stem_diameter:
+      value: 0.3
+      unit: m
+    bulb_diameter:
+      value: 0.75
+      unit: m
+    bulb_count:
+      value: 2.0
+      unit: '1'
+    pile_length:
+      value: 6.0
+      unit: m
+    first_bulb_depth:
+      value: 3.0
+      unit: m
+    bulb_spacing:
+      value: 2.0
+      unit: m
+    cohesion_tip:
+      value: 70.0
+      unit: kPa
+    cohesion_bulbs:
+      value: 60.0
+      unit: kPa
+    cohesion_stem:
+      value: 40.0
+      unit: kPa
+  expect_error: out_of_scope
+- id: C-6405-R2
+  title: Very dense sand
+  kind: reject
+  source: 46° is outside the chart.
+  inputs:
+    soil: sand
+    stem_diameter:
+      value: 0.3
+      unit: m
+    bulb_diameter:
+      value: 0.75
+      unit: m
+    bulb_count:
+      value: 1.0
+      unit: '1'
+    pile_length:
+      value: 3.5
+      unit: m
+    first_bulb_depth:
+      value: 3.0
+      unit: m
+    friction_angle:
+      value: 46.0
+      unit: deg
+    unit_weight:
+      value: 17.0
+      unit: kN/m**3
+  expect_error: out_of_scope
+- id: C-6405-R3
+  title: Clay without cohesion of the stem
+  kind: reject
+  source: All three values are needed.
+  inputs:
+    soil: clay
+    stem_diameter:
+      value: 0.3
+      unit: m
+    bulb_diameter:
+      value: 0.75
+      unit: m
+    bulb_count:
+      value: 1.0
+      unit: '1'
+    pile_length:
+      value: 3.5
+      unit: m
+    first_bulb_depth:
+      value: 3.0
+      unit: m
+    cohesion_tip:
+      value: 70.0
+      unit: kPa
+    cohesion_bulbs:
+      value: 60.0
+      unit: kPa
+  expect_error: missing_input

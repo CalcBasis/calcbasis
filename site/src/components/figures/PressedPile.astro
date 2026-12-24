@@ -1,0 +1,15 @@
+---
+/** Pile that a press pushes through an old footing, section. Slots: P, W, Ta, d, ls, h, L. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 350" role="img" aria-label="A press above an old footing pushes a pile into the ground, piece by piece. Anchors hold the press down.">
+  <Defs />
+  <rect x="10" y="170" width="420" height="170" fill="#efe6d5" /><path d="M10 170 H430" fill="none" stroke="#5c4a1e" stroke-width="2" /><rect x="300" y="20" width="60" height="150" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="70" y="170" width="320" height="50" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="146" y="170" width="48" height="50" fill="#ffffff" stroke="#3a4a52" stroke-width="1.6" />
+  <rect x="158" y="112" width="24" height="72" fill="#cfd6d9" stroke="#3a4a52" stroke-width="1.6" /><rect x="158" y="184" width="24" height="72" fill="#cfd6d9" stroke="#3a4a52" stroke-width="1.6" /><rect x="158" y="256" width="24" height="72" fill="#cfd6d9" stroke="#3a4a52" stroke-width="1.6" /><rect x="152" y="74" width="36" height="38" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /><rect x="104" y="60" width="132" height="14" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /><path d="M116 60 V206 M224 60 V206" stroke="#14232b" stroke-width="5" />
+  {l.P && <line x1="170" y1="118" x2="170" y2="164" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}{l.Ta && <g><line x1="116" y1="54" x2="116" y2="24" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="224" y1="54" x2="224" y2="24" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}{l.W && <line x1="330" y1="36" x2="330" y2="96" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.ls && <g><line x1="140" y1="258" x2="140" y2="326" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M132 256 H156 M132 328 H156" /></g>}{l.h && <g><path d="M394 170 H418 M394 220 H418" /><line x1="408" y1="172" x2="408" y2="218" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.d && <g><path d="M158 332 V346 M182 332 V346" stroke="none" /><path d="M200 300 H184" marker-end="url(#ah)" /><path d="M120 300 H156" stroke="none" /></g>}</g>
+  <g class="sym"><Sym s={l.ls} x={122} y={296} /><Sym s={l.h} x={412} y={200} /><Sym s={l.d} x={210} y={304} /></g><g class="sym load"><Sym s={l.P} x={236} y={144} /><Sym s={l.Ta} x={92} y={40} /><Sym s={l.W} x={338} y={70} /></g>
+</svg>

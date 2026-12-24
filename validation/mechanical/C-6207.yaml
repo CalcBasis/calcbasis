@@ -1,0 +1,379 @@
+calculation: mechanical/C-6207
+cases:
+- id: C-6207-V1
+  title: Nine piles in soft clay
+  kind: hand_calculation
+  source: 's/b = 3: 0.65 + 0.35·0.5/3.5 = 0.70. Block 2·12·4.8·30 + 5.76·40·9 = 3456 + 2073.6 kN.'
+  inputs:
+    soil: clay
+    pile_resistance:
+      value: 500.0
+      unit: kN
+    pile_count:
+      value: 9.0
+      unit: '1'
+    pile_size:
+      value: 0.4
+      unit: m
+    spacing:
+      value: 1.2
+      unit: m
+    side_strength:
+      value: 30.0
+      unit: kPa
+    base_strength:
+      value: 40.0
+      unit: kPa
+    group_width:
+      value: 2.4
+      unit: m
+    group_length:
+      value: 2.4
+      unit: m
+    pile_length:
+      value: 12.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      efficiency:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      sum_of_piles:
+        value: 3150.0
+        unit: kN
+        rel_tol: 1.0e-06
+      block_side:
+        value: 3456.0
+        unit: kN
+        rel_tol: 1.0e-06
+      block_base:
+        value: 2073.6
+        unit: kN
+        rel_tol: 1.0e-06
+      bearing_factor:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      group_resistance:
+        value: 3150.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6207-V2
+  title: 'Short piles below a wide cap: the block governs'
+  kind: hand_calculation
+  source: N_c = 5·(1 + 6/30)·(1 + 6/45) = 6.8; 2·6·15·25 + 54·25·6.8 = 13680 kN.
+  inputs:
+    soil: clay
+    pile_resistance:
+      value: 700.0
+      unit: kN
+    pile_count:
+      value: 49.0
+      unit: '1'
+    pile_size:
+      value: 0.35
+      unit: m
+    spacing:
+      value: 1.05
+      unit: m
+    cap_contact: 'yes'
+    side_strength:
+      value: 25.0
+      unit: kPa
+    base_strength:
+      value: 25.0
+      unit: kPa
+    group_width:
+      value: 6.0
+      unit: m
+    group_length:
+      value: 9.0
+      unit: m
+    pile_length:
+      value: 6.0
+      unit: m
+  expect:
+    warnings:
+    - block_governs
+    results:
+      efficiency:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bearing_factor:
+        value: 6.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      block_resistance:
+        value: 13680.0
+        unit: kN
+        rel_tol: 1.0e-06
+      group_resistance:
+        value: 13680.0
+        unit: kN
+        rel_tol: 1.0e-06
+      sum_of_piles:
+        value: 34300.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6207-V3
+  title: Sand
+  kind: hand_calculation
+  source: 16·900 kN, no block.
+  inputs:
+    soil: sand
+    pile_resistance:
+      value: 900.0
+      unit: kN
+    pile_count:
+      value: 16.0
+      unit: '1'
+    pile_size:
+      value: 0.4
+      unit: m
+    spacing:
+      value: 1.2
+      unit: m
+    safety_factor:
+      value: 2.5
+      unit: '1'
+    load:
+      value: 5000.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      group_resistance:
+        value: 14400.0
+        unit: kN
+        rel_tol: 1.0e-06
+      usable_resistance:
+        value: 5760.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 86.8055556
+        unit: percent
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6207-V4
+  title: Sand above weak clay
+  kind: hand_calculation
+  source: 2·8·(2.8 + 4)·45 + 2.8·4·30·N_c, N_c = 5·(1 + 8/14)·(1 + 2.8/20) = 8.957.
+  inputs:
+    soil: sand_over_clay
+    pile_resistance:
+      value: 800.0
+      unit: kN
+    pile_count:
+      value: 12.0
+      unit: '1'
+    pile_size:
+      value: 0.4
+      unit: m
+    spacing:
+      value: 1.2
+      unit: m
+    side_strength:
+      value: 45.0
+      unit: kPa
+    base_strength:
+      value: 30.0
+      unit: kPa
+    group_width:
+      value: 4.0
+      unit: m
+    group_length:
+      value: 2.8
+      unit: m
+    pile_length:
+      value: 8.0
+      unit: m
+  expect:
+    warnings:
+    - block_governs
+    results:
+      bearing_factor:
+        value: 8.95714286
+        unit: '1'
+        rel_tol: 1.0e-06
+      block_side:
+        value: 4896.0
+        unit: kN
+        rel_tol: 1.0e-06
+      block_base:
+        value: 3009.6
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6207-B1
+  title: Six pile sizes apart
+  kind: boundary
+  source: The efficiency reaches 1.
+  inputs:
+    soil: clay
+    pile_resistance:
+      value: 500.0
+      unit: kN
+    pile_count:
+      value: 4.0
+      unit: '1'
+    pile_size:
+      value: 0.4
+      unit: m
+    spacing:
+      value: 2.4
+      unit: m
+    side_strength:
+      value: 30.0
+      unit: kPa
+    base_strength:
+      value: 40.0
+      unit: kPa
+    group_width:
+      value: 2.8
+      unit: m
+    group_length:
+      value: 2.8
+      unit: m
+    pile_length:
+      value: 12.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      efficiency:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      spacing_ratio:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6207-B2
+  title: The least distance of 2.5 sizes
+  kind: boundary
+  source: The efficiency is 0.65.
+  inputs:
+    soil: clay
+    pile_resistance:
+      value: 500.0
+      unit: kN
+    pile_count:
+      value: 4.0
+      unit: '1'
+    pile_size:
+      value: 0.4
+      unit: m
+    spacing:
+      value: 1.0
+      unit: m
+    side_strength:
+      value: 30.0
+      unit: kPa
+    base_strength:
+      value: 40.0
+      unit: kPa
+    group_width:
+      value: 1.4
+      unit: m
+    group_length:
+      value: 1.4
+      unit: m
+    pile_length:
+      value: 12.0
+      unit: m
+  expect:
+    warnings:
+    - close_piles
+    results:
+      efficiency:
+        value: 0.65
+        unit: '1'
+        rel_tol: 1.0e-06
+      sum_of_piles:
+        value: 1300.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6207-B3
+  title: Clay of 100 kPa
+  kind: boundary
+  source: Above 95.8 kPa there is no reduction.
+  inputs:
+    soil: clay
+    pile_resistance:
+      value: 900.0
+      unit: kN
+    pile_count:
+      value: 9.0
+      unit: '1'
+    pile_size:
+      value: 0.4
+      unit: m
+    spacing:
+      value: 1.2
+      unit: m
+    side_strength:
+      value: 100.0
+      unit: kPa
+    base_strength:
+      value: 100.0
+      unit: kPa
+    group_width:
+      value: 2.8
+      unit: m
+    group_length:
+      value: 2.8
+      unit: m
+    pile_length:
+      value: 12.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      efficiency:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6207-R1
+  title: Piles two sizes apart
+  kind: reject
+  source: Less than 2.5.
+  inputs:
+    soil: sand
+    pile_resistance:
+      value: 900.0
+      unit: kN
+    pile_count:
+      value: 16.0
+      unit: '1'
+    pile_size:
+      value: 0.4
+      unit: m
+    spacing:
+      value: 0.8
+      unit: m
+  expect_error: out_of_scope
+- id: C-6207-R2
+  title: Clay without its strength
+  kind: reject
+  source: The block needs it.
+  inputs:
+    soil: clay
+    pile_resistance:
+      value: 900.0
+      unit: kN
+    pile_count:
+      value: 16.0
+      unit: '1'
+    pile_size:
+      value: 0.4
+      unit: m
+    spacing:
+      value: 1.2
+      unit: m
+  expect_error: missing_input

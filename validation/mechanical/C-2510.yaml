@@ -1,0 +1,257 @@
+calculation: mechanical/C-2510
+cases:
+- id: C-2510-V1
+  title: Strip on clay
+  kind: hand_calculation
+  source: N_max = 5.142·80/1.4·3; F = 0.24·18·3/80.
+  inputs:
+    soil: clay
+    width:
+      value: 3.0
+      unit: m
+    normal_force:
+      value: 300.0
+      unit: kN/m
+    shear_force:
+      value: 60.0
+      unit: kN/m
+    moment:
+      value: 80.0
+      unit: kN
+    unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    acceleration_ratio:
+      value: 0.2
+      unit: '1'
+    soil_factor:
+      value: 1.2
+      unit: '1'
+    undrained_strength:
+      value: 80.0
+      unit: kPa
+    material_factor:
+      value: 1.4
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      largest_capacity:
+        value: 881.415883
+        unit: kN/m
+        rel_tol: 1.0e-06
+      soil_inertia:
+        value: 0.162
+        unit: '1'
+        rel_tol: 1.0e-06
+      normal_limit:
+        value: 0.977205629
+        unit: '1'
+        rel_tol: 1.0e-06
+      interaction:
+        value: 0.174780551
+        unit: '1'
+        rel_tol: 1.0e-06
+      passes:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-2510-V2
+  title: Strip on dense sand
+  kind: hand_calculation
+  source: φ_d = atan(tan 36°/1.25); upward acceleration 0.09 g governs.
+  inputs:
+    soil: dense_sand
+    width:
+      value: 3.0
+      unit: m
+    normal_force:
+      value: 300.0
+      unit: kN/m
+    shear_force:
+      value: 40.0
+      unit: kN/m
+    moment:
+      value: 60.0
+      unit: kN
+    unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    acceleration_ratio:
+      value: 0.15
+      unit: '1'
+    soil_factor:
+      value: 1.2
+      unit: '1'
+    friction_angle:
+      value: 36.0
+      unit: deg
+    material_factor:
+      value: 1.25
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      largest_capacity:
+        value: 1521.14335
+        unit: kN/m
+        rel_tol: 1.0e-06
+      soil_inertia:
+        value: 0.309685932
+        unit: '1'
+        rel_tol: 1.0e-06
+      normal_limit:
+        value: 0.871446329
+        unit: '1'
+        rel_tol: 1.0e-06
+      interaction:
+        value: 0.565697446
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-2510-V3
+  title: Sensitive clay, moment only
+  kind: hand_calculation
+  source: γ_Rd = 1.15, inertia left out.
+  inputs:
+    soil: sensitive_clay
+    width:
+      value: 2.0
+      unit: m
+    normal_force:
+      value: 200.0
+      unit: kN/m
+    moment:
+      value: 90.0
+      unit: kN
+    unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    acceleration_ratio:
+      value: 0.2
+      unit: '1'
+    soil_factor:
+      value: 1.2
+      unit: '1'
+    undrained_strength:
+      value: 50.0
+      unit: kPa
+    material_factor:
+      value: 1.0
+      unit: '1'
+    neglect_inertia: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      interaction:
+        value: 0.56723125
+        unit: '1'
+        rel_tol: 1.0e-06
+      soil_inertia:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      normal_limit:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      passes:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-2510-B1
+  title: Vertical force above the capacity
+  kind: boundary
+  source: 600 kN/m on 514 kN/m.
+  inputs:
+    soil: clay
+    width:
+      value: 2.0
+      unit: m
+    normal_force:
+      value: 600.0
+      unit: kN/m
+    unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    acceleration_ratio:
+      value: 0.0
+      unit: '1'
+    soil_factor:
+      value: 1.0
+      unit: '1'
+    undrained_strength:
+      value: 50.0
+      unit: kPa
+    material_factor:
+      value: 1.0
+      unit: '1'
+  expect:
+    warnings:
+    - fails
+    results:
+      passes:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      largest_capacity:
+        value: 514.159265
+        unit: kN/m
+        rel_tol: 1.0e-06
+      normal_ratio:
+        value: 1.16695359
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-2510-R1
+  title: Sand inertia left out too early
+  kind: reject
+  source: a_g·S = 0.18 g.
+  inputs:
+    soil: dense_sand
+    width:
+      value: 3.0
+      unit: m
+    normal_force:
+      value: 300.0
+      unit: kN/m
+    unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    acceleration_ratio:
+      value: 0.15
+      unit: '1'
+    soil_factor:
+      value: 1.2
+      unit: '1'
+    friction_angle:
+      value: 36.0
+      unit: deg
+    material_factor:
+      value: 1.25
+      unit: '1'
+    neglect_inertia: 'yes'
+  expect_error: out_of_scope
+- id: C-2510-R2
+  title: Clay without strength
+  kind: reject
+  source: undrained_strength is missing.
+  inputs:
+    soil: clay
+    width:
+      value: 3.0
+      unit: m
+    normal_force:
+      value: 300.0
+      unit: kN/m
+    unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    acceleration_ratio:
+      value: 0.15
+      unit: '1'
+    soil_factor:
+      value: 1.2
+      unit: '1'
+    material_factor:
+      value: 1.25
+      unit: '1'
+  expect_error: missing_input

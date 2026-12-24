@@ -1,0 +1,196 @@
+calculation: mechanical/C-2210
+cases:
+- id: C-2210-V1
+  title: Footing on sand, SPT
+  kind: hand_calculation
+  source: 3000/(2·3) = 500 kPa; 0.45·1500 = 675 kPa.
+  inputs:
+    vertical_load:
+      value: 3000.0
+      unit: kN
+    effective_width:
+      value: 2.0
+      unit: m
+    effective_length:
+      value: 3.0
+      unit: m
+    nominal_bearing_resistance:
+      value: 1500.0
+      unit: kPa
+    bearing_method: sand_spt
+  expect:
+    no_warnings: true
+    results:
+      pressure:
+        value: 500.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      factored_bearing_resistance:
+        value: 675.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      bearing_utilization:
+        value: 74.0740741
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-2210-V2
+  title: With sliding, cast on sand
+  kind: hand_calculation
+  source: 0.80·1200 + 0.50·200 = 1060 kN.
+  inputs:
+    vertical_load:
+      value: 3000.0
+      unit: kN
+    effective_width:
+      value: 2.0
+      unit: m
+    effective_length:
+      value: 3.0
+      unit: m
+    nominal_bearing_resistance:
+      value: 1500.0
+      unit: kPa
+    bearing_method: sand_angle_from_cpt
+    horizontal_load:
+      value: 500.0
+      unit: kN
+    nominal_sliding_resistance:
+      value: 1200.0
+      unit: kN
+    sliding_method: cast_on_sand
+    nominal_passive_resistance:
+      value: 200.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      factored_sliding_resistance:
+        value: 1060.0
+        unit: kN
+        rel_tol: 1.0e-06
+      sliding_utilization:
+        value: 47.1698113
+        unit: percent
+        rel_tol: 1.0e-06
+      bearing_factor:
+        value: 0.45
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-2210-V3
+  title: Clay that slides
+  kind: hand_calculation
+  source: 0.85·400 = 340 kN.
+  inputs:
+    vertical_load:
+      value: 1000.0
+      unit: kN
+    effective_width:
+      value: 2.0
+      unit: m
+    effective_length:
+      value: 3.0
+      unit: m
+    nominal_bearing_resistance:
+      value: 400.0
+      unit: kPa
+    bearing_method: clay_laboratory
+    horizontal_load:
+      value: 350.0
+      unit: kN
+    nominal_sliding_resistance:
+      value: 400.0
+      unit: kN
+    sliding_method: clay_laboratory
+  expect:
+    warnings:
+    - footing_slides
+    results:
+      factored_sliding_resistance:
+        value: 340.0
+        unit: kN
+        rel_tol: 1.0e-06
+      factored_bearing_resistance:
+        value: 240.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-2210-B1
+  title: Earthquake
+  kind: boundary
+  source: All factors are 1.
+  inputs:
+    limit_state: extreme
+    vertical_load:
+      value: 3000.0
+      unit: kN
+    effective_width:
+      value: 2.0
+      unit: m
+    effective_length:
+      value: 3.0
+      unit: m
+    nominal_bearing_resistance:
+      value: 500.0
+      unit: kPa
+    bearing_method: sand_spt
+    horizontal_load:
+      value: 500.0
+      unit: kN
+    nominal_sliding_resistance:
+      value: 400.0
+      unit: kN
+    sliding_method: precast_on_sand
+    nominal_passive_resistance:
+      value: 100.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      bearing_utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      sliding_utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-2210-R1
+  title: Horizontal load without a resistance
+  kind: reject
+  source: Both sliding inputs are needed.
+  inputs:
+    vertical_load:
+      value: 3000.0
+      unit: kN
+    effective_width:
+      value: 2.0
+      unit: m
+    effective_length:
+      value: 3.0
+      unit: m
+    nominal_bearing_resistance:
+      value: 1500.0
+      unit: kPa
+    bearing_method: sand_spt
+    horizontal_load:
+      value: 100.0
+      unit: kN
+  expect_error: missing_input
+- id: C-2210-R2
+  title: No width
+  kind: reject
+  source: The width must be positive.
+  inputs:
+    vertical_load:
+      value: 3000.0
+      unit: kN
+    effective_width:
+      value: 0.0
+      unit: m
+    effective_length:
+      value: 3.0
+      unit: m
+    nominal_bearing_resistance:
+      value: 1500.0
+      unit: kPa
+    bearing_method: sand_spt
+  expect_error: out_of_scope

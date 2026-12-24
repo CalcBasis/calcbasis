@@ -1,0 +1,275 @@
+calculation: mechanical/C-6708
+cases:
+- id: C-6708-V1
+  title: 'Worked example 4: pile no. 65, E0 = 31.68 MPa'
+  kind: published
+  source: 'Explanation of JGJ/T 225, 6.2.6: a = 1.2 m, I_ρ = 0.625 at 12.01/1.2 = 10, q = 451.3 kPa: 10.68 mm.'
+  inputs:
+    shaft_diameter:
+      value: 1.2
+      unit: m
+    base_diameter:
+      value: 2.4
+      unit: m
+    shaft_length:
+      value: 11.0
+      unit: m
+    depth:
+      value: 12.01
+      unit: m
+    base_pressure:
+      value: 451.3
+      unit: kPa
+    concrete_modulus:
+      value: 31500.0
+      unit: MPa
+    deformation_modulus:
+      value: 31.68
+      unit: MPa
+  expect:
+    warnings:
+    - no_shortening
+    results:
+      base_settlement:
+        value: 10.68
+        unit: mm
+        rel_tol: 0.002
+      influence_factor:
+        value: 0.625
+        unit: '1'
+        rel_tol: 0.001
+- id: C-6708-V2
+  title: 'Worked example 1: loess, Es = 11.2 MPa'
+  kind: published
+  source: 'The same: a = 1.6 m, q = 485.8 kPa, 30.8 mm. The example rounds β_0 to 1.42 and I_ρ to 0.63; the table
+    gives 1.45.'
+  inputs:
+    shaft_diameter:
+      value: 1.2
+      unit: m
+    base_diameter:
+      value: 3.2
+      unit: m
+    shaft_length:
+      value: 13.0
+      unit: m
+    depth:
+      value: 15.5
+      unit: m
+    base_pressure:
+      value: 485.8
+      unit: kPa
+    concrete_modulus:
+      value: 30000.0
+      unit: MPa
+    compression_modulus:
+      value: 11.2
+      unit: MPa
+  expect:
+    warnings:
+    - no_shortening
+    results:
+      base_settlement:
+        value: 30.8
+        unit: mm
+        rel_tol: 0.03
+      influence_factor:
+        value: 0.63
+        unit: '1'
+        rel_tol: 0.01
+- id: C-6708-V3
+  title: Pile with shaft load and shortening
+  kind: hand_calculation
+  source: p_b = (6400 − π·40·15)/π − 18·17; s_1 = 5000·15/(30000·0.7854); depth over radius 17, so I_ρ = 0.565;
+    E_0 = 1.87·15 MPa.
+  inputs:
+    shaft_diameter:
+      value: 1.0
+      unit: m
+    base_diameter:
+      value: 2.0
+      unit: m
+    shaft_length:
+      value: 15.0
+      unit: m
+    depth:
+      value: 17.0
+      unit: m
+    load:
+      value: 6000.0
+      unit: kN
+    pile_weight:
+      value: 400.0
+      unit: kN
+    side_resistance:
+      value: 40.0
+      unit: kPa
+    soil_unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    added_load:
+      value: 5000.0
+      unit: kN
+    concrete_modulus:
+      value: 30000.0
+      unit: MPa
+    compression_modulus:
+      value: 15.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      pressure:
+        value: 1131.18327
+        unit: kPa
+        rel_tol: 1.0e-06
+      shaft_shortening:
+        value: 3.18309886
+        unit: mm
+        rel_tol: 1.0e-06
+      soil_modulus:
+        value: 28.05
+        unit: MPa
+        rel_tol: 1.0e-06
+      base_settlement:
+        value: 22.784975
+        unit: mm
+        rel_tol: 1.0e-06
+      settlement:
+        value: 25.9680739
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-6708-B1
+  title: Shallow limit of the table
+  kind: boundary
+  source: 'Depth of two radii: I_ρ = 0.837; 2·0.837·200/(2·20).'
+  inputs:
+    shaft_diameter:
+      value: 1.0
+      unit: m
+    base_diameter:
+      value: 2.0
+      unit: m
+    shaft_length:
+      value: 1.0
+      unit: m
+    depth:
+      value: 2.0
+      unit: m
+    base_pressure:
+      value: 200.0
+      unit: kPa
+    added_load:
+      value: 1000.0
+      unit: kN
+    concrete_modulus:
+      value: 30000.0
+      unit: MPa
+    deformation_modulus:
+      value: 20.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      influence_factor:
+        value: 0.837
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_settlement:
+        value: 8.37
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-6708-W1
+  title: Side carries all
+  kind: boundary
+  source: The side takes more than the load.
+  inputs:
+    shaft_diameter:
+      value: 1.0
+      unit: m
+    base_diameter:
+      value: 1.5
+      unit: m
+    shaft_length:
+      value: 20.0
+      unit: m
+    depth:
+      value: 21.0
+      unit: m
+    load:
+      value: 1500.0
+      unit: kN
+    side_resistance:
+      value: 60.0
+      unit: kPa
+    soil_unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    added_load:
+      value: 1500.0
+      unit: kN
+    concrete_modulus:
+      value: 30000.0
+      unit: MPa
+    deformation_modulus:
+      value: 20.0
+      unit: MPa
+  expect:
+    warnings:
+    - no_base_load
+    results:
+      base_settlement:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: C-6708-R1
+  title: Soft soil below the base
+  kind: reject
+  source: The table starts at 10 MPa.
+  inputs:
+    shaft_diameter:
+      value: 1.0
+      unit: m
+    base_diameter:
+      value: 2.0
+      unit: m
+    shaft_length:
+      value: 10.0
+      unit: m
+    depth:
+      value: 12.0
+      unit: m
+    base_pressure:
+      value: 200.0
+      unit: kPa
+    concrete_modulus:
+      value: 30000.0
+      unit: MPa
+    compression_modulus:
+      value: 6.0
+      unit: MPa
+  expect_error: out_of_scope
+- id: C-6708-R2
+  title: No stiffness
+  kind: reject
+  source: One of the two moduli is needed.
+  inputs:
+    shaft_diameter:
+      value: 1.0
+      unit: m
+    base_diameter:
+      value: 2.0
+      unit: m
+    shaft_length:
+      value: 10.0
+      unit: m
+    depth:
+      value: 12.0
+      unit: m
+    base_pressure:
+      value: 200.0
+      unit: kPa
+    concrete_modulus:
+      value: 30000.0
+      unit: MPa
+  expect_error: missing_input

@@ -1,0 +1,221 @@
+calculation: mechanical/C-8606
+cases:
+- id: C-8606-V1
+  title: Round plate on a 200 mm slab
+  kind: cross_check
+  source: Hankel integral of the plate equation, by Simpson's rule.
+  inputs:
+    leg_load:
+      value: 30.0
+      unit: kN
+    plate_diameter:
+      value: 300.0
+      unit: mm
+    thickness:
+      value: 200.0
+      unit: mm
+    concrete: C30
+    subgrade_modulus:
+      value: 40000.0
+      unit: kN/m**3
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 6.74088623
+        unit: kN*m/m
+        rel_tol: 0.002
+      moment_strength:
+        value: 8.12716667
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      neighbour_moment:
+        value: 0.0
+        unit: kN*m/m
+        abs_tol: 1.0e-09
+      punching_strength:
+        value: 172.960384
+        unit: kN
+        rel_tol: 1.0e-06
+      stiffness_radius:
+        value: 0.849522122
+        unit: m
+        rel_tol: 1.0e-06
+      soil_pressure:
+        value: 5.11619936
+        unit: kPa
+        rel_tol: 0.002
+      deflection:
+        value: 0.127904984
+        unit: mm
+        rel_tol: 0.002
+      plate_pressure:
+        value: 0.424413182
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: C-8606-V2
+  title: Square plate and two more legs
+  kind: cross_check
+  source: Hankel integral of the plate equation, by Simpson's rule. The neighbours come from differences of the
+    deflection.
+  inputs:
+    leg_load:
+      value: 35.0
+      unit: kN
+    plate_side:
+      value: 250.0
+      unit: mm
+    thickness:
+      value: 250.0
+      unit: mm
+    concrete: C25
+    subgrade_modulus:
+      value: 30000.0
+      unit: kN/m**3
+    neighbour_count:
+      value: 2.0
+      unit: '1'
+    neighbour_distance:
+      value: 1.5
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 10.9258309
+        unit: kN*m/m
+        rel_tol: 0.002
+      moment_strength:
+        value: 11.2778646
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      neighbour_moment:
+        value: 2.11809236
+        unit: kN*m/m
+        rel_tol: 0.01
+      punching_strength:
+        value: 204.335272
+        unit: kN
+        rel_tol: 1.0e-06
+      stiffness_radius:
+        value: 1.06072079
+        unit: m
+        rel_tol: 1.0e-06
+      soil_pressure:
+        value: 3.85141308
+        unit: kPa
+        rel_tol: 0.002
+      deflection:
+        value: 0.128380436
+        unit: mm
+        rel_tol: 0.002
+      plate_pressure:
+        value: 0.56
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: C-8606-B1
+  title: Neighbours far away
+  kind: boundary
+  source: Beyond eight stiffness radii they do not count.
+  inputs:
+    leg_load:
+      value: 30.0
+      unit: kN
+    plate_diameter:
+      value: 300.0
+      unit: mm
+    thickness:
+      value: 200.0
+      unit: mm
+    concrete: C30
+    subgrade_modulus:
+      value: 40000.0
+      unit: kN/m**3
+    neighbour_count:
+      value: 3.0
+      unit: '1'
+    neighbour_distance:
+      value: 8.0
+      unit: m
+    edge_distance:
+      value: 0.5
+      unit: m
+  expect:
+    warnings:
+    - near_an_edge
+    results:
+      neighbour_moment:
+        value: 0.0
+        unit: kN*m/m
+        abs_tol: 1.0e-09
+      moment:
+        value: 6.74088623
+        unit: kN*m/m
+        rel_tol: 0.002
+- id: C-8606-B2
+  title: Thin slab
+  kind: boundary
+  source: Ten times the load on half the thickness.
+  inputs:
+    leg_load:
+      value: 400.0
+      unit: kN
+    plate_diameter:
+      value: 300.0
+      unit: mm
+    thickness:
+      value: 100.0
+      unit: mm
+    concrete: C30
+    subgrade_modulus:
+      value: 40000.0
+      unit: kN/m**3
+  expect:
+    warnings:
+    - slab_overloaded
+    results:
+      moment_strength:
+        value: 2.03179167
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+- id: C-8606-R1
+  title: Two plates
+  kind: reject
+  source: Square or round, not both.
+  inputs:
+    leg_load:
+      value: 40.0
+      unit: kN
+    plate_diameter:
+      value: 300.0
+      unit: mm
+    plate_side:
+      value: 300.0
+      unit: mm
+    thickness:
+      value: 200.0
+      unit: mm
+    concrete: C30
+    subgrade_modulus:
+      value: 40000.0
+      unit: kN/m**3
+  expect_error: invalid_value
+- id: C-8606-R2
+  title: Very large plate
+  kind: reject
+  source: The load is no longer concentrated.
+  inputs:
+    leg_load:
+      value: 400.0
+      unit: kN
+    plate_diameter:
+      value: 6000.0
+      unit: mm
+    thickness:
+      value: 150.0
+      unit: mm
+    concrete: C30
+    subgrade_modulus:
+      value: 80000.0
+      unit: kN/m**3
+  expect_error: out_of_scope

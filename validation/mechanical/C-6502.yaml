@@ -1,0 +1,392 @@
+calculation: mechanical/C-6502
+cases:
+- id: C-6502-V1
+  title: Neutral plane in two layers
+  kind: hand_calculation
+  source: R_s = 1.6·(10·20 + 10·60) = 1280; F_n = (1280 + 600 − 500)/2 = 690; 320 kN in the clay, 370/96 m in the
+    sand.
+  inputs:
+    method: fhwa
+    perimeter:
+      value: 1.6
+      unit: m
+    permanent_load:
+      value: 500.0
+      unit: kN
+    toe_resistance:
+      value: 600.0
+      unit: kN
+    structural_capacity:
+      value: 2000.0
+      unit: kN
+    layers:
+    - thickness:
+        value: 10.0
+        unit: m
+      side_resistance:
+        value: 20.0
+        unit: kPa
+      unit_weight:
+        value: 8.0
+        unit: kN/m**3
+    - thickness:
+        value: 10.0
+        unit: m
+      side_resistance:
+        value: 60.0
+        unit: kPa
+      unit_weight:
+        value: 10.0
+        unit: kN/m**3
+  expect:
+    no_warnings: true
+    results:
+      drag_force:
+        value: 690.0
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_load:
+        value: 1190.0
+        unit: kN
+        rel_tol: 1.0e-06
+      neutral_depth:
+        value: 13.8541667
+        unit: m
+        rel_tol: 1.0e-06
+      neutral_ratio:
+        value: 69.2708333
+        unit: percent
+        rel_tol: 1.0e-06
+      factored_load:
+        value: 1384.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 69.2
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6502-V2
+  title: No toe resistance
+  kind: hand_calculation
+  source: F_n = (1280 − 500)/2 = 390.
+  inputs:
+    method: fhwa
+    perimeter:
+      value: 1.6
+      unit: m
+    permanent_load:
+      value: 500.0
+      unit: kN
+    toe_resistance:
+      value: 600.0
+      unit: kN
+    toe_share:
+      value: 0.0
+      unit: '1'
+    layers:
+    - thickness:
+        value: 10.0
+        unit: m
+      side_resistance:
+        value: 20.0
+        unit: kPa
+      unit_weight:
+        value: 8.0
+        unit: kN/m**3
+    - thickness:
+        value: 10.0
+        unit: m
+      side_resistance:
+        value: 60.0
+        unit: kPa
+      unit_weight:
+        value: 10.0
+        unit: kN/m**3
+  expect:
+    no_warnings: true
+    results:
+      drag_force:
+        value: 390.0
+        unit: kN
+        rel_tol: 1.0e-06
+      neutral_depth:
+        value: 10.7291667
+        unit: m
+        rel_tol: 1.0e-06
+      toe_used:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+- id: C-6502-V3
+  title: Conventional approach of Hong Kong
+  kind: hand_calculation
+  source: β = 0.25; 8 m and 4 m of the next layer settle under 20 kPa of fill.
+  inputs:
+    method: hk_conventional
+    perimeter:
+      value: 1.2
+      unit: m
+    surcharge:
+      value: 20.0
+      unit: kPa
+    settling_depth:
+      value: 12.0
+      unit: m
+    permanent_load:
+      value: 1500.0
+      unit: kN
+    live_load:
+      value: 500.0
+      unit: kN
+    wind_load:
+      value: 400.0
+      unit: kN
+    ground_capacity:
+      value: 2500.0
+      unit: kN
+    wind_ground_capacity:
+      value: 3000.0
+      unit: kN
+    layers:
+    - thickness:
+        value: 8.0
+        unit: m
+      side_resistance:
+        value: 0.0
+        unit: kPa
+      unit_weight:
+        value: 9.0
+        unit: kN/m**3
+    - thickness:
+        value: 12.0
+        unit: m
+      side_resistance:
+        value: 0.0
+        unit: kPa
+      unit_weight:
+        value: 10.0
+        unit: kN/m**3
+  expect:
+    no_warnings: true
+    results:
+      drag_force:
+        value: 268.8
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_load:
+        value: 2668.8
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 90.752
+        unit: percent
+        rel_tol: 1.0e-06
+      governed_by:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6502-V4
+  title: Alternative approach of Hong Kong
+  kind: hand_calculation
+  source: The ground carries the load without the drag; the body carries it with the drag. Group factor 0.85.
+  inputs:
+    method: hk_alternative
+    perimeter:
+      value: 1.2
+      unit: m
+    surcharge:
+      value: 20.0
+      unit: kPa
+    settling_depth:
+      value: 12.0
+      unit: m
+    group_factor:
+      value: 0.85
+      unit: '1'
+    permanent_load:
+      value: 1500.0
+      unit: kN
+    live_load:
+      value: 500.0
+      unit: kN
+    ground_capacity:
+      value: 2100.0
+      unit: kN
+    structural_capacity:
+      value: 2150.0
+      unit: kN
+    layers:
+    - thickness:
+        value: 8.0
+        unit: m
+      side_resistance:
+        value: 0.0
+        unit: kPa
+      unit_weight:
+        value: 9.0
+        unit: kN/m**3
+    - thickness:
+        value: 12.0
+        unit: m
+      side_resistance:
+        value: 0.0
+        unit: kPa
+      unit_weight:
+        value: 10.0
+        unit: kN/m**3
+  expect:
+    warnings:
+    - overloaded
+    results:
+      drag_force:
+        value: 228.48
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 103.650233
+        unit: percent
+        rel_tol: 1.0e-06
+      governed_by:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      test_load:
+        value: 4428.48
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6502-B1
+  title: Neutral plane at the toe
+  kind: boundary
+  source: 'A pile on rock: the whole shaft pulls it down.'
+  inputs:
+    method: fhwa
+    perimeter:
+      value: 1.6
+      unit: m
+    permanent_load:
+      value: 500.0
+      unit: kN
+    toe_resistance:
+      value: 5000.0
+      unit: kN
+    layers:
+    - thickness:
+        value: 10.0
+        unit: m
+      side_resistance:
+        value: 20.0
+        unit: kPa
+      unit_weight:
+        value: 8.0
+        unit: kN/m**3
+    - thickness:
+        value: 10.0
+        unit: m
+      side_resistance:
+        value: 60.0
+        unit: kPa
+      unit_weight:
+        value: 10.0
+        unit: kN/m**3
+  expect:
+    no_warnings: true
+    results:
+      drag_force:
+        value: 1280.0
+        unit: kN
+        rel_tol: 1.0e-06
+      neutral_depth:
+        value: 20.0
+        unit: m
+        rel_tol: 1.0e-06
+      neutral_ratio:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6502-R1
+  title: Load above the resistance
+  kind: reject
+  source: 3000 kN on 1880 kN.
+  inputs:
+    method: fhwa
+    perimeter:
+      value: 1.6
+      unit: m
+    permanent_load:
+      value: 3000.0
+      unit: kN
+    toe_resistance:
+      value: 600.0
+      unit: kN
+    layers:
+    - thickness:
+        value: 10.0
+        unit: m
+      side_resistance:
+        value: 20.0
+        unit: kPa
+      unit_weight:
+        value: 8.0
+        unit: kN/m**3
+    - thickness:
+        value: 10.0
+        unit: m
+      side_resistance:
+        value: 60.0
+        unit: kPa
+      unit_weight:
+        value: 10.0
+        unit: kN/m**3
+  expect_error: out_of_scope
+- id: C-6502-R2
+  title: Settling layers below the pile
+  kind: reject
+  source: 25 m for a pile of 20 m.
+  inputs:
+    method: hk_conventional
+    perimeter:
+      value: 1.6
+      unit: m
+    permanent_load:
+      value: 300.0
+      unit: kN
+    settling_depth:
+      value: 25.0
+      unit: m
+    ground_capacity:
+      value: 2000.0
+      unit: kN
+    layers:
+    - thickness:
+        value: 20.0
+        unit: m
+      side_resistance:
+        value: 0.0
+        unit: kPa
+      unit_weight:
+        value: 9.0
+        unit: kN/m**3
+  expect_error: invalid_value
+- id: C-6502-R3
+  title: Neutral plane without the toe
+  kind: reject
+  source: toe_resistance is missing.
+  inputs:
+    method: fhwa
+    perimeter:
+      value: 1.6
+      unit: m
+    permanent_load:
+      value: 300.0
+      unit: kN
+    layers:
+    - thickness:
+        value: 20.0
+        unit: m
+      side_resistance:
+        value: 30.0
+        unit: kPa
+      unit_weight:
+        value: 9.0
+        unit: kN/m**3
+  expect_error: missing_input

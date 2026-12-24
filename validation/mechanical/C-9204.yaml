@@ -1,0 +1,456 @@
+calculation: mechanical/C-9204
+cases:
+- id: C-9204-V1
+  title: Example of the commentary
+  kind: cross_check
+  source: 'Commentary of GB 50112: Δw_1 = 0.0298, swelling 43.3 mm, shrinkage 19.4 mm, together 43.9 mm. The commentary
+    uses 320 mm for the layer from 2.28 to 2.50 m, which is 220 mm; with 220 mm the swelling is 40.7 mm. Shrinkage
+    by integration over the depth.'
+  inputs:
+    movement: both
+    base_depth:
+      value: 1.0
+      unit: m
+    surface_water:
+      value: 20.5
+      unit: percent
+    plastic_limit:
+      value: 21.9
+      unit: percent
+    wetness_factor:
+      value: 0.8
+      unit: '1'
+    shrinkage_depth:
+      value: 3.5
+      unit: m
+    layers:
+    - thickness:
+        value: 0.32
+        unit: m
+      swell_rate:
+        value: 0.0
+        unit: percent
+      shrink_coefficient:
+        value: 0.28
+        unit: '1'
+    - thickness:
+        value: 0.32
+        unit: m
+      swell_rate:
+        value: 0.15
+        unit: percent
+      shrink_coefficient:
+        value: 0.28
+        unit: '1'
+    - thickness:
+        value: 0.32
+        unit: m
+      swell_rate:
+        value: 2.4
+        unit: percent
+      shrink_coefficient:
+        value: 0.48
+        unit: '1'
+    - thickness:
+        value: 0.32
+        unit: m
+      swell_rate:
+        value: 2.5
+        unit: percent
+      shrink_coefficient:
+        value: 0.48
+        unit: '1'
+    - thickness:
+        value: 0.22
+        unit: m
+      swell_rate:
+        value: 2.6
+        unit: percent
+      shrink_coefficient:
+        value: 0.48
+        unit: '1'
+    - thickness:
+        value: 0.32
+        unit: m
+      swell_rate:
+        value: 1.3
+        unit: percent
+      shrink_coefficient:
+        value: 0.31
+        unit: '1'
+    - thickness:
+        value: 0.32
+        unit: m
+      swell_rate:
+        value: 2.2
+        unit: percent
+      shrink_coefficient:
+        value: 0.37
+        unit: '1'
+    - thickness:
+        value: 0.36
+        unit: m
+      swell_rate:
+        value: 2.1
+        unit: percent
+      shrink_coefficient:
+        value: 0.37
+        unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      water_change:
+        value: 2.98
+        unit: percent
+        rel_tol: 1.0e-06
+      swell_sum:
+        value: 40.64
+        unit: mm
+        rel_tol: 1.0e-06
+      shrink_sum:
+        value: 18.5346694
+        unit: mm
+        rel_tol: 1.0e-06
+      movement_of_ground:
+        value: 41.4222686
+        unit: mm
+        rel_tol: 1.0e-06
+      grade:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-9204-V2
+  title: Shrinkage of the example
+  kind: published
+  source: 'Commentary of GB 50112: 19.4 mm in total. The printed value takes 100 mm too much of one layer (0.9 mm).'
+  inputs:
+    movement: shrink
+    base_depth:
+      value: 1.0
+      unit: m
+    surface_water:
+      value: 20.5
+      unit: percent
+    plastic_limit:
+      value: 21.9
+      unit: percent
+    wetness_factor:
+      value: 0.8
+      unit: '1'
+    shrinkage_depth:
+      value: 3.5
+      unit: m
+    layers:
+    - thickness:
+        value: 0.32
+        unit: m
+      swell_rate:
+        value: 0.0
+        unit: percent
+      shrink_coefficient:
+        value: 0.28
+        unit: '1'
+    - thickness:
+        value: 0.32
+        unit: m
+      swell_rate:
+        value: 0.15
+        unit: percent
+      shrink_coefficient:
+        value: 0.28
+        unit: '1'
+    - thickness:
+        value: 0.32
+        unit: m
+      swell_rate:
+        value: 2.4
+        unit: percent
+      shrink_coefficient:
+        value: 0.48
+        unit: '1'
+    - thickness:
+        value: 0.32
+        unit: m
+      swell_rate:
+        value: 2.5
+        unit: percent
+      shrink_coefficient:
+        value: 0.48
+        unit: '1'
+    - thickness:
+        value: 0.22
+        unit: m
+      swell_rate:
+        value: 2.6
+        unit: percent
+      shrink_coefficient:
+        value: 0.48
+        unit: '1'
+    - thickness:
+        value: 0.32
+        unit: m
+      swell_rate:
+        value: 1.3
+        unit: percent
+      shrink_coefficient:
+        value: 0.31
+        unit: '1'
+    - thickness:
+        value: 0.32
+        unit: m
+      swell_rate:
+        value: 2.2
+        unit: percent
+      shrink_coefficient:
+        value: 0.37
+        unit: '1'
+    - thickness:
+        value: 0.36
+        unit: m
+      swell_rate:
+        value: 2.1
+        unit: percent
+      shrink_coefficient:
+        value: 0.37
+        unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      shrink_sum:
+        value: 19.4
+        unit: mm
+        rel_tol: 0.05
+      movement_of_ground:
+        value: 14.8277356
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-9204-V3
+  title: Rock near the surface
+  kind: hand_calculation
+  source: 'The loss of water stays 2.98 %: 0.4·0.0298·2 m = 23.84 mm.'
+  inputs:
+    movement: shrink
+    shallow_rock: 'yes'
+    base_depth:
+      value: 1.5
+      unit: m
+    surface_water:
+      value: 20.5
+      unit: percent
+    plastic_limit:
+      value: 21.9
+      unit: percent
+    wetness_factor:
+      value: 0.8
+      unit: '1'
+    shrinkage_depth:
+      value: 3.5
+      unit: m
+    allowed_movement:
+      value: 15.0
+      unit: mm
+    layers:
+    - thickness:
+        value: 2.5
+        unit: m
+      swell_rate:
+        value: 1.0
+        unit: percent
+      shrink_coefficient:
+        value: 0.4
+        unit: '1'
+  expect:
+    warnings:
+    - moves_too_much
+    results:
+      shrink_sum:
+        value: 23.84
+        unit: mm
+        rel_tol: 1.0e-06
+      movement_of_ground:
+        value: 19.072
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 127.146667
+        unit: percent
+        rel_tol: 1.0e-06
+      grade:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-9204-V4
+  title: Swelling with a layer that settles
+  kind: hand_calculation
+  source: 0.6·(2 % of 1.5 m) = 18 mm; the layer with −0.3 % counts as zero.
+  inputs:
+    movement: swell
+    base_depth:
+      value: 1.2
+      unit: m
+    layers:
+    - thickness:
+        value: 1.5
+        unit: m
+      swell_rate:
+        value: 2.0
+        unit: percent
+      shrink_coefficient:
+        value: 0.3
+        unit: '1'
+    - thickness:
+        value: 1.0
+        unit: m
+      swell_rate:
+        value: -0.3
+        unit: percent
+      shrink_coefficient:
+        value: 0.3
+        unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      swell_sum:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+      movement_of_ground:
+        value: 18.0
+        unit: mm
+        rel_tol: 1.0e-06
+      shrink_sum:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: C-9204-B1
+  title: Soil as dry as it gets
+  kind: boundary
+  source: 'w_1 = ψ_w·w_p: nothing shrinks.'
+  inputs:
+    movement: shrink
+    base_depth:
+      value: 1.0
+      unit: m
+    surface_water:
+      value: 16.0
+      unit: percent
+    plastic_limit:
+      value: 20.0
+      unit: percent
+    wetness_factor:
+      value: 0.8
+      unit: '1'
+    shrinkage_depth:
+      value: 3.5
+      unit: m
+    layers:
+    - thickness:
+        value: 2.5
+        unit: m
+      swell_rate:
+        value: 1.0
+        unit: percent
+      shrink_coefficient:
+        value: 0.4
+        unit: '1'
+  expect:
+    warnings:
+    - no_drying
+    results:
+      shrink_sum:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      grade:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: C-9204-R1
+  title: Climate missing
+  kind: reject
+  source: Shrinkage needs the wetness coefficient.
+  inputs:
+    movement: both
+    base_depth:
+      value: 1.0
+      unit: m
+    surface_water:
+      value: 20.0
+      unit: percent
+    plastic_limit:
+      value: 20.0
+      unit: percent
+    layers:
+    - thickness:
+        value: 0.32
+        unit: m
+      swell_rate:
+        value: 0.0
+        unit: percent
+      shrink_coefficient:
+        value: 0.28
+        unit: '1'
+    - thickness:
+        value: 0.32
+        unit: m
+      swell_rate:
+        value: 0.15
+        unit: percent
+      shrink_coefficient:
+        value: 0.28
+        unit: '1'
+    - thickness:
+        value: 0.32
+        unit: m
+      swell_rate:
+        value: 2.4
+        unit: percent
+      shrink_coefficient:
+        value: 0.48
+        unit: '1'
+    - thickness:
+        value: 0.32
+        unit: m
+      swell_rate:
+        value: 2.5
+        unit: percent
+      shrink_coefficient:
+        value: 0.48
+        unit: '1'
+    - thickness:
+        value: 0.22
+        unit: m
+      swell_rate:
+        value: 2.6
+        unit: percent
+      shrink_coefficient:
+        value: 0.48
+        unit: '1'
+    - thickness:
+        value: 0.32
+        unit: m
+      swell_rate:
+        value: 1.3
+        unit: percent
+      shrink_coefficient:
+        value: 0.31
+        unit: '1'
+    - thickness:
+        value: 0.32
+        unit: m
+      swell_rate:
+        value: 2.2
+        unit: percent
+      shrink_coefficient:
+        value: 0.37
+        unit: '1'
+    - thickness:
+        value: 0.36
+        unit: m
+      swell_rate:
+        value: 2.1
+        unit: percent
+      shrink_coefficient:
+        value: 0.37
+        unit: '1'
+  expect_error: missing_input

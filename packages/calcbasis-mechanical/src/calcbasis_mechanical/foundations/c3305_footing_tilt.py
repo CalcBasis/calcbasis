@@ -61,6 +61,7 @@ register(
             "tilt",
             "rocking stiffness",
             "rotational stiffness",
+            "elastic half-space",
             "eccentric load",
             "Gazetas",
             "基础倾斜",

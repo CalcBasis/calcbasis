@@ -1,0 +1,180 @@
+calculation: mechanical/C-9507
+cases:
+- id: C-9507-V1
+  title: One pump
+  kind: hand_calculation
+  source: Q_1 = 40 m³/h; 40/10·(20/40 + 0.75) = 5.
+  inputs:
+    largest_output:
+      value: 100.0
+      unit: m**3/hour
+    truck_volume:
+      value: 10.0
+      unit: m**3
+    round_trip:
+      value: 20.0
+      unit: km
+    truck_speed:
+      value: 40.0
+      unit: km/hour
+    stop_time:
+      value: 0.75
+      unit: hour
+  expect:
+    no_warnings: true
+    results:
+      pump_output:
+        value: 40.0
+        unit: m**3/hour
+        rel_tol: 1.0e-06
+      exact_trucks:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      trucks_per_pump:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      trip_time:
+        value: 1.25
+        unit: hour
+        rel_tol: 1.0e-06
+      time_per_truck:
+        value: 15.0
+        unit: minute
+        rel_tol: 1.0e-06
+- id: C-9507-V2
+  title: Three pumps for 2500 m³
+  kind: hand_calculation
+  source: Q_1 = 75.6 m³/h; 75.6/12·(15/30 + 0.6) = 6.93.
+  inputs:
+    largest_output:
+      value: 120.0
+      unit: m**3/hour
+    pipe_factor:
+      value: 0.9
+      unit: '1'
+    efficiency:
+      value: 0.7
+      unit: '1'
+    truck_volume:
+      value: 12.0
+      unit: m**3
+    round_trip:
+      value: 15.0
+      unit: km
+    truck_speed:
+      value: 30.0
+      unit: km/hour
+    stop_time:
+      value: 0.6
+      unit: hour
+    pumps:
+      value: 3
+      unit: '1'
+    volume:
+      value: 2500.0
+      unit: m**3
+  expect:
+    no_warnings: true
+    results:
+      exact_trucks:
+        value: 6.93
+        unit: '1'
+        rel_tol: 1.0e-06
+      trucks_per_pump:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      all_trucks:
+        value: 21.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      site_output:
+        value: 226.8
+        unit: m**3/hour
+        rel_tol: 1.0e-06
+      pour_time:
+        value: 11.0229277
+        unit: hour
+        rel_tol: 1.0e-06
+      truck_loads:
+        value: 209.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-9507-B1
+  title: Mixer on the site
+  kind: boundary
+  source: No way, only the stops.
+  inputs:
+    largest_output:
+      value: 60.0
+      unit: m**3/hour
+    truck_volume:
+      value: 6.0
+      unit: m**3
+    round_trip:
+      value: 0.0
+      unit: km
+    truck_speed:
+      value: 20.0
+      unit: km/hour
+    stop_time:
+      value: 0.25
+      unit: hour
+  expect:
+    no_warnings: true
+    results:
+      exact_trucks:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      trucks_per_pump:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-9507-R1
+  title: Trip without time
+  kind: reject
+  source: No way and no stops.
+  inputs:
+    largest_output:
+      value: 60.0
+      unit: m**3/hour
+    truck_volume:
+      value: 6.0
+      unit: m**3
+    round_trip:
+      value: 0.0
+      unit: km
+    truck_speed:
+      value: 20.0
+      unit: km/hour
+    stop_time:
+      value: 0.0
+      unit: hour
+  expect_error: invalid_value
+- id: C-9507-R2
+  title: Works more than always
+  kind: reject
+  source: The share is at most 1.
+  inputs:
+    largest_output:
+      value: 60.0
+      unit: m**3/hour
+    efficiency:
+      value: 1.2
+      unit: '1'
+    truck_volume:
+      value: 6.0
+      unit: m**3
+    round_trip:
+      value: 5.0
+      unit: km
+    truck_speed:
+      value: 20.0
+      unit: km/hour
+    stop_time:
+      value: 1.0
+      unit: hour
+  expect_error: out_of_scope

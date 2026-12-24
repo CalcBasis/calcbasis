@@ -1,0 +1,198 @@
+calculation: mechanical/C-8402
+cases:
+- id: C-8402-V1
+  title: Ball mill with 800 kN of balls
+  kind: hand_calculation
+  source: 0.15·800 = 120 kN; ·7 m = 840 kN·m; 9000/60 = 150 kPa; 6·840/(10·36) = 14 kPa.
+  inputs:
+    media_weight:
+      value: 800.0
+      unit: kN
+    bearing_height:
+      value: 7.0
+      unit: m
+    weight:
+      value: 9000.0
+      unit: kN
+    base_width:
+      value: 6.0
+      unit: m
+    base_length:
+      value: 10.0
+      unit: m
+    allowed_pressure:
+      value: 160.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      horizontal_push:
+        value: 120.0
+        unit: kN
+        rel_tol: 1.0e-06
+      moment:
+        value: 840.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 150.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      largest_pressure:
+        value: 164.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      smallest_pressure:
+        value: 136.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 0.0933333333
+        unit: m
+        rel_tol: 1.0e-06
+      overturning_safety:
+        value: 32.1428571
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 93.75
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-8402-V2
+  title: With the moment of the pinion, overloaded
+  kind: hand_calculation
+  source: 0.15·600·6 + 460 = 1000 kN·m; 4000/40 ± 6·1000/(8·25).
+  inputs:
+    media_weight:
+      value: 600.0
+      unit: kN
+    bearing_height:
+      value: 6.0
+      unit: m
+    weight:
+      value: 4000.0
+      unit: kN
+    base_width:
+      value: 5.0
+      unit: m
+    base_length:
+      value: 8.0
+      unit: m
+    other_moment:
+      value: 460.0
+      unit: kN*m
+    allowed_pressure:
+      value: 90.0
+      unit: kPa
+  expect:
+    warnings:
+    - pressure_too_high
+    results:
+      moment:
+        value: 1000.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      largest_pressure:
+        value: 130.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      smallest_pressure:
+        value: 70.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 120.37037
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-8402-V3
+  title: 'Light foundation: the base lifts'
+  kind: hand_calculation
+  source: e = 1 m > 4/6 m; contact 3·(2 − 1) = 3 m; 2·1500/(3·5).
+  inputs:
+    media_weight:
+      value: 1000.0
+      unit: kN
+    bearing_height:
+      value: 10.0
+      unit: m
+    weight:
+      value: 1500.0
+      unit: kN
+    base_width:
+      value: 4.0
+      unit: m
+    base_length:
+      value: 5.0
+      unit: m
+  expect:
+    warnings:
+    - base_lifts
+    results:
+      eccentricity:
+        value: 1.0
+        unit: m
+        rel_tol: 1.0e-06
+      largest_pressure:
+        value: 200.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      smallest_pressure:
+        value: 0.0
+        unit: kPa
+        abs_tol: 1.0e-09
+- id: C-8402-B1
+  title: Resultant at the edge of the core
+  kind: boundary
+  source: 'e = b/6 = 1 m: the smallest pressure is zero and the largest is twice the mean.'
+  inputs:
+    media_weight:
+      value: 1000.0
+      unit: kN
+    bearing_height:
+      value: 8.0
+      unit: m
+    weight:
+      value: 1200.0
+      unit: kN
+    base_width:
+      value: 6.0
+      unit: m
+    base_length:
+      value: 5.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      eccentricity:
+        value: 1.0
+        unit: m
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 40.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      largest_pressure:
+        value: 80.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-8402-R1
+  title: Foundation tips over
+  kind: reject
+  source: e = 1500/500 = 3 m is outside the base.
+  inputs:
+    media_weight:
+      value: 1000.0
+      unit: kN
+    bearing_height:
+      value: 10.0
+      unit: m
+    weight:
+      value: 500.0
+      unit: kN
+    base_width:
+      value: 4.0
+      unit: m
+    base_length:
+      value: 5.0
+      unit: m
+  expect_error: out_of_scope

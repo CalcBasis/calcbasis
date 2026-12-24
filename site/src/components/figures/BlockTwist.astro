@@ -1,0 +1,14 @@
+---
+/** Plan of a block that twists under its machine. Slots: M, F, e, lx, ly, ux, uy. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 294" role="img" aria-label="Plan of a block foundation. A moment and an eccentric force twist it about its vertical axis.">
+  <Defs />
+  <path d="M78 78 L352 48 L370 212 L96 242 Z" fill="none" stroke="#b93a0a" stroke-width="1.5" stroke-dasharray="7 5" /><rect x="84" y="60" width="280" height="170" fill="#f3f5f6" stroke="#14232b" stroke-width="2" />
+  <path d="M184 145 A40 40 0 0 1 260.0 127.4" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><circle cx="224" cy="145" r="5" fill="#14232b" />{l.F && <line x1="150" y1="100" x2="214" y2="100" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}<circle cx="364" cy="60" r="5" fill="#b93a0a" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.e && <g><path d="M146 100 H40 M180 145 H40" /><line x1="48" y1="102" x2="48" y2="143" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}<path d="M224 160 V282 M364 234 V282" stroke-dasharray="10 4 2 4" /><line x1="226" y1="274" x2="362" y2="274" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M270 145 H412 M370 60 H412" stroke-dasharray="10 4 2 4" /><line x1="404" y1="62" x2="404" y2="143" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.e} x={26} y={128} /><Sym s={l.lx} x={284} y={266} /><Sym s={l.ly} x={384} y={110} /></g><g class="sym load"><Sym s={l.M} x={172} y={176} /><Sym s={l.F} x={150} y={92} /><Sym s={l.ux} x={340} y={40} /></g>
+</svg>

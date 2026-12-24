@@ -1,0 +1,265 @@
+calculation: mechanical/C-7003
+cases:
+- id: C-7003-V1
+  title: Square column on four piles
+  kind: hand_calculation
+  source: 'λ = 0.42/0.7 = 0.6: β = 1.05; 2·2·1.05·0.92 m·1.43·700.'
+  inputs:
+    column_load:
+      value: 2000.0
+      unit: kN
+    column_x:
+      value: 0.5
+      unit: m
+    gap_x:
+      value: 0.42
+      unit: m
+    gap_y:
+      value: 0.42
+      unit: m
+    effective_depth:
+      value: 700.0
+      unit: mm
+    height:
+      value: 800.0
+      unit: mm
+    tensile_strength:
+      value: 1.43
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 3867.864
+        unit: kN
+        rel_tol: 1.0e-06
+      factor_x:
+        value: 1.05
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_x:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 51.7081262
+        unit: percent
+        rel_tol: 1.0e-06
+      depth_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-7003-V2
+  title: Rectangular column on a thick cap
+  kind: hand_calculation
+  source: 'h = 1400 mm: β_hp = 0.95; λ = 0.4 and 1.0; the inner pile takes 800 kN.'
+  inputs:
+    column_load:
+      value: 5600.0
+      unit: kN
+    inner_pile_load:
+      value: 800.0
+      unit: kN
+    column_x:
+      value: 0.6
+      unit: m
+    column_y:
+      value: 0.4
+      unit: m
+    gap_x:
+      value: 0.5
+      unit: m
+    gap_y:
+      value: 1.25
+      unit: m
+    effective_depth:
+      value: 1250.0
+      unit: mm
+    height:
+      value: 1400.0
+      unit: mm
+    tensile_strength:
+      value: 1.27
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 9290.05
+        unit: kN
+        rel_tol: 1.0e-06
+      punching_force:
+        value: 4800.0
+        unit: kN
+        rel_tol: 1.0e-06
+      depth_factor:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-7003-V3
+  title: Piles outside the cone, overloaded
+  kind: hand_calculation
+  source: The cone ends at h_0 = 0.5 m.
+  inputs:
+    column_load:
+      value: 3000.0
+      unit: kN
+    column_x:
+      value: 0.4
+      unit: m
+    gap_x:
+      value: 0.9
+      unit: m
+    gap_y:
+      value: 0.9
+      unit: m
+    effective_depth:
+      value: 500.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    tensile_strength:
+      value: 1.27
+      unit: MPa
+  expect:
+    warnings:
+    - wide_cone
+    - punching_exceeded
+    results:
+      capacity:
+        value: 1600.2
+        unit: kN
+        rel_tol: 1.0e-06
+      ratio_x:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-7003-B1
+  title: Pile at the face of the column
+  kind: boundary
+  source: 'λ counts as 0.25, but the cone has no width: 2·2·0.84/0.45·0.5 m.'
+  inputs:
+    column_load:
+      value: 2000.0
+      unit: kN
+    column_x:
+      value: 0.5
+      unit: m
+    gap_x:
+      value: 0.0
+      unit: m
+    gap_y:
+      value: 0.0
+      unit: m
+    effective_depth:
+      value: 700.0
+      unit: mm
+    height:
+      value: 800.0
+      unit: mm
+    tensile_strength:
+      value: 1.43
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 3737.06667
+        unit: kN
+        rel_tol: 1.0e-06
+      ratio_x:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-7003-B2
+  title: The same to GB 50007
+  kind: boundary
+  source: a_0 = 0.2·h_0 = 0.14 m, β = 2.1.
+  inputs:
+    column_load:
+      value: 2000.0
+      unit: kN
+    column_x:
+      value: 0.5
+      unit: m
+    gap_x:
+      value: 0.0
+      unit: m
+    gap_y:
+      value: 0.0
+      unit: m
+    effective_depth:
+      value: 700.0
+      unit: mm
+    height:
+      value: 800.0
+      unit: mm
+    tensile_strength:
+      value: 1.43
+      unit: MPa
+    code: gb50007
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 5381.376
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-7003-R1
+  title: Depth above the height
+  kind: reject
+  source: The bars would lie outside.
+  inputs:
+    column_load:
+      value: 2000.0
+      unit: kN
+    column_x:
+      value: 0.5
+      unit: m
+    gap_x:
+      value: 0.4
+      unit: m
+    gap_y:
+      value: 0.4
+      unit: m
+    effective_depth:
+      value: 900.0
+      unit: mm
+    height:
+      value: 800.0
+      unit: mm
+    tensile_strength:
+      value: 1.43
+      unit: MPa
+  expect_error: invalid_value
+- id: C-7003-R2
+  title: Inner piles carry all
+  kind: reject
+  source: Nothing is left to punch.
+  inputs:
+    column_load:
+      value: 2000.0
+      unit: kN
+    inner_pile_load:
+      value: 2000.0
+      unit: kN
+    column_x:
+      value: 0.5
+      unit: m
+    gap_x:
+      value: 0.4
+      unit: m
+    gap_y:
+      value: 0.4
+      unit: m
+    effective_depth:
+      value: 700.0
+      unit: mm
+    height:
+      value: 800.0
+      unit: mm
+    tensile_strength:
+      value: 1.43
+      unit: MPa
+  expect_error: invalid_value

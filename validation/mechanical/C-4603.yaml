@@ -1,0 +1,363 @@
+calculation: mechanical/C-4603
+cases:
+- id: C-4603-V1
+  title: Round footing
+  kind: cross_check
+  source: Forces from the area outside the cones, summed over thin rings.
+  inputs:
+    outer_radius:
+      value: 7.5
+      unit: m
+    wall_outer_radius:
+      value: 5.3
+      unit: m
+    wall_inner_radius:
+      value: 4.7
+      unit: m
+    net_pressure:
+      value: 300.0
+      unit: kPa
+    height:
+      value: 1400.0
+      unit: mm
+    effective_depth:
+      value: 1340.0
+      unit: mm
+    tensile_strength:
+      value: 1.43
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      outer_force:
+        value: 11460.907
+        unit: kN
+        rel_tol: 1.0e-06
+      inner_force:
+        value: 10640.1973
+        unit: kN
+        rel_tol: 1.0e-06
+      outer_capacity:
+        value: 47798.7655
+        unit: kN
+        rel_tol: 1.0e-06
+      inner_capacity:
+        value: 32266.1684
+        unit: kN
+        rel_tol: 1.0e-06
+      outer_utilization:
+        value: 23.9774121
+        unit: percent
+        rel_tol: 1.0e-06
+      inner_utilization:
+        value: 32.9763274
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 32.9763274
+        unit: percent
+        rel_tol: 1.0e-06
+      depth_factor:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_height:
+        value: 1175.0
+        unit: mm
+        rel_tol: 1.0e-06
+      good_outer_radius:
+        value: 7.5
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-4603-V2
+  title: Ring footing
+  kind: cross_check
+  source: The same, with a hole. β from the formula of the code.
+  inputs:
+    outer_radius:
+      value: 9.0
+      unit: m
+    wall_outer_radius:
+      value: 6.8
+      unit: m
+    wall_inner_radius:
+      value: 6.2
+      unit: m
+    inner_radius:
+      value: 3.4
+      unit: m
+    load:
+      value: 40000.0
+      unit: kN
+    moment:
+      value: 80000.0
+      unit: kN*m
+    height:
+      value: 1100.0
+      unit: mm
+    effective_depth:
+      value: 1040.0
+      unit: mm
+    tensile_strength:
+      value: 1.43
+      unit: MPa
+    edge_height:
+      value: 600.0
+      unit: mm
+    inner_edge_height:
+      value: 600.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      outer_force:
+        value: 18935.7691
+        unit: kN
+        rel_tol: 1.0e-06
+      inner_force:
+        value: 14603.9153
+        unit: kN
+        rel_tol: 1.0e-06
+      outer_capacity:
+        value: 46683.4541
+        unit: kN
+        rel_tol: 1.0e-06
+      inner_capacity:
+        value: 36224.3196
+        unit: kN
+        rel_tol: 1.0e-06
+      outer_utilization:
+        value: 40.5620566
+        unit: percent
+        rel_tol: 1.0e-06
+      inner_utilization:
+        value: 40.3152231
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 40.5620566
+        unit: percent
+        rel_tol: 1.0e-06
+      depth_factor:
+        value: 0.975
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_height:
+        value: 1000.0
+        unit: mm
+        rel_tol: 1.0e-06
+      shape_factor:
+        value: 0.49408284
+        unit: '1'
+        rel_tol: 1.0e-06
+      good_inner_radius:
+        value: 3.21153846
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-4603-B1
+  title: Cones that cover the whole slab
+  kind: boundary
+  source: 5.5 + 1 m is past the edge at 6.3 m, and 1.0 − 1.0 m leaves nothing inside.
+  inputs:
+    outer_radius:
+      value: 6.3
+      unit: m
+    wall_outer_radius:
+      value: 5.5
+      unit: m
+    wall_inner_radius:
+      value: 1.0
+      unit: m
+    net_pressure:
+      value: 300.0
+      unit: kPa
+    height:
+      value: 1100.0
+      unit: mm
+    effective_depth:
+      value: 1000.0
+      unit: mm
+    tensile_strength:
+      value: 1.43
+      unit: MPa
+  expect:
+    warnings:
+    - wide_overhang
+    results:
+      outer_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      inner_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      utilization:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+- id: C-4603-B2
+  title: Slab of 2 m, thin edges
+  kind: boundary
+  source: β_h = 0.9 from 2000 mm.
+  inputs:
+    outer_radius:
+      value: 9.0
+      unit: m
+    wall_outer_radius:
+      value: 6.8
+      unit: m
+    wall_inner_radius:
+      value: 6.2
+      unit: m
+    inner_radius:
+      value: 3.4
+      unit: m
+    net_pressure:
+      value: 300.0
+      unit: kPa
+    height:
+      value: 2000.0
+      unit: mm
+    effective_depth:
+      value: 1940.0
+      unit: mm
+    tensile_strength:
+      value: 1.43
+      unit: MPa
+    edge_height:
+      value: 900.0
+      unit: mm
+  expect:
+    warnings:
+    - edge_too_thin
+    results:
+      depth_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-4603-B3
+  title: Slab too thin
+  kind: boundary
+  source: Punching and outline both fail.
+  inputs:
+    outer_radius:
+      value: 7.5
+      unit: m
+    wall_outer_radius:
+      value: 4.3
+      unit: m
+    wall_inner_radius:
+      value: 3.7
+      unit: m
+    net_pressure:
+      value: 400.0
+      unit: kPa
+    height:
+      value: 800.0
+      unit: mm
+    effective_depth:
+      value: 750.0
+      unit: mm
+    tensile_strength:
+      value: 1.27
+      unit: MPa
+  expect:
+    warnings:
+    - punching_exceeded
+    - slab_too_thin
+    - wide_overhang
+    results:
+      outer_force:
+        value: 38638.448
+        unit: kN
+        rel_tol: 1.0e-06
+      inner_force:
+        value: 10935.884
+        unit: kN
+        rel_tol: 1.0e-06
+      outer_capacity:
+        value: 19585.042
+        unit: kN
+        rel_tol: 1.0e-06
+      inner_capacity:
+        value: 13929.4684
+        unit: kN
+        rel_tol: 1.0e-06
+      outer_utilization:
+        value: 197.2855
+        unit: percent
+        rel_tol: 1.0e-06
+      inner_utilization:
+        value: 78.5089834
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 197.2855
+        unit: percent
+        rel_tol: 1.0e-06
+      depth_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_height:
+        value: 1454.54545
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-4603-R1
+  title: Effective depth above the height
+  kind: reject
+  source: Check the cover.
+  inputs:
+    outer_radius:
+      value: 7.5
+      unit: m
+    wall_outer_radius:
+      value: 5.3
+      unit: m
+    wall_inner_radius:
+      value: 4.7
+      unit: m
+    net_pressure:
+      value: 300.0
+      unit: kPa
+    height:
+      value: 1400.0
+      unit: mm
+    effective_depth:
+      value: 1400.0
+      unit: mm
+    tensile_strength:
+      value: 1.43
+      unit: MPa
+  expect_error: invalid_value
+- id: C-4603-R2
+  title: Inner edge without a hole
+  kind: reject
+  source: A round slab has none.
+  inputs:
+    outer_radius:
+      value: 7.5
+      unit: m
+    wall_outer_radius:
+      value: 5.3
+      unit: m
+    wall_inner_radius:
+      value: 4.7
+      unit: m
+    net_pressure:
+      value: 300.0
+      unit: kPa
+    height:
+      value: 1400.0
+      unit: mm
+    effective_depth:
+      value: 1340.0
+      unit: mm
+    tensile_strength:
+      value: 1.43
+      unit: MPa
+    inner_edge_height:
+      value: 700.0
+      unit: mm
+  expect_error: invalid_value

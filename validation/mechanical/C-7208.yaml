@@ -1,0 +1,197 @@
+calculation: mechanical/C-7208
+cases:
+- id: C-7208-V1
+  title: Example 1 of the manual
+  kind: published
+  source: 'FHWA GEC 4, Appendix A, Example 1: 445 kN in medium dense silty sand with 100 kN/m needs 8.9 m; three
+    strands of 15 mm allow 469 kN.'
+  inputs:
+    design_load:
+      value: 445.0
+      unit: kN
+    ground: silty_sand_medium
+  expect:
+    no_warnings: true
+    results:
+      bond_length_needed:
+        value: 8.9
+        unit: m
+        rel_tol: 1.0e-06
+      bond_length:
+        value: 8.9
+        unit: m
+        rel_tol: 1.0e-06
+      tendon_count:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      tendon_capacity:
+        value: 469.0
+        unit: kN
+        rel_tol: 0.002
+      free_length:
+        value: 4.5
+        unit: m
+        rel_tol: 1.0e-06
+      safety_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-7208-V2
+  title: Example 2 of the manual, bars
+  kind: published
+  source: 'FHWA GEC 4, Appendix A, Example 2: 636 kN in mudstone with 360 kN/m needs 5.3 m; a 36 mm bar of grade
+    160 (1125 kN) allows 675 kN.'
+  inputs:
+    design_load:
+      value: 636.0
+      unit: kN
+    ground: slate_hard_shale
+    tendon: bar
+    tendon_strength:
+      value: 1125.0
+      unit: kN
+    inclination:
+      value: 20.0
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      bond_length_needed:
+        value: 5.3
+        unit: m
+        rel_tol: 1.0e-06
+      tendon_count:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      tendon_capacity:
+        value: 675.0
+        unit: kN
+        rel_tol: 1.0e-06
+      free_length:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+      safety_factor:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-7208-V3
+  title: Own load transfer behind a 10 m wall
+  kind: hand_calculation
+  source: 'L_u = 6 + max(2, 1.5) = 8 m, L_b = 1200/150 = 8 m; z = 2.5 + 12·sin 15° = 5.606 m; 0.8/1.5·260.7 = 139.04
+    kN per strand: 5.'
+  inputs:
+    design_load:
+      value: 600.0
+      unit: kN
+    ground: own_soil
+    load_transfer:
+      value: 150.0
+      unit: kN/m
+    surface_distance:
+      value: 6.0
+      unit: m
+    wall_height:
+      value: 10.0
+      unit: m
+    head_depth:
+      value: 2.5
+      unit: m
+    test_factor:
+      value: 1.5
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      free_length:
+        value: 8.0
+        unit: m
+        rel_tol: 1.0e-06
+      bond_length:
+        value: 8.0
+        unit: m
+        rel_tol: 1.0e-06
+      total_length:
+        value: 16.0
+        unit: m
+        rel_tol: 1.0e-06
+      cover:
+        value: 5.60582854
+        unit: m
+        rel_tol: 1.0e-06
+      tendon_count:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      tendon_utilization:
+        value: 86.306099
+        unit: percent
+        rel_tol: 1.0e-06
+      test_load:
+        value: 900.0
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_lock_off:
+        value: 912.45
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-7208-V4
+  title: Shallow anchor in loose sand
+  kind: hand_calculation
+  source: 600·2/100 = 12 m, just the longest useful length; z = 1 + 10.5·sin 15° = 3.72 m.
+  inputs:
+    design_load:
+      value: 600.0
+      unit: kN
+    ground: sand_loose
+    head_depth:
+      value: 1.0
+      unit: m
+  expect:
+    warnings:
+    - little_cover
+    results:
+      bond_length:
+        value: 12.0
+        unit: m
+        rel_tol: 1.0e-06
+      cover:
+        value: 3.71759997
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-7208-B1
+  title: Small load in rock
+  kind: boundary
+  source: '300·3/730 = 1.233 m, but at least 3 m; 300/156.42 = 1.9: two strands.'
+  inputs:
+    design_load:
+      value: 300.0
+      unit: kN
+    ground: granite_basalt
+  expect:
+    no_warnings: true
+    results:
+      bond_length_needed:
+        value: 1.23287671
+        unit: m
+        rel_tol: 1.0e-06
+      bond_length:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+      tendon_count:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-7208-R1
+  title: Own ground without a value
+  kind: reject
+  source: load_transfer is missing.
+  inputs:
+    design_load:
+      value: 300.0
+      unit: kN
+    ground: own_rock
+  expect_error: missing_input

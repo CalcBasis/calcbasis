@@ -1,0 +1,123 @@
+calculation: mechanical/C-8006
+cases:
+- id: C-8006-V1
+  title: Fan on clay
+  kind: hand_calculation
+  source: 0.8·180 kPa.
+  inputs:
+    machine: rotating
+    pressure:
+      value: 90.0
+      unit: kPa
+    bearing_capacity:
+      value: 180.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      allowable_pressure:
+        value: 144.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      reduction_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 62.5
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-8006-V2
+  title: Forging hammer on soil of class 3
+  kind: hand_calculation
+  source: 1/(1 + 2·4.9/9.8) = 0.5.
+  inputs:
+    machine: hammer
+    pressure:
+      value: 80.0
+      unit: kPa
+    bearing_capacity:
+      value: 200.0
+      unit: kPa
+    acceleration:
+      value: 4.9
+      unit: m/s**2
+    soil_class: '3'
+  expect:
+    no_warnings: true
+    results:
+      allowable_pressure:
+        value: 100.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      reduction_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      settlement_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 80.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-8006-V3
+  title: Piston compressor, pressure too high
+  kind: hand_calculation
+  source: No reduction.
+  inputs:
+    machine: other
+    pressure:
+      value: 210.0
+      unit: kPa
+    bearing_capacity:
+      value: 200.0
+      unit: kPa
+  expect:
+    warnings:
+    - pressure_exceeded
+    results:
+      utilization:
+        value: 105.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-8006-B1
+  title: Hammer that does not shake
+  kind: boundary
+  source: The factor is 1.
+  inputs:
+    machine: hammer
+    pressure:
+      value: 100.0
+      unit: kPa
+    bearing_capacity:
+      value: 200.0
+      unit: kPa
+    acceleration:
+      value: 0.0
+      unit: m/s**2
+    soil_class: '4'
+  expect:
+    no_warnings: true
+    results:
+      reduction_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-8006-R1
+  title: Hammer without the soil class
+  kind: reject
+  source: soil_class is missing.
+  inputs:
+    machine: hammer
+    pressure:
+      value: 80.0
+      unit: kPa
+    bearing_capacity:
+      value: 200.0
+      unit: kPa
+    acceleration:
+      value: 5.0
+      unit: m/s**2
+  expect_error: missing_input

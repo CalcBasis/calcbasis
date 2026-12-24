@@ -1,0 +1,236 @@
+calculation: mechanical/C-9314
+cases:
+- id: C-9314-V1
+  title: Columns below a tank on soft clay
+  kind: hand_calculation
+  source: 'C_u = 20 kPa, D = 0.9 m, S = 2.25 m: σ_v = (0.6·8·1.8 + 80)·4.599; q_g = 41.12 kPa. The stresses on column
+    and soil add up to the pressure.'
+  inputs:
+    soil: clay
+    diameter:
+      value: 0.9
+      unit: m
+    spacing:
+      value: 2.25
+      unit: m
+    pattern: triangle
+    undrained_strength:
+      value: 20.0
+      unit: kPa
+    soil_unit_weight:
+      value: 8.0
+      unit: kN/m**3
+    stone_friction:
+      value: 40.0
+      unit: deg
+    wide_load: 'yes'
+    pressure:
+      value: 100.0
+      unit: kPa
+    volume_modulus:
+      value: 0.0008
+      unit: 1/kPa
+    treated_thickness:
+      value: 10.0
+      unit: m
+  expect:
+    warnings:
+    - overloaded
+    results:
+      bulging_load:
+        value: 129.667028
+        unit: kN
+        rel_tol: 1.0e-06
+      surcharge_load:
+        value: 44.1117554
+        unit: kN
+        rel_tol: 1.0e-06
+      soil_load:
+        value: 154.115806
+        unit: kN
+        rel_tol: 1.0e-06
+      safe_load:
+        value: 327.89459
+        unit: kN
+        rel_tol: 1.0e-06
+      replacement_ratio:
+        value: 0.145108206
+        unit: '1'
+        rel_tol: 1.0e-06
+      settlement_factor:
+        value: 0.821245753
+        unit: '1'
+        rel_tol: 1.0e-06
+      untreated_settlement:
+        value: 800.0
+        unit: mm
+        rel_tol: 1.0e-06
+      treated_settlement:
+        value: 656.996603
+        unit: mm
+        rel_tol: 1.0e-06
+      soil_stress:
+        value: 82.1245753
+        unit: kPa
+        rel_tol: 1.0e-06
+      column_stress:
+        value: 205.311438
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-9314-V2
+  title: Columns in silty sand with cohesion
+  kind: hand_calculation
+  source: k_p from (1 + sin)/(1 − sin); square grid 2.5 m; F_q = k_p.
+  inputs:
+    soil: mixed
+    diameter:
+      value: 1.0
+      unit: m
+    spacing:
+      value: 2.5
+      unit: m
+    pattern: square
+    undrained_strength:
+      value: 10.0
+      unit: kPa
+    soil_unit_weight:
+      value: 9.0
+      unit: kN/m**3
+    stone_friction:
+      value: 38.0
+      unit: deg
+    soil_friction:
+      value: 20.0
+      unit: deg
+    safe_bearing:
+      value: 80.0
+      unit: kPa
+    wide_load: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      limit_stress:
+        value: 274.403214
+        unit: kPa
+        rel_tol: 1.0e-06
+      surcharge_load:
+        value: 207.942138
+        unit: kN
+        rel_tol: 1.0e-06
+      soil_load:
+        value: 437.168147
+        unit: kN
+        rel_tol: 1.0e-06
+      area_per_column:
+        value: 6.25
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: C-9314-V3
+  title: Single footing without load around
+  kind: hand_calculation
+  source: Q_2 is left out; K_0 = 1 − sin(25°).
+  inputs:
+    soil: clay
+    diameter:
+      value: 0.9
+      unit: m
+    spacing:
+      value: 2.25
+      unit: m
+    pattern: triangle
+    undrained_strength:
+      value: 20.0
+      unit: kPa
+    soil_unit_weight:
+      value: 8.0
+      unit: kN/m**3
+    stone_friction:
+      value: 40.0
+      unit: deg
+    soil_friction:
+      value: 25.0
+      unit: deg
+    wide_load: 'no'
+  expect:
+    no_warnings: true
+    results:
+      surcharge_load:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      bulging_load:
+        value: 129.190573
+        unit: kN
+        rel_tol: 1.0e-06
+      safe_load:
+        value: 283.306379
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-9314-B1
+  title: Column as stiff as the soil
+  kind: boundary
+  source: 'n = 1: no gain in settlement. Spacing of exactly 2 D.'
+  inputs:
+    soil: clay
+    diameter:
+      value: 1.0
+      unit: m
+    spacing:
+      value: 2.0
+      unit: m
+    pattern: square
+    undrained_strength:
+      value: 20.0
+      unit: kPa
+    soil_unit_weight:
+      value: 8.0
+      unit: kN/m**3
+    stone_friction:
+      value: 40.0
+      unit: deg
+    wide_load: 'no'
+    stress_ratio:
+      value: 1.0
+      unit: '1'
+    pressure:
+      value: 50.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      settlement_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      soil_stress:
+        value: 50.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      column_stress:
+        value: 50.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-9314-R1
+  title: Mixed soil without friction angle
+  kind: reject
+  source: k_p is not known.
+  inputs:
+    soil: mixed
+    diameter:
+      value: 1.0
+      unit: m
+    spacing:
+      value: 2.5
+      unit: m
+    pattern: square
+    undrained_strength:
+      value: 10.0
+      unit: kPa
+    soil_unit_weight:
+      value: 9.0
+      unit: kN/m**3
+    stone_friction:
+      value: 38.0
+      unit: deg
+    wide_load: 'yes'
+  expect_error: missing_input

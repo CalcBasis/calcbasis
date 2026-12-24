@@ -1,0 +1,590 @@
+calculation: mechanical/C-5004
+cases:
+- id: C-5004-V1
+  title: Strip footing below three columns
+  kind: cross_check
+  source: Finite element beam with 600 cubic elements on springs; moments from the balance of the part on the left.
+  inputs:
+    length:
+      value: 14.0
+      unit: m
+    width:
+      value: 1.8
+      unit: m
+    subgrade_modulus:
+      value: 20.0
+      unit: MPa/m
+    concrete_modulus:
+      value: 30000.0
+      unit: MPa
+    thickness:
+      value: 800.0
+      unit: mm
+    columns:
+    - position:
+        value: 1.0
+        unit: m
+      load:
+        value: 900.0
+        unit: kN
+    - position:
+        value: 7.0
+        unit: m
+      load:
+        value: 1400.0
+        unit: kN
+    - position:
+        value: 13.0
+        unit: m
+      load:
+        value: 900.0
+        unit: kN
+    place:
+      value: 3.5
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      max_settlement:
+        value: 8.23395478
+        unit: mm
+        rel_tol: 1.0e-05
+      min_settlement:
+        value: 5.65369167
+        unit: mm
+        rel_tol: 0.0001
+      max_pressure:
+        value: 164.679096
+        unit: kPa
+        rel_tol: 1.0e-05
+      max_moment:
+        value: 562.673306
+        unit: kN*m
+        rel_tol: 0.0002
+      max_shear:
+        value: 700.00182
+        unit: kN
+        rel_tol: 0.0001
+      relative_length:
+        value: 3.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      min_moment:
+        value: -625.544691
+        unit: kN*m
+        rel_tol: 0.0002
+      settlement:
+        value: 5.91049576
+        unit: mm
+        rel_tol: 1.0e-05
+      moment:
+        value: -624.420305
+        unit: kN*m
+        rel_tol: 0.0002
+      shear:
+        value: -21.8299157
+        unit: kN
+        rel_tol: 0.0002
+- id: C-5004-V2
+  title: Unequal columns with moments
+  kind: cross_check
+  source: Finite element beam with 600 cubic elements on springs; moments from the balance of the part on the left.
+  inputs:
+    length:
+      value: 9.0
+      unit: m
+    width:
+      value: 1.5
+      unit: m
+    subgrade_modulus:
+      value: 30.0
+      unit: MPa/m
+    concrete_modulus:
+      value: 28000.0
+      unit: MPa
+    thickness:
+      value: 600.0
+      unit: mm
+    columns:
+    - position:
+        value: 0.5
+        unit: m
+      load:
+        value: 500.0
+        unit: kN
+      moment:
+        value: 80.0
+        unit: kN*m
+    - position:
+        value: 4.5
+        unit: m
+      load:
+        value: 900.0
+        unit: kN
+      moment:
+        value: -60.0
+        unit: kN*m
+    - position:
+        value: 8.0
+        unit: m
+      load:
+        value: 700.0
+        unit: kN
+      moment:
+        value: 120.0
+        unit: kN*m
+    place:
+      value: 6.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      max_settlement:
+        value: 7.08538055
+        unit: mm
+        rel_tol: 1.0e-05
+      min_settlement:
+        value: 4.48841913
+        unit: mm
+        rel_tol: 0.0001
+      max_pressure:
+        value: 212.561417
+        unit: kPa
+        rel_tol: 1.0e-05
+      max_moment:
+        value: 246.002451
+        unit: kN*m
+        rel_tol: 0.0002
+      max_shear:
+        value: 452.82128
+        unit: kN
+        rel_tol: 0.0001
+      relative_length:
+        value: 3.14340393
+        unit: '1'
+        rel_tol: 1.0e-06
+      min_moment:
+        value: -260.64705
+        unit: kN*m
+        rel_tol: 0.0002
+      settlement:
+        value: 5.12998114
+        unit: mm
+        rel_tol: 1.0e-05
+      moment:
+        value: -234.380549
+        unit: kN*m
+        rel_tol: 0.0002
+      shear:
+        value: -110.713663
+        unit: kN
+        rel_tol: 0.0002
+- id: C-5004-V3
+  title: Column and wall
+  kind: cross_check
+  source: Finite element beam with 600 cubic elements on springs; moments from the balance of the part on the left.
+  inputs:
+    length:
+      value: 10.0
+      unit: m
+    width:
+      value: 2.0
+      unit: m
+    subgrade_modulus:
+      value: 15.0
+      unit: MPa/m
+    concrete_modulus:
+      value: 30000.0
+      unit: MPa
+    thickness:
+      value: 700.0
+      unit: mm
+    columns:
+    - position:
+        value: 8.0
+        unit: m
+      load:
+        value: 800.0
+        unit: kN
+    line_loads:
+    - start:
+        value: 1.0
+        unit: m
+      end:
+        value: 5.0
+        unit: m
+      line_load:
+        value: 180.0
+        unit: kN/m
+    place:
+      value: 2.5
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      max_settlement:
+        value: 6.63249214
+        unit: mm
+        rel_tol: 1.0e-05
+      min_settlement:
+        value: 2.89168042
+        unit: mm
+        rel_tol: 0.0001
+      max_pressure:
+        value: 99.4873822
+        unit: kPa
+        rel_tol: 1.0e-05
+      max_moment:
+        value: 392.412485
+        unit: kN*m
+        rel_tol: 0.0002
+      max_shear:
+        value: 410.815679
+        unit: kN
+        rel_tol: 0.0001
+      relative_length:
+        value: 2.57157553
+        unit: '1'
+        rel_tol: 1.0e-06
+      min_moment:
+        value: -75.2129498
+        unit: kN*m
+        rel_tol: 0.0002
+      settlement:
+        value: 4.1616303
+        unit: mm
+        rel_tol: 1.0e-05
+      moment:
+        value: 109.900221
+        unit: kN*m
+        rel_tol: 0.0002
+      shear:
+        value: -4.08995519
+        unit: kN
+        rel_tol: 0.0002
+- id: C-5004-B1
+  title: Even load over the whole beam
+  kind: boundary
+  source: All sinks by w/(k_s·b) = 100/30000 m and nothing bends.
+  inputs:
+    length:
+      value: 8.0
+      unit: m
+    width:
+      value: 1.5
+      unit: m
+    subgrade_modulus:
+      value: 20.0
+      unit: MPa/m
+    concrete_modulus:
+      value: 30000.0
+      unit: MPa
+    thickness:
+      value: 600.0
+      unit: mm
+    line_loads:
+    - start:
+        value: 0.0
+        unit: m
+      end:
+        value: 8.0
+        unit: m
+      line_load:
+        value: 100.0
+        unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      max_settlement:
+        value: 3.33333333
+        unit: mm
+        rel_tol: 1.0e-06
+      min_settlement:
+        value: 3.33333333
+        unit: mm
+        rel_tol: 1.0e-06
+      max_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      max_shear:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      max_pressure:
+        value: 66.6666667
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-5004-B2
+  title: Stiff short beam with a load in the middle
+  kind: boundary
+  source: 'λ·L is far below 1: nearly N/(k_s·b·L) everywhere and a moment of N·L/8.'
+  inputs:
+    length:
+      value: 2.0
+      unit: m
+    width:
+      value: 1.5
+      unit: m
+    subgrade_modulus:
+      value: 10.0
+      unit: MPa/m
+    concrete_modulus:
+      value: 30000.0
+      unit: MPa
+    thickness:
+      value: 1200.0
+      unit: mm
+    columns:
+    - position:
+        value: 1.0
+        unit: m
+      load:
+        value: 600.0
+        unit: kN
+  expect:
+    no_warnings: true
+    results:
+      max_settlement:
+        value: 20.0023154
+        unit: mm
+        rel_tol: 1.0e-05
+      min_settlement:
+        value: 19.9965279
+        unit: mm
+        rel_tol: 0.0001
+      max_pressure:
+        value: 200.023154
+        unit: kPa
+        rel_tol: 1.0e-05
+      max_moment:
+        value: 149.992286
+        unit: kN*m
+        rel_tol: 0.0002
+      max_shear:
+        value: 300.000004
+        unit: kN
+        rel_tol: 0.0001
+      relative_length:
+        value: 0.31020162
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-5004-B3
+  title: Long beam with one load lifts
+  kind: boundary
+  source: Finite element beam with 600 cubic elements on springs; moments from the balance of the part on the left.
+  inputs:
+    length:
+      value: 30.0
+      unit: m
+    width:
+      value: 1.0
+      unit: m
+    subgrade_modulus:
+      value: 40.0
+      unit: MPa/m
+    concrete_modulus:
+      value: 30000.0
+      unit: MPa
+    thickness:
+      value: 500.0
+      unit: mm
+    columns:
+    - position:
+        value: 15.0
+        unit: m
+      load:
+        value: 1000.0
+        unit: kN
+    place:
+      value: 15.0
+      unit: m
+  expect:
+    warnings:
+    - beam_lifts
+    results:
+      max_settlement:
+        value: 5.28695
+        unit: mm
+        rel_tol: 1.0e-05
+      min_settlement:
+        value: -0.229546013
+        unit: mm
+        rel_tol: 0.0001
+      max_pressure:
+        value: 211.478
+        unit: kPa
+        rel_tol: 1.0e-05
+      max_moment:
+        value: 591.084439
+        unit: kN*m
+        rel_tol: 0.0002
+      max_shear:
+        value: 500.0
+        unit: kN
+        rel_tol: 0.0001
+      relative_length:
+        value: 12.6884552
+        unit: '1'
+        rel_tol: 1.0e-06
+      min_moment:
+        value: -122.847062
+        unit: kN*m
+        rel_tol: 0.0002
+      settlement:
+        value: 5.28695
+        unit: mm
+        rel_tol: 1.0e-05
+      moment:
+        value: 591.084439
+        unit: kN*m
+        rel_tol: 0.0002
+      shear:
+        value: -500.0
+        unit: kN
+        rel_tol: 0.0002
+- id: C-5004-B4
+  title: Loads on both ends
+  kind: boundary
+  source: Loads that stand right at the free ends. Finite element beam with 600 cubic elements on springs; moments
+    from the balance of the part on the left.
+  inputs:
+    length:
+      value: 6.0
+      unit: m
+    width:
+      value: 1.2
+      unit: m
+    subgrade_modulus:
+      value: 25.0
+      unit: MPa/m
+    concrete_modulus:
+      value: 30000.0
+      unit: MPa
+    thickness:
+      value: 500.0
+      unit: mm
+    columns:
+    - position:
+        value: 0.0
+        unit: m
+      load:
+        value: 300.0
+        unit: kN
+    - position:
+        value: 6.0
+        unit: m
+      load:
+        value: 300.0
+        unit: kN
+  expect:
+    no_warnings: true
+    results:
+      max_settlement:
+        value: 5.73878137
+        unit: mm
+        rel_tol: 1.0e-05
+      min_settlement:
+        value: 2.00089652
+        unit: mm
+        rel_tol: 0.0001
+      max_pressure:
+        value: 143.469534
+        unit: kPa
+        rel_tol: 1.0e-05
+      max_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      max_shear:
+        value: 300.0
+        unit: kN
+        rel_tol: 0.0001
+      relative_length:
+        value: 2.25636186
+        unit: '1'
+        rel_tol: 1.0e-06
+      min_moment:
+        value: -362.859815
+        unit: kN*m
+        rel_tol: 0.0002
+- id: C-5004-R1
+  title: Column beside the beam
+  kind: reject
+  source: 7 m on a beam of 6 m.
+  inputs:
+    length:
+      value: 6.0
+      unit: m
+    width:
+      value: 1.2
+      unit: m
+    subgrade_modulus:
+      value: 25.0
+      unit: MPa/m
+    concrete_modulus:
+      value: 30000.0
+      unit: MPa
+    thickness:
+      value: 500.0
+      unit: mm
+    columns:
+    - position:
+        value: 7.0
+        unit: m
+      load:
+        value: 300.0
+        unit: kN
+  expect_error: invalid_value
+- id: C-5004-R2
+  title: No load
+  kind: reject
+  source: Nothing to calculate.
+  inputs:
+    length:
+      value: 6.0
+      unit: m
+    width:
+      value: 1.2
+      unit: m
+    subgrade_modulus:
+      value: 25.0
+      unit: MPa/m
+    concrete_modulus:
+      value: 30000.0
+      unit: MPa
+    thickness:
+      value: 500.0
+      unit: mm
+  expect_error: missing_input
+- id: C-5004-R3
+  title: Line load of no length
+  kind: reject
+  source: Start and end are the same.
+  inputs:
+    length:
+      value: 6.0
+      unit: m
+    width:
+      value: 1.2
+      unit: m
+    subgrade_modulus:
+      value: 25.0
+      unit: MPa/m
+    concrete_modulus:
+      value: 30000.0
+      unit: MPa
+    thickness:
+      value: 500.0
+      unit: mm
+    line_loads:
+    - start:
+        value: 2.0
+        unit: m
+      end:
+        value: 2.0
+        unit: m
+      line_load:
+        value: 50.0
+        unit: kN/m
+  expect_error: invalid_value
