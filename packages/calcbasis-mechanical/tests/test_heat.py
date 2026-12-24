@@ -2,9 +2,8 @@
 
 import math
 
-import pytest
-
 import calcbasis_mechanical  # noqa: F401
+import pytest
 from calcbasis import api
 
 
