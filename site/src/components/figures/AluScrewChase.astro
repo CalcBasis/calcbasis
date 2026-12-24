@@ -1,0 +1,20 @@
+---
+/** Screw in the open groove of an extruded profile. Slots: w (width for the equation), Le (full thread in the groove), tw (wall), d (depth of the groove), T (tension). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 300" role="img" aria-label="A cut through an extruded profile with a deep narrow groove between two walls. A screw sits in the groove between the ribbed walls and a force pulls it upwards.">
+  <Defs />
+  <path d="M160 72 H206 L206 76 L211 80 L206 84 L211 88 L206 92 L211 96 L206 100 L211 104 L206 108 L211 112 L206 116 L211 120 L206 124 L211 128 L206 132 L211 136 L206 140 L211 144 L206 148 L211 152 L206 156 L211 160 L206 164 L211 168 L206 172 L211 176 L206 180 L211 184 L206 188 L211 192 L206 196 L211 200 L206 204 L211 208 L206 212 V236 H254 V212 L249 208 L254 204 L249 200 L254 196 L249 192 L254 188 L249 184 L254 180 L249 176 L254 172 L249 168 L254 164 L249 160 L254 156 L249 152 L254 148 L249 144 L254 140 L249 136 L254 132 L249 128 L254 124 L249 120 L254 116 L249 112 L254 108 L249 104 L254 100 L249 96 L254 92 L249 88 L254 84 L249 80 L254 76 V72 H300 V236 H400 V262 H60 V236 H160 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <path d="M216 56 V178 L230 206 L244 178 V56 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.6" />
+  <path d="M209 69 L251 63 M209 77 L251 71 M209 85 L251 79 M209 93 L251 87 M209 101 L251 95 M209 109 L251 103 M209 117 L251 111 M209 125 L251 119 M209 133 L251 127 M209 141 L251 135 M209 149 L251 143 M209 157 L251 151 M209 165 L251 159 M209 173 L251 167 M209 181 L251 175" stroke="#14232b" stroke-width="1.6" />
+  <path d="M196 56 H264 V44 Q230 34 196 44 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  <line x1="230" y1="34" x2="230" y2="6" stroke="#b93a0a" stroke-width="2.6" marker-end="url(#af)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    <path d="M300 72 H420 M256 236 H420" stroke-dasharray="3 3" /><line x1="408" y1="74" x2="408" y2="234" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M300 180 H350" stroke-dasharray="3 3" /><line x1="338" y1="74" x2="338" y2="178" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="162" y1="118" x2="204" y2="118" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M206 262 V292 M254 262 V292" /><line x1="208" y1="284" x2="252" y2="284" marker-start="url(#ah)" marker-end="url(#ah)" />
+  </g>
+  <g class="sym"><Sym s={l.d} x={416} y={160} /><Sym s={l.Le} x={346} y={132} /><Sym s={l.tw} x={150} y={122} anchor="end" /><Sym s={l.w} x={264} y={290} /></g>
+  <g class="sym load"><Sym s={l.T} x={240} y={20} /></g>
+</svg>

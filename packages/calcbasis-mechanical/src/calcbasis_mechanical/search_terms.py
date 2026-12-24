@@ -393,6 +393,10 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/A-6201": ("aluminum rivet allowable shear bearing load", "美标铝合金铆钉螺栓许用荷载"),
     "mechanical/A-6202": ("aluminum plate punched holes net width", "美标铝合金板错列孔净截面"),
     "mechanical/A-6203": ("aluminium semi-tubular hollow end rivet shear", "铝合金半空心铆钉受剪"),
+    "mechanical/A-6206": (
+        "screw pulled out of the groove of an aluminium extrusion pressure plate",
+        "幕墙压板螺钉从铝型材螺钉槽里拔出",
+    ),
     "mechanical/A-6208": ("aluminum pin milled surface bearing stress", "美标铝合金销轴平面承压许用应力"),
     "mechanical/A-6301": ("aluminium bolt rivet permissible load IS 8147", "印标铝合金螺栓许用荷载"),
     "mechanical/A-6302": ("aluminium bolt spacing edge distance IS 8147", "印标铝合金螺栓间距边距"),
@@ -436,6 +440,11 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/A-7103": (
         "aluminium number of repetitions no fatigue check 100000 20000",
         "铝合金平台每天加载次数要不要疲劳验算 界限次数",
+    ),
+    "mechanical/A-7104": ("fatigue class of aluminium welds IIW FAT table", "铝合金焊缝 FAT 疲劳等级查表"),
+    "mechanical/A-7105": (
+        "aluminium weld fatigue life IIW nominal hot spot notch stress",
+        "铝合金焊接接头 FAT 71 缺口应力疲劳校核",
     ),
     "mechanical/A-7106": ("aluminium fatigue classes stress ratio IS 8147", "印标铝合金疲劳许用应力"),
     "mechanical/A-7107": ("aluminium fatigue damage groups of cycles IS 8147", "印标铝合金疲劳累积损伤"),

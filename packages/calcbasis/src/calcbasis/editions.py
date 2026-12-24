@@ -55,6 +55,21 @@ def _iso(checked: str, rows: dict[str, str | None]) -> tuple[Edition, ...]:
 
 
 EDITIONS: tuple[Edition, ...] = (
+    # International Institute of Welding
+    Edition(
+        "IIW-1823-07 (2008)",
+        r"IIW-1823-07\b",
+        "IIW fatigue recommendations, third edition 2024",
+        "https://link.springer.com/book/9783031576669",
+        "2026-12-24",
+    ),
+    Edition(
+        "IIW-2259-15 (2016)",
+        r"IIW-2259-15\b",
+        "IIW fatigue recommendations, third edition 2024",
+        "https://link.springer.com/book/9783031576669",
+        "2026-12-24",
+    ),
     # Australia
     Edition(
         "AS 1170.4-2007",

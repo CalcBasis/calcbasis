@@ -36,6 +36,12 @@ def cite(*titles, note=None, year=None):
             "Aluminum Standards and Data 1982",
             "Aluminum Standards and Data 2024",
         ),
+        (
+            "Recommendations for Fatigue Design, IIW document IIW-1823-07, December 2008",
+            None,
+            "IIW-1823-07 (2008)",
+            "IIW fatigue recommendations, third edition 2024",
+        ),
         ("ISO 9083:2001, Calculation of load capacity", None, "ISO 9083:2001", None),
         (
             "ANSI/AISC 360, section E3",

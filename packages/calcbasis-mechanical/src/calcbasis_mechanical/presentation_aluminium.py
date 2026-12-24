@@ -3285,6 +3285,23 @@ ALUMINIUM = {
             r"U = \frac{P}{P_a}",
         ],
     },
+    "mechanical/A-6206": {
+        "group": "aluminium-joints",
+        "slug": "a-6206-screw-chase-pull-out",
+        "featured_case": "A-6206-V1",
+        "guidance": (
+            "Use this for the screws that hold a pressure plate or retainer in the open groove of a curtain "
+            "wall profile. The wind suction on the glass pulls them out. Only thread that is full and inside "
+            "the groove counts, so take off the chamfer and the point."
+        ),
+        "formulas_latex": [
+            r"L_e = L_s - c - p, \quad p = 1.27,\ 6.35 \text{ or } 5.715 \text{ mm}",
+            r"w_c = w_i + h_r",
+            r"R_n = 13.548 \text{ mm}^2 \cdot \frac{L_e F_{tu}}{w_c} \left( \frac{14}{n} \right)^2",
+            r"R_a = \frac{R_n}{\Omega}",
+            r"L_{req} = \frac{T \Omega L_e}{R_n}",
+        ],
+    },
     "mechanical/A-6208": {
         "group": "aluminium-joints",
         "slug": "a-6208-aa-pin-bearing",
@@ -3787,6 +3804,44 @@ ALUMINIUM = {
             r"N_{lim} = 100\,000 \text{ without welds}, \; 20\,000 \text{ with welds}",
             r"r_N = \frac{N}{N_{lim}}",
             r"Y_{lim} = \frac{N_{lim}}{n_d D}, \quad n_{max} = \frac{N_{lim}}{D Y}",
+        ],
+    },
+    "mechanical/A-7104": {
+        "group": "aluminium-fatigue",
+        "slug": "a-7104-iiw-aluminium-fat-class",
+        "featured_case": "A-7104-P21",
+        "guidance": (
+            "Use this to find the class of a weld when the project follows the IIW rules and not Eurocode 9. "
+            "An aluminium weld has about a third of the class of the same weld in steel. If a joint can "
+            "crack at the toe and at the root, look up both."
+        ),
+        "formulas_latex": [
+            r"FAT = \text{table (detail)}",
+            r"FAT = \max(14, F_0 (1 - r_\tau)), \quad F_0 = 32 \text{ or } 28",
+            r"C_1 = 2 \cdot 10^6 FAT^{m_1}",
+            r"\Delta\sigma_L = FAT \left( \frac{2 \cdot 10^6}{N_L} \right)^{1/m_1}",
+            r"m_2 = 2 m_1 - 1",
+        ],
+    },
+    "mechanical/A-7105": {
+        "group": "aluminium-fatigue",
+        "slug": "a-7105-iiw-aluminium-fatigue-check",
+        "featured_case": "A-7105-V1",
+        "guidance": (
+            "Use this for a welded aluminium part under loads that vary, with the class from A-7104. With "
+            "varying loads the damage sum may only reach 0.5. If the mean stress changes a lot as well, it "
+            "may only reach 0.2. Eurocode 9 has its own curves, in A-7008."
+        ),
+        "formulas_latex": [
+            r"FAT_d = \frac{FAT f_R f_t}{\gamma_M}",
+            r"f_R = \begin{cases} 1.2 - 0.4 R & -1 \le R \le 0.5 \text{ (low)} \\ 0.9 - 0.4 R & -1 \le R \le -0.25 \text{ (medium)} \\ 1 & \text{(high)} \end{cases}",
+            r"f_t = \left( \frac{25}{\max(t, L/2)} \right)^n \le 1, \quad n = 0.3,\ 0.2,\ 0.2,\ 0.1",
+            r"N_i = \begin{cases} 2 \cdot 10^6 (FAT_d / \Delta\sigma_i)^{m_1} & \Delta\sigma_i \ge \Delta\sigma_L \\ N_L (\Delta\sigma_L / \Delta\sigma_i)^{m_2} & \Delta\sigma_i < \Delta\sigma_L \end{cases}",
+            r"m_1 = 3 \text{ or } 5, \quad N_L = 10^7 \text{ or } 10^8, \quad m_2 = 22 \text{ or } 2 m_1 - 1",
+            r"D_\sigma = \sum \frac{n_i}{N_i} \le D, \quad D = 1,\ 0.5 \text{ or } 0.2",
+            r"\Delta\sigma_{eq} = \Delta\sigma_R \left( \frac{D}{D_\sigma} \sum n_i \right), \quad \Delta\sigma_R = \Delta\sigma_R \left( \sum n_i \right)",
+            r"I = \left( \frac{\Delta\sigma_{eq}}{\Delta\sigma_R} \right)^2 + \left( \frac{\Delta\tau_{eq}}{\Delta\tau_R} \right)^2 \le 1",
+            r"U = \max \left( \frac{D_\sigma}{D}, \frac{D_\tau}{D}, I \right)",
         ],
     },
     "mechanical/A-7106": {
