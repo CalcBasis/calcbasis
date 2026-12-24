@@ -1,0 +1,14 @@
+---
+/** A roof in the sun. Slots: I (irradiance), rs (absorptance), te (air), tse (sol-air temperature), ae (outer coefficient), ti, q (heat gain). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 270" role="img" aria-label="The sun warms the outer surface, which acts like hotter outdoor air.">
+  <Defs />
+
+  <circle cx="70" cy="46" r="20" fill="#f4c95d" stroke="#8a7a4a" stroke-width="1.5" /><g stroke="#c9982a" stroke-width="2" fill="none"><path d="M100 60 L176 146" marker-end="url(#af)" /><path d="M150 60 L226 146" marker-end="url(#af)" /><path d="M200 60 L276 146" marker-end="url(#af)" /></g>
+  <rect x="110" y="150" width="280" height="14" fill="#3a4a52" /><rect x="110" y="164" width="280" height="24" fill="#f6ecc9" stroke="#14232b" stroke-width="2" /><rect x="110" y="188" width="280" height="22" fill="#d7dee2" stroke="#14232b" stroke-width="2" /><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="250" y1="214" x2="250" y2="252" marker-end="url(#af)" /></g><g stroke="#2f6f8f" stroke-width="1.5" fill="none"><path d="M330 146 q-8 -10 0 -18 t0 -18" marker-end="url(#ah)" /><path d="M356 146 q-8 -10 0 -18 t0 -18" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.I} x={182} y={54} anchor="middle" /><Sym s={l.rs} x={102} y={162} anchor="end" /><Sym s={l.te} x={400} y={60} anchor="end" /><Sym s={l.tse} x={398} y={158} /><Sym s={l.ae} x={372} y={128} /><Sym s={l.ti} x={150} y={246} anchor="middle" /><Sym s={l.q} x={260} y={246} /></g>
+</svg>

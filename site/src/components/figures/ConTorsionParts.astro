@@ -1,0 +1,15 @@
+---
+/** T-section divided into rectangles for torsion. Slots: T, b, h, bf, hf, w, f, ci. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 302" role="img" aria-label="A T-section cut into the web and two outstanding parts of the flange, twisted by a torque.">
+  <Defs />
+  <path d="M80 60 H360 V110 H260 V250 H180 V60" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M81 61 H180 V109 H81 Z M260 61 H359 V109 H260 Z" fill="#f3ddd3" /><path d="M80 60 H360 V110 H260 V250 H180 V110 H80 Z M180 60 V110 M260 60 V110" fill="none" stroke="#14232b" stroke-width="2" />
+  <rect x="190" y="70" width="60" height="170" rx="6" fill="none" stroke="#2f6f8f" stroke-width="2.5" /><rect x="90" y="70" width="180" height="30" rx="6" fill="none" stroke="#2f6f8f" stroke-width="1.8" /><rect x="170" y="70" width="180" height="30" rx="6" fill="none" stroke="#2f6f8f" stroke-width="1.8" />
+  <path d="M302 164 A 86 86 0 0 1 262 262" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><path d="M178 262 A 86 86 0 0 1 138 164" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M80 56 V32 M360 56 V32" /><line x1="82" y1="40" x2="358" y2="40" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M180 254 V278 M260 254 V278" /><line x1="182" y1="270" x2="258" y2="270" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M364 60 H396 M364 110 H396" /><line x1="386" y1="62" x2="386" y2="108" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M76 60 H30 M176 250 H30" /><line x1="40" y1="62" x2="40" y2="248" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.bf} x={210} y={28} /><Sym s={l.b} x={214} y={294} /><Sym s={l.hf} x={394} y={90} /><Sym s={l.h} x={20} y={160} /><Sym s={l.w} x={204} y={164} /><Sym s={l.f} x={104} y={130} /></g><g class="sym load"><Sym s={l.T} x={306} y={216} /></g>
+</svg>

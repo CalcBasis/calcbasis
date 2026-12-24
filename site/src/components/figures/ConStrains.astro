@@ -1,0 +1,15 @@
+---
+/** Strains and stresses over the height of a section. Slots: e, xn, x, h0, ss. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 262" role="img" aria-label="Left: a section with bars. Middle: the strain as a straight line from the compressed edge to the bars. Right: the stress block and the stress in the bars.">
+  <Defs />
+  <rect x="60" y="40" width="80" height="190" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="61" y="41" width="78" height="70" fill="#f3ddd3" /><circle cx="76" cy="208" r="5" fill="#2f6f8f" /><circle cx="100" cy="208" r="5" fill="#2f6f8f" /><circle cx="124" cy="208" r="5" fill="#2f6f8f" />
+  <path d="M230 40 V230" stroke="#14232b" stroke-width="1.5" /><path d="M230 40 H200 L230 128 Z" fill="#f3ddd3" stroke="#b93a0a" stroke-width="1.5" /><path d="M230 128 L257 208 H230 Z" fill="#d6e4ea" stroke="#2f6f8f" stroke-width="1.5" />
+  <path d="M340 40 V230" stroke="#14232b" stroke-width="1.5" /><path d="M340 40 H390 V111 H340" fill="#f3ddd3" stroke="#b93a0a" stroke-width="1.5" /><line x1="390" y1="58" x2="344" y2="58" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="390" y1="92" x2="344" y2="92" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><path d="M340 208 H396" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.h0 && <g><path d="M56 40 H24 M56 208 H24" /><line x1="32" y1="42" x2="32" y2="206" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}<path d="M144 40 H196 M144 128 H226" stroke-dasharray="4 3" /><line x1="164" y1="42" x2="164" y2="126" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M394 40 H424 M394 111 H424" /><line x1="416" y1="42" x2="416" y2="109" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.h0} x={2} y={130} /><Sym s={l.xn} x={172} y={96} /><Sym s={l.x} x={400} y={82} /><Sym s={l.e} x={196} y={30} /><Sym s={l.ss} x={352} y={228} /></g><text x="230" y="252" text-anchor="middle" font-size="13" fill="#3a4a52">strain</text><text x="340" y="252" text-anchor="middle" font-size="13" fill="#3a4a52">stress</text>
+</svg>

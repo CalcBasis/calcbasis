@@ -1,0 +1,80 @@
+calculation: mechanical/Q-6011
+cases:
+- id: Q-6011-V1
+  title: Fan of 1000 Pa and 70 %
+  kind: hand_calculation
+  source: 1000/(1.2·1006·0.7) = 1.183 K.
+  inputs:
+    total_pressure: 1000 Pa
+    fan_efficiency: 0.7
+    flow: 36000 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      temperature_rise:
+        value: 1.18337593
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      heat:
+        value: 14.2857143
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Q-6011-V2
+  title: Motor in the stream
+  kind: hand_calculation
+  source: The electrical input 10 m³/s·500 Pa/(0.6·0.88) heats 12 kg/s.
+  inputs:
+    total_pressure: 500 Pa
+    fan_efficiency: 0.6
+    motor_efficiency: 0.88
+    motor_position: in_stream
+    flow: 36000 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      heat:
+        value: 9.46969697
+        unit: kW
+        rel_tol: 1.0e-06
+      temperature_rise:
+        value: 0.784434805
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: Q-6011-B1
+  title: Fan without losses
+  kind: boundary
+  source: The rise is p/(ρ·c_p).
+  inputs:
+    total_pressure: 1207.2 Pa
+    fan_efficiency: 1
+  expect:
+    no_warnings: true
+    results:
+      temperature_rise:
+        value: 1.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: Q-6011-B2
+  title: Motor loss not given
+  kind: boundary
+  source: The motor counts as ideal.
+  inputs:
+    total_pressure: 1207.2 Pa
+    fan_efficiency: 1
+    motor_position: in_stream
+  expect:
+    warnings:
+    - motor_loss_missing
+    results:
+      temperature_rise:
+        value: 1.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: Q-6011-R1
+  title: Efficiency above one
+  kind: reject
+  source: 70 is not a fraction.
+  inputs:
+    total_pressure: 1000 Pa
+    fan_efficiency: 70
+  expect_error: out_of_scope

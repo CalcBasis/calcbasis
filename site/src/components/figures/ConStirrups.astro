@@ -1,0 +1,14 @@
+---
+/** End of a beam with stirrups and a sloping crack. Slots: V, a, s, h0, F. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 272" role="img" aria-label="Beam end on a support. A sloping crack runs from the support to the load and stirrups cross it.">
+  <Defs />
+  <rect x="40" y="70" width="370" height="130" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M52 184 H404 M52 84 H404" stroke="#2f6f8f" stroke-width="4" /><path d="M70 84 V184 M112 84 V184 M154 84 V184 M196 84 V184 M238 84 V184 M280 84 V184 M322 84 V184 M364 84 V184" stroke="#2f6f8f" stroke-width="2.5" /><path d="M96 198 Q150 150 268 74" fill="none" stroke="#b93a0a" stroke-width="2.5" stroke-dasharray="8 4" />
+  <path d="M80 202 L66 224 H94 Z" fill="#8fa0a8" stroke="#14232b" stroke-width="1.5" /><line x1="80" y1="262" x2="80" y2="228" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />{l.a && <g><line x1="276" y1="22" x2="276" y2="66" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.a && <g><path d="M80 66 V34" /><line x1="82" y1="42" x2="274" y2="42" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}<path d="M280 204 V228 M322 204 V228" /><line x1="282" y1="220" x2="320" y2="220" marker-start="url(#ah)" marker-end="url(#ah)" />{l.h0 && <g><path d="M36 70 H12 M48 184 H12" /><line x1="20" y1="72" x2="20" y2="182" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.a} x={166} y={34} /><Sym s={l.s} x={296} y={244} /><Sym s={l.h0} x={2} y={62} /></g><g class="sym load"><Sym s={l.V} x={92} y={258} /></g>
+</svg>

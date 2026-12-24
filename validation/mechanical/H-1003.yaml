@@ -1,0 +1,86 @@
+calculation: mechanical/H-1003
+cases:
+- id: H-1003-V1
+  title: Tank for liquefied gas
+  kind: hand_calculation
+  source: Differences of the reciprocal radii and the outer film.
+  inputs:
+    inner_temperature: -160 degC
+    outer_temperature: 25 degC
+    inner_diameter: 10 m
+    layers:
+    - thickness: 20 mm
+      conductivity: 15 W/(m*K)
+    - thickness: 250 mm
+      conductivity: 0.035 W/(m*K)
+    outer_coefficient: 8 W/(m**2*K)
+  expect:
+    no_warnings: true
+    results:
+      heat_flow:
+        value: -8467.59325
+        unit: W
+        rel_tol: 1.0e-06
+      outer_surface:
+        value: 21.967234
+        unit: degC
+        rel_tol: 1.0e-06
+      interface_1:
+        value: -159.964206
+        unit: degC
+        rel_tol: 1.0e-06
+      inner_transmittance:
+        value: 0.1456929
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      outer_flux:
+        value: -24.2621282
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: H-1003-X1
+  title: Shell as many thin layers
+  kind: cross_check
+  source: Simpson integration of dr/(4·π·r²·k).
+  inputs:
+    inner_temperature: 100 degC
+    outer_temperature: 0 degC
+    inner_diameter: 100 mm
+    layers:
+    - thickness: 100 mm
+      conductivity: 0.1 W/(m*K)
+  expect:
+    no_warnings: true
+    results:
+      total_resistance:
+        value: 10.6103295
+        unit: K/W
+        rel_tol: 1.0e-07
+- id: H-1003-B1
+  title: Very thick layer
+  kind: boundary
+  source: The resistance tends to 1/(4·π·k·r_1), the shape factor of a ball in an endless body.
+  inputs:
+    inner_temperature: 100 degC
+    outer_temperature: 0 degC
+    inner_diameter: 100 mm
+    layers:
+    - thickness: 1000000.0 mm
+      conductivity: 1 W/(m*K)
+  expect:
+    results:
+      heat_flow:
+        value: 62.8318531
+        unit: W
+        rel_tol: 0.0001
+- id: H-1003-R1
+  title: Negative thickness
+  kind: reject
+  source: Not possible.
+  inputs:
+    inner_temperature: 100 degC
+    outer_temperature: 0 degC
+    inner_diameter: 100 mm
+    layers:
+    - thickness: -5 mm
+      conductivity: 1 W/(m*K)
+  expect_error: out_of_scope

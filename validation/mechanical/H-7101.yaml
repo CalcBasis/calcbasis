@@ -1,0 +1,150 @@
+calculation: mechanical/H-7101
+cases:
+- id: H-7101-P1
+  title: Table D.1, wall
+  kind: published
+  source: 'GB 50176-2016 table D.1: 19 K across the wall and 3 K allowed: 0.55 m²·K/W, rounded to two digits.'
+  inputs:
+    element: wall
+    criterion: comfort
+    outdoor_temperature: -1 degC
+  expect:
+    no_warnings: true
+    results:
+      least_resistance:
+        value: 0.55
+        unit: m**2*K/W
+        rel_tol: 0.008
+      allowed_difference:
+        value: 3.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: H-7101-P2
+  title: Table D.1, roof
+  kind: published
+  source: 'GB 50176-2016 table D.1: 35 K across the roof and 4 K allowed: 0.81 m²·K/W, rounded to two digits.'
+  inputs:
+    element: roof
+    criterion: comfort
+    outdoor_temperature: -17 degC
+  expect:
+    no_warnings: true
+    results:
+      least_resistance:
+        value: 0.81
+        unit: m**2*K/W
+        rel_tol: 0.008
+      allowed_difference:
+        value: 4.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: H-7101-P3
+  title: Dew point after table B.8
+  kind: published
+  source: 'GB 50176-2016 table B.8: 0.6 x 2063.3 Pa = 1238.0 Pa saturates at 10.12 °C.'
+  inputs:
+    element: wall
+    criterion: condensation
+    outdoor_temperature: -10 degC
+  expect:
+    no_warnings: true
+    results:
+      dew_point:
+        value: 10.12
+        unit: degC
+        rel_tol: 0.002
+- id: H-7101-V1
+  title: Light wall against condensation
+  kind: hand_calculation
+  source: Dew point by bisection; ε_1 = 1.3 for 700 kg/m³.
+  inputs:
+    element: wall
+    criterion: condensation
+    outdoor_temperature: -18 degC
+    density: 700 kg/m**3
+    actual_resistance: 0.8 m**2*K/W
+  expect:
+    no_warnings: true
+    results:
+      dew_point:
+        value: 10.1281051
+        unit: degC
+        rel_tol: 1.0e-06
+      least_resistance:
+        value: 0.353055495
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      density_factor:
+        value: 1.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      corrected_resistance:
+        value: 0.458972144
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      largest_transmittance:
+        value: 1.64211124
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.57371518
+        unit: '1'
+        rel_tol: 1.0e-06
+      surface_temperature:
+        value: 13.8315789
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-7101-V2
+  title: Roof below an unheated attic
+  kind: hand_calculation
+  source: ε_1 = 1.2 and ε_2 = 0.8; 4 K allowed.
+  inputs:
+    element: roof
+    criterion: comfort
+    outdoor_temperature: -20 degC
+    density: 1000 kg/m**3
+    neighbour: unheated_with_windows
+    outer_film: 0.08 m**2*K/W
+    actual_resistance: 0.5 m**2*K/W
+  expect:
+    warnings:
+    - not_met
+    results:
+      corrected_resistance:
+        value: 0.8208
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      neighbour_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-7101-B1
+  title: Mild winter
+  kind: boundary
+  source: 4 K across the wall need no insulation.
+  inputs:
+    element: wall
+    criterion: comfort
+    outdoor_temperature: 14 degC
+  expect:
+    warnings:
+    - no_need
+    results:
+      least_resistance:
+        value: 0.0
+        unit: m**2*K/W
+        abs_tol: 1.0e-09
+      largest_transmittance:
+        value: 6.66666667
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+- id: H-7101-R1
+  title: Saturated room
+  kind: reject
+  source: Every colder surface gets wet.
+  inputs:
+    element: wall
+    criterion: condensation
+    outdoor_temperature: -10 degC
+    indoor_humidity: 1
+  expect_error: out_of_scope

@@ -82,13 +82,13 @@ Numbers from the catalog on 2026-12-23. New groups are added as they pass their 
 | --- | --- |
 | **Calculations** | **3,832** in total: 3,289 open source, 543 closed source in the hosted service |
 | **Verification cases** | **22,124**: 1,740 from published literature, 8,999 hand calculations, 1,414 cross-checks, 4,387 boundary and 5,584 reject cases |
-| **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
+| **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 21 confirmed errors, all fixed and [logged in public](ERRATA.md) |
 
 ## What it covers
 
-Thirteen areas of mechanical, process-equipment, fluid power and structural engineering. Each group links to its pages on
+Sixteen areas of mechanical, process-equipment, fluid power and structural engineering. Each group links to its pages on
 [calcbasis.com](https://calcbasis.com/calculations/), where every calculation shows its inputs, formulas,
 limits, sources and a worked case.
 
@@ -296,20 +296,20 @@ crane runway beams (EN 1993-6), stainless steel (EN 1993-1-4) and fire design (E
 </details>
 
 <details>
-<summary><b>🪟 Aluminium structures</b> · 259 open, 31 hosted, more being added</summary>
+<summary><b>🪟 Aluminium structures</b> · 279 open, 40 hosted, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Aluminium: strength, limits and heat-affected zones](https://calcbasis.com/calculations/mechanical/aluminium-basis/) | 31 |
-| [Aluminium: local buckling of plates](https://calcbasis.com/calculations/mechanical/aluminium-plates/) | 19 |
-| [Aluminium: tension and compression members](https://calcbasis.com/calculations/mechanical/aluminium-members/) | 32 |
-| [Aluminium: beams](https://calcbasis.com/calculations/mechanical/aluminium-beams/) | 33 |
-| [Aluminium: beam-columns and frames](https://calcbasis.com/calculations/mechanical/aluminium-combined/) | 17 |
+| [Aluminium: strength, limits and heat-affected zones](https://calcbasis.com/calculations/mechanical/aluminium-basis/) | 33 |
+| [Aluminium: local buckling of plates](https://calcbasis.com/calculations/mechanical/aluminium-plates/) | 22 |
+| [Aluminium: tension and compression members](https://calcbasis.com/calculations/mechanical/aluminium-members/) | 34 |
+| [Aluminium: beams](https://calcbasis.com/calculations/mechanical/aluminium-beams/) | 38 |
+| [Aluminium: beam-columns and frames](https://calcbasis.com/calculations/mechanical/aluminium-combined/) | 19 |
 | [Aluminium: plate girders and flat panels](https://calcbasis.com/calculations/mechanical/aluminium-girders/) | 19 |
-| [Aluminium: bolts, rivets and welds](https://calcbasis.com/calculations/mechanical/aluminium-joints/) | 35 |
-| [Aluminium: fatigue](https://calcbasis.com/calculations/mechanical/aluminium-fatigue/) | 16 |
+| [Aluminium: bolts, rivets and welds](https://calcbasis.com/calculations/mechanical/aluminium-joints/) | 38 |
+| [Aluminium: fatigue](https://calcbasis.com/calculations/mechanical/aluminium-fatigue/) | 19 |
 | [Aluminium: fire](https://calcbasis.com/calculations/mechanical/aluminium-fire/) | 11 |
 | [Aluminium: roof and wall panels](https://calcbasis.com/calculations/mechanical/aluminium-panels/) | 18 |
 | [Aluminium: shells and tanks](https://calcbasis.com/calculations/mechanical/aluminium-shells/) | 8 |
@@ -367,6 +367,25 @@ with neighbours, on sand and on clay, consolidation over time, tilt and its limi
 overturning, uplift and floating, the check in an earthquake and a first check for liquefaction, the least depth and the frost depth, the strength of concrete and bars with bending, shear, local pressure, anchorage and laps to GB/T 50010, Eurocode 2, ACI 318-95, IS 456 and the Hong Kong code, the height of footings without reinforcement, and
 punching, shear, bending moments, bars and detailing of reinforced footings below walls and columns, round and ring-shaped slabs below chimneys, the modulus of subgrade reaction, beams on elastic ground, the stiffness and layout of rafts, punching, shear, moments and bars of rafts, basement walls with their pressure, steel and cracks, slabs against ground water, empty tanks that may float, and piles with their loads, number, spacing, axial capacity, group effect, downdrag, uplift, settlement, lateral load, the strength, steel and lifting of the pile itself, pile caps, anchors that hold a foundation down, foundations of machines that shake, treated ground, mass concrete, anchors in concrete, bases of equipment and tower cranes, and retaining walls, to GB 50007-2011 and
 GB 55003-2021.
+
+</details>
+
+<details>
+<summary><b>🏢 Concrete structures</b> · 17 open, more being added</summary>
+
+<br>
+
+| Group | Open |
+| --- | ---: |
+| [Analysis of concrete beams and frames](https://calcbasis.com/calculations/mechanical/concrete-analysis/) | 1 |
+| [Concrete beams in bending](https://calcbasis.com/calculations/mechanical/concrete-bending/) | 5 |
+| [Concrete beams in shear](https://calcbasis.com/calculations/mechanical/concrete-shear/) | 4 |
+| [Concrete beams in torsion](https://calcbasis.com/calculations/mechanical/concrete-torsion/) | 4 |
+| [Cracks and deflection of concrete beams](https://calcbasis.com/calculations/mechanical/concrete-cracks/) | 3 |
+
+Reinforced concrete beams to GB/T 50010-2010 (2024 edition): the flange width of T-beams, bending of rectangular, T- and
+I-sections, the limit depth of the compressed zone, number and gaps of the bars, side bars, shear and stirrups, hanger
+steel, torsion alone and together with bending and shear, crack width, stiffness and long-term deflection.
 
 </details>
 
@@ -556,6 +575,51 @@ Extraction: mixture point and lever rule, crosscurrent, countercurrent and fract
 curved equilibrium line, loading of an extractant, pH also for metals, mixers, settlers and their efficiency,
 column diameter and height, best solvent flow, solvent loss, leaching, countercurrent washing, leaching time,
 diffusion out of particles, percolation, supercritical extraction and solubility.
+
+</details>
+
+<details>
+<summary><b>🔥 Heat transfer and insulation</b> · 25 open, more being added</summary>
+
+<br>
+
+| Group | Open |
+| --- | ---: |
+| [Heat conduction](https://calcbasis.com/calculations/mechanical/heat-conduction/) | 11 |
+| [Fins](https://calcbasis.com/calculations/mechanical/fins/) | 4 |
+| [Building envelope (GB 50176)](https://calcbasis.com/calculations/mechanical/building-thermal-gb/) | 10 |
+
+Conduction: plane walls, cylinders and spheres of several layers with films and contacts, conductivity that changes with
+temperature, bounds for walls with parallel paths, tapered supports, fasteners through insulation, and the highest
+temperature of plates, rods, tubes and spheres with a heat source. Fins: temperature and heat flow, effectiveness and
+useful length, finned surfaces, rods between two temperatures. Buildings to GB 50176-2016: resistance and heat transfer
+coefficient, mixed walls, thermal bridges, thermal inertia, sol-air temperature, least resistance of walls, roofs,
+floors and basement walls, surface condensation, vapour pressure and condensation inside the wall.
+
+</details>
+
+<details>
+<summary><b>🌀 Pumps, fans and compressors</b> · 26 open, more being added</summary>
+
+<br>
+
+| Group | Open |
+| --- | ---: |
+| [Specific speed and test data of pumps and fans](https://calcbasis.com/calculations/mechanical/machine-selection/) | 4 |
+| [Centrifugal pumps](https://calcbasis.com/calculations/mechanical/centrifugal-pumps/) | 6 |
+| [Positive displacement and metering pumps](https://calcbasis.com/calculations/mechanical/displacement-pumps/) | 2 |
+| [Pump stations](https://calcbasis.com/calculations/mechanical/pump-stations/) | 2 |
+| [Fans](https://calcbasis.com/calculations/mechanical/fans-ducts/) | 3 |
+| [Gas compression](https://calcbasis.com/calculations/mechanical/gas-compression/) | 5 |
+| [Reciprocating compressors and lobe blowers](https://calcbasis.com/calculations/mechanical/displacement-compressors/) | 3 |
+| [Vacuum systems](https://calcbasis.com/calculations/mechanical/vacuum-systems/) | 1 |
+
+Specific speed in five systems, coefficients and test curves, efficiency of a pump set from site readings. Centrifugal
+pumps: speed control and impeller trimming against a system curve, height above the water at altitude, head from
+gauges, velocity triangles, blade pass frequency. Plunger pumps and metering pumps, wet wells and the run-down after a
+power failure. Fans: total and static pressure, altitude and hot gas, temperature rise. Compressors: work and
+discharge temperature, polytropic and isentropic efficiency, normal and standard flow, stages with intercooling,
+aeration blowers, reciprocating cylinders with their rod load, lobe blowers. Vacuum: effective pumping speed.
 
 </details>
 

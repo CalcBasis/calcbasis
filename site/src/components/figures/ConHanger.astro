@@ -1,0 +1,14 @@
+---
+/** Beam that carries another beam in its height. Slots: F, b, h1, s, s1, al, As. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 296" role="img" aria-label="Side view of a main beam with the end of a secondary beam in it. Extra stirrups and bent bars stand beside it.">
+  <Defs />
+  <rect x="10" y="50" width="420" height="190" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="185" y="66" width="70" height="104" fill="#cfd8dc" stroke="#14232b" stroke-width="2" /><path d="M20 224 H420 M20 62 H420" stroke="#2f6f8f" stroke-width="3" />
+  <path d="M112 62 V224 M138 62 V224 M164 62 V224 M276 62 V224 M302 62 V224 M328 62 V224" stroke="#2f6f8f" stroke-width="3" />{l.al && <g><path d="M20 74 H52 L176 214 H264 L388 74 H420" fill="none" stroke="#b93a0a" stroke-width="3" /></g>}<line x1="220" y1="14" x2="220" y2="62" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M185 174 L99 260 M255 174 L341 260 M96 244 V276 M344 244 V276" stroke-dasharray="4 3" /><line x1="98" y1="268" x2="342" y2="268" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M259 170 H372" /><line x1="364" y1="172" x2="364" y2="222" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="187" y1="186" x2="253" y2="186" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.b} x={214} y={204} /><Sym s={l.h1} x={372} y={202} /><Sym s={l.s} x={214} y={288} /><Sym s={l.al} x={66} y={120} /></g><g class="sym load"><Sym s={l.F} x={230} y={32} /></g>
+</svg>

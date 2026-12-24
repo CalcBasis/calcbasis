@@ -1,0 +1,103 @@
+calculation: mechanical/Q-8101
+cases:
+- id: Q-8101-V1
+  title: Blower with 60 kPa
+  kind: hand_calculation
+  source: 900 m³/h less 150 m³/h; energy balance with the mass flow of air.
+  inputs:
+    displacement: 10 L
+    speed: 1500 rpm
+    slip_flow: 150 m**3/h
+    suction_pressure: 101.325 kPa
+    discharge_pressure: 161.325 kPa
+    suction_temperature: 20 degC
+    heat_capacity_ratio: 1.4
+  expect:
+    no_warnings: true
+    results:
+      suction_flow:
+        value: 750.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      shaft_power:
+        value: 15.7894737
+        unit: kW
+        rel_tol: 1.0e-06
+      discharge_temperature:
+        value: 79.5165486
+        unit: degC
+        rel_tol: 1.0e-06
+      volumetric_efficiency:
+        value: 0.833333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      adiabatic_efficiency:
+        value: 0.664993115
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-8101-V2
+  title: Vacuum service from 50 kPa
+  kind: hand_calculation
+  source: Pressure difference of 50 kPa at half an atmosphere; T_1·κ·Δp/p_1 over the volumetric efficiency.
+  inputs:
+    displacement: 5 L
+    speed: 3000 rpm
+    slip_flow: 300 m**3/h
+    suction_pressure: 50 kPa
+    discharge_pressure: 100 kPa
+    suction_temperature: 20 degC
+    heat_capacity_ratio: 1.4
+    mechanical_efficiency: 0.9
+  expect:
+    warnings:
+    - hot_discharge
+    results:
+      shaft_power:
+        value: 13.8888889
+        unit: kW
+        rel_tol: 1.0e-06
+      discharge_temperature:
+        value: 145.635714
+        unit: degC
+        rel_tol: 1.0e-06
+      normal_flow:
+        value: 275.877288
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: Q-8101-B1
+  title: No slip, hot
+  kind: boundary
+  source: 'Ratio 2.6 with a perfect seal: 293.15·(1 + 1.6·2/7) K.'
+  inputs:
+    displacement: 10 L
+    speed: 1500 rpm
+    slip_flow: 0 m**3/h
+    suction_pressure: 100 kPa
+    discharge_pressure: 260 kPa
+    suction_temperature: 20 degC
+    heat_capacity_ratio: 1.4
+  expect:
+    warnings:
+    - hot_discharge
+    results:
+      volumetric_efficiency:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      discharge_temperature:
+        value: 154.011429
+        unit: degC
+        rel_tol: 1.0e-06
+- id: Q-8101-R1
+  title: All flow leaks back
+  kind: reject
+  source: At 200 rpm the slip exceeds the displacement.
+  inputs:
+    displacement: 10 L
+    speed: 200 rpm
+    slip_flow: 150 m**3/h
+    suction_pressure: 101.325 kPa
+    discharge_pressure: 161.325 kPa
+    suction_temperature: 20 degC
+    heat_capacity_ratio: 1.4
+  expect_error: out_of_scope

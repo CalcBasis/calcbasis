@@ -1,0 +1,121 @@
+calculation: mechanical/H-1101
+cases:
+- id: H-1101-P1
+  title: Setting concrete
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, example 2.1: the middle is q·L²/(8·k) above the faces. With 1000 W/m³, 0.6 m and
+    1.5 W/(m·K): 30 K.'
+  inputs:
+    cooled_sides: both
+    thickness: 600 mm
+    heat_source: 1000 W/m**3
+    conductivity: 1.5 W/(m*K)
+    fluid_temperature: 20 degC
+  expect:
+    no_warnings: true
+    results:
+      highest_temperature:
+        value: 50.0
+        unit: degC
+        rel_tol: 1.0e-06
+      surface_temperature:
+        value: 20.0
+        unit: degC
+        rel_tol: 1.0e-06
+      inner_rise:
+        value: 30.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: H-1101-V1
+  title: Resistance plate in water
+  kind: hand_calculation
+  source: q·L/2 leaves each face; eq. 4.26 of the textbook gives the same.
+  inputs:
+    cooled_sides: both
+    thickness: 10 mm
+    heat_source: 2e6 W/m**3
+    conductivity: 16 W/(m*K)
+    fluid_temperature: 30 degC
+    coefficient: 400 W/(m**2*K)
+    depth: 2 mm
+    temperature_limit: 80 degC
+  expect:
+    no_warnings: true
+    results:
+      heat_flux:
+        value: 10000.0
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      film_rise:
+        value: 25.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      highest_temperature:
+        value: 56.5625
+        unit: degC
+        rel_tol: 1.0e-06
+      depth_temperature:
+        value: 56.0
+        unit: degC
+        rel_tol: 1.0e-06
+      largest_heat_source:
+        value: 3764705.88
+        unit: W/m**3
+        rel_tol: 1.0e-06
+- id: H-1101-V2
+  title: One face insulated
+  kind: hand_calculation
+  source: 'All heat leaves through one face: q·L²/(2·k).'
+  inputs:
+    cooled_sides: one
+    thickness: 10 mm
+    heat_source: 1e5 W/m**3
+    conductivity: 0.2 W/(m*K)
+    fluid_temperature: 20 degC
+    depth: 10 mm
+  expect:
+    no_warnings: true
+    results:
+      highest_temperature:
+        value: 45.0
+        unit: degC
+        rel_tol: 1.0e-06
+      depth_temperature:
+        value: 45.0
+        unit: degC
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: 1000.0
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: H-1101-B1
+  title: Limit exceeded
+  kind: boundary
+  source: The middle reaches 50 °C with a limit of 40 °C.
+  inputs:
+    cooled_sides: both
+    thickness: 600 mm
+    heat_source: 1000 W/m**3
+    conductivity: 1.5 W/(m*K)
+    fluid_temperature: 20 degC
+    temperature_limit: 40 degC
+  expect:
+    warnings:
+    - too_hot
+    results:
+      largest_heat_source:
+        value: 666.666667
+        unit: W/m**3
+        rel_tol: 1.0e-06
+- id: H-1101-R1
+  title: Depth beyond the plate
+  kind: reject
+  source: The plate is 10 mm thick.
+  inputs:
+    cooled_sides: one
+    thickness: 10 mm
+    heat_source: 1e5 W/m**3
+    conductivity: 0.2 W/(m*K)
+    fluid_temperature: 20 degC
+    depth: 11 mm
+  expect_error: out_of_scope

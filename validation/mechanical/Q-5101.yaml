@@ -1,0 +1,98 @@
+calculation: mechanical/Q-5101
+cases:
+- id: Q-5101-V1
+  title: Pipeline of 2 km
+  kind: cross_check
+  source: The equation of motion integrated numerically (scipy solve_ivp).
+  inputs:
+    speed: 1480 rpm
+    shaft_power: 110 kW
+    inertia: 4 kg*m**2
+    pipe_length: 2000 m
+    wave_speed: 1000 m/s
+  expect:
+    warnings:
+    - surge_analysis_needed
+    results:
+      torque:
+        value: 709.745016
+        unit: N*m
+        rel_tol: 1.0e-06
+      reflection_time:
+        value: 4.0
+        unit: s
+        rel_tol: 1.0e-06
+      speed_ratio:
+        value: 0.179229577
+        unit: '1'
+        rel_tol: 1.0e-06
+      kinetic_energy:
+        value: 48.0408477
+        unit: kJ
+        rel_tol: 1.0e-06
+- id: Q-5101-V2
+  title: Flywheel for 60 % of the speed
+  kind: cross_check
+  source: Inertia found by repeating the integration.
+  inputs:
+    speed: 1480 rpm
+    shaft_power: 110 kW
+    inertia: 4 kg*m**2
+    pipe_length: 2000 m
+    wave_speed: 1000 m/s
+    wanted_speed_ratio: 0.6
+  expect:
+    warnings:
+    - surge_analysis_needed
+    results:
+      needed_inertia:
+        value: 27.4766176
+        unit: kg*m**2
+        rel_tol: 1.0e-06
+      flywheel_inertia:
+        value: 23.4766176
+        unit: kg*m**2
+        rel_tol: 1.0e-06
+- id: Q-5101-B1
+  title: No pipeline given
+  kind: boundary
+  source: Half the speed is left after J·ω/M.
+  inputs:
+    speed: 1480 rpm
+    shaft_power: 110 kW
+    inertia: 4 kg*m**2
+  expect:
+    no_warnings: true
+    results:
+      time_constant:
+        value: 0.873469959
+        unit: s
+        rel_tol: 1.0e-06
+- id: Q-5101-B2
+  title: Inertia is enough
+  kind: boundary
+  source: No flywheel is needed.
+  inputs:
+    speed: 1480 rpm
+    shaft_power: 110 kW
+    inertia: 100 kg*m**2
+    pipe_length: 2000 m
+    wave_speed: 1000 m/s
+    wanted_speed_ratio: 0.6
+  expect:
+    no_warnings: true
+    results:
+      flywheel_inertia:
+        value: 0.0
+        unit: kg*m**2
+        abs_tol: 1.0e-06
+- id: Q-5101-R1
+  title: Wave speed missing
+  kind: reject
+  source: Length and wave speed go together.
+  inputs:
+    speed: 1480 rpm
+    shaft_power: 110 kW
+    inertia: 4 kg*m**2
+    pipe_length: 2000 m
+  expect_error: missing_input

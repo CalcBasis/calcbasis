@@ -1,0 +1,257 @@
+calculation: mechanical/R-2202
+cases:
+- id: R-2202-V1
+  title: Rectangle of 250 × 500 mm
+  kind: cross_check
+  source: The stirrup leg by bisection on 6.4.4-1, the bars from ζ = 1.2.
+  inputs:
+    torsion:
+      value: 25.0
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    core_cover:
+      value: 35.0
+      unit: mm
+    stirrup_diameter:
+      value: 10.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+  expect:
+    no_warnings: true
+    results:
+      concrete_share:
+        value: 6.51692708
+        unit: kN*m
+        rel_tol: 1.0e-06
+      web_stirrups:
+        value: 504.613478
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      web_bars:
+        value: 738.754132
+        unit: mm**2
+        rel_tol: 1.0e-06
+      all_bars:
+        value: 738.754132
+        unit: mm**2
+        rel_tol: 1.0e-06
+      web_spacing:
+        value: 155.643517
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2202-V2
+  title: T-section, torsion shared by web and flange
+  kind: cross_check
+  source: '6.4.5: each rectangle takes torsion in proportion to its modulus.'
+  inputs:
+    torsion:
+      value: 40.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    core_cover:
+      value: 38.0
+      unit: mm
+    stirrup_diameter:
+      value: 10.0
+      unit: mm
+    flange_width:
+      value: 900.0
+      unit: mm
+    flange_height:
+      value: 150.0
+      unit: mm
+    strength_ratio:
+      value: 1.0
+      unit: '1'
+    concrete: C35
+    steel: HRB400
+  expect:
+    results:
+      web_torsion:
+        value: 30.7692308
+        unit: kN*m
+        rel_tol: 1.0e-06
+      flange_torsion:
+        value: 9.23076923
+        unit: kN*m
+        rel_tol: 1.0e-06
+      web_stirrups:
+        value: 362.981185
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      web_bars:
+        value: 666.094588
+        unit: mm**2
+        rel_tol: 1.0e-06
+      flange_stirrups:
+        value: 329.626157
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      flange_bars:
+        value: 394.232884
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-2202-V3
+  title: Square with plain stirrups
+  kind: cross_check
+  source: f_yv = 270 MPa.
+  inputs:
+    torsion:
+      value: 20.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 300.0
+      unit: mm
+    core_cover:
+      value: 35.0
+      unit: mm
+    stirrup_diameter:
+      value: 10.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+    stirrup_steel: HPB300
+  expect:
+    results:
+      web_stirrups:
+        value: 825.304644
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      web_bars:
+        value: 683.352246
+        unit: mm**2
+        rel_tol: 1.0e-06
+      web_spacing:
+        value: 95.1646363
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2202-B1
+  title: Small torsion
+  kind: boundary
+  source: Below 0.7·f_t·W_t; the smallest ratios 0.28·f_t/f_yv and 0.6·√2·f_t/f_y decide.
+  inputs:
+    torsion:
+      value: 5.0
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    core_cover:
+      value: 35.0
+      unit: mm
+    stirrup_diameter:
+      value: 8.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+  expect:
+    warnings:
+    - smallest_steel_enough
+    - minimum_steel_governs
+    results:
+      web_stirrups:
+        value: 139.027778
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      web_bars:
+        value: 421.31779
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-2202-B2
+  title: Torsion at the section limit
+  kind: boundary
+  source: T = 0.8·W_t·0.25·f_c.
+  inputs:
+    torsion:
+      value: 37.2395833333
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    core_cover:
+      value: 35.0
+      unit: mm
+    stirrup_diameter:
+      value: 12.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+  expect:
+    results:
+      limit_use:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 37.2395833
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-2202-R1
+  title: No core inside the stirrups
+  kind: reject
+  source: 2·130 mm are more than the width.
+  inputs:
+    torsion:
+      value: 5.0
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    core_cover:
+      value: 130.0
+      unit: mm
+    stirrup_diameter:
+      value: 8.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+  expect_error: invalid_value
+- id: R-2202-R2
+  title: ζ outside the limits
+  kind: reject
+  source: The code allows 0.6 to 1.7.
+  inputs:
+    torsion:
+      value: 25.0
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    core_cover:
+      value: 35.0
+      unit: mm
+    stirrup_diameter:
+      value: 10.0
+      unit: mm
+    strength_ratio:
+      value: 2.0
+      unit: '1'
+    concrete: C30
+    steel: HRB400
+  expect_error: out_of_scope
