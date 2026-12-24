@@ -1,0 +1,223 @@
+calculation: mechanical/K-8101
+cases:
+- id: K-8101-V1
+  title: Beam for maintenance work
+  kind: cross_check
+  source: 'IS 807:2006, clause 8.1 a: 300 kg. Moment by hand: P·l/4 + q·l²/8. Deflection from a plane frame model
+    in the script of this page.'
+  inputs:
+    use: maintenance
+    span:
+      value: 2.0
+      unit: m
+    modulus:
+      value: 26.5
+      unit: cm**3
+    inertia:
+      value: 106.0
+      unit: cm**4
+    elastic_modulus:
+      value: 210.0
+      unit: GPa
+    line_load:
+      value: 0.3
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      point_load:
+        value: 2.941995
+        unit: kN
+        rel_tol: 1.0e-06
+      moment:
+        value: 1.6209975
+        unit: kN*m
+        rel_tol: 1.0e-06
+      stress:
+        value: 61.169717
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear:
+        value: 3.241995
+        unit: kN
+        rel_tol: 1.0e-06
+      deflection:
+        value: 2.48352426
+        unit: mm
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 805.307213
+        unit: '1'
+        rel_tol: 1.0e-06
+      hand_force:
+        value: 0.2941995
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-8101-V2
+  title: Access only, with a hand rail
+  kind: hand_calculation
+  source: 'IS 807:2006, clause 8.1 b and c: 150 kg on the walkway and 30 kg from the side on the rail. Post: 0.294·1.1
+    kN·m, rail: 0.294·1.5/4 kN·m.'
+  inputs:
+    use: access
+    span:
+      value: 2.0
+      unit: m
+    modulus:
+      value: 26.5
+      unit: cm**3
+    inertia:
+      value: 106.0
+      unit: cm**4
+    elastic_modulus:
+      value: 210.0
+      unit: GPa
+    rail_height:
+      value: 1.1
+      unit: m
+    post_spacing:
+      value: 1.5
+      unit: m
+    post_modulus:
+      value: 4.0
+      unit: cm**3
+    rail_modulus:
+      value: 2.0
+      unit: cm**3
+    allowable_stress:
+      value: 140.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      point_load:
+        value: 1.4709975
+        unit: kN
+        rel_tol: 1.0e-06
+      moment:
+        value: 0.73549875
+        unit: kN*m
+        rel_tol: 1.0e-06
+      post_moment:
+        value: 0.32361945
+        unit: kN*m
+        rel_tol: 1.0e-06
+      post_stress:
+        value: 80.9048625
+        unit: MPa
+        rel_tol: 1.0e-06
+      rail_moment:
+        value: 0.110324812
+        unit: kN*m
+        rel_tol: 1.0e-06
+      rail_stress:
+        value: 55.1624062
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 57.7891875
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-8101-V3
+  title: Larger loads from work safety rules
+  kind: hand_calculation
+  source: '200 kg at mid-span: 0.2·g·2/4 kN·m on 5 cm³. 100 kg on the rail.'
+  inputs:
+    use: maintenance
+    span:
+      value: 2.0
+      unit: m
+    modulus:
+      value: 5.0
+      unit: cm**3
+    inertia:
+      value: 106.0
+      unit: cm**4
+    elastic_modulus:
+      value: 210.0
+      unit: GPa
+    point_mass:
+      value: 200.0
+      unit: kg
+    hand_mass:
+      value: 100.0
+      unit: kg
+    allowable_stress:
+      value: 140.0
+      unit: MPa
+  expect:
+    warnings:
+    - stress_too_high
+    results:
+      point_load:
+        value: 1.96133
+        unit: kN
+        rel_tol: 1.0e-06
+      stress:
+        value: 196.133
+        unit: MPa
+        rel_tol: 1.0e-06
+      hand_force:
+        value: 0.980665
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 140.095
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-8101-B1
+  title: Stress exactly at the limit
+  kind: boundary
+  source: σ = 0.3·g·2/4/26.5 cm³ equals the allowable stress.
+  inputs:
+    use: maintenance
+    span:
+      value: 2.0
+      unit: m
+    modulus:
+      value: 26.5
+      unit: cm**3
+    inertia:
+      value: 106.0
+      unit: cm**4
+    elastic_modulus:
+      value: 210.0
+      unit: GPa
+    allowable_stress:
+      value: 55.5093396226
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-8101-R1
+  title: Hand rail without post spacing
+  kind: reject
+  source: The hand rail needs four values.
+  inputs:
+    use: maintenance
+    span:
+      value: 2.0
+      unit: m
+    modulus:
+      value: 26.5
+      unit: cm**3
+    inertia:
+      value: 106.0
+      unit: cm**4
+    elastic_modulus:
+      value: 210.0
+      unit: GPa
+    rail_height:
+      value: 1.1
+      unit: m
+    post_modulus:
+      value: 4.0
+      unit: cm**3
+    rail_modulus:
+      value: 2.0
+      unit: cm**3
+  expect_error: missing_input

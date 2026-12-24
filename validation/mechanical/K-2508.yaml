@@ -1,0 +1,267 @@
+calculation: mechanical/K-2508
+cases:
+- id: K-2508-V1
+  title: One stiff and one hinged leg
+  kind: cross_check
+  source: Plane frame model with beam elements in the script of this page.
+  inputs:
+    legs: one_stiff
+    side_force:
+      value: 40.0
+      unit: kN
+    span:
+      value: 20.0
+      unit: m
+    height:
+      value: 9.0
+      unit: m
+    girder_inertia:
+      value: 600000.0
+      unit: cm**4
+    leg_inertia:
+      value: 220000.0
+      unit: cm**4
+    elastic_modulus:
+      value: 210.0
+      unit: GPa
+    moving_mass:
+      value: 45.0
+      unit: t
+  expect:
+    no_warnings: true
+    results:
+      movement:
+        value: 38.1818254
+        unit: mm
+        rel_tol: 1.0e-05
+      ratio:
+        value: 235.714241
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness:
+        value: 1.04761885
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      corner_moment:
+        value: 360.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      foot_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      frequency:
+        value: 0.767919201
+        unit: Hz
+        rel_tol: 1.0e-05
+      period:
+        value: 1.30222034
+        unit: s
+        rel_tol: 1.0e-05
+- id: K-2508-V2
+  title: Two stiff legs
+  kind: cross_check
+  source: Plane frame model with beam elements in the script of this page.
+  inputs:
+    legs: two_stiff
+    side_force:
+      value: 40.0
+      unit: kN
+    span:
+      value: 20.0
+      unit: m
+    height:
+      value: 9.0
+      unit: m
+    girder_inertia:
+      value: 600000.0
+      unit: cm**4
+    leg_inertia:
+      value: 220000.0
+      unit: cm**4
+    elastic_modulus:
+      value: 210.0
+      unit: GPa
+    moving_mass:
+      value: 45.0
+      unit: t
+    least_ratio:
+      value: 400.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      movement:
+        value: 14.8052294
+        unit: mm
+        rel_tol: 1.0e-05
+      ratio:
+        value: 607.893317
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness:
+        value: 2.70174808
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      corner_moment:
+        value: 180.000154
+        unit: kN*m
+        rel_tol: 1.0e-05
+      foot_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      frequency:
+        value: 1.23320791
+        unit: Hz
+        rel_tol: 1.0e-05
+      period:
+        value: 0.810893277
+        unit: s
+        rel_tol: 1.0e-05
+- id: K-2508-V3
+  title: Fixed feet
+  kind: cross_check
+  source: Plane frame model with beam elements in the script of this page.
+  inputs:
+    legs: fixed_feet
+    side_force:
+      value: 40.0
+      unit: kN
+    span:
+      value: 20.0
+      unit: m
+    height:
+      value: 9.0
+      unit: m
+    girder_inertia:
+      value: 600000.0
+      unit: cm**4
+    leg_inertia:
+      value: 220000.0
+      unit: cm**4
+    elastic_modulus:
+      value: 210.0
+      unit: GPa
+  expect:
+    no_warnings: true
+    results:
+      movement:
+        value: 3.57321594
+        unit: mm
+        rel_tol: 1.0e-05
+      ratio:
+        value: 2518.73947
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness:
+        value: 11.1943976
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      corner_moment:
+        value: 79.2393585
+        unit: kN*m
+        rel_tol: 1.0e-05
+      foot_moment:
+        value: 100.761374
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: K-2508-B1
+  title: Very stiff girder with fixed feet
+  kind: boundary
+  source: The girder does not turn, so u = F·h³/(24·E·I_c) and all moments are F·h/4.
+  inputs:
+    legs: fixed_feet
+    side_force:
+      value: 40.0
+      unit: kN
+    span:
+      value: 20.0
+      unit: m
+    height:
+      value: 9.0
+      unit: m
+    girder_inertia:
+      value: 60000000000000.0
+      unit: cm**4
+    leg_inertia:
+      value: 220000.0
+      unit: cm**4
+    elastic_modulus:
+      value: 210.0
+      unit: GPa
+  expect:
+    no_warnings: true
+    results:
+      movement:
+        value: 2.62987013
+        unit: mm
+        rel_tol: 1.0e-06
+      corner_moment:
+        value: 90.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      foot_moment:
+        value: 90.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: K-2508-B2
+  title: Softer than the limit
+  kind: boundary
+  source: Plane frame model with beam elements in the script of this page.
+  inputs:
+    legs: one_stiff
+    side_force:
+      value: 40.0
+      unit: kN
+    span:
+      value: 20.0
+      unit: m
+    height:
+      value: 9.0
+      unit: m
+    girder_inertia:
+      value: 600000.0
+      unit: cm**4
+    leg_inertia:
+      value: 220000.0
+      unit: cm**4
+    elastic_modulus:
+      value: 210.0
+      unit: GPa
+    least_ratio:
+      value: 1000.0
+      unit: '1'
+  expect:
+    warnings:
+    - too_soft
+    results:
+      ratio:
+        value: 235.714241
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: K-2508-R1
+  title: No height
+  kind: reject
+  source: The legs need a height.
+  inputs:
+    legs: two_stiff
+    side_force:
+      value: 40.0
+      unit: kN
+    span:
+      value: 20.0
+      unit: m
+    height:
+      value: 0.0
+      unit: m
+    girder_inertia:
+      value: 600000.0
+      unit: cm**4
+    leg_inertia:
+      value: 220000.0
+      unit: cm**4
+    elastic_modulus:
+      value: 210.0
+      unit: GPa
+  expect_error: out_of_scope

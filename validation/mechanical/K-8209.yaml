@@ -1,0 +1,280 @@
+calculation: mechanical/K-8209
+cases:
+- id: K-8209-V1
+  title: Bottom plate, own weight on the girder
+  kind: cross_check
+  source: The section is cut into fibres of 0.05 mm, first without and then with the plate, in the script of this
+    page.
+  inputs:
+    area:
+      value: 228.16
+      unit: cm**2
+    inertia:
+      value: 299676.450133
+      unit: cm**4
+    height:
+      value: 1000.0
+      unit: mm
+    center_height:
+      value: 500.0
+      unit: mm
+    bottom_width:
+      value: 250.0
+      unit: mm
+    bottom_thickness:
+      value: 10.0
+      unit: mm
+    moment_before:
+      value: 300.0
+      unit: kN*m
+    moment_after:
+      value: 900.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      new_area:
+        value: 253.16
+        unit: cm**2
+        rel_tol: 1.0e-06
+      new_center:
+        value: 450.130352
+        unit: mm
+        rel_tol: 1.0e-06
+      new_inertia:
+        value: 357138.74
+        unit: cm**4
+        rel_tol: 1.0e-06
+      old_top:
+        value: -188.622732
+        unit: MPa
+        rel_tol: 1.0e-06
+      old_bottom:
+        value: 163.48814
+        unit: MPa
+        rel_tol: 1.0e-06
+      bottom_plate:
+        value: 115.954186
+        unit: MPa
+        rel_tol: 1.0e-06
+      unstrengthened_bottom:
+        value: 200.215933
+        unit: MPa
+        rel_tol: 1.0e-06
+      relief_bottom:
+        value: 18.3440911
+        unit: percent
+        rel_tol: 1.0e-05
+- id: K-8209-V2
+  title: Plates on both sides
+  kind: cross_check
+  source: 'The same fibre model with two plates. Shear flow: force of the plate from a moment of V·1 mm.'
+  inputs:
+    area:
+      value: 228.16
+      unit: cm**2
+    inertia:
+      value: 299676.450133
+      unit: cm**4
+    height:
+      value: 1000.0
+      unit: mm
+    center_height:
+      value: 500.0
+      unit: mm
+    bottom_width:
+      value: 250.0
+      unit: mm
+    bottom_thickness:
+      value: 10.0
+      unit: mm
+    moment_before:
+      value: 150.0
+      unit: kN*m
+    moment_after:
+      value: 1100.0
+      unit: kN*m
+    top_width:
+      value: 320.0
+      unit: mm
+    top_thickness:
+      value: 14.0
+      unit: mm
+    shear_after:
+      value: 250.0
+      unit: kN
+    allowable_stress:
+      value: 160.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      old_top:
+        value: -132.933619
+        unit: MPa
+        rel_tol: 1.0e-06
+      top_plate:
+        value: -111.147476
+        unit: MPa
+        rel_tol: 1.0e-06
+      bottom_plate:
+        value: 125.897461
+        unit: MPa
+        rel_tol: 1.0e-06
+      top_weld_flow:
+        value: 111.518452
+        unit: N/mm
+        rel_tol: 1.0e-06
+      bottom_weld_flow:
+        value: 70.8750088
+        unit: N/mm
+        rel_tol: 1.0e-06
+- id: K-8209-V3
+  title: Symmetric plates on an unloaded girder
+  kind: hand_calculation
+  source: I_1 = I + 2·(250·10³/12 + 2500·505²). Then σ = M_1·500/I_1.
+  inputs:
+    area:
+      value: 228.16
+      unit: cm**2
+    inertia:
+      value: 299676.450133
+      unit: cm**4
+    height:
+      value: 1000.0
+      unit: mm
+    center_height:
+      value: 500.0
+      unit: mm
+    bottom_width:
+      value: 250.0
+      unit: mm
+    bottom_thickness:
+      value: 10.0
+      unit: mm
+    moment_before:
+      value: 0.0
+      unit: kN*m
+    moment_after:
+      value: 2000.0
+      unit: kN*m
+    top_width:
+      value: 250.0
+      unit: mm
+    top_thickness:
+      value: 10.0
+      unit: mm
+    allowable_stress:
+      value: 100.0
+      unit: MPa
+  expect:
+    warnings:
+    - stress_too_high
+    results:
+      new_center:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      new_inertia:
+        value: 427193.117
+        unit: cm**4
+        rel_tol: 1.0e-06
+      old_bottom:
+        value: 234.086169
+        unit: MPa
+        rel_tol: 1.0e-06
+      largest_stress:
+        value: 238.767892
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-8209-B1
+  title: Almost no plate
+  kind: boundary
+  source: 'A plate of 0.001 mm² changes nothing: the relief is close to zero.'
+  inputs:
+    area:
+      value: 228.16
+      unit: cm**2
+    inertia:
+      value: 299676.450133
+      unit: cm**4
+    height:
+      value: 1000.0
+      unit: mm
+    center_height:
+      value: 500.0
+      unit: mm
+    bottom_width:
+      value: 1.0
+      unit: mm
+    bottom_thickness:
+      value: 0.001
+      unit: mm
+    moment_before:
+      value: 300.0
+      unit: kN*m
+    moment_after:
+      value: 900.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      old_bottom:
+        value: 200.215933
+        unit: MPa
+        rel_tol: 1.0e-06
+      new_area:
+        value: 228.16
+        unit: cm**2
+        rel_tol: 1.0e-06
+- id: K-8209-R1
+  title: Plate without thickness
+  kind: reject
+  source: The bottom plate needs both values.
+  inputs:
+    area:
+      value: 228.16
+      unit: cm**2
+    inertia:
+      value: 299676.450133
+      unit: cm**4
+    height:
+      value: 1000.0
+      unit: mm
+    center_height:
+      value: 500.0
+      unit: mm
+    bottom_width:
+      value: 250.0
+      unit: mm
+    moment_before:
+      value: 300.0
+      unit: kN*m
+    moment_after:
+      value: 900.0
+      unit: kN*m
+  expect_error: missing_input
+- id: K-8209-R2
+  title: No plate at all
+  kind: reject
+  source: Nothing is strengthened.
+  inputs:
+    area:
+      value: 228.16
+      unit: cm**2
+    inertia:
+      value: 299676.450133
+      unit: cm**4
+    height:
+      value: 1000.0
+      unit: mm
+    center_height:
+      value: 500.0
+      unit: mm
+    moment_before:
+      value: 300.0
+      unit: kN*m
+    moment_after:
+      value: 900.0
+      unit: kN*m
+  expect_error: missing_input

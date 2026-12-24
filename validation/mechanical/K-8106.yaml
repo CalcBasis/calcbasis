@@ -1,0 +1,297 @@
+calculation: mechanical/K-8106
+cases:
+- id: K-8106-V1
+  title: Hook block for 20 t
+  kind: cross_check
+  source: Bearing load spread over 400 000 points of a circle, and sections integrated numerically, in the script
+    of this page.
+  inputs:
+    load_mass:
+      value: 20.0
+      unit: t
+    load_factor:
+      value: 1.2
+      unit: '1'
+    plate_distance:
+      value: 260.0
+      unit: mm
+    bearing_diameter:
+      value: 130.0
+      unit: mm
+    head_width:
+      value: 200.0
+      unit: mm
+    head_depth:
+      value: 110.0
+      unit: mm
+    hole_diameter:
+      value: 95.0
+      unit: mm
+    pin_diameter:
+      value: 80.0
+      unit: mm
+    pin_lever:
+      value: 16.0
+      unit: mm
+    plate_thickness:
+      value: 25.0
+      unit: mm
+    plate_width:
+      value: 180.0
+      unit: mm
+    edge_distance:
+      value: 110.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      hook_force:
+        value: 235.3596
+        unit: kN
+        rel_tol: 1.0e-06
+      head_moment:
+        value: 10.4287503
+        unit: kN*m
+        rel_tol: 1.0e-06
+      head_stress:
+        value: 49.2502966
+        unit: MPa
+        rel_tol: 1.0e-06
+      pin_bending:
+        value: 37.4586455
+        unit: MPa
+        rel_tol: 1.0e-06
+      pin_shear:
+        value: 23.4116526
+        unit: MPa
+        rel_tol: 1.0e-06
+      pin_stress:
+        value: 55.2038636
+        unit: MPa
+        rel_tol: 1.0e-06
+      plate_pressure:
+        value: 58.8399
+        unit: MPa
+        rel_tol: 1.0e-06
+      plate_tension:
+        value: 47.07192
+        unit: MPa
+        rel_tol: 1.0e-06
+      plate_shear:
+        value: 33.6228
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-8106-V2
+  title: Hook block for 5 t
+  kind: cross_check
+  source: Bearing load spread over 400 000 points of a circle, and sections integrated numerically, in the script
+    of this page.
+  inputs:
+    load_mass:
+      value: 5.0
+      unit: t
+    plate_distance:
+      value: 150.0
+      unit: mm
+    bearing_diameter:
+      value: 75.0
+      unit: mm
+    head_width:
+      value: 110.0
+      unit: mm
+    head_depth:
+      value: 60.0
+      unit: mm
+    hole_diameter:
+      value: 50.0
+      unit: mm
+    pin_diameter:
+      value: 40.0
+      unit: mm
+    pin_lever:
+      value: 9.0
+      unit: mm
+    plate_thickness:
+      value: 12.0
+      unit: mm
+    plate_width:
+      value: 100.0
+      unit: mm
+    edge_distance:
+      value: 60.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      hook_force:
+        value: 49.03325
+        unit: kN
+        rel_tol: 1.0e-06
+      head_moment:
+        value: 1.25345557
+        unit: kN*m
+        rel_tol: 1.0e-06
+      head_stress:
+        value: 34.8182102
+        unit: MPa
+        rel_tol: 1.0e-06
+      pin_bending:
+        value: 35.1174802
+        unit: MPa
+        rel_tol: 1.0e-06
+      pin_shear:
+        value: 19.5097105
+        unit: MPa
+        rel_tol: 1.0e-06
+      pin_stress:
+        value: 48.7352421
+        unit: MPa
+        rel_tol: 1.0e-06
+      plate_pressure:
+        value: 51.0763021
+        unit: MPa
+        rel_tol: 1.0e-06
+      plate_tension:
+        value: 34.0508681
+        unit: MPa
+        rel_tol: 1.0e-06
+      plate_shear:
+        value: 25.538151
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-8106-B1
+  title: Very small bearing
+  kind: boundary
+  source: The load acts at one point, so M = F·l/4.
+  inputs:
+    load_mass:
+      value: 20.0
+      unit: t
+    load_factor:
+      value: 1.2
+      unit: '1'
+    plate_distance:
+      value: 260.0
+      unit: mm
+    bearing_diameter:
+      value: 1.0e-09
+      unit: mm
+    head_width:
+      value: 200.0
+      unit: mm
+    head_depth:
+      value: 110.0
+      unit: mm
+    hole_diameter:
+      value: 95.0
+      unit: mm
+    pin_diameter:
+      value: 80.0
+      unit: mm
+    pin_lever:
+      value: 16.0
+      unit: mm
+    plate_thickness:
+      value: 25.0
+      unit: mm
+    plate_width:
+      value: 180.0
+      unit: mm
+    edge_distance:
+      value: 110.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      head_moment:
+        value: 15.298374
+        unit: kN*m
+        rel_tol: 1.0e-06
+      head_stress:
+        value: 72.2473388
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-8106-R1
+  title: Hole wider than the crosshead
+  kind: reject
+  source: No section is left beside the hole.
+  inputs:
+    load_mass:
+      value: 20.0
+      unit: t
+    load_factor:
+      value: 1.2
+      unit: '1'
+    plate_distance:
+      value: 260.0
+      unit: mm
+    bearing_diameter:
+      value: 130.0
+      unit: mm
+    head_width:
+      value: 200.0
+      unit: mm
+    head_depth:
+      value: 110.0
+      unit: mm
+    hole_diameter:
+      value: 200.0
+      unit: mm
+    pin_diameter:
+      value: 80.0
+      unit: mm
+    pin_lever:
+      value: 16.0
+      unit: mm
+    plate_thickness:
+      value: 25.0
+      unit: mm
+    plate_width:
+      value: 180.0
+      unit: mm
+    edge_distance:
+      value: 110.0
+      unit: mm
+  expect_error: invalid_value
+- id: K-8106-R2
+  title: Pin hole wider than the side plate
+  kind: reject
+  source: No section is left beside the pin.
+  inputs:
+    load_mass:
+      value: 20.0
+      unit: t
+    load_factor:
+      value: 1.2
+      unit: '1'
+    plate_distance:
+      value: 260.0
+      unit: mm
+    bearing_diameter:
+      value: 130.0
+      unit: mm
+    head_width:
+      value: 200.0
+      unit: mm
+    head_depth:
+      value: 110.0
+      unit: mm
+    hole_diameter:
+      value: 95.0
+      unit: mm
+    pin_diameter:
+      value: 80.0
+      unit: mm
+    pin_lever:
+      value: 16.0
+      unit: mm
+    plate_thickness:
+      value: 25.0
+      unit: mm
+    plate_width:
+      value: 80.0
+      unit: mm
+    edge_distance:
+      value: 110.0
+      unit: mm
+  expect_error: invalid_value

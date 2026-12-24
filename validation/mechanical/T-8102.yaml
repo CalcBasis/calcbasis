@@ -1,0 +1,790 @@
+calculation: mechanical/T-8102
+cases:
+- id: T-8102-P1
+  title: Chemical mixture under an external pontoon roof
+  kind: published
+  source: 'AP-42, Section 7.1 (June 2026), worked example 3: 12.1 + 372.6 + 180.8 = 565.5 lb/yr. The example rounds
+    the steps.'
+  inputs:
+    roof_type: external_pontoon
+    diameter:
+      value: 6.096
+      unit: m
+    shell_height:
+      value: 12.96924
+      unit: m
+    roof_absorptance: 0.25
+    max_air_temperature:
+      value: 17.2777777778
+      unit: degC
+    min_air_temperature:
+      value: 8.66666666667
+      unit: degC
+    insolation:
+      value: 13.9231036573
+      unit: MJ/(m**2*day)
+    shell_absorptance: 0.25
+    wind_speed:
+      value: 4.380992
+      unit: m/s
+    liquid: chemicals
+    components:
+    - amount: 0.75
+      molar_mass:
+        value: 78.11
+        unit: g/mol
+      antoine_a: 6.906
+      antoine_b: 1211.0
+      antoine_c: 220.79
+    - amount: 0.15
+      molar_mass:
+        value: 92.14
+        unit: g/mol
+      antoine_a: 7.017
+      antoine_b: 1377.6
+      antoine_c: 222.64
+    - amount: 0.1
+      molar_mass:
+        value: 84.16
+        unit: g/mol
+      antoine_a: 6.845
+      antoine_b: 1203.5
+      antoine_c: 222.86
+    liquid_density:
+      value: 862.750276682
+      unit: kg/m**3
+    throughput:
+      value: 3785.411784
+      unit: m**3/year
+    rim_factor_a: 1.6
+    rim_factor_b: 0.3
+    rim_exponent: 1.6
+    fittings:
+    - count: 1.0
+      factor_a: 36.0
+      factor_b: 5.9
+      exponent: 1.2
+    - count: 1.0
+      factor_a: 7.8
+      factor_b: 0.01
+      exponent: 4.0
+    - count: 1.0
+      factor_a: 2.3
+      factor_b: 0.0
+      exponent: 0.0
+    atmospheric_pressure:
+      value: 101.283984637
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      total_loss:
+        value: 256.506485
+        unit: kg/year
+        rel_tol: 0.01
+      rim_loss:
+        value: 169.008517
+        unit: kg/year
+        rel_tol: 0.01
+      fitting_loss:
+        value: 82.0095005
+        unit: kg/year
+        rel_tol: 0.01
+      withdrawal_loss:
+        value: 5.48846768
+        unit: kg/year
+        rel_tol: 0.01
+      seam_loss:
+        value: 0.0
+        unit: kg/year
+        abs_tol: 1.0e-09
+      fitting_factor:
+        value: 127.7
+        unit: '1'
+        rel_tol: 0.002
+      pressure_function:
+        value: 0.01785
+        unit: '1'
+        rel_tol: 0.01
+- id: T-8102-P2
+  title: Gasoline under an internal floating roof
+  kind: published
+  source: 'AP-42, Section 7.1 (June 2026), worked example 4: 136.5 + 231.8 + 3961.9 = 4330.2 lb/yr.'
+  inputs:
+    roof_type: internal
+    diameter:
+      value: 21.336
+      unit: m
+    shell_height:
+      value: 10.668
+      unit: m
+    max_air_temperature:
+      value: 21.5555555556
+      unit: degC
+    min_air_temperature:
+      value: 10.6111111111
+      unit: degC
+    insolation:
+      value: 15.9786352739
+      unit: MJ/(m**2*day)
+    liquid: constants
+    constant_a: 11.644
+    constant_b:
+      value: 2802.0
+      unit: K
+    vapor_molar_mass:
+      value: 62.0
+      unit: g/mol
+    liquid_density:
+      value: 671.027992975
+      unit: kg/m**3
+    throughput:
+      value: 189073.354105
+      unit: m**3/year
+    rim_factor_a: 0.3
+    fittings:
+    - count: 2.0
+      factor_a: 36.0
+      factor_b: 0.0
+      exponent: 0.0
+    - count: 1.0
+      factor_a: 14.0
+      factor_b: 0.0
+      exponent: 0.0
+    - count: 1.0
+      factor_a: 10.0
+      factor_b: 0.0
+      exponent: 0.0
+    - count: 1.0
+      factor_a: 56.0
+      factor_b: 0.0
+      exponent: 0.0
+    - count: 20.0
+      factor_a: 7.9
+      factor_b: 0.0
+      exponent: 0.0
+    - count: 1.0
+      factor_a: 43.0
+      factor_b: 0.0
+      exponent: 0.0
+    - count: 1.0
+      factor_a: 6.2
+      factor_b: 0.0
+      exponent: 0.0
+    column_count: 1
+    atmospheric_pressure:
+      value: 99.0087147299
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      total_loss:
+        value: 1964.14568
+        unit: kg/year
+        rel_tol: 0.005
+      rim_loss:
+        value: 105.142711
+        unit: kg/year
+        rel_tol: 0.005
+      fitting_loss:
+        value: 1797.08761
+        unit: kg/year
+        rel_tol: 0.005
+      withdrawal_loss:
+        value: 61.9153585
+        unit: kg/year
+        rel_tol: 0.003
+      pressure_function:
+        value: 0.178
+        unit: '1'
+        rel_tol: 0.005
+      fitting_factor:
+        value: 359.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-8102-V1
+  title: Bolted deck
+  kind: hand_calculation
+  source: Equation 2-18 with K_D = 0.14 and S_D = 0.20 ft/ft².
+  inputs:
+    roof_type: internal
+    diameter:
+      value: 21.336
+      unit: m
+    shell_height:
+      value: 10.668
+      unit: m
+    max_air_temperature:
+      value: 21.5555555556
+      unit: degC
+    min_air_temperature:
+      value: 10.6111111111
+      unit: degC
+    insolation:
+      value: 15.9786352739
+      unit: MJ/(m**2*day)
+    liquid: constants
+    constant_a: 11.644
+    constant_b:
+      value: 2802.0
+      unit: K
+    vapor_molar_mass:
+      value: 62.0
+      unit: g/mol
+    liquid_density:
+      value: 671.027992975
+      unit: kg/m**3
+    throughput:
+      value: 189073.354105
+      unit: m**3/year
+    rim_factor_a: 0.3
+    fittings:
+    - count: 2.0
+      factor_a: 36.0
+      factor_b: 0.0
+      exponent: 0.0
+    - count: 1.0
+      factor_a: 14.0
+      factor_b: 0.0
+      exponent: 0.0
+    - count: 1.0
+      factor_a: 10.0
+      factor_b: 0.0
+      exponent: 0.0
+    - count: 1.0
+      factor_a: 56.0
+      factor_b: 0.0
+      exponent: 0.0
+    - count: 20.0
+      factor_a: 7.9
+      factor_b: 0.0
+      exponent: 0.0
+    - count: 1.0
+      factor_a: 43.0
+      factor_b: 0.0
+      exponent: 0.0
+    - count: 1.0
+      factor_a: 6.2
+      factor_b: 0.0
+      exponent: 0.0
+    column_count: 1
+    atmospheric_pressure:
+      value: 99.0087147299
+      unit: kPa
+    deck_seams: bolted
+  expect:
+    no_warnings: true
+    results:
+      seam_loss:
+        value: 686.413338
+        unit: kg/year
+        rel_tol: 1.0e-05
+      standing_loss:
+        value: 2588.55876
+        unit: kg/year
+        rel_tol: 1.0e-05
+- id: T-8102-V2
+  title: Crude oil in a large external tank with dense rust
+  kind: hand_calculation
+  source: K_C = 0.4 and C_S = 0.03, Figure 7.1-13b, by hand in ft and mph.
+  inputs:
+    roof_type: external_pontoon
+    diameter:
+      value: 60.96
+      unit: m
+    shell_height:
+      value: 15.24
+      unit: m
+    max_air_temperature:
+      value: 21.5555555556
+      unit: degC
+    min_air_temperature:
+      value: 10.6111111111
+      unit: degC
+    insolation:
+      value: 15.9786352739
+      unit: MJ/(m**2*day)
+    liquid: crude_rvp
+    vapor_molar_mass:
+      value: 50.0
+      unit: g/mol
+    liquid_density:
+      value: 850.76763395
+      unit: kg/m**3
+    throughput:
+      value: 1589872.94928
+      unit: m**3/year
+    rim_factor_a: 1.6
+    fittings:
+    - count: 1.0
+      factor_a: 36.0
+      factor_b: 5.9
+      exponent: 1.2
+    - count: 4.0
+      factor_a: 7.8
+      factor_b: 0.01
+      exponent: 4.0
+    wind_speed:
+      value: 5.36448
+      unit: m/s
+    reid_vapor_pressure:
+      value: 41.368543759
+      unit: kPa
+    rim_factor_b: 0.3
+    rim_exponent: 1.6
+    shell_condition: dense_rust
+  expect:
+    results:
+      rim_loss:
+        value: 2548.14742
+        unit: kg/year
+        rel_tol: 0.004
+      fitting_loss:
+        value: 247.883546
+        unit: kg/year
+        rel_tol: 0.004
+      withdrawal_loss:
+        value: 4555.40549
+        unit: kg/year
+        rel_tol: 1.0e-05
+      clingage_factor:
+        value: 0.03
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-8102-B1
+  title: No throughput
+  kind: boundary
+  source: Nothing clings when nothing is pumped.
+  inputs:
+    roof_type: internal
+    diameter:
+      value: 21.336
+      unit: m
+    shell_height:
+      value: 10.668
+      unit: m
+    max_air_temperature:
+      value: 21.5555555556
+      unit: degC
+    min_air_temperature:
+      value: 10.6111111111
+      unit: degC
+    insolation:
+      value: 15.9786352739
+      unit: MJ/(m**2*day)
+    liquid: constants
+    constant_a: 11.644
+    constant_b:
+      value: 2802.0
+      unit: K
+    vapor_molar_mass:
+      value: 62.0
+      unit: g/mol
+    liquid_density:
+      value: 671.027992975
+      unit: kg/m**3
+    throughput:
+      value: 0.0
+      unit: m**3/year
+    rim_factor_a: 0.3
+    fittings:
+    - count: 2.0
+      factor_a: 36.0
+      factor_b: 0.0
+      exponent: 0.0
+    - count: 1.0
+      factor_a: 14.0
+      factor_b: 0.0
+      exponent: 0.0
+    - count: 1.0
+      factor_a: 10.0
+      factor_b: 0.0
+      exponent: 0.0
+    - count: 1.0
+      factor_a: 56.0
+      factor_b: 0.0
+      exponent: 0.0
+    - count: 20.0
+      factor_a: 7.9
+      factor_b: 0.0
+      exponent: 0.0
+    - count: 1.0
+      factor_a: 43.0
+      factor_b: 0.0
+      exponent: 0.0
+    - count: 1.0
+      factor_a: 6.2
+      factor_b: 0.0
+      exponent: 0.0
+    column_count: 1
+    atmospheric_pressure:
+      value: 99.0087147299
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      withdrawal_loss:
+        value: 0.0
+        unit: kg/year
+        abs_tol: 1.0e-09
+      rim_loss:
+        value: 105.063266
+        unit: kg/year
+        rel_tol: 1.0e-05
+- id: T-8102-B2
+  title: Wind does not matter under a fixed roof
+  kind: boundary
+  source: The wind parts of seal and fittings drop out for an internal roof.
+  inputs:
+    roof_type: internal
+    diameter:
+      value: 21.336
+      unit: m
+    shell_height:
+      value: 10.668
+      unit: m
+    max_air_temperature:
+      value: 21.5555555556
+      unit: degC
+    min_air_temperature:
+      value: 10.6111111111
+      unit: degC
+    insolation:
+      value: 15.9786352739
+      unit: MJ/(m**2*day)
+    liquid: constants
+    constant_a: 11.644
+    constant_b:
+      value: 2802.0
+      unit: K
+    vapor_molar_mass:
+      value: 62.0
+      unit: g/mol
+    liquid_density:
+      value: 671.027992975
+      unit: kg/m**3
+    throughput:
+      value: 189073.354105
+      unit: m**3/year
+    rim_factor_a: 0.3
+    fittings:
+    - count: 1.0
+      factor_a: 36.0
+      factor_b: 5.9
+      exponent: 1.2
+    column_count: 1
+    atmospheric_pressure:
+      value: 99.0087147299
+      unit: kPa
+    wind_speed:
+      value: 5.0
+      unit: m/s
+    rim_factor_b: 0.3
+    rim_exponent: 1.6
+  expect:
+    no_warnings: true
+    results:
+      rim_loss:
+        value: 105.063266
+        unit: kg/year
+        rel_tol: 1.0e-05
+      fitting_factor:
+        value: 36.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-8102-R1
+  title: External roof without wind speed
+  kind: reject
+  source: The factors need it.
+  inputs:
+    roof_type: external_pontoon
+    diameter:
+      value: 6.096
+      unit: m
+    shell_height:
+      value: 12.96924
+      unit: m
+    roof_absorptance: 0.25
+    max_air_temperature:
+      value: 17.2777777778
+      unit: degC
+    min_air_temperature:
+      value: 8.66666666667
+      unit: degC
+    insolation:
+      value: 13.9231036573
+      unit: MJ/(m**2*day)
+    shell_absorptance: 0.25
+    liquid: chemicals
+    components:
+    - amount: 0.75
+      molar_mass:
+        value: 78.11
+        unit: g/mol
+      antoine_a: 6.906
+      antoine_b: 1211.0
+      antoine_c: 220.79
+    - amount: 0.15
+      molar_mass:
+        value: 92.14
+        unit: g/mol
+      antoine_a: 7.017
+      antoine_b: 1377.6
+      antoine_c: 222.64
+    - amount: 0.1
+      molar_mass:
+        value: 84.16
+        unit: g/mol
+      antoine_a: 6.845
+      antoine_b: 1203.5
+      antoine_c: 222.86
+    liquid_density:
+      value: 862.750276682
+      unit: kg/m**3
+    throughput:
+      value: 3785.411784
+      unit: m**3/year
+    rim_factor_a: 1.6
+    rim_factor_b: 0.3
+    rim_exponent: 1.6
+    fittings:
+    - count: 1.0
+      factor_a: 36.0
+      factor_b: 5.9
+      exponent: 1.2
+    - count: 1.0
+      factor_a: 7.8
+      factor_b: 0.01
+      exponent: 4.0
+    - count: 1.0
+      factor_a: 2.3
+      factor_b: 0.0
+      exponent: 0.0
+    atmospheric_pressure:
+      value: 101.283984637
+      unit: kPa
+  expect_error: missing_input
+- id: T-8102-R2
+  title: Too much wind
+  kind: reject
+  source: The factors hold below 15 mph.
+  inputs:
+    roof_type: external_pontoon
+    diameter:
+      value: 6.096
+      unit: m
+    shell_height:
+      value: 12.96924
+      unit: m
+    roof_absorptance: 0.25
+    max_air_temperature:
+      value: 17.2777777778
+      unit: degC
+    min_air_temperature:
+      value: 8.66666666667
+      unit: degC
+    insolation:
+      value: 13.9231036573
+      unit: MJ/(m**2*day)
+    shell_absorptance: 0.25
+    wind_speed:
+      value: 9.0
+      unit: m/s
+    liquid: chemicals
+    components:
+    - amount: 0.75
+      molar_mass:
+        value: 78.11
+        unit: g/mol
+      antoine_a: 6.906
+      antoine_b: 1211.0
+      antoine_c: 220.79
+    - amount: 0.15
+      molar_mass:
+        value: 92.14
+        unit: g/mol
+      antoine_a: 7.017
+      antoine_b: 1377.6
+      antoine_c: 222.64
+    - amount: 0.1
+      molar_mass:
+        value: 84.16
+        unit: g/mol
+      antoine_a: 6.845
+      antoine_b: 1203.5
+      antoine_c: 222.86
+    liquid_density:
+      value: 862.750276682
+      unit: kg/m**3
+    throughput:
+      value: 3785.411784
+      unit: m**3/year
+    rim_factor_a: 1.6
+    rim_factor_b: 0.3
+    rim_exponent: 1.6
+    fittings:
+    - count: 1.0
+      factor_a: 36.0
+      factor_b: 5.9
+      exponent: 1.2
+    - count: 1.0
+      factor_a: 7.8
+      factor_b: 0.01
+      exponent: 4.0
+    - count: 1.0
+      factor_a: 2.3
+      factor_b: 0.0
+      exponent: 0.0
+    atmospheric_pressure:
+      value: 101.283984637
+      unit: kPa
+  expect_error: out_of_scope
+- id: T-8102-R3
+  title: Bolted external deck
+  kind: reject
+  source: AP-42 knows only welded external roofs.
+  inputs:
+    roof_type: external_pontoon
+    diameter:
+      value: 6.096
+      unit: m
+    shell_height:
+      value: 12.96924
+      unit: m
+    roof_absorptance: 0.25
+    max_air_temperature:
+      value: 17.2777777778
+      unit: degC
+    min_air_temperature:
+      value: 8.66666666667
+      unit: degC
+    insolation:
+      value: 13.9231036573
+      unit: MJ/(m**2*day)
+    shell_absorptance: 0.25
+    wind_speed:
+      value: 4.380992
+      unit: m/s
+    liquid: chemicals
+    components:
+    - amount: 0.75
+      molar_mass:
+        value: 78.11
+        unit: g/mol
+      antoine_a: 6.906
+      antoine_b: 1211.0
+      antoine_c: 220.79
+    - amount: 0.15
+      molar_mass:
+        value: 92.14
+        unit: g/mol
+      antoine_a: 7.017
+      antoine_b: 1377.6
+      antoine_c: 222.64
+    - amount: 0.1
+      molar_mass:
+        value: 84.16
+        unit: g/mol
+      antoine_a: 6.845
+      antoine_b: 1203.5
+      antoine_c: 222.86
+    liquid_density:
+      value: 862.750276682
+      unit: kg/m**3
+    throughput:
+      value: 3785.411784
+      unit: m**3/year
+    rim_factor_a: 1.6
+    rim_factor_b: 0.3
+    rim_exponent: 1.6
+    fittings:
+    - count: 1.0
+      factor_a: 36.0
+      factor_b: 5.9
+      exponent: 1.2
+    - count: 1.0
+      factor_a: 7.8
+      factor_b: 0.01
+      exponent: 4.0
+    - count: 1.0
+      factor_a: 2.3
+      factor_b: 0.0
+      exponent: 0.0
+    atmospheric_pressure:
+      value: 101.283984637
+      unit: kPa
+    deck_seams: bolted
+  expect_error: invalid_value
+- id: T-8102-R4
+  title: Boiling liquid
+  kind: reject
+  source: Winter gasoline at 45 °C.
+  inputs:
+    roof_type: internal
+    diameter:
+      value: 21.336
+      unit: m
+    shell_height:
+      value: 10.668
+      unit: m
+    max_air_temperature:
+      value: 48.0
+      unit: degC
+    min_air_temperature:
+      value: 35.0
+      unit: degC
+    insolation:
+      value: 15.9786352739
+      unit: MJ/(m**2*day)
+    liquid: constants
+    constant_a: 11.644
+    constant_b:
+      value: 2802.0
+      unit: K
+    vapor_molar_mass:
+      value: 62.0
+      unit: g/mol
+    liquid_density:
+      value: 671.027992975
+      unit: kg/m**3
+    throughput:
+      value: 189073.354105
+      unit: m**3/year
+    rim_factor_a: 0.3
+    fittings:
+    - count: 2.0
+      factor_a: 36.0
+      factor_b: 0.0
+      exponent: 0.0
+    - count: 1.0
+      factor_a: 14.0
+      factor_b: 0.0
+      exponent: 0.0
+    - count: 1.0
+      factor_a: 10.0
+      factor_b: 0.0
+      exponent: 0.0
+    - count: 1.0
+      factor_a: 56.0
+      factor_b: 0.0
+      exponent: 0.0
+    - count: 20.0
+      factor_a: 7.9
+      factor_b: 0.0
+      exponent: 0.0
+    - count: 1.0
+      factor_a: 43.0
+      factor_b: 0.0
+      exponent: 0.0
+    - count: 1.0
+      factor_a: 6.2
+      factor_b: 0.0
+      exponent: 0.0
+    column_count: 1
+    atmospheric_pressure:
+      value: 99.0087147299
+      unit: kPa
+    bulk_temperature:
+      value: 60.0
+      unit: degC
+  expect_error: out_of_scope

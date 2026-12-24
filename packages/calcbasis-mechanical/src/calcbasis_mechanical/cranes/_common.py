@@ -19,6 +19,11 @@ STATICS = Source(
     license_status="own_derivation",
     note="Balance of forces and moments, derived for this page.",
 )
+DYNAMICS = Source(
+    title="Dynamics of rigid bodies and of a swinging mass",
+    license_status="own_derivation",
+    note="Equations of motion, derived for this page.",
+)
 
 
 def iso(number: str, year: int, title: str, indian: str, file: str, section: str, note: str) -> Source:

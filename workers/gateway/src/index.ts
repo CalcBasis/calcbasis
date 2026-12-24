@@ -362,7 +362,7 @@ const CORS = {
 	"access-control-max-age": "86400",
 };
 
-export default {
+const app = {
 	async fetch(request: Request, env: GatewayEnv, ctx: ExecutionContext): Promise<Response> {
 		const url = new URL(request.url);
 
@@ -410,5 +410,24 @@ export default {
 		}
 
 		return Response.json({ error: "not_found", mcp_endpoint: "/mcp" }, { status: 404 });
+	},
+} satisfies ExportedHandler<GatewayEnv>;
+
+/**
+ * On every response. MCP clients outside a browser ignore both; browsers keep to HTTPS and take the
+ * content type (application/json or text/event-stream) as sent.
+ */
+const SECURITY = {
+	"strict-transport-security": "max-age=31536000; includeSubDomains",
+	"x-content-type-options": "nosniff",
+};
+
+export default {
+	async fetch(request: Request, env: GatewayEnv, ctx: ExecutionContext): Promise<Response> {
+		const response = await app.fetch(request, env, ctx);
+		// The body is passed on as a stream, so events still arrive one by one.
+		const secured = new Response(response.body, response);
+		for (const [name, value] of Object.entries(SECURITY)) secured.headers.set(name, value);
+		return secured;
 	},
 } satisfies ExportedHandler<GatewayEnv>;
