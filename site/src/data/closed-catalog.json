@@ -10685,7 +10685,7 @@
     {
       "id": "mechanical/D-2103",
       "name": "Multiple effect evaporator with backward, mixed or parallel feed",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "cloud",
       "availability": "hosted",
       "summary": "Complete design of an evaporator with two to five effects of equal area in which the liquid runs against the vapour, in any mixed order, or enters every effect on its own: steam, economy, vapour, temperatures, mass fractions and heating surface, with forward feed for comparison.",
@@ -10705,7 +10705,7 @@
         {
           "name": "liquid_path",
           "description": "Order of the effects for the liquid as digits, for example 231.",
-          "kind": "integer",
+          "kind": "quantity",
           "required": false,
           "symbol": "path",
           "unit": "1",
@@ -10715,6 +10715,7 @@
             "hard_max": 54321,
             "unit": "1"
           },
+          "whole_number": true,
           "symbol_latex": "\\mathrm{path}"
         },
         {
@@ -11307,15 +11308,15 @@
         "mechanical/D-2106"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 8,
+        "cases": 9,
         "by_kind": {
           "boundary": 2,
           "cross_check": 3,
           "hand_calculation": 1,
-          "reject": 2
+          "reject": 3
         }
       },
       "keywords": [
@@ -11333,8 +11334,19 @@
       "group": "evaporators",
       "slug": "d-2103-evaporator-feed-arrangements",
       "guidance": "Use this when the feed is cold or the concentrate is viscous, where backward or mixed feed often beats forward feed. The result shows forward feed next to it. Give coefficients that suit the chosen path, since the thick liquid then boils in a hotter effect. It is part of the hosted service.",
-      "updated": "2026-12-23T23:34:48+00:00",
+      "updated": "2026-12-24T10:28:05+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-24",
+          "kind": "correction",
+          "summary": "liquid_path must be a whole number.",
+          "reason": "The input was declared with an input kind that the engine does not know, so its limits and the whole number check were skipped without a message.",
+          "effect_on_results": "No result changes for a path of whole digits. A fraction was cut off (231.5 was read as 231) and is now refused.",
+          "erratum": "E-0021",
+          "reported_by": "Found in our own review",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-23",
@@ -11343,7 +11355,7 @@
           "references": []
         }
       ],
-      "definition_fingerprint": "7468874f891e8514",
+      "definition_fingerprint": "0899dc3a17307468",
       "featured_case": "D-2103-H1",
       "featured_cases": [
         {
@@ -246220,7 +246232,7 @@
     {
       "id": "mechanical/D-5109",
       "name": "Metal solvent extraction and stripping circuit",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "cloud",
       "availability": "hosted",
       "summary": "Steady state of a closed solvent extraction circuit: raffinate, loaded and stripped organic phase, rich electrolyte and every mixer-settler stage, from the isotherms, the flows and the stage efficiencies.",
@@ -246360,7 +246372,7 @@
         {
           "name": "extraction_stages",
           "description": "Number of extraction stages.",
-          "kind": "integer",
+          "kind": "quantity",
           "required": true,
           "symbol": "N",
           "unit": "1",
@@ -246370,12 +246382,13 @@
             "hard_max": 6,
             "unit": "1"
           },
+          "whole_number": true,
           "symbol_latex": "N"
         },
         {
           "name": "stripping_stages",
           "description": "Number of stripping stages.",
-          "kind": "integer",
+          "kind": "quantity",
           "required": true,
           "symbol": "M",
           "unit": "1",
@@ -246385,6 +246398,7 @@
             "hard_max": 6,
             "unit": "1"
           },
+          "whole_number": true,
           "symbol_latex": "M"
         },
         {
@@ -246737,15 +246751,15 @@
         "mechanical/D-5104"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 7,
+        "cases": 10,
         "by_kind": {
           "boundary": 2,
           "cross_check": 3,
           "hand_calculation": 1,
-          "reject": 1
+          "reject": 4
         }
       },
       "keywords": [
@@ -246768,8 +246782,19 @@
       "group": "extraction-leaching",
       "slug": "d-5109-extraction-stripping-circuit",
       "guidance": "Use this to balance a copper or similar metal circuit: change the flows and the stages and watch the raffinate and the rich electrolyte together. The stripped organic phase sets the lowest raffinate, so more acid in the electrolyte often helps more than another extraction stage. It is part of the hosted service.",
-      "updated": "2026-12-24T00:37:27+00:00",
+      "updated": "2026-12-24T10:28:05+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-24",
+          "kind": "correction",
+          "summary": "extraction_stages and stripping_stages must be whole numbers from 1 to 6.",
+          "reason": "The two counts were declared with an input kind that the engine does not know, so their limits and the whole number check were skipped without a message.",
+          "effect_on_results": "No result changes for 1 to 6 whole stages. A fraction was cut down to the whole number below it (1.5 stages were calculated as 1) and more than 6 stages gave a result; both are now refused. Zero stages ended in an internal error.",
+          "erratum": "E-0020",
+          "reported_by": "Found in our own review",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-24",
@@ -246778,7 +246803,7 @@
           "references": []
         }
       ],
-      "definition_fingerprint": "472ed5091ac084b3",
+      "definition_fingerprint": "6a5d9b60aa6c6df6",
       "featured_case": "D-5109-H1",
       "featured_cases": [
         {
@@ -247576,7 +247601,7 @@
     {
       "id": "mechanical/D-2406",
       "name": "Circulation of a natural circulation evaporator",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "cloud",
       "availability": "hosted",
       "summary": "Flow that circulates by itself through the heated tubes and the downtake of a calandria or long tube evaporator, with the inlet velocity, the vapour at the tube exit and where boiling starts.",
@@ -247634,7 +247659,7 @@
         {
           "name": "tube_count",
           "description": "Number of heated tubes.",
-          "kind": "integer",
+          "kind": "quantity",
           "required": true,
           "symbol": "n",
           "unit": "1",
@@ -247644,6 +247669,7 @@
             "hard_max": 20000,
             "unit": "1"
           },
+          "whole_number": true,
           "symbol_latex": "n"
         },
         {
@@ -247708,7 +247734,7 @@
         {
           "name": "downtake_count",
           "description": "Number of downtakes.",
-          "kind": "integer",
+          "kind": "quantity",
           "required": false,
           "symbol": "n_D",
           "unit": "1",
@@ -247718,9 +247744,11 @@
             "hard_max": 100,
             "unit": "1"
           },
+          "whole_number": true,
           "default": {
             "value": 1,
-            "reason": "one central downtake"
+            "reason": "one central downtake",
+            "unit": "1"
           },
           "symbol_latex": "n_{D}"
         },
@@ -248039,15 +248067,15 @@
         "mechanical/D-2001"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 8,
+        "cases": 11,
         "by_kind": {
           "boundary": 1,
           "cross_check": 4,
           "hand_calculation": 1,
-          "reject": 2
+          "reject": 5
         }
       },
       "keywords": [
@@ -248068,8 +248096,19 @@
       "group": "evaporators",
       "slug": "d-2406-natural-circulation-evaporator",
       "guidance": "Use this to check the downtake and the liquid level of a calandria. Try several levels: a low level gives a high vapour share and a dry tube end, a high level moves the start of boiling up. If the losses at the exit dominate, use more tubes; if those in the downtake do, widen it. It is part of the hosted service.",
-      "updated": "2026-12-24T00:48:58+00:00",
+      "updated": "2026-12-24T10:28:05+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-24",
+          "kind": "correction",
+          "summary": "tube_count and downtake_count must be whole numbers within their limits (1 to 20000 and 1 to 100).",
+          "reason": "The two counts were declared with an input kind that the engine does not know, so their limits and the whole number check were skipped without a message.",
+          "effect_on_results": "No result changes for whole numbers within the limits. A fraction (300.5 tubes) or a number above the limits gave a result and is now refused; zero or a negative number ended in an internal error and is now refused with the allowed range.",
+          "erratum": "E-0019",
+          "reported_by": "Found in our own review",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-24",
@@ -248078,7 +248117,7 @@
           "references": []
         }
       ],
-      "definition_fingerprint": "acd196537186b3c1",
+      "definition_fingerprint": "7736b4f844e2e45d",
       "featured_case": "D-2406-H1",
       "featured_cases": [
         {
