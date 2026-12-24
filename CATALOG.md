@@ -137216,7 +137216,7 @@ Related: `mechanical/M-4203`, `mechanical/M-4206`, `mechanical/M-4218`, `mechani
 
 **History**
 
-- 2026-12-24 · 1.0.0 · added · First release. ([#9999](https://github.com/CalcBasis/calcbasis/pull/9999))
+- 2026-12-24 · 1.0.0 · added · First release. ([#559](https://github.com/CalcBasis/calcbasis/pull/559))
 
 ## mechanical/M-4208
 
