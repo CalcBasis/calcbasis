@@ -74,7 +74,7 @@ def _formula(v, ctx):
 register(
     Calculation(
         id=CALC_ID,
-        name="Turbulent flow in a rough tube: coefficient and pressure drop",
+        name="Turbulent flow in a rough tube: coefficient and friction",
         version="1.0.0",
         summary=(
             "Coefficient, friction factor and pressure gradient of turbulent flow in a tube with a rough wall "

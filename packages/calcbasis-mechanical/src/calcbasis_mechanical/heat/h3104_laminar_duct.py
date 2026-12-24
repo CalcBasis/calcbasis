@@ -70,7 +70,7 @@ def _formula(v, ctx):
 register(
     Calculation(
         id=CALC_ID,
-        name="Laminar flow in rectangular ducts and between plates: coefficient and pressure drop",
+        name="Laminar flow in rectangular ducts and between plates: coefficient and friction",
         version="1.0.0",
         summary=(
             "Coefficient, friction factor and pressure gradient of developed laminar flow in square and "

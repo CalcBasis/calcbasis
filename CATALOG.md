@@ -2150,9 +2150,9 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/H-3002`](#mechanicalh-3002) | Laminar convection on a plate with an unheated start | `open` | available | 1.0.0 | 6 |
 | [`mechanical/H-3003`](#mechanicalh-3003) | Cylinder, pipe or wire in cross flow: convection coefficient or air speed | `open` | available | 1.0.0 | 6 |
 | [`mechanical/H-3101`](#mechanicalh-3101) | Laminar flow in a round tube: entry length, coefficient and outlet temperature | `open` | available | 1.0.0 | 6 |
-| [`mechanical/H-3104`](#mechanicalh-3104) | Laminar flow in rectangular ducts and between plates: coefficient and pressure drop | `open` | available | 1.0.0 | 9 |
+| [`mechanical/H-3104`](#mechanicalh-3104) | Laminar flow in rectangular ducts and between plates: coefficient and friction | `open` | available | 1.0.0 | 9 |
 | [`mechanical/H-3105`](#mechanicalh-3105) | Liquid metal in a tube: heat transfer coefficient | `open` | available | 1.0.0 | 4 |
-| [`mechanical/H-3106`](#mechanicalh-3106) | Turbulent flow in a rough tube: coefficient and pressure drop | `open` | available | 1.0.0 | 6 |
+| [`mechanical/H-3106`](#mechanicalh-3106) | Turbulent flow in a rough tube: coefficient and friction | `open` | available | 1.0.0 | 6 |
 | [`mechanical/H-3107`](#mechanicalh-3107) | Outlet temperature of a fluid in a duct or channel of any shape | `open` | available | 1.0.0 | 6 |
 | [`mechanical/H-3108`](#mechanicalh-3108) | Air duct: temperature change along the run, heat gain and insulation | `open` | available | 1.0.0 | 6 |
 | [`mechanical/H-3201`](#mechanicalh-3201) | Natural convection on an inclined, vertical or horizontal plate | `open` | available | 1.0.0 | 6 |
@@ -142986,7 +142986,7 @@ Related: `mechanical/H-3104`, `mechanical/H-3107`, `mechanical/V-9102`, `mechani
 
 ## mechanical/H-3104
 
-**Laminar flow in rectangular ducts and between plates: coefficient and pressure drop**
+**Laminar flow in rectangular ducts and between plates: coefficient and friction**
 
 Tier `open` · version 1.0.0 · verified by test cases, open to community checking
 
@@ -143121,7 +143121,7 @@ Related: `mechanical/P-813`, `mechanical/V-9102`, `mechanical/H-3106`
 
 ## mechanical/H-3106
 
-**Turbulent flow in a rough tube: coefficient and pressure drop**
+**Turbulent flow in a rough tube: coefficient and friction**
 
 Tier `open` · version 1.0.0 · verified by test cases, open to community checking
 
