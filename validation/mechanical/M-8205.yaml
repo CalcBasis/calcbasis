@@ -1,0 +1,269 @@
+calculation: mechanical/M-8205
+cases:
+- id: M-8205-X1
+  title: Squeeze alone, compared with the load formula of Lindley
+  kind: cross_check
+  source: 'The force per length must agree with d·E·(1.25·ε^1.5 + 50·ε⁶) for incompressible rubber: 0.0732·3.5·10.11
+    = 2.589 N/mm. The two differ by 0.5 % because ν is 0.496.'
+  inputs:
+    cord_diameter:
+      value: 3.5
+      unit: mm
+    gland_depth:
+      value: 2.975
+      unit: mm
+    sliding_diameter:
+      value: 50
+      unit: mm
+    friction_coefficient:
+      value: 0.3
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      squeeze:
+        value: 15.0
+        unit: percent
+        rel_tol: 1.0e-06
+      squeeze_line_force:
+        value: 2.58945125
+        unit: N/mm
+        rel_tol: 0.006
+      modulus:
+        value: 10.1088092
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-8205-H1
+  title: Two rings under 40 bar
+  kind: hand_calculation
+  source: The half ellipse of the contact pressure is added up in 20 000 strips; the fluid adds 0.984·4 MPa over
+    the width b_1.
+  inputs:
+    cord_diameter:
+      value: 3.5
+      unit: mm
+    gland_depth:
+      value: 2.975
+      unit: mm
+    sliding_diameter:
+      value: 50
+      unit: mm
+    friction_coefficient:
+      value: 0.3
+      unit: '1'
+    pressure:
+      value: 40
+      unit: bar
+    ring_count:
+      value: 2
+      unit: '1'
+    sliding_speed:
+      value: 0.2
+      unit: m/s
+  expect:
+    no_warnings: true
+    results:
+      contact_width_free:
+        value: 1.30854475
+        unit: mm
+        rel_tol: 1.0e-06
+      peak_pressure:
+        value: 2.5062732
+        unit: MPa
+        rel_tol: 1.0e-06
+      squeeze_line_force:
+        value: 2.57576905
+        unit: N/mm
+        rel_tol: 1.0e-05
+      contact_width:
+        value: 1.47913311
+        unit: mm
+        rel_tol: 1.0e-06
+      fluid_line_force:
+        value: 5.82261924
+        unit: N/mm
+        rel_tol: 1.0e-06
+      squeeze_friction:
+        value: 242.760514
+        unit: N
+        rel_tol: 1.0e-05
+      pressure_friction:
+        value: 548.768935
+        unit: N
+        rel_tol: 1.0e-06
+      friction_force:
+        value: 791.529449
+        unit: N
+        rel_tol: 1.0e-05
+      breakaway_low:
+        value: 1583.0589
+        unit: N
+        rel_tol: 1.0e-05
+      breakaway_high:
+        value: 3957.64725
+        unit: N
+        rel_tol: 1.0e-05
+      heat:
+        value: 158.30589
+        unit: W
+        rel_tol: 1.0e-05
+- id: M-8205-H2
+  title: Soft ring with little squeeze
+  kind: hand_calculation
+  source: '50 Shore A: E = 10^0.5347 = 3.43 MPa.'
+  inputs:
+    cord_diameter:
+      value: 5.33
+      unit: mm
+    gland_depth:
+      value: 4.797
+      unit: mm
+    sliding_diameter:
+      value: 120
+      unit: mm
+    friction_coefficient:
+      value: 0.1
+      unit: '1'
+    hardness:
+      value: 50
+      unit: '1'
+    pressure:
+      value: 20
+      unit: bar
+  expect:
+    no_warnings: true
+    results:
+      modulus:
+        value: 3.42531093
+        unit: MPa
+        rel_tol: 1.0e-06
+      contact_width:
+        value: 1.84873918
+        unit: mm
+        rel_tol: 1.0e-06
+      friction_force:
+        value: 164.275792
+        unit: N
+        rel_tol: 1.0e-05
+- id: M-8205-B1
+  title: Pressure that spreads the whole cord
+  kind: boundary
+  source: At 400 bar the contact would be wider than the cord, so it stays at 3.5 mm.
+  inputs:
+    cord_diameter:
+      value: 3.5
+      unit: mm
+    gland_depth:
+      value: 2.975
+      unit: mm
+    sliding_diameter:
+      value: 50
+      unit: mm
+    friction_coefficient:
+      value: 0.3
+      unit: '1'
+    pressure:
+      value: 400
+      unit: bar
+    hardness:
+      value: 50
+      unit: '1'
+    sliding_speed:
+      value: 1
+      unit: m/s
+  expect:
+    warnings:
+    - full_contact
+    - back_up_ring
+    - fast
+    results:
+      contact_width:
+        value: 3.5
+        unit: mm
+        rel_tol: 1.0e-06
+      fluid_line_force:
+        value: 137.777778
+        unit: N/mm
+        rel_tol: 1.0e-06
+- id: M-8205-B2
+  title: Squeeze at the end of the range
+  kind: boundary
+  source: 30 % is the last value.
+  inputs:
+    cord_diameter:
+      value: 3.5
+      unit: mm
+    gland_depth:
+      value: 2.45
+      unit: mm
+    sliding_diameter:
+      value: 50
+      unit: mm
+    friction_coefficient:
+      value: 0.3
+      unit: '1'
+  expect:
+    warnings:
+    - high_squeeze
+    results:
+      squeeze:
+        value: 30.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-8205-R1
+  title: No squeeze
+  kind: reject
+  source: The gland is deeper than the cord.
+  inputs:
+    cord_diameter:
+      value: 3.5
+      unit: mm
+    gland_depth:
+      value: 3.6
+      unit: mm
+    sliding_diameter:
+      value: 50
+      unit: mm
+    friction_coefficient:
+      value: 0.3
+      unit: '1'
+  expect_error: invalid_value
+- id: M-8205-R2
+  title: Too much squeeze
+  kind: reject
+  source: 43 % is beyond the formula.
+  inputs:
+    cord_diameter:
+      value: 3.5
+      unit: mm
+    gland_depth:
+      value: 2.0
+      unit: mm
+    sliding_diameter:
+      value: 50
+      unit: mm
+    friction_coefficient:
+      value: 0.3
+      unit: '1'
+  expect_error: out_of_scope
+- id: M-8205-R3
+  title: Half a ring
+  kind: reject
+  source: Only whole rings count.
+  inputs:
+    cord_diameter:
+      value: 3.5
+      unit: mm
+    gland_depth:
+      value: 2.975
+      unit: mm
+    sliding_diameter:
+      value: 50
+      unit: mm
+    friction_coefficient:
+      value: 0.3
+      unit: '1'
+    ring_count:
+      value: 1.5
+      unit: '1'
+  expect_error: invalid_value

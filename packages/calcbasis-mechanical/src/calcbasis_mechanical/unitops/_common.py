@@ -229,6 +229,11 @@ ARRHENIUS = _own(
     "Derived from the law of Arrhenius with the gas constant 8.314463 J/(mol·K) and from the way the time of the "
     "shrinking core model grows with the particle size.",
 )
+CLAUSIUS_CLAPEYRON = _own(
+    "Heat of vaporization from a vapour pressure curve",
+    "Derived from the relation of Clausius and Clapeyron: at constant moisture, the ratio of the heats of bound and "
+    "free water is the slope of ln p of the solid over ln p of pure water.",
+)
 VANT_HOFF = _own(
     "Solubility and temperature",
     "Derived from the relation of van 't Hoff with a constant heat of solution and the gas constant "

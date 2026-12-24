@@ -358,35 +358,35 @@ and Chinese codes. Snow, seismic and imposed loads follow.
 </details>
 
 <details>
-<summary><b>⚙️ Machine elements</b> · 383 open, more being added</summary>
+<summary><b>⚙️ Machine elements</b> · 409 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
 | [Fits, tolerances and dimension chains](https://calcbasis.com/calculations/mechanical/fits-tolerances/) | 10 |
-| [Interference fits](https://calcbasis.com/calculations/mechanical/interference-fits/) | 11 |
-| [Shafts and shaft-hub connections](https://calcbasis.com/calculations/mechanical/shafts/) | 32 |
+| [Interference fits](https://calcbasis.com/calculations/mechanical/interference-fits/) | 12 |
+| [Shafts and shaft-hub connections](https://calcbasis.com/calculations/mechanical/shafts/) | 36 |
 | [Critical speeds and shaft vibration](https://calcbasis.com/calculations/mechanical/shaft-vibration/) | 10 |
-| [Strength and fatigue of machine parts](https://calcbasis.com/calculations/mechanical/machine-fatigue/) | 29 |
-| [Contact stress and lubrication](https://calcbasis.com/calculations/mechanical/contact-lubrication/) | 14 |
-| [Rolling bearings](https://calcbasis.com/calculations/mechanical/rolling-bearings/) | 34 |
-| [Linear guides](https://calcbasis.com/calculations/mechanical/linear-motion/) | 3 |
-| [Plain bearings](https://calcbasis.com/calculations/mechanical/plain-bearings/) | 14 |
-| [Cylindrical gears](https://calcbasis.com/calculations/mechanical/cylindrical-gears/) | 33 |
+| [Strength and fatigue of machine parts](https://calcbasis.com/calculations/mechanical/machine-fatigue/) | 30 |
+| [Contact stress and lubrication](https://calcbasis.com/calculations/mechanical/contact-lubrication/) | 16 |
+| [Rolling bearings](https://calcbasis.com/calculations/mechanical/rolling-bearings/) | 35 |
+| [Linear guides](https://calcbasis.com/calculations/mechanical/linear-motion/) | 4 |
+| [Plain bearings](https://calcbasis.com/calculations/mechanical/plain-bearings/) | 15 |
+| [Cylindrical gears](https://calcbasis.com/calculations/mechanical/cylindrical-gears/) | 39 |
 | [Gear measurement](https://calcbasis.com/calculations/mechanical/gear-measurement/) | 5 |
-| [Gear trains and planetary gears](https://calcbasis.com/calculations/mechanical/gear-trains/) | 14 |
+| [Gear trains and planetary gears](https://calcbasis.com/calculations/mechanical/gear-trains/) | 15 |
 | [Bevel and worm gears](https://calcbasis.com/calculations/mechanical/bevel-worm-gears/) | 9 |
-| [Belt drives](https://calcbasis.com/calculations/mechanical/belt-drives/) | 18 |
-| [Chain drives](https://calcbasis.com/calculations/mechanical/chain-drives/) | 10 |
-| [Springs](https://calcbasis.com/calculations/mechanical/springs/) | 40 |
+| [Belt drives](https://calcbasis.com/calculations/mechanical/belt-drives/) | 19 |
+| [Chain drives](https://calcbasis.com/calculations/mechanical/chain-drives/) | 11 |
+| [Springs](https://calcbasis.com/calculations/mechanical/springs/) | 41 |
 | [Vibration isolation and buffers](https://calcbasis.com/calculations/mechanical/isolation-buffers/) | 6 |
 | [Shaft couplings and universal joints](https://calcbasis.com/calculations/mechanical/couplings/) | 13 |
 | [Wire ropes, drums and tackles](https://calcbasis.com/calculations/mechanical/ropes-hoists/) | 8 |
-| [Adhesive joints](https://calcbasis.com/calculations/mechanical/bonded-joints/) | 3 |
-| [Snap-fits and joints in plastic parts](https://calcbasis.com/calculations/mechanical/plastic-joints/) | 6 |
-| [Seals and packings](https://calcbasis.com/calculations/mechanical/seals/) | 6 |
-| [Clutches and brakes](https://calcbasis.com/calculations/mechanical/clutches-brakes/) | 21 |
+| [Adhesive joints](https://calcbasis.com/calculations/mechanical/bonded-joints/) | 4 |
+| [Snap-fits and joints in plastic parts](https://calcbasis.com/calculations/mechanical/plastic-joints/) | 7 |
+| [Seals and packings](https://calcbasis.com/calculations/mechanical/seals/) | 8 |
+| [Clutches and brakes](https://calcbasis.com/calculations/mechanical/clutches-brakes/) | 22 |
 | [Flywheels and drive selection](https://calcbasis.com/calculations/mechanical/drive-selection/) | 13 |
 | [Cams](https://calcbasis.com/calculations/mechanical/cams/) | 11 |
 | [Linkages, indexing and clamping](https://calcbasis.com/calculations/mechanical/linkages/) | 10 |

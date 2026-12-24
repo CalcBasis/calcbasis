@@ -1,0 +1,550 @@
+calculation: mechanical/M-4024
+cases:
+- id: M-4024-P1
+  title: Double circular-arc gears of the NASA report, 17 and 77 teeth
+  kind: published
+  source: 'NASA/CR-2000-209415, tables 6.2.1 and 6.2.4, version 2: contact ellipse of 0.237 by 0.065 in for an approach
+    of 0.00025 in, so R = axis²/(8·approach) = 28.08 and 2.11 in. Helix angle from the centre distance of 10 in:
+    cos β = 94/(2·5·10).'
+  inputs:
+    teeth_1:
+      value: 17
+      unit: '1'
+    teeth_2:
+      value: 77
+      unit: '1'
+    normal_module:
+      value: 5.08
+      unit: mm
+    helix_angle:
+      value: 19.948443589
+      unit: deg
+    face_width:
+      value: 80
+      unit: mm
+    torque_1:
+      value: 500
+      unit: N*m
+    pressure_angle:
+      value: 27
+      unit: deg
+    convex_radius:
+      value: 5.842
+      unit: mm
+    concave_radius:
+      value: 6.5532
+      unit: mm
+    zones:
+      value: 1
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      centre_distance:
+        value: 254.0
+        unit: mm
+        rel_tol: 1.0e-06
+      relative_radius_long:
+        value: 713.3463
+        unit: mm
+        rel_tol: 0.006
+      relative_radius_short:
+        value: 53.6575
+        unit: mm
+        rel_tol: 0.016
+- id: M-4024-P2
+  title: Shift of the contact with the centre distance
+  kind: published
+  source: 'NASA/CR-2000-209415, table 6.2.3, version 2: the pressure angle changes by 2.28° for an error of 0.001
+    in (0.0001 of the centre distance of 10 in).'
+  inputs:
+    teeth_1:
+      value: 17
+      unit: '1'
+    teeth_2:
+      value: 77
+      unit: '1'
+    normal_module:
+      value: 5.08
+      unit: mm
+    helix_angle:
+      value: 19.948443589
+      unit: deg
+    face_width:
+      value: 80
+      unit: mm
+    torque_1:
+      value: 500
+      unit: N*m
+    centre_distance_error:
+      value: 0.0254
+      unit: mm
+    pressure_angle:
+      value: 27
+      unit: deg
+    convex_radius:
+      value: 5.842
+      unit: mm
+    concave_radius:
+      value: 6.5532
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      shifted_pressure_angle:
+        value: 24.72
+        unit: deg
+        rel_tol: 0.00025
+- id: M-4024-V1
+  title: Double circular-arc gears of module 4
+  kind: cross_check
+  source: 'Vector form of the equation of meshing for both racks, solved numerically: E'' = 226374 MPa, elliptic
+    integrals by quadrature.'
+  inputs:
+    teeth_1:
+      value: 20
+      unit: '1'
+    teeth_2:
+      value: 60
+      unit: '1'
+    normal_module:
+      value: 4
+      unit: mm
+    helix_angle:
+      value: 25
+      unit: deg
+    face_width:
+      value: 70
+      unit: mm
+    torque_1:
+      value: 800
+      unit: N*m
+  expect:
+    no_warnings: true
+    results:
+      pitch_diameter_1:
+        value: 88.2702335
+        unit: mm
+        rel_tol: 1.0e-06
+      pitch_diameter_2:
+        value: 264.810701
+        unit: mm
+        rel_tol: 1.0e-06
+      centre_distance:
+        value: 176.540467
+        unit: mm
+        rel_tol: 1.0e-06
+      axial_pitch:
+        value: 29.734566
+        unit: mm
+        rel_tol: 1.0e-06
+      overlap_ratio:
+        value: 2.35416249
+        unit: '1'
+        rel_tol: 1.0e-06
+      contact_points:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      contact_force:
+        value: 5.61163119
+        unit: kN
+        rel_tol: 1.0e-06
+      max_pressure:
+        value: 1066.279
+        unit: MPa
+        rel_tol: 1.0e-05
+      ellipse_length:
+        value: 6.68522713
+        unit: mm
+        rel_tol: 1.0e-05
+      ellipse_width:
+        value: 1.50350015
+        unit: mm
+        rel_tol: 1.0e-05
+      approach:
+        value: 20.5571953
+        unit: um
+        rel_tol: 1.0e-05
+      relative_radius_long:
+        value: 406.650553
+        unit: mm
+        rel_tol: 1.0e-06
+      relative_radius_short:
+        value: 41.4360867
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-4024-V2
+  title: Single arcs with a load factor
+  kind: cross_check
+  source: 'Vector form of the equation of meshing for both racks, solved numerically: 12 and 94 teeth of module
+    12.7, radii 1.4 and 1.55 modules, 30°, 15° (tooth numbers of the first NASA example).'
+  inputs:
+    teeth_1:
+      value: 12
+      unit: '1'
+    teeth_2:
+      value: 94
+      unit: '1'
+    normal_module:
+      value: 12.7
+      unit: mm
+    helix_angle:
+      value: 15
+      unit: deg
+    face_width:
+      value: 320
+      unit: mm
+    torque_1:
+      value: 6000
+      unit: N*m
+    load_factor:
+      value: 1.5
+      unit: '1'
+    pressure_angle:
+      value: 30
+      unit: deg
+    convex_radius:
+      value: 17.78
+      unit: mm
+    concave_radius:
+      value: 19.685
+      unit: mm
+    zones:
+      value: 1
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      pitch_diameter_1:
+        value: 157.77609
+        unit: mm
+        rel_tol: 1.0e-06
+      pitch_diameter_2:
+        value: 1235.9127
+        unit: mm
+        rel_tol: 1.0e-06
+      centre_distance:
+        value: 696.844397
+        unit: mm
+        rel_tol: 1.0e-06
+      axial_pitch:
+        value: 154.15491
+        unit: mm
+        rel_tol: 1.0e-06
+      overlap_ratio:
+        value: 2.07583397
+        unit: '1'
+        rel_tol: 1.0e-06
+      contact_points:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      contact_force:
+        value: 68.1909767
+        unit: kN
+        rel_tol: 1.0e-06
+      max_pressure:
+        value: 878.621482
+        unit: MPa
+        rel_tol: 1.0e-05
+      ellipse_length:
+        value: 26.9889214
+        unit: mm
+        rel_tol: 1.0e-05
+      ellipse_width:
+        value: 5.49213169
+        unit: mm
+        rel_tol: 1.0e-05
+      approach:
+        value: 63.935486
+        unit: um
+        rel_tol: 1.0e-05
+      relative_radius_long:
+        value: 2102.53278
+        unit: mm
+        rel_tol: 1.0e-06
+      relative_radius_short:
+        value: 182.760765
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-4024-V3
+  title: Few teeth and radii that differ by a third
+  kind: cross_check
+  source: 'Vector form of the equation of meshing for both racks, solved numerically: here the cross term κ_M matters.'
+  inputs:
+    teeth_1:
+      value: 9
+      unit: '1'
+    teeth_2:
+      value: 11
+      unit: '1'
+    normal_module:
+      value: 5
+      unit: mm
+    helix_angle:
+      value: 30
+      unit: deg
+    face_width:
+      value: 40
+      unit: mm
+    torque_1:
+      value: 300
+      unit: N*m
+    pressure_angle:
+      value: 22
+      unit: deg
+    convex_radius:
+      value: 6
+      unit: mm
+    concave_radius:
+      value: 8
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      pitch_diameter_1:
+        value: 51.9615242
+        unit: mm
+        rel_tol: 1.0e-06
+      pitch_diameter_2:
+        value: 63.5085296
+        unit: mm
+        rel_tol: 1.0e-06
+      centre_distance:
+        value: 57.7350269
+        unit: mm
+        rel_tol: 1.0e-06
+      axial_pitch:
+        value: 31.4159265
+        unit: mm
+        rel_tol: 1.0e-06
+      overlap_ratio:
+        value: 1.27323954
+        unit: '1'
+        rel_tol: 1.0e-06
+      contact_points:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      contact_force:
+        value: 7.19023162
+        unit: kN
+        rel_tol: 1.0e-06
+      max_pressure:
+        value: 1956.56107
+        unit: MPa
+        rel_tol: 1.0e-05
+      ellipse_length:
+        value: 5.09756121
+        unit: mm
+        rel_tol: 1.0e-05
+      ellipse_width:
+        value: 1.37685562
+        unit: mm
+        rel_tol: 1.0e-05
+      approach:
+        value: 32.456449
+        unit: um
+        rel_tol: 1.0e-05
+      relative_radius_long:
+        value: 153.762605
+        unit: mm
+        rel_tol: 1.0e-06
+      relative_radius_short:
+        value: 20.911154
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-4024-H1
+  title: Pitch circles and overlap
+  kind: hand_calculation
+  source: d_1 = 3·18/cos 20°, p_x = 3·π/sin 20° = 27.56 mm, ε_β = 60/27.56 = 2.18, n = 2·2 = 4, F_t = 2·200/d_1.
+  inputs:
+    teeth_1:
+      value: 18
+      unit: '1'
+    teeth_2:
+      value: 54
+      unit: '1'
+    normal_module:
+      value: 3
+      unit: mm
+    helix_angle:
+      value: 20
+      unit: deg
+    face_width:
+      value: 60
+      unit: mm
+    torque_1:
+      value: 200
+      unit: N*m
+  expect:
+    no_warnings: true
+    results:
+      pitch_diameter_1:
+        value: 57.4655997
+        unit: mm
+        rel_tol: 1.0e-06
+      axial_pitch:
+        value: 27.5562073
+        unit: mm
+        rel_tol: 1.0e-06
+      overlap_ratio:
+        value: 2.17736786
+        unit: '1'
+        rel_tol: 1.0e-06
+      contact_points:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      tangential_force:
+        value: 6.96068608
+        unit: kN
+        rel_tol: 1.0e-06
+      contact_force:
+        value: 2.07838192
+        unit: kN
+        rel_tol: 1.0e-06
+      convex_radius_used:
+        value: 3.45
+        unit: mm
+        rel_tol: 1.0e-06
+      concave_radius_used:
+        value: 3.87
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-4024-B1
+  title: Face width of exactly one axial pitch
+  kind: boundary
+  source: 'β = 30°: p_x = 2·π·m_n = 25.1327412 mm, ε_β = 1.'
+  inputs:
+    teeth_1:
+      value: 20
+      unit: '1'
+    teeth_2:
+      value: 40
+      unit: '1'
+    normal_module:
+      value: 4
+      unit: mm
+    helix_angle:
+      value: 30
+      unit: deg
+    face_width:
+      value: 25.1327412287
+      unit: mm
+    torque_1:
+      value: 300
+      unit: N*m
+  expect:
+    no_warnings: true
+    results:
+      overlap_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      contact_points:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4024-B2
+  title: Almost equal radii and a small error of the centre distance
+  kind: boundary
+  source: ρ_2 − ρ_1 = 0.02 mm; an error of 0.02 mm would need sin α_e = −0.546.
+  inputs:
+    teeth_1:
+      value: 20
+      unit: '1'
+    teeth_2:
+      value: 60
+      unit: '1'
+    normal_module:
+      value: 4
+      unit: mm
+    helix_angle:
+      value: 25
+      unit: deg
+    face_width:
+      value: 70
+      unit: mm
+    torque_1:
+      value: 800
+      unit: N*m
+    centre_distance_error:
+      value: 0.02
+      unit: mm
+    pressure_angle:
+      value: 27
+      unit: deg
+    convex_radius:
+      value: 4
+      unit: mm
+    concave_radius:
+      value: 4.02
+      unit: mm
+  expect:
+    warnings:
+    - radii_too_close
+    - contact_lost
+    results:
+      contact_points:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4024-R1
+  title: Narrow gears
+  kind: reject
+  source: ε_β = 0.67.
+  inputs:
+    teeth_1:
+      value: 20
+      unit: '1'
+    teeth_2:
+      value: 60
+      unit: '1'
+    normal_module:
+      value: 4
+      unit: mm
+    helix_angle:
+      value: 25
+      unit: deg
+    face_width:
+      value: 20
+      unit: mm
+    torque_1:
+      value: 100
+      unit: N*m
+  expect_error: out_of_scope
+- id: M-4024-R2
+  title: Concave radius smaller than the convex one
+  kind: reject
+  source: The convex tooth would not fit.
+  inputs:
+    teeth_1:
+      value: 20
+      unit: '1'
+    teeth_2:
+      value: 60
+      unit: '1'
+    normal_module:
+      value: 4
+      unit: mm
+    helix_angle:
+      value: 25
+      unit: deg
+    face_width:
+      value: 70
+      unit: mm
+    torque_1:
+      value: 800
+      unit: N*m
+    pressure_angle:
+      value: 27
+      unit: deg
+    convex_radius:
+      value: 5
+      unit: mm
+    concave_radius:
+      value: 4.8
+      unit: mm
+  expect_error: invalid_value
