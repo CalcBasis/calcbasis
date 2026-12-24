@@ -1,0 +1,337 @@
+calculation: mechanical/R-6409
+cases:
+- id: R-6409-V1
+  title: Two bars of 25 mm
+  kind: hand_calculation
+  source: Equal area found with scipy. EN 1992-1-1, 8.8, 8.9
+  inputs:
+    bar_diameter:
+      value: 25.0
+      unit: mm
+    bars:
+      value: 2.0
+      unit: '1'
+    bars_per_layer:
+      value: 3.0
+      unit: '1'
+  expect:
+    warnings:
+    - large_bars
+    - stagger
+    results:
+      equivalent_diameter:
+        value: 35.3553391
+        unit: mm
+        rel_tol: 1.0e-06
+      bundle_area:
+        value: 981.747704
+        unit: mm**2
+        rel_tol: 1.0e-06
+      clear_distance:
+        value: 35.3553391
+        unit: mm
+        rel_tol: 1.0e-06
+      least_cover:
+        value: 35.3553391
+        unit: mm
+        rel_tol: 1.0e-06
+      parallel_bars:
+        value: 245.436926
+        unit: mm**2
+        rel_tol: 1.0e-06
+      upright_bars:
+        value: 736.310778
+        unit: mm**2
+        rel_tol: 1.0e-06
+      extra_spacing:
+        value: 125.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-6409-V2
+  title: Two bars of 16 mm
+  kind: hand_calculation
+  source: Equal area found with scipy. EN 1992-1-1, 8.8, 8.9
+  inputs:
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    bars:
+      value: 2.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      equivalent_diameter:
+        value: 22.627417
+        unit: mm
+        rel_tol: 1.0e-06
+      bundle_area:
+        value: 402.12386
+        unit: mm**2
+        rel_tol: 1.0e-06
+      clear_distance:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_cover:
+        value: 22.627417
+        unit: mm
+        rel_tol: 1.0e-06
+      parallel_bars:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      upright_bars:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+- id: R-6409-V3
+  title: Single bar of 40 mm with a mesh
+  kind: hand_calculation
+  source: Equal area found with scipy. EN 1992-1-1, 8.8, 8.9
+  inputs:
+    bar_diameter:
+      value: 40.0
+      unit: mm
+    bars:
+      value: 1.0
+      unit: '1'
+    layers:
+      value: 2.0
+      unit: '1'
+    bars_per_layer:
+      value: 4.0
+      unit: '1'
+    outer_tension_area:
+      value: 60000.0
+      unit: mm**2
+  expect:
+    warnings:
+    - large_bars
+    results:
+      equivalent_diameter:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bundle_area:
+        value: 1256.63706
+        unit: mm**2
+        rel_tol: 1.0e-06
+      clear_distance:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_cover:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+      parallel_bars:
+        value: 628.318531
+        unit: mm**2
+        rel_tol: 1.0e-06
+      upright_bars:
+        value: 1256.63706
+        unit: mm**2
+        rel_tol: 1.0e-06
+      extra_spacing:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      skin_across:
+        value: 600.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      skin_along:
+        value: 1200.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-6409-V4
+  title: Bundle of two sizes
+  kind: hand_calculation
+  source: Equal area found with scipy. EN 1992-1-1, 8.8, 8.9
+  inputs:
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    bars:
+      value: 2.0
+      unit: '1'
+    other_diameter:
+      value: 16.0
+      unit: mm
+    other_bars:
+      value: 1.0
+      unit: '1'
+    aggregate_size:
+      value: 32.0
+      unit: mm
+  expect:
+    warnings:
+    - large_bars
+    - stagger
+    results:
+      equivalent_diameter:
+        value: 32.4961536
+        unit: mm
+        rel_tol: 1.0e-06
+      bundle_area:
+        value: 829.380461
+        unit: mm**2
+        rel_tol: 1.0e-06
+      clear_distance:
+        value: 37.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_cover:
+        value: 32.4961536
+        unit: mm
+        rel_tol: 1.0e-06
+      parallel_bars:
+        value: 207.345115
+        unit: mm**2
+        rel_tol: 1.0e-06
+      upright_bars:
+        value: 414.69023
+        unit: mm**2
+        rel_tol: 1.0e-06
+      extra_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-6409-V5
+  title: Four bars in a column
+  kind: hand_calculation
+  source: Equal area found with scipy. EN 1992-1-1, 8.8, 8.9
+  inputs:
+    bar_diameter:
+      value: 25.0
+      unit: mm
+    bars:
+      value: 4.0
+      unit: '1'
+    place: compression_or_lap
+  expect:
+    warnings:
+    - large_bars
+    - stagger
+    results:
+      equivalent_diameter:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bundle_area:
+        value: 1963.49541
+        unit: mm**2
+        rel_tol: 1.0e-06
+      clear_distance:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_cover:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+      parallel_bars:
+        value: 490.873852
+        unit: mm**2
+        rel_tol: 1.0e-06
+      upright_bars:
+        value: 981.747704
+        unit: mm**2
+        rel_tol: 1.0e-06
+      extra_spacing:
+        value: 125.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-6409-B1
+  title: Equivalent diameter of just 32 mm
+  kind: boundary
+  source: Equal area found with scipy. EN 1992-1-1, 8.8, 8.9
+  inputs:
+    bar_diameter:
+      value: 22.627416998
+      unit: mm
+    bars:
+      value: 2.0
+      unit: '1'
+  expect:
+    warnings:
+    - stagger
+    results:
+      equivalent_diameter:
+        value: 32.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bundle_area:
+        value: 804.247719
+        unit: mm**2
+        rel_tol: 1.0e-06
+      clear_distance:
+        value: 32.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_cover:
+        value: 32.0
+        unit: mm
+        rel_tol: 1.0e-06
+      parallel_bars:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      upright_bars:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+- id: R-6409-R1
+  title: Four bars in tension
+  kind: reject
+  source: Three are the most.
+  inputs:
+    bar_diameter: &id001
+      value: 25.0
+      unit: mm
+    bars:
+      value: 4.0
+      unit: '1'
+  expect_error: out_of_scope
+- id: R-6409-R2
+  title: Sizes too far apart
+  kind: reject
+  source: The ratio is above 1.7.
+  inputs:
+    bar_diameter:
+      value: 25.0
+      unit: mm
+    bars:
+      value: 1.0
+      unit: '1'
+    other_diameter:
+      value: 12.0
+      unit: mm
+    other_bars:
+      value: 1.0
+      unit: '1'
+  expect_error: out_of_scope
+- id: R-6409-R3
+  title: Too thick
+  kind: reject
+  source: The equivalent diameter is above 55 mm.
+  inputs:
+    bar_diameter:
+      value: 40.0
+      unit: mm
+    bars: &id002
+      value: 2.0
+      unit: '1'
+  expect_error: out_of_scope
+- id: R-6409-R4
+  title: Second size without a number
+  kind: reject
+  source: Both belong together.
+  inputs:
+    bar_diameter: *id001
+    bars: *id002
+    other_diameter:
+      value: 20.0
+      unit: mm
+  expect_error: missing_input

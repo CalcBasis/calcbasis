@@ -1,0 +1,457 @@
+calculation: mechanical/R-8410
+cases:
+- id: R-8410-V1
+  title: Beam with links after 90 minutes
+  kind: hand_calculation
+  source: Struts by their angle, torsion from the shear flow, factors read from the tables. EN 1992-1-2, Annex D
+  inputs:
+    reduced_width:
+      value: 240.0
+      unit: mm
+    effective_depth:
+      value: 450.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    link_temperature:
+      value: 450.0
+      unit: degC
+    shear_force:
+      value: 120.0
+      unit: kN
+    link_area:
+      value: 101.0
+      unit: mm**2
+    link_spacing:
+      value: 150.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      strut_strength:
+        value: 769.824
+        unit: kN
+        rel_tol: 1.0e-06
+      concrete_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      tension_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      link_factor:
+        value: 0.89
+        unit: '1'
+        rel_tol: 1.0e-06
+      link_strength:
+        value: 121.3515
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 121.3515
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 98.8862931
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-8410-V2
+  title: Zone method, flatter struts and an anchorage
+  kind: hand_calculation
+  source: Struts by their angle, torsion from the shear flow, factors read from the tables. EN 1992-1-2, Annex D
+  inputs:
+    reduced_width:
+      value: 220.0
+      unit: mm
+    effective_depth:
+      value: 500.0
+      unit: mm
+    concrete_strength:
+      value: 35.0
+      unit: MPa
+    link_temperature:
+      value: 550.0
+      unit: degC
+    shear_force:
+      value: 90.0
+      unit: kN
+    link_area:
+      value: 157.0
+      unit: mm**2
+    link_spacing:
+      value: 200.0
+      unit: mm
+    strut_cot:
+      value: 2.0
+      unit: '1'
+    concrete_temperature:
+      value: 250.0
+      unit: degC
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    bar_stress:
+      value: 200.0
+      unit: MPa
+    cover_temperature:
+      value: 300.0
+      unit: degC
+  expect:
+    no_warnings: true
+    results:
+      strut_strength:
+        value: 643.6584
+        unit: kN
+        rel_tol: 1.0e-06
+      concrete_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      tension_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      link_factor:
+        value: 0.625
+        unit: '1'
+        rel_tol: 1.0e-06
+      link_strength:
+        value: 220.78125
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 220.78125
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 40.7643312
+        unit: percent
+        rel_tol: 1.0e-06
+      bond_strength:
+        value: 3.03341451
+        unit: MPa
+        rel_tol: 1.0e-06
+      anchorage_length:
+        value: 329.661508
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-8410-V3
+  title: Slab strip without links
+  kind: hand_calculation
+  source: Struts by their angle, torsion from the shear flow, factors read from the tables. EN 1992-1-2, Annex D
+  inputs:
+    reduced_width:
+      value: 1000.0
+      unit: mm
+    effective_depth:
+      value: 160.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    link_temperature:
+      value: 20.0
+      unit: degC
+    shear_force:
+      value: 60.0
+      unit: kN
+    concrete_temperature:
+      value: 150.0
+      unit: degC
+    bar_ratio:
+      value: 0.5
+      unit: percent
+  expect:
+    warnings:
+    - no_links
+    results:
+      strut_strength:
+        value: 1111.968
+        unit: kN
+        rel_tol: 1.0e-06
+      concrete_factor:
+        value: 0.975
+        unit: '1'
+        rel_tol: 1.0e-06
+      tension_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      link_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      plain_strength:
+        value: 127.848434
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 127.848434
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 46.930571
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-8410-V4
+  title: Shear with torsion
+  kind: hand_calculation
+  source: Struts by their angle, torsion from the shear flow, factors read from the tables. EN 1992-1-2, Annex D
+  inputs:
+    reduced_width:
+      value: 250.0
+      unit: mm
+    effective_depth:
+      value: 500.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    link_temperature:
+      value: 400.0
+      unit: degC
+    shear_force:
+      value: 60.0
+      unit: kN
+    link_area:
+      value: 157.0
+      unit: mm**2
+    link_spacing:
+      value: 150.0
+      unit: mm
+    torsion:
+      value: 12.0
+      unit: kN*m
+    tube_area:
+      value: 60000.0
+      unit: mm**2
+    tube_wall:
+      value: 80.0
+      unit: mm
+    leg_area:
+      value: 78.5
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      strut_strength:
+        value: 891.0
+        unit: kN
+        rel_tol: 1.0e-06
+      concrete_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      tension_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      link_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      link_strength:
+        value: 235.5
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 235.5
+        unit: kN
+        rel_tol: 1.0e-06
+      torsion_strength:
+        value: 31.4
+        unit: kN*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 63.6942675
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-8410-V5
+  title: Too much shear, poor bond of a thick bar
+  kind: hand_calculation
+  source: Struts by their angle, torsion from the shear flow, factors read from the tables. EN 1992-1-2, Annex D
+  inputs:
+    reduced_width:
+      value: 200.0
+      unit: mm
+    effective_depth:
+      value: 400.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    link_temperature:
+      value: 600.0
+      unit: degC
+    shear_force:
+      value: 150.0
+      unit: kN
+    link_area:
+      value: 101.0
+      unit: mm**2
+    link_spacing:
+      value: 150.0
+      unit: mm
+    bar_diameter:
+      value: 40.0
+      unit: mm
+    bar_stress:
+      value: 250.0
+      unit: MPa
+    bond: poor
+  expect:
+    warnings:
+    - overloaded
+    results:
+      strut_strength:
+        value: 570.24
+        unit: kN
+        rel_tol: 1.0e-06
+      concrete_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      tension_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      link_factor:
+        value: 0.47
+        unit: '1'
+        rel_tol: 1.0e-06
+      link_strength:
+        value: 56.964
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 56.964
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 263.324205
+        unit: percent
+        rel_tol: 1.0e-06
+      bond_strength:
+        value: 2.93788765
+        unit: MPa
+        rel_tol: 1.0e-06
+      anchorage_length:
+        value: 850.951534
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-8410-B1
+  title: Links at 20 °C and steep struts at the limit
+  kind: boundary
+  source: Struts by their angle, torsion from the shear flow, factors read from the tables. EN 1992-1-2, Annex D
+  inputs:
+    reduced_width:
+      value: 200.0
+      unit: mm
+    effective_depth:
+      value: 400.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    link_temperature:
+      value: 20.0
+      unit: degC
+    shear_force:
+      value: 200.0
+      unit: kN
+    link_area:
+      value: 226.0
+      unit: mm**2
+    link_spacing:
+      value: 100.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      strut_strength:
+        value: 570.24
+        unit: kN
+        rel_tol: 1.0e-06
+      concrete_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      tension_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      link_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      link_strength:
+        value: 406.8
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 406.8
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 49.1642085
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-8410-R1
+  title: Concrete at 650 °C
+  kind: reject
+  source: It has no strength in tension left.
+  inputs:
+    reduced_width: &id001
+      value: 240.0
+      unit: mm
+    effective_depth: &id002
+      value: 450.0
+      unit: mm
+    concrete_strength: &id003
+      value: 30.0
+      unit: MPa
+    link_temperature: &id004
+      value: 450.0
+      unit: degC
+    shear_force: &id005
+      value: 120.0
+      unit: kN
+    link_area: &id006
+      value: 101.0
+      unit: mm**2
+    link_spacing: &id007
+      value: 150.0
+      unit: mm
+    concrete_temperature:
+      value: 650.0
+      unit: degC
+  expect_error: out_of_scope
+- id: R-8410-R2
+  title: Neither links nor bars
+  kind: reject
+  source: One of them is needed.
+  inputs:
+    reduced_width: *id001
+    effective_depth: *id002
+    concrete_strength: *id003
+    link_temperature: *id004
+    shear_force: *id005
+  expect_error: missing_input
+- id: R-8410-R3
+  title: Torsion without the tube
+  kind: reject
+  source: Its area is needed.
+  inputs:
+    reduced_width: *id001
+    effective_depth: *id002
+    concrete_strength: *id003
+    link_temperature: *id004
+    shear_force: *id005
+    link_area: *id006
+    link_spacing: *id007
+    torsion:
+      value: 10.0
+      unit: kN*m
+  expect_error: missing_input

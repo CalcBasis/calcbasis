@@ -1,0 +1,520 @@
+calculation: mechanical/R-7207
+cases:
+- id: R-7207-V1
+  title: Crane girder, always pressed
+  kind: hand_calculation
+  source: Strains from the curvature times the modulus of each part, tables read by hand. GB/T 50010-2010 (2024 edition), 6.7.11, 4.1.6, 4.2.6
+  inputs:
+    min_moment:
+      value: 300.0
+      unit: kN*m
+    max_moment:
+      value: 900.0
+      unit: kN*m
+    inertia:
+      value: 45000000000.0
+      unit: mm**4
+    near_distance:
+      value: 650.0
+      unit: mm
+    far_distance:
+      value: 550.0
+      unit: mm
+    near_prestress:
+      value: 14.0
+      unit: MPa
+    tendon_stress:
+      value: 1000.0
+      unit: MPa
+    tendon_distance:
+      value: 550.0
+      unit: mm
+    concrete: C40
+    far_prestress:
+      value: -1.5
+      unit: MPa
+    bar_distance:
+      value: 600.0
+      unit: mm
+    bar_prestress:
+      value: 60.0
+      unit: MPa
+    principal_high:
+      value: 0.5
+      unit: MPa
+    principal_low:
+      value: 0.2
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      near_low:
+        value: -9.66666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      near_high:
+        value: -1.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      far_low:
+        value: -2.16666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      far_high:
+        value: -9.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      near_use:
+        value: 68.3930003
+        unit: percent
+        rel_tol: 1.0e-06
+      far_use:
+        value: 62.1727749
+        unit: percent
+        rel_tol: 1.0e-06
+      tendon_range:
+        value: 44.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      tendon_ratio:
+        value: 0.958724203
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_range:
+        value: 49.2307692
+        unit: MPa
+        rel_tol: 1.0e-06
+      bar_limit:
+        value: 175.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      bar_use:
+        value: 28.1318681
+        unit: percent
+        rel_tol: 1.0e-06
+      principal_use:
+        value: 39.5131974
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 68.3930003
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-7207-V2
+  title: Edge in tension at the largest moment
+  kind: hand_calculation
+  source: Strains from the curvature times the modulus of each part, tables read by hand. GB/T 50010-2010 (2024 edition), 6.7.11, 4.1.6, 4.2.6
+  inputs:
+    min_moment:
+      value: 300.0
+      unit: kN*m
+    max_moment:
+      value: 1000.0
+      unit: kN*m
+    inertia:
+      value: 45000000000.0
+      unit: mm**4
+    near_distance:
+      value: 650.0
+      unit: mm
+    far_distance:
+      value: 550.0
+      unit: mm
+    near_prestress:
+      value: 13.5
+      unit: MPa
+    tendon_stress:
+      value: 950.0
+      unit: MPa
+    tendon_distance:
+      value: 550.0
+      unit: mm
+    concrete: C40
+    far_prestress:
+      value: -1.0
+      unit: MPa
+    bar_distance:
+      value: 600.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      near_low:
+        value: -9.16666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      near_high:
+        value: 0.944444444
+        unit: MPa
+        rel_tol: 1.0e-06
+      far_low:
+        value: -2.66666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      far_high:
+        value: -11.2222222
+        unit: MPa
+        rel_tol: 1.0e-06
+      near_use:
+        value: 92.0511154
+        unit: percent
+        rel_tol: 1.0e-06
+      far_use:
+        value: 73.4438627
+        unit: percent
+        rel_tol: 1.0e-06
+      tendon_range:
+        value: 51.3333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      tendon_ratio:
+        value: 0.949837134
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_range:
+        value: 57.4358974
+        unit: MPa
+        rel_tol: 1.0e-06
+      bar_limit:
+        value: 149.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      bar_use:
+        value: 38.5475822
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 92.0511154
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-7207-V3
+  title: Wires, large swing
+  kind: hand_calculation
+  source: Strains from the curvature times the modulus of each part, tables read by hand. GB/T 50010-2010 (2024 edition), 6.7.11, 4.1.6, 4.2.6
+  inputs:
+    min_moment:
+      value: -200.0
+      unit: kN*m
+    max_moment:
+      value: 1100.0
+      unit: kN*m
+    inertia:
+      value: 22000000000.0
+      unit: mm**4
+    near_distance:
+      value: 500.0
+      unit: mm
+    far_distance:
+      value: 500.0
+      unit: mm
+    near_prestress:
+      value: 24.0
+      unit: MPa
+    tendon_stress:
+      value: 560.0
+      unit: MPa
+    tendon_distance:
+      value: 450.0
+      unit: mm
+    concrete: C50
+    far_prestress:
+      value: -2.0
+      unit: MPa
+    tendon_modulus:
+      value: 205000.0
+      unit: MPa
+    tendon_kind: wire
+  expect:
+    warnings:
+    - fatigue
+    results:
+      near_low:
+        value: -28.5454545
+        unit: MPa
+        rel_tol: 1.0e-06
+      near_high:
+        value: 1.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      far_low:
+        value: 6.54545455
+        unit: MPa
+        rel_tol: 1.0e-06
+      far_high:
+        value: -23.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      near_use:
+        value: 205.955661
+        unit: percent
+        rel_tol: 1.0e-06
+      far_use:
+        value: 577.200577
+        unit: percent
+        rel_tol: 1.0e-06
+      tendon_range:
+        value: 158.003953
+        unit: MPa
+        rel_tol: 1.0e-06
+      tendon_ratio:
+        value: 0.772228711
+        unit: '1'
+        rel_tol: 1.0e-06
+      tendon_limit:
+        value: 187.995328
+        unit: MPa
+        rel_tol: 1.0e-06
+      tendon_use:
+        value: 84.0467444
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 577.200577
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-7207-V4
+  title: Too much tension
+  kind: hand_calculation
+  source: Strains from the curvature times the modulus of each part, tables read by hand. GB/T 50010-2010 (2024 edition), 6.7.11, 4.1.6, 4.2.6
+  inputs:
+    min_moment:
+      value: 200.0
+      unit: kN*m
+    max_moment:
+      value: 1100.0
+      unit: kN*m
+    inertia:
+      value: 45000000000.0
+      unit: mm**4
+    near_distance:
+      value: 650.0
+      unit: mm
+    far_distance:
+      value: 550.0
+      unit: mm
+    near_prestress:
+      value: 11.0
+      unit: MPa
+    tendon_stress:
+      value: 900.0
+      unit: MPa
+    tendon_distance:
+      value: 550.0
+      unit: mm
+    concrete: C40
+  expect:
+    warnings:
+    - fatigue
+    results:
+      near_low:
+        value: -8.11111111
+        unit: MPa
+        rel_tol: 1.0e-06
+      near_high:
+        value: 4.88888889
+        unit: MPa
+        rel_tol: 1.0e-06
+      far_low:
+        value: -2.44444444
+        unit: MPa
+        rel_tol: 1.0e-06
+      far_high:
+        value: -13.4444444
+        unit: MPa
+        rel_tol: 1.0e-06
+      near_use:
+        value: 476.499892
+        unit: percent
+        rel_tol: 1.0e-06
+      far_use:
+        value: 95.1212993
+        unit: percent
+        rel_tol: 1.0e-06
+      tendon_range:
+        value: 66.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      tendon_ratio:
+        value: 0.932698844
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 476.499892
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-7207-B1
+  title: Constant moment
+  kind: boundary
+  source: Strains from the curvature times the modulus of each part, tables read by hand. GB/T 50010-2010 (2024 edition), 6.7.11, 4.1.6, 4.2.6
+  inputs:
+    min_moment:
+      value: 700.0
+      unit: kN*m
+    max_moment:
+      value: 700.0
+      unit: kN*m
+    inertia:
+      value: 45000000000.0
+      unit: mm**4
+    near_distance:
+      value: 650.0
+      unit: mm
+    far_distance:
+      value: 550.0
+      unit: mm
+    near_prestress:
+      value: 14.0
+      unit: MPa
+    tendon_stress:
+      value: 1000.0
+      unit: MPa
+    tendon_distance:
+      value: 550.0
+      unit: mm
+    concrete: C40
+    far_prestress:
+      value: -1.5
+      unit: MPa
+    bar_distance:
+      value: 600.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      near_low:
+        value: -3.88888889
+        unit: MPa
+        rel_tol: 1.0e-06
+      near_high:
+        value: -3.88888889
+        unit: MPa
+        rel_tol: 1.0e-06
+      far_low:
+        value: -7.05555556
+        unit: MPa
+        rel_tol: 1.0e-06
+      far_high:
+        value: -7.05555556
+        unit: MPa
+        rel_tol: 1.0e-06
+      near_use:
+        value: 20.3606748
+        unit: percent
+        rel_tol: 1.0e-06
+      far_use:
+        value: 36.9400814
+        unit: percent
+        rel_tol: 1.0e-06
+      tendon_range:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      tendon_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_range:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      bar_limit:
+        value: 31.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      bar_use:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      utilization:
+        value: 36.9400814
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-7207-R1
+  title: Moments swapped
+  kind: reject
+  source: The smallest is above the largest.
+  inputs:
+    min_moment:
+      value: 1000.0
+      unit: kN*m
+    max_moment: &id001
+      value: 900.0
+      unit: kN*m
+    inertia: &id002
+      value: 45000000000.0
+      unit: mm**4
+    near_distance: &id003
+      value: 650.0
+      unit: mm
+    far_distance: &id004
+      value: 550.0
+      unit: mm
+    near_prestress: &id005
+      value: 14.0
+      unit: MPa
+    tendon_stress: &id009
+      value: 1000.0
+      unit: MPa
+    tendon_distance: &id006
+      value: 550.0
+      unit: mm
+    concrete: C40
+    far_prestress: &id007
+      value: -1.5
+      unit: MPa
+  expect_error: invalid_value
+- id: R-7207-R2
+  title: Tendon swings too much
+  kind: reject
+  source: The ratio is below 0.7.
+  inputs:
+    min_moment: &id008
+      value: 300.0
+      unit: kN*m
+    max_moment: *id001
+    inertia: *id002
+    near_distance: *id003
+    far_distance: *id004
+    near_prestress: *id005
+    tendon_stress:
+      value: 60.0
+      unit: MPa
+    tendon_distance: *id006
+    concrete: C40
+    far_prestress: *id007
+  expect_error: out_of_scope
+- id: R-7207-R3
+  title: Weak concrete
+  kind: reject
+  source: Prestressed members need C30.
+  inputs:
+    min_moment: *id008
+    max_moment: *id001
+    inertia: *id002
+    near_distance: *id003
+    far_distance: *id004
+    near_prestress: *id005
+    tendon_stress: *id009
+    tendon_distance: *id006
+    concrete: C25
+    far_prestress: *id007
+  expect_error: out_of_scope
+- id: R-7207-R4
+  title: Principal tension without its low value
+  kind: reject
+  source: Both are needed.
+  inputs:
+    min_moment: *id008
+    max_moment: *id001
+    inertia: *id002
+    near_distance: *id003
+    far_distance: *id004
+    near_prestress: *id005
+    tendon_stress: *id009
+    tendon_distance: *id006
+    concrete: C40
+    far_prestress: *id007
+    principal_high:
+      value: 0.5
+      unit: MPa
+  expect_error: missing_input
