@@ -5775,6 +5775,66 @@ _PLANNED = (
         keywords=("JGJ 102 aluminium design strength", "curtain wall mullion 6063-T5 design strength", "6063-T6 curtain wall strength China", "幕墙 铝型材 强度设计值", "JGJ 102 表5.2.2", "玻璃幕墙 6063-T5 强度设计值", "幕墙立柱 铝合金 强度设计值",),
         related=("mechanical/A-1101", "mechanical/A-9401", "mechanical/A-9405",),
     ),
+    PlannedCalculation(
+        id="mechanical/A-1403",
+        name="Effective section of slender aluminium I-sections and boxes (GB 50429, EN 1999-1-1)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Effective area, section moduli and second moments of area of an extruded aluminium I-section or box after local buckling, with the neutral axis found by iteration, by GB 50429-2007 or Eurocode 9."
+        ),
+        methods=("GB 50429-2007 clause 5.4, EN 1999-1-1:2007 6.1.5",),
+        keywords=("effective section properties aluminium", "aluminum class 4 section effective modulus", "effective thickness neutral axis iteration", "铝合金 有效截面模量", "铝合金 有效截面特性 迭代 中和轴", "铝型材 有效截面面积",),
+        related=("mechanical/A-1601", "mechanical/A-1605", "mechanical/A-3005", "mechanical/A-3107",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-3005",
+        name="Complete check of a simply supported aluminium beam (GB 50429)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Bending, shear, lateral buckling and deflection of a simply supported extruded aluminium I-beam or box by GB 50429-2007, from the dimensions and the load, with the effective section for local buckling."
+        ),
+        methods=("GB 50429-2007 chapter 6",),
+        keywords=("aluminium beam design GB 50429", "aluminum beam complete check China", "aluminium I-beam strength stability deflection", "铝合金梁 成套校核", "铝合金梁 强度 稳定 挠度 国标", "GB 50429 铝合金简支梁 计算",),
+        related=("mechanical/A-1403", "mechanical/A-3002", "mechanical/A-3003", "mechanical/A-1101",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-3107",
+        name="Complete check of a simply supported aluminium beam (EN 1999-1-1)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Section class, bending, shear, lateral buckling and deflection of a simply supported extruded aluminium I-beam or box by Eurocode 9, from the dimensions and the load, with the effective section of class 4."
+        ),
+        methods=("EN 1999-1-1:2007 6.2, 6.3.2 and 7.2.4",),
+        keywords=("aluminium beam design Eurocode 9", "aluminum beam complete check EN 1999", "aluminium I-beam section class bending shear deflection", "欧标铝合金梁 成套校核", "EN 1999 铝合金梁 强度 稳定 挠度", "欧标 铝合金简支梁 计算",),
+        related=("mechanical/A-1403", "mechanical/A-3101", "mechanical/A-3102", "mechanical/A-1104",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-4005",
+        name="Complete check of an aluminium beam-column from its dimensions (GB 50429)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Strength and stability of an extruded aluminium I-section or box under compression and bending about both axes by GB 50429-2007, from the dimensions, with the effective section for local buckling."
+        ),
+        methods=("GB 50429-2007 chapter 9",),
+        keywords=("aluminium beam-column design GB 50429", "aluminum column with bending effective section", "aluminium profile compression bending complete check", "铝合金压弯构件 成套校核", "国标 铝合金柱 压弯 有效截面", "铝型材立柱 压弯 按尺寸计算",),
+        related=("mechanical/A-1403", "mechanical/G-7407", "mechanical/A-4004", "mechanical/A-1101",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-4106",
+        name="Complete check of an aluminium beam-column from its dimensions (EN 1999-1-1)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Section strength, flexural, lateral and torsional buckling of an extruded aluminium I-section or box under compression and bending about both axes by Eurocode 9, from the dimensions, for classes 1 to 4."
+        ),
+        methods=("EN 1999-1-1:2007 6.3.3",),
+        keywords=("aluminium beam-column design Eurocode 9", "aluminum compression and bending complete check EN 1999", "aluminium column class 4 bending buckling", "欧标 铝合金压弯构件 成套校核", "EN 1999 铝合金柱 压弯 按尺寸计算", "欧标铝型材立柱 稳定 成套",),
+        related=("mechanical/A-1403", "mechanical/A-4103", "mechanical/A-4104", "mechanical/A-1104",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

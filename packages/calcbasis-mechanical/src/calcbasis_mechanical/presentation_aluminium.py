@@ -119,6 +119,55 @@ ALUMINIUM_GROUPS = {
 }
 
 ALUMINIUM = {
+    "mechanical/A-1403": {
+        "group": "aluminium-plates",
+        "slug": "a-1403-aluminium-effective-section",
+        "guidance": (
+            "Use this when a flange or web of your profile is too slender to count in full. It repeats the "
+            "search for the neutral axis for you and works for both codes, so you can compare them. The "
+            "results go into the checks of beams and columns that ask for effective values. It is part of "
+            "the hosted service."
+        ),
+    },
+    "mechanical/A-3005": {
+        "group": "aluminium-beams",
+        "slug": "a-3005-gb-aluminium-beam-check",
+        "guidance": (
+            "Use this to size a simply supported aluminium beam to the Chinese code in one step. Look at "
+            "which check governs: if it is lateral buckling, add a side support or choose a box; if it is "
+            "deflection, a deeper section helps more than a stronger alloy. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/A-3107": {
+        "group": "aluminium-beams",
+        "slug": "a-3107-en-aluminium-beam-check",
+        "guidance": (
+            "Use this to size a simply supported aluminium beam to Eurocode 9 in one step. Look at which "
+            "check governs: if it is lateral buckling, add a side support or choose a box; if it is "
+            "deflection, a deeper section helps more than a stronger alloy. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/A-4005": {
+        "group": "aluminium-combined",
+        "slug": "a-4005-gb-beam-column-check",
+        "guidance": (
+            "Use this for a post or strut with bending to the Chinese code when you know the dimensions of "
+            "the profile and not its effective values. If buckling about the weak axis governs, shorten that "
+            "length first. For welded members use G-7407. It is part of the hosted service."
+        ),
+    },
+    "mechanical/A-4106": {
+        "group": "aluminium-combined",
+        "slug": "a-4106-en-beam-column-check",
+        "guidance": (
+            "Use this for a post or strut with bending to Eurocode 9 when you know the dimensions of the "
+            "profile. It finds the class for each load and starts on the safe side. If the result is just "
+            "above 1, enter the fillets, take the refined exponents and, for unequal end moments on pinned "
+            "ends, the governing section. It is part of the hosted service."
+        ),
+    },
     "mechanical/A-1101": {
         "group": "aluminium-basis",
         "slug": "a-1101-gb-aluminium-design-strength",

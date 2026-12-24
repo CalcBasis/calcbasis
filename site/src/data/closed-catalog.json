@@ -251203,6 +251203,2614 @@
           }
         }
       ]
+    },
+    {
+      "id": "mechanical/A-1403",
+      "name": "Effective section of slender aluminium I-sections and boxes (GB 50429, EN 1999-1-1)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Effective area, section moduli and second moments of area of an extruded aluminium I-section or box after local buckling, with the neutral axis found by iteration, by GB 50429-2007 or Eurocode 9.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "code",
+          "description": "Code for the local buckling of the plates.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "gb_50429",
+            "en_1999"
+          ]
+        },
+        {
+          "name": "section",
+          "description": "Extruded I-section with equal flanges, or rectangular box.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "i_section",
+            "box"
+          ]
+        },
+        {
+          "name": "depth",
+          "description": "Overall depth of the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "width",
+          "description": "Overall width of the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Thickness of each flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Thickness of the web, for a box of each web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "proof_strength",
+          "description": "0.2 % proof strength, characteristic value.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_02",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{\\mathrm{02}}"
+        },
+        {
+          "name": "hardening",
+          "description": "GB 50429: weak for temper T6, strong for all others.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "weak",
+            "strong"
+          ]
+        },
+        {
+          "name": "buckling_class",
+          "description": "EN 1999-1-1: buckling class of table 3.2 (A-1103, A-1104).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "A",
+            "B"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "effective_area",
+          "description": "Effective area in even compression.",
+          "unit": "mm**2",
+          "symbol": "A_e",
+          "symbol_latex": "A_e"
+        },
+        {
+          "name": "effective_modulus",
+          "description": "Effective modulus about the strong axis, edge in compression.",
+          "unit": "mm**3",
+          "symbol": "W_e",
+          "symbol_latex": "W_e"
+        },
+        {
+          "name": "effective_modulus_weak",
+          "description": "Effective modulus about the weak axis.",
+          "unit": "mm**3",
+          "symbol": "W_ez",
+          "symbol_latex": "W_{\\mathrm{ez}}"
+        },
+        {
+          "name": "effective_inertia",
+          "description": "Effective second moment of area, strong axis.",
+          "unit": "mm**4",
+          "symbol": "I_e",
+          "symbol_latex": "I_{e}"
+        },
+        {
+          "name": "effective_inertia_weak",
+          "description": "Effective second moment of area, weak axis.",
+          "unit": "mm**4",
+          "symbol": "I_ez",
+          "symbol_latex": "I_{\\mathrm{ez}}"
+        },
+        {
+          "name": "axis_shift",
+          "description": "Shift of the neutral axis, bending about the strong axis.",
+          "unit": "mm",
+          "symbol": "e_s",
+          "symbol_latex": "e_s"
+        },
+        {
+          "name": "axis_shift_weak",
+          "description": "Shift of the neutral axis, bending about the weak axis.",
+          "unit": "mm",
+          "symbol": "e_sz",
+          "symbol_latex": "e_{\\mathrm{sz}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "area",
+          "description": "Gross area.",
+          "unit": "mm**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "modulus",
+          "description": "Gross modulus, strong axis.",
+          "unit": "mm**3",
+          "symbol": "W",
+          "symbol_latex": "W"
+        },
+        {
+          "name": "modulus_weak",
+          "description": "Gross modulus, weak axis.",
+          "unit": "mm**3",
+          "symbol": "W_z",
+          "symbol_latex": "W_z"
+        },
+        {
+          "name": "flange_share",
+          "description": "Share of the flange thickness, even compression.",
+          "unit": "1",
+          "symbol": "ρ_f",
+          "symbol_latex": "\\rho_{f}"
+        },
+        {
+          "name": "web_share",
+          "description": "Share of the web thickness, even compression.",
+          "unit": "1",
+          "symbol": "ρ_w",
+          "symbol_latex": "\\rho_{w}"
+        },
+        {
+          "name": "web_share_bending",
+          "description": "Share of the web thickness, bending.",
+          "unit": "1",
+          "symbol": "ρ_wb",
+          "symbol_latex": "\\rho_{\\mathrm{wb}}"
+        },
+        {
+          "name": "web_stress_ratio",
+          "description": "Stress ratio of the web in bending.",
+          "unit": "1",
+          "symbol": "ψ",
+          "symbol_latex": "\\psi"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "A_e = Σ ρ·b·t with ρ of every plate in even compression, root and corners whole",
+          "latex": "A_e = \\sum \\rho b t"
+        },
+        {
+          "text": "ψ = −(h_w − c)/c, c = depth of the web in compression",
+          "latex": "\\psi = -\\frac{h_w - c}{c}"
+        },
+        {
+          "text": "ρ_wb = ρ(ψ) on the depth c, repeated until the neutral axis stays in place",
+          "latex": "\\rho_{wb} = \\rho(\\psi) \\text{ on the depth } c"
+        },
+        {
+          "text": "I_e = Σ (I_i + A_i·y_i²), W_e = I_e/y_max",
+          "latex": "I_e = \\sum (I_i + A_i y_i^2), \\quad W_e = \\frac{I_e}{y_{max}}"
+        },
+        {
+          "text": "GB: ρ = α_1/λ_p − 0.22·α_2/λ_p² with k(ψ); EN: ρ = C_1/(β/ε) − C_2/(β/ε)² with β = η(ψ)·b/t",
+          "latex": "\\rho = \\frac{\\alpha_1}{\\lambda_p} - \\frac{0.22 \\alpha_2}{\\lambda_p^2} \\text{ (GB)}, \\quad \\rho = \\frac{C_1}{\\beta/\\varepsilon} - \\frac{C_2}{(\\beta/\\varepsilon)^2} \\text{ (EN)}"
+        }
+      ],
+      "assumptions": [
+        "Extruded section without welds, with equal flanges and sharp corners. Corners that are left out add area.",
+        "A flange with a smaller thickness keeps its middle plane, and the outer face of the full flange sets the distance to the edge.",
+        "EN: ε = √(250 MPa/f_o) for every plate, without the more favourable value of 6.1.4.4(4)."
+      ],
+      "limitations": [
+        "GB 50429-2007 is the first edition of the code. Check whether a newer edition applies to your project, and use the strengths of your own material certificate or of tables 4.3.4 to 4.3.6.",
+        "Based on EN 1999-1-1:2007 with amendment A1:2009. A newer edition (EN 1999-1-1:2023) exists, and national annexes may change the partial factors. Check which edition applies to your project.",
+        "Welds, holes, lips and ribs are not covered. For them combine A-1601, A-1604 or A-1605 by hand."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50429-2007, Code for design of aluminium structures (铝合金结构设计规范)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Construction of the PRC",
+          "section": "5.2.1 to 5.2.5, 5.4 and commentary to 5.4.3",
+          "note": "Effective thickness and steps of the iteration. Method cited; text not reproduced. Read from a public online copy with the formula images on 2026-12-23."
+        },
+        {
+          "title": "EN 1999-1-1:2007+A1:2009, Eurocode 9: Design of aluminium structures, general structural rules",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "6.1.4.3, 6.1.5, 6.2.4 and 6.2.5.2",
+          "note": "Slenderness, local buckling factor and effective section. Method cited; text not reproduced. Read from page images of a public online copy on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/A-1601",
+        "mechanical/A-1605",
+        "mechanical/A-3005",
+        "mechanical/A-3107"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 13,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 7,
+          "hand_calculation": 1,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "effective section properties aluminium",
+        "aluminum class 4 section effective modulus",
+        "effective thickness neutral axis iteration",
+        "铝合金 有效截面模量",
+        "铝合金 有效截面特性 迭代 中和轴",
+        "铝型材 有效截面面积"
+      ],
+      "group": "aluminium-plates",
+      "slug": "a-1403-aluminium-effective-section",
+      "guidance": "Use this when a flange or web of your profile is too slender to count in full. It repeats the search for the neutral axis for you and works for both codes, so you can compare them. The results go into the checks of beams and columns that ask for effective values. It is part of the hosted service.",
+      "updated": "2026-12-24T04:07:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "12f003eb1771b70e",
+      "featured_case": "A-1403-H1",
+      "featured_cases": [
+        {
+          "id": "A-1403-H1",
+          "title": "Stout I-section: everything counts",
+          "kind": "hand_calculation",
+          "source": "2·80·10 + 100·8 = 2400 mm²; b_1/t = 3.6 < 6 and h_w/t = 12.5 < 21.5, so nothing buckles. I = (80·120³ − 72·100³)/12 = 5.52e6 mm⁴, W = 92000 mm³.",
+          "inputs": {
+            "code": "gb_50429",
+            "section": "i_section",
+            "depth": "120 mm",
+            "width": "80 mm",
+            "flange_thickness": "10 mm",
+            "web_thickness": "8 mm",
+            "proof_strength": "240 MPa",
+            "hardening": "weak"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "effective_area": {
+                "value": 2400.0,
+                "unit": "mm**2",
+                "rel_tol": 1e-06
+              },
+              "effective_modulus": {
+                "value": 92000.0,
+                "unit": "mm**3",
+                "rel_tol": 1e-06
+              },
+              "effective_modulus_weak": {
+                "value": 21440.0,
+                "unit": "mm**3",
+                "rel_tol": 1e-06
+              },
+              "area": {
+                "value": 2400.0,
+                "unit": "mm**2",
+                "rel_tol": 1e-06
+              },
+              "flange_share": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "web_share": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/A-3005",
+      "name": "Complete check of a simply supported aluminium beam (GB 50429)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Bending, shear, lateral buckling and deflection of a simply supported extruded aluminium I-beam or box by GB 50429-2007, from the dimensions and the load, with the effective section for local buckling.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "section",
+          "description": "Extruded I-section with equal flanges, or rectangular box.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "i_section",
+            "box"
+          ]
+        },
+        {
+          "name": "depth",
+          "description": "Overall depth of the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "width",
+          "description": "Overall width of the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Thickness of each flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Thickness of the web, for a box of each web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "span",
+          "description": "Span between the two supports.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "loading",
+          "description": "Load spread evenly over the span, or one load at midspan.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "uniform_load",
+            "midspan_load"
+          ]
+        },
+        {
+          "name": "design_load",
+          "description": "Total design load on the span, with the partial factors and the own weight.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_d",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "W_{d}"
+        },
+        {
+          "name": "service_load",
+          "description": "Total load for the deflection check, without partial factors.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_k",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "W_{k}"
+        },
+        {
+          "name": "deflection_ratio",
+          "description": "Span over the largest deflection that you allow, such as 250.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "n_{w}"
+        },
+        {
+          "name": "side_support",
+          "description": "What holds the flange in compression sideways: nothing between the supports, one support at midspan, or a deck fixed along the whole flange.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "none",
+            "midspan",
+            "continuous"
+          ]
+        },
+        {
+          "name": "load_position",
+          "description": "Height at which the load acts; it has an effect without continuous side support.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "top_flange",
+            "middle",
+            "bottom_flange"
+          ],
+          "default": {
+            "value": "top_flange",
+            "reason": "On the safe side."
+          }
+        },
+        {
+          "name": "hardening",
+          "description": "Weak hardening for alloys in temper T6, strong for all other tempers.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "weak",
+            "strong"
+          ]
+        },
+        {
+          "name": "proof_strength",
+          "description": "0.2 % proof strength, characteristic value.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_02",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{\\mathrm{02}}"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design strength of the alloy, such as f_02/1.2.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "shear_strength",
+          "description": "Design shear strength of the alloy (A-1101).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_v",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_v"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Largest utilization of all checks.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "bending_utilization",
+          "description": "Bending strength of the section.",
+          "unit": "1",
+          "symbol": "U_m",
+          "symbol_latex": "U_{m}"
+        },
+        {
+          "name": "shear_utilization",
+          "description": "Shear in the web.",
+          "unit": "1",
+          "symbol": "U_v",
+          "symbol_latex": "U_v"
+        },
+        {
+          "name": "lateral_utilization",
+          "description": "Lateral buckling; left out with continuous side support.",
+          "unit": "1",
+          "symbol": "U_b",
+          "symbol_latex": "U_b"
+        },
+        {
+          "name": "deflection_utilization",
+          "description": "Deflection over the allowed value.",
+          "unit": "1",
+          "symbol": "U_w",
+          "symbol_latex": "U_w"
+        },
+        {
+          "name": "moment",
+          "description": "Design moment at midspan.",
+          "unit": "kN*m",
+          "symbol": "M_d",
+          "symbol_latex": "M_{d}"
+        },
+        {
+          "name": "shear",
+          "description": "Design shear at the supports.",
+          "unit": "kN",
+          "symbol": "V_d",
+          "symbol_latex": "V_{d}"
+        },
+        {
+          "name": "deflection",
+          "description": "Deflection under the service load.",
+          "unit": "mm",
+          "symbol": "w",
+          "symbol_latex": "w"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "effective_modulus",
+          "description": "Effective section modulus.",
+          "unit": "mm**3",
+          "symbol": "W_ex",
+          "symbol_latex": "W_{\\mathrm{ex}}"
+        },
+        {
+          "name": "modulus",
+          "description": "Gross section modulus.",
+          "unit": "mm**3",
+          "symbol": "W_x",
+          "symbol_latex": "W_x"
+        },
+        {
+          "name": "shear_stress",
+          "description": "Largest shear stress in the web.",
+          "unit": "MPa",
+          "symbol": "τ",
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "critical_moment",
+          "description": "Elastic critical moment of an I-beam.",
+          "unit": "kN*m",
+          "symbol": "M_cr",
+          "symbol_latex": "M_{cr}"
+        },
+        {
+          "name": "relative_slenderness",
+          "description": "Relative slenderness of an I-beam.",
+          "unit": "1",
+          "symbol": "λ_b",
+          "symbol_latex": "\\lambda_b"
+        },
+        {
+          "name": "beam_factor",
+          "description": "Beam factor; 1 for a box.",
+          "unit": "1",
+          "symbol": "φ_b",
+          "symbol_latex": "\\varphi_b"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "uniform: M_d = W_d·L/8, w = 5·W_k·L³/(384·E·I); midspan: M_d = W_d·L/4, w = W_k·L³/(48·E·I); V_d = W_d/2",
+          "latex": "M_d = \\frac{W_d L}{8}, \\quad w = \\frac{5 W_k L^3}{384 E I} \\quad \\text{(uniform)}; \\quad M_d = \\frac{W_d L}{4}, \\quad w = \\frac{W_k L^3}{48 E I} \\quad \\text{(midspan)}; \\quad V_d = \\frac{W_d}{2}"
+        },
+        {
+          "text": "U_m = M_d/(γ_x·W_ex·f), γ_x = 1",
+          "latex": "U_m = \\frac{M_d}{\\gamma_x W_{ex} f}, \\quad \\gamma_x = 1"
+        },
+        {
+          "text": "τ = V_d·S/(I_x·Σt_w), U_v = τ/f_v",
+          "latex": "\\tau = \\frac{V_d S}{I_x \\sum t_w}, \\quad U_v = \\frac{\\tau}{f_v}"
+        },
+        {
+          "text": "U_b = M_d/(φ_b·W_ex·f), φ_b = φ(√(W_ex·f/M_cr)) by appendix C",
+          "latex": "U_b = \\frac{M_d}{\\varphi_b W_{ex} f}, \\quad \\varphi_b = \\varphi\\left(\\sqrt{\\frac{W_{ex} f}{M_{cr}}}\\right)"
+        },
+        {
+          "text": "U_w = w·n_w/L, U = max(U_m, U_v, U_b, U_w)",
+          "latex": "U_w = \\frac{w n_w}{L}, \\quad U = \\max(U_m, U_v, U_b, U_w)"
+        }
+      ],
+      "assumptions": [
+        "Extruded section without welds and holes. W_ex as in A-1403, M_cr as in A-3003, φ_b as in A-3002.",
+        "Fillets are left out of the torsion constant, on the safe side. E = 70000 MPa.",
+        "The ends are held against twisting and free to warp. Deflection with the gross section."
+      ],
+      "limitations": [
+        "GB 50429-2007 is the first edition of the code. Check whether a newer edition applies to your project, and use the strengths of your own material certificate or of tables 4.3.4 to 4.3.6.",
+        "Shear buckling of slender webs and crushing of the web under a single load or at a support are not covered.",
+        "Compare the deflection with the limit for your kind of member (A-1002)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50429-2007, Code for design of aluminium structures (铝合金结构设计规范)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Construction of the PRC",
+          "section": "5.2, 5.4, 6.1.1, 6.1.2, 6.2.2 and appendix C",
+          "note": "Effective section, strength and stability. Method cited; text not reproduced. Read from a public online copy with the formula images on 2026-12-23."
+        },
+        {
+          "title": "GB 50429-2007, Code for design of aluminium structures (铝合金结构设计规范)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Construction of the PRC",
+          "section": "4.4.1 and 4.4.2",
+          "note": "Deflection check with the gross section. Method cited; text not reproduced. Read from a public online copy with the formula images on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/A-1403",
+        "mechanical/A-3002",
+        "mechanical/A-3003",
+        "mechanical/A-1101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 6,
+          "hand_calculation": 1,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "aluminium beam design GB 50429",
+        "aluminum beam complete check China",
+        "aluminium I-beam strength stability deflection",
+        "铝合金梁 成套校核",
+        "铝合金梁 强度 稳定 挠度 国标",
+        "GB 50429 铝合金简支梁 计算"
+      ],
+      "group": "aluminium-beams",
+      "slug": "a-3005-gb-aluminium-beam-check",
+      "guidance": "Use this to size a simply supported aluminium beam to the Chinese code in one step. Look at which check governs: if it is lateral buckling, add a side support or choose a box; if it is deflection, a deeper section helps more than a stronger alloy. It is part of the hosted service.",
+      "updated": "2026-12-24T04:07:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "792b6a3b2c6ca401",
+      "featured_case": "A-3005-H1",
+      "featured_cases": [
+        {
+          "id": "A-3005-H1",
+          "title": "Deck on a stout I-beam",
+          "kind": "hand_calculation",
+          "source": "M = 60·4/8 = 30 kN·m, V = 30 kN. I = (100·200³ − 94·180³)/12 = 20.983e6 mm⁴, W = 209827 mm³; 30e6/(209827·200) = 0.71488. S = 100·10·95 + 90·6·45 = 119300 mm³, τ = 30000·119300/(20.983e6·6) = 28.43 MPa. w = 5·40000·4000³/(384·70000·20.983e6) = 22.69 mm.",
+          "inputs": {
+            "section": "i_section",
+            "depth": "200 mm",
+            "width": "100 mm",
+            "flange_thickness": "10 mm",
+            "web_thickness": "6 mm",
+            "span": "4 m",
+            "loading": "uniform_load",
+            "design_load": "60 kN",
+            "service_load": "40 kN",
+            "deflection_ratio": 150,
+            "side_support": "continuous",
+            "load_position": "top_flange",
+            "hardening": "weak",
+            "proof_strength": "240 MPa",
+            "design_strength": "200 MPa",
+            "shear_strength": "115 MPa"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "bending_utilization": {
+                "value": 0.71487577,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "shear_utilization": {
+                "value": 0.247201969,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "deflection_utilization": {
+                "value": 0.851042584,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "utilization": {
+                "value": 0.851042584,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "moment": {
+                "value": 30.0,
+                "unit": "kN*m",
+                "rel_tol": 1e-06
+              },
+              "shear": {
+                "value": 30.0,
+                "unit": "kN",
+                "rel_tol": 1e-06
+              },
+              "deflection": {
+                "value": 22.6944689,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "effective_modulus": {
+                "value": 209826.667,
+                "unit": "mm**3",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/A-3107",
+      "name": "Complete check of a simply supported aluminium beam (EN 1999-1-1)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Section class, bending, shear, lateral buckling and deflection of a simply supported extruded aluminium I-beam or box by Eurocode 9, from the dimensions and the load, with the effective section of class 4.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "section",
+          "description": "Extruded I-section with equal flanges, or rectangular box.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "i_section",
+            "box"
+          ]
+        },
+        {
+          "name": "depth",
+          "description": "Overall depth of the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "width",
+          "description": "Overall width of the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Thickness of each flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Thickness of the web, for a box of each web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "span",
+          "description": "Span between the two supports.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "loading",
+          "description": "Load spread evenly over the span, or one load at midspan.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "uniform_load",
+            "midspan_load"
+          ]
+        },
+        {
+          "name": "design_load",
+          "description": "Total design load on the span, with the partial factors and the own weight.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_d",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "W_{d}"
+        },
+        {
+          "name": "service_load",
+          "description": "Total load for the deflection check, without partial factors.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_k",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "W_{k}"
+        },
+        {
+          "name": "deflection_ratio",
+          "description": "Span over the largest deflection that you allow, such as 250.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "n_{w}"
+        },
+        {
+          "name": "side_support",
+          "description": "What holds the flange in compression sideways: nothing between the supports, one support at midspan, or a deck fixed along the whole flange.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "none",
+            "midspan",
+            "continuous"
+          ]
+        },
+        {
+          "name": "load_position",
+          "description": "Height at which the load acts; it has an effect without continuous side support.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "top_flange",
+            "middle",
+            "bottom_flange"
+          ],
+          "default": {
+            "value": "top_flange",
+            "reason": "On the safe side."
+          }
+        },
+        {
+          "name": "fillet_radius",
+          "description": "I-section: radius of the four fillets between web and flanges.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Sharp corners, on the safe side.",
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "buckling_class",
+          "description": "Buckling class of the alloy and temper, table 3.2: A for most alloys in temper T6, B for most others.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "name": "proof_strength",
+          "description": "0.2 % proof strength, characteristic value.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_o",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{o}"
+        },
+        {
+          "name": "gamma_m1",
+          "description": "Partial factor for yielding and buckling.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M1",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.1,
+            "reason": "Recommended value; a national annex may set another.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{M1}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Largest utilization of all checks.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "bending_utilization",
+          "description": "Bending strength of the section.",
+          "unit": "1",
+          "symbol": "U_m",
+          "symbol_latex": "U_{m}"
+        },
+        {
+          "name": "shear_utilization",
+          "description": "Shear in the web.",
+          "unit": "1",
+          "symbol": "U_v",
+          "symbol_latex": "U_v"
+        },
+        {
+          "name": "lateral_utilization",
+          "description": "Lateral buckling; left out with continuous side support.",
+          "unit": "1",
+          "symbol": "U_b",
+          "symbol_latex": "U_b"
+        },
+        {
+          "name": "deflection_utilization",
+          "description": "Deflection over the allowed value.",
+          "unit": "1",
+          "symbol": "U_w",
+          "symbol_latex": "U_w"
+        },
+        {
+          "name": "moment",
+          "description": "Design moment at midspan.",
+          "unit": "kN*m",
+          "symbol": "M_d",
+          "symbol_latex": "M_{d}"
+        },
+        {
+          "name": "shear",
+          "description": "Design shear at the supports.",
+          "unit": "kN",
+          "symbol": "V_d",
+          "symbol_latex": "V_{d}"
+        },
+        {
+          "name": "deflection",
+          "description": "Deflection under the service load.",
+          "unit": "mm",
+          "symbol": "w",
+          "symbol_latex": "w"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "section_class",
+          "description": "Class of the section in bending.",
+          "unit": "1",
+          "symbol": "k_s",
+          "symbol_latex": "k_{s}"
+        },
+        {
+          "name": "shape_factor",
+          "description": "Shape factor on the elastic modulus.",
+          "unit": "1",
+          "symbol": "α",
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "moment_resistance",
+          "description": "Bending resistance.",
+          "unit": "kN*m",
+          "symbol": "M_Rd",
+          "symbol_latex": "M_{\\mathrm{Rd}}"
+        },
+        {
+          "name": "reduced_resistance",
+          "description": "Bending resistance with shear.",
+          "unit": "kN*m",
+          "symbol": "M_v,Rd",
+          "symbol_latex": "M_{v,\\mathrm{Rd}}"
+        },
+        {
+          "name": "shear_resistance",
+          "description": "Shear resistance of the web.",
+          "unit": "kN",
+          "symbol": "V_Rd",
+          "symbol_latex": "V_{\\mathrm{Rd}}"
+        },
+        {
+          "name": "service_inertia",
+          "description": "Second moment of area for deflection.",
+          "unit": "mm**4",
+          "symbol": "I_ser",
+          "symbol_latex": "I_{\\mathrm{ser}}"
+        },
+        {
+          "name": "critical_moment",
+          "description": "Elastic critical moment.",
+          "unit": "kN*m",
+          "symbol": "M_cr",
+          "symbol_latex": "M_{cr}"
+        },
+        {
+          "name": "relative_slenderness",
+          "description": "Relative slenderness.",
+          "unit": "1",
+          "symbol": "λ_LT",
+          "symbol_latex": "λ_{\\mathrm{LT}}"
+        },
+        {
+          "name": "reduction_factor",
+          "description": "Reduction factor for lateral buckling.",
+          "unit": "1",
+          "symbol": "χ_LT",
+          "symbol_latex": "\\chi_{LT}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "uniform: M_d = W_d·L/8, w = 5·W_k·L³/(384·E·I); midspan: M_d = W_d·L/4, w = W_k·L³/(48·E·I); V_d = W_d/2",
+          "latex": "M_d = \\frac{W_d L}{8}, \\quad w = \\frac{5 W_k L^3}{384 E I} \\quad \\text{(uniform)}; \\quad M_d = \\frac{W_d L}{4}, \\quad w = \\frac{W_k L^3}{48 E I} \\quad \\text{(midspan)}; \\quad V_d = \\frac{W_d}{2}"
+        },
+        {
+          "text": "M_Rd = α·W_el·f_o/γ_M1, α by class; class 4: α = W_eff/W_el",
+          "latex": "M_{Rd} = \\frac{\\alpha W_{el} f_o}{\\gamma_{M1}}, \\quad \\alpha = \\frac{W_{eff}}{W_{el}} \\text{ (class 4)}"
+        },
+        {
+          "text": "V_Rd = h_w·Σt_w·f_o/(√3·γ_M1), M_v,Rd from A-3403 with the load at midspan",
+          "latex": "V_{Rd} = \\frac{h_w \\sum t_w f_o}{\\sqrt{3}\\, \\gamma_{M1}}"
+        },
+        {
+          "text": "U_m = M_d/M_v,Rd, U_v = V_d/V_Rd, U_b = M_d/(χ_LT·M_Rd)",
+          "latex": "U_m = \\frac{M_d}{M_{v,Rd}}, \\quad U_v = \\frac{V_d}{V_{Rd}}, \\quad U_b = \\frac{M_d}{\\chi_{LT} M_{Rd}}"
+        },
+        {
+          "text": "class 4: I_ser = I − (σ_k/f_o)·(I − I_eff); otherwise I_ser = I",
+          "latex": "I_{ser} = I - \\frac{\\sigma_k}{f_o} (I - I_{eff}) \\text{ (class 4)}"
+        },
+        {
+          "text": "U_w = w·n_w/L, U = max(U_m, U_v, U_b, U_w)",
+          "latex": "U_w = \\frac{w n_w}{L}, \\quad U = \\max(U_m, U_v, U_b, U_w)"
+        }
+      ],
+      "assumptions": [
+        "Extruded section without welds and holes. Effective section as in A-1403, M_cr as in A-3103, χ_LT as in A-3102. E = 70000 MPa.",
+        "The ends are held against twisting, free to turn in plan and free to warp.",
+        "Fillets: flat widths end at the fillet (figure 6.1). They count in torsion by annex J for r from 1 to 2 times t_f.",
+        "With a support at midspan each half is checked on its own, with the moment factor for any diagram."
+      ],
+      "limitations": [
+        "Based on EN 1999-1-1:2007 with amendment A1:2009. A newer edition (EN 1999-1-1:2023) exists, and national annexes may change the partial factors. Check which edition applies to your project.",
+        "Webs that buckle in shear are refused. Crushing of the web under a single load or at a support is not covered (A-5205)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1999-1-1:2007+A1:2009, Eurocode 9: Design of aluminium structures, general structural rules",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "6.1.4, 6.1.5, 6.2.5, 6.2.6, 6.2.8, 6.3.2 and annex I",
+          "note": "Class, resistances and lateral buckling. Method cited; text not reproduced. Read from page images of a public online copy on 2026-12-23."
+        },
+        {
+          "title": "EN 1999-1-1:2007+A1:2009, Eurocode 9: Design of aluminium structures, general structural rules",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "7.2.4, expression (7.1)",
+          "note": "Second moment of area for the deflection of class 4 sections. Method cited; text not reproduced. Read from page images of a public online copy on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/A-1403",
+        "mechanical/A-3101",
+        "mechanical/A-3102",
+        "mechanical/A-1104"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 14,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 9,
+          "hand_calculation": 1,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "aluminium beam design Eurocode 9",
+        "aluminum beam complete check EN 1999",
+        "aluminium I-beam section class bending shear deflection",
+        "欧标铝合金梁 成套校核",
+        "EN 1999 铝合金梁 强度 稳定 挠度",
+        "欧标 铝合金简支梁 计算"
+      ],
+      "group": "aluminium-beams",
+      "slug": "a-3107-en-aluminium-beam-check",
+      "guidance": "Use this to size a simply supported aluminium beam to Eurocode 9 in one step. Look at which check governs: if it is lateral buckling, add a side support or choose a box; if it is deflection, a deeper section helps more than a stronger alloy. It is part of the hosted service.",
+      "updated": "2026-12-24T04:19:54+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "c2d3847ed37b3331",
+      "featured_case": "A-3107-H1",
+      "featured_cases": [
+        {
+          "id": "A-3107-H1",
+          "title": "Class 1 beam below a deck",
+          "kind": "hand_calculation",
+          "source": "ε = 1.291; outstand 36/16 = 2.25 < 3.87 and web 0.4·88/8 = 4.4 < 14.2: class 1. W_pl = 80·16·104 + 8·88²/4 = 148608 mm³, M_Rd = 148608·150/1.1 = 20.265 kN·m; M = 40·3/8 = 15 kN·m, so 0.7402. V_Rd = 88·8·150/(√3·1.1) = 55.43 kN.",
+          "inputs": {
+            "section": "i_section",
+            "depth": "120 mm",
+            "width": "80 mm",
+            "flange_thickness": "16 mm",
+            "web_thickness": "8 mm",
+            "span": "3 m",
+            "loading": "uniform_load",
+            "design_load": "40 kN",
+            "service_load": "25 kN",
+            "deflection_ratio": 100,
+            "side_support": "continuous",
+            "load_position": "top_flange",
+            "buckling_class": "A",
+            "proof_strength": "150 MPa"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "bending_utilization": {
+                "value": 0.740202412,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "shear_utilization": {
+                "value": 0.360843918,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "deflection_utilization": {
+                "value": 0.563204581,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "utilization": {
+                "value": 0.740202412,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "moment": {
+                "value": 15.0,
+                "unit": "kN*m",
+                "rel_tol": 1e-06
+              },
+              "shear": {
+                "value": 20.0,
+                "unit": "kN",
+                "rel_tol": 1e-06
+              },
+              "deflection": {
+                "value": 16.8961374,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "section_class": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "shape_factor": {
+                "value": 1.19987598,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "moment_resistance": {
+                "value": 20.2647273,
+                "unit": "kN*m",
+                "rel_tol": 1e-06
+              },
+              "reduced_resistance": {
+                "value": 20.2647273,
+                "unit": "kN*m",
+                "rel_tol": 1e-06
+              },
+              "shear_resistance": {
+                "value": 55.4256258,
+                "unit": "kN",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/A-4005",
+      "name": "Complete check of an aluminium beam-column from its dimensions (GB 50429)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Strength and stability of an extruded aluminium I-section or box under compression and bending about both axes by GB 50429-2007, from the dimensions, with the effective section for local buckling.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "section",
+          "description": "Extruded I-section with equal flanges, or rectangular box.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "i_section",
+            "box"
+          ]
+        },
+        {
+          "name": "depth",
+          "description": "Overall depth of the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "width",
+          "description": "Overall width of the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Thickness of each flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Thickness of the web, for a box of each web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "force",
+          "description": "Design axial compression.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N_d",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "N_d"
+        },
+        {
+          "name": "moment_strong",
+          "description": "Largest design moment about the strong axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_y",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_y"
+        },
+        {
+          "name": "moment_weak",
+          "description": "Largest design moment about the weak axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_z",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Bending about the strong axis only.",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{z}"
+        },
+        {
+          "name": "length_strong",
+          "description": "Buckling length for bending about the strong axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_y",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_{y}"
+        },
+        {
+          "name": "length_weak",
+          "description": "Buckling length for bending about the weak axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_z",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_{z}"
+        },
+        {
+          "name": "length_lateral",
+          "description": "Length between points where the section is held sideways and against twisting; the buckling length about the weak axis if left out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_b"
+        },
+        {
+          "name": "hardening",
+          "description": "Weak hardening for alloys in temper T6, strong for all other tempers.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "weak",
+            "strong"
+          ]
+        },
+        {
+          "name": "proof_strength",
+          "description": "0.2 % proof strength, characteristic value.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_02",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{\\mathrm{02}}"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design strength of the alloy, such as f_02/1.2.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "equivalent_moment_strong",
+          "description": "Equivalent moment factor about the strong axis (A-4004).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β_my",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Largest value of the code, on the safe side.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\beta_{my}"
+        },
+        {
+          "name": "equivalent_moment_weak",
+          "description": "Equivalent moment factor about the weak axis (A-4004).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β_mz",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Largest value of the code, on the safe side.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\beta_{\\mathrm{mz}}"
+        },
+        {
+          "name": "moment_factor",
+          "description": "Factor for the shape of the diagram of the strong moment, table C-2 (A-3003).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Uniform moment, on the safe side.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\beta_1"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Largest utilization of all checks.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "section_utilization",
+          "description": "Strength of the section.",
+          "unit": "1",
+          "symbol": "U_s",
+          "symbol_latex": "U_s"
+        },
+        {
+          "name": "in_plane_utilization",
+          "description": "Stability, buckling about the strong axis.",
+          "unit": "1",
+          "symbol": "U_y",
+          "symbol_latex": "U_y"
+        },
+        {
+          "name": "out_of_plane_utilization",
+          "description": "Stability, buckling about the weak axis.",
+          "unit": "1",
+          "symbol": "U_z",
+          "symbol_latex": "U_z"
+        },
+        {
+          "name": "compression_resistance",
+          "description": "Resistance to compression alone.",
+          "unit": "kN",
+          "symbol": "N_R",
+          "symbol_latex": "N_R"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "area",
+          "description": "Gross area.",
+          "unit": "mm**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "effective_area",
+          "description": "Effective area.",
+          "unit": "mm**2",
+          "symbol": "A_e",
+          "symbol_latex": "A_e"
+        },
+        {
+          "name": "effective_modulus",
+          "description": "Effective modulus, strong axis.",
+          "unit": "mm**3",
+          "symbol": "W_ey",
+          "symbol_latex": "W_{\\mathrm{ey}}"
+        },
+        {
+          "name": "effective_modulus_weak",
+          "description": "Effective modulus, weak axis.",
+          "unit": "mm**3",
+          "symbol": "W_ez",
+          "symbol_latex": "W_{\\mathrm{ez}}"
+        },
+        {
+          "name": "slenderness_strong",
+          "description": "Slenderness about the strong axis.",
+          "unit": "1",
+          "symbol": "λ_y",
+          "symbol_latex": "\\lambda_y"
+        },
+        {
+          "name": "slenderness_weak",
+          "description": "Slenderness about the weak axis.",
+          "unit": "1",
+          "symbol": "λ_z",
+          "symbol_latex": "λ_{z}"
+        },
+        {
+          "name": "column_factor_strong",
+          "description": "Column factor with A_e/A, strong axis.",
+          "unit": "1",
+          "symbol": "φ_y",
+          "symbol_latex": "\\varphi_y"
+        },
+        {
+          "name": "column_factor_weak",
+          "description": "Column factor with A_e/A, weak axis.",
+          "unit": "1",
+          "symbol": "φ_z",
+          "symbol_latex": "\\varphi_{z}"
+        },
+        {
+          "name": "beam_factor",
+          "description": "Beam factor; 1 for a box.",
+          "unit": "1",
+          "symbol": "φ_b",
+          "symbol_latex": "\\varphi_b"
+        },
+        {
+          "name": "critical_moment",
+          "description": "Elastic critical moment, I-section.",
+          "unit": "kN*m",
+          "symbol": "M_cr",
+          "symbol_latex": "M_{cr}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "U_s = (N_d/A_e + M_y/W_ey + M_z/(γ_z·W_ez))/f",
+          "latex": "U_s = \\frac{1}{f} \\left( \\frac{N_d}{A_e} + \\frac{M_y}{W_{ey}} + \\frac{M_z}{\\gamma_z W_{ez}} \\right)"
+        },
+        {
+          "text": "φ = (A_e/A)·φ_0(λ), N_E = π²·E·A/(1.2·λ²), a = 1 − η_1·N_d/N_E",
+          "latex": "\\varphi = \\frac{A_e}{A} \\varphi_0(\\lambda), \\quad N_E = \\frac{\\pi^2 E A}{1.2 \\lambda^2}, \\quad a = 1 - \\eta_1 \\frac{N_d}{N_E}"
+        },
+        {
+          "text": "U_y = (N_d/(φ_y·A) + β_my·M_y/(W_ey·a_y) + η·M_z/W_ez)/f",
+          "latex": "U_y = \\frac{1}{f} \\left( \\frac{N_d}{\\varphi_y A} + \\frac{\\beta_{my} M_y}{W_{ey} a_y} + \\frac{\\eta M_z}{W_{ez}} \\right)"
+        },
+        {
+          "text": "U_z = (N_d/(φ_z·A) + η·M_y/(φ_b·W_ey) + β_mz·M_z/(γ_z·W_ez·a_z))/f",
+          "latex": "U_z = \\frac{1}{f} \\left( \\frac{N_d}{\\varphi_z A} + \\frac{\\eta M_y}{\\varphi_b W_{ey}} + \\frac{\\beta_{mz} M_z}{\\gamma_z W_{ez} a_z} \\right)"
+        },
+        {
+          "text": "η = 1 and γ_z = 1.05 (weak hardening) for an I-section, η = 0.7 and γ_z = 1 for a box",
+          "latex": "\\eta = 1, \\gamma_z = 1.05 \\text{ (I-section, weak)}; \\quad \\eta = 0.7, \\gamma_z = 1 \\text{ (box)}"
+        },
+        {
+          "text": "η_1 = 0.75 (weak), 0.9 (strong)",
+          "latex": "\\eta_1 = 0.75 \\text{ (weak)}, \\quad 0.9 \\text{ (strong)}"
+        }
+      ],
+      "assumptions": [
+        "Extruded section without welds and holes. Effective properties as in A-1403, checks as in G-7407.",
+        "The strong axis y here is the axis x of the code. Effective areas and moduli are found one by one, for even compression and for bending alone.",
+        "End moments, or loads at the shear centre. E = 70000 MPa."
+      ],
+      "limitations": [
+        "GB 50429-2007 is the first edition of the code. Check whether a newer edition applies to your project, and use the strengths of your own material certificate or of tables 4.3.4 to 4.3.6.",
+        "Shear and the joints are separate checks. For welded members use G-7407 with your own section values."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50429-2007, Code for design of aluminium structures (铝合金结构设计规范)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Construction of the PRC",
+          "section": "5.2, 5.4, 7.2, 8.1.1, 8.2.2 and appendices B and C",
+          "note": "Effective section, strength and stability. Method cited; text not reproduced. Read from a public online copy with the formula images on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/A-1403",
+        "mechanical/G-7407",
+        "mechanical/A-4004",
+        "mechanical/A-1101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 6,
+          "hand_calculation": 1,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "aluminium beam-column design GB 50429",
+        "aluminum column with bending effective section",
+        "aluminium profile compression bending complete check",
+        "铝合金压弯构件 成套校核",
+        "国标 铝合金柱 压弯 有效截面",
+        "铝型材立柱 压弯 按尺寸计算"
+      ],
+      "group": "aluminium-combined",
+      "slug": "a-4005-gb-beam-column-check",
+      "guidance": "Use this for a post or strut with bending to the Chinese code when you know the dimensions of the profile and not its effective values. If buckling about the weak axis governs, shorten that length first. For welded members use G-7407. It is part of the hosted service.",
+      "updated": "2026-12-24T04:07:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "edd5b38bf900ff1c",
+      "featured_case": "A-4005-H1",
+      "featured_cases": [
+        {
+          "id": "A-4005-H1",
+          "title": "Compression alone on a stout box",
+          "kind": "hand_calculation",
+          "source": "A = 120·80 − 108·68 = 2256 mm², I_z = (120·80³ − 108·68³)/12 = 2.2901e6 mm⁴, i_z = 31.861 mm, λ = 62.77, λ_r = 1.1700. s = 1 + 0.2·1.02 + 1.3689 = 2.5729, φ = (2.5729 − √(2.5729² − 4·1.3689))/2.7378 = 0.5501.",
+          "inputs": {
+            "section": "box",
+            "depth": "120 mm",
+            "width": "80 mm",
+            "flange_thickness": "6 mm",
+            "web_thickness": "6 mm",
+            "force": "100 kN",
+            "moment_strong": "0 kN*m",
+            "moment_weak": "0 kN*m",
+            "length_strong": "2 m",
+            "length_weak": "2 m",
+            "hardening": "weak",
+            "proof_strength": "240 MPa",
+            "design_strength": "200 MPa"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "section_utilization": {
+                "value": 0.221631206,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "in_plane_utilization": {
+                "value": 0.289755252,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "out_of_plane_utilization": {
+                "value": 0.403644506,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "utilization": {
+                "value": 0.403644506,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "compression_resistance": {
+                "value": 247.74275,
+                "unit": "kN",
+                "rel_tol": 1e-06
+              },
+              "effective_area": {
+                "value": 2256.0,
+                "unit": "mm**2",
+                "rel_tol": 1e-06
+              },
+              "effective_modulus": {
+                "value": 73027.2,
+                "unit": "mm**3",
+                "rel_tol": 1e-06
+              },
+              "effective_modulus_weak": {
+                "value": 57252.8,
+                "unit": "mm**3",
+                "rel_tol": 1e-06
+              },
+              "beam_factor": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/A-4106",
+      "name": "Complete check of an aluminium beam-column from its dimensions (EN 1999-1-1)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Section strength, flexural, lateral and torsional buckling of an extruded aluminium I-section or box under compression and bending about both axes by Eurocode 9, from the dimensions, for classes 1 to 4.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "section",
+          "description": "Extruded I-section with equal flanges, or rectangular box.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "i_section",
+            "box"
+          ]
+        },
+        {
+          "name": "depth",
+          "description": "Overall depth of the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "width",
+          "description": "Overall width of the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Thickness of each flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Thickness of the web, for a box of each web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "force",
+          "description": "Design axial compression.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N_d",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "N_d"
+        },
+        {
+          "name": "moment_strong",
+          "description": "Largest design moment about the strong axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_y",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_y"
+        },
+        {
+          "name": "moment_weak",
+          "description": "Largest design moment about the weak axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_z",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Bending about the strong axis only.",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{z}"
+        },
+        {
+          "name": "length_strong",
+          "description": "Buckling length for bending about the strong axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_y",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_{y}"
+        },
+        {
+          "name": "length_weak",
+          "description": "Buckling length for bending about the weak axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_z",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_{z}"
+        },
+        {
+          "name": "length_lateral",
+          "description": "Length between points where the section is held sideways and against twisting; the buckling length about the weak axis if left out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_b"
+        },
+        {
+          "name": "fillet_radius",
+          "description": "I-section: radius of the four fillets between web and flanges.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Sharp corners, on the safe side.",
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "moment_ratio",
+          "description": "End moments about the strong axis: smaller over larger, negative for double curvature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ψ_M",
+          "unit": "1",
+          "range": {
+            "hard_min": -1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Uniform moment, on the safe side.",
+            "unit": "1"
+          },
+          "symbol_latex": "ψ_{M}"
+        },
+        {
+          "name": "exponents",
+          "description": "Exponents of the interactions: safe takes the fixed values, refined those from the shape factors.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "safe",
+            "refined"
+          ],
+          "default": {
+            "value": "safe",
+            "reason": "On the safe side."
+          }
+        },
+        {
+          "name": "moment_place",
+          "description": "Lateral buckling of an I-section with unequal end moments: full moment (safe), or the governing section of 6.3.3.5, for a member with pinned ends and no load between them.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "full_moment",
+            "governing_section"
+          ],
+          "default": {
+            "value": "full_moment",
+            "reason": "Safe for every member."
+          }
+        },
+        {
+          "name": "buckling_class",
+          "description": "Buckling class of the alloy and temper, table 3.2: A for most alloys in temper T6, B for most others.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "name": "proof_strength",
+          "description": "0.2 % proof strength, characteristic value.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_o",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{o}"
+        },
+        {
+          "name": "gamma_m1",
+          "description": "Partial factor for yielding and buckling.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M1",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.1,
+            "reason": "Recommended value; a national annex may set another.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{M1}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Largest value of all checks.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "section_utilization",
+          "description": "Strength of the section.",
+          "unit": "1",
+          "symbol": "U_s",
+          "symbol_latex": "U_s"
+        },
+        {
+          "name": "flexural_utilization",
+          "description": "Flexural buckling with bending.",
+          "unit": "1",
+          "symbol": "U_f",
+          "symbol_latex": "U_{f}"
+        },
+        {
+          "name": "lateral_utilization",
+          "description": "Lateral buckling with compression, I-section.",
+          "unit": "1",
+          "symbol": "U_b",
+          "symbol_latex": "U_b"
+        },
+        {
+          "name": "torsional_utilization",
+          "description": "Torsional buckling in compression alone, I-section.",
+          "unit": "1",
+          "symbol": "U_T",
+          "symbol_latex": "U_{T}"
+        },
+        {
+          "name": "axial_resistance",
+          "description": "Section resistance to compression.",
+          "unit": "kN",
+          "symbol": "N_Rd",
+          "symbol_latex": "N_{\\mathrm{Rd}}"
+        },
+        {
+          "name": "moment_resistance_strong",
+          "description": "Bending resistance, strong axis.",
+          "unit": "kN*m",
+          "symbol": "M_y,Rd",
+          "symbol_latex": "M_{y,\\mathrm{Rd}}"
+        },
+        {
+          "name": "moment_resistance_weak",
+          "description": "Bending resistance, weak axis.",
+          "unit": "kN*m",
+          "symbol": "M_z,Rd",
+          "symbol_latex": "M_{z,\\mathrm{Rd}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "class_compression",
+          "description": "Class in compression; 2 stands for 1 or 2.",
+          "unit": "1",
+          "symbol": "k_N",
+          "symbol_latex": "k_{N}"
+        },
+        {
+          "name": "class_strong",
+          "description": "Class in bending about the strong axis.",
+          "unit": "1",
+          "symbol": "k_y",
+          "symbol_latex": "k_y"
+        },
+        {
+          "name": "class_weak",
+          "description": "Class in bending about the weak axis.",
+          "unit": "1",
+          "symbol": "k_z",
+          "symbol_latex": "k_z"
+        },
+        {
+          "name": "effective_area",
+          "description": "Effective area.",
+          "unit": "mm**2",
+          "symbol": "A_eff",
+          "symbol_latex": "A_{eff}"
+        },
+        {
+          "name": "slenderness_strong",
+          "description": "Relative slenderness, strong axis.",
+          "unit": "1",
+          "symbol": "λ_y",
+          "symbol_latex": "\\lambda_y"
+        },
+        {
+          "name": "slenderness_weak",
+          "description": "Relative slenderness, weak axis.",
+          "unit": "1",
+          "symbol": "λ_z",
+          "symbol_latex": "λ_{z}"
+        },
+        {
+          "name": "reduction_strong",
+          "description": "Reduction factor, strong axis.",
+          "unit": "1",
+          "symbol": "χ_y",
+          "symbol_latex": "\\chi_y"
+        },
+        {
+          "name": "reduction_weak",
+          "description": "Reduction factor, weak axis.",
+          "unit": "1",
+          "symbol": "χ_z",
+          "symbol_latex": "\\chi_z"
+        },
+        {
+          "name": "critical_moment",
+          "description": "Elastic critical moment, I-section.",
+          "unit": "kN*m",
+          "symbol": "M_cr",
+          "symbol_latex": "M_{cr}"
+        },
+        {
+          "name": "lateral_factor",
+          "description": "Reduction factor for lateral buckling.",
+          "unit": "1",
+          "symbol": "χ_LT",
+          "symbol_latex": "\\chi_{LT}"
+        },
+        {
+          "name": "torsional_factor",
+          "description": "Reduction factor for torsional buckling.",
+          "unit": "1",
+          "symbol": "χ_T",
+          "symbol_latex": "\\chi_T"
+        },
+        {
+          "name": "governing_distance",
+          "description": "Governing section for lateral buckling, from the end with the larger moment.",
+          "unit": "mm",
+          "symbol": "x_s",
+          "symbol_latex": "x_{s}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "N_Rd = A_eff·f_o/γ_M1, M_Rd = α·W_el·f_o/γ_M1 with α by class; class 4: α = W_eff/W_el",
+          "latex": "N_{Rd} = \\frac{A_{eff} f_o}{\\gamma_{M1}}, \\quad M_{Rd} = \\frac{\\alpha W_{el} f_o}{\\gamma_{M1}}"
+        },
+        {
+          "text": "U_s from A-4101 with N_Rd, M_y,Rd and M_z,Rd",
+          "latex": "U_s = \\text{interaction of } N_{Rd}, M_{y,Rd}, M_{z,Rd}"
+        },
+        {
+          "text": "open: U_f = max(n_y^0.8 + m_y, n_z^0.8 + m_z^0.8), n = N_d/(χ·N_Rd), m = M/M_Rd",
+          "latex": "U_f = \\max(n_y^{0.8} + m_y, n_z^{0.8} + m_z^{0.8}), \\quad n = \\frac{N_d}{\\chi N_{Rd}}, \\quad m = \\frac{M}{M_{Rd}}"
+        },
+        {
+          "text": "box: U_f = max(n_y, n_z)^0.8 + (m_y^1.7 + m_z^1.7)^0.6",
+          "latex": "U_f = \\max(n_y, n_z)^{0.8} + (m_y^{1.7} + m_z^{1.7})^{0.6} \\text{ (box)}"
+        },
+        {
+          "text": "open: U_b = n_z^0.8 + m_y/χ_LT + m_z^0.8, U_T = N_d/(χ_T·N_Rd)",
+          "latex": "U_b = n_z^{0.8} + \\frac{m_y}{\\chi_{LT}} + m_z^{0.8}, \\quad U_T = \\frac{N_d}{\\chi_T N_{Rd}}"
+        },
+        {
+          "text": "in U_f and U_b α counts up to 1.25; refined: exponents of A-4101, A-4103 and A-4104 from α and χ",
+          "latex": "\\alpha \\le 1.25 \\text{ in } U_f \\text{ and } U_b"
+        },
+        {
+          "text": "governing section: U_b with M(x_s), χ_z·ω_x and χ_LT·ω_xLT from A-4105",
+          "latex": "M = M(x_s), \\quad \\chi_z \\to \\chi_z \\omega_x, \\quad \\chi_{LT} \\to \\chi_{LT} \\omega_{xLT} \\text{ (governing section)}"
+        }
+      ],
+      "assumptions": [
+        "Extruded section without welds and holes. Effective section as in A-1403, single checks as in A-2202, A-2204, A-3101, A-3102, A-3103, A-4101, A-4103, A-4104 and A-4105.",
+        "The section is classified for each load on its own (6.3.3(4)). E = 70000 MPa.",
+        "The full moment is taken at the checked section, except in U_b with the governing section. This is on the safe side for unequal end moments.",
+        "Fillets: flat widths end at the fillet (figure 6.1). They count in torsion by annex J for r from 1 to 2 times t_f."
+      ],
+      "limitations": [
+        "Based on EN 1999-1-1:2007 with amendment A1:2009. A newer edition (EN 1999-1-1:2023) exists, and national annexes may change the partial factors. Check which edition applies to your project.",
+        "Shear and the joints are separate checks. In frames that can sway enter second-order moments about the strong axis."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1999-1-1:2007+A1:2009, Eurocode 9: Design of aluminium structures, general structural rules",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "6.1.4, 6.1.5, 6.2.4, 6.2.5, 6.2.9, 6.3.1, 6.3.2, 6.3.3 and annex I",
+          "note": "Class, section and buckling. Method cited; text not reproduced. Read from page images of a public online copy on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/A-1403",
+        "mechanical/A-4103",
+        "mechanical/A-4104",
+        "mechanical/A-1104"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 17,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 11,
+          "hand_calculation": 1,
+          "published": 1,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "aluminium beam-column design Eurocode 9",
+        "aluminum compression and bending complete check EN 1999",
+        "aluminium column class 4 bending buckling",
+        "欧标 铝合金压弯构件 成套校核",
+        "EN 1999 铝合金柱 压弯 按尺寸计算",
+        "欧标铝型材立柱 稳定 成套"
+      ],
+      "group": "aluminium-combined",
+      "slug": "a-4106-en-beam-column-check",
+      "guidance": "Use this for a post or strut with bending to Eurocode 9 when you know the dimensions of the profile. It finds the class for each load and starts on the safe side. If the result is just above 1, enter the fillets, take the refined exponents and, for unequal end moments on pinned ends, the governing section. It is part of the hosted service.",
+      "updated": "2026-12-24T04:19:54+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "a49b5796aeff0806",
+      "featured_case": "A-4106-V1",
+      "featured_cases": [
+        {
+          "id": "A-4106-V1",
+          "title": "Worked example 4: eccentric load on an I-section with fillets",
+          "kind": "published",
+          "source": "European Aluminium, Design of aluminium structures: Introduction to Eurocode 9 with worked examples, November 2020, pages 62 to 67. The book gives 0.951 for lateral buckling with M_z over the full 11.3 kN·m. Here 6.3.3.1(5) limits the shape factor of the weak axis from 1.578 to 1.25, so M_z counts 0.28 in place of 0.231 and the check gives more than the book.",
+          "inputs": {
+            "section": "i_section",
+            "depth": "200 mm",
+            "width": "100 mm",
+            "flange_thickness": "9 mm",
+            "web_thickness": "6 mm",
+            "fillet_radius": "14 mm",
+            "force": "60 kN",
+            "moment_strong": "24 kN*m",
+            "moment_weak": "1.8 kN*m",
+            "length_strong": "2.5 m",
+            "length_weak": "2.52 m",
+            "length_lateral": "2.5 m",
+            "buckling_class": "A",
+            "proof_strength": "260 MPa",
+            "moment_ratio": 0.0,
+            "moment_place": "governing_section",
+            "exponents": "refined"
+          },
+          "expect": {
+            "warnings": [
+              "class_4",
+              "limit_exceeded"
+            ],
+            "results": {
+              "axial_resistance": {
+                "value": 702.0,
+                "unit": "kN",
+                "rel_tol": 0.001
+              },
+              "moment_resistance_strong": {
+                "value": 55.9,
+                "unit": "kN*m",
+                "rel_tol": 0.001
+              },
+              "moment_resistance_weak": {
+                "value": 11.3,
+                "unit": "kN*m",
+                "rel_tol": 0.005
+              },
+              "class_compression": {
+                "value": 4.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "class_strong": {
+                "value": 2.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "effective_area": {
+                "value": 2969.0,
+                "unit": "mm**2",
+                "rel_tol": 0.001
+              },
+              "slenderness_strong": {
+                "value": 0.58,
+                "unit": "1",
+                "rel_tol": 0.001
+              },
+              "reduction_strong": {
+                "value": 0.88,
+                "unit": "1",
+                "rel_tol": 0.001
+              },
+              "reduction_weak": {
+                "value": 0.195,
+                "unit": "1",
+                "rel_tol": 0.02
+              },
+              "critical_moment": {
+                "value": 46.8,
+                "unit": "kN*m",
+                "rel_tol": 0.01
+              },
+              "governing_distance": {
+                "value": 934.0,
+                "unit": "mm",
+                "rel_tol": 0.01
+              }
+            }
+          }
+        },
+        {
+          "id": "A-4106-H1",
+          "title": "Compression alone on a stout box",
+          "kind": "hand_calculation",
+          "source": "A = 2256 mm², web 108/6 = 18 ≤ 22·√(250/200) = 24.6, so A_eff = A and N_Rd = 2256·200/1.1 = 410.2 kN. i_z = 31.861 mm, λ_r = 62.77/π·√(200/70000) = 1.0680; φ = 0.5·(1 + 0.2·0.968 + 1.1407) = 1.1671, χ = 1/(1.1671 + √(1.1671² − 1.1407)) = 0.6110.",
+          "inputs": {
+            "section": "box",
+            "depth": "120 mm",
+            "width": "80 mm",
+            "flange_thickness": "6 mm",
+            "web_thickness": "6 mm",
+            "force": "150 kN",
+            "moment_strong": "0 kN*m",
+            "moment_weak": "0 kN*m",
+            "length_strong": "2 m",
+            "length_weak": "2 m",
+            "buckling_class": "A",
+            "proof_strength": "200 MPa",
+            "moment_ratio": 1.0
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "section_utilization": {
+                "value": 0.270426539,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "flexural_utilization": {
+                "value": 0.663606929,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "utilization": {
+                "value": 0.663606929,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "axial_resistance": {
+                "value": 410.181818,
+                "unit": "kN",
+                "rel_tol": 1e-06
+              },
+              "moment_resistance_strong": {
+                "value": 16.3112727,
+                "unit": "kN*m",
+                "rel_tol": 1e-06
+              },
+              "moment_resistance_weak": {
+                "value": 12.1795501,
+                "unit": "kN*m",
+                "rel_tol": 1e-06
+              },
+              "class_compression": {
+                "value": 3.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "class_strong": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "class_weak": {
+                "value": 3.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "effective_area": {
+                "value": 2256.0,
+                "unit": "mm**2",
+                "rel_tol": 1e-06
+              },
+              "reduction_strong": {
+                "value": 0.796231323,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "reduction_weak": {
+                "value": 0.610556998,
+                "unit": "1",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
     }
   ]
 }
