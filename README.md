@@ -369,7 +369,7 @@ GB 55003-2021.
 </details>
 
 <details>
-<summary><b>🏢 Concrete structures</b> · 425 open, more being added</summary>
+<summary><b>🏢 Concrete structures</b> · 438 open, more being added</summary>
 
 <br>
 
@@ -377,24 +377,24 @@ GB 55003-2021.
 | --- | ---: |
 | [Strength, creep and shrinkage of concrete](https://calcbasis.com/calculations/mechanical/concrete-material/) | 12 |
 | [Prestressed concrete](https://calcbasis.com/calculations/mechanical/concrete-prestress/) | 46 |
-| [Tall concrete buildings](https://calcbasis.com/calculations/mechanical/concrete-tall/) | 10 |
+| [Tall concrete buildings](https://calcbasis.com/calculations/mechanical/concrete-tall/) | 14 |
 | [Precast and topped concrete](https://calcbasis.com/calculations/mechanical/concrete-precast/) | 21 |
 | [Concrete mix, durability and strength tests](https://calcbasis.com/calculations/mechanical/concrete-mix/) | 11 |
-| [Strengthening of concrete members](https://calcbasis.com/calculations/mechanical/concrete-strengthening/) | 19 |
+| [Strengthening of concrete members](https://calcbasis.com/calculations/mechanical/concrete-strengthening/) | 21 |
 | [Concrete tank walls](https://calcbasis.com/calculations/mechanical/concrete-tanks/) | 5 |
 | [Concrete shells and silos](https://calcbasis.com/calculations/mechanical/concrete-shells/) | 16 |
 | [Formwork and shoring](https://calcbasis.com/calculations/mechanical/concrete-formwork/) | 5 |
 | [Concrete in a fire](https://calcbasis.com/calculations/mechanical/concrete-fire/) | 8 |
 | [Analysis of concrete beams and frames](https://calcbasis.com/calculations/mechanical/concrete-analysis/) | 20 |
-| [Concrete beams in bending](https://calcbasis.com/calculations/mechanical/concrete-bending/) | 20 |
+| [Concrete beams in bending](https://calcbasis.com/calculations/mechanical/concrete-bending/) | 21 |
 | [Concrete beams in shear](https://calcbasis.com/calculations/mechanical/concrete-shear/) | 19 |
 | [Concrete beams in torsion](https://calcbasis.com/calculations/mechanical/concrete-torsion/) | 10 |
 | [Cracks and deflection of concrete beams](https://calcbasis.com/calculations/mechanical/concrete-cracks/) | 13 |
-| [Concrete frames in earthquakes](https://calcbasis.com/calculations/mechanical/concrete-seismic/) | 24 |
-| [Concrete slabs](https://calcbasis.com/calculations/mechanical/concrete-slabs/) | 35 |
+| [Concrete frames in earthquakes](https://calcbasis.com/calculations/mechanical/concrete-seismic/) | 26 |
+| [Concrete slabs](https://calcbasis.com/calculations/mechanical/concrete-slabs/) | 36 |
 | [Punching of concrete slabs](https://calcbasis.com/calculations/mechanical/concrete-punching/) | 14 |
-| [Concrete columns](https://calcbasis.com/calculations/mechanical/concrete-columns/) | 38 |
-| [Concrete walls and coupling beams](https://calcbasis.com/calculations/mechanical/concrete-walls/) | 46 |
+| [Concrete columns](https://calcbasis.com/calculations/mechanical/concrete-columns/) | 39 |
+| [Concrete walls and coupling beams](https://calcbasis.com/calculations/mechanical/concrete-walls/) | 48 |
 | [Concrete joints, corbels and bars](https://calcbasis.com/calculations/mechanical/concrete-joints/) | 33 |
 
 Reinforced concrete beams, slabs, columns and walls to GB/T 50010-2010 (2024 edition): the flange width of T-beams, bending of rectangular, T- and

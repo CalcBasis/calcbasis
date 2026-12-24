@@ -2898,6 +2898,10 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "平面圆弧曲梁 两端固定 弯扭耦合 内力",
     ),
     "mechanical/R-2904": ("beam over a door with a canopy", "雨篷梁计算"),
+    "mechanical/R-2905": (
+        "absolute largest moment moving wheel loads simply supported 6.4.12 rail offset torsion",
+        "吊车梁绝对最大弯矩 轨道偏心 扭矩 横向水平荷载",
+    ),
     "mechanical/R-2906": (
         "混凝土吊车梁 钢筋疲劳",
         "bars of a concrete crane beam under many cycles",
@@ -3158,6 +3162,10 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/R-4705": ("additional moment of a slender column to IS 456", "印度规范细长柱附加弯矩"),
     "mechanical/R-4706": ("confining hoops of a column to IS 13920", "印度抗震规范柱约束箍筋"),
     "mechanical/R-4801": ("stepped crane column of a factory in concrete", "混凝土排架柱内力"),
+    "mechanical/R-4803": (
+        "table 11.5.2 least link diameter crane girder zone corbel restrained top",
+        "排架柱 11.5.2 吊车梁区段 牛腿区段 箍筋最小直径",
+    ),
     "mechanical/R-4804": (
         "column shoulder longitudinal tension steel 9.1.12 gravity and seismic pull",
         "不等高厂房 牛腿纵向受拉钢筋 9.1.12",
@@ -3256,15 +3264,35 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     ),
     "mechanical/R-5401": ("outer frame around a core", "外框剪力调整"),
     "mechanical/R-5402": ("beam of a framed tube", "框筒梁截面验算"),
+    "mechanical/R-5403": (
+        "core corner boundary element quarter of wall length 0.30 percent bottom zone 9.2.2",
+        "筒体角部约束边缘构件 墙肢长度四分之一 底部加强部位 9.2.2",
+    ),
     "mechanical/R-5404": ("beam that carries a shear wall", "转换梁设计"),
     "mechanical/R-5405": ("stiffness below and above a transfer floor", "转换层刚度比"),
     "mechanical/R-5406": (
         "frame-supported wall column strip stress sigma01 sigma02 sigma_xmax 10.2.22",
         "框支梁上部一层墙体 柱上墙体端部 0.2ln 10.2.22",
     ),
+    "mechanical/R-5407": (
+        "transfer plate 0.6 percent hidden beam links 0.45 percent box slab 180 mm 10.2.13",
+        "箱形转换上下板 180mm 整体弯曲 局部弯曲 10.2.13",
+    ),
     "mechanical/R-5408": (
         "outrigger restraining moment core rotation compatibility one or two levels",
         "加强层 约束弯矩 顶点位移 框架-核心筒",
+    ),
+    "mechanical/R-5409": (
+        "staggered floors column 600 mm moderate earthquake no yield 10.4.4 10.4.6",
+        "错层处框架柱 600mm 中震不屈服 10.4.4",
+    ),
+    "mechanical/R-5410": (
+        "connected towers rare earthquake displacement bearing slide 10.5.4 vertical earthquake",
+        "连接体 罕遇地震位移 支座滑移 竖向地震 10.5.4",
+    ),
+    "mechanical/R-5411": (
+        "cantilever storeys vertical seismic factor table 4.3.15 10.6.4 rare earthquake no yield",
+        "悬挑 竖向地震作用系数 4.3.15 大震不屈服 10.6.4",
     ),
     "mechanical/R-5501": (
         "素混凝土墙 承载力 欧标",
@@ -3614,6 +3642,14 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "steel cage jacket angles battens seismic retrofit yield moment 6.3.5",
         "钢构套 角钢缀板 抗震加固 JGJ 116 6.3",
     ),
+    "mechanical/R-8705": (
+        "theta_um 0.016 0.3^nu lap length smooth bars cyclic shear annex A.3",
+        "弦转角能力 搭接长度不足 光圆钢筋 循环受剪 附录A",
+    ),
+    "mechanical/R-8706": (
+        "FRP debonding strength effective bond length U shape wrap A.4.4",
+        "纤维布剥离强度 有效粘结长度 U形箍 环向围束 A.4.4",
+    ),
     "mechanical/R-9001": ("hoop tension in a concrete silo wall", "筒仓仓壁环向拉力配筋"),
     "mechanical/R-9002": ("bars of a concrete silo hopper", "混凝土漏斗壁配筋"),
     "mechanical/R-9003": (
@@ -3643,6 +3679,10 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/R-9106": ("allowed crack width of a water tank", "水池允许裂缝宽度"),
     "mechanical/R-9107": ("crack width from restrained cooling and shrinkage", "约束收缩裂缝宽度"),
     "mechanical/R-9201": ("tower shaft with two opposite openings strength", "电视塔筒壁截面极限承载力"),
+    "mechanical/R-9202": (
+        "concrete tower additional moment from weight and lean stiffness 0.65 EcI",
+        "混凝土高塔 附加弯矩 截面刚度 0.65 日照 施工偏差",
+    ),
     "mechanical/R-9301": ("dome edge bending and ring beam tension", "旋转薄壳边缘效应"),
     "mechanical/R-9302": ("lantern ring load on a spherical shell", "壳体局部荷载 开尔文函数"),
     "mechanical/R-9303": ("buckling load of a ribbed concrete shell", "带肋薄壳稳定折算厚度"),
@@ -3692,7 +3732,19 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "zone without pressure under a tower, tower that loses contact with the ground under wind",
         "高层整体倾覆与基底零应力区",
     ),
+    "mechanical/R-9510": (
+        "axial shortening levelling each floor creep shrinkage outrigger beam moment",
+        "施工找平 竖向变形差 徐变收缩 框架梁附加弯矩",
+    ),
     "mechanical/R-9601": ("performance based seismic design of members JGJ 3", "高层结构抗震性能化设计构件验算"),
+    "mechanical/R-9603": (
+        "Lpl Lv/30 0.2h 0.11 dbL fy confinement ultimate curvature A.3.2.2",
+        "塑性铰 约束混凝土 极限曲率 A.3.2.2",
+    ),
+    "mechanical/R-9605": (
+        "M_y L_V over 3 theta_y yield moment chord rotation ductility",
+        "屈服弯矩 屈服转角 割线刚度 延性系数",
+    ),
     "mechanical/R-9701": (
         "墙模板 对拉螺栓间距",
         "ties of wall formwork",
