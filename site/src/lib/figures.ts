@@ -8237,7 +8237,7 @@ export const FIGURES: Record<string, FigureSpec> = {
   },
   'mechanical/Q-2006': {
     figure: 'unequal-pumps', title: 'Two different pumps on one line',
-    labels: { H: 'H', H0b: 'H_0', Hs: 'H_s', Q: 'Q', Qa: 'Q_a', Qb: 'Q_z' },
+    labels: { H: 'H', Hs: 'H_s', Q: 'Q', Qa: 'Q_a', Qb: 'Q_z' },
     caption: 'At each head the flows are added. Above the head that the small pump reaches at zero flow, only the large one delivers.',
   },
   'mechanical/Q-3002': {
@@ -8247,7 +8247,7 @@ export const FIGURES: Record<string, FigureSpec> = {
   },
   'mechanical/Q-4003': {
     figure: 'triplex-flow', title: 'Flow over one turn',
-    labels: { qx: 'q_max', qm: 'q_m' },
+    labels: { qx: 'q_max', qm: 'Q' },
     caption: 'Each plunger delivers for half a turn. The sum of three ripples about the mean; the thin lines are single plungers.',
   },
   'mechanical/Q-5001': {
@@ -8262,7 +8262,7 @@ export const FIGURES: Record<string, FigureSpec> = {
   },
   'mechanical/Q-5201': {
     figure: 'heating-loop', title: 'Closed loop with expansion vessel',
-    labels: { h: 'h', pt: 'p_t', p0: 'p_0', Q: 'Q', dp: 'Δp_f' },
+    labels: { h: 'h', pt: 'p_t', p0: 'p_0', Q: 'Q', dp: 'Δ p_f' },
     caption: 'The pump works against friction only. The height of the building sets the pressure of the gas in the vessel.',
   },
   'mechanical/Q-5205': {
@@ -8287,7 +8287,7 @@ export const FIGURES: Record<string, FigureSpec> = {
   },
   'mechanical/Q-6206': {
     figure: 'tunnel-jet-fans', title: 'Jet fans in a tunnel',
-    labels: { L: 'L', vt: 'v_t', vj: 'v_j', pa: 'Δp_a', At: 'A_t' },
+    labels: { L: 'L', vt: 'v_t', vj: 'v_j', pa: 'Δ p_a', At: 'A_t' },
     caption: 'The thrust of the jets makes up for the friction, the portals and a pressure against the flow.',
   },
   'mechanical/Q-7110': {
