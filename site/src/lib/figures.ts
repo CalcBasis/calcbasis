@@ -28,6 +28,8 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'humidity-chart' | 'air-mixing' | 'air-coil' | 'evaporator-body' | 'evaporator-train' | 'mixed-crystallizer' | 'drying-curve' | 'wet-surface' | 'slab-diffusion' | 'dryer-balance' | 'crosscurrent-stages' | 'ternary-diagram' | 'leaching-tank'
   | 'speed-curves' | 'velocity-triangle' | 'wet-well' | 'fan-duct' | 'aeration-tank' | 'indicator-diagram' | 'compressor-rod' | 'lobe-blower'
   | 'grade-line' | 'fan-system' | 'screw-volume-ratio' | 'tank-transfer' | 'wet-well-levels'
+  | 'unequal-pumps' | 'tunnel-jet-fans' | 'surge-map' | 'heating-loop' | 'coupling-loss' | 'triplex-flow'
+  | 'suction-acceleration' | 'static-regain' | 'converter-motor'
   | 'rotary-dryer' | 'rotary-flights' | 'drum-pair' | 'calandria' | 'sorption-curve' | 'cost-curves'
   | 'mixer-settler' | 'rotating-disc-column' | 'film-tubes' | 'submerged-burner' | 'desiccant-wheel' | 'solubility-cross' | 'log-line' | 'nucleus-barrier' | 'pool-surface' | 'board-shrink' | 'moisture-decay'
   | 'vapor-recompressor' | 'flash-stages' | 'through-bed' | 'tunnel-dryer' | 'fluid-bed-dryer' | 'flash-dryer' | 'gas-loop' | 'stage-steps' | 'solar-dryer'
@@ -8517,10 +8519,25 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { Hs: 'H_s', H0: 'H_0', H1: 'H_1', Q1: 'Q_1', H2: 'H_2', Q2: 'Q_2' },
     caption: 'The system curve starts at the static head, so the flow falls faster than the speed, and below a least speed nothing flows.',
   },
+  'mechanical/Q-2006': {
+    figure: 'unequal-pumps', title: 'Two different pumps on one line',
+    labels: { H: 'H', Hs: 'H_s', Q: 'Q', Qa: 'Q_a', Qb: 'Q_z' },
+    caption: 'At each head the flows are added. Above the head that the small pump reaches at zero flow, only the large one delivers.',
+  },
   'mechanical/Q-3002': {
     figure: 'velocity-triangle', title: 'Velocities at the impeller outlet',
     labels: { u: 'u_2', cu: 'c_u2', cm: 'c_m2', c: 'c_2', w: 'w_2', b: 'β_f', a: 'α_2' },
     caption: 'The absolute velocity is the tip speed plus the velocity along the blade. Its part along the tip speed makes the head.',
+  },
+  'mechanical/Q-4003': {
+    figure: 'triplex-flow', title: 'Flow over one turn',
+    labels: { qx: 'q_max', qm: 'Q' },
+    caption: 'Each plunger delivers for half a turn. The sum of three ripples about the mean; the thin lines are single plungers.',
+  },
+  'mechanical/Q-4005': {
+    figure: 'suction-acceleration', title: 'Head to speed up the liquid',
+    labels: { ha: 'h_a' },
+    caption: 'Each time a plunger starts to draw, the whole suction column must be sped up. The largest value adds to the friction.',
   },
   'mechanical/Q-5001': {
     figure: 'wet-well', title: 'Volume between start and stop',
@@ -8531,6 +8548,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'wet-well-levels', title: 'Switching levels',
     labels: { z0: 'z_0', zs2: 'z_s2', z1: 'z_1', z2: 'z_2', za: 'z_a', zf: 'z_f', A: 'A' },
     caption: 'Each pump has its own volume between start and stop. The second one starts above the first and stops before it.',
+  },
+  'mechanical/Q-5201': {
+    figure: 'heating-loop', title: 'Closed loop with expansion vessel',
+    labels: { h: 'h', pt: 'p_t', p0: 'p_0', Q: 'Q', dp: 'Δ p_f' },
+    caption: 'The pump works against friction only. The height of the building sets the pressure of the gas in the vessel.',
   },
   'mechanical/Q-5205': {
     figure: 'grade-line', title: 'Grade line over the ground',
@@ -8552,10 +8574,25 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { px: 'p_x', p: 'p', Q: 'Q' },
     caption: 'The fan works where the curves cross. Left of its largest pressure flow and pressure may swing.',
   },
+  'mechanical/Q-6106': {
+    figure: 'static-regain', title: 'Duct behind a branch',
+    labels: { v1: 'v_1', v2: 'v_2', Q: 'Q', L: 'L', D: 'D' },
+    caption: 'Behind the branch the air is slower. The pressure won back pays for the way to the next outlet.',
+  },
+  'mechanical/Q-6206': {
+    figure: 'tunnel-jet-fans', title: 'Jet fans in a tunnel',
+    labels: { L: 'L', vt: 'v_t', vj: 'v_j', pa: 'Δ p_a', At: 'A_t' },
+    caption: 'The thrust of the jets makes up for the friction, the portals and a pressure against the flow.',
+  },
   'mechanical/Q-7110': {
     figure: 'aeration-tank', title: 'From the filter to the bubbles',
     labels: { h: 'h_w', p2: 'p_2', pi: 'Δ p_i', pl: 'Δ p_l', pd: 'Δ p_d' },
     caption: 'The water over the diffusers makes most of the pressure. The losses of pipes and diffusers come on top.',
+  },
+  'mechanical/Q-7201': {
+    figure: 'surge-map', title: 'Distance to surge',
+    labels: { H: 'H', Q: 'Q', Qsg: 'Q_sg', Qr: 'Q_r' },
+    caption: 'At the same head the machine surges at the flow on the red line. Left of the control line the recycle valve opens.',
   },
   'mechanical/Q-8002': {
     figure: 'indicator-diagram', title: 'Pressure in the cylinder',
@@ -8571,6 +8608,16 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'lobe-blower', title: 'Gas carried between lobes and casing',
     labels: { Q1: 'Q_1', t1: 't_1', p1: 'p_1', p2: 'p_2', t2: 't_2', N: 'N', Vg: 'V_g' },
     caption: 'Nothing is compressed on the way. The gas on the discharge side flows back into each pocket and compresses it at once.',
+  },
+  'mechanical/Q-9106': {
+    figure: 'converter-motor', title: 'Torque of motor and fan',
+    labels: { nN: 'n_N', nmax: 'n_max', Tmax: 'T_max' },
+    caption: 'Up to the rated speed the motor holds its torque; above it the power is the limit, while the fan asks for more and more.',
+  },
+  'mechanical/Q-9108': {
+    figure: 'coupling-loss', title: 'Heat in the coupling',
+    labels: { PN: 'P_N', P1: 'P_1', P2: 'P_2', n1: 'n_1', nw: 'n_w' },
+    caption: 'Input follows the square, output the cube of the speed. The gap between them warms the oil.',
   },
   'mechanical/R-1001': {
     figure: 'con-falling-curve', title: 'Stress of concrete over its strain',

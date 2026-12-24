@@ -1,0 +1,122 @@
+calculation: mechanical/Q-1107
+cases:
+- id: Q-1107-V1
+  title: Pump of 30 kW over 15 years
+  kind: hand_calculation
+  source: Payments of each year discounted and added one by one.
+  inputs:
+    purchase: 20000
+    electrical_power: 30 kW
+    hours: 4000 hour
+    energy_price: 0.12
+    years: 15
+    interest: 0.06
+    maintenance: 1500
+    downtime: 500
+    end_cost: -1000
+    energy_escalation: 0.02
+    cost_escalation: 0.01
+  expect:
+    no_warnings: true
+    results:
+      life_cycle_cost:
+        value: 201398.107
+        unit: '1'
+        rel_tol: 1.0e-06
+      energy_cost:
+        value: 160986.416
+        unit: '1'
+        rel_tol: 1.0e-06
+      service_cost:
+        value: 20828.956
+        unit: '1'
+        rel_tol: 1.0e-06
+      energy_share:
+        value: 0.799344236
+        unit: '1'
+        rel_tol: 1.0e-06
+      first_year_energy_cost:
+        value: 14400.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      value_per_kilowatt:
+        value: 5366.21387
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_annual_cost:
+        value: 20736.5058
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-1107-V2
+  title: No interest
+  kind: hand_calculation
+  source: 20 000 + 15·14 400 = 236 000.
+  inputs:
+    purchase: 20000
+    electrical_power: 30 kW
+    hours: 4000 hour
+    energy_price: 0.12
+    years: 15
+    interest: 0
+  expect:
+    no_warnings: true
+    results:
+      life_cycle_cost:
+        value: 236000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      energy_share:
+        value: 0.915254237
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_annual_cost:
+        value: 15733.3333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-1107-B1
+  title: One year
+  kind: boundary
+  source: 'The price rises as fast as the interest: one payment of 14 400.'
+  inputs:
+    purchase: 20000
+    electrical_power: 30 kW
+    hours: 4000 hour
+    energy_price: 0.12
+    years: 1
+    interest: 0.06
+    energy_escalation: 0.06
+  expect:
+    no_warnings: true
+    results:
+      energy_cost:
+        value: 14400.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      life_cycle_cost:
+        value: 34400.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-1107-R1
+  title: Nothing costs anything
+  kind: reject
+  source: All costs are zero.
+  inputs:
+    purchase: 0
+    electrical_power: 30 kW
+    hours: 4000 hour
+    energy_price: 0
+    years: 15
+    interest: 0.06
+  expect_error: out_of_scope
+- id: Q-1107-R2
+  title: Half a year
+  kind: reject
+  source: Years are counted whole.
+  inputs:
+    purchase: 20000
+    electrical_power: 30 kW
+    hours: 4000 hour
+    energy_price: 0.12
+    years: 2.5
+    interest: 0.06
+  expect_error: out_of_scope
