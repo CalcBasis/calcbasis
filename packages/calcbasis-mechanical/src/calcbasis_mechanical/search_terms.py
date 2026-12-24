@@ -1211,7 +1211,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/T-8103": ("vapour pressure of gasoline in a tank", "汽油在罐里的蒸气压"),
     "mechanical/T-8104": ("how much the sun warms a tank", "储罐被太阳晒热多少"),
     "mechanical/T-8201": ("wall around tanks to hold a spill", "防火堤要多高"),
-    "mechanical/T-8202": ("clear distance between two fuel tanks", "两个油罐之间的距离"),
+    "mechanical/T-8202": ("how far apart two gasoline or fuel tanks stand", "两个油罐之间的距离"),
     "mechanical/T-9001": ("steel gauge of a horizontal fuel tank", "卧式柴油罐壁厚"),
     "mechanical/T-9002": ("buried fuel tank floats up", "埋地油罐上浮"),
     "mechanical/T-9003": ("small standing fuel tank built in a shop", "小型立式油罐壁厚"),
