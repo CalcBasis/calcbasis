@@ -1,0 +1,384 @@
+calculation: mechanical/R-4309
+cases:
+- id: R-4309-V1
+  title: C70 column in a building with walls
+  kind: hand_calculation
+  source: Tables read by hand. GB/T 50011-2010 (2024 edition), B.0.2 and B.0.3; GB/T 50010-2010 (2024 edition), 11.4.16 and 11.4.17.
+  inputs:
+    concrete: C70
+    seismic_grade: two
+    system: wall
+    axial_ratio:
+      value: 0.65
+      unit: '1'
+    beam_ratio:
+      value: 2.0
+      unit: percent
+    tie_form: spiral
+  expect:
+    no_warnings: true
+    results:
+      strength_factor:
+        value: 0.866666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_limit:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_drop:
+        value: 0.05
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 81.25
+        unit: percent
+        rel_tol: 1.0e-06
+      tie_value:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      value_rise:
+        value: 0.03
+        unit: '1'
+        rel_tol: 1.0e-06
+      tie_volume:
+        value: 1.325
+        unit: percent
+        rel_tol: 1.0e-06
+      bar_ratio_rise:
+        value: 0.1
+        unit: percent
+        rel_tol: 1.0e-06
+      beam_stirrup_diameter:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stress_limit:
+        value: 6.48470588
+        unit: MPa
+        rel_tol: 1.0e-06
+      beam_bar_limit:
+        value: 2.6
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4309-V2
+  title: C80 frame of grade one
+  kind: hand_calculation
+  source: Tables read by hand. GB/T 50011-2010 (2024 edition), B.0.2 and B.0.3; GB/T 50010-2010 (2024 edition), 11.4.16 and 11.4.17.
+  inputs:
+    concrete: C80
+    seismic_grade: one
+    system: frame
+    axial_ratio:
+      value: 0.5
+      unit: '1'
+  expect:
+    warnings:
+    - cross_the_ties
+    results:
+      strength_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_limit:
+        value: 0.55
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_drop:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 90.9090909
+        unit: percent
+        rel_tol: 1.0e-06
+      tie_value:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      value_rise:
+        value: 0.02
+        unit: '1'
+        rel_tol: 1.0e-06
+      tie_volume:
+        value: 1.49583333
+        unit: percent
+        rel_tol: 1.0e-06
+      bar_ratio_rise:
+        value: 0.1
+        unit: percent
+        rel_tol: 1.0e-06
+      beam_stirrup_diameter:
+        value: 12.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stress_limit:
+        value: 6.75764706
+        unit: MPa
+        rel_tol: 1.0e-06
+      beam_bar_limit:
+        value: 2.6
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4309-V3
+  title: C55 changes only the factor of strength
+  kind: hand_calculation
+  source: Tables read by hand. GB/T 50011-2010 (2024 edition), B.0.2 and B.0.3; GB/T 50010-2010 (2024 edition), 11.4.16 and 11.4.17.
+  inputs:
+    concrete: C55
+    seismic_grade: one
+    system: wall
+    axial_ratio:
+      value: 0.6
+      unit: '1'
+    beam_steel: HRB335
+  expect:
+    no_warnings: true
+    results:
+      strength_factor:
+        value: 0.966666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_limit:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_drop:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      utilization:
+        value: 80.0
+        unit: percent
+        rel_tol: 1.0e-06
+      tie_value:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      value_rise:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      tie_volume:
+        value: 1.05416667
+        unit: percent
+        rel_tol: 1.0e-06
+      bar_ratio_rise:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      beam_stirrup_diameter:
+        value: 12.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stress_limit:
+        value: 5.7545098
+        unit: MPa
+        rel_tol: 1.0e-06
+      beam_bar_limit:
+        value: 3.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4309-B1
+  title: Ratio of 0.6 is the end of the lower rise
+  kind: boundary
+  source: Tables read by hand. GB/T 50011-2010 (2024 edition), B.0.2 and B.0.3; GB/T 50010-2010 (2024 edition), 11.4.16 and 11.4.17.
+  inputs:
+    concrete: C65
+    seismic_grade: two
+    system: frame
+    axial_ratio:
+      value: 0.6
+      unit: '1'
+    tie_form: spiral
+  expect:
+    no_warnings: true
+    results:
+      strength_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_limit:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_drop:
+        value: 0.05
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 85.7142857
+        unit: percent
+        rel_tol: 1.0e-06
+      tie_value:
+        value: 0.13
+        unit: '1'
+        rel_tol: 1.0e-06
+      value_rise:
+        value: 0.02
+        unit: '1'
+        rel_tol: 1.0e-06
+      tie_volume:
+        value: 1.0725
+        unit: percent
+        rel_tol: 1.0e-06
+      bar_ratio_rise:
+        value: 0.1
+        unit: percent
+        rel_tol: 1.0e-06
+      beam_stirrup_diameter:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stress_limit:
+        value: 6.28941176
+        unit: MPa
+        rel_tol: 1.0e-06
+      beam_bar_limit:
+        value: 2.6
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4309-B2
+  title: Ratio above the limit and many bars
+  kind: boundary
+  source: Tables read by hand. GB/T 50011-2010 (2024 edition), B.0.2 and B.0.3; GB/T 50010-2010 (2024 edition), 11.4.16 and 11.4.17.
+  inputs:
+    concrete: C75
+    seismic_grade: two
+    system: wall
+    axial_ratio:
+      value: 0.8
+      unit: '1'
+    beam_ratio:
+      value: 2.8
+      unit: percent
+    tie_form: spiral
+  expect:
+    warnings:
+    - too_many_beam_bars
+    - above_limit
+    results:
+      strength_factor:
+        value: 0.833333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_limit:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_drop:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 106.666667
+        unit: percent
+        rel_tol: 1.0e-06
+      tie_value:
+        value: 0.18
+        unit: '1'
+        rel_tol: 1.0e-06
+      value_rise:
+        value: 0.03
+        unit: '1'
+        rel_tol: 1.0e-06
+      tie_volume:
+        value: 1.69
+        unit: percent
+        rel_tol: 1.0e-06
+      bar_ratio_rise:
+        value: 0.1
+        unit: percent
+        rel_tol: 1.0e-06
+      beam_stirrup_diameter:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stress_limit:
+        value: 6.62745098
+        unit: MPa
+        rel_tol: 1.0e-06
+      beam_bar_limit:
+        value: 2.6
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4309-B3
+  title: C60 is the end of the ordinary rules
+  kind: boundary
+  source: Tables read by hand. GB/T 50011-2010 (2024 edition), B.0.2 and B.0.3; GB/T 50010-2010 (2024 edition), 11.4.16 and 11.4.17.
+  inputs:
+    concrete: C60
+    seismic_grade: two
+    system: frame
+    axial_ratio:
+      value: 0.7
+      unit: '1'
+    beam_steel: HRB500
+  expect:
+    no_warnings: true
+    results:
+      strength_factor:
+        value: 0.933333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_limit:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_drop:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      utilization:
+        value: 93.3333333
+        unit: percent
+        rel_tol: 1.0e-06
+      tie_value:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      value_rise:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      tie_volume:
+        value: 1.14583333
+        unit: percent
+        rel_tol: 1.0e-06
+      bar_ratio_rise:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      beam_stirrup_diameter:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stress_limit:
+        value: 6.03921569
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-4309-R1
+  title: Ordinary concrete
+  kind: reject
+  source: The annex is for concrete above C50.
+  inputs:
+    concrete: C40
+    seismic_grade: two
+    system: wall
+    axial_ratio:
+      value: 0.65
+      unit: '1'
+  expect_error: invalid_value
+- id: R-4309-R2
+  title: Ratio above the table
+  kind: reject
+  source: Grade one ends at 0.9.
+  inputs:
+    concrete: C70
+    seismic_grade: one
+    system: wall
+    axial_ratio:
+      value: 1.0
+      unit: '1'
+  expect_error: out_of_scope

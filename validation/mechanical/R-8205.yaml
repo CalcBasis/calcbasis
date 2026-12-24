@@ -1,0 +1,253 @@
+calculation: mechanical/R-8205
+cases:
+- id: R-8205-V1
+  title: Wall, floor units and diaphragm
+  kind: hand_calculation
+  source: Hand formulas. EN 1992-1-1, 10.9.2, 10.9.3
+  inputs:
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    wall_load:
+      value: 1200.0
+      unit: kN/m
+    wall_thickness:
+      value: 180.0
+      unit: mm
+    variable_load:
+      value: 7.5
+      unit: kPa
+    unit_width:
+      value: 1.2
+      unit: m
+    joint_force:
+      value: 60.0
+      unit: kN
+    joint_length:
+      value: 8.0
+      unit: m
+    joint_depth:
+      value: 150.0
+      unit: mm
+    surface: smooth_or_rough
+  expect:
+    no_warnings: true
+    results:
+      pressure_ratio:
+        value: 0.333333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      plain_limit:
+        value: 1800.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      bar_limit:
+        value: 2160.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      wall_use:
+        value: 55.5555556
+        unit: percent
+        rel_tol: 1.0e-06
+      bar_spacing:
+        value: 180.0
+        unit: mm
+        rel_tol: 1.0e-06
+      unit_shear:
+        value: 3.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      joint_stress:
+        value: 0.05
+        unit: MPa
+        rel_tol: 1.0e-06
+      joint_limit:
+        value: 0.15
+        unit: MPa
+        rel_tol: 1.0e-06
+      joint_use:
+        value: 33.3333333
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-8205-V2
+  title: Wall that needs the simple bars
+  kind: hand_calculation
+  source: Hand formulas. EN 1992-1-1, 10.9.2, 10.9.3
+  inputs:
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    wall_load:
+      value: 2000.0
+      unit: kN/m
+    wall_thickness:
+      value: 180.0
+      unit: mm
+  expect:
+    warnings:
+    - wall_bars
+    results:
+      pressure_ratio:
+        value: 0.555555556
+        unit: '1'
+        rel_tol: 1.0e-06
+      plain_limit:
+        value: 1800.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      bar_limit:
+        value: 2160.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      wall_use:
+        value: 92.5925926
+        unit: percent
+        rel_tol: 1.0e-06
+      bar_spacing:
+        value: 180.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-8205-V3
+  title: Wall above both limits
+  kind: hand_calculation
+  source: Hand formulas. EN 1992-1-1, 10.9.2, 10.9.3
+  inputs:
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    wall_load:
+      value: 2200.0
+      unit: kN/m
+    wall_thickness:
+      value: 250.0
+      unit: mm
+    long_term_factor:
+      value: 0.8
+      unit: '1'
+  expect:
+    warnings:
+    - wall_pressure
+    results:
+      pressure_ratio:
+        value: 0.66
+        unit: '1'
+        rel_tol: 1.0e-06
+      plain_limit:
+        value: 1666.66667
+        unit: kN/m
+        rel_tol: 1.0e-06
+      bar_limit:
+        value: 2000.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      wall_use:
+        value: 110.0
+        unit: percent
+        rel_tol: 1.0e-06
+      bar_spacing:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-8205-V4
+  title: Diaphragm with very smooth joints
+  kind: hand_calculation
+  source: Hand formulas. EN 1992-1-1, 10.9.2, 10.9.3
+  inputs:
+    concrete_strength:
+      value: 40.0
+      unit: MPa
+    joint_force:
+      value: 150.0
+      unit: kN
+    joint_length:
+      value: 6.0
+      unit: m
+    joint_depth:
+      value: 180.0
+      unit: mm
+  expect:
+    warnings:
+    - joint_shear
+    results:
+      joint_stress:
+        value: 0.138888889
+        unit: MPa
+        rel_tol: 1.0e-06
+      joint_limit:
+        value: 0.1
+        unit: MPa
+        rel_tol: 1.0e-06
+      joint_use:
+        value: 138.888889
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-8205-B1
+  title: Wall just at the plain limit
+  kind: boundary
+  source: Hand formulas. EN 1992-1-1, 10.9.2, 10.9.3
+  inputs:
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    wall_load:
+      value: 1800.0
+      unit: kN/m
+    wall_thickness:
+      value: 180.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      pressure_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      plain_limit:
+        value: 1800.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      bar_limit:
+        value: 2160.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      wall_use:
+        value: 83.3333333
+        unit: percent
+        rel_tol: 1.0e-06
+      bar_spacing:
+        value: 180.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-8205-R1
+  title: Only the concrete
+  kind: reject
+  source: Nothing to check.
+  inputs:
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+  expect_error: missing_input
+- id: R-8205-R2
+  title: Wall load without thickness
+  kind: reject
+  source: Both are needed.
+  inputs:
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    wall_load:
+      value: 900.0
+      unit: kN/m
+  expect_error: missing_input
+- id: R-8205-R3
+  title: Joint force without length
+  kind: reject
+  source: The length is needed.
+  inputs:
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    joint_force:
+      value: 90.0
+      unit: kN
+  expect_error: missing_input

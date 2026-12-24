@@ -14,6 +14,13 @@ OLD_ISO = (
     "read; compare with the edition that applies to your crane."
 )
 INDIAN = "Follows the Indian Standard IS 807:2006. Other crane codes use other limits."
+JAPAN = (
+    "Follows the Japanese structural standard for cranes, read on the website of the ministry in December 2026. Its "
+    "latest change applies from 1 April 2027. Compare with the text that applies to your crane."
+)
+BUREAU = (
+    "Follows Bureau Veritas rules NR526, consolidated edition of July 2026. Other class societies use other factors."
+)
 STATICS = Source(
     title="Statics of rigid bodies",
     license_status="own_derivation",
@@ -50,6 +57,30 @@ def is807(section: str, note: str) -> Source:
         year=2006,
         section=section,
         url=f"{BIS}is.807.2006.pdf",
+        note=note,
+    )
+
+
+def japan(section: str, note: str) -> Source:
+    return Source(
+        title="Structural standard for cranes (クレーン構造規格)",
+        publisher="Ministry of Health, Labour and Welfare, Japan",
+        license_status="method_cited",
+        year=2026,
+        section=section,
+        url="https://www.mhlw.go.jp/web/t_doc?dataId=74022010",
+        note=note,
+    )
+
+
+def bureau(section: str, note: str) -> Source:
+    return Source(
+        title="NR526, Rules for the certification of lifting appliances onboard ships and offshore units",
+        publisher="Bureau Veritas",
+        license_status="method_cited",
+        year=2026,
+        section=section,
+        url="https://rulesexplorer-docs.bureauveritas.com/documents/nr526/jul2026/526-NR_Consolidated_2026-07.pdf",
         note=note,
     )
 

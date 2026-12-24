@@ -1,0 +1,476 @@
+calculation: mechanical/R-5207
+cases:
+- id: R-5207-V1
+  title: Short beam with diagonals
+  kind: hand_calculation
+  source: EN 1998-1, 5.5.3.5, by hand.
+  inputs:
+    clear_span:
+      value: 1200.0
+      unit: mm
+    height:
+      value: 800.0
+      unit: mm
+    effective_depth:
+      value: 740.0
+      unit: mm
+    width:
+      value: 300.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    shear:
+      value: 550.0
+      unit: kN
+    diagonal_area:
+      value: 1963.0
+      unit: mm**2
+    anchorage_length:
+      value: 900.0
+      unit: mm
+  expect:
+    warnings:
+    - needs_diagonals
+    results:
+      design_shear:
+        value: 550.0
+        unit: kN
+        rel_tol: 1.0e-06
+      crack_limit:
+        value: 300.074101
+        unit: kN
+        rel_tol: 1.0e-06
+      crack_use:
+        value: 183.288061
+        unit: percent
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      ordinary_beam:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      diagonal_angle:
+        value: 26.5650512
+        unit: deg
+        rel_tol: 1.0e-06
+      diagonal_steel:
+        value: 1414.313
+        unit: mm**2
+        rel_tol: 1.0e-06
+      cage_side:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      diagonal_shear:
+        value: 763.374163
+        unit: kN
+        rel_tol: 1.0e-06
+      diagonal_use:
+        value: 72.0485479
+        unit: percent
+        rel_tol: 1.0e-06
+      diagonal_anchorage:
+        value: 1350.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-5207-V2
+  title: Force from the end moments
+  kind: hand_calculation
+  source: EN 1998-1, 5.5.3.5, by hand.
+  inputs:
+    clear_span:
+      value: 1500.0
+      unit: mm
+    height:
+      value: 700.0
+      unit: mm
+    effective_depth:
+      value: 640.0
+      unit: mm
+    width:
+      value: 250.0
+      unit: mm
+    concrete_strength:
+      value: 35.0
+      unit: MPa
+    end_moment:
+      value: 300.0
+      unit: kN*m
+    diagonal_edge:
+      value: 90.0
+      unit: mm
+  expect:
+    warnings:
+    - needs_diagonals
+    results:
+      design_shear:
+        value: 400.0
+        unit: kN
+        rel_tol: 1.0e-06
+      crack_limit:
+        value: 239.677196
+        unit: kN
+        rel_tol: 1.0e-06
+      crack_use:
+        value: 166.891138
+        unit: percent
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 2.14285714
+        unit: '1'
+        rel_tol: 1.0e-06
+      ordinary_beam:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      diagonal_angle:
+        value: 19.1197263
+        unit: deg
+        rel_tol: 1.0e-06
+      diagonal_steel:
+        value: 1404.39483
+        unit: mm**2
+        rel_tol: 1.0e-06
+      cage_side:
+        value: 125.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-5207-V3
+  title: 'Small force: ordinary beam'
+  kind: hand_calculation
+  source: EN 1998-1, 5.5.3.5, by hand.
+  inputs:
+    clear_span:
+      value: 1200.0
+      unit: mm
+    height:
+      value: 800.0
+      unit: mm
+    effective_depth:
+      value: 740.0
+      unit: mm
+    width:
+      value: 300.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    shear:
+      value: 250.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      design_shear:
+        value: 250.0
+        unit: kN
+        rel_tol: 1.0e-06
+      crack_limit:
+        value: 300.074101
+        unit: kN
+        rel_tol: 1.0e-06
+      crack_use:
+        value: 83.3127549
+        unit: percent
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      ordinary_beam:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      diagonal_angle:
+        value: 26.5650512
+        unit: deg
+        rel_tol: 1.0e-06
+      diagonal_steel:
+        value: 642.869544
+        unit: mm**2
+        rel_tol: 1.0e-06
+      cage_side:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-5207-V4
+  title: Given angle
+  kind: hand_calculation
+  source: EN 1998-1, 5.5.3.5, by hand.
+  inputs:
+    clear_span:
+      value: 1000.0
+      unit: mm
+    height:
+      value: 900.0
+      unit: mm
+    effective_depth:
+      value: 840.0
+      unit: mm
+    width:
+      value: 350.0
+      unit: mm
+    concrete_strength:
+      value: 40.0
+      unit: MPa
+    shear:
+      value: 800.0
+      unit: kN
+    bar_angle:
+      value: 32.0
+      unit: deg
+    diagonal_area:
+      value: 2454.0
+      unit: mm**2
+  expect:
+    warnings:
+    - needs_diagonals
+    results:
+      design_shear:
+        value: 800.0
+        unit: kN
+        rel_tol: 1.0e-06
+      crack_limit:
+        value: 481.41028
+        unit: kN
+        rel_tol: 1.0e-06
+      crack_use:
+        value: 166.17842
+        unit: percent
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 1.11111111
+        unit: '1'
+        rel_tol: 1.0e-06
+      ordinary_beam:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      diagonal_angle:
+        value: 32.0
+        unit: deg
+        rel_tol: 1.0e-06
+      diagonal_steel:
+        value: 1736.11352
+        unit: mm**2
+        rel_tol: 1.0e-06
+      cage_side:
+        value: 175.0
+        unit: mm
+        rel_tol: 1.0e-06
+      diagonal_shear:
+        value: 1130.80163
+        unit: kN
+        rel_tol: 1.0e-06
+      diagonal_use:
+        value: 70.7462723
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-5207-B1
+  title: Span of three times the height
+  kind: boundary
+  source: EN 1998-1, 5.5.3.5, by hand.
+  inputs:
+    clear_span:
+      value: 2400.0
+      unit: mm
+    height:
+      value: 800.0
+      unit: mm
+    effective_depth:
+      value: 740.0
+      unit: mm
+    width:
+      value: 300.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    shear:
+      value: 550.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      design_shear:
+        value: 550.0
+        unit: kN
+        rel_tol: 1.0e-06
+      crack_limit:
+        value: 300.074101
+        unit: kN
+        rel_tol: 1.0e-06
+      crack_use:
+        value: 183.288061
+        unit: percent
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      ordinary_beam:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      diagonal_angle:
+        value: 14.0362435
+        unit: deg
+        rel_tol: 1.0e-06
+      diagonal_steel:
+        value: 2607.86431
+        unit: mm**2
+        rel_tol: 1.0e-06
+      cage_side:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-5207-B2
+  title: Diagonals too weak
+  kind: boundary
+  source: EN 1998-1, 5.5.3.5, by hand.
+  inputs:
+    clear_span:
+      value: 1200.0
+      unit: mm
+    height:
+      value: 800.0
+      unit: mm
+    effective_depth:
+      value: 740.0
+      unit: mm
+    width:
+      value: 300.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    shear:
+      value: 900.0
+      unit: kN
+    diagonal_area:
+      value: 1257.0
+      unit: mm**2
+  expect:
+    warnings:
+    - diagonals_too_weak
+    - needs_diagonals
+    results:
+      design_shear:
+        value: 900.0
+        unit: kN
+        rel_tol: 1.0e-06
+      crack_limit:
+        value: 300.074101
+        unit: kN
+        rel_tol: 1.0e-06
+      crack_use:
+        value: 299.925918
+        unit: percent
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      ordinary_beam:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      diagonal_angle:
+        value: 26.5650512
+        unit: deg
+        rel_tol: 1.0e-06
+      diagonal_steel:
+        value: 2314.33036
+        unit: mm**2
+        rel_tol: 1.0e-06
+      cage_side:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      diagonal_shear:
+        value: 488.823904
+        unit: kN
+        rel_tol: 1.0e-06
+      diagonal_use:
+        value: 184.115382
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-5207-R1
+  title: Force and moment
+  kind: reject
+  source: Give one of them.
+  inputs:
+    clear_span:
+      value: 1200.0
+      unit: mm
+    height:
+      value: 800.0
+      unit: mm
+    effective_depth:
+      value: 740.0
+      unit: mm
+    width:
+      value: 300.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    shear:
+      value: 550.0
+      unit: kN
+    end_moment:
+      value: 300.0
+      unit: kN*m
+  expect_error: invalid_value
+- id: R-5207-R2
+  title: Neither force nor moment
+  kind: reject
+  source: One is needed.
+  inputs:
+    clear_span:
+      value: 1200.0
+      unit: mm
+    height:
+      value: 800.0
+      unit: mm
+    effective_depth:
+      value: 740.0
+      unit: mm
+    width:
+      value: 300.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+  expect_error: missing_input
+- id: R-5207-R3
+  title: No height for the diagonals
+  kind: reject
+  source: The edge distance is too large.
+  inputs:
+    clear_span:
+      value: 1200.0
+      unit: mm
+    height:
+      value: 800.0
+      unit: mm
+    effective_depth:
+      value: 740.0
+      unit: mm
+    width:
+      value: 300.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    shear:
+      value: 550.0
+      unit: kN
+    diagonal_edge:
+      value: 400.0
+      unit: mm
+  expect_error: invalid_value

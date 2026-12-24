@@ -1,0 +1,606 @@
+calculation: mechanical/R-2603
+cases:
+- id: R-2603-V1
+  title: Edge beam that must carry its torsion
+  kind: hand_calculation
+  source: Worked in inches, pounds and psi. ACI 318-95, 11.6.
+  inputs:
+    torsion:
+      value: 40.0
+      unit: kN*m
+    shear_force:
+      value: 150.0
+      unit: kN
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 540.0
+      unit: mm
+    stirrup_cover:
+      value: 45.0
+      unit: mm
+    concrete_strength:
+      value: 27.6
+      unit: MPa
+    yield_strength:
+      value: 414.0
+      unit: MPa
+    kind: equilibrium
+    stirrup_spacing:
+      value: 150.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      free_torsion:
+        value: 10.6788736
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_torsion:
+        value: 40.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 45.6533642
+        unit: percent
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.694444444
+        unit: MPa
+        rel_tol: 1.0e-06
+      torsion_stress:
+        value: 1.5438005
+        unit: MPa
+        rel_tol: 1.0e-06
+      stirrup_leg:
+        value: 423.24325
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      stirrups_together:
+        value: 846.486501
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      long_steel:
+        value: 694.118931
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_long_steel:
+        value: 571.272955
+        unit: mm**2
+        rel_tol: 1.0e-06
+      long_steel_relief:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      largest_spacing:
+        value: 205.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_bar:
+        value: 9.525
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2603-V2
+  title: Compatibility torsion that is cut
+  kind: hand_calculation
+  source: Worked in inches, pounds and psi. ACI 318-95, 11.6.
+  inputs:
+    torsion:
+      value: 90.0
+      unit: kN*m
+    shear_force:
+      value: 120.0
+      unit: kN
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 540.0
+      unit: mm
+    stirrup_cover:
+      value: 45.0
+      unit: mm
+    concrete_strength:
+      value: 27.6
+      unit: MPa
+    yield_strength:
+      value: 414.0
+      unit: MPa
+    kind: compatibility
+  expect:
+    no_warnings: true
+    results:
+      free_torsion:
+        value: 10.6788736
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_torsion:
+        value: 42.7154944
+        unit: kN*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 46.9180865
+        unit: percent
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.555555556
+        unit: MPa
+        rel_tol: 1.0e-06
+      torsion_stress:
+        value: 1.64860504
+        unit: MPa
+        rel_tol: 1.0e-06
+      stirrup_leg:
+        value: 451.976117
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      stirrups_together:
+        value: 903.952234
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      long_steel:
+        value: 741.240832
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_long_steel:
+        value: 524.151053
+        unit: mm**2
+        rel_tol: 1.0e-06
+      long_steel_relief:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      largest_spacing:
+        value: 205.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2603-V3
+  title: Flat struts, a moment and strong concrete
+  kind: hand_calculation
+  source: Worked in inches, pounds and psi. ACI 318-95, 11.6.
+  inputs:
+    torsion:
+      value: 60.0
+      unit: kN*m
+    shear_force:
+      value: 200.0
+      unit: kN
+    width:
+      value: 450.0
+      unit: mm
+    height:
+      value: 700.0
+      unit: mm
+    effective_depth:
+      value: 640.0
+      unit: mm
+    stirrup_cover:
+      value: 48.0
+      unit: mm
+    concrete_strength:
+      value: 41.4
+      unit: MPa
+    yield_strength:
+      value: 414.0
+      unit: MPa
+    kind: equilibrium
+    moment:
+      value: 250.0
+      unit: kN*m
+    strut_angle:
+      value: 37.5
+      unit: deg
+    tie_strength:
+      value: 350.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      free_torsion:
+        value: 19.5916881
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_torsion:
+        value: 60.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 35.9825985
+        unit: percent
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.694444444
+        unit: MPa
+        rel_tol: 1.0e-06
+      torsion_stress:
+        value: 1.47916776
+        unit: MPa
+        rel_tol: 1.0e-06
+      stirrup_leg:
+        value: 425.750956
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      stirrups_together:
+        value: 851.501911
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      long_steel:
+        value: 1343.9305
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_long_steel:
+        value: 1343.9305
+        unit: mm**2
+        rel_tol: 1.0e-06
+      long_steel_relief:
+        value: 1049.17345
+        unit: mm**2
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 239.5
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2603-V4
+  title: 'Little torsion: the least long steel governs'
+  kind: hand_calculation
+  source: Worked in inches, pounds and psi. ACI 318-95, 11.6.
+  inputs:
+    torsion:
+      value: 14.0
+      unit: kN*m
+    shear_force:
+      value: 60.0
+      unit: kN
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 540.0
+      unit: mm
+    stirrup_cover:
+      value: 45.0
+      unit: mm
+    concrete_strength:
+      value: 27.6
+      unit: MPa
+    yield_strength:
+      value: 414.0
+      unit: MPa
+    kind: equilibrium
+  expect:
+    no_warnings: true
+    results:
+      free_torsion:
+        value: 10.6788736
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_torsion:
+        value: 14.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 16.3851031
+        unit: percent
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.277777778
+        unit: MPa
+        rel_tol: 1.0e-06
+      torsion_stress:
+        value: 0.540330176
+        unit: MPa
+        rel_tol: 1.0e-06
+      stirrup_leg:
+        value: 148.135138
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      stirrups_together:
+        value: 333.333333
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      long_steel:
+        value: 992.058552
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_long_steel:
+        value: 992.058552
+        unit: mm**2
+        rel_tol: 1.0e-06
+      long_steel_relief:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      largest_spacing:
+        value: 205.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2603-B1
+  title: Torsion that may be left out
+  kind: boundary
+  source: Worked in inches, pounds and psi. ACI 318-95, 11.6.
+  inputs:
+    torsion:
+      value: 8.0
+      unit: kN*m
+    shear_force:
+      value: 150.0
+      unit: kN
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 540.0
+      unit: mm
+    stirrup_cover:
+      value: 45.0
+      unit: mm
+    concrete_strength:
+      value: 27.6
+      unit: MPa
+    yield_strength:
+      value: 414.0
+      unit: MPa
+    kind: equilibrium
+  expect:
+    warnings:
+    - torsion_ignored
+    results:
+      free_torsion:
+        value: 10.6788736
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_torsion:
+        value: 8.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 18.728567
+        unit: percent
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.694444444
+        unit: MPa
+        rel_tol: 1.0e-06
+      torsion_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      stirrup_leg:
+        value: 0.0
+        unit: mm**2/m
+        abs_tol: 1.0e-09
+      stirrups_together:
+        value: 333.333333
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      long_steel:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+- id: R-2603-B2
+  title: Section too small
+  kind: boundary
+  source: Worked in inches, pounds and psi. ACI 318-95, 11.6.
+  inputs:
+    torsion:
+      value: 90.0
+      unit: kN*m
+    shear_force:
+      value: 300.0
+      unit: kN
+    width:
+      value: 350.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 440.0
+      unit: mm
+    stirrup_cover:
+      value: 45.0
+      unit: mm
+    concrete_strength:
+      value: 27.6
+      unit: MPa
+    yield_strength:
+      value: 414.0
+      unit: MPa
+    kind: equilibrium
+  expect:
+    warnings:
+    - section_too_small
+    results:
+      free_torsion:
+        value: 6.67974885
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_torsion:
+        value: 90.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 176.371299
+        unit: percent
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 1.94805195
+        unit: MPa
+        rel_tol: 1.0e-06
+      torsion_stress:
+        value: 6.24286548
+        unit: MPa
+        rel_tol: 1.0e-06
+      stirrup_leg:
+        value: 1412.3659
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      stirrups_together:
+        value: 4025.59373
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      long_steel:
+        value: 1892.57031
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_long_steel:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      long_steel_relief:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      largest_spacing:
+        value: 167.5
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2603-B3
+  title: Stirrups too far apart
+  kind: boundary
+  source: Worked in inches, pounds and psi. ACI 318-95, 11.6.
+  inputs:
+    torsion:
+      value: 40.0
+      unit: kN*m
+    shear_force:
+      value: 0.0
+      unit: kN
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 540.0
+      unit: mm
+    stirrup_cover:
+      value: 45.0
+      unit: mm
+    concrete_strength:
+      value: 27.6
+      unit: MPa
+    yield_strength:
+      value: 414.0
+      unit: MPa
+    kind: equilibrium
+    stirrup_spacing:
+      value: 250.0
+      unit: mm
+  expect:
+    warnings:
+    - spacing_too_large
+    results:
+      free_torsion:
+        value: 10.6788736
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_torsion:
+        value: 40.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 41.6349665
+        unit: percent
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      torsion_stress:
+        value: 1.5438005
+        unit: MPa
+        rel_tol: 1.0e-06
+      stirrup_leg:
+        value: 423.24325
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      stirrups_together:
+        value: 846.486501
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      long_steel:
+        value: 694.118931
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_long_steel:
+        value: 571.272955
+        unit: mm**2
+        rel_tol: 1.0e-06
+      long_steel_relief:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      largest_spacing:
+        value: 205.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_bar:
+        value: 10.4166667
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2603-R1
+  title: Cover of the stirrups too large
+  kind: reject
+  source: No core is left.
+  inputs:
+    torsion: &id001
+      value: 40.0
+      unit: kN*m
+    shear_force: &id002
+      value: 150.0
+      unit: kN
+    width: &id003
+      value: 400.0
+      unit: mm
+    height: &id004
+      value: 600.0
+      unit: mm
+    effective_depth: &id005
+      value: 540.0
+      unit: mm
+    stirrup_cover:
+      value: 200.0
+      unit: mm
+    concrete_strength: &id006
+      value: 27.6
+      unit: MPa
+    yield_strength: &id007
+      value: 414.0
+      unit: MPa
+    kind: equilibrium
+  expect_error: invalid_value
+- id: R-2603-R2
+  title: Struts too flat
+  kind: reject
+  source: The angle must be 30 to 60 degrees.
+  inputs:
+    torsion: *id001
+    shear_force: *id002
+    width: *id003
+    height: *id004
+    effective_depth: *id005
+    stirrup_cover:
+      value: 45.0
+      unit: mm
+    concrete_strength: *id006
+    yield_strength: *id007
+    kind: equilibrium
+    strut_angle:
+      value: 25.0
+      unit: deg
+  expect_error: out_of_scope

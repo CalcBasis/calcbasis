@@ -1,0 +1,662 @@
+calculation: mechanical/R-7104
+cases:
+- id: R-7104-V1
+  title: Edge beam in torsion alone
+  kind: hand_calculation
+  source: Hand calculation in the order of JGJ 369-2016, 5.6.1 to 5.6.3.
+  inputs:
+    torsion:
+      value: 90.0
+      unit: kN*m
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 700.0
+      unit: mm
+    effective_depth:
+      value: 640.0
+      unit: mm
+    core_cover:
+      value: 40.0
+      unit: mm
+    prestress:
+      value: 1200.0
+      unit: kN
+    eccentricity:
+      value: 80.0
+      unit: mm
+    concrete: C40
+    steel: HRB400
+    load_kind: general
+    stirrup_diameter:
+      value: 12.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      outer_leg:
+        value: 475.645883
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      torsion_leg:
+        value: 475.645883
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      shear_steel:
+        value: 0.0
+        unit: mm**2/m
+        abs_tol: 1.0e-09
+      torsion_bars:
+        value: 1520.16424
+        unit: mm**2
+        rel_tol: 1.0e-06
+      limit_use:
+        value: 51.9710502
+        unit: percent
+        rel_tol: 1.0e-06
+      no_check_use:
+        value: 138.698393
+        unit: percent
+        rel_tol: 1.0e-06
+      concrete_torsion:
+        value: 36.8462857
+        unit: kN*m
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      torsion_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      minimum_leg:
+        value: 266.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      prestress_used:
+        value: 1200.0
+        unit: kN
+        rel_tol: 1.0e-06
+      torsion_modulus:
+        value: 45333333.3
+        unit: mm**3
+        rel_tol: 1.0e-06
+      spacing:
+        value: 237.776336
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-7104-V2
+  title: Torsion with shear
+  kind: hand_calculation
+  source: Hand calculation in the order of JGJ 369-2016, 5.6.1 to 5.6.3.
+  inputs:
+    torsion:
+      value: 80.0
+      unit: kN*m
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 800.0
+      unit: mm
+    effective_depth:
+      value: 730.0
+      unit: mm
+    core_cover:
+      value: 40.0
+      unit: mm
+    prestress:
+      value: 1500.0
+      unit: kN
+    eccentricity:
+      value: 100.0
+      unit: mm
+    concrete: C50
+    steel: HRB400
+    load_kind: general
+    shear:
+      value: 420.0
+      unit: kN
+    transformed_area:
+      value: 335000.0
+      unit: mm**2
+    stirrup_diameter:
+      value: 12.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      outer_leg:
+        value: 612.828655
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      torsion_leg:
+        value: 252.588929
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      shear_steel:
+        value: 720.479452
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      torsion_bars:
+        value: 893.154454
+        unit: mm**2
+        rel_tol: 1.0e-06
+      limit_use:
+        value: 57.3741327
+        unit: percent
+        rel_tol: 1.0e-06
+      no_check_use:
+        value: 185.989647
+        unit: percent
+        rel_tol: 1.0e-06
+      concrete_torsion:
+        value: 47.2202985
+        unit: kN*m
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 230.658
+        unit: kN
+        rel_tol: 1.0e-06
+      torsion_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      minimum_leg:
+        value: 294.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      prestress_used:
+        value: 1500.0
+        unit: kN
+        rel_tol: 1.0e-06
+      torsion_modulus:
+        value: 53333333.3
+        unit: mm**3
+        rel_tol: 1.0e-06
+      spacing:
+        value: 184.549685
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-7104-V3
+  title: Point load near the support, HRB500 bars, four legs
+  kind: hand_calculation
+  source: Hand calculation in the order of JGJ 369-2016, 5.6.1 to 5.6.3.
+  inputs:
+    torsion:
+      value: 70.0
+      unit: kN*m
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 800.0
+      unit: mm
+    effective_depth:
+      value: 730.0
+      unit: mm
+    core_cover:
+      value: 40.0
+      unit: mm
+    prestress:
+      value: 1000.0
+      unit: kN
+    eccentricity:
+      value: 120.0
+      unit: mm
+    concrete: C40
+    steel: HRB500
+    load_kind: concentrated
+    shear:
+      value: 650.0
+      unit: kN
+    shear_span:
+      value: 1600.0
+      unit: mm
+    legs:
+      value: 4.0
+      unit: '1'
+    stirrup_diameter:
+      value: 12.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      outer_leg:
+        value: 694.168333
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      torsion_leg:
+        value: 315.995672
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      shear_steel:
+        value: 1512.69065
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      torsion_bars:
+        value: 924.7123
+        unit: mm**2
+        rel_tol: 1.0e-06
+      limit_use:
+        value: 80.9770136
+        unit: percent
+        rel_tol: 1.0e-06
+      no_check_use:
+        value: 258.620258
+        unit: percent
+        rel_tol: 1.0e-06
+      concrete_torsion:
+        value: 28.9916952
+        unit: kN*m
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 252.464898
+        unit: kN
+        rel_tol: 1.0e-06
+      torsion_factor:
+        value: 0.720230919
+        unit: '1'
+        rel_tol: 1.0e-06
+      minimum_leg:
+        value: 266.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      prestress_used:
+        value: 1000.0
+        unit: kN
+        rel_tol: 1.0e-06
+      torsion_modulus:
+        value: 53333333.3
+        unit: mm**3
+        rel_tol: 1.0e-06
+      spacing:
+        value: 162.924942
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-7104-B1
+  title: Eccentricity of exactly h/6 and the cap of the prestress
+  kind: boundary
+  source: Hand calculation in the order of JGJ 369-2016, 5.6.1 to 5.6.3.
+  inputs:
+    torsion:
+      value: 150.0
+      unit: kN*m
+    width:
+      value: 500.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 540.0
+      unit: mm
+    core_cover:
+      value: 40.0
+      unit: mm
+    prestress:
+      value: 3000.0
+      unit: kN
+    eccentricity:
+      value: 100.0
+      unit: mm
+    concrete: C40
+    steel: HRB400
+    load_kind: general
+  expect:
+    no_warnings: true
+    results:
+      outer_leg:
+        value: 829.66995
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      torsion_leg:
+        value: 829.66995
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      shear_steel:
+        value: 0.0
+        unit: mm**2/m
+        abs_tol: 1.0e-09
+      torsion_bars:
+        value: 2651.62516
+        unit: mm**2
+        rel_tol: 1.0e-06
+      limit_use:
+        value: 72.4929521
+        unit: percent
+        rel_tol: 1.0e-06
+      no_check_use:
+        value: 182.747301
+        unit: percent
+        rel_tol: 1.0e-06
+      concrete_torsion:
+        value: 47.9375
+        unit: kN*m
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      torsion_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      minimum_leg:
+        value: 332.5
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      prestress_used:
+        value: 1719.0
+        unit: kN
+        rel_tol: 1.0e-06
+      torsion_modulus:
+        value: 54166666.7
+        unit: mm**3
+        rel_tol: 1.0e-06
+- id: R-7104-B2
+  title: 'Strength ratio below 1.7: no help from the prestress'
+  kind: boundary
+  source: Hand calculation in the order of JGJ 369-2016, 5.6.1 to 5.6.3.
+  inputs:
+    torsion:
+      value: 90.0
+      unit: kN*m
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 700.0
+      unit: mm
+    effective_depth:
+      value: 640.0
+      unit: mm
+    core_cover:
+      value: 40.0
+      unit: mm
+    prestress:
+      value: 1200.0
+      unit: kN
+    eccentricity:
+      value: 80.0
+      unit: mm
+    concrete: C40
+    steel: HRB400
+    load_kind: general
+    shear:
+      value: 300.0
+      unit: kN
+    strength_ratio:
+      value: 1.2
+      unit: '1'
+  expect:
+    warnings:
+    - prestress_not_counted
+    results:
+      outer_leg:
+        value: 923.034666
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      torsion_leg:
+        value: 669.597166
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      shear_steel:
+        value: 506.875
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      torsion_bars:
+        value: 1510.61121
+        unit: mm**2
+        rel_tol: 1.0e-06
+      limit_use:
+        value: 76.512935
+        unit: percent
+        rel_tol: 1.0e-06
+      no_check_use:
+        value: 220.568972
+        unit: percent
+        rel_tol: 1.0e-06
+      concrete_torsion:
+        value: 27.132
+        unit: kN*m
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 183.216
+        unit: kN
+        rel_tol: 1.0e-06
+      torsion_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      minimum_leg:
+        value: 266.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      prestress_used:
+        value: 1200.0
+        unit: kN
+        rel_tol: 1.0e-06
+      torsion_modulus:
+        value: 45333333.3
+        unit: mm**3
+        rel_tol: 1.0e-06
+- id: R-7104-B3
+  title: 'Small forces: the smallest steel'
+  kind: boundary
+  source: Hand calculation in the order of JGJ 369-2016, 5.6.1 to 5.6.3.
+  inputs:
+    torsion:
+      value: 20.0
+      unit: kN*m
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 700.0
+      unit: mm
+    effective_depth:
+      value: 640.0
+      unit: mm
+    core_cover:
+      value: 40.0
+      unit: mm
+    prestress:
+      value: 1200.0
+      unit: kN
+    eccentricity:
+      value: 80.0
+      unit: mm
+    concrete: C40
+    steel: HRB400
+    load_kind: general
+    shear:
+      value: 60.0
+      unit: kN
+  expect:
+    warnings:
+    - smallest_steel_enough
+    - minimum_stirrups_govern
+    results:
+      outer_leg:
+        value: 266.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      torsion_leg:
+        value: 0.0
+        unit: mm**2/m
+        abs_tol: 1.0e-09
+      shear_steel:
+        value: 0.0
+        unit: mm**2/m
+        abs_tol: 1.0e-09
+      torsion_bars:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      limit_use:
+        value: 16.4574992
+        unit: percent
+        rel_tol: 1.0e-06
+      no_check_use:
+        value: 47.1959808
+        unit: percent
+        rel_tol: 1.0e-06
+      concrete_torsion:
+        value: 36.8462857
+        unit: kN*m
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 183.216
+        unit: kN
+        rel_tol: 1.0e-06
+      torsion_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      minimum_leg:
+        value: 266.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      prestress_used:
+        value: 1200.0
+        unit: kN
+        rel_tol: 1.0e-06
+      torsion_modulus:
+        value: 45333333.3
+        unit: mm**3
+        rel_tol: 1.0e-06
+- id: R-7104-B4
+  title: Section too small
+  kind: boundary
+  source: Hand calculation in the order of JGJ 369-2016, 5.6.1 to 5.6.3.
+  inputs:
+    torsion:
+      value: 160.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 540.0
+      unit: mm
+    core_cover:
+      value: 35.0
+      unit: mm
+    prestress:
+      value: 800.0
+      unit: kN
+    eccentricity:
+      value: 50.0
+      unit: mm
+    concrete: C40
+    steel: HRB400
+    load_kind: general
+    shear:
+      value: 700.0
+      unit: kN
+  expect:
+    warnings:
+    - section_too_small
+    results:
+      outer_leg:
+        value: 3560.92893
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      torsion_leg:
+        value: 2061.33274
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      shear_steel:
+        value: 2999.19239
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      torsion_bars:
+        value: 5326.48379
+        unit: mm**2
+        rel_tol: 1.0e-06
+      limit_use:
+        value: 276.646629
+        unit: percent
+        rel_tol: 1.0e-06
+      no_check_use:
+        value: 791.743974
+        unit: percent
+        rel_tol: 1.0e-06
+      concrete_torsion:
+        value: 18.46625
+        unit: kN*m
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 116.957
+        unit: kN
+        rel_tol: 1.0e-06
+      torsion_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      minimum_leg:
+        value: 199.5
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      prestress_used:
+        value: 800.0
+        unit: kN
+        rel_tol: 1.0e-06
+      torsion_modulus:
+        value: 22500000.0
+        unit: mm**3
+        rel_tol: 1.0e-06
+- id: R-7104-R1
+  title: Beam on its side
+  kind: reject
+  source: The height must be at least the width.
+  inputs:
+    torsion: &id001
+      value: 90.0
+      unit: kN*m
+    width:
+      value: 750.0
+      unit: mm
+    height: &id002
+      value: 700.0
+      unit: mm
+    effective_depth: &id003
+      value: 640.0
+      unit: mm
+    core_cover: &id004
+      value: 40.0
+      unit: mm
+    prestress: &id005
+      value: 1200.0
+      unit: kN
+    eccentricity: &id006
+      value: 80.0
+      unit: mm
+    concrete: C40
+    steel: HRB400
+    load_kind: general
+  expect_error: invalid_value
+- id: R-7104-R2
+  title: Thin web
+  kind: reject
+  source: The web is more than six times as high as wide.
+  inputs:
+    torsion: *id001
+    width:
+      value: 100.0
+      unit: mm
+    height: *id002
+    effective_depth: *id003
+    core_cover: *id004
+    prestress: *id005
+    eccentricity: *id006
+    concrete: C40
+    steel: HRB400
+    load_kind: general
+  expect_error: out_of_scope

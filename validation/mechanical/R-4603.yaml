@@ -1,0 +1,589 @@
+calculation: mechanical/R-4603
+cases:
+- id: R-4603-V1
+  title: Tied column
+  kind: hand_calculation
+  source: Worked in inches, pounds and psi. ACI 318-95, 7.10, 10.9, 11.3, 11.5.
+  inputs:
+    height:
+      value: 450.0
+      unit: mm
+    bars:
+      value: 8.0
+      unit: '1'
+    bar_diameter:
+      value: 25.0
+      unit: mm
+    tie_diameter:
+      value: 10.0
+      unit: mm
+    tie_spacing:
+      value: 300.0
+      unit: mm
+    concrete_strength:
+      value: 27.6
+      unit: MPa
+    axial_force:
+      value: 0.0
+      unit: kN
+    ties: ties
+    width:
+      value: 450.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      steel_share:
+        value: 1.93925472
+        unit: percent
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 2025.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      largest_steel:
+        value: 16200.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_tie:
+        value: 9.525
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 75.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4603-V2
+  title: Spiral column
+  kind: hand_calculation
+  source: Worked in inches, pounds and psi. ACI 318-95, 7.10, 10.9, 11.3, 11.5.
+  inputs:
+    height:
+      value: 500.0
+      unit: mm
+    bars:
+      value: 8.0
+      unit: '1'
+    bar_diameter:
+      value: 28.0
+      unit: mm
+    tie_diameter:
+      value: 10.0
+      unit: mm
+    tie_spacing:
+      value: 55.0
+      unit: mm
+    concrete_strength:
+      value: 27.6
+      unit: MPa
+    axial_force:
+      value: 0.0
+      unit: kN
+    ties: spiral
+    core_diameter:
+      value: 420.0
+      unit: mm
+    shape: circular
+  expect:
+    no_warnings: true
+    results:
+      steel_share:
+        value: 2.5088
+        unit: percent
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 1963.49541
+        unit: mm**2
+        rel_tol: 1.0e-06
+      largest_steel:
+        value: 15707.9633
+        unit: mm**2
+        rel_tol: 1.0e-06
+      spiral_needed:
+        value: 1.25265246
+        unit: percent
+        rel_tol: 1.0e-06
+      spiral_given:
+        value: 1.32761594
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 94.3535266
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 58.2914089
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-4603-V3
+  title: Tied column with shear
+  kind: hand_calculation
+  source: Worked in inches, pounds and psi. ACI 318-95, 7.10, 10.9, 11.3, 11.5.
+  inputs:
+    height:
+      value: 500.0
+      unit: mm
+    bars:
+      value: 8.0
+      unit: '1'
+    bar_diameter:
+      value: 28.0
+      unit: mm
+    tie_diameter:
+      value: 10.0
+      unit: mm
+    tie_spacing:
+      value: 200.0
+      unit: mm
+    concrete_strength:
+      value: 27.6
+      unit: MPa
+    axial_force:
+      value: 1200.0
+      unit: kN
+    ties: ties
+    width:
+      value: 400.0
+      unit: mm
+    shear_force:
+      value: 250.0
+      unit: kN
+    effective_depth:
+      value: 435.0
+      unit: mm
+    tie_area:
+      value: 157.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      steel_share:
+        value: 2.46300864
+        unit: percent
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 2000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      largest_steel:
+        value: 16000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_tie:
+        value: 9.525
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 50.0
+        unit: percent
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 305.255577
+        unit: kN
+        rel_tol: 1.0e-06
+      concrete_part:
+        value: 185.181827
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_use:
+        value: 81.8985856
+        unit: percent
+        rel_tol: 1.0e-06
+      shear_spacing:
+        value: 217.5
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-4603-V4
+  title: Square column with a spiral
+  kind: hand_calculation
+  source: Worked in inches, pounds and psi. ACI 318-95, 7.10, 10.9, 11.3, 11.5.
+  inputs:
+    height:
+      value: 500.0
+      unit: mm
+    bars:
+      value: 8.0
+      unit: '1'
+    bar_diameter:
+      value: 32.0
+      unit: mm
+    tie_diameter:
+      value: 13.0
+      unit: mm
+    tie_spacing:
+      value: 45.0
+      unit: mm
+    concrete_strength:
+      value: 34.0
+      unit: MPa
+    axial_force:
+      value: 0.0
+      unit: kN
+    ties: spiral
+    width:
+      value: 500.0
+      unit: mm
+    core_diameter:
+      value: 420.0
+      unit: mm
+    tie_strength:
+      value: 350.0
+      unit: MPa
+  expect:
+    warnings:
+    - spiral_too_weak
+    results:
+      steel_share:
+        value: 2.5735927
+        unit: percent
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 2500.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      largest_steel:
+        value: 20000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      spiral_needed:
+        value: 3.5167173
+        unit: percent
+        rel_tol: 1.0e-06
+      spiral_given:
+        value: 2.72219914
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 129.186629
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 34.8333263
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-4603-B1
+  title: Thick bars need thicker ties
+  kind: boundary
+  source: Worked in inches, pounds and psi. ACI 318-95, 7.10, 10.9, 11.3, 11.5.
+  inputs:
+    height:
+      value: 700.0
+      unit: mm
+    bars:
+      value: 8.0
+      unit: '1'
+    bar_diameter:
+      value: 43.0
+      unit: mm
+    tie_diameter:
+      value: 10.0
+      unit: mm
+    tie_spacing:
+      value: 300.0
+      unit: mm
+    concrete_strength:
+      value: 27.6
+      unit: MPa
+    axial_force:
+      value: 0.0
+      unit: kN
+    ties: ties
+    width:
+      value: 700.0
+      unit: mm
+  expect:
+    warnings:
+    - ties_too_thin
+    results:
+      steel_share:
+        value: 2.37094074
+        unit: percent
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 4900.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      largest_steel:
+        value: 39200.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 480.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_tie:
+        value: 12.7
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 62.5
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4603-B2
+  title: Exactly 48 tie diameters
+  kind: boundary
+  source: Worked in inches, pounds and psi. ACI 318-95, 7.10, 10.9, 11.3, 11.5.
+  inputs:
+    height:
+      value: 600.0
+      unit: mm
+    bars:
+      value: 12.0
+      unit: '1'
+    bar_diameter:
+      value: 32.0
+      unit: mm
+    tie_diameter:
+      value: 10.0
+      unit: mm
+    tie_spacing:
+      value: 480.0
+      unit: mm
+    concrete_strength:
+      value: 27.6
+      unit: MPa
+    axial_force:
+      value: 0.0
+      unit: kN
+    ties: ties
+    width:
+      value: 600.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      steel_share:
+        value: 2.68082573
+        unit: percent
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 3600.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      largest_steel:
+        value: 28800.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 480.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_tie:
+        value: 9.525
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4603-B3
+  title: Ties too far apart for the shear
+  kind: boundary
+  source: Worked in inches, pounds and psi. ACI 318-95, 7.10, 10.9, 11.3, 11.5.
+  inputs:
+    height:
+      value: 500.0
+      unit: mm
+    bars:
+      value: 8.0
+      unit: '1'
+    bar_diameter:
+      value: 28.0
+      unit: mm
+    tie_diameter:
+      value: 10.0
+      unit: mm
+    tie_spacing:
+      value: 300.0
+      unit: mm
+    concrete_strength:
+      value: 27.6
+      unit: MPa
+    axial_force:
+      value: 0.0
+      unit: kN
+    ties: ties
+    width:
+      value: 400.0
+      unit: mm
+    shear_force:
+      value: 200.0
+      unit: kN
+    effective_depth:
+      value: 435.0
+      unit: mm
+    tie_area:
+      value: 157.0
+      unit: mm**2
+  expect:
+    warnings:
+    - ties_for_shear
+    results:
+      steel_share:
+        value: 2.46300864
+        unit: percent
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 2000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      largest_steel:
+        value: 16000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_tie:
+        value: 9.525
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 75.0
+        unit: percent
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 209.085556
+        unit: kN
+        rel_tol: 1.0e-06
+      concrete_part:
+        value: 129.036389
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_use:
+        value: 95.654623
+        unit: percent
+        rel_tol: 1.0e-06
+      shear_spacing:
+        value: 217.5
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-4603-B4
+  title: Two few bars and too little steel
+  kind: boundary
+  source: Worked in inches, pounds and psi. ACI 318-95, 7.10, 10.9, 11.3, 11.5.
+  inputs:
+    height:
+      value: 500.0
+      unit: mm
+    bars:
+      value: 4.0
+      unit: '1'
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    tie_diameter:
+      value: 10.0
+      unit: mm
+    tie_spacing:
+      value: 55.0
+      unit: mm
+    concrete_strength:
+      value: 27.6
+      unit: MPa
+    axial_force:
+      value: 0.0
+      unit: kN
+    ties: spiral
+    core_diameter:
+      value: 420.0
+      unit: mm
+    shape: circular
+  expect:
+    warnings:
+    - steel_ratio
+    - too_few_bars
+    results:
+      steel_share:
+        value: 0.4096
+        unit: percent
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 1963.49541
+        unit: mm**2
+        rel_tol: 1.0e-06
+      largest_steel:
+        value: 15707.9633
+        unit: mm**2
+        rel_tol: 1.0e-06
+      spiral_needed:
+        value: 1.25265246
+        unit: percent
+        rel_tol: 1.0e-06
+      spiral_given:
+        value: 1.32761594
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 94.3535266
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 58.2914089
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-4603-R1
+  title: Spiral without its diameter
+  kind: reject
+  source: The core is needed.
+  inputs:
+    height: &id001
+      value: 500.0
+      unit: mm
+    bars: &id002
+      value: 8.0
+      unit: '1'
+    bar_diameter: &id003
+      value: 28.0
+      unit: mm
+    tie_diameter: &id004
+      value: 10.0
+      unit: mm
+    tie_spacing: &id005
+      value: 55.0
+      unit: mm
+    concrete_strength: &id006
+      value: 27.6
+      unit: MPa
+    axial_force: &id007
+      value: 0.0
+      unit: kN
+    ties: spiral
+    shape: circular
+  expect_error: missing_input
+- id: R-4603-R2
+  title: Shear of a round column
+  kind: reject
+  source: Only rectangular columns are covered.
+  inputs:
+    height: *id001
+    bars: *id002
+    bar_diameter: *id003
+    tie_diameter: *id004
+    tie_spacing: *id005
+    concrete_strength: *id006
+    axial_force: *id007
+    ties: spiral
+    core_diameter:
+      value: 420.0
+      unit: mm
+    shape: circular
+    shear_force:
+      value: 100.0
+      unit: kN
+    effective_depth:
+      value: 400.0
+      unit: mm
+    tie_area:
+      value: 157.0
+      unit: mm**2
+  expect_error: out_of_scope

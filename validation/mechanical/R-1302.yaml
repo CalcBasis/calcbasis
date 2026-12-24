@@ -1,0 +1,366 @@
+calculation: mechanical/R-1302
+cases:
+- id: R-1302-V1
+  title: Mass method
+  kind: hand_calculation
+  source: 2400 − 195 − 325 = 1880 kg; sand 0.35·1880 = 658 kg, stone 1222 kg.
+  inputs:
+    water:
+      value: 195.0
+      unit: kg/m**3
+    cement:
+      value: 325.0
+      unit: kg/m**3
+    sand_ratio:
+      value: 35.0
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      sand:
+        value: 658.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      stone:
+        value: 1222.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      aggregate:
+        value: 1880.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      total_mass:
+        value: 2400.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+- id: R-1302-V2
+  title: Volume method with fly ash
+  kind: hand_calculation
+  source: JGJ 55-2011, 5.5.1 and 5.5.2, as two linear equations
+  inputs:
+    water:
+      value: 175.0
+      unit: kg/m**3
+    cement:
+      value: 300.0
+      unit: kg/m**3
+    sand_ratio:
+      value: 38.0
+      unit: percent
+    addition:
+      value: 75.0
+      unit: kg/m**3
+    method: volume
+    sand_density:
+      value: 2650.0
+      unit: kg/m**3
+    stone_density:
+      value: 2700.0
+      unit: kg/m**3
+    addition_density:
+      value: 2200.0
+      unit: kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      sand:
+        value: 693.639463
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      stone:
+        value: 1131.72755
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      aggregate:
+        value: 1825.36701
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      total_mass:
+        value: 2375.36701
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      sand_part:
+        value: 1.84970524
+        unit: '1'
+        rel_tol: 1.0e-06
+      stone_part:
+        value: 3.01794012
+        unit: '1'
+        rel_tol: 1.0e-06
+      water_part:
+        value: 0.466666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      paste_volume:
+        value: 319.090909
+        unit: L
+        rel_tol: 1.0e-06
+- id: R-1302-V3
+  title: Volume method with entrained air
+  kind: hand_calculation
+  source: JGJ 55-2011, 5.5.1 and 5.5.2, as two linear equations
+  inputs:
+    water:
+      value: 160.0
+      unit: kg/m**3
+    cement:
+      value: 340.0
+      unit: kg/m**3
+    sand_ratio:
+      value: 34.0
+      unit: percent
+    method: volume
+    sand_density:
+      value: 2620.0
+      unit: kg/m**3
+    stone_density:
+      value: 2680.0
+      unit: kg/m**3
+    cement_density:
+      value: 3100.0
+      unit: kg/m**3
+    air:
+      value: 4.5
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      sand:
+        value: 619.641248
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      stone:
+        value: 1202.83301
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      aggregate:
+        value: 1822.47426
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      total_mass:
+        value: 2322.47426
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      sand_part:
+        value: 1.82247426
+        unit: '1'
+        rel_tol: 1.0e-06
+      stone_part:
+        value: 3.53774415
+        unit: '1'
+        rel_tol: 1.0e-06
+      water_part:
+        value: 0.470588235
+        unit: '1'
+        rel_tol: 1.0e-06
+      paste_volume:
+        value: 314.677419
+        unit: L
+        rel_tol: 1.0e-06
+- id: R-1302-V4
+  title: Heavier mix with slag
+  kind: hand_calculation
+  source: JGJ 55-2011, 5.5.1 and 5.5.2, as two linear equations
+  inputs:
+    water:
+      value: 165.0
+      unit: kg/m**3
+    cement:
+      value: 310.0
+      unit: kg/m**3
+    sand_ratio:
+      value: 36.0
+      unit: percent
+    addition:
+      value: 130.0
+      unit: kg/m**3
+    fresh_mass:
+      value: 2430.0
+      unit: kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      sand:
+        value: 657.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      stone:
+        value: 1168.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      aggregate:
+        value: 1825.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      total_mass:
+        value: 2430.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      sand_part:
+        value: 1.49318182
+        unit: '1'
+        rel_tol: 1.0e-06
+      stone_part:
+        value: 2.65454545
+        unit: '1'
+        rel_tol: 1.0e-06
+      water_part:
+        value: 0.375
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-1302-B1
+  title: Lowest usual weight
+  kind: boundary
+  source: JGJ 55-2011, 5.5.1 and 5.5.2, as two linear equations
+  inputs:
+    water:
+      value: 205.0
+      unit: kg/m**3
+    cement:
+      value: 300.0
+      unit: kg/m**3
+    sand_ratio:
+      value: 40.0
+      unit: percent
+    fresh_mass:
+      value: 2350.0
+      unit: kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      sand:
+        value: 738.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      stone:
+        value: 1107.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      aggregate:
+        value: 1845.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      total_mass:
+        value: 2350.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      sand_part:
+        value: 2.46
+        unit: '1'
+        rel_tol: 1.0e-06
+      stone_part:
+        value: 3.69
+        unit: '1'
+        rel_tol: 1.0e-06
+      water_part:
+        value: 0.683333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-1302-B2
+  title: Light mix
+  kind: boundary
+  source: JGJ 55-2011, 5.5.1 and 5.5.2, as two linear equations
+  inputs:
+    water:
+      value: 205.0
+      unit: kg/m**3
+    cement:
+      value: 300.0
+      unit: kg/m**3
+    sand_ratio:
+      value: 40.0
+      unit: percent
+    fresh_mass:
+      value: 2200.0
+      unit: kg/m**3
+  expect:
+    warnings:
+    - unusual_mass
+    results:
+      sand:
+        value: 678.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      stone:
+        value: 1017.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      aggregate:
+        value: 1695.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      total_mass:
+        value: 2200.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      sand_part:
+        value: 2.26
+        unit: '1'
+        rel_tol: 1.0e-06
+      stone_part:
+        value: 3.39
+        unit: '1'
+        rel_tol: 1.0e-06
+      water_part:
+        value: 0.683333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-1302-R1
+  title: Volume method without densities
+  kind: reject
+  source: Both densities are needed.
+  inputs:
+    water:
+      value: 175.0
+      unit: kg/m**3
+    cement:
+      value: 300.0
+      unit: kg/m**3
+    sand_ratio:
+      value: 38.0
+      unit: percent
+    method: volume
+    sand_density:
+      value: 2650.0
+      unit: kg/m**3
+  expect_error: missing_input
+- id: R-1302-R2
+  title: Fly ash without its density
+  kind: reject
+  source: Its volume is not known.
+  inputs:
+    water:
+      value: 175.0
+      unit: kg/m**3
+    cement:
+      value: 300.0
+      unit: kg/m**3
+    sand_ratio:
+      value: 38.0
+      unit: percent
+    addition:
+      value: 75.0
+      unit: kg/m**3
+    method: volume
+    sand_density:
+      value: 2650.0
+      unit: kg/m**3
+    stone_density:
+      value: 2700.0
+      unit: kg/m**3
+  expect_error: missing_input
+- id: R-1302-R3
+  title: No room for sand and stone
+  kind: reject
+  source: Water and binder weigh more than the mix.
+  inputs:
+    water:
+      value: 900.0
+      unit: kg/m**3
+    cement:
+      value: 1600.0
+      unit: kg/m**3
+    sand_ratio:
+      value: 38.0
+      unit: percent
+  expect_error: invalid_value

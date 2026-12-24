@@ -1,0 +1,376 @@
+calculation: mechanical/R-4803
+cases:
+- id: R-4803-V1
+  title: Top of an ordinary column
+  kind: hand_calculation
+  source: Read from the table by hand. GB/T 50010-2010 (2024), 11.5.2, 11.5.3
+  inputs:
+    height:
+      value: 400.0
+      unit: mm
+    seismic_grade: two
+    site: I_II
+    zone: top
+    tie_diameter:
+      value: 8.0
+      unit: mm
+    tie_spacing:
+      value: 100.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      zone_length:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_diameter:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4803-V2
+  title: Foot of a column on soft soil
+  kind: hand_calculation
+  source: Read from the table by hand. GB/T 50010-2010 (2024), 11.5.2, 11.5.3
+  inputs:
+    height:
+      value: 700.0
+      unit: mm
+    seismic_grade: two
+    site: III_IV
+    zone: base
+    base_depth:
+      value: 600.0
+      unit: mm
+    tie_diameter:
+      value: 10.0
+      unit: mm
+    tie_spacing:
+      value: 100.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      zone_length:
+        value: 1100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_diameter:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4803-V3
+  title: Beside the crane girder
+  kind: hand_calculation
+  source: Read from the table by hand. GB/T 50010-2010 (2024), 11.5.2, 11.5.3
+  inputs:
+    height:
+      value: 400.0
+      unit: mm
+    seismic_grade: three
+    site: III_IV
+    zone: crane_beam
+    crane_beam_height:
+      value: 1200.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      zone_length:
+        value: 1500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_diameter:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-4803-V4
+  title: Restrained top with a force off the middle
+  kind: hand_calculation
+  source: Read from the table by hand. GB/T 50010-2010 (2024), 11.5.2, 11.5.3
+  inputs:
+    height:
+      value: 500.0
+      unit: mm
+    seismic_grade: one
+    site: III_IV
+    zone: top
+    tie_diameter:
+      value: 10.0
+      unit: mm
+    tie_spacing:
+      value: 80.0
+      unit: mm
+    restraint_drop:
+      value: 800.0
+      unit: mm
+    eccentricity:
+      value: 110.0
+      unit: mm
+    tie_volume:
+      value: 1.3
+      unit: percent
+    plate:
+      value: 450.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      zone_length:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_diameter:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      plate_length:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_plate_length:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_volume:
+        value: 1.2
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 92.3076923
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4803-V5
+  title: Corbel, links too thin
+  kind: hand_calculation
+  source: Read from the table by hand. GB/T 50010-2010 (2024), 11.5.2, 11.5.3
+  inputs:
+    height:
+      value: 600.0
+      unit: mm
+    seismic_grade: one
+    site: I_II
+    zone: corbel
+    corbel_height:
+      value: 900.0
+      unit: mm
+    tie_diameter:
+      value: 8.0
+      unit: mm
+    tie_spacing:
+      value: 100.0
+      unit: mm
+  expect:
+    warnings:
+    - too_weak
+    results:
+      zone_length:
+        value: 900.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_diameter:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 125.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4803-V6
+  title: Force far out at a restrained top
+  kind: hand_calculation
+  source: Read from the table by hand. GB/T 50010-2010 (2024), 11.5.2, 11.5.3
+  inputs:
+    height:
+      value: 600.0
+      unit: mm
+    seismic_grade: three
+    site: I_II
+    zone: corner_top
+    restraint_drop:
+      value: 500.0
+      unit: mm
+    eccentricity:
+      value: 200.0
+      unit: mm
+  expect:
+    warnings:
+    - large_eccentricity
+    results:
+      zone_length:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_diameter:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      plate_length:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_plate_length:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_volume:
+        value: 0.8
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4803-B1
+  title: Restraint at twice the depth, force at a sixth
+  kind: boundary
+  source: Read from the table by hand. GB/T 50010-2010 (2024), 11.5.2, 11.5.3
+  inputs:
+    height:
+      value: 480.0
+      unit: mm
+    seismic_grade: four
+    site: I_II
+    zone: braced_top
+    restraint_drop:
+      value: 960.0
+      unit: mm
+    eccentricity:
+      value: 80.0
+      unit: mm
+    tie_volume:
+      value: 0.8
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      zone_length:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_diameter:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      plate_length:
+        value: 480.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_plate_length:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_volume:
+        value: 0.8
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4803-B2
+  title: Restraint just further down
+  kind: boundary
+  source: Read from the table by hand. GB/T 50010-2010 (2024), 11.5.2, 11.5.3
+  inputs:
+    height:
+      value: 400.0
+      unit: mm
+    seismic_grade: three
+    site: III_IV
+    zone: top
+    restraint_drop:
+      value: 801.0
+      unit: mm
+    eccentricity:
+      value: 100.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      zone_length:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_diameter:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-4803-R1
+  title: Corbel without its height
+  kind: reject
+  source: It sets the zone.
+  inputs:
+    height:
+      value: 600.0
+      unit: mm
+    seismic_grade: one
+    site: I_II
+    zone: corbel
+  expect_error: missing_input
+- id: R-4803-R2
+  title: Restraint at the foot
+  kind: reject
+  source: That rule is for the top.
+  inputs:
+    height:
+      value: 600.0
+      unit: mm
+    seismic_grade: two
+    site: I_II
+    zone: base
+    restraint_drop:
+      value: 500.0
+      unit: mm
+  expect_error: invalid_value
+- id: R-4803-R3
+  title: Links without their distance
+  kind: reject
+  source: Both are needed.
+  inputs:
+    height:
+      value: 400.0
+      unit: mm
+    seismic_grade: two
+    site: I_II
+    zone: top
+    tie_diameter:
+      value: 8.0
+      unit: mm
+  expect_error: missing_input

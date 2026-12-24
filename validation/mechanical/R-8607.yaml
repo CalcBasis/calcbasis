@@ -1,0 +1,485 @@
+calculation: mechanical/R-8607
+cases:
+- id: R-8607-V1
+  title: Frame beam with anchored strips
+  kind: hand_calculation
+  source: f_f = 0.28·1600 = 448 MPa; A_f = 2·100·0.167 = 33.4 mm²; V_bf = 0.88·448·33.4·400/200 = 26.335 kN.
+  inputs:
+    wrap: u_anchored
+    shear:
+      value: 200.0
+      unit: kN
+    old_strength:
+      value: 190.0
+      unit: kN
+    width:
+      value: 250.0
+      unit: mm
+    effective_depth:
+      value: 460.0
+      unit: mm
+    old_concrete_strength:
+      value: 11.9
+      unit: MPa
+    fibre_strength:
+      value: 1600.0
+      unit: MPa
+    layer_thickness:
+      value: 0.167
+      unit: mm
+    strip_width:
+      value: 100.0
+      unit: mm
+    strip_spacing:
+      value: 200.0
+      unit: mm
+    strip_height:
+      value: 400.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      fibre_strength_added:
+        value: 26.33523
+        unit: kN
+        rel_tol: 1.0e-06
+      strength:
+        value: 216.33523
+        unit: kN
+        rel_tol: 1.0e-06
+      wrap_factor:
+        value: 0.88
+        unit: '1'
+        rel_tol: 1.0e-06
+      fibre_area:
+        value: 33.4
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-8607-V2
+  title: Closed strips near a point load
+  kind: hand_calculation
+  source: GB 50367-2013, 10.3.2 and 10.3.3 by hand
+  inputs:
+    wrap: closed
+    shear:
+      value: 240.0
+      unit: kN
+    old_strength:
+      value: 180.0
+      unit: kN
+    width:
+      value: 250.0
+      unit: mm
+    effective_depth:
+      value: 510.0
+      unit: mm
+    old_concrete_strength:
+      value: 11.9
+      unit: MPa
+    fibre_strength:
+      value: 1600.0
+      unit: MPa
+    layer_thickness:
+      value: 0.167
+      unit: mm
+    strip_width:
+      value: 100.0
+      unit: mm
+    strip_spacing:
+      value: 200.0
+      unit: mm
+    strip_height:
+      value: 550.0
+      unit: mm
+    layers: 2
+    load: point
+    shear_ratio:
+      value: 2.1
+      unit: '1'
+    frame_or_cantilever: 'no'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 76.6790504
+        unit: percent
+        rel_tol: 1.0e-06
+      strength:
+        value: 312.992922
+        unit: kN
+        rel_tol: 1.0e-06
+      fibre_strength_added:
+        value: 132.992922
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 379.3125
+        unit: kN
+        rel_tol: 1.0e-06
+      wrap_factor:
+        value: 0.808
+        unit: '1'
+        rel_tol: 1.0e-06
+      fibre_stress:
+        value: 896.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      fibre_area:
+        value: 66.8
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-8607-V3
+  title: Deep thin web
+  kind: hand_calculation
+  source: GB 50367-2013, 10.3.2 and 10.3.3 by hand
+  inputs:
+    wrap: u_sheet_pressed
+    shear:
+      value: 400.0
+      unit: kN
+    old_strength:
+      value: 330.0
+      unit: kN
+    width:
+      value: 160.0
+      unit: mm
+    effective_depth:
+      value: 860.0
+      unit: mm
+    old_concrete_strength:
+      value: 14.3
+      unit: MPa
+    fibre_strength:
+      value: 2300.0
+      unit: MPa
+    layer_thickness:
+      value: 0.111
+      unit: mm
+    strip_width:
+      value: 150.0
+      unit: mm
+    strip_spacing:
+      value: 250.0
+      unit: mm
+    strip_height:
+      value: 700.0
+      unit: mm
+    layers: 2
+    frame_or_cantilever: 'no'
+    web_height:
+      value: 800.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 90.3489276
+        unit: percent
+        rel_tol: 1.0e-06
+      strength:
+        value: 442.728
+        unit: kN
+        rel_tol: 1.0e-06
+      fibre_strength_added:
+        value: 180.13968
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 442.728
+        unit: kN
+        rel_tol: 1.0e-06
+      wrap_factor:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      fibre_stress:
+        value: 1288.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      fibre_area:
+        value: 66.6
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-8607-B1
+  title: Strips side by side
+  kind: boundary
+  source: GB 50367-2013, 10.3.2 and 10.3.3 by hand
+  inputs:
+    wrap: u_anchored
+    shear:
+      value: 220.0
+      unit: kN
+    old_strength:
+      value: 190.0
+      unit: kN
+    width:
+      value: 250.0
+      unit: mm
+    effective_depth:
+      value: 460.0
+      unit: mm
+    old_concrete_strength:
+      value: 11.9
+      unit: MPa
+    fibre_strength:
+      value: 1600.0
+      unit: MPa
+    layer_thickness:
+      value: 0.167
+      unit: mm
+    strip_width:
+      value: 200.0
+      unit: mm
+    strip_spacing:
+      value: 200.0
+      unit: mm
+    strip_height:
+      value: 400.0
+      unit: mm
+    load: point
+    shear_ratio:
+      value: 1.2
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 97.3831897
+        unit: percent
+        rel_tol: 1.0e-06
+      strength:
+        value: 225.91168
+        unit: kN
+        rel_tol: 1.0e-06
+      fibre_strength_added:
+        value: 35.91168
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 342.125
+        unit: kN
+        rel_tol: 1.0e-06
+      wrap_factor:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      fibre_stress:
+        value: 448.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      fibre_area:
+        value: 66.8
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-8607-B2
+  title: Web would crush
+  kind: boundary
+  source: GB 50367-2013, 10.3.2 and 10.3.3 by hand
+  inputs:
+    wrap: closed
+    shear:
+      value: 380.0
+      unit: kN
+    old_strength:
+      value: 330.0
+      unit: kN
+    width:
+      value: 250.0
+      unit: mm
+    effective_depth:
+      value: 460.0
+      unit: mm
+    old_concrete_strength:
+      value: 11.9
+      unit: MPa
+    fibre_strength:
+      value: 1600.0
+      unit: MPa
+    layer_thickness:
+      value: 0.167
+      unit: mm
+    strip_width:
+      value: 100.0
+      unit: mm
+    strip_spacing:
+      value: 150.0
+      unit: mm
+    strip_height:
+      value: 500.0
+      unit: mm
+    layers: 2
+  expect:
+    warnings:
+    - section_too_small
+    results:
+      utilization:
+        value: 111.070515
+        unit: percent
+        rel_tol: 1.0e-06
+      strength:
+        value: 342.125
+        unit: kN
+        rel_tol: 1.0e-06
+      fibre_strength_added:
+        value: 99.7546667
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 342.125
+        unit: kN
+        rel_tol: 1.0e-06
+      wrap_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      fibre_stress:
+        value: 448.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      fibre_area:
+        value: 66.8
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-8607-B3
+  title: Not enough fibre
+  kind: boundary
+  source: GB 50367-2013, 10.3.2 and 10.3.3 by hand
+  inputs:
+    wrap: u_sheet_pressed
+    shear:
+      value: 260.0
+      unit: kN
+    old_strength:
+      value: 190.0
+      unit: kN
+    width:
+      value: 250.0
+      unit: mm
+    effective_depth:
+      value: 460.0
+      unit: mm
+    old_concrete_strength:
+      value: 11.9
+      unit: MPa
+    fibre_strength:
+      value: 1600.0
+      unit: MPa
+    layer_thickness:
+      value: 0.111
+      unit: mm
+    strip_width:
+      value: 100.0
+      unit: mm
+    strip_spacing:
+      value: 200.0
+      unit: mm
+    strip_height:
+      value: 400.0
+      unit: mm
+  expect:
+    warnings:
+    - too_weak
+    results:
+      utilization:
+        value: 126.879773
+        unit: percent
+        rel_tol: 1.0e-06
+      strength:
+        value: 204.9184
+        unit: kN
+        rel_tol: 1.0e-06
+      fibre_strength_added:
+        value: 14.9184
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 342.125
+        unit: kN
+        rel_tol: 1.0e-06
+      wrap_factor:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      fibre_stress:
+        value: 448.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      fibre_area:
+        value: 22.2
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-8607-R1
+  title: Strips overlap
+  kind: reject
+  source: The spacing is below the width.
+  inputs:
+    wrap: closed
+    shear:
+      value: 200.0
+      unit: kN
+    old_strength:
+      value: 190.0
+      unit: kN
+    width:
+      value: 250.0
+      unit: mm
+    effective_depth:
+      value: 460.0
+      unit: mm
+    old_concrete_strength:
+      value: 11.9
+      unit: MPa
+    fibre_strength:
+      value: 1600.0
+      unit: MPa
+    layer_thickness:
+      value: 0.167
+      unit: mm
+    strip_width:
+      value: 200.0
+      unit: mm
+    strip_spacing:
+      value: 150.0
+      unit: mm
+    strip_height:
+      value: 400.0
+      unit: mm
+  expect_error: invalid_value
+- id: R-8607-R2
+  title: Point load without the shear span
+  kind: reject
+  source: The ratio is needed.
+  inputs:
+    wrap: closed
+    shear:
+      value: 200.0
+      unit: kN
+    old_strength:
+      value: 190.0
+      unit: kN
+    width:
+      value: 250.0
+      unit: mm
+    effective_depth:
+      value: 460.0
+      unit: mm
+    old_concrete_strength:
+      value: 11.9
+      unit: MPa
+    fibre_strength:
+      value: 1600.0
+      unit: MPa
+    layer_thickness:
+      value: 0.167
+      unit: mm
+    strip_width:
+      value: 100.0
+      unit: mm
+    strip_spacing:
+      value: 200.0
+      unit: mm
+    strip_height:
+      value: 400.0
+      unit: mm
+    load: point
+  expect_error: missing_input

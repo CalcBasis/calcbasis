@@ -1,0 +1,322 @@
+calculation: mechanical/R-1406
+cases:
+- id: R-1406-V1
+  title: Beam with 0.9 % of steel
+  kind: hand_calculation
+  source: Worked in inches, pounds and psi. ACI 318-95, 8.4.
+  inputs:
+    support_moment:
+      value: 300.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 550.0
+      unit: mm
+    steel_area:
+      value: 1500.0
+      unit: mm**2
+    concrete_strength:
+      value: 27.6
+      unit: MPa
+    yield_strength:
+      value: 414.0
+      unit: MPa
+    free_moment:
+      value: 480.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      allowed_change:
+        value: 13.6188159
+        unit: percent
+        rel_tol: 1.0e-06
+      reduced_moment:
+        value: 259.143552
+        unit: kN*m
+        rel_tol: 1.0e-06
+      increased_moment:
+        value: 340.856448
+        unit: kN*m
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 0.909090909
+        unit: percent
+        rel_tol: 1.0e-06
+      net_ratio:
+        value: 0.909090909
+        unit: percent
+        rel_tol: 1.0e-06
+      balanced_ratio:
+        value: 2.84928593
+        unit: percent
+        rel_tol: 1.0e-06
+      span_moment:
+        value: 220.856448
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-1406-V2
+  title: Compression steel gives more room
+  kind: hand_calculation
+  source: Worked in inches, pounds and psi. ACI 318-95, 8.4.
+  inputs:
+    support_moment:
+      value: 420.0
+      unit: kN*m
+    width:
+      value: 350.0
+      unit: mm
+    effective_depth:
+      value: 620.0
+      unit: mm
+    steel_area:
+      value: 3200.0
+      unit: mm**2
+    concrete_strength:
+      value: 35.0
+      unit: MPa
+    yield_strength:
+      value: 414.0
+      unit: MPa
+    compression_steel:
+      value: 1600.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      allowed_change:
+        value: 15.6436472
+        unit: percent
+        rel_tol: 1.0e-06
+      reduced_moment:
+        value: 354.296682
+        unit: kN*m
+        rel_tol: 1.0e-06
+      increased_moment:
+        value: 485.703318
+        unit: kN*m
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 1.47465438
+        unit: percent
+        rel_tol: 1.0e-06
+      net_ratio:
+        value: 0.737327189
+        unit: percent
+        rel_tol: 1.0e-06
+      balanced_ratio:
+        value: 3.38506648
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-1406-V3
+  title: A smaller change than allowed, strong concrete
+  kind: hand_calculation
+  source: Worked in inches, pounds and psi. ACI 318-95, 8.4.
+  inputs:
+    support_moment:
+      value: 250.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 500.0
+      unit: mm
+    steel_area:
+      value: 1300.0
+      unit: mm**2
+    concrete_strength:
+      value: 50.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    change:
+      value: 10.0
+      unit: percent
+    free_moment:
+      value: 400.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      allowed_change:
+        value: 14.5607018
+        unit: percent
+        rel_tol: 1.0e-06
+      reduced_moment:
+        value: 225.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      increased_moment:
+        value: 275.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 0.866666667
+        unit: percent
+        rel_tol: 1.0e-06
+      net_ratio:
+        value: 0.866666667
+        unit: percent
+        rel_tol: 1.0e-06
+      balanced_ratio:
+        value: 3.1866856
+        unit: percent
+        rel_tol: 1.0e-06
+      span_moment:
+        value: 175.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-1406-B1
+  title: Too much steel
+  kind: boundary
+  source: Worked in inches, pounds and psi. ACI 318-95, 8.4.
+  inputs:
+    support_moment:
+      value: 500.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 500.0
+      unit: mm
+    steel_area:
+      value: 3000.0
+      unit: mm**2
+    concrete_strength:
+      value: 27.6
+      unit: MPa
+    yield_strength:
+      value: 414.0
+      unit: MPa
+  expect:
+    warnings:
+    - too_much_steel
+    results:
+      allowed_change:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      reduced_moment:
+        value: 500.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      increased_moment:
+        value: 500.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 2.0
+        unit: percent
+        rel_tol: 1.0e-06
+      net_ratio:
+        value: 2.0
+        unit: percent
+        rel_tol: 1.0e-06
+      balanced_ratio:
+        value: 2.84928593
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-1406-B2
+  title: A change above the limit
+  kind: boundary
+  source: Worked in inches, pounds and psi. ACI 318-95, 8.4.
+  inputs:
+    support_moment:
+      value: 300.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 550.0
+      unit: mm
+    steel_area:
+      value: 1500.0
+      unit: mm**2
+    concrete_strength:
+      value: 27.6
+      unit: MPa
+    yield_strength:
+      value: 414.0
+      unit: MPa
+    change:
+      value: 20.0
+      unit: percent
+  expect:
+    warnings:
+    - change_too_large
+    results:
+      allowed_change:
+        value: 13.6188159
+        unit: percent
+        rel_tol: 1.0e-06
+      reduced_moment:
+        value: 240.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      increased_moment:
+        value: 360.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 0.909090909
+        unit: percent
+        rel_tol: 1.0e-06
+      net_ratio:
+        value: 0.909090909
+        unit: percent
+        rel_tol: 1.0e-06
+      balanced_ratio:
+        value: 2.84928593
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-1406-R1
+  title: Span moment too small
+  kind: reject
+  source: The free moment must be above the support moment.
+  inputs:
+    support_moment: &id001
+      value: 300.0
+      unit: kN*m
+    width: &id002
+      value: 300.0
+      unit: mm
+    effective_depth: &id003
+      value: 550.0
+      unit: mm
+    steel_area: &id004
+      value: 1500.0
+      unit: mm**2
+    concrete_strength: &id005
+      value: 27.6
+      unit: MPa
+    yield_strength: &id006
+      value: 414.0
+      unit: MPa
+    free_moment:
+      value: 200.0
+      unit: kN*m
+  expect_error: invalid_value
+- id: R-1406-R2
+  title: More steel in compression than in tension
+  kind: reject
+  source: The two areas were swapped.
+  inputs:
+    support_moment: *id001
+    width: *id002
+    effective_depth: *id003
+    steel_area: *id004
+    concrete_strength: *id005
+    yield_strength: *id006
+    free_moment:
+      value: 480.0
+      unit: kN*m
+    compression_steel:
+      value: 2000.0
+      unit: mm**2
+  expect_error: invalid_value

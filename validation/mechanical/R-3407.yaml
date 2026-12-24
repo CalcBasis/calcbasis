@@ -1,0 +1,448 @@
+calculation: mechanical/R-3407
+cases:
+- id: R-3407-V1
+  title: One beam each way
+  kind: hand_calculation
+  source: 'Equal beams share the load of the crossing: 10·16/2 = 80 kN each; M = 80·8/4 = 160 kN·m.'
+  inputs:
+    span_a:
+      value: 8.0
+      unit: m
+    span_b:
+      value: 8.0
+      unit: m
+    load:
+      value: 10.0
+      unit: kPa
+    inertia_a:
+      value: 8000000000.0
+      unit: mm**4
+    modulus:
+      value: 30000.0
+      unit: MPa
+    beams_a:
+      value: 1.0
+      unit: '1'
+    beams_b:
+      value: 1.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      node_load:
+        value: 160.0
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_a:
+        value: 160.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_b:
+        value: 160.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear_a:
+        value: 80.0
+        unit: kN
+        rel_tol: 1.0e-06
+      middle_share:
+        value: 50.0
+        unit: percent
+        rel_tol: 1.0e-06
+      deflection:
+        value: 3.55555556
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-3407-V2
+  title: Square grid of five by five
+  kind: hand_calculation
+  source: Beam flexibilities by the unit-load method and one matrix equation for all crossings.
+  inputs:
+    span_a:
+      value: 12.0
+      unit: m
+    span_b:
+      value: 12.0
+      unit: m
+    load:
+      value: 9.0
+      unit: kPa
+    inertia_a:
+      value: 7200000000.0
+      unit: mm**4
+    modulus:
+      value: 30000.0
+      unit: MPa
+    beams_a:
+      value: 5.0
+      unit: '1'
+    beams_b:
+      value: 5.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      moment_a:
+        value: 195.434043
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_b:
+        value: 195.434043
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear_a:
+        value: 67.5287234
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_b:
+        value: 67.5287234
+        unit: kN
+        rel_tol: 1.0e-06
+      deflection:
+        value: 13.5648936
+        unit: mm
+        rel_tol: 1.0e-06
+      node_load:
+        value: 36.0
+        unit: kN
+        rel_tol: 1.0e-06
+      middle_share:
+        value: 50.0
+        unit: percent
+        rel_tol: 1.0e-06
+      spacing_a:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+      spacing_b:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+      single_moment:
+        value: 324.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-3407-V3
+  title: Longer in one direction
+  kind: hand_calculation
+  source: Beam flexibilities by the unit-load method and one matrix equation for all crossings.
+  inputs:
+    span_a:
+      value: 15.0
+      unit: m
+    span_b:
+      value: 12.0
+      unit: m
+    load:
+      value: 10.0
+      unit: kPa
+    inertia_a:
+      value: 9000000000.0
+      unit: mm**4
+    modulus:
+      value: 32500.0
+      unit: MPa
+    beams_a:
+      value: 4.0
+      unit: '1'
+    beams_b:
+      value: 5.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      moment_a:
+        value: 219.822311
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_b:
+        value: 371.190543
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear_a:
+        value: 75.2473116
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_b:
+        value: 119.598753
+        unit: kN
+        rel_tol: 1.0e-06
+      deflection:
+        value: 18.3444284
+        unit: mm
+        rel_tol: 1.0e-06
+      node_load:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-06
+      middle_share:
+        value: 16.5600444
+        unit: percent
+        rel_tol: 1.0e-06
+      spacing_a:
+        value: 2.4
+        unit: m
+        rel_tol: 1.0e-06
+      spacing_b:
+        value: 2.5
+        unit: m
+        rel_tol: 1.0e-06
+      single_moment:
+        value: 675.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-3407-V4
+  title: Different beams
+  kind: hand_calculation
+  source: Beam flexibilities by the unit-load method and one matrix equation for all crossings.
+  inputs:
+    span_a:
+      value: 10.0
+      unit: m
+    span_b:
+      value: 14.0
+      unit: m
+    load:
+      value: 8.5
+      unit: kPa
+    inertia_a:
+      value: 11000000000.0
+      unit: mm**4
+    modulus:
+      value: 30000.0
+      unit: MPa
+    beams_a:
+      value: 6.0
+      unit: '1'
+    beams_b:
+      value: 4.0
+      unit: '1'
+    inertia_b:
+      value: 6000000000.0
+      unit: mm**4
+  expect:
+    no_warnings: true
+    results:
+      moment_a:
+        value: 213.748567
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_b:
+        value: 52.9821017
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear_a:
+        value: 79.5286123
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_b:
+        value: 31.3064856
+        unit: kN
+        rel_tol: 1.0e-06
+      deflection:
+        value: 6.47187391
+        unit: mm
+        rel_tol: 1.0e-06
+      node_load:
+        value: 34.0
+        unit: kN
+        rel_tol: 1.0e-06
+      middle_share:
+        value: 105.428445
+        unit: percent
+        rel_tol: 1.0e-06
+      spacing_a:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+      spacing_b:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+      single_moment:
+        value: 212.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-3407-B1
+  title: One beam crosses many
+  kind: boundary
+  source: Beam flexibilities by the unit-load method and one matrix equation for all crossings.
+  inputs:
+    span_a:
+      value: 6.0
+      unit: m
+    span_b:
+      value: 18.0
+      unit: m
+    load:
+      value: 8.0
+      unit: kPa
+    inertia_a:
+      value: 5000000000.0
+      unit: mm**4
+    modulus:
+      value: 30000.0
+      unit: MPa
+    beams_a:
+      value: 8.0
+      unit: '1'
+    beams_b:
+      value: 2.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      moment_a:
+        value: 68.6260898
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_b:
+        value: 18.7886739
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear_a:
+        value: 42.3130449
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_b:
+        value: 17.394337
+        unit: kN
+        rel_tol: 1.0e-06
+      deflection:
+        value: 1.52502422
+        unit: mm
+        rel_tol: 1.0e-06
+      node_load:
+        value: 32.0
+        unit: kN
+        rel_tol: 1.0e-06
+      middle_share:
+        value: 107.228265
+        unit: percent
+        rel_tol: 1.0e-06
+      spacing_a:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+      spacing_b:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+      single_moment:
+        value: 72.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-3407-B2
+  title: Long panels
+  kind: boundary
+  source: Beam flexibilities by the unit-load method and one matrix equation for all crossings.
+  inputs:
+    span_a:
+      value: 12.0
+      unit: m
+    span_b:
+      value: 12.0
+      unit: m
+    load:
+      value: 9.0
+      unit: kPa
+    inertia_a:
+      value: 7200000000.0
+      unit: mm**4
+    modulus:
+      value: 30000.0
+      unit: MPa
+    beams_a:
+      value: 5.0
+      unit: '1'
+    beams_b:
+      value: 2.0
+      unit: '1'
+  expect:
+    warnings:
+    - uneven_panels
+    results:
+      moment_a:
+        value: 236.451805
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_b:
+        value: 203.171695
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear_a:
+        value: 77.1129512
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_b:
+        value: 86.3538992
+        unit: kN
+        rel_tol: 1.0e-06
+      deflection:
+        value: 14.5957904
+        unit: mm
+        rel_tol: 1.0e-06
+      node_load:
+        value: 72.0
+        unit: kN
+        rel_tol: 1.0e-06
+      middle_share:
+        value: 82.1013211
+        unit: percent
+        rel_tol: 1.0e-06
+      spacing_a:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+      spacing_b:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-06
+      single_moment:
+        value: 324.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-3407-R1
+  title: Too many beams
+  kind: reject
+  source: At most 20.
+  inputs:
+    span_a: &id001
+      value: 12.0
+      unit: m
+    span_b: &id002
+      value: 12.0
+      unit: m
+    load: &id003
+      value: 9.0
+      unit: kPa
+    inertia_a: &id004
+      value: 7200000000.0
+      unit: mm**4
+    modulus: &id005
+      value: 30000.0
+      unit: MPa
+    beams_a:
+      value: 25.0
+      unit: '1'
+    beams_b:
+      value: 5.0
+      unit: '1'
+  expect_error: out_of_scope
+- id: R-3407-R2
+  title: No beams in one direction
+  kind: reject
+  source: That is no grid.
+  inputs:
+    span_a: *id001
+    span_b: *id002
+    load: *id003
+    inertia_a: *id004
+    modulus: *id005
+    beams_a:
+      value: 5.0
+      unit: '1'
+    beams_b:
+      value: 0.0
+      unit: '1'
+  expect_error: out_of_scope

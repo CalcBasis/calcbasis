@@ -1,0 +1,13 @@
+---
+/** Parts of the strain over time. Slots: e0, ec, es. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="The strain jumps when the load comes on. Then creep and shrinkage add to it and slow down with time.">
+  <Defs />
+  <path d="M70 216 V24" stroke="#14232b" stroke-width="1.5" marker-end="url(#ah)" /><path d="M64 210 H404" stroke="#14232b" stroke-width="1.5" marker-end="url(#ah)" /><path d="M110 210 V160 H380 V210 Z" fill="#dfe5e7" /><path d="M110 160 C140 120 220 98 380 94 V160 Z" fill="#f3ddd3" /><path d="M110 160 C140 120 220 98 380 94 V52 C240 54 150 90 110 160 Z" fill="#cfe3ee" /><path d="M70 210 H110 V160 C150 90 240 54 380 52" stroke="#b93a0a" stroke-width="3" fill="none" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M110 160 H380 M110 160 C140 120 220 98 380 94" stroke-dasharray="6 4" /></g>
+  <text x="108" y="34" text-anchor="middle" font-size="13" fill="#3a4a52">strain</text><text x="396" y="230" text-anchor="middle" font-size="13" fill="#3a4a52">time</text><text x="212" y="190" text-anchor="middle" font-size="13" fill="#3a4a52">when loaded</text><text x="212" y="142" text-anchor="middle" font-size="13" fill="#3a4a52">creep</text><text x="300" y="82" text-anchor="middle" font-size="13" fill="#3a4a52">shrinkage</text><g class="sym"><Sym s={l.e0} x={326} y={190} /><Sym s={l.ec} x={326} y={132} /><Sym s={l.es} x={362} y={80} /></g>
+</svg>

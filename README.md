@@ -220,18 +220,18 @@ floating roof tanks, true vapour pressure and tank temperatures to AP-42 (June 2
 </details>
 
 <details>
-<summary><b>🪝 Cranes</b> · 150 open, more being added</summary>
+<summary><b>🪝 Cranes</b> · 173 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Crane duty and loads](https://calcbasis.com/calculations/mechanical/crane-loads/) | 18 |
-| [Crane strength and buckling](https://calcbasis.com/calculations/mechanical/crane-members/) | 18 |
-| [Crane girders and wheel loads](https://calcbasis.com/calculations/mechanical/crane-girders/) | 32 |
-| [Booms, jibs and ropes of cranes](https://calcbasis.com/calculations/mechanical/crane-booms/) | 35 |
+| [Crane duty and loads](https://calcbasis.com/calculations/mechanical/crane-loads/) | 27 |
+| [Crane strength and buckling](https://calcbasis.com/calculations/mechanical/crane-members/) | 22 |
+| [Crane girders and wheel loads](https://calcbasis.com/calculations/mechanical/crane-girders/) | 34 |
+| [Booms, jibs and ropes of cranes](https://calcbasis.com/calculations/mechanical/crane-booms/) | 37 |
 | [Tower crane masts and ties](https://calcbasis.com/calculations/mechanical/crane-towers/) | 20 |
-| [Crane stability and supports](https://calcbasis.com/calculations/mechanical/crane-stability/) | 27 |
+| [Crane stability and supports](https://calcbasis.com/calculations/mechanical/crane-stability/) | 33 |
 
 Group of a crane from its loads and lifts (ISO 4301-1), side forces from skewing, buffers and end stops, wind in service on
 the crane, its hook load, girders, frames and lattice towers with shielding (ISO 4302), wheel loads of bridge cranes,
@@ -269,6 +269,12 @@ Load cases and stability checks of IS 807, inertia of a luffing boom, stepped gi
 test loads (ISO 4310), used life of a hoist (ISO 12482-1) and corroded box girders.
 Earthquake forces (IS 807), wind on a whole crane from any direction (ISO 4302), bolted web splices, leg flanges, gantry braking,
 cast-in legs of tower cranes and beams with magnets.
+Loads, wind, permissible stresses and stability by the Japanese crane standard, hoisting factors, heel and trim and pedestals
+of ship cranes (Bureau Veritas NR526), and the tipping angle of mobile cranes (EN 13000).
+Hoisting, release and rail step factors (ISO 8686-1), collision of a rigid mast, turning a ship block with two trolleys,
+jib stresses of harbor cranes, tower cranes during erection (EN 14439), and mobile cranes on a slope with their tipping curve.
+Side forces of each wheel in skewing, gusts over the height (EN 13000), strength and buckling of ship cranes (BV NR526),
+semi-gantry frames, overall buckling of lattice masts, rail skates, and strain gauge tests of booms (SAE J1063).
 
 </details>
 
@@ -375,21 +381,51 @@ GB 55003-2021.
 </details>
 
 <details>
-<summary><b>🏢 Concrete structures</b> · 17 open, more being added</summary>
+<summary><b>🏢 Concrete structures</b> · 450 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Analysis of concrete beams and frames](https://calcbasis.com/calculations/mechanical/concrete-analysis/) | 1 |
-| [Concrete beams in bending](https://calcbasis.com/calculations/mechanical/concrete-bending/) | 5 |
-| [Concrete beams in shear](https://calcbasis.com/calculations/mechanical/concrete-shear/) | 4 |
-| [Concrete beams in torsion](https://calcbasis.com/calculations/mechanical/concrete-torsion/) | 4 |
-| [Cracks and deflection of concrete beams](https://calcbasis.com/calculations/mechanical/concrete-cracks/) | 3 |
+| [Strength, creep and shrinkage of concrete](https://calcbasis.com/calculations/mechanical/concrete-material/) | 12 |
+| [Prestressed concrete](https://calcbasis.com/calculations/mechanical/concrete-prestress/) | 49 |
+| [Tall concrete buildings](https://calcbasis.com/calculations/mechanical/concrete-tall/) | 16 |
+| [Precast and topped concrete](https://calcbasis.com/calculations/mechanical/concrete-precast/) | 21 |
+| [Concrete mix, durability and strength tests](https://calcbasis.com/calculations/mechanical/concrete-mix/) | 11 |
+| [Strengthening of concrete members](https://calcbasis.com/calculations/mechanical/concrete-strengthening/) | 21 |
+| [Concrete tank walls](https://calcbasis.com/calculations/mechanical/concrete-tanks/) | 7 |
+| [Concrete shells and silos](https://calcbasis.com/calculations/mechanical/concrete-shells/) | 16 |
+| [Formwork and shoring](https://calcbasis.com/calculations/mechanical/concrete-formwork/) | 5 |
+| [Concrete in a fire](https://calcbasis.com/calculations/mechanical/concrete-fire/) | 8 |
+| [Analysis of concrete beams and frames](https://calcbasis.com/calculations/mechanical/concrete-analysis/) | 20 |
+| [Concrete beams in bending](https://calcbasis.com/calculations/mechanical/concrete-bending/) | 21 |
+| [Concrete beams in shear](https://calcbasis.com/calculations/mechanical/concrete-shear/) | 19 |
+| [Concrete beams in torsion](https://calcbasis.com/calculations/mechanical/concrete-torsion/) | 10 |
+| [Cracks and deflection of concrete beams](https://calcbasis.com/calculations/mechanical/concrete-cracks/) | 13 |
+| [Concrete frames in earthquakes](https://calcbasis.com/calculations/mechanical/concrete-seismic/) | 26 |
+| [Concrete slabs](https://calcbasis.com/calculations/mechanical/concrete-slabs/) | 37 |
+| [Punching of concrete slabs](https://calcbasis.com/calculations/mechanical/concrete-punching/) | 14 |
+| [Concrete columns](https://calcbasis.com/calculations/mechanical/concrete-columns/) | 41 |
+| [Concrete walls and coupling beams](https://calcbasis.com/calculations/mechanical/concrete-walls/) | 50 |
+| [Concrete joints, corbels and bars](https://calcbasis.com/calculations/mechanical/concrete-joints/) | 33 |
 
-Reinforced concrete beams to GB/T 50010-2010 (2024 edition): the flange width of T-beams, bending of rectangular, T- and
+Reinforced concrete beams, slabs, columns and walls to GB/T 50010-2010 (2024 edition): the flange width of T-beams, bending of rectangular, T- and
 I-sections, the limit depth of the compressed zone, number and gaps of the bars, side bars, shear and stirrups, hanger
-steel, torsion alone and together with bending and shear, crack width, stiffness and long-term deflection.
+steel, torsion alone and together with bending and shear, crack width, stiffness and long-term deflection. Moment
+redistribution, deep beams, floor frequency, frame beams in earthquakes, slabs with their bars and yield lines, and
+punching with openings, shear steel and moments. Columns with ties or spirals, second-order moments, force with
+moment, tension members, shear, and the rules for frame columns in earthquakes.
+Shear walls to JGJ 3-2010 with force, moment, shear, sliding and buckling, their ends and spread bars, coupling beams,
+and the way frames and walls share a load.
+Joints of frames in earthquakes with their ties and bars, corbels, seismic anchorage and laps, bar areas, and other bars
+in place of planned ones.
+Beams, columns, walls, joints, corbels, strut-and-tie models, creep, shrinkage, anchorage and interfaces also to the Eurocodes, and beams, slabs,
+columns, walls and joints to the Indian standards.
+Prestressed concrete to GB/T 50010: losses, elongation, tendon profiles, transfer length, secondary moments, stresses,
+strength in bending and shear, anchors, cracks, deflection and a first estimate of the tendons.
+Two-way slabs by elastic theory, grids of beams, stairs, balconies, and punching to Eurocode 2 with and without shear steel.
+Checks of whole tall buildings to JGJ 3, topped beams and slabs, and precast members on the hook.
+Mix design and cube tests, strengthening with concrete, steel plates and carbon fibre, tank walls, thin shells and silos, formwork and shoring, and members in a fire.
 
 </details>
 
@@ -775,7 +811,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 3,438 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 3,894 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

@@ -1,0 +1,13 @@
+---
+/** Member that gets shorter under its prestress. Slots: sc, dl, r. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 230" role="img" aria-label="A prestressed member with its force at both ends. The dashed outline shows its first length; creep and shrinkage make it shorter, so the tendon goes slack a little.">
+  <Defs />
+  <rect x="70" y="70" width="290" height="90" fill="none" stroke="#14232b" stroke-width="1.5" stroke-dasharray="6 4" /><rect x="88" y="70" width="254" height="90" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M88 134 H342" stroke="#2f6f8f" stroke-width="3" fill="none" /><line x1="30" y1="134" x2="84" y2="134" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="400" y1="134" x2="346" y2="134" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="110" y1="100" x2="136" y2="100" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="150" y1="100" x2="176" y2="100" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="320" y1="100" x2="294" y2="100" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="280" y1="100" x2="254" y2="100" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M70 164 V194 M88 164 V194 M342 164 V194 M360 164 V194" /></g>
+  <g class="sym"><Sym s={l.sc} x={204} y={106} /><Sym s={l.dl} x={204} y={186} /><Sym s={l.r} x={204} y={152} /></g><text x="79" y="212" text-anchor="middle" font-size="13" fill="#3a4a52">shorter</text><text x="351" y="212" text-anchor="middle" font-size="13" fill="#3a4a52">shorter</text>
+</svg>

@@ -1,0 +1,396 @@
+calculation: mechanical/R-3510
+cases:
+- id: R-3510-V1
+  title: Opening of 600 by 800 mm
+  kind: hand_calculation
+  source: 'Statics: the pull of the cut bars is split in two; GB/T 50010-2010 (2024 edition), 8.3.1.'
+  inputs:
+    opening_length:
+      value: 600.0
+      unit: mm
+    opening_width:
+      value: 800.0
+      unit: mm
+    main_bars:
+      value: 565.0
+      unit: mm**2/m
+    bar_diameter:
+      value: 12.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+    cross_bars:
+      value: 335.0
+      unit: mm**2/m
+  expect:
+    no_warnings: true
+    results:
+      main_side_steel:
+        value: 226.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      main_side_count:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cross_side_steel:
+        value: 100.5
+        unit: mm**2
+        rel_tol: 1.0e-06
+      cross_side_count:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      anchorage:
+        value: 422.937063
+        unit: mm
+        rel_tol: 1.0e-06
+      main_bar_length:
+        value: 1445.87413
+        unit: mm
+        rel_tol: 1.0e-06
+      cross_bar_length:
+        value: 1645.87413
+        unit: mm
+        rel_tol: 1.0e-06
+      cut_main:
+        value: 452.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      cut_cross:
+        value: 201.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-3510-V2
+  title: Check of the strips
+  kind: hand_calculation
+  source: 'Statics: the pull of the cut bars is split in two; GB/T 50010-2010 (2024 edition), 8.3.1.'
+  inputs:
+    opening_length:
+      value: 800.0
+      unit: mm
+    opening_width:
+      value: 600.0
+      unit: mm
+    main_bars:
+      value: 785.0
+      unit: mm**2/m
+    bar_diameter:
+      value: 14.0
+      unit: mm
+    concrete: C35
+    steel: HRB400
+    cross_bars:
+      value: 393.0
+      unit: mm**2/m
+    load:
+      value: 12.0
+      unit: kPa
+    span:
+      value: 4.2
+      unit: m
+    strip_width:
+      value: 1000.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      main_side_steel:
+        value: 235.5
+        unit: mm**2
+        rel_tol: 1.0e-06
+      main_side_count:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cross_side_steel:
+        value: 157.2
+        unit: mm**2
+        rel_tol: 1.0e-06
+      cross_side_count:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      anchorage:
+        value: 449.426752
+        unit: mm
+        rel_tol: 1.0e-06
+      main_bar_length:
+        value: 1698.8535
+        unit: mm
+        rel_tol: 1.0e-06
+      cross_bar_length:
+        value: 1498.8535
+        unit: mm
+        rel_tol: 1.0e-06
+      cut_main:
+        value: 471.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      cut_cross:
+        value: 314.4
+        unit: mm**2
+        rel_tol: 1.0e-06
+      strip_moment:
+        value: 31.662
+        unit: kN*m
+        rel_tol: 1.0e-06
+      strip_growth:
+        value: 19.6598639
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-3510-V3
+  title: Old bars of 270 MPa, new HRB500
+  kind: hand_calculation
+  source: 'Statics: the pull of the cut bars is split in two; GB/T 50010-2010 (2024 edition), 8.3.1.'
+  inputs:
+    opening_length:
+      value: 500.0
+      unit: mm
+    opening_width:
+      value: 500.0
+      unit: mm
+    main_bars:
+      value: 1130.0
+      unit: mm**2/m
+    bar_diameter:
+      value: 12.0
+      unit: mm
+    concrete: C40
+    steel: HRB500
+    cross_bars:
+      value: 400.0
+      unit: mm**2/m
+    old_strength:
+      value: 270.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      main_side_steel:
+        value: 175.344828
+        unit: mm**2
+        rel_tol: 1.0e-06
+      main_side_count:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cross_side_steel:
+        value: 62.0689655
+        unit: mm**2
+        rel_tol: 1.0e-06
+      cross_side_count:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      anchorage:
+        value: 427.368421
+        unit: mm
+        rel_tol: 1.0e-06
+      main_bar_length:
+        value: 1354.73684
+        unit: mm
+        rel_tol: 1.0e-06
+      cross_bar_length:
+        value: 1354.73684
+        unit: mm
+        rel_tol: 1.0e-06
+      cut_main:
+        value: 350.689655
+        unit: mm**2
+        rel_tol: 1.0e-06
+      cut_cross:
+        value: 124.137931
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-3510-B1
+  title: Small opening, two bars at least
+  kind: boundary
+  source: 'Statics: the pull of the cut bars is split in two; GB/T 50010-2010 (2024 edition), 8.3.1.'
+  inputs:
+    opening_length:
+      value: 300.0
+      unit: mm
+    opening_width:
+      value: 300.0
+      unit: mm
+    main_bars:
+      value: 335.0
+      unit: mm**2/m
+    bar_diameter:
+      value: 10.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+  expect:
+    no_warnings: true
+    results:
+      main_side_steel:
+        value: 50.25
+        unit: mm**2
+        rel_tol: 1.0e-06
+      main_side_count:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cross_side_count:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      anchorage:
+        value: 352.447552
+        unit: mm
+        rel_tol: 1.0e-06
+      main_bar_length:
+        value: 1004.8951
+        unit: mm
+        rel_tol: 1.0e-06
+      cross_bar_length:
+        value: 1004.8951
+        unit: mm
+        rel_tol: 1.0e-06
+      cut_main:
+        value: 100.5
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-3510-B2
+  title: Large opening beside a narrow strip
+  kind: boundary
+  source: 'Statics: the pull of the cut bars is split in two; GB/T 50010-2010 (2024 edition), 8.3.1.'
+  inputs:
+    opening_length:
+      value: 1000.0
+      unit: mm
+    opening_width:
+      value: 2400.0
+      unit: mm
+    main_bars:
+      value: 565.0
+      unit: mm**2/m
+    bar_diameter:
+      value: 14.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+    cross_bars:
+      value: 335.0
+      unit: mm**2/m
+    load:
+      value: 10.0
+      unit: kPa
+    span:
+      value: 4.0
+      unit: m
+    strip_width:
+      value: 500.0
+      unit: mm
+  expect:
+    warnings:
+    - large_opening
+    - strip_too_narrow
+    results:
+      main_side_steel:
+        value: 678.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      main_side_count:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cross_side_steel:
+        value: 167.5
+        unit: mm**2
+        rel_tol: 1.0e-06
+      cross_side_count:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      anchorage:
+        value: 493.426573
+        unit: mm
+        rel_tol: 1.0e-06
+      main_bar_length:
+        value: 1986.85315
+        unit: mm
+        rel_tol: 1.0e-06
+      cross_bar_length:
+        value: 3386.85315
+        unit: mm
+        rel_tol: 1.0e-06
+      cut_main:
+        value: 1356.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      cut_cross:
+        value: 335.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      strip_moment:
+        value: 23.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      strip_growth:
+        value: 135.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-3510-R1
+  title: Opening longer than the span
+  kind: reject
+  source: This cannot be.
+  inputs:
+    opening_length:
+      value: 800.0
+      unit: mm
+    opening_width:
+      value: 600.0
+      unit: mm
+    main_bars:
+      value: 785.0
+      unit: mm**2/m
+    bar_diameter:
+      value: 14.0
+      unit: mm
+    concrete: C35
+    steel: HRB400
+    cross_bars:
+      value: 393.0
+      unit: mm**2/m
+    load:
+      value: 12.0
+      unit: kPa
+    span:
+      value: 0.7
+      unit: m
+    strip_width:
+      value: 1000.0
+      unit: mm
+  expect_error: invalid_value
+- id: R-3510-R2
+  title: Load without a span
+  kind: reject
+  source: The check needs all three values.
+  inputs:
+    opening_length:
+      value: 800.0
+      unit: mm
+    opening_width:
+      value: 600.0
+      unit: mm
+    main_bars:
+      value: 785.0
+      unit: mm**2/m
+    bar_diameter:
+      value: 14.0
+      unit: mm
+    concrete: C35
+    steel: HRB400
+    cross_bars:
+      value: 393.0
+      unit: mm**2/m
+    load:
+      value: 12.0
+      unit: kPa
+    strip_width:
+      value: 1000.0
+      unit: mm
+  expect_error: missing_input

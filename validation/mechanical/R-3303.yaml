@@ -1,0 +1,536 @@
+calculation: mechanical/R-3303
+cases:
+- id: R-3303-V1
+  title: Inner column, one moment
+  kind: cross_check
+  source: GB/T 50010, Appendix F; centre and moment section by cutting the perimeter into 2000 pieces for each side.
+  inputs:
+    force:
+      value: 500.0
+      unit: kN
+    column_width:
+      value: 500.0
+      unit: mm
+    thickness:
+      value: 250.0
+      unit: mm
+    effective_depth:
+      value: 220.0
+      unit: mm
+    concrete: C30
+    place: inner
+    column_depth:
+      value: 500.0
+      unit: mm
+    moment:
+      value: 60.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      equivalent_force:
+        value: 600.000006
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization:
+        value: 94.6023683
+        unit: percent
+        rel_tol: 1.0e-05
+      raise_factor:
+        value: 1.20000001
+        unit: '1'
+        rel_tol: 1.0e-05
+      share:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      inertia:
+        value: 54743036600.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      near_distance:
+        value: 360.0
+        unit: mm
+        rel_tol: 1.0e-06
+      far_distance:
+        value: 360.0
+        unit: mm
+        rel_tol: 1.0e-06
+      offset:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: R-3303-V2
+  title: Edge column, moment across the edge
+  kind: cross_check
+  source: GB/T 50010, Appendix F; centre and moment section by cutting the perimeter into 2000 pieces for each side.
+  inputs:
+    force:
+      value: 220.0
+      unit: kN
+    column_width:
+      value: 400.0
+      unit: mm
+    thickness:
+      value: 250.0
+      unit: mm
+    effective_depth:
+      value: 220.0
+      unit: mm
+    concrete: C35
+    place: edge
+    column_depth:
+      value: 600.0
+      unit: mm
+    moment:
+      value: 70.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      equivalent_force:
+        value: 282.878666
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization:
+        value: 57.3521435
+        unit: percent
+        rel_tol: 1.0e-05
+      raise_factor:
+        value: 1.28581212
+        unit: '1'
+        rel_tol: 1.0e-05
+      share:
+        value: 0.416370139
+        unit: '1'
+        rel_tol: 1.0e-06
+      inertia:
+        value: 25088856000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      near_distance:
+        value: 247.107843
+        unit: mm
+        rel_tol: 1.0e-06
+      far_distance:
+        value: 462.892157
+        unit: mm
+        rel_tol: 1.0e-06
+      offset:
+        value: 162.892157
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-3303-V3
+  title: Inner column, two moments
+  kind: cross_check
+  source: GB/T 50010, Appendix F; centre and moment section by cutting the perimeter into 2000 pieces for each side.
+  inputs:
+    force:
+      value: 600.0
+      unit: kN
+    column_width:
+      value: 500.0
+      unit: mm
+    thickness:
+      value: 280.0
+      unit: mm
+    effective_depth:
+      value: 245.0
+      unit: mm
+    concrete: C35
+    place: inner
+    column_depth:
+      value: 700.0
+      unit: mm
+    moment:
+      value: 80.0
+      unit: kN*m
+    cross_moment:
+      value: 40.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      equivalent_force:
+        value: 772.309384
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization:
+        value: 84.8615255
+        unit: percent
+        rel_tol: 1.0e-05
+      raise_factor:
+        value: 1.28718231
+        unit: '1'
+        rel_tol: 1.0e-05
+      share:
+        value: 0.42884508
+        unit: '1'
+        rel_tol: 1.0e-06
+      inertia:
+        value: 115959288000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      near_distance:
+        value: 472.5
+        unit: mm
+        rel_tol: 1.0e-06
+      far_distance:
+        value: 472.5
+        unit: mm
+        rel_tol: 1.0e-06
+      offset:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: R-3303-V4
+  title: Corner column, two moments
+  kind: cross_check
+  source: GB/T 50010, Appendix F; centre and moment section by cutting the perimeter into 2000 pieces for each side.
+  inputs:
+    force:
+      value: 110.0
+      unit: kN
+    column_width:
+      value: 500.0
+      unit: mm
+    thickness:
+      value: 250.0
+      unit: mm
+    effective_depth:
+      value: 220.0
+      unit: mm
+    concrete: C40
+    place: corner
+    column_depth:
+      value: 500.0
+      unit: mm
+    moment:
+      value: 35.0
+      unit: kN*m
+    cross_moment:
+      value: 30.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      equivalent_force:
+        value: 140.452462
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization:
+        value: 43.7172359
+        unit: percent
+        rel_tol: 1.0e-05
+      raise_factor:
+        value: 1.27684056
+        unit: '1'
+        rel_tol: 1.0e-05
+      share:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      inertia:
+        value: 10403294800.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      near_distance:
+        value: 152.5
+        unit: mm
+        rel_tol: 1.0e-06
+      far_distance:
+        value: 457.5
+        unit: mm
+        rel_tol: 1.0e-06
+      offset:
+        value: 207.5
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-3303-V5
+  title: Edge column, moment along the edge as well
+  kind: cross_check
+  source: GB/T 50010, Appendix F; centre and moment section by cutting the perimeter into 2000 pieces for each side.
+  inputs:
+    force:
+      value: 220.0
+      unit: kN
+    column_width:
+      value: 400.0
+      unit: mm
+    thickness:
+      value: 250.0
+      unit: mm
+    effective_depth:
+      value: 220.0
+      unit: mm
+    concrete: C35
+    place: edge
+    column_depth:
+      value: 600.0
+      unit: mm
+    moment:
+      value: 50.0
+      unit: kN*m
+    cross_moment:
+      value: 25.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      equivalent_force:
+        value: 284.889916
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization:
+        value: 57.7599138
+        unit: percent
+        rel_tol: 1.0e-05
+      raise_factor:
+        value: 1.29495416
+        unit: '1'
+        rel_tol: 1.0e-05
+      share:
+        value: 0.416370139
+        unit: '1'
+        rel_tol: 1.0e-06
+      inertia:
+        value: 25088856000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      near_distance:
+        value: 247.107843
+        unit: mm
+        rel_tol: 1.0e-06
+      far_distance:
+        value: 462.892157
+        unit: mm
+        rel_tol: 1.0e-06
+      offset:
+        value: 162.892157
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-3303-B1
+  title: Edge column without a moment
+  kind: boundary
+  source: GB/T 50010, Appendix F; centre and moment section by cutting the perimeter into 2000 pieces for each side. The force stands off the centre of the perimeter, so the outer side carries more.
+  inputs:
+    force:
+      value: 250.0
+      unit: kN
+    column_width:
+      value: 500.0
+      unit: mm
+    thickness:
+      value: 250.0
+      unit: mm
+    effective_depth:
+      value: 220.0
+      unit: mm
+    concrete: C30
+    place: edge
+    column_depth:
+      value: 500.0
+      unit: mm
+    moment:
+      value: 0.0
+      unit: kN*m
+  expect:
+    results:
+      equivalent_force:
+        value: 412.26305
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization:
+        value: 96.4974693
+        unit: percent
+        rel_tol: 1.0e-05
+      raise_factor:
+        value: 1.6490522
+        unit: '1'
+        rel_tol: 1.0e-05
+      share:
+        value: 0.380279695
+        unit: '1'
+        rel_tol: 1.0e-06
+      inertia:
+        value: 17589075400.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      near_distance:
+        value: 191.804124
+        unit: mm
+        rel_tol: 1.0e-06
+      far_distance:
+        value: 418.195876
+        unit: mm
+        rel_tol: 1.0e-06
+      offset:
+        value: 168.195876
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-3303-B2
+  title: Moment the other way
+  kind: boundary
+  source: GB/T 50010, Appendix F; centre and moment section by cutting the perimeter into 2000 pieces for each side. The result is the same as for the opposite sign.
+  inputs:
+    force:
+      value: 500.0
+      unit: kN
+    column_width:
+      value: 500.0
+      unit: mm
+    thickness:
+      value: 250.0
+      unit: mm
+    effective_depth:
+      value: 220.0
+      unit: mm
+    concrete: C30
+    place: inner
+    column_depth:
+      value: 500.0
+      unit: mm
+    moment:
+      value: -60.0
+      unit: kN*m
+  expect:
+    results:
+      equivalent_force:
+        value: 600.000006
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization:
+        value: 94.6023683
+        unit: percent
+        rel_tol: 1.0e-05
+      raise_factor:
+        value: 1.20000001
+        unit: '1'
+        rel_tol: 1.0e-05
+      share:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      inertia:
+        value: 54743036600.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      near_distance:
+        value: 360.0
+        unit: mm
+        rel_tol: 1.0e-06
+      far_distance:
+        value: 360.0
+        unit: mm
+        rel_tol: 1.0e-06
+      offset:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: R-3303-B3
+  title: Large moment
+  kind: boundary
+  source: GB/T 50010, Appendix F; centre and moment section by cutting the perimeter into 2000 pieces for each side.
+  inputs:
+    force:
+      value: 650.0
+      unit: kN
+    column_width:
+      value: 500.0
+      unit: mm
+    thickness:
+      value: 250.0
+      unit: mm
+    effective_depth:
+      value: 220.0
+      unit: mm
+    concrete: C30
+    place: inner
+    column_depth:
+      value: 500.0
+      unit: mm
+    moment:
+      value: 200.0
+      unit: kN*m
+  expect:
+    warnings:
+    - punching_exceeded
+    results:
+      equivalent_force:
+        value: 983.333354
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization:
+        value: 155.042772
+        unit: percent
+        rel_tol: 1.0e-05
+      raise_factor:
+        value: 1.51282054
+        unit: '1'
+        rel_tol: 1.0e-05
+      share:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      inertia:
+        value: 54743036600.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      near_distance:
+        value: 360.0
+        unit: mm
+        rel_tol: 1.0e-06
+      far_distance:
+        value: 360.0
+        unit: mm
+        rel_tol: 1.0e-06
+      offset:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: R-3303-R1
+  title: Effective depth above the thickness
+  kind: reject
+  source: h_0 must be below h.
+  inputs:
+    force:
+      value: 500.0
+      unit: kN
+    column_width:
+      value: 500.0
+      unit: mm
+    thickness:
+      value: 250.0
+      unit: mm
+    effective_depth:
+      value: 250.0
+      unit: mm
+    concrete: C30
+    place: inner
+    column_depth:
+      value: 500.0
+      unit: mm
+  expect_error: invalid_value
+- id: R-3303-R2
+  title: No force
+  kind: reject
+  source: The punching force must be above zero.
+  inputs:
+    force:
+      value: 0.0
+      unit: kN
+    column_width:
+      value: 500.0
+      unit: mm
+    thickness:
+      value: 250.0
+      unit: mm
+    effective_depth:
+      value: 220.0
+      unit: mm
+    concrete: C30
+    place: inner
+    column_depth:
+      value: 500.0
+      unit: mm
+  expect_error: out_of_scope

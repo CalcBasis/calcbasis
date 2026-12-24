@@ -1,0 +1,476 @@
+calculation: mechanical/R-9307
+cases:
+- id: R-9307-V1
+  title: Shell on a foundation
+  kind: hand_calculation
+  source: Held plate, and columns against the edge member as two springs. JGJ 22-2012, 3.7
+  inputs:
+    thickness:
+      value: 80.0
+      unit: mm
+    radius:
+      value: 25.0
+      unit: m
+    concrete_modulus:
+      value: 30.0
+      unit: GPa
+    summer_temperature:
+      value: 35.0
+      unit: degC
+    winter_temperature:
+      value: -10.0
+      unit: degC
+    outer_temperature:
+      value: 45.0
+      unit: degC
+    inner_temperature:
+      value: 25.0
+      unit: degC
+    support: foundation
+  expect:
+    no_warnings: true
+    results:
+      face_moment:
+        value: 3.33333333
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      face_stress:
+        value: 3.125
+        unit: MPa
+        rel_tol: 1.0e-06
+      edge_force:
+        value: 453.6
+        unit: kN/m
+        rel_tol: 1.0e-06
+      edge_stress:
+        value: 5.67
+        unit: MPa
+        rel_tol: 1.0e-06
+      edge_moment:
+        value: 10.4754433
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      edge_moment_stress:
+        value: 9.82072808
+        unit: MPa
+        rel_tol: 1.0e-06
+      hold_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      middle_change:
+        value: 27.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      face_difference:
+        value: 20.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      edge_length_c:
+        value: 1.07480231
+        unit: m
+        rel_tol: 1.0e-06
+      edge_zone:
+        value: 3.22440692
+        unit: m
+        rel_tol: 1.0e-06
+- id: R-9307-V2
+  title: Edge on a brick wall, hinged
+  kind: hand_calculation
+  source: Held plate, and columns against the edge member as two springs. JGJ 22-2012, 3.7
+  inputs:
+    thickness:
+      value: 80.0
+      unit: mm
+    radius:
+      value: 25.0
+      unit: m
+    concrete_modulus:
+      value: 30.0
+      unit: GPa
+    summer_temperature:
+      value: 35.0
+      unit: degC
+    winter_temperature:
+      value: -10.0
+      unit: degC
+    outer_temperature:
+      value: -10.0
+      unit: degC
+    inner_temperature:
+      value: 18.0
+      unit: degC
+    support: masonry
+    edge: hinged
+  expect:
+    no_warnings: true
+    results:
+      face_moment:
+        value: 4.66666667
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      face_stress:
+        value: 4.375
+        unit: MPa
+        rel_tol: 1.0e-06
+      edge_force:
+        value: 226.8
+        unit: kN/m
+        rel_tol: 1.0e-06
+      edge_stress:
+        value: 2.835
+        unit: MPa
+        rel_tol: 1.0e-06
+      edge_moment:
+        value: 1.74590721
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      edge_moment_stress:
+        value: 1.63678801
+        unit: MPa
+        rel_tol: 1.0e-06
+      hold_factor:
+        value: 0.35
+        unit: '1'
+        rel_tol: 1.0e-06
+      middle_change:
+        value: 27.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      face_difference:
+        value: -28.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      edge_length_c:
+        value: 1.07480231
+        unit: m
+        rel_tol: 1.0e-06
+      edge_zone:
+        value: 3.22440692
+        unit: m
+        rel_tol: 1.0e-06
+- id: R-9307-V3
+  title: Edge beam on columns
+  kind: hand_calculation
+  source: Held plate, and columns against the edge member as two springs. JGJ 22-2012, 3.7
+  inputs:
+    thickness:
+      value: 100.0
+      unit: mm
+    radius:
+      value: 30.0
+      unit: m
+    concrete_modulus:
+      value: 30.0
+      unit: GPa
+    summer_temperature:
+      value: 38.0
+      unit: degC
+    winter_temperature:
+      value: -5.0
+      unit: degC
+    outer_temperature:
+      value: 40.0
+      unit: degC
+    inner_temperature:
+      value: 28.0
+      unit: degC
+    support: columns_rectangle
+    edge_area:
+      value: 0.24
+      unit: m**2
+    column_inertia:
+      value: 2130000000.0
+      unit: mm**4
+    column_height:
+      value: 5.0
+      unit: m
+    edge_length:
+      value: 24.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      face_moment:
+        value: 3.125
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      face_stress:
+        value: 1.875
+        unit: MPa
+        rel_tol: 1.0e-06
+      edge_force:
+        value: 1.38131017
+        unit: kN/m
+        rel_tol: 1.0e-06
+      edge_stress:
+        value: 0.0138131017
+        unit: MPa
+        rel_tol: 1.0e-06
+      edge_moment:
+        value: 0.03987499
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      edge_moment_stress:
+        value: 0.023924994
+        unit: MPa
+        rel_tol: 1.0e-06
+      hold_factor:
+        value: 0.00178463846
+        unit: '1'
+        rel_tol: 1.0e-06
+      middle_change:
+        value: 25.8
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      face_difference:
+        value: 12.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      edge_length_c:
+        value: 1.31635861
+        unit: m
+        rel_tol: 1.0e-06
+      edge_zone:
+        value: 3.94907584
+        unit: m
+        rel_tol: 1.0e-06
+- id: R-9307-V4
+  title: Dome ring on columns
+  kind: hand_calculation
+  source: Held plate, and columns against the edge member as two springs. JGJ 22-2012, 3.7
+  inputs:
+    thickness:
+      value: 100.0
+      unit: mm
+    radius:
+      value: 30.0
+      unit: m
+    concrete_modulus:
+      value: 30.0
+      unit: GPa
+    summer_temperature:
+      value: 38.0
+      unit: degC
+    winter_temperature:
+      value: -5.0
+      unit: degC
+    outer_temperature:
+      value: 40.0
+      unit: degC
+    inner_temperature:
+      value: 28.0
+      unit: degC
+    support: columns_ring
+    edge_area:
+      value: 0.3
+      unit: m**2
+    column_inertia:
+      value: 5200000000.0
+      unit: mm**4
+    column_height:
+      value: 4.0
+      unit: m
+    ring_radius:
+      value: 15.0
+      unit: m
+    column_count: 16
+  expect:
+    no_warnings: true
+    results:
+      face_moment:
+        value: 3.125
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      face_stress:
+        value: 1.875
+        unit: MPa
+        rel_tol: 1.0e-06
+      edge_force:
+        value: 16.3087338
+        unit: kN/m
+        rel_tol: 1.0e-06
+      edge_stress:
+        value: 0.163087338
+        unit: MPa
+        rel_tol: 1.0e-06
+      edge_moment:
+        value: 0.470792594
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      edge_moment_stress:
+        value: 0.282475556
+        unit: MPa
+        rel_tol: 1.0e-06
+      hold_factor:
+        value: 0.0210707156
+        unit: '1'
+        rel_tol: 1.0e-06
+      middle_change:
+        value: 25.8
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      face_difference:
+        value: 12.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      edge_length_c:
+        value: 1.31635861
+        unit: m
+        rel_tol: 1.0e-06
+      edge_zone:
+        value: 3.94907584
+        unit: m
+        rel_tol: 1.0e-06
+- id: R-9307-B1
+  title: Edge that slides
+  kind: boundary
+  source: Held plate, and columns against the edge member as two springs. JGJ 22-2012, 3.7
+  inputs:
+    thickness:
+      value: 80.0
+      unit: mm
+    radius:
+      value: 25.0
+      unit: m
+    concrete_modulus:
+      value: 30.0
+      unit: GPa
+    summer_temperature:
+      value: 35.0
+      unit: degC
+    winter_temperature:
+      value: -10.0
+      unit: degC
+    outer_temperature:
+      value: 20.0
+      unit: degC
+    inner_temperature:
+      value: 20.0
+      unit: degC
+    support: sliding
+  expect:
+    no_warnings: true
+    results:
+      face_moment:
+        value: 0.0
+        unit: kN*m/m
+        abs_tol: 1.0e-09
+      face_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      edge_force:
+        value: 0.0
+        unit: kN/m
+        abs_tol: 1.0e-09
+      edge_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      edge_moment:
+        value: 0.0
+        unit: kN*m/m
+        abs_tol: 1.0e-09
+      edge_moment_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      hold_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      middle_change:
+        value: 27.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      face_difference:
+        value: 0.0
+        unit: delta_degC
+        abs_tol: 1.0e-09
+      edge_length_c:
+        value: 1.07480231
+        unit: m
+        rel_tol: 1.0e-06
+      edge_zone:
+        value: 3.22440692
+        unit: m
+        rel_tol: 1.0e-06
+- id: R-9307-R1
+  title: Columns without a height
+  kind: reject
+  source: The column data are needed.
+  inputs:
+    thickness: &id001
+      value: 100.0
+      unit: mm
+    radius: &id002
+      value: 30.0
+      unit: m
+    concrete_modulus: &id003
+      value: 30.0
+      unit: GPa
+    summer_temperature: &id004
+      value: 38.0
+      unit: degC
+    winter_temperature: &id005
+      value: -5.0
+      unit: degC
+    outer_temperature: &id006
+      value: 40.0
+      unit: degC
+    inner_temperature: &id007
+      value: 28.0
+      unit: degC
+    support: columns_ring
+    edge_area: &id008
+      value: 0.3
+      unit: m**2
+    column_inertia: &id009
+      value: 5200000000.0
+      unit: mm**4
+    ring_radius: &id010
+      value: 15.0
+      unit: m
+    column_count: 16
+  expect_error: missing_input
+- id: R-9307-R2
+  title: Ring on two columns
+  kind: reject
+  source: At least three.
+  inputs:
+    thickness: *id001
+    radius: *id002
+    concrete_modulus: *id003
+    summer_temperature: *id004
+    winter_temperature: *id005
+    outer_temperature: *id006
+    inner_temperature: *id007
+    support: columns_ring
+    edge_area: *id008
+    column_inertia: *id009
+    column_height: &id011
+      value: 4.0
+      unit: m
+    ring_radius: *id010
+    column_count: 2
+  expect_error: out_of_scope
+- id: R-9307-R3
+  title: Unknown support
+  kind: reject
+  source: Five choices.
+  inputs:
+    thickness: *id001
+    radius: *id002
+    concrete_modulus: *id003
+    summer_temperature: *id004
+    winter_temperature: *id005
+    outer_temperature: *id006
+    inner_temperature: *id007
+    support: rope
+    edge_area: *id008
+    column_inertia: *id009
+    column_height: *id011
+    ring_radius: *id010
+    column_count: 16
+  expect_error: invalid_value

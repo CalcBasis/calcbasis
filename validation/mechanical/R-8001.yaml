@@ -1,0 +1,814 @@
+calculation: mechanical/R-8001
+cases:
+- id: R-8001-V1
+  title: Beam of 250 by 600 mm with a topping of 150 mm
+  kind: hand_calculation
+  source: h_01 = 410, x_1 = 360·1256/(14.3·250) = 126.48 mm, M_1u = 360·1256·(410 − 63.24) = 156.79 kN·m.
+  inputs:
+    steel: HRB400
+    precast_concrete: C30
+    topping_concrete: C30
+    width:
+      value: 250.0
+      unit: mm
+    precast_depth:
+      value: 450.0
+      unit: mm
+    depth:
+      value: 600.0
+      unit: mm
+    bar_edge:
+      value: 40.0
+      unit: mm
+    bars:
+      value: 1256.0
+      unit: mm**2
+    first_dead:
+      value: 60.0
+      unit: kN*m
+    first_live:
+      value: 15.0
+      unit: kN*m
+    second_dead:
+      value: 25.0
+      unit: kN*m
+    second_live:
+      value: 50.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      first_strength:
+        value: 156.792
+        unit: kN*m
+        rel_tol: 0.0001
+      first_moment:
+        value: 100.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment:
+        value: 185.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      first_stress:
+        value: 133.922
+        unit: MPa
+        rel_tol: 0.0001
+      share_factor:
+        value: 0.875
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-8001-V2
+  title: Beam with a wide topping
+  kind: hand_calculation
+  source: Stress block summed over 400 000 strips; GB/T 50010, H.0.2 and H.0.7
+  inputs:
+    steel: HRB400
+    precast_concrete: C40
+    topping_concrete: C30
+    width:
+      value: 300.0
+      unit: mm
+    precast_depth:
+      value: 500.0
+      unit: mm
+    depth:
+      value: 650.0
+      unit: mm
+    bar_edge:
+      value: 45.0
+      unit: mm
+    bars:
+      value: 1964.0
+      unit: mm**2
+    first_dead:
+      value: 95.0
+      unit: kN*m
+    first_live:
+      value: 30.0
+      unit: kN*m
+    second_dead:
+      value: 40.0
+      unit: kN*m
+    second_live:
+      value: 110.0
+      unit: kN*m
+    flange_width:
+      value: 1200.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      first_moment:
+        value: 168.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      first_strength:
+        value: 278.0811
+        unit: kN*m
+        rel_tol: 3.0e-05
+      moment:
+        value: 340.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      strength:
+        value: 413.199987
+        unit: kN*m
+        rel_tol: 3.0e-05
+      first_stress:
+        value: 122.194448
+        unit: MPa
+        rel_tol: 1.0e-06
+      added_stress:
+        value: 81.2574474
+        unit: MPa
+        rel_tol: 1.0e-06
+      share_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_stress:
+        value: 203.451895
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_limit:
+        value: 324.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      first_utilization:
+        value: 60.593834
+        unit: percent
+        rel_tol: 3.0e-05
+      second_utilization:
+        value: 82.4056174
+        unit: percent
+        rel_tol: 3.0e-05
+      stress_utilization:
+        value: 62.7937948
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 82.4056174
+        unit: percent
+        rel_tol: 3.0e-05
+      first_depth:
+        value: 123.39267
+        unit: mm
+        rel_tol: 0.0001
+      second_depth:
+        value: 41.2027972
+        unit: mm
+        rel_tol: 0.0001
+- id: R-8001-V3
+  title: Slab strip of 1 m
+  kind: hand_calculation
+  source: Stress block summed over 400 000 strips; GB/T 50010, H.0.2 and H.0.7
+  inputs:
+    steel: HRB400
+    precast_concrete: C30
+    topping_concrete: C30
+    width:
+      value: 1000.0
+      unit: mm
+    precast_depth:
+      value: 60.0
+      unit: mm
+    depth:
+      value: 140.0
+      unit: mm
+    bar_edge:
+      value: 20.0
+      unit: mm
+    bars:
+      value: 565.0
+      unit: mm**2
+    first_dead:
+      value: 1.6
+      unit: kN*m
+    first_live:
+      value: 0.6
+      unit: kN*m
+    second_dead:
+      value: 1.2
+      unit: kN*m
+    second_live:
+      value: 3.0
+      unit: kN*m
+    quasi_factor:
+      value: 0.5
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      first_moment:
+        value: 2.98
+        unit: kN*m
+        rel_tol: 1.0e-06
+      first_strength:
+        value: 6.68943229
+        unit: kN*m
+        rel_tol: 3.0e-05
+      moment:
+        value: 8.14
+        unit: kN*m
+        rel_tol: 1.0e-06
+      strength:
+        value: 22.961251
+        unit: kN*m
+        rel_tol: 3.0e-05
+      first_stress:
+        value: 81.3752416
+        unit: MPa
+        rel_tol: 1.0e-06
+      added_stress:
+        value: 45.7735734
+        unit: MPa
+        rel_tol: 1.0e-06
+      share_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_stress:
+        value: 127.148815
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_limit:
+        value: 324.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      first_utilization:
+        value: 44.547876
+        unit: percent
+        rel_tol: 3.0e-05
+      second_utilization:
+        value: 35.45103
+        unit: percent
+        rel_tol: 3.0e-05
+      stress_utilization:
+        value: 39.2434614
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 44.547876
+        unit: percent
+        rel_tol: 3.0e-05
+      first_depth:
+        value: 14.2237762
+        unit: mm
+        rel_tol: 0.0001
+      second_depth:
+        value: 14.2237762
+        unit: mm
+        rel_tol: 0.0001
+- id: R-8001-V4
+  title: HRB500 bars and C50 concrete
+  kind: hand_calculation
+  source: Stress block summed over 400 000 strips; GB/T 50010, H.0.2 and H.0.7
+  inputs:
+    steel: HRB500
+    precast_concrete: C50
+    topping_concrete: C35
+    width:
+      value: 300.0
+      unit: mm
+    precast_depth:
+      value: 550.0
+      unit: mm
+    depth:
+      value: 700.0
+      unit: mm
+    bar_edge:
+      value: 50.0
+      unit: mm
+    bars:
+      value: 2454.0
+      unit: mm**2
+    first_dead:
+      value: 120.0
+      unit: kN*m
+    first_live:
+      value: 40.0
+      unit: kN*m
+    second_dead:
+      value: 60.0
+      unit: kN*m
+    second_live:
+      value: 140.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      first_moment:
+        value: 216.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      first_strength:
+        value: 451.526369
+        unit: kN*m
+        rel_tol: 3.0e-05
+      moment:
+        value: 444.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      strength:
+        value: 580.141135
+        unit: kN*m
+        rel_tol: 3.0e-05
+      first_stress:
+        value: 112.413231
+        unit: MPa
+        rel_tol: 1.0e-06
+      added_stress:
+        value: 83.5893256
+        unit: MPa
+        rel_tol: 1.0e-06
+      share_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_stress:
+        value: 196.002557
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_limit:
+        value: 391.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      first_utilization:
+        value: 47.8377376
+        unit: percent
+        rel_tol: 3.0e-05
+      second_utilization:
+        value: 76.5331009
+        unit: percent
+        rel_tol: 3.0e-05
+      stress_utilization:
+        value: 50.06451
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 76.5331009
+        unit: percent
+        rel_tol: 3.0e-05
+      first_depth:
+        value: 154.038961
+        unit: mm
+        rel_tol: 0.0001
+      second_depth:
+        value: 213.071856
+        unit: mm
+        rel_tol: 0.0001
+- id: R-8001-B1
+  title: 'Small first moment: factor 1'
+  kind: boundary
+  source: Stress block summed over 400 000 strips; GB/T 50010, H.0.2 and H.0.7
+  inputs:
+    steel: HRB400
+    precast_concrete: C40
+    topping_concrete: C30
+    width:
+      value: 300.0
+      unit: mm
+    precast_depth:
+      value: 500.0
+      unit: mm
+    depth:
+      value: 650.0
+      unit: mm
+    bar_edge:
+      value: 45.0
+      unit: mm
+    bars:
+      value: 1964.0
+      unit: mm**2
+    first_dead:
+      value: 40.0
+      unit: kN*m
+    first_live:
+      value: 10.0
+      unit: kN*m
+    second_dead:
+      value: 60.0
+      unit: kN*m
+    second_live:
+      value: 120.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      first_moment:
+        value: 67.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      first_strength:
+        value: 278.0811
+        unit: kN*m
+        rel_tol: 3.0e-05
+      moment:
+        value: 310.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      strength:
+        value: 369.49432
+        unit: kN*m
+        rel_tol: 3.0e-05
+      first_stress:
+        value: 51.4502937
+        unit: MPa
+        rel_tol: 1.0e-06
+      added_stress:
+        value: 104.473861
+        unit: MPa
+        rel_tol: 1.0e-06
+      share_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_stress:
+        value: 155.924155
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_limit:
+        value: 324.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      first_utilization:
+        value: 24.0936907
+        unit: percent
+        rel_tol: 3.0e-05
+      second_utilization:
+        value: 83.898448
+        unit: percent
+        rel_tol: 3.0e-05
+      stress_utilization:
+        value: 48.1247391
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 83.898448
+        unit: percent
+        rel_tol: 3.0e-05
+      first_depth:
+        value: 123.39267
+        unit: mm
+        rel_tol: 0.0001
+      second_depth:
+        value: 164.811189
+        unit: mm
+        rel_tol: 0.0001
+- id: R-8001-B2
+  title: Precast part too weak
+  kind: boundary
+  source: Stress block summed over 400 000 strips; GB/T 50010, H.0.2 and H.0.7
+  inputs:
+    steel: HRB400
+    precast_concrete: C30
+    topping_concrete: C30
+    width:
+      value: 250.0
+      unit: mm
+    precast_depth:
+      value: 400.0
+      unit: mm
+    depth:
+      value: 600.0
+      unit: mm
+    bar_edge:
+      value: 40.0
+      unit: mm
+    bars:
+      value: 1256.0
+      unit: mm**2
+    first_dead:
+      value: 85.0
+      unit: kN*m
+    first_live:
+      value: 30.0
+      unit: kN*m
+    second_dead:
+      value: 10.0
+      unit: kN*m
+    second_live:
+      value: 10.0
+      unit: kN*m
+  expect:
+    warnings:
+    - first_stage
+    results:
+      first_moment:
+        value: 155.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      first_strength:
+        value: 134.183112
+        unit: kN*m
+        rel_tol: 3.0e-05
+      moment:
+        value: 138.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      strength:
+        value: 224.615657
+        unit: kN*m
+        rel_tol: 3.0e-05
+      first_stress:
+        value: 216.076498
+        unit: MPa
+        rel_tol: 1.0e-06
+      added_stress:
+        value: 19.0655734
+        unit: MPa
+        rel_tol: 1.0e-06
+      share_factor:
+        value: 0.833333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_stress:
+        value: 235.142072
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_limit:
+        value: 324.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      first_utilization:
+        value: 115.886416
+        unit: percent
+        rel_tol: 3.0e-05
+      second_utilization:
+        value: 61.660884
+        unit: percent
+        rel_tol: 3.0e-05
+      stress_utilization:
+        value: 72.5747134
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 115.886416
+        unit: percent
+        rel_tol: 3.0e-05
+      first_depth:
+        value: 126.478322
+        unit: mm
+        rel_tol: 0.0001
+      second_depth:
+        value: 126.478322
+        unit: mm
+        rel_tol: 0.0001
+- id: R-8001-B3
+  title: Steel stress runs ahead
+  kind: boundary
+  source: Stress block summed over 400 000 strips; GB/T 50010, H.0.2 and H.0.7
+  inputs:
+    steel: HRB400
+    precast_concrete: C30
+    topping_concrete: C30
+    width:
+      value: 250.0
+      unit: mm
+    precast_depth:
+      value: 300.0
+      unit: mm
+    depth:
+      value: 600.0
+      unit: mm
+    bar_edge:
+      value: 40.0
+      unit: mm
+    bars:
+      value: 1256.0
+      unit: mm**2
+    first_dead:
+      value: 62.0
+      unit: kN*m
+    first_live:
+      value: 3.0
+      unit: kN*m
+    second_dead:
+      value: 45.0
+      unit: kN*m
+    second_live:
+      value: 95.0
+      unit: kN*m
+    quasi_factor:
+      value: 0.8
+      unit: '1'
+  expect:
+    warnings:
+    - steel_stress
+    results:
+      first_moment:
+        value: 85.1
+        unit: kN*m
+        rel_tol: 1.0e-06
+      first_strength:
+        value: 88.9674662
+        unit: kN*m
+        rel_tol: 3.0e-05
+      moment:
+        value: 281.6
+        unit: kN*m
+        rel_tol: 1.0e-06
+      strength:
+        value: 224.615657
+        unit: kN*m
+        rel_tol: 3.0e-05
+      first_stress:
+        value: 218.227486
+        unit: MPa
+        rel_tol: 1.0e-06
+      added_stress:
+        value: 148.302924
+        unit: MPa
+        rel_tol: 1.0e-06
+      share_factor:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_stress:
+        value: 366.53041
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_limit:
+        value: 324.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      first_utilization:
+        value: 95.6529433
+        unit: percent
+        rel_tol: 3.0e-05
+      second_utilization:
+        value: 125.369711
+        unit: percent
+        rel_tol: 3.0e-05
+      stress_utilization:
+        value: 113.12667
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 125.369711
+        unit: percent
+        rel_tol: 3.0e-05
+      first_depth:
+        value: 126.478322
+        unit: mm
+        rel_tol: 0.0001
+      second_depth:
+        value: 126.478322
+        unit: mm
+        rel_tol: 0.0001
+- id: R-8001-B4
+  title: Thin precast part and much steel
+  kind: boundary
+  source: Stress block summed over 400 000 strips; GB/T 50010, H.0.2 and H.0.7
+  inputs:
+    steel: HRB400
+    precast_concrete: C30
+    topping_concrete: C30
+    width:
+      value: 250.0
+      unit: mm
+    precast_depth:
+      value: 230.0
+      unit: mm
+    depth:
+      value: 600.0
+      unit: mm
+    bar_edge:
+      value: 40.0
+      unit: mm
+    bars:
+      value: 1964.0
+      unit: mm**2
+    first_dead:
+      value: 30.0
+      unit: kN*m
+    first_live:
+      value: 5.0
+      unit: kN*m
+    second_dead:
+      value: 45.0
+      unit: kN*m
+    second_live:
+      value: 60.0
+      unit: kN*m
+  expect:
+    warnings:
+    - thin_precast
+    - much_steel
+    results:
+      first_moment:
+        value: 46.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      first_strength:
+        value: 49.5152863
+        unit: kN*m
+        rel_tol: 3.0e-05
+      moment:
+        value: 187.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      strength:
+        value: 326.025633
+        unit: kN*m
+        rel_tol: 3.0e-05
+      first_stress:
+        value: 92.4074355
+        unit: MPa
+        rel_tol: 1.0e-06
+      added_stress:
+        value: 49.8766383
+        unit: MPa
+        rel_tol: 1.0e-06
+      share_factor:
+        value: 0.691666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_stress:
+        value: 142.284074
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_limit:
+        value: 324.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      first_utilization:
+        value: 93.9103931
+        unit: percent
+        rel_tol: 3.0e-05
+      second_utilization:
+        value: 57.5108154
+        unit: percent
+        rel_tol: 3.0e-05
+      stress_utilization:
+        value: 43.9148376
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 93.9103931
+        unit: percent
+        rel_tol: 3.0e-05
+      first_depth:
+        value: 98.3529412
+        unit: mm
+        rel_tol: 0.0001
+      second_depth:
+        value: 197.773427
+        unit: mm
+        rel_tol: 0.0001
+- id: R-8001-R1
+  title: Precast part as deep as the whole
+  kind: reject
+  source: There is no topping.
+  inputs:
+    steel: HRB400
+    precast_concrete: C30
+    topping_concrete: C30
+    width: &id001
+      value: 250.0
+      unit: mm
+    precast_depth: &id002
+      value: 450.0
+      unit: mm
+    depth:
+      value: 450.0
+      unit: mm
+    bar_edge: &id003
+      value: 40.0
+      unit: mm
+    bars:
+      value: 1256.0
+      unit: mm**2
+    first_dead: &id004
+      value: 60.0
+      unit: kN*m
+    first_live: &id005
+      value: 15.0
+      unit: kN*m
+    second_dead: &id006
+      value: 25.0
+      unit: kN*m
+    second_live: &id007
+      value: 50.0
+      unit: kN*m
+  expect_error: invalid_value
+- id: R-8001-R2
+  title: No steel
+  kind: reject
+  source: It is needed.
+  inputs:
+    steel: HRB400
+    precast_concrete: C30
+    topping_concrete: C30
+    width: *id001
+    precast_depth: *id002
+    depth:
+      value: 600.0
+      unit: mm
+    bar_edge: *id003
+    first_dead: *id004
+    first_live: *id005
+    second_dead: *id006
+    second_live: *id007
+  expect_error: missing_input

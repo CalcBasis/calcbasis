@@ -1,0 +1,511 @@
+calculation: mechanical/R-1404
+cases:
+- id: R-1404-V1
+  title: Beam with bars of class B
+  kind: hand_calculation
+  source: EN 1992-1-1, 5.5 (4), with k_2 = 1.25 up to C50/60. 0.44 + 1.25·0.28 = 0.79.
+  inputs:
+    elastic_moment:
+      value: 300.0
+      unit: kN*m
+    axis_ratio:
+      value: 0.28
+      unit: '1'
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    steel_class: B
+    design_moment:
+      value: 250.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      least_ratio:
+        value: 0.79
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_redistribution:
+        value: 21.0
+        unit: percent
+        rel_tol: 1.0e-06
+      least_moment:
+        value: 237.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      class_limit:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio:
+        value: 0.833333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      deepest_axis:
+        value: 0.314666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-1404-V2
+  title: Slab with mesh of class A
+  kind: hand_calculation
+  source: EN 1992-1-1, 5.5 (4), with k_2 = 1.25 up to C50/60.
+  inputs:
+    elastic_moment:
+      value: 40.0
+      unit: kN*m
+    axis_ratio:
+      value: 0.15
+      unit: '1'
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    steel_class: A
+    design_moment:
+      value: 34.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      least_ratio:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_redistribution:
+        value: 20.0
+        unit: percent
+        rel_tol: 1.0e-06
+      least_moment:
+        value: 32.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      class_limit:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+      deepest_axis:
+        value: 0.328
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-1404-V3
+  title: C70/85
+  kind: hand_calculation
+  source: EN 1992-1-1, 5.5 (4), (5.10b).
+  inputs:
+    elastic_moment:
+      value: 500.0
+      unit: kN*m
+    axis_ratio:
+      value: 0.2
+      unit: '1'
+    concrete_strength:
+      value: 70.0
+      unit: MPa
+    steel_class: C
+    design_moment:
+      value: 430.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      least_ratio:
+        value: 0.821777108
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_redistribution:
+        value: 17.8222892
+        unit: percent
+        rel_tol: 1.0e-06
+      least_moment:
+        value: 410.888554
+        unit: kN*m
+        rel_tol: 1.0e-06
+      class_limit:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio:
+        value: 0.86
+        unit: '1'
+        rel_tol: 1.0e-06
+      deepest_axis:
+        value: 0.227129877
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-1404-V4
+  title: Check of a hinge
+  kind: hand_calculation
+  source: 'EN 1992-1-1, 5.6.3: k_λ = √(λ/3).'
+  inputs:
+    elastic_moment:
+      value: 300.0
+      unit: kN*m
+    axis_ratio:
+      value: 0.2
+      unit: '1'
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    steel_class: B
+    design_moment:
+      value: 220.0
+      unit: kN*m
+    basic_rotation:
+      value: 12.0
+      unit: mrad
+    shear_slenderness:
+      value: 4.0
+      unit: '1'
+    rotation:
+      value: 9.0
+      unit: mrad
+  expect:
+    no_warnings: true
+    results:
+      least_ratio:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_redistribution:
+        value: 30.0
+        unit: percent
+        rel_tol: 1.0e-06
+      least_moment:
+        value: 210.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      class_limit:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio:
+        value: 0.733333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      deepest_axis:
+        value: 0.234666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_factor:
+        value: 1.15470054
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_rotation:
+        value: 13.8564065
+        unit: mrad
+        rel_tol: 1.0e-06
+      utilization:
+        value: 64.9519053
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-1404-B1
+  title: Limit of the class
+  kind: boundary
+  source: EN 1992-1-1, 5.5 (4), with k_2 = 1.25 up to C50/60. 0.44 + 1.25·0.208 = 0.7.
+  inputs:
+    elastic_moment:
+      value: 300.0
+      unit: kN*m
+    axis_ratio:
+      value: 0.208
+      unit: '1'
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    steel_class: C
+    design_moment:
+      value: 210.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      least_ratio:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_redistribution:
+        value: 30.0
+        unit: percent
+        rel_tol: 1.0e-06
+      least_moment:
+        value: 210.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      class_limit:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      deepest_axis:
+        value: 0.208
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-1404-B2
+  title: No redistribution left
+  kind: boundary
+  source: EN 1992-1-1, 5.5 (4), with k_2 = 1.25 up to C50/60. 0.44 + 1.25·0.448 = 1.0.
+  inputs:
+    elastic_moment:
+      value: 300.0
+      unit: kN*m
+    axis_ratio:
+      value: 0.448
+      unit: '1'
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    steel_class: B
+  expect:
+    warnings:
+    - no_redistribution
+    results:
+      least_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_redistribution:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      least_moment:
+        value: 300.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      class_limit:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-1404-B3
+  title: Neutral axis too deep
+  kind: boundary
+  source: EN 1992-1-1, 5.5 (4), with k_2 = 1.25 up to C50/60.
+  inputs:
+    elastic_moment:
+      value: 300.0
+      unit: kN*m
+    axis_ratio:
+      value: 0.5
+      unit: '1'
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    steel_class: B
+  expect:
+    warnings:
+    - no_redistribution
+    results:
+      least_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_redistribution:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      least_moment:
+        value: 300.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      class_limit:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-1404-B4
+  title: Too much redistribution
+  kind: boundary
+  source: EN 1992-1-1, 5.5 (4), with k_2 = 1.25 up to C50/60.
+  inputs:
+    elastic_moment:
+      value: 300.0
+      unit: kN*m
+    axis_ratio:
+      value: 0.3
+      unit: '1'
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    steel_class: B
+    design_moment:
+      value: 220.0
+      unit: kN*m
+  expect:
+    warnings:
+    - too_much_redistribution
+    results:
+      least_ratio:
+        value: 0.815
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_redistribution:
+        value: 18.5
+        unit: percent
+        rel_tol: 1.0e-06
+      least_moment:
+        value: 244.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      class_limit:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio:
+        value: 0.733333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      deepest_axis:
+        value: 0.234666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-1404-B5
+  title: Hinge that turns too far
+  kind: boundary
+  source: EN 1992-1-1, 5.6.3.
+  inputs:
+    elastic_moment:
+      value: 300.0
+      unit: kN*m
+    axis_ratio:
+      value: 0.2
+      unit: '1'
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    steel_class: B
+    basic_rotation:
+      value: 12.0
+      unit: mrad
+    shear_slenderness:
+      value: 3.0
+      unit: '1'
+    rotation:
+      value: 13.0
+      unit: mrad
+  expect:
+    warnings:
+    - rotation_too_large
+    results:
+      least_ratio:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_redistribution:
+        value: 30.0
+        unit: percent
+        rel_tol: 1.0e-06
+      least_moment:
+        value: 210.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      class_limit:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_rotation:
+        value: 12.0
+        unit: mrad
+        rel_tol: 1.0e-06
+      utilization:
+        value: 108.333333
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-1404-R1
+  title: Moment above the elastic one
+  kind: reject
+  source: Only the reduced moment is checked.
+  inputs:
+    elastic_moment: &id001
+      value: 300.0
+      unit: kN*m
+    axis_ratio: &id002
+      value: 0.2
+      unit: '1'
+    concrete_strength: &id003
+      value: 30.0
+      unit: MPa
+    steel_class: B
+    design_moment:
+      value: 310.0
+      unit: kN*m
+  expect_error: invalid_value
+- id: R-1404-R2
+  title: Hinge with bars of class A
+  kind: reject
+  source: 5.6.3 covers class B and C only.
+  inputs:
+    elastic_moment: *id001
+    axis_ratio: *id002
+    concrete_strength: *id003
+    steel_class: A
+    basic_rotation:
+      value: 10.0
+      unit: mrad
+    shear_slenderness:
+      value: 3.0
+      unit: '1'
+  expect_error: out_of_scope
+- id: R-1404-R3
+  title: Hinge with a deep neutral axis
+  kind: reject
+  source: x/d is at most 0.45.
+  inputs:
+    elastic_moment: *id001
+    axis_ratio:
+      value: 0.46
+      unit: '1'
+    concrete_strength: *id003
+    steel_class: B
+    basic_rotation:
+      value: 6.0
+      unit: mrad
+    shear_slenderness:
+      value: 3.0
+      unit: '1'
+  expect_error: out_of_scope
+- id: R-1404-R4
+  title: Rotation without its limit
+  kind: reject
+  source: basic_rotation is missing.
+  inputs:
+    elastic_moment: *id001
+    axis_ratio: *id002
+    concrete_strength: *id003
+    steel_class: B
+    rotation:
+      value: 5.0
+      unit: mrad
+  expect_error: missing_input
+- id: R-1404-R5
+  title: Basic rotation without the shear slenderness
+  kind: reject
+  source: Both belong together.
+  inputs:
+    elastic_moment: *id001
+    axis_ratio: *id002
+    concrete_strength: *id003
+    steel_class: B
+    basic_rotation:
+      value: 10.0
+      unit: mrad
+  expect_error: missing_input
+- id: R-1404-R6
+  title: Neutral axis outside the section
+  kind: reject
+  source: The ratio is below 1.
+  inputs:
+    elastic_moment: *id001
+    axis_ratio:
+      value: 1.2
+      unit: '1'
+    concrete_strength: *id003
+    steel_class: B
+  expect_error: invalid_value

@@ -1,0 +1,191 @@
+calculation: mechanical/K-1309
+cases:
+- id: K-1309-V1
+  title: Empty mast hits a stack
+  kind: cross_check
+  source: Load on the lifting wheels set to zero by a root search, in the script of this page.
+  inputs:
+    trolley_mass:
+      value: 18.0
+      unit: t
+    wheel_base:
+      value: 3.2
+      unit: m
+    load_depth:
+      value: 8.5
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      holding_moment:
+        value: 282.43152
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tilting_force:
+        value: 33.2272376
+        unit: kN
+        rel_tol: 1.0e-08
+      wheel_load:
+        value: 88.25985
+        unit: kN
+        rel_tol: 1.0e-06
+      deceleration:
+        value: 1.84595765
+        unit: m/s**2
+        rel_tol: 1.0e-08
+      design_force:
+        value: 33.2272376
+        unit: kN
+        rel_tol: 1.0e-08
+      mast_moment:
+        value: 282.43152
+        unit: kN*m
+        rel_tol: 1.0e-08
+- id: K-1309-V2
+  title: Load off the middle
+  kind: cross_check
+  source: Load on the lifting wheels set to zero by a root search, in the script of this page.
+  inputs:
+    trolley_mass:
+      value: 24.0
+      unit: t
+    load_mass:
+      value: 10.0
+      unit: t
+    wheel_base:
+      value: 4.0
+      unit: m
+    load_depth:
+      value: 6.0
+      unit: m
+    trolley_lever:
+      value: 1.8
+      unit: m
+    load_lever:
+      value: 2.3
+      unit: m
+    mast_top:
+      value: 1.2
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      holding_moment:
+        value: 649.20023
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tilting_force:
+        value: 108.200038
+        unit: kN
+        rel_tol: 1.0e-08
+      wheel_load:
+        value: 166.71305
+        unit: kN
+        rel_tol: 1.0e-06
+      deceleration:
+        value: 3.18235407
+        unit: m/s**2
+        rel_tol: 1.0e-08
+      design_force:
+        value: 108.200038
+        unit: kN
+        rel_tol: 1.0e-08
+      mast_moment:
+        value: 519.360184
+        unit: kN*m
+        rel_tol: 1.0e-08
+- id: K-1309-V3
+  title: Wheels slip first
+  kind: cross_check
+  source: Load on the lifting wheels set to zero by a root search, in the script of this page.
+  inputs:
+    trolley_mass:
+      value: 20.0
+      unit: t
+    load_mass:
+      value: 5.0
+      unit: t
+    wheel_base:
+      value: 4.0
+      unit: m
+    load_depth:
+      value: 4.0
+      unit: m
+    friction:
+      value: 0.2
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      holding_moment:
+        value: 490.3325
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tilting_force:
+        value: 122.583125
+        unit: kN
+        rel_tol: 1.0e-08
+      wheel_load:
+        value: 122.583125
+        unit: kN
+        rel_tol: 1.0e-06
+      deceleration:
+        value: 4.903325
+        unit: m/s**2
+        rel_tol: 1.0e-08
+      design_force:
+        value: 49.03325
+        unit: kN
+        rel_tol: 1.0e-08
+      mast_moment:
+        value: 196.133
+        unit: kN*m
+        rel_tol: 1.0e-08
+      grip_force:
+        value: 49.03325
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-1309-B1
+  title: Depth equal to half the wheel base
+  kind: boundary
+  source: The force is equal to the weight.
+  inputs:
+    trolley_mass:
+      value: 10.0
+      unit: t
+    wheel_base:
+      value: 4.0
+      unit: m
+    load_depth:
+      value: 2.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      design_force:
+        value: 98.0665
+        unit: kN
+        rel_tol: 1.0e-06
+      wheel_load:
+        value: 49.03325
+        unit: kN
+        rel_tol: 1.0e-06
+      deceleration:
+        value: 9.80665
+        unit: m/s**2
+        rel_tol: 1.0e-06
+- id: K-1309-R1
+  title: Load at rail level
+  kind: reject
+  source: The point that hits must lie below the rails.
+  inputs:
+    trolley_mass:
+      value: 10.0
+      unit: t
+    wheel_base:
+      value: 4.0
+      unit: m
+    load_depth:
+      value: 0.0
+      unit: m
+  expect_error: out_of_scope

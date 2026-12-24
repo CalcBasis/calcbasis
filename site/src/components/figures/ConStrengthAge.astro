@@ -1,0 +1,13 @@
+---
+/** Strength of concrete over its age. Slots: t, ft. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 260" role="img" aria-label="The strength grows fast in the first days, reaches its named value at 28 days and then grows slowly.">
+  <Defs />
+  <path d="M70 216 C84 130 130 104 210 88 C280 76 340 70 400 68" stroke="#b93a0a" stroke-width="3" fill="none" /><path d="M70 222 V30" stroke="#14232b" stroke-width="1.5" marker-end="url(#ah)" /><path d="M64 216 H412" stroke="#14232b" stroke-width="1.5" marker-end="url(#ah)" /><circle cx="124" cy="118" r="5" fill="#b93a0a" /><circle cx="210" cy="88" r="4" fill="#14232b" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M64 118 H124 V222 M210 88 V222" stroke-dasharray="6 4" /></g>
+  <g class="sym"><Sym s={l.t} x={118} y={244} /><Sym s={l.ft} x={14} y={124} /></g><text x="210" y="242" text-anchor="middle" font-size="13" fill="#3a4a52">28 days</text><text x="82" y="32" text-anchor="start" font-size="13" fill="#3a4a52">strength</text><text x="418" y="208" text-anchor="end" font-size="13" fill="#3a4a52">age</text>
+</svg>

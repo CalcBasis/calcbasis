@@ -1,0 +1,291 @@
+calculation: mechanical/R-1002
+cases:
+- id: R-1002-V1
+  title: C30 at half of the peak strain
+  kind: cross_check
+  source: Curve integrated in 200 000 steps for its area and centre; 14.3·0.75 = 10.725 MPa.
+  inputs:
+    concrete: C30
+    steel: HRB400
+    concrete_strain:
+      value: 0.001
+      unit: '1'
+    steel_strain:
+      value: 0.0015
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      peak_strain:
+        value: 0.002
+        unit: '1'
+        rel_tol: 1.0e-06
+      ultimate_strain:
+        value: 0.0033
+        unit: '1'
+        rel_tol: 1.0e-06
+      power:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      alpha_1:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      beta_1:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      curve_area:
+        value: 0.797979798
+        unit: '1'
+        rel_tol: 1.0e-06
+      curve_centre:
+        value: 0.411775988
+        unit: '1'
+        rel_tol: 1.0e-06
+      block_error:
+        value: 0.253164557
+        unit: percent
+        rel_tol: 1.0e-05
+      concrete_stress:
+        value: 10.725
+        unit: MPa
+        rel_tol: 1.0e-06
+      steel_stress:
+        value: 300.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-1002-V2
+  title: C80 on the rising part
+  kind: cross_check
+  source: Exponent 1.5, strains 0.00215 and 0.003; curve integrated numerically.
+  inputs:
+    concrete: C80
+    steel: HRB500
+    concrete_strain:
+      value: 0.0015
+      unit: '1'
+    steel_strain:
+      value: 0.004
+      unit: '1'
+  expect:
+    results:
+      peak_strain:
+        value: 0.00215
+        unit: '1'
+        rel_tol: 1.0e-06
+      ultimate_strain:
+        value: 0.003
+        unit: '1'
+        rel_tol: 1.0e-06
+      power:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      alpha_1:
+        value: 0.94
+        unit: '1'
+        rel_tol: 1.0e-06
+      beta_1:
+        value: 0.74
+        unit: '1'
+        rel_tol: 1.0e-06
+      curve_area:
+        value: 0.713333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      curve_centre:
+        value: 0.381352915
+        unit: '1'
+        rel_tol: 1.0e-06
+      block_error:
+        value: -2.48598131
+        unit: percent
+        rel_tol: 1.0e-05
+      concrete_stress:
+        value: 29.9323026
+        unit: MPa
+        rel_tol: 1.0e-06
+      steel_stress:
+        value: 435.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-1002-V3
+  title: C60 on the flat part
+  kind: cross_check
+  source: Curve integrated numerically; above ε_0 the stress is f_c.
+  inputs:
+    concrete: C60
+    steel: HPB300
+    concrete_strain:
+      value: 0.0028
+      unit: '1'
+    steel_strain:
+      value: 0.0012
+      unit: '1'
+  expect:
+    results:
+      peak_strain:
+        value: 0.00205
+        unit: '1'
+        rel_tol: 1.0e-06
+      ultimate_strain:
+        value: 0.0032
+        unit: '1'
+        rel_tol: 1.0e-06
+      power:
+        value: 1.83333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      alpha_1:
+        value: 0.98
+        unit: '1'
+        rel_tol: 1.0e-06
+      beta_1:
+        value: 0.78
+        unit: '1'
+        rel_tol: 1.0e-06
+      curve_area:
+        value: 0.773897059
+        unit: '1'
+        rel_tol: 1.0e-06
+      curve_centre:
+        value: 0.402745146
+        unit: '1'
+        rel_tol: 1.0e-06
+      block_error:
+        value: -1.2271734
+        unit: percent
+        rel_tol: 1.0e-05
+      concrete_stress:
+        value: 27.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      steel_stress:
+        value: 252.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-1002-B1
+  title: At the ultimate strain and the strain limit of the bars
+  kind: boundary
+  source: 0.0033 and 0.01 are still allowed.
+  inputs:
+    concrete: C25
+    steel: HRB400
+    concrete_strain:
+      value: 0.0033
+      unit: '1'
+    steel_strain:
+      value: 0.01
+      unit: '1'
+  expect:
+    results:
+      peak_strain:
+        value: 0.002
+        unit: '1'
+        rel_tol: 1.0e-06
+      ultimate_strain:
+        value: 0.0033
+        unit: '1'
+        rel_tol: 1.0e-06
+      power:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      alpha_1:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      beta_1:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      curve_area:
+        value: 0.797979798
+        unit: '1'
+        rel_tol: 1.0e-06
+      curve_centre:
+        value: 0.411775988
+        unit: '1'
+        rel_tol: 1.0e-06
+      block_error:
+        value: 0.253164557
+        unit: percent
+        rel_tol: 1.0e-05
+      concrete_stress:
+        value: 11.9
+        unit: MPa
+        rel_tol: 1.0e-06
+      steel_stress:
+        value: 360.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-1002-B2
+  title: At zero strain of the bar and at the peak strain
+  kind: boundary
+  source: The curve reaches f_c at 0.002.
+  inputs:
+    concrete: C40
+    steel: HRB400
+    concrete_strain:
+      value: 0.002
+      unit: '1'
+  expect:
+    results:
+      peak_strain:
+        value: 0.002
+        unit: '1'
+        rel_tol: 1.0e-06
+      ultimate_strain:
+        value: 0.0033
+        unit: '1'
+        rel_tol: 1.0e-06
+      power:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      alpha_1:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      beta_1:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      curve_area:
+        value: 0.797979798
+        unit: '1'
+        rel_tol: 1.0e-06
+      curve_centre:
+        value: 0.411775988
+        unit: '1'
+        rel_tol: 1.0e-06
+      block_error:
+        value: 0.253164557
+        unit: percent
+        rel_tol: 1.0e-05
+      concrete_stress:
+        value: 19.1
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-1002-R1
+  title: Strain beyond crushing
+  kind: reject
+  source: C80 ends at 0.0030.
+  inputs:
+    concrete: C80
+    concrete_strain:
+      value: 0.0033
+      unit: '1'
+  expect_error: out_of_scope
+- id: R-1002-R2
+  title: Bar strained too far
+  kind: reject
+  source: The limit is 0.01.
+  inputs:
+    concrete: C30
+    steel_strain:
+      value: 0.012
+      unit: '1'
+  expect_error: out_of_scope

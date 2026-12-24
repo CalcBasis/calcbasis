@@ -1,0 +1,500 @@
+calculation: mechanical/R-6402
+cases:
+- id: R-6402-V1
+  title: Half of the bars of 25 mm
+  kind: hand_calculation
+  source: EN 1992-1-1, 8.7.2 to 8.7.4, by hand.
+  inputs:
+    bar_diameter:
+      value: 25.0
+      unit: mm
+    lap_length:
+      value: 1250.0
+      unit: mm
+    bar_gap:
+      value: 0.0
+      unit: mm
+    lap_gap:
+      value: 120.0
+      unit: mm
+    lapped_share:
+      value: 50.0
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      used_lap:
+        value: 1250.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_lap:
+        value: 375.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stagger_gap:
+        value: 375.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stagger_centres:
+        value: 1625.0
+        unit: mm
+        rel_tol: 1.0e-06
+      neighbour_gap:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+      share_limit:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      share_factor:
+        value: 1.41421356
+        unit: '1'
+        rel_tol: 1.0e-06
+      cross_steel:
+        value: 490.873852
+        unit: mm**2
+        rel_tol: 1.0e-06
+      end_zone:
+        value: 416.666667
+        unit: mm
+        rel_tol: 1.0e-06
+      closed_links:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      bars_each_end:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-6402-V2
+  title: All bars lap close together
+  kind: hand_calculation
+  source: EN 1992-1-1, 8.7.2 to 8.7.4, by hand.
+  inputs:
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    lap_length:
+      value: 1100.0
+      unit: mm
+    bar_gap:
+      value: 0.0
+      unit: mm
+    lap_gap:
+      value: 90.0
+      unit: mm
+    lapped_share:
+      value: 100.0
+      unit: percent
+    cross_diameter:
+      value: 12.0
+      unit: mm
+  expect:
+    warnings:
+    - links_needed
+    results:
+      used_lap:
+        value: 1100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_lap:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stagger_gap:
+        value: 330.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stagger_centres:
+        value: 1430.0
+        unit: mm
+        rel_tol: 1.0e-06
+      neighbour_gap:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+      share_limit:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      share_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      cross_steel:
+        value: 314.159265
+        unit: mm**2
+        rel_tol: 1.0e-06
+      end_zone:
+        value: 366.666667
+        unit: mm
+        rel_tol: 1.0e-06
+      closed_links:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bars_each_end:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-6402-V3
+  title: Bars in compression, apart
+  kind: hand_calculation
+  source: EN 1992-1-1, 8.7.2 to 8.7.4, by hand.
+  inputs:
+    bar_diameter:
+      value: 32.0
+      unit: mm
+    lap_length:
+      value: 1300.0
+      unit: mm
+    bar_gap:
+      value: 60.0
+      unit: mm
+    lap_gap:
+      value: 150.0
+      unit: mm
+    lapped_share:
+      value: 50.0
+      unit: percent
+    force: compression
+  expect:
+    no_warnings: true
+    results:
+      used_lap:
+        value: 1360.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_lap:
+        value: 480.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stagger_gap:
+        value: 408.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stagger_centres:
+        value: 1768.0
+        unit: mm
+        rel_tol: 1.0e-06
+      neighbour_gap:
+        value: 64.0
+        unit: mm
+        rel_tol: 1.0e-06
+      share_limit:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      share_factor:
+        value: 1.41421356
+        unit: '1'
+        rel_tol: 1.0e-06
+      cross_steel:
+        value: 804.247719
+        unit: mm**2
+        rel_tol: 1.0e-06
+      end_zone:
+        value: 453.333333
+        unit: mm
+        rel_tol: 1.0e-06
+      closed_links:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      bars_each_end:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      outer_bar:
+        value: 128.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-6402-V4
+  title: Thin bars
+  kind: hand_calculation
+  source: EN 1992-1-1, 8.7.2 to 8.7.4, by hand.
+  inputs:
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    lap_length:
+      value: 700.0
+      unit: mm
+    bar_gap:
+      value: 0.0
+      unit: mm
+    lap_gap:
+      value: 80.0
+      unit: mm
+    lapped_share:
+      value: 100.0
+      unit: percent
+  expect:
+    warnings:
+    - no_extra_cross_bars
+    results:
+      used_lap:
+        value: 700.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_lap:
+        value: 240.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stagger_gap:
+        value: 210.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stagger_centres:
+        value: 910.0
+        unit: mm
+        rel_tol: 1.0e-06
+      neighbour_gap:
+        value: 32.0
+        unit: mm
+        rel_tol: 1.0e-06
+      share_limit:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      share_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      cross_steel:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      end_zone:
+        value: 233.333333
+        unit: mm
+        rel_tol: 1.0e-06
+      closed_links:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: R-6402-B1
+  title: A quarter of bars of 20 mm
+  kind: boundary
+  source: EN 1992-1-1, 8.7.2 to 8.7.4, by hand.
+  inputs:
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    lap_length:
+      value: 800.0
+      unit: mm
+    bar_gap:
+      value: 50.0
+      unit: mm
+    lap_gap:
+      value: 200.0
+      unit: mm
+    lapped_share:
+      value: 25.0
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      used_lap:
+        value: 800.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_lap:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stagger_gap:
+        value: 240.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stagger_centres:
+        value: 1040.0
+        unit: mm
+        rel_tol: 1.0e-06
+      neighbour_gap:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+      share_limit:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      share_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cross_steel:
+        value: 314.159265
+        unit: mm**2
+        rel_tol: 1.0e-06
+      end_zone:
+        value: 266.666667
+        unit: mm
+        rel_tol: 1.0e-06
+      closed_links:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      bars_each_end:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-6402-B2
+  title: Two layers, too many laps, too close
+  kind: boundary
+  source: EN 1992-1-1, 8.7.2 to 8.7.4, by hand.
+  inputs:
+    bar_diameter:
+      value: 25.0
+      unit: mm
+    lap_length:
+      value: 1300.0
+      unit: mm
+    bar_gap:
+      value: 0.0
+      unit: mm
+    lap_gap:
+      value: 40.0
+      unit: mm
+    lapped_share:
+      value: 75.0
+      unit: percent
+    layers: more
+  expect:
+    warnings:
+    - links_needed
+    - too_many_laps
+    - laps_too_close
+    results:
+      used_lap:
+        value: 1300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_lap:
+        value: 375.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stagger_gap:
+        value: 390.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stagger_centres:
+        value: 1690.0
+        unit: mm
+        rel_tol: 1.0e-06
+      neighbour_gap:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+      share_limit:
+        value: 50.0
+        unit: percent
+        rel_tol: 1.0e-06
+      share_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      cross_steel:
+        value: 490.873852
+        unit: mm**2
+        rel_tol: 1.0e-06
+      end_zone:
+        value: 433.333333
+        unit: mm
+        rel_tol: 1.0e-06
+      closed_links:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bars_each_end:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-6402-B3
+  title: Lap too short
+  kind: boundary
+  source: EN 1992-1-1, 8.7.2 to 8.7.4, by hand.
+  inputs:
+    bar_diameter:
+      value: 12.0
+      unit: mm
+    lap_length:
+      value: 150.0
+      unit: mm
+    bar_gap:
+      value: 0.0
+      unit: mm
+    lap_gap:
+      value: 60.0
+      unit: mm
+    lapped_share:
+      value: 30.0
+      unit: percent
+  expect:
+    warnings:
+    - no_extra_cross_bars
+    - lap_too_short
+    results:
+      used_lap:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_lap:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stagger_gap:
+        value: 45.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stagger_centres:
+        value: 195.0
+        unit: mm
+        rel_tol: 1.0e-06
+      neighbour_gap:
+        value: 24.0
+        unit: mm
+        rel_tol: 1.0e-06
+      share_limit:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      share_factor:
+        value: 1.09544512
+        unit: '1'
+        rel_tol: 1.0e-06
+      cross_steel:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      end_zone:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+      closed_links:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: R-6402-R1
+  title: More than all bars
+  kind: reject
+  source: At most 100 %.
+  inputs:
+    bar_diameter:
+      value: 25.0
+      unit: mm
+    lap_length:
+      value: 1250.0
+      unit: mm
+    bar_gap:
+      value: 0.0
+      unit: mm
+    lap_gap:
+      value: 120.0
+      unit: mm
+    lapped_share:
+      value: 120.0
+      unit: percent
+  expect_error: out_of_scope

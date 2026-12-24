@@ -1,0 +1,523 @@
+calculation: mechanical/R-6405
+cases:
+- id: R-6405-V1
+  title: Beam bars in an edge joint, grade two
+  kind: hand_calculation
+  source: 'Lengths by hand from GB/T 50010, 8.3.1 and 11.1.7, and JGJ 256-2011, 3.1.2, 4.1.1 to 4.2.1. Head: a circle with 5.5 or 10 times the area of the bar.'
+  inputs:
+    bar_diameter:
+      value: 25.0
+      unit: mm
+    cover:
+      value: 60.0
+      unit: mm
+    use: general
+    steel: HRB400
+    concrete: C40
+    clear_spacing:
+      value: 50.0
+      unit: mm
+    length:
+      value: 450.0
+      unit: mm
+    head_diameter_given:
+      value: 60.0
+      unit: mm
+    seismic_grade: two
+  expect:
+    warnings: &id001
+    - cross_bars
+    results:
+      bearing_area:
+        value: 2208.93233
+        unit: mm**2
+        rel_tol: 1.0e-06
+      head_diameter:
+        value: 58.630197
+        unit: mm
+        rel_tol: 1.0e-06
+      head_thickness:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_cover:
+        value: 37.5
+        unit: mm
+        rel_tol: 1.0e-06
+      least_spacing:
+        value: 37.5
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_length:
+        value: 338.947368
+        unit: mm
+        rel_tol: 1.0e-06
+      basic_length:
+        value: 736.842105
+        unit: mm
+        rel_tol: 1.0e-06
+      seismic_basic:
+        value: 847.368421
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_diameter:
+        value: 6.25
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 75.3216374
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-6405-V2
+  title: Column bars in the top joint, grade one
+  kind: hand_calculation
+  source: 'Lengths by hand from GB/T 50010, 8.3.1 and 11.1.7, and JGJ 256-2011, 3.1.2, 4.1.1 to 4.2.1. Head: a circle with 5.5 or 10 times the area of the bar.'
+  inputs:
+    bar_diameter:
+      value: 28.0
+      unit: mm
+    cover:
+      value: 50.0
+      unit: mm
+    use: column_top
+    steel: HRB500
+    concrete: C50
+    seismic_grade: one
+  expect:
+    warnings: *id001
+    results:
+      bearing_area:
+        value: 2770.88472
+        unit: mm**2
+        rel_tol: 1.0e-06
+      head_diameter:
+        value: 65.6658206
+        unit: mm
+        rel_tol: 1.0e-06
+      head_thickness:
+        value: 28.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_cover:
+        value: 42.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_spacing:
+        value: 42.0
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_length:
+        value: 518.777778
+        unit: mm
+        rel_tol: 1.0e-06
+      basic_length:
+        value: 902.222222
+        unit: mm
+        rel_tol: 1.0e-06
+      seismic_basic:
+        value: 1037.55556
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_diameter:
+        value: 7.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-6405-V3
+  title: Force without change of sign
+  kind: hand_calculation
+  source: 'Lengths by hand from GB/T 50010, 8.3.1 and 11.1.7, and JGJ 256-2011, 3.1.2, 4.1.1 to 4.2.1. Head: a circle with 5.5 or 10 times the area of the bar.'
+  inputs:
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    cover:
+      value: 110.0
+      unit: mm
+    use: static_low
+    steel: HRB400
+    concrete: C35
+    length:
+      value: 200.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      bearing_area:
+        value: 1413.71669
+        unit: mm**2
+        rel_tol: 1.0e-06
+      head_diameter:
+        value: 46.9041576
+        unit: mm
+        rel_tol: 1.0e-06
+      head_thickness:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_cover:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_spacing:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_length:
+        value: 192.611465
+        unit: mm
+        rel_tol: 1.0e-06
+      basic_length:
+        value: 642.038217
+        unit: mm
+        rel_tol: 1.0e-06
+      seismic_basic:
+        value: 642.038217
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_diameter:
+        value: 5.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 96.3057325
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-6405-V4
+  title: End support of a simple beam
+  kind: hand_calculation
+  source: 'Lengths by hand from GB/T 50010, 8.3.1 and 11.1.7, and JGJ 256-2011, 3.1.2, 4.1.1 to 4.2.1. Head: a circle with 5.5 or 10 times the area of the bar.'
+  inputs:
+    bar_diameter:
+      value: 25.0
+      unit: mm
+    cover:
+      value: 40.0
+      unit: mm
+    use: beam_support
+    steel: HRB500
+    concrete: C40
+  expect:
+    warnings: *id001
+    results:
+      bearing_area:
+        value: 2208.93233
+        unit: mm**2
+        rel_tol: 1.0e-06
+      head_diameter:
+        value: 58.630197
+        unit: mm
+        rel_tol: 1.0e-06
+      head_thickness:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_cover:
+        value: 37.5
+        unit: mm
+        rel_tol: 1.0e-06
+      least_spacing:
+        value: 37.5
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_length:
+        value: 175.0
+        unit: mm
+        rel_tol: 1.0e-06
+      basic_length:
+        value: 890.350877
+        unit: mm
+        rel_tol: 1.0e-06
+      seismic_basic:
+        value: 890.350877
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_diameter:
+        value: 6.25
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-6405-V5
+  title: Full head as shear steel
+  kind: hand_calculation
+  source: 'Lengths by hand from GB/T 50010, 8.3.1 and 11.1.7, and JGJ 256-2011, 3.1.2, 4.1.1 to 4.2.1. Head: a circle with 5.5 or 10 times the area of the bar.'
+  inputs:
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    cover:
+      value: 48.0
+      unit: mm
+    use: full_head
+    steel: HRB400
+    concrete: C30
+    clear_spacing:
+      value: 80.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      bearing_area:
+        value: 1809.55737
+        unit: mm**2
+        rel_tol: 1.0e-06
+      head_diameter:
+        value: 50.5964426
+        unit: mm
+        rel_tol: 1.0e-06
+      head_thickness:
+        value: 16.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_cover:
+        value: 48.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_spacing:
+        value: 80.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-6405-B1
+  title: Concrete of high strength counts as C60
+  kind: boundary
+  source: 'Lengths by hand from GB/T 50010, 8.3.1 and 11.1.7, and JGJ 256-2011, 3.1.2, 4.1.1 to 4.2.1. Head: a circle with 5.5 or 10 times the area of the bar.'
+  inputs:
+    bar_diameter:
+      value: 25.0
+      unit: mm
+    cover:
+      value: 130.0
+      unit: mm
+    use: general
+    steel: HRB400
+    concrete: C80
+    seismic_grade: three
+  expect:
+    no_warnings: true
+    results:
+      bearing_area:
+        value: 2208.93233
+        unit: mm**2
+        rel_tol: 1.0e-06
+      head_diameter:
+        value: 58.630197
+        unit: mm
+        rel_tol: 1.0e-06
+      head_thickness:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_cover:
+        value: 37.5
+        unit: mm
+        rel_tol: 1.0e-06
+      least_spacing:
+        value: 37.5
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_length:
+        value: 259.411765
+        unit: mm
+        rel_tol: 1.0e-06
+      basic_length:
+        value: 617.647059
+        unit: mm
+        rel_tol: 1.0e-06
+      seismic_basic:
+        value: 648.529412
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_diameter:
+        value: 6.25
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-6405-B2
+  title: Everything too small
+  kind: boundary
+  source: 'Lengths by hand from GB/T 50010, 8.3.1 and 11.1.7, and JGJ 256-2011, 3.1.2, 4.1.1 to 4.2.1. Head: a circle with 5.5 or 10 times the area of the bar.'
+  inputs:
+    bar_diameter:
+      value: 25.0
+      unit: mm
+    cover:
+      value: 30.0
+      unit: mm
+    use: deep_beam_support
+    steel: HRB500
+    concrete: C30
+    clear_spacing:
+      value: 30.0
+      unit: mm
+    length:
+      value: 200.0
+      unit: mm
+    head_diameter_given:
+      value: 50.0
+      unit: mm
+  expect:
+    warnings:
+    - cross_bars
+    - concrete_too_weak
+    - small_cover
+    - bars_too_close
+    - too_short
+    - small_head
+    results:
+      bearing_area:
+        value: 2208.93233
+        unit: mm**2
+        rel_tol: 1.0e-06
+      head_diameter:
+        value: 58.630197
+        unit: mm
+        rel_tol: 1.0e-06
+      head_thickness:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_cover:
+        value: 37.5
+        unit: mm
+        rel_tol: 1.0e-06
+      least_spacing:
+        value: 37.5
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_length:
+        value: 479.108392
+        unit: mm
+        rel_tol: 1.0e-06
+      basic_length:
+        value: 1064.68531
+        unit: mm
+        rel_tol: 1.0e-06
+      seismic_basic:
+        value: 1064.68531
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_diameter:
+        value: 6.25
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 239.554196
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-6405-B3
+  title: Bar of 50 mm
+  kind: boundary
+  source: 'Lengths by hand from GB/T 50010, 8.3.1 and 11.1.7, and JGJ 256-2011, 3.1.2, 4.1.1 to 4.2.1. Head: a circle with 5.5 or 10 times the area of the bar.'
+  inputs:
+    bar_diameter:
+      value: 50.0
+      unit: mm
+    cover:
+      value: 300.0
+      unit: mm
+    use: general
+    steel: HRB400
+    concrete: C40
+  expect:
+    warnings:
+    - thick_bar
+    results:
+      bearing_area:
+        value: 8835.72934
+        unit: mm**2
+        rel_tol: 1.0e-06
+      head_diameter:
+        value: 117.260394
+        unit: mm
+        rel_tol: 1.0e-06
+      head_thickness:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_cover:
+        value: 75.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_spacing:
+        value: 75.0
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_length:
+        value: 589.473684
+        unit: mm
+        rel_tol: 1.0e-06
+      basic_length:
+        value: 1473.68421
+        unit: mm
+        rel_tol: 1.0e-06
+      seismic_basic:
+        value: 1473.68421
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_diameter:
+        value: 12.5
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-6405-R1
+  title: Support rule with an earthquake
+  kind: reject
+  source: The rule is for loads without earthquakes.
+  inputs:
+    bar_diameter: &id002
+      value: 25.0
+      unit: mm
+    cover: &id003
+      value: 60.0
+      unit: mm
+    use: beam_support
+    steel: HRB400
+    concrete: C40
+    seismic_grade: two
+  expect_error: out_of_scope
+- id: R-6405-R2
+  title: Short length with an earthquake
+  kind: reject
+  source: The force must keep its sign.
+  inputs:
+    bar_diameter: *id002
+    cover: *id003
+    use: static_low
+    steel: HRB400
+    concrete: C40
+    seismic_grade: three
+  expect_error: out_of_scope
+- id: R-6405-R3
+  title: No cover
+  kind: reject
+  source: The cover is needed.
+  inputs:
+    bar_diameter: *id002
+    use: general
+    steel: HRB400
+    concrete: C40
+  expect_error: missing_input

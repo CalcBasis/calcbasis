@@ -1,0 +1,356 @@
+calculation: mechanical/R-5206
+cases:
+- id: R-5206-V1
+  title: Opening of 600 mm
+  kind: hand_calculation
+  source: JGJ 3-2010, 7.2.28, bars counted by hand.
+  inputs:
+    place: wall
+    hole_width:
+      value: 600.0
+      unit: mm
+    hole_height:
+      value: 600.0
+      unit: mm
+    level_diameter:
+      value: 10.0
+      unit: mm
+    level_spacing:
+      value: 200.0
+      unit: mm
+    upright_diameter:
+      value: 10.0
+      unit: mm
+    upright_spacing:
+      value: 200.0
+      unit: mm
+    anchorage_length:
+      value: 440.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      cut_level:
+        value: 471.238898
+        unit: mm**2
+        rel_tol: 1.0e-06
+      cut_upright:
+        value: 471.238898
+        unit: mm**2
+        rel_tol: 1.0e-06
+      level_bars:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      upright_bars:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      level_length:
+        value: 1480.0
+        unit: mm
+        rel_tol: 1.0e-06
+      upright_length:
+        value: 1480.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-5206-V2
+  title: Wide opening, thicker extra bars
+  kind: hand_calculation
+  source: JGJ 3-2010, 7.2.28, bars counted by hand.
+  inputs:
+    place: wall
+    hole_width:
+      value: 750.0
+      unit: mm
+    hole_height:
+      value: 400.0
+      unit: mm
+    level_diameter:
+      value: 12.0
+      unit: mm
+    level_spacing:
+      value: 150.0
+      unit: mm
+    upright_diameter:
+      value: 12.0
+      unit: mm
+    upright_spacing:
+      value: 150.0
+      unit: mm
+    extra_diameter:
+      value: 16.0
+      unit: mm
+    anchorage_length:
+      value: 600.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      cut_level:
+        value: 678.584013
+        unit: mm**2
+        rel_tol: 1.0e-06
+      cut_upright:
+        value: 1130.97336
+        unit: mm**2
+        rel_tol: 1.0e-06
+      level_bars:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      upright_bars:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      level_length:
+        value: 1950.0
+        unit: mm
+        rel_tol: 1.0e-06
+      upright_length:
+        value: 1600.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-5206-V3
+  title: Pipe in the middle of a beam
+  kind: hand_calculation
+  source: JGJ 3-2010, 7.2.28, bars counted by hand.
+  inputs:
+    place: coupling_beam
+    beam_height:
+      value: 700.0
+      unit: mm
+    hole_height:
+      value: 150.0
+      unit: mm
+  expect:
+    warnings:
+    - check_strength
+    results:
+      least_depth:
+        value: 233.333333
+        unit: mm
+        rel_tol: 1.0e-06
+      depth_over:
+        value: 275.0
+        unit: mm
+        rel_tol: 1.0e-06
+      depth_under:
+        value: 275.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 84.8484848
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_hole:
+        value: 233.333333
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-5206-V4
+  title: Pipe above the middle
+  kind: hand_calculation
+  source: JGJ 3-2010, 7.2.28, bars counted by hand.
+  inputs:
+    place: coupling_beam
+    beam_height:
+      value: 900.0
+      unit: mm
+    hole_height:
+      value: 200.0
+      unit: mm
+    depth_above:
+      value: 320.0
+      unit: mm
+  expect:
+    warnings:
+    - check_strength
+    results:
+      least_depth:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      depth_over:
+        value: 320.0
+        unit: mm
+        rel_tol: 1.0e-06
+      depth_under:
+        value: 380.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 93.75
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_hole:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-5206-B1
+  title: Depth exactly 200 mm
+  kind: boundary
+  source: JGJ 3-2010, 7.2.28, bars counted by hand.
+  inputs:
+    place: coupling_beam
+    beam_height:
+      value: 500.0
+      unit: mm
+    hole_height:
+      value: 100.0
+      unit: mm
+  expect:
+    warnings:
+    - check_strength
+    results:
+      least_depth:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      depth_over:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      depth_under:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_hole:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-5206-B2
+  title: Hole too large
+  kind: boundary
+  source: JGJ 3-2010, 7.2.28, bars counted by hand.
+  inputs:
+    place: coupling_beam
+    beam_height:
+      value: 600.0
+      unit: mm
+    hole_height:
+      value: 250.0
+      unit: mm
+  expect:
+    warnings:
+    - hole_too_large
+    - check_strength
+    results:
+      least_depth:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      depth_over:
+        value: 175.0
+        unit: mm
+        rel_tol: 1.0e-06
+      depth_under:
+        value: 175.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 114.285714
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_hole:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-5206-B3
+  title: Thin extra bars, small opening
+  kind: boundary
+  source: JGJ 3-2010, 7.2.28, bars counted by hand.
+  inputs:
+    place: wall
+    hole_width:
+      value: 300.0
+      unit: mm
+    hole_height:
+      value: 300.0
+      unit: mm
+    level_diameter:
+      value: 8.0
+      unit: mm
+    level_spacing:
+      value: 200.0
+      unit: mm
+    upright_diameter:
+      value: 8.0
+      unit: mm
+    upright_spacing:
+      value: 200.0
+      unit: mm
+    extra_diameter:
+      value: 10.0
+      unit: mm
+  expect:
+    warnings:
+    - bars_too_thin
+    results:
+      cut_level:
+        value: 201.06193
+        unit: mm**2
+        rel_tol: 1.0e-06
+      cut_upright:
+        value: 201.06193
+        unit: mm**2
+        rel_tol: 1.0e-06
+      level_bars:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      upright_bars:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-5206-R1
+  title: Side of 800 mm
+  kind: reject
+  source: Then edge members are needed.
+  inputs:
+    place: wall
+    hole_width:
+      value: 800.0
+      unit: mm
+    hole_height:
+      value: 600.0
+      unit: mm
+    level_diameter:
+      value: 10.0
+      unit: mm
+    level_spacing:
+      value: 200.0
+      unit: mm
+    upright_diameter:
+      value: 10.0
+      unit: mm
+    upright_spacing:
+      value: 200.0
+      unit: mm
+  expect_error: out_of_scope
+- id: R-5206-R2
+  title: Beam without its height
+  kind: reject
+  source: It is needed.
+  inputs:
+    place: coupling_beam
+    hole_height:
+      value: 150.0
+      unit: mm
+  expect_error: missing_input
+- id: R-5206-R3
+  title: Hole higher than the beam
+  kind: reject
+  source: This cannot be.
+  inputs:
+    place: coupling_beam
+    beam_height:
+      value: 700.0
+      unit: mm
+    hole_height:
+      value: 720.0
+      unit: mm
+  expect_error: invalid_value

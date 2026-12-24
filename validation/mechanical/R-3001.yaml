@@ -1,0 +1,247 @@
+calculation: mechanical/R-3001
+cases:
+- id: R-3001-V1
+  title: Two-way floor slab
+  kind: hand_calculation
+  source: 'GB/T 50010, 9.1.1 and 9.1.2: 4500/40 = 112.5 mm.'
+  inputs:
+    kind: floor
+    span:
+      value: 4.5
+      unit: m
+    long_side:
+      value: 6.0
+      unit: m
+    thickness:
+      value: 120.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      least_thickness:
+        value: 112.5
+        unit: mm
+        rel_tol: 1.0e-06
+      way:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      side_ratio:
+        value: 1.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 37.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      span_limit:
+        value: 40.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-3001-V2
+  title: One-way floor slab
+  kind: hand_calculation
+  source: 'GB/T 50010, 9.1.1 and 9.1.2: 3000/30 = 100 mm.'
+  inputs:
+    kind: floor
+    span:
+      value: 3.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      least_thickness:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      way:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      by_table:
+        value: 80.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-3001-V3
+  title: Flat slab with column heads
+  kind: hand_calculation
+  source: 'GB/T 50010, 9.1.1 and 9.1.2: the longer span counts, 8400/35 = 240 mm.'
+  inputs:
+    kind: flat_with_heads
+    span:
+      value: 7.2
+      unit: m
+    long_side:
+      value: 8.4
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      least_thickness:
+        value: 240.0
+        unit: mm
+        rel_tol: 1.0e-06
+      by_table:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-3001-V4
+  title: Flat slab without heads, too thin
+  kind: hand_calculation
+  source: 'GB/T 50010, 9.1.1 and 9.1.2: 6000/30 = 200 mm.'
+  inputs:
+    kind: flat
+    span:
+      value: 6.0
+      unit: m
+    thickness:
+      value: 180.0
+      unit: mm
+  expect:
+    warnings:
+    - thin_for_span
+    results:
+      least_thickness:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 33.3333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-3001-B1
+  title: Sides of 1 to 2
+  kind: boundary
+  source: 'GB/T 50010, 9.1.1 and 9.1.2: a ratio of 2 is still two ways.'
+  inputs:
+    kind: floor
+    span:
+      value: 3.0
+      unit: m
+    long_side:
+      value: 6.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      way:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 80.0
+        unit: mm
+        rel_tol: 1.0e-06
+      by_span:
+        value: 75.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-3001-B2
+  title: Sides of 1 to 3
+  kind: boundary
+  source: 'GB/T 50010, 9.1.1 and 9.1.2: from 3 on the slab is one way.'
+  inputs:
+    kind: floor
+    span:
+      value: 3.0
+      unit: m
+    long_side:
+      value: 9.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      way:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-3001-B3
+  title: Sides of 1 to 2.5
+  kind: boundary
+  source: 'GB/T 50010, 9.1.1 and 9.1.2: better two ways, thickness on the safe side.'
+  inputs:
+    kind: roof
+    span:
+      value: 2.4
+      unit: m
+    long_side:
+      value: 6.0
+      unit: m
+  expect:
+    warnings:
+    - between
+    results:
+      way:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      by_span:
+        value: 80.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-3001-B4
+  title: Cantilever of 0.5 m
+  kind: boundary
+  source: 'GB/T 50010, 9.1.1 and 9.1.2: 80 mm up to 0.5 m.'
+  inputs:
+    kind: cantilever
+    span:
+      value: 0.5
+      unit: m
+  expect:
+    results:
+      least_thickness:
+        value: 80.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-3001-B5
+  title: Cantilever of 1 m
+  kind: boundary
+  source: 'GB/T 50010, 9.1.1 and 9.1.2: 100 mm up to 1 m.'
+  inputs:
+    kind: cantilever
+    span:
+      value: 1.0
+      unit: m
+    thickness:
+      value: 90.0
+      unit: mm
+  expect:
+    warnings:
+    - below_table
+    results:
+      least_thickness:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-3001-R1
+  title: Long cantilever
+  kind: reject
+  source: The table ends at 1 m.
+  inputs:
+    kind: cantilever
+    span:
+      value: 1.5
+      unit: m
+  expect_error: out_of_scope
+- id: R-3001-R2
+  title: Sides swapped
+  kind: reject
+  source: span is the short side.
+  inputs:
+    kind: floor
+    span:
+      value: 6.0
+      unit: m
+    long_side:
+      value: 4.0
+      unit: m
+  expect_error: invalid_value

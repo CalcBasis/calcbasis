@@ -1,0 +1,414 @@
+calculation: mechanical/R-3603
+cases:
+- id: R-3603-V1
+  title: Floor between two end walls
+  kind: hand_calculation
+  source: 'Statics: moment line, zero turn at fixed ends by quadrature, collector force as shear flow times the free length.'
+  inputs:
+    ends: simple
+    concrete: C30
+    steel: HRB400
+    wall_place: end
+    load:
+      value: 40.0
+      unit: kN/m
+    span:
+      value: 30.0
+      unit: m
+    depth:
+      value: 15.0
+      unit: m
+    thickness:
+      value: 150.0
+      unit: mm
+    wall_length:
+      value: 8.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      span_moment:
+        value: 4500.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      support_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      reaction:
+        value: 600.0
+        unit: kN
+        rel_tol: 1.0e-06
+      chord_force:
+        value: 333.333333
+        unit: kN
+        rel_tol: 1.0e-06
+      chord_steel:
+        value: 925.925926
+        unit: mm**2
+        rel_tol: 1.0e-06
+      shear_flow:
+        value: 40.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.266666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_ratio:
+        value: 18.6480186
+        unit: percent
+        rel_tol: 1.0e-06
+      wall_flow:
+        value: 75.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      collector_force:
+        value: 280.0
+        unit: kN
+        rel_tol: 1.0e-06
+      collector_steel:
+        value: 777.777778
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-3603-V2
+  title: Floor that runs on over the walls, wall in the middle
+  kind: hand_calculation
+  source: 'Statics: moment line, zero turn at fixed ends by quadrature, collector force as shear flow times the free length.'
+  inputs:
+    ends: fixed
+    concrete: C40
+    steel: HRB500
+    wall_place: middle
+    load:
+      value: 60.0
+      unit: kN/m
+    span:
+      value: 36.0
+      unit: m
+    depth:
+      value: 18.0
+      unit: m
+    thickness:
+      value: 180.0
+      unit: mm
+    wall_length:
+      value: 6.0
+      unit: m
+    chord_distance:
+      value: 16.8
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      span_moment:
+        value: 3240.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      support_moment:
+        value: 6480.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      reaction:
+        value: 1080.0
+        unit: kN
+        rel_tol: 1.0e-06
+      chord_force:
+        value: 385.714286
+        unit: kN
+        rel_tol: 1.0e-06
+      chord_steel:
+        value: 886.699507
+        unit: mm**2
+        rel_tol: 1.0e-06
+      shear_flow:
+        value: 60.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.333333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_ratio:
+        value: 19.4931774
+        unit: percent
+        rel_tol: 1.0e-06
+      wall_flow:
+        value: 180.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      collector_force:
+        value: 360.0
+        unit: kN
+        rel_tol: 1.0e-06
+      collector_steel:
+        value: 827.586207
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-3603-V3
+  title: 'Wall over the whole depth: no collector force'
+  kind: hand_calculation
+  source: 'Statics: moment line, zero turn at fixed ends by quadrature, collector force as shear flow times the free length.'
+  inputs:
+    ends: simple
+    concrete: C30
+    steel: HRB400
+    wall_place: end
+    load:
+      value: 35.0
+      unit: kN/m
+    span:
+      value: 24.0
+      unit: m
+    depth:
+      value: 12.0
+      unit: m
+    thickness:
+      value: 120.0
+      unit: mm
+    wall_length:
+      value: 12.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      span_moment:
+        value: 2520.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      support_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      reaction:
+        value: 420.0
+        unit: kN
+        rel_tol: 1.0e-06
+      chord_force:
+        value: 233.333333
+        unit: kN
+        rel_tol: 1.0e-06
+      chord_steel:
+        value: 648.148148
+        unit: mm**2
+        rel_tol: 1.0e-06
+      shear_flow:
+        value: 35.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.291666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_ratio:
+        value: 20.3962704
+        unit: percent
+        rel_tol: 1.0e-06
+      wall_flow:
+        value: 35.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      collector_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      collector_steel:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+- id: R-3603-B1
+  title: Span exactly four times the depth
+  kind: boundary
+  source: 'Statics: moment line, zero turn at fixed ends by quadrature, collector force as shear flow times the free length.'
+  inputs:
+    ends: simple
+    concrete: C30
+    steel: HRB400
+    wall_place: end
+    load:
+      value: 20.0
+      unit: kN/m
+    span:
+      value: 48.0
+      unit: m
+    depth:
+      value: 12.0
+      unit: m
+    thickness:
+      value: 150.0
+      unit: mm
+    wall_length:
+      value: 6.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      span_moment:
+        value: 5760.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      support_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      reaction:
+        value: 480.0
+        unit: kN
+        rel_tol: 1.0e-06
+      chord_force:
+        value: 533.333333
+        unit: kN
+        rel_tol: 1.0e-06
+      chord_steel:
+        value: 1481.48148
+        unit: mm**2
+        rel_tol: 1.0e-06
+      shear_flow:
+        value: 40.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.266666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_ratio:
+        value: 18.6480186
+        unit: percent
+        rel_tol: 1.0e-06
+      wall_flow:
+        value: 80.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      collector_force:
+        value: 240.0
+        unit: kN
+        rel_tol: 1.0e-06
+      collector_steel:
+        value: 666.666667
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-3603-B2
+  title: Long narrow floor
+  kind: boundary
+  source: 'Statics: moment line, zero turn at fixed ends by quadrature, collector force as shear flow times the free length.'
+  inputs:
+    ends: simple
+    concrete: C30
+    steel: HRB400
+    wall_place: end
+    load:
+      value: 20.0
+      unit: kN/m
+    span:
+      value: 60.0
+      unit: m
+    depth:
+      value: 12.0
+      unit: m
+    thickness:
+      value: 150.0
+      unit: mm
+    wall_length:
+      value: 6.0
+      unit: m
+  expect:
+    warnings:
+    - soft_floor
+    results:
+      span_moment:
+        value: 9000.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      support_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      reaction:
+        value: 600.0
+        unit: kN
+        rel_tol: 1.0e-06
+      chord_force:
+        value: 833.333333
+        unit: kN
+        rel_tol: 1.0e-06
+      chord_steel:
+        value: 2314.81481
+        unit: mm**2
+        rel_tol: 1.0e-06
+      shear_flow:
+        value: 50.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.333333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_ratio:
+        value: 23.3100233
+        unit: percent
+        rel_tol: 1.0e-06
+      wall_flow:
+        value: 100.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      collector_force:
+        value: 300.0
+        unit: kN
+        rel_tol: 1.0e-06
+      collector_steel:
+        value: 833.333333
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-3603-R1
+  title: Wall longer than the floor is deep
+  kind: reject
+  source: Only the part that touches the floor counts.
+  inputs:
+    ends: simple
+    concrete: C30
+    steel: HRB400
+    wall_place: end
+    load:
+      value: 40.0
+      unit: kN/m
+    span:
+      value: 30.0
+      unit: m
+    depth:
+      value: 15.0
+      unit: m
+    thickness:
+      value: 150.0
+      unit: mm
+    wall_length:
+      value: 16.0
+      unit: m
+  expect_error: invalid_value
+- id: R-3603-R2
+  title: Bars outside the floor
+  kind: reject
+  source: This cannot be.
+  inputs:
+    ends: simple
+    concrete: C30
+    steel: HRB400
+    wall_place: end
+    load:
+      value: 40.0
+      unit: kN/m
+    span:
+      value: 30.0
+      unit: m
+    depth:
+      value: 15.0
+      unit: m
+    thickness:
+      value: 150.0
+      unit: mm
+    wall_length:
+      value: 8.0
+      unit: m
+    chord_distance:
+      value: 16.0
+      unit: m
+  expect_error: invalid_value

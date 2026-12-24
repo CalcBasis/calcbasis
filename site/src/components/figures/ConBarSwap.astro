@@ -1,0 +1,13 @@
+---
+/** Two beam sections with different bars. Slots: d1, d2, b, h. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 252" role="img" aria-label="Two sections of the same beam. The left one has three thick bars, the right one has five thinner ones.">
+  <Defs />
+  <rect x="60" y="30" width="110" height="170" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="270" y="30" width="110" height="170" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="70" y="40" width="90" height="150" rx="5" fill="none" stroke="#2f6f8f" stroke-width="2" /><rect x="280" y="40" width="90" height="150" rx="5" fill="none" stroke="#2f6f8f" stroke-width="2" /><circle cx="82" cy="178" r="9" fill="#2f6f8f" /><circle cx="115" cy="178" r="9" fill="#2f6f8f" /><circle cx="148" cy="178" r="9" fill="#2f6f8f" /><circle cx="290" cy="180" r="6" fill="#2f6f8f" /><circle cx="307.5" cy="180" r="6" fill="#2f6f8f" /><circle cx="325" cy="180" r="6" fill="#2f6f8f" /><circle cx="342.5" cy="180" r="6" fill="#2f6f8f" /><circle cx="360" cy="180" r="6" fill="#2f6f8f" /><path d="M192 116 H244" stroke="#14232b" stroke-width="2.2" marker-end="url(#ah)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.h && <g><path d="M56 30 H28 M56 200 H28" /><line x1="38" y1="32" x2="38" y2="198" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.b && <g><path d="M60 204 V228 M170 204 V228" /><line x1="62" y1="220" x2="168" y2="220" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.h} x={18} y={120} /><Sym s={l.b} x={110} y={244} /><Sym s={l.d1} x={106} y={160} /><Sym s={l.d2} x={316} y={166} /></g><text x="115" y="20" text-anchor="middle" font-size="13" fill="#3a4a52">planned</text><text x="325" y="20" text-anchor="middle" font-size="13" fill="#3a4a52">new</text>
+</svg>

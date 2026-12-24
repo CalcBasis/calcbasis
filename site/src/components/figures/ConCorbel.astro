@@ -1,0 +1,13 @@
+---
+/** Corbel on a column. Slots: Fv, Fh, a, h, h1, c. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 300" role="img" aria-label="A short bracket on the side of a column carries a vertical force and a small horizontal pull.">
+  <Defs />
+  <path d="M90 14 H170 V86 H310 V160 L200 250 V290 H90 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M106 134 V106 Q106 98 114 98 H292 Q300 98 300 106 V152 L196 238" fill="none" stroke="#b4532f" stroke-width="4" /><path d="M100 116 H290 M100 134 H290 M100 152 H290" stroke="#2f6f8f" stroke-width="2" /><path d="M250 100 L196 226" stroke="#b93a0a" stroke-width="2.2" stroke-dasharray="6 4" /><line x1="254" y1="26" x2="254" y2="82" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />{l.Fh && <g><line x1="314" y1="86" x2="372" y2="86" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}<path d="M200 90 V250" stroke="#14232b" stroke-width="1.2" stroke-dasharray="6 4" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M200 82 V52" /><line x1="202" y1="60" x2="252" y2="60" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M314 160 H346" /><line x1="336" y1="90" x2="336" y2="158" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M204 250 H420 M376 86 H420" /><line x1="410" y1="88" x2="410" y2="248" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M200 256 V280 M310 164 V280" /><line x1="202" y1="272" x2="308" y2="272" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.a} x={216} y={46} /><Sym s={l.h1} x={342} y={130} /><Sym s={l.h} x={390} y={186} /><Sym s={l.c} x={250} y={264} /></g><g class="sym load"><Sym s={l.Fv} x={264} y={30} /><Sym s={l.Fh} x={352} y={74} /></g><text x="130" y="46" text-anchor="middle" font-size="13" fill="#3a4a52">column</text>
+</svg>

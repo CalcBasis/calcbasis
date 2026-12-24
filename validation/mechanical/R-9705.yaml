@@ -1,0 +1,416 @@
+calculation: mechanical/R-9705
+cases:
+- id: R-9705-V1
+  title: Slab in autumn, three periods
+  kind: hand_calculation
+  source: Sum of the periods by hand, needed age from a root of the strength curve. EN 1992-1-1, 3.1.2 and Expression (B.10).
+  inputs:
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    cement_class: normal
+    temperature_1:
+      value: 18.0
+      unit: degC
+    days_1:
+      value: 2.0
+      unit: day
+    temperature_2:
+      value: 12.0
+      unit: degC
+    days_2:
+      value: 3.0
+      unit: day
+    temperature_3:
+      value: 8.0
+      unit: degC
+    days_3:
+      value: 4.0
+      unit: day
+    needed_strength:
+      value: 20.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      equivalent_age:
+        value: 6.08733895
+        unit: day
+        rel_tol: 1.0e-06
+      real_age:
+        value: 9.0
+        unit: day
+        rel_tol: 1.0e-06
+      strength_share:
+        value: 0.751132342
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_strength:
+        value: 28.543029
+        unit: MPa
+        rel_tol: 1.0e-06
+      last_rate:
+        value: 0.557175257
+        unit: '1'
+        rel_tol: 1.0e-06
+      characteristic_strength:
+        value: 20.543029
+        unit: MPa
+        rel_tol: 1.0e-06
+      needed_age:
+        value: 2.20014159
+        unit: day
+        rel_tol: 1.0e-06
+      days_to_wait:
+        value: 0.0
+        unit: day
+        abs_tol: 1.0e-09
+      utilization:
+        value: 70.0696482
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-9705-V2
+  title: Rapid cement, warm summer
+  kind: hand_calculation
+  source: Sum of the periods by hand, needed age from a root of the strength curve. EN 1992-1-1, 3.1.2 and Expression (B.10).
+  inputs:
+    concrete_strength:
+      value: 40.0
+      unit: MPa
+    cement_class: rapid
+    temperature_1:
+      value: 30.0
+      unit: degC
+    days_1:
+      value: 3.0
+      unit: day
+    temperature_2:
+      value: 25.0
+      unit: degC
+    days_2:
+      value: 4.0
+      unit: day
+    needed_strength:
+      value: 35.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      equivalent_age:
+        value: 9.71895861
+        unit: day
+        rel_tol: 1.0e-06
+      real_age:
+        value: 7.0
+        unit: day
+        rel_tol: 1.0e-06
+      strength_share:
+        value: 0.869820651
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_strength:
+        value: 41.7513912
+        unit: MPa
+        rel_tol: 1.0e-06
+      last_rate:
+        value: 1.25505727
+        unit: '1'
+        rel_tol: 1.0e-06
+      characteristic_strength:
+        value: 33.7513912
+        unit: MPa
+        rel_tol: 1.0e-06
+      needed_age:
+        value: 4.20887654
+        unit: day
+        rel_tol: 1.0e-06
+      days_to_wait:
+        value: 0.0
+        unit: day
+        abs_tol: 1.0e-09
+      utilization:
+        value: 83.8295419
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-9705-V3
+  title: Four periods, slow cement
+  kind: hand_calculation
+  source: Sum of the periods by hand, needed age from a root of the strength curve. EN 1992-1-1, 3.1.2 and Expression (B.10).
+  inputs:
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    cement_class: slow
+    temperature_1:
+      value: 20.0
+      unit: degC
+    days_1:
+      value: 7.0
+      unit: day
+    temperature_2:
+      value: 15.0
+      unit: degC
+    days_2:
+      value: 7.0
+      unit: day
+    temperature_3:
+      value: 10.0
+      unit: degC
+    days_3:
+      value: 7.0
+      unit: day
+    temperature_4:
+      value: 5.0
+      unit: degC
+    days_4:
+      value: 7.0
+      unit: day
+  expect:
+    no_warnings: true
+    results:
+      equivalent_age:
+        value: 20.1572395
+        unit: day
+        rel_tol: 1.0e-06
+      real_age:
+        value: 28.0
+        unit: day
+        rel_tol: 1.0e-06
+      strength_share:
+        value: 0.934386646
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_strength:
+        value: 30.8347593
+        unit: MPa
+        rel_tol: 1.0e-06
+      last_rate:
+        value: 0.47783528
+        unit: '1'
+        rel_tol: 1.0e-06
+      characteristic_strength:
+        value: 22.8347593
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-9705-B1
+  title: 20 °C for 28 days gives the strength of 28 days
+  kind: boundary
+  source: Sum of the periods by hand, needed age from a root of the strength curve. EN 1992-1-1, 3.1.2 and Expression (B.10).
+  inputs:
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    cement_class: normal
+    temperature_1:
+      value: 20.0
+      unit: degC
+    days_1:
+      value: 28.0
+      unit: day
+  expect:
+    no_warnings: true
+    results:
+      equivalent_age:
+        value: 27.9474896
+        unit: day
+        rel_tol: 1.0e-06
+      real_age:
+        value: 28.0
+        unit: day
+        rel_tol: 1.0e-06
+      strength_share:
+        value: 0.999765276
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_strength:
+        value: 37.9910805
+        unit: MPa
+        rel_tol: 1.0e-06
+      last_rate:
+        value: 0.998124628
+        unit: '1'
+        rel_tol: 1.0e-06
+      characteristic_strength:
+        value: 29.9910805
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-9705-B2
+  title: Steam curing at 60 °C for 18 hours
+  kind: boundary
+  source: Sum of the periods by hand, needed age from a root of the strength curve. EN 1992-1-1, 3.1.2 and Expression (B.10).
+  inputs:
+    concrete_strength:
+      value: 50.0
+      unit: MPa
+    cement_class: rapid
+    temperature_1:
+      value: 60.0
+      unit: degC
+    days_1:
+      value: 0.75
+      unit: day
+    temperature_2:
+      value: 20.0
+      unit: degC
+    days_2:
+      value: 1.0
+      unit: day
+  expect:
+    no_warnings: true
+    results:
+      equivalent_age:
+        value: 4.85673039
+        unit: day
+        rel_tol: 1.0e-06
+      real_age:
+        value: 1.75
+        unit: day
+        rel_tol: 1.0e-06
+      strength_share:
+        value: 0.755620186
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_strength:
+        value: 43.8259708
+        unit: MPa
+        rel_tol: 1.0e-06
+      last_rate:
+        value: 0.998124628
+        unit: '1'
+        rel_tol: 1.0e-06
+      characteristic_strength:
+        value: 35.8259708
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-9705-B3
+  title: Cold and young, strength not reached
+  kind: boundary
+  source: Sum of the periods by hand, needed age from a root of the strength curve. EN 1992-1-1, 3.1.2 and Expression (B.10).
+  inputs:
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    cement_class: normal
+    temperature_1:
+      value: 3.0
+      unit: degC
+    days_1:
+      value: 4.0
+      unit: day
+    needed_strength:
+      value: 25.0
+      unit: MPa
+  expect:
+    warnings:
+    - very_young
+    - cold
+    - too_early
+    results:
+      equivalent_age:
+        value: 1.72209356
+        unit: day
+        rel_tol: 1.0e-06
+      real_age:
+        value: 4.0
+        unit: day
+        rel_tol: 1.0e-06
+      strength_share:
+        value: 0.468569936
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_strength:
+        value: 17.8056576
+        unit: MPa
+        rel_tol: 1.0e-06
+      last_rate:
+        value: 0.430523391
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_age:
+        value: 3.91346972
+        unit: day
+        rel_tol: 1.0e-06
+      days_to_wait:
+        value: 5.09002811
+        unit: day
+        rel_tol: 1.0e-06
+      utilization:
+        value: 140.404812
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-9705-R1
+  title: Period without a length
+  kind: reject
+  source: Temperature and length belong together.
+  inputs:
+    concrete_strength: &id001
+      value: 30.0
+      unit: MPa
+    cement_class: normal
+    temperature_1: &id002
+      value: 18.0
+      unit: degC
+    days_1: &id003
+      value: 2.0
+      unit: day
+    temperature_2: &id004
+      value: 12.0
+      unit: degC
+    needed_strength: &id006
+      value: 20.0
+      unit: MPa
+  expect_error: missing_input
+- id: R-9705-R2
+  title: Strength that is never reached
+  kind: reject
+  source: The curve ends below it.
+  inputs:
+    concrete_strength: *id001
+    cement_class: normal
+    temperature_1: *id002
+    days_1: *id003
+    temperature_2: *id004
+    days_2: &id005
+      value: 3.0
+      unit: day
+    needed_strength:
+      value: 55.0
+      unit: MPa
+  expect_error: out_of_scope
+- id: R-9705-R3
+  title: Concrete at 90 °C
+  kind: reject
+  source: The expression ends at 80 °C.
+  inputs:
+    concrete_strength: *id001
+    cement_class: normal
+    temperature_1:
+      value: 90.0
+      unit: degC
+    days_1: *id003
+    temperature_2: *id004
+    days_2: *id005
+    needed_strength: *id006
+  expect_error: out_of_scope
+- id: R-9705-R4
+  title: Third period without the second
+  kind: reject
+  source: The periods come in order.
+  inputs:
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    cement_class: normal
+    temperature_1:
+      value: 18.0
+      unit: degC
+    days_1:
+      value: 2.0
+      unit: day
+    temperature_3:
+      value: 10.0
+      unit: degC
+    days_3:
+      value: 2.0
+      unit: day
+  expect_error: missing_input

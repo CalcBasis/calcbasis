@@ -1,0 +1,577 @@
+calculation: mechanical/R-4801
+cases:
+- id: R-4801-V1
+  title: Wind on a one-bay bent
+  kind: hand_calculation
+  source: Beam elements, solved as a set of equations.
+  inputs:
+    height:
+      value: 12.3
+      unit: m
+    upper_height:
+      value: 3.9
+      unit: m
+    upper_inertia:
+      value: 2130000000.0
+      unit: mm**4
+    lower_inertia:
+      value: 19500000000.0
+      unit: mm**4
+    concrete_modulus:
+      value: 30000.0
+      unit: MPa
+    roof_force:
+      value: 8.0
+      unit: kN
+    wind_a:
+      value: 2.4
+      unit: kN/m
+    wind_b:
+      value: 1.5
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      roof_drift:
+        value: 15.6668633
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_share:
+        value: 50.0
+        unit: percent
+        rel_tol: 1.0e-06
+      top_force_a:
+        value: 2.2168351
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_above_a:
+        value: 26.8976569
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_below_a:
+        value: 26.8976569
+        unit: kN*m
+        rel_tol: 1.0e-06
+      base_moment_a:
+        value: 208.815072
+        unit: kN*m
+        rel_tol: 1.0e-06
+      base_shear_a:
+        value: 31.7368351
+        unit: kN
+        rel_tol: 1.0e-06
+      top_force_b:
+        value: 5.7831649
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_above_b:
+        value: 33.9618431
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_below_b:
+        value: 33.9618431
+        unit: kN*m
+        rel_tol: 1.0e-06
+      base_moment_b:
+        value: 184.600428
+        unit: kN*m
+        rel_tol: 1.0e-06
+      base_shear_b:
+        value: 24.2331649
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-4801-V2
+  title: Crane moments on both columns
+  kind: hand_calculation
+  source: Beam elements, solved as a set of equations.
+  inputs:
+    height:
+      value: 12.3
+      unit: m
+    upper_height:
+      value: 3.9
+      unit: m
+    upper_inertia:
+      value: 2130000000.0
+      unit: mm**4
+    lower_inertia:
+      value: 19500000000.0
+      unit: mm**4
+    concrete_modulus:
+      value: 30000.0
+      unit: MPa
+    moment_a:
+      value: 120.0
+      unit: kN*m
+    moment_b:
+      value: -60.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      roof_drift:
+        value: 3.48923077
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_share:
+        value: 50.0
+        unit: percent
+        rel_tol: 1.0e-06
+      top_force_a:
+        value: -7.8353354
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_above_a:
+        value: -30.5578081
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_below_a:
+        value: 89.4421919
+        unit: kN*m
+        rel_tol: 1.0e-06
+      base_moment_a:
+        value: 23.6253745
+        unit: kN*m
+        rel_tol: 1.0e-06
+      base_shear_a:
+        value: -7.8353354
+        unit: kN
+        rel_tol: 1.0e-06
+      top_force_b:
+        value: 7.8353354
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_above_b:
+        value: 30.5578081
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_below_b:
+        value: -29.4421919
+        unit: kN*m
+        rel_tol: 1.0e-06
+      base_moment_b:
+        value: 36.3746255
+        unit: kN*m
+        rel_tol: 1.0e-06
+      base_shear_b:
+        value: 7.8353354
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-4801-V3
+  title: Braking force above the step, two bays
+  kind: hand_calculation
+  source: Beam elements, solved as a set of equations.
+  inputs:
+    height:
+      value: 11.0
+      unit: m
+    upper_height:
+      value: 3.6
+      unit: m
+    upper_inertia:
+      value: 2100000000.0
+      unit: mm**4
+    lower_inertia:
+      value: 14400000000.0
+      unit: mm**4
+    concrete_modulus:
+      value: 30000.0
+      unit: MPa
+    brake_a:
+      value: 15.0
+      unit: kN
+    brake_b:
+      value: 15.0
+      unit: kN
+    brake_height:
+      value: 1.2
+      unit: m
+    middle_columns:
+      value: 1.0
+      unit: '1'
+    middle_upper_inertia:
+      value: 7200000000.0
+      unit: mm**4
+    middle_lower_inertia:
+      value: 27000000000.0
+      unit: mm**4
+  expect:
+    no_warnings: true
+    results:
+      roof_drift:
+        value: 7.15750883
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_share:
+        value: 24.6228883
+        unit: percent
+        rel_tol: 1.0e-06
+      top_force_a:
+        value: -5.95926088
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_above_a:
+        value: 14.5466608
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_below_a:
+        value: 14.5466608
+        unit: kN*m
+        rel_tol: 1.0e-06
+      base_moment_a:
+        value: 81.4481304
+        unit: kN*m
+        rel_tol: 1.0e-06
+      base_shear_a:
+        value: 9.04073912
+        unit: kN
+        rel_tol: 1.0e-06
+      top_force_b:
+        value: -5.95926088
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_above_b:
+        value: 14.5466608
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_below_b:
+        value: 14.5466608
+        unit: kN*m
+        rel_tol: 1.0e-06
+      base_moment_b:
+        value: 81.4481304
+        unit: kN*m
+        rel_tol: 1.0e-06
+      base_shear_b:
+        value: 9.04073912
+        unit: kN
+        rel_tol: 1.0e-06
+      middle_base_shear:
+        value: 11.9185218
+        unit: kN
+        rel_tol: 1.0e-06
+      middle_base_moment:
+        value: 131.103739
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-4801-V4
+  title: All loads, braking below the step
+  kind: hand_calculation
+  source: Beam elements, solved as a set of equations.
+  inputs:
+    height:
+      value: 10.0
+      unit: m
+    upper_height:
+      value: 3.0
+      unit: m
+    upper_inertia:
+      value: 3000000000.0
+      unit: mm**4
+    lower_inertia:
+      value: 12000000000.0
+      unit: mm**4
+    concrete_modulus:
+      value: 31500.0
+      unit: MPa
+    roof_force:
+      value: 10.0
+      unit: kN
+    wind_a:
+      value: 3.0
+      unit: kN/m
+    wind_b:
+      value: 2.0
+      unit: kN/m
+    moment_a:
+      value: 80.0
+      unit: kN*m
+    moment_b:
+      value: -40.0
+      unit: kN*m
+    brake_a:
+      value: 12.0
+      unit: kN
+    brake_b:
+      value: 8.0
+      unit: kN
+    brake_height:
+      value: 3.5
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      roof_drift:
+        value: 20.0195657
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_share:
+        value: 50.0
+        unit: percent
+        rel_tol: 1.0e-06
+      top_force_a:
+        value: -5.27145005
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_above_a:
+        value: -2.31435014
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_below_a:
+        value: 77.6856499
+        unit: kN*m
+        rel_tol: 1.0e-06
+      base_moment_a:
+        value: 255.2855
+        unit: kN*m
+        rel_tol: 1.0e-06
+      base_shear_a:
+        value: 36.72855
+        unit: kN
+        rel_tol: 1.0e-06
+      top_force_b:
+        value: 15.27145
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_above_b:
+        value: 54.8143501
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_below_b:
+        value: 14.8143501
+        unit: kN*m
+        rel_tol: 1.0e-06
+      base_moment_b:
+        value: 264.7145
+        unit: kN*m
+        rel_tol: 1.0e-06
+      base_shear_b:
+        value: 43.27145
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-4801-B1
+  title: 'Even columns and a roof force: each takes half'
+  kind: boundary
+  source: Beam elements, solved as a set of equations.
+  inputs:
+    height:
+      value: 6.0
+      unit: m
+    upper_height:
+      value: 2.0
+      unit: m
+    upper_inertia:
+      value: 2000000000.0
+      unit: mm**4
+    lower_inertia:
+      value: 2000000000.0
+      unit: mm**4
+    concrete_modulus:
+      value: 30000.0
+      unit: MPa
+    roof_force:
+      value: 20.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      roof_drift:
+        value: 12.0
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_share:
+        value: 50.0
+        unit: percent
+        rel_tol: 1.0e-06
+      top_force_a:
+        value: 10.0
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_above_a:
+        value: 20.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_below_a:
+        value: 20.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      base_moment_a:
+        value: 60.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      base_shear_a:
+        value: 10.0
+        unit: kN
+        rel_tol: 1.0e-06
+      top_force_b:
+        value: 10.0
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_above_b:
+        value: 20.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_below_b:
+        value: 20.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      base_moment_b:
+        value: 60.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      base_shear_b:
+        value: 10.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-4801-B2
+  title: Braking force at the roof beam
+  kind: boundary
+  source: Beam elements, solved as a set of equations.
+  inputs:
+    height:
+      value: 9.0
+      unit: m
+    upper_height:
+      value: 3.0
+      unit: m
+    upper_inertia:
+      value: 2000000000.0
+      unit: mm**4
+    lower_inertia:
+      value: 9000000000.0
+      unit: mm**4
+    concrete_modulus:
+      value: 30000.0
+      unit: MPa
+    brake_a:
+      value: 10.0
+      unit: kN
+    brake_height:
+      value: 0.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      roof_drift:
+        value: 5.08333333
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_share:
+        value: 50.0
+        unit: percent
+        rel_tol: 1.0e-06
+      top_force_a:
+        value: -5.0
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_above_a:
+        value: 15.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_below_a:
+        value: 15.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      base_moment_a:
+        value: 45.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      base_shear_a:
+        value: 5.0
+        unit: kN
+        rel_tol: 1.0e-06
+      top_force_b:
+        value: 5.0
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_above_b:
+        value: 15.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_below_b:
+        value: 15.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      base_moment_b:
+        value: 45.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      base_shear_b:
+        value: 5.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-4801-R1
+  title: Braking without its height
+  kind: reject
+  source: The height is needed.
+  inputs:
+    height:
+      value: 9.0
+      unit: m
+    upper_height:
+      value: 3.0
+      unit: m
+    upper_inertia:
+      value: 2000000000.0
+      unit: mm**4
+    lower_inertia:
+      value: 9000000000.0
+      unit: mm**4
+    concrete_modulus:
+      value: 30000.0
+      unit: MPa
+    brake_a:
+      value: 10.0
+      unit: kN
+  expect_error: missing_input
+- id: R-4801-R2
+  title: Upper part as high as the column
+  kind: reject
+  source: It must be a part.
+  inputs:
+    height:
+      value: 9.0
+      unit: m
+    upper_height:
+      value: 9.0
+      unit: m
+    upper_inertia:
+      value: 2000000000.0
+      unit: mm**4
+    lower_inertia:
+      value: 9000000000.0
+      unit: mm**4
+    concrete_modulus:
+      value: 30000.0
+      unit: MPa
+    roof_force:
+      value: 5.0
+      unit: kN
+  expect_error: invalid_value
+- id: R-4801-R3
+  title: Middle column without its section
+  kind: reject
+  source: Both values are needed.
+  inputs:
+    height:
+      value: 9.0
+      unit: m
+    upper_height:
+      value: 3.0
+      unit: m
+    upper_inertia:
+      value: 2000000000.0
+      unit: mm**4
+    lower_inertia:
+      value: 9000000000.0
+      unit: mm**4
+    concrete_modulus:
+      value: 30000.0
+      unit: MPa
+    roof_force:
+      value: 5.0
+      unit: kN
+    middle_columns:
+      value: 1.0
+      unit: '1'
+  expect_error: missing_input

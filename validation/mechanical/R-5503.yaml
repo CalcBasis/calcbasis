@@ -1,0 +1,673 @@
+calculation: mechanical/R-5503
+cases:
+- id: R-5503-V1
+  title: Wall of a low block of flats
+  kind: hand_calculation
+  source: Hand formulas. EN 1998-1, 5.4.2.5, 5.4.3.5 and EN 1992-1-1, 6.2.2
+  inputs:
+    length:
+      value: 6000.0
+      unit: mm
+    thickness:
+      value: 200.0
+      unit: mm
+    wall_height:
+      value: 12.0
+      unit: m
+    storey_height:
+      value: 2.8
+      unit: m
+    effective_depth:
+      value: 5700.0
+      unit: mm
+    first_period:
+      value: 0.3
+      unit: s
+    behaviour_factor:
+      value: 3.0
+      unit: '1'
+    shear_force:
+      value: 400.0
+      unit: kN
+    axial_force:
+      value: 1800.0
+      unit: kN
+    pressure:
+      value: 6.0
+      unit: MPa
+    bar_ratio:
+      value: 0.15
+      unit: percent
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+  expect:
+    warnings:
+    - shear_bars
+    results:
+      design_shear:
+        value: 800.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      highest_axial:
+        value: 2700.0
+        unit: kN
+        rel_tol: 1.0e-06
+      lowest_axial:
+        value: 900.0
+        unit: kN
+        rel_tol: 1.0e-06
+      plain_strength:
+        value: 386.35298
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 207.064535
+        unit: percent
+        rel_tol: 1.0e-06
+      edge_length:
+        value: 216.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_diameter:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_bar:
+        value: 12.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      strut_width:
+        value: 800.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-5503-V2
+  title: Shear above the strength of the concrete
+  kind: hand_calculation
+  source: Hand formulas. EN 1998-1, 5.4.2.5, 5.4.3.5 and EN 1992-1-1, 6.2.2
+  inputs:
+    length:
+      value: 5000.0
+      unit: mm
+    thickness:
+      value: 200.0
+      unit: mm
+    wall_height:
+      value: 15.0
+      unit: m
+    storey_height:
+      value: 2.8
+      unit: m
+    effective_depth:
+      value: 4700.0
+      unit: mm
+    first_period:
+      value: 0.4
+      unit: s
+    behaviour_factor:
+      value: 3.0
+      unit: '1'
+    shear_force:
+      value: 900.0
+      unit: kN
+    axial_force:
+      value: 1000.0
+      unit: kN
+    pressure:
+      value: 9.0
+      unit: MPa
+    bar_ratio:
+      value: 0.2
+      unit: percent
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    long_term_factor:
+      value: 0.85
+      unit: '1'
+  expect:
+    warnings:
+    - shear_bars
+    results:
+      design_shear:
+        value: 1800.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      highest_axial:
+        value: 1500.0
+        unit: kN
+        rel_tol: 1.0e-06
+      lowest_axial:
+        value: 500.0
+        unit: kN
+        rel_tol: 1.0e-06
+      plain_strength:
+        value: 317.753534
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 566.476785
+        unit: percent
+        rel_tol: 1.0e-06
+      edge_length:
+        value: 317.647059
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_diameter:
+        value: 6.66666667
+        unit: mm
+        rel_tol: 1.0e-06
+      least_bar:
+        value: 12.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      strut_width:
+        value: 800.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-5503-V3
+  title: Low behaviour factor, no swing of the axial force
+  kind: hand_calculation
+  source: Hand formulas. EN 1998-1, 5.4.2.5, 5.4.3.5 and EN 1992-1-1, 6.2.2
+  inputs:
+    length:
+      value: 8000.0
+      unit: mm
+    thickness:
+      value: 250.0
+      unit: mm
+    wall_height:
+      value: 10.0
+      unit: m
+    storey_height:
+      value: 3.0
+      unit: m
+    effective_depth:
+      value: 7600.0
+      unit: mm
+    first_period:
+      value: 0.2
+      unit: s
+    behaviour_factor:
+      value: 1.5
+      unit: '1'
+    shear_force:
+      value: 700.0
+      unit: kN
+    axial_force:
+      value: 3000.0
+      unit: kN
+    pressure:
+      value: 4.0
+      unit: MPa
+    bar_ratio:
+      value: 0.1
+      unit: percent
+    bar_diameter:
+      value: 12.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    lowest_storey: 'no'
+  expect:
+    no_warnings: true
+    results:
+      design_shear:
+        value: 875.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_factor:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      highest_axial:
+        value: 3000.0
+        unit: kN
+        rel_tol: 1.0e-06
+      lowest_axial:
+        value: 3000.0
+        unit: kN
+        rel_tol: 1.0e-06
+      plain_strength:
+        value: 883.868422
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 98.9966355
+        unit: percent
+        rel_tol: 1.0e-06
+      edge_length:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_spacing:
+        value: 96.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_diameter:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_bar:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      strut_width:
+        value: 1000.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-5503-V4
+  title: Thin wall with thin bars
+  kind: hand_calculation
+  source: Hand formulas. EN 1998-1, 5.4.2.5, 5.4.3.5 and EN 1992-1-1, 6.2.2
+  inputs:
+    length:
+      value: 4500.0
+      unit: mm
+    thickness:
+      value: 140.0
+      unit: mm
+    wall_height:
+      value: 12.0
+      unit: m
+    storey_height:
+      value: 3.2
+      unit: m
+    effective_depth:
+      value: 4300.0
+      unit: mm
+    first_period:
+      value: 0.3
+      unit: s
+    behaviour_factor:
+      value: 2.5
+      unit: '1'
+    shear_force:
+      value: 200.0
+      unit: kN
+    axial_force:
+      value: 900.0
+      unit: kN
+    pressure:
+      value: 5.0
+      unit: MPa
+    bar_ratio:
+      value: 0.1
+      unit: percent
+    bar_diameter:
+      value: 10.0
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+  expect:
+    warnings:
+    - thin_wall
+    - thin_bars
+    results:
+      design_shear:
+        value: 350.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_factor:
+        value: 1.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      highest_axial:
+        value: 1350.0
+        unit: kN
+        rel_tol: 1.0e-06
+      lowest_axial:
+        value: 450.0
+        unit: kN
+        rel_tol: 1.0e-06
+      plain_strength:
+        value: 205.70683
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 170.145056
+        unit: percent
+        rel_tol: 1.0e-06
+      edge_length:
+        value: 140.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_spacing:
+        value: 80.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_diameter:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_bar:
+        value: 12.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 160.0
+        unit: mm
+        rel_tol: 1.0e-06
+      strut_width:
+        value: 560.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-5503-B1
+  title: Behaviour factor of 2 and shortest wall
+  kind: boundary
+  source: Hand formulas. EN 1998-1, 5.4.2.5, 5.4.3.5 and EN 1992-1-1, 6.2.2
+  inputs:
+    length:
+      value: 4000.0
+      unit: mm
+    thickness:
+      value: 200.0
+      unit: mm
+    wall_height:
+      value: 12.0
+      unit: m
+    storey_height:
+      value: 2.8
+      unit: m
+    effective_depth:
+      value: 3800.0
+      unit: mm
+    first_period:
+      value: 0.5
+      unit: s
+    behaviour_factor:
+      value: 2.0
+      unit: '1'
+    shear_force:
+      value: 300.0
+      unit: kN
+    axial_force:
+      value: 1200.0
+      unit: kN
+    pressure:
+      value: 5.5555
+      unit: MPa
+    bar_ratio:
+      value: 0.2
+      unit: percent
+    bar_diameter:
+      value: 12.0
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+  expect:
+    warnings:
+    - shear_bars
+    results:
+      design_shear:
+        value: 450.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      highest_axial:
+        value: 1200.0
+        unit: kN
+        rel_tol: 1.0e-06
+      lowest_axial:
+        value: 1200.0
+        unit: kN
+        rel_tol: 1.0e-06
+      plain_strength:
+        value: 362.727146
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 124.060194
+        unit: percent
+        rel_tol: 1.0e-06
+      edge_length:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_spacing:
+        value: 96.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_diameter:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_bar:
+        value: 12.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      strut_width:
+        value: 800.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-5503-B2
+  title: Low wall, two thirds of its height
+  kind: boundary
+  source: Hand formulas. EN 1998-1, 5.4.2.5, 5.4.3.5 and EN 1992-1-1, 6.2.2
+  inputs:
+    length:
+      value: 3000.0
+      unit: mm
+    thickness:
+      value: 200.0
+      unit: mm
+    wall_height:
+      value: 4.5
+      unit: m
+    storey_height:
+      value: 2.8
+      unit: m
+    effective_depth:
+      value: 2850.0
+      unit: mm
+    first_period:
+      value: 0.1
+      unit: s
+    behaviour_factor:
+      value: 3.0
+      unit: '1'
+    shear_force:
+      value: 250.0
+      unit: kN
+    axial_force:
+      value: 600.0
+      unit: kN
+    pressure:
+      value: 5.0
+      unit: MPa
+    bar_ratio:
+      value: 0.2
+      unit: percent
+    bar_diameter:
+      value: 12.0
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+  expect:
+    warnings:
+    - shear_bars
+    results:
+      design_shear:
+        value: 500.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      highest_axial:
+        value: 900.0
+        unit: kN
+        rel_tol: 1.0e-06
+      lowest_axial:
+        value: 300.0
+        unit: kN
+        rel_tol: 1.0e-06
+      plain_strength:
+        value: 190.696439
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 262.19682
+        unit: percent
+        rel_tol: 1.0e-06
+      edge_length:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_spacing:
+        value: 96.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_diameter:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_bar:
+        value: 12.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      strut_width:
+        value: 750.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-5503-R1
+  title: Short wall
+  kind: reject
+  source: It is a ductile wall.
+  inputs:
+    length:
+      value: 3000.0
+      unit: mm
+    thickness: &id001
+      value: 200.0
+      unit: mm
+    wall_height: &id002
+      value: 12.0
+      unit: m
+    storey_height: &id003
+      value: 2.8
+      unit: m
+    effective_depth:
+      value: 2800.0
+      unit: mm
+    first_period: &id012
+      value: 0.3
+      unit: s
+    behaviour_factor: &id004
+      value: 3.0
+      unit: '1'
+    shear_force: &id005
+      value: 400.0
+      unit: kN
+    axial_force: &id006
+      value: 1800.0
+      unit: kN
+    pressure: &id007
+      value: 6.0
+      unit: MPa
+    bar_ratio: &id008
+      value: 0.15
+      unit: percent
+    bar_diameter: &id009
+      value: 16.0
+      unit: mm
+    concrete_strength: &id010
+      value: 25.0
+      unit: MPa
+  expect_error: out_of_scope
+- id: R-5503-R2
+  title: Soft building
+  kind: reject
+  source: The period is above 0.5 s.
+  inputs:
+    length: &id011
+      value: 6000.0
+      unit: mm
+    thickness: *id001
+    wall_height: *id002
+    storey_height: *id003
+    effective_depth:
+      value: 5700.0
+      unit: mm
+    first_period:
+      value: 0.8
+      unit: s
+    behaviour_factor: *id004
+    shear_force: *id005
+    axial_force: *id006
+    pressure: *id007
+    bar_ratio: *id008
+    bar_diameter: *id009
+    concrete_strength: *id010
+  expect_error: out_of_scope
+- id: R-5503-R3
+  title: Bars outside the wall
+  kind: reject
+  source: The effective depth is above the length.
+  inputs:
+    length: *id011
+    thickness: *id001
+    wall_height: *id002
+    storey_height: *id003
+    effective_depth:
+      value: 6100.0
+      unit: mm
+    first_period: *id012
+    behaviour_factor: *id004
+    shear_force: *id005
+    axial_force: *id006
+    pressure: *id007
+    bar_ratio: *id008
+    bar_diameter: *id009
+    concrete_strength: *id010
+  expect_error: invalid_value

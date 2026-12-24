@@ -1,0 +1,579 @@
+calculation: mechanical/R-7103
+cases:
+- id: R-7103-V1
+  title: Beam with stirrups
+  kind: hand_calculation
+  source: 0.7·1.89·300·900 = 357.21 kN; 360·157/150·900 = 339.12 kN; 0.05·1200 = 60 kN; together 756.33 kN.
+  inputs:
+    concrete: C50
+    width:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 900.0
+      unit: mm
+    zero_force:
+      value: 1200.0
+      unit: kN
+    section_area:
+      value: 330000.0
+      unit: mm**2
+    stirrup_area:
+      value: 157.0
+      unit: mm**2
+    spacing:
+      value: 150.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      shear_strength:
+        value: 756.33
+        unit: kN
+        rel_tol: 1.0e-06
+      concrete_share:
+        value: 357.21
+        unit: kN
+        rel_tol: 1.0e-06
+      prestress_share:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-7103-V2
+  title: Point load on a separate beam
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024), 6.3.1, 6.3.4 and 6.3.5.
+  inputs:
+    concrete: C40
+    width:
+      value: 250.0
+      unit: mm
+    effective_depth:
+      value: 700.0
+      unit: mm
+    zero_force:
+      value: 800.0
+      unit: kN
+    section_area:
+      value: 210000.0
+      unit: mm**2
+    load_kind: concentrated
+    stirrup_area:
+      value: 157.0
+      unit: mm**2
+    spacing:
+      value: 125.0
+      unit: mm
+    shear_span:
+      value: 1600.0
+      unit: mm
+    shear:
+      value: 450.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      shear_strength:
+        value: 515.895152
+        unit: kN
+        rel_tol: 1.0e-06
+      concrete_share:
+        value: 159.383152
+        unit: kN
+        rel_tol: 1.0e-06
+      stirrup_share:
+        value: 316.512
+        unit: kN
+        rel_tol: 1.0e-06
+      prestress_share:
+        value: 40.0
+        unit: kN
+        rel_tol: 1.0e-06
+      bent_share:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      section_limit:
+        value: 835.625
+        unit: kN
+        rel_tol: 1.0e-06
+      free_strength:
+        value: 199.383152
+        unit: kN
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 2.28571429
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 87.2270263
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_stirrups:
+        value: 994.511301
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: R-7103-V3
+  title: Draped tendons and bent-up bars
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024), 6.3.1, 6.3.4 and 6.3.5.
+  inputs:
+    concrete: C40
+    width:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 1000.0
+      unit: mm
+    zero_force:
+      value: 900.0
+      unit: kN
+    section_area:
+      value: 360000.0
+      unit: mm**2
+    stirrup_area:
+      value: 226.0
+      unit: mm**2
+    spacing:
+      value: 200.0
+      unit: mm
+    shear:
+      value: 1000.0
+      unit: kN
+    bent_bar_area:
+      value: 982.0
+      unit: mm**2
+    bent_bar_angle:
+      value: 45.0
+      unit: deg
+    draped_area:
+      value: 980.0
+      unit: mm**2
+    draped_angle:
+      value: 8.0
+      unit: deg
+    design_strength:
+      value: 1320.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      shear_strength:
+        value: 1154.90857
+        unit: kN
+        rel_tol: 1.0e-06
+      concrete_share:
+        value: 359.1
+        unit: kN
+        rel_tol: 1.0e-06
+      stirrup_share:
+        value: 406.8
+        unit: kN
+        rel_tol: 1.0e-06
+      prestress_share:
+        value: 45.0
+        unit: kN
+        rel_tol: 1.0e-06
+      bent_share:
+        value: 344.00857
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 1432.5
+        unit: kN
+        rel_tol: 1.0e-06
+      free_strength:
+        value: 404.1
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 86.5869408
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_stirrups:
+        value: 699.698416
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: R-7103-V4
+  title: Thin web
+  kind: hand_calculation
+  source: 'GB/T 50010-2010 (2024), 6.3.1, 6.3.4 and 6.3.5. h_w/b = 5: factor 0.225.'
+  inputs:
+    concrete: C60
+    width:
+      value: 180.0
+      unit: mm
+    effective_depth:
+      value: 1100.0
+      unit: mm
+    zero_force:
+      value: 2000.0
+      unit: kN
+    section_area:
+      value: 300000.0
+      unit: mm**2
+    web_height:
+      value: 900.0
+      unit: mm
+    stirrup_area:
+      value: 157.0
+      unit: mm**2
+    spacing:
+      value: 100.0
+      unit: mm
+    shear:
+      value: 900.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      shear_strength:
+        value: 1004.464
+        unit: kN
+        rel_tol: 1.0e-06
+      concrete_share:
+        value: 282.744
+        unit: kN
+        rel_tol: 1.0e-06
+      stirrup_share:
+        value: 621.72
+        unit: kN
+        rel_tol: 1.0e-06
+      prestress_share:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-06
+      bent_share:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      section_limit:
+        value: 1143.45
+        unit: kN
+        rel_tol: 1.0e-06
+      free_strength:
+        value: 382.744
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 89.6000255
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_stirrups:
+        value: 1306.20202
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: R-7103-V5
+  title: Continuous beam without help from the prestress
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024), 6.3.1, 6.3.4 and 6.3.5.
+  inputs:
+    concrete: C40
+    width:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 800.0
+      unit: mm
+    zero_force:
+      value: 1500.0
+      unit: kN
+    section_area:
+      value: 280000.0
+      unit: mm**2
+    prestress_helps: 'no'
+    stirrup_area:
+      value: 157.0
+      unit: mm**2
+    spacing:
+      value: 150.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      shear_strength:
+        value: 588.72
+        unit: kN
+        rel_tol: 1.0e-06
+      concrete_share:
+        value: 287.28
+        unit: kN
+        rel_tol: 1.0e-06
+      stirrup_share:
+        value: 301.44
+        unit: kN
+        rel_tol: 1.0e-06
+      prestress_share:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      bent_share:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      section_limit:
+        value: 1146.0
+        unit: kN
+        rel_tol: 1.0e-06
+      free_strength:
+        value: 287.28
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-7103-B1
+  title: Prestressing force at its cap
+  kind: boundary
+  source: GB/T 50010-2010 (2024), 6.3.1, 6.3.4 and 6.3.5. 0.3·f_c·A_0 counts.
+  inputs:
+    concrete: C40
+    width:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 700.0
+      unit: mm
+    zero_force:
+      value: 3000.0
+      unit: kN
+    section_area:
+      value: 240000.0
+      unit: mm**2
+  expect:
+    warnings:
+    - prestress_capped
+    results:
+      shear_strength:
+        value: 320.13
+        unit: kN
+        rel_tol: 1.0e-06
+      concrete_share:
+        value: 251.37
+        unit: kN
+        rel_tol: 1.0e-06
+      stirrup_share:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      prestress_share:
+        value: 68.76
+        unit: kN
+        rel_tol: 1.0e-06
+      bent_share:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      section_limit:
+        value: 1002.75
+        unit: kN
+        rel_tol: 1.0e-06
+      free_strength:
+        value: 320.13
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-7103-B2
+  title: Shear force above the limit of the section
+  kind: boundary
+  source: GB/T 50010-2010 (2024), 6.3.1, 6.3.4 and 6.3.5.
+  inputs:
+    concrete: C40
+    width:
+      value: 200.0
+      unit: mm
+    effective_depth:
+      value: 700.0
+      unit: mm
+    zero_force:
+      value: 600.0
+      unit: kN
+    section_area:
+      value: 160000.0
+      unit: mm**2
+    stirrup_area:
+      value: 402.0
+      unit: mm**2
+    spacing:
+      value: 100.0
+      unit: mm
+    shear:
+      value: 800.0
+      unit: kN
+  expect:
+    warnings:
+    - section_too_small
+    results:
+      shear_strength:
+        value: 668.5
+        unit: kN
+        rel_tol: 1.0e-06
+      concrete_share:
+        value: 167.58
+        unit: kN
+        rel_tol: 1.0e-06
+      stirrup_share:
+        value: 1013.04
+        unit: kN
+        rel_tol: 1.0e-06
+      prestress_share:
+        value: 30.0
+        unit: kN
+        rel_tol: 1.0e-06
+      bent_share:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      section_limit:
+        value: 668.5
+        unit: kN
+        rel_tol: 1.0e-06
+      free_strength:
+        value: 197.58
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 119.670905
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_stirrups:
+        value: 2390.55556
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: R-7103-B3
+  title: Too few stirrups
+  kind: boundary
+  source: GB/T 50010-2010 (2024), 6.3.1, 6.3.4 and 6.3.5.
+  inputs:
+    concrete: C40
+    width:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 800.0
+      unit: mm
+    zero_force:
+      value: 600.0
+      unit: kN
+    section_area:
+      value: 260000.0
+      unit: mm**2
+    stirrup_area:
+      value: 57.0
+      unit: mm**2
+    spacing:
+      value: 300.0
+      unit: mm
+    shear:
+      value: 420.0
+      unit: kN
+  expect:
+    warnings:
+    - overloaded
+    - few_stirrups
+    results:
+      shear_strength:
+        value: 372.0
+        unit: kN
+        rel_tol: 1.0e-06
+      concrete_share:
+        value: 287.28
+        unit: kN
+        rel_tol: 1.0e-06
+      stirrup_share:
+        value: 54.72
+        unit: kN
+        rel_tol: 1.0e-06
+      prestress_share:
+        value: 30.0
+        unit: kN
+        rel_tol: 1.0e-06
+      bent_share:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      section_limit:
+        value: 1146.0
+        unit: kN
+        rel_tol: 1.0e-06
+      free_strength:
+        value: 317.28
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 112.903226
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_stirrups:
+        value: 356.666667
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: R-7103-R1
+  title: Stirrups without spacing
+  kind: reject
+  source: Both are needed.
+  inputs:
+    concrete: C40
+    width: &id001
+      value: 300.0
+      unit: mm
+    effective_depth: &id002
+      value: 800.0
+      unit: mm
+    zero_force: &id003
+      value: 1500.0
+      unit: kN
+    section_area: &id004
+      value: 280000.0
+      unit: mm**2
+    stirrup_area: &id005
+      value: 157.0
+      unit: mm**2
+  expect_error: missing_input
+- id: R-7103-R2
+  title: Draped tendons without strength
+  kind: reject
+  source: f_py is needed.
+  inputs:
+    concrete: C40
+    width: *id001
+    effective_depth: *id002
+    zero_force: *id003
+    section_area: *id004
+    stirrup_area: *id005
+    spacing: &id006
+      value: 150.0
+      unit: mm
+    draped_area:
+      value: 980.0
+      unit: mm**2
+    draped_angle:
+      value: 8.0
+      unit: deg
+  expect_error: missing_input
+- id: R-7103-R3
+  title: Point load without its distance
+  kind: reject
+  source: λ needs it.
+  inputs:
+    concrete: C40
+    width: *id001
+    effective_depth: *id002
+    zero_force: *id003
+    section_area: *id004
+    stirrup_area: *id005
+    spacing: *id006
+    load_kind: concentrated
+  expect_error: missing_input
+- id: R-7103-R4
+  title: Web higher than the section
+  kind: reject
+  source: h_w is at most h_0.
+  inputs:
+    concrete: C40
+    width: *id001
+    effective_depth: *id002
+    zero_force: *id003
+    section_area: *id004
+    stirrup_area: *id005
+    spacing: *id006
+    web_height:
+      value: 900.0
+      unit: mm
+  expect_error: invalid_value

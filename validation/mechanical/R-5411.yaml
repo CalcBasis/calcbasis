@@ -1,0 +1,323 @@
+calculation: mechanical/R-5411
+cases:
+- id: R-5411-V1
+  title: Overhang of 4 m
+  kind: hand_calculation
+  source: Moments by integration. JGJ 3-2010, 10.6.4, 4.3.15, 3.11.3; GB 55002-2021, 4.3.2
+  inputs:
+    span:
+      value: 4.0
+      unit: m
+    gravity_load:
+      value: 80.0
+      unit: kN/m
+    acceleration: 0.20g
+    end_load:
+      value: 60.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      vertical_factor:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      vertical_force:
+        value: 38.0
+        unit: kN
+        rel_tol: 1.0e-06
+      gravity_moment:
+        value: 880.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      gravity_shear:
+        value: 380.0
+        unit: kN
+        rel_tol: 1.0e-06
+      quake_moment:
+        value: 88.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      quake_shear:
+        value: 38.0
+        unit: kN
+        rel_tol: 1.0e-06
+      design_moment:
+        value: 1267.2
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_shear:
+        value: 547.2
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-5411-V2
+  title: Long overhang with a rare earthquake
+  kind: hand_calculation
+  source: Moments by integration. JGJ 3-2010, 10.6.4, 4.3.15, 3.11.3; GB 55002-2021, 4.3.2
+  inputs:
+    span:
+      value: 8.0
+      unit: m
+    gravity_load:
+      value: 120.0
+      unit: kN/m
+    acceleration: 0.30g
+    end_load:
+      value: 150.0
+      unit: kN
+    rare_horizontal_moment:
+      value: 600.0
+      unit: kN*m
+    rare_vertical_moment:
+      value: 2200.0
+      unit: kN*m
+    strength:
+      value: 8500.0
+      unit: kN*m
+  expect:
+    warnings:
+    - vertical_analysis
+    results:
+      vertical_factor:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      vertical_force:
+        value: 166.5
+        unit: kN
+        rel_tol: 1.0e-06
+      gravity_moment:
+        value: 5040.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      gravity_shear:
+        value: 1110.0
+        unit: kN
+        rel_tol: 1.0e-06
+      quake_moment:
+        value: 756.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      quake_shear:
+        value: 166.5
+        unit: kN
+        rel_tol: 1.0e-06
+      design_moment:
+        value: 7610.4
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_shear:
+        value: 1676.1
+        unit: kN
+        rel_tol: 1.0e-06
+      rare_moment:
+        value: 7480.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 88.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-5411-V3
+  title: Factor from an analysis
+  kind: hand_calculation
+  source: Moments by integration. JGJ 3-2010, 10.6.4, 4.3.15, 3.11.3; GB 55002-2021, 4.3.2
+  inputs:
+    span:
+      value: 7.0
+      unit: m
+    gravity_load:
+      value: 100.0
+      unit: kN/m
+    acceleration: 0.20g
+    analysis_factor:
+      value: 0.18
+      unit: '1'
+    dead_factor:
+      value: 1.2
+      unit: '1'
+    quake_factor:
+      value: 0.5
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      vertical_factor:
+        value: 0.18
+        unit: '1'
+        rel_tol: 1.0e-06
+      vertical_force:
+        value: 126.0
+        unit: kN
+        rel_tol: 1.0e-06
+      gravity_moment:
+        value: 2450.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      gravity_shear:
+        value: 700.0
+        unit: kN
+        rel_tol: 1.0e-06
+      quake_moment:
+        value: 441.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      quake_shear:
+        value: 126.0
+        unit: kN
+        rel_tol: 1.0e-06
+      design_moment:
+        value: 3160.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_shear:
+        value: 903.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-5411-V4
+  title: Main member too weak
+  kind: hand_calculation
+  source: Moments by integration. JGJ 3-2010, 10.6.4, 4.3.15, 3.11.3; GB 55002-2021, 4.3.2
+  inputs:
+    span:
+      value: 5.0
+      unit: m
+    gravity_load:
+      value: 90.0
+      unit: kN/m
+    acceleration: 0.40g
+    rare_vertical_moment:
+      value: 600.0
+      unit: kN*m
+    strength:
+      value: 1500.0
+      unit: kN*m
+  expect:
+    warnings:
+    - too_weak
+    results:
+      vertical_factor:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      vertical_force:
+        value: 90.0
+        unit: kN
+        rel_tol: 1.0e-06
+      gravity_moment:
+        value: 1125.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      gravity_shear:
+        value: 450.0
+        unit: kN
+        rel_tol: 1.0e-06
+      quake_moment:
+        value: 225.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      quake_shear:
+        value: 90.0
+        unit: kN
+        rel_tol: 1.0e-06
+      design_moment:
+        value: 1777.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_shear:
+        value: 711.0
+        unit: kN
+        rel_tol: 1.0e-06
+      rare_moment:
+        value: 1725.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 115.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-5411-B1
+  title: Analysis below the table, 5 m
+  kind: boundary
+  source: Moments by integration. JGJ 3-2010, 10.6.4, 4.3.15, 3.11.3; GB 55002-2021, 4.3.2
+  inputs:
+    span:
+      value: 5.0
+      unit: m
+    gravity_load:
+      value: 50.0
+      unit: kN/m
+    acceleration: 0.15g
+    analysis_factor:
+      value: 0.05
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      vertical_factor:
+        value: 0.08
+        unit: '1'
+        rel_tol: 1.0e-06
+      vertical_force:
+        value: 20.0
+        unit: kN
+        rel_tol: 1.0e-06
+      gravity_moment:
+        value: 625.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      gravity_shear:
+        value: 250.0
+        unit: kN
+        rel_tol: 1.0e-06
+      quake_moment:
+        value: 50.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      quake_shear:
+        value: 20.0
+        unit: kN
+        rel_tol: 1.0e-06
+      design_moment:
+        value: 882.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_shear:
+        value: 353.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-5411-R1
+  title: Strength without the rare earthquake
+  kind: reject
+  source: There is nothing to compare.
+  inputs:
+    span: &id002
+      value: 4.0
+      unit: m
+    gravity_load: &id001
+      value: 80.0
+      unit: kN/m
+    acceleration: 0.20g
+    strength:
+      value: 900.0
+      unit: kN*m
+  expect_error: missing_input
+- id: R-5411-R2
+  title: No length
+  kind: reject
+  source: It is needed.
+  inputs:
+    gravity_load: *id001
+    acceleration: 0.20g
+  expect_error: missing_input
+- id: R-5411-R3
+  title: Negative load
+  kind: reject
+  source: A load is not below 0.
+  inputs:
+    span: *id002
+    gravity_load:
+      value: -1.0
+      unit: kN/m
+    acceleration: 0.20g
+  expect_error: out_of_scope

@@ -1,0 +1,578 @@
+calculation: mechanical/R-4505
+cases:
+- id: R-4505-V1
+  title: Column at a corner
+  kind: hand_calculation
+  source: EN 1992-1-1, (5.38) and (5.39).
+  inputs:
+    height:
+      value: 500.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+    axial_force:
+      value: 1500.0
+      unit: kN
+    moment_y:
+      value: 80.0
+      unit: kN*m
+    moment_z:
+      value: 120.0
+      unit: kN*m
+    strength_y:
+      value: 200.0
+      unit: kN*m
+    strength_z:
+      value: 280.0
+      unit: kN*m
+    steel_area:
+      value: 3217.0
+      unit: mm**2
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    slenderness_y:
+      value: 40.0
+      unit: '1'
+    slenderness_z:
+      value: 32.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 72.7203885
+        unit: percent
+        rel_tol: 1.0e-06
+      share_y:
+        value: 40.0
+        unit: percent
+        rel_tol: 1.0e-06
+      share_z:
+        value: 42.8571429
+        unit: percent
+        rel_tol: 1.0e-06
+      exponent:
+        value: 1.14820408
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_strength:
+        value: 5398.69565
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_share:
+        value: 27.784489
+        unit: percent
+        rel_tol: 1.0e-06
+      eccentricity_y:
+        value: 80.0
+        unit: mm
+        rel_tol: 1.0e-06
+      eccentricity_z:
+        value: 53.3333333
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness_ratio:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentricity_ratio:
+        value: 0.833333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-4505-V2
+  title: High axial force
+  kind: hand_calculation
+  source: EN 1992-1-1, (5.38) and (5.39). The exponent lies between 1.5 and 2.
+  inputs:
+    height:
+      value: 400.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+    axial_force:
+      value: 3500.0
+      unit: kN
+    moment_y:
+      value: 40.0
+      unit: kN*m
+    moment_z:
+      value: 50.0
+      unit: kN*m
+    strength_y:
+      value: 110.0
+      unit: kN*m
+    strength_z:
+      value: 110.0
+      unit: kN*m
+    steel_area:
+      value: 4825.0
+      unit: mm**2
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 54.1158766
+        unit: percent
+        rel_tol: 1.0e-06
+      share_y:
+        value: 36.3636364
+        unit: percent
+        rel_tol: 1.0e-06
+      share_z:
+        value: 45.4545455
+        unit: percent
+        rel_tol: 1.0e-06
+      exponent:
+        value: 1.46720695
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_strength:
+        value: 5297.82609
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_share:
+        value: 66.0648338
+        unit: percent
+        rel_tol: 1.0e-06
+      eccentricity_y:
+        value: 14.2857143
+        unit: mm
+        rel_tol: 1.0e-06
+      eccentricity_z:
+        value: 11.4285714
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-4505-V3
+  title: Round column
+  kind: hand_calculation
+  source: EN 1992-1-1, (5.38) and (5.39). a = 2.
+  inputs:
+    shape: circular
+    height:
+      value: 500.0
+      unit: mm
+    axial_force:
+      value: 1500.0
+      unit: kN
+    moment_y:
+      value: 120.0
+      unit: kN*m
+    moment_z:
+      value: 160.0
+      unit: kN*m
+    strength_y:
+      value: 250.0
+      unit: kN*m
+    strength_z:
+      value: 250.0
+      unit: kN*m
+    steel_area:
+      value: 3927.0
+      unit: mm**2
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 64.0
+        unit: percent
+        rel_tol: 1.0e-06
+      share_y:
+        value: 48.0
+        unit: percent
+        rel_tol: 1.0e-06
+      share_z:
+        value: 64.0
+        unit: percent
+        rel_tol: 1.0e-06
+      exponent:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_strength:
+        value: 5634.38212
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_share:
+        value: 26.6222625
+        unit: percent
+        rel_tol: 1.0e-06
+      eccentricity_y:
+        value: 106.666667
+        unit: mm
+        rel_tol: 1.0e-06
+      eccentricity_z:
+        value: 80.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-4505-B1
+  title: Small axial force
+  kind: boundary
+  source: EN 1992-1-1, (5.38) and (5.39). N/N_Rd is below 0.1, so a = 1.
+  inputs:
+    height:
+      value: 400.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+    axial_force:
+      value: 200.0
+      unit: kN
+    moment_y:
+      value: 60.0
+      unit: kN*m
+    moment_z:
+      value: 60.0
+      unit: kN*m
+    strength_y:
+      value: 150.0
+      unit: kN*m
+    strength_z:
+      value: 150.0
+      unit: kN*m
+    steel_area:
+      value: 3217.0
+      unit: mm**2
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 80.0
+        unit: percent
+        rel_tol: 1.0e-06
+      share_y:
+        value: 40.0
+        unit: percent
+        rel_tol: 1.0e-06
+      share_z:
+        value: 40.0
+        unit: percent
+        rel_tol: 1.0e-06
+      exponent:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_strength:
+        value: 4598.69565
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_share:
+        value: 4.34905928
+        unit: percent
+        rel_tol: 1.0e-06
+      eccentricity_y:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      eccentricity_z:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-4505-B2
+  title: One small moment
+  kind: boundary
+  source: EN 1992-1-1, (5.38) and (5.39). The ratio of the eccentricities is 0.125.
+  inputs:
+    height:
+      value: 500.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+    axial_force:
+      value: 1500.0
+      unit: kN
+    moment_y:
+      value: 16.0
+      unit: kN*m
+    moment_z:
+      value: 160.0
+      unit: kN*m
+    strength_y:
+      value: 200.0
+      unit: kN*m
+    strength_z:
+      value: 280.0
+      unit: kN*m
+    steel_area:
+      value: 3217.0
+      unit: mm**2
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    slenderness_y:
+      value: 40.0
+      unit: '1'
+    slenderness_z:
+      value: 32.0
+      unit: '1'
+  expect:
+    warnings:
+    - separate_checks_enough
+    results:
+      utilization:
+        value: 58.0968259
+        unit: percent
+        rel_tol: 1.0e-06
+      share_y:
+        value: 8.0
+        unit: percent
+        rel_tol: 1.0e-06
+      share_z:
+        value: 57.1428571
+        unit: percent
+        rel_tol: 1.0e-06
+      exponent:
+        value: 1.14820408
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_strength:
+        value: 5398.69565
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_share:
+        value: 27.784489
+        unit: percent
+        rel_tol: 1.0e-06
+      eccentricity_y:
+        value: 106.666667
+        unit: mm
+        rel_tol: 1.0e-06
+      eccentricity_z:
+        value: 10.6666667
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness_ratio:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentricity_ratio:
+        value: 0.125
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-4505-B3
+  title: Too weak for both together
+  kind: boundary
+  source: EN 1992-1-1, (5.38) and (5.39).
+  inputs:
+    height:
+      value: 500.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+    axial_force:
+      value: 1500.0
+      unit: kN
+    moment_y:
+      value: 150.0
+      unit: kN*m
+    moment_z:
+      value: 200.0
+      unit: kN*m
+    strength_y:
+      value: 200.0
+      unit: kN*m
+    strength_z:
+      value: 280.0
+      unit: kN*m
+    steel_area:
+      value: 3217.0
+      unit: mm**2
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    warnings:
+    - too_weak
+    results:
+      utilization:
+        value: 139.823561
+        unit: percent
+        rel_tol: 1.0e-06
+      share_y:
+        value: 75.0
+        unit: percent
+        rel_tol: 1.0e-06
+      share_z:
+        value: 71.4285714
+        unit: percent
+        rel_tol: 1.0e-06
+      exponent:
+        value: 1.14820408
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_strength:
+        value: 5398.69565
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_share:
+        value: 27.784489
+        unit: percent
+        rel_tol: 1.0e-06
+      eccentricity_y:
+        value: 133.333333
+        unit: mm
+        rel_tol: 1.0e-06
+      eccentricity_z:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-4505-B4
+  title: Too weak about one axis
+  kind: boundary
+  source: EN 1992-1-1, (5.38) and (5.39).
+  inputs:
+    height:
+      value: 500.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+    axial_force:
+      value: 1500.0
+      unit: kN
+    moment_y:
+      value: 220.0
+      unit: kN*m
+    moment_z:
+      value: 100.0
+      unit: kN*m
+    strength_y:
+      value: 200.0
+      unit: kN*m
+    strength_z:
+      value: 280.0
+      unit: kN*m
+    steel_area:
+      value: 3217.0
+      unit: mm**2
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    warnings:
+    - one_axis_too_weak
+    results:
+      utilization:
+        value: 142.224757
+        unit: percent
+        rel_tol: 1.0e-06
+      share_y:
+        value: 110.0
+        unit: percent
+        rel_tol: 1.0e-06
+      share_z:
+        value: 35.7142857
+        unit: percent
+        rel_tol: 1.0e-06
+      exponent:
+        value: 1.14820408
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_strength:
+        value: 5398.69565
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_share:
+        value: 27.784489
+        unit: percent
+        rel_tol: 1.0e-06
+      eccentricity_y:
+        value: 66.6666667
+        unit: mm
+        rel_tol: 1.0e-06
+      eccentricity_z:
+        value: 146.666667
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-4505-R1
+  title: Axial force too large
+  kind: reject
+  source: It is above N_Rd.
+  inputs:
+    height: &id001
+      value: 500.0
+      unit: mm
+    width: &id002
+      value: 400.0
+      unit: mm
+    axial_force:
+      value: 6000.0
+      unit: kN
+    moment_y: &id003
+      value: 80.0
+      unit: kN*m
+    moment_z: &id004
+      value: 120.0
+      unit: kN*m
+    strength_y: &id005
+      value: 200.0
+      unit: kN*m
+    strength_z: &id006
+      value: 280.0
+      unit: kN*m
+    steel_area: &id007
+      value: 3217.0
+      unit: mm**2
+    concrete_strength: &id008
+      value: 30.0
+      unit: MPa
+    yield_strength: &id009
+      value: 500.0
+      unit: MPa
+  expect_error: out_of_scope
+- id: R-4505-R2
+  title: Slenderness about one axis only
+  kind: reject
+  source: Both or none.
+  inputs:
+    height: *id001
+    width: *id002
+    axial_force:
+      value: 1500.0
+      unit: kN
+    moment_y: *id003
+    moment_z: *id004
+    strength_y: *id005
+    strength_z: *id006
+    steel_area: *id007
+    concrete_strength: *id008
+    yield_strength: *id009
+    slenderness_y:
+      value: 40.0
+      unit: '1'
+  expect_error: missing_input

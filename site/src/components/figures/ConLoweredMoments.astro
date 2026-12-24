@@ -1,0 +1,13 @@
+---
+/** Coupling beam with its moment line before and after. Slots: Mb, M1, l, h. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 246" role="img" aria-label="A beam joins two walls. Its end moments are lowered, and the moment line becomes flatter.">
+  <Defs />
+  <path d="M50 20 H130 V60 H300 V20 H380 V210 H300 V110 H130 V210 H50 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M120 70 H310 M120 100 H310" stroke="#2f6f8f" stroke-width="2.5" fill="none" /><path d="M130 126 L300 204 M130 126 V165 M300 165 V204" stroke="#b93a0a" stroke-width="1.5" stroke-dasharray="6 4" fill="none" /><path d="M130 142 L300 188 M130 142 V165 H300 V188" stroke="#b93a0a" stroke-width="3" fill="none" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M130 214 V240 M300 214 V240" /><line x1="132" y1="232" x2="298" y2="232" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="216" y1="62" x2="216" y2="108" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <text x="90" y="44" text-anchor="middle" font-size="13" fill="#3a4a52">wall</text><text x="340" y="44" text-anchor="middle" font-size="13" fill="#3a4a52">wall</text><g class="sym"><Sym s={l.h} x={228} y={90} /><Sym s={l.l} x={216} y={226} /><Sym s={l.Mb} x={92} y={130} /><Sym s={l.M1} x={92} y={158} /></g>
+</svg>

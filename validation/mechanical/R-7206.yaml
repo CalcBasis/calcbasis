@@ -1,0 +1,407 @@
+calculation: mechanical/R-7206
+cases:
+- id: R-7206-V1
+  title: Beam right after stressing
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024), 10.1.11 and 10.1.12, strengths read from Tables 4.1.3-1 and 4.1.3-2.
+  inputs:
+    bottom_prestress:
+      value: 16.0
+      unit: MPa
+    top_prestress:
+      value: -2.5
+      unit: MPa
+    section_area:
+      value: 300000.0
+      unit: mm**2
+    bottom_modulus:
+      value: 46000000.0
+      unit: mm**3
+    top_modulus:
+      value: 50000000.0
+      unit: mm**3
+    cube_strength:
+      value: 40.0
+      unit: MPa
+    moment:
+      value: 60.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      bottom_stress:
+        value: 14.6956522
+        unit: MPa
+        rel_tol: 1.0e-06
+      top_stress:
+        value: -1.3
+        unit: MPa
+        rel_tol: 1.0e-06
+      largest_compression:
+        value: 14.6956522
+        unit: MPa
+        rel_tol: 1.0e-06
+      largest_tension:
+        value: 1.3
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_limit:
+        value: 21.44
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_limit:
+        value: 2.39
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_utilization:
+        value: 68.5431538
+        unit: percent
+        rel_tol: 1.0e-06
+      tension_utilization:
+        value: 54.3933054
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_edge_steel:
+        value: 450.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-7206-V2
+  title: Lifting with a shaking factor
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024), 10.1.11 and 10.1.12, strengths read from Tables 4.1.3-1 and 4.1.3-2.
+  inputs:
+    bottom_prestress:
+      value: 14.0
+      unit: MPa
+    top_prestress:
+      value: -1.0
+      unit: MPa
+    section_area:
+      value: 200000.0
+      unit: mm**2
+    bottom_modulus:
+      value: 28000000.0
+      unit: mm**3
+    top_modulus:
+      value: 26000000.0
+      unit: mm**3
+    cube_strength:
+      value: 37.5
+      unit: MPa
+    moment:
+      value: -15.0
+      unit: kN*m
+    dynamic_factor:
+      value: 1.5
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      bottom_stress:
+        value: 14.8035714
+        unit: MPa
+        rel_tol: 1.0e-06
+      top_stress:
+        value: -1.86538462
+        unit: MPa
+        rel_tol: 1.0e-06
+      largest_compression:
+        value: 14.8035714
+        unit: MPa
+        rel_tol: 1.0e-06
+      largest_tension:
+        value: 1.86538462
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_limit:
+        value: 20.08
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_limit:
+        value: 2.295
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_utilization:
+        value: 73.7229653
+        unit: percent
+        rel_tol: 1.0e-06
+      tension_utilization:
+        value: 81.2803754
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_edge_steel:
+        value: 300.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-7206-V3
+  title: Axial force and a strength between the grades
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024), 10.1.11 and 10.1.12, strengths read from Tables 4.1.3-1 and 4.1.3-2.
+  inputs:
+    bottom_prestress:
+      value: 12.0
+      unit: MPa
+    top_prestress:
+      value: 1.0
+      unit: MPa
+    section_area:
+      value: 200000.0
+      unit: mm**2
+    bottom_modulus:
+      value: 28000000.0
+      unit: mm**3
+    top_modulus:
+      value: 26000000.0
+      unit: mm**3
+    cube_strength:
+      value: 33.0
+      unit: MPa
+    moment:
+      value: 20.0
+      unit: kN*m
+    axial_force:
+      value: 100.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      bottom_stress:
+        value: 11.7857143
+        unit: MPa
+        rel_tol: 1.0e-06
+      top_stress:
+        value: 2.26923077
+        unit: MPa
+        rel_tol: 1.0e-06
+      largest_compression:
+        value: 11.7857143
+        unit: MPa
+        rel_tol: 1.0e-06
+      largest_tension:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      compression_limit:
+        value: 17.664
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_limit:
+        value: 2.124
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_utilization:
+        value: 66.7216615
+        unit: percent
+        rel_tol: 1.0e-06
+      tension_utilization:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+- id: R-7206-V4
+  title: End part of a simple member
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024), 10.1.11 and 10.1.12, strengths read from Tables 4.1.3-1 and 4.1.3-2.
+  inputs:
+    bottom_prestress:
+      value: 12.0
+      unit: MPa
+    top_prestress:
+      value: -2.5
+      unit: MPa
+    section_area:
+      value: 300000.0
+      unit: mm**2
+    bottom_modulus:
+      value: 46000000.0
+      unit: mm**3
+    top_modulus:
+      value: 50000000.0
+      unit: mm**3
+    cube_strength:
+      value: 40.0
+      unit: MPa
+    simple_end: 'yes'
+    edge_steel:
+      value: 600.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      bottom_stress:
+        value: 12.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      top_stress:
+        value: -2.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      largest_compression:
+        value: 12.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      largest_tension:
+        value: 2.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_limit:
+        value: 21.44
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_limit:
+        value: 2.868
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_utilization:
+        value: 55.9701493
+        unit: percent
+        rel_tol: 1.0e-06
+      tension_utilization:
+        value: 87.1687587
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_edge_steel:
+        value: 450.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-7206-B1
+  title: Compression right at its limit
+  kind: boundary
+  source: 0.8·26.8 = 21.44 MPa.
+  inputs:
+    bottom_prestress:
+      value: 21.44
+      unit: MPa
+    top_prestress:
+      value: 0.0
+      unit: MPa
+    section_area:
+      value: 300000.0
+      unit: mm**2
+    bottom_modulus:
+      value: 46000000.0
+      unit: mm**3
+    top_modulus:
+      value: 50000000.0
+      unit: mm**3
+    cube_strength:
+      value: 40.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      compression_utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_tension:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+- id: R-7206-B2
+  title: Both limits broken and too little steel
+  kind: boundary
+  source: GB/T 50010-2010 (2024), 10.1.11 and 10.1.12, strengths read from Tables 4.1.3-1 and 4.1.3-2.
+  inputs:
+    bottom_prestress:
+      value: 24.0
+      unit: MPa
+    top_prestress:
+      value: -4.0
+      unit: MPa
+    section_area:
+      value: 300000.0
+      unit: mm**2
+    bottom_modulus:
+      value: 46000000.0
+      unit: mm**3
+    top_modulus:
+      value: 50000000.0
+      unit: mm**3
+    cube_strength:
+      value: 40.0
+      unit: MPa
+    edge_steel:
+      value: 300.0
+      unit: mm**2
+  expect:
+    warnings:
+    - compression_too_high
+    - tension_too_high
+    - edge_steel_too_small
+    results:
+      bottom_stress:
+        value: 24.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      top_stress:
+        value: -4.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      largest_compression:
+        value: 24.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      largest_tension:
+        value: 4.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_limit:
+        value: 21.44
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_limit:
+        value: 2.39
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_utilization:
+        value: 111.940299
+        unit: percent
+        rel_tol: 1.0e-06
+      tension_utilization:
+        value: 167.364017
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_edge_steel:
+        value: 450.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-7206-R1
+  title: Concrete too young
+  kind: reject
+  source: The tables start at C20.
+  inputs:
+    bottom_prestress: &id001
+      value: 16.0
+      unit: MPa
+    top_prestress: &id002
+      value: -2.5
+      unit: MPa
+    section_area: &id003
+      value: 300000.0
+      unit: mm**2
+    bottom_modulus: &id004
+      value: 46000000.0
+      unit: mm**3
+    top_modulus:
+      value: 50000000.0
+      unit: mm**3
+    cube_strength:
+      value: 18.0
+      unit: MPa
+  expect_error: out_of_scope
+- id: R-7206-R2
+  title: No section modulus
+  kind: reject
+  source: It must be above zero.
+  inputs:
+    bottom_prestress: *id001
+    top_prestress: *id002
+    section_area: *id003
+    bottom_modulus: *id004
+    top_modulus:
+      value: 0.0
+      unit: mm**3
+    cube_strength:
+      value: 40.0
+      unit: MPa
+  expect_error: out_of_scope
