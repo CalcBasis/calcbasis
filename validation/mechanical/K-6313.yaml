@@ -1,0 +1,300 @@
+calculation: mechanical/K-6313
+cases:
+- id: K-6313-V1
+  title: Mast on a rigid bottom beam
+  kind: cross_check
+  source: Mast as 400 beam elements, with the buckling load from a matrix eigenvalue solver, in the script of this
+    page.
+  inputs:
+    mast_height:
+      value: 20.0
+      unit: m
+    mast_mass:
+      value: 3.0
+      unit: t
+    top_mass:
+      value: 0.5
+      unit: t
+    carriage_mass:
+      value: 1.6
+      unit: t
+    carriage_height:
+      value: 18.0
+      unit: m
+    carriage_offset:
+      value: 0.8
+      unit: m
+    acceleration:
+      value: 0.5
+      unit: m/s**2
+    mast_inertia:
+      value: 80000.0
+      unit: cm**4
+    elastic_modulus:
+      value: 206.0
+      unit: GPa
+    mast_modulus:
+      value: 3200.0
+      unit: cm**3
+    mast_area:
+      value: 160.0
+      unit: cm**2
+  expect:
+    no_warnings: true
+    results:
+      foot_moment:
+        value: 46.952512
+        unit: kN*m
+        rel_tol: 1.0e-06
+      mast_bending:
+        value: 39.2382548
+        unit: mm
+        rel_tol: 1.0e-05
+      base_part:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      top_movement:
+        value: 39.2382548
+        unit: mm
+        rel_tol: 1.0e-05
+      critical_load:
+        value: 1016.56924
+        unit: kN
+        rel_tol: 1.0e-05
+      growth_factor:
+        value: 1.05174449
+        unit: '1'
+        rel_tol: 1.0e-05
+      total_movement:
+        value: 41.2686184
+        unit: mm
+        rel_tol: 1.0e-05
+      total_moment:
+        value: 49.3820459
+        unit: kN*m
+        rel_tol: 1.0e-05
+      mast_stress:
+        value: 18.557759
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: K-6313-V2
+  title: Soft bottom beam and sudden start
+  kind: cross_check
+  source: Mast as 400 beam elements, with the buckling load from a matrix eigenvalue solver, in the script of this
+    page.
+  inputs:
+    mast_height:
+      value: 20.0
+      unit: m
+    mast_mass:
+      value: 3.0
+      unit: t
+    top_mass:
+      value: 0.5
+      unit: t
+    carriage_mass:
+      value: 1.6
+      unit: t
+    carriage_height:
+      value: 18.0
+      unit: m
+    carriage_offset:
+      value: 0.8
+      unit: m
+    acceleration:
+      value: 0.5
+      unit: m/s**2
+    mast_inertia:
+      value: 80000.0
+      unit: cm**4
+    elastic_modulus:
+      value: 206.0
+      unit: GPa
+    dynamic_factor:
+      value: 1.5
+      unit: '1'
+    base_stiffness:
+      value: 60000.0
+      unit: kN*m/rad
+  expect:
+    no_warnings: true
+    results:
+      foot_moment:
+        value: 64.152512
+        unit: kN*m
+        rel_tol: 1.0e-06
+      mast_bending:
+        value: 51.3167423
+        unit: mm
+        rel_tol: 1.0e-05
+      base_part:
+        value: 21.3841707
+        unit: mm
+        rel_tol: 1.0e-06
+      top_movement:
+        value: 72.7009129
+        unit: mm
+        rel_tol: 1.0e-05
+      critical_load:
+        value: 788.128581
+        unit: kN
+        rel_tol: 1.0e-05
+      growth_factor:
+        value: 1.067759
+        unit: '1'
+        rel_tol: 1.0e-05
+      total_movement:
+        value: 77.6270544
+        unit: mm
+        rel_tol: 1.0e-05
+      total_moment:
+        value: 68.4994224
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: K-6313-V3
+  title: Tall mast with the carriage half way up
+  kind: cross_check
+  source: Mast as 400 beam elements, with the buckling load from a matrix eigenvalue solver, in the script of this
+    page.
+  inputs:
+    mast_height:
+      value: 30.0
+      unit: m
+    mast_mass:
+      value: 6.0
+      unit: t
+    top_mass:
+      value: 1.2
+      unit: t
+    carriage_mass:
+      value: 2.5
+      unit: t
+    carriage_height:
+      value: 15.0
+      unit: m
+    carriage_offset:
+      value: 0.0
+      unit: m
+    acceleration:
+      value: 0.4
+      unit: m/s**2
+    mast_inertia:
+      value: 150000.0
+      unit: cm**4
+    elastic_modulus:
+      value: 206.0
+      unit: GPa
+    base_stiffness:
+      value: 40000.0
+      unit: kN*m/rad
+  expect:
+    no_warnings: true
+    results:
+      foot_moment:
+        value: 65.4
+        unit: kN*m
+        rel_tol: 1.0e-06
+      mast_bending:
+        value: 49.296141
+        unit: mm
+        rel_tol: 1.0e-05
+      base_part:
+        value: 49.05
+        unit: mm
+        rel_tol: 1.0e-06
+      top_movement:
+        value: 98.346141
+        unit: mm
+        rel_tol: 1.0e-05
+      critical_load:
+        value: 543.016319
+        unit: kN
+        rel_tol: 1.0e-05
+      growth_factor:
+        value: 1.21238277
+        unit: '1'
+        rel_tol: 1.0e-05
+      total_movement:
+        value: 119.233167
+        unit: mm
+        rel_tol: 1.0e-05
+      total_moment:
+        value: 79.2898333
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: K-6313-B1
+  title: Very stiff joint at the foot
+  kind: boundary
+  source: The buckling load comes close to π²·E·I/(4·h²).
+  inputs:
+    mast_height:
+      value: 20.0
+      unit: m
+    mast_mass:
+      value: 3.0
+      unit: t
+    top_mass:
+      value: 0.5
+      unit: t
+    carriage_mass:
+      value: 1.6
+      unit: t
+    carriage_height:
+      value: 18.0
+      unit: m
+    carriage_offset:
+      value: 0.8
+      unit: m
+    acceleration:
+      value: 0.5
+      unit: m/s**2
+    mast_inertia:
+      value: 80000.0
+      unit: cm**4
+    elastic_modulus:
+      value: 206.0
+      unit: GPa
+    base_stiffness:
+      value: 1000000000000000.0
+      unit: kN*m/rad
+  expect:
+    no_warnings: true
+    results:
+      critical_load:
+        value: 1016.56925
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-6313-R1
+  title: Mast buckles
+  kind: reject
+  source: The weight is above the buckling load.
+  inputs:
+    mast_height:
+      value: 20.0
+      unit: m
+    mast_mass:
+      value: 3.0
+      unit: t
+    top_mass:
+      value: 0.5
+      unit: t
+    carriage_mass:
+      value: 1.6
+      unit: t
+    carriage_height:
+      value: 18.0
+      unit: m
+    carriage_offset:
+      value: 0.8
+      unit: m
+    acceleration:
+      value: 0.5
+      unit: m/s**2
+    mast_inertia:
+      value: 1000.0
+      unit: cm**4
+    elastic_modulus:
+      value: 206.0
+      unit: GPa
+  expect_error: out_of_scope

@@ -1,0 +1,198 @@
+calculation: mechanical/K-4306
+cases:
+- id: K-4306-V1
+  title: Load alone
+  kind: hand_calculation
+  source: M = 4·g, H = 0.8·g, M_u = 3.2·g, M_o = 0.8·g.
+  inputs:
+    load_mass:
+      value: 1.0
+      unit: t
+    reach:
+      value: 4.0
+      unit: m
+    bearing_distance:
+      value: 5.0
+      unit: m
+    jib_height:
+      value: 4.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      jib_moment:
+        value: 39.2266
+        unit: kN*m
+        rel_tol: 1.0e-06
+      side_force:
+        value: 7.84532
+        unit: kN
+        rel_tol: 1.0e-06
+      foot_load:
+        value: 9.80665
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_below:
+        value: 31.38128
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_above:
+        value: 7.84532
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: K-4306-V2
+  title: Own weight, stress and deflection
+  kind: cross_check
+  source: Beam model of the column with a moment at the jib, in the script of this page.
+  inputs:
+    load_mass:
+      value: 1.2
+      unit: t
+    reach:
+      value: 5.0
+      unit: m
+    bearing_distance:
+      value: 6.0
+      unit: m
+    jib_height:
+      value: 3.6
+      unit: m
+    load_factor:
+      value: 1.3
+      unit: '1'
+    jib_mass:
+      value: 0.4
+      unit: t
+    jib_center:
+      value: 2.4
+      unit: m
+    column_mass:
+      value: 0.6
+      unit: t
+    column_modulus:
+      value: 1100.0
+      unit: cm**3
+    column_area:
+      value: 110.0
+      unit: cm**2
+    column_inertia:
+      value: 18000.0
+      unit: cm**4
+    elastic_modulus:
+      value: 206.0
+      unit: GPa
+  expect:
+    no_warnings: true
+    results:
+      side_force:
+        value: 14.317709
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_below:
+        value: 51.5437524
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_above:
+        value: 34.3625016
+        unit: kN*m
+        rel_tol: 1.0e-06
+      foot_load:
+        value: 25.105024
+        unit: kN
+        rel_tol: 1.0e-06
+      column_rotation:
+        value: 1.29739758
+        unit: mrad
+        rel_tol: 1.0e-06
+      hook_drop:
+        value: 6.4869879
+        unit: mm
+        rel_tol: 1.0e-06
+      column_stress:
+        value: 49.1402316
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-4306-V3
+  title: Jib in the middle of the column
+  kind: hand_calculation
+  source: Both parts take half of M. θ = M·h/(12·E·I) for a couple in the middle.
+  inputs:
+    load_mass:
+      value: 1.0
+      unit: t
+    reach:
+      value: 4.0
+      unit: m
+    bearing_distance:
+      value: 5.0
+      unit: m
+    jib_height:
+      value: 2.5
+      unit: m
+    column_inertia:
+      value: 20000.0
+      unit: cm**4
+    elastic_modulus:
+      value: 200.0
+      unit: GPa
+  expect:
+    no_warnings: true
+    results:
+      moment_below:
+        value: 19.6133
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_above:
+        value: 19.6133
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_rotation:
+        value: 0.408610417
+        unit: mrad
+        rel_tol: 1.0e-06
+- id: K-4306-B1
+  title: Jib at the upper bearing
+  kind: boundary
+  source: The whole moment goes into the column below.
+  inputs:
+    load_mass:
+      value: 1.0
+      unit: t
+    reach:
+      value: 4.0
+      unit: m
+    bearing_distance:
+      value: 5.0
+      unit: m
+    jib_height:
+      value: 5.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      moment_above:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      moment_below:
+        value: 39.2266
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: K-4306-R1
+  title: Jib above the upper bearing
+  kind: reject
+  source: That is another kind of crane.
+  inputs:
+    load_mass:
+      value: 1.0
+      unit: t
+    reach:
+      value: 4.0
+      unit: m
+    bearing_distance:
+      value: 5.0
+      unit: m
+    jib_height:
+      value: 5.5
+      unit: m
+  expect_error: invalid_value

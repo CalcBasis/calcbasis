@@ -1,0 +1,218 @@
+calculation: mechanical/K-1110
+cases:
+- id: K-1110-V1
+  title: Bridge crane with 20 t
+  kind: cross_check
+  source: Both phases solved in small time steps, natural frequencies from a matrix eigenvalue solver, and a long
+    simulation that comes within 3 % of the sum of both peaks, in the script of this page.
+  inputs:
+    load_mass:
+      value: 20.0
+      unit: t
+    girder_mass:
+      value: 12.0
+      unit: t
+    girder_stiffness:
+      value: 12.0
+      unit: kN/mm
+    rope_stiffness:
+      value: 5.0
+      unit: kN/mm
+    hoist_speed:
+      value: 0.2
+      unit: m/s
+  expect:
+    no_warnings: true
+    results:
+      lift_time:
+        value: 0.28884024
+        unit: s
+        rel_tol: 1.0e-06
+      first_frequency:
+        value: 2.05468148
+        unit: Hz
+        rel_tol: 1.0e-06
+      second_frequency:
+        value: 6.16404444
+        unit: Hz
+        rel_tol: 1.0e-06
+      rope_force:
+        value: 256.638084
+        unit: kN
+        rel_tol: 1.0e-06
+      girder_force:
+        value: 275.330523
+        unit: kN
+        rel_tol: 1.0e-06
+      rope_factor:
+        value: 1.30849008
+        unit: '1'
+        rel_tol: 1.0e-06
+      girder_factor:
+        value: 1.40379499
+        unit: '1'
+        rel_tol: 1.0e-06
+      simple_factor:
+        value: 1.27092276
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-1110-V2
+  title: Soft girder and stiff rope
+  kind: cross_check
+  source: Both phases solved in small time steps, natural frequencies from a matrix eigenvalue solver, and a long
+    simulation that comes within 3 % of the sum of both peaks, in the script of this page.
+  inputs:
+    load_mass:
+      value: 5.0
+      unit: t
+    girder_mass:
+      value: 8.0
+      unit: t
+    girder_stiffness:
+      value: 1.5
+      unit: kN/mm
+    rope_stiffness:
+      value: 2.5
+      unit: kN/mm
+    hoist_speed:
+      value: 0.25
+      unit: m/s
+  expect:
+    no_warnings: true
+    results:
+      lift_time:
+        value: 0.252947026
+        unit: s
+        rel_tol: 1.0e-06
+      first_frequency:
+        value: 1.62864034
+        unit: Hz
+        rel_tol: 1.0e-06
+      second_frequency:
+        value: 4.76212417
+        unit: Hz
+        rel_tol: 1.0e-06
+      rope_force:
+        value: 75.9995991
+        unit: kN
+        rel_tol: 1.0e-06
+      girder_force:
+        value: 75.7903235
+        unit: kN
+        rel_tol: 1.0e-06
+      rope_factor:
+        value: 1.54996047
+        unit: '1'
+        rel_tol: 1.0e-06
+      girder_factor:
+        value: 1.54569243
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-1110-V3
+  title: Fast hoist with a light load
+  kind: cross_check
+  source: The rope would have to push during part of the time. Same solution.
+  inputs:
+    load_mass:
+      value: 3.0
+      unit: t
+    girder_mass:
+      value: 10.0
+      unit: t
+    girder_stiffness:
+      value: 20.0
+      unit: kN/mm
+    rope_stiffness:
+      value: 6.0
+      unit: kN/mm
+    hoist_speed:
+      value: 1.0
+      unit: m/s
+  expect:
+    warnings:
+    - rope_slack
+    results:
+      lift_time:
+        value: 0.00491516221
+        unit: s
+        rel_tol: 1.0e-06
+      first_frequency:
+        value: 5.43046912
+        unit: Hz
+        rel_tol: 1.0e-06
+      second_frequency:
+        value: 9.32895312
+        unit: Hz
+        rel_tol: 1.0e-06
+      rope_force:
+        value: 159.271396
+        unit: kN
+        rel_tol: 1.0e-06
+      girder_force:
+        value: 276.101538
+        unit: kN
+        rel_tol: 1.0e-06
+      rope_factor:
+        value: 5.41372082
+        unit: '1'
+        rel_tol: 1.0e-06
+      girder_factor:
+        value: 9.38484051
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-1110-B1
+  title: Almost rigid girder
+  kind: boundary
+  source: 'Only the rope is left: φ_2 = 1 + (v/g)·√(c_2/m_Q).'
+  inputs:
+    load_mass:
+      value: 20.0
+      unit: t
+    girder_mass:
+      value: 1.0
+      unit: t
+    girder_stiffness:
+      value: 1000000000.0
+      unit: kN/mm
+    rope_stiffness:
+      value: 5.0
+      unit: kN/mm
+    hoist_speed:
+      value: 0.2
+      unit: m/s
+  expect:
+    no_warnings: true
+    results:
+      rope_factor:
+        value: 1.32246258
+        unit: '1'
+        rel_tol: 0.0001
+      simple_factor:
+        value: 1.32246258
+        unit: '1'
+        rel_tol: 1.0e-06
+      first_frequency:
+        value: 2.51646061
+        unit: Hz
+        rel_tol: 1.0e-06
+- id: K-1110-R1
+  title: No hoisting speed
+  kind: reject
+  source: The load never leaves the ground.
+  inputs:
+    load_mass:
+      value: 20.0
+      unit: t
+    girder_mass:
+      value: 12.0
+      unit: t
+    girder_stiffness:
+      value: 12.0
+      unit: kN/mm
+    rope_stiffness:
+      value: 5.0
+      unit: kN/mm
+    hoist_speed:
+      value: 0.0
+      unit: m/s
+  expect_error: out_of_scope

@@ -1,0 +1,227 @@
+calculation: mechanical/K-8006
+cases:
+- id: K-8006-V1
+  title: Rollers carry all
+  kind: cross_check
+  source: Smallest hold-down force by a linear program in which rollers can only press, in the script of this page.
+  inputs:
+    hold_down: none
+    vertical_force:
+      value: 700.0
+      unit: kN
+    moment:
+      value: 450.0
+      unit: kN*m
+    front_distance:
+      value: 1.1
+      unit: m
+    rear_distance:
+      value: 1.1
+      unit: m
+    front_rollers:
+      value: 4.0
+      unit: '1'
+    safety:
+      value: 1.4
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      front_force:
+        value: 554.545455
+        unit: kN
+        rel_tol: 1.0e-06
+      rear_force:
+        value: 145.454545
+        unit: kN
+        rel_tol: 1.0e-06
+      hold_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      roller_load:
+        value: 138.636364
+        unit: kN
+        rel_tol: 1.0e-06
+      lifting_safety:
+        value: 1.71111111
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_moment:
+        value: 770.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      missing_weight:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+- id: K-8006-V2
+  title: Hook rollers pull
+  kind: cross_check
+  source: Smallest hold-down force by a linear program in which rollers can only press, in the script of this page.
+  inputs:
+    hold_down: hooks
+    vertical_force:
+      value: 700.0
+      unit: kN
+    moment:
+      value: 1000.0
+      unit: kN*m
+    front_distance:
+      value: 1.1
+      unit: m
+    rear_distance:
+      value: 1.1
+      unit: m
+    front_rollers:
+      value: 4.0
+      unit: '1'
+    safety:
+      value: 1.4
+      unit: '1'
+    hook_distance:
+      value: 1.2
+      unit: m
+  expect:
+    warnings:
+    - held_down
+    results:
+      front_force:
+        value: 800.0
+        unit: kN
+        rel_tol: 1.0e-06
+      rear_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      hold_force:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-06
+      roller_load:
+        value: 200.0
+        unit: kN
+        rel_tol: 1.0e-06
+      missing_weight:
+        value: 572.727273
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-8006-V3
+  title: Center pivot pulls
+  kind: cross_check
+  source: Smallest hold-down force by a linear program in which rollers can only press, in the script of this page.
+  inputs:
+    hold_down: pivot
+    vertical_force:
+      value: 700.0
+      unit: kN
+    moment:
+      value: 1000.0
+      unit: kN*m
+    front_distance:
+      value: 1.1
+      unit: m
+    rear_distance:
+      value: 1.1
+      unit: m
+    front_rollers:
+      value: 4.0
+      unit: '1'
+    safety:
+      value: 1.4
+      unit: '1'
+    side_force:
+      value: 30.0
+      unit: kN
+    pivot_diameter:
+      value: 80.0
+      unit: mm
+  expect:
+    warnings:
+    - held_down
+    results:
+      front_force:
+        value: 909.090909
+        unit: kN
+        rel_tol: 1.0e-06
+      hold_force:
+        value: 209.090909
+        unit: kN
+        rel_tol: 1.0e-06
+      pivot_tension:
+        value: 41.5973147
+        unit: MPa
+        rel_tol: 1.0e-06
+      pivot_shear:
+        value: 5.96831037
+        unit: MPa
+        rel_tol: 1.0e-06
+      pivot_stress:
+        value: 42.8625568
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-8006-B1
+  title: Rear rollers just without load
+  kind: boundary
+  source: M = V·a, so the front rollers carry all the weight.
+  inputs:
+    hold_down: none
+    vertical_force:
+      value: 700.0
+      unit: kN
+    moment:
+      value: 770.0
+      unit: kN*m
+    front_distance:
+      value: 1.1
+      unit: m
+    rear_distance:
+      value: 1.1
+      unit: m
+    front_rollers:
+      value: 4.0
+      unit: '1'
+    safety:
+      value: 1.4
+      unit: '1'
+  expect:
+    warnings:
+    - little_safety
+    results:
+      lifting_safety:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      front_force:
+        value: 700.0
+        unit: kN
+        rel_tol: 1.0e-06
+      hold_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+- id: K-8006-R1
+  title: Nothing holds the upper part
+  kind: reject
+  source: The moment is larger than V·a.
+  inputs:
+    hold_down: none
+    vertical_force:
+      value: 700.0
+      unit: kN
+    moment:
+      value: 1000.0
+      unit: kN*m
+    front_distance:
+      value: 1.1
+      unit: m
+    rear_distance:
+      value: 1.1
+      unit: m
+    front_rollers:
+      value: 4.0
+      unit: '1'
+    safety:
+      value: 1.4
+      unit: '1'
+  expect_error: out_of_scope

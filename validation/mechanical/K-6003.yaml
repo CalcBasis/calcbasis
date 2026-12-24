@@ -1,0 +1,188 @@
+calculation: mechanical/K-6003
+cases:
+- id: K-6003-V1
+  title: Beam fully out
+  kind: cross_check
+  source: Beam on two pads as beam elements, and the moment in the box from the balance of its cut, in the script
+    of this page.
+  inputs:
+    foot_load:
+      value: 320.0
+      unit: kN
+    reach:
+      value: 1.6
+      unit: m
+    overlap:
+      value: 0.9
+      unit: m
+    box_length:
+      value: 0.5
+      unit: m
+    play:
+      value: 4.0
+      unit: mm
+    beam_modulus:
+      value: 2200.0
+      unit: cm**3
+    web_area:
+      value: 120.0
+      unit: cm**2
+    beam_inertia:
+      value: 25000.0
+      unit: cm**4
+    elastic_modulus:
+      value: 206.0
+      unit: GPa
+    box_modulus:
+      value: 3300.0
+      unit: cm**3
+    pad_area:
+      value: 250.0
+      unit: cm**2
+  expect:
+    no_warnings: true
+    results:
+      front_pad:
+        value: 888.888889
+        unit: kN
+        rel_tol: 1.0e-06
+      rear_pad:
+        value: 568.888889
+        unit: kN
+        rel_tol: 1.0e-06
+      beam_moment:
+        value: 512.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      beam_shear:
+        value: 568.888889
+        unit: kN
+        rel_tol: 1.0e-06
+      beam_stress:
+        value: 232.727273
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 47.4074074
+        unit: MPa
+        rel_tol: 1.0e-06
+      equivalent_stress:
+        value: 246.788108
+        unit: MPa
+        rel_tol: 1.0e-06
+      box_moment:
+        value: 672.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      box_stress:
+        value: 203.636364
+        unit: MPa
+        rel_tol: 1.0e-06
+      pad_pressure:
+        value: 35.5555556
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_movement:
+        value: 13.2556634
+        unit: mm
+        rel_tol: 1.0e-05
+      gap_movement:
+        value: 7.11111111
+        unit: mm
+        rel_tol: 1.0e-06
+      foot_movement:
+        value: 20.3667745
+        unit: mm
+        rel_tol: 1.0e-05
+- id: K-6003-V2
+  title: Short reach
+  kind: cross_check
+  source: Beam on two pads as beam elements, and the moment in the box from the balance of its cut, in the script
+    of this page.
+  inputs:
+    foot_load:
+      value: 180.0
+      unit: kN
+    reach:
+      value: 0.6
+      unit: m
+    overlap:
+      value: 1.4
+      unit: m
+    beam_inertia:
+      value: 8000.0
+      unit: cm**4
+    elastic_modulus:
+      value: 206.0
+      unit: GPa
+  expect:
+    no_warnings: true
+    results:
+      front_pad:
+        value: 257.142857
+        unit: kN
+        rel_tol: 1.0e-06
+      rear_pad:
+        value: 77.1428571
+        unit: kN
+        rel_tol: 1.0e-06
+      beam_moment:
+        value: 108.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      beam_shear:
+        value: 180.0
+        unit: kN
+        rel_tol: 1.0e-06
+      bending_movement:
+        value: 2.62135922
+        unit: mm
+        rel_tol: 1.0e-05
+      box_moment:
+        value: 108.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: K-6003-B1
+  title: Reach equal to the overlap
+  kind: boundary
+  source: R_2 = R and R_1 = 2·R.
+  inputs:
+    foot_load:
+      value: 320.0
+      unit: kN
+    reach:
+      value: 1.0
+      unit: m
+    overlap:
+      value: 1.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      front_pad:
+        value: 640.0
+        unit: kN
+        rel_tol: 1.0e-06
+      rear_pad:
+        value: 320.0
+        unit: kN
+        rel_tol: 1.0e-06
+      beam_shear:
+        value: 320.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-6003-R1
+  title: No overlap
+  kind: reject
+  source: The beam would fall out.
+  inputs:
+    foot_load:
+      value: 320.0
+      unit: kN
+    reach:
+      value: 1.6
+      unit: m
+    overlap:
+      value: 0.0
+      unit: m
+  expect_error: out_of_scope

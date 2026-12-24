@@ -176,7 +176,7 @@ vortex-induced vibration of stacks, seismic sloshing and lifting lugs.
 </details>
 
 <details>
-<summary><b>🏭 Storage tanks</b> · 93 open, more being added</summary>
+<summary><b>🏭 Storage tanks</b> · 97 open, more being added</summary>
 
 <br>
 
@@ -192,7 +192,7 @@ vortex-induced vibration of stacks, seismic sloshing and lifting lugs.
 | [Tanks under vacuum and flood](https://calcbasis.com/calculations/mechanical/tank-vacuum/) | 4 |
 | [Tanks in earthquakes](https://calcbasis.com/calculations/mechanical/tank-seismic/) | 12 |
 | [Inspection and repair of tanks](https://calcbasis.com/calculations/mechanical/tank-inspection/) | 10 |
-| [Heat and evaporation of tanks](https://calcbasis.com/calculations/mechanical/tank-heat/) | 1 |
+| [Heat and evaporation of tanks](https://calcbasis.com/calculations/mechanical/tank-heat/) | 5 |
 | [Dikes and tank spacing](https://calcbasis.com/calculations/mechanical/tank-yards/) | 2 |
 | [Small and buried tanks](https://calcbasis.com/calculations/mechanical/tank-shop-built/) | 3 |
 | [Silos and bins](https://calcbasis.com/calculations/mechanical/silos/) | 2 |
@@ -214,23 +214,24 @@ layout, roof loads and their combinations, wind girders as walkways, ringwall fo
 tolerances and uplift, and silo wall pressure by Janssen (IS 9178). Bottom plate layout, rolling
 ladders, anchor straps, storage spheres, dike volume and tank spacing (29 CFR 1910.106), small tanks to UL 142, and buried
 tanks against floating. Cheapest diameter and height, cycle life of hot tank bottoms (API 650, Appendix M),
-automatic bleeder vents, the boil-off of cold tanks, and hopper pressures (EN 1991-4).
+automatic bleeder vents, the boil-off of cold tanks, and hopper pressures (EN 1991-4). Evaporation losses of fixed and
+floating roof tanks, true vapour pressure and tank temperatures to AP-42 (June 2026).
 
 </details>
 
 <details>
-<summary><b>🪝 Cranes</b> · 70 open, more being added</summary>
+<summary><b>🪝 Cranes</b> · 119 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Crane duty and loads](https://calcbasis.com/calculations/mechanical/crane-loads/) | 8 |
-| [Crane strength and buckling](https://calcbasis.com/calculations/mechanical/crane-members/) | 8 |
-| [Crane girders and wheel loads](https://calcbasis.com/calculations/mechanical/crane-girders/) | 16 |
-| [Booms, jibs and ropes of cranes](https://calcbasis.com/calculations/mechanical/crane-booms/) | 14 |
-| [Tower crane masts and ties](https://calcbasis.com/calculations/mechanical/crane-towers/) | 13 |
-| [Crane stability and supports](https://calcbasis.com/calculations/mechanical/crane-stability/) | 11 |
+| [Crane duty and loads](https://calcbasis.com/calculations/mechanical/crane-loads/) | 13 |
+| [Crane strength and buckling](https://calcbasis.com/calculations/mechanical/crane-members/) | 12 |
+| [Crane girders and wheel loads](https://calcbasis.com/calculations/mechanical/crane-girders/) | 25 |
+| [Booms, jibs and ropes of cranes](https://calcbasis.com/calculations/mechanical/crane-booms/) | 29 |
+| [Tower crane masts and ties](https://calcbasis.com/calculations/mechanical/crane-towers/) | 19 |
+| [Crane stability and supports](https://calcbasis.com/calculations/mechanical/crane-stability/) | 21 |
 
 Group of a crane from its loads and lifts (ISO 4301-1), side forces from skewing, buffers and end stops, wind in service on
 the crane, its hook load, girders, frames and lattice towers with shielding (ISO 4302), wheel loads of bridge cranes,
@@ -247,6 +248,19 @@ two ties, chords under trolley wheels, climbing, gin poles and shear legs, balla
 Friction grip bolts (IS 807 annex A), largest girder moments, box girders with an offset rail, sideways buckling of booms on
 ropes, stresses and stepped column buckling of telescopic booms, tower crane foot loads and load curves, crawler mats and
 corner loads of portal slewing cranes, from statics.
+Equivalent stress range from the load history, section properties of box girders and lattice booms, booms in the luffing
+plane, anchor bolts of jib crane columns, tipping about every edge and rated load from tipping load, from statics, and
+walkways with hand rails (IS 807).
+Swing of the hook load, two cranes that collide, corner loads on uneven rails, folding booms, stiff-leg derricks, storm
+tie-downs, tower cranes that turn with the wind, and girders strengthened with plates, from statics and dynamics.
+Lifting a load off the ground, temperature forces in frames, combined stress, trolleys beside the girder, level-luffing
+jibs, jib cranes on walls and below ceilings, legs of quay cranes and towers of cable cranes, from statics and dynamics.
+Deflection of gantries with their legs, raising a boom, forces in double-lever jibs, tower cranes on cross bases and
+inside buildings, bridge launching girders, stacker crane masts and rails on the ground, from statics.
+Slewing inertia, decay of girder vibration, turning a jib by hand, luffing tower crane jibs, outrigger beams, driving with
+a load, slewing columns and roller turntables, from statics and dynamics.
+Side movement of gantries, articulated jibs, flat-top jibs, tower heads, two ship derricks on one hook, floating cranes,
+storm anchor pins and hook blocks, from statics.
 
 </details>
 
@@ -370,7 +384,7 @@ and Chinese codes. Snow, seismic and imposed loads follow.
 </details>
 
 <details>
-<summary><b>⚙️ Machine elements</b> · 410 open, more being added</summary>
+<summary><b>⚙️ Machine elements</b> · 411 open, more being added</summary>
 
 <br>
 
@@ -388,7 +402,7 @@ and Chinese codes. Snow, seismic and imposed loads follow.
 | [Cylindrical gears](https://calcbasis.com/calculations/mechanical/cylindrical-gears/) | 40 |
 | [Gear measurement](https://calcbasis.com/calculations/mechanical/gear-measurement/) | 5 |
 | [Gear trains and planetary gears](https://calcbasis.com/calculations/mechanical/gear-trains/) | 15 |
-| [Bevel and worm gears](https://calcbasis.com/calculations/mechanical/bevel-worm-gears/) | 9 |
+| [Bevel and worm gears](https://calcbasis.com/calculations/mechanical/bevel-worm-gears/) | 10 |
 | [Belt drives](https://calcbasis.com/calculations/mechanical/belt-drives/) | 19 |
 | [Chain drives](https://calcbasis.com/calculations/mechanical/chain-drives/) | 11 |
 | [Springs](https://calcbasis.com/calculations/mechanical/springs/) | 41 |
@@ -672,7 +686,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 3,212 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 3,273 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a
