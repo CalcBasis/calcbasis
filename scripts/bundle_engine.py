@@ -22,6 +22,11 @@ What only the public catalog needs (descriptions, LaTeX, change history) is left
 ``presentation.py`` the Worker keeps the groups and the group of each calculation. The index is stored
 compressed and in parts, because the memory needed for a moment to read it in one piece stays part of
 the snapshot. scripts/engine_size.mjs measures the result.
+
+Cloudflare refuses an upload of more than 5,000 files ("multipart: message too large", code 10021), and
+every calculation is a module of its own. The script therefore moves the modules of the calculations into
+the files of the package ``packed_modules``, some twenty compressed modules to a file. An import hook
+(``packed_modules/__init__.py``) finds them there; a file is read when one of its modules is imported.
 """
 
 from __future__ import annotations
@@ -47,6 +52,8 @@ PACKAGES = {
 EXCLUDE = shutil.ignore_patterns("__pycache__", "*.pyc", "validation.py", "catalog.py", "changelog.py", "mcp_server.py")
 # Calculations per compressed part of calculation_index.py.
 INDEX_PART = 500
+# Modules per file of packed_modules, on average.
+PACKED_MODULES = 20
 
 
 def _copy(name: str, source: Path) -> None:
@@ -97,6 +104,75 @@ json.dump(
 """
 
 
+# packed_modules/__init__.py in the Worker. The number of a module's file follows from its name, so that no
+# list of the modules takes up memory.
+_IMPORT_HOOK = '''"""Finds the modules of the calculations. Written by scripts/bundle_engine.py."""
+
+import base64
+import importlib
+import importlib.abc
+import importlib.util
+import sys
+import zlib
+
+FILES = {files}
+PACKS = {packs}
+
+
+def _source(name):
+    """The source of a packed module, or None."""
+    file = f"{{__name__}}.p{{zlib.crc32(name.encode()) % FILES:04d}}"
+    packed = importlib.import_module(file).MODULES.get(name)
+    del sys.modules[file]  # its memory is needed no longer
+    return None if packed is None else zlib.decompress(base64.b85decode(packed)).decode()
+
+
+class _Loader(importlib.abc.InspectLoader):
+    def __init__(self, source):
+        self.source = source
+
+    def get_source(self, name):
+        return self.source
+
+    def is_package(self, name):
+        return False
+
+
+class _Finder(importlib.abc.MetaPathFinder):
+    def find_spec(self, name, path=None, target=None):
+        if "." not in name or name.split(".")[0] not in PACKS:
+            return None
+        source = _source(name)
+        return None if source is None else importlib.util.spec_from_loader(name, _Loader(source))
+
+
+sys.meta_path.append(_Finder())  # last: only for modules that are not found as a file
+'''
+
+
+def _pack_modules(packs: list[str], modules: set[str]) -> None:
+    """Move the source of the calculation modules into the files of ``packed_modules``."""
+    target = TARGET / "packed_modules"
+    if target.exists():
+        shutil.rmtree(target)
+    target.mkdir()
+    sources = {}
+    for name in sorted(modules):
+        file = TARGET.joinpath(*name.split(".")).with_suffix(".py")
+        if file.is_file():  # not the __init__.py of a package
+            sources[name] = file.read_text(encoding="utf-8")
+            file.unlink()
+    count = max(1, len(sources) // PACKED_MODULES)
+    files: list[dict[str, str]] = [{} for _ in range(count)]
+    for name, source in sources.items():
+        files[zlib.crc32(name.encode()) % count][name] = _packed_text(source)
+    for number, content in enumerate(files):
+        lines = "".join(f'    "{name}": "{packed}",\n' for name, packed in content.items())
+        (target / f"p{number:04d}.py").write_text(f"MODULES = {{\n{lines}}}\n", encoding="utf-8")
+    (target / "__init__.py").write_text(_IMPORT_HOOK.format(files=count, packs=tuple(packs)), encoding="utf-8")
+    print(f"packed modules: {len(sources)} modules in {count} files")
+
+
 def _write_index(packs: list[str]) -> None:
     listing = subprocess.run(
         [sys.executable, "-B", "-c", _LIST_CALCULATIONS, *packs],
@@ -111,6 +187,7 @@ def _write_index(packs: list[str]) -> None:
     (TARGET / "calculation_index.py").write_text(
         '"""The calculations of the bundled packs. Written by scripts/bundle_engine.py."""\n\n'
         "import base64\nimport json\nimport zlib\n\n"
+        "import packed_modules  # noqa: F401  (the import hook for the modules listed here)\n"
         "from calcbasis import default_registry\n"
         "from calcbasis.model import LazyCalculation\n\n"
         "_parts = [\n" + "".join(f'    "{part}",\n' for part in parts) + "]\n"
@@ -127,12 +204,16 @@ def _write_index(packs: list[str]) -> None:
     for name in packs:
         for init in (TARGET / name).rglob("__init__.py"):
             _drop_imports(init, ".".join(init.parent.relative_to(TARGET).parts), modules)
+    _pack_modules(packs, modules)
     print(f"calculation index: {len(entries)} calculations in {len(modules)} modules")
 
 
 def _packed(value: object) -> str:
     """JSON, compressed, as text that needs no escaping in a Python string."""
-    text = json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+    return _packed_text(json.dumps(value, ensure_ascii=False, separators=(",", ":")))
+
+
+def _packed_text(text: str) -> str:
     return base64.b85encode(zlib.compress(text.encode("utf-8"), 9)).decode("ascii")
 
 
