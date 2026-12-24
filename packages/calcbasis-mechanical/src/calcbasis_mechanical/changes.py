@@ -6,6 +6,99 @@ kinds. The history is published in catalog.json and CHANGELOG.md.
 """
 
 CATALOG_CHANGES = {
+    "mechanical/A-6111": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/A-8105": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/A-9207": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/A-9705": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/A-3209": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/A-4204": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/A-4502": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/A-5202": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/A-7015": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/A-7016": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/A-9007": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/A-9410": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/A-7008": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/A-8205": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/A-8206": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/A-1403": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/A-3005": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/A-3107": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/A-4005": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/A-4106": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/A-1101": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/A-1102": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/A-1103": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/A-1104": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/A-1105": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/A-1106": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/A-1107": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/A-1109": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/A-6003": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/A-6404": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/A-9404": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
     "mechanical/C-3307": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
     ],
@@ -743,6 +836,17 @@ CATALOG_CHANGES = {
     ],
     "mechanical/A-6203": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 554},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-24",
+            "kind": "correction",
+            "summary": "The numbers of rivets and shear planes must be whole numbers within their limits.",
+            "reason": "Both inputs were declared with a kind that the engine does not know, so it skipped their checks.",
+            "effect_on_results": "Fractions, more than 2 shear planes or more than 1000 rivets were accepted and gave "
+            "a load; they are refused now. Results for valid input are unchanged.",
+            "erratum": "E-0018",
+            "pr": 564,
+        },
     ],
     "mechanical/A-6208": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 554},
