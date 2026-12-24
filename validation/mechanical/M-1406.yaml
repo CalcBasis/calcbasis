@@ -3,8 +3,8 @@ cases:
 - id: M-1406-V1
   title: End truck wheel on a flat bar
   kind: hand_calculation
-  source: Formulas of IS 3177, 8.6, worked by hand; factors read from tables 2, 4, 9 and 10. Pressure from Hertz
-    with the half width of the contact.
+  source: Formulas of IS 3177:2020, 12.3 to 12.5, worked by hand; P_L, c_1 and c_2 read from tables 6 to 8. Pressure
+    from Hertz with the half width of the contact.
   inputs:
     largest_load:
       value: 120.0
@@ -15,16 +15,14 @@ cases:
     rail_width:
       value: 60.0
       unit: mm
+    mechanism_class: M5
+    limiting_pressure:
+      value: 5.6
+      unit: MPa
+    speed_factor: 0.87
     corner_radius:
       value: 5.0
       unit: mm
-    mechanism_class: M5
-    hardness_factor:
-      value: 8.65
-      unit: '1'
-    speed_factor:
-      value: 0.97
-      unit: '1'
     travel_speed:
       value: 60.0
       unit: m/min
@@ -32,7 +30,7 @@ cases:
     no_warnings: true
     results:
       required_diameter:
-        value: 231.743572
+        value: 383.141762
         unit: mm
         rel_tol: 1.0e-06
       mean_load:
@@ -44,26 +42,34 @@ cases:
         unit: mm
         rel_tol: 1.0e-06
       traction_limit:
-        value: 4.0
+        value: 6.0
         unit: kN
         rel_tol: 1.0e-06
+      duty_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
       standard_diameter:
-        value: 250.0
+        value: 400.0
         unit: mm
         rel_tol: 1.0e-06
+      largest_allowed_load:
+        value: 212.8
+        unit: kN
+        rel_tol: 1.0e-06
       contact_pressure:
-        value: 831.7132
+        value: 657.527018
         unit: MPa
         rel_tol: 1.0e-06
       wheel_speed:
-        value: 76.3943727
+        value: 47.7464829
         unit: rpm
         rel_tol: 1.0e-06
 - id: M-1406-V2
   title: Convex rail head and a chosen wheel
   kind: hand_calculation
-  source: Formulas of IS 3177, 8.6, worked by hand; factors read from tables 2, 4, 9 and 10. Pressure from Hertz
-    with the half width of the contact.
+  source: Formulas of IS 3177:2020, 12.3 to 12.5, worked by hand; P_L, c_1 and c_2 read from tables 6 to 8. Pressure
+    from Hertz with the half width of the contact.
   inputs:
     largest_load:
       value: 200.0
@@ -74,17 +80,15 @@ cases:
     rail_width:
       value: 75.0
       unit: mm
+    mechanism_class: M6
+    limiting_pressure:
+      value: 7.2
+      unit: MPa
+    speed_factor: 1.0
     corner_radius:
       value: 9.0
       unit: mm
     rail_head: convex
-    mechanism_class: M6
-    hardness_factor:
-      value: 6.7
-      unit: '1'
-    speed_factor:
-      value: 1.0
-      unit: '1'
     wheel_diameter:
       value: 500.0
       unit: mm
@@ -93,7 +97,7 @@ cases:
     no_warnings: true
     results:
       required_diameter:
-        value: 416.962805
+        value: 391.926318
         unit: mm
         rel_tol: 1.0e-06
       mean_load:
@@ -105,26 +109,34 @@ cases:
         unit: mm
         rel_tol: 1.0e-06
       traction_limit:
-        value: 12.0
+        value: 16.0
         unit: kN
         rel_tol: 1.0e-06
+      duty_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
       standard_diameter:
-        value: 500.0
+        value: 400.0
         unit: mm
         rel_tol: 1.0e-06
       reserve:
-        value: 1.19914773
+        value: 1.27575
         unit: '1'
+        rel_tol: 1.0e-06
+      largest_allowed_load:
+        value: 430.92
+        unit: kN
         rel_tol: 1.0e-06
       contact_pressure:
         value: 676.390811
         unit: MPa
         rel_tol: 1.0e-06
 - id: M-1406-V3
-  title: Mild steel wheel of a light trolley
+  title: Light trolley of class M3
   kind: hand_calculation
-  source: Formulas of IS 3177, 8.6, worked by hand; factors read from tables 2, 4, 9 and 10. Pressure from Hertz
-    with the half width of the contact.
+  source: Formulas of IS 3177:2020, 12.3 to 12.5, worked by hand; P_L, c_1 and c_2 read from tables 6 to 8. Pressure
+    from Hertz with the half width of the contact.
   inputs:
     largest_load:
       value: 12.0
@@ -136,18 +148,15 @@ cases:
       value: 40.0
       unit: mm
     mechanism_class: M3
-    wheel_material: mild_steel
-    hardness_factor:
-      value: 1.4
-      unit: '1'
-    speed_factor:
-      value: 0.94
-      unit: '1'
+    limiting_pressure:
+      value: 5.0
+      unit: MPa
+    speed_factor: 0.82
   expect:
     no_warnings: true
     results:
       required_diameter:
-        value: 148.274232
+        value: 50.8130081
         unit: mm
         rel_tol: 1.0e-06
       mean_load:
@@ -159,12 +168,20 @@ cases:
         unit: mm
         rel_tol: 1.0e-06
       traction_limit:
-        value: 0.4
+        value: 0.6
         unit: kN
+        rel_tol: 1.0e-06
+      duty_factor:
+        value: 1.12
+        unit: '1'
         rel_tol: 1.0e-06
       standard_diameter:
         value: 160.0
         unit: mm
+        rel_tol: 1.0e-06
+      largest_allowed_load:
+        value: 60.8
+        unit: kN
         rel_tol: 1.0e-06
       contact_pressure:
         value: 367.568777
@@ -173,8 +190,8 @@ cases:
 - id: M-1406-V-M1
   title: Drive of class M1
   kind: hand_calculation
-  source: Formulas of IS 3177, 8.6, worked by hand; factors read from tables 2, 4, 9 and 10. Pressure from Hertz
-    with the half width of the contact.
+  source: Formulas of IS 3177:2020, 12.3 to 12.5, worked by hand; P_L, c_1 and c_2 read from tables 6 to 8. Pressure
+    from Hertz with the half width of the contact.
   inputs:
     largest_load:
       value: 100.0
@@ -186,17 +203,15 @@ cases:
       value: 50.0
       unit: mm
     mechanism_class: M1
-    hardness_factor:
-      value: 5.3
-      unit: '1'
-    speed_factor:
-      value: 1.0
-      unit: '1'
+    limiting_pressure:
+      value: 6.5
+      unit: MPa
+    speed_factor: 1.0
   expect:
     no_warnings: true
     results:
       required_diameter:
-        value: 262.054507
+        value: 205.128205
         unit: mm
         rel_tol: 1.0e-06
       mean_load:
@@ -208,22 +223,30 @@ cases:
         unit: mm
         rel_tol: 1.0e-06
       traction_limit:
-        value: 5.0
+        value: 7.5
         unit: kN
         rel_tol: 1.0e-06
+      duty_factor:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
       standard_diameter:
-        value: 315.0
+        value: 250.0
         unit: mm
         rel_tol: 1.0e-06
+      largest_allowed_load:
+        value: 154.375
+        unit: kN
+        rel_tol: 1.0e-06
       contact_pressure:
-        value: 676.390811
+        value: 759.246802
         unit: MPa
         rel_tol: 1.0e-06
 - id: M-1406-V-M2
   title: Drive of class M2
   kind: hand_calculation
-  source: Formulas of IS 3177, 8.6, worked by hand; factors read from tables 2, 4, 9 and 10. Pressure from Hertz
-    with the half width of the contact.
+  source: Formulas of IS 3177:2020, 12.3 to 12.5, worked by hand; P_L, c_1 and c_2 read from tables 6 to 8. Pressure
+    from Hertz with the half width of the contact.
   inputs:
     largest_load:
       value: 100.0
@@ -235,17 +258,15 @@ cases:
       value: 50.0
       unit: mm
     mechanism_class: M2
-    hardness_factor:
-      value: 5.3
-      unit: '1'
-    speed_factor:
-      value: 1.0
-      unit: '1'
+    limiting_pressure:
+      value: 6.5
+      unit: MPa
+    speed_factor: 1.0
   expect:
     no_warnings: true
     results:
       required_diameter:
-        value: 277.777778
+        value: 205.128205
         unit: mm
         rel_tol: 1.0e-06
       mean_load:
@@ -257,22 +278,30 @@ cases:
         unit: mm
         rel_tol: 1.0e-06
       traction_limit:
-        value: 5.0
+        value: 7.5
         unit: kN
         rel_tol: 1.0e-06
+      duty_factor:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
       standard_diameter:
-        value: 315.0
+        value: 250.0
         unit: mm
         rel_tol: 1.0e-06
+      largest_allowed_load:
+        value: 154.375
+        unit: kN
+        rel_tol: 1.0e-06
       contact_pressure:
-        value: 676.390811
+        value: 759.246802
         unit: MPa
         rel_tol: 1.0e-06
 - id: M-1406-V-M4
   title: Drive of class M4
   kind: hand_calculation
-  source: Formulas of IS 3177, 8.6, worked by hand; factors read from tables 2, 4, 9 and 10. Pressure from Hertz
-    with the half width of the contact.
+  source: Formulas of IS 3177:2020, 12.3 to 12.5, worked by hand; P_L, c_1 and c_2 read from tables 6 to 8. Pressure
+    from Hertz with the half width of the contact.
   inputs:
     largest_load:
       value: 100.0
@@ -284,17 +313,15 @@ cases:
       value: 50.0
       unit: mm
     mechanism_class: M4
-    hardness_factor:
-      value: 5.3
-      unit: '1'
-    speed_factor:
-      value: 1.0
-      unit: '1'
+    limiting_pressure:
+      value: 6.5
+      unit: MPa
+    speed_factor: 1.0
   expect:
     no_warnings: true
     results:
       required_diameter:
-        value: 309.224319
+        value: 228.937729
         unit: mm
         rel_tol: 1.0e-06
       mean_load:
@@ -306,22 +333,30 @@ cases:
         unit: mm
         rel_tol: 1.0e-06
       traction_limit:
-        value: 5.0
+        value: 7.5
         unit: kN
         rel_tol: 1.0e-06
+      duty_factor:
+        value: 1.12
+        unit: '1'
+        rel_tol: 1.0e-06
       standard_diameter:
-        value: 315.0
+        value: 250.0
         unit: mm
         rel_tol: 1.0e-06
+      largest_allowed_load:
+        value: 154.375
+        unit: kN
+        rel_tol: 1.0e-06
       contact_pressure:
-        value: 676.390811
+        value: 759.246802
         unit: MPa
         rel_tol: 1.0e-06
 - id: M-1406-V-M7
   title: Drive of class M7
   kind: hand_calculation
-  source: Formulas of IS 3177, 8.6, worked by hand; factors read from tables 2, 4, 9 and 10. Pressure from Hertz
-    with the half width of the contact.
+  source: Formulas of IS 3177:2020, 12.3 to 12.5, worked by hand; P_L, c_1 and c_2 read from tables 6 to 8. Pressure
+    from Hertz with the half width of the contact.
   inputs:
     largest_load:
       value: 100.0
@@ -333,17 +368,15 @@ cases:
       value: 50.0
       unit: mm
     mechanism_class: M7
-    hardness_factor:
-      value: 5.3
-      unit: '1'
-    speed_factor:
-      value: 1.0
-      unit: '1'
+    limiting_pressure:
+      value: 6.5
+      unit: MPa
+    speed_factor: 1.0
   expect:
     no_warnings: true
     results:
       required_diameter:
-        value: 366.87631
+        value: 320.512821
         unit: mm
         rel_tol: 1.0e-06
       mean_load:
@@ -355,12 +388,20 @@ cases:
         unit: mm
         rel_tol: 1.0e-06
       traction_limit:
-        value: 5.0
+        value: 7.5
         unit: kN
+        rel_tol: 1.0e-06
+      duty_factor:
+        value: 0.8
+        unit: '1'
         rel_tol: 1.0e-06
       standard_diameter:
         value: 400.0
         unit: mm
+        rel_tol: 1.0e-06
+      largest_allowed_load:
+        value: 247.0
+        unit: kN
         rel_tol: 1.0e-06
       contact_pressure:
         value: 600.2373
@@ -369,8 +410,8 @@ cases:
 - id: M-1406-V-M8
   title: Drive of class M8
   kind: hand_calculation
-  source: Formulas of IS 3177, 8.6, worked by hand; factors read from tables 2, 4, 9 and 10. Pressure from Hertz
-    with the half width of the contact.
+  source: Formulas of IS 3177:2020, 12.3 to 12.5, worked by hand; P_L, c_1 and c_2 read from tables 6 to 8. Pressure
+    from Hertz with the half width of the contact.
   inputs:
     largest_load:
       value: 100.0
@@ -382,17 +423,15 @@ cases:
       value: 50.0
       unit: mm
     mechanism_class: M8
-    hardness_factor:
-      value: 5.3
-      unit: '1'
-    speed_factor:
-      value: 1.0
-      unit: '1'
+    limiting_pressure:
+      value: 6.5
+      unit: MPa
+    speed_factor: 1.0
   expect:
     no_warnings: true
     results:
       required_diameter:
-        value: 393.081761
+        value: 320.512821
         unit: mm
         rel_tol: 1.0e-06
       mean_load:
@@ -404,15 +443,77 @@ cases:
         unit: mm
         rel_tol: 1.0e-06
       traction_limit:
-        value: 5.0
+        value: 7.5
         unit: kN
+        rel_tol: 1.0e-06
+      duty_factor:
+        value: 0.8
+        unit: '1'
         rel_tol: 1.0e-06
       standard_diameter:
         value: 400.0
         unit: mm
         rel_tol: 1.0e-06
+      largest_allowed_load:
+        value: 247.0
+        unit: kN
+        rel_tol: 1.0e-06
       contact_pressure:
         value: 600.2373
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-1406-V4
+  title: Largest load governs
+  kind: hand_calculation
+  source: P_max/(1.9·P_L·w) = 100000/(1.9 x 6.5 x 50) = 161.9 mm is more than P_mean/(P_L·w·c_1·c_2) = 147.3 mm.
+  inputs:
+    largest_load:
+      value: 100.0
+      unit: kN
+    smallest_load:
+      value: 10.0
+      unit: kN
+    rail_width:
+      value: 50.0
+      unit: mm
+    mechanism_class: M1
+    limiting_pressure:
+      value: 6.5
+      unit: MPa
+    speed_factor: 1.17
+  expect:
+    no_warnings: true
+    results:
+      required_diameter:
+        value: 161.94332
+        unit: mm
+        rel_tol: 1.0e-06
+      mean_load:
+        value: 70.0
+        unit: kN
+        rel_tol: 1.0e-06
+      useful_width:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+      traction_limit:
+        value: 1.5
+        unit: kN
+        rel_tol: 1.0e-06
+      duty_factor:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      standard_diameter:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_allowed_load:
+        value: 123.5
+        unit: kN
+        rel_tol: 1.0e-06
+      contact_pressure:
+        value: 848.86373
         unit: MPa
         rel_tol: 1.0e-06
 - id: M-1406-B1
@@ -421,21 +522,19 @@ cases:
   source: Loads chosen so that D = 400 mm.
   inputs:
     largest_load:
-      value: 120.0
+      value: 100.0
       unit: kN
     smallest_load:
-      value: 120.0
+      value: 100.0
       unit: kN
     rail_width:
       value: 50.0
       unit: mm
-    mechanism_class: M1
-    hardness_factor:
+    mechanism_class: M5
+    limiting_pressure:
       value: 5.0
-      unit: '1'
-    speed_factor:
-      value: 1.0
-      unit: '1'
+      unit: MPa
+    speed_factor: 1.0
     wheel_diameter:
       value: 400.0
       unit: mm
@@ -447,7 +546,7 @@ cases:
         unit: mm
         rel_tol: 1.0e-06
       mean_load:
-        value: 120.0
+        value: 100.0
         unit: kN
         rel_tol: 1.0e-06
       useful_width:
@@ -455,8 +554,12 @@ cases:
         unit: mm
         rel_tol: 1.0e-06
       traction_limit:
-        value: 12.0
+        value: 15.0
         unit: kN
+        rel_tol: 1.0e-06
+      duty_factor:
+        value: 1.0
+        unit: '1'
         rel_tol: 1.0e-06
       standard_diameter:
         value: 400.0
@@ -466,15 +569,19 @@ cases:
         value: 1.0
         unit: '1'
         rel_tol: 1.0e-06
+      largest_allowed_load:
+        value: 190.0
+        unit: kN
+        rel_tol: 1.0e-06
       contact_pressure:
-        value: 657.527018
+        value: 600.2373
         unit: MPa
         rel_tol: 1.0e-06
 - id: M-1406-W1
   title: Wheel too small
   kind: hand_calculation
-  source: Formulas of IS 3177, 8.6, worked by hand; factors read from tables 2, 4, 9 and 10. Pressure from Hertz
-    with the half width of the contact.
+  source: Formulas of IS 3177:2020, 12.3 to 12.5, worked by hand; P_L, c_1 and c_2 read from tables 6 to 8. Pressure
+    from Hertz with the half width of the contact.
   inputs:
     largest_load:
       value: 200.0
@@ -485,16 +592,14 @@ cases:
     rail_width:
       value: 75.0
       unit: mm
+    mechanism_class: M6
+    limiting_pressure:
+      value: 5.0
+      unit: MPa
+    speed_factor: 1.0
     corner_radius:
       value: 9.0
       unit: mm
-    mechanism_class: M6
-    hardness_factor:
-      value: 5.3
-      unit: '1'
-    speed_factor:
-      value: 1.0
-      unit: '1'
     wheel_diameter:
       value: 400.0
       unit: mm
@@ -503,7 +608,7 @@ cases:
     - wheel_too_small
     results:
       required_diameter:
-        value: 582.588547
+        value: 623.781676
         unit: mm
         rel_tol: 1.0e-06
       mean_load:
@@ -515,16 +620,24 @@ cases:
         unit: mm
         rel_tol: 1.0e-06
       traction_limit:
-        value: 8.0
+        value: 12.0
         unit: kN
+        rel_tol: 1.0e-06
+      duty_factor:
+        value: 0.9
+        unit: '1'
         rel_tol: 1.0e-06
       standard_diameter:
         value: 630.0
         unit: mm
         rel_tol: 1.0e-06
       reserve:
-        value: 0.686590909
+        value: 0.64125
         unit: '1'
+        rel_tol: 1.0e-06
+      largest_allowed_load:
+        value: 216.6
+        unit: kN
         rel_tol: 1.0e-06
       contact_pressure:
         value: 795.033726
@@ -533,8 +646,8 @@ cases:
 - id: M-1406-W2
   title: No standard wheel is large enough
   kind: hand_calculation
-  source: Formulas of IS 3177, 8.6, worked by hand; factors read from tables 2, 4, 9 and 10. Pressure from Hertz
-    with the half width of the contact.
+  source: Formulas of IS 3177:2020, 12.3 to 12.5, worked by hand; P_L, c_1 and c_2 read from tables 6 to 8. Pressure
+    from Hertz with the half width of the contact.
   inputs:
     largest_load:
       value: 500.0
@@ -546,18 +659,16 @@ cases:
       value: 60.0
       unit: mm
     mechanism_class: M8
-    hardness_factor:
-      value: 4.05
-      unit: '1'
-    speed_factor:
-      value: 1.0
-      unit: '1'
+    limiting_pressure:
+      value: 5.6
+      unit: MPa
+    speed_factor: 1.0
   expect:
     warnings:
     - too_large
     results:
       required_diameter:
-        value: 2400.5487
+        value: 1736.11111
         unit: mm
         rel_tol: 1.0e-06
       mean_load:
@@ -569,8 +680,12 @@ cases:
         unit: mm
         rel_tol: 1.0e-06
       traction_limit:
-        value: 40.0
+        value: 60.0
         unit: kN
+        rel_tol: 1.0e-06
+      duty_factor:
+        value: 0.8
+        unit: '1'
         rel_tol: 1.0e-06
 - id: M-1406-R1
   title: Loads exchanged
@@ -587,12 +702,10 @@ cases:
       value: 60.0
       unit: mm
     mechanism_class: M5
-    hardness_factor:
-      value: 8.65
-      unit: '1'
-    speed_factor:
-      value: 1.0
-      unit: '1'
+    limiting_pressure:
+      value: 5.6
+      unit: MPa
+    speed_factor: 1.0
   expect_error: invalid_value
 - id: M-1406-R2
   title: Rail all corner
@@ -608,14 +721,12 @@ cases:
     rail_width:
       value: 50.0
       unit: mm
+    mechanism_class: M5
+    limiting_pressure:
+      value: 5.6
+      unit: MPa
+    speed_factor: 1.0
     corner_radius:
       value: 30.0
       unit: mm
-    mechanism_class: M5
-    hardness_factor:
-      value: 8.65
-      unit: '1'
-    speed_factor:
-      value: 1.0
-      unit: '1'
   expect_error: invalid_value
