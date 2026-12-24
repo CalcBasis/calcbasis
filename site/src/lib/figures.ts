@@ -516,7 +516,7 @@ export const FIGURES: Record<string, FigureSpec> = {
   },
   'mechanical/A-6206': {
     figure: 'alu-screw-chase', title: 'Screw in its groove',
-    labels: { w: 'w_c', Le: 'L_e', tw: 't_w', d: 'd_c', T: 'T' },
+    labels: { w: 'w_i', Le: 'L_e', tw: 't_w', d: 'd_c', T: 'T' },
     caption: 'The threads cut into the ribs of both walls. The pull bends the walls apart, and then the thread in the walls strips.',
   },
   'mechanical/A-7104': {
