@@ -52,7 +52,7 @@ register(
         ),
         inputs=(
             positive("wheel_load", "Load of one wheel.", "kN", "P"),
-            Param("wheels", "Wheels of one corner.", kind="integer", symbol="n", hard_min=1, hard_max=64),
+            Param("wheels", "Wheels of one corner.", whole=True, symbol="n", hard_min=1, hard_max=64),
             positive("wheel_spacing", "Mean distance between the wheels.", "m", "s"),
             positive("spread_depth", "Depth from the top of the rail to the level that you check.", "mm", "h"),
             Param(

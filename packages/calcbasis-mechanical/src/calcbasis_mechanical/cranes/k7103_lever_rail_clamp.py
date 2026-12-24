@@ -76,7 +76,7 @@ register(
                 hard_min_exclusive=True,
                 hard_max=1.0,
             ),
-            positive("clamps", "Number of clamps.", None, "n"),
+            positive("clamps", "Number of clamps.", None, "n", whole=True),
             optional_zero("spring_rate", "Rate of the spring.", "kN/mm", "c", "spring force stays the same"),
             optional_zero("jaw_wear", "Wear of each jaw and side wear of the rail together.", "mm", "e", "new jaws"),
             positive("storm_force", "Force along the rail that the clamps must hold.", "kN", "F_s", required=False),

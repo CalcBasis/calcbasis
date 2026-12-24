@@ -89,7 +89,7 @@ register(
             optional_zero("line_mass", "Mass of the beam per metre.", "t/m", "w", "left out"),
             positive("section_modulus", "Section modulus of the beam.", "cm**3", "W", required=False),
             positive("web_area", "Area of its webs.", "cm**2", "A_w", required=False),
-            positive("wheels", "Wheels below each support.", None, "n", required=False),
+            positive("wheels", "Wheels below each support.", None, "n", required=False, whole=True),
         ),
         outputs=(
             Output("left_reaction", "Load on the left support.", "kN", "R_l"),

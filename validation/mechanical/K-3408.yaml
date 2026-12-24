@@ -238,3 +238,37 @@ cases:
       value: 0.35
       unit: t/m
   expect_error: invalid_value
+- id: K-3408-R2
+  title: One and a half wheels
+  kind: reject
+  source: Wheels are counted in whole numbers.
+  inputs:
+    support_distance:
+      value: 8.0
+      unit: m
+    legs:
+    - place:
+        value: 1.5
+        unit: m
+      load:
+        value: 320.0
+        unit: kN
+      couple:
+        value: 0.0
+        unit: kN*m
+    - place:
+        value: 6.5
+        unit: m
+      load:
+        value: 280.0
+        unit: kN
+      couple:
+        value: 0.0
+        unit: kN*m
+    line_mass:
+      value: 0.35
+      unit: t/m
+    wheels:
+      value: 1.5
+      unit: '1'
+  expect_error: out_of_scope
