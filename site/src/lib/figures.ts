@@ -6545,7 +6545,7 @@ export const FIGURES: Record<string, FigureSpec> = {
   },
   'mechanical/K-8108': {
     figure: 'crane-magnet-beam', title: 'Lifting beam with four magnets',
-    labels: { S: 'S', h: 'h', s: 's', x: 'x_i', P: 'P_i', L: 'L' },
+    labels: { S: 'S', h: 'h', s: 's', x: 'x_i', q: 'q_i', L: 'L' },
     caption: 'The slings hold the beam at two points, and each magnet pulls it down with its own load.',
   },
   'mechanical/K-8201': {
@@ -7045,7 +7045,7 @@ export const FIGURES: Record<string, FigureSpec> = {
   },
   'mechanical/K-3404': {
     figure: 'crane-gantry-braking', title: 'Gantry crane that brakes on its rails',
-    labels: { Ft: 'F_t', Fg: 'F_g', F1: 'F_1', B: 'B', h: 'h', S: 'S', x: 'x', b1: 'F_1', b2: 'F_2' },
+    labels: { mt: 'm_t', T1: 'T_1', F1: 'F_1', B: 'B', h: 'h', S: 'S', x: 'x', b1: 'F_1', b2: 'F_2' },
     caption: 'Girder and trolley push on. The rails hold the crane back at the bottom.',
   },
   'mechanical/K-3405': {
