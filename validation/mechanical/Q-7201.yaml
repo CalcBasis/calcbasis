@@ -1,0 +1,114 @@
+calculation: mechanical/Q-7201
+cases:
+- id: Q-7201-V1
+  title: Point far from surge
+  kind: hand_calculation
+  source: √0.64 = 0.8, so surge at 6000 m³/h.
+  inputs:
+    flow: 10000 m**3/h
+    head: 64 kJ/kg
+    surge_flow: 7500 m**3/h
+    surge_head: 100 kJ/kg
+    control_margin: 0.1
+    curve_surge_flow: 7000 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      surge_flow_now:
+        value: 6000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      margin:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      control_flow:
+        value: 6600.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      recycle_flow:
+        value: 0.0
+        unit: m**3/h
+        abs_tol: 1.0e-06
+      largest_head:
+        value: 177.777778
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      head_reserve:
+        value: 1.77777778
+        unit: '1'
+        rel_tol: 1.0e-06
+      turndown:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-7201-V2
+  title: Between the lines
+  kind: hand_calculation
+  source: 6300 m³/h lie 5 % from surge; 300 m³/h are recycled.
+  inputs:
+    flow: 6300 m**3/h
+    head: 64 kJ/kg
+    surge_flow: 7500 m**3/h
+    surge_head: 100 kJ/kg
+    control_margin: 0.1
+  expect:
+    warnings:
+    - recycle
+    results:
+      margin:
+        value: 0.05
+        unit: '1'
+        rel_tol: 1.0e-06
+      recycle_flow:
+        value: 300.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: Q-7201-B1
+  title: On the surge line
+  kind: boundary
+  source: The known point itself.
+  inputs:
+    flow: 7500 m**3/h
+    head: 100 kJ/kg
+    surge_flow: 7500 m**3/h
+    surge_head: 100 kJ/kg
+    control_margin: 0.1
+  expect:
+    warnings:
+    - in_surge
+    results:
+      margin:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      head_reserve:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      recycle_flow:
+        value: 750.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: Q-7201-R1
+  title: Head of zero
+  kind: reject
+  source: The head must be positive.
+  inputs:
+    flow: 10000 m**3/h
+    head: 0 kJ/kg
+    surge_flow: 7500 m**3/h
+    surge_head: 100 kJ/kg
+    control_margin: 0.1
+  expect_error: out_of_scope
+- id: Q-7201-R2
+  title: Margin in percent
+  kind: reject
+  source: 10 instead of 0.10.
+  inputs:
+    flow: 10000 m**3/h
+    head: 64 kJ/kg
+    surge_flow: 7500 m**3/h
+    surge_head: 100 kJ/kg
+    control_margin: 10
+  expect_error: out_of_scope

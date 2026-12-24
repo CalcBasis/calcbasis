@@ -651,21 +651,21 @@ the wall.
 </details>
 
 <details>
-<summary><b>🌀 Pumps, fans and compressors</b> · 44 open, more being added</summary>
+<summary><b>🌀 Pumps, fans and compressors</b> · 71 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Specific speed and test data of pumps and fans](https://calcbasis.com/calculations/mechanical/machine-selection/) | 6 |
-| [Centrifugal pumps](https://calcbasis.com/calculations/mechanical/centrifugal-pumps/) | 7 |
-| [Positive displacement and metering pumps](https://calcbasis.com/calculations/mechanical/displacement-pumps/) | 2 |
-| [Pump stations](https://calcbasis.com/calculations/mechanical/pump-stations/) | 7 |
-| [Fans](https://calcbasis.com/calculations/mechanical/fans-ducts/) | 5 |
-| [Gas compression](https://calcbasis.com/calculations/mechanical/gas-compression/) | 7 |
-| [Reciprocating compressors and lobe blowers](https://calcbasis.com/calculations/mechanical/displacement-compressors/) | 7 |
-| [Vacuum systems](https://calcbasis.com/calculations/mechanical/vacuum-systems/) | 1 |
-| [Expanders, drives and noise](https://calcbasis.com/calculations/mechanical/expanders-drives-noise/) | 2 |
+| [Selection, power and test data of pumps and fans](https://calcbasis.com/calculations/mechanical/machine-selection/) | 9 |
+| [Centrifugal pumps](https://calcbasis.com/calculations/mechanical/centrifugal-pumps/) | 12 |
+| [Positive displacement and metering pumps](https://calcbasis.com/calculations/mechanical/displacement-pumps/) | 5 |
+| [Pump stations](https://calcbasis.com/calculations/mechanical/pump-stations/) | 10 |
+| [Fans and ducts](https://calcbasis.com/calculations/mechanical/fans-ducts/) | 9 |
+| [Gas compression](https://calcbasis.com/calculations/mechanical/gas-compression/) | 9 |
+| [Reciprocating and rotary compressors, blowers](https://calcbasis.com/calculations/mechanical/displacement-compressors/) | 9 |
+| [Vacuum systems](https://calcbasis.com/calculations/mechanical/vacuum-systems/) | 3 |
+| [Expanders, drives, upkeep and noise](https://calcbasis.com/calculations/mechanical/expanders-drives-noise/) | 5 |
 
 Specific speed in five systems, coefficients and test curves, efficiency of a pump set from site readings. Centrifugal
 pumps: speed control and impeller trimming against a system curve, height above the water at altitude, head from
@@ -675,6 +675,11 @@ discharge temperature, polytropic and isentropic efficiency, normal and standard
 aeration blowers, reciprocating cylinders with their rod load, lobe blowers, water condensed in
 intercoolers, screw compressors. Vacuum: effective pumping speed. Also hydraulic grade lines and booster stations,
 transfer between tanks, pump starting, fans on a duct system, expanders on gas let-down and noise of several machines.
+Life cycle cost, payback and the best time for an overhaul, unequal pumps in parallel, the share of a control valve,
+closed loops with their expansion vessel, solar pumps, jet fans in tunnels, surge margin, clearance pockets, vacuum
+pump-down time and leak rate, fluid couplings, acceleration head in the suction line of plunger pumps, slip of rotary
+pumps, bypass orifices, dissolved gas, irrigation pumps, duct runs and static regain, blowers at site conditions,
+indicated power and motors on frequency converters.
 
 </details>
 

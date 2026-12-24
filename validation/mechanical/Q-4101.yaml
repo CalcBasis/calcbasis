@@ -1,0 +1,147 @@
+calculation: mechanical/Q-4101
+cases:
+- id: Q-4101-V1
+  title: Thinner syrup at more pressure
+  kind: hand_calculation
+  source: 36 m³/h less 4·1.5·2 = 12 m³/h.
+  inputs:
+    displacement: 2 L
+    speed: 300 rpm
+    pressure_rise: 600 kPa
+    viscosity: 50 mPa*s
+    test_slip: 4 m**3/h
+    test_pressure_rise: 400 kPa
+    test_viscosity: 100 mPa*s
+    mechanical_efficiency: 0.8
+  expect:
+    no_warnings: true
+    results:
+      theoretical_flow:
+        value: 36.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      slip:
+        value: 12.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      flow:
+        value: 24.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      volumetric_efficiency:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      hydraulic_power:
+        value: 4.0
+        unit: kW
+        rel_tol: 1.0e-06
+      shaft_power:
+        value: 7.5
+        unit: kW
+        rel_tol: 1.0e-06
+      no_flow_speed:
+        value: 100.0
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: Q-4101-V2
+  title: Water-like liquid
+  kind: hand_calculation
+  source: 4·√1.5 = 4.899 m³/h, whatever the viscosity.
+  inputs:
+    displacement: 2 L
+    speed: 300 rpm
+    pressure_rise: 600 kPa
+    viscosity: 50 mPa*s
+    test_slip: 4 m**3/h
+    test_pressure_rise: 400 kPa
+    test_viscosity: 100 mPa*s
+    slip_flow: turbulent
+  expect:
+    no_warnings: true
+    results:
+      slip:
+        value: 4.89897949
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      flow:
+        value: 31.1010205
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: Q-4101-B1
+  title: Tight pump
+  kind: boundary
+  source: Without slip the whole displacement arrives.
+  inputs:
+    displacement: 2 L
+    speed: 300 rpm
+    pressure_rise: 600 kPa
+    viscosity: 50 mPa*s
+    test_slip: 0 m**3/h
+    test_pressure_rise: 400 kPa
+    test_viscosity: 100 mPa*s
+  expect:
+    no_warnings: true
+    results:
+      flow:
+        value: 36.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      volumetric_efficiency:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      no_flow_speed:
+        value: 0.0
+        unit: rpm
+        abs_tol: 1.0e-06
+- id: Q-4101-B2
+  title: Slow speed
+  kind: boundary
+  source: At 150 rpm 12 of 18 m³/h slip back.
+  inputs:
+    displacement: 2 L
+    speed: 150 rpm
+    pressure_rise: 600 kPa
+    viscosity: 50 mPa*s
+    test_slip: 4 m**3/h
+    test_pressure_rise: 400 kPa
+    test_viscosity: 100 mPa*s
+  expect:
+    warnings:
+    - mostly_slip
+    results:
+      flow:
+        value: 6.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      volumetric_efficiency:
+        value: 0.333333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-4101-R1
+  title: Below the speed of no flow
+  kind: reject
+  source: 90 rpm against 100 rpm.
+  inputs:
+    displacement: 2 L
+    speed: 90 rpm
+    pressure_rise: 600 kPa
+    viscosity: 50 mPa*s
+    test_slip: 4 m**3/h
+    test_pressure_rise: 400 kPa
+    test_viscosity: 100 mPa*s
+  expect_error: out_of_scope
+- id: Q-4101-R2
+  title: No viscosity
+  kind: reject
+  source: The viscosity must be positive.
+  inputs:
+    displacement: 2 L
+    speed: 300 rpm
+    pressure_rise: 600 kPa
+    viscosity: 0 mPa*s
+    test_slip: 4 m**3/h
+    test_pressure_rise: 400 kPa
+    test_viscosity: 100 mPa*s
+  expect_error: out_of_scope

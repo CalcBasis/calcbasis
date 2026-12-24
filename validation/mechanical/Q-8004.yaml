@@ -1,0 +1,114 @@
+calculation: mechanical/Q-8004
+cases:
+- id: Q-8004-V1
+  title: Double acting cylinder
+  kind: hand_calculation
+  source: '10 turns a second: 20 kW and 16.2 kW.'
+  inputs:
+    cylinder_ends: &id001
+    - &id002
+      area: 500 cm**2
+      mean_effective_pressure: 200 kPa
+      stroke: 200 mm
+    - area: 450 cm**2
+      mean_effective_pressure: 180 kPa
+      stroke: 200 mm
+    speed: 600 rpm
+    shaft_power: 40 kW
+    ideal_power: 30 kW
+  expect:
+    no_warnings: true
+    results:
+      indicated_power:
+        value: 36.2
+        unit: kW
+        rel_tol: 1.0e-06
+      friction_power:
+        value: 3.8
+        unit: kW
+        rel_tol: 1.0e-06
+      mechanical_efficiency:
+        value: 0.905
+        unit: '1'
+        rel_tol: 1.0e-06
+      indicated_efficiency:
+        value: 0.828729282
+        unit: '1'
+        rel_tol: 1.0e-06
+      overall_efficiency:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_pressure:
+        value: 20.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      largest_share:
+        value: 0.552486188
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-8004-V2
+  title: Much friction
+  kind: hand_calculation
+  source: The same gas work with 60 kW at the shaft.
+  inputs:
+    cylinder_ends: *id001
+    speed: 600 rpm
+    shaft_power: 60 kW
+  expect:
+    warnings:
+    - much_friction
+    results:
+      mechanical_efficiency:
+        value: 0.603333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_power:
+        value: 23.8
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Q-8004-B1
+  title: No friction
+  kind: boundary
+  source: Shaft and gas have the same power.
+  inputs:
+    cylinder_ends:
+    - *id002
+    speed: 600 rpm
+    shaft_power: 20 kW
+  expect:
+    no_warnings: true
+    results:
+      mechanical_efficiency:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_power:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-06
+      largest_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-8004-R1
+  title: More than the shaft gives
+  kind: reject
+  source: 30 kW at the shaft.
+  inputs:
+    cylinder_ends: *id001
+    speed: 600 rpm
+    shaft_power: 30 kW
+  expect_error: out_of_scope
+- id: Q-8004-R2
+  title: No area
+  kind: reject
+  source: The area must be positive.
+  inputs:
+    cylinder_ends:
+    - area: 0 cm**2
+      mean_effective_pressure: 200 kPa
+      stroke: 200 mm
+    speed: 600 rpm
+    shaft_power: 40 kW
+  expect_error: out_of_scope

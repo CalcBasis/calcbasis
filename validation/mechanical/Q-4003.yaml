@@ -1,0 +1,139 @@
+calculation: mechanical/Q-4003
+cases:
+- id: Q-4003-V1
+  title: Triplex pump with a rod five times the crank
+  kind: cross_check
+  source: Flow of each plunger sampled at 1.2 million angles (numpy) and summed; volume by adding up.
+  inputs:
+    cylinders: 3
+    rod_ratio: 0.2
+    mean_flow: 18 m**3/h
+    speed: 200 rpm
+  expect:
+    no_warnings: true
+    results:
+      largest_ratio:
+        value: 1.0679667
+        unit: '1'
+        rel_tol: 1.0e-05
+      smallest_ratio:
+        value: 0.814817971
+        unit: '1'
+        rel_tol: 1.0e-05
+      pulsation:
+        value: 0.253148733
+        unit: '1'
+        rel_tol: 0.0001
+      volume_ratio:
+        value: 0.029387505
+        unit: '1'
+        rel_tol: 0.0001
+      largest_flow:
+        value: 19.2234007
+        unit: m**3/h
+        rel_tol: 1.0e-05
+      smallest_flow:
+        value: 14.6667235
+        unit: m**3/h
+        rel_tol: 1.0e-05
+      fluctuating_volume:
+        value: 0.0146937525
+        unit: L
+        rel_tol: 0.0001
+- id: Q-4003-V2
+  title: Quintuplex pump
+  kind: cross_check
+  source: As before with five plungers and λ = 0.25.
+  inputs:
+    cylinders: 5
+    rod_ratio: 0.25
+  expect:
+    no_warnings: true
+    results:
+      largest_ratio:
+        value: 1.02098423
+        unit: '1'
+        rel_tol: 1.0e-05
+      smallest_ratio:
+        value: 0.938894729
+        unit: '1'
+        rel_tol: 1.0e-05
+      volume_ratio:
+        value: 0.00885406621
+        unit: '1'
+        rel_tol: 0.001
+- id: Q-4003-V3
+  title: One plunger with sine motion
+  kind: hand_calculation
+  source: Largest flow π times the mean; volume above the mean from the integral of sin φ − 1/π.
+  inputs:
+    cylinders: 1
+  expect:
+    no_warnings: true
+    results:
+      largest_ratio:
+        value: 3.14159265
+        unit: '1'
+        rel_tol: 1.0e-06
+      smallest_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      pulsation:
+        value: 3.14159265
+        unit: '1'
+        rel_tol: 1.0e-06
+      volume_ratio:
+        value: 0.551101966
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-4003-B1
+  title: Triplex with sine motion
+  kind: boundary
+  source: π/3 and π·√3/6 times the mean.
+  inputs:
+    cylinders: 3
+  expect:
+    no_warnings: true
+    results:
+      largest_ratio:
+        value: 1.04719755
+        unit: '1'
+        rel_tol: 1.0e-06
+      smallest_ratio:
+        value: 0.906899682
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-4003-B2
+  title: Two plungers
+  kind: boundary
+  source: 'One after the other: π/2 and zero.'
+  inputs:
+    cylinders: 2
+  expect:
+    warnings:
+    - even_number
+    results:
+      largest_ratio:
+        value: 1.57079633
+        unit: '1'
+        rel_tol: 1.0e-06
+      smallest_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: Q-4003-R1
+  title: Two and a half plungers
+  kind: reject
+  source: The number must be whole.
+  inputs:
+    cylinders: 2.5
+  expect_error: out_of_scope
+- id: Q-4003-R2
+  title: Rod shorter than the crank
+  kind: reject
+  source: λ above 0.5.
+  inputs:
+    cylinders: 3
+    rod_ratio: 1.1
+  expect_error: out_of_scope

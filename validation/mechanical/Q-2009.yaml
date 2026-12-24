@@ -1,0 +1,123 @@
+calculation: mechanical/Q-2009
+cases:
+- id: Q-2009-V1
+  title: 30 m³/h back to the tank
+  kind: hand_calculation
+  source: '70 m are left for the orifice: free jet √(2·g·70) = 37.05 m/s.'
+  inputs:
+    least_flow: 40 m**3/h
+    process_flow: 10 m**3/h
+    head_at_least_flow: 82 m
+    return_static_head: 5 m
+    line_loss: 7 m
+    density: 900 kg/m**3
+    discharge_coefficient: 0.62
+    efficiency: 0.5
+  expect:
+    no_warnings: true
+    results:
+      bypass_flow:
+        value: 30.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      orifice_pressure_drop:
+        value: 617.81895
+        unit: kPa
+        rel_tol: 1.0e-06
+      jet_velocity:
+        value: 37.0530835
+        unit: m/s
+        rel_tol: 1.0e-06
+      orifice_diameter:
+        value: 21.4909896
+        unit: mm
+        rel_tol: 1.0e-06
+      flow_coefficient:
+        value: 11.450169
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      wasted_power:
+        value: 12.0621795
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Q-2009-V2
+  title: High pressure pump
+  kind: hand_calculation
+  source: 'Head of 400 m of water: 39.2 bar.'
+  inputs:
+    least_flow: 20 m**3/h
+    process_flow: 0 m**3/h
+    head_at_least_flow: 400 m
+    density: 1000 kg/m**3
+    discharge_coefficient: 0.6
+  expect:
+    warnings:
+    - large_drop
+    results:
+      bypass_flow:
+        value: 20.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      orifice_pressure_drop:
+        value: 3922.66
+        unit: kPa
+        rel_tol: 1.0e-06
+      flow_coefficient:
+        value: 3.19329957
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: Q-2009-B1
+  title: One bar of water
+  kind: boundary
+  source: Then the flow coefficient equals the flow.
+  inputs:
+    least_flow: 20 m**3/h
+    process_flow: 0 m**3/h
+    head_at_least_flow: 10.1971621298 m
+    density: 1000 kg/m**3
+    discharge_coefficient: 1
+  expect:
+    no_warnings: true
+    results:
+      orifice_pressure_drop:
+        value: 100.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      flow_coefficient:
+        value: 20.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      jet_velocity:
+        value: 14.1421356
+        unit: m/s
+        rel_tol: 1.0e-06
+      orifice_diameter:
+        value: 22.3646089
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Q-2009-R1
+  title: Process takes enough
+  kind: reject
+  source: 50 m³/h pass anyway.
+  inputs:
+    least_flow: 40 m**3/h
+    process_flow: 50 m**3/h
+    head_at_least_flow: 82 m
+    return_static_head: 5 m
+    line_loss: 7 m
+    density: 900 kg/m**3
+    discharge_coefficient: 0.62
+  expect_error: out_of_scope
+- id: Q-2009-R2
+  title: Return point too high
+  kind: reject
+  source: 90 m against 82 m.
+  inputs:
+    least_flow: 40 m**3/h
+    process_flow: 10 m**3/h
+    head_at_least_flow: 82 m
+    return_static_head: 90 m
+    line_loss: 7 m
+    density: 900 kg/m**3
+    discharge_coefficient: 0.62
+  expect_error: out_of_scope

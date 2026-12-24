@@ -1,0 +1,139 @@
+calculation: mechanical/Q-6206
+cases:
+- id: Q-6206-V1
+  title: Road tunnel of 1 km against 10 Pa of wind
+  kind: hand_calculation
+  source: 'Hydraulic diameter 8 m: (1.5 + 2.5)·5.4 = 21.6 Pa and 10 Pa; one fan gives 0.8·1.2·25·27 = 648 N.'
+  inputs:
+    tunnel_area: 60 m**2
+    perimeter: 30 m
+    length: 1000 m
+    air_velocity: 3 m/s
+    friction_factor: 0.02
+    portal_loss: 1.5
+    fan_flow: 25 m**3/s
+    fan_velocity: 30 m/s
+    installation_efficiency: 0.8
+    adverse_pressure: 10 Pa
+  expect:
+    no_warnings: true
+    results:
+      needed_pressure:
+        value: 31.6
+        unit: Pa
+        rel_tol: 1.0e-06
+      static_thrust:
+        value: 900.0
+        unit: N
+        rel_tol: 1.0e-06
+      effective_thrust:
+        value: 648.0
+        unit: N
+        rel_tol: 1.0e-06
+      fan_pressure:
+        value: 10.8
+        unit: Pa
+        rel_tol: 1.0e-06
+      exact_fans:
+        value: 2.92592593
+        unit: '1'
+        rel_tol: 1.0e-06
+      fans:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      tunnel_flow:
+        value: 180.0
+        unit: m**3/s
+        rel_tol: 1.0e-06
+- id: Q-6206-V2
+  title: Thin air at altitude
+  kind: hand_calculation
+  source: 'At 0.9 kg/m³ pressure and thrust fall alike: two fans as before.'
+  inputs:
+    tunnel_area: 60 m**2
+    perimeter: 30 m
+    length: 1000 m
+    air_velocity: 3 m/s
+    friction_factor: 0.02
+    portal_loss: 1.5
+    fan_flow: 25 m**3/s
+    fan_velocity: 30 m/s
+    installation_efficiency: 0.8
+    density: 0.9 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      needed_pressure:
+        value: 16.2
+        unit: Pa
+        rel_tol: 1.0e-06
+      effective_thrust:
+        value: 486.0
+        unit: N
+        rel_tol: 1.0e-06
+      exact_fans:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      fans:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-6206-B1
+  title: Wind blows the right way
+  kind: boundary
+  source: 25 Pa of help against 21.6 Pa.
+  inputs:
+    tunnel_area: 60 m**2
+    perimeter: 30 m
+    length: 1000 m
+    air_velocity: 3 m/s
+    friction_factor: 0.02
+    portal_loss: 1.5
+    fan_flow: 25 m**3/s
+    fan_velocity: 30 m/s
+    installation_efficiency: 0.8
+    adverse_pressure: -25 Pa
+  expect:
+    warnings:
+    - no_fan_needed
+    results:
+      needed_pressure:
+        value: -3.4
+        unit: Pa
+        rel_tol: 1.0e-06
+      fans:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: Q-6206-R1
+  title: Jet slower than the air
+  kind: reject
+  source: The fan gives no thrust.
+  inputs:
+    tunnel_area: 60 m**2
+    perimeter: 30 m
+    length: 1000 m
+    air_velocity: 3 m/s
+    friction_factor: 0.02
+    portal_loss: 1.5
+    fan_flow: 25 m**3/s
+    fan_velocity: 3 m/s
+    installation_efficiency: 0.8
+  expect_error: out_of_scope
+- id: Q-6206-R2
+  title: Perimeter too short
+  kind: reject
+  source: 60 m² need at least 27.5 m.
+  inputs:
+    tunnel_area: 60 m**2
+    perimeter: 20 m
+    length: 1000 m
+    air_velocity: 3 m/s
+    friction_factor: 0.02
+    portal_loss: 1.5
+    fan_flow: 25 m**3/s
+    fan_velocity: 30 m/s
+    installation_efficiency: 0.8
+  expect_error: invalid_value

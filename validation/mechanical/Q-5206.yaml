@@ -1,0 +1,145 @@
+calculation: mechanical/Q-5206
+cases:
+- id: Q-5206-V1
+  title: Ten hectares by a diesel pump
+  kind: hand_calculation
+  source: '4000 m³ net, 5000 m³ pumped in 50 h: 100 m³/h.'
+  inputs:
+    area: 10 hectare
+    water_depth: 40 mm
+    application_efficiency: 0.8
+    days: 5 day
+    hours_per_day: 10 hour
+    head: 36 m
+    pump_efficiency: 0.72
+    drive_efficiency: 0.3
+    fuel_heat: 10 kW*hour/L
+  expect:
+    no_warnings: true
+    results:
+      flow:
+        value: 100.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      volume:
+        value: 5000.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      shaft_power:
+        value: 13.6203472
+        unit: kW
+        rel_tol: 1.0e-06
+      energy:
+        value: 2270.05787
+        unit: kW*hour
+        rel_tol: 1.0e-06
+      energy_per_volume:
+        value: 0.454011574
+        unit: kW*hour/m**3
+        rel_tol: 1.0e-06
+      fuel_volume:
+        value: 227.005787
+        unit: L
+        rel_tol: 1.0e-06
+      fuel_rate:
+        value: 4.54011574
+        unit: L/hour
+        rel_tol: 1.0e-06
+- id: Q-5206-V2
+  title: One acre with a motor
+  kind: hand_calculation
+  source: 4046.8564224 m², 25 mm, 8 hours.
+  inputs:
+    area: 1 acre
+    water_depth: 25 mm
+    application_efficiency: 0.9
+    days: 1 day
+    hours_per_day: 8 hour
+    head: 36 m
+    pump_efficiency: 0.72
+    drive_efficiency: 0.9
+  expect:
+    no_warnings: true
+    results:
+      volume:
+        value: 112.412678
+        unit: m**3
+        rel_tol: 1.0e-05
+      flow:
+        value: 14.0515848
+        unit: m**3/h
+        rel_tol: 1.0e-05
+- id: Q-5206-B1
+  title: No losses, one metre
+  kind: boundary
+  source: ρ·g·H = 9.80665 kJ per cubic metre.
+  inputs:
+    area: 1 hectare
+    water_depth: 1 mm
+    application_efficiency: 1
+    days: 1 day
+    hours_per_day: 1 hour
+    head: 1 m
+    pump_efficiency: 1
+    drive_efficiency: 1
+  expect:
+    no_warnings: true
+    results:
+      flow:
+        value: 10.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      energy_per_volume:
+        value: 0.00272406944
+        unit: kW*hour/m**3
+        rel_tol: 1.0e-06
+- id: Q-5206-B2
+  title: Impossible engine
+  kind: boundary
+  source: 70 % is more than an engine gives.
+  inputs:
+    area: 10 hectare
+    water_depth: 40 mm
+    application_efficiency: 0.8
+    days: 5 day
+    hours_per_day: 10 hour
+    head: 36 m
+    pump_efficiency: 0.72
+    drive_efficiency: 0.7
+    fuel_heat: 10 kW*hour/L
+  expect:
+    warnings:
+    - engine_efficiency
+    results:
+      flow:
+        value: 100.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: Q-5206-R1
+  title: 25 hours a day
+  kind: reject
+  source: A day has 24.
+  inputs:
+    area: 10 hectare
+    water_depth: 40 mm
+    application_efficiency: 0.8
+    days: 5 day
+    hours_per_day: 25 hour
+    head: 36 m
+    pump_efficiency: 0.72
+    drive_efficiency: 0.3
+  expect_error: out_of_scope
+- id: Q-5206-R2
+  title: Efficiency in percent
+  kind: reject
+  source: 80 instead of 0.80.
+  inputs:
+    area: 10 hectare
+    water_depth: 40 mm
+    application_efficiency: 80
+    days: 5 day
+    hours_per_day: 10 hour
+    head: 36 m
+    pump_efficiency: 0.72
+    drive_efficiency: 0.3
+  expect_error: out_of_scope
