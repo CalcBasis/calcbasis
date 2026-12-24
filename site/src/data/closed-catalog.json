@@ -156025,6 +156025,762 @@
       ]
     },
     {
+      "id": "mechanical/M-4015",
+      "name": "Centre distance and axis parallelism tolerances of spur and helical gears (JGMA 1101, ISO/TR 10064-3)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Permitted deviation of the centre distance of a gear pair by accuracy grade N3 to N12, the recommended one-sided limits, and the permitted deviation of the axes from parallel, in their common plane and out of it, over the bearing distance.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "centre_distance",
+          "description": "Nominal centre distance.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 5.0,
+            "hard_min_exclusive": true,
+            "hard_max": 4000.0,
+            "unit": "mm",
+            "reason": "the table goes from above 5 mm to 4000 mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "accuracy_grade",
+          "description": "Accuracy grade of the gears by ISO 1328 or JIS B 1702-1 (N grade), 3 to 12.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "1",
+          "range": {
+            "hard_min": 3,
+            "hard_min_exclusive": false,
+            "hard_max": 12,
+            "unit": "1",
+            "reason": "the centre distance table goes from N3 to N12"
+          },
+          "whole_number": true,
+          "symbol_latex": "N"
+        },
+        {
+          "name": "gear_pair",
+          "description": "external pair (two outside gears) or internal pair (pinion in a ring gear). It sets the side of the recommended limits.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "external",
+            "internal"
+          ],
+          "default": {
+            "value": "external",
+            "reason": "most common pair"
+          }
+        },
+        {
+          "name": "reference_diameter",
+          "description": "Reference diameter for the parallelism table. The pinion gives the tighter tolerance.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 5.0,
+            "hard_min_exclusive": false,
+            "hard_max": 560.0,
+            "unit": "mm",
+            "reason": "the extract of the table goes from 5 mm to 560 mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "face_width",
+          "description": "Face width, the smaller one of pinion and gear.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 4.0,
+            "hard_min_exclusive": false,
+            "hard_max": 160.0,
+            "unit": "mm",
+            "reason": "the extract of the table goes from 4 mm to 160 mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "measuring_span",
+          "description": "Length of the axis over which the deviation is measured, normally the distance between the bearings.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 10000.0,
+            "unit": "mm",
+            "reason": "longer shafts are not usual for these gears"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "axis_grade",
+          "description": "Accuracy grade for the parallelism, 0 to 12, if it is to differ from the grade of the gears.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_x",
+          "unit": "1",
+          "range": {
+            "hard_min": 0,
+            "hard_min_exclusive": false,
+            "hard_max": 12,
+            "unit": "1",
+            "reason": "the table goes from N0 to N12"
+          },
+          "whole_number": true,
+          "symbol_latex": "N_x"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "centre_tolerance",
+          "description": "Permitted deviation of the centre distance, plus and minus.",
+          "unit": "µm",
+          "symbol": "f_a",
+          "symbol_latex": "f_a"
+        },
+        {
+          "name": "in_plane_tolerance",
+          "description": "Permitted deviation from parallel in the common plane of the axes, over the measuring span.",
+          "unit": "µm",
+          "symbol": "f_x",
+          "symbol_latex": "f_x"
+        },
+        {
+          "name": "out_of_plane_tolerance",
+          "description": "Permitted deviation from parallel out of the common plane (skew), over the measuring span.",
+          "unit": "µm",
+          "symbol": "f_y",
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "centre_distance_min",
+          "description": "Smallest centre distance with the recommended one-sided limits.",
+          "unit": "mm",
+          "symbol": "a_min",
+          "symbol_latex": "a_{min}"
+        },
+        {
+          "name": "centre_distance_max",
+          "description": "Largest centre distance with the recommended one-sided limits.",
+          "unit": "mm",
+          "symbol": "a_max",
+          "symbol_latex": "a_{max}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "in_plane_per_face_width",
+          "description": "Table value in the common plane, per face width.",
+          "unit": "µm",
+          "symbol": "f_x'",
+          "symbol_latex": "f_x'"
+        },
+        {
+          "name": "out_of_plane_per_face_width",
+          "description": "Table value out of the plane, per face width.",
+          "unit": "µm",
+          "symbol": "f_y'",
+          "symbol_latex": "f_y'"
+        },
+        {
+          "name": "span_ratio",
+          "description": "Measuring span over face width.",
+          "unit": "1",
+          "symbol": "r_L",
+          "symbol_latex": "r_L"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "f_a = table(a, N)",
+          "latex": "f_a = \\mathrm{table}(a, N); \\quad f_x', f_y' = \\mathrm{table}(d, b, N_x)"
+        },
+        {
+          "text": "f_x' = table(d, b, N_x), f_y' = table(d, b, N_x)",
+          "latex": "r_L = \\frac{L}{b}; \\quad f_x = r_L f_x'; \\quad f_y = r_L f_y'"
+        },
+        {
+          "text": "r_L = L/b, f_x = r_L·f_x', f_y = r_L·f_y'",
+          "latex": "a_{min} = a; \\quad a_{max} = a + f_a \\quad \\text{(external pair)}"
+        },
+        {
+          "text": "external pair: a_min = a, a_max = a + f_a; internal pair: a_min = a − f_a, a_max = a",
+          "latex": "a_{min} = a - f_a; \\quad a_{max} = a \\quad \\text{(internal pair)}"
+        }
+      ],
+      "assumptions": [
+        "Steel involute spur or helical gears on parallel shafts, ground or hobbed.",
+        "The centre distance is the shortest distance between the two axes. A range includes its upper end."
+      ],
+      "limitations": [
+        "The tables are read from the catalogue of a gear maker, not from the standards themselves. The extract stops at 560 mm reference diameter and 160 mm face width, although JGMA 1102 goes further.",
+        "The source does not say which gear of the pair gives the reference diameter.",
+        "The one-sided limits are a recommendation of the catalogue; the standard tolerance is plus and minus.",
+        "Bearing clearance, shaft deflection and heating also move the axes. They are not part of these tolerances. For the backlash that results see mechanical/M-4109."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "KG Stock Gears, Technical Data: 6.2 Centre distance and 6.3 Parallelism of axes for spur and helical gears",
+          "license_status": "method_cited",
+          "publisher": "Kyouiku Gear Mfg. Co., Ltd. (KG)",
+          "year": 2015,
+          "section": "Pages 93 to 95, tables 1 to 3",
+          "url": "https://www.kggear.co.jp/en/wp-content/themes/bizvektor-global-edition/pdf/TechnicalData_KGSTOCKGEARS.pdf",
+          "note": "Extracts of JGMA 1101-01:2000 and JGMA 1102-01:2000, which follows ISO/TR 10064-3:1996. All 455 values of the parallelism tables except one agree with the helix deviation formula of ISO 1328-1:1995."
+        },
+        {
+          "title": "KHK gear technical data: accuracy of the centre distance and parallelism of the axes",
+          "license_status": "method_cited",
+          "publisher": "Kohara Gear Industry Co., Ltd. (KHK)",
+          "year": 2026,
+          "section": "Table 8.1",
+          "url": "https://www.khkgears.co.jp/files/libs/5967/202603191006128412.pdf",
+          "note": "Used to compare three values of the centre distance table. It still names the 2000 editions."
+        }
+      ],
+      "related": [
+        "mechanical/M-4109",
+        "mechanical/M-4104",
+        "mechanical/M-4005",
+        "mechanical/M-4014",
+        "mechanical/M-4107"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 17,
+        "by_kind": {
+          "boundary": 3,
+          "cross_check": 3,
+          "hand_calculation": 4,
+          "published": 4,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "gear centre distance tolerance",
+        "center distance tolerance gears",
+        "gearbox housing tolerance",
+        "axis parallelism gears",
+        "shaft parallelism tolerance",
+        "JGMA 1101",
+        "JGMA 1102",
+        "ISO/TR 10064-3",
+        "housing bore position",
+        "gear mounting accuracy",
+        "中心距公差",
+        "中心距极限偏差",
+        "轴线平行度",
+        "齿轮箱孔距公差",
+        "齿轮安装精度"
+      ],
+      "group": "cylindrical-gears",
+      "slug": "m-4015-gear-centre-distance-tolerance",
+      "guidance": "Use this for the drawing of a gear housing: how far the bores for two gear shafts may be off, by the accuracy grade of the gears. It gives the deviation of the centre distance and how far the axes may be from parallel. The backlash that follows from the tolerances is in mechanical/M-4109, the tolerances of the teeth in mechanical/M-4104. It is part of the hosted service.",
+      "updated": "2026-12-24T02:57:21+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "9c2fdada808c794d",
+      "featured_case": "M-4015-P1",
+      "featured_cases": [
+        {
+          "id": "M-4015-P1",
+          "title": "Industrial gear pair of grade N7",
+          "kind": "published",
+          "source": "KG Stock Gears, Technical Data (2015), tables 1 to 3, read by hand: ±32 µm; 17 and 8.5 µm per 25 mm. Table 8.1 of the KHK data also gives 32 µm.",
+          "inputs": {
+            "centre_distance": "100 mm",
+            "accuracy_grade": 7,
+            "reference_diameter": "100 mm",
+            "face_width": "25 mm",
+            "measuring_span": "150 mm"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "centre_tolerance": {
+                "value": 32.0,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "in_plane_tolerance": {
+                "value": 102.0,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "out_of_plane_tolerance": {
+                "value": 51.0,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "centre_distance_min": {
+                "value": 100.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "centre_distance_max": {
+                "value": 100.032,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "in_plane_per_face_width": {
+                "value": 17.0,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "out_of_plane_per_face_width": {
+                "value": 8.5,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "span_ratio": {
+                "value": 6.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        },
+        {
+          "id": "M-4015-H1",
+          "title": "Internal pair, limits to the smaller side",
+          "kind": "hand_calculation",
+          "source": "±40 µm for 250 mm and N8; the recommended limits are 249.960 to 250 mm. Grade N8 gives 28 and 14 µm per 70 mm.",
+          "inputs": {
+            "centre_distance": "250 mm",
+            "accuracy_grade": 8,
+            "reference_diameter": "100 mm",
+            "face_width": "70 mm",
+            "measuring_span": "140 mm",
+            "gear_pair": "internal"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "centre_tolerance": {
+                "value": 40.0,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "in_plane_tolerance": {
+                "value": 56.0,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "out_of_plane_tolerance": {
+                "value": 28.0,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "centre_distance_min": {
+                "value": 249.96,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "centre_distance_max": {
+                "value": 250.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "in_plane_per_face_width": {
+                "value": 28.0,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "out_of_plane_per_face_width": {
+                "value": 14.0,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "span_ratio": {
+                "value": 2.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/M-4107",
+      "name": "Tooth contact pattern of cylindrical, bevel and worm gears (JGMA 1002-01)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Least length and height of the contact marking on the tooth flanks for the classes A, B and C, in percent and in mm, and the check of a measured marking.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "gear_type",
+          "description": "cylindrical (spur or helical), bevel (straight or spiral) or worm_wheel.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "cylindrical",
+            "bevel",
+            "worm_wheel"
+          ]
+        },
+        {
+          "name": "contact_class",
+          "description": "Class of the contact. For cylindrical gears A goes with the grades N5 and N6, B with N7 and N8, C with N9 and N10; for bevel gears A goes with the grades 1 and 2 of JIS B 1704:1978, B with 3 and 4, C with 5 and 6.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "name": "effective_length",
+          "description": "Effective length of the tooth trace, without the chamfers, the shorter one of the two gears.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5000.0,
+            "unit": "mm",
+            "reason": "wider teeth are not checked as one contact"
+          },
+          "symbol_latex": "b_e"
+        },
+        {
+          "name": "working_depth",
+          "description": "Working depth of the teeth, usually twice the module.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 200.0,
+            "unit": "mm",
+            "reason": "deeper teeth are outside of the gears of the source"
+          },
+          "symbol_latex": "h_w"
+        },
+        {
+          "name": "contact_length",
+          "description": "Measured mean length of the contact marking along the tooth.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_c"
+        },
+        {
+          "name": "contact_height",
+          "description": "Measured mean height of the contact marking over the tooth depth.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_c"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "required_length_percent",
+          "description": "Least contact along the tooth.",
+          "unit": "%",
+          "symbol": "p_b",
+          "symbol_latex": "p_b"
+        },
+        {
+          "name": "required_height_percent",
+          "description": "Least contact over the depth.",
+          "unit": "%",
+          "symbol": "p_h",
+          "symbol_latex": "p_h"
+        },
+        {
+          "name": "required_length",
+          "description": "Least length of the marking.",
+          "unit": "mm",
+          "symbol": "b_c,min",
+          "symbol_latex": "b_{c,min}"
+        },
+        {
+          "name": "required_height",
+          "description": "Least height of the marking.",
+          "unit": "mm",
+          "symbol": "l_c,min",
+          "symbol_latex": "l_{c,min}"
+        },
+        {
+          "name": "length_percent",
+          "description": "Measured contact along the tooth.",
+          "unit": "%",
+          "symbol": "q_b",
+          "symbol_latex": "q_b"
+        },
+        {
+          "name": "height_percent",
+          "description": "Measured contact over the depth.",
+          "unit": "%",
+          "symbol": "q_h",
+          "symbol_latex": "q_h"
+        },
+        {
+          "name": "utilization",
+          "description": "Required over measured contact, the worse direction. Above 100 % fails.",
+          "unit": "%",
+          "symbol": "U",
+          "symbol_latex": "U"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "required_area_percent",
+          "description": "Share of the flank covered by the least contact.",
+          "unit": "%",
+          "symbol": "p_A",
+          "symbol_latex": "p_A"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "p_b, p_h = table(gear type, class)",
+          "latex": "p_b, p_h = \\mathrm{table}(\\text{type}, \\text{class})"
+        },
+        {
+          "text": "b_c,min = p_b·b_e/100, l_c,min = p_h·h_w/100, p_A = p_b·p_h/100",
+          "latex": "b_{c,min} = \\frac{p_b}{100} b_e; \\quad l_{c,min} = \\frac{p_h}{100} h_w; \\quad p_A = \\frac{p_b p_h}{100}"
+        },
+        {
+          "text": "q_b = 100·b_c/b_e, q_h = 100·l_c/h_w",
+          "latex": "q_b = 100 \\frac{b_c}{b_e}; \\quad q_h = 100 \\frac{l_c}{h_w}"
+        },
+        {
+          "text": "U = 100·max(p_b/q_b, p_h/q_h)",
+          "latex": "U = 100 \\max\\left(\\frac{p_b}{q_b}, \\frac{p_h}{q_h}\\right)"
+        }
+      ],
+      "assumptions": [
+        "Marking with a thin colour under a light load, at the final mounting.",
+        "Length and height are mean values of the marking."
+      ],
+      "limitations": [
+        "The size of the marking says nothing about its place. A marking at the end or the tip of the tooth is not acceptable, even if it is large enough. Crowned bevel gears should bear somewhat towards the small end, worm wheels towards the leaving side.",
+        "Bevel and worm gears are run in. When new, their contact may be smaller than the table.",
+        "The percentages are read from the pages of two gear makers, not from the standard itself. ISO/TR 10064-4 has its own table, which was not read."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "KG Stock Gears, Technical Data: 6.4 Tooth bearings",
+          "license_status": "method_cited",
+          "publisher": "Kyouiku Gear Mfg. Co., Ltd. (KG)",
+          "year": 2015,
+          "section": "Pages 96 to 98, figure 2, tables 4 to 7",
+          "url": "https://www.kggear.co.jp/en/wp-content/themes/bizvektor-global-edition/pdf/TechnicalData_KGSTOCKGEARS.pdf",
+          "note": "Gives the definitions of the percentages and the classes A, B and C."
+        },
+        {
+          "title": "KHK gear technology guide: tooth contact of gears, with the table of JGMA 1002-01:2003",
+          "license_status": "method_cited",
+          "publisher": "Kohara Gear Industry Co., Ltd. (KHK)",
+          "section": "Table 8.4",
+          "url": "https://www.khkgears.co.jp/gear_technology/intermediate_guide/khk416_1/",
+          "note": "Read for JGMA 1002-01:2003, which the Japan Gear Manufacturers Association still sells. The percentages for cylindrical and bevel gears and the accuracy grades N5 to N10 agree with the classes A to C; the last row for worm wheels was not clear."
+        }
+      ],
+      "related": [
+        "mechanical/M-4015",
+        "mechanical/M-4104",
+        "mechanical/M-4109",
+        "mechanical/M-4017"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 14,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 4,
+          "published": 4,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "tooth contact pattern",
+        "tooth bearing",
+        "contact marking",
+        "gear contact check",
+        "blue marking gears",
+        "JGMA 1002-01",
+        "JIS B 1741",
+        "contact percentage face width",
+        "worm wheel contact pattern",
+        "bevel gear contact pattern",
+        "齿面接触斑点",
+        "接触斑点",
+        "涂色检验",
+        "接触率",
+        "锥齿轮接触区"
+      ],
+      "group": "cylindrical-gears",
+      "slug": "m-4107-gear-tooth-contact-pattern",
+      "guidance": "Use this when gears are marked with colour at assembly. It tells how long and how high the marking must be for spur, helical, bevel and worm gears, and checks a measured marking. It is part of the hosted service.",
+      "updated": "2026-12-24T02:57:21+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "2bd0c5785a397397",
+      "featured_case": "M-4107-P1",
+      "featured_cases": [
+        {
+          "id": "M-4107-P1",
+          "title": "Spur gears of grade N6",
+          "kind": "published",
+          "source": "KG Stock Gears, Technical Data (2015), table 4, class A: 70 % and 40 %; the same in table 8.4 of KHK for N5 and N6.",
+          "inputs": {
+            "gear_type": "cylindrical",
+            "contact_class": "A",
+            "effective_length": "40 mm",
+            "working_depth": "6 mm"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "required_length_percent": {
+                "value": 70.0,
+                "unit": "%",
+                "rel_tol": 1e-06
+              },
+              "required_height_percent": {
+                "value": 40.0,
+                "unit": "%",
+                "rel_tol": 1e-06
+              },
+              "required_length": {
+                "value": 28.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "required_height": {
+                "value": 2.4,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "required_area_percent": {
+                "value": 28.0,
+                "unit": "%",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        },
+        {
+          "id": "M-4107-H1",
+          "title": "Marking measured on a spur gear",
+          "kind": "hand_calculation",
+          "source": "32/40 = 80 %, 3/6 = 50 %; the length governs: 70/80 = 87.5 %.",
+          "inputs": {
+            "gear_type": "cylindrical",
+            "contact_class": "A",
+            "effective_length": "40 mm",
+            "working_depth": "6 mm",
+            "contact_length": "32 mm",
+            "contact_height": "3 mm"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "required_length_percent": {
+                "value": 70.0,
+                "unit": "%",
+                "rel_tol": 1e-06
+              },
+              "required_height_percent": {
+                "value": 40.0,
+                "unit": "%",
+                "rel_tol": 1e-06
+              },
+              "required_length": {
+                "value": 28.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "required_height": {
+                "value": 2.4,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "required_area_percent": {
+                "value": 28.0,
+                "unit": "%",
+                "rel_tol": 1e-06
+              },
+              "length_percent": {
+                "value": 80.0,
+                "unit": "%",
+                "rel_tol": 1e-06
+              },
+              "height_percent": {
+                "value": 50.0,
+                "unit": "%",
+                "rel_tol": 1e-06
+              },
+              "utilization": {
+                "value": 87.5,
+                "unit": "%",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "mechanical/M-4109",
       "name": "Backlash of a gear pair from the tooth thickness fit, for example cd 25 (DIN 3967)",
       "version": "1.0.0",

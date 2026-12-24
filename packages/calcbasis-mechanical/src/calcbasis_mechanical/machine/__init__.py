@@ -219,6 +219,7 @@ from . import (  # noqa: F401
     m4501_bevel_geometry,
     m4504_bevel_forces,
     m4505_bevel_strength,
+    m4511_bevel_gear_tolerances,
     m4601_worm_geometry,
     m4602_worm_forces,
     m4603_worm_rating,
