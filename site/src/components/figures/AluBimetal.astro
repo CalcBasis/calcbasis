@@ -1,0 +1,19 @@
+---
+/** Aluminium and steel part fixed together, bowed by heat. Slots: L (length), d (sag), h1, h2 (depths), N (force). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 220" role="img" aria-label="Left, two bars fixed together along their length have bowed upwards in the middle. Right, their section: the aluminium part on top of the steel part.">
+  <Defs />
+  <path d="M30 120 Q155 60 280 120 L280 138 Q155 78 30 138 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <path d="M30 138 Q155 78 280 138 L280 150 Q155 90 30 150 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <path d="M30 150 H280" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 4" />
+  <rect x="350" y="60" width="60" height="44" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" /><rect x="350" y="104" width="60" height="26" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    <path d="M30 156 V190 M280 156 V190" /><line x1="32" y1="182" x2="278" y2="182" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="155" y1="124" x2="155" y2="148" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M414 60 H442 M414 104 H442 M414 130 H442" /><line x1="434" y1="62" x2="434" y2="102" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="434" y1="106" x2="434" y2="128" marker-start="url(#ah)" marker-end="url(#ah)" />
+  </g>
+  <g class="sym"><Sym s={l.L} x={155} y={206} anchor="middle" /><Sym s={l.d} x={166} y={143} /><Sym s={l.h1} x={428} y={88} anchor="end" /><Sym s={l.h2} x={428} y={123} anchor="end" /></g>
+  <g class="note"><text x="380" y="86" text-anchor="middle">Al</text><text x="380" y="150" text-anchor="middle">steel</text></g>
+</svg>

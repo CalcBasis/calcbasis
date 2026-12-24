@@ -70,7 +70,7 @@ EDITIONS: tuple[Edition, ...] = (
         "ANSI/AGMA 6014-B15",
         "https://webstore.ansi.org/preview-pages/AGMA/preview_ANSI+AGMA+6014-B15.pdf",
         "2026-12-24",
-        "The 2015 edition was reaffirmed in 2025.",
+        note="The 2015 edition was reaffirmed in 2025.",
     ),
     Edition(
         "ASCE 7-02",
@@ -100,6 +100,20 @@ EDITIONS: tuple[Edition, ...] = (
         "ANSI/AISC 341-22",
         "https://www.aisc.org/standards",
         "2026-12-23",
+    ),
+    Edition(
+        "Specifications for Aluminum Structures, 1967",
+        r"Specifications for Aluminum Structures ?(?:\([^)]*\))?, first edition, 1967\b",
+        "Aluminum Design Manual, Part I: Specification for Aluminum Structures, 2026",
+        "https://webstore.ansi.org/standards/aa/aaadm2020",
+        "2026-12-23",
+    ),
+    Edition(
+        "Specifications for Aluminum Sheet Metal Work in Building Construction, second edition, 1971",
+        r"Specifications for Aluminum Sheet Metal Work in Building Construction\b.*?\b1971\b",
+        "Aluminum Sheet Metal Work in Building Construction (ASM 35), fourth edition, 2000",
+        "https://regulations.justia.com/states/massachusetts/780-cmr/chapter-35",
+        "2026-12-24",
     ),
     Edition("AISI S100-16", r"AISI S100-16\b", "ANSI/SDI AISI S100-24", "https://sdi.org/2025/03/05/", "2026-12-23"),
     Edition(
@@ -233,7 +247,8 @@ EDITIONS: tuple[Edition, ...] = (
         "IS 3665:2024",
         "https://egazette.gov.in/WriteReadData/2024/258313.pdf",
         "2026-12-24",
-        "Replaced on 19 October 2024 and withdrawn on 19 April 2025.",
+        note="Replaced on 19 October 2024 and withdrawn on 19 April 2025. The draft of the new edition of February 2024 has the same "
+        "formulas for the diameters; the published text was not read.",
     ),
     Edition(
         "IS 3177:1999",

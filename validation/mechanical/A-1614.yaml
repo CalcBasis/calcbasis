@@ -1,0 +1,170 @@
+calculation: mechanical/A-1614
+cases:
+- id: A-1614-V1
+  title: Tube with R/t = 64
+  kind: published
+  source: Table 3.3.25 of the specification (6061-T6, buildings), rounded values. 22.2 − 0.80·8 = 15.8 ksi.
+  inputs:
+    radius:
+      value: 320.0
+      unit: mm
+    thickness:
+      value: 5.0
+      unit: mm
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 108.937165
+        unit: MPa
+        rel_tol: 0.005
+      limit_second:
+        value: 141.0
+        unit: '1'
+        rel_tol: 0.005
+- id: A-1614-V2
+  title: Thin tube, R/t = 400
+  kind: published
+  source: Table 3.3.25 of the specification (6061-T6, buildings), rounded values. 3200/(400·(1 + 20/35)²) = 3.24
+    ksi.
+  inputs:
+    radius:
+      value: 800.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 22.3367344
+        unit: MPa
+        rel_tol: 0.005
+- id: A-1614-V3
+  title: Allowable force of a tube
+  kind: hand_calculation
+  source: R/t = 25; area π·(100² − 96²).
+  inputs:
+    radius:
+      value: 100.0
+      unit: mm
+    thickness:
+      value: 4.0
+      unit: mm
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+    stress:
+      value: 80.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 125.173055
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowable_force:
+        value: 308.302315
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.639115185
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1614-V4
+  title: Tube next to a weld
+  kind: published
+  source: Table 3.3.25 of the specification (6061-T6, buildings), rounded values. 13.5 − 0.50·√100 = 8.5 ksi within
+    1 inch of a weld.
+  inputs:
+    radius:
+      value: 500.0
+      unit: mm
+    thickness:
+      value: 5.0
+      unit: mm
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+    welded_yield:
+      value: 20.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 58.605437
+        unit: MPa
+        rel_tol: 0.01
+      limit_second:
+        value: 290.0
+        unit: '1'
+        rel_tol: 0.02
+- id: A-1614-B1
+  title: Stocky tube below S_1
+  kind: boundary
+  source: 'R/t = 16: 35/(1.12·1.65).'
+  inputs:
+    radius:
+      value: 80.0
+      unit: mm
+    thickness:
+      value: 5.0
+      unit: mm
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 130.582524
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-1614-R1
+  title: Solid rod
+  kind: reject
+  source: Wall as thick as the radius.
+  inputs:
+    radius:
+      value: 20.0
+      unit: mm
+    thickness:
+      value: 20.0
+      unit: mm
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect_error: invalid_value

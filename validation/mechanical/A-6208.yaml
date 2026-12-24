@@ -1,0 +1,109 @@
+calculation: mechanical/A-6208
+cases:
+- id: A-6208-V1
+  title: 6061-T6
+  kind: published
+  source: Table 3.3.25 of the specification (6061-T6, buildings), rounded values. 23 ksi.
+  inputs:
+    bearing_yield:
+      value: 56.0
+      unit: ksi
+    bearing_ultimate:
+      value: 88.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 158.579418
+        unit: MPa
+        rel_tol: 0.02
+      stress_yield:
+        value: 156.002589
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_fracture:
+        value: 172.860012
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-6208-V2
+  title: Pin of 30 mm in 12 mm plate, 6063-T6
+  kind: hand_calculation
+  source: 40/2.475 = 16.16 ksi on 360 mm².
+  inputs:
+    bearing_yield:
+      value: 40.0
+      unit: ksi
+    bearing_ultimate:
+      value: 63.0
+      unit: ksi
+    area:
+      value: 360.0
+      unit: mm**2
+    load:
+      value: 30.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      allowable_load:
+        value: 40.1149515
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.747850835
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6208-V3
+  title: Bridge
+  kind: hand_calculation
+  source: 56/(1.5·1.85).
+  inputs:
+    bearing_yield:
+      value: 56.0
+      unit: ksi
+    bearing_ultimate:
+      value: 88.0
+      unit: ksi
+    structure: bridge
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 139.137444
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-6208-B1
+  title: Both limits equal
+  kind: boundary
+  source: F_bu/F_by = 3.51/2.475.
+  inputs:
+    bearing_yield:
+      value: 24.75
+      unit: ksi
+    bearing_ultimate:
+      value: 35.1
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      stress_yield:
+        value: 68.9475729
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_fracture:
+        value: 68.9475729
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-6208-R1
+  title: No strength
+  kind: reject
+  source: 0 ksi.
+  inputs:
+    bearing_yield:
+      value: 0.0
+      unit: ksi
+    bearing_ultimate:
+      value: 88.0
+      unit: ksi
+  expect_error: out_of_scope

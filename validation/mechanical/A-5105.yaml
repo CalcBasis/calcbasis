@@ -1,0 +1,195 @@
+calculation: mechanical/A-5105
+cases:
+- id: A-5105-V1
+  title: Equal sheets with upright webs
+  kind: hand_calculation
+  source: I_x = 2·5·50² + 4·100³/(12·100) + 2·5³/12 per mm; S_y as for a battened column, 24·D/(p²·(1 + 2·D/D_w·h/p)).
+  inputs:
+    webs: upright
+    upper_thickness:
+      value: 5.0
+      unit: mm
+    lower_thickness:
+      value: 5.0
+      unit: mm
+    web_thickness:
+      value: 4.0
+      unit: mm
+    sheet_distance:
+      value: 100.0
+      unit: mm
+    pitch:
+      value: 100.0
+      unit: mm
+    wave_width:
+      value: 2000.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      inertia:
+        value: 28354.1667
+        unit: mm**4/mm
+        rel_tol: 1.0e-06
+      stiffness_along:
+        value: 1984.79167
+        unit: kN*m
+        rel_tol: 1.0e-06
+      stiffness_across:
+        value: 1751.45833
+        unit: kN*m
+        rel_tol: 1.0e-06
+      stiffness_twist:
+        value: 1346.15385
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear_stiffness_across:
+        value: 391.964723
+        unit: kN/m
+        rel_tol: 1.0e-06
+      area:
+        value: 14.0
+        unit: mm**2/mm
+        rel_tol: 1.0e-06
+      mass:
+        value: 37.8
+        unit: kg/m**2
+        rel_tol: 1.0e-06
+      modulus_upper:
+        value: 540.079365
+        unit: mm**3/mm
+        rel_tol: 1.0e-06
+      effective_across:
+        value: 145.647121
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: A-5105-V2
+  title: Unequal sheets, shear stiffness from a frame
+  kind: cross_check
+  source: Displacement method for one cell with the two joint rotations and the offset as unknowns; second moment
+    of area by moving the axes.
+  inputs:
+    webs: upright
+    upper_thickness:
+      value: 6.0
+      unit: mm
+    lower_thickness:
+      value: 4.0
+      unit: mm
+    web_thickness:
+      value: 3.0
+      unit: mm
+    sheet_distance:
+      value: 120.0
+      unit: mm
+    pitch:
+      value: 150.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      shear_stiffness_across:
+        value: 98.7726302
+        unit: kN/m
+        rel_tol: 1.0e-06
+      inertia:
+        value: 37742.043
+        unit: mm**4/mm
+        rel_tol: 1.0e-06
+      modulus_lower:
+        value: 526.554155
+        unit: mm**3/mm
+        rel_tol: 1.0e-06
+      stiffness_twist:
+        value: 1860.92308
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: A-5105-V3
+  title: Sloping webs
+  kind: hand_calculation
+  source: Web length √(100² + 50²) = 111.803 mm; S_y = E·t_w·sin²θ·cosθ = 70000·4·0.8·0.44721.
+  inputs:
+    webs: inclined
+    upper_thickness:
+      value: 5.0
+      unit: mm
+    lower_thickness:
+      value: 5.0
+      unit: mm
+    web_thickness:
+      value: 4.0
+      unit: mm
+    sheet_distance:
+      value: 100.0
+      unit: mm
+    pitch:
+      value: 100.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      shear_stiffness_across:
+        value: 100175.845
+        unit: kN/m
+        rel_tol: 1.0e-06
+      area:
+        value: 18.9442719
+        unit: mm**2/mm
+        rel_tol: 1.0e-06
+      inertia:
+        value: 32474.3933
+        unit: mm**4/mm
+        rel_tol: 1.0e-06
+- id: A-5105-B1
+  title: Very wide panel
+  kind: boundary
+  source: 'b_w = 10⁶ mm: shear deformation has no effect.'
+  inputs:
+    webs: inclined
+    upper_thickness:
+      value: 5.0
+      unit: mm
+    lower_thickness:
+      value: 5.0
+      unit: mm
+    web_thickness:
+      value: 4.0
+      unit: mm
+    sheet_distance:
+      value: 100.0
+      unit: mm
+    pitch:
+      value: 100.0
+      unit: mm
+    wave_width:
+      value: 1000000.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      effective_across:
+        value: 1751.45833
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: A-5105-R1
+  title: Sheets that touch
+  kind: reject
+  source: Distance 5 mm between sheets of 5 mm.
+  inputs:
+    webs: upright
+    upper_thickness:
+      value: 5.0
+      unit: mm
+    lower_thickness:
+      value: 5.0
+      unit: mm
+    web_thickness:
+      value: 4.0
+      unit: mm
+    sheet_distance:
+      value: 5.0
+      unit: mm
+    pitch:
+      value: 100.0
+      unit: mm
+  expect_error: invalid_value

@@ -1,0 +1,180 @@
+calculation: mechanical/A-9508
+cases:
+- id: A-9508-V1
+  title: Example of the code before pouring
+  kind: published
+  source: 'JGJ 386-2016, worked example in the commentary of 4.4.5: Q_R = 118.586 kN, 2.32 against sliding, M_0
+    = 71.663 kN·m.'
+  inputs:
+    wind_force:
+      value: 51.188
+      unit: kN
+    height:
+      value: 2800.0
+      unit: mm
+    bearing_weight:
+      value: 197.644
+      unit: kN
+    friction:
+      value: 0.6
+      unit: '1'
+    holding_moment:
+      value: 156.183
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      sliding_resistance:
+        value: 118.586
+        unit: kN
+        rel_tol: 1.0e-05
+      sliding_safety:
+        value: 2.32
+        unit: '1'
+        rel_tol: 0.002
+      overturning_moment:
+        value: 71.663
+        unit: kN*m
+        rel_tol: 0.0001
+      overturning_safety:
+        value: 2.1794031
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: A-9508-V2
+  title: Example of the code during pouring
+  kind: published
+  source: 'JGJ 386-2016, worked example in the commentary of 4.4.5: 30.502 and 58.786 kN added, 140.476 kN in all,
+    1.90; M_0 = 239.371 kN·m, 1.38.'
+  inputs:
+    wind_force:
+      value: 51.188
+      unit: kN
+    height:
+      value: 2800.0
+      unit: mm
+    bearing_weight:
+      value: 444.382
+      unit: kN
+    friction:
+      value: 0.6
+      unit: '1'
+    holding_moment:
+      value: 329.747
+      unit: kN*m
+    slab_weight:
+      value: 1525.095
+      unit: kN
+    wall_weight:
+      value: 2939.284
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      horizontal_force:
+        value: 140.476
+        unit: kN
+        rel_tol: 1.0e-05
+      added_force:
+        value: 89.288
+        unit: kN
+        rel_tol: 1.0e-05
+      sliding_resistance:
+        value: 266.629
+        unit: kN
+        rel_tol: 1.0e-05
+      sliding_safety:
+        value: 1.9
+        unit: '1'
+        rel_tol: 0.002
+      overturning_moment:
+        value: 239.371
+        unit: kN*m
+        rel_tol: 0.0001
+      overturning_safety:
+        value: 1.38
+        unit: '1'
+        rel_tol: 0.003
+- id: A-9508-V3
+  title: Too light
+  kind: hand_calculation
+  source: 0.6·80/50 = 0.96 against sliding.
+  inputs:
+    wind_force:
+      value: 50.0
+      unit: kN
+    height:
+      value: 2800.0
+      unit: mm
+    bearing_weight:
+      value: 80.0
+      unit: kN
+    friction:
+      value: 0.6
+      unit: '1'
+    holding_moment:
+      value: 200.0
+      unit: kN*m
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      sliding_safety:
+        value: 0.96
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.09375
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9508-B1
+  title: Overturning just at 1.05
+  kind: boundary
+  source: M_0 = 50·1.4 = 70 kN·m; 73.5 kN·m hold.
+  inputs:
+    wind_force:
+      value: 50.0
+      unit: kN
+    height:
+      value: 2800.0
+      unit: mm
+    bearing_weight:
+      value: 200.0
+      unit: kN
+    friction:
+      value: 0.6
+      unit: '1'
+    holding_moment:
+      value: 73.5
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      overturning_safety:
+        value: 1.05
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9508-R1
+  title: No horizontal force
+  kind: reject
+  source: No wind and no weights.
+  inputs:
+    wind_force:
+      value: 0.0
+      unit: kN
+    height:
+      value: 2800.0
+      unit: mm
+    bearing_weight:
+      value: 100.0
+      unit: kN
+    friction:
+      value: 0.6
+      unit: '1'
+    holding_moment:
+      value: 50.0
+      unit: kN*m
+  expect_error: invalid_value

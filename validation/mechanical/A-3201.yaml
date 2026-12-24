@@ -1,0 +1,145 @@
+calculation: mechanical/A-3201
+cases:
+- id: A-3201-V1
+  title: 6061-T6, structural
+  kind: published
+  source: Table 3.3.25 of the specification (6061-T6, buildings), rounded values. 19 ksi.
+  inputs:
+    shape: structural
+    tensile_yield:
+      value: 35.0
+      unit: ksi
+    tensile_ultimate:
+      value: 38.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 131.000389
+        unit: MPa
+        rel_tol: 0.03
+      stress_yield:
+        value: 146.252427
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_fracture:
+        value: 134.359373
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-3201-V2
+  title: 6061-T6, round tube
+  kind: published
+  source: Table 3.3.25 of the specification (6061-T6, buildings), rounded values. 24 ksi.
+  inputs:
+    shape: round_tube
+    tensile_yield:
+      value: 35.0
+      unit: ksi
+    tensile_ultimate:
+      value: 38.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 165.474175
+        unit: MPa
+        rel_tol: 0.03
+      stress_yield:
+        value: 171.11534
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_fracture:
+        value: 166.605622
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-3201-V3
+  title: 6061-T6, solid
+  kind: published
+  source: Table 3.3.25 of the specification (6061-T6, buildings), rounded values. 28 ksi.
+  inputs:
+    shape: solid
+    tensile_yield:
+      value: 35.0
+      unit: ksi
+    tensile_ultimate:
+      value: 38.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 193.053204
+        unit: MPa
+        rel_tol: 0.03
+      stress_yield:
+        value: 190.128156
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_fracture:
+        value: 190.79031
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-3201-V4
+  title: Moment on a bar
+  kind: hand_calculation
+  source: 1.3·16/1.65 = 12.61 ksi (6063-T5) on 10 000 mm³.
+  inputs:
+    shape: solid
+    tensile_yield:
+      value: 16.0
+      unit: ksi
+    tensile_ultimate:
+      value: 22.0
+      unit: ksi
+    section_modulus:
+      value: 10000.0
+      unit: mm**3
+    moment:
+      value: 1.0
+      unit: kN*m
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      allowable_moment:
+        value: 0.869157283
+        unit: kN*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.15053975
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3201-B1
+  title: Yielding and fracture together
+  kind: boundary
+  source: F_tu/F_ty = 1.95/1.65 for structural shapes.
+  inputs:
+    shape: structural
+    tensile_yield:
+      value: 33.0
+      unit: ksi
+    tensile_ultimate:
+      value: 39.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 137.895146
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-3201-R1
+  title: Strengths swapped
+  kind: reject
+  source: Tensile below yield.
+  inputs:
+    shape: structural
+    tensile_yield:
+      value: 38.0
+      unit: ksi
+    tensile_ultimate:
+      value: 35.0
+      unit: ksi
+  expect_error: invalid_value

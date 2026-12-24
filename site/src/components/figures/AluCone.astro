@@ -1,0 +1,18 @@
+---
+/** Cone cut off at both ends. Slots: r1, r2 (radii), be (angle), L (slanted length), t, N (axial force), q (pressure). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 300" role="img" aria-label="A cut through a cone that is narrow above and wide below. A force presses on it from above and a pressure acts from outside.">
+  <Defs />
+  <path d="M180 60 L90 230 L98 234 L188 64 Z M280 60 L370 230 L362 234 L272 64 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="1.6" />
+  <path d="M184 62 H276 M94 232 H366" stroke="#14232b" stroke-width="1.8" /><path d="M230 40 V262" stroke="#3a4a52" stroke-width="1" stroke-dasharray="14 4 2 4" />
+  <line x1="230" y1="4" x2="230" y2="38" stroke="#b93a0a" stroke-width="2.6" marker-end="url(#af)" /><line x1="70" y1="110" x2="132" y2="134" stroke="#b93a0a" stroke-width="2.6" marker-end="url(#af)" /><line x1="46" y1="160" x2="107" y2="184" stroke="#b93a0a" stroke-width="2.6" marker-end="url(#af)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    <line x1="232" y1="76" x2="274" y2="76" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="232" y1="218" x2="362" y2="218" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M284 58 L314 42 M374 228 L404 212" /><line x1="306" y1="47" x2="396" y2="216" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M276 62 V130" stroke-dasharray="3 3" /><path d="M276 118 A56 56 0 0 0 302 112" /><line x1="400" y1="256" x2="368" y2="234" marker-end="url(#ah)" />
+  </g>
+  <g class="sym"><Sym s={l.r1} x={252} y={94} anchor="middle" /><Sym s={l.r2} x={296} y={212} anchor="middle" /><Sym s={l.L} x={362} y={126} /><Sym s={l.be} x={286} y={138} anchor="middle" /><Sym s={l.t} x={406} y={264} /></g>
+  <g class="sym load"><Sym s={l.N} x={240} y={22} /><Sym s={l.q} x={40} y={150} anchor="end" /></g>
+</svg>

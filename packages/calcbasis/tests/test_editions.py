@@ -17,6 +17,19 @@ def cite(*titles, note=None, year=None):
         ("ASCE 7-02, Minimum Design Loads for Buildings and Other Structures", None, "ASCE 7-02", "ASCE/SEI 7-22"),
         ("GB 50018-2002, clause 5.2.2", None, "GB 50018-2002", "GB/T 50018-2025"),
         ("GB 150.3-2011, clause 5", None, "GB/T 150-2011", "GB/T 150-2024"),
+        (
+            "Specifications for Aluminum Structures (Aluminum Construction Manual), first edition, 1967",
+            None,
+            "Specifications for Aluminum Structures, 1967",
+            "Aluminum Design Manual, Part I: Specification for Aluminum Structures, 2026",
+        ),
+        (
+            "Specifications for Aluminum Sheet Metal Work in Building Construction (Aluminum Construction Manual, section 5), "
+            "second edition, 1971",
+            None,
+            "Specifications for Aluminum Sheet Metal Work in Building Construction, second edition, 1971",
+            "Aluminum Sheet Metal Work in Building Construction (ASM 35), fourth edition, 2000",
+        ),
         ("ISO 9083:2001, Calculation of load capacity", None, "ISO 9083:2001", None),
         (
             "ANSI/AISC 360, section E3",
@@ -88,6 +101,7 @@ def test_entries_are_complete():
     assert len(cited) == len(set(cited))
     for e in editions.EDITIONS:
         re.compile(e.pattern)
+        assert e.status in ("superseded", "transition"), e.cited
         assert e.url.startswith("https://") and re.fullmatch(r"\d{4}-\d\d-\d\d", e.checked)
         # The replacement must not itself be listed as an old edition.
         assert not e.current or not editions.cited_editions([e.current])[0], e.cited

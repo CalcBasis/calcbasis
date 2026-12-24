@@ -1,0 +1,223 @@
+calculation: mechanical/A-9203
+cases:
+- id: A-9203-V1
+  title: Tank wall in shear
+  kind: cross_check
+  source: Critical stress from the solution 0.75·E·(t/r)^1.25·(r/l)^0.5 for a cylinder in torsion.
+  inputs:
+    radius:
+      value: 2000.0
+      unit: mm
+    thickness:
+      value: 10.0
+      unit: mm
+    length:
+      value: 6000.0
+      unit: mm
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    buckling_class: A
+    tolerance_class: '2'
+    shear_stress:
+      value: 10.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      critical_stress:
+        value: 40.3005693
+        unit: MPa
+        rel_tol: 1.0e-06
+      imperfection_factor:
+        value: 0.834998795
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_factor:
+        value: 0.296404748
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 25.9805109
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_utilization:
+        value: 0.384903901
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.384903901
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9203-V2
+  title: Long pipe in torsion
+  kind: cross_check
+  source: 0.25·E·(t/r)^1.5, no longer depending on the length.
+  inputs:
+    radius:
+      value: 500.0
+      unit: mm
+    thickness:
+      value: 5.0
+      unit: mm
+    length:
+      value: 60000.0
+      unit: mm
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    buckling_class: A
+    tolerance_class: '1'
+    shear_stress:
+      value: 5.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      critical_stress:
+        value: 17.5
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-9203-V3
+  title: Short bay
+  kind: hand_calculation
+  source: 'ω = 4.243: C_τ = √(1 + 42/76.37).'
+  inputs:
+    radius:
+      value: 2000.0
+      unit: mm
+    thickness:
+      value: 10.0
+      unit: mm
+    length:
+      value: 600.0
+      unit: mm
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    buckling_class: B
+    tolerance_class: '3'
+    shear_stress:
+      value: 5.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      critical_stress:
+        value: 158.662064
+        unit: MPa
+        rel_tol: 1.0e-06
+      buckling_factor:
+        value: 0.723248193
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9203-V4
+  title: Three stresses together
+  kind: hand_calculation
+  source: U_x = 0.5, U_θ = 0.3 and the shear of the first case.
+  inputs:
+    radius:
+      value: 2000.0
+      unit: mm
+    thickness:
+      value: 10.0
+      unit: mm
+    length:
+      value: 6000.0
+      unit: mm
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    buckling_class: A
+    tolerance_class: '2'
+    shear_stress:
+      value: 10.0
+      unit: MPa
+    axial_stress:
+      value: 20.0
+      unit: MPa
+    axial_resistance:
+      value: 40.0
+      unit: MPa
+    axial_factor:
+      value: 0.6
+      unit: '1'
+    hoop_stress:
+      value: 0.9
+      unit: MPa
+    hoop_resistance:
+      value: 3.0
+      unit: MPa
+    hoop_factor:
+      value: 0.1
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      interaction:
+        value: 0.755296712
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.755296712
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9203-B1
+  title: Thick enough to need no check
+  kind: boundary
+  source: r/t = 8 is just below 0.16·350^0.67 = 8.10.
+  inputs:
+    radius:
+      value: 80.0
+      unit: mm
+    thickness:
+      value: 10.0
+      unit: mm
+    length:
+      value: 300.0
+      unit: mm
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    buckling_class: A
+    tolerance_class: '2'
+    shear_stress:
+      value: 50.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      check_limit:
+        value: 8.10299503
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 104.972776
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-9203-R1
+  title: Axial stress without its resistance
+  kind: reject
+  source: axial_resistance is missing.
+  inputs:
+    radius:
+      value: 2000.0
+      unit: mm
+    thickness:
+      value: 10.0
+      unit: mm
+    length:
+      value: 6000.0
+      unit: mm
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    buckling_class: A
+    tolerance_class: '2'
+    shear_stress:
+      value: 10.0
+      unit: MPa
+    axial_stress:
+      value: 20.0
+      unit: MPa
+  expect_error: missing_input

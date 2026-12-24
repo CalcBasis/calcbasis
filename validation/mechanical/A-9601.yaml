@@ -1,0 +1,268 @@
+calculation: mechanical/A-9601
+cases:
+- id: A-9601-V1
+  title: Bridge of 20 m by 3 m
+  kind: hand_calculation
+  source: Per girder 2.25 and 7.5 kN/m; M = 1.35·9.75·400/8 = 658.1 kN·m; m = 2250/9.80665 kg/m.
+  inputs:
+    span:
+      value: 20000.0
+      unit: mm
+    width:
+      value: 3000.0
+      unit: mm
+    dead_load:
+      value: 1.5
+      unit: kPa
+    people_load:
+      value: 5.0
+      unit: kPa
+    gamma_g:
+      value: 1.35
+      unit: '1'
+    gamma_q:
+      value: 1.35
+      unit: '1'
+    design_strength:
+      value: 150.0
+      unit: MPa
+    deflection_ratio:
+      value: 250.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      design_moment:
+        value: 658.125
+        unit: kN*m
+        rel_tol: 1.0e-06
+      modulus_needed:
+        value: 4387500.0
+        unit: mm**3
+        rel_tol: 1.0e-06
+      inertia_deflection:
+        value: 2790178570.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      inertia_frequency:
+        value: 5313541050.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      inertia_needed:
+        value: 5313541050.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      mass:
+        value: 229.436148
+        unit: kg/m
+        rel_tol: 1.0e-06
+      balanced_depth:
+        value: 2422.12697
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-9601-V2
+  title: Check of a girder
+  kind: hand_calculation
+  source: 'I = 8·10⁹ mm⁴: f = π/800·√(5.6·10⁸/m), w = 5·7.5·20000⁴/(384·E·I); the smaller unit check decides.'
+  inputs:
+    span:
+      value: 20000.0
+      unit: mm
+    width:
+      value: 3000.0
+      unit: mm
+    dead_load:
+      value: 1.5
+      unit: kPa
+    people_load:
+      value: 5.0
+      unit: kPa
+    gamma_g:
+      value: 1.35
+      unit: '1'
+    gamma_q:
+      value: 1.35
+      unit: '1'
+    design_strength:
+      value: 150.0
+      unit: MPa
+    deflection_ratio:
+      value: 250.0
+      unit: '1'
+    inertia:
+      value: 8000000000.0
+      unit: mm**4
+    section_modulus:
+      value: 8000000.0
+      unit: mm**3
+  expect:
+    no_warnings: true
+    results:
+      frequency:
+        value: 6.13511882
+        unit: Hz
+        rel_tol: 1.0e-06
+      deflection:
+        value: 27.9017857
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.814980141
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9601-V3
+  title: 'Light load, long span: frequency governs'
+  kind: hand_calculation
+  source: With 1 kPa of people the inertia for 5 Hz is larger.
+  inputs:
+    span:
+      value: 30000.0
+      unit: mm
+    width:
+      value: 3000.0
+      unit: mm
+    dead_load:
+      value: 1.5
+      unit: kPa
+    people_load:
+      value: 1.0
+      unit: kPa
+    gamma_g:
+      value: 1.35
+      unit: '1'
+    gamma_q:
+      value: 1.35
+      unit: '1'
+    design_strength:
+      value: 150.0
+      unit: MPa
+    deflection_ratio:
+      value: 250.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      inertia_needed:
+        value: 26899801500.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      inertia_deflection:
+        value: 1883370540.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+- id: A-9601-V4
+  title: Girder too small
+  kind: hand_calculation
+  source: 'Half the section modulus: stress ratio 658.1/600.'
+  inputs:
+    span:
+      value: 20000.0
+      unit: mm
+    width:
+      value: 3000.0
+      unit: mm
+    dead_load:
+      value: 1.5
+      unit: kPa
+    people_load:
+      value: 5.0
+      unit: kPa
+    gamma_g:
+      value: 1.35
+      unit: '1'
+    gamma_q:
+      value: 1.35
+      unit: '1'
+    design_strength:
+      value: 150.0
+      unit: MPa
+    deflection_ratio:
+      value: 250.0
+      unit: '1'
+    inertia:
+      value: 10000000000.0
+      unit: mm**4
+    section_modulus:
+      value: 4000000.0
+      unit: mm**3
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      utilization:
+        value: 1.096875
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9601-B1
+  title: No people
+  kind: boundary
+  source: No deflection limit; the frequency sets the size.
+  inputs:
+    span:
+      value: 20000.0
+      unit: mm
+    width:
+      value: 3000.0
+      unit: mm
+    dead_load:
+      value: 1.5
+      unit: kPa
+    people_load:
+      value: 0.0
+      unit: kPa
+    gamma_g:
+      value: 1.35
+      unit: '1'
+    gamma_q:
+      value: 1.35
+      unit: '1'
+    design_strength:
+      value: 150.0
+      unit: MPa
+    deflection_ratio:
+      value: 250.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      inertia_deflection:
+        value: 0.0
+        unit: mm**4
+        abs_tol: 1.0e-09
+      inertia_needed:
+        value: 5313541050.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+- id: A-9601-R1
+  title: Check without a section modulus
+  kind: reject
+  source: section_modulus is missing.
+  inputs:
+    span:
+      value: 20000.0
+      unit: mm
+    width:
+      value: 3000.0
+      unit: mm
+    dead_load:
+      value: 1.5
+      unit: kPa
+    people_load:
+      value: 5.0
+      unit: kPa
+    gamma_g:
+      value: 1.35
+      unit: '1'
+    gamma_q:
+      value: 1.35
+      unit: '1'
+    design_strength:
+      value: 150.0
+      unit: MPa
+    deflection_ratio:
+      value: 250.0
+      unit: '1'
+    inertia:
+      value: 10000000000.0
+      unit: mm**4
+  expect_error: missing_input

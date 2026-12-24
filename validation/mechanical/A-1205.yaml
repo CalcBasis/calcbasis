@@ -1,0 +1,150 @@
+calculation: mechanical/A-1205
+cases:
+- id: A-1205-V1
+  title: A quarter of the area next to welds
+  kind: hand_calculation
+  source: 130 − 0.25·54 = 116.5 MPa on 2000 mm².
+  inputs:
+    stress_parent:
+      value: 130.0
+      unit: MPa
+    stress_weld:
+      value: 76.0
+      unit: MPa
+    area:
+      value: 2000.0
+      unit: mm**2
+    haz_area:
+      value: 500.0
+      unit: mm**2
+    force:
+      value: 200.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 116.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowable_force:
+        value: 233.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.858369099
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1205-V2
+  title: Two metals side by side
+  kind: cross_check
+  source: The same force as 1500 mm² at 130 MPa and 500 mm² at 76 MPa.
+  inputs:
+    stress_parent:
+      value: 130.0
+      unit: MPa
+    stress_weld:
+      value: 76.0
+      unit: MPa
+    area:
+      value: 2000.0
+      unit: mm**2
+    haz_area:
+      value: 500.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      allowable_force:
+        value: 233.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-1205-V3
+  title: Little metal next to the weld
+  kind: hand_calculation
+  source: 10 % is below the limit of 15 %.
+  inputs:
+    stress_parent:
+      value: 130.0
+      unit: MPa
+    stress_weld:
+      value: 76.0
+      unit: MPa
+    area:
+      value: 2000.0
+      unit: mm**2
+    haz_area:
+      value: 200.0
+      unit: mm**2
+  expect:
+    warnings:
+    - weld_neglected
+    results:
+      allowable_stress:
+        value: 130.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      haz_share:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1205-B1
+  title: Just 15 %
+  kind: boundary
+  source: 'The rule starts to count: 130 − 0.15·54.'
+  inputs:
+    stress_parent:
+      value: 130.0
+      unit: MPa
+    stress_weld:
+      value: 76.0
+      unit: MPa
+    area:
+      value: 2000.0
+      unit: mm**2
+    haz_area:
+      value: 300.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 121.9
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-1205-R1
+  title: Soft area above the whole area
+  kind: reject
+  source: 2500 of 2000 mm².
+  inputs:
+    stress_parent:
+      value: 130.0
+      unit: MPa
+    stress_weld:
+      value: 76.0
+      unit: MPa
+    area:
+      value: 2000.0
+      unit: mm**2
+    haz_area:
+      value: 2500.0
+      unit: mm**2
+  expect_error: invalid_value
+- id: A-1205-R2
+  title: Weld stronger than the parent metal
+  kind: reject
+  source: Entries swapped.
+  inputs:
+    stress_parent:
+      value: 76.0
+      unit: MPa
+    stress_weld:
+      value: 130.0
+      unit: MPa
+    area:
+      value: 2000.0
+      unit: mm**2
+    haz_area:
+      value: 500.0
+      unit: mm**2
+  expect_error: invalid_value

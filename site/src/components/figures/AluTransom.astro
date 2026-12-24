@@ -1,0 +1,23 @@
+---
+/** Curtain wall transom between two mullions, from the front, and its section. Slots: l (span), g (weight), w (wind). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 250" role="img" aria-label="Left, a level profile between two upright profiles carries a pane of glass that makes it sag. Right, its section with the wind from the side and the weight from above.">
+  <Defs />
+  <rect x="24" y="20" width="14" height="210" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <rect x="262" y="20" width="14" height="210" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <rect x="42" y="20" width="216" height="110" fill="#eef4f6" stroke="#3a4a52" stroke-width="1" />
+  <rect x="38" y="136" width="224" height="16" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <path d="M38 152 Q150 182 262 152" fill="none" stroke="#b93a0a" stroke-width="2" stroke-dasharray="6 4" />
+  <line x1="96" y1="96" x2="96" y2="132" stroke="#b93a0a" stroke-width="2.6" marker-end="url(#af)" /><line x1="204" y1="96" x2="204" y2="132" stroke="#b93a0a" stroke-width="2.6" marker-end="url(#af)" />
+  <path fill-rule="evenodd" d="M340 118 H430 V168 H340 Z M347 125 V161 H423 V125 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <line x1="292" y1="143" x2="334" y2="143" stroke="#b93a0a" stroke-width="2.6" marker-end="url(#af)" /><line x1="362" y1="72" x2="362" y2="112" stroke="#b93a0a" stroke-width="2.6" marker-end="url(#af)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    <path d="M38 200 V220 M262 200 V220" /><line x1="40" y1="212" x2="260" y2="212" marker-start="url(#ah)" marker-end="url(#ah)" />
+  </g>
+  <g class="sym"><Sym s={l.l} x={150} y={204} anchor="middle" /></g>
+  <g class="sym load"><Sym s={l.g} x={372} y={88} /><Sym s={l.w} x={310} y={132} anchor="middle" /></g>
+</svg>

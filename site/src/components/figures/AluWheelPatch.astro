@@ -1,0 +1,20 @@
+---
+/** Plate with a wheel patch from above, and the wheel on it. Slots: a, b (sides), cx, cy (patch), x, y (middle of the patch), P (load). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 270" role="img" aria-label="Left, a rectangular plate from above with a small shaded patch under the wheel. Its sides and its distance from one corner are marked. Right, a wheel presses on a deck between two webs.">
+  <Defs />
+  <rect x="50" y="40" width="220" height="150" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" /><rect x="56" y="46" width="208" height="138" fill="none" stroke="#14232b" stroke-width="1" stroke-dasharray="5 4" />
+  <rect x="130" y="88" width="70" height="44" fill="url(#hatch)" stroke="#b93a0a" stroke-width="2" /><circle cx="165" cy="110" r="3" fill="#b93a0a" />
+  <circle cx="380" cy="100" r="44" fill="#ffffff" stroke="#14232b" stroke-width="2.4" /><circle cx="380" cy="100" r="8" fill="#14232b" />
+  <rect x="320" y="146" width="120" height="8" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" /><rect x="326" y="154" width="7" height="60" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" /><rect x="427" y="154" width="7" height="60" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" /><rect x="320" y="214" width="120" height="8" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" /><line x1="380" y1="20" x2="380" y2="52" stroke="#b93a0a" stroke-width="2.6" marker-end="url(#af)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    <path d="M50 196 V262 M270 196 V262" /><line x1="52" y1="254" x2="268" y2="254" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M165 136 V230" stroke-dasharray="3 3" /><line x1="52" y1="222" x2="163" y2="222" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M274 40 H306 M274 190 H306" /><line x1="296" y1="42" x2="296" y2="188" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <path d="M126 110 H20 M46 190 H20" stroke-dasharray="3 3" /><line x1="28" y1="112" x2="28" y2="188" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="132" y1="78" x2="198" y2="78" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M130 74 V84 M200 74 V84 M204 88 H222 M204 132 H222" /><line x1="214" y1="90" x2="214" y2="130" marker-start="url(#ah)" marker-end="url(#ah)" />
+  </g>
+  <g class="sym"><Sym s={l.a} x={160} y={248} anchor="middle" /><Sym s={l.x} x={108} y={216} anchor="middle" /><Sym s={l.b} x={290} y={120} anchor="end" /><Sym s={l.y} x={18} y={154} anchor="end" /><Sym s={l.cx} x={165} y={70} anchor="middle" /><Sym s={l.cy} x={222} y={116} /></g>
+  <g class="sym load"><Sym s={l.P} x={390} y={34} /></g>
+</svg>

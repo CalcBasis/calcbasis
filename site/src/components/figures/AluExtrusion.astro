@@ -1,0 +1,16 @@
+---
+/** Extruded section in its smallest circle. Slots: D (circle). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 250" role="img" aria-label="An angle-shaped extruded profile with a lip and a hollow part. The smallest circle that holds all its corners is drawn around it.">
+  <Defs />
+  <circle cx="230" cy="118" r="92" fill="none" stroke="#b93a0a" stroke-width="2" stroke-dasharray="6 4" />
+  <path fill-rule="evenodd" d="M154 66 H306 V120 H252 V78 H166 V170 H154 Z M262 76 V110 H296 V76 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    <path d="M138 118 V240 M322 118 V240" /><line x1="140" y1="232" x2="320" y2="232" marker-start="url(#ah)" marker-end="url(#ah)" />
+  </g>
+  <g class="sym"><Sym s={l.D} x={230} y={226} anchor="middle" /></g>
+</svg>

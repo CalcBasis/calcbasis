@@ -1,0 +1,276 @@
+calculation: mechanical/A-6201
+cases:
+- id: A-6201-V1
+  title: 2024-T4 bolt in 6061-T6
+  kind: published
+  source: 'Tables 5.1.1a and 5.1.1b: 16 ksi in shear, 34 ksi in bearing.'
+  inputs:
+    fastener: bolt
+    diameter:
+      value: 20.0
+      unit: mm
+    fastener_strength:
+      value: 37.0
+      unit: ksi
+    plate_thickness:
+      value: 10.0
+      unit: mm
+    bearing_yield:
+      value: 56.0
+      unit: ksi
+    bearing_ultimate:
+      value: 88.0
+      unit: ksi
+    edge_distance:
+      value: 40.0
+      unit: mm
+    grip:
+      value: 20.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      shear_stress:
+        value: 110.316117
+        unit: MPa
+        rel_tol: 0.015
+      bearing_stress:
+        value: 234.421748
+        unit: MPa
+        rel_tol: 0.003
+      shear_load:
+        value: 34.2495384
+        unit: kN
+        rel_tol: 1.0e-06
+      load_one:
+        value: 34.2495384
+        unit: kN
+        rel_tol: 1.0e-06
+      least_spacing:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-6201-V2
+  title: 6061-T6 rivets, cold driven
+  kind: published
+  source: 'Table 5.1.1b: 11 ksi. Hole 20.6 mm, below 1.04·20.'
+  inputs:
+    fastener: cold_rivet
+    diameter:
+      value: 20.0
+      unit: mm
+    fastener_strength:
+      value: 26.0
+      unit: ksi
+    plate_thickness:
+      value: 10.0
+      unit: mm
+    bearing_yield:
+      value: 56.0
+      unit: ksi
+    bearing_ultimate:
+      value: 88.0
+      unit: ksi
+    edge_distance:
+      value: 40.0
+      unit: mm
+    grip:
+      value: 20.0
+      unit: mm
+    hole_diameter:
+      value: 20.6
+      unit: mm
+    count:
+      value: 4
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      shear_stress:
+        value: 75.8423302
+        unit: MPa
+        rel_tol: 0.015
+      effective_diameter:
+        value: 20.6
+        unit: mm
+        rel_tol: 1.0e-06
+      allowable_load:
+        value: 102.131753
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-6201-V3
+  title: Short edge distance and long grip
+  kind: hand_calculation
+  source: 'e = 1.6·D: 80 % bearing. G = 6·D: 0.5 + 6/9.'
+  inputs:
+    fastener: bolt
+    diameter:
+      value: 20.0
+      unit: mm
+    fastener_strength:
+      value: 37.0
+      unit: ksi
+    plate_thickness:
+      value: 5.0
+      unit: mm
+    bearing_yield:
+      value: 56.0
+      unit: ksi
+    bearing_ultimate:
+      value: 88.0
+      unit: ksi
+    edge_distance:
+      value: 32.0
+      unit: mm
+    grip:
+      value: 120.0
+      unit: mm
+    shear_planes:
+      value: 2
+      unit: '1'
+    load:
+      value: 50.0
+      unit: kN
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      bearing_load:
+        value: 18.7203107
+        unit: kN
+        rel_tol: 1.0e-06
+      grip_factor:
+        value: 1.16666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_one:
+        value: 16.0459806
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-6201-V4
+  title: Threads in the shear plane
+  kind: hand_calculation
+  source: Root diameter 16.9 mm.
+  inputs:
+    fastener: bolt
+    diameter:
+      value: 20.0
+      unit: mm
+    fastener_strength:
+      value: 37.0
+      unit: ksi
+    plate_thickness:
+      value: 10.0
+      unit: mm
+    bearing_yield:
+      value: 56.0
+      unit: ksi
+    bearing_ultimate:
+      value: 88.0
+      unit: ksi
+    edge_distance:
+      value: 40.0
+      unit: mm
+    grip:
+      value: 20.0
+      unit: mm
+    root_diameter:
+      value: 16.9
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      shear_load:
+        value: 24.4550266
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-6201-B1
+  title: Grip of 4.5 diameters
+  kind: boundary
+  source: No reduction yet.
+  inputs:
+    fastener: bolt
+    diameter:
+      value: 20.0
+      unit: mm
+    fastener_strength:
+      value: 37.0
+      unit: ksi
+    plate_thickness:
+      value: 10.0
+      unit: mm
+    bearing_yield:
+      value: 56.0
+      unit: ksi
+    bearing_ultimate:
+      value: 88.0
+      unit: ksi
+    edge_distance:
+      value: 40.0
+      unit: mm
+    grip:
+      value: 90.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      grip_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6201-R1
+  title: Too close to the edge
+  kind: reject
+  source: 1.25 diameters.
+  inputs:
+    fastener: bolt
+    diameter:
+      value: 20.0
+      unit: mm
+    fastener_strength:
+      value: 37.0
+      unit: ksi
+    plate_thickness:
+      value: 10.0
+      unit: mm
+    bearing_yield:
+      value: 56.0
+      unit: ksi
+    bearing_ultimate:
+      value: 88.0
+      unit: ksi
+    edge_distance:
+      value: 25.0
+      unit: mm
+    grip:
+      value: 20.0
+      unit: mm
+  expect_error: out_of_scope
+- id: A-6201-R2
+  title: Rivet without its hole
+  kind: reject
+  source: hole_diameter is missing.
+  inputs:
+    fastener: hot_rivet
+    diameter:
+      value: 20.0
+      unit: mm
+    fastener_strength:
+      value: 21.0
+      unit: ksi
+    plate_thickness:
+      value: 10.0
+      unit: mm
+    bearing_yield:
+      value: 56.0
+      unit: ksi
+    bearing_ultimate:
+      value: 88.0
+      unit: ksi
+    edge_distance:
+      value: 40.0
+      unit: mm
+    grip:
+      value: 20.0
+      unit: mm
+  expect_error: missing_input
