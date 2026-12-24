@@ -220,17 +220,17 @@ floating roof tanks, true vapour pressure and tank temperatures to AP-42 (June 2
 </details>
 
 <details>
-<summary><b>🪝 Cranes</b> · 173 open, more being added</summary>
+<summary><b>🪝 Cranes</b> · 178 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Crane duty and loads](https://calcbasis.com/calculations/mechanical/crane-loads/) | 27 |
+| [Crane duty and loads](https://calcbasis.com/calculations/mechanical/crane-loads/) | 28 |
 | [Crane strength and buckling](https://calcbasis.com/calculations/mechanical/crane-members/) | 22 |
-| [Crane girders and wheel loads](https://calcbasis.com/calculations/mechanical/crane-girders/) | 34 |
+| [Crane girders and wheel loads](https://calcbasis.com/calculations/mechanical/crane-girders/) | 35 |
 | [Booms, jibs and ropes of cranes](https://calcbasis.com/calculations/mechanical/crane-booms/) | 37 |
-| [Tower crane masts and ties](https://calcbasis.com/calculations/mechanical/crane-towers/) | 20 |
+| [Tower crane masts and ties](https://calcbasis.com/calculations/mechanical/crane-towers/) | 23 |
 | [Crane stability and supports](https://calcbasis.com/calculations/mechanical/crane-stability/) | 33 |
 
 Group of a crane from its loads and lifts (ISO 4301-1), side forces from skewing, buffers and end stops, wind in service on
@@ -275,6 +275,8 @@ Hoisting, release and rail step factors (ISO 8686-1), collision of a rigid mast,
 jib stresses of harbor cranes, tower cranes during erection (EN 14439), and mobile cranes on a slope with their tipping curve.
 Side forces of each wheel in skewing, gusts over the height (EN 13000), strength and buckling of ship cranes (BV NR526),
 semi-gantry frames, overall buckling of lattice masts, rail skates, and strain gauge tests of booms (SAE J1063).
+Factors for drives, load tests and buffers (ISO 8686-1), the joint of girder and end carriage, mast chords between nodes,
+tie rods of tower cranes and their anchors at the building.
 
 </details>
 
