@@ -1,0 +1,152 @@
+calculation: mechanical/A-1112
+cases:
+- id: A-1112-P1
+  title: '6351-T6: bearing'
+  kind: published
+  source: 'Errata 1 of the manual, table 2-23 (6351-T6), F_ty = 37, F_tu = 42 ksi: bearing 43.1 ksi on bolts, 28.6 ksi on
+    pins; shear rupture 12.9 ksi.'
+  inputs:
+    tensile_yield:
+      value: 255.1060198
+      unit: MPa
+    tensile_ultimate:
+      value: 289.5798063
+      unit: MPa
+    temper_group: other
+  expect:
+    no_warnings: true
+    results:
+      allowable_bearing_round:
+        value: 297.164039
+        unit: MPa
+        rel_tol: 0.004
+      allowable_bearing_slot:
+        value: 197.190059
+        unit: MPa
+        rel_tol: 0.004
+      allowable_shear_rupture:
+        value: 88.9423691
+        unit: MPa
+        rel_tol: 0.004
+- id: A-1112-P2
+  title: '7005-T53: bearing'
+  kind: published
+  source: 'Errata 1 of the manual, table 2-24 (7005-T53), F_ty = 44, F_tu = 50 ksi: bearing 51.3 ksi on bolts, 34.1 ksi on
+    pins; shear rupture 15.4 ksi.'
+  inputs:
+    tensile_yield:
+      value: 303.3693209
+      unit: MPa
+    tensile_ultimate:
+      value: 344.7378647
+      unit: MPa
+    temper_group: other
+  expect:
+    no_warnings: true
+    results:
+      allowable_bearing_round:
+        value: 353.701049
+        unit: MPa
+        rel_tol: 0.004
+      allowable_bearing_slot:
+        value: 235.111224
+        unit: MPa
+        rel_tol: 0.004
+      allowable_shear_rupture:
+        value: 106.179262
+        unit: MPa
+        rel_tol: 0.004
+- id: A-1112-P3
+  title: 5050-H34 tube
+  kind: published
+  source: 'Kissell lecture, slide 102: F_cy = 0.9·20 = 18 ksi.'
+  inputs:
+    tensile_yield:
+      value: 137.8951459
+      unit: MPa
+    tensile_ultimate:
+      value: 172.3689323
+      unit: MPa
+    temper_group: strain_hardened
+  expect:
+    no_warnings: true
+    results:
+      compressive_yield:
+        value: 124.105631
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_yield:
+        value: 82.7370875
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-1112-V1
+  title: 6061-T6 extrusion
+  kind: hand_calculation
+  source: '240 and 262 MPa: 0.6·240 = 144, 0.6·262 = 157.2, 2·262 = 524, 1.33·262 = 348.46.'
+  inputs:
+    tensile_yield:
+      value: 240.0
+      unit: MPa
+    tensile_ultimate:
+      value: 262.0
+      unit: MPa
+    temper_group: other
+  expect:
+    no_warnings: true
+    results:
+      compressive_yield:
+        value: 240.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      shear_yield:
+        value: 144.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      shear_ultimate:
+        value: 157.2
+        unit: MPa
+        rel_tol: 2.0e-06
+      bearing_round:
+        value: 524.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      bearing_slot:
+        value: 348.46
+        unit: MPa
+        rel_tol: 2.0e-06
+      yield_ratio:
+        value: 0.916030534
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-1112-B1
+  title: Yield equal to tensile strength
+  kind: boundary
+  source: The ratio is 1.
+  inputs:
+    tensile_yield:
+      value: 200.0
+      unit: MPa
+    tensile_ultimate:
+      value: 200.0
+      unit: MPa
+    temper_group: other
+  expect:
+    no_warnings: true
+    results:
+      yield_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-1112-R1
+  title: Yield above tensile strength
+  kind: reject
+  source: Strengths swapped.
+  inputs:
+    tensile_yield:
+      value: 262.0
+      unit: MPa
+    tensile_ultimate:
+      value: 240.0
+      unit: MPa
+    temper_group: other
+  expect_error: invalid_value

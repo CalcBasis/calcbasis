@@ -1,0 +1,100 @@
+calculation: mechanical/Q-7002
+cases:
+- id: Q-7002-V1
+  title: Polytropic to isentropic at ratio 4
+  kind: cross_check
+  source: 'Small steps integrated numerically: 0.759.'
+  inputs:
+    pressure_ratio: 4
+    heat_capacity_ratio: 1.4
+    polytropic_efficiency: 0.8
+  expect:
+    no_warnings: true
+    results:
+      isentropic_result:
+        value: 0.758571104
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_ratio:
+        value: 1.64067071
+        unit: '1'
+        rel_tol: 1.0e-06
+      polytropic_exponent:
+        value: 1.55555556
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-7002-V2
+  title: Measured temperatures
+  kind: cross_check
+  source: Discharge temperature first computed for an isentropic efficiency of 0.72.
+  inputs:
+    pressure_ratio: 3
+    heat_capacity_ratio: 1.3
+    suction_temperature: 25 degC
+    discharge_temperature: 144.492212981 degC
+  expect:
+    no_warnings: true
+    results:
+      isentropic_result:
+        value: 0.72
+        unit: '1'
+        rel_tol: 1.0e-06
+      polytropic_result:
+        value: 0.752239017
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-7002-B1
+  title: No losses
+  kind: boundary
+  source: Both efficiencies are one and n equals k.
+  inputs:
+    pressure_ratio: 2
+    heat_capacity_ratio: 1.4
+    isentropic_efficiency: 1
+  expect:
+    no_warnings: true
+    results:
+      polytropic_result:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      polytropic_exponent:
+        value: 1.4
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-7002-B2
+  title: Very poor machine
+  kind: boundary
+  source: The volume grows, so no exponent exists.
+  inputs:
+    pressure_ratio: 2
+    heat_capacity_ratio: 1.4
+    polytropic_efficiency: 0.25
+  expect:
+    warnings:
+    - no_exponent
+    results:
+      polytropic_result:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-7002-R1
+  title: Too cold
+  kind: reject
+  source: Air cannot leave at 100 °C at ratio 4 without cooling.
+  inputs:
+    pressure_ratio: 4
+    heat_capacity_ratio: 1.4
+    suction_temperature: 20 degC
+    discharge_temperature: 100 degC
+  expect_error: out_of_scope
+- id: Q-7002-R2
+  title: Two ways at once
+  kind: reject
+  source: One is enough.
+  inputs:
+    pressure_ratio: 4
+    heat_capacity_ratio: 1.4
+    polytropic_efficiency: 0.8
+    isentropic_efficiency: 0.75
+  expect_error: invalid_value

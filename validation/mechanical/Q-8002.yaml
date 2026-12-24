@@ -1,0 +1,138 @@
+calculation: mechanical/Q-8002
+cases:
+- id: Q-8002-V1
+  title: Air cylinder of 200 mm
+  kind: cross_check
+  source: Area of the indicator diagram integrated numerically.
+  inputs:
+    bore: 200 mm
+    stroke: 150 mm
+    speed: 600 rpm
+    clearance: 0.06
+    suction_pressure: 100 kPa
+    discharge_pressure: 350 kPa
+    suction_temperature: 20 degC
+    heat_capacity_ratio: 1.4
+    overall_efficiency: 0.75
+  expect:
+    no_warnings: true
+    results:
+      displacement:
+        value: 169.646003
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      volumetric_efficiency:
+        value: 0.913184712
+        unit: '1'
+        rel_tol: 1.0e-06
+      suction_flow:
+        value: 154.918137
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      ideal_power:
+        value: 6.48199266
+        unit: kW
+        rel_tol: 1.0e-06
+      shaft_power:
+        value: 8.64265688
+        unit: kW
+        rel_tol: 1.0e-06
+      normal_flow:
+        value: 142.461318
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      limit_ratio:
+        value: 55.7206868
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-8002-V2
+  title: Double acting gas cylinders with leakage
+  kind: hand_calculation
+  source: Volumes at the corners of the diagram; 5 % taken off for leakage.
+  inputs:
+    bore: 300 mm
+    stroke: 200 mm
+    rod_diameter: 60 mm
+    acting: double
+    cylinders: 2
+    speed: 500 rpm
+    clearance: 0.15
+    suction_pressure: 500 kPa
+    discharge_pressure: 1500 kPa
+    suction_temperature: 30 degC
+    heat_capacity_ratio: 1.3
+    expansion_exponent: 1.2
+    other_losses: 0.05
+  expect:
+    no_warnings: true
+    results:
+      displacement:
+        value: 1662.53083
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      volumetric_efficiency:
+        value: 0.72529257
+        unit: '1'
+        rel_tol: 1.0e-06
+      suction_flow:
+        value: 1205.82126
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      discharge_temperature:
+        value: 117.477197
+        unit: degC
+        rel_tol: 1.0e-06
+- id: Q-8002-B1
+  title: No clearance
+  kind: boundary
+  source: The volumetric efficiency is one.
+  inputs:
+    bore: 100 mm
+    stroke: 100 mm
+    speed: 1000 rpm
+    clearance: 0
+    suction_pressure: 100 kPa
+    discharge_pressure: 500 kPa
+    suction_temperature: 20 degC
+    heat_capacity_ratio: 1.4
+  expect:
+    no_warnings: true
+    results:
+      volumetric_efficiency:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      suction_flow:
+        value: 47.1238898
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: Q-8002-R1
+  title: Beyond the limit ratio
+  kind: reject
+  source: With 50 % clearance the flow stops at 3^1.4 = 4.66.
+  inputs:
+    bore: 100 mm
+    stroke: 100 mm
+    speed: 1000 rpm
+    clearance: 0.5
+    suction_pressure: 100 kPa
+    discharge_pressure: 500 kPa
+    suction_temperature: 20 degC
+    heat_capacity_ratio: 1.4
+  expect_error: out_of_scope
+- id: Q-8002-R2
+  title: Rod thicker than the piston
+  kind: reject
+  source: No crank side is left.
+  inputs:
+    bore: 100 mm
+    stroke: 100 mm
+    rod_diameter: 120 mm
+    acting: double
+    speed: 1000 rpm
+    clearance: 0.1
+    suction_pressure: 100 kPa
+    discharge_pressure: 300 kPa
+    suction_temperature: 20 degC
+    heat_capacity_ratio: 1.4
+  expect_error: invalid_value

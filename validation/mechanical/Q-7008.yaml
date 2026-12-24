@@ -1,0 +1,95 @@
+calculation: mechanical/Q-7008
+cases:
+- id: Q-7008-V1
+  title: 1000 Nm³/h in hot humid weather
+  kind: cross_check
+  source: Vapour pressure from the iapws package; 44.6 kmol/h of dry air.
+  inputs:
+    flow: 1000 m**3/h
+    basis: normal
+    suction_pressure: 100 kPa
+    suction_temperature: 35 degC
+    relative_humidity: 0.8
+  expect:
+    no_warnings: true
+    results:
+      actual_flow:
+        value: 1196.98134
+        unit: m**3/h
+        rel_tol: 1.0e-05
+      normal_flow:
+        value: 1000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      standard_flow_20c:
+        value: 1073.21984
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      dry_mass_flow:
+        value: 1292.26106
+        unit: kg/h
+        rel_tol: 1.0e-06
+      water_flow:
+        value: 37.8986697
+        unit: kg/h
+        rel_tol: 1.0e-05
+- id: Q-7008-V2
+  title: Methane from the suction side
+  kind: hand_calculation
+  source: pV = nRT with 300 kPa and 25 °C.
+  inputs:
+    flow: 500 m**3/h
+    basis: actual
+    suction_pressure: 300 kPa
+    suction_temperature: 25 degC
+    molar_mass: 16.043 g/mol
+  expect:
+    no_warnings: true
+    results:
+      dry_mass_flow:
+        value: 970.750994
+        unit: kg/h
+        rel_tol: 1.0e-06
+      normal_flow:
+        value: 1356.25402
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      standard_flow_15c:
+        value: 1430.73255
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      standard_flow_60f:
+        value: 1433.48601
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: Q-7008-B1
+  title: Suction at normal conditions
+  kind: boundary
+  source: Nothing changes.
+  inputs:
+    flow: 100 m**3/h
+    basis: actual
+    suction_pressure: 101.325 kPa
+    suction_temperature: 0 degC
+  expect:
+    no_warnings: true
+    results:
+      normal_flow:
+        value: 100.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      water_flow:
+        value: 0.0
+        unit: kg/h
+        abs_tol: 1.0e-06
+- id: Q-7008-R1
+  title: Boiling water
+  kind: reject
+  source: Saturated at 120 °C and 100 kPa.
+  inputs:
+    flow: 100 m**3/h
+    basis: actual
+    suction_pressure: 100 kPa
+    suction_temperature: 120 degC
+    relative_humidity: 1
+  expect_error: out_of_scope

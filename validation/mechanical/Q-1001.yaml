@@ -1,0 +1,116 @@
+calculation: mechanical/Q-1001
+cases:
+- id: Q-1001-V1
+  title: Pump of 320 mm at 1450 rpm
+  kind: hand_calculation
+  source: 'Worked by hand in SI units: u = 24.295 m/s, Y = 313.81 J/kg.'
+  inputs:
+    flow: 360 m**3/h
+    speed: 1450 rpm
+    impeller_diameter: 320 mm
+    head: 32 m
+    density: 998 kg/m**3
+    shaft_power: 39 kW
+  expect:
+    no_warnings: true
+    results:
+      tip_speed:
+        value: 24.2949832
+        unit: m/s
+        rel_tol: 1.0e-06
+      flow_coefficient:
+        value: 0.0511792078
+        unit: '1'
+        rel_tol: 1.0e-06
+      head_coefficient:
+        value: 1.06332847
+        unit: '1'
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 0.803038909
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow_coefficient_angular:
+        value: 0.0200980279
+        unit: '1'
+        rel_tol: 1.0e-06
+      head_coefficient_angular:
+        value: 0.132916059
+        unit: '1'
+        rel_tol: 1.0e-06
+      power_coefficient:
+        value: 0.0677679604
+        unit: '1'
+        rel_tol: 1.0e-06
+      power_coefficient_angular:
+        value: 0.00332655198
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-1001-V2
+  title: Fan with a pressure rise
+  kind: cross_check
+  source: The efficiency must equal φ·ψ/λ_P, computed from the coefficients.
+  inputs:
+    flow: 18000 m**3/h
+    speed: 960 rpm
+    impeller_diameter: 1000 mm
+    pressure_rise: 1.2 kPa
+    density: 1.2 kg/m**3
+    shaft_power: 7.5 kW
+  expect:
+    no_warnings: true
+    results:
+      specific_work:
+        value: 1000.0
+        unit: J/kg
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      head_coefficient:
+        value: 0.791571747
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-1001-B1
+  title: All of the power reaches the fluid
+  kind: boundary
+  source: 1 m³/s at 1 kPa takes exactly 1 kW.
+  inputs:
+    flow: 3600 m**3/h
+    speed: 1000 rpm
+    impeller_diameter: 500 mm
+    pressure_rise: 1 kPa
+    density: 1.2 kg/m**3
+    shaft_power: 1 kW
+  expect:
+    no_warnings: true
+    results:
+      efficiency:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-1001-R1
+  title: Head and pressure rise together
+  kind: reject
+  source: Only one may be given.
+  inputs:
+    flow: 360 m**3/h
+    speed: 1450 rpm
+    impeller_diameter: 320 mm
+    head: 32 m
+    pressure_rise: 3 kPa
+    density: 998 kg/m**3
+  expect_error: invalid_value
+- id: Q-1001-R2
+  title: More than the shaft power
+  kind: reject
+  source: The fluid would take up twice the shaft power.
+  inputs:
+    flow: 3600 m**3/h
+    speed: 1000 rpm
+    impeller_diameter: 500 mm
+    pressure_rise: 1 kPa
+    density: 1.2 kg/m**3
+    shaft_power: 0.5 kW
+  expect_error: out_of_scope

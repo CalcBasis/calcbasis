@@ -6543,6 +6543,114 @@ _PLANNED = (
         keywords=("NBCC 2025 non-structural components", "Vp = PGA IE Sp Wp", "Sp = Cp Ar Ax / Rp", "seismic restraint equipment Canada", "Table 4.1.8.18", "operational and functional components", "加拿大非结构构件地震力", "加拿大设备抗震支架", "吊顶 管道 设备 地震力 加拿大",),
         related=("mechanical/L-8303", "mechanical/L-6101", "mechanical/L-8304",),
     ),
+    PlannedCalculation(
+        id="mechanical/A-1305",
+        name="Typical strength of aluminium alloys in long service at high temperature",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Typical tensile strength, yield strength and elongation of 52 aluminium alloys and tempers from 24 to 371 °C after up to 10 000 hours at temperature, with the ratios to room temperature."
+        ),
+        methods=("Aluminum Standards and Data 1982, table 2.2",),
+        keywords=("aluminum strength at elevated temperature", "6061-T6 yield strength at 200 °C", "aluminium alloy tensile strength 300 F 400 F", "aluminium long term service temperature strength loss", "Aluminum Standards and Data table 2.2", "铝合金 高温 长期使用 强度", "6061-T6 200度 屈服强度", "铝合金 工作温度 强度下降",),
+        related=("mechanical/A-1307", "mechanical/A-8001", "mechanical/A-1301",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-1307",
+        name="Typical strength of aluminium alloys at low temperature",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Typical tensile strength, yield strength and elongation of 50 aluminium alloys and tempers from 24 °C down to −196 °C, with the ratios to room temperature. The strength grows as the metal gets colder."
+        ),
+        methods=("Aluminum Standards and Data 1982, table 2.2",),
+        keywords=("aluminum cryogenic strength", "5083-O strength at -196 °C", "aluminium alloy low temperature tensile strength", "aluminium liquid nitrogen temperature yield strength", "铝合金 低温 强度提高", "5083 液氮温度 强度", "铝合金 深冷 抗拉强度",),
+        related=("mechanical/A-1305", "mechanical/A-1301",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-9702",
+        name="Smallest bend radius of aluminium sheet and plate in cold forming",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Recommended smallest inside radius for a cold bend of 90 degrees in aluminium sheet and plate up to 12.7 mm, for 25 alloys by temper and thickness, with a check of a chosen radius."
+        ),
+        methods=("Aluminum Standards and Data 1982, table 7.6",),
+        keywords=("aluminum minimum bend radius", "6061-T6 bend radius sheet", "5052-H32 minimum inside bend radius", "press brake aluminium cold bending cracking", "Aluminum Standards and Data table 7.6", "铝板 最小折弯半径", "铝板 冷弯 内半径", "5052-H32 折弯 开裂",),
+        related=("mechanical/A-9701", "mechanical/A-1107",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-1108",
+        name="Typical mechanical properties of wrought aluminium alloys (US data, 1982)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Typical tensile, yield and shear strength, elongation, Brinell hardness, endurance limit and modulus of 170 wrought aluminium alloys and tempers at room temperature, to compare alloys."
+        ),
+        methods=("Aluminum Standards and Data 1982, table 2.1",),
+        keywords=("aluminum typical mechanical properties", "6061-T6 typical tensile yield strength hardness", "7075-T6 shear strength", "aluminium alloy fatigue endurance limit 5e8 cycles", "aluminium Brinell hardness by temper", "Aluminum Standards and Data table 2.1", "铝合金 典型力学性能", "6061-T6 布氏硬度 抗剪强度", "铝合金 疲劳极限 典型值",),
+        related=("mechanical/A-1107", "mechanical/A-1305", "mechanical/M-1117",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-9703",
+        name="Straightness, twist, angle and flatness tolerances of extruded aluminium (US data, 1982)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Standard tolerances for bow, twist, length, angles and flat surfaces of extruded aluminium rod, bar and shapes, with a check of a measured bow and twist."
+        ),
+        methods=("Aluminum Standards and Data 1982, tables 11.3 to 11.12",),
+        keywords=("aluminum extrusion straightness tolerance", "aluminium extrusion twist tolerance degrees per foot", "extruded shape flatness angularity tolerance", "allowable bow of extruded aluminium profile", "Aluminum Standards and Data table 11.4 11.5", "铝型材 直线度 允许偏差", "铝型材 扭拧度 允许偏差", "铝型材 弯曲度 平面间隙 角度偏差",),
+        related=("mechanical/A-9702", "mechanical/A-9701",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-8004",
+        name="Aluminium alloy properties at high temperature (Shanghai draft standard 2021)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Design strength, modulus of elasticity, specific heat and thermal conductivity of 14 aluminium alloys in a fire, and the critical temperature for a stress, by the 2021 draft of the Shanghai fire standard."
+        ),
+        methods=("Shanghai fire standard for long-span aluminium structures, consultation draft 2021, chapter 5",),
+        keywords=("aluminium strength at high temperature China", "6061-T6 strength reduction factor fire Shanghai standard", "aluminum alloy elastic modulus reduction elevated temperature", "DG/TJ 08-2420 aluminium fire material", "上海 铝合金结构防火 高温材料参数", "铝合金 高温强度折减系数 kT", "铝合金 高温弹性模量 折减",),
+        related=("mechanical/A-8001", "mechanical/A-8002", "mechanical/A-8003", "mechanical/A-8208",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-8106",
+        name="Heating of an aluminium member by a fire in a large hall (Shanghai draft standard 2021)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Air temperature in a large hall with a local fire and the temperature of an aluminium member there, with the radiation of the flame, by the 2021 draft of the Shanghai fire standard."
+        ),
+        methods=("Shanghai fire standard for long-span aluminium structures, consultation draft 2021, chapter 6",),
+        keywords=("aluminium roof temperature large space fire", "aluminum member heating atrium fire flame radiation", "large hall fire air temperature aluminium structure", "DG/TJ 08-2420 aluminium member temperature", "大空间 铝合金构件 升温", "上海 铝合金结构防火 大空间火灾 温度", "铝合金 火源 火焰辐射 构件温度",),
+        related=("mechanical/A-8103", "mechanical/A-8208", "mechanical/A-8101", "mechanical/G-8413",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-8208",
+        name="Aluminium member check at high temperature (Shanghai draft standard 2021)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Strength, buckling and critical temperature of an extruded aluminium I-section or box in compression, bending or both at a given metal temperature, by the 2021 draft of the Shanghai fire standard."
+        ),
+        methods=("Shanghai fire standard for long-span aluminium structures, consultation draft 2021, chapter 7",),
+        keywords=("aluminium column critical temperature Shanghai standard", "aluminum beam-column fire resistance China", "aluminium member buckling elevated temperature", "DG/TJ 08-2420 aluminium member fire check", "上海 铝合金结构防火 构件验算", "铝合金 高温 轴心受压 稳定系数", "铝合金 压弯构件 高温 临界温度",),
+        related=("mechanical/A-8004", "mechanical/A-8106", "mechanical/A-4005", "mechanical/A-8206",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-1613",
+        name="Two-span aluminium box beam by the continuous strength method (CSM)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Load that a two-span beam of aluminium box section carries when strain hardening and the shift of moments between support and span are used, with the strain that local buckling allows."
+        ),
+        methods=("Su, Young and Gardner 2016, continuous strength method",),
+        keywords=("continuous strength method aluminium continuous beam", "CSM aluminum two-span beam collapse load", "moment redistribution aluminium hollow section strain hardening", "铝合金 连续强度法 两跨梁", "铝合金方管 弯矩重分布", "铝合金方管 两跨梁 应变硬化 极限荷载",),
+        related=("mechanical/G-7406", "mechanical/A-4502", "mechanical/G-7108",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
