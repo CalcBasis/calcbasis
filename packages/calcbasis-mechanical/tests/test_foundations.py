@@ -6,7 +6,7 @@ import math
 
 import calcbasis_mechanical  # noqa: F401
 import pytest
-from calcbasis import run
+from calcbasis import default_registry, run
 from calcbasis_mechanical.foundations import _gb, _ground
 
 
@@ -1943,3 +1943,11 @@ def test_pile_methods_side_by_side_agree_with_the_jgj94_sum():
     pile = out("C-6408", diameter=q(0.5, "m"), layers=layers, tip_resistance=q(1000.0, "kPa"))
     assert pile["ultimate_jgj94"] == pytest.approx(math.pi * (0.5 * 50.0 * 10.0 + 0.25 * 0.25 * 1000.0), rel=1e-9)
     assert pile["safe_load"] == pytest.approx(pile["lowest"] / 2.5, rel=1e-9)
+
+
+def test_notes_are_sentences():
+    """A missing comma after a single string turns the note into a list of letters."""
+    for calc in default_registry.latest():
+        if calc.id.startswith("mechanical/C-"):
+            for notes in (calc.assumptions, calc.limitations):
+                assert all(len(note) > 10 for note in notes), calc.id
