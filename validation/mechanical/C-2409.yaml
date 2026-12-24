@@ -1,0 +1,269 @@
+calculation: mechanical/C-2409
+cases:
+- id: C-2409-V1
+  title: Rope at 60°, shallow plate
+  kind: hand_calculation
+  source: The plate looks 1.5·cos 30° wide from above; prism, wedges and corners at 20°.
+  inputs:
+    pull:
+      value: 200.0
+      unit: kN
+    rope_angle:
+      value: 60.0
+      unit: deg
+    plate_width:
+      value: 1.5
+      unit: m
+    plate_length:
+      value: 2.0
+      unit: m
+    depth:
+      value: 2.5
+      unit: m
+    unit_weight:
+      value: 17.0
+      unit: kN/m**3
+    plate_weight:
+      value: 30.0
+      unit: kN
+    uplift_angle:
+      value: 20.0
+      unit: deg
+    critical_depth:
+      value: 3.0
+      unit: m
+  expect:
+    results:
+      soil_weight:
+        value: 284.916097
+        unit: kN
+        rel_tol: 1.0e-06
+      uplift_resistance:
+        value: 163.88662
+        unit: kN
+        rel_tol: 1.0e-06
+      allowable_pull:
+        value: 189.239968
+        unit: kN
+        rel_tol: 1.0e-06
+      plate_tilt:
+        value: 30.0
+        unit: deg
+        rel_tol: 1.0e-06
+      horizontal_part:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-2409-V2
+  title: Deeper than the critical depth
+  kind: hand_calculation
+  source: Above 3 m the earth body is a prism.
+  inputs:
+    pull:
+      value: 200.0
+      unit: kN
+    rope_angle:
+      value: 60.0
+      unit: deg
+    plate_width:
+      value: 1.5
+      unit: m
+    plate_length:
+      value: 2.0
+      unit: m
+    depth:
+      value: 4.0
+      unit: m
+    unit_weight:
+      value: 17.0
+      unit: kN/m**3
+    plate_weight:
+      value: 30.0
+      unit: kN
+    uplift_angle:
+      value: 20.0
+      unit: deg
+    critical_depth:
+      value: 3.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      soil_weight:
+        value: 441.458479
+        unit: kN
+        rel_tol: 1.0e-06
+      allowable_pull:
+        value: 279.619755
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-2409-V3
+  title: Flat rope
+  kind: hand_calculation
+  source: 0.5·18·0.8·2·0.8·(3·2.4/0.8 + 1)/2 with assumed factors a_1 = 3, a_2 = 1.
+  inputs:
+    pull:
+      value: 50.0
+      unit: kN
+    rope_angle:
+      value: 40.0
+      unit: deg
+    plate_width:
+      value: 0.8
+      unit: m
+    plate_length:
+      value: 2.0
+      unit: m
+    depth:
+      value: 2.4
+      unit: m
+    unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    pressure_factor:
+      value: 3.0
+      unit: '1'
+    constant_factor:
+      value: 1.0
+      unit: '1'
+  expect:
+    warnings:
+    - undisturbed_soil
+    results:
+      allowable_pull:
+        value: 57.6
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 86.8055556
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-2409-B1
+  title: Vertical pull, poor backfill
+  kind: boundary
+  source: 'α_0 = 0: only the prism above the plate.'
+  inputs:
+    pull:
+      value: 100.0
+      unit: kN
+    rope_angle:
+      value: 90.0
+      unit: deg
+    plate_width:
+      value: 2.0
+      unit: m
+    plate_length:
+      value: 2.0
+      unit: m
+    depth:
+      value: 2.0
+      unit: m
+    unit_weight:
+      value: 16.0
+      unit: kN/m**3
+    plate_weight:
+      value: 28.0
+      unit: kN
+    uplift_angle:
+      value: 0.0
+      unit: deg
+    critical_depth:
+      value: 3.0
+      unit: m
+  expect:
+    warnings:
+    - pull_too_high
+    results:
+      allowable_pull:
+        value: 84.0
+        unit: kN
+        rel_tol: 1.0e-06
+      plate_tilt:
+        value: 0.0
+        unit: deg
+        abs_tol: 1.0e-09
+- id: C-2409-B2
+  title: Rope at exactly 45°
+  kind: boundary
+  source: Belongs to the flat ropes.
+  inputs:
+    pull:
+      value: 70.0
+      unit: kN
+    rope_angle:
+      value: 45.0
+      unit: deg
+    plate_width:
+      value: 1.5
+      unit: m
+    plate_length:
+      value: 2.0
+      unit: m
+    depth:
+      value: 2.4
+      unit: m
+    unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    pressure_factor:
+      value: 3.0
+      unit: '1'
+    constant_factor:
+      value: 1.0
+      unit: '1'
+  expect:
+    warnings:
+    - undisturbed_soil
+    results:
+      allowable_pull:
+        value: 78.3
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-2409-R1
+  title: Steep rope without the angle
+  kind: reject
+  source: Values of the tables are needed.
+  inputs:
+    pull:
+      value: 100.0
+      unit: kN
+    rope_angle:
+      value: 60.0
+      unit: deg
+    plate_width:
+      value: 2.0
+      unit: m
+    plate_length:
+      value: 2.0
+      unit: m
+    depth:
+      value: 2.0
+      unit: m
+    unit_weight:
+      value: 16.0
+      unit: kN/m**3
+  expect_error: missing_input
+- id: C-2409-R2
+  title: Flat rope without the factors
+  kind: reject
+  source: a_1 and a_2 are needed.
+  inputs:
+    pull:
+      value: 100.0
+      unit: kN
+    rope_angle:
+      value: 30.0
+      unit: deg
+    plate_width:
+      value: 2.0
+      unit: m
+    plate_length:
+      value: 2.0
+      unit: m
+    depth:
+      value: 2.0
+      unit: m
+    unit_weight:
+      value: 16.0
+      unit: kN/m**3
+  expect_error: missing_input

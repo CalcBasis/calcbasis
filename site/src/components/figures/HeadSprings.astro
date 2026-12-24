@@ -1,0 +1,18 @@
+---
+/** Pile and the springs that replace it, section. Slots: H, M, V, d, L, KH, KM, KV. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 324" role="img" aria-label="Left a pile with its loads at the head. Right three springs that act like the pile: sideways, turning and along the axis.">
+  <Defs />
+  <rect x="10" y="90" width="420" height="220" fill="#efe6d5" /><path d="M10 90 H430" stroke="#7d6b45" stroke-width="2" />
+  <rect x="93.0" y="90" width="34" height="190" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />{l.KV && <line x1="110" y1="30" x2="110" y2="84" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}
+  <path d="M300 60 V90" stroke="#14232b" stroke-width="5" /><circle cx="300" cy="90" r="7" fill="#b93a0a" />
+  <path d="M307 90 H315 L320.1 84 L330.2 96 L340.4 84 L350.6 96 L360.8 84 L370.9 96 L376 90 H384" fill="none" stroke="#7d6b45" stroke-width="1.5" /><path d="M384 74 V106" stroke="#14232b" stroke-width="2.5" />
+  <path d="M300 97 V106 L292 112 L308 122 L292 132 L308 142 L292 152 L300 158 V168" fill="none" stroke="#7d6b45" stroke-width="1.5" /><path d="M282 168 H318" stroke="#14232b" stroke-width="2.5" />
+  <path d="M292 90 C280 90 276 104 286 106 C300 108 300 74 278 74 C254 74 254 118 280 122" fill="none" stroke="#7d6b45" stroke-width="1.5" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.d && <g><line x1="93" y1="230" x2="127" y2="230" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.L && <g><path d="M131 280 H176" /><line x1="168" y1="92" x2="168" y2="278" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.d} x={104} y={222} /><Sym s={l.L} x={174} y={190} /></g><g class="sym load"><Sym s={l.KH} x={334} y={74} /><Sym s={l.KM} x={214} y={112} /><Sym s={l.KV} x={314} y={140} /><Sym s={l.Q} x={120} y={48} /></g>
+</svg>

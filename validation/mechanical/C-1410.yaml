@@ -1,0 +1,371 @@
+calculation: mechanical/C-1410
+cases:
+- id: C-1410-V1
+  title: Bending, C30, GB/T 50010
+  kind: hand_calculation
+  source: γ = 1.55·(0.7 + 120/500) = 1.457; f_ct = 0.55·1.43 MPa.
+  inputs:
+    code: gb50010
+    width:
+      value: 1000.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    moment:
+      value: 40.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      moment_capacity:
+        value: 47.7471042
+        unit: kN*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 83.7747141
+        unit: percent
+        rel_tol: 1.0e-06
+      compression_strength:
+        value: 12.155
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: C-1410-V2
+  title: Eccentric compression, C25
+  kind: hand_calculation
+  source: e_0 = 100 mm; l_0/h = 6.67 gives φ = 0.943; across, l_0/b = 10 gives 0.86 and more strength.
+  inputs:
+    code: gb50010
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    axial_load:
+      value: 1000.0
+      unit: kN
+    moment:
+      value: 100.0
+      unit: kN*m
+    effective_length:
+      value: 4.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      compression_capacity:
+        value: 1526.69067
+        unit: kN
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.943333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 65.5011537
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-1410-V3
+  title: Load far from the middle
+  kind: hand_calculation
+  source: 'e_0 = 200 mm ≥ 0.225·h: the tension side cracks above γ·f_ct·b·h/(6·e_0/h − 1).'
+  inputs:
+    code: gb50010
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    axial_load:
+      value: 300.0
+      unit: kN
+    moment:
+      value: 60.0
+      unit: kN*m
+  expect:
+    warnings:
+    - tension_side_cracks
+    results:
+      uncracked_capacity:
+        value: 233.8578
+        unit: kN
+        rel_tol: 1.0e-06
+      compression_capacity:
+        value: 809.2
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-1410-V4
+  title: Bending and shear, ACI
+  kind: hand_calculation
+  source: 'f_c'' = 3000 psi, 24 in. less 2 in.: φ·5·√f_c''·S and φ·4/3·√f_c''·b·h.'
+  inputs:
+    code: aci318_95
+    width:
+      value: 1000.0
+      unit: mm
+    height:
+      value: 609.6
+      unit: mm
+    concrete_strength:
+      value: 20.6842718795
+      unit: MPa
+    moment:
+      value: 50.0
+      unit: kN*m
+    shear:
+      value: 60.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      moment_capacity:
+        value: 63.8740591
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear_capacity:
+        value: 182.889217
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 78.2790396
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-1410-V5
+  title: Compression with a moment, ACI
+  kind: hand_calculation
+  source: P/(φ·P_n) + M/(φ·M_n) with M_n = 0.85·f_c'·S, and tension M/S − P/A ≤ 5·φ·√f_c'.
+  inputs:
+    code: aci318_95
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 400.0
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    axial_load:
+      value: 600.0
+      unit: kN
+    moment:
+      value: 30.0
+      unit: kN*m
+    effective_length:
+      value: 3.0
+      unit: m
+    cast_against_soil: 'no'
+  expect:
+    no_warnings: true
+    results:
+      compression_capacity:
+        value: 1474.30664
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 61.0590877
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-1410-V6
+  title: Compression and shear, EN
+  kind: hand_calculation
+  source: 'C25/30: f_cd,pl = 13.33 MPa, f_ctd,pl = 0.958 MPa, e = 60 mm; τ = 1.5·V/A_cc.'
+  inputs:
+    code: en1992
+    width:
+      value: 1000.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    axial_load:
+      value: 800.0
+      unit: kN
+    moment:
+      value: 48.0
+      unit: kN*m
+    shear:
+      value: 150.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      compression_capacity:
+        value: 5066.66667
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_capacity:
+        value: 433.854587
+        unit: kN
+        rel_tol: 1.0e-06
+      tension_strength:
+        value: 0.95758653
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 34.573796
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-1410-V7
+  title: Heavy compression lowers the shear strength, EN
+  kind: hand_calculation
+  source: σ_cp = 12 MPa is above σ_c,lim = 5.93 MPa.
+  inputs:
+    code: en1992
+    width:
+      value: 1000.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    axial_load:
+      value: 6000.0
+      unit: kN
+    shear:
+      value: 100.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      shear_capacity:
+        value: 597.324446
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-1410-B1
+  title: Load at the limit of the eccentricity
+  kind: boundary
+  source: e_0 = 0.45·h leaves a tenth of the section.
+  inputs:
+    code: gb50010
+    width:
+      value: 1000.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    axial_load:
+      value: 100.0
+      unit: kN
+    moment:
+      value: 22.5
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      compression_capacity:
+        value: 607.75
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-1410-B2
+  title: Short column
+  kind: boundary
+  source: 'l_0/b = 4: φ = 0.98.'
+  inputs:
+    code: gb50010
+    width:
+      value: 500.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    axial_load:
+      value: 1000.0
+      unit: kN
+    effective_length:
+      value: 2.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      stability_factor:
+        value: 0.98
+        unit: '1'
+        rel_tol: 1.0e-06
+      compression_capacity:
+        value: 2977.975
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-1410-R1
+  title: No load
+  kind: reject
+  source: Nothing to check.
+  inputs:
+    code: en1992
+    width:
+      value: 1000.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+  expect_error: missing_input
+- id: C-1410-R2
+  title: Load near the edge
+  kind: reject
+  source: e_0 above 0.45·h.
+  inputs:
+    code: gb50010
+    width:
+      value: 1000.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    axial_load:
+      value: 100.0
+      unit: kN
+    moment:
+      value: 23.0
+      unit: kN*m
+  expect_error: out_of_scope
+- id: C-1410-R3
+  title: No such grade
+  kind: reject
+  source: 33 MPa is no grade of GB/T 50010.
+  inputs:
+    code: gb50010
+    width:
+      value: 1000.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    concrete_strength:
+      value: 33.0
+      unit: MPa
+    moment:
+      value: 23.0
+      unit: kN*m
+  expect_error: invalid_value

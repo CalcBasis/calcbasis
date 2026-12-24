@@ -1,0 +1,15 @@
+---
+/** Load that rises in two stages, and the consolidation that follows. Slots: dp, ta, tb, t, U. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 300" role="img" aria-label="Top: the load rises in two steps. Bottom: the ground follows more slowly.">
+  <Defs />
+  <path d="M60 20 V130 H420" fill="none" stroke="#14232b" stroke-width="1.5" /><path d="M60 130 L120 80 H190 L240 40 H410" fill="none" stroke="#b93a0a" stroke-width="2.5" />
+  <path d="M60 160 V270 H420" fill="none" stroke="#14232b" stroke-width="1.5" /><path d="M60 270 C90 262 110 246 130 236 C160 224 180 220 194 218 C214 208 236 192 262 182 C310 168 360 166 410 165" fill="none" stroke="#2f6f8f" stroke-width="2.5" />
+  <text x="68" y="18" text-anchor="start" font-size="13" fill="#3a4a52">load</text><text x="66" y="156" text-anchor="start" font-size="13" fill="#3a4a52">degree</text><text x="420" y="288" text-anchor="end" font-size="13" fill="#3a4a52">time</text>
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.dp && <g><path d="M190 80 H300" stroke-dasharray="5 4" /><line x1="290" y1="42" x2="290" y2="78" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.ta && <g><path d="M190 80 V136" stroke-dasharray="5 4" /></g>}{l.tb && <g><path d="M240 40 V136" stroke-dasharray="5 4" /></g>}{l.t && <g><path d="M340 40 V276" stroke-dasharray="5 4" /></g>}{l.U && <g><path d="M340 168 H56" stroke-dasharray="5 4" /></g>}</g>
+  <g class="sym"><Sym s={l.dp} x={298} y={66} /><Sym s={l.ta} x={178} y={150} /><Sym s={l.tb} x={230} y={150} /><Sym s={l.t} x={336} y={290} /><Sym s={l.U} x={26} y={176} /></g>
+</svg>

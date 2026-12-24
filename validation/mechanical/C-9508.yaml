@@ -1,0 +1,219 @@
+calculation: mechanical/C-9508
+cases:
+- id: C-9508-V1
+  title: Full layers on a raft of 20 by 15 m
+  kind: hand_calculation
+  source: 300·0.4/60 = 2 h; 8 − 1.5 = 6.5 h; 1200/60... = 10 h for 600 m³; five layers.
+  inputs:
+    method: full_layers
+    length:
+      value: 20.0
+      unit: m
+    width:
+      value: 15.0
+      unit: m
+    height:
+      value: 2.0
+      unit: m
+    layer_thickness:
+      value: 400.0
+      unit: mm
+    output:
+      value: 60.0
+      unit: m**3/h
+    setting_time:
+      value: 8.0
+      unit: h
+    age_at_placing:
+      value: 1.5
+      unit: h
+    vibrator_length:
+      value: 450.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      interval:
+        value: 2.0
+        unit: h
+        rel_tol: 1.0e-06
+      allowed_interval:
+        value: 6.5
+        unit: h
+        rel_tol: 1.0e-06
+      utilization:
+        value: 30.7692308
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_output:
+        value: 18.4615385
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      layer_count:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      pour_time:
+        value: 10.0
+        unit: h
+        rel_tol: 1.0e-06
+      largest_area:
+        value: 975.0
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: C-9508-V2
+  title: Sloped front, slow supply
+  kind: hand_calculation
+  source: 'Slope 2·√37 = 12.166 m, 30 m wide: 365 m²; 0.5·365/40 = 4.56 h against 4 h.'
+  inputs:
+    method: sloped
+    length:
+      value: 60.0
+      unit: m
+    width:
+      value: 30.0
+      unit: m
+    height:
+      value: 2.0
+      unit: m
+    layer_thickness:
+      value: 500.0
+      unit: mm
+    output:
+      value: 40.0
+      unit: m**3/h
+    setting_time:
+      value: 5.0
+      unit: h
+    age_at_placing:
+      value: 1.0
+      unit: h
+  expect:
+    warnings:
+    - cold_joint
+    results:
+      layer_area:
+        value: 364.965752
+        unit: m**2
+        rel_tol: 1.0e-06
+      interval:
+        value: 4.5620719
+        unit: h
+        rel_tol: 1.0e-06
+      needed_output:
+        value: 45.620719
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      volume:
+        value: 3600.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      layer_count:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-9508-V3
+  title: Slope longer than the block
+  kind: hand_calculation
+  source: The slope of 12 m is cut at 10 m.
+  inputs:
+    method: sloped
+    length:
+      value: 10.0
+      unit: m
+    width:
+      value: 10.0
+      unit: m
+    height:
+      value: 2.0
+      unit: m
+    layer_thickness:
+      value: 300.0
+      unit: mm
+    output:
+      value: 40.0
+      unit: m**3/h
+    setting_time:
+      value: 6.0
+      unit: h
+    age_at_placing:
+      value: 1.0
+      unit: h
+  expect:
+    warnings:
+    - short_block
+    results:
+      layer_area:
+        value: 101.379376
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: C-9508-B1
+  title: Next layer just in time
+  kind: boundary
+  source: 300·0.4/30 = 4 h.
+  inputs:
+    method: full_layers
+    length:
+      value: 20.0
+      unit: m
+    width:
+      value: 15.0
+      unit: m
+    height:
+      value: 2.0
+      unit: m
+    layer_thickness:
+      value: 400.0
+      unit: mm
+    output:
+      value: 30.0
+      unit: m**3/h
+    setting_time:
+      value: 5.0
+      unit: h
+    age_at_placing:
+      value: 1.0
+      unit: h
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_output:
+        value: 30.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      largest_area:
+        value: 300.0
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: C-9508-R1
+  title: Concrete set before placing
+  kind: reject
+  source: Three hours on the road, two hours to set.
+  inputs:
+    method: full_layers
+    length:
+      value: 20.0
+      unit: m
+    width:
+      value: 15.0
+      unit: m
+    height:
+      value: 2.0
+      unit: m
+    layer_thickness:
+      value: 400.0
+      unit: mm
+    output:
+      value: 30.0
+      unit: m**3/h
+    setting_time:
+      value: 2.0
+      unit: h
+    age_at_placing:
+      value: 3.0
+      unit: h
+  expect_error: invalid_value

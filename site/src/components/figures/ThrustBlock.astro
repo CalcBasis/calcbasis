@@ -1,0 +1,15 @@
+---
+/** Concrete block that holds the thrust of a pipe, section. Slots: T, zT, U, L, h, d, W, Ea, Ep, N. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 310" role="img" aria-label="A pipe pushes a buried concrete block to the right. Soil presses on both sides of the block.">
+  <Defs />
+  <rect x="10" y="70" width="420" height="230" fill="#efe6d5" /><path d="M10 70 H430" fill="none" stroke="#5c4a1e" stroke-width="2" /><rect x="130" y="120" width="180" height="130" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M10 166 H160 V194 H10 Z" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /><path d="M160 158 V202" stroke="#3a4a52" stroke-width="4" />
+  {l.T && <line x1="166" y1="180" x2="232" y2="180" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}{l.U && <line x1="190" y1="118" x2="190" y2="82" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}{l.Ea && <g><line x1="92" y1="220" x2="126" y2="220" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="82" y1="240" x2="126" y2="240" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}{l.Ep && <g><line x1="364" y1="220" x2="314" y2="220" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="380" y1="240" x2="314" y2="240" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.zT && <g><path d="M236 180 H266" /><line x1="256" y1="182" x2="256" y2="248" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.L && <g><path d="M130 254 V290 M310 254 V290" /><line x1="132" y1="282" x2="308" y2="282" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.h && <g><line x1="290" y1="122" x2="290" y2="248" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.d && <g><path d="M314 250 H414" /><line x1="402" y1="72" x2="402" y2="248" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.zT} x={230} y={222} /><Sym s={l.L} x={220} y={276} /><Sym s={l.h} x={276} y={150} /><Sym s={l.d} x={414} y={166} /></g><g class="sym load"><Sym s={l.T} x={200} y={168} /><Sym s={l.U} x={206} y={96} /><Sym s={l.W} x={150} y={142} /><Sym s={l.Ea} x={62} y={234} /><Sym s={l.Ep} x={352} y={206} /></g>
+</svg>

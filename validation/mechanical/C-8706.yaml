@@ -1,0 +1,206 @@
+calculation: mechanical/C-8706
+cases:
+- id: C-8706-V1
+  title: Bar of 20 mm in C30 with grade A
+  kind: hand_calculation
+  source: 's ≥ 7·d, c ≥ 3.5·d: f_bd = 4.5 MPa; l_s = 320 mm; ψ_ae = 1.25.'
+  inputs:
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    concrete: C30
+    adhesive: grade_a
+    edge_distance:
+      value: 150.0
+      unit: mm
+    spacing:
+      value: 150.0
+      unit: mm
+    use: other
+  expect:
+    no_warnings: true
+    results:
+      basic_depth:
+        value: 320.0
+        unit: mm
+        rel_tol: 1.0e-06
+      design_depth:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_depth:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_depth:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bond_strength:
+        value: 4.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      bar_capacity:
+        value: 113.097336
+        unit: kN
+        rel_tol: 1.0e-06
+      hole_diameter:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 450.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-8706-V2
+  title: Cantilever bars in C40 with fast adhesive B
+  kind: hand_calculation
+  source: 'Cover 176 − 16 = 160 mm = 5·d: α = 1.05. f_bd = 4.0·0.8 MPa. No earthquake factor above C30.'
+  inputs:
+    bar_diameter:
+      value: 32.0
+      unit: mm
+    steel: HRB500
+    concrete: C45
+    adhesive: grade_b
+    fast_curing: 'yes'
+    edge_distance:
+      value: 176.0
+      unit: mm
+    spacing:
+      value: 200.0
+      unit: mm
+    use: cantilever
+    damp_factor:
+      value: 1.1
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      basic_depth:
+        value: 913.5
+        unit: mm
+        rel_tol: 1.0e-06
+      design_depth:
+        value: 1507.275
+        unit: mm
+        rel_tol: 1.0e-06
+      splitting_factor:
+        value: 1.05
+        unit: '1'
+        rel_tol: 1.0e-06
+      bond_strength:
+        value: 3.2
+        unit: MPa
+        rel_tol: 1.0e-06
+      hole_diameter:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_depth:
+        value: 480.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-8706-B1
+  title: Short bar in compression
+  kind: boundary
+  source: 0.6·l_s = 0.6·0.2·12·360/2.3; inorganic adhesive in C20.
+  inputs:
+    bar_diameter:
+      value: 12.0
+      unit: mm
+    concrete: C20
+    adhesive: inorganic
+    edge_distance:
+      value: 100.0
+      unit: mm
+    spacing:
+      value: 60.0
+      unit: mm
+    use: splice
+    bar_force: compression
+    earthquake: none
+  expect:
+    no_warnings: true
+    results:
+      basic_depth:
+        value: 375.652174
+        unit: mm
+        rel_tol: 1.0e-06
+      least_depth:
+        value: 225.391304
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_depth:
+        value: 432.0
+        unit: mm
+        rel_tol: 1.0e-06
+      hole_diameter:
+        value: 16.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-8706-B2
+  title: Detailing governs
+  kind: boundary
+  source: '8 mm in C60: 100 mm at least.'
+  inputs:
+    bar_diameter:
+      value: 8.0
+      unit: mm
+    concrete: C60
+    adhesive: grade_a
+    edge_distance:
+      value: 60.0
+      unit: mm
+    spacing:
+      value: 60.0
+      unit: mm
+    use: other
+    embedment:
+      value: 90.0
+      unit: mm
+  expect:
+    warnings:
+    - small_edge_distance
+    - too_short
+    results:
+      needed_depth:
+        value: 104.727273
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-8706-R1
+  title: Bars too close
+  kind: reject
+  source: Below 5·d.
+  inputs:
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    concrete: C30
+    adhesive: grade_a
+    edge_distance:
+      value: 150.0
+      unit: mm
+    spacing:
+      value: 90.0
+      unit: mm
+    use: other
+  expect_error: out_of_scope
+- id: C-8706-R2
+  title: Bar that is not listed
+  kind: reject
+  source: 15 mm.
+  inputs:
+    bar_diameter:
+      value: 15.0
+      unit: mm
+    concrete: C30
+    adhesive: grade_a
+    edge_distance:
+      value: 150.0
+      unit: mm
+    spacing:
+      value: 90.0
+      unit: mm
+    use: other
+  expect_error: out_of_scope

@@ -1,0 +1,212 @@
+calculation: mechanical/C-5110
+cases:
+- id: C-5110-V1
+  title: Tower with a podium
+  kind: hand_calculation
+  source: 55 − (42 + 46)/2 = 11 mm over 40 m = 0.275 ‰; 42 − 36 = 6 mm over 8 m = 0.75 ‰.
+  inputs:
+    end_settlement_1:
+      value: 42.0
+      unit: mm
+    end_settlement_2:
+      value: 46.0
+      unit: mm
+    middle_settlement:
+      value: 55.0
+      unit: mm
+    length:
+      value: 40.0
+      unit: m
+    tower_column_settlement:
+      value: 42.0
+      unit: mm
+    podium_column_settlement:
+      value: 36.0
+      unit: mm
+    podium_span:
+      value: 8.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 11.0
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection_ratio:
+        value: 0.275
+        unit: mm/m
+        rel_tol: 1.0e-06
+      tilt:
+        value: 0.1
+        unit: mm/m
+        rel_tol: 1.0e-06
+      podium_step:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-06
+      podium_ratio:
+        value: 0.75
+        unit: mm/m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 75.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-5110-V2
+  title: Tower without a podium
+  kind: hand_calculation
+  source: 60 − 45 = 15 mm over 36 m.
+  inputs:
+    end_settlement_1:
+      value: 40.0
+      unit: mm
+    end_settlement_2:
+      value: 50.0
+      unit: mm
+    middle_settlement:
+      value: 60.0
+      unit: mm
+    length:
+      value: 36.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      deflection_ratio:
+        value: 0.416666667
+        unit: mm/m
+        rel_tol: 1.0e-06
+      tilt:
+        value: 0.277777778
+        unit: mm/m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 83.3333333
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-5110-V3
+  title: Raft bends too much
+  kind: hand_calculation
+  source: 24 mm over 40 m = 0.6 ‰; step 9 mm over 8 m.
+  inputs:
+    end_settlement_1:
+      value: 40.0
+      unit: mm
+    end_settlement_2:
+      value: 40.0
+      unit: mm
+    middle_settlement:
+      value: 64.0
+      unit: mm
+    length:
+      value: 40.0
+      unit: m
+    tower_column_settlement:
+      value: 40.0
+      unit: mm
+    podium_column_settlement:
+      value: 31.0
+      unit: mm
+    podium_span:
+      value: 8.0
+      unit: m
+  expect:
+    warnings:
+    - raft_bends_too_much
+    - podium_step_too_large
+    results:
+      deflection_ratio:
+        value: 0.6
+        unit: mm/m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 120.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-5110-B1
+  title: Exactly at both limits
+  kind: boundary
+  source: 20 mm over 40 m and 8 mm over 8 m.
+  inputs:
+    end_settlement_1:
+      value: 40.0
+      unit: mm
+    end_settlement_2:
+      value: 40.0
+      unit: mm
+    middle_settlement:
+      value: 60.0
+      unit: mm
+    length:
+      value: 40.0
+      unit: m
+    tower_column_settlement:
+      value: 40.0
+      unit: mm
+    podium_column_settlement:
+      value: 32.0
+      unit: mm
+    podium_span:
+      value: 8.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-5110-B2
+  title: Ends settle more
+  kind: boundary
+  source: −10 mm over 40 m.
+  inputs:
+    end_settlement_1:
+      value: 40.0
+      unit: mm
+    end_settlement_2:
+      value: 40.0
+      unit: mm
+    middle_settlement:
+      value: 30.0
+      unit: mm
+    length:
+      value: 40.0
+      unit: m
+  expect:
+    warnings:
+    - hogging
+    results:
+      deflection_ratio:
+        value: -0.25
+        unit: mm/m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 50.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-5110-R1
+  title: Podium span missing
+  kind: reject
+  source: The three values go together.
+  inputs:
+    end_settlement_1:
+      value: 40.0
+      unit: mm
+    end_settlement_2:
+      value: 40.0
+      unit: mm
+    middle_settlement:
+      value: 50.0
+      unit: mm
+    length:
+      value: 40.0
+      unit: m
+    tower_column_settlement:
+      value: 40.0
+      unit: mm
+    podium_column_settlement:
+      value: 32.0
+      unit: mm
+  expect_error: missing_input

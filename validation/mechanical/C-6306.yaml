@@ -1,0 +1,220 @@
+calculation: mechanical/C-6306
+cases:
+- id: C-6306-V1
+  title: 'FHWA GEC 8, example 5.8.2: 18 in pile, 17 ft'
+  kind: published
+  source: R_S = 116.7 kips, R_B = 137.7 kips. The example uses 0.05·N tsf, 4.2 % below 0.005·N MPa, so the tolerance
+    is 5 %.
+  inputs:
+    diameter:
+      value: 0.4572
+      unit: m
+    test: spt
+    layers:
+    - thickness:
+        value: 0.6858
+        unit: m
+      reading:
+        value: 19.0
+        unit: '1'
+      grading:
+        value: 0.0
+        unit: '1'
+    - thickness:
+        value: 0.762
+        unit: m
+      reading:
+        value: 24.0
+        unit: '1'
+      grading:
+        value: 0.0
+        unit: '1'
+    - thickness:
+        value: 0.762
+        unit: m
+      reading:
+        value: 25.0
+        unit: '1'
+      grading:
+        value: 0.0
+        unit: '1'
+    - thickness:
+        value: 1.143
+        unit: m
+      reading:
+        value: 22.0
+        unit: '1'
+      grading:
+        value: 0.0
+        unit: '1'
+    tip_reading:
+      value: 20.5
+      unit: '1'
+    tip_grading: 0
+    safety_factor: 2.5
+  expect:
+    no_warnings: true
+    results:
+      side_resistance:
+        value: 519.107463
+        unit: kN
+        rel_tol: 0.05
+      tip_resistance:
+        value: 612.520116
+        unit: kN
+        rel_tol: 0.05
+      ultimate_resistance:
+        value: 1131.62758
+        unit: kN
+        rel_tol: 0.05
+      allowable_load:
+        value: 452.384138
+        unit: kN
+        rel_tol: 0.05
+- id: C-6306-V2
+  title: Cone in well graded gravel, limits reached
+  kind: hand_calculation
+  source: f_s = 10·12 + 50 = 170, 10·18 + 50 = 230 → 210 kPa; q_p = 400·18 + 1340 = 8540 kPa; π·0.4·(5·170 + 4·210)
+    + 8540·0.12566.
+  inputs:
+    diameter:
+      value: 0.4
+      unit: m
+    test: cpt
+    layers:
+    - thickness:
+        value: 5.0
+        unit: m
+      reading:
+        value: 12.0
+        unit: '1'
+      grading:
+        value: 1.0
+        unit: '1'
+    - thickness:
+        value: 4.0
+        unit: m
+      reading:
+        value: 18.0
+        unit: '1'
+      grading:
+        value: 1.0
+        unit: '1'
+    tip_reading:
+      value: 18.0
+      unit: '1'
+    tip_grading: 1
+  expect:
+    no_warnings: true
+    results:
+      side_resistance:
+        value: 2123.71663
+        unit: kN
+        rel_tol: 1.0e-06
+      unit_tip:
+        value: 8540.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      tip_resistance:
+        value: 1073.16805
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6306-V3
+  title: Soil between the two kinds, with a load
+  kind: hand_calculation
+  source: 'g = 0.5: f_s = 100 + 25 = 125; q_p = 190·30 + 670 = 6370 kPa.'
+  inputs:
+    diameter:
+      value: 0.45
+      unit: m
+    test: spt
+    layers:
+    - thickness:
+        value: 8.0
+        unit: m
+      reading:
+        value: 20.0
+        unit: '1'
+      grading:
+        value: 0.5
+        unit: '1'
+    tip_reading:
+      value: 30.0
+      unit: '1'
+    tip_grading: 0.5
+    safety_factor: 2.5
+    load:
+      value: 1200.0
+      unit: kN
+  expect:
+    warnings:
+    - overloaded
+    results:
+      ultimate_resistance:
+        value: 2426.82142
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 123.61849
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6306-B1
+  title: Blow counts above 50, thick pile
+  kind: boundary
+  source: 'N counts as 50: f_s = min(250, 160), q_p = min(9500, 7200).'
+  inputs:
+    diameter:
+      value: 0.6
+      unit: m
+    test: spt
+    layers:
+    - thickness:
+        value: 3.0
+        unit: m
+      reading:
+        value: 70.0
+        unit: '1'
+      grading:
+        value: 0.0
+        unit: '1'
+    tip_reading:
+      value: 60.0
+      unit: '1'
+    tip_grading: 0
+  expect:
+    warnings:
+    - reading_cut
+    - diameter
+    results:
+      unit_tip:
+        value: 7200.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      side_resistance:
+        value: 904.778684
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6306-R1
+  title: Grading above 1
+  kind: reject
+  source: 0 to 1 only.
+  inputs:
+    diameter:
+      value: 0.4
+      unit: m
+    test: spt
+    layers:
+    - thickness:
+        value: 3.0
+        unit: m
+      reading:
+        value: 20.0
+        unit: '1'
+      grading:
+        value: 2.0
+        unit: '1'
+    tip_reading:
+      value: 20.0
+      unit: '1'
+    tip_grading: 0
+  expect_error: invalid_value

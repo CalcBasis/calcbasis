@@ -1,0 +1,198 @@
+calculation: mechanical/A-9105
+cases:
+- id: A-9105-V1
+  title: Moment with support reaction
+  kind: hand_calculation
+  source: 0.94·0.6² + 0.7² = 0.8284.
+  inputs:
+    moment:
+      value: 3.0
+      unit: kN*m
+    moment_resistance_compression:
+      value: 5.0
+      unit: kN*m
+    support_force:
+      value: 7.0
+      unit: kN
+    support_resistance:
+      value: 10.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      with_support_force:
+        value: 0.8284
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.8284
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9105-V2
+  title: Compression with a shift of the centroid
+  kind: hand_calculation
+  source: 20/100 + (2 + 20·0.005)/5 = 0.62.
+  inputs:
+    moment:
+      value: 2.0
+      unit: kN*m
+    moment_resistance_compression:
+      value: 5.0
+      unit: kN*m
+    axial_force:
+      value: 20.0
+      unit: kN
+    axial_resistance:
+      value: 100.0
+      unit: kN
+    centroid_shift:
+      value: 5.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      total_moment:
+        value: 2.1
+        unit: kN*m
+        rel_tol: 1.0e-06
+      axial_moment:
+        value: 0.62
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.62
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9105-V3
+  title: Tension, weaker edge in compression
+  kind: hand_calculation
+  source: Tension edge 0.1 + 3/6 = 0.6; compression edge 3/4 − 0.1 = 0.65.
+  inputs:
+    moment:
+      value: 3.0
+      unit: kN*m
+    moment_resistance_compression:
+      value: 4.0
+      unit: kN*m
+    moment_resistance_tension:
+      value: 6.0
+      unit: kN*m
+    axial_kind: tension
+    axial_force:
+      value: 10.0
+      unit: kN
+    axial_resistance:
+      value: 100.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      axial_moment:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.65
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9105-V4
+  title: High shear
+  kind: hand_calculation
+  source: 'V/V_Rd = 0.8: 0.5 + (1 − 3/5)·0.6² = 0.644; shear alone 0.8.'
+  inputs:
+    moment:
+      value: 2.5
+      unit: kN*m
+    moment_resistance_compression:
+      value: 5.0
+      unit: kN*m
+    shear_force:
+      value: 8.0
+      unit: kN
+    shear_resistance:
+      value: 10.0
+      unit: kN
+    plastic_moment:
+      value: 6.0
+      unit: kN*m
+    flange_moment:
+      value: 3.6
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      with_shear:
+        value: 0.644
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9105-B1
+  title: Shear at half the resistance
+  kind: boundary
+  source: No interaction yet.
+  inputs:
+    moment:
+      value: 2.5
+      unit: kN*m
+    moment_resistance_compression:
+      value: 5.0
+      unit: kN*m
+    shear_force:
+      value: 5.0
+      unit: kN
+    shear_resistance:
+      value: 10.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      axial_moment:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9105-R1
+  title: Force without a resistance
+  kind: reject
+  source: support_resistance is missing.
+  inputs:
+    moment:
+      value: 3.0
+      unit: kN*m
+    moment_resistance_compression:
+      value: 5.0
+      unit: kN*m
+    support_force:
+      value: 7.0
+      unit: kN
+  expect_error: missing_input
+- id: A-9105-R2
+  title: Flanges stronger than the section
+  kind: reject
+  source: 6.5 against 6 kN·m.
+  inputs:
+    moment:
+      value: 2.5
+      unit: kN*m
+    moment_resistance_compression:
+      value: 5.0
+      unit: kN*m
+    shear_force:
+      value: 8.0
+      unit: kN
+    shear_resistance:
+      value: 10.0
+      unit: kN
+    plastic_moment:
+      value: 6.0
+      unit: kN*m
+    flange_moment:
+      value: 6.5
+      unit: kN*m
+  expect_error: invalid_value

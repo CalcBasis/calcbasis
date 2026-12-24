@@ -1,0 +1,15 @@
+---
+/** Driven pile beside a cone test with its profile. Slots: N, d, l, qs, p1, p2, p. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 334" role="img" aria-label="A driven pile and next to it the record of a cone test. The values just above and below the tip count most.">
+  <Defs />
+  <rect x="10" y="40" width="420" height="290" fill="#efe6d5" /><path d="M10 40 H430" fill="none" stroke="#5c4a1e" stroke-width="2" /><path d="M10 150 H430 M10 226 H430" stroke="#a08a52" stroke-width="1.2" stroke-dasharray="8 5" fill="none" /><rect x="110" y="34" width="40" height="212" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M110 246 L130 268 L150 246 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  {l.N && <line x1="130" y1="4" x2="130" y2="31" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}{l.qs && <g><line x1="98" y1="94" x2="98" y2="70" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="162" y1="94" x2="162" y2="70" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="98" y1="136" x2="98" y2="112" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="162" y1="136" x2="162" y2="112" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="98" y1="194" x2="98" y2="170" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="162" y1="194" x2="162" y2="170" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="98" y1="230" x2="98" y2="206" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="162" y1="230" x2="162" y2="206" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}
+  <path d="M290 40 V322" fill="none" stroke="#14232b" stroke-width="1.5" /><path d="M290 40 L312 54 L304 76 L318 100 L308 126 L316 148 L332 158 L326 180 L340 204 L334 224 L372 240 L388 256 L380 274 L396 292 L390 318" fill="none" stroke="#b93a0a" stroke-width="2.5" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.l && <g><path d="M106 266 H54" /><line x1="66" y1="42" x2="66" y2="264" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.d && <g><line x1="112" y1="58" x2="148" y2="58" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.p1 && <g><path d="M240 266 H284 M260 196 H284" /><line x1="272" y1="198" x2="272" y2="264" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.p2 && <g><path d="M260 302 H284" /><line x1="272" y1="268" x2="272" y2="300" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.l} x={40} y={160} /><Sym s={l.d} x={156} y={62} /><Sym s={l.p1} x={232} y={234} /><Sym s={l.p2} x={232} y={290} /></g><g class="sym load"><Sym s={l.N} x={140} y={14} /><Sym s={l.qs} x={172} y={104} /><Sym s={l.p} x={350} y={196} /></g><text x="392" y="34" text-anchor="middle" font-size="13" fill="#3a4a52">cone test</text>
+</svg>

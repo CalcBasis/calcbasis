@@ -1,0 +1,235 @@
+calculation: mechanical/A-9306
+cases:
+- id: A-9306-V1
+  title: Box truss with even load
+  kind: hand_calculation
+  source: M = 0.5·100/8 = 6.25 kN·m; chord 6.25/0.8 = 7.8125 kN; brace 2.5/(2·sin 45°); I = 300·400².
+  inputs:
+    chords: four
+    span:
+      value: 10000.0
+      unit: mm
+    height:
+      value: 400.0
+      unit: mm
+    line_load:
+      value: 0.5
+      unit: kN/m
+    chord_area:
+      value: 300.0
+      unit: mm**2
+    chord_resistance:
+      value: 40.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 6.25
+        unit: kN*m
+        rel_tol: 1.0e-06
+      chord_force:
+        value: 7.8125
+        unit: kN
+        rel_tol: 1.0e-06
+      brace_force:
+        value: 1.76776695
+        unit: kN
+        rel_tol: 1.0e-06
+      inertia:
+        value: 48000000.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      deflection:
+        value: 19.3762401
+        unit: mm
+        rel_tol: 1.0e-06
+      even_load_of_chords:
+        value: 2.56
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: A-9306-V2
+  title: Flat Warren truss against virtual work
+  kind: cross_check
+  source: All 79 bars of a truss of 20 bays with a load of 1 kN at midspan; the beam formula differs by less than
+    0.5 %.
+  inputs:
+    chords: two
+    span:
+      value: 10000.0
+      unit: mm
+    height:
+      value: 250.0
+      unit: mm
+    line_load:
+      value: 0.0
+      unit: kN/m
+    chord_area:
+      value: 300.0
+      unit: mm**2
+    chord_resistance:
+      value: 40.0
+      unit: kN
+    midpoint_load:
+      value: 1.0
+      unit: kN
+    brace_area:
+      value: 100.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 32.7958668
+        unit: mm
+        rel_tol: 0.005
+      chord_force:
+        value: 10.0
+        unit: kN
+        rel_tol: 1.0e-06
+      brace_force:
+        value: 0.707106781
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-9306-V3
+  title: Triangular truss with weak braces
+  kind: hand_calculation
+  source: 'One chord on one side: M/h = 12.5/0.3; braces in two leaning planes; I = 2/3·A·h².'
+  inputs:
+    chords: three
+    span:
+      value: 10000.0
+      unit: mm
+    height:
+      value: 300.0
+      unit: mm
+    line_load:
+      value: 1.0
+      unit: kN/m
+    chord_area:
+      value: 300.0
+      unit: mm**2
+    chord_resistance:
+      value: 40.0
+      unit: kN
+    width:
+      value: 350.0
+      unit: mm
+    brace_resistance:
+      value: 3.0
+      unit: kN
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      chord_force:
+        value: 41.6666667
+        unit: kN
+        rel_tol: 1.0e-06
+      brace_force:
+        value: 4.09310056
+        unit: kN
+        rel_tol: 1.0e-06
+      inertia:
+        value: 18000000.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.36436685
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9306-V4
+  title: Own weight, point load and deflection limit
+  kind: hand_calculation
+  source: q_max = 8·(40·0.8 − 10)/100 − 0.1 = 1.66 kN/m.
+  inputs:
+    chords: four
+    span:
+      value: 10000.0
+      unit: mm
+    height:
+      value: 400.0
+      unit: mm
+    line_load:
+      value: 0.5
+      unit: kN/m
+    chord_area:
+      value: 300.0
+      unit: mm**2
+    chord_resistance:
+      value: 40.0
+      unit: kN
+    own_weight:
+      value: 0.1
+      unit: kN/m
+    midpoint_load:
+      value: 4.0
+      unit: kN
+    deflection_ratio:
+      value: 100.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      even_load_of_chords:
+        value: 1.66
+        unit: kN/m
+        rel_tol: 1.0e-06
+      moment:
+        value: 17.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      chord_force:
+        value: 21.875
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-9306-B1
+  title: Even load that fills the chords
+  kind: boundary
+  source: 2.56 kN/m from the first case.
+  inputs:
+    chords: four
+    span:
+      value: 10000.0
+      unit: mm
+    height:
+      value: 400.0
+      unit: mm
+    line_load:
+      value: 2.56
+      unit: kN/m
+    chord_area:
+      value: 300.0
+      unit: mm**2
+    chord_resistance:
+      value: 40.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9306-R1
+  title: Triangle without its width
+  kind: reject
+  source: width is missing.
+  inputs:
+    chords: three
+    span:
+      value: 10000.0
+      unit: mm
+    height:
+      value: 400.0
+      unit: mm
+    line_load:
+      value: 0.5
+      unit: kN/m
+    chord_area:
+      value: 300.0
+      unit: mm**2
+    chord_resistance:
+      value: 40.0
+      unit: kN
+  expect_error: missing_input

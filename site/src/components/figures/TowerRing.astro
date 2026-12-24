@@ -1,0 +1,16 @@
+---
+/** Ring footing below a cooling tower, section and plan. Slots: q0, H, t0, zt, rs, r1, r2, p, th. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 394" role="img" aria-label="A cooling tower stands on sloping columns and a ring of concrete. The wind presses one side of the ring down.">
+  <Defs />
+  <rect x="10" y="190" width="420" height="56" fill="#efe6d5" /><path d="M10 190 H430" fill="none" stroke="#5c4a1e" stroke-width="2" /><rect x="66" y="176" width="60" height="26" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="314" y="176" width="60" height="26" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M100 176 L118 138 M92 176 L108 138 M340 176 L322 138 M348 176 L332 138" stroke="#14232b" stroke-width="3" />
+  <path d="M104 138 C140 90 150 60 138 24 H302 C290 60 300 90 336 138 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M70 206 V212 L122 214 V206 Z M318 206 V228 L370 238 V206 Z" fill="#f3ddd3" stroke="#b93a0a" stroke-width="1.5" />
+  {l.q0 && <g><line x1="96" y1="136" x2="96" y2="172" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="344" y1="136" x2="344" y2="172" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}{l.H && <line x1="58" y1="60" x2="134" y2="60" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}{l.t0 && <line x1="350" y1="184" x2="404" y2="184" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}
+  <path fill-rule="evenodd" d="M220 256 A64 64 0 1 0 220.1 256 Z M220 274 A46 46 0 1 1 219.9 274 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.rs && <g><path d="M220 26 V180" stroke-dasharray="8 3 2 3" /><line x1="222" y1="164" x2="342" y2="164" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.r1 && <g><line x1="220" y1="320" x2="265" y2="320" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.r2 && <g><path d="M220 320 L176 276" marker-end="url(#ah)" /></g>}{l.th && <g><path d="M175 306 L150 294 M175 334 L150 346" /></g>}{l.zt && <g><path d="M410 176 V190" /></g>}</g>
+  <g class="sym"><Sym s={l.rs} x={262} y={156} /><Sym s={l.r1} x={234} y={338} /><Sym s={l.r2} x={186} y={306} /><Sym s={l.th} x={116} y={324} /></g><g class="sym load"><Sym s={l.q0} x={66} y={130} /><Sym s={l.H} x={72} y={52} /><Sym s={l.t0} x={392} y={172} /><Sym s={l.p} x={330} y={256} /></g>
+</svg>

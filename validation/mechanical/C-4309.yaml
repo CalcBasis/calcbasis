@@ -1,0 +1,343 @@
+calculation: mechanical/C-4309
+cases:
+- id: C-4309-V1
+  title: Footing 3 by 3 m, 600 mm high
+  kind: cross_check
+  source: All five codes written again for a square footing and column; heights by root finding.
+  inputs:
+    dead_load:
+      value: 1000.0
+      unit: kN
+    imposed_load:
+      value: 600.0
+      unit: kN
+    width:
+      value: 3.0
+      unit: m
+    length:
+      value: 3.0
+      unit: m
+    column_length:
+      value: 500.0
+      unit: mm
+    column_width:
+      value: 500.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    steel_cover:
+      value: 60.0
+      unit: mm
+    concrete: C30
+    steel: '500'
+  expect:
+    warnings:
+    - shear_too_high
+    results:
+      load_gb:
+        value: 2200.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization_gb:
+        value: 70.6989275
+        unit: percent
+        rel_tol: 0.0001
+      steel_l_gb:
+        value: 2700.0
+        unit: mm**2
+        rel_tol: 0.0001
+      steel_b_gb:
+        value: 2700.0
+        unit: mm**2
+        rel_tol: 0.0001
+      height_gb:
+        value: 511.31483
+        unit: mm
+        rel_tol: 0.001
+      load_en:
+        value: 2250.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization_en:
+        value: 93.9651225
+        unit: percent
+        rel_tol: 0.0001
+      steel_l_en:
+        value: 2550.20503
+        unit: mm**2
+        rel_tol: 0.0001
+      steel_b_en:
+        value: 2550.20503
+        unit: mm**2
+        rel_tol: 0.0001
+      height_en:
+        value: 577.264828
+        unit: mm
+        rel_tol: 0.001
+      load_aci:
+        value: 2420.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization_aci:
+        value: 68.5297541
+        unit: percent
+        rel_tol: 0.0001
+      steel_l_aci:
+        value: 2680.68164
+        unit: mm**2
+        rel_tol: 0.0001
+      steel_b_aci:
+        value: 2680.68164
+        unit: mm**2
+        rel_tol: 0.0001
+      height_aci:
+        value: 486.887318
+        unit: mm
+        rel_tol: 0.001
+      load_is:
+        value: 2400.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization_is:
+        value: 113.148813
+        unit: percent
+        rel_tol: 0.0001
+      steel_l_is:
+        value: 2739.04957
+        unit: mm**2
+        rel_tol: 0.0001
+      steel_b_is:
+        value: 2739.04957
+        unit: mm**2
+        rel_tol: 0.0001
+      height_is:
+        value: 655.022679
+        unit: mm
+        rel_tol: 0.001
+      load_hk:
+        value: 2360.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization_hk:
+        value: 74.7512999
+        unit: percent
+        rel_tol: 0.0001
+      steel_l_hk:
+        value: 2754.06481
+        unit: mm**2
+        rel_tol: 0.0001
+      steel_b_hk:
+        value: 2754.06481
+        unit: mm**2
+        rel_tol: 0.0001
+      height_hk:
+        value: 529.230714
+        unit: mm
+        rel_tol: 0.001
+      highest_utilization:
+        value: 113.148813
+        unit: percent
+        rel_tol: 0.0001
+      lowest_utilization:
+        value: 68.5297541
+        unit: percent
+        rel_tol: 0.0001
+      largest_height:
+        value: 655.022679
+        unit: mm
+        rel_tol: 0.001
+      smallest_height:
+        value: 486.887318
+        unit: mm
+        rel_tol: 0.001
+- id: C-4309-V2
+  title: Thicker footing, C25 and bars of 400 MPa
+  kind: cross_check
+  source: The same formulas; the Hong Kong code has no bars of 400 MPa and is left out.
+  inputs:
+    dead_load:
+      value: 500.0
+      unit: kN
+    imposed_load:
+      value: 300.0
+      unit: kN
+    width:
+      value: 2.4
+      unit: m
+    length:
+      value: 2.4
+      unit: m
+    column_length:
+      value: 400.0
+      unit: mm
+    column_width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    steel_cover:
+      value: 60.0
+      unit: mm
+    concrete: C25
+    steel: '400'
+  expect:
+    warnings:
+    - no_result_hk
+    results:
+      load_gb:
+        value: 1100.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization_gb:
+        value: 37.7664696
+        unit: percent
+        rel_tol: 0.0001
+      steel_l_gb:
+        value: 2160.0
+        unit: mm**2
+        rel_tol: 0.0001
+      steel_b_gb:
+        value: 2160.0
+        unit: mm**2
+        rel_tol: 0.0001
+      load_en:
+        value: 1125.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization_en:
+        value: 52.1010914
+        unit: percent
+        rel_tol: 0.0001
+      steel_l_en:
+        value: 1862.05688
+        unit: mm**2
+        rel_tol: 0.0001
+      steel_b_en:
+        value: 1862.05688
+        unit: mm**2
+        rel_tol: 0.0001
+      load_aci:
+        value: 1210.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization_aci:
+        value: 39.9601582
+        unit: percent
+        rel_tol: 0.0001
+      steel_l_aci:
+        value: 2880.0
+        unit: mm**2
+        rel_tol: 0.0001
+      steel_b_aci:
+        value: 2880.0
+        unit: mm**2
+        rel_tol: 0.0001
+      load_is:
+        value: 1200.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization_is:
+        value: 60.9944216
+        unit: percent
+        rel_tol: 0.0001
+      steel_l_is:
+        value: 1728.0
+        unit: mm**2
+        rel_tol: 0.0001
+      steel_b_is:
+        value: 1728.0
+        unit: mm**2
+        rel_tol: 0.0001
+      highest_utilization:
+        value: 60.9944216
+        unit: percent
+        rel_tol: 0.0001
+      lowest_utilization:
+        value: 37.7664696
+        unit: percent
+        rel_tol: 0.0001
+- id: C-4309-B1
+  title: Rectangular footing
+  kind: boundary
+  source: 'Load factors by hand: 1.3·800 + 1.5·400 and so on.'
+  inputs:
+    dead_load:
+      value: 800.0
+      unit: kN
+    imposed_load:
+      value: 400.0
+      unit: kN
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 3.0
+      unit: m
+    column_length:
+      value: 600.0
+      unit: mm
+    column_width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 650.0
+      unit: mm
+    steel_cover:
+      value: 60.0
+      unit: mm
+    concrete: C30
+  expect:
+    results:
+      load_gb:
+        value: 1640.0
+        unit: kN
+        rel_tol: 1.0e-06
+      load_en:
+        value: 1680.0
+        unit: kN
+        rel_tol: 1.0e-06
+      load_aci:
+        value: 1800.0
+        unit: kN
+        rel_tol: 1.0e-06
+      load_is:
+        value: 1800.0
+        unit: kN
+        rel_tol: 1.0e-06
+      load_hk:
+        value: 1760.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-4309-R1
+  title: Column wider than the footing
+  kind: reject
+  source: c_1 = 2.5 m on 2 m.
+  inputs:
+    dead_load:
+      value: 800.0
+      unit: kN
+    imposed_load:
+      value: 400.0
+      unit: kN
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 2.0
+      unit: m
+    column_length:
+      value: 2500.0
+      unit: mm
+    column_width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 650.0
+      unit: mm
+    steel_cover:
+      value: 60.0
+      unit: mm
+    concrete: C30
+  expect_error: invalid_value

@@ -1,0 +1,211 @@
+calculation: mechanical/A-6109
+cases:
+- id: A-6109-V1
+  title: End plate with prying
+  kind: hand_calculation
+  source: M_w = 7200·100 N·mm = 0.72 kN·m, M_b = 7200·82 = 0.5904 kN·m; Q = (50·40 − 1440)/30 = 18.667 kN; bolt
+    (50 + 18.667)/2.
+  inputs:
+    force:
+      value: 50.0
+      unit: kN
+    thickness:
+      value: 12.0
+      unit: mm
+    web_distance:
+      value: 40.0
+      unit: mm
+    edge_distance:
+      value: 30.0
+      unit: mm
+    length:
+      value: 100.0
+      unit: mm
+    hole_diameter:
+      value: 18.0
+      unit: mm
+    proof_strength:
+      value: 220.0
+      unit: MPa
+    bolt_resistance:
+      value: 60.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      prying_force:
+        value: 18.6666667
+        unit: kN
+        rel_tol: 1.0e-06
+      bolt_force:
+        value: 34.3333333
+        unit: kN
+        rel_tol: 1.0e-06
+      plate_resistance:
+        value: 65.52
+        unit: kN
+        rel_tol: 1.0e-06
+      force_without_prying:
+        value: 36.0
+        unit: kN
+        rel_tol: 1.0e-06
+      thickness_without_prying:
+        value: 14.1421356
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-6109-V2
+  title: At the resistance the moment at the bolts is just reached
+  kind: cross_check
+  source: 'At F_1 the prying force times its lever arm equals M_b on each side: Q = 2·590.4/30.'
+  inputs:
+    force:
+      value: 65.52
+      unit: kN
+    thickness:
+      value: 12.0
+      unit: mm
+    web_distance:
+      value: 40.0
+      unit: mm
+    edge_distance:
+      value: 30.0
+      unit: mm
+    length:
+      value: 100.0
+      unit: mm
+    hole_diameter:
+      value: 18.0
+      unit: mm
+    proof_strength:
+      value: 220.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      prying_force:
+        value: 39.36
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6109-V3
+  title: Weld at the web, wide plate, weak bolts
+  kind: hand_calculation
+  source: 'ρ = 0.5: M_w = 0.36 kN·m; n = 1.25·40 = 50; Q = (40·40 − 720)/50 = 17.6 kN; 28.8 kN on bolts for 25 kN.'
+  inputs:
+    force:
+      value: 40.0
+      unit: kN
+    thickness:
+      value: 12.0
+      unit: mm
+    web_distance:
+      value: 40.0
+      unit: mm
+    edge_distance:
+      value: 80.0
+      unit: mm
+    length:
+      value: 100.0
+      unit: mm
+    hole_diameter:
+      value: 18.0
+      unit: mm
+    proof_strength:
+      value: 220.0
+      unit: MPa
+    haz_factor:
+      value: 0.5
+      unit: '1'
+    bolt_resistance:
+      value: 25.0
+      unit: kN
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      lever:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+      prying_force:
+        value: 17.6
+        unit: kN
+        rel_tol: 1.0e-06
+      bolt_force:
+        value: 28.8
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.152
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6109-B1
+  title: Largest force without prying
+  kind: boundary
+  source: 36 kN.
+  inputs:
+    force:
+      value: 36.0
+      unit: kN
+    thickness:
+      value: 12.0
+      unit: mm
+    web_distance:
+      value: 40.0
+      unit: mm
+    edge_distance:
+      value: 30.0
+      unit: mm
+    length:
+      value: 100.0
+      unit: mm
+    hole_diameter:
+      value: 18.0
+      unit: mm
+    proof_strength:
+      value: 220.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      prying_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      thickness_without_prying:
+        value: 12.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-6109-R1
+  title: Holes wider than the T-stub
+  kind: reject
+  source: Two holes of 60 mm on each side in 100 mm.
+  inputs:
+    force:
+      value: 10.0
+      unit: kN
+    thickness:
+      value: 12.0
+      unit: mm
+    web_distance:
+      value: 40.0
+      unit: mm
+    edge_distance:
+      value: 30.0
+      unit: mm
+    length:
+      value: 100.0
+      unit: mm
+    hole_diameter:
+      value: 60.0
+      unit: mm
+    proof_strength:
+      value: 220.0
+      unit: MPa
+    bolts:
+      value: 4
+      unit: '1'
+  expect_error: invalid_value

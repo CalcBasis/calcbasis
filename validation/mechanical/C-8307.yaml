@@ -1,0 +1,292 @@
+calculation: mechanical/C-8307
+cases:
+- id: C-8307-V1
+  title: Start with a vertical pulse only
+  kind: hand_calculation
+  source: f = √(1.2e6/300)/2π = 10.07 Hz; the shock factor by separate time steps with a Runge-Kutta method; 0.6·200/1.2e6
+    m·η.
+  inputs:
+    stage: start
+    vertical_force:
+      value: 200.0
+      unit: kN
+    vertical_stiffness:
+      value: 1200000.0
+      unit: kN/m
+    mass:
+      value: 300.0
+      unit: t
+    pulse_shape: half_sine
+    pulse_time:
+      value: 0.05
+      unit: s
+    vertical_damping:
+      value: 0.2
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      vertical_frequency:
+        value: 10.0658424
+        unit: Hz
+        rel_tol: 1.0e-06
+      vertical_shock_factor:
+        value: 1.19346593
+        unit: '1'
+        rel_tol: 1.0e-05
+      vertical_displacement:
+        value: 119.346593
+        unit: um
+        rel_tol: 1.0e-05
+- id: C-8307-V2
+  title: Start with horizontal force, moment and offset
+  kind: hand_calculation
+  source: The two shapes from the eigenvalues of the 2 by 2 stiffness and mass matrices about the centre of gravity,
+    each with its share of the load and its own shock factor from time steps.
+  inputs:
+    stage: start
+    vertical_force:
+      value: 200.0
+      unit: kN
+    vertical_stiffness:
+      value: 1200000.0
+      unit: kN/m
+    mass:
+      value: 300.0
+      unit: t
+    pulse_time:
+      value: 0.04
+      unit: s
+    vertical_damping:
+      value: 0.2
+      unit: '1'
+    horizontal_force:
+      value: 60.0
+      unit: kN
+    force_height:
+      value: 2.0
+      unit: m
+    rocking_moment:
+      value: 50.0
+      unit: kN*m
+    load_offset:
+      value: 0.3
+      unit: m
+    sway_stiffness:
+      value: 900000.0
+      unit: kN/m
+    rocking_stiffness:
+      value: 6000000.0
+      unit: kN*m
+    rocking_inertia:
+      value: 900.0
+      unit: t*m**2
+    height_above:
+      value: 1.5
+      unit: m
+    height_below:
+      value: 1.2
+      unit: m
+    edge_distance:
+      value: 2.5
+      unit: m
+    first_damping:
+      value: 0.15
+      unit: '1'
+    second_damping:
+      value: 0.25
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      first_frequency:
+        value: 7.56780006
+        unit: Hz
+        rel_tol: 1.0e-06
+      second_frequency:
+        value: 14.9687526
+        unit: Hz
+        rel_tol: 1.0e-06
+      first_center:
+        value: 4.87139551
+        unit: m
+        rel_tol: 1.0e-06
+      second_center:
+        value: 0.615839956
+        unit: m
+        rel_tol: 1.0e-06
+      first_shock_factor:
+        value: 1.31306221
+        unit: '1'
+        rel_tol: 1.0e-05
+      first_angle:
+        value: 0.0399073834
+        unit: mrad
+        rel_tol: 1.0e-05
+      second_angle:
+        value: 0.0410300545
+        unit: mrad
+        rel_tol: 1.0e-05
+      edge_displacement:
+        value: 347.000023
+        unit: um
+        rel_tol: 1.0e-05
+      horizontal_displacement:
+        value: 290.542858
+        unit: um
+        rel_tol: 1.0e-05
+- id: C-8307-V3
+  title: Forging stroke of a 40 MN press
+  kind: hand_calculation
+  source: 'ω_z² = 4000, ω_m² = 6·10⁷/200 = 300,000: 1.2·(40000/1.2·10⁶)·4000/296,000 m.'
+  inputs:
+    stage: forging
+    nominal_force:
+      value: 40000.0
+      unit: kN
+    vertical_stiffness:
+      value: 1200000.0
+      unit: kN/m
+    mass:
+      value: 300.0
+      unit: t
+    column_stiffness:
+      value: 60000000.0
+      unit: kN/m
+    upper_mass:
+      value: 200.0
+      unit: t
+  expect:
+    no_warnings: true
+    results:
+      vertical_displacement:
+        value: 540.540541
+        unit: um
+        rel_tol: 1.0e-06
+      frame_frequency:
+        value: 87.1727525
+        unit: Hz
+        rel_tol: 1.0e-06
+- id: C-8307-V4
+  title: Screw press
+  kind: hand_calculation
+  source: ω = √(8·10⁶/1000) = 89.4 rad/s; the factor by time steps; 0.6·500/8·10⁶·η rad.
+  inputs:
+    stage: screw
+    twist_moment:
+      value: 500.0
+      unit: kN*m
+    twist_stiffness:
+      value: 8000000.0
+      unit: kN*m
+    twist_inertia:
+      value: 1000.0
+      unit: t*m**2
+    pulse_shape: triangle
+    pulse_time:
+      value: 0.03
+      unit: s
+    twist_damping:
+      value: 0.1
+      unit: '1'
+    edge_distance:
+      value: 3.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      twist_frequency:
+        value: 14.2352509
+        unit: Hz
+        rel_tol: 1.0e-06
+      twist_shock_factor:
+        value: 0.993889918
+        unit: '1'
+        rel_tol: 1.0e-05
+      twist_angle:
+        value: 0.0372708719
+        unit: mrad
+        rel_tol: 1.0e-05
+      corner_displacement:
+        value: 111.812616
+        unit: um
+        rel_tol: 1.0e-05
+- id: C-8307-B1
+  title: Long steady push without damping
+  kind: boundary
+  source: A sudden steady force moves an undamped foundation twice as far.
+  inputs:
+    stage: start
+    vertical_force:
+      value: 100.0
+      unit: kN
+    vertical_stiffness:
+      value: 1200000.0
+      unit: kN/m
+    mass:
+      value: 300.0
+      unit: t
+    pulse_time:
+      value: 1.0
+      unit: s
+    vertical_damping:
+      value: 0.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      vertical_shock_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      vertical_displacement:
+        value: 100.0
+        unit: um
+        rel_tol: 1.0e-05
+- id: C-8307-R1
+  title: Horizontal force without the stiffness
+  kind: reject
+  source: The coupled movement needs more data.
+  inputs:
+    stage: start
+    vertical_force:
+      value: 200.0
+      unit: kN
+    vertical_stiffness:
+      value: 1200000.0
+      unit: kN/m
+    mass:
+      value: 300.0
+      unit: t
+    pulse_time:
+      value: 0.05
+      unit: s
+    vertical_damping:
+      value: 0.2
+      unit: '1'
+    horizontal_force:
+      value: 50.0
+      unit: kN
+  expect_error: missing_input
+- id: C-8307-R2
+  title: Frame softer than the foundation
+  kind: reject
+  source: ω_m² = 1000 is below ω_z² = 4000.
+  inputs:
+    stage: forging
+    nominal_force:
+      value: 40000.0
+      unit: kN
+    vertical_stiffness:
+      value: 1200000.0
+      unit: kN/m
+    mass:
+      value: 300.0
+      unit: t
+    column_stiffness:
+      value: 200000.0
+      unit: kN/m
+    upper_mass:
+      value: 200.0
+      unit: t
+  expect_error: out_of_scope

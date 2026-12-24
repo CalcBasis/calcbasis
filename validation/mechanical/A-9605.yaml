@@ -1,0 +1,234 @@
+calculation: mechanical/A-9605
+cases:
+- id: A-9605-V1
+  title: Even load
+  kind: hand_calculation
+  source: '0.15 N/mm per bar: M = 0.15·1200²/8 = 27000 N·mm, 18 MPa; w = 5·0.15·1200⁴/(384·70000·30000) = 1.9286
+    mm; limit 6 mm.'
+  inputs:
+    span:
+      value: 1200.0
+      unit: mm
+    pitch:
+      value: 30.0
+      unit: mm
+    bar_modulus:
+      value: 1500.0
+      unit: mm**3
+    bar_inertia:
+      value: 30000.0
+      unit: mm**4
+    even_load:
+      value: 5.0
+      unit: kPa
+    design_strength:
+      value: 100.0
+      unit: MPa
+    deflection_ratio:
+      value: 200.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 18.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      deflection:
+        value: 1.92857143
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection_utilization:
+        value: 0.321428571
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_utilization:
+        value: 0.18
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_even_load:
+        value: 15.5555556
+        unit: kPa
+        rel_tol: 1.0e-06
+      largest_span:
+        value: 1751.80766
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-9605-V2
+  title: Even load and a wheel
+  kind: hand_calculation
+  source: b_P/s = 100/30 → 3 bars; 1.5 kN gives 500 N per bar; largest span by root finding.
+  inputs:
+    span:
+      value: 1200.0
+      unit: mm
+    pitch:
+      value: 30.0
+      unit: mm
+    bar_modulus:
+      value: 1500.0
+      unit: mm**3
+    bar_inertia:
+      value: 30000.0
+      unit: mm**4
+    even_load:
+      value: 5.0
+      unit: kPa
+    point_load:
+      value: 1.5
+      unit: kN
+    load_width:
+      value: 100.0
+      unit: mm
+    design_strength:
+      value: 100.0
+      unit: MPa
+    load_factor:
+      value: 1.5
+      unit: '1'
+    deflection_ratio:
+      value: 200.0
+      unit: '1'
+    deflection_limit:
+      value: 5.0
+      unit: mm
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      bars_loaded:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress:
+        value: 177.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      deflection:
+        value: 10.5
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_span:
+        value: 721.841687
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-9605-V3
+  title: Strength alone
+  kind: hand_calculation
+  source: 'Without a deflection limit: L_max = √(8·100·1500/0.15) = 2828.4 mm; q_max = 8·100·1500/(1200²·30) MPa.'
+  inputs:
+    span:
+      value: 1200.0
+      unit: mm
+    pitch:
+      value: 30.0
+      unit: mm
+    bar_modulus:
+      value: 1500.0
+      unit: mm**3
+    bar_inertia:
+      value: 30000.0
+      unit: mm**4
+    even_load:
+      value: 5.0
+      unit: kPa
+    design_strength:
+      value: 100.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      largest_span:
+        value: 2828.42712
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_even_load:
+        value: 27.7777778
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: A-9605-B1
+  title: Load narrower than the bar spacing
+  kind: boundary
+  source: One bar carries everything.
+  inputs:
+    span:
+      value: 1200.0
+      unit: mm
+    pitch:
+      value: 30.0
+      unit: mm
+    bar_modulus:
+      value: 1500.0
+      unit: mm**3
+    bar_inertia:
+      value: 30000.0
+      unit: mm**4
+    point_load:
+      value: 0.2
+      unit: kN
+    load_width:
+      value: 20.0
+      unit: mm
+    design_strength:
+      value: 100.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      bars_loaded:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress:
+        value: 40.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      largest_span:
+        value: 3000.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-9605-R1
+  title: No load
+  kind: reject
+  source: Both loads are zero.
+  inputs:
+    span:
+      value: 1200.0
+      unit: mm
+    pitch:
+      value: 30.0
+      unit: mm
+    bar_modulus:
+      value: 1500.0
+      unit: mm**3
+    bar_inertia:
+      value: 30000.0
+      unit: mm**4
+    design_strength:
+      value: 100.0
+      unit: MPa
+  expect_error: invalid_value
+- id: A-9605-R2
+  title: Single load without its width
+  kind: reject
+  source: load_width is missing.
+  inputs:
+    span:
+      value: 1200.0
+      unit: mm
+    pitch:
+      value: 30.0
+      unit: mm
+    bar_modulus:
+      value: 1500.0
+      unit: mm**3
+    bar_inertia:
+      value: 30000.0
+      unit: mm**4
+    point_load:
+      value: 1.0
+      unit: kN
+    design_strength:
+      value: 100.0
+      unit: MPa
+  expect_error: missing_input

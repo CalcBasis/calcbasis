@@ -1,0 +1,13 @@
+---
+/** Pit with two slopes and a bench, section. Slots: H, a0, c, z1, z2, e, k1, at, Vf. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 318" role="img" aria-label="A pit has sloping sides with a flat bench half way up. The foundation stands at the bottom.">
+  <Defs />
+  <path d="M10 60 H50 L100 140 H130 L170 250 H290 L330 140 H360 L410 60 H434 V300 H10 Z" fill="#efe6d5" /><path d="M10 60 H50 L100 140 H130 L170 250 H290 L330 140 H360 L410 60 H434" fill="none" stroke="#5c4a1e" stroke-width="2" /><rect x="194" y="206" width="72" height="44" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.at && <g><path d="M50 56 V26 M410 56 V26" /><line x1="52" y1="34" x2="408" y2="34" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.a0 && <g><path d="M170 254 V290 M290 254 V290" /><line x1="172" y1="282" x2="288" y2="282" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.c && <g><path d="M160 228 H170" /><path d="M170 228 H192" marker-end="url(#ah)" /></g>}{l.H && <g><path d="M54 60 H284" stroke-dasharray="3 3" /><line x1="278" y1="62" x2="278" y2="248" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.z && <g><path d="M126 250 H166 M80 140 H96" /><line x1="88" y1="142" x2="88" y2="248" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M80 250 H126" /></g>}{l.e && <g><path d="M100 136 V112 M130 136 V112" /><line x1="102" y1="120" x2="128" y2="120" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.k && <g><path d="M300 222 V186 H313" /><path d="M300 222 L313 186" stroke="none" /></g>}</g>
+  <g class="sym"><Sym s={l.at} x={220} y={24} /><Sym s={l.a0} x={230} y={304} /><Sym s={l.c} x={150} y={222} /><Sym s={l.H} x={256} y={136} /><Sym s={l.z} x={70} y={200} /><Sym s={l.e} x={115} y={106} /><Sym s={l.k} x={298} y={178} /></g><g class="sym load"><Sym s={l.Vf} x={230} y={232} /></g>
+</svg>

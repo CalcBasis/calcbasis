@@ -1,0 +1,142 @@
+calculation: mechanical/A-2503
+cases:
+- id: A-2503-V1
+  title: Two angles with packing plates
+  kind: hand_calculation
+  source: 15·9.8 = 147 mm; 2000/147 = 13.6, so 14 spaces of 142.857 mm.
+  inputs:
+    arrangement: side_by_side
+    minimum_radius:
+      value: 9.8
+      unit: mm
+    length:
+      value: 2000.0
+      unit: mm
+    spacing:
+      value: 140.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      spacing_limit:
+        value: 147.0
+        unit: mm
+        rel_tol: 1.0e-06
+      spaces_needed:
+        value: 14.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      even_spacing:
+        value: 142.857143
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.952380952
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2503-V2
+  title: Star of unequal angles
+  kind: hand_calculation
+  source: 70·12 = 840 mm; 4 spaces of 750 mm; i_y = 0.87·30 = 26.1 mm.
+  inputs:
+    arrangement: star
+    minimum_radius:
+      value: 12.0
+      unit: mm
+    length:
+      value: 3000.0
+      unit: mm
+    spacing:
+      value: 750.0
+      unit: mm
+    radius_0:
+      value: 30.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      spacing_limit:
+        value: 840.0
+        unit: mm
+        rel_tol: 1.0e-06
+      spaces_needed:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      even_spacing:
+        value: 750.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.892857143
+        unit: '1'
+        rel_tol: 1.0e-06
+      radius_y:
+        value: 26.1
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-2503-V3
+  title: Connections too far apart
+  kind: hand_calculation
+  source: 300/150 = 2.
+  inputs:
+    arrangement: side_by_side
+    minimum_radius:
+      value: 10.0
+      unit: mm
+    length:
+      value: 1500.0
+      unit: mm
+    spacing:
+      value: 300.0
+      unit: mm
+  expect:
+    warnings:
+    - spacing_too_large
+    results:
+      utilization:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2503-B1
+  title: Length equal to a whole number of spaces
+  kind: boundary
+  source: 1500/150 = 10 exactly.
+  inputs:
+    arrangement: side_by_side
+    minimum_radius:
+      value: 10.0
+      unit: mm
+    length:
+      value: 1500.0
+      unit: mm
+    spacing:
+      value: 150.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      spaces_needed:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2503-R1
+  title: Star radius for parts side by side
+  kind: reject
+  source: radius_0 has no use here.
+  inputs:
+    arrangement: side_by_side
+    minimum_radius:
+      value: 10.0
+      unit: mm
+    length:
+      value: 1500.0
+      unit: mm
+    radius_0:
+      value: 30.0
+      unit: mm
+  expect_error: invalid_value

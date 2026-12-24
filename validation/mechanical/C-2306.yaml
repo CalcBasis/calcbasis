@@ -1,0 +1,218 @@
+calculation: mechanical/C-2306
+cases:
+- id: C-2306-V1
+  title: Sound sandstone below water
+  kind: published
+  source: 'IS 12070:1987, Table 2: 250 t/m², times 3/4.'
+  inputs:
+    method: rock_kind
+    rock_kind: sedimentary
+    condition_factor:
+      value: 0.75
+      unit: '1'
+    pressure:
+      value: 1500.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      base_pressure:
+        value: 2451.6625
+        unit: kPa
+        rel_tol: 1.0e-06
+      safe_pressure:
+        value: 1838.74687
+        unit: kPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 81.577297
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-2306-V2
+  title: Fair rock by the RMR
+  kind: published
+  source: 'IS 12070:1987 with Amendment 1, Table 3: RMR 41 gives 141 t/m².'
+  inputs:
+    method: rmr
+    rmr:
+      value: 41.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      safe_pressure:
+        value: 1382.73765
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-2306-V3
+  title: Cores with joints
+  kind: hand_calculation
+  source: 'S = 1 m, δ = 5 mm, B = 2 m: N_j = 3.5/(10·√2.5).'
+  inputs:
+    method: core_strength
+    core_strength:
+      value: 30.0
+      unit: MPa
+    joint_spacing:
+      value: 1.0
+      unit: m
+    joint_opening:
+      value: 5.0
+      unit: mm
+    width:
+      value: 2.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      joint_factor:
+        value: 0.221359436
+        unit: '1'
+        rel_tol: 1.0e-06
+      safe_pressure:
+        value: 6640.78309
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-2306-V4
+  title: Pressuremeter in weathered rock
+  kind: hand_calculation
+  source: 'R = 1.693 m, D_f/R = 1.77: K_d between 2.0 and 3.6.'
+  inputs:
+    method: pressuremeter
+    limit_pressure:
+      value: 5000.0
+      unit: kPa
+    depth:
+      value: 3.0
+      unit: m
+    width:
+      value: 3.0
+      unit: m
+    unit_weight:
+      value: 22.0
+      unit: kN/m**3
+  expect:
+    no_warnings: true
+    results:
+      depth_factor:
+        value: 2.41197539
+        unit: '1'
+        rel_tol: 1.0e-06
+      safe_pressure:
+        value: 3988.89552
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-2306-B1
+  title: Rock mass rating of 100
+  kind: boundary
+  source: 600 t/m².
+  inputs:
+    method: rmr
+    rmr:
+      value: 100.0
+      unit: '1'
+    pressure:
+      value: 6000.0
+      unit: kPa
+  expect:
+    warnings:
+    - pressure_too_high
+    results:
+      safe_pressure:
+        value: 5883.99
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-2306-B2
+  title: Tight joints far apart
+  kind: boundary
+  source: The formula gives 0.5, the table 0.4.
+  inputs:
+    method: core_strength
+    core_strength:
+      value: 10.0
+      unit: MPa
+    joint_spacing:
+      value: 4.0
+      unit: m
+    joint_opening:
+      value: 0.0
+      unit: mm
+    width:
+      value: 2.0
+      unit: m
+  expect:
+    warnings:
+    - above_table
+    results:
+      joint_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      safe_pressure:
+        value: 4000.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-2306-B3
+  title: Load at the surface
+  kind: boundary
+  source: K_d = 0.8.
+  inputs:
+    method: pressuremeter
+    limit_pressure:
+      value: 3000.0
+      unit: kPa
+    depth:
+      value: 0.0
+      unit: m
+    width:
+      value: 3.0
+      unit: m
+    unit_weight:
+      value: 22.0
+      unit: kN/m**3
+  expect:
+    no_warnings: true
+    results:
+      safe_pressure:
+        value: 800.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-2306-R1
+  title: Broken rock
+  kind: reject
+  source: Joints 0.2 m apart.
+  inputs:
+    method: core_strength
+    core_strength:
+      value: 30.0
+      unit: MPa
+    joint_spacing:
+      value: 0.2
+      unit: m
+    joint_opening:
+      value: 5.0
+      unit: mm
+    width:
+      value: 2.0
+      unit: m
+  expect_error: out_of_scope
+- id: C-2306-R2
+  title: RMR with a second factor
+  kind: reject
+  source: The rating already holds the water.
+  inputs:
+    method: rmr
+    rmr:
+      value: 50.0
+      unit: '1'
+    condition_factor:
+      value: 0.75
+      unit: '1'
+  expect_error: invalid_value
+- id: C-2306-R3
+  title: No rating
+  kind: reject
+  source: rmr is needed.
+  inputs:
+    method: rmr
+  expect_error: missing_input

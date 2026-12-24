@@ -1,0 +1,221 @@
+calculation: mechanical/C-3304
+cases:
+- id: C-3304-V1
+  title: Concrete frame on plastic clay
+  kind: hand_calculation
+  source: 'Table 1: 75 mm and 1/666. 8 mm over 6 m is 1/750.'
+  inputs:
+    code: is1904
+    structure: reinforced_concrete
+    ground: plastic_clay
+    foundation: isolated
+    settlement:
+      value: 45.0
+      unit: mm
+    difference:
+      value: 8.0
+      unit: mm
+    distance:
+      value: 6.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      allowed_settlement:
+        value: 75.0
+        unit: mm
+        rel_tol: 1.0e-06
+      distortion:
+        value: 0.00133333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.888
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_difference:
+        value: 9.00900901
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-3304-V2
+  title: Load bearing wall
+  kind: hand_calculation
+  source: 'L/H = 4.5, half way: 1/3333. 2 mm over 13.5 m.'
+  inputs:
+    code: is1904
+    structure: bearing_wall
+    ground: sand_or_hard_clay
+    foundation: isolated
+    settlement:
+      value: 20.0
+      unit: mm
+    difference:
+      value: 2.0
+      unit: mm
+    distance:
+      value: 13.5
+      unit: m
+    wall_height:
+      value: 3.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      allowed_distortion:
+        value: 0.0003
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.49382716
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-3304-V3
+  title: Hong Kong
+  kind: hand_calculation
+  source: 30 mm and 1:500.
+  inputs:
+    code: hong_kong
+    settlement:
+      value: 24.0
+      unit: mm
+    difference:
+      value: 6.0
+      unit: mm
+    distance:
+      value: 8.0
+      unit: m
+    wind_rotation:
+      value: 0.001
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_difference:
+        value: 16.0
+        unit: mm
+        rel_tol: 1.0e-06
+      wind_utilization:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-3304-B1
+  title: Raft just at the limit
+  kind: boundary
+  source: 125 mm for a frame with panel walls on plastic clay.
+  inputs:
+    code: is1904
+    structure: frame_with_panel_walls
+    ground: plastic_clay
+    foundation: raft
+    settlement:
+      value: 125.0
+      unit: mm
+    difference:
+      value: 20.0
+      unit: mm
+    distance:
+      value: 8.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_distortion:
+        value: 0.00333333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-3304-B2
+  title: Everything too large
+  kind: boundary
+  source: Hong Kong limits passed in all checks.
+  inputs:
+    code: hong_kong
+    settlement:
+      value: 40.0
+      unit: mm
+    difference:
+      value: 30.0
+      unit: mm
+    distance:
+      value: 8.0
+      unit: m
+    wind_rotation:
+      value: 0.003
+      unit: '1'
+  expect:
+    warnings:
+    - settlement_too_large
+    - distortion_too_large
+    - wind_rotation_too_large
+    results:
+      utilization:
+        value: 1.875
+        unit: '1'
+        rel_tol: 1.0e-06
+      wind_utilization:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-3304-R1
+  title: Bearing wall on a raft
+  kind: reject
+  source: The table has no value.
+  inputs:
+    code: is1904
+    structure: bearing_wall
+    ground: plastic_clay
+    foundation: raft
+    settlement:
+      value: 20.0
+      unit: mm
+    difference:
+      value: 2.0
+      unit: mm
+    distance:
+      value: 12.0
+      unit: m
+    wall_height:
+      value: 3.0
+      unit: m
+  expect_error: out_of_scope
+- id: C-3304-R2
+  title: Difference above the settlement
+  kind: reject
+  source: Not possible.
+  inputs:
+    code: hong_kong
+    settlement:
+      value: 20.0
+      unit: mm
+    difference:
+      value: 30.0
+      unit: mm
+    distance:
+      value: 12.0
+      unit: m
+  expect_error: invalid_value
+- id: C-3304-R3
+  title: No ground given
+  kind: reject
+  source: IS 1904 needs it.
+  inputs:
+    code: is1904
+    structure: steel
+    foundation: isolated
+    settlement:
+      value: 20.0
+      unit: mm
+    difference:
+      value: 2.0
+      unit: mm
+    distance:
+      value: 12.0
+      unit: m
+  expect_error: missing_input

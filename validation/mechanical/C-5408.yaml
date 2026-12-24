@@ -1,0 +1,208 @@
+calculation: mechanical/C-5408
+cases:
+- id: C-5408-V1
+  title: Cable trench 1.2 by 1.2 m, walls free
+  kind: hand_calculation
+  source: 'H = 1.2 + 0.075 m; M_w = 0.5·(10·H²/2 + 18·H³/6); floor: (9 + 6)/1.5 = 10 kPa on 1.35 m.'
+  inputs:
+    inner_width:
+      value: 1.2
+      unit: m
+    inner_depth:
+      value: 1.2
+      unit: m
+    wall_thickness:
+      value: 150.0
+      unit: mm
+    floor_thickness:
+      value: 150.0
+      unit: mm
+    unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    surcharge:
+      value: 10.0
+      unit: kPa
+    cover_load:
+      value: 6.0
+      unit: kN/m
+    steel_strength:
+      value: 360.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      wall_moment:
+        value: 7.17307031
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      wall_shear:
+        value: 13.6903125
+        unit: kN/m
+        rel_tol: 1.0e-06
+      floor_top_moment:
+        value: 2.278125
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      floor_net_moment:
+        value: -4.89494531
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      soil_pressure:
+        value: 13.75
+        unit: kPa
+        rel_tol: 1.0e-06
+      wall_steel:
+        value: 201.264599
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      floor_steel:
+        value: 201.264599
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      prop_force:
+        value: 0.0
+        unit: kN/m
+        abs_tol: 1.0e-09
+- id: C-5408-V2
+  title: Pipe trench with a cover that props the walls, ground water
+  kind: cross_check
+  source: Deflection of a cantilever at its tip, summed over 20000 strips, set to zero by the prop. F_f = weight
+    over 9.81·2.5·1.5.
+  inputs:
+    inner_width:
+      value: 2.0
+      unit: m
+    inner_depth:
+      value: 2.0
+      unit: m
+    wall_thickness:
+      value: 250.0
+      unit: mm
+    floor_thickness:
+      value: 200.0
+      unit: mm
+    top: propped
+    top_depth:
+      value: 0.5
+      unit: m
+    unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    surcharge:
+      value: 5.0
+      unit: kPa
+    water_height:
+      value: 1.5
+      unit: m
+    cover_weight:
+      value: 8.0
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      prop_force:
+        value: 9.9442286
+        unit: kN/m
+        rel_tol: 1.0e-05
+      wall_shear:
+        value: 29.4060299
+        unit: kN/m
+        rel_tol: 1.0e-05
+      wall_moment:
+        value: 10.6860739
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      wall_field_moment:
+        value: 5.01505796
+        unit: kN*m/m
+        rel_tol: 0.0001
+      flotation_safety:
+        value: 1.23725567
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-5408-B1
+  title: Trench that just floats
+  kind: boundary
+  source: '25·(0.6 + 0.4)·… : weight 25 kN/m, uplift 9.80665·2·h_w.'
+  inputs:
+    inner_width:
+      value: 1.6
+      unit: m
+    inner_depth:
+      value: 1.5
+      unit: m
+    wall_thickness:
+      value: 200.0
+      unit: mm
+    floor_thickness:
+      value: 200.0
+      unit: mm
+    unit_weight:
+      value: 20.0
+      unit: kN/m**3
+    water_height:
+      value: 1.27464526622
+      unit: m
+    earth_factor:
+      value: 0.5
+      unit: '1'
+  expect:
+    warnings:
+    - floats
+    results:
+      flotation_safety:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-5408-R1
+  title: Water above the ground
+  kind: reject
+  source: 2 m of water at a trench of 1.4 m.
+  inputs:
+    inner_width:
+      value: 1.0
+      unit: m
+    inner_depth:
+      value: 1.2
+      unit: m
+    wall_thickness:
+      value: 200.0
+      unit: mm
+    floor_thickness:
+      value: 200.0
+      unit: mm
+    unit_weight:
+      value: 20.0
+      unit: kN/m**3
+    water_height:
+      value: 2.0
+      unit: m
+  expect_error: invalid_value
+- id: C-5408-R2
+  title: Bars outside the wall
+  kind: reject
+  source: a_s = 160 mm in a wall of 150 mm.
+  inputs:
+    inner_width:
+      value: 1.0
+      unit: m
+    inner_depth:
+      value: 1.2
+      unit: m
+    wall_thickness:
+      value: 150.0
+      unit: mm
+    floor_thickness:
+      value: 200.0
+      unit: mm
+    unit_weight:
+      value: 20.0
+      unit: kN/m**3
+    steel_strength:
+      value: 360.0
+      unit: MPa
+    bar_edge:
+      value: 160.0
+      unit: mm
+  expect_error: invalid_value

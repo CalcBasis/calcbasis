@@ -1,0 +1,401 @@
+calculation: mechanical/A-7107
+cases:
+- id: A-7107-V1
+  title: Stresses at the table points
+  kind: published
+  source: 'Table 41, class 3, R = 0: 79, 68, 62, 56, 53 N/mm² belong to 1e5, 6e5, 2e6, 1e7 and 1e8 cycles; a tenth
+    of each life gives 0.5.'
+  inputs:
+    groups:
+    - cycles:
+        value: 10000.0
+        unit: '1'
+      group_stress:
+        value: 79.0
+        unit: MPa
+      stress_first:
+        value: 79.0
+        unit: MPa
+      stress_middle:
+        value: 62.0
+        unit: MPa
+      stress_600k:
+        value: 68.0
+        unit: MPa
+      stress_10m:
+        value: 56.0
+        unit: MPa
+      stress_100m:
+        value: 53.0
+        unit: MPa
+      ignore_stress:
+        value: 0.0
+        unit: MPa
+    - cycles:
+        value: 60000.0
+        unit: '1'
+      group_stress:
+        value: 68.0
+        unit: MPa
+      stress_first:
+        value: 79.0
+        unit: MPa
+      stress_middle:
+        value: 62.0
+        unit: MPa
+      stress_600k:
+        value: 68.0
+        unit: MPa
+      stress_10m:
+        value: 56.0
+        unit: MPa
+      stress_100m:
+        value: 53.0
+        unit: MPa
+      ignore_stress:
+        value: 0.0
+        unit: MPa
+    - cycles:
+        value: 200000.0
+        unit: '1'
+      group_stress:
+        value: 62.0
+        unit: MPa
+      stress_first:
+        value: 79.0
+        unit: MPa
+      stress_middle:
+        value: 62.0
+        unit: MPa
+      stress_600k:
+        value: 68.0
+        unit: MPa
+      stress_10m:
+        value: 56.0
+        unit: MPa
+      stress_100m:
+        value: 53.0
+        unit: MPa
+      ignore_stress:
+        value: 0.0
+        unit: MPa
+    - cycles:
+        value: 1000000.0
+        unit: '1'
+      group_stress:
+        value: 56.0
+        unit: MPa
+      stress_first:
+        value: 79.0
+        unit: MPa
+      stress_middle:
+        value: 62.0
+        unit: MPa
+      stress_600k:
+        value: 68.0
+        unit: MPa
+      stress_10m:
+        value: 56.0
+        unit: MPa
+      stress_100m:
+        value: 53.0
+        unit: MPa
+      ignore_stress:
+        value: 0.0
+        unit: MPa
+    - cycles:
+        value: 10000000.0
+        unit: '1'
+      group_stress:
+        value: 53.0
+        unit: MPa
+      stress_first:
+        value: 79.0
+        unit: MPa
+      stress_middle:
+        value: 62.0
+        unit: MPa
+      stress_600k:
+        value: 68.0
+        unit: MPa
+      stress_10m:
+        value: 56.0
+        unit: MPa
+      stress_100m:
+        value: 53.0
+        unit: MPa
+      ignore_stress:
+        value: 0.0
+        unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      damage:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      repetitions:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      shortest_life:
+        value: 100000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-7107-V2
+  title: Stress above the value at 100000 cycles
+  kind: hand_calculation
+  source: The formula of the code for 90 N/mm².
+  inputs:
+    groups:
+    - cycles:
+        value: 10000.0
+        unit: '1'
+      group_stress:
+        value: 90.0
+        unit: MPa
+      stress_first:
+        value: 79.0
+        unit: MPa
+      stress_middle:
+        value: 62.0
+        unit: MPa
+      stress_600k:
+        value: 68.0
+        unit: MPa
+      stress_10m:
+        value: 56.0
+        unit: MPa
+      stress_100m:
+        value: 53.0
+        unit: MPa
+      ignore_stress:
+        value: 0.0
+        unit: MPa
+  expect:
+    warnings:
+    - few_groups
+    results:
+      shortest_life:
+        value: 19955.4279
+        unit: '1'
+        rel_tol: 1.0e-06
+      damage:
+        value: 0.501116792
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-7107-V3
+  title: Stress below the last table value
+  kind: hand_calculation
+  source: '30 N/mm²: the formula of the code gives 1.6·10¹⁰ cycles.'
+  inputs:
+    groups:
+    - cycles:
+        value: 1000000.0
+        unit: '1'
+      group_stress:
+        value: 30.0
+        unit: MPa
+      stress_first:
+        value: 79.0
+        unit: MPa
+      stress_middle:
+        value: 62.0
+        unit: MPa
+      stress_600k:
+        value: 68.0
+        unit: MPa
+      stress_10m:
+        value: 56.0
+        unit: MPa
+      stress_100m:
+        value: 53.0
+        unit: MPa
+      ignore_stress:
+        value: 0.0
+        unit: MPa
+  expect:
+    warnings:
+    - few_groups
+    results:
+      shortest_life:
+        value: 15802745000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-7107-V5
+  title: Stress just below the last table value
+  kind: hand_calculation
+  source: The formula gives 1.4·10⁷ cycles for 52.9 N/mm²; the life is at least that of 53 N/mm².
+  inputs:
+    groups:
+    - cycles:
+        value: 1000000.0
+        unit: '1'
+      group_stress:
+        value: 52.9
+        unit: MPa
+      stress_first:
+        value: 79.0
+        unit: MPa
+      stress_middle:
+        value: 62.0
+        unit: MPa
+      stress_600k:
+        value: 68.0
+        unit: MPa
+      stress_10m:
+        value: 56.0
+        unit: MPa
+      stress_100m:
+        value: 53.0
+        unit: MPa
+      ignore_stress:
+        value: 0.0
+        unit: MPa
+  expect:
+    warnings:
+    - few_groups
+    results:
+      shortest_life:
+        value: 100000000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      damage:
+        value: 0.01
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-7107-V4
+  title: Small cycles do not count
+  kind: hand_calculation
+  source: 20 N/mm² is below 25; the other group gives 2.5.
+  inputs:
+    groups:
+    - cycles:
+        value: 5000000.0
+        unit: '1'
+      group_stress:
+        value: 62.0
+        unit: MPa
+      stress_first:
+        value: 79.0
+        unit: MPa
+      stress_middle:
+        value: 62.0
+        unit: MPa
+      stress_600k:
+        value: 68.0
+        unit: MPa
+      stress_10m:
+        value: 56.0
+        unit: MPa
+      stress_100m:
+        value: 53.0
+        unit: MPa
+      ignore_stress:
+        value: 25.0
+        unit: MPa
+    - cycles:
+        value: 1000000000.0
+        unit: '1'
+      group_stress:
+        value: 20.0
+        unit: MPa
+      stress_first:
+        value: 79.0
+        unit: MPa
+      stress_middle:
+        value: 62.0
+        unit: MPa
+      stress_600k:
+        value: 68.0
+        unit: MPa
+      stress_10m:
+        value: 56.0
+        unit: MPa
+      stress_100m:
+        value: 53.0
+        unit: MPa
+      ignore_stress:
+        value: 25.0
+        unit: MPa
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      damage:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      ignored_groups:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-7107-B1
+  title: Damage of exactly one
+  kind: boundary
+  source: 2 million cycles at 62 N/mm².
+  inputs:
+    groups:
+    - cycles:
+        value: 2000000.0
+        unit: '1'
+      group_stress:
+        value: 62.0
+        unit: MPa
+      stress_first:
+        value: 79.0
+        unit: MPa
+      stress_middle:
+        value: 62.0
+        unit: MPa
+      stress_600k:
+        value: 68.0
+        unit: MPa
+      stress_10m:
+        value: 56.0
+        unit: MPa
+      stress_100m:
+        value: 53.0
+        unit: MPa
+      ignore_stress:
+        value: 0.0
+        unit: MPa
+  expect:
+    warnings:
+    - few_groups
+    results:
+      damage:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-7107-R1
+  title: Values mixed up
+  kind: reject
+  source: The stress at 100000 cycles is below the one at 2 million.
+  inputs:
+    groups:
+    - cycles:
+        value: 100000.0
+        unit: '1'
+      group_stress:
+        value: 60.0
+        unit: MPa
+      stress_first:
+        value: 60.0
+        unit: MPa
+      stress_middle:
+        value: 70.0
+        unit: MPa
+      stress_600k:
+        value: 65.0
+        unit: MPa
+      stress_10m:
+        value: 56.0
+        unit: MPa
+      stress_100m:
+        value: 53.0
+        unit: MPa
+      ignore_stress:
+        value: 0.0
+        unit: MPa
+  expect_error: invalid_value

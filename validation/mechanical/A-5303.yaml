@@ -1,0 +1,138 @@
+calculation: mechanical/A-5303
+cases:
+- id: A-5303-V1
+  title: Pair of stiffeners
+  kind: hand_calculation
+  source: 2·10·0.25·40³·(1.6·0.75² + 0.4)·10⁻⁶ = 0.416 in⁴.
+  inputs:
+    height:
+      value: 1016.0
+      unit: mm
+    thickness:
+      value: 6.35
+      unit: mm
+    spacing:
+      value: 762.0
+      unit: mm
+    stiffener_area:
+      value: 645.16
+      unit: mm**2
+    flange_stress:
+      value: 10.0
+      unit: ksi
+    neutral_height:
+      value: 500.0
+      unit: mm
+    sides: both
+  expect:
+    no_warnings: true
+    results:
+      required_inertia:
+        value: 173152.273
+        unit: mm**4
+        rel_tol: 1.0e-06
+      stiffener_level:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-5303-V2
+  title: Stiffener on one side
+  kind: hand_calculation
+  source: 3.5 times as much.
+  inputs:
+    height:
+      value: 1016.0
+      unit: mm
+    thickness:
+      value: 6.35
+      unit: mm
+    spacing:
+      value: 762.0
+      unit: mm
+    stiffener_area:
+      value: 645.16
+      unit: mm**2
+    flange_stress:
+      value: 10.0
+      unit: ksi
+    neutral_height:
+      value: 500.0
+      unit: mm
+    sides: one
+    inertia:
+      value: 1000000.0
+      unit: mm**4
+  expect:
+    no_warnings: true
+    results:
+      required_inertia:
+        value: 606032.956
+        unit: mm**4
+        rel_tol: 1.0e-06
+      side_factor:
+        value: 3.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.606032956
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-5303-B1
+  title: Just stiff enough
+  kind: boundary
+  source: I = I_h.
+  inputs:
+    height:
+      value: 1016.0
+      unit: mm
+    thickness:
+      value: 6.35
+      unit: mm
+    spacing:
+      value: 762.0
+      unit: mm
+    stiffener_area:
+      value: 645.16
+      unit: mm**2
+    flange_stress:
+      value: 10.0
+      unit: ksi
+    neutral_height:
+      value: 500.0
+      unit: mm
+    sides: both
+    inertia:
+      value: 173152.27305
+      unit: mm**4
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-5303-R1
+  title: Stiffener without area
+  kind: reject
+  source: 0 mm².
+  inputs:
+    height:
+      value: 1000.0
+      unit: mm
+    thickness:
+      value: 6.0
+      unit: mm
+    spacing:
+      value: 800.0
+      unit: mm
+    stiffener_area:
+      value: 0.0
+      unit: mm**2
+    flange_stress:
+      value: 70.0
+      unit: MPa
+    neutral_height:
+      value: 500.0
+      unit: mm
+    sides: both
+  expect_error: out_of_scope

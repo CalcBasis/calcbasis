@@ -1,0 +1,156 @@
+calculation: mechanical/C-8008
+cases:
+- id: C-8008-V1
+  title: Displacement at 10 Hz
+  kind: hand_calculation
+  source: 'ω = 20π: 0.1 mm gives 2π mm/s.'
+  inputs:
+    speed:
+      value: 600.0
+      unit: rpm
+    displacement:
+      value: 100.0
+      unit: um
+    displacement_limit:
+      value: 200.0
+      unit: um
+    velocity_limit:
+      value: 6.3
+      unit: mm/s
+  expect:
+    no_warnings: true
+    results:
+      velocity_amplitude:
+        value: 6.28318531
+        unit: mm/s
+        rel_tol: 1.0e-06
+      acceleration_amplitude:
+        value: 0.394784176
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      displacement_use:
+        value: 50.0
+        unit: percent
+        rel_tol: 1.0e-06
+      velocity_use:
+        value: 99.7331001
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 99.7331001
+        unit: percent
+        rel_tol: 1.0e-06
+      frequency:
+        value: 10.0
+        unit: Hz
+        rel_tol: 1.0e-06
+- id: C-8008-V2
+  title: Velocity only, too large
+  kind: hand_calculation
+  source: 6 mm/s against 5.
+  inputs:
+    speed:
+      value: 1500.0
+      unit: rpm
+    velocity:
+      value: 6.0
+      unit: mm/s
+    velocity_limit:
+      value: 5.0
+      unit: mm/s
+  expect:
+    warnings:
+    - vibration_exceeded
+    results:
+      displacement_amplitude:
+        value: 38.1971863
+        unit: um
+        rel_tol: 1.0e-06
+      utilization:
+        value: 120.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-8008-V3
+  title: Displacement and velocity of several orders
+  kind: hand_calculation
+  source: The given velocity stays.
+  inputs:
+    speed:
+      value: 300.0
+      unit: rpm
+    displacement:
+      value: 80.0
+      unit: um
+    velocity:
+      value: 4.0
+      unit: mm/s
+    displacement_limit:
+      value: 160.0
+      unit: um
+    velocity_limit:
+      value: 6.3
+      unit: mm/s
+  expect:
+    no_warnings: true
+    results:
+      velocity_amplitude:
+        value: 4.0
+        unit: mm/s
+        rel_tol: 1.0e-06
+      displacement_use:
+        value: 50.0
+        unit: percent
+        rel_tol: 1.0e-06
+      velocity_use:
+        value: 63.4920635
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-8008-B1
+  title: Acceleration at its limit
+  kind: boundary
+  source: u = a/ω².
+  inputs:
+    speed:
+      value: 600.0
+      unit: rpm
+    acceleration:
+      value: 2.0
+      unit: m/s**2
+    acceleration_limit:
+      value: 2.0
+      unit: m/s**2
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      displacement_amplitude:
+        value: 506.605918
+        unit: um
+        rel_tol: 1.0e-06
+- id: C-8008-R1
+  title: No limit
+  kind: reject
+  source: Nothing to compare with.
+  inputs:
+    speed:
+      value: 600.0
+      unit: rpm
+    displacement:
+      value: 100.0
+      unit: um
+  expect_error: missing_input
+- id: C-8008-R2
+  title: No vibration given
+  kind: reject
+  source: One value is needed.
+  inputs:
+    speed:
+      value: 600.0
+      unit: rpm
+    displacement_limit:
+      value: 100.0
+      unit: um
+  expect_error: missing_input

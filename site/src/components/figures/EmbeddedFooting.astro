@@ -1,0 +1,14 @@
+---
+/** Footing in the ground with springs for vertical movement, sliding and rocking, section. Slots: B, D, d, Kz, Ky, Kr, H, G. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 332" role="img" aria-label="A footing lies in the ground. Springs below and beside it stand for the soil. Rock lies deeper down.">
+  <Defs />
+  <rect x="10" y="60" width="420" height="230" fill="#efe6d5" /><path d="M10 60 H430" fill="none" stroke="#5c4a1e" stroke-width="2" /><rect x="10" y="290" width="420" height="34" fill="#d9d4cb" stroke="#5c5548" stroke-width="2" /><rect x="196" y="20" width="48" height="120" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="130" y="140" width="180" height="50" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M150 190 V194 L157 196.8 L143 202.5 L157 208.2 L143 213.8 L157 219.5 L143 225.2 L150 228 V232" fill="none" stroke="#3a4a52" stroke-width="2" /><path d="M190 190 V194 L197 196.8 L183 202.5 L197 208.2 L183 213.8 L197 219.5 L183 225.2 L190 228 V232" fill="none" stroke="#3a4a52" stroke-width="2" /><path d="M250 190 V194 L257 196.8 L243 202.5 L257 208.2 L243 213.8 L257 219.5 L243 225.2 L250 228 V232" fill="none" stroke="#3a4a52" stroke-width="2" /><path d="M290 190 V194 L297 196.8 L283 202.5 L297 208.2 L283 213.8 L297 219.5 L283 225.2 L290 228 V232" fill="none" stroke="#3a4a52" stroke-width="2" /><path d="M138 233 H302" fill="none" stroke="#3a4a52" stroke-width="2" /><path d="M310 165 H314 L317.2 172 L323.5 158 L329.8 172 L336.2 158 L342.5 172 L348.8 158 L352 165 H356" fill="none" stroke="#3a4a52" stroke-width="2" /><path d="M357 146 V184" fill="none" stroke="#3a4a52" stroke-width="2" />
+  {l.Kr && <path d="M174 118 A46 46 0 0 1 261.4 97.8" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.B && <g><path d="M130 194 V268 M310 194 V268" /><line x1="132" y1="260" x2="308" y2="260" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.D && <g><path d="M126 190 H52" /><line x1="62" y1="62" x2="62" y2="188" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.d && <g><path d="M126 140 H88" /><line x1="98" y1="142" x2="98" y2="188" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.H && <g><path d="M314 190 H410" stroke-dasharray="5 4" /><line x1="400" y1="192" x2="400" y2="288" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.B} x={220} y={280} /><Sym s={l.D} x={42} y={130} /><Sym s={l.d} x={112} y={170} /><Sym s={l.H} x={412} y={246} /></g><g class="sym load"><Sym s={l.Kz} x={315} y={222} /><Sym s={l.Ky} x={362} y={170} /><Sym s={l.Kr} x={268} y={100} /><Sym s={l.G} x={30} y={250} /></g>
+</svg>

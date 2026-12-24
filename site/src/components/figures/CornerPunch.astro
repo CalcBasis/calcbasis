@@ -1,0 +1,14 @@
+---
+/** Corner column of a raft with its critical section, plan. Slots: c1, c2, ax, ay, v, Mx, My. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 262" role="img" aria-label="Plan of the corner of a raft with a column. The red line around the column is where the raft could shear off.">
+  <Defs />
+  <path d="M40 20 H420 V250 H40 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="40" y="20" width="166" height="158" fill="#b93a0a" stroke="none" opacity="0.10" /><path d="M206 20 V178 H40" fill="none" stroke="#b93a0a" stroke-width="2.5" stroke-dasharray="6 5" /><rect x="96" y="70" width="70" height="64" fill="#7c8a91" stroke="#14232b" stroke-width="1.2" />
+  <line x1="131" y1="102" x2="196" y2="102" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="131" y1="102" x2="131" y2="168" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.ax && <g><path d="M96 138 V212" /><line x1="42" y1="204" x2="94" y2="204" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.c1 && <g><path d="M166 138 V212" /><line x1="98" y1="204" x2="164" y2="204" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.ay && <g><path d="M170 70 H260" /><line x1="250" y1="22" x2="250" y2="68" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.c2 && <g><path d="M170 134 H260" /><line x1="250" y1="72" x2="250" y2="132" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.ax} x={68} y={224} /><Sym s={l.c1} x={131} y={224} /><Sym s={l.ay} x={274} y={50} /><Sym s={l.c2} x={274} y={108} /></g><g class="sym load"><Sym s={l.v} x={306} y={166} /><Sym s={l.Mx} x={222} y={96} /><Sym s={l.My} x={150} y={160} /></g><path d="M288 164 L210 164" stroke="#b93a0a" stroke-width="1" fill="none" />
+</svg>

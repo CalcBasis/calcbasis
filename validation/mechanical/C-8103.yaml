@@ -1,0 +1,349 @@
+calculation: mechanical/C-8103
+cases:
+- id: C-8103-V1
+  title: Horizontal force without damping
+  kind: cross_check
+  source: Direct solution of the two equations of motion (K − ω²·M)·u = f, below both natural frequencies.
+  inputs:
+    horizontal_force:
+      value: 10.0
+      unit: kN
+    force_height:
+      value: 0.3
+      unit: m
+    speed:
+      value: 240.0
+      unit: rpm
+    damping_1:
+      value: 0.0
+      unit: '1'
+    damping_2:
+      value: 0.0
+      unit: '1'
+    mass:
+      value: 75.0
+      unit: t
+    inertia:
+      value: 130.0
+      unit: t*m**2
+    horizontal_stiffness:
+      value: 336000.0
+      unit: kN/m
+    rocking_stiffness:
+      value: 1376000.0
+      unit: kN*m/rad
+    top_height:
+      value: 1.1
+      unit: m
+    base_height:
+      value: 1.2
+      unit: m
+    point_distance:
+      value: 1.8
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      horizontal_displacement:
+        value: 92.1528695
+        unit: um
+        rel_tol: 1.0e-06
+      vertical_displacement:
+        value: 41.4546217
+        unit: um
+        rel_tol: 1.0e-06
+- id: C-8103-V2
+  title: Three loads with damping, above the first frequency
+  kind: cross_check
+  source: Eigenvectors of the 2 by 2 system by numpy, the amplitudes of both modes added as in the standard.
+  inputs:
+    horizontal_force:
+      value: 10.0
+      unit: kN
+    force_height:
+      value: 0.3
+      unit: m
+    vertical_force:
+      value: 4.0
+      unit: kN
+    force_eccentricity:
+      value: 0.5
+      unit: m
+    moment:
+      value: 3.0
+      unit: kN*m
+    speed:
+      value: 900.0
+      unit: rpm
+    damping_1:
+      value: 0.08
+      unit: '1'
+    damping_2:
+      value: 0.08
+      unit: '1'
+    mass:
+      value: 75.0
+      unit: t
+    inertia:
+      value: 130.0
+      unit: t*m**2
+    horizontal_stiffness:
+      value: 336000.0
+      unit: kN/m
+    rocking_stiffness:
+      value: 1376000.0
+      unit: kN*m/rad
+    top_height:
+      value: 1.1
+      unit: m
+    base_height:
+      value: 1.2
+      unit: m
+    point_distance:
+      value: 1.8
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      horizontal_displacement:
+        value: 47.8108754
+        unit: um
+        rel_tol: 1.0e-06
+      vertical_displacement:
+        value: 39.3143486
+        unit: um
+        rel_tol: 1.0e-06
+      first_frequency:
+        value: 8.72405771
+        unit: Hz
+        rel_tol: 1.0e-06
+      second_frequency:
+        value: 19.9939353
+        unit: Hz
+        rel_tol: 1.0e-06
+- id: C-8103-V3
+  title: Moment alone (5.2.4), ground from the tables
+  kind: cross_check
+  source: The same with the reductions 0.85 and 0.7.
+  inputs:
+    moment:
+      value: 12.0
+      unit: kN*m
+    speed:
+      value: 300.0
+      unit: rpm
+    damping_1:
+      value: 0.1
+      unit: '1'
+    damping_2:
+      value: 0.12
+      unit: '1'
+    stiffness_source: calculated_ground
+    mass:
+      value: 75.0
+      unit: t
+    inertia:
+      value: 130.0
+      unit: t*m**2
+    horizontal_stiffness:
+      value: 336000.0
+      unit: kN/m
+    rocking_stiffness:
+      value: 1376000.0
+      unit: kN*m/rad
+    top_height:
+      value: 1.1
+      unit: m
+    base_height:
+      value: 1.2
+      unit: m
+    point_distance:
+      value: 1.8
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      horizontal_displacement:
+        value: 23.9196314
+        unit: um
+        rel_tol: 1.0e-06
+      vertical_displacement:
+        value: 13.5004307
+        unit: um
+        rel_tol: 1.0e-06
+- id: C-8103-B1
+  title: Force that acts slowly at the top
+  kind: boundary
+  source: 'Statics: F/K_x + F·(h_1 + h_2)²/K_φ.'
+  inputs:
+    horizontal_force:
+      value: 10.0
+      unit: kN
+    speed:
+      value: 0.6
+      unit: rpm
+    damping_1:
+      value: 0.0
+      unit: '1'
+    damping_2:
+      value: 0.0
+      unit: '1'
+    mass:
+      value: 75.0
+      unit: t
+    inertia:
+      value: 130.0
+      unit: t*m**2
+    horizontal_stiffness:
+      value: 336000.0
+      unit: kN/m
+    rocking_stiffness:
+      value: 1376000.0
+      unit: kN*m/rad
+    top_height:
+      value: 1.1
+      unit: m
+    base_height:
+      value: 1.2
+      unit: m
+    point_distance:
+      value: 1.8
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      horizontal_displacement:
+        value: 68.2066722
+        unit: um
+        rel_tol: 1.0e-05
+      vertical_displacement:
+        value: 30.0872093
+        unit: um
+        rel_tol: 1.0e-05
+- id: C-8103-B2
+  title: At the first natural frequency
+  kind: boundary
+  source: The first mode has D = 1/(2·ζ).
+  inputs:
+    horizontal_force:
+      value: 10.0
+      unit: kN
+    speed:
+      value: 523.443462411
+      unit: rpm
+    damping_1:
+      value: 0.1
+      unit: '1'
+    damping_2:
+      value: 0.1
+      unit: '1'
+    mass:
+      value: 75.0
+      unit: t
+    inertia:
+      value: 130.0
+      unit: t*m**2
+    horizontal_stiffness:
+      value: 336000.0
+      unit: kN/m
+    rocking_stiffness:
+      value: 1376000.0
+      unit: kN*m/rad
+    top_height:
+      value: 1.1
+      unit: m
+    base_height:
+      value: 1.2
+      unit: m
+    point_distance:
+      value: 1.8
+      unit: m
+  expect:
+    warnings:
+    - resonance_1
+    results:
+      horizontal_displacement:
+        value: 334.694666
+        unit: um
+        rel_tol: 1.0e-06
+- id: C-8103-R1
+  title: No force
+  kind: reject
+  source: The vertical force is centred.
+  inputs:
+    vertical_force:
+      value: 10.0
+      unit: kN
+    speed:
+      value: 300.0
+      unit: rpm
+    damping_1:
+      value: 0.1
+      unit: '1'
+    damping_2:
+      value: 0.1
+      unit: '1'
+    mass:
+      value: 75.0
+      unit: t
+    inertia:
+      value: 130.0
+      unit: t*m**2
+    horizontal_stiffness:
+      value: 336000.0
+      unit: kN/m
+    rocking_stiffness:
+      value: 1376000.0
+      unit: kN*m/rad
+    top_height:
+      value: 1.1
+      unit: m
+    base_height:
+      value: 1.2
+      unit: m
+    point_distance:
+      value: 1.8
+      unit: m
+  expect_error: invalid_value
+- id: C-8103-R2
+  title: Force below the base
+  kind: reject
+  source: 3 m below the top.
+  inputs:
+    horizontal_force:
+      value: 10.0
+      unit: kN
+    force_height:
+      value: -3.0
+      unit: m
+    speed:
+      value: 300.0
+      unit: rpm
+    damping_1:
+      value: 0.1
+      unit: '1'
+    damping_2:
+      value: 0.1
+      unit: '1'
+    mass:
+      value: 75.0
+      unit: t
+    inertia:
+      value: 130.0
+      unit: t*m**2
+    horizontal_stiffness:
+      value: 336000.0
+      unit: kN/m
+    rocking_stiffness:
+      value: 1376000.0
+      unit: kN*m/rad
+    top_height:
+      value: 1.1
+      unit: m
+    base_height:
+      value: 1.2
+      unit: m
+    point_distance:
+      value: 1.8
+      unit: m
+  expect_error: invalid_value

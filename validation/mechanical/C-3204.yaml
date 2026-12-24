@@ -1,0 +1,280 @@
+calculation: mechanical/C-3204
+cases:
+- id: C-3204-V1
+  title: 'Table 3 of IS 15284-2: n = 20, 90 %'
+  kind: published
+  source: 'IS 15284 (Part 2):2004, Table 3: time factor 0.649 for 90 % at n = 20, with T = c_h·t/d_e².'
+  inputs:
+    pattern: triangle
+    spacing:
+      value: 1.0
+      unit: m
+    drain_diameter:
+      value: 52.5
+      unit: mm
+    radial_coefficient:
+      value: 0.001
+      unit: m**2/day
+    time:
+      value: 715.5225
+      unit: day
+    smear_ratio:
+      value: 1.0
+      unit: '1'
+    permeability_ratio:
+      value: 1.0
+      unit: '1'
+    wanted_degree:
+      value: 90.0
+      unit: percent
+  expect:
+    warnings:
+    - no_well_resistance
+    results:
+      degree:
+        value: 90.0
+        unit: percent
+        rel_tol: 0.005
+      time_for_degree:
+        value: 715.5225
+        unit: day
+        rel_tol: 0.01
+- id: C-3204-V2
+  title: 'Table 3 of IS 15284-2: n = 10, 50 %'
+  kind: published
+  source: 'IS 15284 (Part 2):2004, Table 3: time factor 0.137 for 50 % at n = 10, with T = c_h·t/d_e².'
+  inputs:
+    pattern: triangle
+    spacing:
+      value: 1.0
+      unit: m
+    drain_diameter:
+      value: 105.0
+      unit: mm
+    radial_coefficient:
+      value: 0.001
+      unit: m**2/day
+    time:
+      value: 151.0425
+      unit: day
+    smear_ratio:
+      value: 1.0
+      unit: '1'
+    permeability_ratio:
+      value: 1.0
+      unit: '1'
+    wanted_degree:
+      value: 50.0
+      unit: percent
+  expect:
+    warnings:
+    - no_well_resistance
+    - unusual_spacing
+    results:
+      degree:
+        value: 50.0
+        unit: percent
+        rel_tol: 0.005
+      time_for_degree:
+        value: 151.0425
+        unit: day
+        rel_tol: 0.01
+- id: C-3204-V3
+  title: Band drains with smear, well resistance and vertical flow
+  kind: hand_calculation
+  source: d_w = 2·104/π mm, d_e = 1.13·1.2 m; the parts of F and the rates by hand.
+  inputs:
+    pattern: square
+    spacing:
+      value: 1.2
+      unit: m
+    drain_width:
+      value: 100.0
+      unit: mm
+    drain_thickness:
+      value: 4.0
+      unit: mm
+    radial_coefficient:
+      value: 0.002
+      unit: m**2/day
+    time:
+      value: 200.0
+      unit: day
+    smear_ratio:
+      value: 2.0
+      unit: '1'
+    permeability_ratio:
+      value: 3.0
+      unit: '1'
+    drain_length:
+      value: 15.0
+      unit: m
+    soil_permeability:
+      value: 8.64e-05
+      unit: m/day
+    drain_capacity:
+      value: 3.0
+      unit: m**3/day
+    vertical_coefficient:
+      value: 0.001
+      unit: m**2/day
+    drainage_path:
+      value: 10.0
+      unit: m
+  expect:
+    warnings:
+    - early_vertical_flow
+    results:
+      drain_factor:
+        value: 3.67176939
+        unit: '1'
+        rel_tol: 1.0e-06
+      smear_part:
+        value: 1.38629436
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance_part:
+        value: 0.0159887591
+        unit: '1'
+        rel_tol: 1.0e-06
+      radial_degree:
+        value: 37.7477026
+        unit: percent
+        rel_tol: 1.0e-06
+      degree:
+        value: 49.7885841
+        unit: percent
+        rel_tol: 1.0e-06
+      time_for_degree:
+        value: 873.888138
+        unit: day
+        rel_tol: 1.0e-06
+      used_drain_diameter:
+        value: 66.2084563
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-3204-B1
+  title: Sand drain just below n = 15
+  kind: boundary
+  source: The exact factor of the spacing counts.
+  inputs:
+    pattern: triangle
+    spacing:
+      value: 2.8
+      unit: m
+    drain_diameter:
+      value: 200.0
+      unit: mm
+    radial_coefficient:
+      value: 0.002
+      unit: m**2/day
+    time:
+      value: 100.0
+      unit: day
+    smear_ratio:
+      value: 1.0
+      unit: '1'
+    permeability_ratio:
+      value: 1.0
+      unit: '1'
+  expect:
+    warnings:
+    - no_well_resistance
+    - unusual_spacing
+    results:
+      diameter_ratio:
+        value: 14.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      spacing_part:
+        value: 1.9515008
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-3204-B2
+  title: At n = 15
+  kind: boundary
+  source: ln 15 − 0.75.
+  inputs:
+    pattern: triangle
+    spacing:
+      value: 1.0
+      unit: m
+    drain_diameter:
+      value: 70.0
+      unit: mm
+    radial_coefficient:
+      value: 0.002
+      unit: m**2/day
+    time:
+      value: 100.0
+      unit: day
+    smear_ratio:
+      value: 1.0
+      unit: '1'
+    permeability_ratio:
+      value: 1.0
+      unit: '1'
+  expect:
+    warnings:
+    - no_well_resistance
+    results:
+      spacing_part:
+        value: 1.9580502
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-3204-R1
+  title: Two kinds of drain
+  kind: reject
+  source: Round or band, not both.
+  inputs:
+    pattern: triangle
+    spacing:
+      value: 1.0
+      unit: m
+    drain_diameter:
+      value: 70.0
+      unit: mm
+    drain_width:
+      value: 100.0
+      unit: mm
+    drain_thickness:
+      value: 4.0
+      unit: mm
+    radial_coefficient:
+      value: 0.002
+      unit: m**2/day
+    time:
+      value: 100.0
+      unit: day
+    smear_ratio:
+      value: 1.0
+      unit: '1'
+    permeability_ratio:
+      value: 1.0
+      unit: '1'
+  expect_error: missing_input
+- id: C-3204-R2
+  title: Smear zones overlap
+  kind: reject
+  source: n = 4.2 with a smear ratio of 5.
+  inputs:
+    pattern: triangle
+    spacing:
+      value: 1.0
+      unit: m
+    drain_diameter:
+      value: 250.0
+      unit: mm
+    radial_coefficient:
+      value: 0.002
+      unit: m**2/day
+    time:
+      value: 100.0
+      unit: day
+    smear_ratio:
+      value: 5.0
+      unit: '1'
+    permeability_ratio:
+      value: 3.0
+      unit: '1'
+  expect_error: invalid_value

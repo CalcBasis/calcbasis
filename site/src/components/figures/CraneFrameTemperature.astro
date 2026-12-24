@@ -1,0 +1,12 @@
+---
+/** Frame that grows with temperature. Slots: l, h, H, Ib, Ic, d, M1. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 290" role="img" aria-label="Frame with two legs whose girder gets warmer and presses the legs apart, with the side forces at the feet.">
+  <Defs />
+  <path d="M70 238 H130" stroke="#14232b" stroke-width="2.5" /><rect x="70" y="238" width="60" height="10" fill="url(#hatch)" /><path d="M310 238 H370" stroke="#14232b" stroke-width="2.5" /><rect x="310" y="238" width="60" height="10" fill="url(#hatch)" /><path d="M100 232 V80 H340 V232" fill="none" stroke="#8a989e" stroke-width="2" stroke-dasharray="6 4"/><path d="M100 232 C98 180 90 120 84 78 C160 64 280 64 356 78 C350 120 342 180 340 232" fill="none" stroke="#14232b" stroke-width="6" /><circle cx="100" cy="232" r="6" fill="#ffffff" stroke="#14232b" stroke-width="2" /><circle cx="340" cy="232" r="6" fill="#ffffff" stroke="#14232b" stroke-width="2" /><line x1="54" y1="232" x2="90" y2="232" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="386" y1="232" x2="350" y2="232" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M100 254 V284 M340 254 V284" /><line x1="102" y1="278" x2="338" y2="278" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M364 80 H404 M364 238 H404" /><line x1="396" y1="82" x2="396" y2="236" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M84 70 V40 M356 70 V40" /><line x1="86" y1="46" x2="354" y2="46" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.l} x={216} y={272} /><Sym s={l.h} x={402} y={166} /><Sym s={l.Ib} x={212} y={108} /><Sym s={l.Ic} x={112} y={170} /></g><g class="sym load"><Sym s={l.H} x={58} y={222} /><Sym s={l.H} x={374} y={222} /></g><g class="note"><text x="220" y="36" text-anchor="middle">length after warming</text></g>
+</svg>

@@ -1,0 +1,189 @@
+calculation: mechanical/A-1301
+cases:
+- id: A-1301-V1
+  title: GB 50429
+  kind: published
+  source: GB 50429-2007, table 4.3.7.
+  inputs:
+    standard: gb50429
+    length:
+      value: 10.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      elastic_modulus:
+        value: 70000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_modulus:
+        value: 27000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      poisson_ratio:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      density:
+        value: 2700.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      expansion:
+        value: 2.3e-05
+        unit: 1/K
+        rel_tol: 1.0e-06
+      free_strain:
+        value: 0.00115
+        unit: '1'
+        rel_tol: 1.0e-06
+      free_movement:
+        value: 11.5
+        unit: mm
+        rel_tol: 1.0e-06
+      held_stress:
+        value: 80.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      unit_weight:
+        value: 26.477955
+        unit: kN/m**3
+        rel_tol: 1.0e-06
+- id: A-1301-V2
+  title: EN 1999-1-1
+  kind: published
+  source: EN 1999-1-1:2007, 3.2.5.
+  inputs:
+    standard: en1999
+  expect:
+    no_warnings: true
+    results:
+      elastic_modulus:
+        value: 70000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_modulus:
+        value: 27000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      poisson_ratio:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      density:
+        value: 2700.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      steel_stiffness_ratio:
+        value: 2.94285714
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1301-V3
+  title: IS 8147, alloy 64430 (H30)
+  kind: published
+  source: IS 8147:1976, table 1; G = 0.38·E.
+  inputs:
+    standard: is8147_64430
+  expect:
+    warnings:
+    - derived_poisson
+    results:
+      elastic_modulus:
+        value: 68900.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_modulus:
+        value: 26182.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      density:
+        value: 2710.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      expansion:
+        value: 2.3e-05
+        unit: 1/K
+        rel_tol: 1.0e-06
+      poisson_ratio:
+        value: 0.315789474
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1301-V4
+  title: IS 8147, alloy 54300 (N8)
+  kind: published
+  source: IS 8147:1976, table 1.
+  inputs:
+    standard: is8147_54300
+  expect:
+    warnings:
+    - derived_poisson
+    results:
+      elastic_modulus:
+        value: 68900.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      density:
+        value: 2660.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      expansion:
+        value: 2.45e-05
+        unit: 1/K
+        rel_tol: 1.0e-06
+- id: A-1301-V5
+  title: IS 8147, alloy 63400 (H9)
+  kind: published
+  source: IS 8147:1976, table 1, with the exponent of the expansion put right.
+  inputs:
+    standard: is8147_63400
+  expect:
+    warnings:
+    - derived_poisson
+    results:
+      elastic_modulus:
+        value: 65500.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      density:
+        value: 2710.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      expansion:
+        value: 2.3e-05
+        unit: 1/K
+        rel_tol: 1.0e-06
+- id: A-1301-B1
+  title: No change of temperature
+  kind: boundary
+  source: No strain and no stress; alloy 65032 (H20).
+  inputs:
+    standard: is8147_65032
+    temperature_change:
+      value: 0.0
+      unit: delta_degC
+  expect:
+    warnings:
+    - derived_poisson
+    results:
+      free_strain:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      held_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      expansion:
+        value: 2.4e-05
+        unit: 1/K
+        rel_tol: 1.0e-06
+      elastic_modulus:
+        value: 68900.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-1301-R1
+  title: Standard that is not covered
+  kind: reject
+  source: Not in the list.
+  inputs:
+    standard: aa1967
+  expect_error: invalid_value

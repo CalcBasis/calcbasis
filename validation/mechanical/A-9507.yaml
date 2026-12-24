@@ -1,0 +1,228 @@
+calculation: mechanical/A-9507
+cases:
+- id: A-9507-V1
+  title: Example of the code
+  kind: published
+  source: 'JGJ 386-2016, worked example in the commentary of 4.3.2: 3.47 kN·m, 186.56 N/mm², 17.4 kN, 35.13 N/mm²,
+    1.20 mm; tie 34.71 kN of 43.6 kN in 4.3.3.'
+  inputs:
+    tie_spacing:
+      value: 800.0
+      unit: mm
+    waler_spacing:
+      value: 800.0
+      unit: mm
+    design_pressure:
+      value: 54.24
+      unit: kPa
+    characteristic_pressure:
+      value: 42.87
+      unit: kPa
+    section_modulus:
+      value: 18600.0
+      unit: mm**3
+    inertia:
+      value: 743000.0
+      unit: mm**4
+    design_strength:
+      value: 215.0
+      unit: MPa
+    first_moment:
+      value: 12000.0
+      unit: mm**3
+    web_thickness:
+      value: 8.0
+      unit: mm
+    shear_strength:
+      value: 125.0
+      unit: MPa
+    tie_resistance:
+      value: 43.6
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 3.47
+        unit: kN*m
+        rel_tol: 0.002
+      stress:
+        value: 186.56
+        unit: MPa
+        rel_tol: 0.002
+      shear:
+        value: 17.4
+        unit: kN
+        rel_tol: 0.005
+      shear_stress:
+        value: 35.13
+        unit: MPa
+        rel_tol: 0.005
+      deflection:
+        value: 1.2
+        unit: mm
+        rel_tol: 0.005
+      tie_force:
+        value: 34.71
+        unit: kN
+        rel_tol: 0.0005
+      deflection_limit:
+        value: 1.6
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-9507-V2
+  title: Thick wall with thin ties
+  kind: hand_calculation
+  source: 600 mm asks for 22 mm.
+  inputs:
+    tie_spacing:
+      value: 800.0
+      unit: mm
+    waler_spacing:
+      value: 800.0
+      unit: mm
+    design_pressure:
+      value: 54.24
+      unit: kPa
+    characteristic_pressure:
+      value: 42.87
+      unit: kPa
+    section_modulus:
+      value: 18600.0
+      unit: mm**3
+    inertia:
+      value: 743000.0
+      unit: mm**4
+    design_strength:
+      value: 215.0
+      unit: MPa
+    wall_thickness:
+      value: 600.0
+      unit: mm
+    tie_size:
+      value: 18.0
+      unit: mm
+  expect:
+    warnings:
+    - small_tie
+    results:
+      least_tie_size:
+        value: 22.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-9507-V3
+  title: One span of 1.2 m
+  kind: hand_calculation
+  source: 54.24·0.8·1.2²/8 = 7.8106 kN·m on 1.86·10⁴ mm³; limit 2 mm.
+  inputs:
+    tie_spacing:
+      value: 1200.0
+      unit: mm
+    waler_spacing:
+      value: 800.0
+      unit: mm
+    design_pressure:
+      value: 54.24
+      unit: kPa
+    characteristic_pressure:
+      value: 42.87
+      unit: kPa
+    section_modulus:
+      value: 18600.0
+      unit: mm**3
+    inertia:
+      value: 743000.0
+      unit: mm**4
+    design_strength:
+      value: 215.0
+      unit: MPa
+    continuous: 'no'
+  expect:
+    warnings:
+    - one_span
+    - limit_exceeded
+    results:
+      moment:
+        value: 7.81056
+        unit: kN*m
+        rel_tol: 1.0e-06
+      stress:
+        value: 419.922581
+        unit: MPa
+        rel_tol: 1.0e-06
+      deflection_limit:
+        value: 2.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-9507-B1
+  title: Wall just below 600 mm
+  kind: boundary
+  source: 18 mm is enough.
+  inputs:
+    tie_spacing:
+      value: 800.0
+      unit: mm
+    waler_spacing:
+      value: 800.0
+      unit: mm
+    design_pressure:
+      value: 54.24
+      unit: kPa
+    characteristic_pressure:
+      value: 42.87
+      unit: kPa
+    section_modulus:
+      value: 18600.0
+      unit: mm**3
+    inertia:
+      value: 743000.0
+      unit: mm**4
+    design_strength:
+      value: 215.0
+      unit: MPa
+    wall_thickness:
+      value: 599.0
+      unit: mm
+    tie_size:
+      value: 18.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      least_tie_size:
+        value: 18.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-9507-R1
+  title: Shear without the strength
+  kind: reject
+  source: shear_strength is missing.
+  inputs:
+    tie_spacing:
+      value: 800.0
+      unit: mm
+    waler_spacing:
+      value: 800.0
+      unit: mm
+    design_pressure:
+      value: 54.24
+      unit: kPa
+    characteristic_pressure:
+      value: 42.87
+      unit: kPa
+    section_modulus:
+      value: 18600.0
+      unit: mm**3
+    inertia:
+      value: 743000.0
+      unit: mm**4
+    design_strength:
+      value: 215.0
+      unit: MPa
+    first_moment:
+      value: 12000.0
+      unit: mm**3
+    web_thickness:
+      value: 8.0
+      unit: mm
+  expect_error: missing_input

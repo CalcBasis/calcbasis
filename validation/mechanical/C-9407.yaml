@@ -1,0 +1,205 @@
+calculation: mechanical/C-9407
+cases:
+- id: C-9407-V1
+  title: Example 10-2 at a depth of 9 ft
+  kind: published
+  source: 'FHWA NHI-06-089, Example 10-2: line load of 700 lb/ft at 15 ft, wall 30 ft: 19.4 lb/ft² at 0.3 H, which
+    is also the largest listed value. Thrust 0.64·Q/(m² + 1) = 358.4 lb/ft.'
+  inputs:
+    depth:
+      value: 2.7432
+      unit: m
+    wall_height:
+      value: 9.144
+      unit: m
+    line_loads:
+    - load:
+        value: 10.215732056
+        unit: kN/m
+      distance:
+        value: 4.572
+        unit: m
+  expect:
+    no_warnings: true
+    results:
+      pressure:
+        value: 0.928877024
+        unit: kPa
+        rel_tol: 0.005
+      largest_pressure:
+        value: 0.928877024
+        unit: kPa
+        rel_tol: 0.01
+      thrust:
+        value: 5.23045481
+        unit: kN/m
+        rel_tol: 1.0e-06
+      largest_pressure_depth:
+        value: 2.63964543
+        unit: m
+        rel_tol: 0.005
+- id: C-9407-V2
+  title: Example 10-2 at a depth of 24 ft
+  kind: published
+  source: 'The same example: 7.5 lb/ft² at 0.8 H.'
+  inputs:
+    depth:
+      value: 7.3152
+      unit: m
+    wall_height:
+      value: 9.144
+      unit: m
+    line_loads:
+    - load:
+        value: 10.215732056
+        unit: kN/m
+      distance:
+        value: 4.572
+        unit: m
+  expect:
+    no_warnings: true
+    results:
+      pressure:
+        value: 0.359101942
+        unit: kPa
+        rel_tol: 0.01
+- id: C-9407-V3
+  title: Wheels and two line loads
+  kind: cross_check
+  source: Sum over the loads; thrust and moment by adaptive integration.
+  inputs:
+    wall_height:
+      value: 5.0
+      unit: m
+    depth:
+      value: 1.5
+      unit: m
+    point_loads:
+    - load:
+        value: 80.0
+        unit: kN
+      distance:
+        value: 1.2
+        unit: m
+      offset:
+        value: 0.0
+        unit: m
+    - load:
+        value: 80.0
+        unit: kN
+      distance:
+        value: 1.2
+        unit: m
+      offset:
+        value: 1.8
+        unit: m
+    - load:
+        value: 50.0
+        unit: kN
+      distance:
+        value: 3.0
+        unit: m
+      offset:
+        value: 0.0
+        unit: m
+    line_loads:
+    - load:
+        value: 20.0
+        unit: kN/m
+      distance:
+        value: 1.5
+        unit: m
+    - load:
+        value: 12.0
+        unit: kN/m
+      distance:
+        value: 4.0
+        unit: m
+  expect:
+    no_warnings: true
+    results:
+      pressure:
+        value: 12.5083544
+        unit: kPa
+        rel_tol: 1.0e-06
+      thrust:
+        value: 35.4116585
+        unit: kN/m
+        rel_tol: 1.0e-06
+      moment:
+        value: 99.652431
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      thrust_height:
+        value: 2.81411363
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-9407-V4
+  title: Point load near the wall
+  kind: published
+  source: 'FHWA NHI-06-089, Figure 10-14: for m = 0.2 the thrust is 0.78·Q/H and acts 0.59·H above the foot.'
+  inputs:
+    wall_height:
+      value: 5.0
+      unit: m
+    depth:
+      value: 2.0
+      unit: m
+    point_loads:
+    - load:
+        value: 100.0
+        unit: kN
+      distance:
+        value: 1.0
+        unit: m
+      offset:
+        value: 0.0
+        unit: m
+  expect:
+    no_warnings: true
+    results:
+      thrust:
+        value: 15.6
+        unit: kN/m
+        rel_tol: 0.01
+      thrust_height:
+        value: 2.95
+        unit: m
+        rel_tol: 0.01
+- id: C-9407-B1
+  title: Line load at exactly 0.4 H
+  kind: boundary
+  source: 'The first formula: 0.20·Q/H·n/(0.16 + n²)² at n = 0.4.'
+  inputs:
+    wall_height:
+      value: 5.0
+      unit: m
+    depth:
+      value: 2.0
+      unit: m
+    line_loads:
+    - load:
+        value: 10.0
+        unit: kN/m
+      distance:
+        value: 2.0
+        unit: m
+  expect:
+    no_warnings: true
+    results:
+      pressure:
+        value: 1.5625
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-9407-R1
+  title: No load
+  kind: reject
+  source: Both tables are missing.
+  inputs:
+    wall_height:
+      value: 5.0
+      unit: m
+    depth:
+      value: 2.0
+      unit: m
+  expect_error: missing_input

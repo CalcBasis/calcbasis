@@ -1,0 +1,230 @@
+calculation: mechanical/A-3705
+cases:
+- id: A-3705-V1
+  title: Beam on two supports
+  kind: hand_calculation
+  source: 'E·I = 1.4·10⁶ N·m²: f = π/(2·36)·√(1.4·10⁶/30) = 9.426 Hz; harmonic 4 of 2.356 Hz.'
+  inputs:
+    span:
+      value: 6000.0
+      unit: mm
+    inertia:
+      value: 20000000.0
+      unit: mm**4
+    mass:
+      value: 30.0
+      unit: kg/m
+    people_mass:
+      value: 30.0
+      unit: kg/m
+  expect:
+    no_warnings: true
+    results:
+      frequency:
+        value: 9.42585526
+        unit: Hz
+        rel_tol: 1.0e-06
+      frequency_loaded:
+        value: 6.66508617
+        unit: Hz
+        rel_tol: 1.0e-06
+      harmonic:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_step_rate:
+        value: 2.35646382
+        unit: Hz
+        rel_tol: 1.0e-06
+      modal_mass:
+        value: 90.0
+        unit: kg
+        rel_tol: 1.0e-06
+- id: A-3705-V2
+  title: Beam fixed_fixed, against finite elements
+  kind: cross_check
+  source: '40 beam elements with consistent mass: lowest frequency and mass of the first mode.'
+  inputs:
+    span:
+      value: 6000.0
+      unit: mm
+    inertia:
+      value: 20000000.0
+      unit: mm**4
+    mass:
+      value: 30.0
+      unit: kg/m
+    support: fixed_fixed
+  expect:
+    results:
+      frequency:
+        value: 21.3673589
+        unit: Hz
+        rel_tol: 2.0e-05
+      modal_mass:
+        value: 71.3659869
+        unit: kg
+        rel_tol: 0.0001
+- id: A-3705-V3
+  title: Beam fixed_pinned, against finite elements
+  kind: cross_check
+  source: '40 beam elements with consistent mass: lowest frequency and mass of the first mode.'
+  inputs:
+    span:
+      value: 6000.0
+      unit: mm
+    inertia:
+      value: 20000000.0
+      unit: mm**4
+    mass:
+      value: 30.0
+      unit: kg/m
+    support: fixed_pinned
+  expect:
+    results:
+      frequency:
+        value: 14.7249858
+        unit: Hz
+        rel_tol: 2.0e-05
+      modal_mass:
+        value: 79.0250187
+        unit: kg
+        rel_tol: 0.0001
+- id: A-3705-V4
+  title: Beam cantilever, against finite elements
+  kind: cross_check
+  source: '40 beam elements with consistent mass: lowest frequency and mass of the first mode.'
+  inputs:
+    span:
+      value: 6000.0
+      unit: mm
+    inertia:
+      value: 20000000.0
+      unit: mm**4
+    mass:
+      value: 30.0
+      unit: kg/m
+    support: cantilever
+  expect:
+    warnings:
+    - walking_resonance
+    results:
+      frequency:
+        value: 3.35793106
+        unit: Hz
+        rel_tol: 2.0e-05
+      modal_mass:
+        value: 44.9999994
+        unit: kg
+        rel_tol: 0.0001
+- id: A-3705-V5
+  title: Acceleration of a walkway at resonance
+  kind: hand_calculation
+  source: M = 0.5·30·6 = 90 kg; a = 60/(2·0.01·90) = 33.3 m/s², far above 1 m/s².
+  inputs:
+    span:
+      value: 6000.0
+      unit: mm
+    inertia:
+      value: 20000000.0
+      unit: mm**4
+    mass:
+      value: 30.0
+      unit: kg/m
+    damping:
+      value: 0.01
+      unit: '1'
+    force_amplitude:
+      value: 60.0
+      unit: N
+    acceleration_limit:
+      value: 1.0
+      unit: m/s**2
+    frequency_limit:
+      value: 12.0
+      unit: Hz
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      acceleration:
+        value: 33.3333333
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      utilization:
+        value: 33.3333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      inertia_needed:
+        value: 32415367.8
+        unit: mm**4
+        rel_tol: 1.0e-06
+- id: A-3705-B1
+  title: Second harmonic exactly at the fastest step
+  kind: boundary
+  source: Second moment of area chosen for f = 6 Hz = 2·3 Hz.
+  inputs:
+    span:
+      value: 6000.0
+      unit: mm
+    inertia:
+      value: 8103841.96117
+      unit: mm**4
+    mass:
+      value: 30.0
+      unit: kg/m
+  expect:
+    warnings:
+    - walking_resonance
+    results:
+      frequency:
+        value: 6.0
+        unit: Hz
+        rel_tol: 1.0e-06
+      harmonic:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_step_rate:
+        value: 3.0
+        unit: Hz
+        rel_tol: 1.0e-06
+- id: A-3705-R1
+  title: Acceleration without damping
+  kind: reject
+  source: The damping ratio is missing.
+  inputs:
+    span:
+      value: 6000.0
+      unit: mm
+    inertia:
+      value: 20000000.0
+      unit: mm**4
+    mass:
+      value: 30.0
+      unit: kg/m
+    force_amplitude:
+      value: 60.0
+      unit: N
+  expect_error: missing_input
+- id: A-3705-R2
+  title: Step rates swapped
+  kind: reject
+  source: 3 Hz to 1 Hz.
+  inputs:
+    span:
+      value: 6000.0
+      unit: mm
+    inertia:
+      value: 20000000.0
+      unit: mm**4
+    mass:
+      value: 30.0
+      unit: kg/m
+    slowest_step:
+      value: 3.0
+      unit: Hz
+    fastest_step:
+      value: 1.0
+      unit: Hz
+  expect_error: invalid_value

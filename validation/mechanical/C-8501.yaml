@@ -1,0 +1,185 @@
+calculation: mechanical/C-8501
+cases:
+- id: C-8501-V1
+  title: Hammer foundation at 30 m
+  kind: hand_calculation
+  source: 'A = 28 m²: μ_1 = 0.8, r_0 = 2.388 m, ξ_0 between the columns 2 and 3; plastic clay 0.965e-3 s/m.'
+  inputs:
+    displacement:
+      value: 400.0
+      unit: um
+    frequency:
+      value: 12.0
+      unit: Hz
+    base_area:
+      value: 28.0
+      unit: m**2
+    distance:
+      value: 30.0
+      unit: m
+    ground: clay_silt_sand
+    soil: plastic_clay_or_medium_dense_coarse_sand
+  expect:
+    no_warnings: true
+    results:
+      equivalent_radius:
+        value: 2.38832853
+        unit: m
+        rel_tol: 1.0e-06
+      wave_share_used:
+        value: 0.430583574
+        unit: '1'
+        rel_tol: 1.0e-06
+      ground_displacement:
+        value: 56.6374285
+        unit: um
+        rel_tol: 1.0e-06
+      ground_velocity:
+        value: 4.2703615
+        unit: mm/s
+        rel_tol: 1.0e-06
+- id: C-8501-V2
+  title: Distance for a sensitive machine
+  kind: cross_check
+  source: Root of the decay function; μ_1 = 0.96; middle of the ranges.
+  inputs:
+    displacement:
+      value: 200.0
+      unit: um
+    frequency:
+      value: 25.0
+      unit: Hz
+    base_area:
+      value: 12.0
+      unit: m**2
+    allowed_displacement:
+      value: 10.0
+      unit: um
+    ground: clay_silt_sand
+    soil: soft_clay_silt_or_loose_medium_sand
+    decay: middle
+  expect:
+    no_warnings: true
+    results:
+      least_distance:
+        value: 34.4800639
+        unit: m
+        rel_tol: 1.0e-06
+      shape_factor:
+        value: 0.96
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-8501-V3
+  title: Values from a test
+  kind: hand_calculation
+  source: Round base, ξ_0 = 0.3, α_0 = 0.002 s/m.
+  inputs:
+    displacement:
+      value: 100.0
+      unit: um
+    frequency:
+      value: 10.0
+      unit: Hz
+    base_area:
+      value: 28.2743338823
+      unit: m**2
+    shape: round
+    distance:
+      value: 12.0
+      unit: m
+    allowed_displacement:
+      value: 50.0
+      unit: um
+    ground: rock
+    wave_share:
+      value: 0.3
+      unit: '1'
+    absorption:
+      value: 0.002
+      unit: s/m
+  expect:
+    no_warnings: true
+    results:
+      equivalent_radius:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+      ground_displacement:
+        value: 35.498984
+        unit: um
+        rel_tol: 1.0e-06
+      utilization:
+        value: 70.997968
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-8501-B1
+  title: Point at the edge of the equal circle
+  kind: boundary
+  source: Nothing is lost yet.
+  inputs:
+    displacement:
+      value: 100.0
+      unit: um
+    frequency:
+      value: 10.0
+      unit: Hz
+    base_area:
+      value: 28.2743338823
+      unit: m**2
+    shape: round
+    distance:
+      value: 3.0
+      unit: m
+    ground: rock
+    soil: sandstone
+  expect:
+    no_warnings: true
+    results:
+      ground_displacement:
+        value: 100.0
+        unit: um
+        rel_tol: 1.0e-06
+      remaining_share:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-8501-R1
+  title: Point below the foundation
+  kind: reject
+  source: r < r_0.
+  inputs:
+    displacement:
+      value: 100.0
+      unit: um
+    frequency:
+      value: 10.0
+      unit: Hz
+    base_area:
+      value: 28.2743338823
+      unit: m**2
+    shape: round
+    distance:
+      value: 2.0
+      unit: m
+    ground: rock
+    soil: sandstone
+  expect_error: out_of_scope
+- id: C-8501-R2
+  title: Soil missing
+  kind: reject
+  source: No absorption.
+  inputs:
+    displacement:
+      value: 100.0
+      unit: um
+    frequency:
+      value: 10.0
+      unit: Hz
+    base_area:
+      value: 20.0
+      unit: m**2
+    distance:
+      value: 20.0
+      unit: m
+    ground: rock
+  expect_error: missing_input

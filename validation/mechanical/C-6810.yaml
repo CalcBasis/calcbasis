@@ -1,0 +1,245 @@
+calculation: mechanical/C-6810
+cases:
+- id: C-6810-V1
+  title: Drop hammer on a 400 mm square pile
+  kind: hand_calculation
+  source: 'By waves in bars: impact speed √(2·g·0.6·1.5), impedances A·√(E·ρ) of steel hammer, wood cushion and
+    pile.'
+  inputs:
+    hammer: drop
+    drop_height:
+      value: 1.5
+      unit: m
+    hammer_area:
+      value: 0.4
+      unit: m**2
+    cushion_area:
+      value: 0.2
+      unit: m**2
+    cushion_modulus:
+      value: 1000.0
+      unit: MPa
+    cushion_unit_weight:
+      value: 7.0
+      unit: kN/m**3
+    pile_area:
+      value: 0.16
+      unit: m**2
+    pile_modulus:
+      value: 32500.0
+      unit: MPa
+    pile_kind: solid
+    compression_strength:
+      value: 19.1
+      unit: MPa
+    tension_strength:
+      value: 1.71
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      compression_stress:
+        value: 3.93484163
+        unit: MPa
+        rel_tol: 1.0e-06
+      axial_tension:
+        value: 1.29849774
+        unit: MPa
+        rel_tol: 1.0e-06
+      axial_tension_low:
+        value: 0.983710407
+        unit: MPa
+        rel_tol: 1.0e-06
+      side_tension:
+        value: 0.983710407
+        unit: MPa
+        rel_tol: 1.0e-06
+      driving_force:
+        value: 629.574661
+        unit: kN
+        rel_tol: 1.0e-06
+      compression_utilization:
+        value: 20.6012651
+        unit: percent
+        rel_tol: 1.0e-06
+      tension_utilization:
+        value: 75.9355402
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6810-V2
+  title: Diesel hammer on a pipe pile
+  kind: hand_calculation
+  source: The same waves with the factors 1.4 and 0.8; 500 mm pile with a wall of 100 mm and 8 MPa of prestress.
+  inputs:
+    hammer: diesel
+    drop_height:
+      value: 2.0
+      unit: m
+    hammer_area:
+      value: 0.5
+      unit: m**2
+    cushion_area:
+      value: 0.19
+      unit: m**2
+    cushion_modulus:
+      value: 1500.0
+      unit: MPa
+    cushion_unit_weight:
+      value: 10.0
+      unit: kN/m**3
+    pile_area:
+      value: 0.125663706144
+      unit: m**2
+    pile_modulus:
+      value: 38000.0
+      unit: MPa
+    pile_unit_weight:
+      value: 26.0
+      unit: kN/m**3
+    pile_kind: pipe
+    compression_strength:
+      value: 35.9
+      unit: MPa
+    tension_strength:
+      value: 2.22
+      unit: MPa
+    prestress:
+      value: 8.0
+      unit: MPa
+  expect:
+    warnings:
+    - cracking
+    results:
+      compression_stress:
+        value: 12.2208319
+        unit: MPa
+        rel_tol: 1.0e-06
+      axial_tension:
+        value: 6.11041595
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_utilization:
+        value: 137.621981
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6810-B1
+  title: Pile, cushion and hammer of one kind
+  kind: boundary
+  source: 'Equal impedances: both divisors are 2, so a quarter of √(2·e·E·γ·H).'
+  inputs:
+    hammer: drop
+    drop_height:
+      value: 1.0
+      unit: m
+    hammer_area:
+      value: 0.1
+      unit: m**2
+    hammer_modulus:
+      value: 30000.0
+      unit: MPa
+    hammer_unit_weight:
+      value: 25.0
+      unit: kN/m**3
+    cushion_area:
+      value: 0.1
+      unit: m**2
+    cushion_modulus:
+      value: 30000.0
+      unit: MPa
+    cushion_unit_weight:
+      value: 25.0
+      unit: kN/m**3
+    pile_area:
+      value: 0.1
+      unit: m**2
+    pile_modulus:
+      value: 30000.0
+      unit: MPa
+    pile_kind: solid
+  expect:
+    no_warnings: true
+    results:
+      hammer_divisor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      pile_divisor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      compression_stress:
+        value: 7.5
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: C-6810-W1
+  title: Hard cushion and a high drop
+  kind: boundary
+  source: The concrete is crushed and cracks.
+  inputs:
+    hammer: diesel
+    drop_height:
+      value: 3.0
+      unit: m
+    hammer_area:
+      value: 1.0
+      unit: m**2
+    cushion_area:
+      value: 0.16
+      unit: m**2
+    cushion_modulus:
+      value: 20000.0
+      unit: MPa
+    cushion_unit_weight:
+      value: 20.0
+      unit: kN/m**3
+    pile_area:
+      value: 0.16
+      unit: m**2
+    pile_modulus:
+      value: 32500.0
+      unit: MPa
+    pile_kind: solid
+    compression_strength:
+      value: 19.1
+      unit: MPa
+    tension_strength:
+      value: 1.71
+      unit: MPa
+  expect:
+    warnings:
+    - crushing
+    - cracking
+    results:
+      compression_stress:
+        value: 35.1654301
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: C-6810-R1
+  title: No cushion area
+  kind: reject
+  source: The area must be above zero.
+  inputs:
+    hammer: drop
+    drop_height:
+      value: 1.5
+      unit: m
+    hammer_area:
+      value: 0.4
+      unit: m**2
+    cushion_area:
+      value: 0.0
+      unit: m**2
+    cushion_modulus:
+      value: 1000.0
+      unit: MPa
+    cushion_unit_weight:
+      value: 7.0
+      unit: kN/m**3
+    pile_area:
+      value: 0.16
+      unit: m**2
+    pile_modulus:
+      value: 32500.0
+      unit: MPa
+    pile_kind: solid
+  expect_error: out_of_scope

@@ -1,0 +1,14 @@
+---
+/** Plan of the corner of a pile cap with one pile. Slots: c1, c2, a1, a2, N. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 326" role="img" aria-label="Plan of the corner of a pile cap. The dashed lines show the block that a corner pile can push out.">
+  <Defs />
+  <path d="M50 60 H330 V310" fill="none" stroke="#14232b" stroke-width="2.5" /><path d="M50 60 H330 V310 H50 Z" fill="#f3f5f6" /><rect x="50" y="250" width="70" height="60" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M250 60 V136 H330 V60 Z" fill="#f4c9b8" /><path d="M250 60 V136 H330" fill="none" stroke="#b93a0a" stroke-width="2" /><path d="M170 60 V216 H330" fill="none" stroke="#b93a0a" stroke-width="2" stroke-dasharray="7 5" /><path d="M250 136 L170 216" fill="none" stroke="#b93a0a" stroke-width="2" stroke-dasharray="7 5" /><circle cx="288" cy="98" r="34" fill="#dfe5e7" stroke="#14232b" stroke-width="2" stroke-dasharray="5 4" /><path d="M50 60 H330 V310" fill="none" stroke="#14232b" stroke-width="2.5" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M250 56 V22 M330 56 V22 M170 56 V22" /><line x1="252" y1="28" x2="328" y2="28" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="172" y1="28" x2="248" y2="28" marker-start="url(#ah)" marker-end="url(#ah)" />{l.c2 && <g><path d="M334 60 H378 M334 136 H378 M334 216 H378" /><line x1="370" y1="62" x2="370" y2="134" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="370" y1="138" x2="370" y2="214" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.c1} x={282} y={20} /><Sym s={l.a1} x={200} y={20} /><Sym s={l.c2} x={378} y={104} /><Sym s={l.a2} x={378} y={182} /></g><g class="sym load"><Sym s={l.N} x={282} y={103} /></g>
+</svg>

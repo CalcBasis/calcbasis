@@ -1,0 +1,387 @@
+calculation: mechanical/C-2303
+cases:
+- id: C-2303-V1
+  title: Square on decomposed granite
+  kind: hand_calculation
+  source: 'φ'' = 35°: N_q = 33.30, N_γ = 48.03; q counts min(D_f, 3, B_f) = 2 m.'
+  inputs:
+    cohesion:
+      value: 0.0
+      unit: kPa
+    friction_angle:
+      value: 35.0
+      unit: deg
+    unit_weight:
+      value: 10.0
+      unit: kN/m**3
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 2.0
+      unit: m
+    depth:
+      value: 2.0
+      unit: m
+    vertical_load:
+      value: 1500.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      n_q:
+        value: 33.2960915
+        unit: '1'
+        rel_tol: 1.0e-06
+      n_gamma:
+        value: 48.0287636
+        unit: '1'
+        rel_tol: 1.0e-06
+      ultimate_capacity:
+        value: 1420.3779
+        unit: kPa
+        rel_tol: 1.0e-06
+      allowable_pressure:
+        value: 486.792632
+        unit: kPa
+        rel_tol: 1.0e-06
+      pressure:
+        value: 375.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-2303-V2
+  title: Inclined load, off the middle, tilted base
+  kind: hand_calculation
+  source: All factors of Table 2.3 one after another; B_e = 2.6 m.
+  inputs:
+    cohesion:
+      value: 5.0
+      unit: kPa
+    friction_angle:
+      value: 30.0
+      unit: deg
+    unit_weight:
+      value: 19.0
+      unit: kN/m**3
+    width:
+      value: 3.0
+      unit: m
+    length:
+      value: 4.0
+      unit: m
+    depth:
+      value: 1.5
+      unit: m
+    vertical_load:
+      value: 2000.0
+      unit: kN
+    horizontal_load:
+      value: 300.0
+      unit: kN
+    width_eccentricity:
+      value: 0.2
+      unit: m
+    base_tilt:
+      value: 5.0
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 2.6
+        unit: m
+        rel_tol: 1.0e-06
+      ultimate_capacity:
+        value: 898.381838
+        unit: kPa
+        rel_tol: 1.0e-06
+      allowable_pressure:
+        value: 318.460613
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-2303-V3
+  title: Clay, undrained, with a horizontal load
+  kind: hand_calculation
+  source: 'φ = 0: N_c = 2 + π, shape 1.2, inclination 0.5 + 0.5·√(1 − H/(c·A)).'
+  inputs:
+    cohesion:
+      value: 100.0
+      unit: kPa
+    friction_angle:
+      value: 0.0
+      unit: deg
+    unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    width:
+      value: 3.0
+      unit: m
+    length:
+      value: 3.0
+      unit: m
+    depth:
+      value: 1.5
+      unit: m
+    vertical_load:
+      value: 1500.0
+      unit: kN
+    horizontal_load:
+      value: 200.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      ultimate_capacity:
+        value: 607.563069
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-2303-V4
+  title: One metre from the crest of a slope of 25°
+  kind: hand_calculation
+  source: Straight line between the face of the slope and four widths from the crest.
+  inputs:
+    cohesion:
+      value: 0.0
+      unit: kPa
+    friction_angle:
+      value: 35.0
+      unit: deg
+    unit_weight:
+      value: 19.0
+      unit: kN/m**3
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 3.0
+      unit: m
+    depth:
+      value: 1.0
+      unit: m
+    vertical_load:
+      value: 800.0
+      unit: kN
+    slope_angle:
+      value: 25.0
+      unit: deg
+    crest_distance:
+      value: 1.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      level_ground_capacity:
+        value: 1597.13938
+        unit: kPa
+        rel_tol: 1.0e-06
+      slope_edge_capacity:
+        value: 454.909243
+        unit: kPa
+        rel_tol: 1.0e-06
+      ultimate_capacity:
+        value: 808.967909
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-2303-B1
+  title: Four widths from the crest
+  kind: boundary
+  source: The slope has no more influence.
+  inputs:
+    cohesion:
+      value: 0.0
+      unit: kPa
+    friction_angle:
+      value: 35.0
+      unit: deg
+    unit_weight:
+      value: 19.0
+      unit: kN/m**3
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 3.0
+      unit: m
+    depth:
+      value: 1.0
+      unit: m
+    vertical_load:
+      value: 800.0
+      unit: kN
+    slope_angle:
+      value: 25.0
+      unit: deg
+    crest_distance:
+      value: 8.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      ultimate_capacity:
+        value: 1597.13938
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-2303-B2
+  title: Very strong soil
+  kind: boundary
+  source: The code stops at 3000 kPa.
+  inputs:
+    cohesion:
+      value: 0.0
+      unit: kPa
+    friction_angle:
+      value: 45.0
+      unit: deg
+    unit_weight:
+      value: 19.0
+      unit: kN/m**3
+    width:
+      value: 3.0
+      unit: m
+    length:
+      value: 3.0
+      unit: m
+    depth:
+      value: 3.0
+      unit: m
+    vertical_load:
+      value: 800.0
+      unit: kN
+  expect:
+    warnings:
+    - capacity_capped
+    results:
+      ultimate_capacity:
+        value: 3000.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      allowable_pressure:
+        value: 1038.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-2303-B3
+  title: Slope of 60° in cohesive soil
+  kind: boundary
+  source: Above 45° only the part of the cohesion is left at the face.
+  inputs:
+    cohesion:
+      value: 50.0
+      unit: kPa
+    friction_angle:
+      value: 20.0
+      unit: deg
+    unit_weight:
+      value: 19.0
+      unit: kN/m**3
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 2.0
+      unit: m
+    depth:
+      value: 1.0
+      unit: m
+    vertical_load:
+      value: 400.0
+      unit: kN
+    slope_angle:
+      value: 60.0
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      slope_edge_capacity:
+        value: 495.384465
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-2303-R1
+  title: Footing slides
+  kind: reject
+  source: H above the strength of the base.
+  inputs:
+    cohesion:
+      value: 0.0
+      unit: kPa
+    friction_angle:
+      value: 30.0
+      unit: deg
+    unit_weight:
+      value: 19.0
+      unit: kN/m**3
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 2.0
+      unit: m
+    depth:
+      value: 1.0
+      unit: m
+    vertical_load:
+      value: 400.0
+      unit: kN
+    horizontal_load:
+      value: 400.0
+      unit: kN
+  expect_error: out_of_scope
+- id: C-2303-R2
+  title: Safety factor below 3
+  kind: reject
+  source: The code asks for at least 3.
+  inputs:
+    cohesion:
+      value: 0.0
+      unit: kPa
+    friction_angle:
+      value: 30.0
+      unit: deg
+    unit_weight:
+      value: 19.0
+      unit: kN/m**3
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 2.0
+      unit: m
+    depth:
+      value: 1.0
+      unit: m
+    vertical_load:
+      value: 400.0
+      unit: kN
+    safety_factor:
+      value: 2.0
+      unit: '1'
+  expect_error: out_of_scope
+- id: C-2303-R3
+  title: Load outside the base
+  kind: reject
+  source: e_B is half the width.
+  inputs:
+    cohesion:
+      value: 0.0
+      unit: kPa
+    friction_angle:
+      value: 30.0
+      unit: deg
+    unit_weight:
+      value: 19.0
+      unit: kN/m**3
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 2.0
+      unit: m
+    depth:
+      value: 1.0
+      unit: m
+    vertical_load:
+      value: 400.0
+      unit: kN
+    width_eccentricity:
+      value: 1.0
+      unit: m
+  expect_error: invalid_value

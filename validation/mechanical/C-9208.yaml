@@ -1,0 +1,151 @@
+calculation: mechanical/C-9208
+cases:
+- id: C-9208-V1
+  title: Silty clay below a frame, no test
+  kind: hand_calculation
+  source: w_op = 16 + 2 = 18 %; ρ_dmax = 0.96·2.72/(1 + 0.18·2.72); λ_c = 0.97.
+  inputs:
+    zone: main_zone
+    structure: masonry_or_frame
+    soil: silty_clay
+    specific_gravity:
+      value: 2.72
+      unit: '1'
+    plastic_limit:
+      value: 16.0
+      unit: percent
+  expect:
+    warnings:
+    - estimated_density
+    results:
+      largest_density_used:
+        value: 1.75295381
+        unit: t/m**3
+        rel_tol: 1.0e-06
+      needed_dry_density:
+        value: 1.7003652
+        unit: t/m**3
+        rel_tol: 1.0e-06
+      optimum_water_used:
+        value: 18.0
+        unit: percent
+        rel_tol: 1.0e-06
+      least_water:
+        value: 16.0
+        unit: percent
+        rel_tol: 1.0e-06
+      most_water:
+        value: 20.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-9208-V2
+  title: Field test with a sand cone
+  kind: hand_calculation
+  source: ρ_d = 1.98/1.17 = 1.6923; 1.6923/1.78 = 0.9507, below 0.96.
+  inputs:
+    zone: main_zone
+    structure: bent_frame
+    largest_dry_density:
+      value: 1.78
+      unit: t/m**3
+    optimum_water:
+      value: 16.0
+      unit: percent
+    field_wet_density:
+      value: 1.98
+      unit: t/m**3
+    field_water:
+      value: 17.0
+      unit: percent
+  expect:
+    warnings:
+    - too_loose
+    results:
+      needed_degree:
+        value: 0.96
+        unit: '1'
+        rel_tol: 1.0e-06
+      field_dry_density_used:
+        value: 1.69230769
+        unit: t/m**3
+        rel_tol: 1.0e-06
+      field_degree:
+        value: 0.950734659
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-9208-V3
+  title: Crushed rock below a floor
+  kind: hand_calculation
+  source: 0.94·2.15.
+  inputs:
+    zone: floor_or_above_base
+    largest_dry_density:
+      value: 2.15
+      unit: t/m**3
+    field_dry_density:
+      value: 2.05
+      unit: t/m**3
+  expect:
+    no_warnings: true
+    results:
+      needed_dry_density:
+        value: 2.021
+        unit: t/m**3
+        rel_tol: 1.0e-06
+      field_degree:
+        value: 0.953488372
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-9208-V4
+  title: Silt below the main zone of a hall
+  kind: hand_calculation
+  source: ρ_dmax = 0.97·2.70/(1 + 0.15·2.70); λ_c = 0.94.
+  inputs:
+    zone: below_main_zone
+    structure: bent_frame
+    soil: silt
+    specific_gravity:
+      value: 2.7
+      unit: '1'
+    optimum_water:
+      value: 15.0
+      unit: percent
+  expect:
+    warnings:
+    - estimated_density
+    results:
+      largest_density_used:
+        value: 1.86405694
+        unit: t/m**3
+        rel_tol: 1.0e-06
+      needed_dry_density:
+        value: 1.75221352
+        unit: t/m**3
+        rel_tol: 1.0e-06
+- id: C-9208-B1
+  title: Exactly dense enough
+  kind: boundary
+  source: 0.97·1.8 = 1.746.
+  inputs:
+    zone: main_zone
+    structure: masonry_or_frame
+    largest_dry_density:
+      value: 1.8
+      unit: t/m**3
+    field_dry_density:
+      value: 1.746
+      unit: t/m**3
+  expect:
+    no_warnings: true
+    results:
+      field_degree:
+        value: 0.97
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-9208-R1
+  title: No density at all
+  kind: reject
+  source: Neither a test nor the soil.
+  inputs:
+    zone: floor_or_above_base
+  expect_error: missing_input

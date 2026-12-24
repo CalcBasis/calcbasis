@@ -1,0 +1,18 @@
+---
+/** Plate with many ribs in shear. Slots: V (shear force), L (length), b (width), p (rib spacing). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 260" role="img" aria-label="A rectangular plate from the front with upright ribs at even distances. Arrows along its four edges show the shear.">
+  <Defs />
+  <rect x="110" y="40" width="230" height="170" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <path d="M148 40 V210 M187 40 V210 M225 40 V210 M263 40 V210 M302 40 V210" stroke="#14232b" stroke-width="4" />
+  <line x1="130" y1="28" x2="320" y2="28" stroke="#b93a0a" stroke-width="2.6" marker-end="url(#af)" /><line x1="320" y1="222" x2="130" y2="222" stroke="#b93a0a" stroke-width="2.6" marker-end="url(#af)" /><line x1="98" y1="50" x2="98" y2="200" stroke="#b93a0a" stroke-width="2.6" marker-end="url(#af)" /><line x1="352" y1="200" x2="352" y2="50" stroke="#b93a0a" stroke-width="2.6" marker-end="url(#af)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    <path d="M362 40 H404 M362 210 H404" /><line x1="394" y1="42" x2="394" y2="208" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M110 230 V250 M340 230 V250" /><line x1="112" y1="242" x2="338" y2="242" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="150" y1="126" x2="185" y2="126" marker-start="url(#ah)" marker-end="url(#ah)" />
+  </g>
+  <g class="sym"><Sym s={l.L} x={402} y={130} /><Sym s={l.b} x={225} y={257} anchor="middle" /><Sym s={l.p} x={168} y={118} anchor="middle" /></g>
+  <g class="sym load"><Sym s={l.V} x={330} y={22} /></g>
+</svg>

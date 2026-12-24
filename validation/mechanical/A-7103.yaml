@@ -1,0 +1,148 @@
+calculation: mechanical/A-7103
+cases:
+- id: A-7103-P1
+  title: Ten loads a day, welded
+  kind: published
+  source: 'Specifications for Aluminum Structures 1967, 4.8: 20 000 repetitions are 10 loads every day for over
+    5 years.'
+  inputs:
+    cycles_per_day:
+      value: 10.0
+      unit: '1'
+    service_life:
+      value: 5.0
+      unit: '1'
+    welded: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      cycles:
+        value: 18250.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cycle_limit:
+        value: 20000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      years_to_limit:
+        value: 5.47945205
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-7103-P2
+  title: Ten loads a day, not welded
+  kind: published
+  source: 'Specifications for Aluminum Structures 1967, 4.8: 100 000 repetitions are 10 loads every day for over
+    27 years.'
+  inputs:
+    cycles_per_day:
+      value: 10.0
+      unit: '1'
+    service_life:
+      value: 27.0
+      unit: '1'
+    welded: 'no'
+  expect:
+    no_warnings: true
+    results:
+      cycles:
+        value: 98550.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cycle_ratio:
+        value: 0.9855
+        unit: '1'
+        rel_tol: 1.0e-06
+      years_to_limit:
+        value: 27.3972603
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-7103-V1
+  title: Crane platform on working days
+  kind: hand_calculation
+  source: 40·250·20 = 200 000 loads, twice the limit; 20 a day would do.
+  inputs:
+    cycles_per_day:
+      value: 40.0
+      unit: '1'
+    service_life:
+      value: 20.0
+      unit: '1'
+    welded: 'no'
+    days_per_year:
+      value: 250.0
+      unit: '1'
+  expect:
+    warnings:
+    - fatigue_check
+    results:
+      cycles:
+        value: 200000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cycle_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cycles_per_day_limit:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-7103-V2
+  title: Sharp corners
+  kind: hand_calculation
+  source: The number is small, but the rule does not hold.
+  inputs:
+    cycles_per_day:
+      value: 1.0
+      unit: '1'
+    service_life:
+      value: 10.0
+      unit: '1'
+    welded: 'yes'
+    stress_raisers: 'yes'
+  expect:
+    warnings:
+    - stress_raisers
+    results:
+      cycle_ratio:
+        value: 0.1825
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-7103-B1
+  title: Exactly at the limit
+  kind: boundary
+  source: 8·250·10 = 20 000.
+  inputs:
+    cycles_per_day:
+      value: 8.0
+      unit: '1'
+    service_life:
+      value: 10.0
+      unit: '1'
+    welded: 'yes'
+    days_per_year:
+      value: 250.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      cycle_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-7103-R1
+  title: Too many days
+  kind: reject
+  source: A year has at most 366 days.
+  inputs:
+    cycles_per_day:
+      value: 8.0
+      unit: '1'
+    service_life:
+      value: 10.0
+      unit: '1'
+    welded: 'yes'
+    days_per_year:
+      value: 400.0
+      unit: '1'
+  expect_error: out_of_scope

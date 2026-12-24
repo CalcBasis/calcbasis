@@ -1,0 +1,14 @@
+---
+/** Pile group in clay with the raft that stands for it, section. Slots: P, B, D, z, p, H, S. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 306" role="img" aria-label="A group of piles in clay. For the settlement, a raft at two thirds of the pile length stands for the group. The load spreads below it.">
+  <Defs />
+  <rect x="10" y="60" width="420" height="240" fill="#efe6d5" /><path d="M10 60 H430" fill="none" stroke="#5c4a1e" stroke-width="2" /><rect x="120" y="40" width="200" height="34" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="130" y="74" width="18" height="126" fill="#7c8a91" stroke="#14232b" stroke-width="1.2" /><rect x="176" y="74" width="18" height="126" fill="#7c8a91" stroke="#14232b" stroke-width="1.2" /><rect x="246" y="74" width="18" height="126" fill="#7c8a91" stroke="#14232b" stroke-width="1.2" /><rect x="292" y="74" width="18" height="126" fill="#7c8a91" stroke="#14232b" stroke-width="1.2" /><line x1="220" y1="6" x2="220" y2="38" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M130 158 H310" stroke="#b93a0a" stroke-width="4" fill="none" /><path d="M130 158 L66 286 M310 158 L374 286" fill="none" stroke="#b93a0a" stroke-width="2.5" stroke-dasharray="6 5" /><path d="M10 232 H430 M10 286 H430" stroke="#a08a52" stroke-width="1.2" stroke-dasharray="8 5" fill="none" /><line x1="160" y1="162" x2="160" y2="188" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="220" y1="162" x2="220" y2="188" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="280" y1="162" x2="280" y2="188" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.B && <g><path d="M130 78 V98 M310 78 V98" /><line x1="132" y1="92" x2="308" y2="92" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.D && <g><path d="M116 74 H92 M126 200 H92" /><line x1="100" y1="76" x2="100" y2="198" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.z && <g><path d="M314 158 H404" /><line x1="396" y1="62" x2="396" y2="156" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.H && <g><line x1="26" y1="234" x2="26" y2="284" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.B} x={220} y={112} /><Sym s={l.D} x={84} y={142} /><Sym s={l.z} x={416} y={114} /><Sym s={l.H} x={42} y={264} /></g><g class="sym load"><Sym s={l.P} x={240} y={18} /><Sym s={l.p} x={220} y={216} /></g>
+</svg>

@@ -1,0 +1,258 @@
+calculation: mechanical/A-9202
+cases:
+- id: A-9202-V1
+  title: Tank wall under vacuum
+  kind: hand_calculation
+  source: 'ω = 42.43, C_θ = 1: σ_θ,cr = 7.590 MPa; 4 kPa give 0.8 MPa.'
+  inputs:
+    radius:
+      value: 2000.0
+      unit: mm
+    thickness:
+      value: 10.0
+      unit: mm
+    length:
+      value: 6000.0
+      unit: mm
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    buckling_class: A
+    tolerance_class: '2'
+    external_pressure:
+      value: 4.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      critical_stress:
+        value: 7.58961278
+        unit: MPa
+        rel_tol: 1.0e-06
+      imperfection_factor:
+        value: 0.555308702
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_factor:
+        value: 0.0343586363
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 3.46902723
+        unit: MPa
+        rel_tol: 1.0e-06
+      pressure_resistance:
+        value: 17.3451361
+        unit: kPa
+        rel_tol: 1.0e-06
+      hoop_stress:
+        value: 0.8
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.2306122
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9202-V2
+  title: Short ring bay, both ends held along the axis
+  kind: hand_calculation
+  source: 'ω = 7.071: C_θ = 1.5 + 0.2 − 0.0141.'
+  inputs:
+    radius:
+      value: 2000.0
+      unit: mm
+    thickness:
+      value: 10.0
+      unit: mm
+    length:
+      value: 1000.0
+      unit: mm
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    buckling_class: A
+    tolerance_class: '2'
+    ends: bc1_bc1
+  expect:
+    no_warnings: true
+    results:
+      critical_stress:
+        value: 76.7700504
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-9202-V3
+  title: Short ring bay, ends held round only
+  kind: hand_calculation
+  source: C_θ = 1 + 3/7.071^1.35.
+  inputs:
+    radius:
+      value: 2000.0
+      unit: mm
+    thickness:
+      value: 10.0
+      unit: mm
+    length:
+      value: 1000.0
+      unit: mm
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    buckling_class: B
+    tolerance_class: '2'
+  expect:
+    no_warnings: true
+    results:
+      critical_stress:
+        value: 55.2805571
+        unit: MPa
+        rel_tol: 1.0e-06
+      buckling_factor:
+        value: 0.196079737
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9202-V4
+  title: Very long pipe
+  kind: cross_check
+  source: 'Ring of a long pipe: σ = E·(t/r)²/(4·(1 − ν²)).'
+  inputs:
+    radius:
+      value: 500.0
+      unit: mm
+    thickness:
+      value: 5.0
+      unit: mm
+    length:
+      value: 200000.0
+      unit: mm
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    buckling_class: A
+    tolerance_class: '3'
+  expect:
+    no_warnings: true
+    results:
+      critical_stress:
+        value: 1.92307692
+        unit: MPa
+        rel_tol: 0.003
+- id: A-9202-V5
+  title: Wind and suction on a tank
+  kind: hand_calculation
+  source: 0.46·(1 + 0.1·√4.714) = 0.560, so k_w = 0.65; 0.65·1.2 + 0.5 = 1.28 kPa. Lap joints take 10 %.
+  inputs:
+    radius:
+      value: 2000.0
+      unit: mm
+    thickness:
+      value: 10.0
+      unit: mm
+    length:
+      value: 6000.0
+      unit: mm
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    buckling_class: A
+    tolerance_class: '2'
+    external_pressure:
+      value: 0.5
+      unit: kPa
+    wind_pressure:
+      value: 1.2
+      unit: kPa
+    lap_joints: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      wind_factor:
+        value: 0.65
+        unit: '1'
+        rel_tol: 1.0e-06
+      hoop_stress:
+        value: 0.256
+        unit: MPa
+        rel_tol: 1.0e-06
+      imperfection_factor:
+        value: 0.499777832
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9202-B1
+  title: Thick enough to need no check
+  kind: boundary
+  source: r/t = 0.21·√(70000/175) = 4.2.
+  inputs:
+    radius:
+      value: 42.0
+      unit: mm
+    thickness:
+      value: 10.0
+      unit: mm
+    length:
+      value: 200.0
+      unit: mm
+    proof_strength:
+      value: 175.0
+      unit: MPa
+    buckling_class: A
+    tolerance_class: '2'
+  expect:
+    no_warnings: true
+    results:
+      check_limit:
+        value: 4.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 159.090909
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-9202-R1
+  title: Weld in tolerance class 4
+  kind: reject
+  source: Table 6.5 ends at class 3.
+  inputs:
+    radius:
+      value: 2000.0
+      unit: mm
+    thickness:
+      value: 10.0
+      unit: mm
+    length:
+      value: 6000.0
+      unit: mm
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    buckling_class: A
+    tolerance_class: '4'
+    weld_haz_factor:
+      value: 0.7
+      unit: '1'
+    proof_haz_factor:
+      value: 0.6
+      unit: '1'
+  expect_error: out_of_scope
+- id: A-9202-R2
+  title: Weld with one factor only
+  kind: reject
+  source: proof_haz_factor is missing.
+  inputs:
+    radius:
+      value: 2000.0
+      unit: mm
+    thickness:
+      value: 10.0
+      unit: mm
+    length:
+      value: 6000.0
+      unit: mm
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    buckling_class: A
+    tolerance_class: '2'
+    weld_haz_factor:
+      value: 0.7
+      unit: '1'
+  expect_error: missing_input

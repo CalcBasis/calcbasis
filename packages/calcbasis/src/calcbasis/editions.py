@@ -101,6 +101,20 @@ EDITIONS: tuple[Edition, ...] = (
         "https://www.aisc.org/standards",
         "2026-12-23",
     ),
+    Edition(
+        "Specifications for Aluminum Structures, 1967",
+        r"Specifications for Aluminum Structures ?(?:\([^)]*\))?, first edition, 1967\b",
+        "Aluminum Design Manual, Part I: Specification for Aluminum Structures, 2026",
+        "https://webstore.ansi.org/standards/aa/aaadm2020",
+        "2026-12-23",
+    ),
+    Edition(
+        "Specifications for Aluminum Sheet Metal Work in Building Construction, second edition, 1971",
+        r"Specifications for Aluminum Sheet Metal Work in Building Construction\b.*?\b1971\b",
+        "Aluminum Sheet Metal Work in Building Construction (ASM 35), fourth edition, 2000",
+        "https://regulations.justia.com/states/massachusetts/780-cmr/chapter-35",
+        "2026-12-24",
+    ),
     Edition("AISI S100-16", r"AISI S100-16\b", "ANSI/SDI AISI S100-24", "https://sdi.org/2025/03/05/", "2026-12-23"),
     Edition(
         "AISI S310-20",
@@ -228,6 +242,13 @@ EDITIONS: tuple[Edition, ...] = (
         note="The 2025 edition was withdrawn again and the 2016 edition reinstated.",
     ),
     Edition(
+        "IS 1893 (Part 4):2005",
+        r"IS 1893 \(Part 4\):2005\b",
+        "IS 1893 (Part 4):2024",
+        "https://www.intertekinform.com/en-au/standards/is-1893-part-4-2024-190032_saig_bis_bis_3388960/",
+        "2026-12-23",
+    ),
+    Edition(
         "IS 3665:1966",
         r"IS 3665:1966\b",
         "IS 3665:2024",
@@ -248,6 +269,13 @@ EDITIONS: tuple[Edition, ...] = (
         r"IS 1904:1986\b",
         "IS 1904:2021",
         "https://shop.standards.ie/en-ie/standards/is-1904-2021-191440_saig_bis_bis_3068966/",
+        "2026-12-23",
+    ),
+    Edition(
+        "IS 2911 (Part III):1980",
+        r"IS 2911 \(Part (?:III|3)\):1980\b",
+        "IS 2911 (Part 3):2021",
+        "https://shop.standards.ie/en-ie/standards/is-2911-part-3-2021-180967_saig_bis_bis_3095652",
         "2026-12-23",
     ),
     Edition(

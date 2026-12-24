@@ -1,0 +1,360 @@
+calculation: mechanical/C-6403
+cases:
+- id: C-6403-V1
+  title: H-pile 305 mm, uniform friction
+  kind: hand_calculation
+  source: 1.22·25 m·20 kPa = 610 kN; the first layer has N below 10; 610/2 + 40.
+  inputs:
+    layers:
+    - thickness:
+        value: 5.0
+        unit: m
+      spt:
+        value: 8.0
+        unit: '1'
+      effective_stress:
+        value: 30.0
+        unit: kPa
+    - thickness:
+        value: 10.0
+        unit: m
+      spt:
+        value: 20.0
+        unit: '1'
+      effective_stress:
+        value: 100.0
+        unit: kPa
+    - thickness:
+        value: 15.0
+        unit: m
+      spt:
+        value: 40.0
+        unit: '1'
+      effective_stress:
+        value: 230.0
+        unit: kPa
+    perimeter:
+      value: 1.22
+      unit: m
+    pile_weight:
+      value: 40.0
+      unit: kN
+    load:
+      value: 300.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      shaft_ultimate:
+        value: 610.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shaft_allowable:
+        value: 305.0
+        unit: kN
+        rel_tol: 1.0e-06
+      allowable:
+        value: 345.0
+        unit: kN
+        rel_tol: 1.0e-06
+      ultimate:
+        value: 650.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 86.9565217
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6403-V2
+  title: Beta method, permanent load, soft top layer
+  kind: hand_calculation
+  source: 0.2·(5·30 + 10·100 + 15·230)·1.22 = 1122.4 kN; half of it for permanent load.
+  inputs:
+    method: beta
+    layers:
+    - thickness:
+        value: 5.0
+        unit: m
+      spt:
+        value: 8.0
+        unit: '1'
+      effective_stress:
+        value: 30.0
+        unit: kPa
+    - thickness:
+        value: 10.0
+        unit: m
+      spt:
+        value: 20.0
+        unit: '1'
+      effective_stress:
+        value: 100.0
+        unit: kPa
+    - thickness:
+        value: 15.0
+        unit: m
+      spt:
+        value: 40.0
+        unit: '1'
+      effective_stress:
+        value: 230.0
+        unit: kPa
+    perimeter:
+      value: 1.22
+      unit: m
+    pile_weight:
+      value: 40.0
+      unit: kN
+  expect:
+    warnings:
+    - trial_piles_needed
+    results:
+      shaft_ultimate:
+        value: 561.2
+        unit: kN
+        rel_tol: 1.0e-06
+      allowable:
+        value: 227.066667
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6403-V3
+  title: N values with trial piles, wind, limited by the ground
+  kind: hand_calculation
+  source: 1.22·(5·12 + 10·30 + 15·60) = 1537 kN; the ground gives 1200 kN.
+  inputs:
+    method: spt
+    trial_piles: 'yes'
+    duration: transient
+    layers:
+    - thickness:
+        value: 5.0
+        unit: m
+      spt:
+        value: 8.0
+        unit: '1'
+      effective_stress:
+        value: 30.0
+        unit: kPa
+    - thickness:
+        value: 10.0
+        unit: m
+      spt:
+        value: 20.0
+        unit: '1'
+      effective_stress:
+        value: 100.0
+        unit: kPa
+    - thickness:
+        value: 15.0
+        unit: m
+      spt:
+        value: 40.0
+        unit: '1'
+      effective_stress:
+        value: 230.0
+        unit: kPa
+    perimeter:
+      value: 1.22
+      unit: m
+    pile_weight:
+      value: 40.0
+      unit: kN
+    safety_factor: 2.5
+    ground_weight:
+      value: 1200.0
+      unit: kN
+  expect:
+    warnings:
+    - ground_lifts
+    results:
+      shaft_ultimate:
+        value: 1537.2
+        unit: kN
+        rel_tol: 1.0e-06
+      ultimate:
+        value: 1240.0
+        unit: kN
+        rel_tol: 1.0e-06
+      allowable:
+        value: 520.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6403-V4
+  title: N values without trial piles, lateral stiffness of a group
+  kind: hand_calculation
+  source: '0.75·N: 6, 15, 30 kPa; n_h = 4400 kN/m³, factor 0.55 at 5 diameters.'
+  inputs:
+    method: spt
+    duration: transient
+    layers:
+    - thickness:
+        value: 5.0
+        unit: m
+      spt:
+        value: 8.0
+        unit: '1'
+      effective_stress:
+        value: 30.0
+        unit: kPa
+    - thickness:
+        value: 10.0
+        unit: m
+      spt:
+        value: 20.0
+        unit: '1'
+      effective_stress:
+        value: 100.0
+        unit: kPa
+    - thickness:
+        value: 15.0
+        unit: m
+      spt:
+        value: 40.0
+        unit: '1'
+      effective_stress:
+        value: 230.0
+        unit: kPa
+    perimeter:
+      value: 1.22
+      unit: m
+    pile_weight:
+      value: 0.0
+      unit: kN
+    lateral_spt:
+      value: 20.0
+      unit: '1'
+    spacing_ratio: 5
+  expect:
+    no_warnings: true
+    results:
+      shaft_ultimate:
+        value: 768.6
+        unit: kN
+        rel_tol: 1.0e-06
+      allowable:
+        value: 256.2
+        unit: kN
+        rel_tol: 1.0e-06
+      single_constant:
+        value: 4400.0
+        unit: kN/m**3
+        rel_tol: 1.0e-06
+      group_factor:
+        value: 0.55
+        unit: '1'
+        rel_tol: 1.0e-06
+      subgrade_constant:
+        value: 2420.0
+        unit: kN/m**3
+        rel_tol: 1.0e-06
+- id: C-6403-B1
+  title: Friction at the cap of 120 kPa
+  kind: boundary
+  source: 0.4·400 = 160 kPa counts as 120 kPa; 1·10·120.
+  inputs:
+    method: beta
+    trial_piles: 'yes'
+    beta: 0.4
+    duration: transient
+    layers:
+    - thickness:
+        value: 10.0
+        unit: m
+      spt:
+        value: 50.0
+        unit: '1'
+      effective_stress:
+        value: 400.0
+        unit: kPa
+    perimeter:
+      value: 1.0
+      unit: m
+    pile_weight:
+      value: 0.0
+      unit: kN
+    lateral_spt:
+      value: 50.0
+      unit: '1'
+    submerged: 'no'
+    spacing_ratio: 8
+  expect:
+    no_warnings: true
+    results:
+      shaft_ultimate:
+        value: 1200.0
+        unit: kN
+        rel_tol: 1.0e-06
+      allowable:
+        value: 400.0
+        unit: kN
+        rel_tol: 1.0e-06
+      subgrade_constant:
+        value: 17600.0
+        unit: kN/m**3
+        rel_tol: 1.0e-06
+- id: C-6403-R1
+  title: Soft soil only, uniform method
+  kind: reject
+  source: N is below 10.
+  inputs:
+    layers:
+    - thickness:
+        value: 10.0
+        unit: m
+      spt:
+        value: 5.0
+        unit: '1'
+      effective_stress:
+        value: 40.0
+        unit: kPa
+    perimeter:
+      value: 1.0
+      unit: m
+    pile_weight:
+      value: 0.0
+      unit: kN
+  expect_error: out_of_scope
+- id: C-6403-R2
+  title: Piles at 2 diameters
+  kind: reject
+  source: The group table starts at 3.
+  inputs:
+    layers:
+    - thickness:
+        value: 5.0
+        unit: m
+      spt:
+        value: 8.0
+        unit: '1'
+      effective_stress:
+        value: 30.0
+        unit: kPa
+    - thickness:
+        value: 10.0
+        unit: m
+      spt:
+        value: 20.0
+        unit: '1'
+      effective_stress:
+        value: 100.0
+        unit: kPa
+    - thickness:
+        value: 15.0
+        unit: m
+      spt:
+        value: 40.0
+        unit: '1'
+      effective_stress:
+        value: 230.0
+        unit: kPa
+    perimeter:
+      value: 1.0
+      unit: m
+    pile_weight:
+      value: 0.0
+      unit: kN
+    lateral_spt:
+      value: 20.0
+      unit: '1'
+    spacing_ratio: 2
+  expect_error: out_of_scope

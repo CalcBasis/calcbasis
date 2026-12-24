@@ -1,0 +1,202 @@
+calculation: mechanical/A-8201
+cases:
+- id: A-8201-V1
+  title: Web at 250 °C, code rule
+  kind: hand_calculation
+  source: 'k_o = 0.55 and E = 54600 MPa: g = √(0.78/0.55) = 1.19087. β = 24 is above 22, but below 22·1.19087 =
+    26.2.'
+  inputs:
+    member: beam
+    part: internal
+    buckling_class: A
+    welds: 'no'
+    slenderness_parameter:
+      value: 24.0
+      unit: '1'
+    proof_strength:
+      value: 250.0
+      unit: MPa
+    alloy: 6061_T6
+    temperature:
+      value: 250.0
+      unit: degC
+  expect:
+    warnings:
+    - class_4
+    results:
+      section_class:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      class_normal:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      class_hot:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_ratio:
+        value: 0.55
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness_ratio:
+        value: 0.78
+        unit: '1'
+        rel_tol: 1.0e-06
+      parameter_gain:
+        value: 1.19087439
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_3:
+        value: 22.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-8201-V2
+  title: The same web with the real stiffness
+  kind: hand_calculation
+  source: Limit 22·1.19087.
+  inputs:
+    member: beam
+    part: internal
+    buckling_class: A
+    welds: 'no'
+    slenderness_parameter:
+      value: 24.0
+      unit: '1'
+    proof_strength:
+      value: 250.0
+      unit: MPa
+    alloy: 6061_T6
+    temperature:
+      value: 250.0
+      unit: degC
+    use_real_stiffness: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      section_class:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_3:
+        value: 26.1992366
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-8201-V3
+  title: Outstand part of a strut between table values
+  kind: hand_calculation
+  source: '6063-T6 at 175 °C: k_o = (0.84 + 0.71)/2 = 0.775, E = 62650 MPa. ε = √(250/160) = 1.25; β = 5.5 ≤ 4.5·1.25.'
+  inputs:
+    member: strut
+    part: outstand
+    buckling_class: A
+    welds: 'no'
+    slenderness_parameter:
+      value: 5.5
+      unit: '1'
+    proof_strength:
+      value: 160.0
+      unit: MPa
+    alloy: 6063_T6
+    temperature:
+      value: 175.0
+      unit: degC
+  expect:
+    no_warnings: true
+    results:
+      strength_ratio:
+        value: 0.775
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness_ratio:
+        value: 0.895
+        unit: '1'
+        rel_tol: 1.0e-06
+      section_class:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_3:
+        value: 7.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-8201-B1
+  title: Room temperature
+  kind: boundary
+  source: Nothing changes at 20 °C; β = 22 is just class 3.
+  inputs:
+    member: beam
+    part: internal
+    buckling_class: A
+    welds: 'no'
+    slenderness_parameter:
+      value: 22.0
+      unit: '1'
+    proof_strength:
+      value: 250.0
+      unit: MPa
+    alloy: 6061_T6
+    temperature:
+      value: 20.0
+      unit: degC
+    use_real_stiffness: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      section_class:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      class_normal:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      class_hot:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      parameter_gain:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-8201-R1
+  title: Metal without strength
+  kind: reject
+  source: 550 °C.
+  inputs:
+    member: beam
+    part: internal
+    buckling_class: A
+    welds: 'no'
+    slenderness_parameter:
+      value: 10.0
+      unit: '1'
+    proof_strength:
+      value: 250.0
+      unit: MPa
+    alloy: 6061_T6
+    temperature:
+      value: 550.0
+      unit: degC
+  expect_error: out_of_scope
+- id: A-8201-R2
+  title: Outside the data
+  kind: reject
+  source: 600 °C.
+  inputs:
+    member: beam
+    part: internal
+    buckling_class: A
+    welds: 'no'
+    slenderness_parameter:
+      value: 10.0
+      unit: '1'
+    proof_strength:
+      value: 250.0
+      unit: MPa
+    alloy: 6061_T6
+    temperature:
+      value: 600.0
+      unit: degC
+  expect_error: out_of_scope

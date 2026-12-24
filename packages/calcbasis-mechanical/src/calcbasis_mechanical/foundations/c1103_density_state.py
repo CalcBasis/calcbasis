@@ -29,6 +29,7 @@ register(
         version="1.0.0",
         summary="Loose, slightly dense, medium dense or dense from the blow count of the standard penetration test in sand or of the heavy cone in gravel, after GB 50007.",
         keywords=(
+            "砂土密实度 标贯击数",
             "relative density",
             "standard penetration test",
             "dynamic probing",

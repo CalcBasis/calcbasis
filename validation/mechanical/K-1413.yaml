@@ -1,0 +1,218 @@
+calculation: mechanical/K-1413
+cases:
+- id: K-1413-V1
+  title: Frame with hinged feet
+  kind: cross_check
+  source: 'Plane frame model in the script of this page: one foot is cut free, the girder grows, and the foot forces
+    bring it back.'
+  inputs:
+    feet: pinned
+    span:
+      value: 20.0
+      unit: m
+    height:
+      value: 8.0
+      unit: m
+    girder_inertia:
+      value: 400000.0
+      unit: cm**4
+    leg_inertia:
+      value: 150000.0
+      unit: cm**4
+    elastic_modulus:
+      value: 206.0
+      unit: GPa
+    expansion:
+      value: 1.2e-05
+      unit: 1/K
+    temperature_change:
+      value: 30.0
+      unit: delta_degC
+    girder_modulus:
+      value: 6000.0
+      unit: cm**3
+    leg_modulus:
+      value: 3000.0
+      unit: cm**3
+  expect:
+    no_warnings: true
+    results:
+      free_growth:
+        value: 7.2
+        unit: mm
+        rel_tol: 1.0e-06
+      foot_force:
+        value: 2.7087642
+        unit: kN
+        rel_tol: 1.0e-05
+      corner_moment:
+        value: 21.6701136
+        unit: kN*m
+        rel_tol: 1.0e-05
+      foot_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      leg_stress:
+        value: 7.22337119
+        unit: MPa
+        rel_tol: 1.0e-05
+      girder_stress:
+        value: 3.61168559
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: K-1413-V2
+  title: The same frame with fixed feet
+  kind: cross_check
+  source: 'Plane frame model in the script of this page: one foot is cut free, the girder grows, and the foot forces
+    bring it back.'
+  inputs:
+    feet: fixed
+    span:
+      value: 20.0
+      unit: m
+    height:
+      value: 8.0
+      unit: m
+    girder_inertia:
+      value: 400000.0
+      unit: cm**4
+    leg_inertia:
+      value: 150000.0
+      unit: cm**4
+    elastic_modulus:
+      value: 206.0
+      unit: GPa
+    expansion:
+      value: 1.2e-05
+      unit: 1/K
+    temperature_change:
+      value: 30.0
+      unit: delta_degC
+    leg_modulus:
+      value: 3000.0
+      unit: cm**3
+  expect:
+    no_warnings: true
+    results:
+      foot_force:
+        value: 13.3192782
+        unit: kN
+        rel_tol: 1.0e-05
+      corner_moment:
+        value: 36.2737788
+        unit: kN*m
+        rel_tol: 1.0e-05
+      foot_moment:
+        value: 70.2804465
+        unit: kN*m
+        rel_tol: 1.0e-05
+      leg_stress:
+        value: 23.4268155
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: K-1413-V3
+  title: Large aluminium frame
+  kind: cross_check
+  source: 'Plane frame model in the script of this page: one foot is cut free, the girder grows, and the foot forces
+    bring it back.'
+  inputs:
+    feet: fixed
+    span:
+      value: 32.0
+      unit: m
+    height:
+      value: 14.0
+      unit: m
+    girder_inertia:
+      value: 900000.0
+      unit: cm**4
+    leg_inertia:
+      value: 300000.0
+      unit: cm**4
+    elastic_modulus:
+      value: 70.0
+      unit: GPa
+    expansion:
+      value: 2.3e-05
+      unit: 1/K
+    temperature_change:
+      value: 45.0
+      unit: delta_degC
+  expect:
+    no_warnings: true
+    results:
+      foot_force:
+        value: 8.32144113
+        unit: kN
+        rel_tol: 1.0e-05
+      corner_moment:
+        value: 42.1810982
+        unit: kN*m
+        rel_tol: 1.0e-05
+      foot_moment:
+        value: 74.3190777
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: K-1413-B1
+  title: Rigid girder
+  kind: boundary
+  source: 'The legs then bend like cantilevers held at the top: H = 3·E·I_c·(δ/2)/h³ for hinged feet.'
+  inputs:
+    feet: pinned
+    span:
+      value: 20.0
+      unit: m
+    height:
+      value: 8.0
+      unit: m
+    girder_inertia:
+      value: 1000000000000000.0
+      unit: cm**4
+    leg_inertia:
+      value: 150000.0
+      unit: cm**4
+    elastic_modulus:
+      value: 206.0
+      unit: GPa
+    expansion:
+      value: 1.2e-05
+      unit: 1/K
+    temperature_change:
+      value: 30.0
+      unit: delta_degC
+  expect:
+    no_warnings: true
+    results:
+      foot_force:
+        value: 6.51796875
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-1413-R1
+  title: No change of temperature
+  kind: reject
+  source: There is nothing to work out.
+  inputs:
+    feet: pinned
+    span:
+      value: 20.0
+      unit: m
+    height:
+      value: 8.0
+      unit: m
+    girder_inertia:
+      value: 400000.0
+      unit: cm**4
+    leg_inertia:
+      value: 150000.0
+      unit: cm**4
+    elastic_modulus:
+      value: 206.0
+      unit: GPa
+    expansion:
+      value: 1.2e-05
+      unit: 1/K
+    temperature_change:
+      value: 0.0
+      unit: delta_degC
+  expect_error: out_of_scope

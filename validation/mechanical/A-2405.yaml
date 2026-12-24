@@ -1,0 +1,216 @@
+calculation: mechanical/A-2405
+cases:
+- id: A-2405-V1
+  title: Symmetric lengthwise welds
+  kind: hand_calculation
+  source: n = 0.25 at λ = 60.
+  inputs:
+    welds: symmetric_lengthwise
+    effective_length:
+      value: 1200.0
+      unit: mm
+    radius_of_gyration:
+      value: 20.0
+      unit: mm
+    area:
+      value: 2000.0
+      unit: mm**2
+    welded_stress:
+      value: 54.0
+      unit: MPa
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+    haz_area:
+      value: 500.0
+      unit: mm**2
+    force:
+      value: 150.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      plain_stress:
+        value: 92.2167739
+        unit: MPa
+        rel_tol: 1.0e-06
+      softened_stress:
+        value: 39.5373494
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 79.0469178
+        unit: MPa
+        rel_tol: 1.0e-06
+      haz_share:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2405-V2
+  title: Weld across the strut
+  kind: hand_calculation
+  source: 54 − 36·42/(137.44 − 8) at λ = 50.
+  inputs:
+    welds: crosswise
+    effective_length:
+      value: 1000.0
+      unit: mm
+    radius_of_gyration:
+      value: 20.0
+      unit: mm
+    area:
+      value: 2000.0
+      unit: mm**2
+    welded_stress:
+      value: 54.0
+      unit: MPa
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 42.3186283
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_load:
+        value: 84.6372567
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-2405-V3
+  title: Welds near the ends
+  kind: hand_calculation
+  source: No reduction at λ = 100.
+  inputs:
+    welds: near_ends
+    effective_length:
+      value: 2000.0
+      unit: mm
+    radius_of_gyration:
+      value: 20.0
+      unit: mm
+    area:
+      value: 2000.0
+      unit: mm**2
+    welded_stress:
+      value: 54.0
+      unit: MPa
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+  expect:
+    warnings:
+    - free_ends
+    results:
+      allowable_stress:
+        value: 34.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_load:
+        value: 68.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-2405-V4
+  title: Very slender strut
+  kind: cross_check
+  source: At λ = 150 both curves are the same hyperbola, so the weld has no effect.
+  inputs:
+    welds: other_lengthwise
+    effective_length:
+      value: 3000.0
+      unit: mm
+    radius_of_gyration:
+      value: 20.0
+      unit: mm
+    area:
+      value: 2000.0
+      unit: mm**2
+    welded_stress:
+      value: 54.0
+      unit: MPa
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 15.1111111
+        unit: MPa
+        rel_tol: 1.0e-06
+      plain_stress:
+        value: 15.1111111
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-2405-B1
+  title: No softened metal
+  kind: boundary
+  source: n = 0.
+  inputs:
+    welds: symmetric_lengthwise
+    effective_length:
+      value: 1200.0
+      unit: mm
+    radius_of_gyration:
+      value: 20.0
+      unit: mm
+    area:
+      value: 2000.0
+      unit: mm**2
+    welded_stress:
+      value: 54.0
+      unit: MPa
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+    haz_area:
+      value: 0.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 92.2167739
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-2405-R1
+  title: Lengthwise welds without the soft area
+  kind: reject
+  source: haz_area is missing.
+  inputs:
+    welds: symmetric_lengthwise
+    effective_length:
+      value: 1200.0
+      unit: mm
+    radius_of_gyration:
+      value: 20.0
+      unit: mm
+    area:
+      value: 2000.0
+      unit: mm**2
+    welded_stress:
+      value: 54.0
+      unit: MPa
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+  expect_error: missing_input

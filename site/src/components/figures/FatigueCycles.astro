@@ -1,0 +1,15 @@
+---
+/** Loads that change again and again, and the section that carries them. Slots: Mx, Mn, s, b, h0, x, As. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 282" role="img" aria-label="Left: the moment rises and falls many times. Right: the cracked section with its bars.">
+  <Defs />
+  <path d="M40 30 V230 H240" fill="none" stroke="#14232b" stroke-width="1.5" /><path d="M42 130 c8.5 -76 15.0 -76 23.5 0 c8.5 76 15.0 76 23.5 0 c8.5 -76 15.0 -76 23.5 0 c8.5 76 15.0 76 23.5 0 c8.5 -76 15.0 -76 23.5 0 c8.5 76 15.0 76 23.5 0 c8.5 -76 15.0 -76 23.5 0 c8.5 76 15.0 76 23.5 0" fill="none" stroke="#b93a0a" stroke-width="2.5" /><path d="M40 73 H232 M40 187 H232" stroke="#3a4a52" stroke-width="1" stroke-dasharray="6 5" fill="none" />
+  <rect x="300" y="50" width="96" height="180" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="300" y="50" width="96" height="54" fill="#b93a0a" stroke="none" opacity="0.3" /><path d="M300 104 H396" stroke="#3a4a52" stroke-width="1" stroke-dasharray="10 4 2 4" fill="none" /><circle cx="316" cy="212" r="6" fill="#7c8a91" stroke="#14232b" stroke-width="1.2" /><circle cx="337" cy="212" r="6" fill="#7c8a91" stroke="#14232b" stroke-width="1.2" /><circle cx="359" cy="212" r="6" fill="#7c8a91" stroke="#14232b" stroke-width="1.2" /><circle cx="380" cy="212" r="6" fill="#7c8a91" stroke="#14232b" stroke-width="1.2" />
+  <text x="48" y="24" text-anchor="start" font-size="13" fill="#3a4a52">moment</text><text x="240" y="250" text-anchor="end" font-size="13" fill="#3a4a52">time</text>
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.b && <g><path d="M300 234 V262 M396 234 V262" /><line x1="302" y1="254" x2="394" y2="254" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.h0 && <g><path d="M400 50 H424 M400 212 H424" /><line x1="416" y1="52" x2="416" y2="210" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.x && <g><path d="M296 50 H272 M296 104 H272" /><line x1="280" y1="52" x2="280" y2="102" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.s && <g><line x1="236" y1="75" x2="236" y2="185" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.Mx} x={50} y={66} /><Sym s={l.Mn} x={50} y={206} /><Sym s={l.b} x={340} y={274} /><Sym s={l.h0} x={420} y={136} /><Sym s={l.x} x={258} y={82} /><Sym s={l.s} x={242} y={150} /><Sym s={l.As} x={338} y={196} /></g>
+</svg>

@@ -1,0 +1,245 @@
+calculation: mechanical/A-5103
+cases:
+- id: A-5103-V1
+  title: Six-millimetre plate with stiffeners every 250 mm
+  kind: hand_calculation
+  source: B_y = 70000·216/10.9, B_x = 70000·10⁴ N·mm; λ_l = 0.35·250/6·√(200/70000) = 0.7795; V_y = 12000·200/(√3·1.1).
+  inputs:
+    shear:
+      value: 300.0
+      unit: kN
+    length:
+      value: 1500.0
+      unit: mm
+    width:
+      value: 2000.0
+      unit: mm
+    thickness:
+      value: 6.0
+      unit: mm
+    pitch:
+      value: 250.0
+      unit: mm
+    inertia:
+      value: 20000000.0
+      unit: mm**4
+    proof_strength:
+      value: 200.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      critical_shear_stress:
+        value: 354.459071
+        unit: MPa
+        rel_tol: 1.0e-06
+      local_slenderness:
+        value: 0.779511956
+        unit: '1'
+        rel_tol: 1.0e-06
+      overall_slenderness:
+        value: 0.570757513
+        unit: '1'
+        rel_tol: 1.0e-06
+      local_factor:
+        value: 0.684722723
+        unit: '1'
+        rel_tol: 1.0e-06
+      overall_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      yield_resistance:
+        value: 1259.67331
+        unit: kN
+        rel_tol: 1.0e-06
+      buckling_resistance:
+        value: 862.526942
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.347815222
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-5103-V2
+  title: 'Weak stiffeners: the whole field buckles'
+  kind: hand_calculation
+  source: 'A tenth of the stiffness and 2.5 m between supports: ρ_g governs.'
+  inputs:
+    shear:
+      value: 100.0
+      unit: kN
+    length:
+      value: 2500.0
+      unit: mm
+    width:
+      value: 2000.0
+      unit: mm
+    thickness:
+      value: 6.0
+      unit: mm
+    pitch:
+      value: 250.0
+      unit: mm
+    inertia:
+      value: 2000000.0
+      unit: mm**4
+    proof_strength:
+      value: 200.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      critical_shear_stress:
+        value: 22.6917816
+        unit: MPa
+        rel_tol: 1.0e-06
+      overall_factor:
+        value: 0.268402152
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 338.099029
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-5103-V3
+  title: Own buckling stress
+  kind: hand_calculation
+  source: 'τ_cr = 50 MPa: λ_g² = 200/(√3·50) = 2.3094; ρ_g = 1.5/2.8094 = 0.5339.'
+  inputs:
+    shear:
+      value: 100.0
+      unit: kN
+    length:
+      value: 1500.0
+      unit: mm
+    width:
+      value: 2000.0
+      unit: mm
+    thickness:
+      value: 6.0
+      unit: mm
+    pitch:
+      value: 250.0
+      unit: mm
+    inertia:
+      value: 20000000.0
+      unit: mm**4
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    critical_stress:
+      value: 50.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      overall_factor:
+        value: 0.533921629
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_resistance:
+        value: 672.566828
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-5103-B1
+  title: 'Thick plate: yielding governs with holes'
+  kind: boundary
+  source: 'Pitch 100 mm on 12 mm: λ_l = 0.156, ρ = 1. Net area 20000 mm².'
+  inputs:
+    shear:
+      value: 1000.0
+      unit: kN
+    length:
+      value: 1500.0
+      unit: mm
+    width:
+      value: 2000.0
+      unit: mm
+    thickness:
+      value: 12.0
+      unit: mm
+    pitch:
+      value: 100.0
+      unit: mm
+    inertia:
+      value: 200000000.0
+      unit: mm**4
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    net_area:
+      value: 20000.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      local_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      overall_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 2099.45552
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-5103-R1
+  title: Stiffener spacing above the width
+  kind: reject
+  source: 3000 mm on 2000 mm.
+  inputs:
+    shear:
+      value: 300.0
+      unit: kN
+    length:
+      value: 1500.0
+      unit: mm
+    width:
+      value: 2000.0
+      unit: mm
+    thickness:
+      value: 6.0
+      unit: mm
+    pitch:
+      value: 3000.0
+      unit: mm
+    inertia:
+      value: 20000000.0
+      unit: mm**4
+    proof_strength:
+      value: 200.0
+      unit: MPa
+  expect_error: invalid_value
+- id: A-5103-R2
+  title: Net area above the gross area
+  kind: reject
+  source: 13000 mm² of 12000 mm².
+  inputs:
+    shear:
+      value: 300.0
+      unit: kN
+    length:
+      value: 1500.0
+      unit: mm
+    width:
+      value: 2000.0
+      unit: mm
+    thickness:
+      value: 6.0
+      unit: mm
+    pitch:
+      value: 250.0
+      unit: mm
+    inertia:
+      value: 20000000.0
+      unit: mm**4
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    net_area:
+      value: 13000.0
+      unit: mm**2
+  expect_error: invalid_value

@@ -1,0 +1,15 @@
+---
+/** Thin piles drilled through an old footing, section. Slots: N, d, l, qs, qp. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 340" role="img" aria-label="Thin piles go through an old footing into better soil and help to carry the wall.">
+  <Defs />
+  <rect x="10" y="70" width="420" height="120" fill="#efe6d5" /><rect x="10" y="190" width="420" height="140" fill="#e0d0ab" stroke="none" /><path d="M10 70 H430" fill="none" stroke="#5c4a1e" stroke-width="2" /><path d="M10 190 H430" stroke="#7d6b45" stroke-dasharray="6 4" />
+  <path d="M170 90 L150 296 H166 L186 90 Z M254 90 L274 296 H290 L270 90 Z" fill="#9aa8af" stroke="#14232b" stroke-width="1.8" /><rect x="196" y="14" width="48" height="80" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="140" y="90" width="160" height="36" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M197 90 H243" stroke="#dfe5e7" stroke-width="4" /><path d="M170 90 L166.500 126 M186 90 L182.500 126 M254 90 L257.500 126 M270 90 L273.500 126" stroke="#14232b" stroke-width="1.2" stroke-dasharray="4 4" />
+  {l.N && <line x1="220" y1="22" x2="220" y2="66" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}{l.qs && <g><line x1="140" y1="220" x2="143" y2="184" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="134" y1="280" x2="137" y2="244" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="303" y1="280" x2="300" y2="244" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="297" y1="220" x2="294" y2="184" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}{l.qp && <g><line x1="156" y1="332" x2="157" y2="302" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="284" y1="332" x2="283" y2="302" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.l && <g><path d="M304 90 H366 M296 296 H366" stroke-dasharray="4 4" /><line x1="356" y1="92" x2="356" y2="294" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.d && <g><path d="M120 160 H160 M200 160 H181" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.l} x={364} y={200} /><Sym s={l.d} x={104} y={165} /></g><g class="sym load"><Sym s={l.N} x={252} y={42} /><Sym s={l.qs} x={308} y={262} /><Sym s={l.qp} x={170} y={328} /></g>
+</svg>

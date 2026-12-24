@@ -1,0 +1,230 @@
+calculation: mechanical/C-6311
+cases:
+- id: C-6311-V1
+  title: Root pile 250 mm, 15 m, grouted twice
+  kind: hand_calculation
+  source: 1.2·π·0.25·(5·10 + 6·20 + 4·35) + 0.5·800·π/64 = 292.2 + 19.6 kN.
+  inputs:
+    pile: root_pile
+    size:
+      value: 250.0
+      unit: mm
+    layers:
+    - thickness:
+        value: 5.0
+        unit: m
+      side_resistance:
+        value: 10.0
+        unit: kPa
+    - thickness:
+        value: 6.0
+        unit: m
+      side_resistance:
+        value: 20.0
+        unit: kPa
+    - thickness:
+        value: 4.0
+        unit: m
+      side_resistance:
+        value: 35.0
+        unit: kPa
+    tip_resistance:
+      value: 800.0
+      unit: kPa
+    tip_factor: 0.5
+    second_grouting: 'yes'
+    load:
+      value: 900.0
+      unit: kN
+  expect:
+    warnings:
+    - overloaded
+    results:
+      side_part:
+        value: 292.168117
+        unit: kN
+        rel_tol: 1.0e-06
+      tip_part:
+        value: 19.6349541
+        unit: kN
+        rel_tol: 1.0e-06
+      length:
+        value: 15.0
+        unit: m
+        rel_tol: 1.0e-06
+      capacity:
+        value: 311.803071
+        unit: kN
+        rel_tol: 1.0e-06
+      pile_count:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      body_stress:
+        value: 6.352
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: C-6311-V2
+  title: Square precast pile 200 mm
+  kind: hand_calculation
+  source: 0.8·(8·15 + 4·30) + 0.04·1200 = 240 kN.
+  inputs:
+    pile: precast
+    shape: square
+    size:
+      value: 200.0
+      unit: mm
+    layers:
+    - thickness:
+        value: 8.0
+        unit: m
+      side_resistance:
+        value: 15.0
+        unit: kPa
+    - thickness:
+        value: 4.0
+        unit: m
+      side_resistance:
+        value: 30.0
+        unit: kPa
+    tip_resistance:
+      value: 1200.0
+      unit: kPa
+    tip_factor: 1
+    load:
+      value: 180.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      side_part:
+        value: 192.0
+        unit: kN
+        rel_tol: 1.0e-06
+      tip_part:
+        value: 48.0
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 240.0
+        unit: kN
+        rel_tol: 1.0e-06
+      body_stress:
+        value: 6.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 75.0
+        unit: percent
+        rel_tol: 1.0e-06
+      pile_count:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6311-V3
+  title: Grouted steel pipe 90 mm, 20 m
+  kind: hand_calculation
+  source: 1.3·π·0.09·20·25 = 183.8 kN; the size is below 100 mm.
+  inputs:
+    pile: grouted_steel_pipe
+    size:
+      value: 90.0
+      unit: mm
+    layers:
+    - thickness:
+        value: 20.0
+        unit: m
+      side_resistance:
+        value: 25.0
+        unit: kPa
+    tip_resistance:
+      value: 0.0
+      unit: kPa
+    tip_factor: 0
+    second_grouting: 'yes'
+  expect:
+    warnings:
+    - unusual_size
+    results:
+      capacity:
+        value: 183.78317
+        unit: kN
+        rel_tol: 1.0e-06
+      tip_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+- id: C-6311-B1
+  title: Root pile at the largest size, length and factor
+  kind: boundary
+  source: 1.4·π·0.3·30·20 = 791.7 kN.
+  inputs:
+    pile: root_pile
+    size:
+      value: 300.0
+      unit: mm
+    layers:
+    - thickness:
+        value: 30.0
+        unit: m
+      side_resistance:
+        value: 20.0
+        unit: kPa
+    tip_resistance:
+      value: 0.0
+      unit: kPa
+    tip_factor: 0
+    second_grouting: 'yes'
+    grouting_factor: 1.4
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 791.681349
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6311-R1
+  title: Factor 1.4 on a steel pipe
+  kind: reject
+  source: The standard gives 1.3.
+  inputs:
+    pile: grouted_steel_pipe
+    size:
+      value: 150.0
+      unit: mm
+    layers:
+    - thickness:
+        value: 10.0
+        unit: m
+      side_resistance:
+        value: 25.0
+        unit: kPa
+    tip_resistance:
+      value: 0.0
+      unit: kPa
+    tip_factor: 0
+    second_grouting: 'yes'
+    grouting_factor: 1.4
+  expect_error: out_of_scope
+- id: C-6311-R2
+  title: Second grouting of a precast pile
+  kind: reject
+  source: It has no grout pipe.
+  inputs:
+    pile: precast
+    size:
+      value: 200.0
+      unit: mm
+    layers:
+    - thickness:
+        value: 10.0
+        unit: m
+      side_resistance:
+        value: 25.0
+        unit: kPa
+    tip_resistance:
+      value: 0.0
+      unit: kPa
+    tip_factor: 0
+    second_grouting: 'yes'
+  expect_error: invalid_value

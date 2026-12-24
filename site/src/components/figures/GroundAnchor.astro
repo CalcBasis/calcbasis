@@ -1,0 +1,15 @@
+---
+/** Wall with a grouted ground anchor, section. Slots: T, Lu, Lb, zh, zb, H, a. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 330" role="img" aria-label="A wall holds back soil. A sloping anchor reaches past the dashed failure line into firm ground.">
+  <Defs />
+  <rect x="112" y="40" width="318" height="280" fill="#efe6d5" /><rect x="10" y="250" width="102" height="70" fill="#efe6d5" /><path d="M112 40 H430" fill="none" stroke="#5c4a1e" stroke-width="2" /><path d="M10 250 H100" fill="none" stroke="#5c4a1e" stroke-width="2" /><path d="M112 250 Q210 170 236 40" fill="none" stroke="#b93a0a" stroke-width="2" stroke-dasharray="7 5" />
+  <path d="M293.6 142.5 L415.8 187.0 L409.6 203.9 L287.5 159.4 Z" fill="#b9c2c6" stroke="#3a4a52" stroke-width="1.6" /><path d="M102.6 82.6 L405.2 192.7" stroke="#14232b" stroke-width="3" /><rect x="98" y="34" width="14" height="262" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M101.1 69.3 L92.9 91.8" stroke="#14232b" stroke-width="6" />
+  {l.T && <path d="M93.2 79.2 L50.0 63.4" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.Lu && <g><path d="M109.3 93.5 L99.7 119.8 M286.4 162.3 L278.2 184.8" /><path d="M104.3 113.0 L279.1 176.6" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.Lb && <g><path d="M408.6 206.7 L400.4 229.3 M286.4 162.3 L278.2 184.8" /><path d="M282.8 178.0 L401.2 221.1" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.zb && <g><line x1="351.6" y1="42" x2="351.6" y2="161.9" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.H && <g><path d="M94 40 H60" /><line x1="72" y1="42" x2="72" y2="248" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.Lu} x={160} y={164} /><Sym s={l.Lb} x={322} y={206} /><Sym s={l.zb} x={366} y={108} /><Sym s={l.H} x={50} y={206} /></g><g class="sym load"><Sym s={l.T} x={34} y={56} /></g>
+</svg>

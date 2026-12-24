@@ -1,0 +1,232 @@
+calculation: mechanical/K-4302
+cases:
+- id: K-4302-V1
+  title: Eight bolts, jib in every direction
+  kind: cross_check
+  source: Bolt forces with the least sum of squares for 3600 directions of the jib, in the script of this page.
+  inputs:
+    moment:
+      value: 60.0
+      unit: kN*m
+    axial_force:
+      value: 25.0
+      unit: kN
+    bolts:
+      value: 8.0
+      unit: '1'
+    bolt_circle:
+      value: 700.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      bolt_pull:
+        value: 39.7321429
+        unit: kN
+        rel_tol: 1.0e-06
+      bolt_push:
+        value: 45.9821429
+        unit: kN
+        rel_tol: 1.0e-06
+      bolt_shear:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+- id: K-4302-V2
+  title: Six bolts with shear and slewing torque
+  kind: cross_check
+  source: Pull from the same model. Shear 6/6 + 2·3/(6·0.5) = 3 kN.
+  inputs:
+    moment:
+      value: 30.0
+      unit: kN*m
+    axial_force:
+      value: 12.0
+      unit: kN
+    bolts:
+      value: 6.0
+      unit: '1'
+    bolt_circle:
+      value: 500.0
+      unit: mm
+    horizontal_force:
+      value: 6.0
+      unit: kN
+    torque:
+      value: 3.0
+      unit: kN*m
+    stress_area:
+      value: 353.0
+      unit: mm**2
+    allowable_pull:
+      value: 50.0
+      unit: kN
+    allowable_shear:
+      value: 20.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      bolt_pull:
+        value: 38.0
+        unit: kN
+        rel_tol: 1.0e-06
+      bolt_push:
+        value: 42.0
+        unit: kN
+        rel_tol: 1.0e-06
+      bolt_shear:
+        value: 3.0
+        unit: kN
+        rel_tol: 1.0e-06
+      bolt_stress:
+        value: 118.98017
+        unit: MPa
+        rel_tol: 1.0e-06
+      bolt_utilization:
+        value: 77.4661216
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-4302-V3
+  title: Base plate
+  kind: hand_calculation
+  source: c = (700 − 400)/2 = 150 mm, w = π·400/8 = 157.1 mm, F = 42.86 + 3.13 kN. σ = 6·F·c/(w·t²).
+  inputs:
+    moment:
+      value: 60.0
+      unit: kN*m
+    axial_force:
+      value: 25.0
+      unit: kN
+    bolts:
+      value: 8.0
+      unit: '1'
+    bolt_circle:
+      value: 700.0
+      unit: mm
+    column_diameter:
+      value: 400.0
+      unit: mm
+    plate_thickness:
+      value: 30.0
+      unit: mm
+    allowable_stress:
+      value: 160.0
+      unit: MPa
+  expect:
+    warnings:
+    - plate_too_thin
+    results:
+      plate_arm:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      strip_width:
+        value: 157.079633
+        unit: mm
+        rel_tol: 1.0e-06
+      plate_stress:
+        value: 292.731413
+        unit: MPa
+        rel_tol: 1.0e-06
+      needed_thickness:
+        value: 40.5784943
+        unit: mm
+        rel_tol: 1.0e-06
+- id: K-4302-V4
+  title: Weak anchors
+  kind: hand_calculation
+  source: F_t = 240/5.6 − 25/8 = 39.73 kN against 30 kN, V = 8/8 = 1 kN against 10 kN.
+  inputs:
+    moment:
+      value: 60.0
+      unit: kN*m
+    axial_force:
+      value: 25.0
+      unit: kN
+    bolts:
+      value: 8.0
+      unit: '1'
+    bolt_circle:
+      value: 700.0
+      unit: mm
+    horizontal_force:
+      value: 8.0
+      unit: kN
+    allowable_pull:
+      value: 30.0
+      unit: kN
+    allowable_shear:
+      value: 10.0
+      unit: kN
+  expect:
+    warnings:
+    - bolts_overloaded
+    results:
+      bolt_utilization:
+        value: 132.817468
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-4302-B1
+  title: Weight just balances the moment
+  kind: boundary
+  source: '4·M/D = 4·60/0.7 kN of weight: no bolt is pulled.'
+  inputs:
+    moment:
+      value: 60.0
+      unit: kN*m
+    axial_force:
+      value: 342.857142857
+      unit: kN
+    bolts:
+      value: 8.0
+      unit: '1'
+    bolt_circle:
+      value: 700.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      bolt_push:
+        value: 85.7142857
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-4302-R1
+  title: Bolts inside the column
+  kind: reject
+  source: The column is wider than the bolt circle.
+  inputs:
+    moment:
+      value: 60.0
+      unit: kN*m
+    axial_force:
+      value: 25.0
+      unit: kN
+    bolts:
+      value: 8.0
+      unit: '1'
+    bolt_circle:
+      value: 700.0
+      unit: mm
+    column_diameter:
+      value: 700.0
+      unit: mm
+  expect_error: invalid_value
+- id: K-4302-R2
+  title: Half a bolt
+  kind: reject
+  source: The number must be whole.
+  inputs:
+    moment:
+      value: 60.0
+      unit: kN*m
+    axial_force:
+      value: 25.0
+      unit: kN
+    bolts:
+      value: 6.5
+      unit: '1'
+    bolt_circle:
+      value: 700.0
+      unit: mm
+  expect_error: invalid_value

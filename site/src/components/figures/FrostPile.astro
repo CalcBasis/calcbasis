@@ -1,0 +1,14 @@
+---
+/** Pile in soil that freezes, section. Slots: NG, d, z0, qf, Tuk, Gp. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 314" role="img" aria-label="The upper soil freezes and pulls the pile up. The load and the soil below hold it down.">
+  <Defs />
+  <rect x="10" y="60" width="420" height="250" fill="#efe6d5" /><rect x="10" y="60" width="420" height="96" fill="#cfe3ee" stroke="none" /><path d="M10 156 H430" stroke="#2f6f8f" stroke-width="1.6" stroke-dasharray="7 4" /><path d="M10 60 H430" fill="none" stroke="#5c4a1e" stroke-width="2" /><rect x="196" y="36" width="48" height="250" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  {l.NG && <line x1="220" y1="2" x2="220" y2="34" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}{l.qf && <g><line x1="186" y1="146" x2="186" y2="104" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="254" y1="146" x2="254" y2="104" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="172" y1="122" x2="172" y2="80" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="268" y1="122" x2="268" y2="80" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}{l.Tuk && <g><line x1="186" y1="178" x2="186" y2="218" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="254" y1="178" x2="254" y2="218" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="186" y1="234" x2="186" y2="274" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="254" y1="234" x2="254" y2="274" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}{l.Gp && <line x1="220" y1="170" x2="220" y2="216" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.z0 && <g><path d="M10 156" stroke="none" /><line x1="74" y1="62" x2="74" y2="154" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.d && <g><path d="M196 290 V304 M244 290 V304" /><line x1="198" y1="298" x2="242" y2="298" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.z0} x={56} y={114} /><Sym s={l.d} x={262} y={304} /></g><g class="sym load"><Sym s={l.NG} x={246} y={16} /><Sym s={l.qf} x={296} y={104} /><Sym s={l.Tuk} x={284} y={232} /><Sym s={l.Gp} x={220} y={240} /></g>
+</svg>

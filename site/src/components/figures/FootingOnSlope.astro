@@ -1,0 +1,14 @@
+---
+/** Footing beside a slope, and another one in the slope. Slots: q, B, D, b, H, a. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 328" role="img" aria-label="A footing stands on level ground near the edge of a slope. A dashed line shows how the soil breaks out through the slope.">
+  <Defs />
+  <path d="M10 80 H232 L372 270 H430 V320 H10 Z" fill="#efe6d5" /><path d="M10 80 H232 L372 270 H430" fill="none" stroke="#5c4a1e" stroke-width="2" /><rect x="110" y="30" width="36" height="76" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="82" y="106" width="92" height="20" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M82 126 C100 226 210 262 300 173" fill="none" stroke="#b93a0a" stroke-width="2.5" stroke-dasharray="6 5" />
+  {l.q && <g><line x1="96" y1="134" x2="96" y2="162" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="128" y1="134" x2="128" y2="162" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="160" y1="134" x2="160" y2="162" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.B && <g><path d="M82 102 V46 M174 102 V46" /><line x1="84" y1="54" x2="106" y2="54" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="172" y1="54" x2="150" y2="54" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.D && <g><path d="M78 126 H42" /><line x1="52" y1="82" x2="52" y2="124" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.b && <g><path d="M232 76 V46" /><line x1="176" y1="66" x2="230" y2="66" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.H && <g><path d="M236 80 H408" /><line x1="400" y1="82" x2="400" y2="268" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.a && <g><path d="M372 270 H318 M330 270 A42 42 0 0 1 347 236" /></g>}</g>
+  <g class="sym"><Sym s={l.B} x={84} y={42} /><Sym s={l.D} x={28} y={108} /><Sym s={l.b} x={198} y={58} /><Sym s={l.H} x={408} y={180} /><Sym s={l.a} x={306} y={254} /></g><g class="sym load"><Sym s={l.q} x={180} y={156} /></g>
+</svg>

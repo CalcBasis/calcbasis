@@ -1,0 +1,305 @@
+calculation: mechanical/K-3002
+cases:
+- id: K-3002-V1
+  title: Symmetric box
+  kind: hand_calculation
+  source: I_x = (600·(1224³ − 1200³) + 16·1200³)/12. I_y = 2·12·600³/12 + 2·(1200·8³/12 + 9600·250²). I_t = 4·(500·1212)²/(2·1212/8
+    + 2·500/12).
+  inputs:
+    web_distance:
+      value: 500.0
+      unit: mm
+    web_height:
+      value: 1200.0
+      unit: mm
+    rail_web:
+      value: 8.0
+      unit: mm
+    other_web:
+      value: 8.0
+      unit: mm
+    top_width:
+      value: 600.0
+      unit: mm
+    top_thickness:
+      value: 12.0
+      unit: mm
+    bottom_width:
+      value: 600.0
+      unit: mm
+    bottom_thickness:
+      value: 12.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      area:
+        value: 336.0
+        unit: cm**2
+        rel_tol: 1.0e-06
+      center_depth:
+        value: 612.0
+        unit: mm
+        rel_tol: 1.0e-06
+      center_side:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+      inertia_vertical:
+        value: 759237.12
+        unit: cm**4
+        rel_tol: 1.0e-06
+      inertia_side:
+        value: 163210.24
+        unit: cm**4
+        rel_tol: 1.0e-06
+      modulus_top:
+        value: 12405.8353
+        unit: cm**3
+        rel_tol: 1.0e-06
+      modulus_bottom:
+        value: 12405.8353
+        unit: cm**3
+        rel_tol: 1.0e-06
+      modulus_rail_side:
+        value: 5440.34133
+        unit: cm**3
+        rel_tol: 1.0e-06
+      torsion_constant:
+        value: 380227.092
+        unit: cm**4
+        rel_tol: 1.0e-06
+      mass_per_length:
+        value: 263.76
+        unit: kg/m
+        rel_tol: 1.0e-06
+      mixed_moment:
+        value: 0.0
+        unit: cm**4
+        abs_tol: 1.0e-09
+- id: K-3002-V2
+  title: Offset rail, unequal flanges, stiffeners and welded rail
+  kind: cross_check
+  source: Sum over small cells of the four plates plus the point areas, in the script of this page.
+  inputs:
+    web_distance:
+      value: 500.0
+      unit: mm
+    web_height:
+      value: 1400.0
+      unit: mm
+    rail_web:
+      value: 12.0
+      unit: mm
+    other_web:
+      value: 8.0
+      unit: mm
+    top_width:
+      value: 700.0
+      unit: mm
+    top_thickness:
+      value: 16.0
+      unit: mm
+    bottom_width:
+      value: 600.0
+      unit: mm
+    bottom_thickness:
+      value: 14.0
+      unit: mm
+    top_overhang:
+      value: 120.0
+      unit: mm
+    stiffeners:
+    - area:
+        value: 24.0
+        unit: cm**2
+      depth:
+        value: 216.0
+        unit: mm
+      side:
+        value: 30.0
+        unit: mm
+      own_inertia:
+        value: 180.0
+        unit: cm**4
+    - area:
+        value: 19.0
+        unit: cm**2
+      depth:
+        value: 416.0
+        unit: mm
+      side:
+        value: 470.0
+        unit: mm
+      own_inertia:
+        value: 110.0
+        unit: cm**4
+    - area:
+        value: 70.0
+        unit: cm**2
+      depth:
+        value: -70.0
+        unit: mm
+      side:
+        value: 0.0
+        unit: mm
+      own_inertia:
+        value: 1600.0
+        unit: cm**4
+  expect:
+    no_warnings: true
+    results:
+      area:
+        value: 589.0
+        unit: cm**2
+        rel_tol: 1.0e-06
+      center_depth:
+        value: 558.736842
+        unit: mm
+        rel_tol: 1.0e-06
+      center_side:
+        value: 190.848896
+        unit: mm
+        rel_tol: 1.0e-06
+      inertia_vertical:
+        value: 1804437.27
+        unit: cm**4
+        rel_tol: 1.0e-06
+      inertia_side:
+        value: 290361.222
+        unit: cm**4
+        rel_tol: 1.0e-06
+      modulus_top:
+        value: 32294.9398
+        unit: cm**3
+        rel_tol: 1.0e-06
+      modulus_bottom:
+        value: 20710.5884
+        unit: cm**3
+        rel_tol: 1.0e-06
+      modulus_rail_side:
+        value: 9340.91211
+        unit: cm**3
+        rel_tol: 1.0e-06
+      modulus_other_side:
+        value: 7461.40046
+        unit: cm**3
+        rel_tol: 1.0e-06
+      mixed_moment:
+        value: 112478.716
+        unit: cm**4
+        rel_tol: 1.0e-06
+      axis_angle:
+        value: -4.22551588
+        unit: deg
+        rel_tol: 1.0e-06
+- id: K-3002-V3
+  title: Torsion constant of the same plates
+  kind: hand_calculation
+  source: I_t = 4·A_0²/Σ(s/t) with A_0 = 500·1415 mm² and Σ(s/t) = 1415/12 + 1415/8 + 500/16 + 500/14.
+  inputs:
+    web_distance:
+      value: 500.0
+      unit: mm
+    web_height:
+      value: 1400.0
+      unit: mm
+    rail_web:
+      value: 12.0
+      unit: mm
+    other_web:
+      value: 8.0
+      unit: mm
+    top_width:
+      value: 600.0
+      unit: mm
+    top_thickness:
+      value: 16.0
+      unit: mm
+    bottom_width:
+      value: 600.0
+      unit: mm
+    bottom_thickness:
+      value: 14.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      torsion_constant:
+        value: 553473.961
+        unit: cm**4
+        rel_tol: 1.0e-06
+      enclosed_area:
+        value: 7075.0
+        unit: cm**2
+        rel_tol: 1.0e-06
+- id: K-3002-B1
+  title: Flange ends at the outer faces of the webs
+  kind: boundary
+  source: '508 mm wide: the flange just covers both webs.'
+  inputs:
+    web_distance:
+      value: 500.0
+      unit: mm
+    web_height:
+      value: 1200.0
+      unit: mm
+    rail_web:
+      value: 8.0
+      unit: mm
+    other_web:
+      value: 8.0
+      unit: mm
+    top_width:
+      value: 508.0
+      unit: mm
+    top_thickness:
+      value: 12.0
+      unit: mm
+    bottom_width:
+      value: 508.0
+      unit: mm
+    bottom_thickness:
+      value: 12.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      area:
+        value: 313.92
+        unit: cm**2
+        rel_tol: 1.0e-06
+      center_side:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: K-3002-R1
+  title: Flange too narrow
+  kind: reject
+  source: 500 mm does not cover two webs of 8 mm at 500 mm.
+  inputs:
+    web_distance:
+      value: 500.0
+      unit: mm
+    web_height:
+      value: 1200.0
+      unit: mm
+    rail_web:
+      value: 8.0
+      unit: mm
+    other_web:
+      value: 8.0
+      unit: mm
+    top_width:
+      value: 500.0
+      unit: mm
+    top_thickness:
+      value: 12.0
+      unit: mm
+    bottom_width:
+      value: 600.0
+      unit: mm
+    bottom_thickness:
+      value: 12.0
+      unit: mm
+  expect_error: invalid_value

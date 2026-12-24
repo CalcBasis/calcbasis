@@ -1,0 +1,154 @@
+calculation: mechanical/A-3406
+cases:
+- id: A-3406-V1
+  title: Tube 200 × 2 mm, 1 m long
+  kind: hand_calculation
+  source: h/t = 2.9·50^(5/8)·10^(1/4) = 59.46.
+  inputs:
+    radius:
+      value: 100.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    length:
+      value: 1000.0
+      unit: mm
+    shear_yield:
+      value: 20.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+    shear_force:
+      value: 20.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      ratio:
+        value: 59.4640179
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 67.3759927
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowable_force:
+        value: 41.9130996
+        unit: kN
+        rel_tol: 1.0e-06
+      stress:
+        value: 32.150327
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-3406-V2
+  title: Thin ring rule
+  kind: cross_check
+  source: f_s = 2·V/A for thin tubes.
+  inputs:
+    radius:
+      value: 100.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    length:
+      value: 1000.0
+      unit: mm
+    shear_yield:
+      value: 20.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+    shear_force:
+      value: 20.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 32.1525138
+        unit: MPa
+        rel_tol: 0.001
+- id: A-3406-V3
+  title: Thin long tube
+  kind: hand_calculation
+  source: 'R/t = 100, L/R = 20: elastic buckling.'
+  inputs:
+    radius:
+      value: 200.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    length:
+      value: 4000.0
+      unit: mm
+    shear_yield:
+      value: 20.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 22.4142978
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-3406-B1
+  title: Short thick tube
+  kind: boundary
+  source: 'Below S_1: 20/1.65 ksi.'
+  inputs:
+    radius:
+      value: 50.0
+      unit: mm
+    thickness:
+      value: 5.0
+      unit: mm
+    length:
+      value: 300.0
+      unit: mm
+    shear_yield:
+      value: 20.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 83.5728157
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-3406-R1
+  title: Solid rod
+  kind: reject
+  source: Wall as thick as the radius.
+  inputs:
+    radius:
+      value: 20.0
+      unit: mm
+    thickness:
+      value: 20.0
+      unit: mm
+    length:
+      value: 300.0
+      unit: mm
+    shear_yield:
+      value: 20.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect_error: invalid_value

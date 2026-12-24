@@ -1,0 +1,212 @@
+calculation: mechanical/A-9304
+cases:
+- id: A-9304-V1
+  title: Dome of 20 m radius
+  kind: hand_calculation
+  source: q_cr = 2·√6·E·√(A·I)/(s·R²) = 72.3 kPa; allowed 0.2/2 of it.
+  inputs:
+    load:
+      value: 1.0
+      unit: kPa
+    radius:
+      value: 20000.0
+      unit: mm
+    bar_length:
+      value: 1500.0
+      unit: mm
+    area:
+      value: 2000.0
+      unit: mm**2
+    inertia:
+      value: 8000000.0
+      unit: mm**4
+    knockdown:
+      value: 0.2
+      unit: '1'
+    safety_factor:
+      value: 2.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      critical_load:
+        value: 72.2956891
+        unit: kPa
+        rel_tol: 1.0e-06
+      allowable_load:
+        value: 7.22956891
+        unit: kPa
+        rel_tol: 1.0e-06
+      bar_force:
+        value: 8.66025404
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-9304-V2
+  title: Against the formula for a solid sphere
+  kind: cross_check
+  source: A solid shell with the same E·t and bending stiffness (ν = 1/3) in q = 2·E·t²/(R²·√(3·(1 − ν²))).
+  inputs:
+    load:
+      value: 1.0
+      unit: kPa
+    radius:
+      value: 20000.0
+      unit: mm
+    bar_length:
+      value: 1500.0
+      unit: mm
+    area:
+      value: 2000.0
+      unit: mm**2
+    inertia:
+      value: 8000000.0
+      unit: mm**4
+    knockdown:
+      value: 0.2
+      unit: '1'
+    safety_factor:
+      value: 2.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      equivalent_thickness:
+        value: 219.089023
+        unit: mm
+        rel_tol: 1.0e-06
+      critical_load:
+        value: 72.2956891
+        unit: kPa
+        rel_tol: 1.0e-06
+      wave_length:
+        value: 7277.76444
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-9304-V3
+  title: Balance on a cut through the dome
+  kind: cross_check
+  source: 'Membrane force q·R/2 at every cut; bars across a cut along one set: two sets at 60°, each spaced s·√3/2
+    apart, carry N·2·sin²60°/(s·√3/2).'
+  inputs:
+    load:
+      value: 2.0
+      unit: kPa
+    radius:
+      value: 20000.0
+      unit: mm
+    bar_length:
+      value: 1500.0
+      unit: mm
+    area:
+      value: 2000.0
+      unit: mm**2
+    inertia:
+      value: 8000000.0
+      unit: mm**4
+    knockdown:
+      value: 0.2
+      unit: '1'
+    safety_factor:
+      value: 2.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      bar_force:
+        value: 17.3205081
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-9304-V4
+  title: Coarse grid
+  kind: hand_calculation
+  source: 'Bars of 4 m with a small section: the buckle is shorter than four bars.'
+  inputs:
+    load:
+      value: 0.1
+      unit: kPa
+    radius:
+      value: 20000.0
+      unit: mm
+    bar_length:
+      value: 4000.0
+      unit: mm
+    area:
+      value: 2000.0
+      unit: mm**2
+    inertia:
+      value: 1000000.0
+      unit: mm**4
+    knockdown:
+      value: 0.2
+      unit: '1'
+    safety_factor:
+      value: 2.0
+      unit: '1'
+  expect:
+    warnings:
+    - short_buckles
+    results:
+      critical_load:
+        value: 9.58514476
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: A-9304-B1
+  title: Load equal to the allowed load
+  kind: boundary
+  source: Utilization 1.
+  inputs:
+    load:
+      value: 7.22956891293
+      unit: kPa
+    radius:
+      value: 20000.0
+      unit: mm
+    bar_length:
+      value: 1500.0
+      unit: mm
+    area:
+      value: 2000.0
+      unit: mm**2
+    inertia:
+      value: 8000000.0
+      unit: mm**4
+    knockdown:
+      value: 0.2
+      unit: '1'
+    safety_factor:
+      value: 2.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9304-R1
+  title: Bars longer than the radius
+  kind: reject
+  source: 25 m.
+  inputs:
+    load:
+      value: 1.0
+      unit: kPa
+    radius:
+      value: 20000.0
+      unit: mm
+    bar_length:
+      value: 25000.0
+      unit: mm
+    area:
+      value: 2000.0
+      unit: mm**2
+    inertia:
+      value: 8000000.0
+      unit: mm**4
+    knockdown:
+      value: 0.2
+      unit: '1'
+    safety_factor:
+      value: 2.0
+      unit: '1'
+  expect_error: invalid_value

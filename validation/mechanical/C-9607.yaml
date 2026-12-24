@@ -1,0 +1,359 @@
+calculation: mechanical/C-9607
+cases:
+- id: C-9607-V1
+  title: Cap 20 by 12 m with 36 piles
+  kind: cross_check
+  source: Cap stiffness from the mean settlement of a loaded rectangle by numerical integration of the half-space
+    solution, times B/L as the formula of the standard has it; the rest by hand.
+  inputs:
+    load_before:
+      value: 9000.0
+      unit: kN
+    load_open:
+      value: 6000.0
+      unit: kN
+    load_after:
+      value: 15000.0
+      unit: kN
+    cap_weight:
+      value: 5000.0
+      unit: kN
+    cap_length:
+      value: 20.0
+      unit: m
+    cap_width:
+      value: 12.0
+      unit: m
+    pile_count:
+      value: 36.0
+      unit: '1'
+    pile_diameter:
+      value: 0.4
+      unit: m
+    pile_length:
+      value: 15.0
+      unit: m
+    pile_stiffness:
+      value: 100000.0
+      unit: kN/m
+    pile_resistance:
+      value: 1000.0
+      unit: kN
+    soil_resistance:
+      value: 150.0
+      unit: kPa
+    soil_modulus:
+      value: 8000.0
+      unit: kPa
+    poisson_ratio:
+      value: 0.3
+      unit: '1'
+    consolidation_before:
+      value: 40.0
+      unit: percent
+    consolidation_open:
+      value: 60.0
+      unit: percent
+    settlement_depth:
+      value: 25.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      cap_stiffness:
+        value: 87713.3224
+        unit: kN/m
+        rel_tol: 1.0e-05
+      group_stiffness:
+        value: 600000.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      interaction:
+        value: 0.592866381
+        unit: '1'
+        rel_tol: 1.0e-06
+      soil_share:
+        value: 6.11795551
+        unit: percent
+        rel_tol: 1.0e-05
+      soil_load:
+        value: 15284.7707
+        unit: kN
+        rel_tol: 1.0e-05
+      pile_load:
+        value: 19715.2293
+        unit: kN
+        rel_tol: 1.0e-05
+      needed_piles:
+        value: 22.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_utilization:
+        value: 75.3324723
+        unit: percent
+        rel_tol: 1.0e-06
+      settlement_before:
+        value: 41.042796
+        unit: mm
+        rel_tol: 1.0e-05
+      heave:
+        value: 35.9225412
+        unit: mm
+        rel_tol: 1.0e-06
+      settlement_open:
+        value: 24.6256776
+        unit: mm
+        rel_tol: 1.0e-05
+      settlement_after:
+        value: 34.1282111
+        unit: mm
+        rel_tol: 1.0e-05
+      settlement:
+        value: 63.8741435
+        unit: mm
+        rel_tol: 1.0e-05
+- id: C-9607-V2
+  title: Too few piles, soil fully settled
+  kind: hand_calculation
+  source: With U = 100 % no load moves from the soil to the piles.
+  inputs:
+    load_before:
+      value: 9000.0
+      unit: kN
+    load_open:
+      value: 6000.0
+      unit: kN
+    load_after:
+      value: 25000.0
+      unit: kN
+    cap_weight:
+      value: 5000.0
+      unit: kN
+    cap_length:
+      value: 20.0
+      unit: m
+    cap_width:
+      value: 12.0
+      unit: m
+    pile_count:
+      value: 9.0
+      unit: '1'
+    pile_diameter:
+      value: 0.4
+      unit: m
+    pile_length:
+      value: 15.0
+      unit: m
+    pile_stiffness:
+      value: 100000.0
+      unit: kN/m
+    pile_resistance:
+      value: 1000.0
+      unit: kN
+    soil_resistance:
+      value: 150.0
+      unit: kPa
+    soil_modulus:
+      value: 8000.0
+      unit: kPa
+    poisson_ratio:
+      value: 0.3
+      unit: '1'
+    consolidation_before:
+      value: 40.0
+      unit: percent
+    consolidation_open:
+      value: 100.0
+      unit: percent
+  expect:
+    warnings:
+    - too_few_piles
+    - soil_overloaded
+    results:
+      soil_load:
+        value: 23902.3588
+        unit: kN
+        rel_tol: 1.0e-05
+      needed_piles:
+        value: 34.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-9607-B1
+  title: No load after closing
+  kind: boundary
+  source: 'The soil carries all: 6000 + 5000 kN.'
+  inputs:
+    load_before:
+      value: 6000.0
+      unit: kN
+    load_open:
+      value: 0.0
+      unit: kN
+    load_after:
+      value: 0.0
+      unit: kN
+    cap_weight:
+      value: 5000.0
+      unit: kN
+    cap_length:
+      value: 20.0
+      unit: m
+    cap_width:
+      value: 12.0
+      unit: m
+    pile_count:
+      value: 36.0
+      unit: '1'
+    pile_diameter:
+      value: 0.4
+      unit: m
+    pile_length:
+      value: 15.0
+      unit: m
+    pile_stiffness:
+      value: 100000.0
+      unit: kN/m
+    pile_resistance:
+      value: 1000.0
+      unit: kN
+    soil_resistance:
+      value: 150.0
+      unit: kPa
+    soil_modulus:
+      value: 8000.0
+      unit: kPa
+    poisson_ratio:
+      value: 0.3
+      unit: '1'
+    consolidation_before:
+      value: 40.0
+      unit: percent
+    consolidation_open:
+      value: 100.0
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      soil_load:
+        value: 11000.0
+        unit: kN
+        rel_tol: 1.0e-06
+      pile_load:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      needed_piles:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: C-9607-R1
+  title: Settlement depth above the pile tips
+  kind: reject
+  source: 10 m against piles of 15 m.
+  inputs:
+    load_before:
+      value: 9000.0
+      unit: kN
+    load_open:
+      value: 6000.0
+      unit: kN
+    load_after:
+      value: 15000.0
+      unit: kN
+    cap_weight:
+      value: 5000.0
+      unit: kN
+    cap_length:
+      value: 20.0
+      unit: m
+    cap_width:
+      value: 12.0
+      unit: m
+    pile_count:
+      value: 36.0
+      unit: '1'
+    pile_diameter:
+      value: 0.4
+      unit: m
+    pile_length:
+      value: 15.0
+      unit: m
+    pile_stiffness:
+      value: 100000.0
+      unit: kN/m
+    pile_resistance:
+      value: 1000.0
+      unit: kN
+    soil_resistance:
+      value: 150.0
+      unit: kPa
+    soil_modulus:
+      value: 8000.0
+      unit: kPa
+    poisson_ratio:
+      value: 0.3
+      unit: '1'
+    consolidation_before:
+      value: 40.0
+      unit: percent
+    consolidation_open:
+      value: 60.0
+      unit: percent
+    settlement_depth:
+      value: 10.0
+      unit: m
+  expect_error: out_of_scope
+- id: C-9607-R2
+  title: Piles as large as the cap
+  kind: reject
+  source: 36 piles of 3 m.
+  inputs:
+    load_before:
+      value: 9000.0
+      unit: kN
+    load_open:
+      value: 6000.0
+      unit: kN
+    load_after:
+      value: 15000.0
+      unit: kN
+    cap_weight:
+      value: 5000.0
+      unit: kN
+    cap_length:
+      value: 20.0
+      unit: m
+    cap_width:
+      value: 12.0
+      unit: m
+    pile_count:
+      value: 36.0
+      unit: '1'
+    pile_diameter:
+      value: 3.0
+      unit: m
+    pile_length:
+      value: 15.0
+      unit: m
+    pile_stiffness:
+      value: 100000.0
+      unit: kN/m
+    pile_resistance:
+      value: 1000.0
+      unit: kN
+    soil_resistance:
+      value: 150.0
+      unit: kPa
+    soil_modulus:
+      value: 8000.0
+      unit: kPa
+    poisson_ratio:
+      value: 0.3
+      unit: '1'
+    consolidation_before:
+      value: 40.0
+      unit: percent
+    consolidation_open:
+      value: 60.0
+      unit: percent
+  expect_error: invalid_value

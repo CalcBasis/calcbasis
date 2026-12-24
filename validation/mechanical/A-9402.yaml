@@ -1,0 +1,246 @@
+calculation: mechanical/A-9402
+cases:
+- id: A-9402-V1
+  title: Transom of 1.5 m with wind and glass
+  kind: hand_calculation
+  source: 38.10 + 23.81 = 61.90 MPa; both deflections against 8.33 mm.
+  inputs:
+    moment_x:
+      value: 0.6
+      unit: kN*m
+    design_strength:
+      value: 140.0
+      unit: MPa
+    net_modulus_x:
+      value: 15000.0
+      unit: mm**3
+    span:
+      value: 1.5
+      unit: m
+    moment_y:
+      value: 0.3
+      unit: kN*m
+    net_modulus_y:
+      value: 12000.0
+      unit: mm**3
+    inertia_x:
+      value: 500000.0
+      unit: mm**4
+    inertia_y:
+      value: 300000.0
+      unit: mm**4
+    wind_load:
+      value: 0.8
+      unit: kN/m
+    weight_load:
+      value: 0.4
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 61.9047619
+        unit: MPa
+        rel_tol: 1.0e-06
+      wind_deflection:
+        value: 1.50669643
+        unit: mm
+        rel_tol: 1.0e-06
+      weight_deflection:
+        value: 1.25558036
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection_limit:
+        value: 8.33333333
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.442176871
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9402-V2
+  title: Shear and torsion in a box
+  kind: hand_calculation
+  source: τ_y = 9 MPa, τ_x = 4.67 MPa and τ_T = T/(2·A_k·t) = 5 MPa.
+  inputs:
+    moment_x:
+      value: 0.6
+      unit: kN*m
+    design_strength:
+      value: 140.0
+      unit: MPa
+    net_modulus_x:
+      value: 15000.0
+      unit: mm**3
+    span:
+      value: 1.5
+      unit: m
+    shear_strength:
+      value: 80.0
+      unit: MPa
+    shear_y:
+      value: 2.0
+      unit: kN
+    shear_x:
+      value: 1.0
+      unit: kN
+    first_moment_x:
+      value: 9000.0
+      unit: mm**3
+    first_moment_y:
+      value: 7000.0
+      unit: mm**3
+    inertia_x:
+      value: 500000.0
+      unit: mm**4
+    inertia_y:
+      value: 300000.0
+      unit: mm**4
+    wall_x:
+      value: 4.0
+      unit: mm
+    wall_y:
+      value: 5.0
+      unit: mm
+    torsion:
+      value: 0.05
+      unit: kN*m
+    enclosed_area:
+      value: 2500.0
+      unit: mm**2
+    least_wall:
+      value: 2.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      shear_stress_y:
+        value: 9.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_stress_x:
+        value: 4.66666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      torsion_stress:
+        value: 5.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.272108844
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9402-V3
+  title: Cantilever transom
+  kind: hand_calculation
+  source: 0.8·400⁴/(8·E·I) against 2·400/180.
+  inputs:
+    moment_x:
+      value: 0.1
+      unit: kN*m
+    design_strength:
+      value: 140.0
+      unit: MPa
+    net_modulus_x:
+      value: 15000.0
+      unit: mm**3
+    span:
+      value: 0.4
+      unit: m
+    support: cantilever
+    inertia_x:
+      value: 500000.0
+      unit: mm**4
+    wind_load:
+      value: 0.8
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      wind_deflection:
+        value: 0.0731428571
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection_limit:
+        value: 4.44444444
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-9402-B1
+  title: Stress at the strength
+  kind: boundary
+  source: M = 1.05·W·f.
+  inputs:
+    moment_x:
+      value: 2.205
+      unit: kN*m
+    design_strength:
+      value: 140.0
+      unit: MPa
+    net_modulus_x:
+      value: 15000.0
+      unit: mm**3
+    span:
+      value: 1.5
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 140.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9402-R1
+  title: Shear without a strength
+  kind: reject
+  source: shear_strength is missing.
+  inputs:
+    moment_x:
+      value: 0.6
+      unit: kN*m
+    design_strength:
+      value: 140.0
+      unit: MPa
+    net_modulus_x:
+      value: 15000.0
+      unit: mm**3
+    span:
+      value: 1.5
+      unit: m
+    shear_y:
+      value: 2.0
+      unit: kN
+    first_moment_x:
+      value: 9000.0
+      unit: mm**3
+    inertia_x:
+      value: 500000.0
+      unit: mm**4
+    wall_x:
+      value: 4.0
+      unit: mm
+  expect_error: missing_input
+- id: A-9402-R2
+  title: Weight without its section modulus
+  kind: reject
+  source: net_modulus_y is missing.
+  inputs:
+    moment_x:
+      value: 0.6
+      unit: kN*m
+    design_strength:
+      value: 140.0
+      unit: MPa
+    net_modulus_x:
+      value: 15000.0
+      unit: mm**3
+    span:
+      value: 1.5
+      unit: m
+    moment_y:
+      value: 0.3
+      unit: kN*m
+  expect_error: missing_input

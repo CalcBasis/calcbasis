@@ -1,0 +1,224 @@
+calculation: mechanical/A-9407
+cases:
+- id: A-9407-V1
+  title: Common stiffness of polyamide strips
+  kind: cross_check
+  source: The slip equation solved by finite differences with 3000 steps.
+  inputs:
+    outer_area:
+      value: 300.0
+      unit: mm**2
+    outer_inertia:
+      value: 20000.0
+      unit: mm**4
+    inner_area:
+      value: 500.0
+      unit: mm**2
+    inner_inertia:
+      value: 400000.0
+      unit: mm**4
+    distance:
+      value: 60.0
+      unit: mm
+    shear_stiffness:
+      value: 80.0
+      unit: MPa
+    span:
+      value: 3000.0
+      unit: mm
+    line_load:
+      value: 1.5
+      unit: kN/m
+    outer_fibre:
+      value: 12.0
+      unit: mm
+    inner_fibre:
+      value: 45.0
+      unit: mm
+    design_strength:
+      value: 150.0
+      unit: MPa
+    shear_strength:
+      value: 40.0
+      unit: N/mm
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 22.7423057
+        unit: mm
+        rel_tol: 0.0001
+      effective_inertia:
+        value: 993762.318
+        unit: mm**4
+        rel_tol: 0.0001
+      axial_force:
+        value: 16.3724537
+        unit: kN
+        rel_tol: 0.0001
+      outer_stress:
+        value: 74.7220678
+        unit: MPa
+        rel_tol: 0.0001
+      inner_stress:
+        value: 108.296991
+        unit: MPa
+        rel_tol: 0.0001
+      shear_flow:
+        value: 19.2505993
+        unit: N/mm
+        rel_tol: 0.0001
+- id: A-9407-V2
+  title: Soft joint
+  kind: cross_check
+  source: The same with 5 N/mm².
+  inputs:
+    outer_area:
+      value: 300.0
+      unit: mm**2
+    outer_inertia:
+      value: 20000.0
+      unit: mm**4
+    inner_area:
+      value: 500.0
+      unit: mm**2
+    inner_inertia:
+      value: 400000.0
+      unit: mm**4
+    distance:
+      value: 60.0
+      unit: mm
+    shear_stiffness:
+      value: 5.0
+      unit: MPa
+    span:
+      value: 3000.0
+      unit: mm
+    line_load:
+      value: 1.5
+      unit: kN/m
+    outer_fibre:
+      value: 12.0
+      unit: mm
+    inner_fibre:
+      value: 45.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 37.9973339
+        unit: mm
+        rel_tol: 0.0001
+      shear_flow:
+        value: 9.13389911
+        unit: N/mm
+        rel_tol: 0.0001
+- id: A-9407-V3
+  title: Rigid joint
+  kind: hand_calculation
+  source: I_c = 420000 + 187.5·60² = 1.095·10⁶ mm⁴.
+  inputs:
+    outer_area:
+      value: 300.0
+      unit: mm**2
+    outer_inertia:
+      value: 20000.0
+      unit: mm**4
+    inner_area:
+      value: 500.0
+      unit: mm**2
+    inner_inertia:
+      value: 400000.0
+      unit: mm**4
+    distance:
+      value: 60.0
+      unit: mm
+    shear_stiffness:
+      value: 1000000000.0
+      unit: MPa
+    span:
+      value: 3000.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      effective_inertia:
+        value: 1095000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      composite_inertia:
+        value: 1095000.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      composite_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 0.0001
+- id: A-9407-B1
+  title: Joint with almost no stiffness
+  kind: boundary
+  source: 'The shells bend on their own: 420000 mm⁴.'
+  inputs:
+    outer_area:
+      value: 300.0
+      unit: mm**2
+    outer_inertia:
+      value: 20000.0
+      unit: mm**4
+    inner_area:
+      value: 500.0
+      unit: mm**2
+    inner_inertia:
+      value: 400000.0
+      unit: mm**4
+    distance:
+      value: 60.0
+      unit: mm
+    shear_stiffness:
+      value: 1.0e-06
+      unit: MPa
+    span:
+      value: 3000.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      effective_inertia:
+        value: 420000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      separate_inertia:
+        value: 420000.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+- id: A-9407-R1
+  title: Load without the distances for the stress
+  kind: reject
+  source: outer_fibre is missing.
+  inputs:
+    outer_area:
+      value: 300.0
+      unit: mm**2
+    outer_inertia:
+      value: 20000.0
+      unit: mm**4
+    inner_area:
+      value: 500.0
+      unit: mm**2
+    inner_inertia:
+      value: 400000.0
+      unit: mm**4
+    distance:
+      value: 60.0
+      unit: mm
+    shear_stiffness:
+      value: 80.0
+      unit: MPa
+    span:
+      value: 3000.0
+      unit: mm
+    line_load:
+      value: 1.5
+      unit: kN/m
+  expect_error: missing_input

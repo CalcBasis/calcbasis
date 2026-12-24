@@ -1,0 +1,217 @@
+calculation: mechanical/C-9501
+cases:
+- id: C-9501-V1
+  title: Plain cement at 20 °C
+  kind: hand_calculation
+  source: m = 0.0024·0.88·400 + 0.5159; T_max = 400·350/(0.92·2400).
+  inputs:
+    binder:
+      value: 400.0
+      unit: kg/m**3
+    total_heat:
+      value: 350.0
+      unit: kJ/kg
+    age:
+      value: 3.0
+      unit: day
+    placing_temperature:
+      value: 20.0
+      unit: degC
+  expect:
+    warnings:
+    - large_rise
+    results:
+      heat_speed:
+        value: 1.3607
+        unit: 1/day
+        rel_tol: 1.0e-06
+      full_rise:
+        value: 63.4057971
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      temperature_rise:
+        value: 62.3360147
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      concrete_temperature:
+        value: 82.3360147
+        unit: degC
+        rel_tol: 1.0e-06
+      addition_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-9501-V2
+  title: Fly ash and slag, heat from two tests
+  kind: hand_calculation
+  source: Q_c = 4/(7/290 − 3/250); k_1 = 0.94, k_2 = 0.965 between the columns; at 15 °C A_0 = 0.00235, B_0 = 0.28045.
+  inputs:
+    binder:
+      value: 360.0
+      unit: kg/m**3
+    heat_3_days:
+      value: 250.0
+      unit: kJ/kg
+    heat_7_days:
+      value: 290.0
+      unit: kJ/kg
+    fly_ash:
+      value: 25.0
+      unit: percent
+    slag:
+      value: 15.0
+      unit: percent
+    age:
+      value: 7.0
+      unit: day
+    placing_temperature:
+      value: 15.0
+      unit: degC
+    specific_heat:
+      value: 0.96
+      unit: kJ/(kg*K)
+    density:
+      value: 2450.0
+      unit: kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      cement_heat:
+        value: 329.545455
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      addition_factor:
+        value: 0.905
+        unit: '1'
+        rel_tol: 1.0e-06
+      binder_heat:
+        value: 298.238636
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      heat_speed:
+        value: 0.65805989
+        unit: 1/day
+        rel_tol: 1.0e-06
+      full_rise:
+        value: 45.6487709
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      temperature_rise:
+        value: 45.192853
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: C-9501-V3
+  title: Slag cement in summer
+  kind: hand_calculation
+  source: λ = 0.40 for P.S.B; 30 °C.
+  inputs:
+    binder:
+      value: 300.0
+      unit: kg/m**3
+    cement_type: P.S.B
+    total_heat:
+      value: 280.0
+      unit: kJ/kg
+    age:
+      value: 1.0
+      unit: day
+    placing_temperature:
+      value: 30.0
+      unit: degC
+  expect:
+    no_warnings: true
+    results:
+      heat_speed:
+        value: 1.2991
+        unit: 1/day
+        rel_tol: 1.0e-06
+      temperature_rise:
+        value: 27.6660855
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: C-9501-B1
+  title: Colder than the table
+  kind: boundary
+  source: Below 10 °C the value for 10 °C counts.
+  inputs:
+    binder:
+      value: 300.0
+      unit: kg/m**3
+    total_heat:
+      value: 300.0
+      unit: kJ/kg
+    age:
+      value: 1000.0
+      unit: day
+    placing_temperature:
+      value: 5.0
+      unit: degC
+  expect:
+    warnings:
+    - placing_temperature
+    results:
+      heat_speed:
+        value: 0.6522
+        unit: 1/day
+        rel_tol: 1.0e-06
+      temperature_rise:
+        value: 40.7608696
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: C-9501-R1
+  title: No heat given
+  kind: reject
+  source: One way is needed.
+  inputs:
+    binder:
+      value: 300.0
+      unit: kg/m**3
+    age:
+      value: 3.0
+      unit: day
+    placing_temperature:
+      value: 20.0
+      unit: degC
+  expect_error: missing_input
+- id: C-9501-R2
+  title: Heat that does not fit
+  kind: reject
+  source: 7/650 − 3/250 is below zero.
+  inputs:
+    binder:
+      value: 300.0
+      unit: kg/m**3
+    heat_3_days:
+      value: 250.0
+      unit: kJ/kg
+    heat_7_days:
+      value: 650.0
+      unit: kJ/kg
+    age:
+      value: 3.0
+      unit: day
+    placing_temperature:
+      value: 20.0
+      unit: degC
+  expect_error: invalid_value
+- id: C-9501-R3
+  title: More cement than binder
+  kind: reject
+  source: binder counts everything.
+  inputs:
+    binder:
+      value: 300.0
+      unit: kg/m**3
+    cement:
+      value: 350.0
+      unit: kg/m**3
+    total_heat:
+      value: 300.0
+      unit: kJ/kg
+    age:
+      value: 3.0
+      unit: day
+    placing_temperature:
+      value: 20.0
+      unit: degC
+  expect_error: invalid_value

@@ -1,0 +1,14 @@
+---
+/** Plan of a cap on three piles. Slots: sa, sb, c1, c2, M1, M2. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 352" role="img" aria-label="Plan of a triangular pile cap on three piles with the column in the middle.">
+  <Defs />
+  <path d="M184 34 H256 L372 236 L336 298 H104 L68 236 Z" fill="#f3f5f6" stroke="#14232b" stroke-width="2" /><circle cx="220" cy="82" r="20" fill="#dfe5e7" stroke="#14232b" stroke-width="2" stroke-dasharray="5 4" /><circle cx="128" cy="242" r="20" fill="#dfe5e7" stroke="#14232b" stroke-width="2" stroke-dasharray="5 4" /><circle cx="312" cy="242" r="20" fill="#dfe5e7" stroke="#14232b" stroke-width="2" stroke-dasharray="5 4" /><rect x="194" y="160" width="52" height="52" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M196 172 L134 137" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><path d="M220 206 V282" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M220 82 L330 24 M312 242 L414 188" stroke-width="0.8" /><line x1="324" y1="29" x2="408" y2="190" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M128 266 V336 M312 266 V336" /><line x1="130" y1="328" x2="310" y2="328" marker-start="url(#ah)" marker-end="url(#ah)" />{l.c2 && <g><line x1="196" y1="150" x2="244" y2="150" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.c1 && <g><line x1="258" y1="162" x2="258" y2="210" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.sa} x={376} y={100} /><Sym s={l.sb} x={214} y={320} /><Sym s={l.c2} x={210} y={140} /><Sym s={l.c1} x={266} y={190} /></g><g class="sym load"><Sym s={l.M1} x={88} y={122} /><Sym s={l.M2} x={228} y={276} /></g>
+</svg>
