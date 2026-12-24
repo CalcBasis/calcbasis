@@ -165,7 +165,7 @@ TANKS = {
         "slug": "t-1102-minimum-metal-temperature",
         "guidance": (
             "Use this when you choose the plate steel for a cold site. Find the material group of the steel "
-            "in API 650 Table 4-4, give the thickness and the design metal temperature, or the lowest one- "
+            "in API 650 Table 4-4, give the thickness and the design metal temperature, or the lowest one-"
             "day mean temperature of the place. If the margin is negative, take a tougher group or have the "
             "plates impact tested. It is part of the hosted service."
         ),

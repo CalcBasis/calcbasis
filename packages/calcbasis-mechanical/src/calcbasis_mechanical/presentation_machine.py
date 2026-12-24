@@ -9519,7 +9519,7 @@ MACHINE = {
         "guidance": (
             "Use this for blowers, compressors and turbines, where a shaft passes through a wall without "
             "rubbing. The clearance counts directly, the number of teeth only with its root: four times as "
-            "many teeth halve the flow. In a straight seal the gas shoots from gap to gap, so enter a carry- "
+            "many teeth halve the flow. In a straight seal the gas shoots from gap to gap, so enter a carry-"
             "over factor above 1."
         ),
         "formulas_latex": [

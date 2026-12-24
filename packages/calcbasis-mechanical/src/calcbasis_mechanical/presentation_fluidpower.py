@@ -3813,7 +3813,7 @@ FLUID_POWER = {
         "featured_case": "F-6117-V1",
         "guidance": (
             "Use a weight where the pressure must stay the same to the last drop, as in old presses and test "
-            "stands, and a spring for small volumes at low pressure, as in gearboxes. For the same energy a gas- "
+            "stands, and a spring for small volumes at low pressure, as in gearboxes. For the same energy a gas-"
             "charged accumulator is much smaller: see mechanical/F-6101."
         ),
         "formulas_latex": [

@@ -1,0 +1,241 @@
+calculation: mechanical/K-8206
+cases:
+- id: K-8206-V1
+  title: Hoist M4 without records for 8.5 years
+  kind: published
+  source: 'ISO 12482-1:1995, annex A, clause A.6.2.1: an assessment is planned at the latest 8.5 years after commissioning,
+    with K = 0.25 and 1 h on 250 days a year.'
+  inputs:
+    group: M4
+    periods:
+    - factor:
+        value: 1.5
+        unit: '1'
+      spectrum:
+        value: 0.25
+        unit: '1'
+      hours:
+        value: 2125.0
+        unit: hour
+    yearly_hours:
+      value: 250.0
+      unit: hour
+    future_spectrum:
+      value: 0.25
+      unit: '1'
+    future_factor:
+      value: 1.5
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      design_life:
+        value: 800.0
+        unit: hour
+        rel_tol: 1.0e-06
+      used_hours:
+        value: 800.0
+        unit: hour
+        rel_tol: 0.005
+      used_share:
+        value: 100.0
+        unit: percent
+        rel_tol: 0.005
+- id: K-8206-V2
+  title: Hoist M3 out of use for 17 years
+  kind: published
+  source: 'ISO 12482-1:1995, annex A, clause A.6.2.2: an assessment is due at the latest after 17 years, with K
+    = 0.125 and 0.5 h on 250 days a year.'
+  inputs:
+    group: M3
+    periods:
+    - factor:
+        value: 1.5
+        unit: '1'
+      spectrum:
+        value: 0.125
+        unit: '1'
+      hours:
+        value: 2125.0
+        unit: hour
+  expect:
+    no_warnings: true
+    results:
+      design_life:
+        value: 400.0
+        unit: hour
+        rel_tol: 1.0e-06
+      used_hours:
+        value: 400.0
+        unit: hour
+        rel_tol: 0.005
+      used_share:
+        value: 100.0
+        unit: percent
+        rel_tol: 0.005
+- id: K-8206-V3
+  title: Four periods with different records
+  kind: hand_calculation
+  source: ISO 12482-1:1995, annex A, clauses A.4 and A.6, summed by hand
+  inputs:
+    group: M5
+    periods:
+    - factor:
+        value: 1.5
+        unit: '1'
+      spectrum:
+        value: 0.25
+        unit: '1'
+      hours:
+        value: 900.0
+        unit: hour
+    - factor:
+        value: 1.4
+        unit: '1'
+      spectrum:
+        value: 0.3
+        unit: '1'
+      hours:
+        value: 1100.0
+        unit: hour
+    - factor:
+        value: 1.2
+        unit: '1'
+      spectrum:
+        value: 0.42
+        unit: '1'
+      hours:
+        value: 700.0
+        unit: hour
+    - factor:
+        value: 1.0
+        unit: '1'
+      spectrum:
+        value: 0.38
+        unit: '1'
+      hours:
+        value: 450.0
+        unit: hour
+    yearly_hours:
+      value: 300.0
+      unit: hour
+    future_spectrum:
+      value: 0.4
+      unit: '1'
+    future_factor:
+      value: 1.2
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      design_life:
+        value: 1600.0
+        unit: hour
+        rel_tol: 1.0e-06
+      plain_hours:
+        value: 1020.0
+        unit: hour
+        rel_tol: 1.0e-06
+      used_hours:
+        value: 1323.3
+        unit: hour
+        rel_tol: 1.0e-06
+      used_share:
+        value: 82.70625
+        unit: percent
+        rel_tol: 1.0e-06
+      left_hours:
+        value: 276.7
+        unit: hour
+        rel_tol: 1.0e-06
+      left_years:
+        value: 1.92152778
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-8206-V4
+  title: Design life from the maker, used up
+  kind: hand_calculation
+  source: ISO 12482-1:1995, annex A, clause A.4.2
+  inputs:
+    design_hours:
+      value: 500.0
+      unit: hour
+    periods:
+    - factor:
+        value: 1.2
+        unit: '1'
+      spectrum:
+        value: 0.5
+        unit: '1'
+      hours:
+        value: 1000.0
+        unit: hour
+    yearly_hours:
+      value: 200.0
+      unit: hour
+    future_spectrum:
+      value: 0.5
+      unit: '1'
+  expect:
+    warnings:
+    - life_used_up
+    results:
+      used_hours:
+        value: 600.0
+        unit: hour
+        rel_tol: 1.0e-06
+      used_share:
+        value: 120.0
+        unit: percent
+        rel_tol: 1.0e-06
+      left_hours:
+        value: 0.0
+        unit: hour
+        abs_tol: 1.0e-09
+      left_years:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: K-8206-B1
+  title: New hoist
+  kind: boundary
+  source: Nothing is used, and M8 has 12 500 h.
+  inputs:
+    group: M8
+    periods:
+    - factor:
+        value: 1.4
+        unit: '1'
+      spectrum:
+        value: 0.5
+        unit: '1'
+      hours:
+        value: 0.0
+        unit: hour
+  expect:
+    no_warnings: true
+    results:
+      used_share:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      left_hours:
+        value: 12500.0
+        unit: hour
+        rel_tol: 1.0e-06
+- id: K-8206-R1
+  title: No group and no design life
+  kind: reject
+  source: One of them is needed.
+  inputs:
+    periods:
+    - factor:
+        value: 1.4
+        unit: '1'
+      spectrum:
+        value: 0.5
+        unit: '1'
+      hours:
+        value: 100.0
+        unit: hour
+  expect_error: missing_input

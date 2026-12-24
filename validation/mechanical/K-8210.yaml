@@ -1,0 +1,366 @@
+calculation: mechanical/K-8210
+cases:
+- id: K-8210-V1
+  title: Box girder with light rust
+  kind: cross_check
+  source: Second moments of the three plates from exact integrals in the script of this page.
+  inputs:
+    flange_width:
+      value: 500.0
+      unit: mm
+    web_depth:
+      value: 1200.0
+      unit: mm
+    top_thickness:
+      value: 14.0
+      unit: mm
+    bottom_thickness:
+      value: 12.0
+      unit: mm
+    web_thickness:
+      value: 8.0
+      unit: mm
+    moment:
+      value: 1100.0
+      unit: kN*m
+    shear:
+      value: 310.0
+      unit: kN
+    top_loss:
+      value: 0.8
+      unit: mm
+    bottom_loss:
+      value: 0.9
+      unit: mm
+    web_loss:
+      value: 0.5
+      unit: mm
+    allowable_stress:
+      value: 156.0
+      unit: MPa
+    age:
+      value: 18.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      largest_loss:
+        value: 7.5
+        unit: percent
+        rel_tol: 1.0e-06
+      top_loss_share:
+        value: 5.71428571
+        unit: percent
+        rel_tol: 1.0e-06
+      bottom_loss_share:
+        value: 7.5
+        unit: percent
+        rel_tol: 1.0e-06
+      web_loss_share:
+        value: 6.25
+        unit: percent
+        rel_tol: 1.0e-06
+      old_stress:
+        value: 98.1107544
+        unit: MPa
+        rel_tol: 1.0e-08
+      top_stress:
+        value: 98.4955128
+        unit: MPa
+        rel_tol: 1.0e-08
+      bottom_stress:
+        value: 105.241364
+        unit: MPa
+        rel_tol: 1.0e-08
+      stress_rise:
+        value: 7.2679184
+        unit: percent
+        rel_tol: 1.0e-06
+      web_shear:
+        value: 17.2222222
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 67.4624128
+        unit: percent
+        rel_tol: 1.0e-08
+      moment_left:
+        value: 1630.53759
+        unit: kN*m
+        rel_tol: 1.0e-08
+      years_left:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-8210-V2
+  title: Bottom flange beyond the limit
+  kind: cross_check
+  source: Second moments of the three plates from exact integrals in the script of this page.
+  inputs:
+    flange_width:
+      value: 500.0
+      unit: mm
+    web_depth:
+      value: 1200.0
+      unit: mm
+    top_thickness:
+      value: 14.0
+      unit: mm
+    bottom_thickness:
+      value: 12.0
+      unit: mm
+    web_thickness:
+      value: 8.0
+      unit: mm
+    moment:
+      value: 1100.0
+      unit: kN*m
+    shear:
+      value: 310.0
+      unit: kN
+    bottom_loss:
+      value: 2.4
+      unit: mm
+    web_loss:
+      value: 0.4
+      unit: mm
+    allowable_stress:
+      value: 110.0
+      unit: MPa
+    age:
+      value: 25.0
+      unit: '1'
+  expect:
+    warnings:
+    - loss_limit_reached
+    - overstressed
+    results:
+      largest_loss:
+        value: 20.0
+        unit: percent
+        rel_tol: 1.0e-06
+      top_loss_share:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      bottom_loss_share:
+        value: 20.0
+        unit: percent
+        rel_tol: 1.0e-06
+      web_loss_share:
+        value: 5.0
+        unit: percent
+        rel_tol: 1.0e-06
+      old_stress:
+        value: 98.1107544
+        unit: MPa
+        rel_tol: 1.0e-08
+      top_stress:
+        value: 96.8684718
+        unit: MPa
+        rel_tol: 1.0e-08
+      bottom_stress:
+        value: 111.370156
+        unit: MPa
+        rel_tol: 1.0e-08
+      stress_rise:
+        value: 13.5147275
+        unit: percent
+        rel_tol: 1.0e-06
+      web_shear:
+        value: 16.995614
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 101.245596
+        unit: percent
+        rel_tol: 1.0e-08
+      moment_left:
+        value: 1086.46701
+        unit: kN*m
+        rel_tol: 1.0e-08
+      years_left:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: K-8210-V3
+  title: I-girder with its own limit
+  kind: cross_check
+  source: Second moments of the three plates from exact integrals in the script of this page.
+  inputs:
+    flange_width:
+      value: 320.0
+      unit: mm
+    web_depth:
+      value: 700.0
+      unit: mm
+    top_thickness:
+      value: 14.0
+      unit: mm
+    bottom_thickness:
+      value: 12.0
+      unit: mm
+    web_thickness:
+      value: 8.0
+      unit: mm
+    moment:
+      value: 420.0
+      unit: kN*m
+    shear:
+      value: 310.0
+      unit: kN
+    web_count: 1
+    top_loss:
+      value: 1.5
+      unit: mm
+    web_loss:
+      value: 1.0
+      unit: mm
+    loss_limit:
+      value: 15.0
+      unit: percent
+    age:
+      value: 12.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      largest_loss:
+        value: 12.5
+        unit: percent
+        rel_tol: 1.0e-06
+      top_loss_share:
+        value: 10.7142857
+        unit: percent
+        rel_tol: 1.0e-06
+      bottom_loss_share:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      web_loss_share:
+        value: 12.5
+        unit: percent
+        rel_tol: 1.0e-06
+      old_stress:
+        value: 124.010845
+        unit: MPa
+        rel_tol: 1.0e-08
+      top_stress:
+        value: 125.886918
+        unit: MPa
+        rel_tol: 1.0e-08
+      bottom_stress:
+        value: 128.911048
+        unit: MPa
+        rel_tol: 1.0e-08
+      stress_rise:
+        value: 3.95143145
+        unit: percent
+        rel_tol: 1.0e-06
+      web_shear:
+        value: 63.2653061
+        unit: MPa
+        rel_tol: 1.0e-06
+      years_left:
+        value: 2.4
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-8210-B1
+  title: No rust
+  kind: boundary
+  source: The stress does not change.
+  inputs:
+    flange_width:
+      value: 500.0
+      unit: mm
+    web_depth:
+      value: 1200.0
+      unit: mm
+    top_thickness:
+      value: 14.0
+      unit: mm
+    bottom_thickness:
+      value: 12.0
+      unit: mm
+    web_thickness:
+      value: 8.0
+      unit: mm
+    moment:
+      value: 1100.0
+      unit: kN*m
+    shear:
+      value: 310.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      largest_loss:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      stress_rise:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      web_shear:
+        value: 16.1458333
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-8210-R1
+  title: Loss as thick as the plate
+  kind: reject
+  source: The web is 8 mm thick.
+  inputs:
+    flange_width:
+      value: 500.0
+      unit: mm
+    web_depth:
+      value: 1200.0
+      unit: mm
+    top_thickness:
+      value: 14.0
+      unit: mm
+    bottom_thickness:
+      value: 12.0
+      unit: mm
+    web_thickness:
+      value: 8.0
+      unit: mm
+    moment:
+      value: 1100.0
+      unit: kN*m
+    shear:
+      value: 310.0
+      unit: kN
+    web_loss:
+      value: 8.0
+      unit: mm
+  expect_error: invalid_value
+- id: K-8210-R2
+  title: One and a half webs
+  kind: reject
+  source: The number of webs is a whole number.
+  inputs:
+    flange_width:
+      value: 500.0
+      unit: mm
+    web_depth:
+      value: 1200.0
+      unit: mm
+    top_thickness:
+      value: 14.0
+      unit: mm
+    bottom_thickness:
+      value: 12.0
+      unit: mm
+    web_thickness:
+      value: 8.0
+      unit: mm
+    moment:
+      value: 1100.0
+      unit: kN*m
+    shear:
+      value: 310.0
+      unit: kN
+    web_count: 1.5
+  expect_error: out_of_scope
