@@ -1,0 +1,389 @@
+calculation: mechanical/K-5213
+cases:
+- id: K-5213-V1
+  title: Leg of a crane with a 1.6 m mast
+  kind: cross_check
+  source: Breaking planes and concrete body cut into 100 000 slices, side pressure from two balance equations, in
+    the script of this page.
+  inputs:
+    pull:
+      value: 620.0
+      unit: kN
+    push:
+      value: 810.0
+      unit: kN
+    shear:
+      value: 22.0
+      unit: kN
+    shear_height:
+      value: 150.0
+      unit: mm
+    leg_width:
+      value: 160.0
+      unit: mm
+    leg_area:
+      value: 92.0
+      unit: cm**2
+    plate_width:
+      value: 340.0
+      unit: mm
+    plate_thickness:
+      value: 36.0
+      unit: mm
+    embedment:
+      value: 980.0
+      unit: mm
+    slab_depth:
+      value: 1400.0
+      unit: mm
+    concrete_shear:
+      value: 0.7
+      unit: MPa
+    concrete_pressure:
+      value: 14.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      leg_stress:
+        value: 88.0434783
+        unit: MPa
+        rel_tol: 1.0e-06
+      plate_pressure_up:
+        value: 6.88888889
+        unit: MPa
+        rel_tol: 1.0e-06
+      plate_pressure_down:
+        value: 7.00692042
+        unit: MPa
+        rel_tol: 1.0e-06
+      plate_stress:
+        value: 131.379758
+        unit: MPa
+        rel_tol: 1.0e-07
+      shear_stress_up:
+        value: 0.119820656
+        unit: MPa
+        rel_tol: 1.0e-07
+      shear_stress_down:
+        value: 0.634398496
+        unit: MPa
+        rel_tol: 1.0e-07
+      side_pressure:
+        value: 0.690077051
+        unit: MPa
+        rel_tol: 1.0e-06
+      cone_weight:
+        value: 48.510784
+        unit: kN
+        rel_tol: 1.0e-07
+      cone_width:
+        value: 2300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      shear_use:
+        value: 90.6283566
+        unit: percent
+        rel_tol: 1.0e-07
+      needed_embedment:
+        value: 330.328464
+        unit: mm
+        rel_tol: 1.0e-07
+      pressure_use:
+        value: 50.0494315
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-5213-V2
+  title: Leg that is too short
+  kind: cross_check
+  source: Breaking planes and concrete body cut into 100 000 slices, side pressure from two balance equations, in
+    the script of this page.
+  inputs:
+    pull:
+      value: 700.0
+      unit: kN
+    push:
+      value: 850.0
+      unit: kN
+    shear:
+      value: 40.0
+      unit: kN
+    shear_height:
+      value: 200.0
+      unit: mm
+    leg_width:
+      value: 150.0
+      unit: mm
+    leg_area:
+      value: 80.0
+      unit: cm**2
+    plate_width:
+      value: 260.0
+      unit: mm
+    plate_thickness:
+      value: 25.0
+      unit: mm
+    embedment:
+      value: 420.0
+      unit: mm
+    slab_depth:
+      value: 700.0
+      unit: mm
+    concrete_shear:
+      value: 0.6
+      unit: MPa
+    concrete_pressure:
+      value: 12.0
+      unit: MPa
+  expect:
+    warnings:
+    - punching
+    - crushing
+    results:
+      leg_stress:
+        value: 106.25
+        unit: MPa
+        rel_tol: 1.0e-06
+      plate_pressure_up:
+        value: 15.5210643
+        unit: MPa
+        rel_tol: 1.0e-06
+      plate_pressure_down:
+        value: 12.5739645
+        unit: MPa
+        rel_tol: 1.0e-06
+      plate_stress:
+        value: 225.365854
+        unit: MPa
+        rel_tol: 1.0e-07
+      shear_stress_up:
+        value: 0.612745098
+        unit: MPa
+        rel_tol: 1.0e-07
+      shear_stress_down:
+        value: 1.40542328
+        unit: MPa
+        rel_tol: 1.0e-07
+      side_pressure:
+        value: 4.3537415
+        unit: MPa
+        rel_tol: 1.0e-06
+      cone_weight:
+        value: 5.253696
+        unit: kN
+        rel_tol: 1.0e-07
+      cone_width:
+        value: 1100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      shear_use:
+        value: 234.237213
+        unit: percent
+        rel_tol: 1.0e-07
+      needed_embedment:
+        value: 425.487774
+        unit: mm
+        rel_tol: 1.0e-07
+      pressure_use:
+        value: 129.342203
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-5213-V3
+  title: Heavier concrete, no limits given
+  kind: cross_check
+  source: Breaking planes and concrete body cut into 100 000 slices, side pressure from two balance equations, in
+    the script of this page.
+  inputs:
+    pull:
+      value: 400.0
+      unit: kN
+    push:
+      value: 560.0
+      unit: kN
+    shear:
+      value: 15.0
+      unit: kN
+    shear_height:
+      value: 0.0
+      unit: mm
+    leg_width:
+      value: 140.0
+      unit: mm
+    leg_area:
+      value: 70.0
+      unit: cm**2
+    plate_width:
+      value: 300.0
+      unit: mm
+    plate_thickness:
+      value: 30.0
+      unit: mm
+    embedment:
+      value: 850.0
+      unit: mm
+    slab_depth:
+      value: 1250.0
+      unit: mm
+    concrete_weight:
+      value: 25.0
+      unit: kN/m**3
+  expect:
+    no_warnings: true
+    results:
+      leg_stress:
+        value: 80.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      plate_pressure_up:
+        value: 5.68181818
+        unit: MPa
+        rel_tol: 1.0e-06
+      plate_pressure_down:
+        value: 6.22222222
+        unit: MPa
+        rel_tol: 1.0e-06
+      plate_stress:
+        value: 132.740741
+        unit: MPa
+        rel_tol: 1.0e-07
+      shear_stress_up:
+        value: 0.10230179
+        unit: MPa
+        rel_tol: 1.0e-07
+      shear_stress_down:
+        value: 0.5
+        unit: MPa
+        rel_tol: 1.0e-07
+      side_pressure:
+        value: 0.504201681
+        unit: MPa
+        rel_tol: 1.0e-06
+      cone_weight:
+        value: 33.2208333
+        unit: kN
+        rel_tol: 1.0e-07
+      cone_width:
+        value: 2000.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: K-5213-B1
+  title: Push only
+  kind: boundary
+  source: No pull and no side force, so these stresses are zero.
+  inputs:
+    push:
+      value: 900.0
+      unit: kN
+    leg_width:
+      value: 150.0
+      unit: mm
+    leg_area:
+      value: 90.0
+      unit: cm**2
+    plate_width:
+      value: 300.0
+      unit: mm
+    plate_thickness:
+      value: 40.0
+      unit: mm
+    embedment:
+      value: 700.0
+      unit: mm
+    slab_depth:
+      value: 1200.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      plate_pressure_down:
+        value: 10.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      plate_pressure_up:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      shear_stress_up:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      side_pressure:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      leg_stress:
+        value: 100.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-5213-R1
+  title: Plate as wide as the leg
+  kind: reject
+  source: The plate must be wider than the leg.
+  inputs:
+    pull:
+      value: 100.0
+      unit: kN
+    push:
+      value: 100.0
+      unit: kN
+    shear:
+      value: 1.0
+      unit: kN
+    shear_height:
+      value: 0.0
+      unit: mm
+    leg_width:
+      value: 150.0
+      unit: mm
+    leg_area:
+      value: 90.0
+      unit: cm**2
+    plate_width:
+      value: 150.0
+      unit: mm
+    plate_thickness:
+      value: 40.0
+      unit: mm
+    embedment:
+      value: 700.0
+      unit: mm
+    slab_depth:
+      value: 1200.0
+      unit: mm
+  expect_error: invalid_value
+- id: K-5213-R2
+  title: Leg through the slab
+  kind: reject
+  source: The slab is as deep as the leg.
+  inputs:
+    pull:
+      value: 100.0
+      unit: kN
+    push:
+      value: 100.0
+      unit: kN
+    shear:
+      value: 1.0
+      unit: kN
+    shear_height:
+      value: 0.0
+      unit: mm
+    leg_width:
+      value: 150.0
+      unit: mm
+    leg_area:
+      value: 90.0
+      unit: cm**2
+    plate_width:
+      value: 300.0
+      unit: mm
+    plate_thickness:
+      value: 40.0
+      unit: mm
+    embedment:
+      value: 700.0
+      unit: mm
+    slab_depth:
+      value: 700.0
+      unit: mm
+  expect_error: invalid_value

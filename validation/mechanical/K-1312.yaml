@@ -1,0 +1,404 @@
+calculation: mechanical/K-1312
+cases:
+- id: K-1312-V1
+  title: Gantry crane across its rails
+  kind: cross_check
+  source: Support loads from two balance equations, tipping coefficient from a root search, in the script of this
+    page.
+  inputs:
+    parts:
+    - mass:
+        value: 62.0
+        unit: t
+      height:
+        value: 12.4
+        unit: m
+      lever:
+        value: 9.0
+        unit: m
+    - mass:
+        value: 14.0
+        unit: t
+      height:
+        value: 6.0
+        unit: m
+      lever:
+        value: 0.0
+        unit: m
+    - mass:
+        value: 14.0
+        unit: t
+      height:
+        value: 6.0
+        unit: m
+      lever:
+        value: 18.0
+        unit: m
+    - mass:
+        value: 9.5
+        unit: t
+      height:
+        value: 14.1
+        unit: m
+      lever:
+        value: 5.0
+        unit: m
+    - mass:
+        value: 4.0
+        unit: t
+      height:
+        value: 0.5
+        unit: m
+      lever:
+        value: 0.0
+        unit: m
+    - mass:
+        value: 4.0
+        unit: t
+      height:
+        value: 0.5
+        unit: m
+      lever:
+        value: 18.0
+        unit: m
+    base:
+      value: 18.0
+      unit: m
+    load_mass:
+      value: 32.0
+      unit: t
+    load_lever:
+      value: 5.0
+      unit: m
+    friction:
+      value: 0.3
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      horizontal_force:
+        value: 210.842975
+        unit: kN
+        rel_tol: 1.0e-06
+      moment:
+        value: 2107.93942
+        unit: kN*m
+        rel_tol: 1.0e-06
+      force_height:
+        value: 9.99767442
+        unit: m
+        rel_tol: 1.0e-06
+      own_mass:
+        value: 107.5
+        unit: t
+        rel_tol: 1.0e-06
+      near_support:
+        value: 774.452943
+        unit: kN
+        rel_tol: 1.0e-06
+      far_support:
+        value: 593.574732
+        unit: kN
+        rel_tol: 1.0e-06
+      support_change:
+        value: 117.107745
+        unit: kN
+        rel_tol: 1.0e-08
+      largest_support:
+        value: 891.560688
+        unit: kN
+        rel_tol: 1.0e-06
+      smallest_support:
+        value: 476.466987
+        unit: kN
+        rel_tol: 1.0e-06
+      tipping_coefficient:
+        value: 1.01372412
+        unit: '1'
+        rel_tol: 1.0e-08
+      needed_friction:
+        value: 0.154121864
+        unit: '1'
+        rel_tol: 1.0e-06
+      sliding_safety:
+        value: 1.94651163
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-1312-V2
+  title: Tall crane on a narrow base
+  kind: cross_check
+  source: Support loads from two balance equations, tipping coefficient from a root search, in the script of this
+    page.
+  inputs:
+    parts:
+    - mass:
+        value: 48.0
+        unit: t
+      height:
+        value: 26.0
+        unit: m
+      lever:
+        value: 2.3
+        unit: m
+    - mass:
+        value: 30.0
+        unit: t
+      height:
+        value: 2.0
+        unit: m
+      lever:
+        value: 3.0
+        unit: m
+    - mass:
+        value: 18.0
+        unit: t
+      height:
+        value: 41.0
+        unit: m
+      lever:
+        value: 3.6
+        unit: m
+    - mass:
+        value: 22.0
+        unit: t
+      height:
+        value: 38.0
+        unit: m
+      lever:
+        value: 1.1
+        unit: m
+    base:
+      value: 6.0
+      unit: m
+    coefficient:
+      value: 0.2
+      unit: '1'
+    friction:
+      value: 0.14
+      unit: '1'
+  expect:
+    warnings:
+    - uplift
+    - slides
+    results:
+      horizontal_force:
+        value: 231.43694
+        unit: kN
+        rel_tol: 1.0e-06
+      moment:
+        value: 5652.55306
+        unit: kN*m
+        rel_tol: 1.0e-06
+      force_height:
+        value: 24.4237288
+        unit: m
+        rel_tol: 1.0e-06
+      own_mass:
+        value: 118.0
+        unit: t
+        rel_tol: 1.0e-06
+      near_support:
+        value: 684.177282
+        unit: kN
+        rel_tol: 1.0e-06
+      far_support:
+        value: 473.007418
+        unit: kN
+        rel_tol: 1.0e-06
+      support_change:
+        value: 942.092177
+        unit: kN
+        rel_tol: 1.0e-08
+      largest_support:
+        value: 1626.26946
+        unit: kN
+        rel_tol: 1.0e-06
+      smallest_support:
+        value: -469.084758
+        unit: kN
+        rel_tol: 1.0e-06
+      tipping_coefficient:
+        value: 0.100416378
+        unit: '1'
+        rel_tol: 1.0e-08
+      needed_friction:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      sliding_safety:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-1312-V3
+  title: Another coefficient, load in the middle
+  kind: cross_check
+  source: Support loads from two balance equations, tipping coefficient from a root search, in the script of this
+    page.
+  inputs:
+    parts:
+    - mass:
+        value: 62.0
+        unit: t
+      height:
+        value: 12.4
+        unit: m
+      lever:
+        value: 9.0
+        unit: m
+    - mass:
+        value: 14.0
+        unit: t
+      height:
+        value: 6.0
+        unit: m
+      lever:
+        value: 0.0
+        unit: m
+    - mass:
+        value: 14.0
+        unit: t
+      height:
+        value: 6.0
+        unit: m
+      lever:
+        value: 18.0
+        unit: m
+    - mass:
+        value: 9.5
+        unit: t
+      height:
+        value: 14.1
+        unit: m
+      lever:
+        value: 5.0
+        unit: m
+    - mass:
+        value: 4.0
+        unit: t
+      height:
+        value: 0.5
+        unit: m
+      lever:
+        value: 0.0
+        unit: m
+    - mass:
+        value: 4.0
+        unit: t
+      height:
+        value: 0.5
+        unit: m
+      lever:
+        value: 18.0
+        unit: m
+    base:
+      value: 18.0
+      unit: m
+    load_mass:
+      value: 20.0
+      unit: t
+    coefficient:
+      value: 0.12
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      horizontal_force:
+        value: 126.505785
+        unit: kN
+        rel_tol: 1.0e-06
+      moment:
+        value: 1264.76365
+        unit: kN*m
+        rel_tol: 1.0e-06
+      force_height:
+        value: 9.99767442
+        unit: m
+        rel_tol: 1.0e-06
+      own_mass:
+        value: 107.5
+        unit: t
+        rel_tol: 1.0e-06
+      near_support:
+        value: 645.876865
+        unit: kN
+        rel_tol: 1.0e-06
+      far_support:
+        value: 604.47101
+        unit: kN
+        rel_tol: 1.0e-06
+      support_change:
+        value: 70.2646472
+        unit: kN
+        rel_tol: 1.0e-08
+      largest_support:
+        value: 716.141513
+        unit: kN
+        rel_tol: 1.0e-06
+      smallest_support:
+        value: 534.206362
+        unit: kN
+        rel_tol: 1.0e-06
+      tipping_coefficient:
+        value: 1.0323331
+        unit: '1'
+        rel_tol: 1.0e-08
+      needed_friction:
+        value: 0.101176471
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-1312-B1
+  title: One part in the middle
+  kind: boundary
+  source: The force is 0.2 of the weight, and both lines carry half of it.
+  inputs:
+    parts:
+    - mass:
+        value: 50.0
+        unit: t
+      height:
+        value: 3.0
+        unit: m
+      lever:
+        value: 5.0
+        unit: m
+    base:
+      value: 10.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      horizontal_force:
+        value: 98.0665
+        unit: kN
+        rel_tol: 1.0e-06
+      moment:
+        value: 294.1995
+        unit: kN*m
+        rel_tol: 1.0e-06
+      near_support:
+        value: 245.16625
+        unit: kN
+        rel_tol: 1.0e-06
+      tipping_coefficient:
+        value: 1.66666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-1312-R1
+  title: Part without mass
+  kind: reject
+  source: Every part needs a mass.
+  inputs:
+    parts:
+    - mass:
+        value: 0.0
+        unit: t
+      height:
+        value: 3.0
+        unit: m
+      lever:
+        value: 5.0
+        unit: m
+    base:
+      value: 10.0
+      unit: m
+  expect_error: out_of_scope
