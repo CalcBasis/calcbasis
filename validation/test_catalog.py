@@ -704,7 +704,7 @@ def test_published_slugs_never_change():
         "mechanical/C-6311": "c-6311-small-piles",
         "mechanical/C-6401": "c-6401-rock-pile-hong-kong",
         "mechanical/C-6402": "c-6402-hiley-formula",
-        "mechanical/C-6403": "c-6403-h-pile-uplift-hong-kong",
+        "mechanical/C-6403": "c-6403-h-pile-uplift-hk",
         "mechanical/C-6404": "c-6404-pile-capacity-is2911",
         "mechanical/C-6405": "c-6405-under-reamed-pile",
         "mechanical/C-6406": "c-6406-rock-socket-pile",

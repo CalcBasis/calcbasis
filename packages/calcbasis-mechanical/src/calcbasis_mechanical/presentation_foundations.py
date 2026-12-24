@@ -4461,7 +4461,7 @@ FOUNDATIONS = {
     },
     "mechanical/C-6403": {
         "group": "foundation-piles",
-        "slug": "c-6403-h-pile-uplift-hong-kong",
+        "slug": "c-6403-h-pile-uplift-hk",
         "featured_case": "C-6403-V1",
         "guidance": (
             "Use this for steel piles in sand that something pulls upward, by the rules of Hong Kong. The "
