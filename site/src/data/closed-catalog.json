@@ -255726,6 +255726,2721 @@
           }
         }
       ]
+    },
+    {
+      "id": "mechanical/A-7015",
+      "name": "Damage tolerant aluminium: crack inspection interval (EN 1999-1-3)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Longest interval between crack inspections of an aluminium detail, from the time a crack needs to grow from a detectable to the critical length, by Eurocode 9 part 1-3, A.3.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "method",
+          "description": "Inspection: visual with a magnifying aid, or liquid penetrant testing.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "visual",
+            "penetrant"
+          ]
+        },
+        {
+          "name": "location",
+          "description": "Place of the crack: plain smooth surface, rough surface or weld cap, sharp corner or weld toe.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "smooth",
+            "rough",
+            "corner"
+          ]
+        },
+        {
+          "name": "proven_length",
+          "description": "Surface length that your own method finds, proven by tests. It replaces the value of the code.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{p}"
+        },
+        {
+          "name": "hidden_length",
+          "description": "Length of the crack that other parts hide from view.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "The full crack length can be seen.",
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{h}"
+        },
+        {
+          "name": "critical_length",
+          "description": "Surface length at which the part would break.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{f}"
+        },
+        {
+          "name": "size_ratio",
+          "description": "Crack size a over surface length: 1 for a crack from an edge, 0.5 for a crack with two tips or a half-round surface crack.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a/l",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{a/l}"
+        },
+        {
+          "name": "spectrum",
+          "description": "Stress ranges across the crack within the period, for example from rainflow counting (M-1307). Any order.",
+          "kind": "table",
+          "required": true,
+          "symbol": "i",
+          "row_fields": [
+            {
+              "name": "stress_range",
+              "description": "Stress range at the place of the crack without the crack.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "Δσ_i",
+              "unit": "MPa",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "MPa"
+              },
+              "symbol_latex": "\\Delta \\sigma_{i}"
+            },
+            {
+              "name": "cycles",
+              "description": "Number of cycles in the period.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "n_i",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "1"
+              },
+              "symbol_latex": "n_{i}"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 40,
+          "symbol_latex": "i"
+        },
+        {
+          "name": "period",
+          "description": "Time in which these cycles happen, in years.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_0",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "T_0"
+        },
+        {
+          "name": "shape_factor",
+          "description": "Geometry factor Y in ΔK = Δσ·Y·√(π·a), if it stays the same while the crack grows.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Y",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "Y"
+        },
+        {
+          "name": "shape_table",
+          "description": "Geometry factor for growing crack sizes, in place of shape_factor. At a weld toe multiply it by M_K.",
+          "kind": "table",
+          "required": false,
+          "symbol": "k",
+          "row_fields": [
+            {
+              "name": "size",
+              "description": "Crack size a.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "a_k",
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "mm"
+              },
+              "symbol_latex": "a_{k}"
+            },
+            {
+              "name": "factor",
+              "description": "Geometry factor Y, with M_K at a weld toe.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "Y_k",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "1"
+              },
+              "symbol_latex": "Y_{k}"
+            }
+          ],
+          "min_rows": 2,
+          "max_rows": 30,
+          "symbol_latex": "k"
+        },
+        {
+          "name": "material",
+          "description": "wrought for the upper envelope of wrought alloys, cast for gravity die castings, or alloy 6005A-T6.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "wrought",
+            "cast",
+            "6005A_T6"
+          ]
+        },
+        {
+          "name": "stress_ratio",
+          "description": "Smallest over largest stress of the cycles, with residual stress. The next higher curve of the code is used.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R",
+          "unit": "1",
+          "range": {
+            "hard_min": -1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "R"
+        },
+        {
+          "name": "near_weld",
+          "description": "yes where the crack grows in or near a weld: residual stress then calls for the curve of R = 0.8.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "no",
+            "yes"
+          ]
+        },
+        {
+          "name": "growth_curve",
+          "description": "constant_ratio for tests at constant R. constant_maximum joins them with tests at constant K_max, for high residual tension or short cracks.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "constant_ratio",
+            "constant_maximum"
+          ],
+          "default": {
+            "value": "constant_ratio",
+            "reason": "Usual curves; near_weld already raises the stress ratio."
+          }
+        },
+        {
+          "name": "gamma_ff",
+          "description": "Partial factor for the fatigue loads.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_Ff",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Recommended value of EN 1999-1-3, 2.4, for loads two standard deviations above the mean.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{\\mathrm{Ff}}"
+        },
+        {
+          "name": "growth_factor",
+          "description": "Factor on the growth rate, such as the fatigue test factor F of table C.1 for data of your own tests.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "The curves of annex B are taken as upper bounds.",
+            "unit": "1"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "largest_stress",
+          "description": "Net section limit: largest tensile stress of the uncracked section under the factored static load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_max",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_{max}"
+        },
+        {
+          "name": "net_strength",
+          "description": "Net section limit: design strength of the net section by EN 1999-1-1.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_net",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{\\mathrm{net}}"
+        },
+        {
+          "name": "section_width",
+          "description": "Net section limit: width or thickness that the crack grows through, half of it for a crack with two tips.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "safe_life",
+          "description": "Safe life of the detail in years, from A-7008.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_S",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "T_{S}"
+        },
+        {
+          "name": "design_life",
+          "description": "Design life of the structure in years.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_L",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "T_{L}"
+        },
+        {
+          "name": "planned_interval",
+          "description": "Interval of your plan to check, in years.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_i,p",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "T_{i,p}"
+        },
+        {
+          "name": "planned_first",
+          "description": "First inspection of your plan to check, in years.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_1,p",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "T_{1,p}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "inspection_interval",
+          "description": "Longest interval between inspections, in years.",
+          "unit": "1",
+          "symbol": "T_i",
+          "symbol_latex": "T_{i}"
+        },
+        {
+          "name": "latest_first_inspection",
+          "description": "Latest time of the first inspection, in years.",
+          "unit": "1",
+          "symbol": "T_1",
+          "symbol_latex": "T_1"
+        },
+        {
+          "name": "inspections",
+          "description": "Least number of inspections in the design life.",
+          "unit": "1",
+          "symbol": "n_ins",
+          "symbol_latex": "n_{\\mathrm{ins}}"
+        },
+        {
+          "name": "utilization",
+          "description": "Utilization of your plan; at most 1.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "growth_time",
+          "description": "Growth time from detectable to critical length, in years.",
+          "unit": "1",
+          "symbol": "T_f",
+          "symbol_latex": "T_{f}"
+        },
+        {
+          "name": "detectable_length",
+          "description": "Detectable surface length used.",
+          "unit": "mm",
+          "symbol": "l_d",
+          "symbol_latex": "l_{d}"
+        },
+        {
+          "name": "final_length",
+          "description": "Final surface length used.",
+          "unit": "mm",
+          "symbol": "l_e",
+          "symbol_latex": "l_{e}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "final_size",
+          "description": "Final crack size used.",
+          "unit": "mm",
+          "symbol": "a_f",
+          "symbol_latex": "a_{f}"
+        },
+        {
+          "name": "net_section_size",
+          "description": "Size at which the net section is used up.",
+          "unit": "mm",
+          "symbol": "a_net",
+          "symbol_latex": "a_{\\mathrm{net}}"
+        },
+        {
+          "name": "first_intensity",
+          "description": "Largest ΔK at the detectable length.",
+          "unit": "MPa*m^0.5",
+          "symbol": "K_1",
+          "symbol_latex": "K_1"
+        },
+        {
+          "name": "final_intensity",
+          "description": "Largest ΔK at the final length.",
+          "unit": "MPa*m^0.5",
+          "symbol": "K_f",
+          "symbol_latex": "K_f"
+        },
+        {
+          "name": "curve_ratio",
+          "description": "Stress ratio of the growth curve used.",
+          "unit": "1",
+          "symbol": "R_c",
+          "symbol_latex": "R_c"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "l_d = value of table A.1 (or proven length) + l_h",
+          "latex": "l_d = l_{tab} + l_h"
+        },
+        {
+          "text": "T_f = T_0·∫ da/Σ(n_i·F·A_i·ΔK_i^m_i) from (a/l)·l_d to a_f, ΔK_i = γ_Ff·Δσ_i·Y·√(π·a)",
+          "latex": "T_f = T_0 \\int \\frac{da}{\\sum n_i F A_i \\Delta K_i^{m_i}}, \\quad \\Delta K_i = \\gamma_{Ff} \\Delta\\sigma_i Y \\sqrt{\\pi a}"
+        },
+        {
+          "text": "a_f = min((a/l)·l_f, a_net, size at the end of the data), a_net = b·(1 − σ_max/f_net)",
+          "latex": "a_f = \\min\\left( \\frac{a}{l} l_f, a_{net}, a_{data} \\right), \\quad a_{net} = b \\left( 1 - \\frac{\\sigma_{max}}{f_{net}} \\right)"
+        },
+        {
+          "text": "T_i = 0.5·T_f, T_1 = T_S",
+          "latex": "T_i = 0.5 T_f, \\quad T_1 = T_S"
+        },
+        {
+          "text": "n_ins = (T_L − T_S)/T_i rounded up, 0 if T_S ≥ T_L",
+          "latex": "n_{ins} = \\left\\lceil \\frac{T_L - T_S}{T_i} \\right\\rceil"
+        },
+        {
+          "text": "U = max(T_i,p/T_i, T_1,p/T_S)",
+          "latex": "U = \\max\\left( \\frac{T_{i,p}}{T_i}, \\frac{T_{1,p}}{T_S} \\right)"
+        }
+      ],
+      "assumptions": [
+        "Linear elastic fracture mechanics with the growth curves of annex B.",
+        "The ratio of crack size to surface length stays the same while the crack grows.",
+        "The number of inspections counts one at the end of the safe life and one after every interval before the end of the design life."
+      ],
+      "limitations": [
+        "Based on EN 1999-1-3:2007 with amendment A1:2011. A newer edition (EN 1999-1-3:2023) exists, and national annexes may give other categories and partial factors. Check which edition applies to your project.",
+        "Only for places where a crack starts at or near a surface that you can reach in service (A.3.1).",
+        "The lengths of table A.1 need close access, good light and a surface without coating.",
+        "The code gives another method in annex L (type I, see A-7008) for use with the detail categories of annex J.",
+        "The geometry factor comes from you: from handbooks, finite elements or figure B.7 of the code.",
+        "Two factors of alloy 6005A-T6 at R = 0.8 are printed with a wrong power of ten in tables B.1(a) and B.1(b); the curve would jump by 10 and 100. This calculation uses 2.16851·10⁻¹⁰ and 2.68983·10⁻¹², which join the branches.",
+        "A crack that is found needs an assessment of its own; above the critical length the structure goes out of service at once."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1999-1-3:2007+A1:2011, Eurocode 9: Design of aluminium structures, structures susceptible to fatigue",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "A.3.1 and A.3.2, equation (A.3), table A.1; annex B, tables B.1 to B.4",
+          "note": "Inspection strategy and crack growth. Method cited; text not reproduced. Read from page images of a public online copy on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/A-7016",
+        "mechanical/A-7008",
+        "mechanical/A-7007"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 3,
+          "hand_calculation": 1,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "aluminium damage tolerant design inspection interval",
+        "aluminum fatigue crack inspection detectable crack length",
+        "EN 1999-1-3 annex A.3 damage tolerance",
+        "铝合金 损伤容限 检查间隔",
+        "铝合金 裂纹 可检长度 临界长度",
+        "EN 1999-1-3 损伤容限设计"
+      ],
+      "group": "aluminium-fatigue",
+      "slug": "a-7015-en-aluminium-inspection-interval",
+      "guidance": "Use this when the safe life is shorter than the design life and you plan inspections for cracks. A better inspection method often gains more time than a thicker part, because a crack is slow while it is short. Penetrant testing at a weld toe finds 15 mm, the eye only 50 mm. It is part of the hosted service.",
+      "updated": "2026-12-24T06:04:26+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "3d484ee1a5316159",
+      "featured_case": "A-7015-H1",
+      "featured_cases": [
+        {
+          "id": "A-7015-H1",
+          "title": "Two-tip crack found by eye, one branch, closed form",
+          "kind": "hand_calculation",
+          "source": "l_d = 20 mm (table A.1), so a runs from 10 to 40 mm; ΔK from 40·√(π·0.010) = 7.090 to 14.180 MPa·√m, one branch (m = 2.80, A = 4.82538·10⁻¹⁰). N = 91555 cycles, T_f = N/20000 = 4.5778 years, T_i = T_f/2.",
+          "inputs": {
+            "spectrum": [
+              {
+                "stress_range": "40 MPa",
+                "cycles": 20000.0
+              }
+            ],
+            "period": 1.0,
+            "material": "wrought",
+            "stress_ratio": 0.1,
+            "near_weld": "no",
+            "shape_factor": 1.0,
+            "method": "visual",
+            "location": "smooth",
+            "size_ratio": 0.5,
+            "safe_life": 20.0,
+            "design_life": 50.0,
+            "critical_length": "80 mm",
+            "planned_interval": 3.0,
+            "planned_first": 18.0
+          },
+          "expect": {
+            "warnings": [
+              "limit_exceeded"
+            ],
+            "results": {
+              "curve_ratio": {
+                "value": 0.1,
+                "unit": "1",
+                "rel_tol": 1e-07
+              },
+              "final_size": {
+                "value": 40.0,
+                "unit": "mm",
+                "rel_tol": 1e-07
+              },
+              "first_intensity": {
+                "value": 7.0898154,
+                "unit": "MPa*m^0.5",
+                "rel_tol": 1e-07
+              },
+              "final_intensity": {
+                "value": 14.1796308,
+                "unit": "MPa*m^0.5",
+                "rel_tol": 1e-07
+              },
+              "growth_time": {
+                "value": 4.57777215,
+                "unit": "1",
+                "rel_tol": 1e-07
+              },
+              "inspection_interval": {
+                "value": 2.28888607,
+                "unit": "1",
+                "rel_tol": 1e-07
+              },
+              "detectable_length": {
+                "value": 20.0,
+                "unit": "mm",
+                "rel_tol": 1e-07
+              },
+              "final_length": {
+                "value": 80.0,
+                "unit": "mm",
+                "rel_tol": 1e-07
+              },
+              "latest_first_inspection": {
+                "value": 20.0,
+                "unit": "1",
+                "rel_tol": 1e-07
+              },
+              "inspections": {
+                "value": 14.0,
+                "unit": "1",
+                "rel_tol": 1e-07
+              },
+              "utilization": {
+                "value": 1.31068122,
+                "unit": "1",
+                "rel_tol": 1e-07
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/A-7016",
+      "name": "Crack growth life of aluminium under a load spectrum (EN 1999-1-3)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Time and cycles in which a crack in aluminium grows from a first to a final size under a stress spectrum, with the growth curves of Eurocode 9 part 1-3, annex B.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "spectrum",
+          "description": "Stress ranges across the crack within the period, for example from rainflow counting (M-1307). Any order.",
+          "kind": "table",
+          "required": true,
+          "symbol": "i",
+          "row_fields": [
+            {
+              "name": "stress_range",
+              "description": "Stress range at the place of the crack without the crack.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "Δσ_i",
+              "unit": "MPa",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "MPa"
+              },
+              "symbol_latex": "\\Delta \\sigma_{i}"
+            },
+            {
+              "name": "cycles",
+              "description": "Number of cycles in the period.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "n_i",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "1"
+              },
+              "symbol_latex": "n_{i}"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 40,
+          "symbol_latex": "i"
+        },
+        {
+          "name": "period",
+          "description": "Time in which these cycles happen, in years.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_0",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "T_0"
+        },
+        {
+          "name": "first_size",
+          "description": "Crack size at the start, along the way of its growth.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a_{1}"
+        },
+        {
+          "name": "final_size",
+          "description": "Largest crack size allowed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a_{2}"
+        },
+        {
+          "name": "shape_factor",
+          "description": "Geometry factor Y in ΔK = Δσ·Y·√(π·a), if it stays the same while the crack grows.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Y",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "Y"
+        },
+        {
+          "name": "shape_table",
+          "description": "Geometry factor for growing crack sizes, in place of shape_factor. At a weld toe multiply it by M_K.",
+          "kind": "table",
+          "required": false,
+          "symbol": "k",
+          "row_fields": [
+            {
+              "name": "size",
+              "description": "Crack size a.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "a_k",
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "mm"
+              },
+              "symbol_latex": "a_{k}"
+            },
+            {
+              "name": "factor",
+              "description": "Geometry factor Y, with M_K at a weld toe.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "Y_k",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "1"
+              },
+              "symbol_latex": "Y_{k}"
+            }
+          ],
+          "min_rows": 2,
+          "max_rows": 30,
+          "symbol_latex": "k"
+        },
+        {
+          "name": "material",
+          "description": "wrought for the upper envelope of wrought alloys, cast for gravity die castings, or alloy 6005A-T6.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "wrought",
+            "cast",
+            "6005A_T6"
+          ]
+        },
+        {
+          "name": "stress_ratio",
+          "description": "Smallest over largest stress of the cycles, with residual stress. The next higher curve of the code is used.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R",
+          "unit": "1",
+          "range": {
+            "hard_min": -1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "R"
+        },
+        {
+          "name": "near_weld",
+          "description": "yes where the crack grows in or near a weld: residual stress then calls for the curve of R = 0.8.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "no",
+            "yes"
+          ]
+        },
+        {
+          "name": "growth_curve",
+          "description": "constant_ratio for tests at constant R. constant_maximum joins them with tests at constant K_max, for high residual tension or short cracks.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "constant_ratio",
+            "constant_maximum"
+          ],
+          "default": {
+            "value": "constant_ratio",
+            "reason": "Usual curves; near_weld already raises the stress ratio."
+          }
+        },
+        {
+          "name": "gamma_ff",
+          "description": "Partial factor for the fatigue loads.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_Ff",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Recommended value of EN 1999-1-3, 2.4, for loads two standard deviations above the mean.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{\\mathrm{Ff}}"
+        },
+        {
+          "name": "growth_factor",
+          "description": "Factor on the growth rate, such as the fatigue test factor F of table C.1 for data of your own tests.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "The curves of annex B are taken as upper bounds.",
+            "unit": "1"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "largest_stress",
+          "description": "Net section limit: largest tensile stress of the uncracked section under the factored static load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_max",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_{max}"
+        },
+        {
+          "name": "net_strength",
+          "description": "Net section limit: design strength of the net section by EN 1999-1-1.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_net",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{\\mathrm{net}}"
+        },
+        {
+          "name": "section_width",
+          "description": "Net section limit: width or thickness that the crack grows through, half of it for a crack with two tips.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "time",
+          "description": "Time after which you want to know the crack size, in years.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "t"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "life",
+          "description": "Time until the final size, in years.",
+          "unit": "1",
+          "symbol": "T_f",
+          "symbol_latex": "T_{f}"
+        },
+        {
+          "name": "cycles",
+          "description": "Cycles until the final size.",
+          "unit": "1",
+          "symbol": "N",
+          "symbol_latex": "N"
+        },
+        {
+          "name": "final_size",
+          "description": "Final size used.",
+          "unit": "mm",
+          "symbol": "a_f",
+          "symbol_latex": "a_{f}"
+        },
+        {
+          "name": "size_after",
+          "description": "Crack size after the time you gave.",
+          "unit": "mm",
+          "symbol": "a_t",
+          "symbol_latex": "a_{t}"
+        },
+        {
+          "name": "net_section_size",
+          "description": "Size at which the net section is used up.",
+          "unit": "mm",
+          "symbol": "a_net",
+          "symbol_latex": "a_{\\mathrm{net}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "first_intensity",
+          "description": "Largest ΔK at the first size.",
+          "unit": "MPa*m^0.5",
+          "symbol": "K_1",
+          "symbol_latex": "K_1"
+        },
+        {
+          "name": "final_intensity",
+          "description": "Largest ΔK at the final size.",
+          "unit": "MPa*m^0.5",
+          "symbol": "K_f",
+          "symbol_latex": "K_f"
+        },
+        {
+          "name": "curve_ratio",
+          "description": "Stress ratio of the growth curve used.",
+          "unit": "1",
+          "symbol": "R_c",
+          "symbol_latex": "R_c"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "ΔK_i = γ_Ff·Δσ_i·Y·√(π·a)",
+          "latex": "\\Delta K_i = \\gamma_{Ff} \\Delta\\sigma_i Y \\sqrt{\\pi a}"
+        },
+        {
+          "text": "da/dN = F·A·ΔK^m, with A and m by ranges of ΔK",
+          "latex": "\\frac{da}{dN} = F A \\Delta K^m"
+        },
+        {
+          "text": "T_f = T_0·∫ da/Σ(n_i·F·A_i·ΔK_i^m_i) from a_1 to a_f",
+          "latex": "T_f = T_0 \\int_{a_1}^{a_f} \\frac{da}{\\sum n_i F A_i \\Delta K_i^{m_i}}"
+        },
+        {
+          "text": "N = Σn_i·T_f/T_0",
+          "latex": "N = \\sum n_i \\frac{T_f}{T_0}"
+        },
+        {
+          "text": "a_f = min(a_2, a_net, size at the end of the data), a_net = b·(1 − σ_max/f_net)",
+          "latex": "a_f = \\min(a_2, a_{net}, a_{data}), \\quad a_{net} = b \\left( 1 - \\frac{\\sigma_{max}}{f_{net}} \\right)"
+        }
+      ],
+      "assumptions": [
+        "Linear elastic fracture mechanics: the crack grows straight across the main stress.",
+        "The spectrum repeats in very many equal sequences, so the order of the ranges has no effect. The code asks for at least 10 sequences.",
+        "One curve stands for all ranges, so give the highest stress ratio of the spectrum.",
+        "The net section limit takes even tension across the section and a crack through its whole other dimension."
+      ],
+      "limitations": [
+        "Based on EN 1999-1-3:2007 with amendment A1:2011. A newer edition (EN 1999-1-3:2023) exists, and national annexes may give other categories and partial factors. Check which edition applies to your project.",
+        "The geometry factor comes from you: from handbooks, finite elements or figure B.7 of the code.",
+        "Below the first point of the growth curve the code gives no data; the first branch is extended, which is on the safe side against a threshold.",
+        "Two factors of alloy 6005A-T6 at R = 0.8 are printed with a wrong power of ten in tables B.1(a) and B.1(b); the curve would jump by 10 and 100. This calculation uses 2.16851·10⁻¹⁰ and 2.68983·10⁻¹², which join the branches.",
+        "Corrosive surroundings can speed up the growth. The data hold for normal humid air.",
+        "Brittle fracture by the toughness of the alloy is not checked. Enter a smaller final_size if it governs."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1999-1-3:2007+A1:2011, Eurocode 9: Design of aluminium structures, structures susceptible to fatigue",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "Annex B, B.2 to B.6, equations (B.1) to (B.3), tables B.1 to B.4",
+          "note": "Growth law, growth data and integration. Method cited; text not reproduced. Read from page images of a public online copy on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/A-7015",
+        "mechanical/A-7008",
+        "mechanical/W-38",
+        "mechanical/G-7656"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 14,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 8,
+          "hand_calculation": 1,
+          "reject": 4
+        }
+      },
+      "keywords": [
+        "aluminium fatigue crack growth life",
+        "aluminum fracture mechanics da/dN crack propagation",
+        "EN 1999-1-3 annex B crack growth",
+        "铝合金 裂纹扩展 寿命",
+        "铝合金 断裂力学 疲劳裂纹 扩展速率",
+        "EN 1999-1-3 附录B 裂纹扩展"
+      ],
+      "group": "aluminium-fatigue",
+      "slug": "a-7016-en-aluminium-crack-growth",
+      "guidance": "Use this for a known or assumed crack, for example after an inspection. Most of the life is spent while the crack is short, so the first size matters far more than the final one. In or near a weld choose near_weld yes. It is part of the hosted service.",
+      "updated": "2026-12-24T06:04:26+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "70f1fe351af37e8e",
+      "featured_case": "A-7016-H1",
+      "featured_cases": [
+        {
+          "id": "A-7016-H1",
+          "title": "One range on one branch of the curve, closed form",
+          "kind": "hand_calculation",
+          "source": "ΔK runs from 60·1.12·√(π·0.008) = 10.653 to 60·1.12·√(π·0.020) = 16.845 MPa·√m, inside the branch 6.70 to 19.51 with m = 2.80 and A = 4.82538·10⁻¹⁰. N = (a_2^(1−m/2) − a_1^(1−m/2))/((1 − m/2)·A·(Δσ·Y·√π)^m) = 16883 cycles.",
+          "inputs": {
+            "spectrum": [
+              {
+                "stress_range": "60 MPa",
+                "cycles": 100000.0
+              }
+            ],
+            "period": 1.0,
+            "material": "wrought",
+            "stress_ratio": 0.1,
+            "near_weld": "no",
+            "shape_factor": 1.12,
+            "first_size": "8 mm",
+            "final_size": "20 mm"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "life": {
+                "value": 0.168834865,
+                "unit": "1",
+                "rel_tol": 1e-07
+              },
+              "cycles": {
+                "value": 16883.4865,
+                "unit": "1",
+                "rel_tol": 1e-07
+              },
+              "final_size": {
+                "value": 20.0,
+                "unit": "mm",
+                "rel_tol": 1e-07
+              },
+              "first_intensity": {
+                "value": 10.6534238,
+                "unit": "MPa*m^0.5",
+                "rel_tol": 1e-07
+              },
+              "final_intensity": {
+                "value": 16.844542,
+                "unit": "MPa*m^0.5",
+                "rel_tol": 1e-07
+              },
+              "curve_ratio": {
+                "value": 0.1,
+                "unit": "1",
+                "rel_tol": 1e-07
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/A-9007",
+      "name": "Complete check of an aluminium roof or wall panel (GB 50429)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Bending, web shear, crushing at supports, combined checks, lift by wind, clips and deflection of an aluminium standing seam, trapezoidal or corrugated panel over one to three spans, by GB 50429-2007.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "spans",
+          "description": "Number of equal spans.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "one",
+            "two",
+            "three"
+          ]
+        },
+        {
+          "name": "span",
+          "description": "Distance between purlins or clips.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "pitch",
+          "description": "Pitch of the panel: the width that one rib or seam serves.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "B",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "design_load",
+          "description": "Design even load downwards, all load factors and the self weight included.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "symbol_latex": "q"
+        },
+        {
+          "name": "self_weight",
+          "description": "Design self weight, which acts together with the point load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "g",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "symbol_latex": "g"
+        },
+        {
+          "name": "point_load",
+          "description": "Point load on the panel, such as 1.0 kN for work on the roof.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No point load, as for a wall.",
+            "unit": "kN"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "point_factor",
+          "description": "Share of the point load that one pitch carries, from tests.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η_F",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.5,
+            "reason": "Value of the code without tests: two ribs share the load.",
+            "unit": "1"
+          },
+          "symbol_latex": "η_{F}"
+        },
+        {
+          "name": "lift_load",
+          "description": "Design lift by wind less the least self weight.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q_u",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No net lift.",
+            "unit": "kPa"
+          },
+          "symbol_latex": "q_{u}"
+        },
+        {
+          "name": "modulus_top",
+          "description": "Effective section modulus of one pitch with the top flange in compression (thickness from A-9001).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_t",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "W_t"
+        },
+        {
+          "name": "modulus_bottom",
+          "description": "Effective section modulus of one pitch with the bottom flange in compression.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_b",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "W_{b}"
+        },
+        {
+          "name": "webs",
+          "description": "Number of webs in one pitch.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n_{w}"
+        },
+        {
+          "name": "web_height",
+          "description": "Flat length of the web, along its slope.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the sheet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "web_angle",
+          "description": "Angle between the web and the flat of the panel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "θ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "bearing_length",
+          "description": "Length of the supports along the span.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_c"
+        },
+        {
+          "name": "hardening",
+          "description": "Weak hardening for alloys in temper T6, strong for all other tempers.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "weak",
+            "strong"
+          ]
+        },
+        {
+          "name": "proof_strength",
+          "description": "0.2 % proof strength, characteristic value.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_02",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{\\mathrm{02}}"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design strength of the alloy, such as f_02/1.2.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "shear_strength",
+          "description": "Design shear strength of the alloy.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_v",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_v"
+        },
+        {
+          "name": "clip_height",
+          "description": "Height of the clip. Leave it out without clips.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "least_thickness",
+          "description": "Least thickness of the web of the clip.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "largest_thickness",
+          "description": "Largest thickness of the web of the clip.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "clip_length",
+          "description": "Length of the clip along the seam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_s"
+        },
+        {
+          "name": "length_factor",
+          "description": "Factor for the buckling length of the clip, from tests.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Value of the code without tests. Theory gives 0.7 to 2.0, depending on the panel.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "seam_resistance",
+          "description": "Design resistance of the seam on one clip, or of the fasteners of one pitch, under lift, from tests.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_t",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "R_t"
+        },
+        {
+          "name": "characteristic_load",
+          "description": "Characteristic even load for the deflection.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q_k",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "q_k"
+        },
+        {
+          "name": "inertia",
+          "description": "Effective second moment of area of one pitch.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_e",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_{e}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Largest utilization; at most 1.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "bending_utilization",
+          "description": "Bending under downward load.",
+          "unit": "1",
+          "symbol": "U_M",
+          "symbol_latex": "U_M"
+        },
+        {
+          "name": "support_utilization",
+          "description": "Moment with support force and with shear, downwards.",
+          "unit": "1",
+          "symbol": "U_MR",
+          "symbol_latex": "U_{\\mathrm{MR}}"
+        },
+        {
+          "name": "end_utilization",
+          "description": "Crushing at an end support.",
+          "unit": "1",
+          "symbol": "U_R",
+          "symbol_latex": "U_R"
+        },
+        {
+          "name": "shear_utilization",
+          "description": "Shear of the webs.",
+          "unit": "1",
+          "symbol": "U_V",
+          "symbol_latex": "U_V"
+        },
+        {
+          "name": "lift_utilization",
+          "description": "Bending, and moment with shear, under lift.",
+          "unit": "1",
+          "symbol": "U_u",
+          "symbol_latex": "U_u"
+        },
+        {
+          "name": "clip_utilization",
+          "description": "Strength and buckling of the clip.",
+          "unit": "1",
+          "symbol": "U_c",
+          "symbol_latex": "U_c"
+        },
+        {
+          "name": "seam_utilization",
+          "description": "Seam or fasteners under lift.",
+          "unit": "1",
+          "symbol": "U_t",
+          "symbol_latex": "U_{t}"
+        },
+        {
+          "name": "deflection_utilization",
+          "description": "Deflection over its limit.",
+          "unit": "1",
+          "symbol": "U_d",
+          "symbol_latex": "U_{d}"
+        },
+        {
+          "name": "deflection",
+          "description": "Largest deflection.",
+          "unit": "mm",
+          "symbol": "d_f",
+          "symbol_latex": "d_{f}"
+        },
+        {
+          "name": "lift_reaction",
+          "description": "Lift on one clip.",
+          "unit": "kN",
+          "symbol": "R_u",
+          "symbol_latex": "R_{u}"
+        },
+        {
+          "name": "clip_force",
+          "description": "Largest pressure on one clip.",
+          "unit": "kN",
+          "symbol": "R_p",
+          "symbol_latex": "R_p"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "span_moment",
+          "description": "Largest span moment of one pitch.",
+          "unit": "kN*m",
+          "symbol": "M_f",
+          "symbol_latex": "M_{f}"
+        },
+        {
+          "name": "support_moment",
+          "description": "Largest support moment of one pitch.",
+          "unit": "kN*m",
+          "symbol": "M_s",
+          "symbol_latex": "M_{s}"
+        },
+        {
+          "name": "shear",
+          "description": "Largest shear force of one pitch.",
+          "unit": "kN",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "inner_reaction",
+          "description": "Largest inner support force of one pitch.",
+          "unit": "kN",
+          "symbol": "R_i",
+          "symbol_latex": "R_{i}"
+        },
+        {
+          "name": "end_reaction",
+          "description": "Largest end support force of one pitch.",
+          "unit": "kN",
+          "symbol": "R_e",
+          "symbol_latex": "R_e"
+        },
+        {
+          "name": "top_resistance",
+          "description": "Moment resistance, top in compression.",
+          "unit": "kN*m",
+          "symbol": "M_t",
+          "symbol_latex": "M_{t}"
+        },
+        {
+          "name": "bottom_resistance",
+          "description": "Moment resistance, bottom in compression.",
+          "unit": "kN*m",
+          "symbol": "M_b",
+          "symbol_latex": "M_b"
+        },
+        {
+          "name": "shear_resistance",
+          "description": "Shear resistance of one pitch.",
+          "unit": "kN",
+          "symbol": "V_R",
+          "symbol_latex": "V_{R}"
+        },
+        {
+          "name": "inner_resistance",
+          "description": "Crushing resistance, inner support.",
+          "unit": "kN",
+          "symbol": "R_Ri",
+          "symbol_latex": "R_{\\mathrm{Ri}}"
+        },
+        {
+          "name": "end_resistance",
+          "description": "Crushing resistance, end support.",
+          "unit": "kN",
+          "symbol": "R_Re",
+          "symbol_latex": "R_{\\mathrm{Re}}"
+        },
+        {
+          "name": "clip_resistance",
+          "description": "Resistance of the clip to pressure.",
+          "unit": "kN",
+          "symbol": "R_c",
+          "symbol_latex": "R_c"
+        },
+        {
+          "name": "deflection_limit",
+          "description": "Largest deflection allowed.",
+          "unit": "mm",
+          "symbol": "d_lim",
+          "symbol_latex": "d_{\\mathrm{lim}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "p = q·B, P = η_F·F with g·B; M = c_1·p·l² + c_2·P·l, R and V = c_3·p·l + c_4·P (continuous beam)",
+          "latex": "p = q B, \\quad P = \\eta_F F; \\quad M = c_1 p l^2 + c_2 P l, \\quad R, V = c_3 p l + c_4 P"
+        },
+        {
+          "text": "M_t = W_t·f, M_b = W_b·f, U_M = max(M_f/M_t, M_s/M_b)",
+          "latex": "M_t = W_t f, \\quad M_b = W_b f, \\quad U_M = \\max\\left( \\frac{M_f}{M_t}, \\frac{M_s}{M_b} \\right)"
+        },
+        {
+          "text": "V_R and R_R as in A-9003 and A-9004, U_V = V/V_R, U_R = R_e/R_Re",
+          "latex": "U_V = \\frac{V}{V_R}, \\quad U_R = \\frac{R_e}{R_{Re}}"
+        },
+        {
+          "text": "U_MR = max(√(0.94·(M_s/M_b)² + (R_i/R_Ri)²), √((M_s/M_b)² + (V/V_R)²))",
+          "latex": "U_{MR} = \\max\\left( \\sqrt{0.94 \\left( \\frac{M_s}{M_b} \\right)^2 + \\left( \\frac{R_i}{R_{Ri}} \\right)^2}, \\sqrt{\\left( \\frac{M_s}{M_b} \\right)^2 + \\left( \\frac{V}{V_R} \\right)^2} \\right)"
+        },
+        {
+          "text": "lift: U_u = max(M_f/M_b, √((M_s/M_t)² + (V/V_R)²))",
+          "latex": "U_u = \\max\\left( \\frac{M_f}{M_b}, \\sqrt{\\left( \\frac{M_s}{M_t} \\right)^2 + \\left( \\frac{V}{V_R} \\right)^2} \\right)"
+        },
+        {
+          "text": "U_c = max(R_p/R_c, R_u/(t_1·L_s·f)), R_c as in A-9005; U_t = R_u/R_t",
+          "latex": "U_c = \\max\\left( \\frac{R_p}{R_c}, \\frac{R_u}{t_1 L_s f} \\right), \\quad U_t = \\frac{R_u}{R_t}"
+        },
+        {
+          "text": "d_f = c_d·q_k·B·l⁴/(E·I_e) ≤ l/180, U_d = d_f/d_lim",
+          "latex": "d_f = c_d \\frac{q_k B l^4}{E I_e} \\le \\frac{l}{180}, \\quad U_d = \\frac{d_f}{d_{lim}}"
+        },
+        {
+          "text": "U = largest of all utilizations",
+          "latex": "U = \\max(U_M, U_{MR}, U_R, U_V, U_u, U_c, U_t, U_d)"
+        }
+      ],
+      "assumptions": [
+        "The panel is a continuous beam of even stiffness on supports that do not give way.",
+        "Three downward cases count: the even load, the self weight with the point load at mid-span of an end span, and the self weight with the point load over a support.",
+        "The largest span moments of the self weight and of the point load are added, although they lie at slightly different places. This is on the safe side.",
+        "One clip holds one pitch at every purlin. With one span only one panel end rests on the clip.",
+        "The moment, support force and shear of one case are taken together at the inner support."
+      ],
+      "limitations": [
+        "GB 50429-2007 is the first edition of the code. Check whether a newer edition applies to your project, and use the strengths of your own material certificate or of tables 4.3.4 to 4.3.6.",
+        "The effective section comes from you: thicknesses from A-9001, then the modulus for each direction. Curved flanges need tests (11.1.4).",
+        "Webs at 45° to 90° and supports 10 mm to 200 mm long.",
+        "The seam, the screws at the foot of the clip and movement by heat (A-9010) need their own check.",
+        "The deflection of the point load is not included."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50429-2007, Code for design of aluminium structures (铝合金结构设计规范)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Construction of the PRC",
+          "section": "11.1.6, 11.2.1 to 11.2.4, 11.3.1 to 11.3.4, 11.4.1, 11.4.2 and table 4.4.1",
+          "note": "All checks of panels and clips. The coefficients of the continuous beam follow from statics. Method cited; text not reproduced. Read from a public online copy with the formula images on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/A-9001",
+        "mechanical/A-9002",
+        "mechanical/A-9005",
+        "mechanical/A-9006",
+        "mechanical/A-9010"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 4,
+          "hand_calculation": 1,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "aluminium roof panel complete check",
+        "aluminum standing seam roof design wind uplift clip",
+        "profiled aluminium sheeting GB 50429 chapter 11",
+        "铝合金屋面板 成套 校核",
+        "直立锁边 屋面板 风吸 支托 验算",
+        "铝合金墙面板 强度 挠度 GB 50429"
+      ],
+      "group": "aluminium-panels",
+      "slug": "a-9007-gb-aluminium-roof-panel",
+      "guidance": "Use this for a standing seam or trapezoidal panel once you know its effective section. Thin panels often fail by crushing of the web at a support or by lift at the clips, not by bending. Test the seam under lift, since the code gives no formula for it. It is part of the hosted service.",
+      "updated": "2026-12-24T06:02:37+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "03cdf89771d0082a",
+      "featured_case": "A-9007-H1",
+      "featured_cases": [
+        {
+          "id": "A-9007-H1",
+          "title": "Wall panel over one span, even load only",
+          "kind": "hand_calculation",
+          "source": "p = 1.5·0.4 = 0.6 kN/m; M = 0.6·1.5²/8 = 0.16875 kN·m over 4000·120 = 0.480 kN·m gives 0.3516. V = R = 0.45 kN. β_w = 65 ≤ 875/√145 = 72.66: τ_cr = 320·√145/65 = 59.28 MPa, V_R = 2·65·59.28 = 7.707 kN. R_Re = 2·0.06·√(120·70000)·(0.5 + √0.2)·3.4/1000 = 1.1201 kN: 0.4018. d_f = 5·0.4·1500⁴/(384·70000·150000) = 2.511 mm over 8.333 mm: 0.3013.",
+          "inputs": {
+            "spans": "one",
+            "span": "1.5 m",
+            "pitch": "400 mm",
+            "design_load": "1.5 kPa",
+            "self_weight": "0.05 kPa",
+            "modulus_top": "4000 mm**3",
+            "webs": 2,
+            "web_height": "65 mm",
+            "thickness": "1 mm",
+            "web_angle": "90 deg",
+            "bearing_length": "60 mm",
+            "hardening": "strong",
+            "proof_strength": "145 MPa",
+            "design_strength": "120 MPa",
+            "shear_strength": "70 MPa",
+            "characteristic_load": "1.0 kPa",
+            "inertia": "150000 mm**4"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "span_moment": {
+                "value": 0.168750001,
+                "unit": "kN*m",
+                "rel_tol": 4e-05
+              },
+              "top_resistance": {
+                "value": 0.48,
+                "unit": "kN*m",
+                "rel_tol": 4e-05
+              },
+              "shear": {
+                "value": 0.450000006,
+                "unit": "kN",
+                "rel_tol": 4e-05
+              },
+              "shear_resistance": {
+                "value": 7.70662053,
+                "unit": "kN",
+                "rel_tol": 4e-05
+              },
+              "end_reaction": {
+                "value": 0.450000006,
+                "unit": "kN",
+                "rel_tol": 4e-05
+              },
+              "end_resistance": {
+                "value": 1.12007661,
+                "unit": "kN",
+                "rel_tol": 4e-05
+              },
+              "deflection": {
+                "value": 2.51116149,
+                "unit": "mm",
+                "rel_tol": 4e-05
+              },
+              "deflection_limit": {
+                "value": 8.33333333,
+                "unit": "mm",
+                "rel_tol": 4e-05
+              },
+              "bending_utilization": {
+                "value": 0.351562502,
+                "unit": "1",
+                "rel_tol": 4e-05
+              },
+              "shear_utilization": {
+                "value": 0.0583913538,
+                "unit": "1",
+                "rel_tol": 4e-05
+              },
+              "end_utilization": {
+                "value": 0.401758238,
+                "unit": "1",
+                "rel_tol": 4e-05
+              },
+              "deflection_utilization": {
+                "value": 0.301339379,
+                "unit": "1",
+                "rel_tol": 4e-05
+              },
+              "utilization": {
+                "value": 0.401758238,
+                "unit": "1",
+                "rel_tol": 4e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/A-9410",
+      "name": "Complete check of an aluminium curtain wall mullion (JGJ 102)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Loads, strength, stability, shear, deflection, bracket bolts and movement joint of an aluminium mullion from wind, weight and earthquake, over one or more spans, by JGJ 102-2003.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "spans",
+          "description": "Spans of one mullion from the bottom to the top.",
+          "kind": "table",
+          "required": true,
+          "symbol": "l_i",
+          "row_fields": [
+            {
+              "name": "length",
+              "description": "Span between two brackets.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "l",
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "mm"
+              },
+              "symbol_latex": "l"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 8,
+          "symbol_latex": "l_{i}"
+        },
+        {
+          "name": "bottom_overhang",
+          "description": "Length below the lowest bracket.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "None.",
+            "unit": "mm"
+          },
+          "symbol_latex": "a_{1}"
+        },
+        {
+          "name": "top_overhang",
+          "description": "Length above the highest bracket.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "None.",
+            "unit": "mm"
+          },
+          "symbol_latex": "a_{2}"
+        },
+        {
+          "name": "width",
+          "description": "Width of wall that the mullion carries.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "B",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "wind_pressure",
+          "description": "Characteristic wind pressure on the wall, at least 1.0 kPa.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w_k",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "w_{k}"
+        },
+        {
+          "name": "wall_weight",
+          "description": "Characteristic weight of glass and frame per area.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G_A",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "G_{A}"
+        },
+        {
+          "name": "acceleration",
+          "description": "Design basic seismic acceleration: 0.05g (intensity 6), 0.10g and 0.15g (7), 0.20g and 0.30g (8), or none without earthquake design.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "none",
+            "0.05g",
+            "0.10g",
+            "0.15g",
+            "0.20g",
+            "0.30g"
+          ]
+        },
+        {
+          "name": "fixing",
+          "description": "hung from its top bracket (tension) or standing on its lowest bracket (compression).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "hung",
+            "standing"
+          ],
+          "default": {
+            "value": "hung",
+            "reason": "The code prefers mullions that hang."
+          }
+        },
+        {
+          "name": "alloy_temper",
+          "description": "Alloy and temper of the profile.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "6061-T4",
+            "6061-T6",
+            "6063-T5",
+            "6063-T6",
+            "6063A-T5",
+            "6063A-T6"
+          ]
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Thickness of the main walls, for the strength table.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "net_area",
+          "description": "Net area of the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_n",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{n}"
+        },
+        {
+          "name": "net_modulus",
+          "description": "Net section modulus in the direction of the wind.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_n",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "W_{n}"
+        },
+        {
+          "name": "inertia",
+          "description": "Second moment of area in the direction of the wind.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I"
+        },
+        {
+          "name": "first_moment",
+          "description": "Shear: first moment of the half section about its axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "web_walls",
+          "description": "Shear: sum of the walls that carry it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "gross_area",
+          "description": "Standing: full area of the section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "gross_modulus",
+          "description": "Standing: full section modulus. Without it the net one is used.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "radius_of_gyration",
+          "description": "Standing: radius of gyration for the wind.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "i"
+        },
+        {
+          "name": "column_factor",
+          "description": "Standing: stability factor from table 6.3.8 for the slenderness l/i.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "bolts",
+          "description": "Bolts at one bracket. Leave it out to skip this check.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n"
+        },
+        {
+          "name": "bolt_diameter",
+          "description": "Diameter of the bolts.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "bolt_core",
+          "description": "Diameter in the shear plane, if the thread is there.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{e}"
+        },
+        {
+          "name": "shear_planes",
+          "description": "Shear planes per bolt.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_v",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 2,
+            "reason": "Bolt through the mullion with a bracket on both sides.",
+            "unit": "1"
+          },
+          "symbol_latex": "n_{v}"
+        },
+        {
+          "name": "bolt_shear_strength",
+          "description": "Design shear strength of the bolts.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_vb",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{\\mathrm{vb}}"
+        },
+        {
+          "name": "bearing_thickness",
+          "description": "Sum of the mullion walls that press on one bolt in the same direction.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_c"
+        },
+        {
+          "name": "temperature_change",
+          "description": "Yearly change of temperature, for the movement joint. Leave it out to skip the joint.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ΔT",
+          "unit": "delta_degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "delta_degC"
+          },
+          "symbol_latex": "\\Delta T"
+        },
+        {
+          "name": "tolerance",
+          "description": "Joint: allowance for making and fixing.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "None.",
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{1}"
+        },
+        {
+          "name": "shortening",
+          "description": "Joint: shortening of the building between the fixings.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "None.",
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{2}"
+        },
+        {
+          "name": "gap",
+          "description": "Joint: gap to check.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_g",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{g}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Largest utilization; at most 1.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "strength_utilization",
+          "description": "Bending with axial force.",
+          "unit": "1",
+          "symbol": "U_s",
+          "symbol_latex": "U_s"
+        },
+        {
+          "name": "stability_utilization",
+          "description": "Standing: stability and slenderness.",
+          "unit": "1",
+          "symbol": "U_b",
+          "symbol_latex": "U_b"
+        },
+        {
+          "name": "shear_utilization",
+          "description": "Shear.",
+          "unit": "1",
+          "symbol": "U_v",
+          "symbol_latex": "U_v"
+        },
+        {
+          "name": "deflection_utilization",
+          "description": "Deflection over span/180.",
+          "unit": "1",
+          "symbol": "U_d",
+          "symbol_latex": "U_{d}"
+        },
+        {
+          "name": "bolt_utilization",
+          "description": "Bolts of the bracket.",
+          "unit": "1",
+          "symbol": "U_n",
+          "symbol_latex": "U_{n}"
+        },
+        {
+          "name": "gap_utilization",
+          "description": "Movement joint.",
+          "unit": "1",
+          "symbol": "U_g",
+          "symbol_latex": "U_g"
+        },
+        {
+          "name": "stress",
+          "description": "Stress in the net section.",
+          "unit": "MPa",
+          "symbol": "σ",
+          "symbol_latex": "\\sigma"
+        },
+        {
+          "name": "deflection",
+          "description": "Deflection in the governing span under wind.",
+          "unit": "mm",
+          "symbol": "d_f",
+          "symbol_latex": "d_{f}"
+        },
+        {
+          "name": "largest_reaction",
+          "description": "Largest design force across the wall on a bracket.",
+          "unit": "kN",
+          "symbol": "R_max",
+          "symbol_latex": "R_{\\max}"
+        },
+        {
+          "name": "axial_force",
+          "description": "Design weight on the bracket that carries it.",
+          "unit": "kN",
+          "symbol": "N",
+          "symbol_latex": "N"
+        },
+        {
+          "name": "required_gap",
+          "description": "Least gap between two mullions.",
+          "unit": "mm",
+          "symbol": "d_min",
+          "symbol_latex": "d_{min}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "line_load",
+          "description": "Design load along the mullion.",
+          "unit": "kN/m",
+          "symbol": "q",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "seismic_pressure",
+          "description": "Characteristic earthquake load.",
+          "unit": "kPa",
+          "symbol": "q_E",
+          "symbol_latex": "q_{E}"
+        },
+        {
+          "name": "design_moment",
+          "description": "Largest design moment.",
+          "unit": "kN*m",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design strength of the alloy.",
+          "unit": "MPa",
+          "symbol": "f",
+          "symbol_latex": "f"
+        },
+        {
+          "name": "shear_stress",
+          "description": "Largest shear stress.",
+          "unit": "MPa",
+          "symbol": "τ",
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "bolt_force",
+          "description": "Force on one bolt.",
+          "unit": "kN",
+          "symbol": "N_1",
+          "symbol_latex": "N_1"
+        },
+        {
+          "name": "bolt_shear_resistance",
+          "description": "Shear resistance of one bolt.",
+          "unit": "kN",
+          "symbol": "N_v",
+          "symbol_latex": "N_{v}"
+        },
+        {
+          "name": "bolt_bearing_resistance",
+          "description": "Bearing resistance at one bolt.",
+          "unit": "kN",
+          "symbol": "N_c",
+          "symbol_latex": "N_c"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "q_E = 5.0·α_max·G_A",
+          "latex": "q_E = 5.0 \\alpha_{max} G_A"
+        },
+        {
+          "text": "q = (1.4·w_k + 0.5·1.3·q_E)·B, N = 1.2·G_A·B·(Σl_i + a_1 + a_2)",
+          "latex": "q = (1.4 w_k + 0.5 \\cdot 1.3 q_E) B, \\quad N = 1.2 G_A B \\left( \\sum l_i + a_1 + a_2 \\right)"
+        },
+        {
+          "text": "M, V and R_max from the continuous beam of A-9406 under q, d_f under w_k·B",
+          "latex": "M, V, R_{max} \\text{ under } q; \\quad d_f \\text{ under } w_k B"
+        },
+        {
+          "text": "σ = N/A_n + M/(1.05·W_n) ≤ f; standing: stability and slenderness as in A-9401",
+          "latex": "\\sigma = \\frac{N}{A_n} + \\frac{M}{1.05 W_n} \\le f"
+        },
+        {
+          "text": "τ = V·S/(I·t_w) ≤ f_v",
+          "latex": "\\tau = \\frac{V S}{I t_w} \\le f_v"
+        },
+        {
+          "text": "U_d = 180·d_f/l",
+          "latex": "U_d = \\frac{180 d_f}{l}"
+        },
+        {
+          "text": "N_1 = √(R_max² + N²)/n, N_v = n_v·(π·d_e²/4)·f_vb, N_c = d·t_c·f_c",
+          "latex": "N_1 = \\frac{\\sqrt{R_{max}^2 + N^2}}{n}, \\quad N_v = n_v \\frac{\\pi d_e^2}{4} f_{vb}, \\quad N_c = d t_c f_c"
+        },
+        {
+          "text": "d_min = max(15 mm, 2.3·10⁻⁵·ΔT·L + d_1 + d_2), U_g = d_min/d_g",
+          "latex": "d_{min} = \\max(15\\,\\mathrm{mm}, 2.3 \\cdot 10^{-5} \\Delta T L + d_1 + d_2), \\quad U_g = \\frac{d_{min}}{d_g}"
+        },
+        {
+          "text": "U = largest of all utilizations",
+          "latex": "U = \\max(U_s, U_b, U_v, U_d, U_n, U_g)"
+        }
+      ],
+      "assumptions": [
+        "The mullion runs through over its spans with one section. Sleeve joints at its ends act as hinges.",
+        "One bracket carries the whole weight, and the largest moment is taken at the same place.",
+        "Glass and transoms hold the mullion against sideways buckling. E = 70000 MPa.",
+        "The bolts of a bracket share the force evenly, without torque."
+      ],
+      "limitations": [
+        "Based on JGJ 102-2003. Since 1 March 2023 some of its clauses are withdrawn in favour of GB 55031-2022, the general code for civil buildings. Check which rules apply to your project.",
+        "Load and strength values follow JGJ 102-2003. Later codes, such as GB 55001-2021, ask for larger load factors: multiply wind and weight as your project needs.",
+        "Wall thickness and b/t, thin walls, glass, transoms (A-9402), sleeve length, the bracket and its anchor in the building are not checked.",
+        "The wind pressure comes from you, for example from the load calculations with local factors.",
+        "Intensity 9 is outside the table of the code."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "JGJ 102-2003, Technical code for glass curtain wall engineering (玻璃幕墙工程技术规范)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Construction of the PRC",
+          "section": "5.2.2, 5.3.2, 5.3.4 with table 5.3.4, 5.4.1 to 5.4.4, 6.3.3, 6.3.6 to 6.3.10 and 6.3.12",
+          "note": "Loads, combination, strength, stability, deflection, joint and bolts of mullions. Shear stress by the formula for transoms in 6.2.5. Method cited; text not reproduced. Read from a public online copy with the formula images on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/A-9401",
+        "mechanical/A-9404",
+        "mechanical/A-9405",
+        "mechanical/A-9406",
+        "mechanical/A-9412"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 4,
+          "hand_calculation": 1,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "curtain wall mullion design complete",
+        "aluminum facade mullion wind load to bolts",
+        "JGJ 102 mullion load combination earthquake",
+        "幕墙立柱 成套 计算",
+        "铝合金立柱 风荷载 地震作用 组合 挠度",
+        "幕墙立柱 连接螺栓 伸缩缝 JGJ 102"
+      ],
+      "group": "aluminium-facades",
+      "slug": "a-9410-curtain-wall-mullion-design",
+      "guidance": "Use this to size a mullion from wind, weight and earthquake in one step. Deflection governs most tall storeys; a second bracket close to the upper floor lowers it strongly but adds a large bracket force. Hang the mullion from its top so that it stays in tension. It is part of the hosted service.",
+      "updated": "2026-12-24T06:02:37+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "a22e92a213258a12",
+      "featured_case": "A-9410-H1",
+      "featured_cases": [
+        {
+          "id": "A-9410-H1",
+          "title": "One storey of 3.6 m in 6063-T6, no earthquake",
+          "kind": "hand_calculation",
+          "source": "q = 1.4·1.5·1.2 = 2.52 kN/m, M = 2.52·3.6²/8 = 4.0824 kN·m, R = 4.536 kN, N = 1.2·0.5·1.2·3.6 = 2.592 kN. σ = 2592/1500 + 4082400/(1.05·50000) = 1.728 + 77.76 = 79.49 MPa over 140 MPa: 0.5678. d_f = 5·1.8·3600⁴/(384·70000·4000000) = 14.06 mm over 20 mm: 0.7030.",
+          "inputs": {
+            "spans": [
+              {
+                "length": "3600 mm"
+              }
+            ],
+            "width": "1200 mm",
+            "wind_pressure": "1.5 kPa",
+            "wall_weight": "0.5 kPa",
+            "acceleration": "none",
+            "alloy_temper": "6063-T6",
+            "wall_thickness": "3 mm",
+            "net_area": "1500 mm**2",
+            "net_modulus": "50000 mm**3",
+            "inertia": "4000000 mm**4"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "design_strength": {
+                "value": 140.0,
+                "unit": "MPa",
+                "rel_tol": 4e-05
+              },
+              "line_load": {
+                "value": 2.52,
+                "unit": "kN/m",
+                "rel_tol": 4e-05
+              },
+              "seismic_pressure": {
+                "value": 0.0,
+                "unit": "kPa",
+                "rel_tol": 4e-05
+              },
+              "design_moment": {
+                "value": 4.08240015,
+                "unit": "kN*m",
+                "rel_tol": 4e-05
+              },
+              "axial_force": {
+                "value": 2.592,
+                "unit": "kN",
+                "rel_tol": 4e-05
+              },
+              "largest_reaction": {
+                "value": 4.53600013,
+                "unit": "kN",
+                "rel_tol": 4e-05
+              },
+              "stress": {
+                "value": 79.4880028,
+                "unit": "MPa",
+                "rel_tol": 4e-05
+              },
+              "deflection": {
+                "value": 14.0592862,
+                "unit": "mm",
+                "rel_tol": 4e-05
+              },
+              "strength_utilization": {
+                "value": 0.567771448,
+                "unit": "1",
+                "rel_tol": 4e-05
+              },
+              "deflection_utilization": {
+                "value": 0.70296431,
+                "unit": "1",
+                "rel_tol": 4e-05
+              },
+              "utilization": {
+                "value": 0.70296431,
+                "unit": "1",
+                "rel_tol": 4e-05
+              }
+            }
+          }
+        }
+      ]
     }
   ]
 }

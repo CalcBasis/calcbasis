@@ -6,6 +6,18 @@ kinds. The history is published in catalog.json and CHANGELOG.md.
 """
 
 CATALOG_CHANGES = {
+    "mechanical/A-7015": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/A-7016": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/A-9007": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/A-9410": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
     "mechanical/A-7008": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
     ],

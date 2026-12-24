@@ -119,6 +119,45 @@ ALUMINIUM_GROUPS = {
 }
 
 ALUMINIUM = {
+    "mechanical/A-7015": {
+        "group": "aluminium-fatigue",
+        "slug": "a-7015-en-aluminium-inspection-interval",
+        "guidance": (
+            "Use this when the safe life is shorter than the design life and you plan inspections for "
+            "cracks. A better inspection method often gains more time than a thicker part, because a crack "
+            "is slow while it is short. Penetrant testing at a weld toe finds 15 mm, the eye only 50 mm. It "
+            "is part of the hosted service."
+        ),
+    },
+    "mechanical/A-7016": {
+        "group": "aluminium-fatigue",
+        "slug": "a-7016-en-aluminium-crack-growth",
+        "guidance": (
+            "Use this for a known or assumed crack, for example after an inspection. Most of the life is "
+            "spent while the crack is short, so the first size matters far more than the final one. In or "
+            "near a weld choose near_weld yes. It is part of the hosted service."
+        ),
+    },
+    "mechanical/A-9007": {
+        "group": "aluminium-panels",
+        "slug": "a-9007-gb-aluminium-roof-panel",
+        "guidance": (
+            "Use this for a standing seam or trapezoidal panel once you know its effective section. Thin "
+            "panels often fail by crushing of the web at a support or by lift at the clips, not by bending. "
+            "Test the seam under lift, since the code gives no formula for it. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/A-9410": {
+        "group": "aluminium-facades",
+        "slug": "a-9410-curtain-wall-mullion-design",
+        "guidance": (
+            "Use this to size a mullion from wind, weight and earthquake in one step. Deflection governs "
+            "most tall storeys; a second bracket close to the upper floor lowers it strongly but adds a "
+            "large bracket force. Hang the mullion from its top so that it stays in tension. It is part of "
+            "the hosted service."
+        ),
+    },
     "mechanical/A-7008": {
         "group": "aluminium-fatigue",
         "slug": "a-7008-en-aluminium-fatigue-damage",

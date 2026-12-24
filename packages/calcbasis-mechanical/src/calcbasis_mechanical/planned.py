@@ -5871,6 +5871,54 @@ _PLANNED = (
         keywords=("aluminium member fire design complete check", "aluminum beam-column fire resistance time", "EN 1999-1-2 fire design aluminium section", "欧标 铝合金构件 耐火 成套校核", "EN 1999-1-2 铝合金 耐火极限 计算", "铝合金 压弯构件 火灾 承载力",),
         related=("mechanical/A-4106", "mechanical/A-8205", "mechanical/A-8103", "mechanical/A-8204",),
     ),
+    PlannedCalculation(
+        id="mechanical/A-7015",
+        name="Damage tolerant aluminium: crack inspection interval (EN 1999-1-3)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Longest interval between crack inspections of an aluminium detail, from the time a crack needs to grow from a detectable to the critical length, by Eurocode 9 part 1-3, A.3."
+        ),
+        methods=("EN 1999-1-3:2007 A.3 and annex B",),
+        keywords=("aluminium damage tolerant design inspection interval", "aluminum fatigue crack inspection detectable crack length", "EN 1999-1-3 annex A.3 damage tolerance", "铝合金 损伤容限 检查间隔", "铝合金 裂纹 可检长度 临界长度", "EN 1999-1-3 损伤容限设计",),
+        related=("mechanical/A-7016", "mechanical/A-7008", "mechanical/A-7007",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-7016",
+        name="Crack growth life of aluminium under a load spectrum (EN 1999-1-3)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Time and cycles in which a crack in aluminium grows from a first to a final size under a stress spectrum, with the growth curves of Eurocode 9 part 1-3, annex B."
+        ),
+        methods=("EN 1999-1-3:2007 annex B, tables B.1 to B.4",),
+        keywords=("aluminium fatigue crack growth life", "aluminum fracture mechanics da/dN crack propagation", "EN 1999-1-3 annex B crack growth", "铝合金 裂纹扩展 寿命", "铝合金 断裂力学 疲劳裂纹 扩展速率", "EN 1999-1-3 附录B 裂纹扩展",),
+        related=("mechanical/A-7015", "mechanical/A-7008", "mechanical/W-38", "mechanical/G-7656",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-9007",
+        name="Complete check of an aluminium roof or wall panel (GB 50429)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Bending, web shear, crushing at supports, combined checks, lift by wind, clips and deflection of an aluminium standing seam, trapezoidal or corrugated panel over one to three spans, by GB 50429-2007."
+        ),
+        methods=("GB 50429-2007 chapter 11",),
+        keywords=("aluminium roof panel complete check", "aluminum standing seam roof design wind uplift clip", "profiled aluminium sheeting GB 50429 chapter 11", "铝合金屋面板 成套 校核", "直立锁边 屋面板 风吸 支托 验算", "铝合金墙面板 强度 挠度 GB 50429",),
+        related=("mechanical/A-9001", "mechanical/A-9002", "mechanical/A-9005", "mechanical/A-9006", "mechanical/A-9010",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-9410",
+        name="Complete check of an aluminium curtain wall mullion (JGJ 102)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Loads, strength, stability, shear, deflection, bracket bolts and movement joint of an aluminium mullion from wind, weight and earthquake, over one or more spans, by JGJ 102-2003."
+        ),
+        methods=("JGJ 102-2003 chapters 5 and 6",),
+        keywords=("curtain wall mullion design complete", "aluminum facade mullion wind load to bolts", "JGJ 102 mullion load combination earthquake", "幕墙立柱 成套 计算", "铝合金立柱 风荷载 地震作用 组合 挠度", "幕墙立柱 连接螺栓 伸缩缝 JGJ 102",),
+        related=("mechanical/A-9401", "mechanical/A-9404", "mechanical/A-9405", "mechanical/A-9406", "mechanical/A-9412",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
