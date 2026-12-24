@@ -7024,11 +7024,14 @@ STEEL = {
         "slug": "g-7201-gb-effective-width",
         "featured_case": "G-7201-V2",
         "guidance": (
-            "Use this for the effective width of a stiffened, lipped or unstiffened plate element of a cold-formed thin-walled member by GB 50018-2002 clause 5.6, including the plate-group restraint factor from the adjacent element."
+            "Use this for the effective width of a stiffened, lipped or unstiffened plate element of a cold-formed thin-walled member by GB/T 50018-2025 clause 5.6, including the plate-group restraint factor from the adjacent element. For a lipped flange also give the lip height and the web depth."
         ),
         "formulas_latex": [
             r"\psi = \sigma_{min}/\sigma_{max}; \ \alpha = 1.15 - 0.15\psi \ (\psi<0: 1.15); \ b_c = b \ \text{or} \ b/(1-\psi)",
-            r"k \text{ by (5.6.2-1)--(5.6.2-8)}, \ \text{e.g. } k = 7.8 - 8.15\psi + 4.35\psi^2",
+            r"k \text{ by (5.6.3-1)--(5.6.3-10)}, \ \text{e.g. } k = 7.8 - 8.15\psi + 4.35\psi^2",
+            r"\text{lipped, maximum at the support: } k = \dfrac{(b/\lambda_n)^2/3 + 0.142 + 10.92Ib/(\lambda_n^2t^3)}{0.083 + (0.25 + a/b)\psi}",
+            r"\text{lipped, maximum at the lip: } k = \dfrac{(b/\lambda_n)^2/3 + 0.142 + 10.92Ib/(\lambda_n^2t^3)}{\psi/12 + a/b + 0.25}",
+            r"I = \dfrac{a^3t(1 + 4b/a)}{12(1 + b/a)}; \ \lambda_d = \pi\left[\dfrac{b^2h}{3(3 - \psi)}\left(b + \dfrac{32.8I}{t^3}\right)\right]^{1/4}; \ \lambda_n = \min(\lambda_d, l_0)",
             r"\xi = \dfrac{c}{b}\sqrt{\dfrac{k}{k_c}}; \ k_1 = \dfrac{1}{\sqrt{\xi}} \ (\xi \le 1.1), \ 0.11 + \dfrac{0.93}{(\xi - 0.05)^2} \le k_1'",
             r"\rho = \sqrt{205k_1k/\sigma_1}",
             r"\dfrac{b}{t} \le 18\alpha\rho: b_e = b_c; \ 18\alpha\rho < \dfrac{b}{t} < 38\alpha\rho: \dfrac{b_e}{t} = \left(\sqrt{\dfrac{21.8\alpha\rho}{b/t}} - 0.1\right)\dfrac{b_c}{t}",
@@ -7041,16 +7044,18 @@ STEEL = {
         "slug": "g-7202-gb-cold-formed-beam",
         "featured_case": "G-7202-V1",
         "guidance": (
-            "Use this for the bending strength and overall stability of a simply supported cold-formed thin-walled beam by GB 50018-2002 clause 5.3, with phi_bx from appendix A.2.1 and table A.2.1."
+            "Use this for the bending strength and overall stability of a simply supported cold-formed thin-walled beam by GB/T 50018-2025 clause 5.3, with phi_bx from appendix B.2.1 and table B.2.1. With the shear it also checks shear buckling of the web."
         ),
         "formulas_latex": [
-            r"l_0 = \mu_b l; \ \lambda_y = l_0/i_y; \ \xi_1, \xi_2, \mu_b \text{ from table A.2.1}",
+            r"l_0 = \mu_b l; \ \lambda_y = l_0/i_y; \ \xi_1, \xi_2, \mu_b \text{ from table B.2.1}",
             r"\eta = 2\xi_2 e_a/h; \ \zeta = \dfrac{4I_\omega}{h^2I_y} + \dfrac{0.156I_t}{I_y}\left(\dfrac{l_0}{h}\right)^2",
             r"\varphi_{bx} = \dfrac{4320Ah}{\lambda_y^2W_x}\xi_1\left(\sqrt{\eta^2 + \zeta} + \eta\right)\dfrac{235}{f_y}",
             r"\varphi_{bx} > 0.7: \ \varphi'_{bx} = 1.091 - 0.274/\varphi_{bx} \le 1.0",
             r"\sigma = \dfrac{M_x}{W_{enx}} + \dfrac{M_y}{W_{eny}} + \dfrac{B}{W_\omega} \le f",
             r"\dfrac{M_x}{\varphi_{bx}W_{ex}} + \dfrac{M_y}{W_{ey}} + \dfrac{B}{W_\omega} \le f",
             r"\tau = \dfrac{VS}{It} \le f_v",
+            r"\tau_m = \dfrac{V}{ht} \le \min(\tau_{cr}, f_v); \ \tau_{cr} = \dfrac{8550}{h/t}\sqrt{\dfrac{f_y}{235}} \ \left(\dfrac{h}{t} < 100\sqrt{\dfrac{235}{f_y}}\right), \ \text{else } \dfrac{855000}{(h/t)^2}",
+            r"\left(\dfrac{M_x}{W_{ex}f}\right)^2 + \left(\dfrac{V_M}{V_v}\right)^2 \le 1; \ V_v = \min(\tau_{cr}, f_v)ht",
         ],
     },
     "mechanical/G-7205": {
@@ -7058,12 +7063,12 @@ STEEL = {
         "slug": "g-7205-gb-cold-work-strength",
         "featured_case": "G-7205-V1",
         "guidance": (
-            "Use this for the raised design strength of a cold-formed thin-walled section from the cold-forming effect at its corners by GB 50018-2002 appendix C, for fully effective members only."
+            "Use this for the raised design strength of a cold-formed thin-walled section from the cold-forming effect at its corners by GB/T 50018-2025 appendix A, for fully effective members only."
         ),
         "formulas_latex": [
-            r"f' = \left[1 + \dfrac{\eta(12\gamma - 10)t}{l}\sum_{i=1}^{n}\dfrac{\theta_i}{2\pi}\right]f \quad (C.0.1\text{-}1)",
-            r"l = A/t \ \text{or} \ l = l' + \tfrac{1}{2}\sum\theta_i(2r_i + t) \quad (C.0.1\text{-}2)",
-            r"\eta = 1.7 \ \text{or} \ 1.0; \quad \gamma = 1.58 \ (Q235), \ 1.48 \ (Q345)",
+            r"f' = \left[1 + \dfrac{\eta(12\gamma - 10)t}{l}\sum_{i=1}^{n}\dfrac{\theta_i}{2\pi}\right]f \quad (A.0.1)",
+            r"l = A/t \ \text{or} \ l = l' + \tfrac{1}{2}\sum\theta_i(2r_i + t) \quad (A.0.2)",
+            r"\eta = 1.7 \ \text{or} \ 1.0; \quad \gamma = 1.58 \ (Q235), \ 1.48 \ (Q355)",
         ],
     },
     "mechanical/G-7302": {
@@ -7071,13 +7076,14 @@ STEEL = {
         "slug": "g-7302-gb-purlin-wind-suction",
         "featured_case": "G-7302-V1",
         "guidance": (
-            "Use this to check a simply supported solid-web cold-formed purlin by GB 50018-2002 clause 8.1: strength under biaxial bending, overall stability when wind suction puts the bottom flange in compression or the roof does not restrain it, and the roof deflection limit."
+            "Use this to check a simply supported solid-web cold-formed purlin by GB/T 50018-2025 clause 9.2: strength under biaxial bending, overall stability when wind suction puts the bottom flange in compression or the roof does not restrain it, and the roof deflection limit. Under wind suction say whether the purlin is a channel or a zed and whether the roof holds the top flange."
         ),
         "formulas_latex": [
-            r"\sigma = \dfrac{M_x}{W_{enx}} + \dfrac{M_y}{W_{eny}} \le f \quad (8.1.1\text{-}1)",
-            r"\dfrac{M_x}{\varphi_b W_{ex}} + \dfrac{M_y}{W_{ey}} \le f \quad (8.1.1\text{-}2)",
-            r"\varphi_b \text{ by (A.2.1-1)--(A.2.1-4)}, \ \text{uniform load}, \ \mu_b = 1.0, 0.5, 0.33",
-            r"\delta = \dfrac{5q_kL^4}{384EI_x} \le \dfrac{L}{150} \ \text{or} \ \dfrac{L}{200} \quad (8.1.6)",
+            r"\sigma = \dfrac{M_x}{W_{enx}} + \dfrac{M_y}{W_{eny}} \le f \quad (9.2.1\text{-}1)",
+            r"\text{unrestrained: } \dfrac{M_x}{\varphi_{bx} W_{ex}} + \dfrac{M_y}{W_{ey}} \le f \quad (9.2.1\text{-}2)",
+            r"\text{wind suction: } \dfrac{M_x}{c_s\varphi_{bx} W_x} \le f, \ c_s = 0.9 \ \text{or} \ 0.72 \quad (9.2.1\text{-}3, 9.2.1\text{-}4)",
+            r"\varphi_{bx} \text{ by (B.2.1-1)--(B.2.1-5)}, \ \text{uniform load}, \ \mu_b = 1.0, 0.5, 0.33",
+            r"\delta = \dfrac{5q_kL^4}{384EI_x} \le \dfrac{L}{150} \ \text{or} \ \dfrac{L}{200} \quad (9.1.10)",
         ],
     },
     "mechanical/G-7306": {
@@ -7085,13 +7091,14 @@ STEEL = {
         "slug": "g-7306-gb-wall-girt",
         "featured_case": "G-7306-V1",
         "guidance": (
-            "Use this to check a simply supported cold-formed wall girt by GB 50018-2002 clause 8.3: biaxial bending with an optional bimoment, the shear stresses from the vertical load and the wind, overall stability where the cladding does not ensure it, and the deflection limits."
+            "Use this to check a simply supported cold-formed wall girt by GB/T 50018-2025 clause 9.4: biaxial bending with an optional bimoment, the shear stresses from the vertical load and the wind, overall stability where the cladding does not ensure it, and the deflection limits."
         ),
         "formulas_latex": [
-            r"\sigma = \dfrac{M_x}{W_{enx}} + \dfrac{M_y}{W_{eny}} + \dfrac{B}{W_\omega} \le f \quad (5.3.3\text{-}1)",
-            r"\tau_x = \dfrac{3V_{x,max}}{4b_0t} \le f_v; \quad \tau_y = \dfrac{3V_{y,max}}{2h_0t} \le f_v \quad (8.3.1)",
-            r"\dfrac{M_x}{\varphi_{bx}W_{ex}} + \dfrac{M_y}{W_{ey}} + \dfrac{B}{W_\omega} \le f \quad (5.3.3\text{-}2)",
-            r"\delta \le L/150 \ \text{or} \ L/200; \ \delta_v \le 10 \text{ mm over windows} \quad (8.3.3)",
+            r"\sigma = \dfrac{M_x}{W_{enx}} + \dfrac{M_y}{W_{eny}} + \dfrac{B}{W_\omega} \le f \quad (5.3.4\text{-}1)",
+            r"\tau_x = \dfrac{3V_{x,max}}{4b_0t} \le f_v; \quad \tau_y = \dfrac{3V_{y,max}}{2h_0t} \le f_v \quad (9.4.1)",
+            r"\tau_m = \dfrac{V_{y,max}}{ht} \le \min(\tau_{cr}, f_v); \ \tau_{cr} = \dfrac{8550}{h/t}\sqrt{\dfrac{f_y}{235}} \ \left(\dfrac{h}{t} < 100\sqrt{\dfrac{235}{f_y}}\right), \ \text{else } \dfrac{855000}{(h/t)^2}",
+            r"\dfrac{M_x}{\varphi_{bx}W_{ex}} + \dfrac{M_y}{W_{ey}} + \dfrac{B}{W_\omega} \le f \quad (5.3.4\text{-}2)",
+            r"\delta \le L/150 \ \text{or} \ L/200; \ \delta_v \le 10 \text{ mm over windows} \quad (9.4.4)",
         ],
     },
     "mechanical/G-8009": {
@@ -8009,11 +8016,11 @@ STEEL = {
         "slug": "g-7203-gb-cold-formed-columns",
         "featured_case": "G-7203-V2",
         "guidance": (
-            "Use this to check a cold-formed thin-wall steel member in compression and bending to GB 50018-2002 5.5: strength, in-plane and out-of-plane stability, biaxial bending, the bimoment term, or the flexural-torsional slenderness λ_ω of a singly symmetric open section bent in its plane of symmetry. Give the forces, the effective section data and the stability factors φ (table A.1.1) and φ_b (appendix A.2)."
+            "Use this to check a cold-formed thin-wall steel member in compression and bending to GB/T 50018-2025 5.5: strength, in-plane and out-of-plane stability, biaxial bending, the bimoment term, or the flexural-torsional slenderness λ_ω of a singly symmetric open section bent in its plane of symmetry. Give the forces, the effective section data and the stability factors φ (table B.1) and φ_b (B.2)."
         ),
         "formulas_latex": [
             r"\frac{N}{A_{en}} + \frac{M_x}{W_{enx}} + \frac{M_y}{W_{eny}} \le f",
-            r"\frac{N}{\varphi A_e} + \frac{\beta_m M}{(1 - \varphi N/N'_E) W_e} \le f, \quad N'_E = \frac{\pi^2 E A}{1.165 \lambda^2}",
+            r"\frac{N}{\varphi A_e} + \frac{\beta_m M}{(1 - \varphi N/N'_E) W_e} \le f, \quad N'_E = \frac{\pi^2 E A}{\gamma_R \lambda^2}",
             r"\frac{N}{\varphi_y A_e} + \frac{\eta M_x}{\varphi_{bx} W_{ex}} \left(+ \frac{B}{W_\omega}\right) \le f",
             r"\beta_m = 0.6 + 0.4 \frac{M_2}{M_1} \ \text{(no sway, no transverse load)}, \quad \text{else } 1.0",
             r"\frac{N}{\varphi_x A_e} + \frac{\beta_{mx} M_x}{(1 - \varphi_x N/N'_{Ex}) W_{ex}} + \frac{\eta M_y}{\varphi_{by} W_{ey}} \le f",

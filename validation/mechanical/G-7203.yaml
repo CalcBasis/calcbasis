@@ -94,7 +94,7 @@ cases:
         unit: '1'
         rel_tol: 1.0e-12
 - id: G-7203-V4
-  title: Out-of-plane stability of an open section (5.5.2-2)
+  title: Out-of-plane stability of an open section (5.5.2-3)
   kind: hand_calculation
   source: 'η = 1.0: σ = 100 000/(0.6 × 1800) + 6e6/(0.8 × 6e4) = 217.59 MPa, above f.'
   inputs:
@@ -371,7 +371,7 @@ cases:
         unit: MPa
         rel_tol: 1.0e-09
 - id: G-7203-V10
-  title: 'Eccentricity on the shear centre side: waiver and (5.5.4-4)'
+  title: 'Eccentricity on the shear centre side: waiver and (5.5.4-5)'
   kind: hand_calculation
   source: e_x = −33.333 mm; e_x + e_0/2 = -7.83 ≤ 0, so the out-of-plane check may be waived; a² = 8208.54 mm²,
     λ_ω = 123.916; N'_Ey = π² × 206 000 × 798/(1.165 × 100²) = 139.27 kN; |60 000/700 − 2e6/((1 − 60/139.27) × 20000)|
@@ -453,7 +453,7 @@ cases:
         unit: MPa
         rel_tol: 1.0e-09
 - id: G-7203-V11
-  title: λ_ω only, φ_ω still to be read from table A.1.1
+  title: λ_ω only, φ_ω still to be read from table B.1
   kind: hand_calculation
   source: Without φ_ω the calculation returns λ_ω = 108.575 and asks for φ_ω.
   inputs:
@@ -570,6 +570,41 @@ cases:
         value: 1500.0
         unit: mm
         rel_tol: 1.0e-12
+- id: G-7203-V13
+  title: In-plane stability of a Q390 member (γ_R = 1.125)
+  kind: hand_calculation
+  source: N'_E = π² × 206 000 × 2000/(1.125 × 80²) = 564.76 kN; σ = 140.24 MPa.
+  inputs:
+    check: in_plane
+    axial_force: 100 kN
+    moment_x: 4 kN*m
+    design_strength: 345 MPa
+    area: 2000 mm**2
+    effective_area: 1800 mm**2
+    effective_modulus_x: 60000 mm**3
+    stability_factor_x: 0.7
+    slenderness_x: 80
+    end_moment_ratio_x: 0.5
+    steel: Q390
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 140.24414816480905
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.40650477728930157
+        unit: '1'
+        rel_tol: 1.0e-06
+      beta_mx:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      euler_parameter_x:
+        value: 564.7606962845576
+        unit: kN
+        rel_tol: 1.0e-06
 - id: G-7203-B1
   title: 'Boundary: M_2/M_1 = 1 gives β_m = 1.0'
   kind: boundary
