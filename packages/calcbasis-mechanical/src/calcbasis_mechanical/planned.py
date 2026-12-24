@@ -6603,6 +6603,42 @@ _PLANNED = (
         keywords=("aluminum extrusion straightness tolerance", "aluminium extrusion twist tolerance degrees per foot", "extruded shape flatness angularity tolerance", "allowable bow of extruded aluminium profile", "Aluminum Standards and Data table 11.4 11.5", "铝型材 直线度 允许偏差", "铝型材 扭拧度 允许偏差", "铝型材 弯曲度 平面间隙 角度偏差",),
         related=("mechanical/A-9702", "mechanical/A-9701",),
     ),
+    PlannedCalculation(
+        id="mechanical/A-8004",
+        name="Aluminium alloy properties at high temperature (Shanghai draft standard 2021)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Design strength, modulus of elasticity, specific heat and thermal conductivity of 14 aluminium alloys in a fire, and the critical temperature for a stress, by the 2021 draft of the Shanghai fire standard."
+        ),
+        methods=("Shanghai fire standard for long-span aluminium structures, consultation draft 2021, chapter 5",),
+        keywords=("aluminium strength at high temperature China", "6061-T6 strength reduction factor fire Shanghai standard", "aluminum alloy elastic modulus reduction elevated temperature", "DG/TJ 08-2420 aluminium fire material", "上海 铝合金结构防火 高温材料参数", "铝合金 高温强度折减系数 kT", "铝合金 高温弹性模量 折减",),
+        related=("mechanical/A-8001", "mechanical/A-8002", "mechanical/A-8003", "mechanical/A-8208",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-8106",
+        name="Heating of an aluminium member by a fire in a large hall (Shanghai draft standard 2021)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Air temperature in a large hall with a local fire and the temperature of an aluminium member there, with the radiation of the flame, by the 2021 draft of the Shanghai fire standard."
+        ),
+        methods=("Shanghai fire standard for long-span aluminium structures, consultation draft 2021, chapter 6",),
+        keywords=("aluminium roof temperature large space fire", "aluminum member heating atrium fire flame radiation", "large hall fire air temperature aluminium structure", "DG/TJ 08-2420 aluminium member temperature", "大空间 铝合金构件 升温", "上海 铝合金结构防火 大空间火灾 温度", "铝合金 火源 火焰辐射 构件温度",),
+        related=("mechanical/A-8103", "mechanical/A-8208", "mechanical/A-8101", "mechanical/G-8413",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-8208",
+        name="Aluminium member check at high temperature (Shanghai draft standard 2021)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Strength, buckling and critical temperature of an extruded aluminium I-section or box in compression, bending or both at a given metal temperature, by the 2021 draft of the Shanghai fire standard."
+        ),
+        methods=("Shanghai fire standard for long-span aluminium structures, consultation draft 2021, chapter 7",),
+        keywords=("aluminium column critical temperature Shanghai standard", "aluminum beam-column fire resistance China", "aluminium member buckling elevated temperature", "DG/TJ 08-2420 aluminium member fire check", "上海 铝合金结构防火 构件验算", "铝合金 高温 轴心受压 稳定系数", "铝合金 压弯构件 高温 临界温度",),
+        related=("mechanical/A-8004", "mechanical/A-8106", "mechanical/A-4005", "mechanical/A-8206",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

@@ -119,6 +119,34 @@ ALUMINIUM_GROUPS = {
 }
 
 ALUMINIUM = {
+    "mechanical/A-8004": {
+        "group": "aluminium-fire",
+        "slug": "a-8004-shanghai-aluminium-fire-material",
+        "guidance": (
+            "Use this for the strength of aluminium in a fire when the project follows the Shanghai "
+            "standard. The numbers come from the 2021 draft, so compare them with the standard in force "
+            "before you rely on them. It is part of the hosted service."
+        ),
+    },
+    "mechanical/A-8106": {
+        "group": "aluminium-fire",
+        "slug": "a-8106-aluminium-large-hall-fire",
+        "guidance": (
+            "Use this for roofs of sports halls, terminals and atriums, where a local fire heats the member "
+            "far less than the standard fire curve. Within 5 m of the fire the radiation of the flame often "
+            "governs. The formulas come from the 2021 draft of the Shanghai standard. It is part of the "
+            "hosted service."
+        ),
+    },
+    "mechanical/A-8208": {
+        "group": "aluminium-fire",
+        "slug": "a-8208-shanghai-aluminium-fire-member",
+        "guidance": (
+            "Use this after A-8106 has given the metal temperature, or compare the critical temperature here "
+            "with it. The column and beam factors change with the temperature, unlike in Eurocode 9. The "
+            "formulas come from the 2021 draft of the Shanghai standard. It is part of the hosted service."
+        ),
+    },
     "mechanical/A-1108": {
         "group": "aluminium-basis",
         "slug": "a-1108-aluminium-typical-properties",

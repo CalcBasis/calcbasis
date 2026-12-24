@@ -272,6 +272,9 @@ def test_schema_2_fields_for_the_website():
 def test_published_slugs_never_change():
     """A slug is a public URL. Add new ones here; never edit or remove a line."""
     frozen = {
+        "mechanical/A-8004": "a-8004-shanghai-aluminium-fire-material",
+        "mechanical/A-8106": "a-8106-aluminium-large-hall-fire",
+        "mechanical/A-8208": "a-8208-shanghai-aluminium-fire-member",
         "mechanical/A-1108": "a-1108-aluminium-typical-properties",
         "mechanical/A-9703": "a-9703-aluminium-extrusion-tolerances",
         "mechanical/A-1305": "a-1305-aluminium-strength-high-temperature",

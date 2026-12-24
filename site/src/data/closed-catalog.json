@@ -298399,6 +298399,1409 @@
           }
         }
       ]
+    },
+    {
+      "id": "mechanical/A-8004",
+      "name": "Aluminium alloy properties at high temperature (Shanghai draft standard 2021)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Design strength, modulus of elasticity, specific heat and thermal conductivity of 14 aluminium alloys in a fire, and the critical temperature for a stress, by the 2021 draft of the Shanghai fire standard.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "alloy",
+          "description": "Alloy and temper of table 5.1.3. The draft asks for tests for all other alloys.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "3004_H34",
+            "5083_O",
+            "5083_H32",
+            "6061_T4",
+            "6061_T6",
+            "6063_T5",
+            "6063_T6",
+            "6082_T4",
+            "6082_T6",
+            "6013_T4",
+            "6013_T6",
+            "6N01_T6",
+            "7020_T6",
+            "7075_T6"
+          ]
+        },
+        {
+          "name": "temperature",
+          "description": "Temperature of the metal.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "degC",
+          "range": {
+            "hard_min": 20.0,
+            "hard_min_exclusive": false,
+            "hard_max": 550.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design strength at room temperature (A-1101).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "stress",
+          "description": "Stress in the fire, to find the critical temperature of a part that fails by strength.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "hot_strength",
+          "description": "Design strength at the temperature.",
+          "unit": "MPa",
+          "symbol": "f_T",
+          "symbol_latex": "f_T"
+        },
+        {
+          "name": "hot_modulus",
+          "description": "Modulus of elasticity at the temperature.",
+          "unit": "GPa",
+          "symbol": "E_T",
+          "symbol_latex": "E_T"
+        },
+        {
+          "name": "specific_heat",
+          "description": "Specific heat.",
+          "unit": "J/(kg*K)",
+          "symbol": "c_al",
+          "symbol_latex": "c_{\\mathrm{al}}"
+        },
+        {
+          "name": "conductivity",
+          "description": "Thermal conductivity.",
+          "unit": "W/(m*K)",
+          "symbol": "λ_al",
+          "symbol_latex": "λ_{\\mathrm{al}}"
+        },
+        {
+          "name": "utilization",
+          "description": "Stress over the strength at the temperature.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "critical_temperature",
+          "description": "Temperature at which the strength falls to the stress.",
+          "unit": "degC",
+          "symbol": "T_d",
+          "symbol_latex": "T_d"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "strength_ratio",
+          "description": "Strength factor.",
+          "unit": "1",
+          "symbol": "k_T",
+          "symbol_latex": "k_{T}"
+        },
+        {
+          "name": "modulus_ratio",
+          "description": "Factor of the modulus of elasticity.",
+          "unit": "1",
+          "symbol": "k_E",
+          "symbol_latex": "k_{E}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "f_T = k_T·f, E_T = k_E·E",
+          "latex": "f_T = k_T f, \\quad E_T = k_E E"
+        },
+        {
+          "text": "k_T, k_E from the tables at 20, 100, 150, 200, 250, 300, 350 and 550 °C, linear in between",
+          "latex": "k_T, k_E = \\text{tables } (T)"
+        },
+        {
+          "text": "c_al = 0.41·T + 903",
+          "latex": "c_{al} = 0.41 T + 903"
+        },
+        {
+          "text": "λ_al = 0.07·T + 190 (3000 and 6000 series), λ_al = 0.1·T + 140 (5000 and 7000 series)",
+          "latex": "\\lambda_{al} = 0.07 T + 190 \\ \\text{(3000, 6000)}, \\quad \\lambda_{al} = 0.1 T + 140 \\ \\text{(5000, 7000)}"
+        },
+        {
+          "text": "U = σ/f_T, T_d = highest T with k_T·f ≥ σ",
+          "latex": "U = \\frac{\\sigma}{f_T}, \\quad T_d = \\max \\{ T : k_T f \\ge \\sigma \\}"
+        }
+      ],
+      "assumptions": [
+        "E = 70000 MPa at room temperature (GB 50429-2007, table 4.3.7)."
+      ],
+      "limitations": [
+        "Based on the consultation draft of May 2021. The standard in force is DG/TJ 08-2420-2023, since 1 December 2023. Its text was not available, and its values may differ. For reference only: check the result against the final text.",
+        "For 6082-T6 the draft gives much more strength above 200 °C than EN 1999-1-2: 0.48 against 0.20 at 300 °C. Compare with A-8001 and use the lower value unless you have tests.",
+        "The critical temperature holds for strength alone. Members that can buckle need A-8208.",
+        "Metal softened by welding is not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Shanghai technical standard for fire protection of long-span aluminium alloy structures, consultation draft 2021 (大跨度铝合金结构防火技术标准 征求意见稿)",
+          "license_status": "method_cited",
+          "publisher": "Shanghai Municipal Commission of Housing and Urban-Rural Development",
+          "section": "5.1.2 to 5.1.5",
+          "note": "Factors for strength and stiffness, thermal data. Method cited; text not reproduced. Read from page images of the public draft on 2026-12-24."
+        }
+      ],
+      "related": [
+        "mechanical/A-8001",
+        "mechanical/A-8002",
+        "mechanical/A-8003",
+        "mechanical/A-8208"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 21,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 2,
+          "published": 14,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "aluminium strength at high temperature China",
+        "6061-T6 strength reduction factor fire Shanghai standard",
+        "aluminum alloy elastic modulus reduction elevated temperature",
+        "DG/TJ 08-2420 aluminium fire material",
+        "上海 铝合金结构防火 高温材料参数",
+        "铝合金 高温强度折减系数 kT",
+        "铝合金 高温弹性模量 折减"
+      ],
+      "group": "aluminium-fire",
+      "slug": "a-8004-shanghai-aluminium-fire-material",
+      "guidance": "Use this for the strength of aluminium in a fire when the project follows the Shanghai standard. The numbers come from the 2021 draft, so compare them with the standard in force before you rely on them. It is part of the hosted service.",
+      "updated": "2026-12-24T16:32:33+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "ab72e0105e4740ea",
+      "featured_case": "A-8004-P1",
+      "featured_cases": [
+        {
+          "id": "A-8004-P1",
+          "title": "6061-T6 at 300 °C",
+          "kind": "published",
+          "source": "Shanghai draft standard 2021, tables for k_T and E_T/E, formulas (5.1.4) and (5.1.5): 6061_T6 at 300 °C has k_T = 0.31, E_T/E = 0.68.",
+          "inputs": {
+            "alloy": "6061_T6",
+            "temperature": "300 degC",
+            "design_strength": "200 MPa"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "strength_ratio": {
+                "value": 0.31,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "hot_strength": {
+                "value": 62.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "modulus_ratio": {
+                "value": 0.68,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "hot_modulus": {
+                "value": 47.6,
+                "unit": "GPa",
+                "rel_tol": 1e-06
+              },
+              "specific_heat": {
+                "value": 1026.0,
+                "unit": "J/(kg*K)",
+                "rel_tol": 1e-06
+              },
+              "conductivity": {
+                "value": 211.0,
+                "unit": "W/(m*K)",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        },
+        {
+          "id": "A-8004-H1",
+          "title": "Between two columns, with a stress",
+          "kind": "hand_calculation",
+          "source": "k_T = 0.79 − 0.24·30/50 = 0.646, f_T = 129.2 MPa. Needed 60/200 = 0.30: 300 + 50·(0.31 − 0.30)/(0.31 − 0.10) = 302.381 °C.",
+          "inputs": {
+            "alloy": "6061_T6",
+            "temperature": "230 degC",
+            "design_strength": "200 MPa",
+            "stress": "60 MPa"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "strength_ratio": {
+                "value": 0.646,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "hot_strength": {
+                "value": 129.2,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "modulus_ratio": {
+                "value": 0.812,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "hot_modulus": {
+                "value": 56.84,
+                "unit": "GPa",
+                "rel_tol": 1e-06
+              },
+              "specific_heat": {
+                "value": 997.3,
+                "unit": "J/(kg*K)",
+                "rel_tol": 1e-06
+              },
+              "conductivity": {
+                "value": 206.1,
+                "unit": "W/(m*K)",
+                "rel_tol": 1e-06
+              },
+              "utilization": {
+                "value": 0.46439628,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "critical_temperature": {
+                "value": 302.38095,
+                "unit": "degC",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/A-8106",
+      "name": "Heating of an aluminium member by a fire in a large hall (Shanghai draft standard 2021)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Air temperature in a large hall with a local fire and the temperature of an aluminium member there, with the radiation of the flame, by the 2021 draft of the Shanghai fire standard.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "heat_release",
+          "description": "Design heat release rate of the fire.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "growth",
+          "description": "Growth of the fire.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "slow",
+            "medium",
+            "fast",
+            "ultra_fast"
+          ]
+        },
+        {
+          "name": "fire_length",
+          "description": "Length of the fire, along the distance x.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "fire_width",
+          "description": "Width of the fire. For a round fire enter a square of the same area.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "height",
+          "description": "Height of the member above the floor. The fire burns at floor level.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z",
+          "unit": "m",
+          "range": {
+            "hard_min": 6.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "z"
+        },
+        {
+          "name": "distance",
+          "description": "Horizontal distance from the centre of the fire to the member.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "x"
+        },
+        {
+          "name": "floor_area",
+          "description": "Floor area of the hall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_fl",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 500.0,
+            "hard_min_exclusive": false,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_{\\mathrm{fl}}"
+        },
+        {
+          "name": "duration",
+          "description": "Time since the start of the fire, while it burns.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "min"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "section_factor",
+          "description": "Section factor: heated surface over volume (A-8103).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_V",
+          "unit": "1/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1/m"
+          },
+          "symbol_latex": "F_{V}"
+        },
+        {
+          "name": "flame",
+          "description": "far if the member is more than 5 m away from the fire, else near. Near adds the radiation of the flame.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "far",
+            "near"
+          ]
+        },
+        {
+          "name": "flame_temperature",
+          "description": "Temperature of the flame, for a near member. The draft gives no value; take it from your fire design.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_f",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{f}"
+        },
+        {
+          "name": "flame_distance",
+          "description": "Distance from the centre of the fire to the member, for a near member.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "facing",
+          "description": "Surface that the flame heats: down for one that faces the floor, sideways for an upright one that faces the fire.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "down",
+            "sideways"
+          ],
+          "default": {
+            "value": "down",
+            "reason": "Underside of a roof member above the fire."
+          }
+        },
+        {
+          "name": "emissivity",
+          "description": "Emissivity of the metal surface.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ε_al",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.3,
+            "reason": "Value of the draft. EN 1999-1-2 asks for 0.7 if the surface is painted or sooty.",
+            "unit": "1"
+          },
+          "symbol_latex": "ε_{\\mathrm{al}}"
+        },
+        {
+          "name": "protection_resistance",
+          "description": "Thermal resistance of a light fire protection, from tests. Leave it out for a bare member.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_i",
+          "unit": "m**2*K/W",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2*K/W"
+          },
+          "symbol_latex": "R_{i}"
+        },
+        {
+          "name": "limit_temperature",
+          "description": "Critical temperature of the member, to find the time until it is reached.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_d",
+          "unit": "degC",
+          "range": {
+            "hard_min": 20.0,
+            "hard_min_exclusive": true,
+            "hard_max": 500.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_d"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "metal_temperature",
+          "description": "Temperature of the metal at the end.",
+          "unit": "degC",
+          "symbol": "T_al",
+          "symbol_latex": "T_{\\mathrm{al}}"
+        },
+        {
+          "name": "air_temperature",
+          "description": "Temperature of the air at the member at the end.",
+          "unit": "degC",
+          "symbol": "T_g",
+          "symbol_latex": "T_{g}"
+        },
+        {
+          "name": "time_to_limit",
+          "description": "Time until the metal reaches the limit temperature.",
+          "unit": "min",
+          "symbol": "t_d",
+          "symbol_latex": "t_{d}"
+        },
+        {
+          "name": "peak_rise",
+          "description": "Largest rise of the air above the fire, as in the draft with 20 added.",
+          "unit": "K",
+          "symbol": "T_z",
+          "symbol_latex": "T_{z}"
+        },
+        {
+          "name": "flame_flux",
+          "description": "Heat that the metal takes from the flame at the end.",
+          "unit": "kW/m**2",
+          "symbol": "q_f",
+          "symbol_latex": "q_{f}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "fire_diameter",
+          "description": "Diameter of a round fire of the same area.",
+          "unit": "m",
+          "symbol": "D",
+          "symbol_latex": "D"
+        },
+        {
+          "name": "flame_height",
+          "description": "Height of the flame.",
+          "unit": "m",
+          "symbol": "H_f",
+          "symbol_latex": "H_{f}"
+        },
+        {
+          "name": "decay_factor",
+          "description": "Decay factor away from the fire.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "view_factor",
+          "description": "View factor from the metal to the fire.",
+          "unit": "1",
+          "symbol": "φ",
+          "symbol_latex": "\\varphi"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "T_z = 1/(0.071·Q_c^(−2/3)·z^(5/3) + 0.0018) + 20 for z > z_1, else T_z = 31.125·Q_c^(2/5)/z + 20",
+          "latex": "T_z = \\begin{cases} (0.071 Q_c^{-2/3} z^{5/3} + 0.0018)^{-1} + 20 & z > z_1 \\\\ 31.125 Q_c^{2/5} / z + 20 & z \\le z_1 \\end{cases}"
+        },
+        {
+          "text": "Q_c = 0.7·Q, z_1 = 0.166·Q_c^(2/5), D = √(4·a·b/π)",
+          "latex": "Q_c = 0.7 Q, \\quad z_1 = 0.166 Q_c^{2/5}, \\quad D = \\sqrt{\\frac{4 a b}{\\pi}}"
+        },
+        {
+          "text": "T_g = 20 + T_z·(1 − 0.8·e^(−β·t) − 0.2·e^(−0.1·β·t))·(η + (1 − η)·e^((D − 2·x)/14)), t in s, η = 1 for x < D/2",
+          "latex": "T_g = 20 + T_z (1 - 0.8 e^{-\\beta t} - 0.2 e^{-0.1 \\beta t}) \\left[ \\eta + (1 - \\eta) e^{(D - 2x)/14} \\right]"
+        },
+        {
+          "text": "ΔT_al = F_V·q·Δt/(ρ_al·c_al), Δt = 5 s",
+          "latex": "\\Delta T_{al} = \\frac{F_V q \\Delta t}{\\rho_{al} c_{al}}"
+        },
+        {
+          "text": "q = 35·(T_g − T_al) + ε_al·σ·((T_g + 273)⁴ − (T_al + 273)⁴) + q_f, protected: q = (T_g − T_al)/R_i",
+          "latex": "q = 35 (T_g - T_{al}) + \\varepsilon_{al} \\sigma \\left[ (T_g + 273)^4 - (T_{al} + 273)^4 \\right] + q_f, \\quad q = \\frac{T_g - T_{al}}{R_i} \\ \\text{(protected)}"
+        },
+        {
+          "text": "q_f = ε_al·max(φ·σ·(α_g·(T_f + 273)⁴ − (T_al + 273)⁴), 0.35·Q·α_g·e^(−0.05·D)/(4·π·r²))",
+          "latex": "q_f = \\varepsilon_{al} \\max \\left( \\varphi \\sigma \\left[ \\alpha_g (T_f + 273)^4 - (T_{al} + 273)^4 \\right], \\frac{0.35 Q \\alpha_g e^{-0.05 D}}{4 \\pi r^2} \\right)"
+        },
+        {
+          "text": "α_g = 1 − 0.00061·(T_g − 20), H_f = 0.235·Q^(2/5) − 1.02·D",
+          "latex": "\\alpha_g = 1 - 0.00061 (T_g - 20), \\quad H_f = 0.235 Q^{2/5} - 1.02 D"
+        },
+        {
+          "text": "φ from the corner formulas of 6.2.4 with x = a/(z − H_f) and y = b/(z − H_f)",
+          "latex": "\\varphi = \\varphi \\left( \\frac{a}{z - H_f}, \\frac{b}{z - H_f} \\right)"
+        }
+      ],
+      "assumptions": [
+        "Room and metal start at 20 °C. Density 2700 kg/m³, specific heat 0.41·T + 903 J/(kg·K).",
+        "The draft gives no unit for the time in the air formula. Seconds are used: only they give a fire that grows within minutes.",
+        "The draft adds the room temperature both to T_z and to the air temperature. This is kept, up to 20 °C on the safe side.",
+        "The first formula for the flame has a factor F for the surface of the member. It does not fit the units and the surface is already in the section factor, so it is left out.",
+        "The view factor of the whole fire is put together from four rectangles that meet below the member.",
+        "The decay table is read with straight lines between its values."
+      ],
+      "limitations": [
+        "Based on the consultation draft of May 2021. The standard in force is DG/TJ 08-2420-2023, since 1 December 2023. Its text was not available, and its values may differ. For reference only: check the result against the final text.",
+        "For the time while the fire burns. Cooling is not covered.",
+        "Halls at least 6 m high with a floor of at least 500 m², smoke layer without flashover.",
+        "Plates thinner than 40 mm in closed and 80 mm in open sections, so that the metal has one temperature.",
+        "The protected member needs a light layer: twice its heat capacity is not above that of the metal."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Shanghai technical standard for fire protection of long-span aluminium alloy structures, consultation draft 2021 (大跨度铝合金结构防火技术标准 征求意见稿)",
+          "license_status": "method_cited",
+          "publisher": "Shanghai Municipal Commission of Housing and Urban-Rural Development",
+          "section": "6.1.2, table 6.1.2, 6.2.1 to 6.2.5",
+          "note": "Air temperature, heating of the member and flame. Method cited; text not reproduced. Read from page images of the public draft on 2026-12-24."
+        }
+      ],
+      "related": [
+        "mechanical/A-8103",
+        "mechanical/A-8208",
+        "mechanical/A-8101",
+        "mechanical/G-8413"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 17,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 8,
+          "reject": 6
+        }
+      },
+      "keywords": [
+        "aluminium roof temperature large space fire",
+        "aluminum member heating atrium fire flame radiation",
+        "large hall fire air temperature aluminium structure",
+        "DG/TJ 08-2420 aluminium member temperature",
+        "大空间 铝合金构件 升温",
+        "上海 铝合金结构防火 大空间火灾 温度",
+        "铝合金 火源 火焰辐射 构件温度"
+      ],
+      "group": "aluminium-fire",
+      "slug": "a-8106-aluminium-large-hall-fire",
+      "guidance": "Use this for roofs of sports halls, terminals and atriums, where a local fire heats the member far less than the standard fire curve. Within 5 m of the fire the radiation of the flame often governs. The formulas come from the 2021 draft of the Shanghai standard. It is part of the hosted service.",
+      "updated": "2026-12-24T16:29:26+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "f5be875500285679",
+      "featured_case": "A-8106-H1",
+      "featured_cases": [
+        {
+          "id": "A-8106-H1",
+          "title": "Above a fast fire of 15 MW in a 12 m hall, no flame radiation",
+          "kind": "hand_calculation",
+          "source": "Shanghai draft standard 2021, 6.1.2 and 6.2.2 to 6.2.5, stepped by a separate programme with 5 s steps. Air: 1/(0.071·10500^(−2/3)·12^(5/3) + 0.0018) + 20 = 109.98 K.",
+          "inputs": {
+            "heat_release": "15000 kW",
+            "growth": "fast",
+            "fire_length": "4 m",
+            "fire_width": "4 m",
+            "height": "12 m",
+            "distance": "0 m",
+            "floor_area": "2000 m**2",
+            "duration": "30 min",
+            "section_factor": "200 1/m",
+            "flame": "far"
+          },
+          "expect": {
+            "warnings": [
+              "no_flame_radiation"
+            ],
+            "results": {
+              "metal_temperature": {
+                "value": 113.32136,
+                "unit": "degC",
+                "rel_tol": 1e-06
+              },
+              "air_temperature": {
+                "value": 116.7669,
+                "unit": "degC",
+                "rel_tol": 1e-06
+              },
+              "peak_rise": {
+                "value": 109.98274,
+                "unit": "K",
+                "rel_tol": 1e-06
+              },
+              "fire_diameter": {
+                "value": 4.5135167,
+                "unit": "m",
+                "rel_tol": 1e-06
+              },
+              "flame_height": {
+                "value": 6.3990421,
+                "unit": "m",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/A-8208",
+      "name": "Aluminium member check at high temperature (Shanghai draft standard 2021)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Strength, buckling and critical temperature of an extruded aluminium I-section or box in compression, bending or both at a given metal temperature, by the 2021 draft of the Shanghai fire standard.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "section",
+          "description": "Extruded I-section with equal flanges, or rectangular box.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "i_section",
+            "box"
+          ]
+        },
+        {
+          "name": "depth",
+          "description": "Overall depth of the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "width",
+          "description": "Overall width of the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Thickness of each flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Thickness of the web, for a box of each web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "force",
+          "description": "Design axial compression.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N_d",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "N_d"
+        },
+        {
+          "name": "moment_strong",
+          "description": "Largest design moment about the strong axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_y",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_y"
+        },
+        {
+          "name": "moment_weak",
+          "description": "Largest design moment about the weak axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_z",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Bending about the strong axis only.",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{z}"
+        },
+        {
+          "name": "length_strong",
+          "description": "Buckling length for bending about the strong axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_y",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_{y}"
+        },
+        {
+          "name": "length_weak",
+          "description": "Buckling length for bending about the weak axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_z",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_{z}"
+        },
+        {
+          "name": "length_lateral",
+          "description": "Length between points where the section is held sideways and against twisting; the buckling length about the weak axis if left out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_b"
+        },
+        {
+          "name": "alloy",
+          "description": "Alloy and temper of table 5.1.3. The draft asks for tests for all other alloys.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "3004_H34",
+            "5083_O",
+            "5083_H32",
+            "6061_T4",
+            "6061_T6",
+            "6063_T5",
+            "6063_T6",
+            "6082_T4",
+            "6082_T6",
+            "6013_T4",
+            "6013_T6",
+            "6N01_T6",
+            "7020_T6",
+            "7075_T6"
+          ]
+        },
+        {
+          "name": "proof_strength",
+          "description": "0.2 % proof strength, characteristic value.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_02",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{\\mathrm{02}}"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design strength of the alloy, such as f_02/1.2.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "temperature",
+          "description": "Temperature of the metal.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "degC",
+          "range": {
+            "hard_min": 20.0,
+            "hard_min_exclusive": false,
+            "hard_max": 350.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "equivalent_moment",
+          "description": "Equivalent moment factor for bending about the strong axis alone (A-4004).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β_m",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Largest value of GB 50429, on the safe side.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\beta_m"
+        },
+        {
+          "name": "moment_factor",
+          "description": "Factor for the shape of the diagram of the strong moment, GB 50429 table C-2 (A-3003).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Uniform moment, on the safe side.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\beta_1"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Largest utilization of all checks.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "critical_temperature",
+          "description": "Temperature at which the first check fails.",
+          "unit": "degC",
+          "symbol": "T_d",
+          "symbol_latex": "T_d"
+        },
+        {
+          "name": "section_utilization",
+          "description": "Strength of the section.",
+          "unit": "1",
+          "symbol": "U_s",
+          "symbol_latex": "U_s"
+        },
+        {
+          "name": "in_plane_utilization",
+          "description": "Stability, buckling about the strong axis.",
+          "unit": "1",
+          "symbol": "U_y",
+          "symbol_latex": "U_y"
+        },
+        {
+          "name": "out_of_plane_utilization",
+          "description": "Stability, buckling about the weak axis.",
+          "unit": "1",
+          "symbol": "U_z",
+          "symbol_latex": "U_z"
+        },
+        {
+          "name": "compression_resistance",
+          "description": "Resistance to compression alone.",
+          "unit": "kN",
+          "symbol": "N_T",
+          "symbol_latex": "N_T"
+        },
+        {
+          "name": "moment_resistance_strong",
+          "description": "Resistance to bending about the strong axis alone.",
+          "unit": "kN*m",
+          "symbol": "M_T",
+          "symbol_latex": "M_{T}"
+        },
+        {
+          "name": "hot_strength",
+          "description": "Design strength at the temperature.",
+          "unit": "MPa",
+          "symbol": "f_T",
+          "symbol_latex": "f_T"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "strength_ratio",
+          "description": "Strength factor.",
+          "unit": "1",
+          "symbol": "k_T",
+          "symbol_latex": "k_{T}"
+        },
+        {
+          "name": "column_factor_strong",
+          "description": "Column factor with A_e/A, strong axis.",
+          "unit": "1",
+          "symbol": "φ_y",
+          "symbol_latex": "\\varphi_y"
+        },
+        {
+          "name": "column_factor_weak",
+          "description": "Column factor with A_e/A, weak axis.",
+          "unit": "1",
+          "symbol": "φ_z",
+          "symbol_latex": "\\varphi_{z}"
+        },
+        {
+          "name": "beam_factor",
+          "description": "Beam factor; 1 for a box.",
+          "unit": "1",
+          "symbol": "φ_b",
+          "symbol_latex": "\\varphi_b"
+        },
+        {
+          "name": "area",
+          "description": "Gross area.",
+          "unit": "mm**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "effective_area",
+          "description": "Effective area.",
+          "unit": "mm**2",
+          "symbol": "A_e",
+          "symbol_latex": "A_e"
+        },
+        {
+          "name": "effective_modulus",
+          "description": "Effective modulus, strong axis.",
+          "unit": "mm**3",
+          "symbol": "W_ey",
+          "symbol_latex": "W_{\\mathrm{ey}}"
+        },
+        {
+          "name": "slenderness_strong",
+          "description": "Slenderness about the strong axis.",
+          "unit": "1",
+          "symbol": "λ_y",
+          "symbol_latex": "\\lambda_y"
+        },
+        {
+          "name": "slenderness_weak",
+          "description": "Slenderness about the weak axis.",
+          "unit": "1",
+          "symbol": "λ_z",
+          "symbol_latex": "λ_{z}"
+        },
+        {
+          "name": "critical_moment",
+          "description": "Elastic critical moment, I-section.",
+          "unit": "kN*m",
+          "symbol": "M_cr",
+          "symbol_latex": "M_{cr}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "U_s = (N_d/A_e + M_y/W_ey + M_z/W_ez)/(k_T·f)",
+          "latex": "U_s = \\frac{N_d/A_e + M_y/W_{ey} + M_z/W_{ez}}{k_T f}"
+        },
+        {
+          "text": "φ = η_e·(s − √(s² − 4·λ_r²))/(2·λ_r²), s = 1 + α_T·(λ_r − λ_0T) + λ_r²",
+          "latex": "\\varphi = \\eta_e \\frac{s - \\sqrt{s^2 - 4 \\lambda_r^2}}{2 \\lambda_r^2}, \\quad s = 1 + \\alpha_T (\\lambda_r - \\lambda_{0T}) + \\lambda_r^2"
+        },
+        {
+          "text": "λ_r = (λ/π)·√(η_e·f_02/E), η_e = A_e/A",
+          "latex": "\\lambda_r = \\frac{\\lambda}{\\pi} \\sqrt{\\frac{\\eta_e f_{02}}{E}}, \\quad \\eta_e = \\frac{A_e}{A}"
+        },
+        {
+          "text": "φ_b as φ without η_e, with λ_b = √(W_ey·f/M_cr), α_bT and λ_0bT",
+          "latex": "\\lambda_b = \\sqrt{\\frac{W_{ey} f}{M_{cr}}}, \\quad \\varphi_b = \\varphi(\\lambda_b, \\alpha_{bT}, \\lambda_{0bT})"
+        },
+        {
+          "text": "α_T, λ_0T, α_bT, λ_0bT: cubic functions of T, one set for temper T6 and one for all others",
+          "latex": "\\alpha_T, \\lambda_{0T}, \\alpha_{bT}, \\lambda_{0bT} = c_3 T^3 + c_2 T^2 + c_1 T + c_0"
+        },
+        {
+          "text": "a = 1 − η_1·N_d/N_E, N_E = π²·E_T·A/(1.1·λ²), η_1 = 0.75 (T6), 0.9 (others)",
+          "latex": "a = 1 - \\eta_1 \\frac{N_d}{N_E}, \\quad N_E = \\frac{\\pi^2 E_T A}{1.1 \\lambda^2}"
+        },
+        {
+          "text": "M_z = 0: U_y = (N_d/(φ_y·A) + β_m·M_y/(W_ey·a_y))/(k_T·f), U_z = (N_d/(φ_z·A) + M_y/(φ_b·W_ey))/(k_T·f)",
+          "latex": "M_z = 0: \\ U_y = \\frac{1}{k_T f} \\left( \\frac{N_d}{\\varphi_y A} + \\frac{\\beta_m M_y}{W_{ey} a_y} \\right), \\quad U_z = \\frac{1}{k_T f} \\left( \\frac{N_d}{\\varphi_z A} + \\frac{M_y}{\\varphi_b W_{ey}} \\right)"
+        },
+        {
+          "text": "M_z > 0: U_y = (N_d/(φ_y·A) + M_y/(W_ey·a_y) + η·M_z/W_ez)/(k_T·f)",
+          "latex": "M_z > 0: \\ U_y = \\frac{1}{k_T f} \\left( \\frac{N_d}{\\varphi_y A} + \\frac{M_y}{W_{ey} a_y} + \\frac{\\eta M_z}{W_{ez}} \\right)"
+        },
+        {
+          "text": "M_z > 0: U_z = (N_d/(φ_z·A) + η·M_y/(φ_b·W_ey) + M_z/(γ_z·W_ez·a_z))/(k_T·f)",
+          "latex": "M_z > 0: \\ U_z = \\frac{1}{k_T f} \\left( \\frac{N_d}{\\varphi_z A} + \\frac{\\eta M_y}{\\varphi_b W_{ey}} + \\frac{M_z}{\\gamma_z W_{ez} a_z} \\right)"
+        },
+        {
+          "text": "T_d = lowest T with max(U_s, U_y, U_z) = 1",
+          "latex": "T_d = \\min \\{ T : \\max(U_s, U_y, U_z) = 1 \\}"
+        }
+      ],
+      "assumptions": [
+        "Extruded section without welds and holes, with one temperature. The effective section is that of A-4005.",
+        "The axes y and z here are x and y of the draft. I-section: η = 1 and γ_z = 1.05 for temper T6; box: η = 0.7 and γ_z = 1. Bending about the weak axis does not make an I-section buckle sideways.",
+        "The column slenderness uses the proof strength, as GB 50429 does. The draft writes the design strength, which would give a higher resistance. At 20 °C the column and beam factors are then those of GB 50429.",
+        "Loads are those of the fire situation: permanent load, frequent or quasi-permanent live load, wind and the forces from heating (7.1.2 of the draft).",
+        "End moments, or loads at the shear centre. E = 70000 MPa and G = 27000 MPa at room temperature."
+      ],
+      "limitations": [
+        "Based on the consultation draft of May 2021. The standard in force is DG/TJ 08-2420-2023, since 1 December 2023. Its text was not available, and its values may differ. For reference only: check the result against the final text.",
+        "The stability formulas hold from 20 °C to 350 °C.",
+        "For a box bent about both axes the draft counts only 0.7 of the cross moment. A small second moment can therefore give a lower result than none.",
+        "Shear, joints and welded members are separate checks."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Shanghai technical standard for fire protection of long-span aluminium alloy structures, consultation draft 2021 (大跨度铝合金结构防火技术标准 征求意见稿)",
+          "license_status": "method_cited",
+          "publisher": "Shanghai Municipal Commission of Housing and Urban-Rural Development",
+          "section": "5.1.2, 5.1.3 and 7.1.2 to 7.4.3",
+          "note": "Strength and stability at high temperature. For the effective section, the plastic factors and the critical moment the draft points to GB 50429 (5.2, 5.4, table 6.1.1 and appendix C of the 2007 edition). Method cited; text not reproduced. Read from page images of the public draft on 2026-12-24."
+        }
+      ],
+      "related": [
+        "mechanical/A-8004",
+        "mechanical/A-8106",
+        "mechanical/A-4005",
+        "mechanical/A-8206"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 14,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 8,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "aluminium column critical temperature Shanghai standard",
+        "aluminum beam-column fire resistance China",
+        "aluminium member buckling elevated temperature",
+        "DG/TJ 08-2420 aluminium member fire check",
+        "上海 铝合金结构防火 构件验算",
+        "铝合金 高温 轴心受压 稳定系数",
+        "铝合金 压弯构件 高温 临界温度"
+      ],
+      "group": "aluminium-fire",
+      "slug": "a-8208-shanghai-aluminium-fire-member",
+      "guidance": "Use this after A-8106 has given the metal temperature, or compare the critical temperature here with it. The column and beam factors change with the temperature, unlike in Eurocode 9. The formulas come from the 2021 draft of the Shanghai standard. It is part of the hosted service.",
+      "updated": "2026-12-24T16:33:26+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "20a86ea14bd80ef5",
+      "featured_case": "A-8208-H1",
+      "featured_cases": [
+        {
+          "id": "A-8208-H1",
+          "title": "I-section in 6061-T6 with compression and strong bending at 250 °C",
+          "kind": "hand_calculation",
+          "source": "Shanghai draft standard 2021, 7.2 to 7.4, by a separate programme: section from 20000 layers, neutral axis by bisection, factors from the quadratic equation.",
+          "inputs": {
+            "section": "i_section",
+            "depth": "200 mm",
+            "width": "120 mm",
+            "flange_thickness": "10 mm",
+            "web_thickness": "6 mm",
+            "force": "60 kN",
+            "moment_strong": "10 kN*m",
+            "length_strong": "4 m",
+            "length_weak": "2 m",
+            "alloy": "6061_T6",
+            "proof_strength": "240 MPa",
+            "design_strength": "200 MPa",
+            "temperature": "250 degC"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "area": {
+                "value": 3480.0,
+                "unit": "mm**2",
+                "rel_tol": 3e-06
+              },
+              "effective_area": {
+                "value": 3290.6264,
+                "unit": "mm**2",
+                "rel_tol": 3e-06
+              },
+              "effective_modulus": {
+                "value": 245960.0,
+                "unit": "mm**3",
+                "rel_tol": 3e-06
+              },
+              "slenderness_strong": {
+                "value": 47.579226,
+                "unit": "1",
+                "rel_tol": 3e-06
+              },
+              "slenderness_weak": {
+                "value": 69.483105,
+                "unit": "1",
+                "rel_tol": 3e-06
+              },
+              "column_factor_strong": {
+                "value": 0.66963681,
+                "unit": "1",
+                "rel_tol": 3e-06
+              },
+              "column_factor_weak": {
+                "value": 0.44178582,
+                "unit": "1",
+                "rel_tol": 3e-06
+              },
+              "critical_moment": {
+                "value": 59.059584,
+                "unit": "kN*m",
+                "rel_tol": 3e-06
+              },
+              "beam_factor": {
+                "value": 0.76659586,
+                "unit": "1",
+                "rel_tol": 3e-06
+              },
+              "hot_strength": {
+                "value": 110.0,
+                "unit": "MPa",
+                "rel_tol": 3e-06
+              },
+              "strength_ratio": {
+                "value": 0.55,
+                "unit": "1",
+                "rel_tol": 3e-06
+              },
+              "section_utilization": {
+                "value": 0.53536935,
+                "unit": "1",
+                "rel_tol": 3e-06
+              },
+              "in_plane_utilization": {
+                "value": 0.62716543,
+                "unit": "1",
+                "rel_tol": 3e-06
+              },
+              "out_of_plane_utilization": {
+                "value": 0.83693043,
+                "unit": "1",
+                "rel_tol": 3e-06
+              },
+              "compression_resistance": {
+                "value": 169.11561,
+                "unit": "kN",
+                "rel_tol": 3e-06
+              },
+              "moment_resistance_strong": {
+                "value": 20.740711,
+                "unit": "kN*m",
+                "rel_tol": 3e-06
+              },
+              "utilization": {
+                "value": 0.83693043,
+                "unit": "1",
+                "rel_tol": 3e-06
+              },
+              "critical_temperature": {
+                "value": 267.8717,
+                "unit": "degC",
+                "rel_tol": 3e-06
+              }
+            }
+          }
+        }
+      ]
     }
   ]
 }

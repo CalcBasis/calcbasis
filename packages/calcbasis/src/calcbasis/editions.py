@@ -122,6 +122,14 @@ EDITIONS: tuple[Edition, ...] = (
         "https://webstore.ansi.org/standards/aa/aaasd2024",
         "2026-12-24",
     ),
+    Edition(
+        "Shanghai aluminium fire standard, consultation draft 2021",
+        r"long-span aluminium alloy structures, consultation draft 2021",
+        "DG/TJ 08-2420-2023",
+        "https://zjw.sh.gov.cn/cmsres/8d/8d81049c771a45fe9779481ace989cef/b80791aa8c389e36eb5f8dc5f0058ce6.pdf",
+        "2026-12-24",
+        note="The 2021 text is a draft for comments, not a standard in force. The final text was not available.",
+    ),
     Edition("AISI S100-16", r"AISI S100-16\b", "ANSI/SDI AISI S100-24", "https://sdi.org/2025/03/05/", "2026-12-23"),
     Edition(
         "AISI S310-20",
