@@ -16,6 +16,18 @@ A calculation's version changes whenever a result or the accepted input range ca
 
 ## 2026-12-24
 
+- `mechanical/D-2006` 1.0.0 · added · First release.
+- `mechanical/D-2104` 1.0.0 · added · First release.
+- `mechanical/D-2204` 1.0.0 · added · First release.
+- `mechanical/D-2205` 1.0.0 · added · First release.
+- `mechanical/D-2302` 1.0.0 · added · First release.
+- `mechanical/D-2406` 1.0.0 · added · First release.
+- `mechanical/D-4502` 1.0.0 · added · First release.
+- `mechanical/D-5104` 1.0.0 · added · First release.
+- `mechanical/D-5109` 1.0.0 · added · First release.
+- `mechanical/D-5311` 1.0.0 · added · First release.
+- `mechanical/D-6003` 1.0.0 · added · First release.
+- `mechanical/D-6102` 1.0.0 · added · First release.
 - `mechanical/M-2303` 1.0.0 · added · First release. ([#551](https://github.com/CalcBasis/calcbasis/pull/551))
 - `mechanical/M-2310` 1.0.0 · added · First release.
 - `mechanical/M-4024` 1.0.0 · added · First release. ([#551](https://github.com/CalcBasis/calcbasis/pull/551))
@@ -265,6 +277,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/D-1104` 1.0.0 · added · First release. ([#542](https://github.com/CalcBasis/calcbasis/pull/542))
 - `mechanical/D-1105` 1.0.0 · added · First release. ([#542](https://github.com/CalcBasis/calcbasis/pull/542))
 - `mechanical/D-1106` 1.0.0 · added · First release. ([#549](https://github.com/CalcBasis/calcbasis/pull/549))
+- `mechanical/D-1106` 1.0.0 · verification · Source note: the derivation from the relation of Clausius and Clapeyron is cited; a note on solubility stood there by mistake. No change to results. ([#555](https://github.com/CalcBasis/calcbasis/pull/555))
 - `mechanical/D-1107` 1.0.0 · added · First release. ([#549](https://github.com/CalcBasis/calcbasis/pull/549))
 - `mechanical/D-1201` 1.0.0 · added · First release. ([#537](https://github.com/CalcBasis/calcbasis/pull/537))
 - `mechanical/D-1202` 1.0.0 · added · First release. ([#537](https://github.com/CalcBasis/calcbasis/pull/537))
@@ -281,6 +294,8 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/D-2009` 1.0.0 · added · First release. ([#537](https://github.com/CalcBasis/calcbasis/pull/537))
 - `mechanical/D-2010` 1.0.0 · added · First release. ([#537](https://github.com/CalcBasis/calcbasis/pull/537))
 - `mechanical/D-2101` 1.0.0 · added · First release. ([#532](https://github.com/CalcBasis/calcbasis/pull/532))
+- `mechanical/D-2102` 1.0.0 · added · First release.
+- `mechanical/D-2103` 1.0.0 · added · First release.
 - `mechanical/D-2105` 1.0.0 · added · First release. ([#549](https://github.com/CalcBasis/calcbasis/pull/549))
 - `mechanical/D-2106` 1.0.0 · added · First release. ([#532](https://github.com/CalcBasis/calcbasis/pull/532))
 - `mechanical/D-2107` 1.0.0 · added · First release. ([#537](https://github.com/CalcBasis/calcbasis/pull/537))
@@ -316,7 +331,10 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/D-3201` 1.0.0 · added · First release. ([#532](https://github.com/CalcBasis/calcbasis/pull/532))
 - `mechanical/D-3202` 1.0.0 · added · First release. ([#542](https://github.com/CalcBasis/calcbasis/pull/542))
 - `mechanical/D-3206` 1.0.0 · added · First release. ([#537](https://github.com/CalcBasis/calcbasis/pull/537))
+- `mechanical/D-3207` 1.0.0 · added · First release.
+- `mechanical/D-3208` 1.0.0 · added · First release.
 - `mechanical/D-3209` 1.0.0 · added · First release. ([#537](https://github.com/CalcBasis/calcbasis/pull/537))
+- `mechanical/D-3211` 1.0.0 · added · First release.
 - `mechanical/D-3301` 1.0.0 · added · First release. ([#532](https://github.com/CalcBasis/calcbasis/pull/532))
 - `mechanical/D-3302` 1.0.0 · added · First release. ([#537](https://github.com/CalcBasis/calcbasis/pull/537))
 - `mechanical/D-3304` 1.0.0 · added · First release. ([#537](https://github.com/CalcBasis/calcbasis/pull/537))
@@ -349,10 +367,12 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/D-4205` 1.0.0 · added · First release. ([#549](https://github.com/CalcBasis/calcbasis/pull/549))
 - `mechanical/D-4206` 1.0.0 · added · First release. ([#549](https://github.com/CalcBasis/calcbasis/pull/549))
 - `mechanical/D-4207` 1.0.0 · added · First release. ([#549](https://github.com/CalcBasis/calcbasis/pull/549))
+- `mechanical/D-4208` 1.0.0 · added · First release.
 - `mechanical/D-4210` 1.0.0 · added · First release. ([#537](https://github.com/CalcBasis/calcbasis/pull/537))
 - `mechanical/D-4301` 1.0.0 · added · First release. ([#537](https://github.com/CalcBasis/calcbasis/pull/537))
 - `mechanical/D-4302` 1.0.0 · added · First release. ([#537](https://github.com/CalcBasis/calcbasis/pull/537))
 - `mechanical/D-4303` 1.0.0 · added · First release. ([#537](https://github.com/CalcBasis/calcbasis/pull/537))
+- `mechanical/D-4305` 1.0.0 · added · First release.
 - `mechanical/D-4306` 1.0.0 · added · First release. ([#537](https://github.com/CalcBasis/calcbasis/pull/537))
 - `mechanical/D-4308` 1.0.0 · added · First release. ([#537](https://github.com/CalcBasis/calcbasis/pull/537))
 - `mechanical/D-4401` 1.0.0 · added · First release. ([#537](https://github.com/CalcBasis/calcbasis/pull/537))
