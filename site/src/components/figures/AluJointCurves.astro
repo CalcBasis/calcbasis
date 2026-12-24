@@ -1,0 +1,20 @@
+---
+/** Moment over rotation of a member and of a joint. Slots: Me, Mu (moments of the member), te, tu (its rotations), Mj, tj (joint). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="Moment over rotation. A solid curve for the member rises, bends at its elastic limit and goes on to its ultimate point. A second curve for the joint starts less steeply and ends lower and earlier.">
+  <Defs />
+  <g stroke="#14232b" stroke-width="1.8"><line x1="70" y1="230" x2="430" y2="230" marker-end="url(#ah)" /><line x1="70" y1="230" x2="70" y2="20" marker-end="url(#ah)" /></g>
+  <path d="M70 230 L118 120 C134 86 200 62 380 52" fill="none" stroke="#14232b" stroke-width="2.4" />
+  <path d="M70 230 C100 180 130 130 270 100" fill="none" stroke="#b93a0a" stroke-width="2.6" />
+  <circle cx="380" cy="52" r="4" fill="#14232b" /><circle cx="118" cy="120" r="4" fill="#14232b" /><circle cx="270" cy="100" r="4" fill="#b93a0a" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    <path d="M70 52 H374 M380 58 V230 M70 120 H112 M118 126 V230 M70 100 H264 M270 106 V230" stroke-dasharray="3 3" />
+  </g>
+  <g class="sym"><Sym s={l.Mu} x={62} y={57} anchor="end" /><Sym s={l.Me} x={62} y={130} anchor="end" /><Sym s={l.tu} x={380} y={250} anchor="middle" /><Sym s={l.te} x={118} y={250} anchor="middle" /></g>
+  <g class="sym load"><Sym s={l.Mj} x={62} y={103} anchor="end" /><Sym s={l.tj} x={270} y={250} anchor="middle" /></g>
+  <g class="note"><text x="330" y="44" text-anchor="middle">member</text><text x="292" y="122" text-anchor="start">joint</text></g>
+</svg>

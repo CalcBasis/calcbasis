@@ -1,0 +1,178 @@
+calculation: mechanical/A-7108
+cases:
+- id: A-7108-V1
+  title: Test with live and wind load
+  kind: hand_calculation
+  source: '1.5·100 + 1.25·40 = 200 kN; missing 10 kN: 11 kN.'
+  inputs:
+    test: static
+    live_load:
+      value: 100.0
+      unit: kN
+    wind_load:
+      value: 40.0
+      unit: kN
+    missing_dead_load:
+      value: 10.0
+      unit: kN
+    deflection:
+      value: 20.0
+      unit: mm
+    residual_deflection:
+      value: 0.6
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      test_load:
+        value: 200.0
+        unit: kN
+        rel_tol: 1.0e-06
+      added_dead_load:
+        value: 11.0
+        unit: kN
+        rel_tol: 1.0e-06
+      load_step:
+        value: 40.0
+        unit: kN
+        rel_tol: 1.0e-06
+      recovery:
+        value: 97.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: A-7108-V2
+  title: Moving load, poor recovery
+  kind: hand_calculation
+  source: 1.5·1.2·50 = 90 kN; 1 − 2/20 = 90 %.
+  inputs:
+    test: static
+    live_load:
+      value: 50.0
+      unit: kN
+    impact_factor:
+      value: 1.2
+      unit: '1'
+    missing_dead_load:
+      value: 10.0
+      unit: kN
+    missing_effect: relieving
+    steps:
+      value: 4
+      unit: '1'
+    deflection:
+      value: 20.0
+      unit: mm
+    residual_deflection:
+      value: 2.0
+      unit: mm
+  expect:
+    warnings:
+    - recovery
+    - few_steps
+    results:
+      test_live_load:
+        value: 90.0
+        unit: kN
+        rel_tol: 1.0e-06
+      added_dead_load:
+        value: 9.0
+        unit: kN
+        rel_tol: 1.0e-06
+      recovery:
+        value: 90.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: A-7108-V3
+  title: Two fatigue tests
+  kind: published
+  source: The code gives the factor 4.2 for two specimens; mean life √(4e5·9e5) = 6e5.
+  inputs:
+    test: safe_life
+    service_life:
+      value: 100000.0
+      unit: '1'
+    specimens:
+      value: 2.0
+      unit: '1'
+    lives:
+    - test_life:
+        value: 400000.0
+        unit: '1'
+    - test_life:
+        value: 900000.0
+        unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      life_factor:
+        value: 4.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      required_life:
+        value: 420000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_life:
+        value: 600000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-7108-V4
+  title: Inspected structure with six specimens
+  kind: hand_calculation
+  source: 3.75 − 0.25·ln(1.5)/ln(2.5) = 3.639.
+  inputs:
+    test: fail_safe
+    service_life:
+      value: 100000.0
+      unit: '1'
+    specimens:
+      value: 6.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      life_factor:
+        value: 3.63937324
+        unit: '1'
+        rel_tol: 1.0e-06
+      crack_life:
+        value: 181968.662
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-7108-B1
+  title: Recovery of 95 %
+  kind: boundary
+  source: δ_r = δ/20.
+  inputs:
+    test: static
+    live_load:
+      value: 10.0
+      unit: kN
+    deflection:
+      value: 20.0
+      unit: mm
+    residual_deflection:
+      value: 1.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      recovery:
+        value: 95.0
+        unit: percent
+        rel_tol: 1.0e-06
+      load_step:
+        value: 3.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-7108-R1
+  title: Test without any load
+  kind: reject
+  source: All loads are zero.
+  inputs:
+    test: static
+  expect_error: invalid_value

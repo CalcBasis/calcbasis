@@ -1,0 +1,148 @@
+calculation: mechanical/A-1207
+cases:
+- id: A-1207-V1
+  title: Two plates joined by a lengthwise butt weld
+  kind: hand_calculation
+  source: Soft area 2·25·10 = 500 mm², lost 500·0.6 = 300 mm².
+  inputs:
+    area:
+      value: 3000.0
+      unit: mm**2
+    permissible_stress:
+      value: 140.0
+      unit: MPa
+    welded_stress:
+      value: 56.0
+      unit: MPa
+    thickness:
+      value: 10.0
+      unit: mm
+    directions:
+      value: 2
+      unit: '1'
+    force:
+      value: 300.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      haz_area:
+        value: 500.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      deduction:
+        value: 300.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      effective_area:
+        value: 2700.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      permissible_load:
+        value: 378.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.793650794
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1207-V2
+  title: The same section as two metals
+  kind: cross_check
+  source: 2500 mm² at 140 plus 500 mm² at 56 N/mm².
+  inputs:
+    area:
+      value: 3000.0
+      unit: mm**2
+    permissible_stress:
+      value: 140.0
+      unit: MPa
+    welded_stress:
+      value: 56.0
+      unit: MPa
+    haz_area:
+      value: 500.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      permissible_load:
+        value: 378.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-1207-V3
+  title: Annealed alloy
+  kind: hand_calculation
+  source: No deduction.
+  inputs:
+    area:
+      value: 3000.0
+      unit: mm**2
+    permissible_stress:
+      value: 140.0
+      unit: MPa
+    welded_stress:
+      value: 56.0
+      unit: MPa
+    haz_area:
+      value: 500.0
+      unit: mm**2
+    condition: annealed
+  expect:
+    warnings:
+    - no_softening
+    results:
+      permissible_load:
+        value: 420.0
+        unit: kN
+        rel_tol: 1.0e-06
+      haz_area:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+- id: A-1207-B1
+  title: Whole section softened
+  kind: boundary
+  source: 3000 mm² at 56 N/mm².
+  inputs:
+    area:
+      value: 3000.0
+      unit: mm**2
+    permissible_stress:
+      value: 140.0
+      unit: MPa
+    welded_stress:
+      value: 56.0
+      unit: MPa
+    haz_area:
+      value: 3000.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      permissible_load:
+        value: 168.0
+        unit: kN
+        rel_tol: 1.0e-06
+      average_stress:
+        value: 56.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-1207-R1
+  title: Soft area above the section
+  kind: reject
+  source: 4000 mm² of 3000 mm².
+  inputs:
+    area:
+      value: 3000.0
+      unit: mm**2
+    permissible_stress:
+      value: 140.0
+      unit: MPa
+    welded_stress:
+      value: 56.0
+      unit: MPa
+    haz_area:
+      value: 4000.0
+      unit: mm**2
+  expect_error: invalid_value

@@ -1,0 +1,217 @@
+calculation: mechanical/A-9110
+cases:
+- id: A-9110-V1
+  title: One span of 2 m
+  kind: hand_calculation
+  source: 'M = 0.5 kN·m, σ_gr = 25 MPa: one eighth of the way from I_gr to I_eff.'
+  inputs:
+    line_load:
+      value: 1.0
+      unit: kN/m
+    span:
+      value: 2000.0
+      unit: mm
+    spans: one
+    gross_inertia:
+      value: 600000.0
+      unit: mm**4
+    effective_inertia:
+      value: 400000.0
+      unit: mm**4
+    gross_modulus:
+      value: 20000.0
+      unit: mm**3
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    limit_ratio:
+      value: 200.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 0.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      stress:
+        value: 25.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      working_inertia:
+        value: 575000.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      deflection:
+        value: 5.17598344
+        unit: mm
+        rel_tol: 1.0e-06
+      limit:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.517598344
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9110-V2
+  title: Two spans
+  kind: cross_check
+  source: Largest value of the bending line, found on a fine grid.
+  inputs:
+    line_load:
+      value: 1.0
+      unit: kN/m
+    span:
+      value: 2000.0
+      unit: mm
+    spans: two
+    gross_inertia:
+      value: 600000.0
+      unit: mm**4
+    gross_modulus:
+      value: 20000.0
+      unit: mm**3
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    limit_ratio:
+      value: 200.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 2.06328442
+        unit: mm
+        rel_tol: 0.0001
+- id: A-9110-V3
+  title: Three spans
+  kind: cross_check
+  source: End span with M = q·l²/10 at the support, fine grid.
+  inputs:
+    line_load:
+      value: 1.0
+      unit: kN/m
+    span:
+      value: 2000.0
+      unit: mm
+    spans: three
+    gross_inertia:
+      value: 600000.0
+      unit: mm**4
+    gross_modulus:
+      value: 20000.0
+      unit: mm**3
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    limit_ratio:
+      value: 200.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 2.62255744
+        unit: mm
+        rel_tol: 0.0002
+      moment:
+        value: 0.4
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: A-9110-B1
+  title: Stress at the full strength
+  kind: boundary
+  source: '200 MPa: the working value is I_eff.'
+  inputs:
+    line_load:
+      value: 8.0
+      unit: kN/m
+    span:
+      value: 2000.0
+      unit: mm
+    spans: one
+    gross_inertia:
+      value: 600000.0
+      unit: mm**4
+    effective_inertia:
+      value: 400000.0
+      unit: mm**4
+    gross_modulus:
+      value: 20000.0
+      unit: mm**3
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    limit_ratio:
+      value: 200.0
+      unit: '1'
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      working_inertia:
+        value: 400000.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      stress:
+        value: 200.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-9110-R1
+  title: Overstressed sheet
+  kind: reject
+  source: 250 MPa.
+  inputs:
+    line_load:
+      value: 10.0
+      unit: kN/m
+    span:
+      value: 2000.0
+      unit: mm
+    spans: one
+    gross_inertia:
+      value: 600000.0
+      unit: mm**4
+    effective_inertia:
+      value: 400000.0
+      unit: mm**4
+    gross_modulus:
+      value: 20000.0
+      unit: mm**3
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    limit_ratio:
+      value: 200.0
+      unit: '1'
+  expect_error: out_of_scope
+- id: A-9110-R2
+  title: Effective above full value
+  kind: reject
+  source: Entries swapped.
+  inputs:
+    line_load:
+      value: 1.0
+      unit: kN/m
+    span:
+      value: 2000.0
+      unit: mm
+    spans: one
+    gross_inertia:
+      value: 400000.0
+      unit: mm**4
+    effective_inertia:
+      value: 600000.0
+      unit: mm**4
+    gross_modulus:
+      value: 20000.0
+      unit: mm**3
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    limit_ratio:
+      value: 200.0
+      unit: '1'
+  expect_error: invalid_value

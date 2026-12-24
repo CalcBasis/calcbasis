@@ -1,0 +1,219 @@
+calculation: mechanical/A-2004
+cases:
+- id: A-2004-V1
+  title: Example in appendix G, line CC
+  kind: published
+  source: 'Appendix G: plate 460 × 25, holes 20.8 mm, s = 50, g = 100 and 150: deduction 1663.3 mm² from 11500 mm².'
+  inputs:
+    area:
+      value: 11500.0
+      unit: mm**2
+    permissible_stress:
+      value: 139.0
+      unit: MPa
+    holes:
+      value: 2.0
+      unit: '1'
+    hole_diameter:
+      value: 20.8
+      unit: mm
+    thickness:
+      value: 25.0
+      unit: mm
+    zigzag_holes:
+      value: 4.0
+      unit: '1'
+    spaces:
+    - pitch:
+        value: 50.0
+        unit: mm
+      gauge:
+        value: 100.0
+        unit: mm
+      count:
+        value: 2.0
+        unit: '1'
+    - pitch:
+        value: 50.0
+        unit: mm
+      gauge:
+        value: 150.0
+        unit: mm
+      count:
+        value: 1.0
+        unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      zigzag_line:
+        value: 1663.3
+        unit: mm**2
+        rel_tol: 0.0001
+      straight_line:
+        value: 1040.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      hole_deduction:
+        value: 1663.3
+        unit: mm**2
+        rel_tol: 0.0001
+      net_area:
+        value: 9836.7
+        unit: mm**2
+        rel_tol: 0.0001
+- id: A-2004-V2
+  title: Single angle in one bay
+  kind: hand_calculation
+  source: '0.6·400 = 240, hole 14·8 = 112: 1200 − 352 = 848 mm².'
+  inputs:
+    area:
+      value: 1200.0
+      unit: mm**2
+    permissible_stress:
+      value: 140.0
+      unit: MPa
+    shape: single
+    outstanding_area:
+      value: 400.0
+      unit: mm**2
+    holes:
+      value: 1.0
+      unit: '1'
+    hole_diameter:
+      value: 14.0
+      unit: mm
+    thickness:
+      value: 8.0
+      unit: mm
+    force:
+      value: 130.0
+      unit: kN
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      leg_deduction:
+        value: 240.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      net_area:
+        value: 848.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      permissible_load:
+        value: 118.72
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.09501348
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2004-V3
+  title: Welded pair of angles
+  kind: hand_calculation
+  source: 0.2·800 = 160; soft 500·(140 − 56)/140 = 300.
+  inputs:
+    area:
+      value: 2400.0
+      unit: mm**2
+    permissible_stress:
+      value: 140.0
+      unit: MPa
+    shape: double
+    outstanding_area:
+      value: 800.0
+      unit: mm**2
+    haz_area:
+      value: 500.0
+      unit: mm**2
+    welded_stress:
+      value: 56.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      leg_deduction:
+        value: 160.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      weld_deduction:
+        value: 300.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      permissible_load:
+        value: 271.6
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-2004-V4
+  title: Inner bay
+  kind: hand_calculation
+  source: No deduction for the outstanding leg.
+  inputs:
+    area:
+      value: 1200.0
+      unit: mm**2
+    permissible_stress:
+      value: 140.0
+      unit: MPa
+    shape: single
+    bay: intermediate
+  expect:
+    no_warnings: true
+    results:
+      leg_deduction:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      permissible_load:
+        value: 168.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-2004-B1
+  title: No holes, load through the centroid
+  kind: boundary
+  source: P = p·A.
+  inputs:
+    area:
+      value: 1000.0
+      unit: mm**2
+    permissible_stress:
+      value: 100.0
+      unit: MPa
+    holes:
+      value: 0.0
+      unit: '1'
+    hole_diameter:
+      value: 10.0
+      unit: mm
+    thickness:
+      value: 5.0
+      unit: mm
+    force:
+      value: 100.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      net_area:
+        value: 1000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2004-R1
+  title: Holes without their diameter
+  kind: reject
+  source: hole_diameter is missing.
+  inputs:
+    area:
+      value: 1000.0
+      unit: mm**2
+    permissible_stress:
+      value: 100.0
+      unit: MPa
+    holes:
+      value: 2.0
+      unit: '1'
+  expect_error: missing_input

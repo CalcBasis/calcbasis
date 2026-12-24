@@ -1,0 +1,104 @@
+calculation: mechanical/A-1006
+cases:
+- id: A-1006-V1
+  title: Yielding of 6061-T6 in tension
+  kind: published
+  source: 'Table 3.3.25 of the specification (6061-T6, buildings), rounded values. 19 ksi; Table 3.3.3: 1.65.'
+  inputs:
+    check: tension_yield
+    strength:
+      value: 35.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      safety_factor:
+        value: 1.65
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_bridge:
+        value: 1.85
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 146.237802
+        unit: MPa
+        rel_tol: 0.001
+- id: A-1006-V2
+  title: Shear in 6061-T6 bolts
+  kind: published
+  source: 'Table 5.1.1b: 27 ksi gives 12 ksi (rounded).'
+  inputs:
+    check: fastener_shear
+    strength:
+      value: 27.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      safety_factor:
+        value: 2.34
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 82.7370875
+        unit: MPa
+        rel_tol: 0.05
+- id: A-1006-V3
+  title: Column buckling in a bridge
+  kind: hand_calculation
+  source: 110/2.20 = 50 MPa; 60/50.
+  inputs:
+    check: column_buckling
+    structure: bridge
+    strength:
+      value: 110.0
+      unit: MPa
+    stress:
+      value: 60.0
+      unit: MPa
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      allowable_stress:
+        value: 50.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1006-B1
+  title: Stress just at the allowable value
+  kind: boundary
+  source: f = F.
+  inputs:
+    check: web_shear_buckling
+    strength:
+      value: 120.0
+      unit: MPa
+    stress:
+      value: 100.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 100.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1006-R1
+  title: Negative strength
+  kind: reject
+  source: A strength is positive.
+  inputs:
+    check: tension_yield
+    strength:
+      value: -5.0
+      unit: MPa
+  expect_error: out_of_scope

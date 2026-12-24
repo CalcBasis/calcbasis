@@ -1,0 +1,199 @@
+calculation: mechanical/A-3210
+cases:
+- id: A-3210-V1
+  title: Thin outstand without buckles
+  kind: hand_calculation
+  source: π²·E/(1.2·(5.1·30)²).
+  inputs:
+    part: outstand_flange
+    width:
+      value: 60.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      visible_stress:
+        value: 24.4667337
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength_stress:
+        value: 41.8160098
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 24.4667337
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-3210-V2
+  title: Beam with thin flanges
+  kind: hand_calculation
+  source: 'L_b/r_y = 60, b/t = 30: F_rb = π²·E/(1.65·50^(2/3)·153^(4/3)).'
+  inputs:
+    part: outstand_flange
+    width:
+      value: 60.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+    buckles_allowed: 'yes'
+    length:
+      value: 1800.0
+      unit: mm
+    radius_gyration:
+      value: 30.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      reduced_stress:
+        value: 37.5048628
+        unit: MPa
+        rel_tol: 1.0e-06
+      beam_stress:
+        value: 113.146418
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 37.5048628
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-3210-V3
+  title: Plate buckling theory
+  kind: cross_check
+  source: σ_cr = 4·π²·E/(12·(1 − 1/9))·(t/b)², over 1.2; 1.6 is a rounded 1.633.
+  inputs:
+    part: plate_both_edges
+    width:
+      value: 200.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      visible_stress:
+        value: 21.4778163
+        unit: MPa
+        rel_tol: 0.05
+- id: A-3210-V4
+  title: Web of a beam
+  kind: hand_calculation
+  source: π²·E/(1.2·(0.67·150)²) against 1520/150 ksi.
+  inputs:
+    part: web
+    width:
+      value: 300.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+    stress:
+      value: 50.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      visible_stress:
+        value: 56.7057022
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength_stress:
+        value: 69.650506
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.88174554
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3210-B1
+  title: Slender beam, no reduction
+  kind: boundary
+  source: b/t = 30 is just below 0.16·L_b/r_y.
+  inputs:
+    part: outstand_flange
+    width:
+      value: 60.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+    buckles_allowed: 'yes'
+    length:
+      value: 5625.5625
+      unit: mm
+    radius_gyration:
+      value: 30.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 17.0580448
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-3210-R1
+  title: Beam check for a web
+  kind: reject
+  source: Only for outstanding flanges.
+  inputs:
+    part: web
+    width:
+      value: 300.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+    length:
+      value: 1800.0
+      unit: mm
+    radius_gyration:
+      value: 30.0
+      unit: mm
+  expect_error: invalid_value

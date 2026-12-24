@@ -1,0 +1,242 @@
+calculation: mechanical/A-9103
+cases:
+- id: A-9103-V1
+  title: Web at 60°, 50 mm high, 1 mm thick
+  kind: hand_calculation
+  source: 's_w = 57.735 mm, λ_w = 1.068: f_bv = 0.48·f_o/λ_w. Four webs.'
+  inputs:
+    web_height:
+      value: 50.0
+      unit: mm
+    web_angle:
+      value: 60.0
+      unit: deg
+    thickness:
+      value: 1.0
+      unit: mm
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    webs:
+      value: 4
+      unit: '1'
+    shear_force:
+      value: 10.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      slant_height:
+        value: 57.7350269
+        unit: mm
+        rel_tol: 1.0e-06
+      web_slenderness:
+        value: 1.06777918
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_strength:
+        value: 89.9062293
+        unit: MPa
+        rel_tol: 1.0e-06
+      web_resistance:
+        value: 4.71885325
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_resistance:
+        value: 18.875413
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.529789733
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9103-V2
+  title: Slender upright web
+  kind: hand_calculation
+  source: 'λ_w = 1.849 without cleats: 0.67·f_o/λ_w².'
+  inputs:
+    web_height:
+      value: 100.0
+      unit: mm
+    web_angle:
+      value: 90.0
+      unit: deg
+    thickness:
+      value: 1.0
+      unit: mm
+    proof_strength:
+      value: 200.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      shear_strength:
+        value: 39.17605
+        unit: MPa
+        rel_tol: 1.0e-06
+      web_resistance:
+        value: 3.56145909
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-9103-V3
+  title: The same with cleats at the support
+  kind: hand_calculation
+  source: 0.48·f_o/λ_w.
+  inputs:
+    web_height:
+      value: 100.0
+      unit: mm
+    web_angle:
+      value: 90.0
+      unit: deg
+    thickness:
+      value: 1.0
+      unit: mm
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    support_stiffening: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      shear_strength:
+        value: 51.9073857
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-9103-V4
+  title: Web with a folded stiffener
+  kind: hand_calculation
+  source: k_τ = 5.34 + 2.10·(800/110)^(1/3) = 9.409.
+  inputs:
+    web_height:
+      value: 100.0
+      unit: mm
+    web_angle:
+      value: 90.0
+      unit: deg
+    thickness:
+      value: 1.0
+      unit: mm
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    stiffener_inertia:
+      value: 800.0
+      unit: mm**4
+    developed_height:
+      value: 110.0
+      unit: mm
+    largest_flat:
+      value: 45.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      shear_buckling_factor:
+        value: 9.40866309
+        unit: '1'
+        rel_tol: 1.0e-06
+      web_slenderness:
+        value: 1.5326445
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9103-V5
+  title: Slenderness from plate theory
+  kind: cross_check
+  source: λ_w² = (f_o/√3)/τ_cr with τ_cr of a long plate in shear, k_τ = 5.34.
+  inputs:
+    web_height:
+      value: 80.0
+      unit: mm
+    web_angle:
+      value: 90.0
+      unit: deg
+    thickness:
+      value: 1.0
+      unit: mm
+    proof_strength:
+      value: 200.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      web_slenderness:
+        value: 1.47899419
+        unit: '1'
+        rel_tol: 0.001
+- id: A-9103-B1
+  title: End of the stocky range
+  kind: boundary
+  source: 'λ_w = 0.83: still 0.58·f_o.'
+  inputs:
+    web_height:
+      value: 44.878260519
+      unit: mm
+    web_angle:
+      value: 90.0
+      unit: deg
+    thickness:
+      value: 1.0
+      unit: mm
+    proof_strength:
+      value: 200.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      shear_strength:
+        value: 116.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      web_slenderness:
+        value: 0.83
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9103-R1
+  title: Stiffener without its geometry
+  kind: reject
+  source: developed_height is missing.
+  inputs:
+    web_height:
+      value: 100.0
+      unit: mm
+    web_angle:
+      value: 90.0
+      unit: deg
+    thickness:
+      value: 1.0
+      unit: mm
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    stiffener_inertia:
+      value: 800.0
+      unit: mm**4
+  expect_error: missing_input
+- id: A-9103-R2
+  title: Developed height below the web height
+  kind: reject
+  source: 90 mm against 100 mm.
+  inputs:
+    web_height:
+      value: 100.0
+      unit: mm
+    web_angle:
+      value: 90.0
+      unit: deg
+    thickness:
+      value: 1.0
+      unit: mm
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    stiffener_inertia:
+      value: 800.0
+      unit: mm**4
+    developed_height:
+      value: 90.0
+      unit: mm
+    largest_flat:
+      value: 45.0
+      unit: mm
+  expect_error: invalid_value

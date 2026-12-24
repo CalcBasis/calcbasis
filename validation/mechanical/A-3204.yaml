@@ -1,0 +1,268 @@
+calculation: mechanical/A-3204
+cases:
+- id: A-3204-V1
+  title: Outstand flange, b/t = 8
+  kind: published
+  source: Table 3.3.25 of the specification (6061-T6, buildings), rounded values. 27.3 − 0.93·8 = 19.86 ksi.
+  inputs:
+    part: outstand_flange
+    width:
+      value: 16.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 136.92988
+        unit: MPa
+        rel_tol: 0.006
+      ratio:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3204-V2
+  title: Outstand flange, b/t = 26
+  kind: published
+  source: Table 3.3.25 of the specification (6061-T6, buildings), rounded values. 182/26 = 7 ksi.
+  inputs:
+    part: outstand_flange
+    width:
+      value: 52.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 48.2633011
+        unit: MPa
+        rel_tol: 0.006
+      ratio:
+        value: 26.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3204-V3
+  title: Flange both edges, b/t = 50
+  kind: published
+  source: Table 3.3.25 of the specification (6061-T6, buildings), rounded values. 580/50 = 11.6 ksi.
+  inputs:
+    part: flange_both_edges
+    width:
+      value: 100.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 79.9791846
+        unit: MPa
+        rel_tol: 0.006
+      ratio:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3204-V4
+  title: Stem, b/t = 12
+  kind: published
+  source: Table 3.3.25 of the specification (6061-T6, buildings), rounded values. 40.5 − 1.41·12 = 23.58 ksi.
+  inputs:
+    part: stem
+    width:
+      value: 24.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 162.578377
+        unit: MPa
+        rel_tol: 0.006
+      ratio:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3204-V5
+  title: Web, b/t = 100
+  kind: published
+  source: Table 3.3.25 of the specification (6061-T6, buildings), rounded values. 1520/100 = 15.2 ksi.
+  inputs:
+    part: web
+    width:
+      value: 200.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 104.800311
+        unit: MPa
+        rel_tol: 0.006
+      ratio:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3204-V6
+  title: Web with stiffener, b/t = 140
+  kind: published
+  source: Table 3.3.25 of the specification (6061-T6, buildings), rounded values. 40.5 − 0.117·140 = 24.12 ksi.
+  inputs:
+    part: web_with_stiffener
+    width:
+      value: 280.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 166.301546
+        unit: MPa
+        rel_tol: 0.006
+      ratio:
+        value: 140.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3204-V7
+  title: Web next to a weld
+  kind: published
+  source: Table 3.3.25 of the specification (6061-T6, buildings), rounded values. 16 ksi up to h/t = 95.
+  inputs:
+    part: web
+    width:
+      value: 160.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+    welded_yield:
+      value: 20.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 110.316117
+        unit: MPa
+        rel_tol: 0.02
+      limit_second:
+        value: 95.0
+        unit: '1'
+        rel_tol: 0.015
+- id: A-3204-B1
+  title: Flange at S_1
+  kind: boundary
+  source: 'b/t = 6.5: 35/1.65.'
+  inputs:
+    part: outstand_flange
+    width:
+      value: 13.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+    stress:
+      value: 21.2121212121
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 146.252427
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3204-R1
+  title: Unknown part
+  kind: reject
+  source: flange alone is not a choice.
+  inputs:
+    part: flange
+    width:
+      value: 13.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect_error: invalid_value

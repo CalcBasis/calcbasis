@@ -1,0 +1,244 @@
+calculation: mechanical/A-2504
+cases:
+- id: A-2504-V1
+  title: Flat battens
+  kind: hand_calculation
+  source: S = 10 kN; 0.75·180; 180/36 = 5; V = 10·540/360; M = 10·540/4.
+  inputs:
+    system: battens
+    force:
+      value: 400.0
+      unit: kN
+    part_distance:
+      value: 180.0
+      unit: mm
+    spacing:
+      value: 540.0
+      unit: mm
+    component_radius:
+      value: 15.0
+      unit: mm
+    slenderness_parallel:
+      value: 80.0
+      unit: '1'
+    slenderness_cross:
+      value: 60.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      transverse_shear:
+        value: 10.0
+        unit: kN
+        rel_tol: 1.0e-06
+      plane_shear:
+        value: 5.0
+        unit: kN
+        rel_tol: 1.0e-06
+      least_length:
+        value: 135.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 5.0
+        unit: mm
+        rel_tol: 1.0e-06
+      fastening_shear:
+        value: 15.0
+        unit: kN
+        rel_tol: 1.0e-06
+      fastening_moment:
+        value: 1350.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      component_slenderness:
+        value: 36.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      component_limit:
+        value: 42.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 630.0
+        unit: mm
+        rel_tol: 1.0e-06
+      cross_limit:
+        value: 64.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2504-V2
+  title: Equilibrium of a batten
+  kind: cross_check
+  source: 'Two fastenings with shear V at the distance a balance the moments 2·M: V·a = 15·0.18 = 2.7 kN·m.'
+  inputs:
+    system: battens
+    force:
+      value: 400.0
+      unit: kN
+    part_distance:
+      value: 180.0
+      unit: mm
+    spacing:
+      value: 540.0
+      unit: mm
+    component_radius:
+      value: 15.0
+      unit: mm
+    slenderness_parallel:
+      value: 80.0
+      unit: '1'
+    slenderness_cross:
+      value: 60.0
+      unit: '1'
+    flanged: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      fastening_moment:
+        value: 1350.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 3.6
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-2504-V3
+  title: Single lacing
+  kind: hand_calculation
+  source: tan θ = 180/120; F = 5/sin θ.
+  inputs:
+    system: single_lacing
+    force:
+      value: 400.0
+      unit: kN
+    part_distance:
+      value: 180.0
+      unit: mm
+    spacing:
+      value: 240.0
+      unit: mm
+    component_radius:
+      value: 15.0
+      unit: mm
+    slenderness_parallel:
+      value: 80.0
+      unit: '1'
+    slenderness_cross:
+      value: 60.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      lacing_angle:
+        value: 56.3099325
+        unit: deg
+        rel_tol: 1.0e-06
+      bar_force:
+        value: 6.00925213
+        unit: kN
+        rel_tol: 1.0e-06
+      cross_limit:
+        value: 80.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2504-V4
+  title: Double lacing that lies too flat
+  kind: hand_calculation
+  source: 'tan θ = 180/300: 31°; F = 5/(2·sin θ).'
+  inputs:
+    system: double_lacing
+    force:
+      value: 400.0
+      unit: kN
+    part_distance:
+      value: 180.0
+      unit: mm
+    spacing:
+      value: 300.0
+      unit: mm
+    component_radius:
+      value: 15.0
+      unit: mm
+    slenderness_parallel:
+      value: 80.0
+      unit: '1'
+    slenderness_cross:
+      value: 60.0
+      unit: '1'
+  expect:
+    warnings:
+    - lacing_angle
+    results:
+      lacing_angle:
+        value: 30.9637565
+        unit: deg
+        rel_tol: 1.0e-06
+      bar_force:
+        value: 4.85912658
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-2504-B1
+  title: Slenderness of one part at 50
+  kind: boundary
+  source: 0.7·100 is above 50, so 50 governs.
+  inputs:
+    system: battens
+    force:
+      value: 400.0
+      unit: kN
+    part_distance:
+      value: 180.0
+      unit: mm
+    spacing:
+      value: 750.0
+      unit: mm
+    component_radius:
+      value: 15.0
+      unit: mm
+    slenderness_parallel:
+      value: 125.0
+      unit: '1'
+    slenderness_cross:
+      value: 100.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      component_slenderness:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      component_limit:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cross_limit:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2504-R1
+  title: Part without a radius of gyration
+  kind: reject
+  source: The radius must be above zero.
+  inputs:
+    system: battens
+    force:
+      value: 400.0
+      unit: kN
+    part_distance:
+      value: 180.0
+      unit: mm
+    spacing:
+      value: 540.0
+      unit: mm
+    component_radius:
+      value: 0.0
+      unit: mm
+    slenderness_parallel:
+      value: 80.0
+      unit: '1'
+    slenderness_cross:
+      value: 60.0
+      unit: '1'
+  expect_error: out_of_scope

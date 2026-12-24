@@ -1,0 +1,250 @@
+calculation: mechanical/A-3605
+cases:
+- id: A-3605-V1
+  title: One cell
+  kind: hand_calculation
+  source: 'Tube 100 × 50 mm on the middle line, 2 mm: I_t = 4·5000²·2/300; τ = T/(2·A·t) = 10⁶/20000.'
+  inputs:
+    torque:
+      value: 1.0
+      unit: kN*m
+    cells:
+    - area:
+        value: 5000.0
+        unit: mm**2
+      outer_length:
+        value: 300.0
+        unit: mm
+      outer_thickness:
+        value: 2.0
+        unit: mm
+      web_length:
+        value: 0.0
+        unit: mm
+      web_thickness:
+        value: 0.0
+        unit: mm
+    shear_strength:
+      value: 80.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      torsion_constant:
+        value: 666666.667
+        unit: mm**4
+        rel_tol: 1.0e-06
+      largest_stress:
+        value: 50.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.625
+        unit: '1'
+        rel_tol: 1.0e-06
+      web_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+- id: A-3605-V2
+  title: Two equal cells
+  kind: hand_calculation
+  source: 'The common wall carries nothing: the same as one cell of twice the area.'
+  inputs:
+    torque:
+      value: 1.0
+      unit: kN*m
+    cells:
+    - area:
+        value: 2500.0
+        unit: mm**2
+      outer_length:
+        value: 150.0
+        unit: mm
+      outer_thickness:
+        value: 2.0
+        unit: mm
+      web_length:
+        value: 50.0
+        unit: mm
+      web_thickness:
+        value: 3.0
+        unit: mm
+    - area:
+        value: 2500.0
+        unit: mm**2
+      outer_length:
+        value: 150.0
+        unit: mm
+      outer_thickness:
+        value: 2.0
+        unit: mm
+      web_length:
+        value: 0.0
+        unit: mm
+      web_thickness:
+        value: 0.0
+        unit: mm
+  expect:
+    no_warnings: true
+    results:
+      torsion_constant:
+        value: 666666.667
+        unit: mm**4
+        rel_tol: 1.0e-06
+      outer_stress:
+        value: 50.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      web_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+- id: A-3605-V3
+  title: Three different cells
+  kind: cross_check
+  source: Three equations solved as a matrix.
+  inputs:
+    torque:
+      value: 2.0
+      unit: kN*m
+    cells:
+    - area:
+        value: 4000.0
+        unit: mm**2
+      outer_length:
+        value: 180.0
+        unit: mm
+      outer_thickness:
+        value: 3.0
+        unit: mm
+      web_length:
+        value: 50.0
+        unit: mm
+      web_thickness:
+        value: 2.0
+        unit: mm
+    - area:
+        value: 2500.0
+        unit: mm**2
+      outer_length:
+        value: 100.0
+        unit: mm
+      outer_thickness:
+        value: 2.5
+        unit: mm
+      web_length:
+        value: 40.0
+        unit: mm
+      web_thickness:
+        value: 2.0
+        unit: mm
+    - area:
+        value: 1200.0
+        unit: mm**2
+      outer_length:
+        value: 110.0
+        unit: mm
+      outer_thickness:
+        value: 2.0
+        unit: mm
+      web_length:
+        value: 0.0
+        unit: mm
+      web_thickness:
+        value: 0.0
+        unit: mm
+  expect:
+    no_warnings: true
+    results:
+      torsion_constant:
+        value: 1713212.58
+        unit: mm**4
+        rel_tol: 1.0e-06
+      outer_stress:
+        value: 51.6136548
+        unit: MPa
+        rel_tol: 1.0e-06
+      web_stress:
+        value: 28.6341576
+        unit: MPa
+        rel_tol: 1.0e-06
+      largest_flow:
+        value: 147.823918
+        unit: N/mm
+        rel_tol: 1.0e-06
+      twist:
+        value: 2.47729433
+        unit: deg/m
+        rel_tol: 1.0e-06
+- id: A-3605-B1
+  title: Very thin wall between two cells
+  kind: boundary
+  source: With a wall of 0.001 mm the two cells act nearly as one of 7000 mm² with a wall sum of 160.
+  inputs:
+    torque:
+      value: 1.0
+      unit: kN*m
+    cells:
+    - area:
+        value: 5000.0
+        unit: mm**2
+      outer_length:
+        value: 200.0
+        unit: mm
+      outer_thickness:
+        value: 2.0
+        unit: mm
+      web_length:
+        value: 50.0
+        unit: mm
+      web_thickness:
+        value: 0.001
+        unit: mm
+    - area:
+        value: 2000.0
+        unit: mm**2
+      outer_length:
+        value: 120.0
+        unit: mm
+      outer_thickness:
+        value: 2.0
+        unit: mm
+      web_length:
+        value: 0.0
+        unit: mm
+      web_thickness:
+        value: 0.0
+        unit: mm
+  expect:
+    no_warnings: true
+    results:
+      torsion_constant:
+        value: 1225000.0
+        unit: mm**4
+        rel_tol: 0.002
+- id: A-3605-R1
+  title: Last cell with a wall to the next
+  kind: reject
+  source: There is no next cell.
+  inputs:
+    torque:
+      value: 1.0
+      unit: kN*m
+    cells:
+    - area:
+        value: 5000.0
+        unit: mm**2
+      outer_length:
+        value: 300.0
+        unit: mm
+      outer_thickness:
+        value: 2.0
+        unit: mm
+      web_length:
+        value: 50.0
+        unit: mm
+      web_thickness:
+        value: 2.0
+        unit: mm
+  expect_error: invalid_value

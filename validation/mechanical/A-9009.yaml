@@ -1,0 +1,202 @@
+calculation: mechanical/A-9009
+cases:
+- id: A-9009-V1
+  title: House roof with seams at 450 mm
+  kind: hand_calculation
+  source: 0.024 in = 0.6096 mm. 6000/304.8 = 19.7, so 21 cleats; 6000/3048 gives 2 sheets.
+  inputs:
+    building: residential
+    slope:
+      value: 0.5
+      unit: '1'
+    seam_spacing:
+      value: 450.0
+      unit: mm
+    thickness:
+      value: 0.7
+      unit: mm
+    run_length:
+      value: 6000.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      least_thickness:
+        value: 0.6096
+        unit: mm
+        rel_tol: 1.0e-06
+      pan_width:
+        value: 446.825
+        unit: mm
+        rel_tol: 1.0e-06
+      cleats_per_seam:
+        value: 21.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      sheets_per_run:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      sliding_cleats:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      sealed_cross_seams:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      utilization:
+        value: 0.870857143
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9009-V2
+  title: House roof with wide pans, flatter
+  kind: hand_calculation
+  source: Above 508 mm the sheet must be 0.032 in = 0.8128 mm; slope 4 in 12 needs sealed cross seams.
+  inputs:
+    building: residential
+    slope:
+      value: 0.333333333333
+      unit: '1'
+    seam_spacing:
+      value: 600.0
+      unit: mm
+    thickness:
+      value: 0.8128
+      unit: mm
+    run_length:
+      value: 6000.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      least_thickness:
+        value: 0.8128
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      sealed_cross_seams:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9009-V3
+  title: Office roof, long run and thin sheet
+  kind: hand_calculation
+  source: Other buildings need 0.032 in; 12 m is above 9.144 m.
+  inputs:
+    building: other
+    slope:
+      value: 0.5
+      unit: '1'
+    seam_spacing:
+      value: 450.0
+      unit: mm
+    thickness:
+      value: 0.7
+      unit: mm
+    run_length:
+      value: 12000.0
+      unit: mm
+  expect:
+    warnings:
+    - limit_exceeded
+    - sliding_cleats
+    results:
+      least_thickness:
+        value: 0.8128
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.16114286
+        unit: '1'
+        rel_tol: 1.0e-06
+      sliding_cleats:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      sheets_per_run:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9009-B1
+  title: All limits of the narrow pan
+  kind: boundary
+  source: 20 in, 30 ft and 3 in 12 are just allowed; 30 ft are 30 spaces of 12 in and three sheets of 10 ft.
+  inputs:
+    building: residential
+    slope:
+      value: 0.25
+      unit: '1'
+    seam_spacing:
+      value: 508.0
+      unit: mm
+    thickness:
+      value: 0.6096
+      unit: mm
+    run_length:
+      value: 9144.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      least_thickness:
+        value: 0.6096
+        unit: mm
+        rel_tol: 1.0e-06
+      cleats_per_seam:
+        value: 31.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      sheets_per_run:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      sliding_cleats:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      sealed_cross_seams:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9009-R1
+  title: Roof too flat
+  kind: reject
+  source: 2 in 12.
+  inputs:
+    building: residential
+    slope:
+      value: 0.166666666667
+      unit: '1'
+    seam_spacing:
+      value: 450.0
+      unit: mm
+    thickness:
+      value: 0.7
+      unit: mm
+    run_length:
+      value: 6000.0
+      unit: mm
+  expect_error: out_of_scope
+- id: A-9009-R2
+  title: Pans too wide
+  kind: reject
+  source: 700 mm is above 26 in.
+  inputs:
+    building: residential
+    slope:
+      value: 0.5
+      unit: '1'
+    seam_spacing:
+      value: 700.0
+      unit: mm
+    thickness:
+      value: 1.0
+      unit: mm
+    run_length:
+      value: 6000.0
+      unit: mm
+  expect_error: out_of_scope

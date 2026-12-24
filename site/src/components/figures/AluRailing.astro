@@ -1,0 +1,23 @@
+---
+/** Railing: posts and handrail. Slots: a (spacing), h (height), q (load at the top), M (moment at the base). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 282" role="img" aria-label="Left, a railing from the front with three posts and a handrail. Right, one post from the side, pushed at the top and held at its base.">
+  <Defs />
+  <rect x="20" y="220" width="270" height="16" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <rect x="24" y="56" width="262" height="12" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <rect x="40" y="68" width="10" height="152" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" /><rect x="150" y="68" width="10" height="152" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" /><rect x="260" y="68" width="10" height="152" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <path d="M50 110 H150 M160 110 H260 M50 150 H150 M160 150 H260 M50 190 H150 M160 190 H260" stroke="#9aa7ac" stroke-width="2" />
+  <rect x="340" y="220" width="100" height="16" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <rect x="385" y="68" width="10" height="152" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" /><circle cx="390" cy="61" r="8" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <path d="M390 220 Q392 130 414 62" fill="none" stroke="#b93a0a" stroke-width="2" stroke-dasharray="6 4" />
+  <line x1="330" y1="61" x2="378" y2="61" stroke="#b93a0a" stroke-width="2.6" marker-end="url(#af)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    <path d="M45 240 V262 M155 240 V262" /><line x1="47" y1="254" x2="153" y2="254" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M400 61 H440 M400 220 H440" /><line x1="432" y1="63" x2="432" y2="218" marker-start="url(#ah)" marker-end="url(#ah)" />
+  </g>
+  <g class="sym"><Sym s={l.a} x={100} y={272} anchor="middle" /><Sym s={l.h} x={426} y={150} anchor="end" /></g>
+  <g class="sym load"><Sym s={l.q} x={352} y={48} anchor="middle" /><Sym s={l.M} x={376} y={206} anchor="end" /></g>
+</svg>

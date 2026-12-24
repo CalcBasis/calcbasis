@@ -1,0 +1,385 @@
+calculation: mechanical/A-9602
+cases:
+- id: A-9602-V1
+  title: Square plate under a full even load
+  kind: published
+  source: 'Timoshenko and Woinowsky-Krieger, table 8: w = 0.00406·q·a⁴/D, m = 0.0479·q·a² for ν = 0.3; q = 0.1 MPa,
+    a = 500 mm, t = 10 mm.'
+  inputs:
+    section: sheet
+    length:
+      value: 500.0
+      unit: mm
+    width:
+      value: 500.0
+      unit: mm
+    patch_length:
+      value: 500.0
+      unit: mm
+    patch_width:
+      value: 500.0
+      unit: mm
+    wheels:
+    - x:
+        value: 250.0
+        unit: mm
+      y:
+        value: 250.0
+        unit: mm
+      load:
+        value: 25.0
+        unit: kN
+    thickness:
+      value: 10.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 3.9585
+        unit: mm
+        rel_tol: 0.002
+      moment_along:
+        value: 1.1975
+        unit: kN*m/m
+        rel_tol: 0.002
+      moment_across:
+        value: 1.1975
+        unit: kN*m/m
+        rel_tol: 0.002
+- id: A-9602-V2
+  title: Wheel on a sheet between two webs
+  kind: cross_check
+  source: Single series along x with finite differences on 1200 steps across.
+  inputs:
+    section: sheet
+    length:
+      value: 1200.0
+      unit: mm
+    width:
+      value: 300.0
+      unit: mm
+    patch_length:
+      value: 200.0
+      unit: mm
+    patch_width:
+      value: 100.0
+      unit: mm
+    wheels:
+    - x:
+        value: 600.0
+        unit: mm
+      y:
+        value: 150.0
+        unit: mm
+      load:
+        value: 10.0
+        unit: kN
+    thickness:
+      value: 10.0
+      unit: mm
+    design_strength:
+      value: 200.0
+      unit: MPa
+    deflection_limit:
+      value: 3.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 1.95231301
+        unit: mm
+        rel_tol: 0.0001
+      moment_along:
+        value: 1.01294501
+        unit: kN*m/m
+        rel_tol: 0.002
+      moment_across:
+        value: 1.71309846
+        unit: kN*m/m
+        rel_tol: 0.002
+      stress_across:
+        value: 102.785907
+        unit: MPa
+        rel_tol: 0.002
+      utilization:
+        value: 0.650771004
+        unit: '1'
+        rel_tol: 0.002
+- id: A-9602-V3
+  title: Axle with two wheels on a hollow panel
+  kind: cross_check
+  source: The same check for an orthotropic panel; both wheels lie symmetrically, so the values under one of them
+    count.
+  inputs:
+    section: panel
+    length:
+      value: 3000.0
+      unit: mm
+    width:
+      value: 2400.0
+      unit: mm
+    patch_length:
+      value: 400.0
+      unit: mm
+    patch_width:
+      value: 300.0
+      unit: mm
+    wheels:
+    - x:
+        value: 1500.0
+        unit: mm
+      y:
+        value: 900.0
+        unit: mm
+      load:
+        value: 50.0
+        unit: kN
+    - x:
+        value: 1500.0
+        unit: mm
+      y:
+        value: 1500.0
+        unit: mm
+      load:
+        value: 50.0
+        unit: kN
+    stiffness_along:
+      value: 1900.0
+      unit: kN*m
+    stiffness_across:
+      value: 400.0
+      unit: kN*m
+    stiffness_twist:
+      value: 1300.0
+      unit: kN*m
+    modulus_along:
+      value: 520.0
+      unit: mm**3/mm
+    modulus_across:
+      value: 480.0
+      unit: mm**3/mm
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 5.9391661
+        unit: mm
+        rel_tol: 0.0001
+      moment_along:
+        value: 18.9359661
+        unit: kN*m/m
+        rel_tol: 0.002
+      moment_across:
+        value: 5.75589671
+        unit: kN*m/m
+        rel_tol: 0.002
+      stress_along:
+        value: 36.4153194
+        unit: MPa
+        rel_tol: 0.002
+- id: A-9602-V4
+  title: Impact and continuity factors
+  kind: cross_check
+  source: As V3 with 1.3 on the load and 0.8 on the moments.
+  inputs:
+    section: panel
+    length:
+      value: 3000.0
+      unit: mm
+    width:
+      value: 2400.0
+      unit: mm
+    patch_length:
+      value: 400.0
+      unit: mm
+    patch_width:
+      value: 300.0
+      unit: mm
+    wheels:
+    - x:
+        value: 1500.0
+        unit: mm
+      y:
+        value: 900.0
+        unit: mm
+      load:
+        value: 50.0
+        unit: kN
+    - x:
+        value: 1500.0
+        unit: mm
+      y:
+        value: 1500.0
+        unit: mm
+      load:
+        value: 50.0
+        unit: kN
+    impact_factor:
+      value: 1.3
+      unit: '1'
+    continuity_factor:
+      value: 0.8
+      unit: '1'
+    stiffness_along:
+      value: 1900.0
+      unit: kN*m
+    stiffness_across:
+      value: 400.0
+      unit: kN*m
+    stiffness_twist:
+      value: 1300.0
+      unit: kN*m
+    modulus_along:
+      value: 520.0
+      unit: mm**3/mm
+    modulus_across:
+      value: 480.0
+      unit: mm**3/mm
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 7.72091593
+        unit: mm
+        rel_tol: 0.0001
+      moment_along:
+        value: 19.6934048
+        unit: kN*m/m
+        rel_tol: 0.002
+- id: A-9602-B1
+  title: Wheel at the edge of the plate
+  kind: boundary
+  source: 'No load at all on the wheel: all values are zero.'
+  inputs:
+    section: sheet
+    length:
+      value: 1200.0
+      unit: mm
+    width:
+      value: 300.0
+      unit: mm
+    patch_length:
+      value: 200.0
+      unit: mm
+    patch_width:
+      value: 100.0
+      unit: mm
+    wheels:
+    - x:
+        value: 100.0
+        unit: mm
+      y:
+        value: 50.0
+        unit: mm
+      load:
+        value: 0.0
+        unit: kN
+    thickness:
+      value: 10.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      moment_across:
+        value: 0.0
+        unit: kN*m/m
+        abs_tol: 1.0e-09
+- id: A-9602-R1
+  title: Patch beyond the edge
+  kind: reject
+  source: Middle 40 mm from the edge with a patch 100 mm wide.
+  inputs:
+    section: sheet
+    length:
+      value: 1200.0
+      unit: mm
+    width:
+      value: 300.0
+      unit: mm
+    patch_length:
+      value: 200.0
+      unit: mm
+    patch_width:
+      value: 100.0
+      unit: mm
+    wheels:
+    - x:
+        value: 600.0
+        unit: mm
+      y:
+        value: 40.0
+        unit: mm
+      load:
+        value: 20.0
+        unit: kN
+    thickness:
+      value: 10.0
+      unit: mm
+  expect_error: invalid_value
+- id: A-9602-R2
+  title: Very small patch
+  kind: reject
+  source: 10 mm on a side of 1200 mm.
+  inputs:
+    section: sheet
+    length:
+      value: 1200.0
+      unit: mm
+    width:
+      value: 300.0
+      unit: mm
+    patch_length:
+      value: 10.0
+      unit: mm
+    patch_width:
+      value: 100.0
+      unit: mm
+    wheels:
+    - x:
+        value: 600.0
+        unit: mm
+      y:
+        value: 150.0
+        unit: mm
+      load:
+        value: 20.0
+        unit: kN
+    thickness:
+      value: 10.0
+      unit: mm
+  expect_error: out_of_scope
+- id: A-9602-R3
+  title: Panel without stiffnesses
+  kind: reject
+  source: They are missing.
+  inputs:
+    section: panel
+    length:
+      value: 1200.0
+      unit: mm
+    width:
+      value: 300.0
+      unit: mm
+    patch_length:
+      value: 200.0
+      unit: mm
+    patch_width:
+      value: 100.0
+      unit: mm
+    wheels:
+    - x:
+        value: 600.0
+        unit: mm
+      y:
+        value: 150.0
+        unit: mm
+      load:
+        value: 20.0
+        unit: kN
+  expect_error: missing_input
