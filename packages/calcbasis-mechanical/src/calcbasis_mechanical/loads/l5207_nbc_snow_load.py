@@ -379,7 +379,7 @@ register(
             "With the reduction for steps of 5 m and more, C_a0 stays limited by β γ h / (C_b C_w S_s) too.",
         ),
         limitations=(
-            "Drifts at corners and roof projections, sliding snow, valleys, curved roofs and solar panels are not included.",
+            "Roof projections (mechanical/L-5212), curved roofs (L-5213), valleys (L-5214), sliding snow (L-5215) and solar panels (L-5216) are separate calculations.",
             "The rain load of 4.1.6.4 has to be compared separately.",
             "The place values S_s, S_r, T_ws and V_ws are not included; the 1-in-50-year values of older editions are lower and need other load factors.",
         ),
@@ -391,10 +391,11 @@ register(
         ),
         related=(
             "mechanical/L-5211",
-            "mechanical/L-5002",
-            "mechanical/L-5010",
-            "mechanical/L-5102",
-            "mechanical/L-5107",
+            "mechanical/L-5212",
+            "mechanical/L-5213",
+            "mechanical/L-5214",
+            "mechanical/L-5215",
+            "mechanical/L-5216",
         ),
         formula=_formula,
     )
