@@ -6,6 +6,81 @@ kinds. The history is published in catalog.json and CHANGELOG.md.
 """
 
 CATALOG_CHANGES = {
+    "mechanical/H-1001": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-1002": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-1003": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-1004": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-1005": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-1006": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-1007": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-1101": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-1102": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-1103": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-1105": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-1301": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-1302": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-1303": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-1306": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-7001": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-7002": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-7003": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-7005": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-7006": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-7101": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-7102": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-7301": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-7302": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-7303": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
     "mechanical/K-7105": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
     ],
@@ -81,80 +156,6 @@ CATALOG_CHANGES = {
     "mechanical/L-8304": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
     ],
-    "mechanical/H-1001": [
-        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
-    ],
-    "mechanical/H-1002": [
-        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
-    ],
-    "mechanical/H-1003": [
-        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
-    ],
-    "mechanical/H-1004": [
-        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
-    ],
-    "mechanical/H-1005": [
-        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
-    ],
-    "mechanical/H-1006": [
-        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
-    ],
-    "mechanical/H-1007": [
-        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
-    ],
-    "mechanical/H-1101": [
-        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
-    ],
-    "mechanical/H-1102": [
-        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
-    ],
-    "mechanical/H-1103": [
-        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
-    ],
-    "mechanical/H-1105": [
-        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
-    ],
-    "mechanical/H-1301": [
-        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
-    ],
-    "mechanical/H-1302": [
-        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
-    ],
-    "mechanical/H-1303": [
-        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
-    ],
-    "mechanical/H-1306": [
-        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
-    ],
-    "mechanical/H-7001": [
-        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
-    ],
-    "mechanical/H-7002": [
-        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
-    ],
-    "mechanical/H-7003": [
-        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
-    ],
-    "mechanical/H-7005": [
-        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
-    ],
-    "mechanical/H-7006": [
-        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
-    ],
-    "mechanical/H-7101": [
-        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
-    ],
-    "mechanical/H-7102": [
-        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
-    ],
-    "mechanical/H-7301": [
-        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
-    ],
-    "mechanical/H-7302": [
-        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
-    ],
-    "mechanical/H-7303": [
-        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
     "mechanical/K-7204": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
     ],
