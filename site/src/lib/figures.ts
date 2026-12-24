@@ -13,7 +13,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'i-section' | 'box-section' | 'column-buckling' | 'beam-ltb' | 'alu-haz' | 'alu-plates' | 'alu-plate-stress' | 'alu-channel' | 'alu-load-height' | 'alu-weld-section' | 'alu-ribs' | 'alu-truss-lengths' | 'alu-panel' | 'alu-clip' | 'alu-curve' | 'alu-web-load' | 'alu-sn' | 'alu-hot-strength' | 'alu-fire-heating' | 'alu-fire-section' | 'alu-sheet-screw' | 'alu-stagger' | 'alu-built-up' | 'alu-shear-lag' | 'alu-girder' | 'alu-rib-plate' | 'alu-pin' | 'alu-close-parts' | 'alu-walkway' | 'alu-rib-shear' | 'alu-hollow-deck' | 'alu-corrugated' | 'alu-hybrid-joint' | 'alu-joint-curves' | 'alu-wheel-patch' | 'alu-ladder' | 'alu-grating' | 'alu-hollow-rivet' | 'alu-fire-void' | 'alu-contact' | 'alu-embedded' | 'alu-seam-roof' | 'alu-diaphragm' | 'alu-stepped-shell' | 'alu-cone' | 'alu-vessel-end' | 'alu-bimetal' | 'alu-extrusion' | 'alu-cells' | 'alu-plate-pressure' | 'alu-dome' | 'alu-truss-types' | 'alu-sleeve' | 'alu-thermal-break' | 'alu-form-panel' | 'alu-form-corner' | 'alu-waler' | 'alu-form-stability' | 'alu-shell' | 'alu-mullion' | 'alu-transom' | 'alu-spans' | 'alu-railing' | 'alu-roof-move' | 'alu-folded-flange'
   | 'con-span-bars' | 'con-equivalent-column' | 'con-chord-floor' | 'con-boundary-wall' | 'con-joint-pull' | 'con-standard-hooks' | 'con-tension-area' | 'con-weak-floor' | 'con-fibre-crack' | 'con-fibre-cube' | 'con-load-test' | 'con-old-storey' | 'con-shear-keys' | 'con-sleeve-row' | 'con-tendon-column' | 'con-tendon-joint' | 'con-rocking-joint' | 'con-tower-section' | 'con-warm-wall' | 'con-pipe-rack' | 'con-dome-load' | 'con-external-tee' | 'con-mesh-lap' | 'con-flat-moments' | 'con-flat-frame' | 'con-load-width' | 'con-stud-rings' | 'con-twist-strip' | 'con-long-building' | 'con-prestress-end' | 'con-cut-bars' | 'con-headed-bar' | 'con-age-steps' | 'con-facade-panel' | 'con-box-frame' | 'con-core-batch' | 'con-void-slab' | 'con-tube-panel' | 'con-tube-bending' | 'con-void-panel' | 'con-shaped-column' | 'con-shaped-shear' | 'con-shaped-kinds' | 'con-shaped-joint' | 'con-silo-wall' | 'con-cone-hopper' | 'con-silo' | 'con-dome' | 'con-ribbed-shell' | 'con-ring-columns' | 'con-lost-column' | 'con-removed-column' | 'con-wall-brace' | 'con-jacketed-beam' | 'con-angle-column' | 'con-glued-bar' | 'con-external-tendon' | 'con-wrapped-column' | 'con-top-sway' | 'con-performance' | 'con-tower-tips' | 'con-shored-floors' | 'con-storey-frame' | 'con-frame-drift' | 'con-yield-fan' | 'con-hillerborg-strips' | 'con-stepped-bent' | 'con-hollow-core' | 'con-ribbed-slab' | 'con-fire-zones' | 'con-fire-moments' | 'con-near-load' | 'con-beam-cross' | 'con-crack-points' | 'con-bar-ends' | 'con-fatigue-curve' | 'con-head-punching' | 'con-braced-building' | 'con-half-joint' | 'con-strut-tie-beam' | 'con-staggered-laps' | 'con-bar-bend' | 'con-bearing-length' | 'con-tee-fatigue' | 'con-stair-beams' | 'con-folded-stair' | 'con-slab-opening' | 'con-floor-shares' | 'con-i-column' | 'con-lap-bundle' | 'con-bent-anchors' | 'con-batch-tension' | 'con-curved-tendon' | 'con-least-steel' | 'con-web-stress' | 'con-transfer-floor' | 'con-floor-beam' | 'con-transfer-column' | 'con-short-legs' | 'con-coupled-walls' | 'con-flat-slab-walls' | 'con-core-frame' | 'con-transfer-beam' | 'con-transfer-ratio' | 'con-flat-beam-joint' | 'con-hidden-beam' | 'con-cantilever-bars' | 'con-bar-cut-off' | 'con-deep-mesh' | 'con-deep-hangers' | 'con-flat-beam' | 'con-canopy-beam' | 'con-edge-top-bars' | 'con-web-bars' | 'con-two-way-shear' | 'con-wall-bending' | 'con-lowered-moments' | 'con-diagonal-bars' | 'con-wall-hole' | 'con-falling-curve' | 'con-confined-core' | 'con-strain-parts' | 'con-held-shrinkage' | 'con-outer-cover' | 'con-chloride-depth' | 'con-floor-shortens' | 'con-ring-section' | 'con-bent-up-bars' | 'con-kinked-beam' | 'con-box-torsion' | 'con-workshop-bent' | 'con-prestress-tee' | 'con-prestress-tee-height' | 'con-fire-column' | 'con-hot-factors' | 'con-hot-heat' | 'con-isotherm' | 'con-tank-crack' | 'con-restrained-wall' | 'con-mix-parts' | 'con-mix-aggregate' | 'con-cube-results' | 'con-enlarged-beam' | 'con-jacketed-column' | 'con-glued-plate' | 'con-fibre-beam' | 'con-fibre-strips' | 'con-round-tank' | 'con-flat-tank-wall' | 'con-formwork-ties' | 'con-shoring-post' | 'con-drift-limit' | 'con-tall-weight' | 'con-soft-storey' | 'con-weak-storey' | 'con-tower-twist' | 'con-tower-base' | 'con-topped-beam' | 'con-topping-joint' | 'con-mould-lift' | 'con-lift-points' | 'con-handling-stress' | 'con-slab-bar-spacing' | 'con-two-way-slab' | 'con-flat-slab-strips' | 'con-punching-perimeter-en' | 'con-punching-links' | 'con-integrity-bars' | 'con-grid-beams' | 'con-stair-slab' | 'con-cantilever-slab' | 'con-prestress-bending' | 'con-unbonded-beam' | 'con-prestress-shear' | 'con-anchor-spiral' | 'con-end-splitting' | 'con-net-stress' | 'con-prestress-crack' | 'con-camber' | 'con-tendon-count' | 'con-tendon-jack' | 'con-slip-line' | 'con-duct-friction' | 'con-loss-time' | 'con-shortening' | 'con-loss-stack' | 'con-tendon-stretch' | 'con-tendon-profile' | 'con-transfer' | 'con-secondary-moment' | 'con-prestress-section' | 'con-lifting' | 'con-span-moments' | 'con-flat-strips' | 'con-mean-curve' | 'con-design-curves' | 'con-strength-age' | 'con-creep' | 'con-shrinkage' | 'con-floor-ties' | 'con-lean-column' | 'con-biaxial' | 'con-flange-shear' | 'con-tension-shift' | 'con-cracked-section' | 'con-span-depth' | 'con-corbel-strut' | 'con-node-kinds' | 'con-bottle-strut' | 'con-bond-length' | 'con-interface' | 'con-joint' | 'con-joint-plan' | 'con-joint-ties' | 'con-joint-bars' | 'con-corbel' | 'con-lap-zone' | 'con-bar-row' | 'con-bar-swap' | 'con-wall-section' | 'con-wall-shear' | 'con-wall-joint' | 'con-wall-buckle' | 'con-wall-zone' | 'con-wall-ends' | 'con-wall-bars' | 'con-coupling-beam' | 'con-wall-openings' | 'con-dual-system' | 'con-wall-plan' | 'con-tied-column' | 'con-spiral-column' | 'con-column-length' | 'con-column-area' | 'con-column-bow' | 'con-storey-sway' | 'con-eccentric' | 'con-force-moment' | 'con-tension-member' | 'con-column-shear' | 'con-frame-joint' | 'con-quake-column' | 'con-dense-ties' | 'con-stress-curve' | 'con-redistribution' | 'con-deep-beam' | 'con-floor-swing' | 'con-quake-beam' | 'con-dense-stirrups' | 'con-slab-ways' | 'con-slab-bars' | 'con-yield-lines' | 'con-slab-share' | 'con-column-head' | 'con-punching' | 'con-punch-moment'
   | 'con-tee-slab' | 'con-tee-stress' | 'con-strains' | 'con-bar-gaps' | 'con-side-bars' | 'con-web-crush' | 'con-stirrups' | 'con-hanger' | 'con-torsion-parts' | 'con-torsion-cage' | 'con-torsion-bars' | 'con-crack-width' | 'con-stiffness' | 'con-deflection'
-  | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'con-bar-curve' | 'con-bond-slip' | 'con-stress-envelope' | 'con-haunched-beam' | 'con-column-torsion' | 'con-two-way-pull' | 'tank-level' | 'tank-shapes' | 'tank-courses' | 'tank-stress' | 'tank-bottom-edge' | 'tank-shell-load' | 'tank-roof' | 'tank-girder' | 'tank-wind' | 'tank-bottom-plates' | 'tank-rolling-ladder' | 'tank-strap' | 'tank-dike' | 'tank-gap' | 'tank-horizontal' | 'tank-buried' | 'tank-small-vertical' | 'tank-sphere' | 'tank-proportions' | 'tank-hot-corner' | 'tank-bleeder' | 'tank-cold' | 'tank-breathing' | 'tank-floating-losses' | 'vapour-pressure-curve' | 'tank-sun' | 'silo-hopper' | 'tank-plates' | 'tank-volume' | 'tank-roof-loads' | 'tank-ringwall' | 'tank-level-survey' | 'tank-footing' | 'tank-walkway' | 'silo-pressure' | 'tank-alarms' | 'tank-holding-time' | 'tank-nozzle-move' | 'tank-water-test' | 'tank-rafter-load' | 'tank-girder-ring' | 'tank-roof-column' | 'tank-wall-panel' | 'tank-lift' | 'tank-opening' | 'tank-opening-gaps' | 'tank-rafters' | 'tank-floating-roof' | 'tank-roof-drain' | 'tank-roof-legs' | 'tank-internal-roof' | 'tank-vents' | 'tank-corroded-area' | 'tank-thickness-time' | 'tank-bottom-corrosion' | 'tank-fracture-curve' | 'tank-repair' | 'tank-hot-tap' | 'tank-shape-errors' | 'tank-pressure' | 'tank-roof-joint' | 'tank-flood' | 'tank-ring-section' | 'tank-spectrum' | 'tank-seismic' | 'tank-slosh' | 'tank-dynamic-hoop' | 'tank-uplift' | 'tank-buckle' | 'tank-anchor' | 'tank-slide' | 'flat-cover' | 'exchanger-temps'
+  | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'con-wall-transfer' | 'con-truss-plank' | 'con-rib-plank' | 'con-key-joint' | 'con-panel-beam' | 'con-replaced-zone' | 'con-prop-beam' | 'con-rope-mesh' | 'con-strut-column' | 'con-plate-column' | 'con-tensioned-plate' | 'con-wire-wrap' | 'con-steel-cage' | 'con-bar-curve' | 'con-bond-slip' | 'con-stress-envelope' | 'con-haunched-beam' | 'con-column-torsion' | 'con-two-way-pull' | 'tank-level' | 'tank-shapes' | 'tank-courses' | 'tank-stress' | 'tank-bottom-edge' | 'tank-shell-load' | 'tank-roof' | 'tank-girder' | 'tank-wind' | 'tank-bottom-plates' | 'tank-rolling-ladder' | 'tank-strap' | 'tank-dike' | 'tank-gap' | 'tank-horizontal' | 'tank-buried' | 'tank-small-vertical' | 'tank-sphere' | 'tank-proportions' | 'tank-hot-corner' | 'tank-bleeder' | 'tank-cold' | 'tank-breathing' | 'tank-floating-losses' | 'vapour-pressure-curve' | 'tank-sun' | 'silo-hopper' | 'tank-plates' | 'tank-volume' | 'tank-roof-loads' | 'tank-ringwall' | 'tank-level-survey' | 'tank-footing' | 'tank-walkway' | 'silo-pressure' | 'tank-alarms' | 'tank-holding-time' | 'tank-nozzle-move' | 'tank-water-test' | 'tank-rafter-load' | 'tank-girder-ring' | 'tank-roof-column' | 'tank-wall-panel' | 'tank-lift' | 'tank-opening' | 'tank-opening-gaps' | 'tank-rafters' | 'tank-floating-roof' | 'tank-roof-drain' | 'tank-roof-legs' | 'tank-internal-roof' | 'tank-vents' | 'tank-corroded-area' | 'tank-thickness-time' | 'tank-bottom-corrosion' | 'tank-fracture-curve' | 'tank-repair' | 'tank-hot-tap' | 'tank-shape-errors' | 'tank-pressure' | 'tank-roof-joint' | 'tank-flood' | 'tank-ring-section' | 'tank-spectrum' | 'tank-seismic' | 'tank-slosh' | 'tank-dynamic-hoop' | 'tank-uplift' | 'tank-buckle' | 'tank-anchor' | 'tank-slide' | 'flat-cover' | 'exchanger-temps'
   | 'tower-ring' | 'antenna-tower-legs' | 'tower-pier' | 'solar-support' | 'water-behind-wall' | 'u-trench' | 'anchor-pockets' | 'cave-below-footing' | 'sump-in-raft' | 'layered-soil-stress' | 'liquefaction-settlement' | 'settlement-forecast' | 'hot-chimney-base' | 'shell-footing' | 'box-wall-opening' | 'floor-joints' | 'movement-joints' | 'turbine-forces' | 'turbine-frame-sizes' | 'hillside-wall' | 'growing-building-piles' | 'cone-wave-test' | 'cracked-rock-footing' | 'composite-pile' | 'small-piles' | 'uplift-h-pile' | 'frozen-pile' | 'scour-pile' | 'spreading-ground' | 'press-block' | 'wave-trench' | 'pile-vibration' | 'tower-surface-base' | 'motor-frames' | 'two-machine-slab' | 'crusher-walls' | 'mill-foundation' | 'shaking-table' | 'load-cell-test' | 'displacement-pile' | 'pile-on-rock' | 'thaw-footing' | 'vented-footing'
   | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'crane-spectrum' | 'crane-skew' | 'crane-buffer' | 'crane-hook-wind' | 'crane-wind-girders' | 'crane-tower' | 'crane-box' | 'crane-deflection' | 'crane-wheel-loads' | 'crane-outriggers' | 'crane-pad' | 'crane-tipping' | 'crane-mobile' | 'crane-drift' | 'tank-level' | 'tank-shapes' | 'tank-courses' | 'tank-stress' | 'tank-bottom-edge' | 'tank-shell-load' | 'tank-roof' | 'tank-girder' | 'tank-wind' | 'tank-bottom-plates' | 'tank-rolling-ladder' | 'tank-strap' | 'tank-dike' | 'tank-gap' | 'tank-horizontal' | 'tank-buried' | 'tank-small-vertical' | 'tank-sphere' | 'tank-proportions' | 'tank-hot-corner' | 'tank-bleeder' | 'tank-cold' | 'silo-hopper' | 'tank-plates' | 'tank-volume' | 'tank-roof-loads' | 'tank-ringwall' | 'tank-level-survey' | 'tank-footing' | 'tank-walkway' | 'silo-pressure' | 'tank-alarms' | 'tank-holding-time' | 'tank-nozzle-move' | 'tank-water-test' | 'tank-rafter-load' | 'tank-girder-ring' | 'tank-roof-column' | 'tank-wall-panel' | 'tank-lift' | 'tank-opening' | 'tank-opening-gaps' | 'tank-rafters' | 'tank-floating-roof' | 'tank-roof-drain' | 'tank-roof-legs' | 'tank-internal-roof' | 'tank-vents' | 'tank-corroded-area' | 'tank-thickness-time' | 'tank-bottom-corrosion' | 'tank-fracture-curve' | 'tank-repair' | 'tank-hot-tap' | 'tank-shape-errors' | 'tank-pressure' | 'tank-roof-joint' | 'tank-flood' | 'tank-ring-section' | 'tank-spectrum' | 'tank-seismic' | 'tank-slosh' | 'tank-dynamic-hoop' | 'tank-uplift' | 'tank-buckle' | 'tank-anchor' | 'tank-slide' | 'flat-cover' | 'exchanger-temps'
   | 'i-section' | 'box-section' | 'column-buckling' | 'beam-ltb'
@@ -9227,6 +9227,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { D1: 'Δ_1', D2: 'Δ_2', H1: 'H_1', H2: 'H_2' },
     caption: 'Each part is fixed at its foot and loaded at its top. The sway over the height tells how soft it is.',
   },
+  'mechanical/R-5406': {
+    figure: 'con-wall-transfer', title: 'Wall on a transfer beam',
+    labels: { ln: 'l_n', hc: 'h_c', z: 'l_z', s1: 'σ_01', s2: 'σ_02', sx: 'σ_x', A1: 'A_s', A2: 'A_sw', A3: 'A_sh' },
+    caption: 'The load of the wall flows to the columns like in an arch. So the wall is pushed hardest above the columns and pulled along the beam.',
+  },
   'mechanical/R-5501': {
     figure: 'con-wall-buckle', title: 'Wall between two floors',
     labels: { q: 'N_Ed', h: 'l_w', t: 'h_w' },
@@ -9597,6 +9602,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { bf: 'b\'_f', b: 'b', h: 'h', h0: 'h_0', x: 'x', Ap: 'A_p', As: 'A_s', ap: 'a_p' },
     caption: 'The tendon lies outside the concrete and moves freely along the beam, so its stress grows only a little before the beam fails.',
   },
+  'mechanical/R-7404': {
+    figure: 'con-prestress-bending', title: 'Section at its bending strength',
+    labels: { b: 'b', h: 'h', x: 'x', A: 'A_fp', M: 'M_u' },
+    caption: 'The fibre tendons do not yield. Either the concrete crushes first or the tendon breaks first.',
+  },
   'mechanical/R-7405': {
     figure: 'con-long-building', title: 'Long floor on columns that wants to shorten',
     labels: { L: 'L', dL: 'Δ_L', st: 'σ_t', sp: 'σ_pc' },
@@ -9672,6 +9682,16 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { b: 'b', bf: 'b\'_f', h1: 'h_1', h: 'h', As: 'A_s', a: 'a_s' },
     caption: 'The precast part bends under its own weight and the wet topping. The whole section carries only what comes later.',
   },
+  'mechanical/R-8005': {
+    figure: 'con-truss-plank', title: 'Plank with lattice girders on props, and its section',
+    labels: { l: 'l', c: 'c', w: 'w', b: 'b', h1: 'h_1', hg: 'h_g', dt: 'd_t', As: 'A_s' },
+    caption: 'The girder makes the thin plank stiff until the topping is hard. Its top chord is pushed and could buckle.',
+  },
+  'mechanical/R-8006': {
+    figure: 'con-rib-plank', title: 'Plank with a rib and its topping',
+    labels: { b: 'b', h: 'h', hp: 'h_p', hr: 'h_r', br: 'b_r', Np: 'N_p', ap: 'a_p' },
+    caption: 'The plank with its rib carries the wet topping. When the topping is hard, the whole depth works.',
+  },
   'mechanical/R-8007': {
     figure: 'con-interface', title: 'Joint between new and old concrete',
     labels: { bi: 'b_i', as: 'A_s' },
@@ -9682,10 +9702,20 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { L: 'L', w: 'w', s: 's_k', e: 'e_k', t: 't', wb: 'w_b', bk: 'b_k' },
     caption: 'Left: the face of the member with three keys. Right: a cut through the keys. The sides slope so that the mould comes off.',
   },
+  'mechanical/R-8105': {
+    figure: 'con-key-joint', title: 'Keys at the ends of two precast beams',
+    labels: { Lj: 'L_j', Lu: 'L_u', Au: 'A_u', At: 'A_st' },
+    caption: 'The red U-shaped bars pass through the column and lap with the bent strands in the keys.',
+  },
   'mechanical/R-8203': {
     figure: 'con-facade-panel', title: 'Facade panel with its fixings, from the side and from the front',
     labels: { hp: 'h_p', y2: 'y_2', t: 't', e: 'e', Gk: 'G_k', Wk: 'W_k', V1: 'V_1', H2: 'H_2', sb: 's_b', bp: 'b_p' },
     caption: 'Left: the panel hangs in front of the floor on two bearings and is held at the top. Right: the panel from the front with a window.',
+  },
+  'mechanical/R-8206': {
+    figure: 'con-panel-beam', title: 'Panel on two walls, and its section',
+    labels: { l: 'l_0', g: 'g_k', f: 'f', b: 'b', h: 'h', h0: 'h_0', As: 'A_s' },
+    caption: 'The panel spans between two walls. The dashed line shows the sag, which grows with time.',
   },
   'mechanical/R-8301': {
     figure: 'con-mould-lift', title: 'Panel that is lifted out of its mould',
@@ -9752,10 +9782,25 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { b: 'b', b0: 'b_0', h: 'h', h1: 'h_1', a: 'a_s', a0: 'a_s0' },
     caption: 'The old column stands inside a new ring of concrete, bars and stirrups.',
   },
+  'mechanical/R-8504': {
+    figure: 'con-replaced-zone', title: 'Section with new concrete at the top, and its stresses',
+    labels: { b: 'b', h: 'h', hn: 'h_n', x: 'x_n', fc: 'f_c', f0: 'f_c0', As: 'A_s0' },
+    caption: 'The new concrete works with its own strength. Below it, the old concrete counts down to the depth of the block.',
+  },
   'mechanical/R-8505': {
     figure: 'con-angle-column', title: 'Column with steel angles on its corners',
     labels: { b: 'b', h: 'h', As: 'A_s0', Aa: 'A_a', N: 'N', l0: 'l_0' },
     caption: 'A_s0 and A_a count the bars and angles of one side. The battens tie the angles together and hold the concrete.',
+  },
+  'mechanical/R-8506': {
+    figure: 'con-prop-beam', title: 'Beam with a new prop, and its moments',
+    labels: { l: 'l_0', a: 'a', P: 'R', k: 'k', Ms: 'M_s', Mp: 'M_p' },
+    caption: 'The prop splits the span. The moment in the span falls, but over the prop the top face may be pulled.',
+  },
+  'mechanical/R-8507': {
+    figure: 'con-rope-mesh', title: 'Beam with wire ropes in a layer of mortar',
+    labels: { b: 'b', h: 'h', Ar: 'A_rw', Av: 'A_rwv', s: 's_rw', hr: 'h_rw', As: 'A_s0' },
+    caption: 'The ropes along the beam lie under it. The links run up the sides, and the mortar covers all of them.',
   },
   'mechanical/R-8508': {
     figure: 'con-glued-bar', title: 'Bars glued into old concrete',
@@ -9772,10 +9817,20 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { b: 'b', h: 'h_p', h0: 'h_0', x: 'x', Ap: 'A_p', As: 'A_s0', a: 'α' },
     caption: 'The red dots are the tendons outside the beam. They pull at the depth h_p, deeper than the old bars.',
   },
+  'mechanical/R-8603': {
+    figure: 'con-strut-column', title: 'Column with bent struts that are pulled straight',
+    labels: { N: 'N', N1: 'N_1', L: 'L', dH: 'Δ H', b: 'b', h: 'h', Ap: 'A_p' },
+    caption: 'The bent struts are longer than the straight way. Pulled straight, they press against floor and ceiling.',
+  },
   'mechanical/R-8604': {
     figure: 'con-fibre-strips', title: 'Beam with strips glued to its sides',
     labels: { V: 'V', bf: 'b_sp', sf: 's_sp', hf: 'h_sp' },
     caption: 'The steel strips cross the slanted crack and hold it together, like stirrups on the outside.',
+  },
+  'mechanical/R-8605': {
+    figure: 'con-plate-column', title: 'Column with a steel plate on its tension side',
+    labels: { N: 'N', e: 'e', ei: 'e_i', x: 'x', h0: 'h_0', h: 'h', As: 'A_s0', Asp: 'A_sp' },
+    caption: 'The force acts far outside the middle. The bars and the plate on the right are pulled together.',
   },
   'mechanical/R-8606': {
     figure: 'con-fibre-beam', title: 'Beam with a fibre sheet glued below',
@@ -9792,10 +9847,25 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { b: 'b', h: 'h', r: 'r', s: 'σ_l', bf: 'b_f', sf: 's_f', N: 'N' },
     caption: 'The sheet presses on the concrete when the concrete wants to spread. In a rectangle only the darker part is held well.',
   },
+  'mechanical/R-8609': {
+    figure: 'con-tensioned-plate', title: 'Beam with a tensioned carbon fibre plate',
+    labels: { l: 'l', sc: 'σ_con', M: 'M', b: 'b', h: 'h', bf: 'b_f', As: 'A_s0' },
+    caption: 'The plate is stretched and clamped at both ends, so it works before the new load comes.',
+  },
+  'mechanical/R-8610': {
+    figure: 'con-wire-wrap', title: 'Column with wire wound around it',
+    labels: { s: 's_s', b: 'b', h: 'h', r: 'r', A: 'A_cor', d: 'd_w' },
+    caption: 'The wire runs over an extra bar at each rounded corner. It holds the concrete inside like close stirrups.',
+  },
   'mechanical/R-8702': {
     figure: 'con-old-storey', title: 'Storey of a frame that is pushed sideways',
     labels: { Ve: 'V_e', Hn: 'H_n', N: 'N', Vc: 'V_cy', Vm: 'V_my', h: 'h' },
     caption: 'The columns and the infill wall push back together. The wall counts with 0.7 of its strength.',
+  },
+  'mechanical/R-8703': {
+    figure: 'con-steel-cage', title: 'Column with angles and battens, in section and from the side',
+    labels: { b: 'b', h: 'h', c: 'c', t: 't', s: 's', bv: 'b_v', Aa: 'A_1' },
+    caption: 'The angles work as extra bars along the column. The battens between them work as stirrups.',
   },
   'mechanical/R-9001': {
     figure: 'con-silo-wall', title: 'Half of a round silo wall in plan',

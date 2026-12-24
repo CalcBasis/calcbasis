@@ -1,0 +1,636 @@
+calculation: mechanical/R-8005
+cases:
+- id: R-8005-V1
+  title: Wet topping between props
+  kind: hand_calculation
+  source: Section summed over thin layers, buckling factor from the quadratic equation. GB 50666-2011, 9.2.3; T/CECS 715-2020.
+  inputs:
+    stage: topping
+    span:
+      value: 1.4
+      unit: m
+    girder_spacing:
+      value: 600.0
+      unit: mm
+    plank_thickness:
+      value: 60.0
+      unit: mm
+    cube_strength:
+      value: 30.0
+      unit: MPa
+    girder_height:
+      value: 80.0
+      unit: mm
+    lower_bars:
+      value: 350.0
+      unit: mm**2
+    topping:
+      value: 70.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      load:
+        value: 4.75
+        unit: kN/m**2
+        rel_tol: 1.0e-06
+      sagging_moment:
+        value: 0.69825
+        unit: kN*m
+        rel_tol: 1.0e-06
+      hogging_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      tension:
+        value: 1.66585368
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_limit:
+        value: 2.01
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_utilization:
+        value: 82.8782927
+        unit: percent
+        rel_tol: 1.0e-06
+      compression:
+        value: 1.62208457
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_utilization:
+        value: 10.0875906
+        unit: percent
+        rel_tol: 1.0e-06
+      chord_stress:
+        value: 27.4443635
+        unit: MPa
+        rel_tol: 1.0e-06
+      chord_utilization:
+        value: 19.7832751
+        unit: percent
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.385347435
+        unit: '1'
+        rel_tol: 1.0e-06
+      cracked_bar_stress:
+        value: 24.9375
+        unit: MPa
+        rel_tol: 1.0e-06
+      bar_utilization:
+        value: 8.90625
+        unit: percent
+        rel_tol: 1.0e-06
+      neutral_height:
+        value: 30.3993607
+        unit: mm
+        rel_tol: 1.0e-06
+      inertia:
+        value: 1274.20276
+        unit: cm**4
+        rel_tol: 1.0e-06
+      deflection:
+        value: 0.44182118
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection_utilization:
+        value: 12.6234623
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-8005-V2
+  title: Out of the mould, with overhangs
+  kind: hand_calculation
+  source: Section summed over thin layers, buckling factor from the quadratic equation. GB 50666-2011, 9.2.3; T/CECS 715-2020.
+  inputs:
+    stage: demoulding
+    span:
+      value: 1.6
+      unit: m
+    girder_spacing:
+      value: 600.0
+      unit: mm
+    plank_thickness:
+      value: 60.0
+      unit: mm
+    cube_strength:
+      value: 20.0
+      unit: MPa
+    girder_height:
+      value: 80.0
+      unit: mm
+    lower_bars:
+      value: 350.0
+      unit: mm**2
+    cantilever:
+      value: 0.5
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      load:
+        value: 3.3
+        unit: kN/m**2
+        rel_tol: 1.0e-06
+      sagging_moment:
+        value: 0.3861
+        unit: kN*m
+        rel_tol: 1.0e-06
+      hogging_moment:
+        value: 0.2475
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tension:
+        value: 0.899162935
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_limit:
+        value: 1.54
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_utilization:
+        value: 58.3872035
+        unit: percent
+        rel_tol: 1.0e-06
+      compression:
+        value: 0.872306814
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_utilization:
+        value: 8.13719042
+        unit: percent
+        rel_tol: 1.0e-06
+      chord_stress:
+        value: 17.3211548
+        unit: MPa
+        rel_tol: 1.0e-06
+      chord_utilization:
+        value: 12.485958
+        unit: percent
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.385347435
+        unit: '1'
+        rel_tol: 1.0e-06
+      cracked_bar_stress:
+        value: 13.7892857
+        unit: MPa
+        rel_tol: 1.0e-06
+      bar_utilization:
+        value: 4.9247449
+        unit: percent
+        rel_tol: 1.0e-06
+      neutral_height:
+        value: 30.4548108
+        unit: mm
+        rel_tol: 1.0e-06
+      inertia:
+        value: 1307.72767
+        unit: cm**4
+        rel_tol: 1.0e-06
+- id: R-8005-V3
+  title: Lifting
+  kind: hand_calculation
+  source: Section summed over thin layers, buckling factor from the quadratic equation. GB 50666-2011, 9.2.3; T/CECS 715-2020.
+  inputs:
+    stage: lifting
+    span:
+      value: 2.4
+      unit: m
+    girder_spacing:
+      value: 600.0
+      unit: mm
+    plank_thickness:
+      value: 60.0
+      unit: mm
+    cube_strength:
+      value: 25.0
+      unit: MPa
+    girder_height:
+      value: 80.0
+      unit: mm
+    lower_bars:
+      value: 350.0
+      unit: mm**2
+    cantilever:
+      value: 0.6
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      load:
+        value: 2.25
+        unit: kN/m**2
+        rel_tol: 1.0e-06
+      sagging_moment:
+        value: 0.729
+        unit: kN*m
+        rel_tol: 1.0e-06
+      hogging_moment:
+        value: 0.243
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tension:
+        value: 1.72236344
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_limit:
+        value: 1.78
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_utilization:
+        value: 96.7619908
+        unit: percent
+        rel_tol: 1.0e-06
+      compression:
+        value: 1.67461319
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_utilization:
+        value: 12.5345299
+        unit: percent
+        rel_tol: 1.0e-06
+      chord_stress:
+        value: 30.2995524
+        unit: MPa
+        rel_tol: 1.0e-06
+      chord_utilization:
+        value: 21.8414386
+        unit: percent
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.385347435
+        unit: '1'
+        rel_tol: 1.0e-06
+      cracked_bar_stress:
+        value: 26.0357143
+        unit: MPa
+        rel_tol: 1.0e-06
+      bar_utilization:
+        value: 9.29846939
+        unit: percent
+        rel_tol: 1.0e-06
+      neutral_height:
+        value: 30.4217007
+        unit: mm
+        rel_tol: 1.0e-06
+      inertia:
+        value: 1287.61557
+        unit: cm**4
+        rel_tol: 1.0e-06
+- id: R-8005-V4
+  title: High girder with a thick chord
+  kind: hand_calculation
+  source: Section summed over thin layers, buckling factor from the quadratic equation. GB 50666-2011, 9.2.3; T/CECS 715-2020.
+  inputs:
+    stage: topping
+    span:
+      value: 1.8
+      unit: m
+    girder_spacing:
+      value: 600.0
+      unit: mm
+    plank_thickness:
+      value: 60.0
+      unit: mm
+    cube_strength:
+      value: 35.0
+      unit: MPa
+    girder_height:
+      value: 120.0
+      unit: mm
+    lower_bars:
+      value: 400.0
+      unit: mm**2
+    topping:
+      value: 80.0
+      unit: mm
+    top_chord:
+      value: 12.0
+      unit: mm
+    chord_steel: HRB500
+  expect:
+    no_warnings: true
+    results:
+      load:
+        value: 5.0
+        unit: kN/m**2
+        rel_tol: 1.0e-06
+      sagging_moment:
+        value: 1.215
+        unit: kN*m
+        rel_tol: 1.0e-06
+      hogging_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      tension:
+        value: 1.90995973
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_limit:
+        value: 2.2
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_utilization:
+        value: 86.8163514
+        unit: percent
+        rel_tol: 1.0e-06
+      compression:
+        value: 1.6871156
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_utilization:
+        value: 9.01236965
+        unit: percent
+        rel_tol: 1.0e-06
+      chord_stress:
+        value: 43.2947433
+        unit: MPa
+        rel_tol: 1.0e-06
+      chord_utilization:
+        value: 17.3719987
+        unit: percent
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.572922823
+        unit: '1'
+        rel_tol: 1.0e-06
+      cracked_bar_stress:
+        value: 25.3125
+        unit: MPa
+        rel_tol: 1.0e-06
+      bar_utilization:
+        value: 7.23214286
+        unit: percent
+        rel_tol: 1.0e-06
+      neutral_height:
+        value: 31.8585443
+        unit: mm
+        rel_tol: 1.0e-06
+      inertia:
+        value: 2026.64647
+        unit: cm**4
+        rel_tol: 1.0e-06
+      deflection:
+        value: 0.759693241
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection_utilization:
+        value: 16.882072
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-8005-B1
+  title: Thick plank, both loads are equal
+  kind: boundary
+  source: Section summed over thin layers, buckling factor from the quadratic equation. GB 50666-2011, 9.2.3; T/CECS 715-2020.
+  inputs:
+    stage: demoulding
+    span:
+      value: 1.6
+      unit: m
+    girder_spacing:
+      value: 600.0
+      unit: mm
+    plank_thickness:
+      value: 200.0
+      unit: mm
+    cube_strength:
+      value: 20.0
+      unit: MPa
+    girder_height:
+      value: 240.0
+      unit: mm
+    lower_bars:
+      value: 700.0
+      unit: mm**2
+    bar_edge:
+      value: 30.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      load:
+        value: 7.5
+        unit: kN/m**2
+        rel_tol: 1.0e-06
+      sagging_moment:
+        value: 1.44
+        unit: kN*m
+        rel_tol: 1.0e-06
+      hogging_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      tension:
+        value: 0.324346876
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_limit:
+        value: 1.54
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_utilization:
+        value: 21.0614855
+        unit: percent
+        rel_tol: 1.0e-06
+      compression:
+        value: 0.338610518
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_utilization:
+        value: 3.1586802
+        unit: percent
+        rel_tol: 1.0e-06
+      chord_stress:
+        value: 4.49098092
+        unit: MPa
+        rel_tol: 1.0e-06
+      chord_utilization:
+        value: 3.23732452
+        unit: percent
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.385347435
+        unit: '1'
+        rel_tol: 1.0e-06
+      cracked_bar_stress:
+        value: 8.57142857
+        unit: MPa
+        rel_tol: 1.0e-06
+      bar_utilization:
+        value: 3.06122449
+        unit: percent
+        rel_tol: 1.0e-06
+      neutral_height:
+        value: 97.8484829
+        unit: mm
+        rel_tol: 1.0e-06
+      inertia:
+        value: 43441.7057
+        unit: cm**4
+        rel_tol: 1.0e-06
+- id: R-8005-B2
+  title: Props too far apart
+  kind: boundary
+  source: Section summed over thin layers, buckling factor from the quadratic equation. GB 50666-2011, 9.2.3; T/CECS 715-2020.
+  inputs:
+    stage: topping
+    span:
+      value: 4.0
+      unit: m
+    girder_spacing:
+      value: 600.0
+      unit: mm
+    plank_thickness:
+      value: 60.0
+      unit: mm
+    cube_strength:
+      value: 30.0
+      unit: MPa
+    girder_height:
+      value: 80.0
+      unit: mm
+    lower_bars:
+      value: 350.0
+      unit: mm**2
+    topping:
+      value: 70.0
+      unit: mm
+    live_load:
+      value: 1.0
+      unit: kN/m**2
+  expect:
+    warnings:
+    - small_live_load
+    - cracks
+    - chord_buckles
+    - too_soft
+    results:
+      load:
+        value: 4.25
+        unit: kN/m**2
+        rel_tol: 1.0e-06
+      sagging_moment:
+        value: 5.1
+        unit: kN*m
+        rel_tol: 1.0e-06
+      hogging_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      tension:
+        value: 12.1673524
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_limit:
+        value: 2.01
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_utilization:
+        value: 605.340913
+        unit: percent
+        rel_tol: 1.0e-06
+      compression:
+        value: 11.8476639
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_utilization:
+        value: 73.6795019
+        unit: percent
+        rel_tol: 1.0e-06
+      chord_stress:
+        value: 200.452924
+        unit: MPa
+        rel_tol: 1.0e-06
+      chord_utilization:
+        value: 144.496531
+        unit: percent
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.385347435
+        unit: '1'
+        rel_tol: 1.0e-06
+      cracked_bar_stress:
+        value: 182.142857
+        unit: MPa
+        rel_tol: 1.0e-06
+      bar_utilization:
+        value: 65.0510204
+        unit: percent
+        rel_tol: 1.0e-06
+      neutral_height:
+        value: 30.3993607
+        unit: mm
+        rel_tol: 1.0e-06
+      inertia:
+        value: 1274.20276
+        unit: cm**4
+        rel_tol: 1.0e-06
+      deflection:
+        value: 26.3432695
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection_utilization:
+        value: 263.432695
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-8005-R1
+  title: Top chord inside the plank
+  kind: reject
+  source: It must lie above.
+  inputs:
+    stage: topping
+    span: &id001
+      value: 1.4
+      unit: m
+    girder_spacing: &id002
+      value: 600.0
+      unit: mm
+    plank_thickness: &id003
+      value: 60.0
+      unit: mm
+    cube_strength: &id006
+      value: 30.0
+      unit: MPa
+    girder_height:
+      value: 30.0
+      unit: mm
+    lower_bars: &id004
+      value: 350.0
+      unit: mm**2
+    topping: &id005
+      value: 70.0
+      unit: mm
+  expect_error: invalid_value
+- id: R-8005-R2
+  title: Concrete too young
+  kind: reject
+  source: The table starts at 20 MPa.
+  inputs:
+    stage: topping
+    span: *id001
+    girder_spacing: *id002
+    plank_thickness: *id003
+    cube_strength:
+      value: 12.0
+      unit: MPa
+    girder_height: &id007
+      value: 80.0
+      unit: mm
+    lower_bars: *id004
+    topping: *id005
+  expect_error: out_of_scope
+- id: R-8005-R3
+  title: No stage
+  kind: reject
+  source: It is needed.
+  inputs:
+    span: *id001
+    girder_spacing: *id002
+    plank_thickness: *id003
+    cube_strength: *id006
+    girder_height: *id007
+    lower_bars: *id004
+    topping: *id005
+  expect_error: missing_input

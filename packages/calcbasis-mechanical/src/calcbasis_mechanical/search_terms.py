@@ -2866,7 +2866,10 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "bars of a concrete tie under a pull",
         "混凝土拉杆配筋",
     ),
-    "mechanical/R-4113": ("eccentric tension in two directions Nu0 Mux Muy 6.2.25", "双向偏拉 6.2.25 Nu0 Mux Muy"),
+    "mechanical/R-4113": (
+        "eccentric tension in two directions Nu0 Mux Muy 6.2.25 concrete tie tension moments in two directions 双向弯矩 拉力",
+        "双向偏拉 6.2.25 Nu0 Mux Muy",
+    ),
     "mechanical/R-4114": ("cracks in an I-shaped column", "偏心受拉构件裂缝"),
     "mechanical/R-4201": (
         "ties of a concrete column against shear",
@@ -3058,6 +3061,10 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/R-5402": ("beam of a framed tube", "框筒梁截面验算"),
     "mechanical/R-5404": ("beam that carries a shear wall", "转换梁设计"),
     "mechanical/R-5405": ("stiffness below and above a transfer floor", "转换层刚度比"),
+    "mechanical/R-5406": (
+        "frame-supported wall column strip stress sigma01 sigma02 sigma_xmax 10.2.22",
+        "框支梁上部一层墙体 柱上墙体端部 0.2ln 10.2.22",
+    ),
     "mechanical/R-5501": (
         "素混凝土墙 承载力 欧标",
         "concrete wall without reinforcement",
@@ -3218,6 +3225,10 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/R-7306": ("unbonded tendon fps span depth ratio 35 ACI 18.7.2", "ACI 18.9 无粘结 最小粘结钢筋"),
     "mechanical/R-7307": ("joint shear between hollow core units", "空心板板缝抗剪"),
     "mechanical/R-7401": ("stress of external tendons at failure", "体外束应力设计值"),
+    "mechanical/R-7404": (
+        "FRP tendon beam balanced depth rupture creep reduction environment factor",
+        "纤维增强复合材料筋 预应力 JGJ 369 界限受压区高度",
+    ),
     "mechanical/R-7405": ("equivalent temperature drop of concrete shrinkage", "收缩当量温差"),
     "mechanical/R-7501": ("seismic check of a prestressed concrete frame beam end", "预应力混凝土框架梁抗震配筋率"),
     "mechanical/R-7502": (
@@ -3246,6 +3257,14 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/R-8002": ("shear along the joint of a topping", "叠合面受剪验算"),
     "mechanical/R-8003": ("cracks of a precast beam with a topping", "叠合构件裂缝验算"),
     "mechanical/R-8004": ("sag of a precast beam with a topping", "叠合板挠度"),
+    "mechanical/R-8005": (
+        "filigree slab plank wet topping props demoulding lifting check",
+        "钢筋桁架叠合板 脱模 吊装 浇筑 9.2.3",
+    ),
+    "mechanical/R-8006": (
+        "rib plank two stage loading sigma_ck sigma_pc JGJ/T 258",
+        "PK板 预应力带肋底板 两阶段受力 抗裂",
+    ),
     "mechanical/R-8007": (
         "欧标 叠合面抗剪验算",
         "joint between precast concrete and topping Eurocode 2",
@@ -3253,7 +3272,12 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "欧标新旧混凝土结合面",
     ),
     "mechanical/R-8104": ("depth and width of shear keys in a precast wall", "预制剪力墙侧面键槽深度"),
+    "mechanical/R-8105": (
+        "keyway joint U-shaped bars precast pretensioned frame 0.55 As",
+        "世构体系 键槽长度 U形钢筋 JGJ 224",
+    ),
     "mechanical/R-8203": ("earthquake load of a hanging concrete facade panel", "外挂墙板地震作用标准值"),
+    "mechanical/R-8206": ("AAC reinforced panel bending shear crack stiffness A5.0", "加气混凝土配筋板 A5.0 JGJ/T 17"),
     "mechanical/R-8301": ("lifting loads of a precast member", "预制构件脱模与吊装荷载"),
     "mechanical/R-8302": ("best lifting points of a precast member", "预制构件吊点位置"),
     "mechanical/R-8303": (
@@ -3292,20 +3316,40 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "concrete jacket on an old column",
         "增大截面加固柱",
     ),
+    "mechanical/R-8504": (
+        "concrete replacement strengthening hn compression zone chapter 6",
+        "置换混凝土加固法 置换深度 hn 第6章",
+    ),
     "mechanical/R-8505": (
         "外包角钢加固柱",
         "angles around a column strengthening",
         "column strengthened with steel angles",
         "外粘型钢加固柱",
     ),
+    "mechanical/R-8506": (
+        "added prop elastic support preload jacking beam moment new prop under an old beam force moments 梁下加支柱 支点反力 弯矩",
+        "增设支点加固法 刚性支点 弹性支点 预顶力",
+    ),
+    "mechanical/R-8507": (
+        "steel wire rope net polymer mortar U-shaped jacket psi_rw",
+        "钢丝绳网片 聚合物砂浆面层 第13章",
+    ),
     "mechanical/R-8508": ("post-installed bar depth in strengthening work", "混凝土结构加固植筋深度"),
     "mechanical/R-8601": ("beam with a glued steel plate", "粘钢加固梁受弯"),
     "mechanical/R-8602": ("strengthen a beam with external tendons", "体外预应力加固"),
+    "mechanical/R-8603": (
+        "prestressed brace column side pull lateral tensioning delta H",
+        "预应力撑杆 横向张拉量 ΔH 7.4",
+    ),
     "mechanical/R-8604": (
         "粘钢加固梁受剪",
         "glued steel plates for shear",
         "steel U strips glued to a beam for shear",
         "粘钢抗剪加固",
+    ),
+    "mechanical/R-8605": (
+        "bonded steel plate tension side column beam-column tension member 9.4 9.5",
+        "粘贴钢板 大偏心受压 正截面受拉 9.5",
     ),
     "mechanical/R-8606": ("carbon fibre sheet on a beam in bending", "碳纤维加固梁受弯"),
     "mechanical/R-8607": ("carbon fibre strips for shear", "碳纤维加固梁受剪"),
@@ -3315,9 +3359,18 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "column confined with fibre sheets",
         "碳纤维环向围束加固柱",
     ),
+    "mechanical/R-8609": (
+        "prestressed CFRP laminate clamp anchorage slip relaxation loss chapter 11",
+        "预应力碳纤维复合板 锚具 损失 第11章",
+    ),
+    "mechanical/R-8610": ("wire wound column equivalent stirrup ratio psi_vs 14.2", "绕丝加固法 折算体积配箍率 ψvs"),
     "mechanical/R-8702": (
         "storey yield strength coefficient of an existing frame",
         "既有建筑抗震鉴定 楼层屈服强度系数",
+    ),
+    "mechanical/R-8703": (
+        "steel cage jacket angles battens seismic retrofit yield moment 6.3.5",
+        "钢构套 角钢缀板 抗震加固 JGJ 116 6.3",
     ),
     "mechanical/R-9001": ("hoop tension in a concrete silo wall", "筒仓仓壁环向拉力配筋"),
     "mechanical/R-9002": ("bars of a concrete silo hopper", "混凝土漏斗壁配筋"),

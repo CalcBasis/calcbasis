@@ -1,0 +1,370 @@
+calculation: mechanical/R-5406
+cases:
+- id: R-5406-V1
+  title: Wall of 250 mm in an earthquake
+  kind: hand_calculation
+  source: By hand. JGJ 3-2010, 10.2.22.
+  inputs:
+    concrete: C40
+    steel: HRB400
+    clear_span:
+      value: 7.0
+      unit: m
+    column_height:
+      value: 1000.0
+      unit: mm
+    wall_thickness:
+      value: 250.0
+      unit: mm
+    column_stress:
+      value: 26.0
+      unit: MPa
+    side_stress:
+      value: 20.0
+      unit: MPa
+    pull_stress:
+      value: 1.6
+      unit: MPa
+    given_end_bars:
+      value: 2600.0
+      unit: mm**2
+    given_side_bars:
+      value: 1500.0
+      unit: mm**2
+    given_horizontal_bars:
+      value: 1600.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      end_bars:
+        value: 2083.33333
+        unit: mm**2
+        rel_tol: 1.0e-06
+      side_bars:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      horizontal_bars:
+        value: 1322.22222
+        unit: mm**2
+        rel_tol: 1.0e-06
+      zone:
+        value: 1400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      end_ratio:
+        value: 0.833333333
+        unit: percent
+        rel_tol: 1.0e-06
+      side_ratio:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      horizontal_ratio:
+        value: 0.377777778
+        unit: percent
+        rel_tol: 1.0e-06
+      end_utilization:
+        value: 80.1282051
+        unit: percent
+        rel_tol: 1.0e-06
+      side_utilization:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      horizontal_utilization:
+        value: 82.6388889
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-5406-V2
+  title: Without earthquake, compressive stresses above the strength
+  kind: hand_calculation
+  source: By hand. JGJ 3-2010, 10.2.22.
+  inputs:
+    concrete: C30
+    steel: HRB400
+    clear_span:
+      value: 6.0
+      unit: m
+    column_height:
+      value: 800.0
+      unit: mm
+    wall_thickness:
+      value: 200.0
+      unit: mm
+    column_stress:
+      value: 18.0
+      unit: MPa
+    side_stress:
+      value: 16.0
+      unit: MPa
+    pull_stress:
+      value: 1.2
+      unit: MPa
+    seismic: 'no'
+  expect:
+    no_warnings: true
+    results:
+      end_bars:
+        value: 1644.44444
+        unit: mm**2
+        rel_tol: 1.0e-06
+      side_bars:
+        value: 1133.33333
+        unit: mm**2
+        rel_tol: 1.0e-06
+      horizontal_bars:
+        value: 800.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      zone:
+        value: 1200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      end_ratio:
+        value: 1.02777778
+        unit: percent
+        rel_tol: 1.0e-06
+      side_ratio:
+        value: 0.472222222
+        unit: percent
+        rel_tol: 1.0e-06
+      horizontal_ratio:
+        value: 0.333333333
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-5406-V3
+  title: HRB500 bars, 400 MPa in compression
+  kind: hand_calculation
+  source: By hand. JGJ 3-2010, 10.2.22.
+  inputs:
+    concrete: C50
+    steel: HRB500
+    clear_span:
+      value: 8.0
+      unit: m
+    column_height:
+      value: 1200.0
+      unit: mm
+    wall_thickness:
+      value: 300.0
+      unit: mm
+    column_stress:
+      value: 32.0
+      unit: MPa
+    side_stress:
+      value: 29.0
+      unit: MPa
+    pull_stress:
+      value: 2.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      end_bars:
+        value: 3690.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      side_bars:
+        value: 1860.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      horizontal_bars:
+        value: 1875.86207
+        unit: mm**2
+        rel_tol: 1.0e-06
+      zone:
+        value: 1600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      end_ratio:
+        value: 1.025
+        unit: percent
+        rel_tol: 1.0e-06
+      side_ratio:
+        value: 0.3875
+        unit: percent
+        rel_tol: 1.0e-06
+      horizontal_ratio:
+        value: 0.390804598
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-5406-B1
+  title: The concrete carries the compression alone
+  kind: boundary
+  source: By hand. JGJ 3-2010, 10.2.22.
+  inputs:
+    concrete: C40
+    steel: HRB400
+    clear_span:
+      value: 7.0
+      unit: m
+    column_height:
+      value: 1000.0
+      unit: mm
+    wall_thickness:
+      value: 250.0
+      unit: mm
+    column_stress:
+      value: 22.3529411765
+      unit: MPa
+    side_stress:
+      value: 15.0
+      unit: MPa
+    pull_stress:
+      value: 1.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      end_bars:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      side_bars:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      horizontal_bars:
+        value: 826.388889
+        unit: mm**2
+        rel_tol: 1.0e-06
+      zone:
+        value: 1400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      end_ratio:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      side_ratio:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      horizontal_ratio:
+        value: 0.236111111
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-5406-B2
+  title: Too few bars and a wall that is too thin
+  kind: boundary
+  source: By hand. JGJ 3-2010, 10.2.22.
+  inputs:
+    concrete: C30
+    steel: HRB400
+    clear_span:
+      value: 7.0
+      unit: m
+    column_height:
+      value: 1000.0
+      unit: mm
+    wall_thickness:
+      value: 250.0
+      unit: mm
+    column_stress:
+      value: 30.0
+      unit: MPa
+    side_stress:
+      value: 20.0
+      unit: MPa
+    pull_stress:
+      value: 2.0
+      unit: MPa
+    given_end_bars:
+      value: 5000.0
+      unit: mm**2
+    given_side_bars:
+      value: 1000.0
+      unit: mm**2
+    given_horizontal_bars:
+      value: 1000.0
+      unit: mm**2
+  expect:
+    warnings:
+    - wall_too_thin
+    - few_end_bars
+    - few_side_bars
+    - few_horizontal_bars
+    results:
+      end_bars:
+        value: 7777.77778
+        unit: mm**2
+        rel_tol: 1.0e-06
+      side_bars:
+        value: 2625.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      horizontal_bars:
+        value: 1652.77778
+        unit: mm**2
+        rel_tol: 1.0e-06
+      zone:
+        value: 1400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      end_ratio:
+        value: 3.11111111
+        unit: percent
+        rel_tol: 1.0e-06
+      side_ratio:
+        value: 0.75
+        unit: percent
+        rel_tol: 1.0e-06
+      horizontal_ratio:
+        value: 0.472222222
+        unit: percent
+        rel_tol: 1.0e-06
+      end_utilization:
+        value: 155.555556
+        unit: percent
+        rel_tol: 1.0e-06
+      side_utilization:
+        value: 262.5
+        unit: percent
+        rel_tol: 1.0e-06
+      horizontal_utilization:
+        value: 165.277778
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-5406-R1
+  title: Negative stress
+  kind: reject
+  source: Enter compression as a positive value.
+  inputs:
+    concrete: C40
+    steel: HRB400
+    clear_span: &id001
+      value: 7.0
+      unit: m
+    column_height: &id002
+      value: 1000.0
+      unit: mm
+    wall_thickness:
+      value: 250.0
+      unit: mm
+    column_stress:
+      value: -3.0
+      unit: MPa
+    side_stress: &id003
+      value: 20.0
+      unit: MPa
+    pull_stress: &id004
+      value: 1.6
+      unit: MPa
+  expect_error: out_of_scope
+- id: R-5406-R2
+  title: No wall thickness
+  kind: reject
+  source: It is needed.
+  inputs:
+    concrete: C40
+    steel: HRB400
+    clear_span: *id001
+    column_height: *id002
+    column_stress:
+      value: 26.0
+      unit: MPa
+    side_stress: *id003
+    pull_stress: *id004
+  expect_error: missing_input
