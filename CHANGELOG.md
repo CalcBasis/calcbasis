@@ -14,6 +14,15 @@ Every change to a calculation is recorded here and in the `changes` list of its 
 
 A calculation's version changes whenever a result or the accepted input range can change. CI compares a fingerprint of each calculation's inputs, outputs, formulas and code with `catalog.lock.json` and fails if it changed without a new version and an entry here.
 
+## 2026-12-24
+
+- `mechanical/D-2104` 1.0.0 · added · First release.
+- `mechanical/D-2204` 1.0.0 · added · First release.
+- `mechanical/D-2205` 1.0.0 · added · First release.
+- `mechanical/D-2302` 1.0.0 · added · First release.
+- `mechanical/D-5104` 1.0.0 · added · First release.
+- `mechanical/D-6003` 1.0.0 · added · First release.
+
 ## 2026-12-23
 
 - **Engine** · Inputs with more than 200 choices, such as the cities of a code, are described with the first 12 and the total. A name that is not in the list returns the closest ones.
