@@ -1,0 +1,19 @@
+---
+/** Beam with people on it and the shape in which it swings. Slots: L (span), f (frequency), w (sag). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 220" role="img" aria-label="A long beam on two supports with three people on it. A dashed bow above and below shows how it swings.">
+  <Defs />
+  <rect x="40" y="110" width="380" height="12" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <path d="M46 122 L36 142 H56 Z M414 122 L404 142 H424 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  <path d="M46 116 Q230 60 414 116 M46 116 Q230 172 414 116" fill="none" stroke="#b93a0a" stroke-width="2" stroke-dasharray="6 4" />
+  <g fill="#14232b"><circle cx="150" cy="56" r="7" /><path d="M144 66 H156 L154 90 L157 110 H152 L150 94 L148 110 H143 L146 90 Z" /></g><g fill="#14232b"><circle cx="190" cy="56" r="7" /><path d="M184 66 H196 L194 90 L197 110 H192 L190 94 L188 110 H183 L186 90 Z" /></g><g fill="#14232b"><circle cx="300" cy="56" r="7" /><path d="M294 66 H306 L304 90 L307 110 H302 L300 94 L298 110 H293 L296 90 Z" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    <path d="M46 146 V186 M414 146 V186" /><line x1="48" y1="178" x2="412" y2="178" marker-start="url(#ah)" marker-end="url(#ah)" />
+  </g>
+  <g class="sym"><Sym s={l.L} x={230} y={200} anchor="middle" /></g>
+  <g class="sym load"><Sym s={l.f} x={246} y={164} /></g>
+</svg>

@@ -109,6 +109,14 @@ ALUMINIUM_GROUPS = {
             "and trusses for stages and exhibitions."
         ),
     },
+    "aluminium-decks": {
+        "name": "Aluminium: bridges, decks and walkways",
+        "name_zh": "铝合金桥梁、桥面与走道",
+        "description": (
+            "Aluminium footbridges, hollow deck panels, wheel loads, gratings, ladders and vibration from "
+            "walking."
+        ),
+    },
 }
 
 ALUMINIUM = {
@@ -378,6 +386,25 @@ ALUMINIUM = {
             r"\varepsilon_p = 0.002 \left( \frac{\sigma}{f_o} \right)^{n_e}, \quad \varepsilon = \frac{\sigma}{E} + \varepsilon_p",
             r"\frac{1}{E_t} = \frac{1}{E} + \frac{0.002 \, n_e}{f_o} \left( \frac{\sigma}{f_o} \right)^{n_e - 1}",
             r"E_s = \frac{\sigma}{\varepsilon}, \quad \varepsilon_o = \frac{f_o}{E} + 0.002",
+        ],
+    },
+    "mechanical/A-1303": {
+        "group": "aluminium-basis",
+        "slug": "a-1303-en-curve-models",
+        "featured_case": "A-1303-V1",
+        "guidance": (
+            "Use this to feed a frame or finite element program with a simple aluminium material. Two lines "
+            "are enough for most frames; the smooth curve suits detailed models."
+        ),
+        "formulas_latex": [
+            r"\varepsilon_{max} = 0.5 \varepsilon_u; \quad \varepsilon_u = 0.30 - 0.22 \frac{f_o}{400} \ge 0.08 \text{ if not given}",
+            r"\text{two lines: } E_1 = \frac{f_u - f_o}{\varepsilon_{max} - f_o / E}",
+            r"\text{three lines: } E_1 = \frac{f_o - f_{0.01}}{\varepsilon_e - f_{0.01} / E}",
+            r"\varepsilon_e = \frac{f_o}{E} + 0.002, \quad E_2 = \frac{f_u - f_o}{\varepsilon_{max} - \varepsilon_e}",
+            r"\text{no hardening: } \sigma = f_o \text{ on the last line}",
+            r"x = \frac{\varepsilon E}{f_o} \le 0.5: \; \sigma = E \varepsilon",
+            r"0.5 < x \le 1.5: \; \sigma = f_o (-0.2 + 1.85 x - x^2 + 0.2 x^3)",
+            r"x > 1.5: \; \sigma = f_o \left[ \frac{f_u}{f_o} - \frac{1.5}{x} \left( \frac{f_u}{f_o} - 1 \right) \right]",
         ],
     },
     "mechanical/A-1304": {
@@ -1092,6 +1119,21 @@ ALUMINIUM = {
             r"\omega_x = \frac{\omega_0}{\chi_w + (1 - \chi_w) \sin(\pi x_s / l_c)}",
         ],
     },
+    "mechanical/A-2206": {
+        "group": "aluminium-members",
+        "slug": "a-2206-en-buckling-length",
+        "featured_case": "A-2206-V1",
+        "guidance": (
+            "Use this as the first step of a column check. Pick the end condition that the real joints can "
+            "give, and choose the softer one if you are not sure."
+        ),
+        "formulas_latex": [
+            r"k = 0.7 \text{ (fixed, fixed)}, \; 0.85 \text{ (fixed, pinned)}, \; 1.0 \text{ (pinned, pinned)}",
+            r"k = 1.25 \text{ (sway, fixed)}, \; 1.5 \text{ (sway, partly fixed)}, \; 2.1 \text{ (cantilever)}",
+            r"L_{cr} = k L, \quad \lambda = \frac{L_{cr}}{i}",
+            r"\bar{\lambda} = \frac{\lambda}{\pi} \sqrt{\frac{A_{eff}}{A} \frac{f_o}{E}}",
+        ],
+    },
     "mechanical/A-2207": {
         "group": "aluminium-members",
         "slug": "a-2207-en-torsion-slenderness",
@@ -1289,6 +1331,21 @@ ALUMINIUM = {
             r"M_{Ed} = k_{II} \left( \frac{N_{Ed} L}{500} + M_I \right), \quad k_{II} = \frac{1}{1 - N_{Ed}/N_{cr} - N_{Ed}/S_v}",
             r"N_{ch} = 0.5 N_{Ed} + \frac{M_{Ed} h_0 A_{ch}}{2 I_{eff}}, \quad V_{Ed} = \frac{\pi M_{Ed}}{L}, \quad U = \frac{N_{ch}}{N_{b,Rd}}",
             r"M_{ch} = \frac{V_{Ed} a}{4}, \quad V_b = \frac{V_{Ed} a}{n h_0}, \quad M_b = \frac{V_{Ed} a}{2 n}",
+        ],
+    },
+    "mechanical/A-2503": {
+        "group": "aluminium-members",
+        "slug": "a-2503-en-close-members",
+        "featured_case": "A-2503-V1",
+        "guidance": (
+            "Use this for struts made of two angles or channels. With connections this close the pair is "
+            "checked as one member, without the extra slenderness of battened columns."
+        ),
+        "formulas_latex": [
+            r"s_{max} = 15 i_{min} \text{ (side by side)}, \; 70 i_{min} \text{ (star)}",
+            r"n = \left\lceil \frac{L}{s_{max}} \right\rceil, \quad s_n = \frac{L}{n}",
+            r"U = \frac{s}{s_{max}}",
+            r"i_y = 0.87 i_0",
         ],
     },
     "mechanical/A-2504": {
@@ -1869,6 +1926,24 @@ ALUMINIUM = {
             r"\delta = \frac{I_{req} \delta_{lim}}{I}, \quad U = \frac{\delta}{\delta_{lim}}",
         ],
     },
+    "mechanical/A-3705": {
+        "group": "aluminium-decks",
+        "slug": "a-3705-beam-vibration",
+        "featured_case": "A-3705-V1",
+        "guidance": (
+            "Use this for walkways, platforms and stage beams of aluminium. They are light, so people can "
+            "make them swing even when strength and deflection are fine."
+        ),
+        "formulas_latex": [
+            r"f = \frac{\beta^2}{2 \pi L^2} \sqrt{\frac{E I}{m}}, \quad f_p = \frac{\beta^2}{2 \pi L^2} \sqrt{\frac{E I}{m + m_p}}",
+            r"\beta = \pi \text{ (pinned)}, \; 3.9266 \text{ (fixed, pinned)}, \; 4.7300 \text{ (fixed)}, \; 1.8751 \text{ (cantilever)}",
+            r"h = \left\lceil \frac{f}{f_2} \right\rceil \ge 1, \quad f_s = \frac{f}{h}",
+            r"M = \mu m L, \quad \mu = 0.5, \; 0.4390, \; 0.3965, \; 0.25",
+            r"a = \frac{F_h}{2 \zeta M}",
+            r"I_{req} = I \left( \frac{f_{min}}{f} \right)^2",
+            r"U = \max \left( \frac{f_{min}}{f}, \frac{a}{a_{lim}} \right)",
+        ],
+    },
     "mechanical/A-4002": {
         "group": "aluminium-combined",
         "slug": "a-4002-gb-beam-column",
@@ -2245,6 +2320,25 @@ ALUMINIUM = {
             r"M_{o,Rd} = \frac{\chi I_{eff} f_o}{y_{st} \gamma_{M1}}, \quad U = \frac{N_{Ed}}{\min(N_{c,Rd}, N_{u,Rd})}",
         ],
     },
+    "mechanical/A-5103": {
+        "group": "aluminium-girders",
+        "slug": "a-5103-en-stiffened-shear",
+        "featured_case": "A-5103-V1",
+        "guidance": (
+            "Use this for decks, side walls and large web panels with many ribs in one direction. If the "
+            "whole field buckles first, stiffer ribs help; if the plate between them does, move the ribs "
+            "closer."
+        ),
+        "formulas_latex": [
+            r"V_{y,Rd} = \frac{A_{net} f_o}{\sqrt{3} \gamma_{M1}}",
+            r"B_y = \frac{E t^3}{10.9}, \quad B_x = \frac{E I_y}{b}",
+            r"\tau_{cr} = \frac{32.4}{t L^2} \sqrt[4]{B_y B_x^3}",
+            r"\lambda_l = 0.35 \frac{p}{t} \sqrt{\frac{f_o}{E}}, \quad \rho_l = \frac{1.15}{0.9 + \lambda_l} \le 1",
+            r"\lambda_g = \sqrt{\frac{f_o}{\sqrt{3} \tau_{cr}}}, \quad \rho_g = \frac{1.5}{0.5 + \lambda_g^2} \le 1",
+            r"V_{b,Rd} = \min(\rho_l, \rho_g) \frac{b t f_o}{\sqrt{3} \gamma_{M1}}",
+            r"U = \frac{V_{Ed}}{\min(V_{y,Rd}, V_{b,Rd})}",
+        ],
+    },
     "mechanical/A-5104": {
         "group": "aluminium-girders",
         "slug": "a-5104-en-ribbed-panel-buckling",
@@ -2263,6 +2357,26 @@ ALUMINIUM = {
             r"\varphi = \frac{L}{b} \left( \frac{B_y}{B_x} \right)^{1/4}, \quad \eta_h = \frac{H}{\sqrt{B_x B_y}} < 1.5",
             r"\begin{aligned} k_\tau = {} & 3.25 - 0.567 \varphi + 1.92 \varphi^2 \\ & + (1.95 + 0.1 \varphi + 2.75 \varphi^2) \eta_h \end{aligned}",
             r"\tau_{cr} = \frac{k_\tau \pi^2}{L^2 (t + t_2)} (B_y B_x^3)^{1/4}, \quad \varphi \le 1",
+        ],
+    },
+    "mechanical/A-5105": {
+        "group": "aluminium-decks",
+        "slug": "a-5105-deck-stiffness",
+        "featured_case": "A-5105-V1",
+        "guidance": (
+            "Use this to turn a hollow extruded deck into a flat plate for a calculation or a finite element "
+            "model. Sloping webs make the panel much stiffer in shear across the webs than upright ones."
+        ),
+        "formulas_latex": [
+            r"A_w = \frac{t_w h}{p} \text{ (upright)}, \; \frac{2 t_w \sqrt{h^2 + p^2/4}}{p} \text{ (inclined)}, \quad A = t_1 + t_2 + A_w",
+            r"z = \frac{(t_1 + A_w/2) h}{A}",
+            r"I_x = t_1 (h - z)^2 + t_2 z^2 + A_w \left[ \left( \frac{h}{2} - z \right)^2 + \frac{h^2}{12} \right] + \frac{t_1^3 + t_2^3}{12}, \quad D_x = E I_x",
+            r"D_y = E \left( \frac{t_1 t_2 h^2}{t_1 + t_2} + \frac{t_1^3 + t_2^3}{12} \right)",
+            r"H = \frac{E}{1 + \nu} \frac{t_1 t_2 h^2}{t_1 + t_2}",
+            r"\text{inclined: } S_y = E t_w \sin^2 \theta \cos \theta, \quad \tan \theta = \frac{2 h}{p}",
+            r"\text{upright: } a_i = \frac{p^2}{12 D_i} + 2 c, \quad c = \frac{h p}{6 D_w}, \quad D = \frac{E t^3}{12 (1 - \nu^2)}",
+            r"\text{upright: } S_y = \frac{a_1 + a_2 + 2 c}{a_1 a_2 - c^2}",
+            r"D_{y,eff} = \frac{D_y}{1 + \frac{\pi^2 D_y}{S_y b_w^2}}",
         ],
     },
     "mechanical/A-5201": {
@@ -2355,6 +2469,26 @@ ALUMINIUM = {
             r"\text{curved: } \frac{\lambda_{max}}{\sqrt{1 + \frac{b_w E}{3 r f_{of}}}}",
             r"\text{stiffeners: } \lambda_{max} \left( 1 + \left( \frac{b_w}{a} \right)^2 \right)",
             r"U = \frac{b_w / t_w}{\lambda_{max}}",
+        ],
+    },
+    "mechanical/A-5207": {
+        "group": "aluminium-girders",
+        "slug": "a-5207-en-corrugated-girder",
+        "featured_case": "A-5207-V1",
+        "guidance": (
+            "Use this for girders with a thin folded web, which need few stiffeners. The flanges take the "
+            "whole moment, so size them first, then choose the folds for the shear force."
+        ),
+        "formulas_latex": [
+            r"p = a_0 + a_1 + 2 \sqrt{a_2^2 - d^2}, \quad s = a_0 + a_1 + 2 a_2",
+            r"z = \frac{(a_0 + a_2) d}{s}, \quad I_x = t_w \left[ \left( a_0 + \frac{2 a_2}{3} \right) d^2 - s z^2 \right]",
+            r"B_x = \frac{p}{s} \frac{E t_w^3}{10.9}, \quad B_z = \frac{E I_x}{p}, \quad \tau_{cr} = \frac{32.4}{t_w h_w^2} \sqrt[4]{B_x B_z^3}",
+            r"\lambda_l = 0.35 \frac{a_{max}}{t_w} \sqrt{\frac{f_{o,w}}{E}}, \quad \rho_l = \frac{1.15}{0.9 + \lambda_l} \le 1",
+            r"\lambda_g = \sqrt{\frac{f_{o,w}}{\sqrt{3} \tau_{cr}}}, \quad \rho_g = \frac{1.5}{0.5 + \lambda_g^2} \le 1",
+            r"\rho_c = \min(\rho_l, \rho_g, \rho_o), \quad V_{Rd} = \rho_c t_w h_w \frac{f_{o,w}}{\sqrt{3} \gamma_{M1}}",
+            r"\rho_z = 1 - 0.4 \sqrt{\frac{\sigma_x \gamma_{M1}}{f_{o,f}}}, \quad h_f = h_w + \frac{t_1 + t_2}{2}",
+            r"M_{Rd} = \min(b_2 t_2, \chi_{LT} b_1 t_1) h_f \rho_z \frac{f_{o,f}}{\gamma_{M1}}",
+            r"U = \max \left( \frac{M_{Ed}}{M_{Rd}}, \frac{V_{Ed}}{V_{Rd}} \right)",
         ],
     },
     "mechanical/A-5208": {
@@ -2970,6 +3104,54 @@ ALUMINIUM = {
             r"\sigma_c = \sqrt{2 s_t^2 + 3 s_l^2} \le \frac{f_w}{\gamma_{Mw}}",
             r"\sigma_h = \sqrt{1.5} \sqrt{s_x^2 + s_y^2} \le \frac{f_{u,haz}}{\gamma_{Mw}}",
             r"k_a = \frac{\sigma_c \gamma_{Mw}}{f_w}, \quad U = \max \left( k_a, \frac{\sigma_h \gamma_{Mw}}{f_{u,haz}} \right)",
+        ],
+    },
+    "mechanical/A-6501": {
+        "group": "aluminium-joints",
+        "slug": "a-6501-en-bonded-joint",
+        "featured_case": "A-6501-V1",
+        "guidance": (
+            "Use this for bonded stiffeners, sleeves and laps that carry shear only. The partial factor of 3 "
+            "covers ageing and scatter; tests on the real joint are still needed."
+        ),
+        "formulas_latex": [
+            r"f_{v,adh} = 35, \; 25, \; 20 \text{ MPa, or from tests}",
+            r"f_{v,d} = \frac{f_{v,adh}}{\gamma_{Ma}}",
+            r"\tau = \frac{F_{Ed}}{n b L}, \quad U = \frac{\tau}{f_{v,d}}",
+            r"F_{Rd} = f_{v,d} n b L, \quad L_{req} = \frac{F_{Ed}}{n b f_{v,d}}",
+            r"r_y = \frac{F_{Rd}}{b t f_o}",
+        ],
+    },
+    "mechanical/A-6502": {
+        "group": "aluminium-joints",
+        "slug": "a-6502-en-hybrid-joint",
+        "featured_case": "A-6502-V1",
+        "guidance": (
+            "Use this when a welded joint is strengthened with bolts, or the other way round. Only preloaded "
+            "bolts that are tightened after welding work together with the welds."
+        ),
+        "formulas_latex": [
+            r"F_b = n F_{s,Rd}",
+            r"\eta = 1 \text{ (tightened after welding)}, \; 0 \text{ (before, or clearance)}, \; \eta_b \text{ (tested)}",
+            r"F_{Rd} = F_{w,Rd} + \eta F_b",
+            r"U = \frac{F_{Ed}}{F_{Rd}}, \quad r_w = \frac{F_{w,Rd}}{F_{Rd}}, \quad U_w = \frac{F_{Ed}}{F_{w,Rd}}",
+        ],
+    },
+    "mechanical/A-6503": {
+        "group": "aluminium-joints",
+        "slug": "a-6503-en-joint-class",
+        "featured_case": "A-6503-V2",
+        "guidance": (
+            "Use this before a frame analysis to decide if a joint needs a spring in the model. Compare the "
+            "joint with a piece of the member of the same length."
+        ),
+        "formulas_latex": [
+            r"\text{rigid: } r_S = \frac{S_j \theta_e}{M_e} \ge 1",
+            r"\text{full strength: } r_M = \frac{M_j}{M_u} \ge 1; \quad \text{elastic strength restored: } r_e = \frac{M_j}{M_e} \ge 1",
+            r"\text{ductile: } r_\theta = \frac{\theta_j}{\theta_u} \ge 1; \quad \text{brittle: } \theta_j < \theta_e",
+            r"\text{elastic: ignore the joint if } r_S \ge 1 \text{ and } r_e \ge 1",
+            r"\text{plastic: ignore it if } r_M \ge 1, \text{ or } r_e \ge 1 \text{ and } r_\theta \ge 1",
+            r"\text{hardening: ignore it if } r_S \ge 1, \; r_M \ge 1, \; r_\theta \ge 1",
         ],
     },
     "mechanical/A-7001": {
@@ -3994,6 +4176,43 @@ ALUMINIUM = {
             r"U = \frac{1.05}{\min(K_s, K_o)}",
         ],
     },
+    "mechanical/A-9601": {
+        "group": "aluminium-decks",
+        "slug": "a-9601-footbridge-first-size",
+        "featured_case": "A-9601-V1",
+        "guidance": (
+            "Use this at the start of a footbridge design. Aluminium has a third of the stiffness of steel, "
+            "so deflection or frequency nearly always decides the depth of the girders."
+        ),
+        "formulas_latex": [
+            r"g_1 = \frac{g B}{n}, \quad q_1 = \frac{q B}{n}, \quad m = \frac{g_1}{9.80665}",
+            r"M_{Ed} = (\gamma_G g_1 + \gamma_Q q_1) \frac{L^2}{8}, \quad W_{req} = \frac{M_{Ed}}{f_d}",
+            r"I_d = \frac{5 q_1 L^3 n_d}{384 E}",
+            r"I_f = \frac{m}{E} \left( \frac{2 L^2 f_{min}}{\pi} \right)^2, \quad I_{req} = \max(I_d, I_f)",
+            r"h_b = \frac{2 I_{req}}{W_{req}}",
+            r"f = \frac{\pi}{2 L^2} \sqrt{\frac{E I}{m}}, \quad w = \frac{5 q_1 L^4}{384 E I}",
+            r"U = \max \left( \frac{I_d}{I}, \frac{f_{min}}{f}, \frac{M_{Ed}}{W f_d} \right)",
+        ],
+    },
+    "mechanical/A-9602": {
+        "group": "aluminium-decks",
+        "slug": "a-9602-deck-wheel-load",
+        "featured_case": "A-9602-V2",
+        "guidance": (
+            "Use this for the top sheet of a deck between two webs, or for a whole hollow panel between its "
+            "beams. Add the stress of the bridge as a whole before you check fatigue."
+        ),
+        "formulas_latex": [
+            r"\text{sheet: } D_x = D_y = H = \frac{E t^3}{12 (1 - \nu^2)}, \quad W_x = W_y = \frac{t^2}{6}; \quad \text{panel: } \nu = 0",
+            r"\alpha = \frac{m \pi}{a}, \quad \beta = \frac{n \pi}{b}",
+            r"q_{mn} = \frac{16}{\pi^2 c_x c_y m n} \sin \frac{\alpha c_x}{2} \sin \frac{\beta c_y}{2} \sum \varphi P_i \sin \alpha x_i \sin \beta y_i",
+            r"w_{mn} = \frac{q_{mn}}{D_x \alpha^4 + 2 H \alpha^2 \beta^2 + D_y \beta^4}",
+            r"w = \sum \sum w_{mn} \sin \alpha x \sin \beta y",
+            r"m_x = c D_x \sum \sum (\alpha^2 + \nu \beta^2) w_{mn} \sin \alpha x \sin \beta y, \; m_y \text{ likewise}",
+            r"\sigma_x = \frac{m_x}{W_x}, \quad \sigma_y = \frac{m_y}{W_y}",
+            r"U = \max \left( \frac{\sigma_x}{f_d}, \frac{\sigma_y}{f_d}, \frac{w}{w_{lim}} \right)",
+        ],
+    },
     "mechanical/A-9603": {
         "group": "aluminium-facades",
         "slug": "a-9603-gb-aluminium-railing",
@@ -4009,6 +4228,40 @@ ALUMINIUM = {
             r"\sigma_r = \frac{q a^2}{8 W}; \quad \text{three or more bays: } \frac{q a^2}{10 W}",
             r"\sigma_r = \max(\sigma_h, \sigma_v) \; \text{ or } \; \sigma_h + \sigma_v",
             r"\delta_p = \frac{q_h}{\gamma_Q} \cdot \frac{a h^3}{3 E I_p}",
+        ],
+    },
+    "mechanical/A-9604": {
+        "group": "aluminium-decks",
+        "slug": "a-9604-leaning-ladder",
+        "featured_case": "A-9604-V1",
+        "guidance": (
+            "Use this to check the side rails of a ladder and the angle at which its foot holds. The need for "
+            "grip is largest when the user stands at the top."
+        ),
+        "formulas_latex": [
+            r"P_n = \gamma P \cos \alpha, \quad g = \frac{\gamma G \cos \alpha}{L}, \quad F = P_n \left( 1 - \frac{x}{L} \right) + \frac{g L}{2}",
+            r"M = \kappa \max_s \left( F s - \frac{g s^2}{2} - P_n \langle s - x \rangle \right), \quad \sigma = \frac{M}{W}",
+            r"w = \frac{\kappa \cos \alpha}{E I} \left[ \frac{P e (3 L^2 - 4 e^2)}{48} + \frac{5 G L^3}{384} \right], \quad e = \min(x, L - x)",
+            r"H_w = \frac{(P x + G L / 2) \cos \alpha}{L \sin \alpha}, \quad V_f = P + G",
+            r"\mu_x = \frac{H_w}{V_f}, \quad \mu_L = \frac{P + G/2}{(P + G) \tan \alpha}",
+            r"U = \max \left( \frac{\sigma}{f_d}, \frac{\mu_L}{\mu} \right)",
+        ],
+    },
+    "mechanical/A-9605": {
+        "group": "aluminium-decks",
+        "slug": "a-9605-grating",
+        "featured_case": "A-9605-V1",
+        "guidance": (
+            "Use this for aluminium gratings, walkway planks and platform decking. Enter the values of one "
+            "bearing bar from the maker, and check the deflection first, because it usually decides."
+        ),
+        "formulas_latex": [
+            r"n_b = \left\lfloor \frac{b_P}{s} \right\rfloor \ge 1",
+            r"M = \gamma \left( \frac{q s L^2}{8} + \frac{P L}{4 n_b} \right), \quad \sigma = \frac{M}{W}",
+            r"w = \frac{5 q s L^4}{384 E I} + \frac{P L^3}{48 E I n_b}",
+            r"U_\sigma = \frac{\sigma}{f_d}, \quad U_w = \frac{w}{\min(L / n_d, w_{lim})}, \quad U = \max(U_\sigma, U_w)",
+            r"q_{max} = \min \left( \frac{8 f_d W}{\gamma s L^2}, \frac{384 E I \min(L / n_d, w_{lim})}{5 s L^4} \right)",
+            r"L_{max}: \; U(L_{max}) = 1",
         ],
     },
     "mechanical/A-9701": {
@@ -4067,6 +4320,7 @@ ALUMINIUM_SYMBOLS = {
     "B_p,Rd": r"B_{p,Rd}",
     "B_y'": r"B_{y'}",
     "D_Ed": r"D_{Ed}",
+    "D_y,eff": r"D_{y,eff}",
     "E_s/E": r"E_s/E",
     "E_s/E_a": r"E_s/E_a",
     "E_t,cr": r"E_{t,cr}",
@@ -4115,6 +4369,7 @@ ALUMINIUM_SYMBOLS = {
     "F_v,Ed": r"F_{v,Ed}",
     "F_v,Rd": r"F_{v,Rd}",
     "F_v,red": r"F_{v,red}",
+    "F_w,Rd": r"F_{w,Rd}",
     "H_Ed": r"H_{Ed}",
     "H_φ": r"H_{\varphi}",
     "I_ch": r"I_{ch}",
@@ -4140,6 +4395,7 @@ ALUMINIUM_SYMBOLS = {
     "L_cr": r"L_{cr}",
     "L_eff": r"L_{eff}",
     "L_max": r"L_{max}",
+    "L_req": r"L_{req}",
     "L_w/r": r"L_w/r",
     "M_1/M_2": r"M_1/M_2",
     "M_25": r"M_{25}",
@@ -4228,6 +4484,7 @@ ALUMINIUM_SYMBOLS = {
     "U_eq": r"U_{eq}",
     "U_ser": r"U_{ser}",
     "U_vt": r"U_{vt}",
+    "U_σ": r"U_{\sigma}",
     "U_τ": r"U_{\tau}",
     "V_Ed": r"V_{Ed}",
     "V_Rd": r"V_{Rd}",
@@ -4255,10 +4512,12 @@ ALUMINIUM_SYMBOLS = {
     "W_pl": r"W_{pl}",
     "W_pl,h": r"W_{pl,h}",
     "W_pl,haz": r"W_{pl,haz}",
+    "W_req": r"W_{req}",
     "W_x1": r"W_{x1}",
     "W_x2": r"W_{x2}",
     "a/t": r"a/t",
     "a_al": r"a_{al}",
+    "a_lim": r"a_{lim}",
     "a_min": r"a_{min}",
     "a_req": r"a_{req}",
     "b/a": r"b/a",
@@ -4294,6 +4553,7 @@ ALUMINIUM_SYMBOLS = {
     "e_lim": r"e_{lim}",
     "e_max": r"e_{max}",
     "e_min": r"e_{min}",
+    "f_0.01": r"f_{0.01}",
     "f_02": r"f_{0.2}",
     "f_02haz": r"f_{0.2,haz}",
     "f_2/f_1": r"f_2/f_1",
@@ -4309,11 +4569,14 @@ ALUMINIUM_SYMBOLS = {
     "f_fi,d": r"f_{fi,d}",
     "f_fw": r"f_{fw}",
     "f_max": r"f_{max}",
+    "f_min": r"f_{min}",
     "f_o,T": r"f_{o,T}",
     "f_o,V": r"f_{o,V}",
+    "f_o,f": r"f_{o,f}",
     "f_o,haz": r"f_{o,haz}",
     "f_o,haz,T": r"f_{o,haz,T}",
     "f_o,s": r"f_{o,s}",
+    "f_o,w": r"f_{o,w}",
     "f_o,θ": r"f_{o,\theta}",
     "f_of": r"f_{of}",
     "f_op": r"f_{op}",
@@ -4333,7 +4596,9 @@ ALUMINIUM_SYMBOLS = {
     "f_up": r"f_{up}",
     "f_ur": r"f_{ur}",
     "f_uw": r"f_{uw}",
+    "f_v,d": r"f_{v,d}",
     "f_v,haz": r"f_{v,haz}",
+    "f_v,test": r"f_{v,test}",
     "f_vb": r"f_{vb}",
     "f_vd": r"f_{vd}",
     "f_vhaz": r"f_{v,haz}",
@@ -4399,6 +4664,8 @@ ALUMINIUM_SYMBOLS = {
     "r_min": r"r_{min}",
     "r_req": r"r_{req}",
     "r_ye": r"r_{ye}",
+    "r_ε": r"r_{\varepsilon}",
+    "r_θ": r"r_{\theta}",
     "r_μ": r"r_{\mu}",
     "r_σ": r"r_{\sigma}",
     "r_τ": r"r_{\tau}",
@@ -4522,12 +4789,14 @@ ALUMINIUM_SYMBOLS = {
     "β_y": r"\beta_y",
     "γ": r"\gamma",
     "γ_Ff": r"\gamma_{Ff}",
+    "γ_G": r"\gamma_G",
     "γ_M": r"\gamma_M",
     "γ_M,fi": r"\gamma_{M,fi}",
     "γ_M1": r"\gamma_{M1}",
     "γ_M2": r"\gamma_{M2}",
     "γ_M3": r"\gamma_{M3}",
     "γ_M6": r"\gamma_{M6}",
+    "γ_Ma": r"\gamma_{Ma}",
     "γ_Mf": r"\gamma_{Mf}",
     "γ_Mp": r"\gamma_{Mp}",
     "γ_Ms": r"\gamma_{Ms}",
@@ -4553,10 +4822,13 @@ ALUMINIUM_SYMBOLS = {
     "ε_0x": r"\varepsilon_{0x}",
     "ε_T": r"\varepsilon_T",
     "ε_m": r"\varepsilon_m",
+    "ε_max": r"\varepsilon_{max}",
     "ε_o": r"\varepsilon_o",
     "ε_p": r"\varepsilon_p",
     "ε_th": r"\varepsilon_{th}",
     "ε_u": r"\varepsilon_u",
+    "ε_u'": r"\varepsilon_{u'}",
+    "ζ": r"\zeta",
     "ζ_g": r"\zeta_g",
     "η": r"\eta",
     "η_0": r"\eta_0",
@@ -4574,9 +4846,12 @@ ALUMINIUM_SYMBOLS = {
     "θ_0": r"\theta_0",
     "θ_al": r"\theta_{al}",
     "θ_cr": r"\theta_{cr}",
+    "θ_e": r"\theta_e",
     "θ_g": r"\theta_g",
     "θ_i": r"\theta_i",
+    "θ_j": r"\theta_j",
     "θ_max": r"\theta_{max}",
+    "θ_u": r"\theta_u",
     "θ_w": r"\theta_w",
     "κ": r"\kappa",
     "κ_N": r"\kappa_N",
@@ -4597,6 +4872,7 @@ ALUMINIUM_SYMBOLS = {
     "λ_c": r"\lambda_c",
     "λ_f": r"\lambda_f",
     "λ_fc": r"\lambda_{fc}",
+    "λ_g": r"\lambda_g",
     "λ_haz,LT": r"\lambda_{haz,LT}",
     "λ_l": r"\lambda_l",
     "λ_lat": r"\lambda_{lat}",
@@ -4619,8 +4895,10 @@ ALUMINIUM_SYMBOLS = {
     "μ": r"\mu",
     "μ_0": r"\mu_0",
     "μ_1": r"\mu_1",
+    "μ_L": r"\mu_L",
     "μ_cr": r"\mu_{cr}",
     "μ_t": r"\mu_t",
+    "μ_x": r"\mu_x",
     "ν": r"\nu",
     "ξ_0": r"\xi_0",
     "ξ_zc": r"\xi_{zc}",
@@ -4631,7 +4909,9 @@ ALUMINIUM_SYMBOLS = {
     "ρ_c": r"\rho_c",
     "ρ_e": r"\rho_e",
     "ρ_f": r"\rho_f",
+    "ρ_g": r"\rho_g",
     "ρ_haz": r"\rho_{haz}",
+    "ρ_l": r"\rho_l",
     "ρ_o": r"\rho_o",
     "ρ_o,haz": r"\rho_{o,haz}",
     "ρ_p": r"\rho_p",
@@ -4640,6 +4920,7 @@ ALUMINIUM_SYMBOLS = {
     "ρ_u": r"\rho_u",
     "ρ_v": r"\rho_v",
     "ρ_w": r"\rho_w",
+    "ρ_z": r"\rho_z",
     "σ": r"\sigma",
     "σ_0": r"\sigma_0",
     "σ_1": r"\sigma_1",
@@ -4696,6 +4977,7 @@ ALUMINIUM_SYMBOLS = {
     "τ_T": r"\tau_T",
     "τ_V": r"\tau_V",
     "τ_cr": r"\tau_{cr}",
+    "τ_cr,own": r"\tau_{cr,own}",
     "τ_f": r"\tau_f",
     "τ_haz": r"\tau_{haz}",
     "τ_max": r"\tau_{max}",

@@ -10,7 +10,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'eccentric-joint' | 'gasket-flange' | 'pipe-bend' | 'pipe-blank' | 'moody-chart'
   | 'pipe-anchors' | 'surge-line' | 'guided-cantilever' | 'expansion-loop' | 'flex-layout'
   | 'pipe-span' | 'insulated-pipe' | 'pump-suction' | 'nozzle' | 'relief-valve'
-  | 'i-section' | 'box-section' | 'column-buckling' | 'beam-ltb' | 'alu-haz' | 'alu-plates' | 'alu-plate-stress' | 'alu-channel' | 'alu-load-height' | 'alu-weld-section' | 'alu-ribs' | 'alu-truss-lengths' | 'alu-panel' | 'alu-clip' | 'alu-curve' | 'alu-web-load' | 'alu-sn' | 'alu-hot-strength' | 'alu-fire-heating' | 'alu-fire-section' | 'alu-sheet-screw' | 'alu-stagger' | 'alu-built-up' | 'alu-shear-lag' | 'alu-girder' | 'alu-rib-plate' | 'alu-pin' | 'alu-bimetal' | 'alu-extrusion' | 'alu-cells' | 'alu-plate-pressure' | 'alu-dome' | 'alu-truss-types' | 'alu-sleeve' | 'alu-thermal-break' | 'alu-form-panel' | 'alu-form-corner' | 'alu-waler' | 'alu-form-stability' | 'alu-shell' | 'alu-mullion' | 'alu-transom' | 'alu-spans' | 'alu-railing' | 'alu-roof-move' | 'alu-folded-flange'
+  | 'i-section' | 'box-section' | 'column-buckling' | 'beam-ltb' | 'alu-haz' | 'alu-plates' | 'alu-plate-stress' | 'alu-channel' | 'alu-load-height' | 'alu-weld-section' | 'alu-ribs' | 'alu-truss-lengths' | 'alu-panel' | 'alu-clip' | 'alu-curve' | 'alu-web-load' | 'alu-sn' | 'alu-hot-strength' | 'alu-fire-heating' | 'alu-fire-section' | 'alu-sheet-screw' | 'alu-stagger' | 'alu-built-up' | 'alu-shear-lag' | 'alu-girder' | 'alu-rib-plate' | 'alu-pin' | 'alu-close-parts' | 'alu-walkway' | 'alu-rib-shear' | 'alu-hollow-deck' | 'alu-corrugated' | 'alu-hybrid-joint' | 'alu-joint-curves' | 'alu-wheel-patch' | 'alu-ladder' | 'alu-grating' | 'alu-bimetal' | 'alu-extrusion' | 'alu-cells' | 'alu-plate-pressure' | 'alu-dome' | 'alu-truss-types' | 'alu-sleeve' | 'alu-thermal-break' | 'alu-form-panel' | 'alu-form-corner' | 'alu-waler' | 'alu-form-stability' | 'alu-shell' | 'alu-mullion' | 'alu-transom' | 'alu-spans' | 'alu-railing' | 'alu-roof-move' | 'alu-folded-flange'
   | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'tank-level' | 'tank-shapes' | 'tank-courses' | 'tank-stress' | 'tank-bottom-edge' | 'tank-shell-load' | 'tank-roof' | 'tank-girder' | 'tank-wind' | 'tank-bottom-plates' | 'tank-rolling-ladder' | 'tank-strap' | 'tank-dike' | 'tank-gap' | 'tank-horizontal' | 'tank-buried' | 'tank-small-vertical' | 'tank-sphere' | 'tank-proportions' | 'tank-hot-corner' | 'tank-bleeder' | 'tank-cold' | 'silo-hopper' | 'tank-plates' | 'tank-volume' | 'tank-roof-loads' | 'tank-ringwall' | 'tank-level-survey' | 'tank-footing' | 'tank-walkway' | 'silo-pressure' | 'tank-alarms' | 'tank-holding-time' | 'tank-nozzle-move' | 'tank-water-test' | 'tank-rafter-load' | 'tank-girder-ring' | 'tank-roof-column' | 'tank-wall-panel' | 'tank-lift' | 'tank-opening' | 'tank-opening-gaps' | 'tank-rafters' | 'tank-floating-roof' | 'tank-roof-drain' | 'tank-roof-legs' | 'tank-internal-roof' | 'tank-vents' | 'tank-corroded-area' | 'tank-thickness-time' | 'tank-bottom-corrosion' | 'tank-fracture-curve' | 'tank-repair' | 'tank-hot-tap' | 'tank-shape-errors' | 'tank-pressure' | 'tank-roof-joint' | 'tank-flood' | 'tank-ring-section' | 'tank-spectrum' | 'tank-seismic' | 'tank-slosh' | 'tank-dynamic-hoop' | 'tank-uplift' | 'tank-buckle' | 'tank-anchor' | 'tank-slide' | 'flat-cover' | 'exchanger-temps'
   | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'crane-spectrum' | 'crane-skew' | 'crane-buffer' | 'crane-hook-wind' | 'crane-wind-girders' | 'crane-tower' | 'crane-box' | 'crane-deflection' | 'crane-wheel-loads' | 'crane-outriggers' | 'crane-pad' | 'crane-tipping' | 'crane-mobile' | 'crane-drift' | 'tank-level' | 'tank-shapes' | 'tank-courses' | 'tank-stress' | 'tank-bottom-edge' | 'tank-shell-load' | 'tank-roof' | 'tank-girder' | 'tank-wind' | 'tank-bottom-plates' | 'tank-rolling-ladder' | 'tank-strap' | 'tank-dike' | 'tank-gap' | 'tank-horizontal' | 'tank-buried' | 'tank-small-vertical' | 'tank-sphere' | 'tank-proportions' | 'tank-hot-corner' | 'tank-bleeder' | 'tank-cold' | 'silo-hopper' | 'tank-plates' | 'tank-volume' | 'tank-roof-loads' | 'tank-ringwall' | 'tank-level-survey' | 'tank-footing' | 'tank-walkway' | 'silo-pressure' | 'tank-alarms' | 'tank-holding-time' | 'tank-nozzle-move' | 'tank-water-test' | 'tank-rafter-load' | 'tank-girder-ring' | 'tank-roof-column' | 'tank-wall-panel' | 'tank-lift' | 'tank-opening' | 'tank-opening-gaps' | 'tank-rafters' | 'tank-floating-roof' | 'tank-roof-drain' | 'tank-roof-legs' | 'tank-internal-roof' | 'tank-vents' | 'tank-corroded-area' | 'tank-thickness-time' | 'tank-bottom-corrosion' | 'tank-fracture-curve' | 'tank-repair' | 'tank-hot-tap' | 'tank-shape-errors' | 'tank-pressure' | 'tank-roof-joint' | 'tank-flood' | 'tank-ring-section' | 'tank-spectrum' | 'tank-seismic' | 'tank-slosh' | 'tank-dynamic-hoop' | 'tank-uplift' | 'tank-buckle' | 'tank-anchor' | 'tank-slide' | 'flat-cover' | 'exchanger-temps'
   | 'i-section' | 'box-section' | 'column-buckling' | 'beam-ltb'
@@ -66,6 +66,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'alu-curve', title: 'Stress-strain curve',
     labels: { s: 'σ', fo: 'f_o', eo: 'ε_o', E: 'E', Et: 'E_t' },
     caption: 'The curve starts with the slope E and bends smoothly. At the proof strength the lasting strain is 0.2 %.',
+  },
+  'mechanical/A-1303': {
+    figure: 'alu-curve', title: 'Stress over strain',
+    labels: { s: 'σ', fo: 'f_o', E: 'E', Et: 'E_1' },
+    caption: 'The models follow this curve with two lines, three lines or a smooth formula. E_1 is the slope after the bend.',
   },
   'mechanical/A-1304': {
     figure: 'alu-curve', title: 'Slope of the curve',
@@ -177,6 +182,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { Le: 'L_cr', N: 'N_Ed' },
     caption: 'The buckling length is the distance between the points where the buckled shape has no bending.',
   },
+  'mechanical/A-2206': {
+    figure: 'column-buckling', title: 'Buckling length of a column',
+    labels: { L: 'L', Le: 'L_cr', i: 'i' },
+    caption: 'The buckling length is one half wave of the bent shape. Soft ends make it longer.',
+  },
   'mechanical/A-2301': {
     figure: 'column-buckling', title: 'Column between its supports',
     labels: { Le: 'L', N: 'P' },
@@ -201,6 +211,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'alu-built-up', title: 'Built-up columns',
     labels: { N: 'N_Ed', h0: 'h_0', a: 'a' },
     caption: 'This calculation is for the battened column on the right. Its chords bend between the plates.',
+  },
+  'mechanical/A-2503': {
+    figure: 'alu-close-parts', title: 'Two angles that act as one',
+    labels: { s: 's', L: 'L' },
+    caption: 'Between two connections each angle could buckle alone. Close connections prevent this.',
   },
   'mechanical/A-2504': {
     figure: 'alu-built-up', title: 'Struts made of two parts',
@@ -307,6 +322,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { b: 'b', t: 't' },
     caption: 'Only the strips near the held edges still carry the full stress.',
   },
+  'mechanical/A-3705': {
+    figure: 'alu-walkway', title: 'Walkway that swings',
+    labels: { L: 'L', f: 'f' },
+    caption: 'The beam swings up and down in one half wave. Steps in the same rhythm make it grow.',
+  },
   'mechanical/A-4002': {
     figure: 'column-buckling', title: 'Member in compression and bending',
     labels: { Le: 'l_0x', N: 'N' },
@@ -342,10 +362,20 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { N: 'N_Ed', L: 'L', b: 'b', t: 't' },
     caption: 'The ribs act as columns. The plate between them holds them back when they start to bow.',
   },
+  'mechanical/A-5103': {
+    figure: 'alu-rib-shear', title: 'Ribbed plate in shear',
+    labels: { V: 'V_Ed', L: 'L', b: 'b', p: 'p' },
+    caption: 'The shear acts along all four edges. The plate can buckle between the ribs or together with them.',
+  },
   'mechanical/A-5104': {
     figure: 'alu-rib-plate', title: 'Plate with ribs along the force',
     labels: { L: 'L', b: 'b', t: 't' },
     caption: 'The panel is stiff along the ribs and soft across them. A hollow or corrugated panel is stiff in the same direction.',
+  },
+  'mechanical/A-5105': {
+    figure: 'alu-hollow-deck', title: 'Decks with upright and sloping webs',
+    labels: { t1: 't_1', t2: 't_2', tw: 't_w', h: 'h', p: 'p' },
+    caption: 'Upright webs bend like the posts of a frame. Sloping webs work like the bars of a truss.',
   },
   'mechanical/A-5201': {
     figure: 'alu-girder', title: 'Plate girder',
@@ -366,6 +396,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'alu-girder', title: 'Plate girder',
     labels: { a: 'a', hw: 'b_w', tw: 't_w' },
     caption: 'The pressed flange pushes on the web as the girder bends. Stiffeners hold the web straight.',
+  },
+  'mechanical/A-5207': {
+    figure: 'alu-corrugated', title: 'Girder with a folded web',
+    labels: { hw: 'h_w', b1: 'b_1', t1: 't_1', a0: 'a_0', a1: 'a_1', a2: 'a_2', d: 'd' },
+    caption: 'The folds keep the thin web from buckling. Along the girder the web gives way like an accordion.',
   },
   'mechanical/A-5208': {
     figure: 'alu-girder', title: 'Girder web with upright stiffeners',
@@ -511,6 +546,21 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'weld-group', title: 'Welds and loads',
     labels: { Fx: 'F_x', Fy: 'F_y', Mz: 'M' },
     caption: 'Loads act in the plane of the welds. The end farthest from the centroid is stressed most.',
+  },
+  'mechanical/A-6501': {
+    figure: 'bonded-lap', title: 'Glued lap joint',
+    labels: { F: 'F_Ed', l: 'L', t: 't' },
+    caption: 'The sketch shows a single lap and a scarf joint. This check is for laps in shear.',
+  },
+  'mechanical/A-6502': {
+    figure: 'alu-hybrid-joint', title: 'Welds and bolts in one joint',
+    labels: { F: 'F_Ed' },
+    caption: 'Welds are stiff. Bolts help only if friction makes them just as stiff.',
+  },
+  'mechanical/A-6503': {
+    figure: 'alu-joint-curves', title: 'Joint and member compared',
+    labels: { Me: 'M_e', Mu: 'M_u', te: 'θ_e', tu: 'θ_u', Mj: 'M_j', tj: 'θ_j' },
+    caption: 'This joint is softer, weaker and breaks earlier than the member, but it is stronger than M_e.',
   },
   'mechanical/A-7001': {
     figure: 'alu-sn', title: 'Fatigue strength curve',
@@ -707,10 +757,30 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { Qw: 'Q_w', h: 'h', GR: 'G_R', QR: 'Q_R' },
     caption: 'Weight and friction keep the form in place. The wind acts at half the height.',
   },
+  'mechanical/A-9601': {
+    figure: 'alu-walkway', title: 'Bridge girder with people',
+    labels: { L: 'L', f: 'f' },
+    caption: 'A light bridge must be stiff enough not to swing with the steps of people.',
+  },
+  'mechanical/A-9602': {
+    figure: 'alu-wheel-patch', title: 'Wheel on a deck plate',
+    labels: { a: 'a', b: 'b', cx: 'c_x', cy: 'c_y', x: 'x_i', y: 'y_i', P: 'P_i' },
+    caption: 'The wheel presses on a small patch. The plate bends between its supports.',
+  },
   'mechanical/A-9603': {
     figure: 'alu-railing', title: 'Posts and handrail',
     labels: { a: 'a', h: 'h', q: 'q_h', M: 'M_p' },
     caption: 'Each post takes the push on one bay and bends most at its base.',
+  },
+  'mechanical/A-9604': {
+    figure: 'alu-ladder', title: 'Ladder on a wall',
+    labels: { L: 'L', al: 'α', P: 'P', x: 'x', Hw: 'H_w' },
+    caption: 'The wall pushes the ladder back, and friction must hold its foot against this push.',
+  },
+  'mechanical/A-9605': {
+    figure: 'alu-grating', title: 'Grating across and along its bars',
+    labels: { s: 's', bP: 'b_P', L: 'L', P: 'P', q: 'q' },
+    caption: 'Only the bars that lie fully under the single load are counted for it.',
   },
   'mechanical/D-1001': {
     figure: 'humidity-chart', title: 'State of humid air',
