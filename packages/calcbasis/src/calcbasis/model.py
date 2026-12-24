@@ -9,12 +9,13 @@ from __future__ import annotations
 
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
-from typing import Any, Literal
+from typing import Any, Literal, get_args
 
 from . import editions
 from .units import DIMENSIONLESS
 
 Tier = Literal["open", "cloud", "enterprise"]
+ParamKind = Literal["quantity", "choice", "table"]
 LicenseStatus = Literal["public_domain", "method_cited", "own_derivation", "open_license"]
 # "community_verification": verified by the test cases in this repository and open to checking by anyone
 # (report_issue, GitHub issues). "reviewed": additionally checked by a named reviewer.
@@ -64,7 +65,7 @@ class Param:
     description: str
     unit: str = DIMENSIONLESS
     symbol: str | None = None
-    kind: Literal["quantity", "choice", "table"] = "quantity"
+    kind: ParamKind = "quantity"
     choices: tuple[str, ...] = ()
     fields: tuple[Param, ...] = ()
     min_rows: int = 1
@@ -81,6 +82,12 @@ class Param:
     whole: bool = False
 
     def __post_init__(self) -> None:
+        if self.kind not in get_args(ParamKind):
+            # An unknown kind would skip the unit, range and whole number checks without a message.
+            raise ValueError(
+                f'Param "{self.name}": unknown kind "{self.kind}". Use one of: {", ".join(get_args(ParamKind))}; '
+                "a count is a quantity with whole=True."
+            )
         if self.whole and self.kind != "quantity":
             raise ValueError(f'Param "{self.name}": only a quantity can be a whole number.')
         if self.default is not None and not self.default_reason:
