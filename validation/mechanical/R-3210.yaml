@@ -1,0 +1,429 @@
+calculation: mechanical/R-3210
+cases:
+- id: R-3210-V1
+  title: Square panel without cracks
+  kind: hand_calculation
+  source: Virtual work on each strip by integration
+  inputs:
+    span_x:
+      value: 8.0
+      unit: m
+    span_y:
+      value: 8.0
+      unit: m
+    thickness:
+      value: 250.0
+      unit: mm
+    load:
+      value: 8.0
+      unit: kPa
+    modulus:
+      value: 31.0
+      unit: GPa
+    creep:
+      value: 0.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      column_strip_x:
+        value: 2.11406452
+        unit: mm
+        rel_tol: 1.0e-06
+      middle_strip_x:
+        value: 2.11406452
+        unit: mm
+        rel_tol: 1.0e-06
+      column_strip_y:
+        value: 2.11406452
+        unit: mm
+        rel_tol: 1.0e-06
+      middle_strip_y:
+        value: 2.11406452
+        unit: mm
+        rel_tol: 1.0e-06
+      centre_deflection:
+        value: 4.22812903
+        unit: mm
+        rel_tol: 1.0e-06
+      diagonal_ratio:
+        value: 2675.81912
+        unit: '1'
+        rel_tol: 1.0e-06
+      strip_width:
+        value: 4000.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-3210-V2
+  title: The same panel with creep, cracks and a limit
+  kind: hand_calculation
+  source: Virtual work on each strip by integration
+  inputs:
+    span_x:
+      value: 8.0
+      unit: m
+    span_y:
+      value: 8.0
+      unit: m
+    thickness:
+      value: 250.0
+      unit: mm
+    load:
+      value: 8.0
+      unit: kPa
+    modulus:
+      value: 31.0
+      unit: GPa
+    creep:
+      value: 2.0
+      unit: '1'
+    column_strip_stiffness:
+      value: 45.0
+      unit: percent
+    middle_strip_stiffness:
+      value: 80.0
+      unit: percent
+    limit_ratio:
+      value: 600.0
+      unit: '1'
+  expect:
+    warnings:
+    - over_limit
+    results:
+      column_strip_x:
+        value: 14.0937634
+        unit: mm
+        rel_tol: 1.0e-06
+      middle_strip_x:
+        value: 7.92774194
+        unit: mm
+        rel_tol: 1.0e-06
+      column_strip_y:
+        value: 14.0937634
+        unit: mm
+        rel_tol: 1.0e-06
+      middle_strip_y:
+        value: 7.92774194
+        unit: mm
+        rel_tol: 1.0e-06
+      centre_deflection:
+        value: 22.0215054
+        unit: mm
+        rel_tol: 1.0e-06
+      diagonal_ratio:
+        value: 513.757271
+        unit: '1'
+        rel_tol: 1.0e-06
+      strip_width:
+        value: 4000.0
+        unit: mm
+        rel_tol: 1.0e-06
+      limit:
+        value: 13.3333333
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 165.16129
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-3210-V3
+  title: Longer in one direction
+  kind: hand_calculation
+  source: Virtual work on each strip by integration
+  inputs:
+    span_x:
+      value: 9.0
+      unit: m
+    span_y:
+      value: 7.5
+      unit: m
+    thickness:
+      value: 280.0
+      unit: mm
+    load:
+      value: 9.0
+      unit: kPa
+    modulus:
+      value: 33.0
+      unit: GPa
+    creep:
+      value: 1.8
+      unit: '1'
+    column_strip_stiffness:
+      value: 60.0
+      unit: percent
+    middle_strip_stiffness:
+      value: 90.0
+      unit: percent
+    limit_ratio:
+      value: 200.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      column_strip_x:
+        value: 11.8872478
+        unit: mm
+        rel_tol: 1.0e-06
+      middle_strip_x:
+        value: 7.92483186
+        unit: mm
+        rel_tol: 1.0e-06
+      column_strip_y:
+        value: 6.87919433
+        unit: mm
+        rel_tol: 1.0e-06
+      middle_strip_y:
+        value: 3.27580682
+        unit: mm
+        rel_tol: 1.0e-06
+      centre_deflection:
+        value: 14.9835404
+        unit: mm
+        rel_tol: 1.0e-06
+      diagonal_ratio:
+        value: 781.882933
+        unit: '1'
+        rel_tol: 1.0e-06
+      strip_width:
+        value: 3750.0
+        unit: mm
+        rel_tol: 1.0e-06
+      limit:
+        value: 45.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 33.2967565
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-3210-V4
+  title: Edge panel with less moment over the columns
+  kind: hand_calculation
+  source: Virtual work on each strip by integration
+  inputs:
+    span_x:
+      value: 7.2
+      unit: m
+    span_y:
+      value: 7.2
+      unit: m
+    thickness:
+      value: 220.0
+      unit: mm
+    load:
+      value: 7.5
+      unit: kPa
+    modulus:
+      value: 31.0
+      unit: GPa
+    creep:
+      value: 0.0
+      unit: '1'
+    support_share:
+      value: 50.0
+      unit: percent
+    column_strip_support:
+      value: 80.0
+      unit: percent
+    column_strip_span:
+      value: 70.0
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      column_strip_x:
+        value: 5.15199341
+        unit: mm
+        rel_tol: 1.0e-06
+      middle_strip_x:
+        value: 2.48058942
+        unit: mm
+        rel_tol: 1.0e-06
+      column_strip_y:
+        value: 5.15199341
+        unit: mm
+        rel_tol: 1.0e-06
+      middle_strip_y:
+        value: 2.48058942
+        unit: mm
+        rel_tol: 1.0e-06
+      centre_deflection:
+        value: 7.63258283
+        unit: mm
+        rel_tol: 1.0e-06
+      diagonal_ratio:
+        value: 1334.06186
+        unit: '1'
+        rel_tol: 1.0e-06
+      strip_width:
+        value: 3600.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-3210-B1
+  title: Ratio of the spans 1.5
+  kind: boundary
+  source: Virtual work on each strip by integration
+  inputs:
+    span_x:
+      value: 9.0
+      unit: m
+    span_y:
+      value: 6.0
+      unit: m
+    thickness:
+      value: 250.0
+      unit: mm
+    load:
+      value: 8.0
+      unit: kPa
+    modulus:
+      value: 31.0
+      unit: GPa
+    creep:
+      value: 0.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      column_strip_x:
+        value: 3.38632258
+        unit: mm
+        rel_tol: 1.0e-06
+      middle_strip_x:
+        value: 3.38632258
+        unit: mm
+        rel_tol: 1.0e-06
+      column_strip_y:
+        value: 1.00335484
+        unit: mm
+        rel_tol: 1.0e-06
+      middle_strip_y:
+        value: 0.501677419
+        unit: mm
+        rel_tol: 1.0e-06
+      centre_deflection:
+        value: 4.13883871
+        unit: mm
+        rel_tol: 1.0e-06
+      diagonal_ratio:
+        value: 2613.4514
+        unit: '1'
+        rel_tol: 1.0e-06
+      strip_width:
+        value: 3000.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-3210-B2
+  title: Very long panel
+  kind: boundary
+  source: Virtual work on each strip by integration
+  inputs:
+    span_x:
+      value: 12.0
+      unit: m
+    span_y:
+      value: 5.0
+      unit: m
+    thickness:
+      value: 300.0
+      unit: mm
+    load:
+      value: 8.0
+      unit: kPa
+    modulus:
+      value: 31.0
+      unit: GPa
+    creep:
+      value: 0.0
+      unit: '1'
+    column_strip_support:
+      value: 80.0
+      unit: percent
+    column_strip_span:
+      value: 50.0
+      unit: percent
+  expect:
+    warnings:
+    - two_ways_differ
+    results:
+      column_strip_x:
+        value: 3.71612903
+        unit: mm
+        rel_tol: 1.0e-06
+      middle_strip_x:
+        value: 8.67096774
+        unit: mm
+        rel_tol: 1.0e-06
+      column_strip_y:
+        value: 0.268817204
+        unit: mm
+        rel_tol: 1.0e-06
+      middle_strip_y:
+        value: 0.165063196
+        unit: mm
+        rel_tol: 1.0e-06
+      centre_deflection:
+        value: 6.41048859
+        unit: mm
+        rel_tol: 1.0e-06
+      diagonal_ratio:
+        value: 2027.92655
+        unit: '1'
+        rel_tol: 1.0e-06
+      strip_width:
+        value: 2500.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-3210-R1
+  title: Share outside Table I.1
+  kind: reject
+  source: The table gives 60 to 80 %.
+  inputs:
+    span_x: &id001
+      value: 8.0
+      unit: m
+    span_y: &id002
+      value: 8.0
+      unit: m
+    thickness: &id003
+      value: 250.0
+      unit: mm
+    load: &id006
+      value: 8.0
+      unit: kPa
+    modulus: &id004
+      value: 31.0
+      unit: GPa
+    creep: &id005
+      value: 0.0
+      unit: '1'
+    column_strip_support:
+      value: 90.0
+      unit: percent
+  expect_error: out_of_scope
+- id: R-3210-R2
+  title: No load
+  kind: reject
+  source: The load is needed.
+  inputs:
+    span_x: *id001
+    span_y: *id002
+    thickness: *id003
+    modulus: *id004
+    creep: *id005
+  expect_error: missing_input
+- id: R-3210-R3
+  title: No thickness
+  kind: reject
+  source: The slab needs a thickness.
+  inputs:
+    span_x: *id001
+    span_y: *id002
+    thickness:
+      value: 0.0
+      unit: mm
+    load: *id006
+    modulus: *id004
+    creep: *id005
+  expect_error: out_of_scope
