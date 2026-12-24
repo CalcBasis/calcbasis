@@ -192,7 +192,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/A-6410`](#mechanicala-6410) | Butt and fillet welds in aluminium, permissible load (IS 8147) | `open` | available | 1.0.0 | 5 |
 | [`mechanical/A-6412`](#mechanicala-6412) | Size of aluminium fillet welds as strong as the plate beside them (EN 1999-1-1) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/A-6413`](#mechanicala-6413) | Aluminium fillet weld group with eccentric load in its plane (EN 1999-1-1) | `open` | available | 1.0.0 | 5 |
-| [`mechanical/A-6501`](#mechanicala-6501) | Bonded aluminium lap joints in shear (EN 1999-1-1) | `open` | available | 1.0.0 | 7 |
+| [`mechanical/A-6501`](#mechanicala-6501) | Glued aluminium joints in shear (EN 1999-1-1) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/A-6502`](#mechanicala-6502) | Aluminium joints with welds and bolts together (EN 1999-1-1) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/A-6503`](#mechanicala-6503) | Classes of aluminium beam joints: rigid, full strength, ductile (EN 1999-1-1) | `open` | available | 1.0.0 | 8 |
 | [`mechanical/A-7001`](#mechanicala-7001) | Fatigue category of plain aluminium members (EN 1999-1-3) | `open` | available | 1.0.0 | 5 |
@@ -15372,7 +15372,7 @@ Related: `mechanical/A-6406`, `mechanical/A-6407`, `mechanical/W-02`, `mechanica
 
 ## mechanical/A-6501
 
-**Bonded aluminium lap joints in shear (EN 1999-1-1)**
+**Glued aluminium joints in shear (EN 1999-1-1)**
 
 Tier `open` · version 1.0.0 · verified by test cases, open to community checking
 
