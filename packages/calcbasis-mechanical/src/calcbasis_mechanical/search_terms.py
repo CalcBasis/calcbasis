@@ -2310,8 +2310,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "power pump flow",
         "活塞泵流量",
         "三柱塞泵流量",
-        "三缸柱塞泵",
-        "柱塞泵每小时流量",
+        "三柱塞泵小时流量",
     ),
     "mechanical/Q-4008": ("chemical injection rate", "hypochlorite feed", "次氯酸钠投加"),
     "mechanical/Q-5001": (
