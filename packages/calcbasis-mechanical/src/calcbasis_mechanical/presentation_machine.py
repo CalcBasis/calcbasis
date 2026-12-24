@@ -2490,18 +2490,18 @@ MACHINE = {
         "featured_case": "M-1406-V1",
         "guidance": (
             "Use this to size the wheels of a crane or trolley. Take the largest and the smallest load of the "
-            "wheel as the trolley moves. A harder wheel and a wider rail allow a smaller wheel. Look up the "
-            "two factors in the standard, then check the speed factor with the wheel speed in the result. A "
+            "wheel as the trolley moves. A stronger wheel and a wider rail allow a smaller wheel. Look up the "
+            "limiting pressure and the speed factor in the standard, then check the speed factor with the wheel speed in the result. A "
             "driven wheel slips when its drive force is above the traction limit."
         ),
         "formulas_latex": [
-            r"P = \frac{2 P_{max} + P_{min}}{3}",
-            r"a = B - 2 r \text{ flat head}, \quad a = B - \frac{4 r}{3} \text{ convex head}",
-            r"D = \frac{P C_{df} C_{sf}}{1.5 a C_{bh} C_{sp}}, \quad P \text{ in N}, \; a, D \text{ in mm}",
-            r"\text{M1 to M8: } C_{df} = 1, 1.06, 1.12, 1.18, 1.25, 1.32, 1.4, 1.5",
-            r"C_{sf} = 1.25 \text{ cast or forged}, \; 1.12 \text{ mild steel}",
-            r"p_0 = \sqrt{\frac{P_{max} E}{2 \pi (1 - \nu^2) (D_w/2) a}}, \quad n = \frac{v}{\pi D_w}",
-            r"F_t = \mu P_{min}, \quad \mu = 0.15 \text{ dry}, \; 0.1 \text{ damp}",
+            r"P_{mean} = \frac{2 P_{max} + P_{min}}{3}",
+            r"w = B - 2 r \text{ flat head}, \quad w = B - \frac{4 r}{3} \text{ convex head}",
+            r"D = \max\left(\frac{P_{mean}}{P_L w c_1 c_2},\ \frac{P_{max}}{1.9 P_L w}\right), \quad P \text{ in N}, \; w, D \text{ in mm}",
+            r"c_2 = 1.25 \text{ (M1, M2)}, \; 1.12 \text{ (M3, M4)}, \; 1 \text{ (M5)}, \; 0.9 \text{ (M6)}, \; 0.8 \text{ (M7, M8)}",
+            r"P_{all} = 1.9 P_L D_w w",
+            r"p_0 = \sqrt{\frac{P_{max} E}{2 \pi (1 - \nu^2) (D_w/2) w}}, \quad n = \frac{v}{\pi D_w}",
+            r"F_t = \mu P_{min}, \quad \mu = 0.2 \text{ dry}, \; 0.15 \text{ damp}",
         ],
     },
     "mechanical/M-1409": {

@@ -1524,7 +1524,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/K-1201`](#mechanicalk-1201) | Inertia force of a travelling crane or trolley | `open` | available | 1.0.0 | 12 |
 | [`mechanical/K-1205`](#mechanicalk-1205) | Forces from slewing on the load of a crane | `open` | available | 1.0.0 | 6 |
 | [`mechanical/K-1301`](#mechanicalk-1301) | Side force on crane wheels from skewing | `open` | available | 1.0.0 | 7 |
-| [`mechanical/K-1306`](#mechanicalk-1306) | Buffer force, stroke and energy of cranes and trolleys | `open` | available | 1.0.0 | 5 |
+| [`mechanical/K-1306`](#mechanicalk-1306) | Buffer force, stroke and energy of cranes and trolleys | `open` | available | 1.1.0 | 5 |
 | [`mechanical/K-1401`](#mechanicalk-1401) | Wind on a crane in service and on the hook load | `open` | available | 1.0.0 | 6 |
 | [`mechanical/K-1402`](#mechanicalk-1402) | Wind force on crane members, girders and lattice frames | `open` | available | 1.0.0 | 8 |
 | [`mechanical/K-1404`](#mechanicalk-1404) | Wind force on a square lattice crane tower | `open` | available | 1.0.0 | 5 |
@@ -1733,7 +1733,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/L-4209`](#mechanicall-4209) | Wind-induced acceleration of tall buildings (GB 50009) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/L-4210`](#mechanicall-4210) | Wind load on a lattice tower or guyed mast panel (GB 50135) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/L-4211`](#mechanicall-4211) | Wind loads of a whole building floor by floor (GB 50009) | `cloud` | hosted | — | — |
-| [`mechanical/L-4303`](#mechanicall-4303) | Design wind speed, pressure and force (IS 875 Part 3:1987) | `open` | available | 1.0.0 | 10 |
+| [`mechanical/L-4303`](#mechanicall-4303) | Design wind speed, pressure and force (IS 875 Part 3:2015) | `open` | available | 2.0.0 | 15 |
 | [`mechanical/L-4307`](#mechanicall-4307) | Along-wind load on a building (Hong Kong wind code 2019) | `open` | available | 1.0.0 | 8 |
 | [`mechanical/L-4310`](#mechanicall-4310) | Wind pressure compared: ASCE 7-02, EN 1991-1-4 and GB 50009 | `open` | available | 1.0.0 | 7 |
 | [`mechanical/L-4401`](#mechanicall-4401) | Wind load on an open equipment frame with shielding (GB 51006) | `open` | available | 1.0.0 | 6 |
@@ -1873,7 +1873,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/L-8203`](#mechanicall-8203) | Seismic action on towers, spheres and horizontal vessels (GB 50191) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/L-8204`](#mechanicall-8204) | Seismic action on pipe supports (GB 50191) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/L-8206`](#mechanicall-8206) | Seismic shear and moment of electrical equipment (GB 50260) | `open` | available | 1.0.0 | 6 |
-| [`mechanical/L-8305`](#mechanicall-8305) | Base shear and storey forces (IS 1893 Part 1:2002) | `open` | available | 1.0.0 | 8 |
+| [`mechanical/L-8305`](#mechanicall-8305) | Base shear and storey forces (IS 1893 Part 1:2016) | `open` | available | 2.0.0 | 14 |
 | [`mechanical/L-8307`](#mechanicall-8307) | Response spectra compared: ASCE 7-02, EN 1998-1 and GB 50011 | `open` | available | 1.0.0 | 7 |
 | [`mechanical/L-9001`](#mechanicall-9001) | Natural period, frequency and damping of a single-degree-of-freedom system | `open` | available | 1.0.0 | 7 |
 | [`mechanical/L-9002`](#mechanicall-9002) | Natural frequency of a beam or column with distributed and point mass | `open` | available | 1.0.0 | 9 |
@@ -1961,7 +1961,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/M-1402`](#mechanicalm-1402) | Hertz line contact: cylinder on cylinder, plane or groove | `open` | available | 1.0.0 | 5 |
 | [`mechanical/M-1403`](#mechanicalm-1403) | Hertz elliptical contact: any principal radii | `open` | available | 1.0.0 | 7 |
 | [`mechanical/M-1404`](#mechanicalm-1404) | Stresses below a Hertz contact and hardening depth | `open` | available | 1.0.0 | 5 |
-| [`mechanical/M-1406`](#mechanicalm-1406) | Crane wheel diameter on a rail | `open` | available | 1.0.0 | 13 |
+| [`mechanical/M-1406`](#mechanicalm-1406) | Crane wheel diameter on a rail | `open` | available | 2.0.0 | 14 |
 | [`mechanical/M-1409`](#mechanicalm-1409) | Viscosity index of an oil | `open` | available | 1.0.0 | 9 |
 | [`mechanical/M-1413`](#mechanicalm-1413) | Oil film thickness of a line contact (Dowson-Higginson) | `open` | available | 1.0.0 | 4 |
 | [`mechanical/M-1414`](#mechanicalm-1414) | Oil film thickness of a point contact (Hamrock-Dowson) | `open` | available | 1.0.0 | 7 |
@@ -100989,7 +100989,7 @@ Related: `mechanical/G-8203`, `mechanical/G-8204`, `mechanical/K-3305`
 
 **Buffer force, stroke and energy of cranes and trolleys**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 Energy that the end buffers of a crane or trolley take, the smallest stroke for a limit on the deceleration, and the buffer force, for spring, rubber and hydraulic buffers.
 
@@ -101001,7 +101001,7 @@ When to use: Use this to choose the buffers at the end of a crane or trolley tra
 | --- | --- | --- | --- | --- |
 | `moving_mass` | t | yes | > 0 | Mass that the buffers stop. |
 | `rated_speed` | m/s | yes | > 0, ≤ 20 | Rated travel speed. |
-| `speed_factor` | — | no | > 0, ≤ 1; default 0.5 | Speed at contact over rated speed. |
+| `speed_factor` | — | no | > 0, ≤ 1; default 0.5 | Speed at contact over rated speed: 0.5 against an end stop, 0.7 if the customer asks for it. |
 | `buffers` | — | no | ≥ 1, ≤ 20, whole number; default 2 | Buffers that hit at the same time. |
 | `stroke` | m | no | > 0 | Stroke that the buffer uses. Empty: the smallest allowed stroke. |
 | `stiffness` | kN/m | no | > 0 | Stiffness of one spring buffer, instead of the stroke. |
@@ -101041,12 +101041,13 @@ When to use: Use this to choose the buffers at the end of a crane or trolley tra
 - A load that can swing on its ropes is not stopped by the buffer, so leave it out of the mass. Count it when a rigid mast guides it.
 - The structure and the end stop see more than this force, because the crane vibrates. Design codes add a factor.
 - When the trolley stands near one rail, the buffer on that side takes more than half. Check it with buffers = 1 and its share of the mass.
+- Two cranes or trolleys on one track can meet. Their buffers must then take the energy of both at 70 % of the rated speed, or of either one at full speed, whichever is more (IS 3177, 13.3). This calculation covers one crane against a fixed stop.
 - Rubber and hydraulic buffers get harder with speed. Take the shape factor from the maker.
 
 **Methods and sources**
 
 - Statics of rigid bodies. Status: own_derivation. Balance of forces and moments, derived for this page.
-- IS 3177:1999, Electric overhead travelling cranes and gantry cranes other than steel work cranes: Code of practice (Bureau of Indian Standards, 1999). Status: method_cited. Half of the rated speed at contact and a deceleration of at most 5 m/s². <https://law.resource.org/pub/in/bis/S08/is.3177.1999.pdf>
+- IS 3177:2020, Electric overhead travelling crane and gantry crane for all applications: Code of practice (third revision) (Bureau of Indian Standards, 2020). Status: method_cited. Half of the rated speed at contact and a deceleration of at most 5 m/s² against an end stop; 70 % for two cranes that meet, or the full speed of one of them if that gives more energy. <https://archive.org/details/gov.in.is.3177.2020>
 
 **Verification**: 5 cases (1 boundary, 1 cross_check, 2 hand_calculation, 1 reject), in [`validation/mechanical/K-1306.yaml`](validation/mechanical/K-1306.yaml).
 
@@ -101054,6 +101055,7 @@ Related: `mechanical/K-3305`, `mechanical/K-7101`
 
 **History**
 
+- 2026-12-23 · 1.1.0 · change · Moved from IS 3177:1999 to IS 3177:2020. Clause 13.2 keeps half of the rated speed and 5 m/s² for the stop at the end of the track. The new rules for two cranes that meet (13.3) and for 70 % of the speed on request (13.5) are described in the inputs and limits. ([#552](https://github.com/CalcBasis/calcbasis/pull/552))
 - 2026-12-23 · 1.0.0 · added · First release. ([#529](https://github.com/CalcBasis/calcbasis/pull/529))
 
 ## mechanical/K-1401
@@ -107768,7 +107770,7 @@ When to use: Use this for the extra water pressure on dams, intake walls and oth
 
 **Methods and sources**
 
-- IS 1893:1984, Criteria for earthquake resistant design of structures (Bureau of Indian Standards). Status: method_cited. Pressure p = Cs αh w h, its variation with depth, and the resultants 0.726 p y and 0.299 p y². Read from the full text published by Public Resource (law.resource.org).
+- IS 1893:1984, Criteria for earthquake resistant design of structures (Bureau of Indian Standards). Status: method_cited. Pressure p = Cs αh w h, its variation with depth, and the resultants 0.726 p y and 0.299 p y². IS 1893 (Part 1):2016 has no rule for this; its foreword lists the part on dams as still to be written. Read from the full text published by Public Resource (public.resource.org).
 
 **Verification**: 6 cases (1 boundary, 1 cross_check, 3 hand_calculation, 1 reject), in [`validation/mechanical/L-1310.yaml`](validation/mechanical/L-1310.yaml).
 
@@ -112373,21 +112375,25 @@ Related: `mechanical/L-4201`, `mechanical/L-4005`, `mechanical/L-4204`, `mechani
 
 ## mechanical/L-4303
 
-**Design wind speed, pressure and force (IS 875 Part 3:1987)**
+**Design wind speed, pressure and force (IS 875 Part 3:2015)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 2.0.0 · verified by test cases, open to community checking
 
-Design wind speed from the basic wind speed of India with the factors for risk, terrain and topography, the design wind pressure and the force on a surface or a whole building to IS 875 (Part 3):1987.
+Design wind speed from the basic wind speed of India with the factors for risk, terrain, topography and cyclones, the design wind pressure and the force on a surface or a whole building to IS 875 (Part 3):2015.
 
-When to use: Use this for the wind on buildings and structures in India, height by height, with the coefficients of the code.
+When to use: Use this for the wind on buildings and structures in India, height by height, with the coefficients of the code. The factors K reduce the pressure; leave them at 1.0 to stay on the safe side.
 
 **Inputs**
 
 | Name | Unit | Required | Limits | Description |
 | --- | --- | --- | --- | --- |
-| `basic_wind_speed` | — | yes | one of: `33`, `39`, `44`, `47`, `50`, `55` | Basic wind speed of the zone in m/s, from the map in Figure 1 of the code. |
-| `terrain_factor` | — | yes | > 0, ≤ 2 | Factor for terrain category, height and size class, from Table 2 of the code. |
-| `topography_factor` | — | no | ≥ 1, ≤ 1.36; default 1 | Factor for hills, ridges and cliffs, from Appendix C of the code. |
+| `basic_wind_speed` | — | yes | one of: `33`, `39`, `44`, `47`, `50`, `55` | Basic wind speed of the zone in m/s, from the map in Part 6, Section 1 of the National Building Code of India 2016 (amendment 2 deleted the map of the code itself) or from Annex A of the code for cities. |
+| `terrain_factor` | — | yes | > 0, ≤ 2 | Factor for terrain category and height, from Table 2 of the code. The 2015 edition has no size classes. |
+| `topography_factor` | — | no | ≥ 1, ≤ 1.36; default 1 | Factor for hills, ridges and cliffs, from Annex C of the code. |
+| `cyclone_factor` | — | no | ≥ 1, ≤ 1.3; default 1 | Importance factor for the belt of about 60 km along the east coast and the coast of Gujarat: 1.30 for structures needed after a cyclone, such as shelters, hospitals, schools and communication towers, 1.15 for industrial structures, 1.00 for all others. |
+| `directionality_factor` | — | no | ≥ 0.9, ≤ 1; default 1 | Wind directionality factor: 0.90 may be used for buildings, signs, lattice frames and trussed towers; 1.0 for round forms, in cyclone regions and with local pressure coefficients. |
+| `tributary_area` | m^2 | no | > 0 | Tributary area of the frame, member or panel for the area averaging factor of Table 4. Leave out for no reduction, which is on the safe side. |
+| `combination_factor` | — | no | ≥ 0.9, ≤ 1; default 1 | Combination factor: 0.90 may be used for frames of clad buildings when the roof is under pressure and the inside under suction, or the other way round; otherwise 1.0. |
 | `risk_factor` | — | no | > 0, ≤ 2 | Risk coefficient if it is already known; it replaces the design life and the risk level. |
 | `design_life` | — | no | ≥ 1, ≤ 1000; default 50 | Design life of the structure in years: 5 for temporary, 25 for low hazard, 50 for general, 100 for important structures. |
 | `risk_level` | — | no | > 0, ≤ 0.99; default 0.63 | Probability that the wind speed is exceeded at least once in the design life. |
@@ -112402,18 +112408,22 @@ When to use: Use this for the wind on buildings and structures in India, height 
 | Name | Unit | Description |
 | --- | --- | --- |
 | `design_wind_speed` | m/s | Design wind speed at the height. |
-| `design_pressure` | kN/m^2 | Design wind pressure. |
+| `wind_pressure` | kN/m^2 | Wind pressure at the height, before the factors K. |
+| `design_pressure` | kN/m^2 | Design wind pressure, at least 0.70 p_z. |
 | `risk_coefficient` | — | Risk coefficient used. |
+| `area_factor` | — | Area averaging factor used. |
 | `net_pressure` | kN/m^2 | Net pressure on the surface, positive towards it. |
 | `surface_force` | kN | Force on the surface, positive towards it. |
 | `total_force` | kN | Force on the whole building or strip. |
 
 **Formulas**
 
-- `V_z = V_b k_1 k_2 k_3 (× 1.15 offshore)`
+- `V_z = V_b k_1 k_2 k_3 k_4 (× 1.15 offshore)`
 - `p_z = 0.6 V_z² (N/m²)`
+- `p_d = K_d K_a K_c p_z ≥ 0.70 p_z`
+- `K_a = 1.0 up to 10 m², 0.9 at 25 m², 0.8 from 100 m², linear between`
 - `k_1 = [A − B ln(−ln(1 − P_N) / N)] / (A + 4 B)`
-- `p_n = (C_pe − C_pi) p_z, F_s = p_n A, F = C_f p_z A`
+- `p_n = (C_pe − C_pi) p_d, F_s = p_n A, F = C_f p_d A`
 
 **Assumptions**
 
@@ -112422,20 +112432,20 @@ When to use: Use this for the wind on buildings and structures in India, height 
 
 **Limitations**
 
-- The code has a later edition with other factors; the values here are those of 1987.
 - The wind map, Table 2 and the tables of pressure and force coefficients are not included.
-- Slender structures also need the gust factor method and a check for vortex shedding (section 7 and 8 of the code).
+- Slender structures also need the gust factor method and a check for vortex shedding (sections 9 and 10 of the code).
 
 **Methods and sources**
 
-- IS 875 (Part 3):1987, Code of practice for design loads (other than earthquake) for buildings and structures, Part 3 Wind loads (Bureau of Indian Standards). Status: method_cited. Design wind speed, risk coefficient with A and B, wind pressure 0.6 V², offshore factor 1.15 and forces. Read from the full text published by Public Resource (law.resource.org).
+- IS 875 (Part 3):2015, Design loads (other than earthquake) for buildings and structures: Code of practice, Part 3 Wind loads, with amendments 1 (2016) and 2 (2020) (Bureau of Indian Standards, 2015). Status: method_cited. Design wind speed, risk coefficient with A and B, cyclone factor, wind pressure 0.6 V², factors K_d, K_a and K_c with the lower limit 0.70, offshore factor 1.15 and forces. Read from the full text published by Public Resource (public.resource.org). <https://archive.org/details/gov.in.is.875.3.2015>
 
-**Verification**: 10 cases (1 boundary, 3 hand_calculation, 5 published, 1 reject), in [`validation/mechanical/L-4303.yaml`](validation/mechanical/L-4303.yaml).
+**Verification**: 15 cases (3 boundary, 6 hand_calculation, 5 published, 1 reject), in [`validation/mechanical/L-4303.yaml`](validation/mechanical/L-4303.yaml).
 
 Related: `mechanical/L-4001`, `mechanical/L-4307`
 
 **History**
 
+- 2026-12-23 · 2.0.0 · change · Moved from IS 875 (Part 3):1987 to IS 875 (Part 3):2015 with amendments 1 and 2. New inputs for the cyclone factor k_4, the directionality factor K_d, the area averaging factor K_a (through the tributary area) and the combination factor K_c. design_pressure is now p_d = K_d K_a K_c p_z, at least 0.70 p_z; the pressure 0.6 V² is the new output wind_pressure. The risk coefficient k_1 was compared with the new Table 1 and has not changed. ([#552](https://github.com/CalcBasis/calcbasis/pull/552))
 - 2026-12-22 · 1.0.0 · added · First release. ([#504](https://github.com/CalcBasis/calcbasis/pull/504))
 
 ## mechanical/L-4307
@@ -119855,13 +119865,13 @@ Related: `mechanical/L-8003`, `mechanical/L-8004`, `mechanical/L-8201`
 
 ## mechanical/L-8305
 
-**Base shear and storey forces (IS 1893 Part 1:2002)**
+**Base shear and storey forces (IS 1893 Part 1:2016)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 2.0.0 · verified by test cases, open to community checking
 
-Design horizontal seismic coefficient, base shear and lateral floor forces of a building in India by the static method of IS 1893 (Part 1):2002, with the approximate period.
+Design horizontal seismic coefficient, base shear and lateral floor forces of a building in India by the equivalent static method of IS 1893 (Part 1):2016, with the approximate period and the least design force.
 
-When to use: Use this for the static earthquake design of regular buildings in India, once for each direction.
+When to use: Use this for the static earthquake design of regular buildings in India, once for each direction. Outside zone II, or from 15 m height, the code asks for a dynamic analysis; the base shear from here is then its lower bound.
 
 **Inputs**
 
@@ -119869,14 +119879,14 @@ When to use: Use this for the static earthquake design of regular buildings in I
 | --- | --- | --- | --- | --- |
 | `zone` | — | yes | one of: `II`, `III`, `IV`, `V` | Seismic zone of the site. |
 | `soil` | — | yes | one of: `rock_or_hard`, `medium`, `soft` | Type of the soil under the foundation. |
-| `response_reduction` | — | yes | ≥ 1, ≤ 8 | Response reduction factor of the lateral load system, from Table 7 of the code. |
+| `response_reduction` | — | yes | ≥ 1, ≤ 8 | Response reduction factor of the lateral load system, from Table 9 of the code. |
 | `floors` | — | yes | 1 to 60 rows of: `weight` (kN), `height` (m) | Floors from the bottom to the roof. |
-| `importance_factor` | — | no | ≥ 1, ≤ 2; default 1 | Importance factor: 1.5 for important service and community buildings, 1.0 for others. |
-| `frame` | — | no | one of: `rc_moment_frame`, `steel_moment_frame`, `other` | Kind of building for the approximate period; frames with brick infill belong to other. |
+| `importance_factor` | — | no | ≥ 1, ≤ 2; default 1 | Importance factor: 1.5 for important service and community buildings, 1.2 for residential or commercial buildings with more than 200 occupants, 1.0 for others. |
+| `frame` | — | no | one of: `rc_moment_frame`, `composite_moment_frame`, `steel_moment_frame`, `rc_structural_walls`, `other` | Kind of building for the approximate period; frames with masonry infill belong to other. |
 | `base_dimension` | m | no | > 0 | Plan length of the building at the plinth in the direction of the force. |
+| `walls` | — | no | 1 to 60 rows of: `area` (m^2), `length` (m) | Structural walls of the first storey in the direction of the force, for frame = rc_structural_walls. |
 | `building_height` | m | no | > 0 | Height for the approximate period, if it is not the top floor height. |
 | `period` | s | no | > 0, ≤ 10 | Fundamental period, if known. |
-| `damping_factor` | — | no | > 0, ≤ 3.2; default 1 | Factor for damping other than 5 %, from Table 3 of the code. |
 | `floor` | — | no | ≥ 1, whole number | Floor, counted from 1 at the bottom, whose force and shear are wanted. |
 
 **Outputs**
@@ -119884,43 +119894,47 @@ When to use: Use this for the static earthquake design of regular buildings in I
 | Name | Unit | Description |
 | --- | --- | --- |
 | `base_shear` | kN | Design base shear. |
-| `horizontal_coefficient` | — | Design horizontal seismic coefficient. |
-| `spectral_coefficient` | — | Response acceleration coefficient with the damping factor. |
+| `horizontal_coefficient` | — | Design horizontal seismic coefficient, not less than the value of Table 7. |
+| `spectral_coefficient` | — | Design acceleration coefficient for 5 % damping. |
 | `period` | s | Fundamental period used. |
 | `seismic_weight` | kN | Seismic weight of the building. |
 | `floor_force` | kN | Lateral force at the chosen floor, or at the top. |
 | `floor_shear` | kN | Shear below the chosen floor, or below the top. |
-| `vertical_coefficient` | — | Vertical seismic coefficient, two thirds of the horizontal one. |
+| `vertical_coefficient` | — | Vertical seismic coefficient. |
 
 **Formulas**
 
-- `A_h = (Z / 2) (I / R) (S_a / g), A_v = 2/3 A_h`
-- `S_a/g = 1 + 15 T (T ≤ 0.1 s), 2.5 on the plateau, then 1.00/T, 1.36/T or 1.67/T`
-- `T_a = 0.075 h^0.75 (RC frame), 0.085 h^0.75 (steel frame), 0.09 h / √d (other)`
+- `A_h = (Z / 2) (I / R) (S_a / g) ≥ ρ, A_v = (2/3) (Z / 2) (I / R) · 2.5`
+- `S_a/g = 2.5 on the plateau from T = 0, then 1.00/T, 1.36/T or 1.67/T up to 4 s, then constant`
+- `T_a = 0.075 h^0.75 (RC frame), 0.080 h^0.75 (composite frame), 0.085 h^0.75 (steel frame), 0.09 h / √d (other)`
+- `RC walls: T_a = 0.075 h^0.75 / √A_w, not below 0.09 h / √d and not above 0.075 h^0.75; A_w = Σ A_wi [0.2 + (L_wi / h)²], L_wi / h ≤ 0.9`
 - `V_B = A_h W`
 - `Q_i = V_B W_i h_i² / Σ W_j h_j²`
 
 **Assumptions**
 
-- Floors are rigid diaphragms and the building is regular enough for the static method.
+- Floors are rigid diaphragms and the building is regular (Tables 5 and 6 of the code).
 - Z is 0.10, 0.16, 0.24 and 0.36 for zones II, III, IV and V; the plateau ends at 0.40, 0.55 and 0.67 s for hard, medium and soft soil.
+- The least coefficient ρ is 0.7, 1.1, 1.6 and 2.4 % for zones II, III, IV and V. When it governs, the floor forces are raised with it.
+- Damping is 5 % for every building, whatever its material (7.2.4).
 
 **Limitations**
 
-- The code has a later edition with other rules; the values here are those of 2002.
+- A 2025 edition was published and withdrawn again; the 2016 edition is the one in force.
 - Torsion, drift, soft storeys and the limits of the static method are not checked.
-- Table 7 with the factors R is not included.
+- Table 9 with the factors R is not included.
 
 **Methods and sources**
 
-- IS 1893 (Part 1):2002, Criteria for earthquake resistant design of structures, Part 1 General provisions and buildings (Bureau of Indian Standards). Status: method_cited. Seismic coefficient, response curves, base shear, approximate periods and distribution over the height. Read from the full text published by Public Resource (law.resource.org).
+- IS 1893 (Part 1):2016, Criteria for earthquake resistant design of structures, Part 1 General provisions and buildings, with amendments 1 (2017) and 2 (2020) (Bureau of Indian Standards, 2016). Status: method_cited. Seismic coefficients, design spectrum, least design force, importance factor, approximate periods, base shear and distribution over the height. Read from the full text published by Public Resource (public.resource.org). <https://archive.org/details/gov.in.is.1893.1.2016>
 
-**Verification**: 8 cases (1 boundary, 5 hand_calculation, 2 reject), in [`validation/mechanical/L-8305.yaml`](validation/mechanical/L-8305.yaml).
+**Verification**: 14 cases (3 boundary, 8 hand_calculation, 3 reject), in [`validation/mechanical/L-8305.yaml`](validation/mechanical/L-8305.yaml).
 
 Related: `mechanical/L-6104`, `mechanical/L-7104`, `mechanical/L-8101`
 
 **History**
 
+- 2026-12-23 · 2.0.0 · change · Moved from IS 1893 (Part 1):2002 to IS 1893 (Part 1):2016 with amendments 1 and 2. The plateau of the spectrum starts at zero period, the base shear is not less than 0.7, 1.1, 1.6 or 2.4 % of the weight, and periods up to 6 s are accepted. Approximate periods for composite frames and for concrete walls were added. The input damping_factor was removed, because the 2016 edition sets 5 % damping for every building. The vertical coefficient uses the plateau value 2.5. A warning says when the code asks for a dynamic analysis. ([#552](https://github.com/CalcBasis/calcbasis/pull/552))
 - 2026-12-22 · 1.0.0 · added · First release. ([#504](https://github.com/CalcBasis/calcbasis/pull/504))
 
 ## mechanical/L-8307
@@ -124434,11 +124448,11 @@ Related: `mechanical/M-1401`, `mechanical/M-1402`, `mechanical/M-1113`
 
 **Crane wheel diameter on a rail**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 2.0.0 · verified by test cases, open to community checking
 
 Least tread diameter of a crane or trolley wheel for its loads, rail and duty by IS 3177, the next standard size, the contact pressure and the grip of a driven wheel.
 
-When to use: Use this to size the wheels of a crane or trolley. Take the largest and the smallest load of the wheel as the trolley moves. A harder wheel and a wider rail allow a smaller wheel. Look up the two factors in the standard, then check the speed factor with the wheel speed in the result. A driven wheel slips when its drive force is above the traction limit.
+When to use: Use this to size the wheels of a crane or trolley. Take the largest and the smallest load of the wheel as the trolley moves. A stronger wheel and a wider rail allow a smaller wheel. Look up the limiting pressure and the speed factor in the standard, then check the speed factor with the wheel speed in the result. A driven wheel slips when its drive force is above the traction limit.
 
 **Inputs**
 
@@ -124450,9 +124464,8 @@ When to use: Use this to size the wheels of a crane or trolley. Take the largest
 | `corner_radius` | mm | no | ≥ 0; default 0 | Radius of the rounded corners of the rail head. |
 | `rail_head` | — | no | one of: `flat`, `convex` | Shape of the running surface of the rail. |
 | `mechanism_class` | — | yes | one of: `M1`, `M2`, `M3`, `M4`, `M5`, `M6`, `M7`, `M8` | Class of the travel drive. |
-| `wheel_material` | — | no | one of: `cast_or_forged`, `mild_steel` | Wheel material: cast or forged, or mild steel Fe 310 or Fe 410. |
-| `hardness_factor` | — | yes | > 0 | Factor for the hardness of the wheel, table 9 of the standard. |
-| `speed_factor` | — | yes | > 0 | Factor for the speed of the wheel, table 10; 1 at 31.5 turns a minute. |
+| `limiting_pressure` | MPa | yes | ≥ 5, ≤ 8.5 | Limiting pressure for the tensile strength of the wheel, table 6 of the standard: 5.0 to 8.5 MPa. The table also asks for a least strength of the rail. |
+| `speed_factor` | — | yes | ≥ 0.66, ≤ 1.17 | Factor for the speed of the wheel, table 7; 1 at 31.5 turns a minute, less when it turns faster. |
 | `wheel_diameter` | mm | no | > 0 | Tread diameter of the chosen wheel. |
 | `travel_speed` | m/min | no | > 0 | Travel speed, to find the speed of the wheel. |
 | `rail_state` | — | no | one of: `dry`, `damp` | State of the rail for the grip of a driven wheel. |
@@ -124467,20 +124480,20 @@ When to use: Use this to size the wheels of a crane or trolley. Take the largest
 | `contact_pressure` | MPa | Hertz pressure on a flat rail under the largest load, for information. |
 | `wheel_speed` | rpm | Speed of the wheel. Check the speed factor with it. |
 | `traction_limit` | kN | Drive force that the least loaded wheel can pass on without slipping. |
+| `largest_allowed_load` | kN | Largest static load that the chosen wheel may carry. |
 | `mean_load` | kN | Mean wheel load. |
 | `useful_width` | mm | Useful width of the rail. |
 | `duty_factor` | — | Factor for the class of the drive. |
-| `material_factor` | — | Safety factor for the material. |
 
 **Formulas**
 
-- `P = (2·P_max + P_min)/3`
-- `a = B − 2·r for a flat head, a = B − 4·r/3 for a convex head`
-- `D = P·C_df·C_sf/(1.5·a·C_bh·C_sp), P in N, a and D in mm`
-- `M1 to M8: C_df = 1, 1.06, 1.12, 1.18, 1.25, 1.32, 1.4, 1.5`
-- `C_sf = 1.25 cast or forged, 1.12 mild steel`
-- `p_0 = √(P_max·E/(2·π·(1 − ν²)·(D_w/2)·a)), n = v/(π·D_w)`
-- `F_t = μ·P_min, μ = 0.15 on dry and 0.1 on damp rails`
+- `P_mean = (2·P_max + P_min)/3`
+- `w = B − 2·r for a flat head, w = B − 4·r/3 for a convex head`
+- `D = max(P_mean/(P_L·w·c_1·c_2); P_max/(1.9·P_L·w)), P in N, w and D in mm`
+- `c_2 = 1.25 for M1 and M2, 1.12 for M3 and M4, 1 for M5, 0.9 for M6, 0.8 for M7 and M8`
+- `P_all = 1.9·P_L·D_w·w`
+- `p_0 = √(P_max·E/(2·π·(1 − ν²)·(D_w/2)·w)), n = v/(π·D_w)`
+- `F_t = μ·P_min, μ = 0.2 on dry and 0.15 on damp rails`
 
 **Assumptions**
 
@@ -124489,21 +124502,22 @@ When to use: Use this to size the wheels of a crane or trolley. Take the largest
 
 **Limitations**
 
-- The formula has the form of IS 3177 and goes only with the factors of that standard. ISO 16881-1 and DIN 15070 use others.
-- The first formula printed in 8.6.6, D = 1.5·W/a, does not fit newtons and is not used.
-- The standard also sets the hardness of the wheel to that of the rail, the travel length and the number of wheels (8.6.3).
+- The formula has the form of IS 3177 and goes only with the factors of that standard. ISO 16881-1 uses others.
+- Loads are static, without the dynamic factor (12.4).
+- A surface-hardened wheel counts only with the strength of its steel before the treatment (12.2).
 
 **Methods and sources**
 
-- IS 3177:1999, Code of practice for electric overhead travelling cranes and gantry cranes other than steel work cranes (second revision), with amendments 1 and 2 (Bureau of Indian Standards, 1999). Status: cite_only. Read for the wheel diameter with the mean load (amendment 2), the useful rail width, the standard diameters and the friction of driven wheels. Tables 9 and 10 with C_bh and C_sp are not reproduced; their values are inputs. <https://law.resource.org/pub/in/bis/S08/is.3177.1999.pdf>
+- IS 3177:2020, Electric overhead travelling crane and gantry crane for all applications: Code of practice (third revision) (Bureau of Indian Standards, 2020). Status: cite_only. Read for the wheel diameter with the mean load, the check of the largest load, the useful rail width, the standard diameters and the friction of driven wheels. Tables 6 and 7 with P_L and c_1 are not reproduced; their values are inputs. <https://archive.org/details/gov.in.is.3177.2020>
 - Hertz line contact of a cylinder on a flat rail. Status: own_derivation. p_0 = √(P·E/(2·π·(1 − ν²)·R·a)) for a wheel and a rail of steel, E = 206000 MPa and ν = 0.3. For information; the standard limits the diameter, not this pressure.
 
-**Verification**: 13 cases (1 boundary, 10 hand_calculation, 2 reject), in [`validation/mechanical/M-1406.yaml`](validation/mechanical/M-1406.yaml).
+**Verification**: 14 cases (1 boundary, 11 hand_calculation, 2 reject), in [`validation/mechanical/M-1406.yaml`](validation/mechanical/M-1406.yaml).
 
 Related: `mechanical/M-7308`, `mechanical/M-1402`, `mechanical/M-6401`
 
 **History**
 
+- 2026-12-23 · 2.0.0 · change · Moved from IS 3177:1999 to IS 3177:2020. The diameter now follows from the mean load, the limiting pressure P_L of the wheel steel, the speed factor c_1 and the duty factor c_2, and from a new check of the largest load. The inputs hardness_factor and wheel_material were replaced by limiting_pressure. The standard diameters 315 mm became 320 mm and 1120 mm was added. The friction for driven wheels is 0.20 on dry and 0.15 on damp rails. ([#552](https://github.com/CalcBasis/calcbasis/pull/552))
 - 2026-12-22 · 1.0.0 · added · First release. ([#505](https://github.com/CalcBasis/calcbasis/pull/505))
 
 ## mechanical/M-1409

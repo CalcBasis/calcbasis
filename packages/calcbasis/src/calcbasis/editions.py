@@ -193,6 +193,7 @@ EDITIONS: tuple[Edition, ...] = (
         "IS 1893 (Part 1):2016",
         "https://www.drishtiias.com/daily-updates/daily-news-analysis/rollback-of-seismic-code-of-2025",
         "2026-12-23",
+        note="The 2016 edition has no rules for dams; its foreword lists that part as still to be written.",
     ),
     Edition(
         "IS 1893 (Part 1):2002",
