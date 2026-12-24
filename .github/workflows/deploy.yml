@@ -100,13 +100,15 @@ jobs:
           else
             uv run python scripts/bundle_engine.py
           fi
+      - name: Check the memory and upload size of the engine
+        if: steps.secrets.outputs.ready == 'true'
+        run: |
+          (cd workers/engine && npm ci && uv sync && uv run pywrangler sync)
+          node scripts/engine_size.mjs
       - name: Deploy the engine (Python Worker)
         if: steps.secrets.outputs.ready == 'true'
         working-directory: workers/engine
-        run: |
-          npm ci
-          uv sync
-          uv run pywrangler deploy
+        run: uv run pywrangler deploy
       - name: Deploy the gateway (TypeScript Worker)
         if: steps.secrets.outputs.ready == 'true'
         working-directory: workers/gateway
