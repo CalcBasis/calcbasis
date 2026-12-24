@@ -109,7 +109,7 @@ def lecture_basis(section, note):
 
 def example(section, note):
     return _source(
-        "ADM 2020 Aluminum Member Design, example report (Aluminum Design Manual 2020)",
+        "ADM 2020 Aluminum Member Design, example report to the Aluminum Design Manual 2020",
         "https://skyciv.com/wp-content/uploads/2026/04/ADM2020AluminumMemberDesignReport_Example_ASD.pdf",
         section,
         note,

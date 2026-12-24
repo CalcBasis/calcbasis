@@ -25,7 +25,7 @@ ARTICLE = Source(
     "screw-chase-pull-out-strength-old-and-new-design-equations/",
     license_status="method_cited",
     section="Equation (8) and its limits",
-    note="Gives the equation that was approved for the 2020 Aluminum Design Manual. Method cited; text not reproduced. "
+    note="Method cited; text not reproduced. Read in this article on the equation for the Aluminum Design Manual 2020. "
     "Read online on 2026-12-24.",
 )
 
