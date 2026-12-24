@@ -1,0 +1,332 @@
+calculation: mechanical/K-4307
+cases:
+- id: K-4307-V1
+  title: Jib crane for 2 t
+  kind: cross_check
+  source: Balance of the jib in space as linear equations, in the script of this page.
+  inputs:
+    load_mass:
+      value: 2.2
+      unit: t
+    load_factor:
+      value: 1.15
+      unit: '1'
+    reach:
+      value: 5.0
+      unit: m
+    jib_mass:
+      value: 0.6
+      unit: t
+    jib_center:
+      value: 2.1
+      unit: m
+    bearing_distance:
+      value: 2.8
+      unit: m
+    half_angle:
+      value: 35.0
+      unit: deg
+    pillar_diameter:
+      value: 406.0
+      unit: mm
+    roller_friction:
+      value: 0.02
+      unit: '1'
+    pivot_friction:
+      value: 0.1
+      unit: '1'
+    pivot_radius:
+      value: 30.0
+      unit: mm
+    thrust_radius:
+      value: 40.0
+      unit: mm
+    roller_width:
+      value: 60.0
+      unit: mm
+    allowed_roller:
+      value: 40.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      vertical_force:
+        value: 30.6948145
+        unit: kN
+        rel_tol: 1.0e-06
+      level_force:
+        value: 48.7180362
+        unit: kN
+        rel_tol: 1.0e-06
+      roller_force:
+        value: 29.7368703
+        unit: kN
+        rel_tol: 1.0e-06
+      roller_side:
+        value: 17.0563681
+        unit: kN
+        rel_tol: 1.0e-06
+      turning_moment:
+        value: 0.510396754
+        unit: kN*m
+        rel_tol: 1.0e-06
+      push_force:
+        value: 0.102079351
+        unit: kN
+        rel_tol: 1.0e-06
+      line_load:
+        value: 495.614506
+        unit: N/mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 74.3421758
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-4307-V2
+  title: Long jib, rollers wide apart
+  kind: cross_check
+  source: Balance of the jib in space as linear equations, in the script of this page.
+  inputs:
+    load_mass:
+      value: 2.2
+      unit: t
+    load_factor:
+      value: 1.15
+      unit: '1'
+    reach:
+      value: 6.5
+      unit: m
+    jib_mass:
+      value: 0.6
+      unit: t
+    jib_center:
+      value: 2.1
+      unit: m
+    bearing_distance:
+      value: 2.8
+      unit: m
+    half_angle:
+      value: 50.0
+      unit: deg
+    pillar_diameter:
+      value: 406.0
+      unit: mm
+    roller_friction:
+      value: 0.02
+      unit: '1'
+    pivot_friction:
+      value: 0.1
+      unit: '1'
+    pivot_radius:
+      value: 30.0
+      unit: mm
+    thrust_radius:
+      value: 40.0
+      unit: mm
+    roller_width:
+      value: 60.0
+      unit: mm
+    allowed_roller:
+      value: 60.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      vertical_force:
+        value: 30.6948145
+        unit: kN
+        rel_tol: 1.0e-06
+      level_force:
+        value: 62.0095494
+        unit: kN
+        rel_tol: 1.0e-06
+      roller_force:
+        value: 48.2348667
+        unit: kN
+        rel_tol: 1.0e-06
+      roller_side:
+        value: 36.9500516
+        unit: kN
+        rel_tol: 1.0e-06
+      turning_moment:
+        value: 0.700475024
+        unit: kN*m
+        rel_tol: 1.0e-06
+      push_force:
+        value: 0.107765388
+        unit: kN
+        rel_tol: 1.0e-06
+      line_load:
+        value: 803.914445
+        unit: N/mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 80.3914445
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-4307-V3
+  title: Rollers too small
+  kind: cross_check
+  source: Balance of the jib in space as linear equations, in the script of this page.
+  inputs:
+    load_mass:
+      value: 2.2
+      unit: t
+    load_factor:
+      value: 1.15
+      unit: '1'
+    reach:
+      value: 5.0
+      unit: m
+    jib_mass:
+      value: 0.6
+      unit: t
+    jib_center:
+      value: 2.1
+      unit: m
+    bearing_distance:
+      value: 2.8
+      unit: m
+    half_angle:
+      value: 35.0
+      unit: deg
+    pillar_diameter:
+      value: 406.0
+      unit: mm
+    roller_friction:
+      value: 0.02
+      unit: '1'
+    pivot_friction:
+      value: 0.1
+      unit: '1'
+    pivot_radius:
+      value: 30.0
+      unit: mm
+    thrust_radius:
+      value: 40.0
+      unit: mm
+    roller_width:
+      value: 60.0
+      unit: mm
+    allowed_roller:
+      value: 25.0
+      unit: kN
+  expect:
+    warnings:
+    - roller_overloaded
+    results:
+      vertical_force:
+        value: 30.6948145
+        unit: kN
+        rel_tol: 1.0e-06
+      level_force:
+        value: 48.7180362
+        unit: kN
+        rel_tol: 1.0e-06
+      roller_force:
+        value: 29.7368703
+        unit: kN
+        rel_tol: 1.0e-06
+      roller_side:
+        value: 17.0563681
+        unit: kN
+        rel_tol: 1.0e-06
+      turning_moment:
+        value: 0.510396754
+        unit: kN*m
+        rel_tol: 1.0e-06
+      push_force:
+        value: 0.102079351
+        unit: kN
+        rel_tol: 1.0e-06
+      line_load:
+        value: 495.614506
+        unit: N/mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 118.947481
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-4307-B1
+  title: Both rollers in the plane of the jib
+  kind: boundary
+  source: N = m·g·r/(2·h), and without friction the jib turns freely.
+  inputs:
+    load_mass:
+      value: 2.0
+      unit: t
+    reach:
+      value: 5.0
+      unit: m
+    bearing_distance:
+      value: 2.5
+      unit: m
+    half_angle:
+      value: 0.0
+      unit: deg
+    pillar_diameter:
+      value: 406.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      roller_force:
+        value: 19.6133
+        unit: kN
+        rel_tol: 1.0e-06
+      roller_side:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      push_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+- id: K-4307-R1
+  title: Rollers at the sides
+  kind: reject
+  source: Rollers must stay within 75° of the jib plane.
+  inputs:
+    load_mass:
+      value: 2.2
+      unit: t
+    load_factor:
+      value: 1.15
+      unit: '1'
+    reach:
+      value: 5.0
+      unit: m
+    jib_mass:
+      value: 0.6
+      unit: t
+    jib_center:
+      value: 2.1
+      unit: m
+    bearing_distance:
+      value: 2.8
+      unit: m
+    half_angle:
+      value: 85.0
+      unit: deg
+    pillar_diameter:
+      value: 406.0
+      unit: mm
+    roller_friction:
+      value: 0.02
+      unit: '1'
+    pivot_friction:
+      value: 0.1
+      unit: '1'
+    pivot_radius:
+      value: 30.0
+      unit: mm
+    thrust_radius:
+      value: 40.0
+      unit: mm
+    roller_width:
+      value: 60.0
+      unit: mm
+    allowed_roller:
+      value: 40.0
+      unit: kN
+  expect_error: out_of_scope

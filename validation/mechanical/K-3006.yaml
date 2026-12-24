@@ -1,0 +1,247 @@
+calculation: mechanical/K-3006
+cases:
+- id: K-3006-V1
+  title: Both carriages guided
+  kind: cross_check
+  source: Plane frame finite elements in the script of this page.
+  inputs:
+    guided: both
+    side_force:
+      value: 45.0
+      unit: kN
+    span:
+      value: 22.5
+      unit: m
+    wheel_base:
+      value: 4.0
+      unit: m
+    girder_distance:
+      value: 2.2
+      unit: m
+    girder_inertia:
+      value: 180000.0
+      unit: cm**4
+    carriage_inertia:
+      value: 45000.0
+      unit: cm**4
+    girder_modulus:
+      value: 6000.0
+      unit: cm**3
+    carriage_modulus:
+      value: 2500.0
+      unit: cm**3
+  expect:
+    no_warnings: true
+    results:
+      near_moment:
+        value: 90.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      far_moment:
+        value: 90.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      girder_shear:
+        value: 8.0
+        unit: kN
+        rel_tol: 1.0e-05
+      girder_axial:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      carriage_moment:
+        value: 49.5
+        unit: kN*m
+        rel_tol: 1.0e-05
+      drive_force:
+        value: 16.0
+        unit: kN
+        rel_tol: 1.0e-06
+      girder_stress:
+        value: 15.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      carriage_stress:
+        value: 19.8
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: K-3006-V2
+  title: One carriage guided
+  kind: cross_check
+  source: Plane frame finite elements in the script of this page.
+  inputs:
+    guided: one
+    side_force:
+      value: 45.0
+      unit: kN
+    span:
+      value: 22.5
+      unit: m
+    wheel_base:
+      value: 4.0
+      unit: m
+    girder_distance:
+      value: 2.2
+      unit: m
+    girder_inertia:
+      value: 180000.0
+      unit: cm**4
+    carriage_inertia:
+      value: 45000.0
+      unit: cm**4
+    girder_modulus:
+      value: 6000.0
+      unit: cm**3
+    carriage_modulus:
+      value: 2500.0
+      unit: cm**3
+  expect:
+    no_warnings: true
+    results:
+      near_moment:
+        value: 47.3355293
+        unit: kN*m
+        rel_tol: 1.0e-05
+      far_moment:
+        value: 42.6644708
+        unit: kN*m
+        rel_tol: 1.0e-05
+      girder_shear:
+        value: 4.0
+        unit: kN
+        rel_tol: 1.0e-05
+      girder_axial:
+        value: 38.7858825
+        unit: kN
+        rel_tol: 1.0e-05
+      carriage_moment:
+        value: 42.6644708
+        unit: kN*m
+        rel_tol: 1.0e-05
+      drive_force:
+        value: 8.0
+        unit: kN
+        rel_tol: 1.0e-06
+      girder_stress:
+        value: 7.88925488
+        unit: MPa
+        rel_tol: 1.0e-05
+      carriage_stress:
+        value: 17.0657883
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: K-3006-V3
+  title: Short crane with weak carriages
+  kind: cross_check
+  source: Plane frame finite elements in the script of this page.
+  inputs:
+    guided: one
+    side_force:
+      value: 45.0
+      unit: kN
+    span:
+      value: 8.0
+      unit: m
+    wheel_base:
+      value: 4.0
+      unit: m
+    girder_distance:
+      value: 1.5
+      unit: m
+    girder_inertia:
+      value: 180000.0
+      unit: cm**4
+    carriage_inertia:
+      value: 9000.0
+      unit: cm**4
+  expect:
+    no_warnings: true
+    results:
+      near_moment:
+        value: 60.6250087
+        unit: kN*m
+        rel_tol: 1.0e-05
+      far_moment:
+        value: 29.3749914
+        unit: kN*m
+        rel_tol: 1.0e-05
+      girder_shear:
+        value: 11.25
+        unit: kN
+        rel_tol: 1.0e-05
+      girder_axial:
+        value: 39.1666552
+        unit: kN
+        rel_tol: 1.0e-05
+      carriage_moment:
+        value: 56.25
+        unit: kN*m
+        rel_tol: 1.0e-05
+      drive_force:
+        value: 22.5
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-3006-B1
+  title: Girders at the wheels
+  kind: boundary
+  source: With b = W and one guided carriage both ends of a girder get S·W/4.
+  inputs:
+    guided: one
+    side_force:
+      value: 45.0
+      unit: kN
+    span:
+      value: 22.5
+      unit: m
+    wheel_base:
+      value: 4.0
+      unit: m
+    girder_distance:
+      value: 4.0
+      unit: m
+    girder_inertia:
+      value: 180000.0
+      unit: cm**4
+    carriage_inertia:
+      value: 45000.0
+      unit: cm**4
+  expect:
+    no_warnings: true
+    results:
+      near_moment:
+        value: 45.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      far_moment:
+        value: 45.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      girder_axial:
+        value: 22.5
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-3006-R1
+  title: Girders wider apart than the wheels
+  kind: reject
+  source: The wheel base is 4 m.
+  inputs:
+    guided: one
+    side_force:
+      value: 45.0
+      unit: kN
+    span:
+      value: 22.5
+      unit: m
+    wheel_base:
+      value: 4.0
+      unit: m
+    girder_distance:
+      value: 4.5
+      unit: m
+    girder_inertia:
+      value: 180000.0
+      unit: cm**4
+    carriage_inertia:
+      value: 45000.0
+      unit: cm**4
+  expect_error: invalid_value
