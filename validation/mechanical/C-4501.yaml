@@ -1,0 +1,343 @@
+calculation: mechanical/C-4501
+cases:
+- id: C-4501-V1
+  title: Rectangle with a large moment
+  kind: cross_check
+  source: Tension steel yields; equilibrium of forces gives the same area.
+  inputs:
+    load:
+      value: 800.0
+      unit: kN
+    moment:
+      value: 360.0
+      unit: kN*m
+    depth:
+      value: 600.0
+      unit: mm
+    steel_cover:
+      value: 50.0
+      unit: mm
+    concrete: C30
+    width:
+      value: 500.0
+      unit: mm
+    bar_diameter:
+      value: 20.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      steel_per_side:
+        value: 1004.1958
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_by_force:
+        value: 2008.39161
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_area:
+        value: 2008.39161
+        unit: mm**2
+        rel_tol: 1.0e-06
+      pressed_depth:
+        value: 111.888112
+        unit: mm
+        rel_tol: 1.0e-06
+      failure_type:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      initial_eccentricity:
+        value: 470.0
+        unit: mm
+        rel_tol: 1.0e-06
+      minimum_steel:
+        value: 1650.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 0.669463869
+        unit: percent
+        rel_tol: 1.0e-06
+      bar_count:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      tie_diameter:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_spacing:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-4501-V2
+  title: Rectangle with a heavy load
+  kind: hand_calculation
+  source: The concrete fails first; equation 6.2.17-7.
+  inputs:
+    load:
+      value: 3600.0
+      unit: kN
+    moment:
+      value: 350.0
+      unit: kN*m
+    depth:
+      value: 600.0
+      unit: mm
+    steel_cover:
+      value: 50.0
+      unit: mm
+    concrete: C30
+    width:
+      value: 500.0
+      unit: mm
+    bar_diameter:
+      value: 25.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      steel_per_side:
+        value: 1709.49078
+        unit: mm**2
+        rel_tol: 1.0e-06
+      pressed_depth:
+        value: 412.952368
+        unit: mm
+        rel_tol: 1.0e-06
+      failure_type:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      initial_eccentricity:
+        value: 117.222222
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-4501-V3
+  title: Circle with a moment
+  kind: cross_check
+  source: Both equations of E.0.4 solved over the pressed zone.
+  inputs:
+    load:
+      value: 1500.0
+      unit: kN
+    moment:
+      value: 400.0
+      unit: kN*m
+    depth:
+      value: 800.0
+      unit: mm
+    steel_cover:
+      value: 60.0
+      unit: mm
+    concrete: C30
+    shape: circle
+    bar_diameter:
+      value: 20.0
+      unit: mm
+  expect:
+    warnings:
+    - minimum_steel_governs
+    results:
+      steel_by_force:
+        value: 288.224416
+        unit: mm**2
+        rel_tol: 1.0e-06
+      pressed_angle:
+        value: 2.16150421
+        unit: rad
+        rel_tol: 1.0e-06
+      steel_area:
+        value: 2764.60154
+        unit: mm**2
+        rel_tol: 1.0e-06
+      minimum_steel:
+        value: 2764.60154
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: C-4501-V4
+  title: Circle with a heavy load, HRB500
+  kind: cross_check
+  source: The pressed zone spans 61.7 % of the circle.
+  inputs:
+    load:
+      value: 6000.0
+      unit: kN
+    moment:
+      value: 500.0
+      unit: kN*m
+    depth:
+      value: 700.0
+      unit: mm
+    steel_cover:
+      value: 60.0
+      unit: mm
+    concrete: C30
+    shape: circle
+    steel: HRB500
+  expect:
+    no_warnings: true
+    results:
+      steel_by_force:
+        value: 7751.73609
+        unit: mm**2
+        rel_tol: 1.0e-06
+      pressed_angle:
+        value: 3.87368411
+        unit: rad
+        rel_tol: 1.0e-06
+- id: C-4501-B1
+  title: 'Light load: smallest steel'
+  kind: boundary
+  source: 0.55 % of 0.25 m² is 1375 mm².
+  inputs:
+    load:
+      value: 500.0
+      unit: kN
+    moment:
+      value: 0.0
+      unit: kN*m
+    depth:
+      value: 500.0
+      unit: mm
+    steel_cover:
+      value: 50.0
+      unit: mm
+    concrete: C30
+    width:
+      value: 500.0
+      unit: mm
+    bar_diameter:
+      value: 16.0
+      unit: mm
+  expect:
+    warnings:
+    - minimum_steel_governs
+    results:
+      steel_by_force:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      steel_area:
+        value: 1375.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bar_count:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      tie_spacing:
+        value: 240.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-4501-B2
+  title: Very small pressed zone
+  kind: boundary
+  source: x = 42 mm is below 2·a_s, so moments are taken about the pressed bars.
+  inputs:
+    load:
+      value: 300.0
+      unit: kN
+    moment:
+      value: 260.0
+      unit: kN*m
+    depth:
+      value: 600.0
+      unit: mm
+    steel_cover:
+      value: 50.0
+      unit: mm
+    concrete: C30
+    width:
+      value: 500.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      pressed_depth:
+        value: 41.958042
+        unit: mm
+        rel_tol: 1.0e-06
+      steel_per_side:
+        value: 1061.11111
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: C-4501-B3
+  title: Overloaded pedestal
+  kind: boundary
+  source: 'More than 3 % steel: the concrete behind the bars no longer counts.'
+  inputs:
+    load:
+      value: 6000.0
+      unit: kN
+    moment:
+      value: 0.0
+      unit: kN*m
+    depth:
+      value: 500.0
+      unit: mm
+    steel_cover:
+      value: 50.0
+      unit: mm
+    concrete: C30
+    width:
+      value: 500.0
+      unit: mm
+    bar_diameter:
+      value: 32.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      steel_by_force:
+        value: 8943.20702
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tie_diameter:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_spacing:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-4501-R1
+  title: Rectangle without its width
+  kind: reject
+  source: Only one side given.
+  inputs:
+    load:
+      value: 500.0
+      unit: kN
+    depth:
+      value: 500.0
+      unit: mm
+    steel_cover:
+      value: 50.0
+      unit: mm
+    concrete: C30
+  expect_error: missing_input
+- id: C-4501-R2
+  title: Circle with a width
+  kind: reject
+  source: A circle has only a diameter.
+  inputs:
+    load:
+      value: 500.0
+      unit: kN
+    moment:
+      value: 0.0
+      unit: kN*m
+    depth:
+      value: 500.0
+      unit: mm
+    steel_cover:
+      value: 50.0
+      unit: mm
+    concrete: C30
+    width:
+      value: 500.0
+      unit: mm
+    shape: circle
+  expect_error: invalid_value

@@ -1,0 +1,201 @@
+calculation: mechanical/C-9005
+cases:
+- id: C-9005-V1
+  title: Plain concrete ring
+  kind: hand_calculation
+  source: A = π·(36 − 9) = 84.823 m², W = π·(1296 − 81)/24 = 159.04 m³; h = max(1.2/0.8, 1.6/1) = 1.6 m.
+  inputs:
+    outer_radius:
+      value: 6.0
+      unit: m
+    inner_radius:
+      value: 3.0
+      unit: m
+    load:
+      value: 9000.0
+      unit: kN
+    foundation_weight:
+      value: 3000.0
+      unit: kN
+    moment:
+      value: 8000.0
+      unit: kN*m
+    soil_capacity:
+      value: 180.0
+      unit: kPa
+    step_ratio:
+      value: 1.0
+      unit: '1'
+    outer_step:
+      value: 1.2
+      unit: m
+    inner_step:
+      value: 1.6
+      unit: m
+    height:
+      value: 1.8
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      area:
+        value: 84.8230016
+        unit: m**2
+        rel_tol: 1.0e-06
+      section_modulus:
+        value: 159.043128
+        unit: m**3
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 141.471061
+        unit: kPa
+        rel_tol: 1.0e-06
+      largest_pressure:
+        value: 191.771882
+        unit: kPa
+        rel_tol: 1.0e-06
+      smallest_pressure:
+        value: 91.170239
+        unit: kPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 88.7832787
+        unit: percent
+        rel_tol: 1.0e-06
+      height_needed:
+        value: 1.6
+        unit: m
+        rel_tol: 1.0e-06
+      height_utilization:
+        value: 88.8888889
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-9005-V2
+  title: Full circle, too flat
+  kind: hand_calculation
+  source: h = max(0.6/(0.8·1), 4.5/(3·1)) = 1.5 m.
+  inputs:
+    outer_radius:
+      value: 3.0
+      unit: m
+    load:
+      value: 3000.0
+      unit: kN
+    foundation_weight:
+      value: 800.0
+      unit: kN
+    moment:
+      value: 0.0
+      unit: kN*m
+    step_ratio:
+      value: 1.0
+      unit: '1'
+    outer_step:
+      value: 0.6
+      unit: m
+    wall_diameter:
+      value: 4.5
+      unit: m
+    height:
+      value: 1.2
+      unit: m
+  expect:
+    warnings:
+    - too_flat
+    results:
+      height_needed:
+        value: 1.5
+        unit: m
+        rel_tol: 1.0e-06
+      height_by_outer_step:
+        value: 0.75
+        unit: m
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 134.397507
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-9005-V3
+  title: Shell foundation
+  kind: hand_calculation
+  source: 'p_min = 6000/A − M/W without the weight: 212.2 − 141.5 kPa.'
+  inputs:
+    kind: shell
+    outer_radius:
+      value: 3.0
+      unit: m
+    load:
+      value: 6000.0
+      unit: kN
+    foundation_weight:
+      value: 1000.0
+      unit: kN
+    moment:
+      value: 3000.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      smallest_pressure:
+        value: 70.7355303
+        unit: kPa
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 247.574356
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-9005-B1
+  title: Edge just pressed
+  kind: boundary
+  source: 'M/W = N/A at e = R/4: 1000·0.75.'
+  inputs:
+    outer_radius:
+      value: 3.0
+      unit: m
+    load:
+      value: 1000.0
+      unit: kN
+    foundation_weight:
+      value: 0.0
+      unit: kN
+    moment:
+      value: 750.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      smallest_pressure:
+        value: 0.0
+        unit: kPa
+        abs_tol: 1.0e-09
+      largest_pressure:
+        value: 70.7355303
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-9005-R1
+  title: Ring without inner step
+  kind: reject
+  source: inner_step is missing.
+  inputs:
+    outer_radius:
+      value: 6.0
+      unit: m
+    inner_radius:
+      value: 3.0
+      unit: m
+    load:
+      value: 9000.0
+      unit: kN
+    foundation_weight:
+      value: 3000.0
+      unit: kN
+    moment:
+      value: 8000.0
+      unit: kN*m
+    step_ratio:
+      value: 1.0
+      unit: '1'
+    outer_step:
+      value: 1.2
+      unit: m
+  expect_error: missing_input

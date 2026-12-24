@@ -1,0 +1,299 @@
+calculation: mechanical/C-9603
+cases:
+- id: C-9603-V1
+  title: Square piles pressed through a footing
+  kind: hand_calculation
+  source: '1000/180 = 5.6: 6 piles; press 360 kN with 4 anchors of 90 kN; 900/360 = 2.5: two at once; 14/2.5 = 5.6:
+    6 segments.'
+  inputs:
+    method: anchored
+    added_load:
+      value: 1000.0
+      unit: kN
+    pile_capacity:
+      value: 180.0
+      unit: kN
+    pile_type: square_concrete
+    pile_size:
+      value: 250.0
+      unit: mm
+    pile_length:
+      value: 14.0
+      unit: m
+    segment_length:
+      value: 2.5
+      unit: m
+    holding_weight:
+      value: 900.0
+      unit: kN
+    anchor_count:
+      value: 4.0
+      unit: '1'
+    cap_thickness:
+      value: 500.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      piles_needed:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_per_pile:
+        value: 166.666667
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 92.5925926
+        unit: percent
+        rel_tol: 1.0e-06
+      press_force:
+        value: 360.0
+        unit: kN
+        rel_tol: 1.0e-06
+      anchor_pull:
+        value: 90.0
+        unit: kN
+        rel_tol: 1.0e-06
+      anchor_size:
+        value: 24.0
+        unit: mm
+        rel_tol: 1.0e-06
+      anchor_depth:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      piles_at_once:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      weight_utilization:
+        value: 40.0
+        unit: percent
+        rel_tol: 1.0e-06
+      segment_count:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_bar:
+        value: 12.0
+        unit: mm
+        rel_tol: 1.0e-06
+      hole_least:
+        value: 350.0
+        unit: mm
+        rel_tol: 1.0e-06
+      hole_largest:
+        value: 450.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-9603-V2
+  title: Steel pipes from a pit, too few and too light
+  kind: hand_calculation
+  source: '800/250 = 3.2: 4 piles; press 2.2·250 = 550 kN on 500 kN of building.'
+  inputs:
+    method: pit
+    added_load:
+      value: 800.0
+      unit: kN
+    pile_capacity:
+      value: 250.0
+      unit: kN
+    pile_count:
+      value: 3.0
+      unit: '1'
+    pile_type: steel_pipe
+    pile_size:
+      value: 219.0
+      unit: mm
+    pile_length:
+      value: 9.0
+      unit: m
+    segment_length:
+      value: 1.0
+      unit: m
+    press_factor:
+      value: 2.2
+      unit: '1'
+    holding_weight:
+      value: 550.0
+      unit: kN
+  expect:
+    warnings:
+    - too_few_piles
+    results:
+      piles_needed:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 106.666667
+        unit: percent
+        rel_tol: 1.0e-06
+      press_force:
+        value: 550.0
+        unit: kN
+        rel_tol: 1.0e-06
+      piles_at_once:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      segment_count:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-9603-V3
+  title: Building too light, thin footing
+  kind: hand_calculation
+  source: 'Press 460 kN on 400 kN: M27, 324 mm deep.'
+  inputs:
+    method: anchored
+    added_load:
+      value: 460.0
+      unit: kN
+    pile_capacity:
+      value: 230.0
+      unit: kN
+    pile_type: square_concrete
+    pile_size:
+      value: 300.0
+      unit: mm
+    pile_length:
+      value: 12.0
+      unit: m
+    segment_length:
+      value: 2.0
+      unit: m
+    holding_weight:
+      value: 460.0
+      unit: kN
+    cap_thickness:
+      value: 400.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      piles_needed:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      anchor_size:
+        value: 27.0
+        unit: mm
+        rel_tol: 1.0e-06
+      anchor_depth:
+        value: 324.0
+        unit: mm
+        rel_tol: 1.0e-06
+      weight_utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      least_bar:
+        value: 14.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-9603-B1
+  title: Press force of exactly 500 kN
+  kind: boundary
+  source: Still M27.
+  inputs:
+    method: anchored
+    added_load:
+      value: 250.0
+      unit: kN
+    pile_capacity:
+      value: 250.0
+      unit: kN
+    pile_type: steel_pipe
+    pile_size:
+      value: 273.0
+      unit: mm
+    pile_length:
+      value: 12.0
+      unit: m
+    segment_length:
+      value: 3.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      piles_needed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      press_force:
+        value: 500.0
+        unit: kN
+        rel_tol: 1.0e-06
+      anchor_size:
+        value: 27.0
+        unit: mm
+        rel_tol: 1.0e-06
+      segment_count:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-9603-W1
+  title: The press would lift the building
+  kind: boundary
+  source: 600 kN on 500 kN; no anchor size in the standard.
+  inputs:
+    method: anchored
+    added_load:
+      value: 600.0
+      unit: kN
+    pile_capacity:
+      value: 300.0
+      unit: kN
+    pile_type: steel_pipe
+    pile_size:
+      value: 325.0
+      unit: mm
+    pile_length:
+      value: 12.0
+      unit: m
+    segment_length:
+      value: 3.0
+      unit: m
+    holding_weight:
+      value: 500.0
+      unit: kN
+  expect:
+    warnings:
+    - too_light
+    results:
+      piles_at_once:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      weight_utilization:
+        value: 120.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-9603-R1
+  title: Press factor below two
+  kind: reject
+  source: The standard asks for at least 2.0.
+  inputs:
+    method: pit
+    added_load:
+      value: 600.0
+      unit: kN
+    pile_capacity:
+      value: 300.0
+      unit: kN
+    pile_type: steel_pipe
+    pile_size:
+      value: 325.0
+      unit: mm
+    pile_length:
+      value: 12.0
+      unit: m
+    segment_length:
+      value: 1.0
+      unit: m
+    press_factor:
+      value: 1.5
+      unit: '1'
+  expect_error: invalid_value

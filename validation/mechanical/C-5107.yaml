@@ -1,0 +1,307 @@
+calculation: mechanical/C-5107
+cases:
+- id: C-5107-V1
+  title: Inner panel of 8 by 7 m
+  kind: hand_calculation
+  source: M_0 = 200·7·7.2²/8 = 9072 kN·m; strips of 3.5 and 3.5 m.
+  inputs:
+    edge: interior
+    net_pressure:
+      value: 200.0
+      unit: kPa
+    span:
+      value: 8.0
+      unit: m
+    cross_span:
+      value: 7.0
+      unit: m
+    support_size:
+      value: 0.8
+      unit: m
+    support_width:
+      value: 0.8
+      unit: m
+    height:
+      value: 1400.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      static_moment:
+        value: 9072.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_support_moment:
+        value: 1263.6
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      middle_support_moment:
+        value: 421.2
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      column_span_moment:
+        value: 544.32
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      middle_span_moment:
+        value: 362.88
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      effective_width:
+        value: 1.75
+        unit: m
+        rel_tol: 1.0e-06
+      effective_moment:
+        value: 2211.3
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: C-5107-V2
+  title: End span without an edge beam
+  kind: hand_calculation
+  source: 0.70, 0.52 and 0.26 of 9072 kN·m.
+  inputs:
+    edge: slab_edge
+    net_pressure:
+      value: 200.0
+      unit: kPa
+    span:
+      value: 8.0
+      unit: m
+    cross_span:
+      value: 7.0
+      unit: m
+    support_size:
+      value: 0.8
+      unit: m
+    support_width:
+      value: 0.8
+      unit: m
+    height:
+      value: 1400.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      column_support_moment:
+        value: 1360.8
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      column_span_moment:
+        value: 808.704
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      edge_moment:
+        value: 673.92
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+- id: C-5107-V3
+  title: Moment from the column that decides
+  kind: hand_calculation
+  source: α_m = 1/(1 + 2/3·√(2.1/1.7)) = 0.574.
+  inputs:
+    edge: interior
+    net_pressure:
+      value: 100.0
+      unit: kPa
+    span:
+      value: 6.0
+      unit: m
+    cross_span:
+      value: 8.0
+      unit: m
+    support_size:
+      value: 1.2
+      unit: m
+    support_width:
+      value: 0.8
+      unit: m
+    height:
+      value: 1000.0
+      unit: mm
+    unbalanced_moment:
+      value: 2500.0
+      unit: kN*m
+    effective_depth:
+      value: 900.0
+      unit: mm
+  expect:
+    warnings:
+    - moment_governs
+    results:
+      bending_share:
+        value: 0.574396206
+        unit: '1'
+        rel_tol: 1.0e-06
+      transferred_moment:
+        value: 1435.99052
+        unit: kN*m
+        rel_tol: 1.0e-06
+      effective_moment:
+        value: 1435.99052
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_strip_width:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+      middle_strip_width:
+        value: 5.0
+        unit: m
+        rel_tol: 1.0e-06
+      column_support_moment:
+        value: 374.4
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      middle_support_moment:
+        value: 74.88
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+- id: C-5107-B1
+  title: Wide columns and spans of 2 to 1
+  kind: boundary
+  source: The clear span counts at least as 0.65·8 = 5.2 m.
+  inputs:
+    edge: clamped
+    net_pressure:
+      value: 150.0
+      unit: kPa
+    span:
+      value: 8.0
+      unit: m
+    cross_span:
+      value: 4.0
+      unit: m
+    support_size:
+      value: 4.0
+      unit: m
+    support_width:
+      value: 1.0
+      unit: m
+    height:
+      value: 1400.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      clear_span:
+        value: 5.2
+        unit: m
+        rel_tol: 1.0e-06
+      static_moment:
+        value: 2028.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      edge_moment:
+        value: 659.1
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+- id: C-5107-B2
+  title: Thin raft
+  kind: boundary
+  source: 1/6 of 9 m is 1500 mm.
+  inputs:
+    edge: simply_supported
+    net_pressure:
+      value: 150.0
+      unit: kPa
+    span:
+      value: 9.0
+      unit: m
+    cross_span:
+      value: 9.0
+      unit: m
+    support_size:
+      value: 1.0
+      unit: m
+    support_width:
+      value: 1.0
+      unit: m
+    height:
+      value: 800.0
+      unit: mm
+  expect:
+    warnings:
+    - not_stiff
+    results:
+      column_span_moment:
+        value: 907.2
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+- id: C-5107-R1
+  title: One span far longer
+  kind: reject
+  source: 9 m is more than twice 4 m.
+  inputs:
+    edge: interior
+    net_pressure:
+      value: 150.0
+      unit: kPa
+    span:
+      value: 9.0
+      unit: m
+    cross_span:
+      value: 4.0
+      unit: m
+    support_size:
+      value: 1.0
+      unit: m
+    support_width:
+      value: 1.0
+      unit: m
+    height:
+      value: 1500.0
+      unit: mm
+  expect_error: out_of_scope
+- id: C-5107-R2
+  title: Moment without an effective depth
+  kind: reject
+  source: The share needs h_0.
+  inputs:
+    edge: interior
+    net_pressure:
+      value: 150.0
+      unit: kPa
+    span:
+      value: 8.0
+      unit: m
+    cross_span:
+      value: 8.0
+      unit: m
+    support_size:
+      value: 1.0
+      unit: m
+    support_width:
+      value: 1.0
+      unit: m
+    height:
+      value: 1500.0
+      unit: mm
+    unbalanced_moment:
+      value: 500.0
+      unit: kN*m
+  expect_error: missing_input
+- id: C-5107-R3
+  title: Column as wide as the span
+  kind: reject
+  source: Nothing is left between the columns.
+  inputs:
+    edge: interior
+    net_pressure:
+      value: 150.0
+      unit: kPa
+    span:
+      value: 8.0
+      unit: m
+    cross_span:
+      value: 8.0
+      unit: m
+    support_size:
+      value: 8.0
+      unit: m
+    support_width:
+      value: 1.0
+      unit: m
+    height:
+      value: 1500.0
+      unit: mm
+  expect_error: invalid_value

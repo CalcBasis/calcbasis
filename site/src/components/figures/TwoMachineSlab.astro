@@ -1,0 +1,15 @@
+---
+/** Two machines on one base slab, section. Slots: hd, L1, H0, u. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 320" role="img" aria-label="Two blocks with machines stand on one thick slab in the ground.">
+  <Defs />
+  <rect x="10" y="110" width="420" height="200" fill="#efe6d5" /><path d="M10 110 H40 M400 110 H430" fill="none" stroke="#5c4a1e" stroke-width="2" /><path d="M40 210 H400 V270 H40 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="70" y="90" width="100" height="120" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="270" y="90" width="100" height="120" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M71 210 H169 M271 210 H369" stroke="#dfe5e7" stroke-width="4" />
+  <rect x="84" y="52" width="72" height="38" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /><circle cx="120" cy="40" r="16" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /><rect x="284" y="52" width="72" height="38" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /><circle cx="320" cy="40" r="16" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" />
+  {l.u && <g><line x1="220" y1="44" x2="220" y2="18" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="220" y1="44" x2="220" y2="70" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.L1 && <g><line x1="172" y1="150" x2="268" y2="150" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.hd && <g><path d="M172 210 H226" stroke="none" /><line x1="220" y1="212" x2="220" y2="268" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.H0 && <g><path d="M66 90 H18 M36 270 H18" stroke-dasharray="4 4" /><line x1="26" y1="92" x2="26" y2="268" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.L1} x={212} y={142} /><Sym s={l.hd} x={230} y={246} /><Sym s={l.H0} x={34} y={190} /></g><g class="sym load"><Sym s={l.u} x={230} y={48} /></g>
+</svg>

@@ -1,0 +1,168 @@
+calculation: mechanical/C-1210
+cases:
+- id: C-1210-V1
+  title: Fair rock, 300 kPa on the plane
+  kind: hand_calculation
+  source: 'From the stress circles at failure: the circle that touches the envelope at 300 kPa gives the shear strength
+    and the slope of the tangent.'
+  inputs:
+    core_strength:
+      value: 50.0
+      unit: MPa
+    m_factor:
+      value: 0.5
+      unit: '1'
+    s_factor:
+      value: 0.001
+      unit: '1'
+    normal_stress:
+      value: 300.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      shear_strength:
+        value: 649.931076
+        unit: kPa
+        rel_tol: 1.0e-06
+      friction_angle:
+        value: 49.3034641
+        unit: deg
+        rel_tol: 1.0e-06
+      cohesion:
+        value: 301.106243
+        unit: kPa
+        rel_tol: 1.0e-06
+      mass_strength:
+        value: 1.58113883
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: C-1210-V2
+  title: Poor rock with a triaxial test
+  kind: hand_calculation
+  source: Tangent as before; σ_1 = 200 + √(0.13·30000·200 + 1e-5·30000²) kPa.
+  inputs:
+    core_strength:
+      value: 30.0
+      unit: MPa
+    m_factor:
+      value: 0.13
+      unit: '1'
+    s_factor:
+      value: 1.0e-05
+      unit: '1'
+    normal_stress:
+      value: 150.0
+      unit: kPa
+    confining_stress:
+      value: 200.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      shear_strength:
+        value: 190.62848
+        unit: kPa
+        rel_tol: 1.0e-06
+      friction_angle:
+        value: 41.1597847
+        unit: deg
+        rel_tol: 1.0e-06
+      cohesion:
+        value: 59.4992632
+        unit: kPa
+        rel_tol: 1.0e-06
+      major_stress:
+        value: 1088.25672
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-1210-B1
+  title: Intact rock without side pressure
+  kind: boundary
+  source: s = 1 and σ_3 = 0 give the strength of the core. The tensile strength solves σ_t²/σ_c = σ_c − 10·σ_t.
+  inputs:
+    core_strength:
+      value: 80.0
+      unit: MPa
+    m_factor:
+      value: 10.0
+      unit: '1'
+    s_factor:
+      value: 1.0
+      unit: '1'
+    confining_stress:
+      value: 0.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      major_stress:
+        value: 80000.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      mass_strength:
+        value: 80.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_strength:
+        value: 7921.56109
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-1210-W1
+  title: Stress above the core strength
+  kind: boundary
+  source: 1.2 MPa on rock of 1 MPa.
+  inputs:
+    core_strength:
+      value: 1.0
+      unit: MPa
+    m_factor:
+      value: 2.0
+      unit: '1'
+    s_factor:
+      value: 0.1
+      unit: '1'
+    normal_stress:
+      value: 1200.0
+      unit: kPa
+  expect:
+    warnings:
+    - high_stress
+    results:
+      shear_strength:
+        value: 605.574927
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-1210-R1
+  title: Crushed rock without stress
+  kind: reject
+  source: s = 0 and no normal stress.
+  inputs:
+    core_strength:
+      value: 30.0
+      unit: MPa
+    m_factor:
+      value: 0.1
+      unit: '1'
+    s_factor:
+      value: 0.0
+      unit: '1'
+    normal_stress:
+      value: 0.0
+      unit: kPa
+  expect_error: out_of_scope
+- id: C-1210-R2
+  title: No stress
+  kind: reject
+  source: One of the stresses is needed.
+  inputs:
+    core_strength:
+      value: 30.0
+      unit: MPa
+    m_factor:
+      value: 0.1
+      unit: '1'
+    s_factor:
+      value: 0.001
+      unit: '1'
+  expect_error: missing_input

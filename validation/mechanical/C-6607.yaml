@@ -1,0 +1,358 @@
+calculation: mechanical/C-6607
+cases:
+- id: C-6607-V1
+  title: Steel H-pile through water into sand
+  kind: hand_calculation
+  source: 'US units: 29 000 ksi, 729 in⁴, n_h = 0.556 ksi/ft (GEC 12, Table 8-4): d_f = 1.8·(1019.5/0.556)^0.2 ft.'
+  inputs:
+    method: fhwa
+    soil: sand
+    rigidity:
+      value: 60670.75167
+      unit: kN*m**2
+    embedded_length:
+      value: 15.0
+      unit: m
+    modulus_growth:
+      value: 12.5770507054
+      unit: MN/m**3
+    free_length:
+      value: 6.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      fixity_depth:
+        value: 2.4657703
+        unit: m
+        rel_tol: 1.0e-06
+      cantilever_length:
+        value: 8.4657703
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-6607-V2
+  title: The same pile in clay
+  kind: hand_calculation
+  source: 's_u = 1 ksf: E_s = 0.465 ksi; d_f = 1.4·(1019.5/0.465)^0.25 ft.'
+  inputs:
+    method: fhwa
+    soil: clay
+    rigidity:
+      value: 60670.75167
+      unit: kN*m**2
+    embedded_length:
+      value: 15.0
+      unit: m
+    undrained_strength:
+      value: 47.8802589803
+      unit: kPa
+    free_length:
+      value: 6.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      fixity_depth:
+        value: 2.91998013
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-6607-V3
+  title: Group with a spacing of 5.5 widths
+  kind: hand_calculation
+  source: 'Midway between 3 and 8: 62.5 % of the modulus.'
+  inputs:
+    method: fhwa
+    soil: sand
+    rigidity:
+      value: 200000.0
+      unit: kN*m**2
+    embedded_length:
+      value: 20.0
+      unit: m
+    modulus_growth:
+      value: 20.0
+      unit: MN/m**3
+    spacing_ratio:
+      value: 5.5
+      unit: '1'
+    free_length:
+      value: 4.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      modulus_share:
+        value: 0.625
+        unit: '1'
+        rel_tol: 1.0e-06
+      fixity_depth:
+        value: 3.13398203
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-6607-V4
+  title: IS 2911, free head in sand
+  kind: cross_check
+  source: A beam on 4000 springs, solved for the load. The chart is read within about 2 %.
+  inputs:
+    method: is2911
+    soil: sand
+    rigidity:
+      value: 120000.0
+      unit: kN*m**2
+    embedded_length:
+      value: 30.0
+      unit: m
+    modulus_growth:
+      value: 8.0
+      unit: MN/m**3
+    load:
+      value: 50.0
+      unit: kN
+    free_length:
+      value: 3.43754385517
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      stiffness_length:
+        value: 1.71877193
+        unit: m
+        rel_tol: 1.0e-06
+      head_movement:
+        value: 39.2674455
+        unit: mm
+        rel_tol: 0.03
+      largest_moment:
+        value: 212.603542
+        unit: kN*m
+        rel_tol: 0.03
+      end_moment:
+        value: 328.164592
+        unit: kN*m
+        rel_tol: 0.02
+- id: C-6607-V5
+  title: IS 2911, fixed head in stiff clay, load at the ground
+  kind: cross_check
+  source: A beam on 4000 springs, solved for the load. The chart gives 2.00·R; the beam gives 2.04·R.
+  inputs:
+    method: is2911
+    soil: clay
+    rigidity:
+      value: 120000.0
+      unit: kN*m**2
+    embedded_length:
+      value: 30.0
+      unit: m
+    subgrade_modulus:
+      value: 36.0
+      unit: MN/m**3
+    pile_width:
+      value: 0.8
+      unit: m
+    load:
+      value: 80.0
+      unit: kN
+    head: fixed
+  expect:
+    no_warnings: true
+    results:
+      stiffness_length:
+        value: 2.0205155
+        unit: m
+        rel_tol: 1.0e-06
+      fixity_depth:
+        value: 4.12103604
+        unit: m
+        rel_tol: 0.025
+      head_movement:
+        value: 3.88818331
+        unit: mm
+        rel_tol: 0.07
+      largest_moment:
+        value: 114.293284
+        unit: kN*m
+        rel_tol: 0.05
+- id: C-6607-V6
+  title: IS 2911, fixed head above sand
+  kind: cross_check
+  source: A beam on 4000 springs, solved for the load. The head cannot turn.
+  inputs:
+    method: is2911
+    soil: sand
+    rigidity:
+      value: 120000.0
+      unit: kN*m**2
+    embedded_length:
+      value: 30.0
+      unit: m
+    modulus_growth:
+      value: 8.0
+      unit: MN/m**3
+    load:
+      value: 60.0
+      unit: kN
+    free_length:
+      value: 1.71877192759
+      unit: m
+    head: fixed
+  expect:
+    no_warnings: true
+    results:
+      head_movement:
+        value: 5.85521916
+        unit: mm
+        rel_tol: 0.03
+      largest_moment:
+        value: 145.153501
+        unit: kN*m
+        rel_tol: 0.03
+      reduction_factor:
+        value: 0.93
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6607-B1
+  title: Four stiffness lengths
+  kind: boundary
+  source: Just long enough.
+  inputs:
+    method: fhwa
+    soil: sand
+    rigidity:
+      value: 200000.0
+      unit: kN*m**2
+    embedded_length:
+      value: 6.33957276984
+      unit: m
+    modulus_growth:
+      value: 20.0
+      unit: MN/m**3
+    spacing_ratio:
+      value: 2.5
+      unit: '1'
+  expect:
+    warnings:
+    - not_long
+    results:
+      modulus_share:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      cantilever_length:
+        value: 3.76430239
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-6607-B2
+  title: Free length of ten stiffness lengths
+  kind: boundary
+  source: 'The end of the chart: 1.762.'
+  inputs:
+    method: is2911
+    soil: sand
+    rigidity:
+      value: 200000.0
+      unit: kN*m**2
+    embedded_length:
+      value: 30.0
+      unit: m
+    modulus_growth:
+      value: 20.0
+      unit: MN/m**3
+    free_length:
+      value: 15.8489319246
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      fixity_depth:
+        value: 2.79258181
+        unit: m
+        rel_tol: 1.0e-06
+      length_ratio:
+        value: 18.9287203
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6607-V7
+  title: Short stiff pile to IS 2911
+  kind: hand_calculation
+  source: L = 1.8·T.
+  inputs:
+    method: is2911
+    soil: sand
+    rigidity:
+      value: 200000.0
+      unit: kN*m**2
+    embedded_length:
+      value: 2.85280774643
+      unit: m
+    modulus_growth:
+      value: 20.0
+      unit: MN/m**3
+  expect:
+    warnings:
+    - short_pile
+    results:
+      length_ratio:
+        value: 1.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      fixity_depth:
+        value: 3.01129707
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-6607-R1
+  title: Above the chart
+  kind: reject
+  source: e/T = 11.
+  inputs:
+    method: is2911
+    soil: sand
+    rigidity:
+      value: 200000.0
+      unit: kN*m**2
+    embedded_length:
+      value: 30.0
+      unit: m
+    modulus_growth:
+      value: 20.0
+      unit: MN/m**3
+    free_length:
+      value: 17.4338251171
+      unit: m
+  expect_error: out_of_scope
+- id: C-6607-R2
+  title: Clay without strength
+  kind: reject
+  source: fhwa needs undrained_strength.
+  inputs:
+    method: fhwa
+    soil: clay
+    rigidity:
+      value: 200000.0
+      unit: kN*m**2
+    embedded_length:
+      value: 30.0
+      unit: m
+    modulus_growth:
+      value: 20.0
+      unit: MN/m**3
+  expect_error: missing_input
+- id: C-6607-R3
+  title: Load with fhwa
+  kind: reject
+  source: Only IS 2911 gives a movement.
+  inputs:
+    method: fhwa
+    soil: sand
+    rigidity:
+      value: 200000.0
+      unit: kN*m**2
+    embedded_length:
+      value: 30.0
+      unit: m
+    modulus_growth:
+      value: 20.0
+      unit: MN/m**3
+    load:
+      value: 50.0
+      unit: kN
+  expect_error: invalid_value

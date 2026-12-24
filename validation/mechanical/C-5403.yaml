@@ -1,0 +1,240 @@
+calculation: mechanical/C-5403
+cases:
+- id: C-5403-V1
+  title: Wall of 300 mm with 16 mm bars at 150 mm
+  kind: hand_calculation
+  source: σ_s = 177.2 MPa, ψ = 0.3626, w = 0.136 mm. V_R = 0.7·1.43·242.
+  inputs:
+    lasting_moment:
+      value: 50.0
+      unit: kN*m/m
+    height:
+      value: 300.0
+      unit: mm
+    cover:
+      value: 50.0
+      unit: mm
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    bar_spacing:
+      value: 150.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+    shear:
+      value: 120.0
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      crack_width:
+        value: 0.136092371
+        unit: mm
+        rel_tol: 1.0e-06
+      steel_stress:
+        value: 177.172698
+        unit: MPa
+        rel_tol: 1.0e-06
+      uneven_strain:
+        value: 0.362583899
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_area:
+        value: 1340.41287
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 242.0
+        unit: mm
+        rel_tol: 1.0e-06
+      shear_capacity:
+        value: 242.242
+        unit: kN/m
+        rel_tol: 1.0e-06
+      shear_utilization:
+        value: 49.5372396
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-5403-V2
+  title: Thick slab with a deep cover
+  kind: hand_calculation
+  source: c_s counts as 65 mm; ψ stays at 0.2; ρ_te as 1 %.
+  inputs:
+    lasting_moment:
+      value: 400.0
+      unit: kN*m/m
+    height:
+      value: 1000.0
+      unit: mm
+    cover:
+      value: 70.0
+      unit: mm
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    bar_spacing:
+      value: 100.0
+      unit: mm
+    concrete: C35
+    steel: HRB400
+  expect:
+    no_warnings: true
+    results:
+      crack_width:
+        value: 0.0861380691
+        unit: mm
+        rel_tol: 1.0e-06
+      steel_stress:
+        value: 159.075405
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_ratio:
+        value: 0.628318531
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-5403-V3
+  title: Plain bars and more than 1 % of steel
+  kind: hand_calculation
+  source: d_eq = 12/0.7; ρ_te = 1.131 %.
+  inputs:
+    lasting_moment:
+      value: 30.0
+      unit: kN*m/m
+    height:
+      value: 200.0
+      unit: mm
+    cover:
+      value: 20.0
+      unit: mm
+    bar_diameter:
+      value: 12.0
+      unit: mm
+    bar_spacing:
+      value: 100.0
+      unit: mm
+    concrete: C30
+    steel: HPB300
+  expect:
+    results:
+      crack_width:
+        value: 0.11128239
+        unit: mm
+        rel_tol: 1.0e-06
+      tension_ratio:
+        value: 1.13097336
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-5403-B1
+  title: Bars that yield
+  kind: boundary
+  source: The stress is above 400 MPa, so ψ·σ_s/E_s means little.
+  inputs:
+    lasting_moment:
+      value: 80.0
+      unit: kN*m/m
+    height:
+      value: 300.0
+      unit: mm
+    cover:
+      value: 50.0
+      unit: mm
+    bar_diameter:
+      value: 14.0
+      unit: mm
+    bar_spacing:
+      value: 200.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+    shear:
+      value: 300.0
+      unit: kN/m
+  expect:
+    warnings:
+    - cracks_too_wide
+    - steel_yields
+    - shear_too_high
+    results:
+      steel_stress:
+        value: 491.641465
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: C-5403-B2
+  title: Limit of a dry room
+  kind: boundary
+  source: 0.3 mm in place of 0.2 mm.
+  inputs:
+    lasting_moment:
+      value: 50.0
+      unit: kN*m/m
+    height:
+      value: 300.0
+      unit: mm
+    cover:
+      value: 50.0
+      unit: mm
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    bar_spacing:
+      value: 150.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+    crack_limit:
+      value: 0.3
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 45.3641237
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-5403-R1
+  title: Bars in the middle
+  kind: reject
+  source: A cover of 150 mm in a wall of 300 mm.
+  inputs:
+    lasting_moment:
+      value: 50.0
+      unit: kN*m/m
+    height:
+      value: 300.0
+      unit: mm
+    cover:
+      value: 150.0
+      unit: mm
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    bar_spacing:
+      value: 150.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+  expect_error: invalid_value
+- id: C-5403-R2
+  title: No moment
+  kind: reject
+  source: The formula needs a stress.
+  inputs:
+    lasting_moment:
+      value: 0.0
+      unit: kN*m/m
+    height:
+      value: 300.0
+      unit: mm
+    cover:
+      value: 50.0
+      unit: mm
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    bar_spacing:
+      value: 150.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+  expect_error: out_of_scope

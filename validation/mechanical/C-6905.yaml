@@ -1,0 +1,212 @@
+calculation: mechanical/C-6905
+cases:
+- id: C-6905-V1
+  title: Speed from five piles, defect at 6 ms
+  kind: hand_calculation
+  source: Speeds 4000, 3921.6, 4000, 3964.0 and 4032.3 m/s; the wave runs down and back in 6 ms.
+  inputs:
+    defect_time:
+      value: 6.0
+      unit: ms
+    pile_length:
+      value: 20.0
+      unit: m
+    piles:
+    - length:
+        value: 20.0
+        unit: m
+      echo_time:
+        value: 10.0
+        unit: ms
+    - length:
+        value: 20.0
+        unit: m
+      echo_time:
+        value: 10.2
+        unit: ms
+    - length:
+        value: 18.0
+        unit: m
+      echo_time:
+        value: 9.0
+        unit: ms
+    - length:
+        value: 22.0
+        unit: m
+      echo_time:
+        value: 11.1
+        unit: ms
+    - length:
+        value: 25.0
+        unit: m
+      echo_time:
+        value: 12.4
+        unit: ms
+  expect:
+    no_warnings: true
+    results:
+      mean_speed:
+        value: 3983.55813
+        unit: m/s
+        rel_tol: 1.0e-06
+      largest_deviation:
+        value: 1.55613403
+        unit: percent
+        rel_tol: 1.0e-06
+      defect_depth:
+        value: 11.9506744
+        unit: m
+        rel_tol: 1.0e-06
+      depth_error:
+        value: 0.59753372
+        unit: m
+        rel_tol: 1.0e-06
+      depth_share:
+        value: 59.753372
+        unit: percent
+        rel_tol: 1.0e-06
+      expected_time:
+        value: 10.0412743
+        unit: ms
+        rel_tol: 1.0e-06
+- id: C-6905-V2
+  title: From the peaks in frequency
+  kind: hand_calculation
+  source: '3800/(2·190) = 10 m. The explanation of 8.4.2: 5 % of error in the speed make 0.5 m at 10 m.'
+  inputs:
+    wave_speed:
+      value: 3800.0
+      unit: m/s
+    defect_frequency_step:
+      value: 190.0
+      unit: Hz
+    pile_length:
+      value: 25.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      defect_depth:
+        value: 10.0
+        unit: m
+        rel_tol: 1.0e-06
+      depth_error:
+        value: 0.5
+        unit: m
+        rel_tol: 1.0e-06
+      expected_frequency_step:
+        value: 76.0
+        unit: Hz
+        rel_tol: 1.0e-06
+- id: C-6905-B1
+  title: Echo from the tip itself
+  kind: boundary
+  source: '10 ms at 4000 m/s: 20 m, the length of the pile.'
+  inputs:
+    wave_speed:
+      value: 4000.0
+      unit: m/s
+    defect_time:
+      value: 10.0
+      unit: ms
+    pile_length:
+      value: 20.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      defect_depth:
+        value: 20.0
+        unit: m
+        rel_tol: 1.0e-06
+      depth_share:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      expected_time:
+        value: 10.0
+        unit: ms
+        rel_tol: 1.0e-06
+- id: C-6905-W1
+  title: Three piles with scatter
+  kind: boundary
+  source: '3600, 4000 and 4400 m/s: 10 % from the mean.'
+  inputs:
+    piles:
+    - length:
+        value: 18.0
+        unit: m
+      echo_time:
+        value: 10.0
+        unit: ms
+    - length:
+        value: 20.0
+        unit: m
+      echo_time:
+        value: 10.0
+        unit: ms
+    - length:
+        value: 22.0
+        unit: m
+      echo_time:
+        value: 10.0
+        unit: ms
+  expect:
+    warnings:
+    - few_piles
+    - scatter
+    results:
+      mean_speed:
+        value: 4000.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      largest_deviation:
+        value: 10.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6905-W2
+  title: Echo from below the tip
+  kind: boundary
+  source: '12 ms at 4000 m/s: 24 m for a pile of 20 m.'
+  inputs:
+    wave_speed:
+      value: 4000.0
+      unit: m/s
+    defect_time:
+      value: 12.0
+      unit: ms
+    pile_length:
+      value: 20.0
+      unit: m
+  expect:
+    warnings:
+    - below_tip
+    results:
+      defect_depth:
+        value: 24.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-6905-R1
+  title: No wave speed
+  kind: reject
+  source: Neither piles nor a speed.
+  inputs:
+    defect_time:
+      value: 6.0
+      unit: ms
+  expect_error: missing_input
+- id: C-6905-R2
+  title: Echo given twice
+  kind: reject
+  source: Time and frequency.
+  inputs:
+    wave_speed:
+      value: 4000.0
+      unit: m/s
+    defect_time:
+      value: 6.0
+      unit: ms
+    defect_frequency_step:
+      value: 300.0
+      unit: Hz
+  expect_error: invalid_value

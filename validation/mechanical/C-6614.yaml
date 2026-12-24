@@ -1,0 +1,228 @@
+calculation: mechanical/C-6614
+cases:
+- id: C-6614-V1
+  title: Row 10 m wide, 2 m of sand on 4 m of liquefied sand
+  kind: hand_calculation
+  source: 'K_p = 3: 0.5·3·18·4·10 = 1080 kN at 4 + 2/3 m; (36·4 + 19·8)/3·10 = 986.7 kN.'
+  inputs:
+    method: row_gb50011
+    liquefied_thickness:
+      value: 4.0
+      unit: m
+    crust_thickness:
+      value: 2.0
+      unit: m
+    crust_unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    crust_friction_angle:
+      value: 30.0
+      unit: deg
+    liquefied_unit_weight:
+      value: 19.0
+      unit: kN/m**3
+    row_width:
+      value: 10.0
+      unit: m
+    pile_count: 4
+  expect:
+    no_warnings: true
+    results:
+      crust_force:
+        value: 1080.0
+        unit: kN
+        rel_tol: 1.0e-06
+      liquefied_force:
+        value: 986.666667
+        unit: kN
+        rel_tol: 1.0e-06
+      total_force:
+        value: 2066.66667
+        unit: kN
+        rel_tol: 1.0e-06
+      base_moment:
+        value: 6675.55556
+        unit: kN*m
+        rel_tol: 1.0e-06
+      force_per_pile:
+        value: 516.666667
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6614-V2
+  title: Four piles 0.6 m with a cap, crust with cohesion
+  kind: hand_calculation
+  source: Integrals of the passive pressure over the cap (3 + 2·1 m wide) and below it (4·2·0.6 m).
+  inputs:
+    method: piles_fhwa
+    liquefied_thickness:
+      value: 3.0
+      unit: m
+    crust_thickness:
+      value: 2.5
+      unit: m
+    crust_unit_weight:
+      value: 17.0
+      unit: kN/m**3
+    crust_friction_angle:
+      value: 10.0
+      unit: deg
+    crust_cohesion:
+      value: 5.0
+      unit: kPa
+    surcharge:
+      value: 10.0
+      unit: kPa
+    crust_soil: cohesive
+    cap_width:
+      value: 3.0
+      unit: m
+    cap_depth:
+      value: 1.0
+      unit: m
+    pile_diameter:
+      value: 0.6
+      unit: m
+    pile_count: 4
+  expect:
+    no_warnings: true
+    results:
+      total_force:
+        value: 683.252696
+        unit: kN
+        rel_tol: 1.0e-06
+      base_moment:
+        value: 2758.24605
+        unit: kN*m
+        rel_tol: 1.0e-06
+      pile_width:
+        value: 1.2
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-6614-V3
+  title: Steel pipe 610 mm, crust slips 300 mm
+  kind: hand_calculation
+  source: β = 20000·3²·0.6²/150000 = 0.432; 0.09·β^0.45·EI·Δ/(T·D), 0.17·β^0.68·EI·Δ/(T²·D).
+  inputs:
+    method: displacement
+    liquefied_thickness:
+      value: 3.0
+      unit: m
+    pile_diameter:
+      value: 0.6
+      unit: m
+    soil_modulus:
+      value: 20.0
+      unit: MPa
+    bending_stiffness:
+      value: 150000.0
+      unit: kN*m**2
+    displacement:
+      value: 300.0
+      unit: mm
+    yield_moment:
+      value: 1200.0
+      unit: kN*m
+  expect:
+    warnings:
+    - pile_yields
+    results:
+      stiffness_number:
+        value: 0.432
+        unit: '1'
+        rel_tol: 1.0e-06
+      pile_moment:
+        value: 1542.23375
+        unit: kN*m
+        rel_tol: 1.0e-06
+      pile_shear:
+        value: 800.565044
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_depth:
+        value: 0.518709752
+        unit: m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 128.51948
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6614-B1
+  title: Upper end of the charts
+  kind: boundary
+  source: 'β = 10: L_m = 0 and M = 0.09·10^0.45.'
+  inputs:
+    method: displacement
+    liquefied_thickness:
+      value: 5.0
+      unit: m
+    pile_diameter:
+      value: 2.0
+      unit: m
+    soil_modulus:
+      value: 10.0
+      unit: MPa
+    bending_stiffness:
+      value: 100000.0
+      unit: kN*m**2
+    displacement:
+      value: 10.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      stiffness_number:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_depth:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+      pile_moment:
+        value: 25.3654464
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: C-6614-R1
+  title: Very stiff pile
+  kind: reject
+  source: β is below 0.001.
+  inputs:
+    method: displacement
+    liquefied_thickness:
+      value: 0.5
+      unit: m
+    pile_diameter:
+      value: 1.0
+      unit: m
+    soil_modulus:
+      value: 1.0
+      unit: MPa
+    bending_stiffness:
+      value: 1000000.0
+      unit: kN*m**2
+    displacement:
+      value: 10.0
+      unit: mm
+  expect_error: out_of_scope
+- id: C-6614-R2
+  title: Row without a width
+  kind: reject
+  source: W is missing.
+  inputs:
+    method: row_gb50011
+    liquefied_thickness:
+      value: 4.0
+      unit: m
+    crust_thickness:
+      value: 2.0
+      unit: m
+    crust_unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    crust_friction_angle:
+      value: 30.0
+      unit: deg
+    liquefied_unit_weight:
+      value: 19.0
+      unit: kN/m**3
+  expect_error: missing_input

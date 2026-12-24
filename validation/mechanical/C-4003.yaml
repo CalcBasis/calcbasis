@@ -1,0 +1,243 @@
+calculation: mechanical/C-4003
+cases:
+- id: C-4003-V1
+  title: Square footing below a column
+  kind: hand_calculation
+  source: q_u = 277.8 kPa, a = 700 mm, h = 649.2 mm; beam shear acts on 50.8 mm.
+  inputs:
+    support: column
+    factored_load:
+      value: 900.0
+      unit: kN
+    width:
+      value: 1800.0
+      unit: mm
+    length:
+      value: 1800.0
+      unit: mm
+    support_width:
+      value: 400.0
+      unit: mm
+    support_length:
+      value: 400.0
+      unit: mm
+    thickness:
+      value: 700.0
+      unit: mm
+    concrete_strength:
+      value: 20.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      soil_pressure:
+        value: 277.777778
+        unit: kPa
+        rel_tol: 1.0e-06
+      bending_utilization:
+        value: 80.2786317
+        unit: percent
+        rel_tol: 1.0e-06
+      shear_utilization:
+        value: 6.7539232
+        unit: percent
+        rel_tol: 1.0e-06
+      punching_utilization:
+        value: 33.9686613
+        unit: percent
+        rel_tol: 1.0e-06
+      bearing_utilization:
+        value: 25.4524887
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_thickness:
+        value: 632.472446
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-4003-V2
+  title: Strip below a concrete wall
+  kind: hand_calculation
+  source: Load of one metre; formwork below, so the whole thickness counts.
+  inputs:
+    support: wall
+    factored_load:
+      value: 200.0
+      unit: kN
+    width:
+      value: 1200.0
+      unit: mm
+    support_width:
+      value: 300.0
+      unit: mm
+    thickness:
+      value: 350.0
+      unit: mm
+    concrete_strength:
+      value: 20.0
+      unit: MPa
+    cast_against_soil: 'no'
+  expect:
+    no_warnings: true
+    results:
+      bending_utilization:
+        value: 68.4858883
+        unit: percent
+        rel_tol: 1.0e-06
+      shear_utilization:
+        value: 14.7963339
+        unit: percent
+        rel_tol: 1.0e-06
+      bearing_utilization:
+        value: 3.01659125
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-4003-V3
+  title: Long column on a thin footing
+  kind: hand_calculation
+  source: 'β_c = 3: v_n = (4/3 + 8/9)·√f_c''. The largest overhang governs.'
+  inputs:
+    support: column
+    factored_load:
+      value: 1500.0
+      unit: kN
+    width:
+      value: 2000.0
+      unit: mm
+    length:
+      value: 2600.0
+      unit: mm
+    support_width:
+      value: 300.0
+      unit: mm
+    support_length:
+      value: 900.0
+      unit: mm
+    thickness:
+      value: 500.0
+      unit: mm
+    concrete_strength:
+      value: 20.0
+      unit: MPa
+  expect:
+    warnings:
+    - footing_too_weak
+    results:
+      overhang:
+        value: 850.0
+        unit: mm
+        rel_tol: 1.0e-06
+      punching_utilization:
+        value: 119.504296
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-4003-B1
+  title: Overhang shorter than the thickness
+  kind: boundary
+  source: 'No shear section is left: V = 0.'
+  inputs:
+    support: column
+    factored_load:
+      value: 300.0
+      unit: kN
+    width:
+      value: 1000.0
+      unit: mm
+    length:
+      value: 1000.0
+      unit: mm
+    support_width:
+      value: 400.0
+      unit: mm
+    support_length:
+      value: 400.0
+      unit: mm
+    thickness:
+      value: 600.0
+      unit: mm
+    concrete_strength:
+      value: 20.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      shear_utilization:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      counted_thickness:
+        value: 549.2
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-4003-B2
+  title: Thinner than 8 in.
+  kind: boundary
+  source: A warning.
+  inputs:
+    support: wall
+    factored_load:
+      value: 30.0
+      unit: kN
+    width:
+      value: 400.0
+      unit: mm
+    support_width:
+      value: 200.0
+      unit: mm
+    thickness:
+      value: 190.0
+      unit: mm
+    concrete_strength:
+      value: 20.0
+      unit: MPa
+  expect:
+    warnings:
+    - too_thin
+    results:
+      counted_thickness:
+        value: 139.2
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-4003-R1
+  title: Column without its other side
+  kind: reject
+  source: length and support_length are needed.
+  inputs:
+    support: column
+    factored_load:
+      value: 300.0
+      unit: kN
+    width:
+      value: 1000.0
+      unit: mm
+    support_width:
+      value: 400.0
+      unit: mm
+    thickness:
+      value: 600.0
+      unit: mm
+    concrete_strength:
+      value: 20.0
+      unit: MPa
+  expect_error: missing_input
+- id: C-4003-R2
+  title: Wall as wide as the footing
+  kind: reject
+  source: Nothing sticks out.
+  inputs:
+    support: wall
+    factored_load:
+      value: 300.0
+      unit: kN
+    width:
+      value: 400.0
+      unit: mm
+    support_width:
+      value: 400.0
+      unit: mm
+    thickness:
+      value: 600.0
+      unit: mm
+    concrete_strength:
+      value: 20.0
+      unit: MPa
+  expect_error: invalid_value

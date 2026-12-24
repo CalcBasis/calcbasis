@@ -1,0 +1,293 @@
+calculation: mechanical/C-8204
+cases:
+- id: C-8204-V1
+  title: Frame at 3000 r/min
+  kind: hand_calculation
+  source: 64·24·(30/50)² = 552.96 kN; F_x = 12.8e-4·0.05·1.6e7 = 1024 kN; F_y = 6.4e-4·0.05·2e7 = 640 kN.
+  inputs:
+    speed:
+      value: 3000.0
+      unit: rpm
+    vertical_frequency:
+      value: 30.0
+      unit: Hz
+    member_weight:
+      value: 800.0
+      unit: kN
+    rotor_weight:
+      value: 120.0
+      unit: kN
+    vibration_force:
+      value: 24.0
+      unit: kN
+    all_rotor_weight:
+      value: 600.0
+      unit: kN
+    deck_weight:
+      value: 12000.0
+      unit: kN
+    total_stiffness_x:
+      value: 16000000.0
+      unit: kN/m
+    frame_stiffness_x:
+      value: 4000000.0
+      unit: kN/m
+    total_stiffness_y:
+      value: 20000000.0
+      unit: kN/m
+    frame_stiffness_y:
+      value: 10000000.0
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      basic_vertical:
+        value: 552.96
+        unit: kN
+        rel_tol: 1.0e-06
+      total_x:
+        value: 1024.0
+        unit: kN
+        rel_tol: 1.0e-06
+      basic_x:
+        value: 256.0
+        unit: kN
+        rel_tol: 1.0e-06
+      total_y:
+        value: 640.0
+        unit: kN
+        rel_tol: 1.0e-06
+      basic_y:
+        value: 320.0
+        unit: kN
+        rel_tol: 1.0e-06
+      high_vertical:
+        value: 640.0
+        unit: kN
+        rel_tol: 1.0e-06
+      high_y:
+        value: 320.0
+        unit: kN
+        rel_tol: 1.0e-06
+      governing_vertical:
+        value: 640.0
+        unit: kN
+        rel_tol: 1.0e-06
+      governing_x:
+        value: 640.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-8204-V2
+  title: Frame at 1500 r/min
+  kind: hand_calculation
+  source: 64·24·(10/25)² = 245.76 < 4·120; F_x = 40e-4·0.05·1.6e7 = 3200 kN.
+  inputs:
+    speed:
+      value: 1500.0
+      unit: rpm
+    vertical_frequency:
+      value: 10.0
+      unit: Hz
+    rotor_weight:
+      value: 120.0
+      unit: kN
+    vibration_force:
+      value: 24.0
+      unit: kN
+    all_rotor_weight:
+      value: 600.0
+      unit: kN
+    deck_weight:
+      value: 12000.0
+      unit: kN
+    total_stiffness_x:
+      value: 16000000.0
+      unit: kN/m
+    frame_stiffness_x:
+      value: 4000000.0
+      unit: kN/m
+    total_stiffness_y:
+      value: 20000000.0
+      unit: kN/m
+    frame_stiffness_y:
+      value: 10000000.0
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      basic_vertical:
+        value: 480.0
+        unit: kN
+        rel_tol: 1.0e-06
+      vertical_from_vibration:
+        value: 245.76
+        unit: kN
+        rel_tol: 1.0e-06
+      total_x:
+        value: 3200.0
+        unit: kN
+        rel_tol: 1.0e-06
+      total_y:
+        value: 2000.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-8204-V3
+  title: Soft columns
+  kind: hand_calculation
+  source: 6.4e-5·4e6 = 256 kN is below the weight of the rotors.
+  inputs:
+    speed:
+      value: 3000.0
+      unit: rpm
+    vertical_frequency:
+      value: 30.0
+      unit: Hz
+    rotor_weight:
+      value: 120.0
+      unit: kN
+    vibration_force:
+      value: 24.0
+      unit: kN
+    all_rotor_weight:
+      value: 600.0
+      unit: kN
+    deck_weight:
+      value: 12000.0
+      unit: kN
+    total_stiffness_x:
+      value: 4000000.0
+      unit: kN/m
+    frame_stiffness_x:
+      value: 1000000.0
+      unit: kN/m
+    total_stiffness_y:
+      value: 20000000.0
+      unit: kN/m
+    frame_stiffness_y:
+      value: 10000000.0
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      total_x:
+        value: 600.0
+        unit: kN
+        rel_tol: 1.0e-06
+      basic_x:
+        value: 150.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-8204-B1
+  title: Natural frequency at the speed
+  kind: boundary
+  source: 64 times the vibration force.
+  inputs:
+    speed:
+      value: 3000.0
+      unit: rpm
+    vertical_frequency:
+      value: 50.0
+      unit: Hz
+    rotor_weight:
+      value: 120.0
+      unit: kN
+    vibration_force:
+      value: 24.0
+      unit: kN
+    all_rotor_weight:
+      value: 600.0
+      unit: kN
+    deck_weight:
+      value: 12000.0
+      unit: kN
+    total_stiffness_x:
+      value: 16000000.0
+      unit: kN/m
+    frame_stiffness_x:
+      value: 4000000.0
+      unit: kN/m
+    total_stiffness_y:
+      value: 20000000.0
+      unit: kN/m
+    frame_stiffness_y:
+      value: 10000000.0
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      basic_vertical:
+        value: 1536.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-8204-R1
+  title: Other speed
+  kind: reject
+  source: 6000 r/min.
+  inputs:
+    speed:
+      value: 6000.0
+      unit: rpm
+    vertical_frequency:
+      value: 30.0
+      unit: Hz
+    rotor_weight:
+      value: 120.0
+      unit: kN
+    vibration_force:
+      value: 24.0
+      unit: kN
+    all_rotor_weight:
+      value: 600.0
+      unit: kN
+    deck_weight:
+      value: 12000.0
+      unit: kN
+    total_stiffness_x:
+      value: 16000000.0
+      unit: kN/m
+    frame_stiffness_x:
+      value: 4000000.0
+      unit: kN/m
+    total_stiffness_y:
+      value: 20000000.0
+      unit: kN/m
+    frame_stiffness_y:
+      value: 10000000.0
+      unit: kN/m
+  expect_error: out_of_scope
+- id: C-8204-R2
+  title: Frame stiffer than all frames
+  kind: reject
+  source: Contradiction.
+  inputs:
+    speed:
+      value: 3000.0
+      unit: rpm
+    vertical_frequency:
+      value: 30.0
+      unit: Hz
+    rotor_weight:
+      value: 120.0
+      unit: kN
+    vibration_force:
+      value: 24.0
+      unit: kN
+    all_rotor_weight:
+      value: 600.0
+      unit: kN
+    deck_weight:
+      value: 12000.0
+      unit: kN
+    total_stiffness_x:
+      value: 16000000.0
+      unit: kN/m
+    frame_stiffness_x:
+      value: 20000000.0
+      unit: kN/m
+    total_stiffness_y:
+      value: 20000000.0
+      unit: kN/m
+    frame_stiffness_y:
+      value: 10000000.0
+      unit: kN/m
+  expect_error: invalid_value

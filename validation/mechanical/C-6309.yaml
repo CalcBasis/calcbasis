@@ -1,0 +1,326 @@
+calculation: mechanical/C-6309
+cases:
+- id: C-6309-V1
+  title: Bond length in gravel, type B
+  kind: hand_calculation
+  source: 120 to 360 kPa, middle 240 kPa.
+  inputs:
+    ground: gravel
+    grouting: B
+    range_place:
+      value: 0.5
+      unit: '1'
+    bond_diameter:
+      value: 200.0
+      unit: mm
+    load:
+      value: 600.0
+      unit: kN
+    bond_length:
+      value: 9.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      needed_length:
+        value: 7.95774715
+        unit: m
+        rel_tol: 1.0e-06
+      allowable_load:
+        value: 678.584013
+        unit: kN
+        rel_tol: 1.0e-06
+      bond_strength_used:
+        value: 240.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 88.4194128
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6309-V2
+  title: Group in soft clay without a firm cap
+  kind: hand_calculation
+  source: 's = 4·D_b: η_g = 0.80; D/B above 2.5: N_c = 9.'
+  inputs:
+    bond_strength:
+      value: 100.0
+      unit: kPa
+    bond_diameter:
+      value: 150.0
+      unit: mm
+    bond_length:
+      value: 8.0
+      unit: m
+    pile_count:
+      value: 9.0
+      unit: '1'
+    spacing:
+      value: 0.6
+      unit: m
+    group_width:
+      value: 1.35
+      unit: m
+    group_length:
+      value: 1.35
+      unit: m
+    group_depth:
+      value: 10.0
+      unit: m
+    side_strength:
+      value: 60.0
+      unit: kPa
+    base_strength:
+      value: 80.0
+      unit: kPa
+    group_demand:
+      value: 1500.0
+      unit: kN
+  expect:
+    warnings:
+    - group_overloaded
+    results:
+      group_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      block_load:
+        value: 2276.1
+        unit: kN
+        rel_tol: 1.0e-06
+      group_load:
+        value: 1357.16803
+        unit: kN
+        rel_tol: 1.0e-06
+      group_use:
+        value: 110.524266
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6309-V3
+  title: Block governs below a firm cap
+  kind: hand_calculation
+  source: 'B_g = 4 m, L_g = 6 m, D = 7 m: N_c = 5·1.1333·1.35.'
+  inputs:
+    bond_strength:
+      value: 150.0
+      unit: kPa
+    bond_diameter:
+      value: 200.0
+      unit: mm
+    bond_length:
+      value: 6.0
+      unit: m
+    pile_count:
+      value: 30.0
+      unit: '1'
+    spacing:
+      value: 1.0
+      unit: m
+    group_width:
+      value: 6.0
+      unit: m
+    group_length:
+      value: 4.0
+      unit: m
+    group_depth:
+      value: 7.0
+      unit: m
+    side_strength:
+      value: 50.0
+      unit: kPa
+    cap_contact: firm
+  expect:
+    no_warnings: true
+    results:
+      group_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      block_load:
+        value: 8090.0
+        unit: kN
+        rel_tol: 1.0e-06
+      group_load:
+        value: 8090.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6309-V4
+  title: Uplift of a group in sand
+  kind: hand_calculation
+  source: 'Block of 1H:4V: 6 m² at the base and 7 × 8 m at the top.'
+  inputs:
+    ground: gravel
+    bond_diameter:
+      value: 200.0
+      unit: mm
+    bond_length:
+      value: 8.0
+      unit: m
+    direction: uplift
+    group_soil: sand
+    pile_count:
+      value: 6.0
+      unit: '1'
+    spacing:
+      value: 1.0
+      unit: m
+    group_width:
+      value: 2.0
+      unit: m
+    group_length:
+      value: 3.0
+      unit: m
+    group_depth:
+      value: 10.0
+      unit: m
+    unit_weight:
+      value: 10.0
+      unit: kN/m**3
+  expect:
+    no_warnings: true
+    results:
+      block_load:
+        value: 2677.67676
+        unit: kN
+        rel_tol: 1.0e-06
+      group_load:
+        value: 1432.56625
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6309-V5
+  title: Uplift of a group in clay
+  kind: hand_calculation
+  source: (2·12·5·40 + 900)/2.
+  inputs:
+    bond_strength:
+      value: 200.0
+      unit: kPa
+    bond_diameter:
+      value: 200.0
+      unit: mm
+    bond_length:
+      value: 10.0
+      unit: m
+    direction: uplift
+    pile_count:
+      value: 12.0
+      unit: '1'
+    spacing:
+      value: 0.8
+      unit: m
+    group_width:
+      value: 2.0
+      unit: m
+    group_length:
+      value: 3.0
+      unit: m
+    group_depth:
+      value: 12.0
+      unit: m
+    side_strength:
+      value: 40.0
+      unit: kPa
+    block_weight:
+      value: 900.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      block_load:
+        value: 2850.0
+        unit: kN
+        rel_tol: 1.0e-06
+      group_load:
+        value: 2850.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6309-B1
+  title: High end of the range
+  kind: boundary
+  source: Granite with 4200 kPa.
+  inputs:
+    ground: granite
+    range_place:
+      value: 1.0
+      unit: '1'
+    bond_diameter:
+      value: 200.0
+      unit: mm
+    load:
+      value: 1000.0
+      unit: kN
+  expect:
+    warnings:
+    - high_bond
+    results:
+      bond_strength_used:
+        value: 4200.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      needed_length:
+        value: 0.757880681
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-6309-R1
+  title: Injected grout in rock
+  kind: reject
+  source: Rock has only type A.
+  inputs:
+    ground: limestone
+    grouting: D
+    bond_diameter:
+      value: 200.0
+      unit: mm
+    load:
+      value: 1000.0
+      unit: kN
+  expect_error: out_of_scope
+- id: C-6309-R2
+  title: Group without its size
+  kind: reject
+  source: Only pile_count is given.
+  inputs:
+    bond_strength:
+      value: 100.0
+      unit: kPa
+    bond_diameter:
+      value: 200.0
+      unit: mm
+    bond_length:
+      value: 8.0
+      unit: m
+    pile_count:
+      value: 6.0
+      unit: '1'
+  expect_error: missing_input
+- id: C-6309-R3
+  title: Piles too close
+  kind: reject
+  source: 2 diameters in sand.
+  inputs:
+    bond_strength:
+      value: 100.0
+      unit: kPa
+    bond_diameter:
+      value: 200.0
+      unit: mm
+    bond_length:
+      value: 8.0
+      unit: m
+    group_soil: sand
+    pile_count:
+      value: 4.0
+      unit: '1'
+    spacing:
+      value: 0.4
+      unit: m
+    group_width:
+      value: 0.6
+      unit: m
+    group_length:
+      value: 0.6
+      unit: m
+    group_depth:
+      value: 10.0
+      unit: m
+  expect_error: out_of_scope

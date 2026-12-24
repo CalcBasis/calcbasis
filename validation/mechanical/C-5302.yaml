@@ -1,0 +1,378 @@
+calculation: mechanical/C-5302
+cases:
+- id: C-5302-V1
+  title: Four columns, even spans
+  kind: cross_check
+  source: Pressures at the ends from balance of force and moment instead of the printed formulas.
+  inputs:
+    overhang_1:
+      value: 1.5
+      unit: m
+    overhang_2:
+      value: 1.5
+      unit: m
+    width:
+      value: 2.0
+      unit: m
+    bending_stiffness:
+      value: 300.0
+      unit: MN*m**2
+    subgrade_modulus:
+      value: 30.0
+      unit: MN/m**3
+    columns:
+    - load:
+        value: 1000.0
+        unit: kN
+      span:
+        value: 6.0
+        unit: m
+    - load:
+        value: 1200.0
+        unit: kN
+      span:
+        value: 6.0
+        unit: m
+    - load:
+        value: 1200.0
+        unit: kN
+      span:
+        value: 6.0
+        unit: m
+    - load:
+        value: 1000.0
+        unit: kN
+      span:
+        value: 0.0
+        unit: m
+  expect:
+    no_warnings: true
+    results:
+      characteristic:
+        value: 0.472870805
+        unit: 1/m
+        rel_tol: 1.0e-06
+      rigid_span:
+        value: 3.70079942
+        unit: m
+        rel_tol: 1.0e-06
+      largest_pressure:
+        value: 144.328239
+        unit: kPa
+        rel_tol: 1.0e-06
+      smallest_pressure:
+        value: 55.6717609
+        unit: kPa
+        rel_tol: 1.0e-06
+      column_moment:
+        value: -533.507641
+        unit: kN*m
+        rel_tol: 1.0e-06
+      end_moment_1:
+        value: -312.369269
+        unit: kN*m
+        rel_tol: 1.0e-06
+      end_moment_2:
+        value: -312.369269
+        unit: kN*m
+        rel_tol: 1.0e-06
+      span_moment:
+        value: 335.830648
+        unit: kN*m
+        rel_tol: 1.0e-06
+      smallest_span_moment:
+        value: 233.507641
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: C-5302-V2
+  title: Uneven spans
+  kind: cross_check
+  source: The same.
+  inputs:
+    overhang_1:
+      value: 1.4
+      unit: m
+    overhang_2:
+      value: 1.8
+      unit: m
+    width:
+      value: 2.5
+      unit: m
+    bending_stiffness:
+      value: 250.0
+      unit: MN*m**2
+    subgrade_modulus:
+      value: 40.0
+      unit: MN/m**3
+    columns:
+    - load:
+        value: 900.0
+        unit: kN
+      span:
+        value: 6.0
+        unit: m
+    - load:
+        value: 1100.0
+        unit: kN
+      span:
+        value: 7.0
+        unit: m
+    - load:
+        value: 1000.0
+        unit: kN
+      span:
+        value: 6.5
+        unit: m
+    - load:
+        value: 950.0
+        unit: kN
+      span:
+        value: 0.0
+        unit: m
+  expect:
+    no_warnings: true
+    results:
+      characteristic:
+        value: 0.562341325
+        unit: 1/m
+        rel_tol: 1.0e-06
+      rigid_span:
+        value: 3.11198897
+        unit: m
+        rel_tol: 1.0e-06
+      largest_pressure:
+        value: 107.950522
+        unit: kPa
+        rel_tol: 1.0e-06
+      smallest_pressure:
+        value: 15.8041856
+        unit: kPa
+        rel_tol: 1.0e-06
+      column_moment:
+        value: -507.244294
+        unit: kN*m
+        rel_tol: 1.0e-06
+      end_moment_1:
+        value: -252.178096
+        unit: kN*m
+        rel_tol: 1.0e-06
+      end_moment_2:
+        value: -394.96123
+        unit: kN*m
+        rel_tol: 1.0e-06
+      span_moment:
+        value: 323.206868
+        unit: kN*m
+        rel_tol: 1.0e-06
+      smallest_span_moment:
+        value: 199.524139
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: C-5302-V3
+  title: Three columns
+  kind: cross_check
+  source: The same, one inner column.
+  inputs:
+    overhang_1:
+      value: 1.2
+      unit: m
+    overhang_2:
+      value: 1.2
+      unit: m
+    width:
+      value: 2.0
+      unit: m
+    bending_stiffness:
+      value: 120.0
+      unit: MN*m**2
+    subgrade_modulus:
+      value: 25.0
+      unit: MN/m**3
+    columns:
+    - load:
+        value: 800.0
+        unit: kN
+      span:
+        value: 5.5
+        unit: m
+    - load:
+        value: 1000.0
+        unit: kN
+      span:
+        value: 5.5
+        unit: m
+    - load:
+        value: 800.0
+        unit: kN
+      span:
+        value: 0.0
+        unit: m
+  expect:
+    no_warnings: true
+    results:
+      characteristic:
+        value: 0.568109683
+        unit: 1/m
+        rel_tol: 1.0e-06
+      rigid_span:
+        value: 3.08039108
+        unit: m
+        rel_tol: 1.0e-06
+      largest_pressure:
+        value: 136.865635
+        unit: kPa
+        rel_tol: 1.0e-06
+      smallest_pressure:
+        value: 44.9525466
+        unit: kPa
+        rel_tol: 1.0e-06
+      column_moment:
+        value: -400.408939
+        unit: kN*m
+        rel_tol: 1.0e-06
+      end_moment_1:
+        value: -189.123867
+        unit: kN*m
+        rel_tol: 1.0e-06
+      end_moment_2:
+        value: -189.123867
+        unit: kN*m
+        rel_tol: 1.0e-06
+      span_moment:
+        value: 269.915188
+        unit: kN*m
+        rel_tol: 1.0e-06
+      smallest_span_moment:
+        value: 269.915188
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: C-5302-B1
+  title: Span at the limit of the rigid strip
+  kind: boundary
+  source: 'l = 1.75/λ: p_i = P/l·(2.12 − 1.92/1.75) = 1.0229·P/l, nearly even.'
+  inputs:
+    overhang_1:
+      value: 1.3
+      unit: m
+    overhang_2:
+      value: 1.3
+      unit: m
+    width:
+      value: 2.0
+      unit: m
+    bending_stiffness:
+      value: 160.0
+      unit: MN*m**2
+    subgrade_modulus:
+      value: 40.0
+      unit: MN/m**3
+    columns:
+    - load:
+        value: 1000.0
+        unit: kN
+      span:
+        value: 2.94313745339
+        unit: m
+    - load:
+        value: 1000.0
+        unit: kN
+      span:
+        value: 2.94313745339
+        unit: m
+    - load:
+        value: 1000.0
+        unit: kN
+      span:
+        value: 0.0
+        unit: m
+  expect:
+    no_warnings: true
+    results:
+      column_moment:
+        value: -243.85996
+        unit: kN*m
+        rel_tol: 1.0e-06
+      characteristic:
+        value: 0.594603558
+        unit: 1/m
+        rel_tol: 1.0e-06
+- id: C-5302-R1
+  title: Stiff strip
+  kind: reject
+  source: 4 m is below 1.75/λ.
+  inputs:
+    overhang_1:
+      value: 1.5
+      unit: m
+    overhang_2:
+      value: 1.5
+      unit: m
+    width:
+      value: 2.0
+      unit: m
+    bending_stiffness:
+      value: 900.0
+      unit: MN*m**2
+    subgrade_modulus:
+      value: 20.0
+      unit: MN/m**3
+    columns:
+    - load:
+        value: 1000.0
+        unit: kN
+      span:
+        value: 4.0
+        unit: m
+    - load:
+        value: 1000.0
+        unit: kN
+      span:
+        value: 4.0
+        unit: m
+    - load:
+        value: 1000.0
+        unit: kN
+      span:
+        value: 0.0
+        unit: m
+  expect_error: out_of_scope
+- id: C-5302-R2
+  title: Overhang too short
+  kind: reject
+  source: 0.2 m.
+  inputs:
+    overhang_1:
+      value: 0.2
+      unit: m
+    overhang_2:
+      value: 1.5
+      unit: m
+    width:
+      value: 2.0
+      unit: m
+    bending_stiffness:
+      value: 300.0
+      unit: MN*m**2
+    subgrade_modulus:
+      value: 30.0
+      unit: MN/m**3
+    columns:
+    - load:
+        value: 1000.0
+        unit: kN
+      span:
+        value: 6.0
+        unit: m
+    - load:
+        value: 1000.0
+        unit: kN
+      span:
+        value: 6.0
+        unit: m
+    - load:
+        value: 1000.0
+        unit: kN
+      span:
+        value: 0.0
+        unit: m
+  expect_error: out_of_scope

@@ -1,0 +1,14 @@
+---
+/** Vane in soft clay. Slots: T, D, H, su. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 288" role="img" aria-label="Four thin blades on a rod turn in soft clay. They cut out a cylinder.">
+  <Defs />
+  <rect x="10" y="60" width="420" height="220" fill="#efe6d5" /><path d="M10 60 H430" fill="none" stroke="#5c4a1e" stroke-width="2" /><rect x="216" y="24" width="8" height="106" fill="#7c8a91" stroke="#14232b" stroke-width="1.2" /><rect x="180" y="130" width="80" height="110" fill="#dfe8ec" stroke="#b93a0a" stroke-width="2" stroke-dasharray="7 5" /><rect x="181" y="134" width="78" height="102" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /><rect x="216" y="130" width="8" height="110" fill="#7c8a91" stroke="#14232b" stroke-width="1.2" />
+  {l.T && <path d="M190 34 A34 11 0 1 0 250 34" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}{l.su && <g><line x1="272" y1="214" x2="272" y2="156" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="168" y1="156" x2="168" y2="214" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.D && <g><path d="M180 244 V268 M260 244 V268" /><line x1="182" y1="260" x2="258" y2="260" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.H && <g><path d="M264 130 H336 M264 240 H336" /><line x1="328" y1="132" x2="328" y2="238" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.D} x={268} y={266} /><Sym s={l.H} x={336} y={190} /></g><g class="sym load"><Sym s={l.T} x={272} y={40} /><Sym s={l.su} x={140} y={190} /></g>
+</svg>

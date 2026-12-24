@@ -1,0 +1,234 @@
+calculation: mechanical/C-2507
+cases:
+- id: C-2507-V1
+  title: Sand from 3 to 7 m, intensity 8, building 10 m wide
+  kind: hand_calculation
+  source: D_r = √(8/27.5) = 0.539; 0.44/10·0.15·(49 − 9)·1.2^0.6·(0.461/0.5)^1.5 = 0.261 m.
+  inputs:
+    intensity: '8'
+    width:
+      value: 10.0
+      unit: m
+    pressure:
+      value: 120.0
+      unit: kPa
+    sand_layers:
+    - top:
+        value: 3.0
+        unit: m
+      bottom:
+        value: 7.0
+        unit: m
+      blow_count:
+        value: 8.0
+        unit: '1'
+      effective_stress:
+        value: 50.0
+        unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      settlement:
+        value: 260.435567
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-2507-V2
+  title: Two layers of silt, intensity 9, part cover
+  kind: hand_calculation
+  source: k = 0.30 at 80 kPa and 0.20 at 180 kPa; ξ = 0.4.
+  inputs:
+    intensity: '9'
+    width:
+      value: 12.0
+      unit: m
+    pressure:
+      value: 150.0
+      unit: kPa
+    cover_factor:
+      value: 0.4
+      unit: '1'
+    silt_layers:
+    - top:
+        value: 2.0
+        unit: m
+      bottom:
+        value: 4.0
+        unit: m
+      bearing_value:
+        value: 80.0
+        unit: kPa
+    - top:
+        value: 4.0
+        unit: m
+      bottom:
+        value: 8.0
+        unit: m
+      bearing_value:
+        value: 180.0
+        unit: kPa
+    allowed_settlement:
+      value: 100.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      settlement:
+        value: 74.076655
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 74.076655
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-2507-V3
+  title: 'Narrow footing: the width counts as 0.44 times the depth'
+  kind: hand_calculation
+  source: B = 2 m < 0.44·8 = 3.52 m; top at 0 because the footing stands on the layer.
+  inputs:
+    intensity: '7'
+    width:
+      value: 2.0
+      unit: m
+    pressure:
+      value: 100.0
+      unit: kPa
+    sand_layers:
+    - top:
+        value: 0.0
+        unit: m
+      bottom:
+        value: 8.0
+        unit: m
+      blow_count:
+        value: 10.0
+        unit: '1'
+      effective_stress:
+        value: 60.0
+        unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      settlement:
+        value: 308.736401
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-2507-V4
+  title: Soft silty clay, intensity 9
+  kind: hand_calculation
+  source: I_P = 12, I_L = (32 − 20)/12 = 1, w/w_L = 1.
+  inputs:
+    intensity: '9'
+    water_content:
+      value: 32.0
+      unit: percent
+    liquid_limit:
+      value: 32.0
+      unit: percent
+    plastic_limit:
+      value: 20.0
+      unit: percent
+  expect:
+    warnings:
+    - clay_settles
+    results:
+      liquidity_index:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      water_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-2507-B1
+  title: Dense sand does not settle
+  kind: boundary
+  source: 'N gives D_r = 1: √(27.5/27.5).'
+  inputs:
+    intensity: '8'
+    width:
+      value: 10.0
+      unit: m
+    pressure:
+      value: 120.0
+      unit: kPa
+    sand_layers:
+    - top:
+        value: 3.0
+        unit: m
+      bottom:
+        value: 7.0
+        unit: m
+      blow_count:
+        value: 27.5
+        unit: '1'
+      effective_stress:
+        value: 50.0
+        unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      settlement:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: C-2507-B2
+  title: Plasticity index of 15
+  kind: boundary
+  source: The rule asks for less than 15.
+  inputs:
+    intensity: '9'
+    water_content:
+      value: 35.0
+      unit: percent
+    liquid_limit:
+      value: 35.0
+      unit: percent
+    plastic_limit:
+      value: 20.0
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      liquidity_index:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-2507-R1
+  title: Nothing to check
+  kind: reject
+  source: No layer and no clay.
+  inputs:
+    intensity: '8'
+    width:
+      value: 10.0
+      unit: m
+    pressure:
+      value: 120.0
+      unit: kPa
+  expect_error: missing_input
+- id: C-2507-R2
+  title: Bottom above the top
+  kind: reject
+  source: Depths are swapped.
+  inputs:
+    intensity: '8'
+    width:
+      value: 10.0
+      unit: m
+    pressure:
+      value: 120.0
+      unit: kPa
+    sand_layers:
+    - top:
+        value: 7.0
+        unit: m
+      bottom:
+        value: 3.0
+        unit: m
+      blow_count:
+        value: 8.0
+        unit: '1'
+      effective_stress:
+        value: 50.0
+        unit: kPa
+  expect_error: invalid_value

@@ -1,0 +1,276 @@
+calculation: mechanical/C-6504
+cases:
+- id: C-6504-V1
+  title: Bored pile in strongly heaving clay
+  kind: hand_calculation
+  source: 1.3·120 = 156 kPa on π·0.4·1.5 m² = 294.05 kN against 300/2 + 100 + 15 = 265 kN.
+  inputs:
+    cause: frost
+    diameter:
+      value: 0.4
+      unit: m
+    permanent_load:
+      value: 100.0
+      unit: kN
+    pile_weight:
+      value: 15.0
+      unit: kN
+    uplift_single:
+      value: 300.0
+      unit: kN
+    frost_depth:
+      value: 1.5
+      unit: m
+    soil: clay_silt
+    heave_class: strong
+  expect:
+    warnings:
+    - pile_lifts
+    results:
+      uplift_force:
+        value: 294.053072
+        unit: kN
+        rel_tol: 1.0e-06
+      single_resistance:
+        value: 265.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 110.963424
+        unit: percent
+        rel_tol: 1.0e-06
+      least_uplift_single:
+        value: 358.106145
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6504-V2
+  title: Precast pile, deep frost, with the group
+  kind: hand_calculation
+  source: 'Frost to 2.5 m: 0.9·70·π·0.35·2.5 = 173.2 kN; single 200 + 120 + 10, group 150 + 120 + 30 kN.'
+  inputs:
+    cause: frost
+    diameter:
+      value: 0.35
+      unit: m
+    permanent_load:
+      value: 120.0
+      unit: kN
+    pile_weight:
+      value: 10.0
+      unit: kN
+    uplift_single:
+      value: 400.0
+      unit: kN
+    uplift_group:
+      value: 300.0
+      unit: kN
+    block_weight:
+      value: 30.0
+      unit: kN
+    frost_depth:
+      value: 2.5
+      unit: m
+    frost_stress:
+      value: 70.0
+      unit: kPa
+    surface_factor:
+      value: 1.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      frost_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      uplift_force:
+        value: 173.180295
+        unit: kN
+        rel_tol: 1.0e-06
+      group_resistance:
+        value: 300.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 57.726765
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6504-V3
+  title: Swelling clay in two layers
+  kind: hand_calculation
+  source: π·0.4·(1.5·40 + 1·60) = 150.8 kN against 250/2 + 80 + 12 kN.
+  inputs:
+    cause: swelling
+    diameter:
+      value: 0.4
+      unit: m
+    permanent_load:
+      value: 80.0
+      unit: kN
+    pile_weight:
+      value: 12.0
+      unit: kN
+    uplift_single:
+      value: 250.0
+      unit: kN
+    swelling_layers:
+    - thickness:
+        value: 1.5
+        unit: m
+      swelling_stress:
+        value: 40.0
+        unit: kPa
+    - thickness:
+        value: 1.0
+        unit: m
+      swelling_stress:
+        value: 60.0
+        unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      uplift_force:
+        value: 150.796447
+        unit: kN
+        rel_tol: 1.0e-06
+      single_utilization:
+        value: 69.4914504
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6504-B1
+  title: Frost depth of just 2 m
+  kind: boundary
+  source: The factor is still 1; heavy load, so no uplift resistance is needed.
+  inputs:
+    cause: frost
+    diameter:
+      value: 0.3
+      unit: m
+    permanent_load:
+      value: 300.0
+      unit: kN
+    pile_weight:
+      value: 5.0
+      unit: kN
+    uplift_single:
+      value: 0.0
+      unit: kN
+    frost_depth:
+      value: 2.0
+      unit: m
+    frost_stress:
+      value: 50.0
+      unit: kPa
+    surface_factor:
+      value: 1.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      frost_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      uplift_force:
+        value: 94.2477796
+        unit: kN
+        rel_tol: 1.0e-06
+      least_uplift_single:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+- id: C-6504-W1
+  title: Group lifts
+  kind: boundary
+  source: The group has the smaller resistance; frost to 3.5 m gives 0.8.
+  inputs:
+    cause: frost
+    diameter:
+      value: 0.4
+      unit: m
+    permanent_load:
+      value: 50.0
+      unit: kN
+    pile_weight:
+      value: 10.0
+      unit: kN
+    uplift_single:
+      value: 600.0
+      unit: kN
+    uplift_group:
+      value: 200.0
+      unit: kN
+    block_weight:
+      value: 20.0
+      unit: kN
+    frost_depth:
+      value: 3.5
+      unit: m
+    frost_stress:
+      value: 60.0
+      unit: kPa
+    surface_factor:
+      value: 1.0
+      unit: '1'
+  expect:
+    warnings:
+    - group_lifts
+    results:
+      frost_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      group_utilization:
+        value: 124.18531
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6504-R1
+  title: Frost without soil data
+  kind: reject
+  source: Neither a friction nor a class is given.
+  inputs:
+    cause: frost
+    diameter:
+      value: 0.4
+      unit: m
+    permanent_load:
+      value: 50.0
+      unit: kN
+    pile_weight:
+      value: 10.0
+      unit: kN
+    uplift_single:
+      value: 600.0
+      unit: kN
+    frost_depth:
+      value: 1.0
+      unit: m
+  expect_error: missing_input
+- id: C-6504-R2
+  title: Half of the group data
+  kind: reject
+  source: The weight of the block is missing.
+  inputs:
+    cause: frost
+    diameter:
+      value: 0.4
+      unit: m
+    permanent_load:
+      value: 50.0
+      unit: kN
+    pile_weight:
+      value: 10.0
+      unit: kN
+    uplift_single:
+      value: 600.0
+      unit: kN
+    uplift_group:
+      value: 200.0
+      unit: kN
+    frost_depth:
+      value: 1.0
+      unit: m
+    frost_stress:
+      value: 60.0
+      unit: kPa
+  expect_error: missing_input

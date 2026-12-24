@@ -1,0 +1,134 @@
+calculation: mechanical/C-9606
+cases:
+- id: C-9606-V1
+  title: Dowels of 12 mm at 200 mm
+  kind: hand_calculation
+  source: τ = 1500 kN/(2000·500) = 1.5 MPa; f_t = 1.10; ρ = 113.1/40 000; V_u = (1.32 + 0.85·360·ρ)·1000 kN.
+  inputs:
+    shear:
+      value: 1500.0
+      unit: kN
+    width:
+      value: 2000.0
+      unit: mm
+    effective_depth:
+      value: 500.0
+      unit: mm
+    old_concrete: C20
+    new_concrete: C30
+    dowel_diameter:
+      value: 12.0
+      unit: mm
+    spacing_along:
+      value: 200.0
+      unit: mm
+    spacing_across:
+      value: 200.0
+      unit: mm
+    dowel_steel: HRB400
+  expect:
+    no_warnings: true
+    results:
+      shear_stress:
+        value: 1.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      dowel_ratio:
+        value: 0.282743339
+        unit: percent
+        rel_tol: 1.0e-06
+      capacity:
+        value: 2185.19462
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 68.6437715
+        unit: percent
+        rel_tol: 1.0e-06
+      dowel_ratio_needed:
+        value: 0.0733333333
+        unit: percent
+        rel_tol: 1.0e-06
+      plain_capacity:
+        value: 400.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-9606-V2
+  title: No dowels, too much shear
+  kind: hand_calculation
+  source: 0.5 MPa against 0.4 MPa.
+  inputs:
+    shear:
+      value: 500.0
+      unit: kN
+    width:
+      value: 2000.0
+      unit: mm
+    effective_depth:
+      value: 500.0
+      unit: mm
+    old_concrete: C25
+    new_concrete: C30
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 125.0
+        unit: percent
+        rel_tol: 1.0e-06
+      capacity:
+        value: 400.0
+        unit: kN
+        rel_tol: 1.0e-06
+      dowel_ratio_needed:
+        value: 0.112888889
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-9606-B1
+  title: Exactly 0.4 MPa
+  kind: boundary
+  source: The joint is just enough without dowels.
+  inputs:
+    shear:
+      value: 400.0
+      unit: kN
+    width:
+      value: 2000.0
+      unit: mm
+    effective_depth:
+      value: 500.0
+      unit: mm
+    old_concrete: C25
+    new_concrete: C30
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      dowel_ratio_needed:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+- id: C-9606-R1
+  title: Dowels without spacing
+  kind: reject
+  source: The spacing is missing.
+  inputs:
+    shear:
+      value: 400.0
+      unit: kN
+    width:
+      value: 2000.0
+      unit: mm
+    effective_depth:
+      value: 500.0
+      unit: mm
+    old_concrete: C25
+    new_concrete: C30
+    dowel_diameter:
+      value: 12.0
+      unit: mm
+  expect_error: missing_input

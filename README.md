@@ -329,26 +329,38 @@ extrusions, profiles with thermal breaks, aluminium fixed to steel, lattice dome
 </details>
 
 <details>
-<summary><b>🧱 Concrete foundations</b> · 95 open, more being added</summary>
+<summary><b>🧱 Concrete foundations</b> · 440 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Soil properties and field tests](https://calcbasis.com/calculations/mechanical/foundation-soil/) | 7 |
-| [Soil pressure and bearing capacity](https://calcbasis.com/calculations/mechanical/foundation-bearing/) | 19 |
-| [Stress in the ground](https://calcbasis.com/calculations/mechanical/foundation-stress/) | 6 |
-| [Sliding, uplift and floating](https://calcbasis.com/calculations/mechanical/foundation-stability/) | 6 |
-| [Earthquakes and liquefaction](https://calcbasis.com/calculations/mechanical/foundation-seismic/) | 3 |
-| [Settlement and consolidation](https://calcbasis.com/calculations/mechanical/foundation-settlement/) | 11 |
-| [Concrete and reinforcement](https://calcbasis.com/calculations/mechanical/foundation-concrete/) | 13 |
-| [Spread footings](https://calcbasis.com/calculations/mechanical/foundation-footings/) | 30 |
+| [Soil properties and field tests](https://calcbasis.com/calculations/mechanical/foundation-soil/) | 17 |
+| [Soil pressure and bearing capacity](https://calcbasis.com/calculations/mechanical/foundation-bearing/) | 32 |
+| [Stress in the ground](https://calcbasis.com/calculations/mechanical/foundation-stress/) | 10 |
+| [Sliding, uplift and floating](https://calcbasis.com/calculations/mechanical/foundation-stability/) | 14 |
+| [Earthquakes and liquefaction](https://calcbasis.com/calculations/mechanical/foundation-seismic/) | 12 |
+| [Settlement and consolidation](https://calcbasis.com/calculations/mechanical/foundation-settlement/) | 36 |
+| [Concrete and reinforcement](https://calcbasis.com/calculations/mechanical/foundation-concrete/) | 20 |
+| [Spread footings](https://calcbasis.com/calculations/mechanical/foundation-footings/) | 64 |
+| [Rafts and elastic ground](https://calcbasis.com/calculations/mechanical/foundation-rafts/) | 22 |
+| [Basement walls, uplift slabs and tanks](https://calcbasis.com/calculations/mechanical/foundation-basements/) | 9 |
+| [Pile foundations](https://calcbasis.com/calculations/mechanical/foundation-piles/) | 64 |
+| [Laterally loaded piles](https://calcbasis.com/calculations/mechanical/foundation-lateral-piles/) | 10 |
+| [Strength of piles](https://calcbasis.com/calculations/mechanical/foundation-pile-bodies/) | 15 |
+| [Pile caps and anchors](https://calcbasis.com/calculations/mechanical/foundation-pile-caps/) | 25 |
+| [Machine foundations](https://calcbasis.com/calculations/mechanical/foundation-machines/) | 46 |
+| [Treated ground](https://calcbasis.com/calculations/mechanical/foundation-ground-treatment/) | 16 |
+| [Mass concrete and site work](https://calcbasis.com/calculations/mechanical/foundation-mass-concrete/) | 10 |
+| [Anchors and grout in concrete](https://calcbasis.com/calculations/mechanical/foundation-anchor-bolts/) | 8 |
+| [Foundations of equipment and tower cranes](https://calcbasis.com/calculations/mechanical/foundation-equipment/) | 4 |
+| [Retaining walls](https://calcbasis.com/calculations/mechanical/foundation-retaining-walls/) | 6 |
 
 Soil properties and the correction of blow counts, soil pressure below rectangular, strip, round, ring-shaped and eight-sided footings with one edge lifting off, bearing capacity corrected for width and depth,
 from the shear strength and on rock, after Terzaghi, Meyerhof and Brinch Hansen and to IS 6403, weak layers below the footing, stress in the ground, settlement by layers,
 with neighbours, on sand and on clay, consolidation over time, tilt and its limits for towers, safety against sliding,
 overturning, uplift and floating, the check in an earthquake and a first check for liquefaction, the least depth and the frost depth, the strength of concrete and bars with bending, shear, local pressure, anchorage and laps to GB/T 50010, Eurocode 2, ACI 318-95, IS 456 and the Hong Kong code, the height of footings without reinforcement, and
-punching, shear, bending moments, bars and detailing of reinforced footings below walls and columns, to GB 50007-2011 and
+punching, shear, bending moments, bars and detailing of reinforced footings below walls and columns, round and ring-shaped slabs below chimneys, the modulus of subgrade reaction, beams on elastic ground, the stiffness and layout of rafts, punching, shear, moments and bars of rafts, basement walls with their pressure, steel and cracks, slabs against ground water, empty tanks that may float, and piles with their loads, number, spacing, axial capacity, group effect, downdrag, uplift, settlement, lateral load, the strength, steel and lifting of the pile itself, pile caps, anchors that hold a foundation down, foundations of machines that shake, treated ground, mass concrete, anchors in concrete, bases of equipment and tower cranes, and retaining walls, to GB 50007-2011 and
 GB 55003-2021.
 
 </details>

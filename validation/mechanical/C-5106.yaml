@@ -1,0 +1,216 @@
+calculation: mechanical/C-5106
+cases:
+- id: C-5106-V1
+  title: Flat raft of 1500 mm with its bars
+  kind: hand_calculation
+  source: 0.15 % of 1500 mm is 2250 mm²/m; a third of 7500 is 2500.
+  inputs:
+    raft: flat
+    concrete: C35
+    height:
+      value: 1500.0
+      unit: mm
+    span:
+      value: 8.4
+      unit: m
+    bottom_support:
+      value: 7500.0
+      unit: mm**2/m
+    bottom_through:
+      value: 2600.0
+      unit: mm**2/m
+    top_through:
+      value: 3000.0
+      unit: mm**2/m
+  expect:
+    no_warnings: true
+    results:
+      least_height:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stiff_height:
+        value: 1400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 2250.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      through_needed:
+        value: 2500.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      bottom_ratio:
+        value: 0.173333333
+        unit: percent
+        rel_tol: 1.0e-06
+      top_ratio:
+        value: 0.2
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-5106-V2
+  title: Raft with beams that is too thin
+  kind: hand_calculation
+  source: 8.4 m over 14 is 600 mm; beams of 1200 mm are below 9 m over 6.
+  inputs:
+    raft: with_beams
+    concrete: C25
+    height:
+      value: 500.0
+      unit: mm
+    span:
+      value: 9.0
+      unit: m
+    beam_height:
+      value: 1200.0
+      unit: mm
+    clear_short_span:
+      value: 8.4
+      unit: m
+    bottom_through:
+      value: 700.0
+      unit: mm**2/m
+    top_through:
+      value: 800.0
+      unit: mm**2/m
+    bottom_support:
+      value: 2400.0
+      unit: mm**2/m
+  expect:
+    warnings:
+    - raft_too_thin
+    - not_stiff
+    - concrete_too_weak
+    - bottom_steel_low
+    - too_few_through
+    results:
+      least_height:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stiff_height:
+        value: 1500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 750.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      through_needed:
+        value: 800.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: C-5106-V3
+  title: Raft of 2.5 m
+  kind: hand_calculation
+  source: Bars of 12 mm at 300 mm are 377 mm²/m.
+  inputs:
+    raft: flat
+    concrete: C30
+    height:
+      value: 2500.0
+      unit: mm
+    span:
+      value: 9.0
+      unit: m
+  expect:
+    warnings:
+    - mesh_in_the_middle
+    results:
+      middle_mesh:
+        value: 376.991118
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 3750.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: C-5106-B1
+  title: Everything at its limit
+  kind: boundary
+  source: 500 mm, 1/6 of 3 m and exactly 0.15 % and a third.
+  inputs:
+    raft: flat
+    concrete: C30
+    height:
+      value: 500.0
+      unit: mm
+    span:
+      value: 3.0
+      unit: m
+    bottom_support:
+      value: 2250.0
+      unit: mm**2/m
+    bottom_through:
+      value: 750.0
+      unit: mm**2/m
+    top_through:
+      value: 750.0
+      unit: mm**2/m
+  expect:
+    no_warnings: true
+    results:
+      least_height:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stiff_height:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      through_needed:
+        value: 750.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: C-5106-R1
+  title: Raft with beams without the panel
+  kind: reject
+  source: The thickness depends on the clear span.
+  inputs:
+    raft: with_beams
+    concrete: C30
+    height:
+      value: 500.0
+      unit: mm
+    span:
+      value: 9.0
+      unit: m
+    beam_height:
+      value: 1500.0
+      unit: mm
+  expect_error: missing_input
+- id: C-5106-R2
+  title: Raft with beams without their height
+  kind: reject
+  source: The stiffness depends on the beams.
+  inputs:
+    raft: with_beams
+    concrete: C30
+    height:
+      value: 600.0
+      unit: mm
+    span:
+      value: 9.0
+      unit: m
+    clear_short_span:
+      value: 8.0
+      unit: m
+  expect_error: missing_input
+- id: C-5106-R3
+  title: Flat raft with a panel between beams
+  kind: reject
+  source: A flat raft has no beams.
+  inputs:
+    raft: flat
+    concrete: C30
+    height:
+      value: 600.0
+      unit: mm
+    span:
+      value: 9.0
+      unit: m
+    clear_short_span:
+      value: 8.0
+      unit: m
+  expect_error: invalid_value

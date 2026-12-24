@@ -1,0 +1,148 @@
+calculation: mechanical/C-3104
+cases:
+- id: C-3104-V1
+  title: Dry sand, 20 blows
+  kind: hand_calculation
+  source: 'Figure 9 at B = 5.5 m: 15.6 mm for 1 kgf/cm². At 196.133 kPa twice that.'
+  inputs:
+    blows:
+      value: 20.0
+      unit: '1'
+    width:
+      value: 5.5
+      unit: m
+    pressure:
+      value: 196.133
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      unit_settlement:
+        value: 15.61
+        unit: mm
+        rel_tol: 1.0e-06
+      settlement:
+        value: 31.22
+        unit: mm
+        rel_tol: 1.0e-06
+      water_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-3104-V2
+  title: Water at the base
+  kind: hand_calculation
+  source: 'W = 0.5 doubles the settlement. 2.5 m: 0.868·40.35 mm at 10 blows.'
+  inputs:
+    blows:
+      value: 10.0
+      unit: '1'
+    width:
+      value: 2.5
+      unit: m
+    pressure:
+      value: 98.0665
+      unit: kPa
+    water_depth:
+      value: 0.0
+      unit: m
+    allowed_settlement:
+      value: 25.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      settlement:
+        value: 70.0476
+        unit: mm
+        rel_tol: 1.0e-06
+      dry_settlement:
+        value: 35.0238
+        unit: mm
+        rel_tol: 1.0e-06
+      pressure_for_settlement:
+        value: 34.99995
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-3104-V3
+  title: Between the curves
+  kind: hand_calculation
+  source: 'On a logarithmic scale half way between 10 and 15 blows: root of the two values.'
+  inputs:
+    blows:
+      value: 12.2474487139
+      unit: '1'
+    width:
+      value: 3.0
+      unit: m
+    pressure:
+      value: 98.0665
+      unit: kPa
+    water_depth:
+      value: 1.5
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      settlement:
+        value: 36.4364931
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-3104-B1
+  title: Water one width below
+  kind: boundary
+  source: No more effect.
+  inputs:
+    blows:
+      value: 60.0
+      unit: '1'
+    width:
+      value: 6.0
+      unit: m
+    pressure:
+      value: 98.0665
+      unit: kPa
+    water_depth:
+      value: 6.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      settlement:
+        value: 4.5753
+        unit: mm
+        rel_tol: 1.0e-06
+      water_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-3104-R1
+  title: Too loose
+  kind: reject
+  source: The chart starts at 5 blows.
+  inputs:
+    blows:
+      value: 4.0
+      unit: '1'
+    width:
+      value: 3.0
+      unit: m
+    pressure:
+      value: 100.0
+      unit: kPa
+  expect_error: out_of_scope
+- id: C-3104-R2
+  title: Too wide
+  kind: reject
+  source: The chart ends at 6 m.
+  inputs:
+    blows:
+      value: 20.0
+      unit: '1'
+    width:
+      value: 8.0
+      unit: m
+    pressure:
+      value: 100.0
+      unit: kPa
+  expect_error: out_of_scope

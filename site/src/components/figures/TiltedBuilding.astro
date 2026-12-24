@@ -1,0 +1,15 @@
+---
+/** Building that leans, before and after righting. Slots: Hg, B, u0, sm, x. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 314" role="img" aria-label="A building leans to one side. Its high side must go down to bring it upright.">
+  <Defs />
+  <rect x="10" y="250" width="420" height="56" fill="#efe6d5" /><path d="M10 250 H430" fill="none" stroke="#5c4a1e" stroke-width="2" /><path d="M140 256 V50" stroke="#3a4a52" stroke-width="1" stroke-dasharray="6 5" />
+  <g transform="rotate(-6 140 256)"><path d="M140 256 V56 H300 V256 Z" fill="#eef2f3" stroke="#14232b" stroke-width="2" /><path d="M140 106 H300 M140 156 H300 M140 206 H300 M193 56 V256 M247 56 V256" stroke="#14232b" stroke-width="1.1" /></g>
+  <path d="M140 256 H330" stroke="#3a4a52" stroke-width="1" stroke-dasharray="6 5" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.Hg && <g><path d="M116 57 H64 M136 256 H64" /><line x1="74" y1="59" x2="74" y2="254" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.B && <g><path d="M140 260 V292 M299 260 V292" /><line x1="142" y1="284" x2="297" y2="284" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.u0 && <g><path d="M119 52 V32 M140 46 V32" /><path d="M98 38 H117 M162 38 H142" marker-end="url(#ah)" /></g>}{l.sm && <g><path d="M302 239 H350" /><path d="M340 214 V237 M340 280 V258" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.Hg} x={50} y={160} /><Sym s={l.B} x={220} y={278} /><Sym s={l.u0} x={178} y={36} /></g><g class="sym load"><Sym s={l.sm} x={360} y={254} /></g>
+</svg>

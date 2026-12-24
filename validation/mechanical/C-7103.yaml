@@ -1,0 +1,405 @@
+calculation: mechanical/C-7103
+cases:
+- id: C-7103-V1
+  title: Four piles, bending theory
+  kind: hand_calculation
+  source: M = 1800·0.6; section at 0.9 − 0.18 m; the whole width carries 1800 kN.
+  inputs:
+    theory: bending
+    piles:
+    - x:
+        value: -0.9
+        unit: m
+      y:
+        value: -0.9
+        unit: m
+      force:
+        value: 900.0
+        unit: kN
+    - x:
+        value: -0.9
+        unit: m
+      y:
+        value: 0.9
+        unit: m
+      force:
+        value: 900.0
+        unit: kN
+    - x:
+        value: 0.9
+        unit: m
+      y:
+        value: -0.9
+        unit: m
+      force:
+        value: 900.0
+        unit: kN
+    - x:
+        value: 0.9
+        unit: m
+      y:
+        value: 0.9
+        unit: m
+      force:
+        value: 900.0
+        unit: kN
+    pile_diameter:
+      value: 0.6
+      unit: m
+    column_x:
+      value: 0.6
+      unit: m
+    cap_x:
+      value: 2.8
+      unit: m
+    cap_y:
+      value: 2.8
+      unit: m
+    height:
+      value: 1300.0
+      unit: mm
+    effective_depth:
+      value: 1200.0
+      unit: mm
+    concrete_strength:
+      value: 40.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    results:
+      moment_x:
+        value: 1080.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      steel_x:
+        value: 4732.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      shear_x:
+        value: 1800.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_strength_x:
+        value: 0.298428648
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_use_x:
+        value: 179.511682
+        unit: percent
+        rel_tol: 1.0e-06
+      column_stress:
+        value: 1.25
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: C-7103-V2
+  title: Truss with a strip for each pile
+  kind: hand_calculation
+  source: T = 1800·0.9/1.2; strip 2 × 900 mm wide (half of the spacing), cut at the edge; strength × 2·1200/420.
+  inputs:
+    theory: truss
+    shear_spread: strips
+    piles:
+    - x:
+        value: -0.9
+        unit: m
+      y:
+        value: -0.9
+        unit: m
+      force:
+        value: 900.0
+        unit: kN
+    - x:
+        value: -0.9
+        unit: m
+      y:
+        value: 0.9
+        unit: m
+      force:
+        value: 900.0
+        unit: kN
+    - x:
+        value: 0.9
+        unit: m
+      y:
+        value: -0.9
+        unit: m
+      force:
+        value: 900.0
+        unit: kN
+    - x:
+        value: 0.9
+        unit: m
+      y:
+        value: 0.9
+        unit: m
+      force:
+        value: 900.0
+        unit: kN
+    pile_diameter:
+      value: 0.6
+      unit: m
+    column_x:
+      value: 0.6
+      unit: m
+    cap_x:
+      value: 2.8
+      unit: m
+    cap_y:
+      value: 2.8
+      unit: m
+    height:
+      value: 1300.0
+      unit: mm
+    effective_depth:
+      value: 1200.0
+      unit: mm
+    concrete_strength:
+      value: 40.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      tie_x:
+        value: 1350.0
+        unit: kN
+        rel_tol: 1.0e-06
+      steel_x:
+        value: 4732.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      shear_x:
+        value: 900.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_use_x:
+        value: 31.4145443
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-7103-B1
+  title: 'Piles far apart: punching'
+  kind: boundary
+  source: 3 m apart. At 1.5·d the piles stand inside the perimeter, so nothing punches there.
+  inputs:
+    theory: bending
+    piles:
+    - x:
+        value: -1.5
+        unit: m
+      y:
+        value: -1.5
+        unit: m
+      force:
+        value: 1000.0
+        unit: kN
+    - x:
+        value: -1.5
+        unit: m
+      y:
+        value: 1.5
+        unit: m
+      force:
+        value: 1000.0
+        unit: kN
+    - x:
+        value: 1.5
+        unit: m
+      y:
+        value: -1.5
+        unit: m
+      force:
+        value: 1000.0
+        unit: kN
+    - x:
+        value: 1.5
+        unit: m
+      y:
+        value: 1.5
+        unit: m
+      force:
+        value: 1000.0
+        unit: kN
+    pile_diameter:
+      value: 0.6
+      unit: m
+    column_x:
+      value: 0.5
+      unit: m
+    cap_x:
+      value: 4.4
+      unit: m
+    cap_y:
+      value: 4.4
+      unit: m
+    height:
+      value: 1300.0
+      unit: mm
+    effective_depth:
+      value: 1200.0
+      unit: mm
+    concrete_strength:
+      value: 40.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    warnings:
+    - wide_spacing
+    results:
+      punching_perimeter:
+        value: 16400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      punching_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      punching_use:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      steel_x:
+        value: 7436.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: C-7103-R1
+  title: Pile past the edge
+  kind: reject
+  source: 1.2 + 0.3 m in half a cap of 1.4 m.
+  inputs:
+    theory: bending
+    piles:
+    - x:
+        value: -1.2
+        unit: m
+      y:
+        value: -1.2
+        unit: m
+      force:
+        value: 900.0
+        unit: kN
+    - x:
+        value: -1.2
+        unit: m
+      y:
+        value: 1.2
+        unit: m
+      force:
+        value: 900.0
+        unit: kN
+    - x:
+        value: 1.2
+        unit: m
+      y:
+        value: -1.2
+        unit: m
+      force:
+        value: 900.0
+        unit: kN
+    - x:
+        value: 1.2
+        unit: m
+      y:
+        value: 1.2
+        unit: m
+      force:
+        value: 900.0
+        unit: kN
+    pile_diameter:
+      value: 0.6
+      unit: m
+    column_x:
+      value: 0.6
+      unit: m
+    cap_x:
+      value: 2.8
+      unit: m
+    cap_y:
+      value: 2.8
+      unit: m
+    height:
+      value: 1300.0
+      unit: mm
+    effective_depth:
+      value: 1200.0
+      unit: mm
+    concrete_strength:
+      value: 40.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect_error: invalid_value
+- id: C-7103-R2
+  title: Steel that the code does not have
+  kind: reject
+  source: 460 MPa.
+  inputs:
+    theory: bending
+    piles:
+    - x:
+        value: -0.9
+        unit: m
+      y:
+        value: -0.9
+        unit: m
+      force:
+        value: 900.0
+        unit: kN
+    - x:
+        value: -0.9
+        unit: m
+      y:
+        value: 0.9
+        unit: m
+      force:
+        value: 900.0
+        unit: kN
+    - x:
+        value: 0.9
+        unit: m
+      y:
+        value: -0.9
+        unit: m
+      force:
+        value: 900.0
+        unit: kN
+    - x:
+        value: 0.9
+        unit: m
+      y:
+        value: 0.9
+        unit: m
+      force:
+        value: 900.0
+        unit: kN
+    pile_diameter:
+      value: 0.6
+      unit: m
+    column_x:
+      value: 0.6
+      unit: m
+    cap_x:
+      value: 2.8
+      unit: m
+    cap_y:
+      value: 2.8
+      unit: m
+    height:
+      value: 1300.0
+      unit: mm
+    effective_depth:
+      value: 1200.0
+      unit: mm
+    concrete_strength:
+      value: 40.0
+      unit: MPa
+    yield_strength:
+      value: 460.0
+      unit: MPa
+  expect_error: out_of_scope

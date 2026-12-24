@@ -1,0 +1,449 @@
+calculation: mechanical/C-6001
+cases:
+- id: C-6001-V1
+  title: Four piles with a moment
+  kind: hand_calculation
+  source: (3000 + 200)/4 = 800; 480/(2·2.4) = 100 kN.
+  inputs:
+    piles:
+    - x:
+        value: 0.0
+        unit: m
+      y:
+        value: 0.0
+        unit: m
+    - x:
+        value: 2.4
+        unit: m
+      y:
+        value: 0.0
+        unit: m
+    - x:
+        value: 0.0
+        unit: m
+      y:
+        value: 2.4
+        unit: m
+    - x:
+        value: 2.4
+        unit: m
+      y:
+        value: 2.4
+        unit: m
+    load:
+      value: 3000.0
+      unit: kN
+    cap_weight:
+      value: 200.0
+      unit: kN
+    moment_x:
+      value: 480.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      mean_load:
+        value: 800.0
+        unit: kN
+        rel_tol: 1.0e-06
+      max_load:
+        value: 900.0
+        unit: kN
+        rel_tol: 1.0e-06
+      min_load:
+        value: 700.0
+        unit: kN
+        rel_tol: 1.0e-06
+      max_pile:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      min_pile:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      centroid_x:
+        value: 1.2
+        unit: m
+        rel_tol: 1.0e-06
+      group_moment_x:
+        value: 480.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: C-6001-V2
+  title: Six piles, two moments and a horizontal load
+  kind: cross_check
+  source: Pile loads with the smallest sum of squares that keep load and moments in balance, from the pseudo-inverse
+    of the balance equations.
+  inputs:
+    piles:
+    - x:
+        value: 0.0
+        unit: m
+      y:
+        value: 0.0
+        unit: m
+    - x:
+        value: 3.0
+        unit: m
+      y:
+        value: 0.0
+        unit: m
+    - x:
+        value: 6.0
+        unit: m
+      y:
+        value: 0.0
+        unit: m
+    - x:
+        value: 0.0
+        unit: m
+      y:
+        value: 3.0
+        unit: m
+    - x:
+        value: 3.0
+        unit: m
+      y:
+        value: 3.0
+        unit: m
+    - x:
+        value: 6.0
+        unit: m
+      y:
+        value: 3.0
+        unit: m
+    load:
+      value: 6000.0
+      unit: kN
+    cap_weight:
+      value: 500.0
+      unit: kN
+    moment_x:
+      value: 700.0
+      unit: kN*m
+    moment_y:
+      value: -300.0
+      unit: kN*m
+    shear_x:
+      value: 200.0
+      unit: kN
+    shear_y:
+      value: -150.0
+      unit: kN
+    shear_height:
+      value: 1.5
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      max_load:
+        value: 1225.0
+        unit: kN
+        rel_tol: 1.0e-06
+      min_load:
+        value: 941.666667
+        unit: kN
+        rel_tol: 1.0e-06
+      mean_load:
+        value: 1083.33333
+        unit: kN
+        rel_tol: 1.0e-06
+      max_pile:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      min_pile:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      horizontal_load:
+        value: 41.6666667
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6001-V3
+  title: Five piles without symmetry
+  kind: cross_check
+  source: Pile loads with the smallest sum of squares that keep load and moments in balance, from the pseudo-inverse
+    of the balance equations. The products of the distances count here.
+  inputs:
+    piles:
+    - x:
+        value: 0.0
+        unit: m
+      y:
+        value: 0.0
+        unit: m
+    - x:
+        value: 2.0
+        unit: m
+      y:
+        value: 0.5
+        unit: m
+    - x:
+        value: 4.0
+        unit: m
+      y:
+        value: 0.0
+        unit: m
+    - x:
+        value: 1.0
+        unit: m
+      y:
+        value: 3.0
+        unit: m
+    - x:
+        value: 3.5
+        unit: m
+      y:
+        value: 2.6
+        unit: m
+    load:
+      value: 5000.0
+      unit: kN
+    cap_weight:
+      value: 300.0
+      unit: kN
+    moment_x:
+      value: 400.0
+      unit: kN*m
+    moment_y:
+      value: 250.0
+      unit: kN*m
+    load_x:
+      value: 2.3
+      unit: m
+    load_y:
+      value: 1.0
+      unit: m
+  expect:
+    results:
+      max_load:
+        value: 1428.89729
+        unit: kN
+        rel_tol: 1.0e-06
+      min_load:
+        value: 735.27157
+        unit: kN
+        rel_tol: 1.0e-06
+      mean_load:
+        value: 1060.0
+        unit: kN
+        rel_tol: 1.0e-06
+      max_pile:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      min_pile:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6001-V4
+  title: Triangle of three piles, one pile pulled
+  kind: cross_check
+  source: Pile loads with the smallest sum of squares that keep load and moments in balance, from the pseudo-inverse
+    of the balance equations.
+  inputs:
+    piles:
+    - x:
+        value: 0.0
+        unit: m
+      y:
+        value: 0.0
+        unit: m
+    - x:
+        value: 2.6
+        unit: m
+      y:
+        value: 0.0
+        unit: m
+    - x:
+        value: 1.3
+        unit: m
+      y:
+        value: 2.2517
+        unit: m
+    load:
+      value: 600.0
+      unit: kN
+    moment_y:
+      value: -900.0
+      unit: kN*m
+  expect:
+    warnings:
+    - pile_in_tension
+    results:
+      max_load:
+        value: 399.849003
+        unit: kN
+        rel_tol: 1.0e-06
+      min_load:
+        value: -199.698006
+        unit: kN
+        rel_tol: 1.0e-06
+      mean_load:
+        value: 200.0
+        unit: kN
+        rel_tol: 1.0e-06
+      max_pile:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      min_pile:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6001-B1
+  title: Slanted single row with a moment along the row
+  kind: boundary
+  source: 'Piles on the line y = x; 100 kN·m on both axes over 2·√2 m: 141.42/2.8284 = 50 kN.'
+  inputs:
+    piles:
+    - x:
+        value: 0.0
+        unit: m
+      y:
+        value: 0.0
+        unit: m
+    - x:
+        value: 2.0
+        unit: m
+      y:
+        value: 2.0
+        unit: m
+    load:
+      value: 1000.0
+      unit: kN
+    moment_x:
+      value: 100.0
+      unit: kN*m
+    moment_y:
+      value: 100.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      max_load:
+        value: 550.0
+        unit: kN
+        rel_tol: 1.0e-06
+      min_load:
+        value: 450.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6001-B2
+  title: One pile below the load
+  kind: boundary
+  source: The pile takes everything.
+  inputs:
+    piles:
+    - x:
+        value: 1.0
+        unit: m
+      y:
+        value: 1.0
+        unit: m
+    load:
+      value: 900.0
+      unit: kN
+    cap_weight:
+      value: 60.0
+      unit: kN
+  expect:
+    results:
+      max_load:
+        value: 960.0
+        unit: kN
+        rel_tol: 1.0e-06
+      min_load:
+        value: 960.0
+        unit: kN
+        rel_tol: 1.0e-06
+      pile_count:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6001-R1
+  title: Moment across a single row
+  kind: reject
+  source: Two piles along x cannot take a moment along y.
+  inputs:
+    piles:
+    - x:
+        value: 0.0
+        unit: m
+      y:
+        value: 0.0
+        unit: m
+    - x:
+        value: 3.0
+        unit: m
+      y:
+        value: 0.0
+        unit: m
+    load:
+      value: 1000.0
+      unit: kN
+    moment_y:
+      value: 50.0
+      unit: kN*m
+  expect_error: out_of_scope
+- id: C-6001-R2
+  title: Load beside a single pile
+  kind: reject
+  source: There is no second pile for the moment.
+  inputs:
+    piles:
+    - x:
+        value: 0.0
+        unit: m
+      y:
+        value: 0.0
+        unit: m
+    load:
+      value: 1000.0
+      unit: kN
+    load_x:
+      value: 0.2
+      unit: m
+    load_y:
+      value: 0.0
+      unit: m
+  expect_error: out_of_scope
+- id: C-6001-R3
+  title: Load that pulls the group up
+  kind: reject
+  source: −500 + 300 kN.
+  inputs:
+    piles:
+    - x:
+        value: 0.0
+        unit: m
+      y:
+        value: 0.0
+        unit: m
+    - x:
+        value: 2.4
+        unit: m
+      y:
+        value: 0.0
+        unit: m
+    - x:
+        value: 0.0
+        unit: m
+      y:
+        value: 2.4
+        unit: m
+    - x:
+        value: 2.4
+        unit: m
+      y:
+        value: 2.4
+        unit: m
+    load:
+      value: -500.0
+      unit: kN
+    cap_weight:
+      value: 300.0
+      unit: kN
+  expect_error: out_of_scope

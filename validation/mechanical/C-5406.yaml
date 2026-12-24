@@ -1,0 +1,402 @@
+calculation: mechanical/C-5406
+cases:
+- id: C-5406-V1
+  title: Tank wall in bending, 0.2 mm
+  kind: cross_check
+  source: Neutral axis by root finding, stresses from the second moment of the cracked section.
+  inputs:
+    method: is3370_bending
+    crack_limit: w0_2
+    thickness:
+      value: 300.0
+      unit: mm
+    moment:
+      value: 60.0
+      unit: kN*m/m
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    bar_spacing:
+      value: 150.0
+      unit: mm
+    cover:
+      value: 45.0
+      unit: mm
+    modular_ratio:
+      value: 9.33
+      unit: '1'
+    concrete_grade:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      crack_width:
+        value: 0.172559076
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 86.2795381
+        unit: percent
+        rel_tol: 1.0e-06
+      steel_stress:
+        value: 199.263337
+        unit: MPa
+        rel_tol: 1.0e-06
+      concrete_stress:
+        value: 7.96314403
+        unit: MPa
+        rel_tol: 1.0e-06
+      neutral_axis:
+        value: 67.0828357
+        unit: mm
+        rel_tol: 1.0e-06
+      mean_strain:
+        value: 0.000914889987
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-5406-V2
+  title: The same wall for 0.1 mm
+  kind: cross_check
+  source: 1.5 times the stiffening.
+  inputs:
+    method: is3370_bending
+    thickness:
+      value: 300.0
+      unit: mm
+    moment:
+      value: 50.0
+      unit: kN*m/m
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    bar_spacing:
+      value: 150.0
+      unit: mm
+    cover:
+      value: 45.0
+      unit: mm
+    modular_ratio:
+      value: 9.33
+      unit: '1'
+    concrete_grade:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+  expect:
+    results:
+      crack_width:
+        value: 0.0966561205
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 96.6561205
+        unit: percent
+        rel_tol: 1.0e-06
+      steel_stress:
+        value: 166.052781
+        unit: MPa
+        rel_tol: 1.0e-06
+      concrete_stress:
+        value: 6.63595335
+        unit: MPa
+        rel_tol: 1.0e-06
+      neutral_axis:
+        value: 67.0828357
+        unit: mm
+        rel_tol: 1.0e-06
+      mean_strain:
+        value: 0.000512460537
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-5406-V3
+  title: Ring tension
+  kind: hand_calculation
+  source: ε1 = 450 kN/(A·E), ε2 = 2·300 000/(3·E·A), w = 3·a·(ε1 − ε2).
+  inputs:
+    method: is3370_tension
+    crack_limit: w0_2
+    thickness:
+      value: 300.0
+      unit: mm
+    axial_force:
+      value: 450.0
+      unit: kN/m
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    bar_spacing:
+      value: 150.0
+      unit: mm
+    cover:
+      value: 45.0
+      unit: mm
+    yield_strength:
+      value: 415.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      crack_width:
+        value: 0.117272839
+        unit: mm
+        rel_tol: 1.0e-06
+      steel_stress:
+        value: 167.858729
+        unit: MPa
+        rel_tol: 1.0e-06
+      corner_distance:
+        value: 83.8368118
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-5406-V4
+  title: Cooling of a 300 mm wall
+  kind: hand_calculation
+  source: ρ = 754/150 000, S = 2/3·12/(2ρ) = 796 mm, w = S·6e-6·30.
+  inputs:
+    method: is3370_cooling
+    crack_limit: w0_2
+    thickness:
+      value: 300.0
+      unit: mm
+    bar_diameter:
+      value: 12.0
+      unit: mm
+    bar_spacing:
+      value: 150.0
+      unit: mm
+    concrete_grade:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+    temperature_fall:
+      value: 30.0
+      unit: K
+    bar_surface: deformed
+  expect:
+    no_warnings: true
+    results:
+      crack_spacing:
+        value: 795.774715
+        unit: mm
+        rel_tol: 1.0e-06
+      crack_width:
+        value: 0.143239449
+        unit: mm
+        rel_tol: 1.0e-06
+      critical_steel_ratio:
+        value: 0.313253012
+        unit: percent
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 0.502654825
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-5406-V5
+  title: Thick wall with a seasonal fall
+  kind: hand_calculation
+  source: Surface zone 250 mm, plain bars, 20 + 15 K.
+  inputs:
+    method: is3370_cooling
+    crack_limit: w0_2
+    thickness:
+      value: 700.0
+      unit: mm
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    bar_spacing:
+      value: 125.0
+      unit: mm
+    concrete_grade:
+      value: 35.0
+      unit: MPa
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    temperature_fall:
+      value: 20.0
+      unit: K
+    seasonal_fall:
+      value: 15.0
+      unit: K
+  expect:
+    results:
+      surface_zone:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+      crack_spacing:
+        value: 1243.39799
+        unit: mm
+        rel_tol: 1.0e-06
+      crack_width:
+        value: 0.261113579
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-5406-V6
+  title: No crack to GB 50069
+  kind: hand_calculation
+  source: 300/300 + 10·6/(1.75·0.09)/1000 against 0.87·2.01.
+  inputs:
+    method: gb50069_no_crack
+    thickness:
+      value: 300.0
+      unit: mm
+    axial_force:
+      value: 300.0
+      unit: kN/m
+    moment:
+      value: 10.0
+      unit: kN*m/m
+    tension_strength:
+      value: 2.01
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      concrete_tension:
+        value: 1.38095238
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowed_tension:
+        value: 1.7487
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: C-5406-B1
+  title: Stiffening closes the cracks
+  kind: boundary
+  source: A small moment gives no crack width.
+  inputs:
+    method: is3370_bending
+    crack_limit: w0_2
+    thickness:
+      value: 300.0
+      unit: mm
+    moment:
+      value: 10.0
+      unit: kN*m/m
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    bar_spacing:
+      value: 150.0
+      unit: mm
+    cover:
+      value: 45.0
+      unit: mm
+    modular_ratio:
+      value: 9.33
+      unit: '1'
+    concrete_grade:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      crack_width:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      utilization:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+- id: C-5406-B2
+  title: Too little steel for cooling
+  kind: boundary
+  source: '10 mm at 300 mm in a 150 mm zone: 0.17 %.'
+  inputs:
+    method: is3370_cooling
+    crack_limit: w0_2
+    thickness:
+      value: 300.0
+      unit: mm
+    bar_diameter:
+      value: 10.0
+      unit: mm
+    bar_spacing:
+      value: 300.0
+      unit: mm
+    concrete_grade:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+    temperature_fall:
+      value: 30.0
+      unit: K
+    bar_surface: deformed
+  expect:
+    warnings:
+    - too_little_steel
+    - limit_exceeded
+    results:
+      steel_ratio:
+        value: 0.174532925
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-5406-R1
+  title: Bending without a moment
+  kind: reject
+  source: moment is missing.
+  inputs:
+    method: is3370_bending
+    thickness:
+      value: 300.0
+      unit: mm
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    bar_spacing:
+      value: 150.0
+      unit: mm
+    cover:
+      value: 45.0
+      unit: mm
+    modular_ratio:
+      value: 9.33
+      unit: '1'
+    concrete_grade:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+  expect_error: missing_input
+- id: C-5406-R2
+  title: Grade without a strength in Annex A
+  kind: reject
+  source: M32.
+  inputs:
+    method: is3370_cooling
+    thickness:
+      value: 300.0
+      unit: mm
+    bar_diameter:
+      value: 12.0
+      unit: mm
+    bar_spacing:
+      value: 150.0
+      unit: mm
+    concrete_grade:
+      value: 32.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+    temperature_fall:
+      value: 30.0
+      unit: K
+  expect_error: out_of_scope

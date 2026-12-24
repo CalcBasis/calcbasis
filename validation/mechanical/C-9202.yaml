@@ -1,0 +1,553 @@
+calculation: mechanical/C-9202
+cases:
+- id: C-9202-V1
+  title: Normal building on a self-weight site
+  kind: cross_check
+  source: 'Δ_s = 807 mm, Δ_zs = 299.7 mm: grade 3. By slices 242 mm are left at 8 m and each metre takes 40 mm,
+    so 200 mm at 9.05 m; the cap is 7 m.'
+  inputs:
+    region: guanzhong
+    water_from_below: 'no'
+    building_class: c
+    building: other
+    layers:
+    - thickness:
+        value: 1.5
+        unit: m
+      collapse:
+        value: 0.04
+        unit: '1'
+      self_weight_collapse:
+        value: 0.0
+        unit: '1'
+    - thickness:
+        value: 3.0
+        unit: m
+      collapse:
+        value: 0.05
+        unit: '1'
+      self_weight_collapse:
+        value: 0.01
+        unit: '1'
+    - thickness:
+        value: 4.0
+        unit: m
+      collapse:
+        value: 0.06
+        unit: '1'
+      self_weight_collapse:
+        value: 0.02
+        unit: '1'
+    - thickness:
+        value: 5.0
+        unit: m
+      collapse:
+        value: 0.04
+        unit: '1'
+      self_weight_collapse:
+        value: 0.025
+        unit: '1'
+    - thickness:
+        value: 4.0
+        unit: m
+      collapse:
+        value: 0.03
+        unit: '1'
+      self_weight_collapse:
+        value: 0.02
+        unit: '1'
+    - thickness:
+        value: 3.0
+        unit: m
+      collapse:
+        value: 0.012
+        unit: '1'
+      self_weight_collapse:
+        value: 0.016
+        unit: '1'
+    - thickness:
+        value: 2.0
+        unit: m
+      collapse:
+        value: 0.0
+        unit: '1'
+      self_weight_collapse:
+        value: 0.0
+        unit: '1'
+  expect:
+    warnings:
+    - may_be_reduced
+    results:
+      grade:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_collapse:
+        value: 807.0
+        unit: mm
+        rel_tol: 1.0e-05
+      treated_thickness:
+        value: 9.05
+        unit: m
+        rel_tol: 1.0e-06
+      collapse_left:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-05
+      full_extension:
+        value: 4.525
+        unit: m
+        rel_tol: 1.0e-06
+      reduced_extension:
+        value: 4.525
+        unit: m
+        rel_tol: 1.0e-06
+      reduced_thickness:
+        value: 7.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-9202-V2
+  title: Important building, two thirds of the loess
+  kind: cross_check
+  source: 2/3 of 16 m = 10.667 m; the slices leave less than 150 mm there.
+  inputs:
+    region: other
+    water_from_below: 'no'
+    building_class: b
+    layers:
+    - thickness:
+        value: 1.5
+        unit: m
+      collapse:
+        value: 0.04
+        unit: '1'
+      self_weight_collapse:
+        value: 0.0
+        unit: '1'
+    - thickness:
+        value: 3.0
+        unit: m
+      collapse:
+        value: 0.05
+        unit: '1'
+      self_weight_collapse:
+        value: 0.01
+        unit: '1'
+    - thickness:
+        value: 4.0
+        unit: m
+      collapse:
+        value: 0.06
+        unit: '1'
+      self_weight_collapse:
+        value: 0.02
+        unit: '1'
+    - thickness:
+        value: 5.0
+        unit: m
+      collapse:
+        value: 0.04
+        unit: '1'
+      self_weight_collapse:
+        value: 0.025
+        unit: '1'
+    - thickness:
+        value: 4.0
+        unit: m
+      collapse:
+        value: 0.03
+        unit: '1'
+      self_weight_collapse:
+        value: 0.02
+        unit: '1'
+    - thickness:
+        value: 3.0
+        unit: m
+      collapse:
+        value: 0.012
+        unit: '1'
+      self_weight_collapse:
+        value: 0.016
+        unit: '1'
+    - thickness:
+        value: 2.0
+        unit: m
+      collapse:
+        value: 0.0
+        unit: '1'
+      self_weight_collapse:
+        value: 0.0
+        unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      grade:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      treated_thickness:
+        value: 10.6666667
+        unit: m
+        rel_tol: 1.0e-06
+      collapse_left:
+        value: 77.994
+        unit: mm
+        rel_tol: 0.0001
+      full_extension:
+        value: 5.33333333
+        unit: m
+        rel_tol: 1.0e-06
+      reduced_extension:
+        value: 5.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-9202-V3
+  title: Normal building without self-weight collapse
+  kind: hand_calculation
+  source: 'Δ_s = 540 mm, Δ_zs = 32 mm: grade 2, 2 m, single footing 2.4 m wide: 0.6 m.'
+  inputs:
+    region: other
+    water_from_below: 'no'
+    building_class: c
+    building: other
+    base_width:
+      value: 2.4
+      unit: m
+    layers:
+    - thickness:
+        value: 1.5
+        unit: m
+      collapse:
+        value: 0.04
+        unit: '1'
+      self_weight_collapse:
+        value: 0.0
+        unit: '1'
+    - thickness:
+        value: 3.0
+        unit: m
+      collapse:
+        value: 0.05
+        unit: '1'
+      self_weight_collapse:
+        value: 0.0
+        unit: '1'
+    - thickness:
+        value: 4.0
+        unit: m
+      collapse:
+        value: 0.045
+        unit: '1'
+      self_weight_collapse:
+        value: 0.016
+        unit: '1'
+    - thickness:
+        value: 3.0
+        unit: m
+      collapse:
+        value: 0.03
+        unit: '1'
+      self_weight_collapse:
+        value: 0.0
+        unit: '1'
+    - thickness:
+        value: 6.0
+        unit: m
+      collapse:
+        value: 0.02
+        unit: '1'
+      self_weight_collapse:
+        value: 0.0
+        unit: '1'
+    - thickness:
+        value: 4.0
+        unit: m
+      collapse:
+        value: 0.0
+        unit: '1'
+      self_weight_collapse:
+        value: 0.0
+        unit: '1'
+  expect:
+    warnings:
+    - check_start_pressure
+    results:
+      grade:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      treated_thickness:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+      collapse_left:
+        value: 390.0
+        unit: mm
+        rel_tol: 1.0e-05
+      local_extension:
+        value: 0.6
+        unit: m
+        rel_tol: 1.0e-06
+      full_extension:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-9202-V4
+  title: Very tall building on very thick loess
+  kind: hand_calculation
+  source: '30 m of loess collapse, 25 m allowed with better protection: grade 4.'
+  inputs:
+    region: longxi
+    water_from_below: 'no'
+    building_class: a
+    layers:
+    - thickness:
+        value: 1.5
+        unit: m
+      collapse:
+        value: 0.0
+        unit: '1'
+      self_weight_collapse:
+        value: 0.0
+        unit: '1'
+    - thickness:
+        value: 30.0
+        unit: m
+      collapse:
+        value: 0.02
+        unit: '1'
+      self_weight_collapse:
+        value: 0.02
+        unit: '1'
+    - thickness:
+        value: 1.0
+        unit: m
+      collapse:
+        value: 0.0
+        unit: '1'
+      self_weight_collapse:
+        value: 0.0
+        unit: '1'
+  expect:
+    warnings:
+    - may_be_reduced
+    results:
+      grade:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      treated_thickness:
+        value: 30.0
+        unit: m
+        rel_tol: 1.0e-06
+      collapse_left:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      reduced_thickness:
+        value: 25.0
+        unit: m
+        rel_tol: 1.0e-06
+      full_extension:
+        value: 15.0
+        unit: m
+        rel_tol: 1.0e-06
+      reduced_extension:
+        value: 6.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-9202-V5
+  title: Low house, water unlikely
+  kind: hand_calculation
+  source: Grade 3 needs 2.0 m in place of 2.5 m.
+  inputs:
+    region: guanzhong
+    water_from_below: 'no'
+    building_class: c
+    building: low_single_storey
+    wetting_unlikely: 'yes'
+    layers:
+    - thickness:
+        value: 1.5
+        unit: m
+      collapse:
+        value: 0.04
+        unit: '1'
+      self_weight_collapse:
+        value: 0.0
+        unit: '1'
+    - thickness:
+        value: 3.0
+        unit: m
+      collapse:
+        value: 0.05
+        unit: '1'
+      self_weight_collapse:
+        value: 0.01
+        unit: '1'
+    - thickness:
+        value: 4.0
+        unit: m
+      collapse:
+        value: 0.06
+        unit: '1'
+      self_weight_collapse:
+        value: 0.02
+        unit: '1'
+    - thickness:
+        value: 5.0
+        unit: m
+      collapse:
+        value: 0.04
+        unit: '1'
+      self_weight_collapse:
+        value: 0.025
+        unit: '1'
+    - thickness:
+        value: 4.0
+        unit: m
+      collapse:
+        value: 0.03
+        unit: '1'
+      self_weight_collapse:
+        value: 0.02
+        unit: '1'
+    - thickness:
+        value: 3.0
+        unit: m
+      collapse:
+        value: 0.012
+        unit: '1'
+      self_weight_collapse:
+        value: 0.016
+        unit: '1'
+    - thickness:
+        value: 2.0
+        unit: m
+      collapse:
+        value: 0.0
+        unit: '1'
+      self_weight_collapse:
+        value: 0.0
+        unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      grade:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      treated_thickness:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+      full_extension:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-9202-B1
+  title: Collapse of exactly 50 mm
+  kind: boundary
+  source: '1.5·0.02·h = 50 mm at h = 1.6667 m: no grade, no treatment for class c.'
+  inputs:
+    region: other
+    water_from_below: 'no'
+    building_class: c
+    layers:
+    - thickness:
+        value: 1.5
+        unit: m
+      collapse:
+        value: 0.0
+        unit: '1'
+      self_weight_collapse:
+        value: 0.0
+        unit: '1'
+    - thickness:
+        value: 1.66666666567
+        unit: m
+      collapse:
+        value: 0.02
+        unit: '1'
+      self_weight_collapse:
+        value: 0.0
+        unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      grade:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      treated_thickness:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+      total_collapse:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-9202-R1
+  title: Important building without compression depth
+  kind: reject
+  source: No self-weight collapse, class b.
+  inputs:
+    region: other
+    water_from_below: 'no'
+    building_class: b
+    layers:
+    - thickness:
+        value: 1.5
+        unit: m
+      collapse:
+        value: 0.04
+        unit: '1'
+      self_weight_collapse:
+        value: 0.0
+        unit: '1'
+    - thickness:
+        value: 3.0
+        unit: m
+      collapse:
+        value: 0.05
+        unit: '1'
+      self_weight_collapse:
+        value: 0.0
+        unit: '1'
+    - thickness:
+        value: 4.0
+        unit: m
+      collapse:
+        value: 0.045
+        unit: '1'
+      self_weight_collapse:
+        value: 0.016
+        unit: '1'
+    - thickness:
+        value: 3.0
+        unit: m
+      collapse:
+        value: 0.03
+        unit: '1'
+      self_weight_collapse:
+        value: 0.0
+        unit: '1'
+    - thickness:
+        value: 6.0
+        unit: m
+      collapse:
+        value: 0.02
+        unit: '1'
+      self_weight_collapse:
+        value: 0.0
+        unit: '1'
+    - thickness:
+        value: 4.0
+        unit: m
+      collapse:
+        value: 0.0
+        unit: '1'
+      self_weight_collapse:
+        value: 0.0
+        unit: '1'
+  expect_error: missing_input

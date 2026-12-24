@@ -1,0 +1,14 @@
+---
+/** Joint in shear, held together by bars across it. Slots: Vu, Nc, Avf, af, Ac. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 284" role="img" aria-label="A concrete part slides on another one along a rough joint. The bars across the joint hold the two parts together.">
+  <Defs />
+  <rect x="50" y="170" width="340" height="100" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M130 40 H300 V160 l-14 8 l-14 -8 l-14 8 l-14 -8 l-14 8 l-14 -8 l-14 8 l-15 -8 l-14 8 l-14 -8 l-14 8 l-15 -8 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M130 165 H300" fill="none" stroke="#b93a0a" stroke-width="2.5" /><path d="M160 70 V244" stroke="#7c8a91" stroke-width="6" fill="none" /><path d="M215 70 V244" stroke="#7c8a91" stroke-width="6" fill="none" /><path d="M270 70 V244" stroke="#7c8a91" stroke-width="6" fill="none" />
+  {l.Vu && <line x1="60" y1="130" x2="126" y2="130" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}{l.Nc && <line x1="215" y1="4" x2="215" y2="36" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.af && <g><path d="M302 165 H352" /><path d="M270 129 A36 36 0 0 1 306 165" /></g>}</g>
+  <g class="sym"><Sym s={l.Avf} x={186} y={96} /><Sym s={l.af} x={318} y={146} /><Sym s={l.Ac} x={244} y={190} /></g><g class="sym load"><Sym s={l.Vu} x={84} y={118} /><Sym s={l.Nc} x={240} y={22} /></g>
+</svg>

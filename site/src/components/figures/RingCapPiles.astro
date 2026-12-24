@@ -1,0 +1,14 @@
+---
+/** Round pile cap below a round wall with piles in circles, section. Slots: F, M, G, ri, ro, rn, N. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 330" role="img" aria-label="A round wall stands on a thick cap. Piles in two circles carry the cap.">
+  <Defs />
+  <rect x="10" y="130" width="420" height="190" fill="#efe6d5" /><path d="M10 130 H430" fill="none" stroke="#5c4a1e" stroke-width="2" /><rect x="56" y="186" width="20" height="96" fill="#cfd6d9" stroke="#3a4a52" stroke-width="1.6" /><rect x="112" y="186" width="20" height="96" fill="#cfd6d9" stroke="#3a4a52" stroke-width="1.6" /><rect x="308" y="186" width="20" height="96" fill="#cfd6d9" stroke="#3a4a52" stroke-width="1.6" /><rect x="364" y="186" width="20" height="96" fill="#cfd6d9" stroke="#3a4a52" stroke-width="1.6" /><rect x="40" y="146" width="360" height="40" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="84" y="30" width="16" height="116" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="340" y="30" width="16" height="116" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  {l.F && <line x1="220" y1="30" x2="220" y2="76" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}{l.M && <path d="M186 120 A34 34 0 0 1 250.6 105.0" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}{l.N && <line x1="374" y1="316" x2="374" y2="288" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.ri && <g><path d="M220 150 V316" stroke-dasharray="10 4 2 4" /><path d="M318 284 V304" stroke="none" /><line x1="222" y1="226" x2="316" y2="226" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.ro && <g><path d="M356 28 V12" /><line x1="222" y1="20" x2="354" y2="20" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M220 12 V28" stroke-dasharray="10 4 2 4" /></g>}{l.rn && <g></g>}</g>
+  <g class="sym"><Sym s={l.ri} x={262} y={218} /><Sym s={l.ro} x={288} y={14} /></g><g class="sym load"><Sym s={l.F} x={232} y={66} /><Sym s={l.M} x={262} y={104} /><Sym s={l.G} x={52} y={172} /><Sym s={l.N} x={398} y={310} /></g>
+</svg>

@@ -1,0 +1,323 @@
+calculation: mechanical/C-6004
+cases:
+- id: C-6004-V1
+  title: Driven piles in saturated clay, large group
+  kind: hand_calculation
+  source: Read by hand from Table 3.3.3. 4.5·0.5 = 2.25 m; 2.25/2.0 = 112.5 %.
+  inputs:
+    pile_kind: displacement
+    pile_size:
+      value: 0.5
+      unit: m
+    soil: saturated_clay
+    rows:
+      value: 4.0
+      unit: '1'
+    pile_count:
+      value: 16.0
+      unit: '1'
+    spacing:
+      value: 2.0
+      unit: m
+  expect:
+    warnings:
+    - too_close
+    results:
+      least_spacing:
+        value: 2.25
+        unit: m
+        rel_tol: 1.0e-06
+      spacing_ratio:
+        value: 4.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 112.5
+        unit: percent
+        rel_tol: 1.0e-06
+      large_group:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6004-V2
+  title: Bored piles below a column
+  kind: hand_calculation
+  source: Read by hand from Table 3.3.3. 3·0.8 = 2.4 m.
+  inputs:
+    pile_kind: bored
+    pile_size:
+      value: 0.8
+      unit: m
+    soil: saturated_clay
+    rows:
+      value: 2.0
+      unit: '1'
+    pile_count:
+      value: 4.0
+      unit: '1'
+    spacing:
+      value: 2.4
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      least_spacing:
+        value: 2.4
+        unit: m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      large_group:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: C-6004-V3
+  title: Open pipe piles, distances differ
+  kind: hand_calculation
+  source: 'Read by hand from Table 3.3.3. Note 2 leads to the second column: 3.5·0.6 = 2.1 m.'
+  inputs:
+    pile_kind: partial_displacement
+    pile_size:
+      value: 0.6
+      unit: m
+    soil: saturated_clay
+    rows:
+      value: 4.0
+      unit: '1'
+    pile_count:
+      value: 20.0
+      unit: '1'
+    spacing:
+      value: 2.5
+      unit: m
+    other_spacing:
+      value: 2.2
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      least_spacing:
+        value: 2.1
+        unit: m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 95.4545455
+        unit: percent
+        rel_tol: 1.0e-06
+      large_group:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: C-6004-V4
+  title: Belled piles of 2.4 m
+  kind: hand_calculation
+  source: 'Read by hand from Table 3.3.3. D above 2 m: D + 1.5 m = 3.9 m.'
+  inputs:
+    pile_kind: bored_bell
+    pile_size:
+      value: 1.0
+      unit: m
+    soil: unsaturated_or_granular
+    rows:
+      value: 2.0
+      unit: '1'
+    pile_count:
+      value: 6.0
+      unit: '1'
+    bell_diameter:
+      value: 2.4
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      least_spacing:
+        value: 3.9
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-6004-V5
+  title: Rammed bells in saturated clay
+  kind: hand_calculation
+  source: Read by hand from Table 3.3.3. max(2.5·0.9, 4.5·0.5) = 2.25 m.
+  inputs:
+    pile_kind: rammed_bell
+    pile_size:
+      value: 0.5
+      unit: m
+    soil: saturated_clay
+    rows:
+      value: 3.0
+      unit: '1'
+    pile_count:
+      value: 12.0
+      unit: '1'
+    bell_diameter:
+      value: 0.95
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      least_spacing:
+        value: 2.375
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-6004-V6
+  title: Bored end-bearing piles
+  kind: hand_calculation
+  source: 'Note 3: 2.5·1.0 m.'
+  inputs:
+    pile_kind: bored
+    pile_size:
+      value: 1.0
+      unit: m
+    soil: unsaturated_or_granular
+    rows:
+      value: 3.0
+      unit: '1'
+    pile_count:
+      value: 9.0
+      unit: '1'
+    action: end_bearing
+  expect:
+    no_warnings: true
+    results:
+      least_spacing:
+        value: 2.5
+        unit: m
+        rel_tol: 1.0e-06
+      large_group:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: C-6004-B1
+  title: Bell of exactly 2 m
+  kind: boundary
+  source: 2·D and D + 2 m agree at 4 m.
+  inputs:
+    pile_kind: bored_bell
+    pile_size:
+      value: 0.8
+      unit: m
+    soil: unsaturated_or_granular
+    rows:
+      value: 3.0
+      unit: '1'
+    pile_count:
+      value: 9.0
+      unit: '1'
+    bell_diameter:
+      value: 2.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      least_spacing:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-6004-B2
+  title: Eight piles in three rows
+  kind: boundary
+  source: 'Below nine piles the second column applies: 3.5·0.4 = 1.4 m.'
+  inputs:
+    pile_kind: displacement
+    pile_size:
+      value: 0.4
+      unit: m
+    soil: unsaturated_or_granular
+    rows:
+      value: 3.0
+      unit: '1'
+    pile_count:
+      value: 8.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      least_spacing:
+        value: 1.4
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-6004-B3
+  title: The shaft governs a rammed bell
+  kind: boundary
+  source: 2·0.6 = 1.2 m is below 3.5·0.5 = 1.75 m.
+  inputs:
+    pile_kind: rammed_bell
+    pile_size:
+      value: 0.5
+      unit: m
+    soil: unsaturated_or_granular
+    rows:
+      value: 2.0
+      unit: '1'
+    pile_count:
+      value: 4.0
+      unit: '1'
+    bell_diameter:
+      value: 0.6
+      unit: m
+  expect:
+    results:
+      least_spacing:
+        value: 1.75
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-6004-R1
+  title: Bell without a diameter
+  kind: reject
+  source: bell_diameter is missing.
+  inputs:
+    pile_kind: bored_bell
+    pile_size:
+      value: 0.8
+      unit: m
+    soil: unsaturated_or_granular
+    rows:
+      value: 2.0
+      unit: '1'
+    pile_count:
+      value: 4.0
+      unit: '1'
+  expect_error: invalid_value
+- id: C-6004-R2
+  title: Bell smaller than the shaft
+  kind: reject
+  source: 0.6 m below 0.8 m.
+  inputs:
+    pile_kind: bored_bell
+    pile_size:
+      value: 0.8
+      unit: m
+    soil: unsaturated_or_granular
+    rows:
+      value: 2.0
+      unit: '1'
+    pile_count:
+      value: 4.0
+      unit: '1'
+    bell_diameter:
+      value: 0.6
+      unit: m
+  expect_error: invalid_value
+- id: C-6004-R3
+  title: Second distance without the first
+  kind: reject
+  source: Both are needed.
+  inputs:
+    pile_kind: bored
+    pile_size:
+      value: 0.8
+      unit: m
+    soil: unsaturated_or_granular
+    rows:
+      value: 2.0
+      unit: '1'
+    pile_count:
+      value: 4.0
+      unit: '1'
+    other_spacing:
+      value: 2.0
+      unit: m
+  expect_error: missing_input

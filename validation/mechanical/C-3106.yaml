@@ -1,0 +1,170 @@
+calculation: mechanical/C-3106
+cases:
+- id: C-3106-V1
+  title: Normally consolidated clay below a circle
+  kind: cross_check
+  source: Radial stress of point and line loads (ν = 0.5) summed over the base and the depth.
+  inputs:
+    oedometer_settlement:
+      value: 100.0
+      unit: mm
+    shape: circle
+    width:
+      value: 10.0
+      unit: m
+    clay_thickness:
+      value: 5.0
+      unit: m
+    pore_pressure_coefficient:
+      value: 0.8
+      unit: '1'
+    immediate_settlement:
+      value: 12.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      stress_ratio:
+        value: 0.499999886
+        unit: '1'
+        rel_tol: 0.0001
+      correction:
+        value: 0.899999977
+        unit: '1'
+        rel_tol: 0.0001
+      settlement:
+        value: 89.9999977
+        unit: mm
+        rel_tol: 0.0001
+      total_settlement:
+        value: 101.999998
+        unit: mm
+        rel_tol: 0.0001
+- id: C-3106-V2
+  title: Overconsolidated clay below a strip
+  kind: cross_check
+  source: Radial stress of point and line loads (ν = 0.5) summed over the base and the depth. The pore pressure
+    is that of plane strain.
+  inputs:
+    oedometer_settlement:
+      value: 60.0
+      unit: mm
+    shape: strip
+    width:
+      value: 4.0
+      unit: m
+    clay_thickness:
+      value: 4.0
+      unit: m
+    pore_pressure_coefficient:
+      value: 0.4
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      stress_ratio:
+        value: 0.365546934
+        unit: '1'
+        rel_tol: 0.0001
+      correction:
+        value: 0.719403632
+        unit: '1'
+        rel_tol: 0.0001
+- id: C-3106-V3
+  title: Figure 10 of the code, circle with thick clay
+  kind: published
+  source: 'IS 8009-1, Figure 10: about 0.36 for a circle at A = 0 and H_t/B = 1 (read from the curve).'
+  inputs:
+    oedometer_settlement:
+      value: 100.0
+      unit: mm
+    shape: circle
+    width:
+      value: 5.0
+      unit: m
+    clay_thickness:
+      value: 5.0
+      unit: m
+    pore_pressure_coefficient:
+      value: 0.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      correction:
+        value: 0.36
+        unit: '1'
+        rel_tol: 0.04
+- id: C-3106-V4
+  title: Figure 10 of the code, strip
+  kind: published
+  source: 'IS 8009-1, Figure 10: about 0.61 for a strip at A = 0 and H_t/B = 0.5 (read from the curve).'
+  inputs:
+    oedometer_settlement:
+      value: 100.0
+      unit: mm
+    shape: strip
+    width:
+      value: 5.0
+      unit: m
+    clay_thickness:
+      value: 2.5
+      unit: m
+    pore_pressure_coefficient:
+      value: 0.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      correction:
+        value: 0.61
+        unit: '1'
+        rel_tol: 0.04
+- id: C-3106-B1
+  title: A = 1 below a circle
+  kind: boundary
+  source: 'The pore pressure equals the vertical stress: no correction.'
+  inputs:
+    oedometer_settlement:
+      value: 50.0
+      unit: mm
+    shape: circle
+    width:
+      value: 5.0
+      unit: m
+    clay_thickness:
+      value: 2.0
+      unit: m
+    pore_pressure_coefficient:
+      value: 1.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      correction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      settlement:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-3106-R1
+  title: A too large
+  kind: reject
+  source: Table 1 ends at 1.2.
+  inputs:
+    oedometer_settlement:
+      value: 50.0
+      unit: mm
+    shape: circle
+    width:
+      value: 5.0
+      unit: m
+    clay_thickness:
+      value: 2.0
+      unit: m
+    pore_pressure_coefficient:
+      value: 1.5
+      unit: '1'
+  expect_error: out_of_scope

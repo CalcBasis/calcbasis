@@ -1,0 +1,311 @@
+calculation: mechanical/C-9309
+cases:
+- id: C-9309-V1
+  title: Long and short concrete columns on a grid
+  kind: hand_calculation
+  source: 'One cell of 2·1.4·1.5 = 4.2 m² holds one column of each kind: (0.85·600 + 0.9·250)/4.2 kPa from the columns,
+    0.9·120·(4.2 − 0.1257 − 0.1257)/4.2 from the soil.'
+  inputs:
+    second_type: bonded
+    layout: rectangle
+    diameter_1:
+      value: 0.4
+      unit: m
+    diameter_2:
+      value: 0.4
+      unit: m
+    spacing_1:
+      value: 1.4
+      unit: m
+    spacing_2:
+      value: 1.5
+      unit: m
+    column_capacity_1:
+      value: 600.0
+      unit: kN
+    column_factor_1:
+      value: 0.85
+      unit: '1'
+    column_capacity_2:
+      value: 250.0
+      unit: kN
+    column_factor_2:
+      value: 0.9
+      unit: '1'
+    soil_capacity:
+      value: 120.0
+      unit: kPa
+    pressure:
+      value: 250.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      composite_capacity:
+        value: 276.537295
+        unit: kPa
+        rel_tol: 1.0e-06
+      first_part:
+        value: 121.428571
+        unit: kPa
+        rel_tol: 1.0e-06
+      second_part:
+        value: 53.5714286
+        unit: kPa
+        rel_tol: 1.0e-06
+      long_only_capacity:
+        value: 226.197219
+        unit: kPa
+        rel_tol: 1.0e-06
+      replacement_1:
+        value: 0.02991993
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 90.4037193
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-9309-V2
+  title: Concrete columns with stone columns between them
+  kind: hand_calculation
+  source: 'A cell of 2·1.6² = 5.12 m²: 0.8·700/5.12 + 0.95·130·[1 − m_1 + m_2·(3 − 1)].'
+  inputs:
+    second_type: granular
+    layout: diagonal
+    diameter_1:
+      value: 0.4
+      unit: m
+    diameter_2:
+      value: 0.5
+      unit: m
+    spacing_1:
+      value: 1.6
+      unit: m
+    column_capacity_1:
+      value: 700.0
+      unit: kN
+    column_factor_1:
+      value: 0.8
+      unit: '1'
+    stress_ratio:
+      value: 3.0
+      unit: '1'
+    soil_capacity:
+      value: 130.0
+      unit: kPa
+    soil_factor:
+      value: 0.95
+      unit: '1'
+    natural_capacity:
+      value: 100.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      composite_capacity:
+        value: 239.316185
+        unit: kPa
+        rel_tol: 1.0e-06
+      second_part:
+        value: 14.208497
+        unit: kPa
+        rel_tol: 1.0e-06
+      modulus_factor:
+        value: 2.39316185
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-9309-V3
+  title: From the number of columns
+  kind: hand_calculation
+  source: '9 and 12 columns below 36 m²: (9·0.8·500 + 12·0.9·200 + 0.9·100·(36 − 9·0.19635 − 12·0.12566))/36.'
+  inputs:
+    second_type: bonded
+    layout: count
+    diameter_1:
+      value: 0.5
+      unit: m
+    diameter_2:
+      value: 0.4
+      unit: m
+    count_1:
+      value: 9.0
+      unit: '1'
+    count_2:
+      value: 12.0
+      unit: '1'
+    area:
+      value: 36.0
+      unit: m**2
+    column_capacity_1:
+      value: 500.0
+      unit: kN
+    column_factor_1:
+      value: 0.8
+      unit: '1'
+    column_capacity_2:
+      value: 200.0
+      unit: kN
+    column_factor_2:
+      value: 0.9
+      unit: '1'
+    soil_capacity:
+      value: 100.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      composite_capacity:
+        value: 241.812224
+        unit: kPa
+        rel_tol: 1.0e-06
+      soil_part:
+        value: 81.8122241
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-9309-B1
+  title: Stone columns no stiffer than the soil
+  kind: boundary
+  source: 'n = 1: the second columns count like soil.'
+  inputs:
+    second_type: granular
+    layout: rectangle
+    diameter_1:
+      value: 0.4
+      unit: m
+    diameter_2:
+      value: 0.6
+      unit: m
+    spacing_1:
+      value: 1.5
+      unit: m
+    spacing_2:
+      value: 1.5
+      unit: m
+    column_capacity_1:
+      value: 450.0
+      unit: kN
+    column_factor_1:
+      value: 0.8
+      unit: '1'
+    stress_ratio:
+      value: 1.0
+      unit: '1'
+    soil_capacity:
+      value: 100.0
+      unit: kPa
+    soil_factor:
+      value: 1.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      composite_capacity:
+        value: 177.207473
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-9309-W1
+  title: Too much pressure
+  kind: boundary
+  source: 300 kPa on the ground of the third case.
+  inputs:
+    second_type: bonded
+    layout: count
+    diameter_1:
+      value: 0.5
+      unit: m
+    diameter_2:
+      value: 0.4
+      unit: m
+    count_1:
+      value: 9.0
+      unit: '1'
+    count_2:
+      value: 12.0
+      unit: '1'
+    area:
+      value: 36.0
+      unit: m**2
+    column_capacity_1:
+      value: 500.0
+      unit: kN
+    column_factor_1:
+      value: 0.8
+      unit: '1'
+    column_capacity_2:
+      value: 200.0
+      unit: kN
+    column_factor_2:
+      value: 0.9
+      unit: '1'
+    soil_capacity:
+      value: 100.0
+      unit: kPa
+    pressure:
+      value: 300.0
+      unit: kPa
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 124.063207
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-9309-R1
+  title: No stress ratio for stone columns
+  kind: reject
+  source: Granular columns need it.
+  inputs:
+    second_type: granular
+    layout: diagonal
+    diameter_1:
+      value: 0.4
+      unit: m
+    diameter_2:
+      value: 0.5
+      unit: m
+    spacing_1:
+      value: 1.6
+      unit: m
+    column_capacity_1:
+      value: 700.0
+      unit: kN
+    column_factor_1:
+      value: 0.8
+      unit: '1'
+    soil_capacity:
+      value: 130.0
+      unit: kPa
+  expect_error: missing_input
+- id: C-9309-R2
+  title: Second spacing with the diagonal pattern
+  kind: reject
+  source: The pattern has one spacing only.
+  inputs:
+    second_type: granular
+    layout: diagonal
+    diameter_1:
+      value: 0.4
+      unit: m
+    diameter_2:
+      value: 0.5
+      unit: m
+    spacing_1:
+      value: 1.6
+      unit: m
+    spacing_2:
+      value: 1.6
+      unit: m
+    column_capacity_1:
+      value: 700.0
+      unit: kN
+    column_factor_1:
+      value: 0.8
+      unit: '1'
+    stress_ratio:
+      value: 3.0
+      unit: '1'
+    soil_capacity:
+      value: 130.0
+      unit: kPa
+  expect_error: invalid_value

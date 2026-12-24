@@ -1,0 +1,308 @@
+calculation: mechanical/C-6801
+cases:
+- id: C-6801-V1
+  title: Bored pile in slurry with close ties
+  kind: hand_calculation
+  source: 0.7·14.3·A + 0.9·360·3142 N.
+  inputs:
+    pile_type: wet_bored
+    pile_size:
+      value: 0.8
+      unit: m
+    concrete_strength:
+      value: 14.3
+      unit: MPa
+    steel_area:
+      value: 3142.0
+      unit: mm**2
+    steel_strength:
+      value: 360.0
+      unit: MPa
+    ties: close
+    load:
+      value: 5000.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 6049.58279
+        unit: kN
+        rel_tol: 1.0e-06
+      steel_part:
+        value: 1018.008
+        unit: kN
+        rel_tol: 1.0e-06
+      construction_factor_used:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 82.6503276
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6801-V2
+  title: Pipe pile PHC 400 (95), pipe_driven
+  kind: published
+  source: JGJ/T 406-2017, Table A.0.5-2.
+  inputs:
+    pile_type: pipe_driven
+    pile_size:
+      value: 0.4
+      unit: m
+    inner_diameter:
+      value: 0.21
+      unit: m
+    concrete_strength:
+      value: 35.9
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 2288.0
+        unit: kN
+        rel_tol: 0.001
+- id: C-6801-V3
+  title: Pipe pile PHC 400 (95), pipe_top_jacked
+  kind: published
+  source: JGJ/T 406-2017, Table A.0.5-2.
+  inputs:
+    pile_type: pipe_top_jacked
+    pile_size:
+      value: 0.4
+      unit: m
+    inner_diameter:
+      value: 0.21
+      unit: m
+    concrete_strength:
+      value: 35.9
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 2614.0
+        unit: kN
+        rel_tol: 0.001
+- id: C-6801-V4
+  title: Pipe pile PHC 400 (95), pipe_embedded
+  kind: published
+  source: JGJ/T 406-2017, Table A.0.5-2.
+  inputs:
+    pile_type: pipe_embedded
+    pile_size:
+      value: 0.4
+      unit: m
+    inner_diameter:
+      value: 0.21
+      unit: m
+    concrete_strength:
+      value: 35.9
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 2778.0
+        unit: kN
+        rel_tol: 0.001
+- id: C-6801-V5
+  title: Pile that stands 6 m out of the ground
+  kind: hand_calculation
+  source: 'h = 20 m > 4/α = 8 m: l_c = 0.7·(6 + 8) = 9.8 m, l_c/d = 12.25; φ = 0.92 − 0.05·0.25/2.'
+  inputs:
+    pile_type: dry_bored
+    pile_size:
+      value: 0.8
+      unit: m
+    concrete_strength:
+      value: 16.7
+      unit: MPa
+    buckling: check
+    free_length:
+      value: 6.0
+      unit: m
+    pile_length:
+      value: 20.0
+      unit: m
+    deformation_factor:
+      value: 0.5
+      unit: 1/m
+  expect:
+    no_warnings: true
+    results:
+      buckling_length:
+        value: 9.8
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 12.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_factor:
+        value: 0.91375
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 6903.29171
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6801-V6
+  title: Short square pile on rock, fixed at the head
+  kind: hand_calculation
+  source: l_c = 0.5·(4 + 5) = 4.5 m; l_c/b = 15; φ = 0.895.
+  inputs:
+    pile_type: precast
+    shape: square
+    pile_size:
+      value: 0.3
+      unit: m
+    concrete_strength:
+      value: 14.3
+      unit: MPa
+    buckling: check
+    free_length:
+      value: 4.0
+      unit: m
+    pile_length:
+      value: 5.0
+      unit: m
+    deformation_factor:
+      value: 0.7
+      unit: 1/m
+    head: fixed
+    base: rock
+  expect:
+    no_warnings: true
+    results:
+      buckling_length:
+        value: 4.5
+        unit: m
+        rel_tol: 1.0e-06
+      buckling_factor:
+        value: 0.895
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 979.08525
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6801-B1
+  title: Buckling length of seven diameters
+  kind: boundary
+  source: The factor is still 1.
+  inputs:
+    pile_type: soft_ground
+    pile_size:
+      value: 0.5
+      unit: m
+    concrete_strength:
+      value: 11.9
+      unit: MPa
+    buckling: check
+    free_length:
+      value: 1.0
+      unit: m
+    pile_length:
+      value: 2.5
+      unit: m
+    deformation_factor:
+      value: 0.6
+      unit: 1/m
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 1401.93572
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6801-B2
+  title: Wide ties
+  kind: boundary
+  source: The bars do not count.
+  inputs:
+    pile_type: wet_bored
+    pile_size:
+      value: 0.8
+      unit: m
+    concrete_strength:
+      value: 14.3
+      unit: MPa
+    steel_area:
+      value: 3142.0
+      unit: mm**2
+    steel_strength:
+      value: 360.0
+      unit: MPa
+  expect:
+    warnings:
+    - steel_ignored
+    results:
+      capacity:
+        value: 5031.57479
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6801-R1
+  title: Far too slender
+  kind: reject
+  source: l_c/d = 50.
+  inputs:
+    pile_type: precast
+    pile_size:
+      value: 0.4
+      unit: m
+    concrete_strength:
+      value: 14.3
+      unit: MPa
+    buckling: check
+    free_length:
+      value: 10.0
+      unit: m
+    pile_length:
+      value: 10.0
+      unit: m
+    deformation_factor:
+      value: 0.35
+      unit: 1/m
+  expect_error: out_of_scope
+- id: C-6801-R2
+  title: Bars without strength
+  kind: reject
+  source: steel_strength is missing.
+  inputs:
+    pile_type: wet_bored
+    pile_size:
+      value: 0.8
+      unit: m
+    concrete_strength:
+      value: 14.3
+      unit: MPa
+    steel_area:
+      value: 3142.0
+      unit: mm**2
+  expect_error: missing_input
+- id: C-6801-R3
+  title: Hole as wide as the pile
+  kind: reject
+  source: Nothing is left.
+  inputs:
+    pile_type: pipe_driven
+    pile_size:
+      value: 0.4
+      unit: m
+    inner_diameter:
+      value: 0.4
+      unit: m
+    concrete_strength:
+      value: 35.9
+      unit: MPa
+  expect_error: invalid_value

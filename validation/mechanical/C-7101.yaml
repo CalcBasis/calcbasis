@@ -1,0 +1,674 @@
+calculation: mechanical/C-7101
+cases:
+- id: C-7101-V1
+  title: Nine piles of 12 in at 36 in, own calculation in US units
+  kind: cross_check
+  source: 'The centres of the outer row stand 0 in beyond d = 26 in from the column face: half of the load counts.'
+  inputs:
+    piles:
+    - x:
+        value: -0.9144
+        unit: m
+      y:
+        value: -0.9144
+        unit: m
+      force:
+        value: 533.786593831
+        unit: kN
+    - x:
+        value: -0.9144
+        unit: m
+      y:
+        value: 0.0
+        unit: m
+      force:
+        value: 533.786593831
+        unit: kN
+    - x:
+        value: -0.9144
+        unit: m
+      y:
+        value: 0.9144
+        unit: m
+      force:
+        value: 533.786593831
+        unit: kN
+    - x:
+        value: 0.0
+        unit: m
+      y:
+        value: -0.9144
+        unit: m
+      force:
+        value: 533.786593831
+        unit: kN
+    - x:
+        value: 0.0
+        unit: m
+      y:
+        value: 0.0
+        unit: m
+      force:
+        value: 533.786593831
+        unit: kN
+    - x:
+        value: 0.0
+        unit: m
+      y:
+        value: 0.9144
+        unit: m
+      force:
+        value: 533.786593831
+        unit: kN
+    - x:
+        value: 0.9144
+        unit: m
+      y:
+        value: -0.9144
+        unit: m
+      force:
+        value: 533.786593831
+        unit: kN
+    - x:
+        value: 0.9144
+        unit: m
+      y:
+        value: 0.0
+        unit: m
+      force:
+        value: 533.786593831
+        unit: kN
+    - x:
+        value: 0.9144
+        unit: m
+      y:
+        value: 0.9144
+        unit: m
+      force:
+        value: 533.786593831
+        unit: kN
+    pile_diameter:
+      value: 0.3048
+      unit: m
+    column_x:
+      value: 0.508
+      unit: m
+    column_y:
+      value: 0.508
+      unit: m
+    cap_x:
+      value: 2.5908
+      unit: m
+    cap_y:
+      value: 2.5908
+      unit: m
+    height:
+      value: 838.2
+      unit: mm
+    effective_depth:
+      value: 660.4
+      unit: mm
+    concrete_strength:
+      value: 27.5790291727
+      unit: MPa
+    yield_strength:
+      value: 413.68543759
+      unit: MPa
+  expect:
+    warnings:
+    - perimeters_overlap
+    results:
+      shear_x:
+        value: 800.679891
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_use_x:
+        value: 63.1277148
+        unit: percent
+        rel_tol: 1.0e-06
+      moment_x:
+        value: 1057.538
+        unit: kN*m
+        rel_tol: 1.0e-06
+      steel_x:
+        value: 4400.9503
+        unit: mm**2
+        rel_tol: 1.0e-06
+      punching_force:
+        value: 4270.29275
+        unit: kN
+        rel_tol: 1.0e-06
+      column_perimeter:
+        value: 4673.6
+        unit: mm
+        rel_tol: 1.0e-06
+      column_factor:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_use:
+        value: 93.3192306
+        unit: percent
+        rel_tol: 1.0e-06
+      pile_perimeter:
+        value: 1520.06631
+        unit: mm
+        rel_tol: 1.0e-06
+      pile_strength:
+        value: 1488.32403
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-7101-V2
+  title: Six piles with different loads
+  kind: cross_check
+  source: Own calculation in US units; the heavy end decides. The shear is above the strength.
+  inputs:
+    piles:
+    - x:
+        value: -1.3716
+        unit: m
+      y:
+        value: -0.6096
+        unit: m
+      force:
+        value: 400.339945373
+        unit: kN
+    - x:
+        value: 0.0
+        unit: m
+      y:
+        value: -0.6096
+        unit: m
+      force:
+        value: 444.822161526
+        unit: kN
+    - x:
+        value: 1.3716
+        unit: m
+      y:
+        value: -0.6096
+        unit: m
+      force:
+        value: 489.304377679
+        unit: kN
+    - x:
+        value: -1.3716
+        unit: m
+      y:
+        value: 0.6096
+        unit: m
+      force:
+        value: 422.58105345
+        unit: kN
+    - x:
+        value: 0.0
+        unit: m
+      y:
+        value: 0.6096
+        unit: m
+      force:
+        value: 467.063269602
+        unit: kN
+    - x:
+        value: 1.3716
+        unit: m
+      y:
+        value: 0.6096
+        unit: m
+      force:
+        value: 511.545485755
+        unit: kN
+    pile_diameter:
+      value: 0.3048
+      unit: m
+    column_x:
+      value: 0.4064
+      unit: m
+    column_y:
+      value: 0.6096
+      unit: m
+    cap_x:
+      value: 3.5052
+      unit: m
+    cap_y:
+      value: 1.9812
+      unit: m
+    height:
+      value: 914.4
+      unit: mm
+    effective_depth:
+      value: 711.2
+      unit: mm
+    concrete_strength:
+      value: 20.6842718795
+      unit: MPa
+    yield_strength:
+      value: 413.68543759
+      unit: MPa
+  expect:
+    warnings:
+    - shear_too_high
+    results:
+      shear_x:
+        value: 1000.84986
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_use_x:
+        value: 110.642081
+        unit: percent
+        rel_tol: 1.0e-06
+      shear_y:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      moment_x:
+        value: 1169.39298
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_y:
+        value: 427.082654
+        unit: kN*m
+        rel_tol: 1.0e-06
+      steel_x:
+        value: 4592.36332
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_y:
+        value: 5769.27878
+        unit: mm**2
+        rel_tol: 1.0e-06
+      punching_force:
+        value: 2127.73267
+        unit: kN
+        rel_tol: 1.0e-06
+      column_use:
+        value: 47.7784264
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-7101-V3
+  title: Four piles close to the column
+  kind: cross_check
+  source: 'The piles stand 18 in out, the section around the column 19 in: 5/12 of the load counts.'
+  inputs:
+    piles:
+    - x:
+        value: -0.4572
+        unit: m
+      y:
+        value: -0.4572
+        unit: m
+      force:
+        value: 444.822161526
+        unit: kN
+    - x:
+        value: -0.4572
+        unit: m
+      y:
+        value: 0.4572
+        unit: m
+      force:
+        value: 444.822161526
+        unit: kN
+    - x:
+        value: 0.4572
+        unit: m
+      y:
+        value: -0.4572
+        unit: m
+      force:
+        value: 444.822161526
+        unit: kN
+    - x:
+        value: 0.4572
+        unit: m
+      y:
+        value: 0.4572
+        unit: m
+      force:
+        value: 444.822161526
+        unit: kN
+    pile_diameter:
+      value: 0.3048
+      unit: m
+    column_x:
+      value: 0.4064
+      unit: m
+    column_y:
+      value: 0.4064
+      unit: m
+    cap_x:
+      value: 1.6764
+      unit: m
+    cap_y:
+      value: 1.6764
+      unit: m
+    height:
+      value: 762.0
+      unit: mm
+    effective_depth:
+      value: 558.8
+      unit: mm
+    concrete_strength:
+      value: 27.5790291727
+      unit: MPa
+    yield_strength:
+      value: 413.68543759
+      unit: MPa
+  expect:
+    warnings:
+    - deep_cap
+    results:
+      shear_x:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      punching_force:
+        value: 741.370269
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_x:
+        value: 225.969658
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_use:
+        value: 23.1778724
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-7101-B1
+  title: Piles just inside the section
+  kind: boundary
+  source: 'The section is 24 in out, the piles reach to 24 in: no load punches.'
+  inputs:
+    piles:
+    - x:
+        value: -0.4572
+        unit: m
+      y:
+        value: -0.4572
+        unit: m
+      force:
+        value: 444.822161526
+        unit: kN
+    - x:
+        value: -0.4572
+        unit: m
+      y:
+        value: 0.4572
+        unit: m
+      force:
+        value: 444.822161526
+        unit: kN
+    - x:
+        value: 0.4572
+        unit: m
+      y:
+        value: -0.4572
+        unit: m
+      force:
+        value: 444.822161526
+        unit: kN
+    - x:
+        value: 0.4572
+        unit: m
+      y:
+        value: 0.4572
+        unit: m
+      force:
+        value: 444.822161526
+        unit: kN
+    pile_diameter:
+      value: 0.3048
+      unit: m
+    column_x:
+      value: 0.6604
+      unit: m
+    column_y:
+      value: 0.6604
+      unit: m
+    cap_x:
+      value: 1.6764
+      unit: m
+    cap_y:
+      value: 1.6764
+      unit: m
+    height:
+      value: 762.0
+      unit: mm
+    effective_depth:
+      value: 558.8
+      unit: mm
+    concrete_strength:
+      value: 27.5790291727
+      unit: MPa
+    yield_strength:
+      value: 413.68543759
+      unit: MPa
+  expect:
+    warnings:
+    - deep_cap
+    results:
+      punching_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      shear_use_x:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+- id: C-7101-B2
+  title: Cap that is too thin
+  kind: boundary
+  source: 11 in is less than 12 in.
+  inputs:
+    piles:
+    - x:
+        value: -0.4572
+        unit: m
+      y:
+        value: -0.4572
+        unit: m
+      force:
+        value: 444.822161526
+        unit: kN
+    - x:
+        value: -0.4572
+        unit: m
+      y:
+        value: 0.4572
+        unit: m
+      force:
+        value: 444.822161526
+        unit: kN
+    - x:
+        value: 0.4572
+        unit: m
+      y:
+        value: -0.4572
+        unit: m
+      force:
+        value: 444.822161526
+        unit: kN
+    - x:
+        value: 0.4572
+        unit: m
+      y:
+        value: 0.4572
+        unit: m
+      force:
+        value: 444.822161526
+        unit: kN
+    pile_diameter:
+      value: 0.3048
+      unit: m
+    column_x:
+      value: 0.4064
+      unit: m
+    column_y:
+      value: 0.4064
+      unit: m
+    cap_x:
+      value: 1.6764
+      unit: m
+    cap_y:
+      value: 1.6764
+      unit: m
+    height:
+      value: 406.4
+      unit: mm
+    effective_depth:
+      value: 279.4
+      unit: mm
+    concrete_strength:
+      value: 27.5790291727
+      unit: MPa
+    yield_strength:
+      value: 413.68543759
+      unit: MPa
+  expect:
+    warnings:
+    - too_thin
+    results:
+      shear_use_x:
+        value: 106.758685
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-7101-R1
+  title: Pile past the edge
+  kind: reject
+  source: 18 + 6 in is more than 20 in.
+  inputs:
+    piles:
+    - x:
+        value: -0.4572
+        unit: m
+      y:
+        value: -0.4572
+        unit: m
+      force:
+        value: 444.822161526
+        unit: kN
+    - x:
+        value: -0.4572
+        unit: m
+      y:
+        value: 0.4572
+        unit: m
+      force:
+        value: 444.822161526
+        unit: kN
+    - x:
+        value: 0.4572
+        unit: m
+      y:
+        value: -0.4572
+        unit: m
+      force:
+        value: 444.822161526
+        unit: kN
+    - x:
+        value: 0.4572
+        unit: m
+      y:
+        value: 0.4572
+        unit: m
+      force:
+        value: 444.822161526
+        unit: kN
+    pile_diameter:
+      value: 0.3048
+      unit: m
+    column_x:
+      value: 0.4064
+      unit: m
+    column_y:
+      value: 0.4064
+      unit: m
+    cap_x:
+      value: 1.016
+      unit: m
+    cap_y:
+      value: 1.6764
+      unit: m
+    height:
+      value: 762.0
+      unit: mm
+    effective_depth:
+      value: 558.8
+      unit: mm
+    concrete_strength:
+      value: 27.5790291727
+      unit: MPa
+    yield_strength:
+      value: 413.68543759
+      unit: MPa
+  expect_error: invalid_value
+- id: C-7101-R2
+  title: Weak concrete
+  kind: reject
+  source: 1000 psi is below the code range.
+  inputs:
+    piles:
+    - x:
+        value: -0.4572
+        unit: m
+      y:
+        value: -0.4572
+        unit: m
+      force:
+        value: 444.822161526
+        unit: kN
+    - x:
+        value: -0.4572
+        unit: m
+      y:
+        value: 0.4572
+        unit: m
+      force:
+        value: 444.822161526
+        unit: kN
+    - x:
+        value: 0.4572
+        unit: m
+      y:
+        value: -0.4572
+        unit: m
+      force:
+        value: 444.822161526
+        unit: kN
+    - x:
+        value: 0.4572
+        unit: m
+      y:
+        value: 0.4572
+        unit: m
+      force:
+        value: 444.822161526
+        unit: kN
+    pile_diameter:
+      value: 0.3048
+      unit: m
+    column_x:
+      value: 0.4064
+      unit: m
+    column_y:
+      value: 0.4064
+      unit: m
+    cap_x:
+      value: 1.6764
+      unit: m
+    cap_y:
+      value: 1.6764
+      unit: m
+    height:
+      value: 762.0
+      unit: mm
+    effective_depth:
+      value: 558.8
+      unit: mm
+    concrete_strength:
+      value: 6.89475729317
+      unit: MPa
+    yield_strength:
+      value: 413.68543759
+      unit: MPa
+  expect_error: out_of_scope

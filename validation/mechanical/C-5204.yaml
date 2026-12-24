@@ -1,0 +1,229 @@
+calculation: mechanical/C-5204
+cases:
+- id: C-5204-V1
+  title: Door 1.2 m wide, lintels 0.6 and 0.9 m
+  kind: hand_calculation
+  source: μ = 0.5·(0.6/1.5 + 0.216/0.945) = 0.3143; the wall thickness cancels.
+  inputs:
+    wall_shear:
+      value: 1000.0
+      unit: kN
+    opening_width:
+      value: 1.2
+      unit: m
+    wall_thickness:
+      value: 0.3
+      unit: m
+    upper_height:
+      value: 0.6
+      unit: m
+    lower_height:
+      value: 0.9
+      unit: m
+    upper_load:
+      value: 100.0
+      unit: kN/m
+    lower_load:
+      value: 200.0
+      unit: kN/m
+    concrete_strength:
+      value: 14.3
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      upper_share:
+        value: 31.4285714
+        unit: percent
+        rel_tol: 1.0e-06
+      upper_shear:
+        value: 374.285714
+        unit: kN
+        rel_tol: 1.0e-06
+      lower_shear:
+        value: 805.714286
+        unit: kN
+        rel_tol: 1.0e-06
+      upper_moment:
+        value: 200.571429
+        unit: kN*m
+        rel_tol: 1.0e-06
+      lower_moment:
+        value: 435.428571
+        unit: kN*m
+        rel_tol: 1.0e-06
+      upper_limit:
+        value: 568.425
+        unit: kN
+        rel_tol: 1.0e-06
+      lower_limit:
+        value: 890.175
+        unit: kN
+        rel_tol: 1.0e-06
+      upper_utilization:
+        value: 65.8461036
+        unit: percent
+        rel_tol: 1.0e-06
+      lower_utilization:
+        value: 90.5118977
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-5204-V2
+  title: Lower lintel with a strip of the slab
+  kind: hand_calculation
+  source: (0.25 + 2·0.73)·0.73 = 1.248 m² is more than 0.25·1.23.
+  inputs:
+    wall_shear:
+      value: 2000.0
+      unit: kN
+    opening_width:
+      value: 1.5
+      unit: m
+    wall_thickness:
+      value: 0.25
+      unit: m
+    upper_height:
+      value: 1.25
+      unit: m
+    lower_height:
+      value: 1.3
+      unit: m
+    concrete_strength:
+      value: 14.3
+      unit: MPa
+    slab_thickness:
+      value: 0.8
+      unit: m
+    upper_load:
+      value: 0.0
+      unit: kN/m
+    lower_load:
+      value: 0.0
+      unit: kN/m
+  expect:
+    warnings:
+    - lintel_too_small
+    results:
+      upper_limit:
+        value: 949.1625
+        unit: kN
+        rel_tol: 1.0e-06
+      lower_limit:
+        value: 3927.1518
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-5204-V3
+  title: Small lintels under a large shear
+  kind: hand_calculation
+  source: Equal lintels share evenly.
+  inputs:
+    wall_shear:
+      value: 2000.0
+      unit: kN
+    opening_width:
+      value: 1.2
+      unit: m
+    wall_thickness:
+      value: 0.25
+      unit: m
+    upper_height:
+      value: 0.5
+      unit: m
+    lower_height:
+      value: 0.5
+      unit: m
+    upper_load:
+      value: 0.0
+      unit: kN/m
+    lower_load:
+      value: 0.0
+      unit: kN/m
+    concrete_strength:
+      value: 11.9
+      unit: MPa
+  expect:
+    warnings:
+    - lintel_too_small
+    results:
+      upper_shear:
+        value: 1000.0
+        unit: kN
+        rel_tol: 1.0e-06
+      lower_moment:
+        value: 600.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      upper_utilization:
+        value: 312.683213
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-5204-B1
+  title: Height six times the width
+  kind: boundary
+  source: The factor is 0.20.
+  inputs:
+    wall_shear:
+      value: 500.0
+      unit: kN
+    opening_width:
+      value: 1.0
+      unit: m
+    wall_thickness:
+      value: 0.2
+      unit: m
+    upper_height:
+      value: 1.2
+      unit: m
+    lower_height:
+      value: 0.8
+      unit: m
+    upper_load:
+      value: 0.0
+      unit: kN/m
+    lower_load:
+      value: 0.0
+      unit: kN/m
+    concrete_strength:
+      value: 10.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      upper_limit:
+        value: 452.0
+        unit: kN
+        rel_tol: 1.0e-06
+      lower_limit:
+        value: 365.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-5204-R1
+  title: Bars deeper than the lintel
+  kind: reject
+  source: 70 mm in a lintel of 60 mm.
+  inputs:
+    wall_shear:
+      value: 500.0
+      unit: kN
+    opening_width:
+      value: 1.0
+      unit: m
+    wall_thickness:
+      value: 0.2
+      unit: m
+    upper_height:
+      value: 0.06
+      unit: m
+    lower_height:
+      value: 0.8
+      unit: m
+    upper_load:
+      value: 0.0
+      unit: kN/m
+    lower_load:
+      value: 0.0
+      unit: kN/m
+    concrete_strength:
+      value: 10.0
+      unit: MPa
+  expect_error: invalid_value

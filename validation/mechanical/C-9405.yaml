@@ -1,0 +1,408 @@
+calculation: mechanical/C-9405
+cases:
+- id: C-9405-V1
+  title: Gravity wall that may move, EN 1998-5
+  kind: cross_check
+  source: k_h = 0.2/2, k_v = 0.5·k_h. The earth force comes from trial wedges with their inertia, at 20 000 angles
+    and then finer.
+  inputs:
+    code: en1998
+    ground_acceleration:
+      value: 0.2
+      unit: '1'
+    movement: moves_300
+    friction_angle:
+      value: 35.0
+      unit: deg
+    material_factor:
+      value: 1.25
+      unit: '1'
+    wall_friction_angle:
+      value: 15.0
+      unit: deg
+    height:
+      value: 5.0
+      unit: m
+    base_width:
+      value: 3.5
+      unit: m
+    wall_weight:
+      value: 230.0
+      unit: kN/m
+    weight_arm:
+      value: 1.9
+      unit: m
+    weight_height:
+      value: 2.1
+      unit: m
+    friction:
+      value: 0.55
+      unit: '1'
+    soil_unit_weight:
+      value: 19.0
+      unit: kN/m**3
+  expect:
+    no_warnings: true
+    results:
+      sliding_safety:
+        value: 1.24687485
+        unit: '1'
+        rel_tol: 1.0e-05
+      overturning_safety:
+        value: 2.50265954
+        unit: '1'
+        rel_tol: 1.0e-05
+      earth_force:
+        value: 86.1521579
+        unit: kN/m
+        rel_tol: 1.0e-05
+      static_force:
+        value: 73.6381782
+        unit: kN/m
+        rel_tol: 1.0e-05
+      earth_height:
+        value: 1.787712
+        unit: m
+        rel_tol: 1.0e-05
+      horizontal_load:
+        value: 106.216594
+        unit: kN/m
+        rel_tol: 1.0e-05
+      vertical_load:
+        value: 240.797819
+        unit: kN/m
+        rel_tol: 1.0e-05
+      eccentricity:
+        value: 0.520233616
+        unit: m
+        rel_tol: 0.0001
+      vertical_sign:
+        value: -1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      horizontal_coefficient_used:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      vertical_coefficient:
+        value: 0.05
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-9405-V2
+  title: Leaning back, sloping ground, fixed wall
+  kind: cross_check
+  source: Trial wedges with the back at 75 degrees and a slope of 8 degrees; k_v = 0.33·0.15.
+  inputs:
+    code: en1998
+    ground_acceleration:
+      value: 0.15
+      unit: '1'
+    movement: fixed
+    strong_vertical: 'no'
+    friction_angle:
+      value: 34.0
+      unit: deg
+    material_factor:
+      value: 1.25
+      unit: '1'
+    wall_friction_angle:
+      value: 10.0
+      unit: deg
+    back_angle:
+      value: 75.0
+      unit: deg
+    slope:
+      value: 8.0
+      unit: deg
+    height:
+      value: 5.0
+      unit: m
+    base_width:
+      value: 3.5
+      unit: m
+    wall_weight:
+      value: 230.0
+      unit: kN/m
+    weight_arm:
+      value: 1.9
+      unit: m
+    weight_height:
+      value: 2.1
+      unit: m
+    friction:
+      value: 0.55
+      unit: '1'
+    soil_unit_weight:
+      value: 19.0
+      unit: kN/m**3
+  expect:
+    warnings:
+    - sliding_fails
+    results:
+      sliding_safety:
+        value: 0.900029541
+        unit: '1'
+        rel_tol: 1.0e-05
+      overturning_safety:
+        value: 1.85598789
+        unit: '1'
+        rel_tol: 1.0e-05
+      earth_force:
+        value: 152.910639
+        unit: kN/m
+        rel_tol: 1.0e-05
+      static_force:
+        value: 119.799081
+        unit: kN/m
+        rel_tol: 1.0e-05
+      earth_height:
+        value: 1.84711824
+        unit: m
+        rel_tol: 1.0e-05
+      horizontal_load:
+        value: 173.084103
+        unit: kN/m
+        rel_tol: 1.0e-05
+      vertical_load:
+        value: 283.237828
+        unit: kN/m
+        rel_tol: 1.0e-05
+      eccentricity:
+        value: 0.757430777
+        unit: m
+        rel_tol: 0.0001
+      vertical_sign:
+        value: -1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      horizontal_coefficient_used:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      vertical_coefficient:
+        value: 0.0495
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-9405-V3
+  title: High wall by GEC 3
+  kind: cross_check
+  source: 'H = 29.5 ft, β = 0.9: α = 1 + 0.295·(0.45 − 1) = 0.838; k_h = 0.5·α·0.4. Trial wedges.'
+  inputs:
+    code: gec3
+    ground_acceleration:
+      value: 0.4
+      unit: '1'
+    one_second_acceleration:
+      value: 0.36
+      unit: '1'
+    movement: moves_200
+    friction_angle:
+      value: 36.0
+      unit: deg
+    material_factor:
+      value: 1.0
+      unit: '1'
+    wall_friction_angle:
+      value: 20.0
+      unit: deg
+    height:
+      value: 9.0
+      unit: m
+    base_width:
+      value: 6.5
+      unit: m
+    wall_weight:
+      value: 950.0
+      unit: kN/m
+    weight_arm:
+      value: 3.6
+      unit: m
+    weight_height:
+      value: 4.3
+      unit: m
+    friction:
+      value: 0.6
+      unit: '1'
+    soil_unit_weight:
+      value: 20.0
+      unit: kN/m**3
+  expect:
+    no_warnings: true
+    results:
+      sliding_safety:
+        value: 1.49434494
+        unit: '1'
+        rel_tol: 1.0e-05
+      overturning_safety:
+        value: 2.54297748
+        unit: '1'
+        rel_tol: 1.0e-05
+      earth_force:
+        value: 277.04826
+        unit: kN/m
+        rel_tol: 1.0e-05
+      static_force:
+        value: 190.676914
+        unit: kN/m
+        rel_tol: 1.0e-05
+      earth_height:
+        value: 3.46763339
+        unit: m
+        rel_tol: 1.0e-05
+      horizontal_load:
+        value: 419.483906
+        unit: kN/m
+        rel_tol: 1.0e-05
+      vertical_load:
+        value: 1044.75609
+        unit: kN/m
+        rel_tol: 1.0e-05
+      eccentricity:
+        value: 0.906072756
+        unit: m
+        rel_tol: 0.0001
+      horizontal_coefficient_used:
+        value: 0.167519685
+        unit: '1'
+        rel_tol: 1.0e-06
+      vertical_coefficient:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: C-9405-B1
+  title: No friction on the wall, tiny earthquake
+  kind: boundary
+  source: K tends to tan²(45° − 15°) = 1/3.
+  inputs:
+    code: gec3
+    horizontal_coefficient:
+      value: 1.0e-09
+      unit: '1'
+    friction_angle:
+      value: 30.0
+      unit: deg
+    material_factor:
+      value: 1.0
+      unit: '1'
+    height:
+      value: 5.0
+      unit: m
+    base_width:
+      value: 3.5
+      unit: m
+    wall_weight:
+      value: 230.0
+      unit: kN/m
+    weight_arm:
+      value: 1.9
+      unit: m
+    weight_height:
+      value: 2.1
+      unit: m
+    friction:
+      value: 0.55
+      unit: '1'
+    soil_unit_weight:
+      value: 19.0
+      unit: kN/m**3
+  expect:
+    no_warnings: true
+    results:
+      earth_factor:
+        value: 0.333333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      static_factor:
+        value: 0.333333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      earth_force:
+        value: 79.1666667
+        unit: kN/m
+        rel_tol: 1.0e-06
+      earth_height:
+        value: 1.66666667
+        unit: m
+        rel_tol: 1.0e-06
+      sliding_safety:
+        value: 1.59789474
+        unit: '1'
+        rel_tol: 1.0e-06
+      overturning_safety:
+        value: 3.312
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-9405-R1
+  title: Strong wall friction
+  kind: reject
+  source: 30° is more than two thirds of 35°.
+  inputs:
+    code: en1998
+    ground_acceleration:
+      value: 0.2
+      unit: '1'
+    friction_angle:
+      value: 35.0
+      unit: deg
+    material_factor:
+      value: 1.25
+      unit: '1'
+    wall_friction_angle:
+      value: 30.0
+      unit: deg
+    height:
+      value: 5.0
+      unit: m
+    base_width:
+      value: 3.5
+      unit: m
+    wall_weight:
+      value: 230.0
+      unit: kN/m
+    weight_arm:
+      value: 1.9
+      unit: m
+    weight_height:
+      value: 2.1
+      unit: m
+    friction:
+      value: 0.55
+      unit: '1'
+    soil_unit_weight:
+      value: 19.0
+      unit: kN/m**3
+  expect_error: out_of_scope
+- id: C-9405-R2
+  title: No acceleration
+  kind: reject
+  source: Neither the acceleration nor a coefficient.
+  inputs:
+    code: gec3
+    friction_angle:
+      value: 35.0
+      unit: deg
+    material_factor:
+      value: 1.0
+      unit: '1'
+    height:
+      value: 5.0
+      unit: m
+    base_width:
+      value: 3.5
+      unit: m
+    wall_weight:
+      value: 230.0
+      unit: kN/m
+    weight_arm:
+      value: 1.9
+      unit: m
+    weight_height:
+      value: 2.1
+      unit: m
+    friction:
+      value: 0.55
+      unit: '1'
+    soil_unit_weight:
+      value: 19.0
+      unit: kN/m**3
+  expect_error: missing_input

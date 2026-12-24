@@ -1,0 +1,214 @@
+calculation: mechanical/C-8403
+cases:
+- id: C-8403-V1
+  title: Road simulator with four hydraulic actuators
+  kind: hand_calculation
+  source: 24·10·6·3 = 4320 kN; 10·400 = 4000 kN; 4000/(24·60) = 2.78 m; 1.25·400.
+  inputs:
+    table: hydraulic_vertical
+    exciting_force:
+      value: 400.0
+      unit: kN
+    length_along_force:
+      value: 10.0
+      unit: m
+    other_length:
+      value: 6.0
+      unit: m
+    thickness:
+      value: 3.0
+      unit: m
+    soil_class: '2'
+    dynamic_factor: 1.25
+  expect:
+    no_warnings: true
+    results:
+      block_weight:
+        value: 4320.0
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_weight:
+        value: 4000.0
+        unit: kN
+        rel_tol: 1.0e-06
+      weight_ratio:
+        value: 10.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      weight_utilization:
+        value: 92.5925926
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_thickness:
+        value: 2.77777778
+        unit: m
+        rel_tol: 1.0e-06
+      side_ratio:
+        value: 1.66666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      thickness_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_force:
+        value: 500.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-8403-V2
+  title: Earthquake simulator, block too light and too long
+  kind: hand_calculation
+  source: 24·12·7·2.5 = 5040 kN; 15·500 = 7500 kN; 12/7 > 1.5.
+  inputs:
+    table: hydraulic_several_directions
+    exciting_force:
+      value: 500.0
+      unit: kN
+    length_along_force:
+      value: 12.0
+      unit: m
+    other_length:
+      value: 7.0
+      unit: m
+    thickness:
+      value: 2.5
+      unit: m
+    soil_class: '3'
+  expect:
+    warnings:
+    - too_light
+    - too_long
+    results:
+      block_weight:
+        value: 5040.0
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_weight:
+        value: 7500.0
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_thickness:
+        value: 3.7202381
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-8403-V3
+  title: Electrodynamic shaker, horizontal, on soft soil
+  kind: hand_calculation
+  source: 25·3·2.5·2.2 = 412.5 kN; 3.5·100; 3 < 1.5·2.2.
+  inputs:
+    table: electrodynamic_horizontal
+    exciting_force:
+      value: 100.0
+      unit: kN
+    length_along_force:
+      value: 3.0
+      unit: m
+    other_length:
+      value: 2.5
+      unit: m
+    thickness:
+      value: 2.2
+      unit: m
+    unit_weight:
+      value: 25.0
+      unit: kN/m**3
+    soil_class: '4'
+  expect:
+    warnings:
+    - too_short
+    - soft_ground
+    results:
+      block_weight:
+        value: 412.5
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_weight:
+        value: 350.0
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_thickness:
+        value: 1.86666667
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-8403-B1
+  title: Electrodynamic shaker at all limits
+  kind: boundary
+  source: 'Sides 4 and 2 m, 1 m thick: 192 kN = 3.5·54.857.'
+  inputs:
+    table: electrodynamic_vertical
+    exciting_force:
+      value: 54.8571428571
+      unit: kN
+    length_along_force:
+      value: 4.0
+      unit: m
+    other_length:
+      value: 2.0
+      unit: m
+    thickness:
+      value: 1.0
+      unit: m
+    soil_class: '1'
+  expect:
+    no_warnings: true
+    results:
+      side_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      weight_utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_thickness:
+        value: 1.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-8403-W1
+  title: Thin block and tall block
+  kind: boundary
+  source: 0.8 m is less than 1 m and more than the side of 0.7 m.
+  inputs:
+    table: electrodynamic_vertical
+    exciting_force:
+      value: 3.0
+      unit: kN
+    length_along_force:
+      value: 0.7
+      unit: m
+    other_length:
+      value: 1.0
+      unit: m
+    thickness:
+      value: 0.8
+      unit: m
+    soil_class: '1'
+  expect:
+    warnings:
+    - too_thin
+    - too_tall
+    results:
+      thickness_ratio:
+        value: 1.14285714
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-8403-R1
+  title: No force
+  kind: reject
+  source: The force must be above zero.
+  inputs:
+    table: electrodynamic_vertical
+    exciting_force:
+      value: 0.0
+      unit: kN
+    length_along_force:
+      value: 4.0
+      unit: m
+    other_length:
+      value: 2.0
+      unit: m
+    thickness:
+      value: 1.0
+      unit: m
+    soil_class: '1'
+  expect_error: out_of_scope

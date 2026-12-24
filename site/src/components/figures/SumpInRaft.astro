@@ -1,0 +1,15 @@
+---
+/** Pit for a lift in a raft, section. Slots: l1, hp, h, hr, al, ls, p, sc, bs, h0. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 330" role="img" aria-label="A thick raft has a pit for a lift. The sides of the pit are sloped below. Soil and water press up.">
+  <Defs />
+  <path d="M10 130 H98 L176 238 H292 L370 130 H430 V330 H10 Z" fill="#efe6d5" /><path d="M10 80 H152 V180 H316 V80 H430 V134 H378 L300 238 H168 L90 134 H10 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M10 82 V132 M430 82 V132" stroke="#dfe5e7" stroke-width="4" /><rect x="76" y="20" width="30" height="60" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M76 21 H106" stroke="#dfe5e7" stroke-width="4" />
+  <path d="M24 126 H94 L172 230 H296 L374 126 H418" stroke="#2f6f8f" stroke-width="3" fill="none" /><path d="M144 188 H324" stroke="#2f6f8f" stroke-width="3" />
+  {l.p && <g><line x1="178" y1="276" x2="178" y2="244" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="206" y1="276" x2="206" y2="244" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="234" y1="276" x2="234" y2="244" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="262" y1="276" x2="262" y2="244" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="290" y1="276" x2="290" y2="244" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.l1 && <g><line x1="154" y1="120" x2="314" y2="120" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.hp && <g><line x1="292" y1="82" x2="292" y2="178" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.h && <g><path d="M318 180 H416 M302 238 H416" stroke-dasharray="4 4" /><line x1="406" y1="182" x2="406" y2="236" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.hr && <g><line x1="30" y1="82" x2="30" y2="132" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.sc && <g><path d="M106 60 H107" /><line x1="108" y1="60" x2="150" y2="60" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M152 78 V50" /></g>}{l.al && <g><path d="M168 238 H110" stroke-dasharray="4 4" /><path d="M132 238 A36 36 0 0 1 146 210" /></g>}{l.bs && <g><path d="M90 138 V292 M168 242 V292" stroke-dasharray="4 4" /><line x1="92" y1="284" x2="166" y2="284" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.l1} x={226} y={112} /><Sym s={l.hp} x={268} y={150} /><Sym s={l.h} x={412} y={216} /><Sym s={l.hr} x={38} y={114} /><Sym s={l.sc} x={122} y={50} /><Sym s={l.al} x={112} y={228} /><Sym s={l.bs} x={118} y={304} /></g><g class="sym load"><Sym s={l.p} x={228} y={298} /></g>
+</svg>

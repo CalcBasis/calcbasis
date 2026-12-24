@@ -1,0 +1,15 @@
+---
+/** Slab of a raft between its beams, plan. Slots: l1, l2, h, V. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 362" role="img" aria-label="Plan of a panel between four beams. The dashed line is the critical section for punching. The shaded area beside the long beam makes the shear.">
+  <Defs />
+  <path d="M60 30 H380 V310 H60 Z" fill="#f3f5f6" /><rect x="60" y="30" width="30" height="280" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="350" y="30" width="30" height="280" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="60" y="30" width="320" height="30" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="60" y="280" width="320" height="30" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="90" y="60" width="260" height="220" fill="#f3f5f6" stroke="#14232b" stroke-width="2" />
+  <path d="M200 170 H240 L320 250 H120 Z" fill="#f4c9b8" stroke="#b93a0a" stroke-width="1.5" /><rect x="105" y="75" width="230" height="190" fill="none" stroke="#b93a0a" stroke-width="1.8" stroke-dasharray="7 4" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M350 60 L240 170 L350 280 M90 60 L200 170 L90 280 M200 170 H240" stroke-dasharray="4 4" /><path d="M90 316 V342 M350 316 V342" /><line x1="92" y1="336" x2="348" y2="336" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M54 60 H26 M54 280 H26" /><line x1="34" y1="62" x2="34" y2="278" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="270" y1="252" x2="270" y2="278" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.l2} x={214} y={354} /><Sym s={l.l1} x={8} y={174} /><Sym s={l.h} x={278} y={272} /></g><g class="sym load"><Sym s={l.V} x={212} y={222} /></g>
+</svg>

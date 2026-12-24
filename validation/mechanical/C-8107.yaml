@@ -1,0 +1,158 @@
+calculation: mechanical/C-8107
+cases:
+- id: C-8107-V1
+  title: Small piston compressor
+  kind: hand_calculation
+  source: 60/80, 20/25, 60/75.
+  inputs:
+    machine: reciprocating
+    power:
+      value: 60.0
+      unit: kW
+    machine_mass:
+      value: 4.0
+      unit: t
+    foundation_mass:
+      value: 25.0
+      unit: t
+    pressure:
+      value: 60.0
+      unit: kPa
+    bearing_capacity:
+      value: 150.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      calculation_needed:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      power_use:
+        value: 75.0
+        unit: percent
+        rel_tol: 1.0e-06
+      mass_use:
+        value: 80.0
+        unit: percent
+        rel_tol: 1.0e-06
+      pressure_use:
+        value: 80.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-8107-V2
+  title: Balanced opposed machine
+  kind: hand_calculation
+  source: 400/500.
+  inputs:
+    machine: balanced_opposed
+    power:
+      value: 400.0
+      unit: kW
+    machine_mass:
+      value: 4.0
+      unit: t
+    foundation_mass:
+      value: 25.0
+      unit: t
+    pressure:
+      value: 60.0
+      unit: kPa
+    bearing_capacity:
+      value: 150.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      calculation_needed:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      power_use:
+        value: 80.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-8107-V3
+  title: Rotating compressor
+  kind: hand_calculation
+  source: 25 kN is above 20 kN.
+  inputs:
+    machine: rotating_compressor
+    exciting_force:
+      value: 25.0
+      unit: kN
+  expect:
+    warnings:
+    - calculation_needed
+    results:
+      calculation_needed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      force_use:
+        value: 125.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-8107-B1
+  title: Power at the limit
+  kind: boundary
+  source: The standard says less than 80 kW.
+  inputs:
+    machine: reciprocating
+    power:
+      value: 80.0
+      unit: kW
+    machine_mass:
+      value: 4.0
+      unit: t
+    foundation_mass:
+      value: 25.0
+      unit: t
+    pressure:
+      value: 60.0
+      unit: kPa
+    bearing_capacity:
+      value: 150.0
+      unit: kPa
+  expect:
+    warnings:
+    - calculation_needed
+    results:
+      calculation_needed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      power_use:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-8107-B2
+  title: Vertical compressor
+  kind: boundary
+  source: There is no exception.
+  inputs:
+    machine: vertical_compressor
+  expect:
+    warnings:
+    - calculation_needed
+    results:
+      calculation_needed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-8107-R1
+  title: Missing masses
+  kind: reject
+  source: All values are needed.
+  inputs:
+    machine: reciprocating
+    power:
+      value: 60.0
+      unit: kW
+    pressure:
+      value: 60.0
+      unit: kPa
+    bearing_capacity:
+      value: 150.0
+      unit: kPa
+  expect_error: missing_input

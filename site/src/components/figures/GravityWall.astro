@@ -1,0 +1,14 @@
+---
+/** Gravity retaining wall with the earth pressure on its back, section. Slots: G, Ea, z, h, b, bt, x0, al, a0, p. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 368" role="img" aria-label="A heavy wall holds back soil. The earth pressure pushes on its sloping back.">
+  <Defs />
+  <path d="M180 60 H430 V316 H270 Z" fill="#efe6d5" /><path d="M10 246 H110 V290 L270 316 H430 V346 H10 Z" fill="#efe6d5" /><path d="M180 60 H430 M10 246 H110" fill="none" stroke="#5c4a1e" stroke-width="2" /><path d="M110 60 H180 L270 316 L110 290 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <circle cx="110" cy="290" r="5" fill="#b93a0a" />{l.G && <line x1="166" y1="150" x2="166" y2="224" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}{l.Ea && <line x1="330" y1="206" x2="238" y2="226" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.h && <g><path d="M106 60 H50 M106 290 H50" /><line x1="58" y1="62" x2="58" y2="288" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.b && <g><path d="M110 296 V362 M270 320 V362" /><line x1="112" y1="354" x2="268" y2="354" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.bt && <g><path d="M110 56 V26 M180 56 V26" /><line x1="112" y1="34" x2="178" y2="34" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.z && <g><path d="M242 226 H374 M274 316 H374" /><line x1="366" y1="228" x2="366" y2="314" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.x0 && <g><path d="M166 228 V286" stroke-dasharray="10 4 2 4" /><line x1="112" y1="264" x2="164" y2="264" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.al && <g><path d="M214 316 A54 54 0 0 1 252 266" stroke-width="1.5" /></g>}{l.a0 && <g><path d="M110 290 H262" stroke-dasharray="7 5" /></g>}</g>
+  <g class="sym"><Sym s={l.h} x={36} y={180} /><Sym s={l.b} x={186} y={348} /><Sym s={l.bt} x={138} y={26} /><Sym s={l.z} x={374} y={276} /><Sym s={l.x0} x={128} y={258} /></g><g class="sym load"><Sym s={l.G} x={174} y={176} /><Sym s={l.Ea} x={318} y={194} /><Sym s={l.al} x={200} y={276} /><Sym s={l.a0} x={274} y={304} /></g>
+</svg>

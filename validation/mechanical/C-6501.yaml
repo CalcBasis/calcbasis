@@ -1,0 +1,614 @@
+calculation: mechanical/C-6501
+cases:
+- id: C-6501-V1
+  title: Single end-bearing pile through soft clay
+  kind: cross_check
+  source: The pile is cut into 200000 slices. l_n = 0.8·12 = 9.6 m.
+  inputs:
+    pile_diameter:
+      value: 0.6
+      unit: m
+    layers:
+    - thickness:
+        value: 4.0
+        unit: m
+      unit_weight:
+        value: 18.0
+        unit: kN/m**3
+      negative_factor:
+        value: 0.3
+        unit: '1'
+      side_resistance:
+        value: 40.0
+        unit: kPa
+    - thickness:
+        value: 8.0
+        unit: m
+      unit_weight:
+        value: 8.0
+        unit: kN/m**3
+      negative_factor:
+        value: 0.2
+        unit: '1'
+      side_resistance:
+        value: 25.0
+        unit: kPa
+    - thickness:
+        value: 6.0
+        unit: m
+      unit_weight:
+        value: 10.0
+        unit: kN/m**3
+      negative_factor:
+        value: 0.4
+        unit: '1'
+      side_resistance:
+        value: 80.0
+        unit: kPa
+    soft_depth:
+      value: 12.0
+      unit: m
+    bearing_layer: dense_sand
+    tip_resistance:
+      value: 6000.0
+      unit: kPa
+    load:
+      value: 500.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      drag_load:
+        value: 280.722666
+        unit: kN
+        rel_tol: 1.0e-06
+      neutral_depth_used:
+        value: 9.6
+        unit: m
+        rel_tol: 1.0e-06
+      capacity:
+        value: 1357.16803
+        unit: kN
+        rel_tol: 1.0e-06
+      group_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_friction:
+        value: 15.5133333
+        unit: kPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 57.5258665
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_axial_load:
+        value: 780.722666
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6501-V2
+  title: Pile group below fill
+  kind: cross_check
+  source: The pile is cut into 200000 slices. Group effect from the circle of soil r_e of the commentary.
+  inputs:
+    pile_diameter:
+      value: 0.5
+      unit: m
+    layers:
+    - thickness:
+        value: 4.0
+        unit: m
+      unit_weight:
+        value: 18.0
+        unit: kN/m**3
+      negative_factor:
+        value: 0.3
+        unit: '1'
+      side_resistance:
+        value: 40.0
+        unit: kPa
+    - thickness:
+        value: 8.0
+        unit: m
+      unit_weight:
+        value: 8.0
+        unit: kN/m**3
+      negative_factor:
+        value: 0.2
+        unit: '1'
+      side_resistance:
+        value: 25.0
+        unit: kPa
+    - thickness:
+        value: 6.0
+        unit: m
+      unit_weight:
+        value: 10.0
+        unit: kN/m**3
+      negative_factor:
+        value: 0.4
+        unit: '1'
+      side_resistance:
+        value: 80.0
+        unit: kPa
+    soft_depth:
+      value: 12.0
+      unit: m
+    bearing_layer: gravel
+    tip_resistance:
+      value: 5000.0
+      unit: kPa
+    ground_pressure:
+      value: 40.0
+      unit: kPa
+    spacing_x:
+      value: 1.5
+      unit: m
+    spacing_y:
+      value: 1.6
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      drag_load:
+        value: 286.056433
+        unit: kN
+        rel_tol: 1.0e-06
+      neutral_depth_used:
+        value: 10.8
+        unit: m
+        rel_tol: 1.0e-06
+      capacity:
+        value: 891.426915
+        unit: kN
+        rel_tol: 1.0e-06
+      group_factor:
+        value: 0.697202073
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_friction:
+        value: 24.1851852
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-6501-V3
+  title: Friction pile in clay
+  kind: cross_check
+  source: The pile is cut into 200000 slices. The downdrag is not added.
+  inputs:
+    pile_diameter:
+      value: 0.5
+      unit: m
+    layers:
+    - thickness:
+        value: 4.0
+        unit: m
+      unit_weight:
+        value: 18.0
+        unit: kN/m**3
+      negative_factor:
+        value: 0.3
+        unit: '1'
+      side_resistance:
+        value: 40.0
+        unit: kPa
+    - thickness:
+        value: 8.0
+        unit: m
+      unit_weight:
+        value: 8.0
+        unit: kN/m**3
+      negative_factor:
+        value: 0.2
+        unit: '1'
+      side_resistance:
+        value: 25.0
+        unit: kPa
+    - thickness:
+        value: 6.0
+        unit: m
+      unit_weight:
+        value: 10.0
+        unit: kN/m**3
+      negative_factor:
+        value: 0.4
+        unit: '1'
+      side_resistance:
+        value: 80.0
+        unit: kPa
+    soft_depth:
+      value: 12.0
+      unit: m
+    bearing_layer: clay_silt
+    tip_resistance:
+      value: 1500.0
+      unit: kPa
+    load:
+      value: 700.0
+      unit: kN
+    pile_action: friction
+  expect:
+    warnings:
+    - overloaded
+    results:
+      drag_load:
+        value: 153.10866
+        unit: kN
+        rel_tol: 1.0e-06
+      neutral_depth_used:
+        value: 7.2
+        unit: m
+        rel_tol: 1.0e-06
+      capacity:
+        value: 618.501054
+        unit: kN
+        rel_tol: 1.0e-06
+      group_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_friction:
+        value: 13.5377778
+        unit: kPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 113.176848
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_axial_load:
+        value: 853.10866
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6501-V4
+  title: Collapsing loess with a small settlement
+  kind: cross_check
+  source: The pile is cut into 200000 slices. l_n = 0.8·10·1.1·0.5 = 4.4 m.
+  inputs:
+    pile_diameter:
+      value: 0.8
+      unit: m
+    layers:
+    - thickness:
+        value: 10.0
+        unit: m
+      unit_weight:
+        value: 15.0
+        unit: kN/m**3
+      negative_factor:
+        value: 0.25
+        unit: '1'
+      side_resistance:
+        value: 60.0
+        unit: kPa
+    - thickness:
+        value: 5.0
+        unit: m
+      unit_weight:
+        value: 20.0
+        unit: kN/m**3
+      negative_factor:
+        value: 0.4
+        unit: '1'
+      side_resistance:
+        value: 100.0
+        unit: kPa
+    soft_depth:
+      value: 10.0
+      unit: m
+    bearing_layer: dense_sand
+    tip_resistance:
+      value: 4000.0
+      unit: kPa
+    loess: 'yes'
+    settlement_factor:
+      value: 0.5
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      drag_load:
+        value: 91.2318507
+        unit: kN
+        rel_tol: 1.0e-06
+      neutral_depth_used:
+        value: 4.4
+        unit: m
+        rel_tol: 1.0e-06
+      capacity:
+        value: 2055.85823
+        unit: kN
+        rel_tol: 1.0e-06
+      group_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_friction:
+        value: 8.25
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-6501-B1
+  title: Pile on rock, friction capped
+  kind: boundary
+  source: On rock l_n = l_0, also in loess. 0.25·40 = 10 kPa stays below 15 kPa; 10·10·π = 314.2 kN.
+  inputs:
+    pile_diameter:
+      value: 1.0
+      unit: m
+    layers:
+    - thickness:
+        value: 10.0
+        unit: m
+      unit_weight:
+        value: 8.0
+        unit: kN/m**3
+      negative_factor:
+        value: 0.25
+        unit: '1'
+      side_resistance:
+        value: 15.0
+        unit: kPa
+    - thickness:
+        value: 2.0
+        unit: m
+      unit_weight:
+        value: 20.0
+        unit: kN/m**3
+      negative_factor:
+        value: 0.0
+        unit: '1'
+      side_resistance:
+        value: 0.0
+        unit: kPa
+    soft_depth:
+      value: 10.0
+      unit: m
+    bearing_layer: rock
+    tip_resistance:
+      value: 15000.0
+      unit: kPa
+    loess: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      neutral_depth_used:
+        value: 10.0
+        unit: m
+        rel_tol: 1.0e-06
+      drag_load:
+        value: 314.159265
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 5890.48623
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6501-B2
+  title: Neutral point at the ground
+  kind: boundary
+  source: No downdrag at all.
+  inputs:
+    pile_diameter:
+      value: 0.5
+      unit: m
+    layers:
+    - thickness:
+        value: 4.0
+        unit: m
+      unit_weight:
+        value: 18.0
+        unit: kN/m**3
+      negative_factor:
+        value: 0.3
+        unit: '1'
+      side_resistance:
+        value: 40.0
+        unit: kPa
+    - thickness:
+        value: 8.0
+        unit: m
+      unit_weight:
+        value: 8.0
+        unit: kN/m**3
+      negative_factor:
+        value: 0.2
+        unit: '1'
+      side_resistance:
+        value: 25.0
+        unit: kPa
+    - thickness:
+        value: 6.0
+        unit: m
+      unit_weight:
+        value: 10.0
+        unit: kN/m**3
+      negative_factor:
+        value: 0.4
+        unit: '1'
+      side_resistance:
+        value: 80.0
+        unit: kPa
+    soft_depth:
+      value: 12.0
+      unit: m
+    bearing_layer: clay_silt
+    tip_resistance:
+      value: 1500.0
+      unit: kPa
+    neutral_depth:
+      value: 0.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      drag_load:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      capacity:
+        value: 806.996613
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6501-R1
+  title: Settling soil below the tip
+  kind: reject
+  source: 20 m of soft soil, 18 m of pile.
+  inputs:
+    pile_diameter:
+      value: 0.5
+      unit: m
+    layers:
+    - thickness:
+        value: 4.0
+        unit: m
+      unit_weight:
+        value: 18.0
+        unit: kN/m**3
+      negative_factor:
+        value: 0.3
+        unit: '1'
+      side_resistance:
+        value: 40.0
+        unit: kPa
+    - thickness:
+        value: 8.0
+        unit: m
+      unit_weight:
+        value: 8.0
+        unit: kN/m**3
+      negative_factor:
+        value: 0.2
+        unit: '1'
+      side_resistance:
+        value: 25.0
+        unit: kPa
+    - thickness:
+        value: 6.0
+        unit: m
+      unit_weight:
+        value: 10.0
+        unit: kN/m**3
+      negative_factor:
+        value: 0.4
+        unit: '1'
+      side_resistance:
+        value: 80.0
+        unit: kPa
+    soft_depth:
+      value: 20.0
+      unit: m
+    bearing_layer: clay_silt
+    tip_resistance:
+      value: 0.0
+      unit: kPa
+  expect_error: invalid_value
+- id: C-6501-R2
+  title: Only one distance
+  kind: reject
+  source: Both are needed.
+  inputs:
+    pile_diameter:
+      value: 0.5
+      unit: m
+    layers:
+    - thickness:
+        value: 4.0
+        unit: m
+      unit_weight:
+        value: 18.0
+        unit: kN/m**3
+      negative_factor:
+        value: 0.3
+        unit: '1'
+      side_resistance:
+        value: 40.0
+        unit: kPa
+    - thickness:
+        value: 8.0
+        unit: m
+      unit_weight:
+        value: 8.0
+        unit: kN/m**3
+      negative_factor:
+        value: 0.2
+        unit: '1'
+      side_resistance:
+        value: 25.0
+        unit: kPa
+    - thickness:
+        value: 6.0
+        unit: m
+      unit_weight:
+        value: 10.0
+        unit: kN/m**3
+      negative_factor:
+        value: 0.4
+        unit: '1'
+      side_resistance:
+        value: 80.0
+        unit: kPa
+    soft_depth:
+      value: 12.0
+      unit: m
+    bearing_layer: clay_silt
+    tip_resistance:
+      value: 0.0
+      unit: kPa
+    spacing_x:
+      value: 1.5
+      unit: m
+  expect_error: missing_input
+- id: C-6501-R3
+  title: Neutral point below the settling soil
+  kind: reject
+  source: 13 m below 12 m.
+  inputs:
+    pile_diameter:
+      value: 0.5
+      unit: m
+    layers:
+    - thickness:
+        value: 4.0
+        unit: m
+      unit_weight:
+        value: 18.0
+        unit: kN/m**3
+      negative_factor:
+        value: 0.3
+        unit: '1'
+      side_resistance:
+        value: 40.0
+        unit: kPa
+    - thickness:
+        value: 8.0
+        unit: m
+      unit_weight:
+        value: 8.0
+        unit: kN/m**3
+      negative_factor:
+        value: 0.2
+        unit: '1'
+      side_resistance:
+        value: 25.0
+        unit: kPa
+    - thickness:
+        value: 6.0
+        unit: m
+      unit_weight:
+        value: 10.0
+        unit: kN/m**3
+      negative_factor:
+        value: 0.4
+        unit: '1'
+      side_resistance:
+        value: 80.0
+        unit: kPa
+    soft_depth:
+      value: 12.0
+      unit: m
+    bearing_layer: clay_silt
+    tip_resistance:
+      value: 0.0
+      unit: kPa
+    neutral_depth:
+      value: 13.0
+      unit: m
+  expect_error: invalid_value

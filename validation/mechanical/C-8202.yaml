@@ -1,0 +1,149 @@
+calculation: mechanical/C-8202
+cases:
+- id: C-8202-V1
+  title: Turbine at 80 % of its speed
+  kind: hand_calculation
+  source: 0.8² = 0.64 of 20, 30 and 12 kN.
+  inputs:
+    speed:
+      value: 3000.0
+      unit: rpm
+    other_speed:
+      value: 2400.0
+      unit: rpm
+    forces:
+    - force:
+        value: 20.0
+        unit: kN
+    - force:
+        value: 30.0
+        unit: kN
+    - force:
+        value: 12.0
+        unit: kN
+  expect:
+    no_warnings: true
+    results:
+      speed_factor:
+        value: 0.64
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_force:
+        value: 19.2
+        unit: kN
+        rel_tol: 1.0e-06
+      force_sum:
+        value: 39.68
+        unit: kN
+        rel_tol: 1.0e-06
+      first_force:
+        value: 12.8
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-8202-V2
+  title: Displacements and member forces
+  kind: hand_calculation
+  source: √(3² + 4² + 12²) = 13; √(20² + 21²) = 29.
+  inputs:
+    displacements:
+    - value:
+        value: 3.0
+        unit: um
+    - value:
+        value: 4.0
+        unit: um
+    - value:
+        value: 12.0
+        unit: um
+    member_forces:
+    - value:
+        value: 20.0
+        unit: kN
+    - value:
+        value: 21.0
+        unit: kN
+  expect:
+    no_warnings: true
+    results:
+      displacement:
+        value: 13.0
+        unit: um
+        rel_tol: 1.0e-06
+      displacement_share:
+        value: 92.3076923
+        unit: percent
+        rel_tol: 1.0e-06
+      member_force:
+        value: 29.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-8202-V3
+  title: Four groups with random phase
+  kind: cross_check
+  source: Mean square of 400 000 sums with random phases.
+  inputs:
+    velocities:
+    - value:
+        value: 1.2
+        unit: mm/s
+    - value:
+        value: 0.8
+        unit: mm/s
+    - value:
+        value: 2.0
+        unit: mm/s
+    - value:
+        value: 0.5
+        unit: mm/s
+  expect:
+    no_warnings: true
+    results:
+      velocity:
+        value: 2.51639839
+        unit: mm/s
+        rel_tol: 0.003
+- id: C-8202-B1
+  title: At the operating speed
+  kind: boundary
+  source: Factor 1.
+  inputs:
+    speed:
+      value: 1500.0
+      unit: rpm
+    other_speed:
+      value: 1500.0
+      unit: rpm
+    forces:
+    - force:
+        value: 8.0
+        unit: kN
+  expect:
+    no_warnings: true
+    results:
+      speed_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_force:
+        value: 8.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-8202-R1
+  title: Nothing given
+  kind: reject
+  source: Empty.
+  inputs:
+    speed:
+      value: 1500.0
+      unit: rpm
+  expect_error: missing_input
+- id: C-8202-R2
+  title: Forces without speeds
+  kind: reject
+  source: The factor is not known.
+  inputs:
+    forces:
+    - force:
+        value: 8.0
+        unit: kN
+  expect_error: missing_input
