@@ -1,0 +1,14 @@
+---
+/** Section of a concrete wall with a steel plate inside and a steel shape at each end. Slots: N, V, hw, b, tp, lp, Aa, As. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 222" role="img" aria-label="The plate in the middle of the wall takes a large part of the shear. The shapes at the ends hold it.">
+  <Defs />
+  <rect x="24" y="70" width="380" height="74" fill="#dfe5e7" stroke="#14232b" stroke-width="1.5" /><path d="M32 80 H396 M32 134 H396" stroke="#2f6f8f" stroke-width="2.5" fill="none" /><rect x="84" y="103" width="260" height="8" fill="#14232b" /><path d="M44 90 V124 M84 90 V124 M344 90 V124 M384 90 V124 M44 107 H84 M344 107 H384" stroke="#14232b" stroke-width="6" /><path d="M110 95 V119" stroke="#14232b" stroke-width="2" /><path d="M140 95 V119" stroke="#14232b" stroke-width="2" /><path d="M170 95 V119" stroke="#14232b" stroke-width="2" /><path d="M200 95 V119" stroke="#14232b" stroke-width="2" /><path d="M230 95 V119" stroke="#14232b" stroke-width="2" /><path d="M260 95 V119" stroke="#14232b" stroke-width="2" /><path d="M290 95 V119" stroke="#14232b" stroke-width="2" /><path d="M320 95 V119" stroke="#14232b" stroke-width="2" />
+  <line x1="150" y1="40" x2="270" y2="40" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M24 148 V204 M404 148 V204" /><line x1="26" y1="196" x2="402" y2="196" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M84 128 V176 M344 128 V176" /><line x1="86" y1="168" x2="342" y2="168" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M408 70 H430 M408 144 H430" /><line x1="422" y1="72" x2="422" y2="142" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M64 90 V58" /></g>
+  <g class="sym"><Sym s={l.V} x={204} y={26} /><Sym s={l.hw} x={204} y={214} /><Sym s={l.lp} x={204} y={160} /><Sym s={l.b} x={426} y={112} /><Sym s={l.Aa} x={56} y={48} /><Sym s={l.As} x={340} y={58} /></g><path d="M352 62 V78" stroke="#14232b" stroke-width="1" />
+</svg>
