@@ -119,6 +119,15 @@ ALUMINIUM_GROUPS = {
 }
 
 ALUMINIUM = {
+    "mechanical/A-1613": {
+        "group": "aluminium-beams",
+        "slug": "a-1613-csm-aluminium-continuous-beam",
+        "guidance": (
+            "Use this to see how much a two-span box beam gains from strain hardening and from the shift of "
+            "moments, for research or an existing structure. For design to a code use A-4502. It is part of "
+            "the hosted service."
+        ),
+    },
     "mechanical/A-8004": {
         "group": "aluminium-fire",
         "slug": "a-8004-shanghai-aluminium-fire-material",

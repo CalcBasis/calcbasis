@@ -6639,6 +6639,18 @@ _PLANNED = (
         keywords=("aluminium column critical temperature Shanghai standard", "aluminum beam-column fire resistance China", "aluminium member buckling elevated temperature", "DG/TJ 08-2420 aluminium member fire check", "上海 铝合金结构防火 构件验算", "铝合金 高温 轴心受压 稳定系数", "铝合金 压弯构件 高温 临界温度",),
         related=("mechanical/A-8004", "mechanical/A-8106", "mechanical/A-4005", "mechanical/A-8206",),
     ),
+    PlannedCalculation(
+        id="mechanical/A-1613",
+        name="Two-span aluminium box beam by the continuous strength method (CSM)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Load that a two-span beam of aluminium box section carries when strain hardening and the shift of moments between support and span are used, with the strain that local buckling allows."
+        ),
+        methods=("Su, Young and Gardner 2016, continuous strength method",),
+        keywords=("continuous strength method aluminium continuous beam", "CSM aluminum two-span beam collapse load", "moment redistribution aluminium hollow section strain hardening", "铝合金 连续强度法 连续梁", "铝合金 两跨梁 弯矩重分布", "铝合金方管 连续梁 应变硬化 极限荷载",),
+        related=("mechanical/G-7406", "mechanical/A-4502", "mechanical/G-7108",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

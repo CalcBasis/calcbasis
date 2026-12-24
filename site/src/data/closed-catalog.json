@@ -299802,6 +299802,531 @@
           }
         }
       ]
+    },
+    {
+      "id": "mechanical/A-1613",
+      "name": "Two-span aluminium box beam by the continuous strength method (CSM)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Load that a two-span beam of aluminium box section carries when strain hardening and the shift of moments between support and span are used, with the strain that local buckling allows.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "outer_length",
+          "description": "Distance from the outer support to the load, the same in both spans.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_1"
+        },
+        {
+          "name": "inner_length",
+          "description": "Distance from the load to the middle support.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_2"
+        },
+        {
+          "name": "proof_strength",
+          "description": "0.2 % proof strength.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "tensile_strength",
+          "description": "Tensile strength.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_u",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_u"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "local_buckling_stress",
+          "description": "Elastic local buckling stress of the whole section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "σ_cr",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_{\\mathrm{cr}}"
+        },
+        {
+          "name": "elastic_modulus_section",
+          "description": "Elastic section modulus.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_el",
+          "unit": "mm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^3"
+          },
+          "symbol_latex": "W_{\\mathrm{el}}"
+        },
+        {
+          "name": "plastic_modulus_section",
+          "description": "Plastic section modulus.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_pl",
+          "unit": "mm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^3"
+          },
+          "symbol_latex": "W_{\\mathrm{pl}}"
+        },
+        {
+          "name": "gamma_m0",
+          "description": "Partial factor. Eurocode 9 recommends 1.1.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "γ_M",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_M"
+        },
+        {
+          "name": "force",
+          "description": "Design load in each span.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_Ed",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "F_{\\mathrm{Ed}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "load_per_span",
+          "description": "Load in each span that the beam carries.",
+          "unit": "kN",
+          "symbol": "F_csm",
+          "symbol_latex": "F_{\\mathrm{csm}}"
+        },
+        {
+          "name": "utilization",
+          "description": "Load over the load that the beam carries.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "support_moment",
+          "description": "Moment at the middle support.",
+          "unit": "kN*m",
+          "symbol": "M_1",
+          "symbol_latex": "M_{1}"
+        },
+        {
+          "name": "field_moment",
+          "description": "Moment under each load.",
+          "unit": "kN*m",
+          "symbol": "M_2",
+          "symbol_latex": "M_{2}"
+        },
+        {
+          "name": "gain",
+          "description": "Load over that of plain plastic design with W_pl·f_y.",
+          "unit": "1",
+          "symbol": "k_c",
+          "symbol_latex": "k_c"
+        },
+        {
+          "name": "strain_ratio",
+          "description": "Strain that the section stands, in yield strains.",
+          "unit": "1",
+          "symbol": "e_csm",
+          "symbol_latex": "e_{\\mathrm{csm}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "support_strain",
+          "description": "Strain at the middle support, in yield strains.",
+          "unit": "1",
+          "symbol": "e_1",
+          "symbol_latex": "e_1"
+        },
+        {
+          "name": "field_strain",
+          "description": "Strain under the load, in yield strains.",
+          "unit": "1",
+          "symbol": "e_2",
+          "symbol_latex": "e_2"
+        },
+        {
+          "name": "slenderness",
+          "description": "Slenderness of the section.",
+          "unit": "1",
+          "symbol": "λ_p",
+          "symbol_latex": "\\lambda_p"
+        },
+        {
+          "name": "hardening_modulus",
+          "description": "Slope of the hardening line.",
+          "unit": "MPa",
+          "symbol": "E_sh",
+          "symbol_latex": "E_{\\mathrm{sh}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "λ_p = √(f_y/σ_cr), ε_y = f_y/E, ε_u = 0.13·(1 − f_y/f_u) + 0.059",
+          "latex": "\\lambda_p = \\sqrt{f_y / \\sigma_{cr}}, \\quad \\varepsilon_y = f_y / E, \\quad \\varepsilon_u = 0.13 (1 - f_y / f_u) + 0.059"
+        },
+        {
+          "text": "e_csm = min(0.25/λ_p^3.6, 15, 0.5·ε_u/ε_y) for λ_p ≤ 0.68",
+          "latex": "e_{csm} = \\min \\left( \\frac{0.25}{\\lambda_p^{3.6}}, 15, \\frac{0.5 \\varepsilon_u}{\\varepsilon_y} \\right), \\quad \\lambda_p \\le 0.68"
+        },
+        {
+          "text": "e_csm = (1 − 0.222/λ_p^1.05)/λ_p^1.05 for λ_p > 0.68",
+          "latex": "e_{csm} = \\frac{1 - 0.222 / \\lambda_p^{1.05}}{\\lambda_p^{1.05}}, \\quad \\lambda_p > 0.68"
+        },
+        {
+          "text": "E_sh = (f_u − f_y)/(0.5·ε_u − ε_y)",
+          "latex": "E_{sh} = \\frac{f_u - f_y}{0.5 \\varepsilon_u - \\varepsilon_y}"
+        },
+        {
+          "text": "θ_1 = 2/L_2, θ_2 = 1/L_1 + 1/L_2, e_i = e_csm·θ_i/max(θ_1, θ_2)",
+          "latex": "\\theta_1 = \\frac{2}{L_2}, \\quad \\theta_2 = \\frac{1}{L_1} + \\frac{1}{L_2}, \\quad e_i = e_{csm} \\frac{\\theta_i}{\\max(\\theta_1, \\theta_2)}"
+        },
+        {
+          "text": "M_i = W_pl·f_y/γ_M·[1 + (E_sh/E)·(W_el/W_pl)·(e_i − 1) − (1 − W_el/W_pl)/e_i²] for e_i > 1",
+          "latex": "M_i = \\frac{W_{pl} f_y}{\\gamma_M} \\left[ 1 + \\frac{E_{sh}}{E} \\frac{W_{el}}{W_{pl}} (e_i - 1) - \\left( 1 - \\frac{W_{el}}{W_{pl}} \\right) \\frac{1}{e_i^2} \\right], \\quad e_i > 1"
+        },
+        {
+          "text": "M_i = e_i·W_el·f_y/γ_M for e_i ≤ 1",
+          "latex": "M_i = e_i \\frac{W_{el} f_y}{\\gamma_M}, \\quad e_i \\le 1"
+        },
+        {
+          "text": "F_csm = (θ_1·M_1 + 2·θ_2·M_2)/2 for e_csm ≥ 3.6",
+          "latex": "F_{csm} = \\frac{\\theta_1 M_1 + 2 \\theta_2 M_2}{2}, \\quad e_{csm} \\ge 3.6"
+        },
+        {
+          "text": "F_csm = M_csm/max(m_1, m_2) for e_csm < 3.6 (elastic moments m_i for a load of 1)",
+          "latex": "F_{csm} = \\frac{M_{csm}}{\\max(m_1, m_2)}, \\quad e_{csm} < 3.6"
+        }
+      ],
+      "assumptions": [
+        "Two equal spans, the same section throughout, one load in each span, mirrored about the middle support.",
+        "Square or rectangular hollow section. The compression flange does not buckle sideways.",
+        "The buckling stress is that of the whole section, with the help that the walls give each other."
+      ],
+      "limitations": [
+        "It is a research method, not a code. Check that your client accepts it. Eurocode 9, annex H, is in A-4502.",
+        "For beams over several supports the authors found needed partial factors of 1.23 to 1.45 against EN 1990.",
+        "No welds at the hinges: the soft zone would take the strain.",
+        "Shear and web crippling at the loads and supports are separate checks.",
+        "For the strength of one cross-section use G-7406."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "The continuous strength method for the design of aluminium alloy structural elements, Engineering Structures 122 (2016) 338-348 (M.-N. Su, B. Young, L. Gardner)",
+          "license_status": "method_cited",
+          "publisher": "Elsevier; accepted manuscript at the University of Manchester",
+          "section": "Equations (1), (6), (7), (10), (11), (14) to (18); example 2",
+          "url": "https://pure.manchester.ac.uk/ws/files/64867474/AAM_version.pdf",
+          "note": "Method cited; text not reproduced. Read on 2026-12-24."
+        }
+      ],
+      "related": [
+        "mechanical/G-7406",
+        "mechanical/A-4502",
+        "mechanical/G-7108"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 4,
+          "hand_calculation": 4,
+          "published": 1,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "continuous strength method aluminium continuous beam",
+        "CSM aluminum two-span beam collapse load",
+        "moment redistribution aluminium hollow section strain hardening",
+        "铝合金 连续强度法 连续梁",
+        "铝合金 两跨梁 弯矩重分布",
+        "铝合金方管 连续梁 应变硬化 极限荷载"
+      ],
+      "group": "aluminium-beams",
+      "slug": "a-1613-csm-aluminium-continuous-beam",
+      "guidance": "Use this to see how much a two-span box beam gains from strain hardening and from the shift of moments, for research or an existing structure. For design to a code use A-4502. It is part of the hosted service.",
+      "updated": "2026-12-24T16:47:19+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "ca58f84dacbb13a8",
+      "featured_case": "A-1613-P1",
+      "featured_cases": [
+        {
+          "id": "A-1613-P1",
+          "title": "Example 2: box 54.9 × 69.9 × 4.09 mm, 6061-T6",
+          "kind": "published",
+          "source": "Su, Young and Gardner 2016, example 2 of the paper: 9.22 yield strains at the support and 6.92 under the load, moments 6.234 and 6.115 kN·m, 2F = 114.9 kN, all factors 1. The paper rounds in between.",
+          "inputs": {
+            "outer_length": {
+              "value": 536.0,
+              "unit": "mm"
+            },
+            "inner_length": {
+              "value": 268.0,
+              "unit": "mm"
+            },
+            "proof_strength": {
+              "value": 261.0,
+              "unit": "MPa"
+            },
+            "tensile_strength": {
+              "value": 282.0,
+              "unit": "MPa"
+            },
+            "elastic_modulus": {
+              "value": 70000.0,
+              "unit": "MPa"
+            },
+            "local_buckling_stress": {
+              "value": 2131.0,
+              "unit": "MPa"
+            },
+            "elastic_modulus_section": {
+              "value": 18441.0,
+              "unit": "mm^3"
+            },
+            "plastic_modulus_section": {
+              "value": 22471.0,
+              "unit": "mm^3"
+            },
+            "gamma_m0": {
+              "value": 1.0,
+              "unit": "1"
+            }
+          },
+          "expect": {
+            "warnings": [
+              "check_deflection"
+            ],
+            "results": {
+              "strain_ratio": {
+                "value": 9.22,
+                "unit": "1",
+                "rel_tol": 0.012
+              },
+              "support_strain": {
+                "value": 9.22,
+                "unit": "1",
+                "rel_tol": 0.012
+              },
+              "field_strain": {
+                "value": 6.92,
+                "unit": "1",
+                "rel_tol": 0.012
+              },
+              "support_moment": {
+                "value": 6.234,
+                "unit": "kN*m",
+                "rel_tol": 0.012
+              },
+              "field_moment": {
+                "value": 6.115,
+                "unit": "kN*m",
+                "rel_tol": 0.012
+              },
+              "load_per_span": {
+                "value": 57.45,
+                "unit": "kN",
+                "rel_tol": 0.012
+              },
+              "slenderness": {
+                "value": 0.35,
+                "unit": "1",
+                "rel_tol": 0.012
+              },
+              "hardening_modulus": {
+                "value": 693.1,
+                "unit": "MPa",
+                "rel_tol": 0.012
+              }
+            }
+          }
+        },
+        {
+          "id": "A-1613-H1",
+          "title": "Partial factor and a load",
+          "kind": "hand_calculation",
+          "source": "The section of example 2 with γ_M = 1.1 and 40 kN in each span: the resistance falls by 1.1.",
+          "inputs": {
+            "outer_length": {
+              "value": 536.0,
+              "unit": "mm"
+            },
+            "inner_length": {
+              "value": 268.0,
+              "unit": "mm"
+            },
+            "proof_strength": {
+              "value": 261.0,
+              "unit": "MPa"
+            },
+            "tensile_strength": {
+              "value": 282.0,
+              "unit": "MPa"
+            },
+            "elastic_modulus": {
+              "value": 70000.0,
+              "unit": "MPa"
+            },
+            "local_buckling_stress": {
+              "value": 2131.0,
+              "unit": "MPa"
+            },
+            "elastic_modulus_section": {
+              "value": 18441.0,
+              "unit": "mm^3"
+            },
+            "plastic_modulus_section": {
+              "value": 22471.0,
+              "unit": "mm^3"
+            },
+            "gamma_m0": {
+              "value": 1.1,
+              "unit": "1"
+            },
+            "force": {
+              "value": 40.0,
+              "unit": "kN"
+            }
+          },
+          "expect": {
+            "warnings": [
+              "check_deflection"
+            ],
+            "results": {
+              "load_per_span": {
+                "value": 52.31378,
+                "unit": "kN",
+                "rel_tol": 1e-06
+              },
+              "support_moment": {
+                "value": 5.67253825,
+                "unit": "kN*m",
+                "rel_tol": 1e-06
+              },
+              "field_moment": {
+                "value": 5.56503653,
+                "unit": "kN*m",
+                "rel_tol": 1e-06
+              },
+              "gain": {
+                "value": 1.05181816,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "strain_ratio": {
+                "value": 9.21007581,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "support_strain": {
+                "value": 9.21007581,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "field_strain": {
+                "value": 6.90755686,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "slenderness": {
+                "value": 0.349968156,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "hardening_modulus": {
+                "value": 686.008758,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "utilization": {
+                "value": 0.764616894,
+                "unit": "1",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
     }
   ]
 }
