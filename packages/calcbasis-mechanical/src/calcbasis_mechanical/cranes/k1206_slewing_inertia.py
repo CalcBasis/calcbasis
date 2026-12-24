@@ -48,7 +48,7 @@ register(
             "reduced mass at jib head",
             "tangential force jib head",
             "起重机 回转 转动惯量",
-            "回转 惯性力矩",
+            "塔吊 回转启动 回转力矩",
             "臂端 切向力 等效质量",
         ),
         inputs=(
