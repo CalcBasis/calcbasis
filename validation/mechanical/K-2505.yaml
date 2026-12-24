@@ -1,0 +1,278 @@
+calculation: mechanical/K-2505
+cases:
+- id: K-2505-V1
+  title: Bridge crane with 20 t on four rope parts
+  kind: cross_check
+  source: k_g = 48·2·10⁸·0.01/20³ = 12 000 kN/m, k_r = 4·10⁸·0.0002/8 = 10 000 kN/m, m_1 = 6.8 + 3.2 = 10 t. Frequencies
+    from the eigenvalues of the two by two system.
+  inputs:
+    span:
+      value: 20.0
+      unit: m
+    inertia:
+      value: 1000000.0
+      unit: cm**4
+    elastic_modulus:
+      value: 200.0
+      unit: GPa
+    girder_mass:
+      value: 14.0
+      unit: t
+    trolley_mass:
+      value: 3.2
+      unit: t
+    load_mass:
+      value: 20.0
+      unit: t
+    rope_parts:
+      value: 4.0
+      unit: '1'
+    rope_area:
+      value: 200.0
+      unit: mm**2
+    rope_modulus:
+      value: 100.0
+      unit: GPa
+    rope_length:
+      value: 8.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      girder_stiffness:
+        value: 12000.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      rope_stiffness:
+        value: 10000.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      moving_mass:
+        value: 10.0
+        unit: t
+        rel_tol: 1.0e-06
+      frequency:
+        value: 2.48777443
+        unit: Hz
+        rel_tol: 1.0e-06
+      second_frequency:
+        value: 7.88687374
+        unit: Hz
+        rel_tol: 1.0e-06
+      empty_frequency:
+        value: 5.51328895
+        unit: Hz
+        rel_tol: 1.0e-06
+- id: K-2505-V2
+  title: Deflections
+  kind: hand_calculation
+  source: '23.2 t·g on 12 000 kN/m, and 20 t·g on both springs in line: 1/12 000 + 1/10 000.'
+  inputs:
+    span:
+      value: 20.0
+      unit: m
+    inertia:
+      value: 1000000.0
+      unit: cm**4
+    elastic_modulus:
+      value: 200.0
+      unit: GPa
+    girder_mass:
+      value: 14.0
+      unit: t
+    trolley_mass:
+      value: 3.2
+      unit: t
+    load_mass:
+      value: 20.0
+      unit: t
+    rope_parts:
+      value: 4.0
+      unit: '1'
+    rope_area:
+      value: 200.0
+      unit: mm**2
+    rope_modulus:
+      value: 100.0
+      unit: GPa
+    rope_length:
+      value: 8.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      girder_deflection:
+        value: 18.9595233
+        unit: mm
+        rel_tol: 1.0e-06
+      load_deflection:
+        value: 35.9577167
+        unit: mm
+        rel_tol: 1.0e-06
+- id: K-2505-B1
+  title: Almost no load
+  kind: boundary
+  source: Without load the lower frequency is that of the girder with the trolley.
+  inputs:
+    span:
+      value: 20.0
+      unit: m
+    inertia:
+      value: 1000000.0
+      unit: cm**4
+    elastic_modulus:
+      value: 200.0
+      unit: GPa
+    girder_mass:
+      value: 14.0
+      unit: t
+    trolley_mass:
+      value: 3.2
+      unit: t
+    load_mass:
+      value: 1.0e-07
+      unit: t
+    rope_parts:
+      value: 4.0
+      unit: '1'
+    rope_area:
+      value: 200.0
+      unit: mm**2
+    rope_modulus:
+      value: 100.0
+      unit: GPa
+    rope_length:
+      value: 8.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      frequency:
+        value: 5.51328895
+        unit: Hz
+        rel_tol: 1.0e-06
+- id: K-2505-V3
+  title: Very stiff ropes
+  kind: hand_calculation
+  source: 'Load and girder then move as one mass of 30 t: f = √(12 000/30)/(2π) = 20/(2π).'
+  inputs:
+    span:
+      value: 20.0
+      unit: m
+    inertia:
+      value: 1000000.0
+      unit: cm**4
+    elastic_modulus:
+      value: 200.0
+      unit: GPa
+    girder_mass:
+      value: 14.0
+      unit: t
+    trolley_mass:
+      value: 3.2
+      unit: t
+    load_mass:
+      value: 20.0
+      unit: t
+    rope_parts:
+      value: 4.0
+      unit: '1'
+    rope_area:
+      value: 200.0
+      unit: mm**2
+    rope_modulus:
+      value: 100000000.0
+      unit: GPa
+    rope_length:
+      value: 8.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      frequency:
+        value: 3.18309886
+        unit: Hz
+        rel_tol: 1.0e-05
+- id: K-2505-V4
+  title: Girder with spread mass
+  kind: cross_check
+  source: Beam model with 20 elements and spread mass in the script of this page. The two mass model comes within
+    0.5 %.
+  inputs:
+    span:
+      value: 20.0
+      unit: m
+    inertia:
+      value: 1000000.0
+      unit: cm**4
+    elastic_modulus:
+      value: 200.0
+      unit: GPa
+    girder_mass:
+      value: 14.0
+      unit: t
+    trolley_mass:
+      value: 3.2
+      unit: t
+    load_mass:
+      value: 20.0
+      unit: t
+    rope_parts:
+      value: 4.0
+      unit: '1'
+    rope_area:
+      value: 200.0
+      unit: mm**2
+    rope_modulus:
+      value: 100.0
+      unit: GPa
+    rope_length:
+      value: 8.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      frequency:
+        value: 2.48757929
+        unit: Hz
+        rel_tol: 0.005
+      second_frequency:
+        value: 7.8388911
+        unit: Hz
+        rel_tol: 0.02
+- id: K-2505-R1
+  title: No span
+  kind: reject
+  source: A girder needs a span.
+  inputs:
+    span:
+      value: 0.0
+      unit: m
+    inertia:
+      value: 1000000.0
+      unit: cm**4
+    elastic_modulus:
+      value: 200.0
+      unit: GPa
+    girder_mass:
+      value: 14.0
+      unit: t
+    trolley_mass:
+      value: 3.2
+      unit: t
+    load_mass:
+      value: 20.0
+      unit: t
+    rope_parts:
+      value: 4.0
+      unit: '1'
+    rope_area:
+      value: 200.0
+      unit: mm**2
+    rope_modulus:
+      value: 100.0
+      unit: GPa
+    rope_length:
+      value: 8.0
+      unit: m
+  expect_error: out_of_scope

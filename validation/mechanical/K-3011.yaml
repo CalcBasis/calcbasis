@@ -1,0 +1,378 @@
+calculation: mechanical/K-3011
+cases:
+- id: K-3011-V1
+  title: Rail over the thicker web
+  kind: cross_check
+  source: Box cut into 20 000 strips, with the shear flow from the balance of each strip, in the script of this
+    page.
+  inputs:
+    shear_force:
+      value: 300.0
+      unit: kN
+    web_distance:
+      value: 600.0
+      unit: mm
+    height:
+      value: 1200.0
+      unit: mm
+    flange_width:
+      value: 700.0
+      unit: mm
+    flange_thickness:
+      value: 12.0
+      unit: mm
+    rail_web:
+      value: 10.0
+      unit: mm
+    other_web:
+      value: 6.0
+      unit: mm
+    shear_modulus:
+      value: 80.0
+      unit: GPa
+  expect:
+    no_warnings: true
+    results:
+      shear_center:
+        value: 196.55172
+        unit: mm
+        rel_tol: 0.001
+      torque:
+        value: 58.9655161
+        unit: kN*m
+        rel_tol: 0.001
+      rail_web_force:
+        value: 230.17241
+        unit: kN
+        rel_tol: 0.001
+      other_web_force:
+        value: 69.8275852
+        unit: kN
+        rel_tol: 0.001
+      rail_web_stress:
+        value: 21.336206
+        unit: MPa
+        rel_tol: 0.001
+      other_web_stress:
+        value: 11.8534476
+        unit: MPa
+        rel_tol: 0.001
+      flange_stress:
+        value: 11.3138469
+        unit: MPa
+        rel_tol: 0.001
+      torsion_constant:
+        value: 493714.286
+        unit: cm**4
+        rel_tol: 0.001
+- id: K-3011-V2
+  title: Equal webs, rail in the middle
+  kind: hand_calculation
+  source: No torsion, half the force in each web. I = 7.488·10⁹ mm⁴, Q = 12·600·300 + 8·1200²/8 mm³, τ = V·Q/(I·t).
+  inputs:
+    shear_force:
+      value: 300.0
+      unit: kN
+    web_distance:
+      value: 600.0
+      unit: mm
+    height:
+      value: 1200.0
+      unit: mm
+    flange_width:
+      value: 600.0
+      unit: mm
+    flange_thickness:
+      value: 12.0
+      unit: mm
+    rail_web:
+      value: 8.0
+      unit: mm
+    other_web:
+      value: 8.0
+      unit: mm
+    shear_modulus:
+      value: 80.0
+      unit: GPa
+    rail_offset:
+      value: 300.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      shear_center:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      torque:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      rail_web_force:
+        value: 150.0
+        unit: kN
+        rel_tol: 1.0e-06
+      other_web_force:
+        value: 150.0
+        unit: kN
+        rel_tol: 1.0e-06
+      rail_web_stress:
+        value: 18.0288462
+        unit: MPa
+        rel_tol: 1.0e-06
+      other_web_stress:
+        value: 18.0288462
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-3011-V3
+  title: Equal webs, rail over one web
+  kind: hand_calculation
+  source: T = 300·0.3 = 90 kN·m, q_T = 90·10⁶/(2·600·1200) = 62.5 N/mm, so 75 kN move from one web to the other.
+    I_t = 4·720 000²/(2·150 + 2·50).
+  inputs:
+    shear_force:
+      value: 300.0
+      unit: kN
+    web_distance:
+      value: 600.0
+      unit: mm
+    height:
+      value: 1200.0
+      unit: mm
+    flange_width:
+      value: 600.0
+      unit: mm
+    flange_thickness:
+      value: 12.0
+      unit: mm
+    rail_web:
+      value: 8.0
+      unit: mm
+    other_web:
+      value: 8.0
+      unit: mm
+    shear_modulus:
+      value: 80.0
+      unit: GPa
+  expect:
+    no_warnings: true
+    results:
+      torque:
+        value: 90.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      torsion_flow:
+        value: 62.5
+        unit: N/mm
+        rel_tol: 1.0e-06
+      rail_web_force:
+        value: 225.0
+        unit: kN
+        rel_tol: 1.0e-06
+      other_web_force:
+        value: 75.0
+        unit: kN
+        rel_tol: 1.0e-06
+      torsion_constant:
+        value: 518400.0
+        unit: cm**4
+        rel_tol: 1.0e-06
+      twist_rate:
+        value: 0.217013889
+        unit: mrad/m
+        rel_tol: 1.0e-06
+- id: K-3011-V4
+  title: Rail outside the box, with side force
+  kind: cross_check
+  source: Box cut into 20 000 strips, with the shear flow from the balance of each strip, in the script of this
+    page.
+  inputs:
+    shear_force:
+      value: 420.0
+      unit: kN
+    web_distance:
+      value: 900.0
+      unit: mm
+    height:
+      value: 1500.0
+      unit: mm
+    flange_width:
+      value: 1100.0
+      unit: mm
+    flange_thickness:
+      value: 14.0
+      unit: mm
+    rail_web:
+      value: 12.0
+      unit: mm
+    other_web:
+      value: 8.0
+      unit: mm
+    shear_modulus:
+      value: 80.0
+      unit: GPa
+    rail_offset:
+      value: -80.0
+      unit: mm
+    side_force:
+      value: -30.0
+      unit: kN
+    side_height:
+      value: 820.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      shear_center:
+        value: 331.668249
+        unit: mm
+        rel_tol: 0.001
+      torque:
+        value: 148.300665
+        unit: kN*m
+        rel_tol: 0.001
+      rail_web_force:
+        value: 325.147054
+        unit: kN
+        rel_tol: 0.001
+      other_web_force:
+        value: 94.8529399
+        unit: kN
+        rel_tol: 0.001
+      rail_web_stress:
+        value: 19.779411
+        unit: MPa
+        rel_tol: 0.001
+      other_web_stress:
+        value: 9.6200975
+        unit: MPa
+        rel_tol: 0.001
+      flange_stress:
+        value: 11.1686957
+        unit: MPa
+        rel_tol: 0.001
+      torsion_constant:
+        value: 1652793.52
+        unit: cm**4
+        rel_tol: 0.001
+- id: K-3011-V5
+  title: Allowable stress
+  kind: hand_calculation
+  source: 'Same box as V3: τ_1 = (300 000·Q/I + 62.5)/8.'
+  inputs:
+    shear_force:
+      value: 300.0
+      unit: kN
+    web_distance:
+      value: 600.0
+      unit: mm
+    height:
+      value: 1200.0
+      unit: mm
+    flange_width:
+      value: 600.0
+      unit: mm
+    flange_thickness:
+      value: 12.0
+      unit: mm
+    rail_web:
+      value: 8.0
+      unit: mm
+    other_web:
+      value: 8.0
+      unit: mm
+    shear_modulus:
+      value: 80.0
+      unit: GPa
+    allowable_shear:
+      value: 15.0
+      unit: MPa
+  expect:
+    warnings:
+    - shear_too_high
+    results:
+      rail_web_stress:
+        value: 25.8413462
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 172.275641
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-3011-B1
+  title: Rail at the shear center
+  kind: boundary
+  source: The box does not twist.
+  inputs:
+    shear_force:
+      value: 300.0
+      unit: kN
+    web_distance:
+      value: 600.0
+      unit: mm
+    height:
+      value: 1200.0
+      unit: mm
+    flange_width:
+      value: 700.0
+      unit: mm
+    flange_thickness:
+      value: 12.0
+      unit: mm
+    rail_web:
+      value: 7.0
+      unit: mm
+    other_web:
+      value: 7.0
+      unit: mm
+    shear_modulus:
+      value: 80.0
+      unit: GPa
+    rail_offset:
+      value: 300.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      torque:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      torsion_flow:
+        value: 0.0
+        unit: N/mm
+        abs_tol: 1.0e-09
+      rail_web_force:
+        value: 150.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-3011-R1
+  title: Flange narrower than the box
+  kind: reject
+  source: The flange must reach both webs.
+  inputs:
+    shear_force:
+      value: 300.0
+      unit: kN
+    web_distance:
+      value: 600.0
+      unit: mm
+    height:
+      value: 1200.0
+      unit: mm
+    flange_width:
+      value: 500.0
+      unit: mm
+    flange_thickness:
+      value: 12.0
+      unit: mm
+    rail_web:
+      value: 10.0
+      unit: mm
+    other_web:
+      value: 6.0
+      unit: mm
+    shear_modulus:
+      value: 80.0
+      unit: GPa
+  expect_error: invalid_value
