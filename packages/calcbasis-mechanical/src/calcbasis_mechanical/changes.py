@@ -1761,6 +1761,9 @@ CATALOG_CHANGES = {
     "mechanical/K-1110": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
     ],
+    "mechanical/K-1111": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 589},
+    ],
     "mechanical/K-1201": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 541},
     ],
@@ -1863,6 +1866,9 @@ CATALOG_CHANGES = {
     ],
     "mechanical/K-2501": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 529},
+    ],
+    "mechanical/K-2503": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 589},
     ],
     "mechanical/K-2505": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 553},
@@ -2008,6 +2014,9 @@ CATALOG_CHANGES = {
     "mechanical/K-4208": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
     ],
+    "mechanical/K-4209": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 589},
+    ],
     "mechanical/K-4301": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 553},
     ],
@@ -2116,6 +2125,9 @@ CATALOG_CHANGES = {
     "mechanical/K-6008": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 553},
     ],
+    "mechanical/K-6009": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 589},
+    ],
     "mechanical/K-6010": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
     ],
@@ -2170,8 +2182,14 @@ CATALOG_CHANGES = {
     "mechanical/K-6310": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 576},
     ],
+    "mechanical/K-6312": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 589},
+    ],
     "mechanical/K-6313": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
+    ],
+    "mechanical/K-6317": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 589},
     ],
     "mechanical/K-7001": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 556},

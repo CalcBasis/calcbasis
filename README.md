@@ -220,18 +220,18 @@ floating roof tanks, true vapour pressure and tank temperatures to AP-42 (June 2
 </details>
 
 <details>
-<summary><b>🪝 Cranes</b> · 178 open, more being added</summary>
+<summary><b>🪝 Cranes</b> · 184 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Crane duty and loads](https://calcbasis.com/calculations/mechanical/crane-loads/) | 28 |
+| [Crane duty and loads](https://calcbasis.com/calculations/mechanical/crane-loads/) | 29 |
 | [Crane strength and buckling](https://calcbasis.com/calculations/mechanical/crane-members/) | 22 |
-| [Crane girders and wheel loads](https://calcbasis.com/calculations/mechanical/crane-girders/) | 35 |
-| [Booms, jibs and ropes of cranes](https://calcbasis.com/calculations/mechanical/crane-booms/) | 37 |
+| [Crane girders and wheel loads](https://calcbasis.com/calculations/mechanical/crane-girders/) | 37 |
+| [Booms, jibs and ropes of cranes](https://calcbasis.com/calculations/mechanical/crane-booms/) | 39 |
 | [Tower crane masts and ties](https://calcbasis.com/calculations/mechanical/crane-towers/) | 23 |
-| [Crane stability and supports](https://calcbasis.com/calculations/mechanical/crane-stability/) | 33 |
+| [Crane stability and supports](https://calcbasis.com/calculations/mechanical/crane-stability/) | 34 |
 
 Group of a crane from its loads and lifts (ISO 4301-1), side forces from skewing, buffers and end stops, wind in service on
 the crane, its hook load, girders, frames and lattice towers with shielding (ISO 4302), wheel loads of bridge cranes,
@@ -277,6 +277,8 @@ Side forces of each wheel in skewing, gusts over the height (EN 13000), strength
 semi-gantry frames, overall buckling of lattice masts, rail skates, and strain gauge tests of booms (SAE J1063).
 Factors for drives, load tests and buffers (ISO 8686-1), the joint of girder and end carriage, mast chords between nodes,
 tie rods of tower cranes and their anchors at the building.
+Loads that fall into a slack rope, girder camber from cutting to full load, level luffing with a guide pulley,
+track frames of crawler cranes, trolleys on the four girders of ladle cranes and guyed lifting towers.
 
 </details>
 
