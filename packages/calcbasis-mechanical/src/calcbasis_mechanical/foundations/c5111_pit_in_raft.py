@@ -81,6 +81,8 @@ register(
         version="1.0.0",
         summary="Bottom slab of a pit in a raft: punching and shear from the soil and water pressure, moments and bars, the sloped sides with the length of their bars, and the distance that a column must keep from the pit.",
         keywords=(
+            "电梯基坑底板",
+            "bottom of a lift pit",
             "lift pit",
             "elevator pit",
             "sump",

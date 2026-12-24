@@ -86,6 +86,8 @@ register(
         version="1.0.0",
         summary="Bond on the sides of a grouted anchor pocket, the ties around it, the upright bars that take over the pull, and the hairpins and the bearing stress at the pocket of a shear key, from statics.",
         keywords=(
+            "预留螺栓孔四周 钢筋",
+            "bars around a grouted hole for an anchor bolt",
             "anchor pocket",
             "bolt box",
             "grouted pocket",

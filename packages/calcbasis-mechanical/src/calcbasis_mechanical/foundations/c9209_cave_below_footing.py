@@ -86,6 +86,8 @@ register(
         version="1.0.0",
         summary="Rules of GB 50007, 6.6, when a cave below a footing may be left out of account, the roof of the cave as a rock beam, and the support length of a beam that spans the hole.",
         keywords=(
+            "房子下面有溶洞",
+            "build a house above a cave",
             "karst",
             "cave",
             "cavity",

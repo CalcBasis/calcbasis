@@ -187,6 +187,8 @@ register(
         version="1.0.0",
         summary="Ultimate load of one round pile from static formulas: alpha and beta method for driven piles (FHWA GEC 12), drilled shafts (FHWA), bored piles to IS 2911, and JGJ 94 with the values of the soil report.",
         keywords=(
+            "不同公式算的单桩承载力不一样",
+            "why do pile formulas give different answers",
             "pile capacity",
             "single pile",
             "comparison",

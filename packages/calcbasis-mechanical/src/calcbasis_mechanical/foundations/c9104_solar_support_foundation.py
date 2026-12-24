@@ -95,6 +95,8 @@ register(
         version="1.0.0",
         summary="Short pile or strip and block footing below the post of a ground-mounted solar array: pull of the wind against friction and weight, sliding and tipping, from statics and JGJ 94 for the pile.",
         keywords=(
+            "大风 光伏板 拔起来",
+            "wind pulls solar panels out of the ground",
             "solar panel foundation",
             "photovoltaic support",
             "PV rack",

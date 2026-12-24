@@ -1539,6 +1539,21 @@ FOUNDATIONS = {
             r"K_d = 0.8, 2.0, 3.6, 5.0 \text{ at } \frac{D_f}{R} = 0, 1, 4, 10, \quad R = \sqrt{\frac{B_f L_f}{\pi}}",
         ],
     },
+    "mechanical/C-2307": {
+        "group": "foundation-bearing",
+        "slug": "c-2307-bearing-methods-compared",
+        "featured_case": "C-2307-V1",
+        "guidance": (
+            "Use this to see how much the answer changes with the method. Five methods look at the same "
+            "footing on the same soil. The result gives the safe pressure of each and how far they are apart."
+        ),
+        "formulas_latex": [
+            r"q_a = \frac{q_u - q_0}{F_S} + q_0,\quad q_0 = \gamma\,D",
+            r"q_u = c\,N_c\,s_c\,d_c + q_0\,N_q\,s_q\,d_q + 0.5\,\gamma\,B\,N_\gamma\,s_\gamma\,d_\gamma",
+            r"f_a = M_b\,\gamma\,b + M_d\,\gamma\,D + M_c\,c \text{ (GB 50007)}",
+            r"r_q = \frac{q_{max}}{q_{min}}",
+        ],
+    },
     "mechanical/C-2401": {
         "group": "foundation-stability",
         "slug": "c-2401-footing-sliding",
@@ -2843,6 +2858,21 @@ FOUNDATIONS = {
             r"A_d = \max \left( \frac{N - N_b}{0.67 f_{yk}}, 0.005 c_1 c_2 \right)",
         ],
     },
+    "mechanical/C-4309": {
+        "group": "foundation-footings",
+        "slug": "c-4309-pad-codes-compared",
+        "featured_case": "C-4309-V1",
+        "guidance": (
+            "Use this to compare five codes for one footing. Each code has its own load factors and its own "
+            "rules for shear. The result gives the height and the bars that each code asks for."
+        ),
+        "formulas_latex": [
+            r"N = \gamma_G\,G_k + \gamma_Q\,Q_k",
+            r"(\gamma_G, \gamma_Q) = (1.3, 1.5),\ (1.35, 1.5),\ (1.4, 1.7),\ (1.5, 1.5),\ (1.4, 1.6)",
+            r"\eta_i = \max(\eta_{punching},\ \eta_{shear})",
+            r"\eta_i(h_i) = 100\,\%",
+        ],
+    },
     "mechanical/C-4401": {
         "group": "foundation-footings",
         "slug": "c-4401-two-column-footing",
@@ -3605,6 +3635,22 @@ FOUNDATIONS = {
             r"\delta_l = \frac{|s_t - s_p|}{l_p} \le 1 \text{ mm/m}",
         ],
     },
+    "mechanical/C-5111": {
+        "group": "foundation-rafts",
+        "slug": "c-5111-pit-in-raft",
+        "featured_case": "C-5111-V1",
+        "guidance": (
+            "Use this for a pit in a thick raft, for a lift or a pump. The bottom of the pit must hold the "
+            "soil and the water. The result gives its height, its bars and the slope of its sides."
+        ),
+        "formulas_latex": [
+            r"p = p_n + \gamma_{w1}\,\gamma_w\,t,\quad t = h_p + h - h_r",
+            r"p\,(l_1 - 2 h_0)(l_2 - 2 h_0) \le 0.7\,\beta_{hp}\,f_t\cdot 2\,(l_1 + l_2 - 2 h_0)\,h_0",
+            r"q_1 = \frac{p\,l_2^4}{l_1^4 + l_2^4},\quad q_2 = p - q_1",
+            r"M_i = \frac{q_i\,l_i^2}{8},\quad M_{ie} = \frac{q_i\,l_i^2}{12}",
+            r"l_s = \frac{t}{\sin\alpha},\quad l_b = l_s + 2\,l_a,\quad b_s = \frac{t}{\tan\alpha}",
+        ],
+    },
     "mechanical/C-5201": {
         "group": "foundation-rafts",
         "slug": "c-5201-box-foundation-size",
@@ -3832,6 +3878,22 @@ FOUNDATIONS = {
             r"K = \frac{G_c + G_s + G_r}{F_w} \ge K_s",
             r"\Delta G = \max(K_s F_w - G, 0)",
             r"h_{max} = \frac{G}{K_s \gamma_w A_b}, \quad q_b = \gamma_w h_w - \gamma_c t_b",
+        ],
+    },
+    "mechanical/C-5408": {
+        "group": "foundation-basements",
+        "slug": "c-5408-small-trench",
+        "featured_case": "C-5408-V1",
+        "guidance": (
+            "Use this for a small concrete trench in the ground for cables or pipes. The soil bends the walls "
+            "and the floor. The result gives the bars, and shows if the trench can float up in ground water."
+        ),
+        "formulas_latex": [
+            r"M_w = \frac{p_0\,H^2}{2} + \frac{K\,\gamma\,H^3}{6} + \frac{(1 - K)\,\gamma_w\,z_w^3}{6} - R_c\,H,\quad p_0 = K\,(q + \gamma\,h_0)",
+            r"R_c = \frac{3\,p_0\,H}{8} + \frac{K\,\gamma\,H^2}{10} + \frac{(1 - K)\,\gamma_w\,(5\,H\,z_w^4 - z_w^5)}{40\,H^3} \text{ (propped wall)}",
+            r"M_t = \frac{G_w + F_c}{b + 2\,t_w}\cdot\frac{(b + t_w)^2}{8},\quad M_n = M_t - M_w",
+            r"A = \frac{M}{0.9\,f_y\,(t - a_s)}",
+            r"F_f = \frac{G + G_c}{\gamma_w\,(b + 2\,t_w)\,h_w} \ge 1.05",
         ],
     },
     "mechanical/C-5409": {
@@ -4664,6 +4726,23 @@ FOUNDATIONS = {
             r"f_l = \frac{p_l}{3} + 3\,\text{t/m}^2 \text{ (moderately), Figure 3 (highly)},\quad f_s = \frac{\min(f_l,\ 0.05\,\sigma_{cs})}{F}",
             r"Q_b = \frac{9\,c_u\,A_p}{F},\quad f_s = \frac{0.9\,C_s}{F} \text{ (shear strength)}",
             r"\frac{l_s}{D} = 0,\ 1,\ 2,\ 3,\ 5,\ 7:\quad K_b = 0.8,\ 2.8,\ 3.6,\ 4.2,\ 4.9,\ 5.2",
+        ],
+    },
+    "mechanical/C-6408": {
+        "group": "foundation-piles",
+        "slug": "c-6408-pile-methods-compared",
+        "featured_case": "C-6408-V1",
+        "guidance": (
+            "Use this to compare several ways to find the strength of one pile. Each way comes from tests in "
+            "its own soils. The result gives each value and a safe load from the lowest."
+        ),
+        "formulas_latex": [
+            r"Q_u = Q_s + Q_p",
+            r"\text{driven: } Q_s = \pi\,d\sum(\alpha_i\,s_{ui} + \beta_i\,\sigma_{vi}')\,l_i,\quad Q_p = A\,(9\,s_u \text{ or } N_t\,\sigma_v')",
+            r"\text{drilled: } \alpha = 0.55,\quad 0.25 \le \beta = 1.5 - 0.135\sqrt{\frac{z}{0.3048\ \text{m}}} \le 1.2",
+            r"\text{IS 2911: } Q_p = A\,(9\,c \text{ or } 0.5\,d\,\gamma\,N_\gamma + \sigma_v'\,N_q)",
+            r"\text{JGJ 94: } Q_s = \pi\,d\sum q_{sik}\,l_i,\quad Q_p = A\,q_{pk}",
+            r"Q_{safe} = \frac{Q_{min}}{F_S}",
         ],
     },
     "mechanical/C-6501": {
@@ -6973,6 +7052,22 @@ FOUNDATIONS = {
             r"\beta_l = \sqrt{\frac{(L + 2 b_r) (B + 2 b_r)}{L B}}, \quad b_r = \min(c, L, B)",
         ],
     },
+    "mechanical/C-8709": {
+        "group": "foundation-anchor-bolts",
+        "slug": "c-8709-pocket-bars",
+        "featured_case": "C-8709-V1",
+        "guidance": (
+            "Use this for the bars around a hole that is left in the concrete for a bolt or a steel key. The "
+            "hole is filled with grout later. The result gives the ties, the upright bars and the hairpins."
+        ),
+        "formulas_latex": [
+            r"\text{square: } \tau_b = \frac{N}{4\,a\,h},\quad \text{round: } \tau_b = \frac{N}{\pi\,a\,h}",
+            r"\text{square: } T_1 = \frac{N\,\tan\theta}{8},\quad \text{round: } T_1 = \frac{N\,\tan\theta}{2\pi},\quad A_t = \frac{T_1}{f_y}",
+            r"A_v = \frac{N}{f_y}",
+            r"\sigma_k = \frac{V}{b_k\,(h_k - t_g)},\quad M_k = V\left(t_g + \frac{h_k - t_g}{2}\right)",
+            r"T_h = V\left(1 + \frac{e}{z}\right),\quad e = d_h - \frac{h_k - t_g}{2} \ge 0,\quad A_h = \frac{T_h}{f_y}",
+        ],
+    },
     "mechanical/C-9002": {
         "group": "foundation-footings",
         "slug": "c-9002-tower-leg-piers",
@@ -7043,6 +7138,24 @@ FOUNDATIONS = {
             r"K_1 = \frac{K_\varphi}{2},\quad K_2 = 2\,K_\varphi",
         ],
     },
+    "mechanical/C-9008": {
+        "group": "foundation-footings",
+        "slug": "c-9008-tower-ring-footing",
+        "featured_case": "C-9008-V1",
+        "guidance": (
+            "Use this for the ring of concrete below a cooling tower or a water tower. Wind and earthquakes "
+            "press one side down and lift the other. The result gives the soil pressure and the pull in the "
+            "ring."
+        ),
+        "formulas_latex": [
+            r"N = 2\pi\,r_s\,q_0 + g_f\,\pi\,(r_2^2 - r_1^2),\quad M = \pi\,r_s^2\,q_1 + H\,h_f",
+            r"p_{max},\ p_{min} = \frac{N}{A} \pm \frac{M}{W},\quad W = \frac{\pi\,(r_2^4 - r_1^4)}{4\,r_2}",
+            r"\theta_0 \le 30^\circ",
+            r"p_e = \frac{N}{A} + 0.5\,\frac{M}{W}",
+            r"T = t_0\,r_s",
+            r"M_r = q_0\,r_s\,(r_p - r_s) - t_0\,r_s\,z_t,\quad r_p = \frac{2\,(r_2^3 - r_1^3)}{3\,(r_2^2 - r_1^2)}",
+        ],
+    },
     "mechanical/C-9009": {
         "group": "foundation-equipment",
         "slug": "c-9009-tower-crane-foundation",
@@ -7080,6 +7193,23 @@ FOUNDATIONS = {
             r"M_d = \gamma_F \sum \left(N_i - \frac{G_k}{n}\right)\left(x_i - \frac{b_m}{2}\right)",
         ],
     },
+    "mechanical/C-9011": {
+        "group": "foundation-footings",
+        "slug": "c-9011-antenna-tower-footings",
+        "featured_case": "C-9011-V1",
+        "guidance": (
+            "Use this for a mast that carries a radar, a dish or a TV antenna and stands on three or four "
+            "legs. The wind pulls on one leg and presses on another. The result shows if each footing holds."
+        ),
+        "formulas_latex": [
+            r"P_c = \frac{V}{n} + \frac{M}{a_M},\quad P_t = \frac{M}{a_M} - \frac{V}{n}",
+            r"a_M = \sqrt{2}\,a \text{ (4 legs)},\quad a_M = \frac{\sqrt{3}}{2}\,a \text{ (3 legs)}",
+            r"R_t = W_c + \gamma\,(V_e - V_c) \ge F_{req}\,P_t",
+            r"V_e = D\left(B^2 + 2\,B\,D\,\tan\alpha + \frac{4}{3}\,(D\,\tan\alpha)^2\right)",
+            r"F_s = \frac{E_p + \mu\,N}{H_1} \ge 2,\quad E_p = \frac{1}{2}\,K_p\,\gamma\,B\left(D^2 - (D - t)^2\right)",
+            r"q_m = \frac{P_c + W}{B^2} \le q_s,\quad q_e = q_m + \frac{6\,H_1\,D}{B^3} \le 1.25\,q_s",
+        ],
+    },
     "mechanical/C-9101": {
         "group": "foundation-stability",
         "slug": "c-9101-uplift-shear-method",
@@ -7095,6 +7225,38 @@ FOUNDATIONS = {
             r"F_a = \frac{\psi\,(V_e + G_e)}{\gamma_{R1}} + \frac{G_f}{\gamma_{R2}}",
             r"F_a = \frac{8\,\psi\,d^2\,c}{\gamma_{R1}} + \frac{G_f}{\gamma_{R2}} \text{ (soft clay)}",
             r"\eta = \frac{F}{F_a}",
+        ],
+    },
+    "mechanical/C-9102": {
+        "group": "foundation-footings",
+        "slug": "c-9102-tower-footing-pier",
+        "featured_case": "C-9102-V1",
+        "guidance": (
+            "Use this for the short concrete pier between a tower leg and its pad. The leg presses, pulls and "
+            "pushes to the side. The result shows if the bars and the stirrups are enough."
+        ),
+        "formulas_latex": [
+            r"\left(\frac{M_{ux}}{M_{ux1}}\right)^{\alpha_n} + \left(\frac{M_{uy}}{M_{uy1}}\right)^{\alpha_n} \le 1,\quad M_{ux} = H_x\,h,\ M_{uy} = H_y\,h",
+            r"\alpha_n = 1 \ (P_u \le 0.2\,P_{uz}),\quad \alpha_n = 2 \ (P_u \ge 0.8\,P_{uz})",
+            r"P_{uz} = 0.45\,f_{ck}\,A_c + 0.75\,f_y\,A_{sc},\quad P_{ut} = 0.87\,f_y\,A_{sc}",
+            r"a_{sv} = \frac{(\tau_v - \delta\,\tau_c)\,b}{0.87\,f_y},\quad \delta = 1 + \frac{3\,P_u}{A_g\,f_{ck}} \le 1.5",
+            r"\tau_v = \frac{H}{b\,d}",
+        ],
+    },
+    "mechanical/C-9104": {
+        "group": "foundation-footings",
+        "slug": "c-9104-solar-support-foundation",
+        "featured_case": "C-9104-V1",
+        "guidance": (
+            "Use this for the footing of a solar panel in a field. The panel is light, so the wind may lift "
+            "it or tip it over. The result shows if a short pile or a block is heavy enough."
+        ),
+        "formulas_latex": [
+            r"\text{pile: } T_k \le \frac{T_{uk}}{2} + G_p,\quad T_{uk} = \sum \lambda_i\,q_{sik}\,\pi\,d\,l_i",
+            r"\text{block: } F_u = \frac{G}{T_k} \ge K_u",
+            r"F_s = \frac{\mu\,(G - T_k) + E_p}{H_k} \ge 1.3",
+            r"F_t = \frac{G\,b/2}{H_k\,z_H + M_k + T_k\,(b/2 + e_p)} \ge 1.6",
+            r"e = \frac{H_k\,z_H + M_k + T_k\,e_p}{G - T_k}",
         ],
     },
     "mechanical/C-9106": {
@@ -7255,6 +7417,24 @@ FOUNDATIONS = {
             r"w_u = w_p + 2\,\%",
             r"\rho_{dc} = \lambda_c\,\rho_u",
             r"\rho_{df} = \frac{\rho}{1 + 0.01\,w},\quad \lambda_f = \frac{\rho_{df}}{\rho_u}",
+        ],
+    },
+    "mechanical/C-9209": {
+        "group": "foundation-footings",
+        "slug": "c-9209-cave-below-footing",
+        "featured_case": "C-9209-V1",
+        "guidance": (
+            "Use this for a building above limestone with caves. A cave can be left out when the rock above "
+            "it is thick or the soil is deep. The result tells which rule holds, or that you need a closer "
+            "look."
+        ),
+        "formulas_latex": [
+            r"h_r \ge l_c \text{ (hard rock)}",
+            r"h_s > 3\,b \text{ (pad)},\quad h_s > 6\,b \text{ (strip)}",
+            r"f_{ak} > 150\ \text{kPa, hole filled, no washing out}",
+            r"\omega < 25\,\%,\quad \frac{p_k}{1 - \omega} \le f_a",
+            r"\sigma_r = \frac{q_r\,l_c^2}{2\,h_r^2},\quad \tau_r = \frac{0.75\,q_r\,l_c}{h_r}",
+            r"a_b > 1.5\,h_b",
         ],
     },
     "mechanical/C-9301": {
@@ -7598,6 +7778,24 @@ FOUNDATIONS = {
             r"P_h = \int_0^H p\,dz,\quad M_h = \int_0^H p\,(H - z)\,dz,\quad z_h = \frac{M_h}{P_h}",
         ],
     },
+    "mechanical/C-9408": {
+        "group": "foundation-retaining-walls",
+        "slug": "c-9408-water-behind-wall",
+        "featured_case": "C-9408-V1",
+        "guidance": (
+            "Use this for a wall with ground water behind it, for example when a drain is blocked. Water "
+            "pushes much harder than wet soil. The result gives the push and compares it with a wall that has "
+            "good drains."
+        ),
+        "formulas_latex": [
+            r"p_1 = K\,(q + \gamma\,(H - h_w)),\quad p_2 = p_1 + K\,(\gamma_s - \gamma_w\,(1 - i))\,h_w",
+            r"u_1 = \gamma_w\,h_w\,(1 - i),\quad u_2 = \gamma_w\,h_f\,(1 + i)",
+            r"i = \frac{h_w - h_f}{h_w + B + h_f} \text{ with seepage, otherwise } 0",
+            r"E = E_a + E_w,\quad E_w = \frac{u_1\,h_w}{2}",
+            r"U = \frac{B\,(u_1 + u_2)}{2}",
+            r"E_d = K\left(q\,H + \frac{\gamma\,H^2}{2}\right)",
+        ],
+    },
     "mechanical/C-9501": {
         "group": "foundation-mass-concrete",
         "slug": "c-9501-concrete-temperature-rise",
@@ -7921,6 +8119,17 @@ FOUNDATION_SYMBOLS = {
     "1/tan α": r"1 / \tan \alpha",
     "A'": r"A'",
     "A'/A": r"A' / A",
+    "A_1e": r"A_{1e}",
+    "A_B1": r"A_{B1}",
+    "A_B2": r"A_{B2}",
+    "A_B3": r"A_{B3}",
+    "A_B4": r"A_{B4}",
+    "A_B5": r"A_{B5}",
+    "A_L1": r"A_{L1}",
+    "A_L2": r"A_{L2}",
+    "A_L3": r"A_{L3}",
+    "A_L4": r"A_{L4}",
+    "A_L5": r"A_{L5}",
     "A_cm": r"A_{cm}",
     "A_cs": r"A_{cs}",
     "A_dmin": r"A_{dmin}",
@@ -7942,6 +8151,7 @@ FOUNDATION_SYMBOLS = {
     "A_s2": r"A_{s2}",
     "A_sb": r"A_{sb}",
     "A_sbt": r"A_{sbt}",
+    "A_sc": r"A_{sc}",
     "A_sd": r"A_{sd}",
     "A_sl": r"A_{sl}",
     "A_smin": r"A_{smin}",
@@ -8002,6 +8212,7 @@ FOUNDATION_SYMBOLS = {
     "F_gi": r"F_{gi}",
     "F_max": r"F_{max}",
     "F_pu": r"F_{pu}",
+    "F_req": r"F_{req}",
     "F_vS_1": r"F_{vS_1}",
     "F_vk": r"F_{vk}",
     "F_vx": r"F_{vx}",
@@ -8082,6 +8293,8 @@ FOUNDATION_SYMBOLS = {
     "M_02": r"M_{02}",
     "M_10": r"M_{10}",
     "M_11": r"M_{11}",
+    "M_1e": r"M_{1e}",
+    "M_2e": r"M_{2e}",
     "M_Ed": r"M_{Ed}",
     "M_Fd": r"M_{Fd}",
     "M_a1": r"M_{a1}",
@@ -8118,6 +8331,8 @@ FOUNDATION_SYMBOLS = {
     "M_top": r"M_{top}",
     "M_u2": r"M_{u2}",
     "M_unb": r"M_{unb}",
+    "M_ux1": r"M_{ux1}",
+    "M_uy1": r"M_{uy1}",
     "M_x2": r"M_{x2}",
     "M_xg": r"M_{xg}",
     "M_xi": r"M_{xi}",
@@ -8172,20 +8387,33 @@ FOUNDATION_SYMBOLS = {
     "P_mean": r"P_{mean}",
     "P_st": r"P_{st}",
     "P_sw": r"P_{sw}",
+    "P_ut": r"P_{ut}",
+    "P_uz": r"P_{uz}",
     "Q_10": r"Q_{10}",
     "Q_12": r"Q_{12}",
     "Q_gn": r"Q_{gn}",
     "Q_gpk": r"Q_{gpk}",
     "Q_gsk": r"Q_{gsk}",
     "Q_max": r"Q_{max}",
+    "Q_min": r"Q_{min}",
+    "Q_p1": r"Q_{p1}",
+    "Q_p2": r"Q_{p2}",
+    "Q_p3": r"Q_{p3}",
+    "Q_p4": r"Q_{p4}",
     "Q_pk": r"Q_{pk}",
     "Q_rk": r"Q_{rk}",
     "Q_s1": r"Q_{s1}",
     "Q_s2": r"Q_{s2}",
+    "Q_s3": r"Q_{s3}",
+    "Q_s4": r"Q_{s4}",
     "Q_sk": r"Q_{sk}",
     "Q_sr": r"Q_{sr}",
     "Q_tk": r"Q_{tk}",
     "Q_tr": r"Q_{tr}",
+    "Q_u1": r"Q_{u1}",
+    "Q_u2": r"Q_{u2}",
+    "Q_u3": r"Q_{u3}",
+    "Q_u4": r"Q_{u4}",
     "Q_ud": r"Q_{ud}",
     "Q_uk": r"Q_{uk}",
     "Q_um": r"Q_{um}",
@@ -8274,6 +8502,7 @@ FOUNDATION_SYMBOLS = {
     "a_min": r"a_{min}",
     "a_s1": r"a_{s1}",
     "a_s2": r"a_{s2}",
+    "a_sv": r"a_{sv}",
     "a_vg": r"a_{vg}",
     "b_c1": r"b_{c1}",
     "b_cs": r"b_{cs}",
@@ -8321,6 +8550,7 @@ FOUNDATION_SYMBOLS = {
     "f_az": r"f_{az}",
     "f_bd": r"f_{bd}",
     "f_ca": r"f_{ca}",
+    "f_cb": r"f_{cb}",
     "f_cc": r"f_{cc}",
     "f_cd": r"f_{cd}",
     "f_cf": r"f_{cf}",
@@ -8349,6 +8579,7 @@ FOUNDATION_SYMBOLS = {
     "f_req": r"f_{req}",
     "f_rk": r"f_{rk}",
     "f_rk0": r"f_{rk0}",
+    "f_rt": r"f_{rt}",
     "f_si": r"f_{si}",
     "f_sk": r"f_{sk}",
     "f_so": r"f_{so}",
@@ -8371,7 +8602,9 @@ FOUNDATION_SYMBOLS = {
     "h_f0": r"h_{f0}",
     "h_max": r"h_{max}",
     "h_min": r"h_{min}",
+    "h_r0": r"h_{r0}",
     "h_req": r"h_{req}",
+    "h_s0": r"h_{s0}",
     "h_s1": r"h_{s1}",
     "h_t/d": r"h_t / d",
     "h_t1": r"h_{t1}",
@@ -8433,6 +8666,10 @@ FOUNDATION_SYMBOLS = {
     "p_sk": r"p_{sk}",
     "p_sl": r"p_{sl}",
     "q_Eg": r"q_{Eg}",
+    "q_a1": r"q_{a1}",
+    "q_a2": r"q_{a2}",
+    "q_a3": r"q_{a3}",
+    "q_a4": r"q_{a4}",
     "q_all": r"q_{all}",
     "q_an": r"q_{an}",
     "q_c0": r"q_{c0}",
@@ -8461,6 +8698,7 @@ FOUNDATION_SYMBOLS = {
     "q_pk": r"q_{pk}",
     "q_sa": r"q_{sa}",
     "q_si": r"q_{si}",
+    "q_sik": r"q_{sik}",
     "q_sj": r"q_{sj}",
     "q_sja": r"q_{sja}",
     "q_sk": r"q_{sk}",
@@ -8470,6 +8708,9 @@ FOUNDATION_SYMBOLS = {
     "q_su": r"q_{su}",
     "q_tr": r"q_{tr}",
     "q_u1": r"q_{u1}",
+    "q_u2": r"q_{u2}",
+    "q_u3": r"q_{u3}",
+    "q_u4": r"q_{u4}",
     "q_ult": r"q_{ult}",
     "r_1o": r"r_{1o}",
     "r_4o": r"r_{4o}",
@@ -8769,6 +9010,8 @@ FOUNDATION_SYMBOLS = {
     "η_1": r"\eta_1",
     "η_2": r"\eta_2",
     "η_3": r"\eta_3",
+    "η_4": r"\eta_4",
+    "η_5": r"\eta_5",
     "η_F": r"\eta_F",
     "η_G": r"\eta_G",
     "η_H": r"\eta_H",
@@ -8792,11 +9035,13 @@ FOUNDATION_SYMBOLS = {
     "η_g": r"\eta_g",
     "η_h": r"\eta_h",
     "η_i": r"\eta_i",
+    "η_k": r"\eta_k",
     "η_kc": r"\eta_{kc}",
     "η_ks": r"\eta_{ks}",
     "η_l": r"\eta_l",
     "η_m": r"\eta_m",
     "η_max": r"\eta_{max}",
+    "η_min": r"\eta_{min}",
     "η_n": r"\eta_n",
     "η_o": r"\eta_o",
     "η_p": r"\eta_p",
@@ -8949,6 +9194,7 @@ FOUNDATION_SYMBOLS = {
     "τ_R": r"\tau_R",
     "τ_Rk": r"\tau_{Rk}",
     "τ_a": r"\tau_a",
+    "τ_b": r"\tau_b",
     "τ_c1": r"\tau_{c1}",
     "τ_c2": r"\tau_{c2}",
     "τ_cr": r"\tau_{cr}",
@@ -8961,6 +9207,7 @@ FOUNDATION_SYMBOLS = {
     "τ_ft": r"\tau_{ft}",
     "τ_max": r"\tau_{max}",
     "τ_p": r"\tau_p",
+    "τ_r": r"\tau_r",
     "τ_u": r"\tau_u",
     "τ_ucr": r"\tau_{ucr}",
     "τ_v": r"\tau_v",
@@ -9013,4 +9260,5 @@ FOUNDATION_SYMBOLS = {
     "ψ_zw": r"\psi_{zw}",
     "ψ_φ": r"\psi_{\varphi}",
     "ω": r"\omega",
+    "ω_r": r"\omega_r",
 }

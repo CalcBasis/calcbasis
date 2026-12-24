@@ -1895,3 +1895,51 @@ def test_saw_cuts_of_a_floor_get_closer_with_more_shrinkage():
     normal = out("C-5305", thickness=q(150.0, "mm"), shrinkage="normal")
     high = out("C-5305", thickness=q(150.0, "mm"), shrinkage="high")
     assert high["plain_joint_spacing"] < normal["plain_joint_spacing"]
+
+
+def test_side_by_side_footing_height_goes_with_its_use():
+    common = {
+        "dead_load": q(800.0, "kN"),
+        "imposed_load": q(400.0, "kN"),
+        "height": q(650.0, "mm"),
+        "steel_cover": q(60.0, "mm"),
+        "concrete": "C30",
+    }
+    one = {"width": q(2.0, "m"), "length": q(3.0, "m"), "column_length": q(600.0, "mm"), "column_width": q(400.0, "mm")}
+    long = out("C-4309", **common, **one)
+    for code in ("gb", "en", "aci", "is", "hk"):
+        assert long[f"steel_l_{code}"] > 0.0
+        assert long[f"height_{code}"] <= 650.0 or long[f"utilization_{code}"] > 100.0
+    assert long["largest_height"] >= long["smallest_height"]
+
+
+def test_water_behind_a_wall_adds_to_the_drained_thrust():
+    wall = {
+        "wall_height": q(5.0, "m"),
+        "earth_factor": q(0.33, "1"),
+        "unit_weight": q(18.0, "kN/m**3"),
+        "saturated_unit_weight": q(20.0, "kN/m**3"),
+        "base_width": q(3.0, "m"),
+    }
+    low = out("C-9408", **wall, water_height=q(1.0, "m"))
+    high = out("C-9408", **wall, water_height=q(4.0, "m"))
+    assert low["drained_thrust"] == pytest.approx(high["drained_thrust"], rel=1e-9)
+    assert high["thrust_ratio"] > low["thrust_ratio"] > 1.0
+    seeping = out("C-9408", **wall, water_height=q(4.0, "m"), seepage="yes")
+    assert seeping["water_thrust"] < high["water_thrust"]
+
+
+def test_pile_methods_side_by_side_agree_with_the_jgj94_sum():
+    layers = [
+        {
+            "thickness": q(10.0, "m"),
+            "unit_weight": q(18.0, "kN/m**3"),
+            "undrained_strength": q(60.0, "kPa"),
+            "friction_angle": q(0.0, "deg"),
+            "beta": q(0.0, "1"),
+            "side_resistance": q(50.0, "kPa"),
+        }
+    ]
+    pile = out("C-6408", diameter=q(0.5, "m"), layers=layers, tip_resistance=q(1000.0, "kPa"))
+    assert pile["ultimate_jgj94"] == pytest.approx(math.pi * (0.5 * 50.0 * 10.0 + 0.25 * 0.25 * 1000.0), rel=1e-9)
+    assert pile["safe_load"] == pytest.approx(pile["lowest"] / 2.5, rel=1e-9)

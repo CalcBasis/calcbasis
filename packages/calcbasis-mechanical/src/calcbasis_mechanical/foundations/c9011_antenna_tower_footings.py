@@ -93,6 +93,9 @@ register(
         version="1.0.0",
         summary="Loads on the legs of a tower with three or four legs and the checks of a pad footing below each leg for uplift, sliding and soil pressure, with the settlement limits for the kind of antenna, to IS 11233:1985.",
         keywords=(
+            "塔腿下面的基础",
+            "电视塔塔腿基础",
+            "footing below the legs of a TV mast",
             "tower foundation",
             "radar tower",
             "microwave tower",

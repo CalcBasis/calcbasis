@@ -156,6 +156,8 @@ register(
         version="1.0.0",
         summary="Shear check, bars and needed height of one square or rectangular pad footing under a centred column load by GB 50007, Eurocode 2, ACI 318-95, IS 456 and the Hong Kong code, each with its own load factors.",
         keywords=(
+            "同一个独立基础 哪国规范",
+            "which code needs the thickest footing",
             "pad footing",
             "spread footing",
             "comparison",

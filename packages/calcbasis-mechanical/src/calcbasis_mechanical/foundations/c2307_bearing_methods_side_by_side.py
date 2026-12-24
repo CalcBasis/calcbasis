@@ -125,6 +125,8 @@ register(
         version="1.0.0",
         summary="Bearing capacity of one footing under a centred vertical load by Meyerhof, Hansen, IS 6403, the Hong Kong code and GB 50007 (5.2.5), with the same safety factor, to show how far the methods differ.",
         keywords=(
+            "哪种地基承载力公式最小",
+            "which bearing capacity method gives the lowest value",
             "bearing capacity",
             "comparison",
             "Meyerhof",

@@ -66,6 +66,8 @@ register(
         version="1.0.0",
         summary="Soil pressure below a ring footing from the line load of the shell, the angle over which the ring lifts off in an earthquake (GB 50191, 12.2.9), and the ring tension and ring moment from the sloping columns.",
         keywords=(
+            "冷却塔的环基 地震脱开",
+            "ring below a cooling tower",
             "cooling tower",
             "water tower",
             "ring footing",

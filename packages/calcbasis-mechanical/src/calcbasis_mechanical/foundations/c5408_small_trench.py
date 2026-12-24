@@ -102,6 +102,8 @@ register(
         version="1.0.0",
         summary="Moments, shear and bars of the walls and the floor of a small trench below ground, with or without a cover that props the walls, the soil pressure and the safety against floating.",
         keywords=(
+            "管沟 沟壁 厚度",
+            "walls of a pipe trench",
             "cable trench",
             "pipe trench",
             "utility trench",

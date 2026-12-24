@@ -165,6 +165,8 @@ register(
         version="1.0.0",
         summary="Reinforcement check of the square or rectangular pier of a transmission tower footing under load cases of compression or uplift with horizontal loads in two directions, with stirrups and bar anchorage, to IS 4091 and IS 456.",
         keywords=(
+            "铁塔腿下短柱 配筋",
+            "bars in the short column below a tower leg",
             "tower footing",
             "chimney of tower footing",
             "pier",
