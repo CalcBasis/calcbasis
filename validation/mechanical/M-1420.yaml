@@ -1,0 +1,339 @@
+calculation: mechanical/M-1420
+cases:
+- id: M-1420-P1
+  title: Slow bearing in the cold
+  kind: published
+  source: 'Machinery Lubrication, Step-by-Step Grease Selection, table 1: −30 to 100 °F, DN up to 75,000: NLGI 1.
+    FUCHS: worked penetration 310 to 340 tenths of a millimetre.'
+  inputs:
+    bore:
+      value: 50
+      unit: mm
+    outside_diameter:
+      value: 90
+      unit: mm
+    speed:
+      value: 1000
+      unit: rpm
+    temperature_range: cold
+  expect:
+    no_warnings: true
+    results:
+      nlgi_grade:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      lowest_penetration:
+        value: 31.0
+        unit: mm
+        rel_tol: 1.0e-06
+      highest_penetration:
+        value: 34.0
+        unit: mm
+        rel_tol: 1.0e-06
+      speed_factor:
+        value: 50000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_viscosity:
+        value: 17.0084013
+        unit: mm**2/s
+        rel_tol: 1.0e-06
+- id: M-1420-P2
+  title: Normal place, middle speed
+  kind: published
+  source: 'Machinery Lubrication, Step-by-Step Grease Selection, table 1: 0 to 150 °F, DN 75,000 to 150,000: NLGI
+    2. Worked penetration 265 to 295.'
+  inputs:
+    bore:
+      value: 50
+      unit: mm
+    outside_diameter:
+      value: 90
+      unit: mm
+    speed:
+      value: 2900
+      unit: rpm
+    temperature_range: normal
+  expect:
+    no_warnings: true
+    results:
+      nlgi_grade:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      lowest_penetration:
+        value: 26.5
+        unit: mm
+        rel_tol: 1.0e-06
+      highest_penetration:
+        value: 29.5
+        unit: mm
+        rel_tol: 1.0e-06
+      speed_factor:
+        value: 145000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1420-P3
+  title: Hot and fast
+  kind: published
+  source: 'Machinery Lubrication, Step-by-Step Grease Selection, table 1: 100 to 275 °F, DN 150,000 to 300,000:
+    NLGI 3. Worked penetration 220 to 250.'
+  inputs:
+    bore:
+      value: 70
+      unit: mm
+    outside_diameter:
+      value: 125
+      unit: mm
+    speed:
+      value: 3600
+      unit: rpm
+    temperature_range: hot
+  expect:
+    no_warnings: true
+    results:
+      nlgi_grade:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      lowest_penetration:
+        value: 22.0
+        unit: mm
+        rel_tol: 1.0e-06
+      highest_penetration:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-06
+      speed_factor:
+        value: 252000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1420-H1
+  title: Motor bearing with a grease of 110 mm²/s base oil at 70 °C
+  kind: hand_calculation
+  source: ν_1 = 4500/√(1480 · 85) = 12.69 mm²/s. The oil at 70 °C by interpolation in log log ν over log T.
+  inputs:
+    bore:
+      value: 60
+      unit: mm
+    outside_diameter:
+      value: 110
+      unit: mm
+    speed:
+      value: 1480
+      unit: rpm
+    temperature_range: hot
+    temperature:
+      value: 70
+      unit: degC
+    oil_viscosity_40:
+      value: 110
+      unit: mm**2/s
+    oil_viscosity_100:
+      value: 11
+      unit: mm**2/s
+  expect:
+    no_warnings: true
+    results:
+      nlgi_grade:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_viscosity:
+        value: 12.6873872
+        unit: mm**2/s
+        rel_tol: 1.0e-06
+      viscosity_at_work:
+        value: 27.9310667
+        unit: mm**2/s
+        rel_tol: 1.0e-06
+      viscosity_ratio:
+        value: 2.20148296
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_viscosity_40:
+        value: 37.3989012
+        unit: mm**2/s
+        rel_tol: 1.0e-06
+      viscosity_grade:
+        value: 46.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_speed_factor:
+        value: 125800.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1420-H2
+  title: Slow large bearing needs a thicker oil
+  kind: hand_calculation
+  source: ν_1 = 45000 · 60^−0.83 / √255 = 94.2 mm²/s; the oil has only about 72 mm²/s at 55 °C.
+  inputs:
+    bore:
+      value: 200
+      unit: mm
+    outside_diameter:
+      value: 310
+      unit: mm
+    speed:
+      value: 60
+      unit: rpm
+    temperature_range: normal
+    temperature:
+      value: 55
+      unit: degC
+    oil_viscosity_40:
+      value: 150
+      unit: mm**2/s
+    oil_viscosity_100:
+      value: 14.5
+      unit: mm**2/s
+  expect:
+    warnings:
+    - thin_base_oil
+    results:
+      nlgi_grade:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_viscosity:
+        value: 94.205636
+        unit: mm**2/s
+        rel_tol: 1.0e-06
+      viscosity_ratio:
+        value: 0.744347969
+        unit: '1'
+        rel_tol: 1.0e-06
+      viscosity_at_work:
+        value: 70.1217738
+        unit: mm**2/s
+        rel_tol: 1.0e-06
+      viscosity_grade:
+        value: 220.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1420-B1
+  title: Exactly at the first limit
+  kind: boundary
+  source: DN = 75,000 still belongs to the first column.
+  inputs:
+    bore:
+      value: 50
+      unit: mm
+    outside_diameter:
+      value: 110
+      unit: mm
+    speed:
+      value: 1500
+      unit: rpm
+    temperature_range: hot
+  expect:
+    no_warnings: true
+    results:
+      nlgi_grade:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      speed_factor:
+        value: 75000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1420-B2
+  title: Exactly at the end of the table
+  kind: boundary
+  source: DN = 300,000.
+  inputs:
+    bore:
+      value: 100
+      unit: mm
+    outside_diameter:
+      value: 180
+      unit: mm
+    speed:
+      value: 3000
+      unit: rpm
+    temperature_range: cold
+  expect:
+    no_warnings: true
+    results:
+      nlgi_grade:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      speed_factor:
+        value: 300000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1420-R1
+  title: Too fast for the table
+  kind: reject
+  source: DN = 500,000.
+  inputs:
+    bore:
+      value: 50
+      unit: mm
+    outside_diameter:
+      value: 90
+      unit: mm
+    speed:
+      value: 10000
+      unit: rpm
+    temperature_range: normal
+  expect_error: out_of_scope
+- id: M-1420-R2
+  title: Temperature and range do not fit
+  kind: reject
+  source: 100 °C is not in the normal range.
+  inputs:
+    bore:
+      value: 50
+      unit: mm
+    outside_diameter:
+      value: 90
+      unit: mm
+    speed:
+      value: 1000
+      unit: rpm
+    temperature_range: normal
+    temperature:
+      value: 100
+      unit: degC
+  expect_error: conflicting_inputs
+- id: M-1420-R3
+  title: Diameters exchanged
+  kind: reject
+  source: The outside diameter is smaller than the bore.
+  inputs:
+    bore:
+      value: 90
+      unit: mm
+    outside_diameter:
+      value: 50
+      unit: mm
+    speed:
+      value: 1000
+      unit: rpm
+    temperature_range: normal
+  expect_error: invalid_value
+- id: M-1420-R4
+  title: Base oil without the temperature
+  kind: reject
+  source: The oil cannot be compared without the working temperature.
+  inputs:
+    bore:
+      value: 50
+      unit: mm
+    outside_diameter:
+      value: 90
+      unit: mm
+    speed:
+      value: 1000
+      unit: rpm
+    temperature_range: normal
+    oil_viscosity_40:
+      value: 100
+      unit: mm**2/s
+    oil_viscosity_100:
+      value: 11
+      unit: mm**2/s
+  expect_error: missing_input

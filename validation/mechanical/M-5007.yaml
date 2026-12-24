@@ -1,0 +1,288 @@
+calculation: mechanical/M-5007
+cases:
+- id: M-5007-P1
+  title: Phosphor bronze at 27 °C
+  kind: published
+  source: 'NACA Report 358, table VII (pendulum method, no tension): 6.32 million lb/in² at 27 °C. Table VI gives
+    6.42 at 0 °C, table V -48·10⁻⁵ per °C.'
+  inputs:
+    material: phosphor_bronze
+    temperature:
+      value: 27
+      unit: degC
+  expect:
+    no_warnings: true
+    results:
+      modulus:
+        value: 43.5748661
+        unit: GPa
+        rel_tol: 0.004
+      coefficient:
+        value: -0.00048
+        unit: 1/K
+        rel_tol: 1.0e-06
+      starting_modulus:
+        value: 43.8394041
+        unit: GPa
+        rel_tol: 1.0e-06
+- id: M-5007-P2
+  title: Music wire at 29 °C
+  kind: published
+  source: 'NACA Report 358, table VII (pendulum method, no tension): 11.3 million lb/in² at 29 °C. Table VI gives
+    11.4 at 0 °C, table V -37·10⁻⁵ per °C.'
+  inputs:
+    material: music_wire
+    temperature:
+      value: 29
+      unit: degC
+  expect:
+    no_warnings: true
+    results:
+      modulus:
+        value: 77.9107574
+        unit: GPa
+        rel_tol: 0.004
+      coefficient:
+        value: -0.00037
+        unit: 1/K
+        rel_tol: 1.0e-06
+      starting_modulus:
+        value: 78.0185914
+        unit: GPa
+        rel_tol: 1.0e-06
+- id: M-5007-P3
+  title: Chromium molybdenum steel at 28 °C
+  kind: published
+  source: 'NACA Report 358, table VII (pendulum method, no tension): 11.5 million lb/in² at 28 °C. Table VI gives
+    11.7 at 0 °C, table V -48·10⁻⁵ per °C.'
+  inputs:
+    material: chrome_molybdenum_steel
+    temperature:
+      value: 28
+      unit: degC
+  expect:
+    no_warnings: true
+    results:
+      modulus:
+        value: 79.2897089
+        unit: GPa
+        rel_tol: 0.005
+      coefficient:
+        value: -0.00048
+        unit: 1/K
+        rel_tol: 1.0e-06
+      starting_modulus:
+        value: 79.8942412
+        unit: GPa
+        rel_tol: 1.0e-06
+- id: M-5007-P4
+  title: Duralumin at 26 °C
+  kind: published
+  source: 'NACA Report 358, table VII (pendulum method, no tension): 3.86 million lb/in² at 26 °C. Table VI gives
+    3.94 at 0 °C, table V -62·10⁻⁵ per °C.'
+  inputs:
+    material: duralumin
+    temperature:
+      value: 26
+      unit: degC
+  expect:
+    no_warnings: true
+    results:
+      modulus:
+        value: 26.6137632
+        unit: GPa
+        rel_tol: 0.006
+      coefficient:
+        value: -0.00062
+        unit: 1/K
+        rel_tol: 1.0e-06
+      starting_modulus:
+        value: 26.8284935
+        unit: GPa
+        rel_tol: 1.0e-06
+- id: M-5007-P5
+  title: Hard-drawn Monel at 28 °C
+  kind: published
+  source: 'NACA Report 358, table VII (pendulum method, no tension): 9.68 million lb/in² at 28 °C. Table VI gives
+    9.85 at 0 °C, table V -42·10⁻⁵ per °C.'
+  inputs:
+    material: monel_hard
+    temperature:
+      value: 28
+      unit: degC
+  expect:
+    no_warnings: true
+    results:
+      modulus:
+        value: 66.7412506
+        unit: GPa
+        rel_tol: 0.007
+      coefficient:
+        value: -0.00042
+        unit: 1/K
+        rel_tol: 1.0e-06
+      starting_modulus:
+        value: 67.3428871
+        unit: GPa
+        rel_tol: 1.0e-06
+- id: M-5007-H1
+  title: Own coefficient, with thermal expansion
+  kind: hand_calculation
+  source: G falls by (1 − 0.018)/(1 − 0.006); wire and coil grow by 12·10⁻⁶ · 40.
+  inputs:
+    material: other
+    temperature:
+      value: 60
+      unit: degC
+    reference_modulus:
+      value: 81.5
+      unit: GPa
+    temperature_coefficient:
+      value: -0.0003
+      unit: 1/K
+    spring_rate:
+      value: 12.5
+      unit: N/mm
+    thermal_expansion:
+      value: 1.2e-05
+      unit: 1/K
+  expect:
+    warnings:
+    - outside_tests
+    results:
+      modulus:
+        value: 80.5160966
+        unit: GPa
+        rel_tol: 1.0e-06
+      modulus_change:
+        value: -1.20724346
+        unit: percent
+        rel_tol: 1.0e-06
+      rate_change:
+        value: -1.15982294
+        unit: percent
+        rel_tol: 1.0e-06
+      deflection_change:
+        value: 1.17343268
+        unit: percent
+        rel_tol: 1.0e-06
+      hot_spring_rate:
+        value: 12.3550221
+        unit: N/mm
+        rel_tol: 1.0e-06
+      starting_modulus:
+        value: 81.5
+        unit: GPa
+        rel_tol: 1.0e-06
+      coefficient:
+        value: -0.0003
+        unit: 1/K
+        rel_tol: 1.0e-06
+- id: M-5007-H2
+  title: Oil-tempered steel in the cold
+  kind: hand_calculation
+  source: At −25 °C the modulus rises by (1 + 0.00825)/(1 − 0.0066).
+  inputs:
+    material: oil_tempered_steel
+    temperature:
+      value: -25
+      unit: degC
+    reference_modulus:
+      value: 79.5
+      unit: GPa
+    spring_rate:
+      value: 40
+      unit: N/mm
+  expect:
+    no_warnings: true
+    results:
+      modulus:
+        value: 80.6884186
+        unit: GPa
+        rel_tol: 1.0e-06
+      hot_spring_rate:
+        value: 40.5979464
+        unit: N/mm
+        rel_tol: 1.0e-06
+      rate_change:
+        value: 1.49486612
+        unit: percent
+        rel_tol: 1.0e-06
+      deflection_change:
+        value: -1.472849
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-5007-B1
+  title: Same temperature as the reference
+  kind: boundary
+  source: Nothing changes.
+  inputs:
+    material: brass
+    temperature:
+      value: 20
+      unit: degC
+    spring_rate:
+      value: 3
+      unit: N/mm
+  expect:
+    no_warnings: true
+    results:
+      modulus:
+        value: 34.3199506
+        unit: GPa
+        rel_tol: 1.0e-06
+      modulus_change:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      rate_change:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      hot_spring_rate:
+        value: 3.0
+        unit: N/mm
+        rel_tol: 1.0e-06
+- id: M-5007-B2
+  title: Upper end of the tests
+  kind: boundary
+  source: +50 °C is still inside of the tests.
+  inputs:
+    material: stainless_steel_13cr
+    temperature:
+      value: 50
+      unit: degC
+    reference_temperature:
+      value: 0
+      unit: degC
+  expect:
+    no_warnings: true
+    results:
+      modulus:
+        value: 83.4486265
+        unit: GPa
+        rel_tol: 1.0e-06
+      modulus_change:
+        value: -1.6
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-5007-R1
+  title: Other material without its data
+  kind: reject
+  source: The list has no values for it.
+  inputs:
+    material: other
+    temperature:
+      value: 50
+      unit: degC
+  expect_error: missing_input
+- id: M-5007-R2
+  title: Hotter than the method allows
+  kind: reject
+  source: 200 °C is far outside of the tests.
+  inputs:
+    material: music_wire
+    temperature:
+      value: 200
+      unit: degC
+  expect_error: out_of_scope
