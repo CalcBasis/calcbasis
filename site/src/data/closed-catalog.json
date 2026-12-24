@@ -258441,6 +258441,2502 @@
           }
         }
       ]
+    },
+    {
+      "id": "mechanical/A-3209",
+      "name": "Complete check of a simply supported aluminium beam (Aluminum Association 1967)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Bending, sideways buckling, local buckling, shear and deflection of a simply supported extruded aluminium I-beam or box by the allowable stresses of the 1967 Aluminum Association specification. Old edition.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "section",
+          "description": "Extruded I-section with equal flanges, or rectangular box.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "i_section",
+            "box"
+          ]
+        },
+        {
+          "name": "depth",
+          "description": "Overall depth of the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "width",
+          "description": "Overall width of the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Thickness of each flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Thickness of the web, for a box of each web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "span",
+          "description": "Span between the two supports.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "loading",
+          "description": "Load spread evenly over the span, or one load at midspan.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "uniform_load",
+            "midspan_load"
+          ]
+        },
+        {
+          "name": "deflection_ratio",
+          "description": "Span over the largest deflection that you allow, such as 250.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "n_{w}"
+        },
+        {
+          "name": "side_support",
+          "description": "What holds the flange in compression sideways: nothing between the supports, one support at midspan, or a deck fixed along the whole flange.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "none",
+            "midspan",
+            "continuous"
+          ]
+        },
+        {
+          "name": "load_position",
+          "description": "Height at which the load acts; it has an effect without continuous side support.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "top_flange",
+            "middle",
+            "bottom_flange"
+          ],
+          "default": {
+            "value": "top_flange",
+            "reason": "On the safe side."
+          }
+        },
+        {
+          "name": "total_load",
+          "description": "Total working load on the span, with the own weight and without load factors.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "fillet_radius",
+          "description": "I-section: radius of the four fillets between web and flanges.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Sharp corners, on the safe side.",
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "tensile_yield",
+          "description": "Tensile yield strength of the alloy, minimum.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_ty",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{\\mathrm{ty}}"
+        },
+        {
+          "name": "tensile_ultimate",
+          "description": "Tensile strength of the alloy, minimum.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_tu",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{\\mathrm{tu}}"
+        },
+        {
+          "name": "compressive_yield",
+          "description": "Compressive yield strength of the alloy, minimum.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_cy",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{\\mathrm{cy}}"
+        },
+        {
+          "name": "shear_yield",
+          "description": "Shear yield strength of the alloy, minimum.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_sy",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{\\mathrm{sy}}"
+        },
+        {
+          "name": "temper",
+          "description": "Temper of the alloy: aged for T5 to T9, such as 6061-T6; other for O, H and T1 to T4.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "aged",
+            "other"
+          ]
+        },
+        {
+          "name": "structure",
+          "description": "Kind of structure, which sets the factors of safety.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "building",
+            "bridge"
+          ],
+          "default": {
+            "value": "building",
+            "reason": "Buildings and similar structures; bridges need larger factors."
+          }
+        },
+        {
+          "name": "modulus",
+          "description": "Compressive modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 69637.0,
+            "reason": "10 100 ksi, the value of the specification for alloys 6061 and 6063.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "tension_factor",
+          "description": "Factor on the tensile strength: 1.25 for alloy 2014-T6, otherwise 1.0.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_t",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.25,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "All listed alloys except 2014-T6.",
+            "unit": "1"
+          },
+          "symbol_latex": "k_t"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Largest utilization of all checks.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "bending_utilization",
+          "description": "Bending strength of the section.",
+          "unit": "1",
+          "symbol": "U_m",
+          "symbol_latex": "U_{m}"
+        },
+        {
+          "name": "shear_utilization",
+          "description": "Shear in the web.",
+          "unit": "1",
+          "symbol": "U_v",
+          "symbol_latex": "U_v"
+        },
+        {
+          "name": "lateral_utilization",
+          "description": "Lateral buckling; left out with continuous side support.",
+          "unit": "1",
+          "symbol": "U_b",
+          "symbol_latex": "U_b"
+        },
+        {
+          "name": "deflection_utilization",
+          "description": "Deflection over the allowed value.",
+          "unit": "1",
+          "symbol": "U_w",
+          "symbol_latex": "U_w"
+        },
+        {
+          "name": "combined_utilization",
+          "description": "Midspan load: bending together with shear.",
+          "unit": "1",
+          "symbol": "U_c",
+          "symbol_latex": "U_c"
+        },
+        {
+          "name": "moment",
+          "description": "Working moment at midspan.",
+          "unit": "kN*m",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "shear",
+          "description": "Working shear at the supports.",
+          "unit": "kN",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "deflection",
+          "description": "Deflection under the load.",
+          "unit": "mm",
+          "symbol": "w",
+          "symbol_latex": "w"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "bending_stress",
+          "description": "Bending stress at the outer fibre.",
+          "unit": "MPa",
+          "symbol": "f_b",
+          "symbol_latex": "f_b"
+        },
+        {
+          "name": "tension_stress",
+          "description": "Allowable stress in tension.",
+          "unit": "MPa",
+          "symbol": "F_t",
+          "symbol_latex": "F_t"
+        },
+        {
+          "name": "flange_stress",
+          "description": "Allowable stress by local buckling of the flange.",
+          "unit": "MPa",
+          "symbol": "F_f",
+          "symbol_latex": "F_f"
+        },
+        {
+          "name": "web_stress",
+          "description": "Allowable outer fibre stress by buckling of the web.",
+          "unit": "MPa",
+          "symbol": "F_w",
+          "symbol_latex": "F_{w}"
+        },
+        {
+          "name": "lateral_stress",
+          "description": "Allowable stress against sideways buckling.",
+          "unit": "MPa",
+          "symbol": "F_l",
+          "symbol_latex": "F_{l}"
+        },
+        {
+          "name": "shear_stress",
+          "description": "Mean shear stress of the web.",
+          "unit": "MPa",
+          "symbol": "f_s",
+          "symbol_latex": "f_s"
+        },
+        {
+          "name": "shear_allowable",
+          "description": "Allowable shear stress of the web.",
+          "unit": "MPa",
+          "symbol": "F_s",
+          "symbol_latex": "F_{s}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "uniform: M = W·L/8, w = 5·W·L³/(384·E_w·I); midspan: M = W·L/4, w = W·L³/(48·E_w·I); V = W/2",
+          "latex": "M = \\frac{W L}{8}, \\; w = \\frac{5 W L^3}{384 E_w I} \\text{ (uniform)}; \\quad M = \\frac{W L}{4}, \\; w = \\frac{W L^3}{48 E_w I} \\text{ (midspan)}; \\quad V = \\frac{W}{2}"
+        },
+        {
+          "text": "f_b = M/S, f_s = V/(h_w·Σt_w), E_w = E − 100 ksi",
+          "latex": "f_b = \\frac{M}{S}, \\quad f_s = \\frac{V}{h_w \\sum t_w}, \\quad E_w = E - 100\\,\\mathrm{ksi}"
+        },
+        {
+          "text": "F_t = min(F_ty/n_y, F_tu/(k_t·n_u)), F_f by 3.4.15 (box 3.4.16), F_w = F_18·h/h_f by 3.4.18",
+          "latex": "F_t = \\min\\left( \\frac{F_{ty}}{n_y}, \\frac{F_{tu}}{k_t n_u} \\right), \\quad F_f \\text{ (3.4.15, 3.4.16)}, \\quad F_w = F_{18} \\frac{h}{h_f}"
+        },
+        {
+          "text": "F_l by 3.4.11 with the exact r_y of 4.9, box by 3.4.14; F_s by 3.4.20",
+          "latex": "F_l \\text{ (3.4.11 with 4.9, box 3.4.14)}, \\quad F_s \\text{ (3.4.20)}"
+        },
+        {
+          "text": "U_m = f_b/min(F_t, F_f, F_w), U_b = f_b/F_l, U_v = f_s/F_s, U_w = w·n_w/L",
+          "latex": "U_m = \\frac{f_b}{\\min(F_t, F_f, F_w)}, \\quad U_b = \\frac{f_b}{F_l}, \\quad U_v = \\frac{f_s}{F_s}, \\quad U_w = \\frac{w n_w}{L}"
+        },
+        {
+          "text": "midspan load: U_c = f_b/min(F_f, F_w, F_l) + (f_s/F_s)²",
+          "latex": "U_c = \\frac{f_b}{\\min(F_f, F_w, F_l)} + \\left( \\frac{f_s}{F_s} \\right)^2 \\text{ (midspan load)}"
+        },
+        {
+          "text": "U = max(U_m, U_b, U_v, U_w, U_c)",
+          "latex": "U = \\max(U_m, U_b, U_v, U_w, U_c)"
+        }
+      ],
+      "assumptions": [
+        "Extruded section without welds and holes. The allowable stresses are those of A-3201 to A-3204 and A-3404.",
+        "The ends are held against twisting and free to turn in plan.",
+        "With a support at midspan each half counts as under an even moment for the uniform load, and as under a moment that falls to zero for the midspan load.",
+        "The allowable stress of the web holds at the edge of its flat depth h_f and is scaled to the outer fibre."
+      ],
+      "limitations": [
+        "Follows the Specifications for Aluminum Structures of 1967, an old edition: for reference only. New work in the United States follows the current Aluminum Design Manual, with other formulas and factors.",
+        "The strengths are minimum values of the alloy and temper, for example from A-1107; enter them yourself. Welds and holes are not covered.",
+        "Crushing of the web under a single load or at a support is not covered (A-3406)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Specifications for Aluminum Structures (Aluminum Construction Manual), first edition, 1967",
+          "license_status": "method_cited",
+          "publisher": "The Aluminum Association",
+          "section": "Table 3.3.1a, sections 3.4.2, 3.4.11, 3.4.14 to 3.4.16, 3.4.18, 3.4.20, 4.3 and 4.9",
+          "note": "Allowable stresses in beams, combined shear and bending, exact radius of gyration. Method cited; text not reproduced. Read from the public copy of the second printing (1968) at law.resource.org on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/A-3201",
+        "mechanical/A-3202",
+        "mechanical/A-3204",
+        "mechanical/A-3404",
+        "mechanical/A-1107",
+        "mechanical/A-3107"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 6,
+          "hand_calculation": 1,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "aluminum beam complete check allowable stress 1967",
+        "Aluminum Association 1967 I-beam design",
+        "ASD aluminum beam lateral buckling shear deflection",
+        "美标 1967 铝合金梁 成套校核",
+        "美国铝业协会 铝合金梁 容许应力"
+      ],
+      "group": "aluminium-beams",
+      "slug": "a-3209-aa-aluminium-beam-check",
+      "guidance": "Use this to check an existing beam that was designed to the old US rules; new work follows the current Aluminum Design Manual. Aluminium beams often fail by deflection first, since the modulus is a third of that of steel. A support at midspan raises the allowable stress against sideways buckling most. It is part of the hosted service.",
+      "updated": "2026-12-24T06:19:18+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "a9e1cc63cfea991e",
+      "featured_case": "A-3209-H1",
+      "featured_cases": [
+        {
+          "id": "A-3209-H1",
+          "title": "I-beam held along its flange, uniform load",
+          "kind": "hand_calculation",
+          "source": "S = 209827 mm³, M = 15·4/8 = 7.5 kN·m, f_b = 35.74 MPa. F_t = min(241/1.65, 262/1.95) = 134.4 MPa, (b/t)·5.1 = 23.97 gives F_f = 146.1 MPa: U_m = 0.266. f_s = 7500/(180·6) = 6.944 MPa over 83.64 MPa. w = 5·15000·4000³/(384·68948·I) = 8.64 mm over 22.22 mm.",
+          "inputs": {
+            "section": "i_section",
+            "depth": "200.0 mm",
+            "width": "100.0 mm",
+            "flange_thickness": "10.0 mm",
+            "web_thickness": "6.0 mm",
+            "span": "4 m",
+            "loading": "uniform_load",
+            "total_load": "15 kN",
+            "deflection_ratio": 180,
+            "side_support": "continuous",
+            "tensile_yield": "241 MPa",
+            "tensile_ultimate": "262 MPa",
+            "compressive_yield": "241 MPa",
+            "shear_yield": "138 MPa",
+            "temper": "aged"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "utilization": {
+                "value": 0.388815141,
+                "unit": "1",
+                "rel_tol": 2e-06
+              },
+              "bending_utilization": {
+                "value": 0.266032014,
+                "unit": "1",
+                "rel_tol": 2e-06
+              },
+              "shear_utilization": {
+                "value": 0.083031401,
+                "unit": "1",
+                "rel_tol": 2e-06
+              },
+              "deflection_utilization": {
+                "value": 0.388815141,
+                "unit": "1",
+                "rel_tol": 2e-06
+              },
+              "moment": {
+                "value": 7.5,
+                "unit": "kN*m",
+                "rel_tol": 2e-06
+              },
+              "shear": {
+                "value": 7.5,
+                "unit": "kN",
+                "rel_tol": 2e-06
+              },
+              "deflection": {
+                "value": 8.64033647,
+                "unit": "mm",
+                "rel_tol": 2e-06
+              },
+              "bending_stress": {
+                "value": 35.7437885,
+                "unit": "MPa",
+                "rel_tol": 2e-06
+              },
+              "tension_stress": {
+                "value": 134.358974,
+                "unit": "MPa",
+                "rel_tol": 2e-06
+              },
+              "flange_stress": {
+                "value": 146.060606,
+                "unit": "MPa",
+                "rel_tol": 2e-06
+              },
+              "web_stress": {
+                "value": 210.976431,
+                "unit": "MPa",
+                "rel_tol": 2e-06
+              },
+              "shear_stress": {
+                "value": 6.94444444,
+                "unit": "MPa",
+                "rel_tol": 2e-06
+              },
+              "shear_allowable": {
+                "value": 83.6363636,
+                "unit": "MPa",
+                "rel_tol": 2e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/A-4204",
+      "name": "Complete check of an aluminium beam-column (Aluminum Association 1967)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Extruded aluminium I-section or box under axial compression and a load across its span, checked for buckling, bending, shear and deflection by the 1967 Aluminum Association specification. Old edition.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "section",
+          "description": "Extruded I-section with equal flanges, or rectangular box.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "i_section",
+            "box"
+          ]
+        },
+        {
+          "name": "depth",
+          "description": "Overall depth of the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "width",
+          "description": "Overall width of the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Thickness of each flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Thickness of the web, for a box of each web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "span",
+          "description": "Span between the two supports.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "loading",
+          "description": "Load spread evenly over the span, or one load at midspan.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "uniform_load",
+            "midspan_load"
+          ]
+        },
+        {
+          "name": "deflection_ratio",
+          "description": "Span over the largest deflection that you allow, such as 250.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "n_{w}"
+        },
+        {
+          "name": "side_support",
+          "description": "What holds the flange in compression sideways: nothing between the supports, one support at midspan, or a deck fixed along the whole flange.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "none",
+            "midspan",
+            "continuous"
+          ]
+        },
+        {
+          "name": "load_position",
+          "description": "Height at which the load acts; it has an effect without continuous side support.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "top_flange",
+            "middle",
+            "bottom_flange"
+          ],
+          "default": {
+            "value": "top_flange",
+            "reason": "On the safe side."
+          }
+        },
+        {
+          "name": "total_load",
+          "description": "Total working load across the span, without load factors.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "axial_force",
+          "description": "Axial compression under working loads, without load factors.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "fillet_radius",
+          "description": "I-section: radius of the four fillets between web and flanges.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Sharp corners, on the safe side.",
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "tensile_yield",
+          "description": "Tensile yield strength of the alloy, minimum.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_ty",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{\\mathrm{ty}}"
+        },
+        {
+          "name": "tensile_ultimate",
+          "description": "Tensile strength of the alloy, minimum.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_tu",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{\\mathrm{tu}}"
+        },
+        {
+          "name": "compressive_yield",
+          "description": "Compressive yield strength of the alloy, minimum.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_cy",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{\\mathrm{cy}}"
+        },
+        {
+          "name": "shear_yield",
+          "description": "Shear yield strength of the alloy, minimum.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_sy",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{\\mathrm{sy}}"
+        },
+        {
+          "name": "temper",
+          "description": "Temper of the alloy: aged for T5 to T9, such as 6061-T6; other for O, H and T1 to T4.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "aged",
+            "other"
+          ]
+        },
+        {
+          "name": "structure",
+          "description": "Kind of structure, which sets the factors of safety.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "building",
+            "bridge"
+          ],
+          "default": {
+            "value": "building",
+            "reason": "Buildings and similar structures; bridges need larger factors."
+          }
+        },
+        {
+          "name": "modulus",
+          "description": "Compressive modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 69637.0,
+            "reason": "10 100 ksi, the value of the specification for alloys 6061 and 6063.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "tension_factor",
+          "description": "Factor on the tensile strength: 1.25 for alloy 2014-T6, otherwise 1.0.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_t",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.25,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "All listed alloys except 2014-T6.",
+            "unit": "1"
+          },
+          "symbol_latex": "k_t"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Largest utilization of all checks.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "column_utilization",
+          "description": "Axial force alone.",
+          "unit": "1",
+          "symbol": "U_a",
+          "symbol_latex": "U_{a}"
+        },
+        {
+          "name": "interaction_utilization",
+          "description": "Compression with bending at midspan.",
+          "unit": "1",
+          "symbol": "U_i",
+          "symbol_latex": "U_{i}"
+        },
+        {
+          "name": "tension_utilization",
+          "description": "Stress at the edge in tension.",
+          "unit": "1",
+          "symbol": "U_t",
+          "symbol_latex": "U_{t}"
+        },
+        {
+          "name": "shear_utilization",
+          "description": "Shear in the web.",
+          "unit": "1",
+          "symbol": "U_v",
+          "symbol_latex": "U_v"
+        },
+        {
+          "name": "combined_utilization",
+          "description": "Shear with compression and bending.",
+          "unit": "1",
+          "symbol": "U_c",
+          "symbol_latex": "U_c"
+        },
+        {
+          "name": "deflection_utilization",
+          "description": "Deflection over the allowed value.",
+          "unit": "1",
+          "symbol": "U_w",
+          "symbol_latex": "U_w"
+        },
+        {
+          "name": "moment",
+          "description": "Working moment at midspan, without the part of the deflection.",
+          "unit": "kN*m",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "shear",
+          "description": "Working shear at the supports.",
+          "unit": "kN",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "deflection",
+          "description": "Deflection with the growth by the axial force.",
+          "unit": "mm",
+          "symbol": "w",
+          "symbol_latex": "w"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "axial_stress",
+          "description": "Axial stress.",
+          "unit": "MPa",
+          "symbol": "f_a",
+          "symbol_latex": "f_a"
+        },
+        {
+          "name": "axial_allowable",
+          "description": "Allowable stress for the axial force alone.",
+          "unit": "MPa",
+          "symbol": "F_a",
+          "symbol_latex": "F_a"
+        },
+        {
+          "name": "slenderness",
+          "description": "Largest slenderness ratio of the column.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "bending_stress",
+          "description": "Bending stress at the outer fibre.",
+          "unit": "MPa",
+          "symbol": "f_b",
+          "symbol_latex": "f_b"
+        },
+        {
+          "name": "bending_allowable",
+          "description": "Allowable compressive stress for bending alone.",
+          "unit": "MPa",
+          "symbol": "F_b",
+          "symbol_latex": "F_b"
+        },
+        {
+          "name": "lateral_stress",
+          "description": "Allowable stress against sideways buckling.",
+          "unit": "MPa",
+          "symbol": "F_l",
+          "symbol_latex": "F_{l}"
+        },
+        {
+          "name": "amplification",
+          "description": "Growth of the bending stress.",
+          "unit": "1",
+          "symbol": "k_m",
+          "symbol_latex": "k_{m}"
+        },
+        {
+          "name": "shear_stress",
+          "description": "Mean shear stress of the web.",
+          "unit": "MPa",
+          "symbol": "f_s",
+          "symbol_latex": "f_s"
+        },
+        {
+          "name": "shear_allowable",
+          "description": "Allowable shear stress of the web.",
+          "unit": "MPa",
+          "symbol": "F_s",
+          "symbol_latex": "F_{s}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "f_a = P/A, f_b = M/S, f_s = V/(h_w·Σt_w); uniform: M = W·L/8, midspan: M = W·L/4; V = W/2",
+          "latex": "f_a = \\frac{P}{A}, \\quad f_b = \\frac{M}{S}, \\quad f_s = \\frac{V}{h_w \\sum t_w}; \\quad M = \\frac{W L}{8} \\text{ or } \\frac{W L}{4}, \\quad V = \\frac{W}{2}"
+        },
+        {
+          "text": "F_a = min(F_7(λ), F_8 or F_9(b/t), F_9(h/t)) by 3.4.7 to 3.4.9, λ = max(L/r_x, L_y/r_y)",
+          "latex": "F_a = \\min\\left( F_7(\\lambda), F_{8,9}(b/t), F_9(h/t) \\right), \\quad \\lambda = \\max\\left( \\frac{L}{r_x}, \\frac{L_y}{r_y} \\right)"
+        },
+        {
+          "text": "F_b = least of the flange, the web and sideways buckling, as in A-3209",
+          "latex": "F_b = \\min(F_f, F_w, F_l)"
+        },
+        {
+          "text": "k_m = 1/(1 − f_a/F_ec), F_ec = π²·E/(n_u·(L/r_x)²)",
+          "latex": "k_m = \\frac{1}{1 - f_a / F_{ec}}, \\quad F_{ec} = \\frac{\\pi^2 E}{n_u (L / r_x)^2}"
+        },
+        {
+          "text": "U_a = f_a/F_a, U_i = f_a/F_a + k_m·f_b/F_b",
+          "latex": "U_a = \\frac{f_a}{F_a}, \\quad U_i = \\frac{f_a}{F_a} + k_m \\frac{f_b}{F_b}"
+        },
+        {
+          "text": "U_t = (k_m·f_b − f_a)/F_t, U_v = f_s/F_s",
+          "latex": "U_t = \\frac{k_m f_b - f_a}{F_t}, \\quad U_v = \\frac{f_s}{F_s}"
+        },
+        {
+          "text": "U_c = f_a/F_a + f_b/F_b + (f_s/F_s)², uniform load: at the supports, where f_b = 0",
+          "latex": "U_c = \\frac{f_a}{F_a} + \\frac{f_b}{F_b} + \\left( \\frac{f_s}{F_s} \\right)^2"
+        },
+        {
+          "text": "w = w_0/(1 − f_a·(L/r_x)²/(π²·E_w)), U_w = w·n_w/L, E_w = E − 100 ksi",
+          "latex": "w = \\frac{w_0}{1 - f_a (L / r_x)^2 / (\\pi^2 E_w)}, \\quad U_w = \\frac{w n_w}{L}, \\quad E_w = E - 100\\,\\mathrm{ksi}"
+        },
+        {
+          "text": "U = max(U_a, U_i, U_t, U_v, U_c, U_w)",
+          "latex": "U = \\max(U_a, U_i, U_t, U_v, U_c, U_w)"
+        }
+      ],
+      "assumptions": [
+        "Extruded section without welds and holes, pinned at both ends and bent about its strong axis.",
+        "Side support at midspan halves the length for buckling about the weak axis; continuous side support excludes it.",
+        "The least allowable stress of the plates holds for the whole section, on the safe side of the weighted mean of 4.7.2.",
+        "The check of the tension side and the growth of the deflection are not in the specification; they follow from statics."
+      ],
+      "limitations": [
+        "Follows the Specifications for Aluminum Structures of 1967, an old edition: for reference only. New work in the United States follows the current Aluminum Design Manual, with other formulas and factors.",
+        "The strengths are minimum values of the alloy and temper, for example from A-1107; enter them yourself. Welds and holes are not covered.",
+        "Side support at one flange only does not stop twisting under a large axial force. Check that yourself.",
+        "Crushing of the web under a single load or at a support is not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Specifications for Aluminum Structures (Aluminum Construction Manual), first edition, 1967",
+          "license_status": "method_cited",
+          "publisher": "The Aluminum Association",
+          "section": "Sections 3.4.2, 3.4.7 to 3.4.9, 3.4.11, 3.4.14 to 3.4.16, 3.4.18, 3.4.20, 4.1, 4.3 and 4.9",
+          "note": "Allowable stresses of columns and beams and their combination. Method cited; text not reproduced. Read from the public copy of the second printing (1968) at law.resource.org on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/A-3209",
+        "mechanical/A-4201",
+        "mechanical/A-4202",
+        "mechanical/A-2301",
+        "mechanical/A-1107",
+        "mechanical/A-4106"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 6,
+          "hand_calculation": 1,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "aluminum beam-column complete check 1967",
+        "Aluminum Association 1967 combined compression and bending member design",
+        "ASD aluminum column with lateral load",
+        "美标 1967 铝合金压弯构件 成套校核",
+        "美国铝业协会 铝合金 偏压柱 容许应力"
+      ],
+      "group": "aluminium-combined",
+      "slug": "a-4204-aa-aluminium-beam-column",
+      "guidance": "Use this to check an existing member that was designed to the old US rules; new work follows the current Aluminum Design Manual. The axial force makes the bending grow, so a stiffer section helps more than a stronger alloy. It is part of the hosted service.",
+      "updated": "2026-12-24T06:18:32+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "011d459da0831d97",
+      "featured_case": "A-4204-H1",
+      "featured_cases": [
+        {
+          "id": "A-4204-H1",
+          "title": "I-section held along its flange, uniform load",
+          "kind": "hand_calculation",
+          "source": "f_a = 80000/3080 = 25.97 MPa, λ = 4000/r_x = 48.46, F_a = 96.97 MPa. f_b = 35.74 MPa over F_b = 146.1 MPa, k_m = 1.209: U_i = 0.2679 + 0.2959 = 0.5638.",
+          "inputs": {
+            "section": "i_section",
+            "depth": "200.0 mm",
+            "width": "100.0 mm",
+            "flange_thickness": "10.0 mm",
+            "web_thickness": "6.0 mm",
+            "span": "4 m",
+            "loading": "uniform_load",
+            "total_load": "15 kN",
+            "deflection_ratio": 180,
+            "side_support": "continuous",
+            "tensile_yield": "241 MPa",
+            "tensile_ultimate": "262 MPa",
+            "compressive_yield": "241 MPa",
+            "shear_yield": "138 MPa",
+            "temper": "aged",
+            "axial_force": "80 kN"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "utilization": {
+                "value": 0.563795881,
+                "unit": "1",
+                "rel_tol": 2e-06
+              },
+              "column_utilization": {
+                "value": 0.267856062,
+                "unit": "1",
+                "rel_tol": 2e-06
+              },
+              "interaction_utilization": {
+                "value": 0.563795881,
+                "unit": "1",
+                "rel_tol": 2e-06
+              },
+              "tension_utilization": {
+                "value": 0.128395766,
+                "unit": "1",
+                "rel_tol": 2e-06
+              },
+              "shear_utilization": {
+                "value": 0.083031401,
+                "unit": "1",
+                "rel_tol": 2e-06
+              },
+              "combined_utilization": {
+                "value": 0.274750276,
+                "unit": "1",
+                "rel_tol": 2e-06
+              },
+              "deflection_utilization": {
+                "value": 0.427103233,
+                "unit": "1",
+                "rel_tol": 2e-06
+              },
+              "moment": {
+                "value": 7.5,
+                "unit": "kN*m",
+                "rel_tol": 2e-06
+              },
+              "shear": {
+                "value": 7.5,
+                "unit": "kN",
+                "rel_tol": 2e-06
+              },
+              "deflection": {
+                "value": 9.49118296,
+                "unit": "mm",
+                "rel_tol": 2e-06
+              },
+              "axial_stress": {
+                "value": 25.974026,
+                "unit": "MPa",
+                "rel_tol": 2e-06
+              },
+              "axial_allowable": {
+                "value": 96.9700883,
+                "unit": "MPa",
+                "rel_tol": 2e-06
+              },
+              "slenderness": {
+                "value": 48.4624102,
+                "unit": "1",
+                "rel_tol": 2e-06
+              },
+              "bending_stress": {
+                "value": 35.7437885,
+                "unit": "MPa",
+                "rel_tol": 2e-06
+              },
+              "bending_allowable": {
+                "value": 146.060606,
+                "unit": "MPa",
+                "rel_tol": 2e-06
+              },
+              "amplification": {
+                "value": 1.2093052,
+                "unit": "1",
+                "rel_tol": 2e-06
+              },
+              "shear_stress": {
+                "value": 6.94444444,
+                "unit": "MPa",
+                "rel_tol": 2e-06
+              },
+              "shear_allowable": {
+                "value": 83.6363636,
+                "unit": "MPa",
+                "rel_tol": 2e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/A-4502",
+      "name": "Continuous aluminium beam by the plastic hinge method (EN 1999-1-1 annex H)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Collapse load of a continuous extruded aluminium beam with plastic hinges, with the correction factor of Eurocode 9 annex H for ductility and hardening, compared with an elastic analysis.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "section",
+          "description": "Extruded I-section with equal flanges, or rectangular box.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "i_section",
+            "box"
+          ]
+        },
+        {
+          "name": "depth",
+          "description": "Overall depth of the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "width",
+          "description": "Overall width of the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Thickness of each flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Thickness of the web, for a box of each web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "fillet_radius",
+          "description": "I-section: radius of the four fillets between web and flanges.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Sharp corners, on the safe side.",
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "spans",
+          "description": "Spans from left to right, each with its design loads including the own weight.",
+          "kind": "table",
+          "required": true,
+          "symbol": "i",
+          "row_fields": [
+            {
+              "name": "span",
+              "description": "Length of the span.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "L_i",
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "m"
+              },
+              "symbol_latex": "L_{i}"
+            },
+            {
+              "name": "uniform_load",
+              "description": "Design load spread evenly over the span.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "q_i",
+              "unit": "kN/m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "kN/m"
+              },
+              "symbol_latex": "q_{i}"
+            },
+            {
+              "name": "point_load",
+              "description": "One design point load in the span.",
+              "kind": "quantity",
+              "required": false,
+              "symbol": "P_i",
+              "unit": "kN",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "kN"
+              },
+              "default": {
+                "value": 0.0,
+                "reason": "No point load.",
+                "unit": "kN"
+              },
+              "symbol_latex": "P_{i}"
+            },
+            {
+              "name": "point_share",
+              "description": "Distance of the point load from the left support over the length of the span.",
+              "kind": "quantity",
+              "required": false,
+              "symbol": "d_i/L_i",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "hard_max": 1.0,
+                "unit": "1"
+              },
+              "default": {
+                "value": 0.5,
+                "reason": "The load is at midspan.",
+                "unit": "1"
+              },
+              "symbol_latex": "d_{\\mathrm{i/L_i}}"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 12,
+          "symbol_latex": "i"
+        },
+        {
+          "name": "left_end",
+          "description": "Left end of the beam: free to turn, or fixed.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "pinned",
+            "fixed"
+          ],
+          "default": {
+            "value": "pinned",
+            "reason": "The usual support of a beam end."
+          }
+        },
+        {
+          "name": "right_end",
+          "description": "Right end of the beam: free to turn, or fixed.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "pinned",
+            "fixed"
+          ],
+          "default": {
+            "value": "pinned",
+            "reason": "The usual support of a beam end."
+          }
+        },
+        {
+          "name": "proof_strength",
+          "description": "0.2 % proof strength, characteristic value.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_o",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{o}"
+        },
+        {
+          "name": "ultimate_strength",
+          "description": "Tensile strength, characteristic value.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_u",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_u"
+        },
+        {
+          "name": "buckling_class",
+          "description": "Buckling class of the alloy and temper, table 3.2: A for most alloys in temper T6, B for most others.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "name": "hardening_exponent",
+          "description": "Exponent n_p of the stress-strain curve, table 3.2 (A-1103).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n_p",
+          "unit": "1",
+          "range": {
+            "hard_min": 5.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "1"
+          },
+          "symbol_latex": "n_p"
+        },
+        {
+          "name": "ultimate_strain",
+          "description": "Strain at failure, such as the smallest elongation of table 3.2.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ε_u",
+          "unit": "percent",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "percent"
+          },
+          "symbol_latex": "\\varepsilon_u"
+        },
+        {
+          "name": "material_law",
+          "description": "perfectly_plastic takes the plastic modulus of the section; hardening takes the factors of annexes F and G.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "perfectly_plastic",
+            "hardening"
+          ],
+          "default": {
+            "value": "perfectly_plastic",
+            "reason": "The simpler law."
+          }
+        },
+        {
+          "name": "gamma_m1",
+          "description": "Partial factor for yielding and buckling.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M1",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.1,
+            "reason": "Recommended value; a national annex may set another.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{M1}"
+        },
+        {
+          "name": "gamma_m2",
+          "description": "Partial factor for fracture, bolts and bearing.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M2",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.25,
+            "reason": "Recommended value; a national annex may set another.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{\\mathrm{M2}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Design load over the load that the beam can carry.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "load_factor",
+          "description": "Factor on the design loads at collapse, with the elastic limit.",
+          "unit": "1",
+          "symbol": "λ_u",
+          "symbol_latex": "λ_{u}"
+        },
+        {
+          "name": "hinge_load_factor",
+          "description": "The same by the hinge method alone.",
+          "unit": "1",
+          "symbol": "λ_p",
+          "symbol_latex": "\\lambda_p"
+        },
+        {
+          "name": "elastic_load_factor",
+          "description": "The same by an elastic analysis.",
+          "unit": "1",
+          "symbol": "λ_e",
+          "symbol_latex": "λ_{e}"
+        },
+        {
+          "name": "needed_moment",
+          "description": "Hinge moment that the design loads need.",
+          "unit": "kN*m",
+          "symbol": "M_p",
+          "symbol_latex": "M_p"
+        },
+        {
+          "name": "hinge_moment",
+          "description": "Moment that a hinge can carry.",
+          "unit": "kN*m",
+          "symbol": "M_u",
+          "symbol_latex": "M_u"
+        },
+        {
+          "name": "governing_span",
+          "description": "Number of the span that fails first.",
+          "unit": "1",
+          "symbol": "n_g",
+          "symbol_latex": "n_{g}"
+        },
+        {
+          "name": "hinge_place",
+          "description": "Distance of the hinge in that span from its left support.",
+          "unit": "m",
+          "symbol": "x_h",
+          "symbol_latex": "x_{h}"
+        },
+        {
+          "name": "elastic_moment",
+          "description": "Largest moment of the elastic analysis.",
+          "unit": "kN*m",
+          "symbol": "M_e",
+          "symbol_latex": "M_{e}"
+        },
+        {
+          "name": "elastic_resistance",
+          "description": "Bending resistance for the elastic analysis.",
+          "unit": "kN*m",
+          "symbol": "M_Rd",
+          "symbol_latex": "M_{\\mathrm{Rd}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "correction_factor",
+          "description": "Correction factor on the proof strength.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "shape_factor",
+          "description": "Plastic over elastic modulus.",
+          "unit": "1",
+          "symbol": "α_0",
+          "symbol_latex": "\\alpha_0"
+        },
+        {
+          "name": "moment_factor",
+          "description": "Factor on the elastic modulus in the hinge.",
+          "unit": "1",
+          "symbol": "α_M",
+          "symbol_latex": "\\alpha_M"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "M_u = α_M·η·f_o·W_el/γ_M1, perfectly plastic: α_M = α_0 = W_pl/W_el; hardening: α_M = α_5 or α_10",
+          "latex": "M_u = \\alpha_M \\eta \\frac{f_o W_{el}}{\\gamma_{M1}}, \\quad \\alpha_M = \\alpha_0 = \\frac{W_{pl}}{W_{el}} \\text{ or } \\alpha_5, \\alpha_{10}"
+        },
+        {
+          "text": "η = 1/(a − b/n_p^c) ≤ (f_u/γ_M2)/(f_o/γ_M1), a, b, c = table H.1 (α_0, ε_u)",
+          "latex": "\\eta = \\frac{1}{a - b / n_p^c} \\le \\frac{f_u / \\gamma_{M2}}{f_o / \\gamma_{M1}}"
+        },
+        {
+          "text": "M_p = max_i,x M_0(x)/(1 + α_l·(1 − x/L_i) + α_r·x/L_i), α_l, α_r = 1 with a hinge at the support, else 0",
+          "latex": "M_p = \\max_{i, x} \\frac{M_0(x)}{1 + \\alpha_l (1 - x / L_i) + \\alpha_r x / L_i}"
+        },
+        {
+          "text": "λ_p = M_u/M_p, λ_e = M_Rd/M_e, M_Rd = α_0·W_el·f_o/γ_M1",
+          "latex": "\\lambda_p = \\frac{M_u}{M_p}, \\quad \\lambda_e = \\frac{M_{Rd}}{M_e}, \\quad M_{Rd} = \\alpha_0 \\frac{W_{el} f_o}{\\gamma_{M1}}"
+        },
+        {
+          "text": "η < 1: λ_u = min(λ_p, λ_e), otherwise λ_u = λ_p; U = 1/λ_u",
+          "latex": "\\lambda_u = \\min(\\lambda_p, \\lambda_e) \\text{ if } \\eta < 1, \\text{ otherwise } \\lambda_p; \\quad U = \\frac{1}{\\lambda_u}"
+        }
+      ],
+      "assumptions": [
+        "The same extruded section with two axes of symmetry over the whole beam, bent about its strong axis, without welds or holes.",
+        "The beam is held against lateral buckling, above all next to the hinges.",
+        "The strain at failure decides the group: brittle from 4 % to 8 %, ductile above 8 %.",
+        "Table H.1 leaves out shape factors between 1.2 and 1.4; there η is read on a straight line."
+      ],
+      "limitations": [
+        "Based on EN 1999-1-1:2007 with amendment A1:2009. A newer edition (EN 1999-1-1:2023) exists, and national annexes may change the partial factors. Check which edition applies to your project.",
+        "Hinges need sections of class 1; the way out for classes 2 and 3 in the annex is not covered.",
+        "Check shear (A-3402) and shear with bending at the supports (A-3403). With point loads, also check the web under the load.",
+        "The annex is informative; check whether your national annex allows it. Check deflection on its own.",
+        "Enter the loads of one load case at a time."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1999-1-1:2007+A1:2009, Eurocode 9: Design of aluminium structures, general structural rules",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "5.4.3 and annexes F, G and H",
+          "note": "Plastic global analysis and correction factor for hinges. Method cited; text not reproduced. Read from page images of a public online copy on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/A-3105",
+        "mechanical/A-3107",
+        "mechanical/A-3403",
+        "mechanical/A-1103",
+        "mechanical/A-1503"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 5,
+          "hand_calculation": 1,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "plastic hinge method continuous aluminium beam",
+        "EN 1999 annex H correction factor eta",
+        "plastic collapse load aluminium beam mechanism",
+        "铝合金 连续梁 塑性铰法",
+        "EN 1999 附录 H 修正系数"
+      ],
+      "group": "aluminium-beams",
+      "slug": "a-4502-en-aluminium-plastic-hinges",
+      "guidance": "Use this for a continuous beam of a ductile alloy when an elastic analysis is a little short. Soft alloys with strong hardening gain most. For hard alloys such as 6082-T6 the factor drops below 1 and the elastic result usually governs. It is part of the hosted service.",
+      "updated": "2026-12-24T06:19:18+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "dab2eaf8ad0c7fa8",
+      "featured_case": "A-4502-H1",
+      "featured_cases": [
+        {
+          "id": "A-4502-H1",
+          "title": "Two equal spans under an even load, 5083-O",
+          "kind": "hand_calculation",
+          "source": "Two spans with a hinge over the middle support: M_p = q·L²·(1.5 − √2) = 6·9·0.085786 = 4.6325 kN·m; elastic q·L²/8 = 6.75 kN·m. α_0 = 1.1733, η = 1/(1.13 − 1.70/5^0.81) = 1.5089, M_u = α_0·η·W_el·125/1.1 = 9.3074 kN·m: λ_p = 2.0092.",
+          "inputs": {
+            "section": "i_section",
+            "depth": "100.0 mm",
+            "width": "60.0 mm",
+            "flange_thickness": "8.0 mm",
+            "web_thickness": "6.0 mm",
+            "spans": [
+              {
+                "span": "3.0 m",
+                "uniform_load": "6.0 kN/m"
+              },
+              {
+                "span": "3.0 m",
+                "uniform_load": "6.0 kN/m"
+              }
+            ],
+            "proof_strength": "125 MPa",
+            "ultimate_strength": "270 MPa",
+            "buckling_class": "B",
+            "hardening_exponent": 5,
+            "ultimate_strain": "11 percent"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "utilization": {
+                "value": 0.497717545,
+                "unit": "1",
+                "rel_tol": 2e-06
+              },
+              "load_factor": {
+                "value": 2.00917169,
+                "unit": "1",
+                "rel_tol": 2e-06
+              },
+              "hinge_load_factor": {
+                "value": 2.00917169,
+                "unit": "1",
+                "rel_tol": 2e-06
+              },
+              "elastic_load_factor": {
+                "value": 0.921616162,
+                "unit": "1",
+                "rel_tol": 2e-06
+              },
+              "needed_moment": {
+                "value": 4.63246763,
+                "unit": "kN*m",
+                "rel_tol": 2e-06
+              },
+              "hinge_moment": {
+                "value": 9.3074228,
+                "unit": "kN*m",
+                "rel_tol": 2e-06
+              },
+              "governing_span": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 2e-06
+              },
+              "hinge_place": {
+                "value": 1.24264069,
+                "unit": "m",
+                "rel_tol": 2e-05
+              },
+              "elastic_moment": {
+                "value": 6.75,
+                "unit": "kN*m",
+                "rel_tol": 2e-06
+              },
+              "elastic_resistance": {
+                "value": 6.22090909,
+                "unit": "kN*m",
+                "rel_tol": 2e-06
+              },
+              "correction_factor": {
+                "value": 1.49615155,
+                "unit": "1",
+                "rel_tol": 2e-06
+              },
+              "shape_factor": {
+                "value": 1.17333781,
+                "unit": "1",
+                "rel_tol": 2e-06
+              },
+              "moment_factor": {
+                "value": 1.17333781,
+                "unit": "1",
+                "rel_tol": 2e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/A-5202",
+      "name": "Aluminium plate girder with a stiffener along the web (EN 1999-1-1)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Bending resistance of a welded aluminium plate girder whose slender web has one stiffener along it in the compressed part: sub-panels, stiffener as a column and effective section by Eurocode 9.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "moment",
+          "description": "Largest design moment.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_Ed",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{Ed}"
+        },
+        {
+          "name": "bay_moment",
+          "description": "Moment at 0.4·a from the more stressed end of the bay. Without it the largest moment is used.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_a",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{a}"
+        },
+        {
+          "name": "top_width",
+          "description": "Width of the compression flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_f1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{\\mathrm{f1}}"
+        },
+        {
+          "name": "top_thickness",
+          "description": "Thickness of the compression flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{\\mathrm{f1}}"
+        },
+        {
+          "name": "bottom_width",
+          "description": "Width of the tension flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_f2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{\\mathrm{f2}}"
+        },
+        {
+          "name": "bottom_thickness",
+          "description": "Thickness of the tension flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{\\mathrm{f2}}"
+        },
+        {
+          "name": "web_depth",
+          "description": "Depth of the web between the flanges.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{w}"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Web thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "bay_length",
+          "description": "Distance between the rigid stiffeners across the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "stiffener_place",
+          "description": "Distance of the stiffener from the compression edge of the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_2"
+        },
+        {
+          "name": "stiffener_width",
+          "description": "Width of the flat stiffener, from the face of the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_st",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{st}"
+        },
+        {
+          "name": "stiffener_thickness",
+          "description": "Thickness of the stiffener.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_st",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{st}"
+        },
+        {
+          "name": "stiffener_sides",
+          "description": "Stiffener on one side of the web, or an equal one on both.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "one",
+            "both"
+          ]
+        },
+        {
+          "name": "buckling_class",
+          "description": "Buckling class of the alloy and temper, table 3.2: A for most alloys in temper T6, B for most others.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "name": "welds",
+          "description": "yes if the plates are welded together.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "yes",
+            "reason": "Usual for plate girders."
+          }
+        },
+        {
+          "name": "haz_extent",
+          "description": "Extent of the soft zone from each weld (A-1204).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_haz",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No softening; not on the safe side for welded alloys that soften.",
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{\\mathrm{haz}}"
+        },
+        {
+          "name": "haz_proof_factor",
+          "description": "Factor on the proof strength in the soft zone, table 3.2 (A-1203).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_o",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\rho_o"
+        },
+        {
+          "name": "hole_width",
+          "description": "Total width of the holes in the tension flange.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No holes.",
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{h}"
+        },
+        {
+          "name": "proof_strength",
+          "description": "0.2 % proof strength, characteristic value.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_o",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{o}"
+        },
+        {
+          "name": "gamma_m1",
+          "description": "Partial factor for yielding and buckling.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M1",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.1,
+            "reason": "Recommended value; a national annex may set another.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{M1}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Largest utilization of the yielding and the buckling check.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "yield_resistance",
+          "description": "Resistance of the net section.",
+          "unit": "kN*m",
+          "symbol": "M_o",
+          "symbol_latex": "M_o"
+        },
+        {
+          "name": "buckling_resistance",
+          "description": "Resistance of the effective section.",
+          "unit": "kN*m",
+          "symbol": "M_c",
+          "symbol_latex": "M_c"
+        },
+        {
+          "name": "net_modulus",
+          "description": "Elastic modulus with soft zones and holes.",
+          "unit": "mm**3",
+          "symbol": "W_net",
+          "symbol_latex": "W_{\\mathrm{net}}"
+        },
+        {
+          "name": "effective_modulus",
+          "description": "Elastic modulus of the effective section.",
+          "unit": "mm**3",
+          "symbol": "W_eff",
+          "symbol_latex": "W_{\\mathrm{eff}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "neutral_axis",
+          "description": "Neutral axis of the effective section from the compression edge.",
+          "unit": "mm",
+          "symbol": "z_c",
+          "symbol_latex": "z_c"
+        },
+        {
+          "name": "upper_panel_factor",
+          "description": "Local buckling of the panel at the compression flange.",
+          "unit": "1",
+          "symbol": "ρ_2",
+          "symbol_latex": "\\rho_2"
+        },
+        {
+          "name": "lower_panel_factor",
+          "description": "Local buckling of the panel beyond the stiffener.",
+          "unit": "1",
+          "symbol": "ρ_1",
+          "symbol_latex": "\\rho_1"
+        },
+        {
+          "name": "flange_factor",
+          "description": "Local buckling of the compression flange.",
+          "unit": "1",
+          "symbol": "ρ_f",
+          "symbol_latex": "\\rho_{f}"
+        },
+        {
+          "name": "stiffener_factor",
+          "description": "Local buckling of the stiffener.",
+          "unit": "1",
+          "symbol": "ρ_st",
+          "symbol_latex": "\\rho_{\\mathrm{st}}"
+        },
+        {
+          "name": "column_area",
+          "description": "Effective area of the stiffener column.",
+          "unit": "mm**2",
+          "symbol": "A_st",
+          "symbol_latex": "A_{st}"
+        },
+        {
+          "name": "stiffener_inertia",
+          "description": "Second moment of area of the stiffener with web.",
+          "unit": "mm**4",
+          "symbol": "I_st",
+          "symbol_latex": "I_{st}"
+        },
+        {
+          "name": "critical_force",
+          "description": "Elastic buckling force of the stiffener column.",
+          "unit": "kN",
+          "symbol": "N_cr",
+          "symbol_latex": "N_{cr}"
+        },
+        {
+          "name": "limit_length",
+          "description": "Bay length above which the length has no effect.",
+          "unit": "mm",
+          "symbol": "a_c",
+          "symbol_latex": "a_c"
+        },
+        {
+          "name": "relative_slenderness",
+          "description": "Relative slenderness of the stiffener column.",
+          "unit": "1",
+          "symbol": "λ_st",
+          "symbol_latex": "λ_{\\mathrm{st}}"
+        },
+        {
+          "name": "column_factor",
+          "description": "Reduction of the stiffener column, with the effect of welds.",
+          "unit": "1",
+          "symbol": "χ_st",
+          "symbol_latex": "χ_{\\mathrm{st}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "ρ_2, ρ_1, ρ_f, ρ_st = 6.1.5 (β/ε), β = g·b_i/t_w, b_1 = b_w − b_2",
+          "latex": "\\rho_2, \\rho_1, \\rho_f, \\rho_{st} = \\rho_c(\\beta / \\varepsilon), \\quad \\beta = g \\frac{b_i}{t_w}, \\quad b_1 = b_w - b_2"
+        },
+        {
+          "text": "ψ > −1: g = 0.70 + 0.30·ψ, otherwise g = 0.80/(1 − ψ)",
+          "latex": "g = 0.70 + 0.30 \\psi \\; (\\psi > -1), \\quad g = \\frac{0.80}{1 - \\psi} \\; (\\psi \\le -1)"
+        },
+        {
+          "text": "A_st = ρ_st·A_r + t_w·(ρ_2·b_2/2 + ρ_1·b_c/3), b_c = z − b_2",
+          "latex": "A_{st} = \\rho_{st} A_r + t_w \\left( \\rho_2 \\frac{b_2}{2} + \\rho_1 \\frac{b_c}{3} \\right), \\quad b_c = z - b_2"
+        },
+        {
+          "text": "a_c = 4.33·(I_st·b_1²·b_2²/(t_w³·b_w))^(1/4)",
+          "latex": "a_c = 4.33 \\left( \\frac{I_{st} b_1^2 b_2^2}{t_w^3 b_w} \\right)^{1/4}"
+        },
+        {
+          "text": "a > a_c: N_cr = 1.05·E·√(I_st·t_w³·b_w)/(b_1·b_2)",
+          "latex": "N_{cr} = \\frac{1.05 E \\sqrt{I_{st} t_w^3 b_w}}{b_1 b_2} \\quad (a > a_c)"
+        },
+        {
+          "text": "a ≤ a_c: N_cr = π²·E·I_st/a² + E·t_w³·b_w·a²/(4·π²·(1 − ν²)·b_1²·b_2²)",
+          "latex": "N_{cr} = \\frac{\\pi^2 E I_{st}}{a^2} + \\frac{E t_w^3 b_w a^2}{4 \\pi^2 (1 - \\nu^2) b_1^2 b_2^2} \\quad (a \\le a_c)"
+        },
+        {
+          "text": "λ_st = √(A_st·f_o/N_cr), χ_st = κ·χ(λ_st)",
+          "latex": "\\lambda_{st} = \\sqrt{\\frac{A_{st} f_o}{N_{cr}}}, \\quad \\chi_{st} = \\kappa \\chi(\\lambda_{st})"
+        },
+        {
+          "text": "W_eff: thickness = min(ρ_o, ρ)·t, in the column min(ρ_o, χ_st·ρ)·t",
+          "latex": "W_{eff}: \\; t_{eff} = \\min(\\rho_o, \\rho) t, \\quad \\min(\\rho_o, \\chi_{st} \\rho) t \\text{ in the column}"
+        },
+        {
+          "text": "M_o = W_net·f_o/γ_M1, M_c = W_eff·f_o/γ_M1, U = max(M_Ed/M_o, M_a/M_c)",
+          "latex": "M_o = \\frac{W_{net} f_o}{\\gamma_{M1}}, \\quad M_c = \\frac{W_{eff} f_o}{\\gamma_{M1}}, \\quad U = \\max\\left( \\frac{M_{Ed}}{M_o}, \\frac{M_a}{M_c} \\right)"
+        }
+      ],
+      "assumptions": [
+        "The compression flange is held sideways. All parts have the same strength.",
+        "The stress ratios are found once, with the reduced compression flange and the full web and stiffener. No further rounds are made.",
+        "ε uses the full proof strength for all parts, on the safe side for the parts near the neutral axis.",
+        "The column curve is the one of members in compression for the buckling class (table 6.6), with the factor κ of table 6.5 for the soft zones at the weld of the stiffener.",
+        "The weld toes are taken at the faces of the flanges, so that b_w is the full depth."
+      ],
+      "limitations": [
+        "Based on EN 1999-1-1:2007 with amendment A1:2009. A newer edition (EN 1999-1-1:2023) exists, and national annexes may change the partial factors. Check which edition applies to your project.",
+        "One flat stiffener, or an equal pair, in the compressed part. Lumping of two levels of stiffeners is not covered.",
+        "The stiffener must run through or be fixed to the stiffeners across the web, which must be rigid (A-5301).",
+        "Also check shear (A-5203), shear with bending (A-5205) and folding in of the flange (A-5206)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1999-1-1:2007+A1:2009, Eurocode 9: Design of aluminium structures, general structural rules",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "6.1.4, 6.1.5, 6.3.1, 6.7.2 and 6.7.3",
+          "note": "Girders with longitudinal web stiffeners. Method cited; text not reproduced. Read from page images of a public online copy on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/A-5201",
+        "mechanical/A-5203",
+        "mechanical/A-5205",
+        "mechanical/A-5301",
+        "mechanical/A-1605"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 5,
+          "hand_calculation": 1,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "longitudinal web stiffener aluminium plate girder",
+        "EN 1999 6.7.3 longitudinally stiffened web",
+        "aluminium girder longitudinal stiffener column buckling",
+        "铝合金 板梁 腹板 纵向加劲肋",
+        "欧标 铝板梁 纵肋 抗弯"
+      ],
+      "group": "aluminium-girders",
+      "slug": "a-5202-en-aluminium-stiffened-web",
+      "guidance": "Use this when the web of a deep girder is so slender that much of it is lost in bending. Place the stiffener at about a fifth to a quarter of the depth from the compression flange. A weak stiffener buckles with the web and brings little, so check the column factor. It is part of the hosted service.",
+      "updated": "2026-12-24T06:18:32+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "2540ebb7a7ab2ace",
+      "featured_case": "A-5202-H1",
+      "featured_cases": [
+        {
+          "id": "A-5202-H1",
+          "title": "Equal flanges, pair of stiffeners, no soft zones",
+          "kind": "hand_calculation",
+          "source": "z = 500 mm in the web: ψ_2 = 0.5, β_2 = 0.85·250/6 = 35.42, ρ_2 = 29/35.42 − 198/35.42² = 0.6593; ψ_1 = −2, β_1 = 750/6·0.8/3 = 33.33, ρ_1 = 0.6724 (axis moved a little by the stiffener). N_cr = 437.4 kN, λ_st = 0.9724, χ_st = 0.6747.",
+          "inputs": {
+            "moment": "600 kN*m",
+            "top_width": "250.0 mm",
+            "top_thickness": "15.0 mm",
+            "bottom_width": "250.0 mm",
+            "bottom_thickness": "15.0 mm",
+            "web_depth": "1000.0 mm",
+            "web_thickness": "6.0 mm",
+            "bay_length": "1500.0 mm",
+            "stiffener_place": "250.0 mm",
+            "stiffener_width": "60.0 mm",
+            "stiffener_thickness": "8.0 mm",
+            "stiffener_sides": "both",
+            "buckling_class": "A",
+            "proof_strength": "250 MPa"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "utilization": {
+                "value": 0.691478873,
+                "unit": "1",
+                "rel_tol": 2e-05
+              },
+              "yield_resistance": {
+                "value": 1063.61835,
+                "unit": "kN*m",
+                "rel_tol": 2e-05
+              },
+              "buckling_resistance": {
+                "value": 867.70547,
+                "unit": "kN*m",
+                "rel_tol": 2e-05
+              },
+              "net_modulus": {
+                "value": 4679920.75,
+                "unit": "mm**3",
+                "rel_tol": 2e-05
+              },
+              "effective_modulus": {
+                "value": 3817904.07,
+                "unit": "mm**3",
+                "rel_tol": 2e-05
+              },
+              "neutral_axis": {
+                "value": 561.814138,
+                "unit": "mm",
+                "rel_tol": 2e-05
+              },
+              "upper_panel_factor": {
+                "value": 0.659292606,
+                "unit": "1",
+                "rel_tol": 2e-05
+              },
+              "lower_panel_factor": {
+                "value": 0.672445637,
+                "unit": "1",
+                "rel_tol": 2e-05
+              },
+              "flange_factor": {
+                "value": 0.804219296,
+                "unit": "1",
+                "rel_tol": 2e-05
+              },
+              "stiffener_factor": {
+                "value": 0.844444444,
+                "unit": "1",
+                "rel_tol": 2e-05
+              },
+              "column_area": {
+                "value": 1654.35095,
+                "unit": "mm**2",
+                "rel_tol": 2e-05
+              },
+              "stiffener_inertia": {
+                "value": 1336680.0,
+                "unit": "mm**4",
+                "rel_tol": 2e-05
+              },
+              "critical_force": {
+                "value": 437.369268,
+                "unit": "kN",
+                "rel_tol": 2e-05
+              },
+              "limit_length": {
+                "value": 2957.20858,
+                "unit": "mm",
+                "rel_tol": 2e-05
+              },
+              "relative_slenderness": {
+                "value": 0.972433016,
+                "unit": "1",
+                "rel_tol": 2e-05
+              },
+              "column_factor": {
+                "value": 0.674733157,
+                "unit": "1",
+                "rel_tol": 2e-05
+              }
+            }
+          }
+        }
+      ]
     }
   ]
 }

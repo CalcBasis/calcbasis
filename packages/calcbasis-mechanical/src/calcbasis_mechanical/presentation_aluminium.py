@@ -119,6 +119,44 @@ ALUMINIUM_GROUPS = {
 }
 
 ALUMINIUM = {
+    "mechanical/A-3209": {
+        "group": "aluminium-beams",
+        "slug": "a-3209-aa-aluminium-beam-check",
+        "guidance": (
+            "Use this to check an existing beam that was designed to the old US rules; new work follows the "
+            "current Aluminum Design Manual. Aluminium beams often fail by deflection first, since the "
+            "modulus is a third of that of steel. A support at midspan raises the allowable stress against "
+            "sideways buckling most. It is part of the hosted service."
+        ),
+    },
+    "mechanical/A-4204": {
+        "group": "aluminium-combined",
+        "slug": "a-4204-aa-aluminium-beam-column",
+        "guidance": (
+            "Use this to check an existing member that was designed to the old US rules; new work follows "
+            "the current Aluminum Design Manual. The axial force makes the bending grow, so a stiffer "
+            "section helps more than a stronger alloy. It is part of the hosted service."
+        ),
+    },
+    "mechanical/A-4502": {
+        "group": "aluminium-beams",
+        "slug": "a-4502-en-aluminium-plastic-hinges",
+        "guidance": (
+            "Use this for a continuous beam of a ductile alloy when an elastic analysis is a little short. "
+            "Soft alloys with strong hardening gain most. For hard alloys such as 6082-T6 the factor drops "
+            "below 1 and the elastic result usually governs. It is part of the hosted service."
+        ),
+    },
+    "mechanical/A-5202": {
+        "group": "aluminium-girders",
+        "slug": "a-5202-en-aluminium-stiffened-web",
+        "guidance": (
+            "Use this when the web of a deep girder is so slender that much of it is lost in bending. Place "
+            "the stiffener at about a fifth to a quarter of the depth from the compression flange. A weak "
+            "stiffener buckles with the web and brings little, so check the column factor. It is part of the "
+            "hosted service."
+        ),
+    },
     "mechanical/A-7015": {
         "group": "aluminium-fatigue",
         "slug": "a-7015-en-aluminium-inspection-interval",

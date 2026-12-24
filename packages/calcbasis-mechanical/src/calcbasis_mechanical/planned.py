@@ -5919,6 +5919,54 @@ _PLANNED = (
         keywords=("curtain wall mullion design complete", "aluminum facade mullion wind load to bolts", "JGJ 102 mullion load combination earthquake", "幕墙立柱 成套 计算", "铝合金立柱 风荷载 地震作用 组合 挠度", "幕墙立柱 连接螺栓 伸缩缝 JGJ 102",),
         related=("mechanical/A-9401", "mechanical/A-9404", "mechanical/A-9405", "mechanical/A-9406", "mechanical/A-9412",),
     ),
+    PlannedCalculation(
+        id="mechanical/A-3209",
+        name="Complete check of a simply supported aluminium beam (Aluminum Association 1967)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Bending, sideways buckling, local buckling, shear and deflection of a simply supported extruded aluminium I-beam or box by the allowable stresses of the 1967 Aluminum Association specification. Old edition."
+        ),
+        methods=("Specifications for Aluminum Structures, 1967",),
+        keywords=("aluminum beam complete check allowable stress 1967", "Aluminum Association 1967 I-beam design", "ASD aluminum beam lateral buckling shear deflection", "美标 1967 铝合金梁 成套校核", "美国铝业协会 铝合金梁 容许应力",),
+        related=("mechanical/A-3201", "mechanical/A-3202", "mechanical/A-3204", "mechanical/A-3404", "mechanical/A-1107", "mechanical/A-3107",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-4204",
+        name="Complete check of an aluminium beam-column (Aluminum Association 1967)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Extruded aluminium I-section or box under axial compression and a load across its span, checked for buckling, bending, shear and deflection by the 1967 Aluminum Association specification. Old edition."
+        ),
+        methods=("Specifications for Aluminum Structures, 1967",),
+        keywords=("aluminum beam-column complete check 1967", "Aluminum Association 1967 combined compression and bending member design", "ASD aluminum column with lateral load", "美标 1967 铝合金压弯构件 成套校核", "美国铝业协会 铝合金 偏压柱 容许应力",),
+        related=("mechanical/A-3209", "mechanical/A-4201", "mechanical/A-4202", "mechanical/A-2301", "mechanical/A-1107", "mechanical/A-4106",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-4502",
+        name="Continuous aluminium beam by the plastic hinge method (EN 1999-1-1 annex H)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Collapse load of a continuous extruded aluminium beam with plastic hinges, with the correction factor of Eurocode 9 annex H for ductility and hardening, compared with an elastic analysis."
+        ),
+        methods=("EN 1999-1-1:2007+A1:2009 annex H",),
+        keywords=("plastic hinge method continuous aluminium beam", "EN 1999 annex H correction factor eta", "plastic collapse load aluminium beam mechanism", "铝合金 连续梁 塑性铰法", "EN 1999 附录 H 修正系数",),
+        related=("mechanical/A-3105", "mechanical/A-3107", "mechanical/A-3403", "mechanical/A-1103", "mechanical/A-1503",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-5202",
+        name="Aluminium plate girder with a stiffener along the web (EN 1999-1-1)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Bending resistance of a welded aluminium plate girder whose slender web has one stiffener along it in the compressed part: sub-panels, stiffener as a column and effective section by Eurocode 9."
+        ),
+        methods=("EN 1999-1-1:2007+A1:2009, 6.7.3",),
+        keywords=("longitudinal web stiffener aluminium plate girder", "EN 1999 6.7.3 longitudinally stiffened web", "aluminium girder longitudinal stiffener column buckling", "铝合金 板梁 腹板 纵向加劲肋", "欧标 铝板梁 纵肋 抗弯",),
+        related=("mechanical/A-5201", "mechanical/A-5203", "mechanical/A-5205", "mechanical/A-5301", "mechanical/A-1605",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
