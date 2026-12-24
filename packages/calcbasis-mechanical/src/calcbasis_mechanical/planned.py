@@ -5643,6 +5643,906 @@ _PLANNED = (
         keywords=("NBC 2025 Table C-2", "NBCC climatic data", "ground snow load by city Canada", "hourly wind pressure by city Canada", "Ss Sr q50 Toronto Montreal Vancouver Calgary", "1/500 wind pressure", "1/1000 snow load", "Canadian design temperature January July", "加拿大城市雪压风压", "加拿大气候设计数据", "多伦多 温哥华 蒙特利尔 雪荷载 风压",),
         related=("mechanical/L-8303", "mechanical/L-5201",),
     ),
+    PlannedCalculation(
+        id="mechanical/A-1101",
+        name="Design strength of aluminium alloys, heat-affected zones and welds (GB 50429)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Design strength in tension, compression, bending and shear of 6061, 6063, 6063A, 5083, 3003 and 3004 aluminium, of the heat-affected zone beside welds and of the welds themselves, from GB 50429-2007."
+        ),
+        methods=("GB 50429-2007 tables 4.3.4 and 4.3.6",),
+        keywords=("GB 50429 design strength table", "6061-T6 design strength Chinese code", "6063-T5 design strength China", "aluminium weld design strength GB 50429", "铝合金 强度设计值 表", "6061-T6 强度设计值", "6063-T5 强度设计值", "铝合金 热影响区 强度设计值", "铝合金 焊缝 强度设计值",),
+        related=("mechanical/A-1102", "mechanical/A-6003", "mechanical/A-1001", "mechanical/A-1201",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-1102",
+        name="Minimum proof and tensile strength of structural aluminium products (GB 50429 appendix A)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Minimum 0.2 % proof strength, tensile strength and elongation of Chinese aluminium plate, strip, bar, tube and profiles by alloy, temper and size, with the design strengths that follow, from appendix A of GB 50429-2007."
+        ),
+        methods=("GB 50429-2007 appendix A",),
+        keywords=("GB 50429 appendix A", "6061-T6 proof strength extrusion China", "6063-T6 minimum tensile strength", "3004 H34 sheet strength", "characteristic strength aluminium Chinese code", "铝合金 强度标准值 附录A", "铝合金 名义屈服强度 f0.2", "铝合金板 力学性能 标准值", "铝合金型材 抗拉强度 标准值",),
+        related=("mechanical/A-1101", "mechanical/A-1001", "mechanical/A-1201",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-1103",
+        name="Strength of aluminium sheet and plate with heat-affected zone (EN 1999-1-1)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Proof and tensile strength of aluminium sheet, strip and plate by alloy, temper and thickness, with the strengths beside a weld, the buckling class and the hardening exponent, from table 3.2a of EN 1999-1-1:2007."
+        ),
+        methods=("EN 1999-1-1:2007 table 3.2a",),
+        keywords=("EN 1999-1-1 table 3.2a", "5083-H22 plate strength Eurocode 9", "6082-T6 plate proof strength HAZ", "aluminium sheet characteristic strength Eurocode", "buckling class aluminium plate", "欧标 铝板 强度 热影响区", "欧标 铝合金 屈曲类别 板材", "EN 1999 表3.2a",),
+        related=("mechanical/A-1104", "mechanical/A-1203", "mechanical/A-1204", "mechanical/A-6404",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-1104",
+        name="Strength of aluminium extrusions and drawn tube with heat-affected zone (EN 1999-1-1)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Proof and tensile strength of extruded aluminium profiles, tube, rod and bar and of drawn tube by alloy, temper and thickness, with the strengths beside a weld, the buckling class and the hardening exponent, from table 3.2b of EN 1999-1-1:2007."
+        ),
+        methods=("EN 1999-1-1:2007 table 3.2b",),
+        keywords=("EN 1999-1-1 table 3.2b", "6082-T6 extrusion proof strength", "6060-T66 characteristic strength", "6063-T6 fo fu haz Eurocode 9", "EN AW-6005A T6 hollow profile strength", "欧标 铝型材 强度 热影响区", "欧标 6082-T6 屈服强度", "EN 1999 表3.2b",),
+        related=("mechanical/A-1103", "mechanical/A-1203", "mechanical/A-1204", "mechanical/A-6404",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-1105",
+        name="Strength of aluminium forgings with heat-affected zone (EN 1999-1-1)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Proof and tensile strength of forgings in 5754, 5083 and 6082 along and across the grain, with the strengths beside a weld and the buckling class, from table 3.2c of EN 1999-1-1:2007."
+        ),
+        methods=("EN 1999-1-1:2007 table 3.2c",),
+        keywords=("EN 1999-1-1 table 3.2c", "6082-T6 forging strength", "aluminium forging characteristic strength Eurocode", "欧标 铝合金锻件 强度", "EN 1999 表3.2c",),
+        related=("mechanical/A-1103", "mechanical/A-1104", "mechanical/A-1106",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-1106",
+        name="Strength and stress check of aluminium castings (EN 1999-1-1 annex C)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Characteristic and design strength of gravity castings such as EN AC-42100-T6 by alloy, casting process and temper, and the check of the equivalent stress, from table 3.3 and annex C of EN 1999-1-1:2007."
+        ),
+        methods=("EN 1999-1-1:2007 table 3.3 and annex C",),
+        keywords=("EN 1999-1-1 table 3.3 castings", "EN AC-42100 T6 design strength", "cast aluminium design Eurocode 9 annex C", "aluminium casting equivalent stress check", "欧标 铝铸件 强度", "铸造铝合金 设计强度 等效应力", "EN AC-43300 砂型 强度",),
+        related=("mechanical/A-1104", "mechanical/A-1105", "mechanical/A-1004",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-1107",
+        name="Minimum strengths of aluminum products (US specification, 1967)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Minimum tensile, compressive, shear and bearing strengths and the modulus of aluminum sheet, plate, extrusions, bar, tube and pipe by alloy, temper and thickness, from table 3.3.1a of the US specification of 1967. An old edition, for reference only."
+        ),
+        methods=("Aluminum Association specification of 1967, table 3.3.1a",),
+        keywords=("6061-T6 minimum mechanical properties Aluminum Association", "aluminum alloy Ftu Fty Fcy Fsu table", "6063-T5 yield strength ksi extrusion", "5083-H321 plate strength ksi", "bearing strength aluminum alloy Fbu Fby", "美标 铝合金 最低强度 表", "6061-T6 美标 屈服强度 抗拉强度", "美国铝业协会 1967 材料强度",),
+        related=("mechanical/A-1006", "mechanical/A-1205", "mechanical/A-3201", "mechanical/A-6201",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-1109",
+        name="Strengths and permissible stresses of Indian aluminium alloys (IS 8147)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Minimum strengths, modulus and density of 64430, 65032, 63400, 54300 and four secondary alloys by condition, form and thickness, with the permissible stresses in tension, compression, bending, shear and bearing, from IS 8147:1976."
+        ),
+        methods=("IS 8147:1976 tables 1, 4, 24 and 25",),
+        keywords=("IS 8147 table 4 permissible stress", "64430 WP permissible stress", "63400 WP allowable stress aluminium India", "IS 8147 table 1 principal alloys", "H30 WP aluminium proof stress", "印标 铝合金 许用应力 表", "IS 8147 64430 强度", "印度 铝合金 63400 许用应力",),
+        related=("mechanical/A-1113", "mechanical/A-1007", "mechanical/A-2401", "mechanical/A-1207",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-6003",
+        name="Design strength of bolts and rivets in aluminium joints (GB 50429)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Design strength in tension, shear and bearing for aluminium, stainless and steel bolts and aluminium rivets in aluminium members, and the plate thickness at which bearing equals single shear, from GB 50429-2007."
+        ),
+        methods=("GB 50429-2007 table 4.3.5",),
+        keywords=("GB 50429 bolt design strength", "A2-70 bolt aluminium structure strength China", "aluminium rivet shear strength GB 50429", "bearing strength 6061-T6 bolt", "铝合金结构 螺栓 强度设计值", "不锈钢螺栓 A2-70 强度设计值", "铝合金铆钉 抗剪强度设计值", "铝合金 孔壁承压 强度设计值",),
+        related=("mechanical/A-6001", "mechanical/A-6002", "mechanical/A-1101",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-6404",
+        name="Weld metal strength for aluminium by alloy and filler (EN 1999-1-1)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Characteristic strength of the weld metal for an aluminium alloy, or a joint of two alloys, with filler 5356, 4043A and similar wires, and the design stresses of butt welds, from table 8.8 of EN 1999-1-1:2007."
+        ),
+        methods=("EN 1999-1-1:2007 table 8.8",),
+        keywords=("EN 1999-1-1 table 8.8", "weld metal strength fw aluminium", "5356 or 4043A filler strength 6082", "aluminium filler metal strength Eurocode 9", "欧标 铝合金 焊缝金属强度", "5356 4043A 焊丝 强度 欧标", "EN 1999 表8.8",),
+        related=("mechanical/A-6405", "mechanical/A-6406", "mechanical/A-6407", "mechanical/A-1104",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-9404",
+        name="Design strength of aluminium profiles in glass curtain walls (JGJ 102)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Design strength in tension, compression, shear and local bearing of 6061, 6063 and 6063A profiles for curtain wall mullions and transoms, from table 5.2.2 of JGJ 102-2003."
+        ),
+        methods=("JGJ 102-2003 table 5.2.2",),
+        keywords=("JGJ 102 aluminium design strength", "curtain wall mullion 6063-T5 design strength", "6063-T6 curtain wall strength China", "幕墙 铝型材 强度设计值", "JGJ 102 表5.2.2", "玻璃幕墙 6063-T5 强度设计值", "幕墙立柱 铝合金 强度设计值",),
+        related=("mechanical/A-1101", "mechanical/A-9401", "mechanical/A-9405",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-1403",
+        name="Effective section of slender aluminium I-sections and boxes (GB 50429, EN 1999-1-1)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Effective area, section moduli and second moments of area of an extruded aluminium I-section or box after local buckling, with the neutral axis found by iteration, by GB 50429-2007 or Eurocode 9."
+        ),
+        methods=("GB 50429-2007 clause 5.4, EN 1999-1-1:2007 6.1.5",),
+        keywords=("effective section properties aluminium", "aluminum class 4 section effective modulus", "effective thickness neutral axis iteration", "铝合金 有效截面模量", "铝合金 有效截面特性 迭代 中和轴", "铝型材 有效截面面积",),
+        related=("mechanical/A-1601", "mechanical/A-1605", "mechanical/A-3005", "mechanical/A-3107",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-3005",
+        name="Complete check of a simply supported aluminium beam (GB 50429)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Bending, shear, lateral buckling and deflection of a simply supported extruded aluminium I-beam or box by GB 50429-2007, from the dimensions and the load, with the effective section for local buckling."
+        ),
+        methods=("GB 50429-2007 clauses 5.4, 6.1 and 6.2",),
+        keywords=("aluminium beam design GB 50429", "aluminum beam complete check China", "aluminium I-beam strength stability deflection", "铝合金梁 成套校核", "铝合金梁 强度 稳定 挠度 国标", "GB 50429 铝合金简支梁 计算",),
+        related=("mechanical/A-1403", "mechanical/A-3002", "mechanical/A-3003", "mechanical/A-1101",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-3107",
+        name="Complete check of a simply supported aluminium beam (EN 1999-1-1)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Section class, bending, shear, lateral buckling and deflection of a simply supported extruded aluminium I-beam or box by Eurocode 9, from the dimensions and the load, with the effective section of class 4."
+        ),
+        methods=("EN 1999-1-1:2007 6.2, 6.3.2 and 7.2.4",),
+        keywords=("aluminium beam design Eurocode 9", "aluminum beam complete check EN 1999", "aluminium I-beam section class bending shear deflection", "欧标铝合金梁 成套校核", "EN 1999 铝合金梁 强度 稳定 挠度", "欧标 铝合金简支梁 计算",),
+        related=("mechanical/A-1403", "mechanical/A-3101", "mechanical/A-3102", "mechanical/A-1104",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-4005",
+        name="Complete check of an aluminium beam-column from its dimensions (GB 50429)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Strength and stability of an extruded aluminium I-section or box under compression and bending about both axes by GB 50429-2007, from the dimensions, with the effective section for local buckling."
+        ),
+        methods=("GB 50429-2007 clauses 5.4, 7.2 and 8.1 to 8.2",),
+        keywords=("aluminium beam-column design GB 50429", "aluminum column with bending effective section", "aluminium profile compression bending complete check", "铝合金压弯构件 成套校核", "国标 铝合金柱 压弯 有效截面", "铝型材立柱 压弯 按尺寸计算",),
+        related=("mechanical/A-1403", "mechanical/G-7407", "mechanical/A-4004", "mechanical/A-1101",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-4106",
+        name="Complete check of an aluminium beam-column from its dimensions (EN 1999-1-1)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Section strength, flexural, lateral and torsional buckling of an extruded aluminium I-section or box under compression and bending about both axes by Eurocode 9, from the dimensions, for classes 1 to 4."
+        ),
+        methods=("EN 1999-1-1:2007 6.3.3",),
+        keywords=("aluminium beam-column design Eurocode 9", "aluminum compression and bending complete check EN 1999", "aluminium column class 4 bending buckling", "欧标 铝合金压弯构件 成套校核", "EN 1999 铝合金柱 压弯 按尺寸计算", "欧标铝型材立柱 稳定 成套",),
+        related=("mechanical/A-1403", "mechanical/A-4103", "mechanical/A-4104", "mechanical/A-1104",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-7008",
+        name="Fatigue damage of aluminium details under a load spectrum (EN 1999-1-3)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Damage sum, safe life and inspection times of an aluminium detail under stress ranges of changing size, by Eurocode 9 part 1-3 with two slopes, cut-off limit and partial factors."
+        ),
+        methods=("EN 1999-1-3:2007 2.2.1, A.2 and annex L",),
+        keywords=("aluminium fatigue load spectrum damage sum", "aluminum variable amplitude fatigue Eurocode 9", "Palmgren-Miner EN 1999-1-3", "铝合金 变幅疲劳 累积损伤", "EN 1999-1-3 载荷谱 损伤", "铝合金 疲劳 安全寿命 检查间隔",),
+        related=("mechanical/A-7006", "mechanical/A-7007", "mechanical/M-1307", "mechanical/W-09",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-8205",
+        name="Critical temperature and fire protection thickness of aluminium members (EN 1999-1-2)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Temperature at which a loaded aluminium member fails, the time a bare member takes to reach it, and the thickness of insulation that a fire resistance time needs, by Eurocode 9 part 1-2."
+        ),
+        methods=("EN 1999-1-2:2007 3.2.1 and 4.2",),
+        keywords=("critical temperature aluminium member fire", "aluminum fire protection thickness required", "fire insulation thickness aluminium EN 1999-1-2", "铝合金构件 临界温度", "铝合金 防火保护层厚度 计算", "EN 1999-1-2 临界温度 保护厚度",),
+        related=("mechanical/A-8001", "mechanical/A-8101", "mechanical/A-8102", "mechanical/A-8103",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-8206",
+        name="Complete fire check of an aluminium member from its dimensions (EN 1999-1-2)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Temperature, strength, buckling, critical temperature and fire resistance time of an extruded aluminium I-section or box in compression, bending or both, bare or insulated, by Eurocode 9 part 1-2."
+        ),
+        methods=("EN 1999-1-2:2007 4.2",),
+        keywords=("aluminium member fire design complete check", "aluminum beam-column fire resistance time", "EN 1999-1-2 fire design aluminium section", "欧标 铝合金构件 耐火 成套校核", "EN 1999-1-2 铝合金 耐火极限 计算", "铝合金 压弯构件 火灾 承载力",),
+        related=("mechanical/A-4106", "mechanical/A-8205", "mechanical/A-8103", "mechanical/A-8204",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-7015",
+        name="Damage tolerant aluminium: crack inspection interval (EN 1999-1-3)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Longest interval between crack inspections of an aluminium detail, from the time a crack needs to grow from a detectable to the critical length, by Eurocode 9 part 1-3, A.3."
+        ),
+        methods=("EN 1999-1-3:2007 A.3 and annex B",),
+        keywords=("aluminium damage tolerant design inspection interval", "aluminum fatigue crack inspection detectable crack length", "EN 1999-1-3 annex A.3 damage tolerance", "铝合金 损伤容限 检查间隔", "铝合金 裂纹 可检长度 临界长度", "EN 1999-1-3 损伤容限设计",),
+        related=("mechanical/A-7016", "mechanical/A-7008", "mechanical/A-7007",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-7016",
+        name="Crack growth life of aluminium under a load spectrum (EN 1999-1-3)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Time and cycles in which a crack in aluminium grows from a first to a final size under a stress spectrum, with the growth curves of Eurocode 9 part 1-3, annex B."
+        ),
+        methods=("EN 1999-1-3:2007 annex B, tables B.1 to B.4",),
+        keywords=("aluminium fatigue crack growth life", "aluminum fracture mechanics da/dN crack propagation", "EN 1999-1-3 annex B crack growth", "铝合金 裂纹扩展 寿命", "铝合金 断裂力学 疲劳裂纹 扩展速率", "EN 1999-1-3 附录B 裂纹扩展",),
+        related=("mechanical/A-7015", "mechanical/A-7008", "mechanical/W-38", "mechanical/G-7656",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-9007",
+        name="Complete check of an aluminium roof or wall panel (GB 50429)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Bending, web shear, crushing at supports, combined checks, lift by wind, clips and deflection of an aluminium standing seam, trapezoidal or corrugated panel over one to three spans, by GB 50429-2007."
+        ),
+        methods=("GB 50429-2007 chapter 11",),
+        keywords=("aluminium roof panel complete check", "aluminum standing seam roof design wind uplift clip", "profiled aluminium sheeting GB 50429 chapter 11", "铝合金屋面板 成套 校核", "直立锁边 屋面板 风吸 支托 验算", "铝合金墙面板 强度 挠度 GB 50429",),
+        related=("mechanical/A-9001", "mechanical/A-9002", "mechanical/A-9005", "mechanical/A-9006", "mechanical/A-9010",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-9410",
+        name="Complete check of an aluminium curtain wall mullion (JGJ 102)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Loads, strength, stability, shear, deflection, bracket bolts and movement joint of an aluminium mullion from wind, weight and earthquake, over one or more spans, by JGJ 102-2003."
+        ),
+        methods=("JGJ 102-2003 chapters 5 and 6",),
+        keywords=("curtain wall mullion design complete", "aluminum facade mullion wind load to bolts", "JGJ 102 mullion load combination earthquake", "幕墙立柱 成套 计算", "铝合金立柱 风荷载 地震作用 组合 挠度", "幕墙立柱 连接螺栓 伸缩缝 JGJ 102",),
+        related=("mechanical/A-9401", "mechanical/A-9404", "mechanical/A-9405", "mechanical/A-9406", "mechanical/A-9412",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-3209",
+        name="Complete check of a simply supported aluminium beam (Aluminum Association 1967)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Bending, sideways buckling, local buckling, shear and deflection of a simply supported extruded aluminium I-beam or box by the allowable stresses of the 1967 Aluminum Association specification. Old edition."
+        ),
+        methods=("Specifications for Aluminum Structures, 1967",),
+        keywords=("aluminum beam complete check allowable stress 1967", "Aluminum Association 1967 I-beam design", "ASD aluminum beam lateral buckling shear deflection", "美标 1967 铝合金梁 成套校核", "美国铝业协会 铝合金梁 容许应力",),
+        related=("mechanical/A-3201", "mechanical/A-3202", "mechanical/A-3204", "mechanical/A-3404", "mechanical/A-1107", "mechanical/A-3107",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-4204",
+        name="Complete check of an aluminium beam-column (Aluminum Association 1967)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Extruded aluminium I-section or box under axial compression and a load across its span, checked for buckling, bending, shear and deflection by the 1967 Aluminum Association specification. Old edition."
+        ),
+        methods=("Specifications for Aluminum Structures, 1967",),
+        keywords=("aluminum beam-column complete check 1967", "Aluminum Association 1967 combined compression and bending member design", "ASD aluminum column with lateral load", "美标 1967 铝合金压弯构件 成套校核", "美国铝业协会 铝合金 偏压柱 容许应力",),
+        related=("mechanical/A-3209", "mechanical/A-4201", "mechanical/A-4202", "mechanical/A-2301", "mechanical/A-1107", "mechanical/A-4106",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-4502",
+        name="Continuous aluminium beam by the plastic hinge method (EN 1999-1-1 annex H)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Collapse load of a continuous extruded aluminium beam with plastic hinges, with the correction factor of Eurocode 9 annex H for ductility and hardening, compared with an elastic analysis."
+        ),
+        methods=("EN 1999-1-1:2007+A1:2009 annex H",),
+        keywords=("plastic hinge method continuous aluminium beam", "EN 1999 annex H correction factor eta", "plastic collapse load aluminium beam mechanism", "铝合金 连续梁 塑性 极限荷载", "EN 1999 附录 H 修正系数",),
+        related=("mechanical/A-3105", "mechanical/A-3107", "mechanical/A-3403", "mechanical/A-1103", "mechanical/A-1503",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-5202",
+        name="Aluminium plate girder with a stiffener along the web (EN 1999-1-1)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Bending resistance of a welded aluminium plate girder whose slender web has one stiffener along it in the compressed part: sub-panels, stiffener as a column and effective section by Eurocode 9."
+        ),
+        methods=("EN 1999-1-1:2007+A1:2009, 6.7.3",),
+        keywords=("longitudinal web stiffener aluminium plate girder", "EN 1999 6.7.3 longitudinally stiffened web", "aluminium girder longitudinal stiffener column buckling", "铝合金 板梁 腹板 纵向加劲肋", "欧标 铝板梁 纵肋 抗弯",),
+        related=("mechanical/A-5201", "mechanical/A-5203", "mechanical/A-5205", "mechanical/A-5301", "mechanical/A-1605",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-6111",
+        name="Aluminium beam end plate connection by components (EN 1999-1-1 annex B)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Moment and shear resistance of a bolted end plate at an aluminium I-beam: T-stubs of the plate, bolts with prying, web, compression flange and fillet welds, to Eurocode 9."
+        ),
+        methods=("EN 1999-1-1:2007+A1:2009, annex B",),
+        keywords=("aluminium end plate connection moment resistance", "bolted beam splice end plate aluminum component method", "EN 1999-1-1 annex B end plate T-stub rows", "铝合金 端板连接 组件法", "铝合金梁 端板 螺栓 抗弯承载力",),
+        related=("mechanical/A-6101", "mechanical/A-6103", "mechanical/A-6109", "mechanical/A-6110", "mechanical/A-6406",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-8105",
+        name="Aluminium column outside a building in fire (EN 1999-1-2 annex B)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Highest temperature of an aluminium column in front of a facade when the room behind it burns, from the radiation of windows and flames and the cooling by air, to Eurocode 9 part 1-2."
+        ),
+        methods=("EN 1999-1-2:2007, annex B",),
+        keywords=("external aluminium column fire temperature", "EN 1999-1-2 annex B heat transfer external members", "flames from windows aluminium facade column", "铝合金 外部柱 火灾温度", "窗口火焰 外部铝构件 受火传热", "建筑外面 铝合金柱子 室内着火 温度",),
+        related=("mechanical/A-8001", "mechanical/A-8101", "mechanical/A-8204", "mechanical/G-8401",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-9207",
+        name="Stiffened or corrugated aluminium cylinder (EN 1999-1-5 annex A.5)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Buckling of an aluminium silo or tank wall with stringers, rings or corrugations around it, under compression along the axis and external pressure, to Eurocode 9 part 1-5."
+        ),
+        methods=("EN 1999-1-5:2007, A.5",),
+        keywords=("stiffened aluminium cylindrical shell buckling", "corrugated aluminium silo wall stringer stiffeners", "EN 1999-1-5 A.5 orthotropic shell", "铝合金 加劲圆柱壳 屈曲", "波纹 铝筒仓 壁板 稳定",),
+        related=("mechanical/A-9201", "mechanical/A-9202", "mechanical/A-9203", "mechanical/A-9209",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-9705",
+        name="One aluminium beam to four codes side by side (GB, EN, US 1967, IS)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "The same extruded aluminium beam checked for strength, stability and deflection to GB 50429, Eurocode 9, the 1967 US specification and IS 8147, with the load factors and strengths of each code."
+        ),
+        methods=("GB 50429-2007, EN 1999-1-1:2007, Aluminum Association 1967, IS 8147:1976",),
+        keywords=("compare aluminium design codes beam", "GB 50429 vs Eurocode 9 vs Aluminum Association vs IS 8147", "aluminium beam code comparison utilization", "铝合金梁 四部规范 对比", "国标 欧标 美标 印标 铝合金 比较",),
+        related=("mechanical/A-3005", "mechanical/A-3107", "mechanical/A-3209", "mechanical/A-3301", "mechanical/A-3302",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-2002",
+        name="Soil pressure under a rectangular footing with moments in both directions",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Largest pressure, corner pressures, zero line and part in contact of a rectangular footing with biaxial eccentricity, also where a corner or a side lifts off and the usual formula no longer holds."
+        ),
+        methods=("Balance of a rigid rectangular base without tension",),
+        keywords=("biaxial eccentric footing", "double eccentricity", "partial contact", "neutral axis under footing", "corner uplift footing", "双向偏心基础", "基底零应力区", "基底压力 双向弯矩", "角点脱开",),
+        related=("mechanical/C-2001", "mechanical/C-2107", "mechanical/C-2009", "mechanical/C-4107",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-2006",
+        name="Soil pressure under a base of any polygon with moments in both directions",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Largest, smallest and mean soil pressure under a rigid base of any outline, such as L, T, trapezoid or triangle, also with an opening, for an off-centre load and moments in both directions, with lift-off."
+        ),
+        methods=("Balance of a rigid base of any outline without tension",),
+        keywords=("irregular footing soil pressure", "polygon footing", "L-shaped footing pressure", "triangular footing", "trapezoidal footing biaxial", "footing with opening bearing pressure", "biaxial bending no tension base", "异形基础 基底压力", "任意形状基础 双向偏心", "多边形基础", "L形基础 基底反力", "零应力区",),
+        related=("mechanical/C-2002", "mechanical/C-2001", "mechanical/C-2005", "mechanical/C-6006",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-2107",
+        name="Size of a rectangular footing from the bearing capacity (GB 50007)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Smallest base of an isolated footing that keeps the mean and the largest soil pressure within the corrected bearing capacity, for a centred load or moments in one or both directions, with the weight of the footing and the width correction of the capacity found along the way."
+        ),
+        methods=("GB 50007-2011, 5.2",),
+        keywords=("footing size", "required footing area", "size spread footing", "allowable bearing pressure footing dimensions", "biaxial moment footing size", "基础底面尺寸", "由承载力求基础面积", "独立基础 底面积", "偏心受压基础尺寸",),
+        related=("mechanical/C-2101", "mechanical/C-2002", "mechanical/C-2104", "mechanical/C-4107",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-2404",
+        name="Overall stability with slip circles for footings near slopes and on soft ground (GB 50007)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Smallest safety factor of all slip circles through layered ground below a footing, a slope or both, with ground water, by the simple slice method or Bishop's method, and the place of the critical circle."
+        ),
+        methods=("GB 50007-2011, 5.4, slices and Bishop",),
+        keywords=("slip circle", "slope stability footing", "overall stability of foundation", "Fellenius slices", "Bishop simplified", "footing at top of slope", "global stability soft clay", "圆弧滑动面法", "地基整体稳定性", "坡顶建筑 稳定", "瑞典条分法", "毕肖普法", "软土地基 整体滑动",),
+        related=("mechanical/C-2405", "mechanical/C-2406", "mechanical/C-2101", "mechanical/C-9512",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-3202",
+        name="Settlement over time of clay in several layers",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Degree of consolidation and settlement at any time for clay in several layers with their own stiffness, consolidation coefficient and added stress, with drainage at one or both faces and a load that grows over time."
+        ),
+        methods=("One-dimensional consolidation through layers, solved step by step",),
+        keywords=("consolidation multi-layer", "layered clay consolidation time", "settlement time curve", "Terzaghi consolidation numerical", "time rate of settlement layers", "ramp loading consolidation", "多层土固结", "成层地基 固结度", "沉降与时间关系", "沉降随时间发展曲线", "工后沉降",),
+        related=("mechanical/C-3201", "mechanical/C-3203", "mechanical/C-3204", "mechanical/C-3001",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-4107",
+        name="Complete design of an isolated footing (GB 50007)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Isolated footing below one column in one step: size of the base and height if they are not given, soil pressure against the corrected bearing capacity, punching or shear at the column, bending moments, bars in both directions and, with soil layers, the settlement."
+        ),
+        methods=("GB 50007-2011, chapters 5 and 8",),
+        keywords=("isolated footing design", "spread footing design", "pad footing complete", "footing size and reinforcement", "column footing GB 50007", "独立基础设计", "柱下独立基础 成套", "独立基础 配筋 冲切 沉降", "扩展基础 计算书",),
+        related=("mechanical/C-2107", "mechanical/C-4101", "mechanical/C-4102", "mechanical/C-4103", "mechanical/C-4104", "mechanical/C-3001",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-4406",
+        name="Strip footing beam below columns on elastic soil (GB 50007)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Moments, shears, soil pressure and settlement of a strip footing beam of T shape below any number of columns, on springs that only push, with the bars at the bottom and the top and the stirrups at the column faces."
+        ),
+        methods=("GB 50007-2011, 8.3, beam on springs",),
+        keywords=("strip footing beam", "beam on elastic foundation several columns", "grade beam under columns", "combined footing elastic", "Winkler foundation beam design", "柱下条形基础", "弹性地基梁法", "基础梁 内力 配筋", "条形基础梁 基床系数",),
+        related=("mechanical/C-5004", "mechanical/C-4404", "mechanical/C-4405", "mechanical/C-4408", "mechanical/C-5001",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-4609",
+        name="Eight-sided foundation of a tower (GB 50135)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Eight-sided slab with a pedestal below a tower or stack in one step: width and height if they are not given, soil pressure with lift-off, tipping and sliding, punching, bars at the bottom and the top, and the anchor bolts."
+        ),
+        methods=("GB 50135-2019, chapter 7",),
+        keywords=("octagonal foundation design", "octagon tower footing", "process tower foundation", "stack foundation", "vertical vessel octagonal foundation", "八边形塔基础", "塔基础设计 成套", "高耸结构基础", "八角形基础 配筋",),
+        related=("mechanical/C-2005", "mechanical/C-2009", "mechanical/C-4601", "mechanical/C-4603", "mechanical/C-8601", "mechanical/V-6105",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-5005",
+        name="Beam on elastic soil with changing stiffness and lift-off",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Moments, shears, soil pressure and settlement of a beam on springs that only push, where soil stiffness, width and bending stiffness change from part to part, for any point loads, moments and line loads."
+        ),
+        methods=("Beam elements on springs that only press",),
+        keywords=("beam on elastic foundation numerical", "variable subgrade modulus beam", "compression only springs beam", "grade beam over soft spot", "beam over void", "Winkler beam finite element", "弹性地基梁 数值解", "变基床系数", "分段基床系数 地基梁", "只受压弹簧", "地基梁 脱空",),
+        related=("mechanical/C-5004", "mechanical/C-4406", "mechanical/C-5001", "mechanical/C-5002",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-6006",
+        name="Loads of any pile group with piles that lift off",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Load on the piles below a rigid cap for any layout and moments in both directions when the piles cannot pull, or pull only up to a limit, so that the pressed piles take over the rest. The piles may differ in stiffness."
+        ),
+        methods=("Balance of a rigid cap on piles with limited tension",),
+        keywords=("pile group no tension", "pile uplift redistribution", "piles lift off cap", "biaxial moment pile group", "irregular pile layout", "nonlinear pile group load", "群桩 双向偏心", "桩受拉脱开", "不能受拉的桩 内力重分布", "任意布桩 桩顶反力", "桩顶最大反力 拉桩退出工作",),
+        related=("mechanical/C-6001", "mechanical/C-6002", "mechanical/C-2006", "mechanical/C-6605",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-6102",
+        name="Side and tip resistance of piles from soil data (JGJ 94 tables)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Ultimate side and tip resistance of precast, slurry bored and dry bored piles for a soil and its liquidity index, void ratio or blow count, as a range and as a value read between the ends of the class."
+        ),
+        methods=("JGJ 94-2008, Tables 5.3.5-1 and 5.3.5-2",),
+        keywords=("pile side resistance table", "pile tip resistance table", "ultimate skin friction by soil type", "end bearing by soil type", "JGJ 94 table 5.3.5", "qsik qpk", "桩侧阻力标准值 表", "桩端阻力标准值 表", "极限侧阻力 经验值", "极限端阻力 经验值",),
+        related=("mechanical/C-6101", "mechanical/C-6103", "mechanical/C-6501", "mechanical/C-7012",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-6604",
+        name="Bending of a laterally loaded pile along its depth (m method)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Movement, turn, bending moment, shear and soil pressure of a single pile under a lateral load and a moment, at any depth and at their largest values, with a free or a fixed head, a free height above the ground, and a tip in soil, on rock or in rock."
+        ),
+        methods=("JGJ 94-2008, Appendix C",),
+        keywords=("laterally loaded pile", "m method", "pile bending moment along depth", "pile deflection lateral load", "beam on elastic foundation pile", "subgrade reaction pile", "m法 桩身内力", "水平受荷桩 弯矩", "桩身位移 沿深度", "桩身最大弯矩位置",),
+        related=("mechanical/C-6601", "mechanical/C-6602", "mechanical/C-6608", "mechanical/C-6612", "mechanical/C-6803",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-7012",
+        name="Complete design of a pile cap below one column (JGJ 94)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Rectangular pile cap with any symmetric pile pattern in one step: pile loads against their capacity, punching by the column and by the corner piles, shear at every row of piles, bending moments and bars in both directions, with the smallest height if none is given."
+        ),
+        methods=("JGJ 94-2008, 5.9",),
+        keywords=("pile cap design", "pile cap punching shear bending", "pile cap thickness", "four pile cap", "nine pile cap", "JGJ 94 pile cap", "承台设计 成套", "桩基承台 冲切 受剪 配筋", "柱下多桩承台", "承台厚度 计算",),
+        related=("mechanical/C-6001", "mechanical/C-7001", "mechanical/C-7003", "mechanical/C-7004", "mechanical/C-7006", "mechanical/C-7010",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-8105",
+        name="Block foundation of a reciprocating compressor (GB 50040)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Whole vibration design of a rigid block below a reciprocating compressor, on natural ground or on piles: centre of gravity, stiffness, damping, natural frequencies, and displacement and velocity in three directions from all forces of the first and second order."
+        ),
+        methods=("GB 50040-2020, chapters 3 and 5",),
+        keywords=("reciprocating compressor foundation", "compressor block foundation design", "machine foundation vibration package", "block foundation six degrees of freedom", "往复式压缩机基础", "活塞式压缩机基础", "压缩机基础 动力计算", "大块式基础 成套计算", "一谐 二谐 扰力",),
+        related=("mechanical/L-9011", "mechanical/C-8001", "mechanical/C-8004", "mechanical/C-8101", "mechanical/C-8103", "mechanical/C-8104",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-8601",
+        name="Foundation of a vertical vessel for all its load cases (GB 50135)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Eight-sided, round or square foundation below a column or a vertical vessel, checked for erection, operation, water test, shutdown and earthquake together, each with its own limit for the lift-off. Finds width and height if they are left out."
+        ),
+        methods=("GB 50135-2019 and GB 50007-2011",),
+        keywords=("vertical vessel foundation", "process column foundation", "distillation column footing", "vessel foundation empty operating test", "tower foundation load cases", "塔器基础设计", "立式容器基础", "塔器 空重 操作 试水 检修", "石油化工塔基础",),
+        related=("mechanical/C-4609", "mechanical/C-2009", "mechanical/C-2501", "mechanical/C-4107", "mechanical/V-6105",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-8602",
+        name="Piers and footings of a horizontal vessel on two saddles (GB 50007, GB 51006)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Two equal piers with footings below a horizontal vessel or heat exchanger, checked for operation with thermal friction, the empty vessel, bundle pulling, water test and earthquake together: soil pressure in both directions, tipping, sliding, footing and bars of footing and pier. Finds the size if it is left out."
+        ),
+        methods=("GB 50007-2011 and GB 51006-2014",),
+        keywords=("horizontal vessel foundation", "heat exchanger pier design", "saddle pier footing", "bundle pull foundation", "exchanger foundation thermal friction", "卧式容器基础", "卧式容器支墩", "换热器基础 抽芯力", "鞍座支墩 热胀推力", "卧式设备基础设计",),
+        related=("mechanical/C-8603", "mechanical/C-2002", "mechanical/C-4107", "mechanical/C-4501", "mechanical/V-6010", "mechanical/L-5406",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-9402",
+        name="Complete design of a cantilever retaining wall (GB 50330, GB 50007)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Reinforced concrete cantilever wall in one step: length of the heel if it is not given, sliding, tipping, eccentricity and soil pressure, then moment, shear, bars and crack width of stem, toe and heel."
+        ),
+        methods=("GB 50330-2013 and GB 50007-2011",),
+        keywords=("cantilever retaining wall design", "reinforced concrete retaining wall", "retaining wall stem toe heel", "L-shaped retaining wall", "retaining wall reinforcement", "悬臂式挡墙设计", "钢筋混凝土挡土墙 成套", "挡墙 立板 墙趾板 墙踵板 配筋", "悬臂挡土墙 计算书",),
+        related=("mechanical/C-9401", "mechanical/C-9404", "mechanical/C-1403", "mechanical/C-1406", "mechanical/C-1414", "mechanical/L-1301",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-9503",
+        name="Temperature through mass concrete over time (GB 50496)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Temperature through the thickness of mass concrete on the ground, day by day, with the heat of the cement, insulation on top and the cooling into the soil: peak, difference between core and surface, and cooling speed."
+        ),
+        methods=("GB 50496-2018, Appendix B",),
+        keywords=("mass concrete temperature history", "core temperature of thick slab", "one-dimensional finite difference concrete temperature", "core to surface temperature difference", "cooling rate mass concrete", "大体积混凝土 温度场", "一维差分法", "里表温差", "降温速率", "温升峰值", "混凝土中心温度",),
+        related=("mechanical/C-9501", "mechanical/C-9506", "mechanical/C-9504", "mechanical/C-9505",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-3307",
+        name="Differential settlement of columns with a frame that evens it out",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Separate footings, the soil between them and the frame above work together: settlement of every column with and without the stiffness of the frame, slope between columns, loads that move from one column to another, and the moments that the settlement brings into the beams."
+        ),
+        methods=("Springs of the soil below each column, joined by the beams of the frame",),
+        keywords=("differential settlement frame stiffness", "soil structure interaction footings", "relative stiffness settlement", "load redistribution settlement", "beam moment from settlement", "柱基 沉降差 共同作用", "上部结构 基础 地基 共同作用", "相对刚度 沉降差", "沉降引起 内力重分布",),
+        related=("mechanical/C-3001", "mechanical/C-3003", "mechanical/C-3101", "mechanical/C-3301", "mechanical/C-5203", "mechanical/C-5112",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-4305",
+        name="Complete design of a pad footing (Eurocode 2)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Size, height and bottom bars of a pad footing below a column with a moment, to EN 1992-1-1: soil pressure, bending, one-way shear, punching on all perimeters, anchorage of the bars, their number and spacing, and bearing below the column. The size of the base and the height can be found by the calculation."
+        ),
+        methods=("EN 1992-1-1:2004 and EN 1990:2002",),
+        keywords=("pad footing design", "isolated footing Eurocode", "spread footing EN 1992", "footing size and reinforcement", "punching shear footing", "column base design Eurocode 2", "欧标独立基础设计", "欧标 独立基础 配筋", "独立基础 成套设计 欧洲规范", "基础底面尺寸 欧标", "基础冲切 欧标",),
+        related=("mechanical/C-4301", "mechanical/C-4303", "mechanical/C-1409", "mechanical/C-1412", "mechanical/C-4308", "mechanical/C-4107", "mechanical/C-4309",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-4308",
+        name="Complete design of a pad footing (IS 456, IS 6403)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Size, height and bottom bars of a pad footing below a column with a moment, to IS 456:2000, with the bearing capacity of the soil to IS 6403: pressure, bending, one-way and two-way shear, development length, number and spacing of the bars, central band and dowels. The size of the base and the height can be found by the calculation."
+        ),
+        methods=("IS 456:2000 and IS 6403:1981",),
+        keywords=("isolated footing design IS 456", "pad footing Indian code", "footing design IS 6403", "footing size and reinforcement", "safe bearing capacity footing", "dowel bars footing", "印度规范 独立基础设计", "IS 456 独立基础 配筋", "印度标准 基础尺寸", "独立基础 成套设计 印度",),
+        related=("mechanical/C-4307", "mechanical/C-2304", "mechanical/C-2305", "mechanical/C-1412", "mechanical/C-4305", "mechanical/C-4309",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-4605",
+        name="Shell foundation of a chimney: cone on an upturned cone (GB 50051)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Foundation of a chimney from an upper cone that widens downward and a lower cone across it: radii from the soil pressure, thickness, punching, forces of the upper shell, ring tension and moments of the lower shell, bars and ring beam, to GB 50051-2013, 12.5."
+        ),
+        methods=("GB 50051-2013, 12.5",),
+        keywords=("shell foundation chimney", "conical shell foundation", "combined cone shell foundation", "inverted cone foundation", "chimney foundation shell forces", "正倒锥组合壳体基础", "烟囱 壳体基础", "倒锥壳 环向拉力", "组合壳 基础 环梁",),
+        related=("mechanical/C-4601", "mechanical/C-4602", "mechanical/C-4603", "mechanical/C-4604", "mechanical/C-9005", "mechanical/C-4606",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-4607",
+        name="Ring foundation slab, rigid and on springs (IS 11089)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Soil pressure and largest radial and hoop moments of a ring foundation below a round wall or a ring of columns with vertical load and overturning moment, by the rigid method of IS 11089 with the pressure that changes around the ring, by its simple even pressure p_1 + 0.5·p_2, and as an elastic plate on springs."
+        ),
+        methods=("IS 11089:1984 and the plate equation on springs",),
+        keywords=("ring foundation", "annular raft", "IS 11089", "chimney foundation ring", "water tank foundation", "ring slab on elastic foundation", "circular ring footing moment", "环形基础", "环板基础 弯矩", "印度规范 环形基础", "弹性地基 环形板", "水塔 环形基础", "烟囱 环形基础 倾覆弯矩",),
+        related=("mechanical/C-4602", "mechanical/C-4608", "mechanical/C-4603", "mechanical/C-5001", "mechanical/C-5007",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-5112",
+        name="Raft of varying height as a plate on springs that only press",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Settlement, soil pressure and bending moments of a rectangular raft below any columns and walls by finite elements: zones of other height such as column pads, zones of other soil, and springs that let go where the raft lifts."
+        ),
+        methods=("Plate elements on springs that only press",),
+        keywords=("raft finite element", "mat foundation plate on elastic foundation", "compression only springs", "Winkler raft", "raft uplift eccentric", "raft with drop panels", "variable thickness raft", "筏板 有限元", "弹性地基板", "变厚度筏板", "只受压弹簧 筏板", "筏板 弯矩 基底反力", "文克尔地基 筏板",),
+        related=("mechanical/C-5101", "mechanical/C-5105", "mechanical/C-5001", "mechanical/C-5005", "mechanical/C-4607",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-5203",
+        name="Box foundation: overall bending with the building frame and local bending (JGJ 6)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Overall bending of a box foundation as a beam that works together with the lowest storeys of a frame, on springs or under given soil reactions, and the bars of the bottom slab for local and overall bending, to JGJ 6-2011, 6.3.7 and 6.3.8."
+        ),
+        methods=("JGJ 6-2011, 6.3",),
+        keywords=("box foundation overall bending", "soil structure interaction box foundation", "equivalent stiffness of superstructure", "box raft local bending", "cellular raft", "箱形基础 整体弯曲", "箱基 局部弯曲", "上部结构 共同作用", "上部结构等代刚度", "箱形基础 内力", "箱基底板 配筋", "地基反力系数 箱基",),
+        related=("mechanical/C-5201", "mechanical/C-5204", "mechanical/C-5005", "mechanical/C-5112", "mechanical/C-1403",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-5405",
+        name="Pad footings with a thin slab between them: shared load, ground water and bars (JGJ 476)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Share of the column load that a thin basement slab takes from the pad footings, its moments from this share and from ground water by finite elements, the bars for the larger of both, punching, and the soft layer beside the footing."
+        ),
+        methods=("JGJ 476-2019 and plate elements on springs",),
+        keywords=("footing with waterproof slab", "pad footing and slab load sharing", "slab between footings", "uplift slab with isolated footings", "soft layer beside footing", "hydrostatic slab envelope", "独立基础加防水板", "独基加防水板", "防水板 荷载分担", "抗浮板 联合设计", "抗水板", "软垫层 聚苯板 厚度", "防水板 包络",),
+        related=("mechanical/C-5404", "mechanical/C-4107", "mechanical/C-2412", "mechanical/C-5112", "mechanical/C-1403",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-6113",
+        name="Bearing layer, length and number of piles from several boreholes (JGJ 94)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Tries every soil layer as bearing layer and every number of piles, and finds the pile length that satisfies all boreholes with the least concrete: capacity to JGJ 94-2008, 5.3.5, embedment and cover over weak layers to 3.3.3, depth of the boreholes to 3.2.2."
+        ),
+        methods=("JGJ 94-2008",),
+        keywords=("pile length optimization", "bearing layer selection", "pile toe level boreholes", "number of piles and length", "least pile concrete", "桩端持力层选择", "桩长优化", "多钻孔 桩长", "桩端标高 桩数",),
+        related=("mechanical/C-6101", "mechanical/C-6102", "mechanical/C-6103", "mechanical/C-6006", "mechanical/C-6110", "mechanical/C-6701", "mechanical/C-6801",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-6212",
+        name="Pile driving by the wave equation: blow count, stresses and energy (FHWA)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "One blow of an impact hammer on a pile, followed in time through ram, cushions, helmet, pile and soil: movement per blow, blow count, largest compression and tension in the pile, energy into the pile, and the driving resistance for an observed movement per blow."
+        ),
+        methods=("Smith's one-dimensional wave equation",),
+        keywords=("wave equation analysis of pile driving", "pile driveability", "blow count from resistance", "bearing graph pile", "driving stress wave equation", "Smith model quake damping", "WEAP", "波动方程打桩分析", "可打性分析", "打桩应力 波动方程", "贯入度 承载力 波动方程",),
+        related=("mechanical/C-6210", "mechanical/C-6810", "mechanical/C-6811", "mechanical/C-6206", "mechanical/C-8504",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-6605",
+        name="Pile group, cap and soil acting together under lateral load",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Shift, settlement and turn of a rigid cap on rows of piles under a vertical load, a lateral load and a moment, with the axial load, shear and moment of the piles. A low cap may lean on the soil at its side and below it; a high cap stands on piles with a free height."
+        ),
+        methods=("JGJ 94-2008 and GB 50330-2013",),
+        keywords=("pile group lateral load", "pile cap soil interaction", "rigid cap pile stiffness", "high pile cap", "low pile cap", "m method pile group", "承台 基桩 协同工作", "低承台桩基 水平荷载", "高承台桩基 计算", "承台变位 桩顶内力", "群桩 m法 附录C",),
+        related=("mechanical/C-6601", "mechanical/C-6602", "mechanical/C-6603", "mechanical/C-6604", "mechanical/C-6611", "mechanical/C-6612",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-6609",
+        name="Laterally loaded pile on nonlinear p-y springs (FHWA GEC 9)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Movement, bending moment and shear of a single pile under lateral load, moment and axial load in layered ground with the nonlinear p-y curves of FHWA GEC 9 for clay, sand, weak rock and liquefied sand. The pile may change its stiffness along the depth."
+        ),
+        methods=("p-y springs of FHWA GEC 9, solved step by step",),
+        keywords=("p-y analysis", "laterally loaded pile", "nonlinear soil springs", "LPILE", "COM624", "finite difference pile", "drilled shaft lateral load", "layered soil pile", "p-y 曲线法", "水平受荷桩 非线性", "单桩水平位移 迭代", "分层土 水平承载",),
+        related=("mechanical/C-6608", "mechanical/C-6610", "mechanical/C-6604", "mechanical/C-6606", "mechanical/C-6607",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-6703",
+        name="Settlement of single piles, pile rows and widely spaced piles",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Settlement of a pile in a small or widely spaced group: the soil below the tip in layers under the stresses of all piles nearby (Mindlin, with the width of the pile) and of the cap (Boussinesq), and the shortening of the pile."
+        ),
+        methods=("JGJ 94-2008",),
+        keywords=("single pile settlement", "pile row settlement", "widely spaced piles settlement", "Mindlin stress pile", "Geddes stress", "layerwise summation pile", "composite pile foundation settlement", "单桩沉降", "单排桩 沉降计算", "疏桩基础 沉降", "复合桩基 沉降", "明德林解 考虑桩径", "一柱一桩 沉降",),
+        related=("mechanical/C-6701", "mechanical/C-6702", "mechanical/C-6705", "mechanical/C-6704",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-7106",
+        name="Cap on any group of piles: automatic struts and ties (EN 1992-1-1)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Lays out a space truss in a cap on 2 to 30 piles at any place, with a column load and moments: loads of the piles, struts to the column, ties between neighbouring piles with the least energy, steel of the ties and concrete at the nodes to EN 1992-1-1, 5.6.4 and 6.5."
+        ),
+        methods=("EN 1992-1-1:2004, 6.5",),
+        keywords=("strut and tie pile cap many piles", "automatic strut and tie model", "space truss pile cap", "irregular pile cap", "tie forces between piles", "多桩承台 拉压杆", "空间桁架 承台", "拉压杆 自动布置", "欧标 多桩承台 配筋",),
+        related=("mechanical/C-7102", "mechanical/C-7105", "mechanical/C-7101", "mechanical/C-7012", "mechanical/C-6001",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-7207",
+        name="Base slab held down by anchors: forces of the anchors and moments (JGJ 476)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "How a base slab shares the uplift of the ground water among its anchors: the slab is an elastic plate, the anchors only pull, the ground only presses. Gives the force of the worst anchor, the lift and the moments."
+        ),
+        methods=("Plate elements on springs that only press, held by anchors",),
+        keywords=("uplift anchors raft", "tie-down anchors base slab", "anti-flotation anchor layout", "anchor springs slab stiffness", "basement slab hydrostatic uplift", "抗浮锚杆 布置", "抗浮锚杆 底板 协同", "锚杆弹簧 底板 有限元", "抗浮板 弯矩", "锚杆受力不均匀",),
+        related=("mechanical/C-2412", "mechanical/C-7202", "mechanical/C-7203", "mechanical/C-5112", "mechanical/C-1403",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-8114",
+        name="Forced vibration of a rigid block in six directions",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Six natural frequencies of a rigid foundation block on springs and its vibration at any point under forces and moments of one speed, with the centre of gravity, the supports and the forces anywhere, so that all six motions are coupled."
+        ),
+        methods=("Balance of a rigid block in six directions",),
+        keywords=("six degree of freedom block", "machine foundation eccentric", "coupled vibration all directions", "rigid body on springs", "vibration isolation six modes", "spring supported inertia block", "natural frequencies block foundation", "六自由度 块式基础", "偏心基础 振动", "隔振台座 固有频率", "刚体 弹簧支承 受迫振动", "机器基础 耦合振动",),
+        related=("mechanical/C-8101", "mechanical/C-8102", "mechanical/C-8103", "mechanical/C-8104", "mechanical/C-8111", "mechanical/C-8112", "mechanical/C-8115",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-8205",
+        name="Natural frequencies and vibration of a space frame foundation (GB 50040)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Natural frequencies of a frame foundation for a turbine, compressor or other rotating machine as a space frame with masses at the nodes, and its largest vibration in a range around the working speed under forces that grow with the square of the speed."
+        ),
+        methods=("GB 50040-2020",),
+        keywords=("frame foundation modal analysis", "turbine generator foundation", "tabletop foundation compressor", "space frame natural frequency", "mode superposition frame foundation", "lumped mass beam model", "汽轮发电机基础 动力计算", "框架式基础 空间多自由度", "框架式基础 自振频率", "压缩机框架基础 振动位移", "振型分解法 机器基础", "附录B 框架式基础",),
+        related=("mechanical/C-8202", "mechanical/C-8203", "mechanical/C-8204", "mechanical/C-8208", "mechanical/C-8209", "mechanical/C-8115",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-8605",
+        name="Ring beam foundation below the legs of a spherical tank (GB 50191, GB 50007)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Leg loads of a spherical tank from its weight and a horizontal force, and the ring foundation below: soil pressure, bending, torsion and shear of the curved beam on springs, bars, links, flange and the detailing rules."
+        ),
+        methods=("Beam elements of the ring on springs that only press",),
+        keywords=("spherical tank foundation", "sphere foundation ring beam", "ring beam on elastic foundation", "curved beam torsion foundation", "tank legs ring foundation", "Horton sphere foundation", "球罐基础", "球形储罐基础", "环形基础梁", "环梁 弯矩 扭矩", "球罐支柱 反力", "圆环形基础 弹性地基",),
+        related=("mechanical/L-8203", "mechanical/L-4406", "mechanical/C-4607", "mechanical/C-4408", "mechanical/C-4406",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-9006",
+        name="Round slab foundation of a wind turbine: lift-off, tilting stiffness and fatigue",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Round gravity foundation of a wind turbine under operating and extreme moments: soil pressure with lift-off, stiffness against tilting and what lift-off leaves of it, moments of the slab at the pedestal, and the fatigue of bars and concrete for a spectrum of moments with S-N curves and the sum of damage."
+        ),
+        methods=("EN 1992-1-1:2004 and GB 50135-2019",),
+        keywords=("wind turbine gravity foundation", "wind turbine foundation fatigue", "gapping of foundation", "rotational stiffness lift-off", "Palmgren-Miner foundation bars", "风机扩展基础", "风力发电机 基础 脱开", "风机基础 疲劳", "动态转动刚度 脱开", "重力式风机基础",),
+        related=("mechanical/C-9007", "mechanical/C-2003", "mechanical/C-4601", "mechanical/C-4609", "mechanical/C-1418", "mechanical/C-3302",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-9403",
+        name="Complete design of a counterfort retaining wall (GB 50330, GB 50007)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Reinforced concrete wall with counterforts in one step: length of the heel if it is not given, sliding, tipping and soil pressure, then stem and heel as plates held on three sides, the toe, and the counterforts with their bars and ties."
+        ),
+        methods=("GB 50330-2013 and GB 50007-2011",),
+        keywords=("counterfort retaining wall design", "retaining wall with counterforts", "buttressed retaining wall", "tall reinforced concrete retaining wall", "counterfort reinforcement", "扶壁式挡墙设计", "扶壁式挡土墙 成套", "扶壁 立板 墙踵板 三边固定 配筋", "扶壁挡墙 计算书",),
+        related=("mechanical/C-9402", "mechanical/C-9401", "mechanical/C-5402", "mechanical/C-1403", "mechanical/C-1414", "mechanical/L-1301",),
+    ),
+    PlannedCalculation(
+        id="mechanical/C-9409",
+        name="Rectangular pit or open caisson: walls, base slab and floating (GB 50069, GB/T 50010)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Closed rectangular pit below ground in one step: earth and water pressure in layers, moments of the walls around the corners, moments of the base slab, bars, crack width and shear, safety against floating, and for a caisson the weight against the friction while it sinks."
+        ),
+        methods=("GB 50069-2002 and GB/T 50010-2010",),
+        keywords=("open caisson design", "equipment pit design", "sump pit walls and base slab", "underground rectangular tank empty", "pump station pit reinforcement", "caisson sinking", "沉井设计", "设备地坑 侧壁 底板 配筋", "集水坑 地坑 计算书", "矩形沉井 井壁 封底",),
+        related=("mechanical/C-5402", "mechanical/C-5403", "mechanical/C-5406", "mechanical/C-5407", "mechanical/C-2412", "mechanical/C-9408",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4015",
+        name="Centre distance and axis parallelism tolerances of spur and helical gears (JGMA 1101, ISO/TR 10064-3)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Permitted deviation of the centre distance of a gear pair by accuracy grade N3 to N12, the recommended one-sided limits, and the permitted deviation of the axes from parallel, in their common plane and out of it, over the bearing distance."
+        ),
+        methods=("JGMA 1101-01:2000 and JGMA 1102-01:2000 tables, as given by two gear makers",),
+        keywords=("gear centre distance tolerance", "center distance tolerance gears", "gearbox housing tolerance", "axis parallelism gears", "shaft parallelism tolerance", "JGMA 1101", "JGMA 1102", "ISO/TR 10064-3", "housing bore position", "gear mounting accuracy", "中心距公差", "中心距极限偏差", "轴线平行度", "齿轮箱孔距公差", "齿轮安装精度",),
+        related=("mechanical/M-4109", "mechanical/M-4104", "mechanical/M-4005", "mechanical/M-4014", "mechanical/M-4107",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4107",
+        name="Tooth contact pattern of cylindrical, bevel and worm gears (JGMA 1002-01)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Least length and height of the contact marking on the tooth flanks for the classes A, B and C, in percent and in mm, and the check of a measured marking."
+        ),
+        methods=("JGMA 1002-01:2003 table of the tooth contact, as given by two gear makers",),
+        keywords=("tooth contact pattern", "tooth bearing", "contact marking", "gear contact check", "blue marking gears", "JGMA 1002-01", "JIS B 1741", "contact percentage face width", "worm wheel contact pattern", "bevel gear contact pattern", "齿面接触斑点", "接触斑点", "涂色检验", "接触率", "锥齿轮接触区",),
+        related=("mechanical/M-4015", "mechanical/M-4104", "mechanical/M-4109", "mechanical/M-4017",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-4311",
+        name="Wind on the structure of a low building (NBC Canada 2025)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "External pressures on all surfaces of a low gable or flat building in Canada for the wind across and along the ridge, with the end zones, the horizontal force and the uplift of the main structure, from Table 4.1.7.6 of the National Building Code 2025."
+        ),
+        methods=("NBC Canada 2025 4.1.7.6, Table 4.1.7.6 and Figure 4.1.7.6.-A",),
+        keywords=("NBCC 2025 low building wind", "NBCC low-rise building wind load end zone", "CgCp Canada", "Figure 4.1.7.6.-A", "metal building frame wind Canada", "load case A load case B wind", "end zone 1E 2E 3E 4E", "加拿大低层建筑风荷载", "加拿大门式刚架风荷载", "轻钢厂房风荷载 加拿大",),
+        related=("mechanical/L-4312", "mechanical/L-4301", "mechanical/L-5211",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-4312",
+        name="Wind on cladding of a low building (NBC Canada 2025)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Outward and inward wind pressure on cladding, purlins, girts and fasteners of a low building in Canada, by zone and tributary area, for walls and for flat, gable, hip, multi-ridge, monoslope and sawtooth roofs, from the curves of the National Building Code 2025."
+        ),
+        methods=("NBC Canada 2025 4.1.7.6, Figures 4.1.7.6.-B to -H",),
+        keywords=("NBCC 2025 cladding wind", "components and cladding Canada", "Figure 4.1.7.6.-C", "CgCp tributary area", "purlin girt wind Canada", "roof corner uplift Canada", "加拿大围护结构风荷载", "加拿大檩条墙梁风荷载", "屋面角区风吸力 加拿大",),
+        related=("mechanical/L-4311", "mechanical/L-4301", "mechanical/L-5211",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-8309",
+        name="Earthquake force on non-structural components (NBC Canada 2025)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Lateral earthquake force on cladding, parapets, ceilings, equipment, tanks, pipes, cable trays and racks in a building in Canada, and on their connections, with C_p, A_r and R_p from the table of the National Building Code 2025."
+        ),
+        methods=("NBC Canada 2025 4.1.8.18 and Table 4.1.8.18",),
+        keywords=("NBCC 2025 non-structural components", "Vp = PGA IE Sp Wp", "Sp = Cp Ar Ax / Rp", "seismic restraint equipment Canada", "Table 4.1.8.18", "operational and functional components", "加拿大非结构构件地震力", "加拿大设备抗震支架", "吊顶 管道 设备 地震力 加拿大",),
+        related=("mechanical/L-8303", "mechanical/L-6101", "mechanical/L-8304",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

@@ -1,0 +1,165 @@
+calculation: mechanical/L-5214
+cases:
+- id: L-5214-V1
+  title: Valley between two slopes of 10 m
+  kind: hand_calculation
+  source: 'NBC 2025 4.1.6.12, Figure 4.1.6.12.: case II 2.5 + 0.5 over b/4 = 5 m, case III 1.5·2.5 + 0.5 over b/8 = 2.5 m,
+    0.5·2.5 + 0.5 on the rest.'
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    roof_width: 20 m
+    roof_length: 40 m
+    roof_angle: 25 deg
+    valley_to_peak: 10 m
+  expect:
+    warnings:
+    - edition
+    results:
+      uniform_load:
+        value: 2.5
+        unit: kPa
+        rel_tol: 2.0e-06
+      case_two_inner_load:
+        value: 3.0
+        unit: kPa
+        rel_tol: 2.0e-06
+      case_two_width:
+        value: 5.0
+        unit: m
+        rel_tol: 2.0e-06
+      case_three_inner_load:
+        value: 4.25
+        unit: kPa
+        rel_tol: 2.0e-06
+      case_three_width:
+        value: 2.5
+        unit: m
+        rel_tol: 2.0e-06
+      outer_load:
+        value: 1.75
+        unit: kPa
+        rel_tol: 2.0e-06
+      uniform_line_load:
+        value: 25.0
+        unit: kN/m
+        rel_tol: 2.0e-06
+      case_two_line_load:
+        value: 23.75
+        unit: kN/m
+        rel_tol: 2.0e-06
+      case_three_line_load:
+        value: 23.75
+        unit: kN/m
+        rel_tol: 2.0e-06
+- id: L-5214-V2
+  title: Large roof of a post-disaster building with a heated space
+  kind: hand_calculation
+  source: 'NBC 2025 4.1.6.12: l_c = 144 m, C_b = 0.9046 cancels in cases II and III; I_S = 1.25, C_T = 0.8.'
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    roof_width: 120 m
+    roof_length: 150 m
+    roof_angle: 25 deg
+    valley_to_peak: 10 m
+    importance_category: post_disaster
+    thermal_factor: 0.8
+  expect:
+    warnings:
+    - edition
+    results:
+      basic_factor:
+        value: 0.904577217
+        unit: '1'
+        rel_tol: 2.0e-06
+      uniform_load:
+        value: 2.88644304
+        unit: kPa
+        rel_tol: 2.0e-06
+      case_two_inner_load:
+        value: 3.125
+        unit: kPa
+        rel_tol: 2.0e-06
+      case_three_inner_load:
+        value: 4.375
+        unit: kPa
+        rel_tol: 2.0e-06
+      outer_load:
+        value: 1.875
+        unit: kPa
+        rel_tol: 2.0e-06
+- id: L-5214-B1
+  title: Slope of exactly 10 degrees
+  kind: boundary
+  source: NBC 2025 4.1.6.12.(1).
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    roof_width: 20 m
+    roof_length: 40 m
+    roof_angle: 10 deg
+    valley_to_peak: 10 m
+  expect:
+    warnings:
+    - edition
+    - no_valley_cases
+    results:
+      uniform_load:
+        value: 2.5
+        unit: kPa
+        rel_tol: 2.0e-06
+      uniform_line_load:
+        value: 25.0
+        unit: kN/m
+        rel_tol: 2.0e-06
+- id: L-5214-B2
+  title: Little snow with much rain
+  kind: boundary
+  source: 'NBC 2025 4.1.6.2.(1): S_r is limited to the snow term: 0.5·0.8 = 0.4 kPa on the outer part; I_S = 0.6.'
+  inputs:
+    ground_snow_load: 0.8 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    roof_width: 20 m
+    roof_length: 40 m
+    roof_angle: 25 deg
+    valley_to_peak: 10 m
+    limit_state: serviceability
+  expect:
+    warnings:
+    - edition
+    results:
+      outer_load:
+        value: 0.48
+        unit: kPa
+        rel_tol: 2.0e-06
+      case_two_inner_load:
+        value: 0.78
+        unit: kPa
+        rel_tol: 2.0e-06
+      uniform_load:
+        value: 0.684
+        unit: kPa
+        rel_tol: 2.0e-06
+- id: L-5214-R1
+  title: Distance of zero
+  kind: reject
+  source: NBC 2025 4.1.6.12.
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    roof_width: 20 m
+    roof_length: 40 m
+    roof_angle: 25 deg
+    valley_to_peak: 0 m
+  expect_error: out_of_scope

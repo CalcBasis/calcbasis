@@ -1,0 +1,401 @@
+calculation: mechanical/L-5216
+cases:
+- id: L-5216-V1
+  title: Flush panels on a roof of 35 degrees, wide gaps
+  kind: hand_calculation
+  source: 'NBC 2025 4.1.6.16.(3), (4)(b): snow depth 2.0/3.275 = 0.611 m; C_a = 2 over 2 m below each panel, S = 2·2.0 + 0.5;
+    C_s = 35/40 without panels.'
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    roof_width: 20 m
+    roof_length: 40 m
+    panel_width: 2 m
+    gap_height: 0.1 m
+    roof_angle: 35 deg
+    gap_width: 3 m
+  expect:
+    warnings:
+    - edition
+    results:
+      panel_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      snow_depth:
+        value: 0.610687023
+        unit: m
+        rel_tol: 2.0e-06
+      panel_load:
+        value: 0.0
+        unit: kPa
+        abs_tol: 1.0e-09
+      peak_load:
+        value: 4.5
+        unit: kPa
+        rel_tol: 2.0e-06
+      peak_width:
+        value: 2.0
+        unit: m
+        rel_tol: 2.0e-06
+      snow_load:
+        value: 2.25
+        unit: kPa
+        rel_tol: 2.0e-06
+      obstructed_load:
+        value: 2.5
+        unit: kPa
+        rel_tol: 2.0e-06
+- id: L-5216-V2
+  title: Flush panels with narrow gaps
+  kind: hand_calculation
+  source: 'NBC 2025 4.1.6.16.(4)(c): C_a = 2 in the gaps of 0.5 m, 1 on the lower 1.5 m of the panels.'
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    roof_width: 20 m
+    roof_length: 40 m
+    panel_width: 2 m
+    gap_height: 0.1 m
+    roof_angle: 35 deg
+    gap_width: 0.5 m
+  expect:
+    warnings:
+    - edition
+    results:
+      panel_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      panel_load:
+        value: 2.5
+        unit: kPa
+        rel_tol: 2.0e-06
+      loaded_panel_width:
+        value: 1.5
+        unit: m
+        rel_tol: 2.0e-06
+      peak_load:
+        value: 4.5
+        unit: kPa
+        rel_tol: 2.0e-06
+      peak_width:
+        value: 0.5
+        unit: m
+        rel_tol: 2.0e-06
+- id: L-5216-V3
+  title: Raised panels on a flat roof
+  kind: hand_calculation
+  source: 'NBC 2025 4.1.6.16.(5)(a): 2.5 kPa on panels and open roof; below the panels within min(1.6, 1.0) m of an edge.'
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    roof_width: 20 m
+    roof_length: 40 m
+    panel_width: 2 m
+    gap_height: 0.8 m
+    gap_width: 0.5 m
+  expect:
+    warnings:
+    - edition
+    results:
+      panel_class:
+        value: 2.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      panel_load:
+        value: 2.5
+        unit: kPa
+        rel_tol: 2.0e-06
+      peak_load:
+        value: 2.5
+        unit: kPa
+        rel_tol: 2.0e-06
+      under_panel_width:
+        value: 1.0
+        unit: m
+        rel_tol: 2.0e-06
+      loaded_panel_width:
+        value: 2.0
+        unit: m
+        rel_tol: 2.0e-06
+- id: L-5216-V4
+  title: Raised panels on a sloped roof
+  kind: hand_calculation
+  source: 'NBC 2025 4.1.6.16.(5)(b): the 2.5 kPa of the panels move down by 4 m and add to the roof load: gap 0.5 m, edge
+    strips min(1.6, 1.0) = 1.0 m; both strips below the next panel, less the 0.5 m that the moved load does not reach: 0.5
+    + 1.0 + 0.5 = 2.0 m.'
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    roof_width: 20 m
+    roof_length: 40 m
+    panel_width: 4 m
+    gap_height: 0.8 m
+    roof_angle: 35 deg
+    gap_width: 0.5 m
+  expect:
+    warnings:
+    - edition
+    results:
+      panel_class:
+        value: 2.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      panel_load:
+        value: 0.0
+        unit: kPa
+        abs_tol: 1.0e-09
+      peak_load:
+        value: 5.0
+        unit: kPa
+        rel_tol: 2.0e-06
+      peak_width:
+        value: 2.0
+        unit: m
+        rel_tol: 2.0e-06
+      under_panel_width:
+        value: 1.0
+        unit: m
+        rel_tol: 2.0e-06
+- id: L-5216-V5
+  title: Tilted panels of 20 degrees close to a flat roof
+  kind: hand_calculation
+  source: 'NBC 2025 4.1.6.16.(6): h_e = 0.2 + 2·sin 20° + 0.04·cos 20°; C_a = 2 over 2·cos 20° = 1.879 m, 1.25 within 5·(h_e
+    - 0.611).'
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    roof_width: 20 m
+    roof_length: 40 m
+    panel_width: 2 m
+    gap_height: 0.2 m
+    panel_angle: 20 deg
+    panel_thickness: 0.04 m
+  expect:
+    warnings:
+    - check_sliding_gap
+    - edition
+    results:
+      panel_class:
+        value: 3.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      panel_top:
+        value: 0.921627991
+        unit: m
+        rel_tol: 2.0e-06
+      peak_load:
+        value: 4.5
+        unit: kPa
+        rel_tol: 2.0e-06
+      peak_width:
+        value: 1.87938524
+        unit: m
+        rel_tol: 2.0e-06
+      near_factor:
+        value: 1.25
+        unit: '1'
+        rel_tol: 2.0e-06
+      near_load:
+        value: 3.0
+        unit: kPa
+        rel_tol: 2.0e-06
+      near_distance:
+        value: 1.55470484
+        unit: m
+        rel_tol: 2.0e-06
+      panel_load:
+        value: 0.0
+        unit: kPa
+        abs_tol: 1.0e-09
+- id: L-5216-V6
+  title: Tilted panels raised to 1.6 m
+  kind: hand_calculation
+  source: 'NBC 2025 4.1.6.16.(6)(c)(ii): C_a = 1.294 - 0.1471·(1.6 - 0.611).'
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    roof_width: 20 m
+    roof_length: 40 m
+    panel_width: 2 m
+    gap_height: 1.6 m
+    panel_angle: 20 deg
+  expect:
+    warnings:
+    - check_sliding_gap
+    - edition
+    results:
+      near_factor:
+        value: 1.14847206
+        unit: '1'
+        rel_tol: 2.0e-06
+      near_load:
+        value: 2.79694412
+        unit: kPa
+        rel_tol: 2.0e-06
+- id: L-5216-B1
+  title: Tilted panels more than 2 m above the snow
+  kind: boundary
+  source: NBC 2025 4.1.6.16.(6)(c)(iii).
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    roof_width: 20 m
+    roof_length: 40 m
+    panel_width: 2 m
+    gap_height: 2.7 m
+    panel_angle: 10 deg
+  expect:
+    warnings:
+    - check_sliding_gap
+    - edition
+    results:
+      near_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      near_load:
+        value: 2.5
+        unit: kPa
+        rel_tol: 2.0e-06
+- id: L-5216-B2
+  title: Gap equal to the panel width
+  kind: boundary
+  source: 'NBC 2025 4.1.6.16.(4)(b): w_g ≥ w_p.'
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    roof_width: 20 m
+    roof_length: 40 m
+    panel_width: 2 m
+    gap_height: 0.1 m
+    roof_angle: 35 deg
+    gap_width: 2 m
+  expect:
+    warnings:
+    - edition
+    results:
+      panel_load:
+        value: 0.0
+        unit: kPa
+        abs_tol: 1.0e-09
+      peak_width:
+        value: 2.0
+        unit: m
+        rel_tol: 2.0e-06
+- id: L-5216-B3
+  title: Tilted panels below the snow surface
+  kind: boundary
+  source: 'NBC 2025 4.1.6.16.(2)(c): h_e = 0.1 + 2·sin 5° = 0.274 m is below 0.611 m.'
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    roof_width: 20 m
+    roof_length: 40 m
+    panel_width: 2 m
+    gap_height: 0.1 m
+    panel_angle: 5 deg
+  expect:
+    warnings:
+    - edition
+    - panels_in_snow
+    results:
+      panel_class:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      snow_load:
+        value: 2.5
+        unit: kPa
+        rel_tol: 2.0e-06
+- id: L-5216-B4
+  title: Single raised row on a sloped roof
+  kind: boundary
+  source: 'NBC 2025 4.1.6.16.(5)(b): the row has open roof below it, so 2S over w_p; the edge strip is 2·h_g, limited to w_p.'
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    roof_width: 20 m
+    roof_length: 40 m
+    panel_width: 2 m
+    gap_height: 1.2 m
+    roof_angle: 35 deg
+  expect:
+    warnings:
+    - edition
+    results:
+      peak_width:
+        value: 2.0
+        unit: m
+        rel_tol: 2.0e-06
+      under_panel_width:
+        value: 2.0
+        unit: m
+        rel_tol: 2.0e-06
+      peak_load:
+        value: 5.0
+        unit: kPa
+        rel_tol: 2.0e-06
+- id: L-5216-B5
+  title: Flush panels on a flat roof
+  kind: boundary
+  source: 'NBC 2025 4.1.6.16.(1): the loads without panels govern.'
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    roof_width: 20 m
+    roof_length: 40 m
+    panel_width: 2 m
+    gap_height: 0.1 m
+  expect:
+    warnings:
+    - edition
+    - panels_in_snow
+    results:
+      panel_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      snow_load:
+        value: 2.5
+        unit: kPa
+        rel_tol: 2.0e-06
+- id: L-5216-R1
+  title: Tilted panels on a sloped roof
+  kind: reject
+  source: NBC 2025 4.1.6.16.(6) is for flat roofs.
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    roof_width: 20 m
+    roof_length: 40 m
+    panel_width: 2 m
+    gap_height: 0.1 m
+    roof_angle: 35 deg
+    panel_angle: 10 deg
+  expect_error: out_of_scope
