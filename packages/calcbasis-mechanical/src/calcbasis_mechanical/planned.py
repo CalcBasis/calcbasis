@@ -6579,6 +6579,30 @@ _PLANNED = (
         keywords=("aluminum minimum bend radius", "6061-T6 bend radius sheet", "5052-H32 minimum inside bend radius", "press brake aluminium cold bending cracking", "Aluminum Standards and Data table 7.6", "铝板 最小折弯半径", "铝板 冷弯 内半径", "5052-H32 折弯 开裂",),
         related=("mechanical/A-9701", "mechanical/A-1107",),
     ),
+    PlannedCalculation(
+        id="mechanical/A-1108",
+        name="Typical mechanical properties of wrought aluminium alloys (US data, 1982)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Typical tensile, yield and shear strength, elongation, Brinell hardness, endurance limit and modulus of 170 wrought aluminium alloys and tempers at room temperature, to compare alloys."
+        ),
+        methods=("Aluminum Standards and Data 1982, table 2.1",),
+        keywords=("aluminum typical mechanical properties", "6061-T6 typical tensile yield strength hardness", "7075-T6 shear strength", "aluminium alloy fatigue endurance limit 5e8 cycles", "aluminium Brinell hardness by temper", "Aluminum Standards and Data table 2.1", "铝合金 典型力学性能", "6061-T6 布氏硬度 抗剪强度", "铝合金 疲劳极限 典型值",),
+        related=("mechanical/A-1107", "mechanical/A-1305", "mechanical/M-1117",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-9703",
+        name="Straightness, twist, angle and flatness tolerances of extruded aluminium (US data, 1982)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Standard tolerances for bow, twist, length, angles and flat surfaces of extruded aluminium rod, bar and shapes, with a check of a measured bow and twist."
+        ),
+        methods=("Aluminum Standards and Data 1982, tables 11.3 to 11.12",),
+        keywords=("aluminum extrusion straightness tolerance", "aluminium extrusion twist tolerance degrees per foot", "extruded shape flatness angularity tolerance", "allowable bow of extruded aluminium profile", "Aluminum Standards and Data table 11.4 11.5", "铝型材 直线度 允许偏差", "铝型材 扭拧度 允许偏差", "铝型材 弯曲度 平面间隙 角度偏差",),
+        related=("mechanical/A-9702", "mechanical/A-9701",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

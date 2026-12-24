@@ -119,6 +119,24 @@ ALUMINIUM_GROUPS = {
 }
 
 ALUMINIUM = {
+    "mechanical/A-1108": {
+        "group": "aluminium-basis",
+        "slug": "a-1108-aluminium-typical-properties",
+        "guidance": (
+            "Use this to compare alloys early on, for example to see how much hardness or shear strength you "
+            "give up with 6063-T5 instead of 6061-T6. For a strength check take the guaranteed minimum of "
+            "A-1107 or of your code. It is part of the hosted service."
+        ),
+    },
+    "mechanical/A-9703": {
+        "group": "aluminium-basis",
+        "slug": "a-9703-aluminium-extrusion-tolerances",
+        "guidance": (
+            "Use this before you order long profiles or when a delivery looks bent. The bow grows with the "
+            "length, but the twist stops at a largest value, so long pieces are often limited by bow. It is "
+            "part of the hosted service."
+        ),
+    },
     "mechanical/A-1305": {
         "group": "aluminium-basis",
         "slug": "a-1305-aluminium-strength-high-temperature",
