@@ -219,18 +219,18 @@ automatic bleeder vents, the boil-off of cold tanks, and hopper pressures (EN 19
 </details>
 
 <details>
-<summary><b>🪝 Cranes</b> · 78 open, more being added</summary>
+<summary><b>🪝 Cranes</b> · 86 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Crane duty and loads](https://calcbasis.com/calculations/mechanical/crane-loads/) | 8 |
+| [Crane duty and loads](https://calcbasis.com/calculations/mechanical/crane-loads/) | 10 |
 | [Crane strength and buckling](https://calcbasis.com/calculations/mechanical/crane-members/) | 9 |
-| [Crane girders and wheel loads](https://calcbasis.com/calculations/mechanical/crane-girders/) | 18 |
-| [Booms, jibs and ropes of cranes](https://calcbasis.com/calculations/mechanical/crane-booms/) | 17 |
-| [Tower crane masts and ties](https://calcbasis.com/calculations/mechanical/crane-towers/) | 13 |
-| [Crane stability and supports](https://calcbasis.com/calculations/mechanical/crane-stability/) | 13 |
+| [Crane girders and wheel loads](https://calcbasis.com/calculations/mechanical/crane-girders/) | 20 |
+| [Booms, jibs and ropes of cranes](https://calcbasis.com/calculations/mechanical/crane-booms/) | 19 |
+| [Tower crane masts and ties](https://calcbasis.com/calculations/mechanical/crane-towers/) | 14 |
+| [Crane stability and supports](https://calcbasis.com/calculations/mechanical/crane-stability/) | 14 |
 
 Group of a crane from its loads and lifts (ISO 4301-1), side forces from skewing, buffers and end stops, wind in service on
 the crane, its hook load, girders, frames and lattice towers with shielding (ISO 4302), wheel loads of bridge cranes,
@@ -250,6 +250,8 @@ corner loads of portal slewing cranes, from statics.
 Equivalent stress range from the load history, section properties of box girders and lattice booms, booms in the luffing
 plane, anchor bolts of jib crane columns, tipping about every edge and rated load from tipping load, from statics, and
 walkways with hand rails (IS 807).
+Swing of the hook load, two cranes that collide, corner loads on uneven rails, folding booms, stiff-leg derricks, storm
+tie-downs, tower cranes that turn with the wind, and girders strengthened with plates, from statics and dynamics.
 
 </details>
 
