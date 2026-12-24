@@ -1,0 +1,137 @@
+calculation: mechanical/Q-2010
+cases:
+- id: Q-2010-V1
+  title: Water with four points
+  kind: hand_calculation
+  source: 'Power of each point by hand: 11.89, 16.57, 20.43, 22.94 kW.'
+  inputs:
+    points:
+    - &id001
+      flow: 50 m**3/h
+      head: 48 m
+      efficiency: 0.55
+    - &id002
+      flow: 100 m**3/h
+      head: 45 m
+      efficiency: 0.74
+    - &id003
+      flow: 150 m**3/h
+      head: 40 m
+      efficiency: 0.8
+    - &id004
+      flow: 200 m**3/h
+      head: 32 m
+      efficiency: 0.76
+    density: 1000 kg/m**3
+    motor_rating: 30 kW
+    reserve: 0.1
+  expect:
+    warnings:
+    - power_still_rising
+    results:
+      largest_power:
+        value: 22.9395322
+        unit: kW
+        rel_tol: 1.0e-06
+      flow_at_largest:
+        value: 200.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      motor_load:
+        value: 0.764651072
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_density:
+        value: 1177.00744
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      least_rating:
+        value: 25.4883691
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Q-2010-V2
+  title: Brine of 1200 kg/m³
+  kind: hand_calculation
+  source: 1.2 times the power of water; the largest lies before the last point.
+  inputs:
+    points:
+    - *id001
+    - *id002
+    - *id003
+    - *id004
+    - flow: 230 m**3/h
+      head: 24 m
+      efficiency: 0.68
+    density: 1200 kg/m**3
+    motor_rating: 22 kW
+    drive_efficiency: 0.96
+  expect:
+    warnings:
+    - motor_overloaded
+    results:
+      largest_power:
+        value: 28.6744152
+        unit: kW
+        rel_tol: 1.0e-06
+      flow_at_largest:
+        value: 200.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      allowed_density:
+        value: 920.681374
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+- id: Q-2010-B1
+  title: Exactly the rating
+  kind: boundary
+  source: Two points of 1 kW and 0.5 kW; the motor has 1 kW.
+  inputs:
+    points:
+    - flow: 360 m**3/h
+      head: 1.01971621298 m
+      efficiency: 1
+    - flow: 720 m**3/h
+      head: 0.254929053244 m
+      efficiency: 1
+    density: 1000 kg/m**3
+    motor_rating: 1 kW
+  expect:
+    no_warnings: true
+    results:
+      largest_power:
+        value: 1.0
+        unit: kW
+        rel_tol: 1.0e-06
+      motor_load:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_density:
+        value: 1000.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+- id: Q-2010-R1
+  title: One point
+  kind: reject
+  source: At least two points are needed.
+  inputs:
+    points:
+    - *id001
+    density: 1000 kg/m**3
+    motor_rating: 30 kW
+  expect_error: invalid_value
+- id: Q-2010-R2
+  title: No power anywhere
+  kind: reject
+  source: All heads are zero.
+  inputs:
+    points:
+    - flow: 10 m**3/h
+      head: 0 m
+      efficiency: 0.5
+    - flow: 20 m**3/h
+      head: 0 m
+      efficiency: 0.5
+    density: 1000 kg/m**3
+    motor_rating: 30 kW
+  expect_error: out_of_scope

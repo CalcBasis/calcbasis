@@ -1,0 +1,119 @@
+calculation: mechanical/Q-9204
+cases:
+- id: Q-9204-V1
+  title: Three blowers and one pump
+  kind: hand_calculation
+  source: 'Intensities added: W/(2·π·r²) for the blowers, and 82 dB at 1 m carried to 30 m.'
+  inputs:
+    machines:
+    - power_level: 95 dB
+      number: 3
+      distance: 50 m
+    measured_machines:
+    - pressure_level: 82 dB
+      number: 1
+      distance: 30 m
+      reference_distance: 1 m
+    background: 45 dB
+    limit: 60 dB
+  expect:
+    no_warnings: true
+    results:
+      machines_level:
+        value: 58.9212232
+        unit: dB
+        rel_tol: 1.0e-06
+      level:
+        value: 59.0938087
+        unit: dB
+        rel_tol: 1.0e-06
+      loudest_level:
+        value: 57.8100138
+        unit: dB
+        rel_tol: 1.0e-06
+      loudest_share:
+        value: 0.774246149
+        unit: '1'
+        rel_tol: 1.0e-06
+      excess:
+        value: -0.906191329
+        unit: dB
+        rel_tol: 1.0e-06
+- id: Q-9204-V2
+  title: Two equal machines
+  kind: hand_calculation
+  source: 3.0103 dB more than one, at the same place as measured.
+  inputs:
+    measured_machines:
+    - pressure_level: 80 dB
+      number: 2
+      distance: 1 m
+      reference_distance: 1 m
+    limit: 80 dB
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      level:
+        value: 83.0103
+        unit: dB
+        rel_tol: 1.0e-06
+      excess:
+        value: 3.01029996
+        unit: dB
+        rel_tol: 1.0e-06
+      loudest_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-9204-B1
+  title: Sphere of 1 m²
+  kind: boundary
+  source: At r = 1/√(4π) the pressure level equals the power level.
+  inputs:
+    machines:
+    - power_level: 90 dB
+      number: 1
+      distance: 0.282094791774 m
+    spreading: sphere
+  expect:
+    no_warnings: true
+    results:
+      level:
+        value: 90.0
+        unit: dB
+        rel_tol: 1.0e-06
+- id: Q-9204-B2
+  title: Corner against sphere
+  kind: boundary
+  source: Eight times the intensity.
+  inputs:
+    machines:
+    - power_level: 90 dB
+      number: 1
+      distance: 10 m
+    spreading: corner
+  expect:
+    no_warnings: true
+    results:
+      level:
+        value: 68.0388012
+        unit: dB
+        rel_tol: 1.0e-06
+- id: Q-9204-R1
+  title: No machine
+  kind: reject
+  source: Neither table is given.
+  inputs:
+    background: 45 dB
+  expect_error: missing_input
+- id: Q-9204-R2
+  title: At the machine itself
+  kind: reject
+  source: The distance must be above zero.
+  inputs:
+    machines:
+    - power_level: 95 dB
+      number: 1
+      distance: 0 m
+  expect_error: out_of_scope

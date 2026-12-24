@@ -1,0 +1,149 @@
+calculation: mechanical/Q-7209
+cases:
+- id: Q-7209-V1
+  title: Suction side, discharge side and cooler
+  kind: hand_calculation
+  source: Amounts of 10.02, 10.13, 7.725 kmol in 20 m³, Z = 0.92 after the equalization.
+  inputs:
+    volumes:
+    - &id002
+      volume: 12 m**3
+      pressure: 2000 kPa
+      temperature: 30 degC
+      compressibility: 0.95
+    - volume: 5 m**3
+      pressure: 6000 kPa
+      temperature: 110 degC
+      compressibility: 0.93
+    - volume: 3 m**3
+      pressure: 5900 kPa
+      temperature: 40 degC
+      compressibility: 0.88
+    molar_mass: 18 g/mol
+    settled_compressibility: 0.92
+    ambient_temperature: 20 degC
+    suction_design_pressure: 3000 kPa
+  expect:
+    warnings:
+    - above_design
+    results:
+      settle_pressure:
+        value: 3571.2035
+        unit: kPa
+        rel_tol: 1.0e-06
+      settle_temperature:
+        value: 61.8334744
+        unit: degC
+        rel_tol: 1.0e-06
+      standing_pressure:
+        value: 3125.22374
+        unit: kPa
+        rel_tol: 1.0e-06
+      amount:
+        value: 27.8739938
+        unit: kmol
+        rel_tol: 1.0e-06
+      gas_mass:
+        value: 501.731889
+        unit: kg
+        rel_tol: 1.0e-06
+      total_volume:
+        value: 20.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      design_share:
+        value: 1.19040117
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-7209-V2
+  title: Ideal gas
+  kind: hand_calculation
+  source: p = Σp·V/ΣV = (100·10 + 700·2)/12 = 200 kPa at any temperatures.
+  inputs:
+    volumes:
+    - volume: 10 m**3
+      pressure: 100 kPa
+      temperature: 20 degC
+      compressibility: 1
+    - volume: 2 m**3
+      pressure: 700 kPa
+      temperature: 150 degC
+      compressibility: 1
+  expect:
+    no_warnings: true
+    results:
+      settle_pressure:
+        value: 200.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: Q-7209-B1
+  title: Equal parts
+  kind: boundary
+  source: Nothing changes.
+  inputs:
+    volumes:
+    - &id001
+      volume: 1 m**3
+      pressure: 500 kPa
+      temperature: 25 degC
+      compressibility: 1
+    - *id001
+    suction_design_pressure: 500 kPa
+  expect:
+    no_warnings: true
+    results:
+      settle_pressure:
+        value: 500.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      settle_temperature:
+        value: 25.0
+        unit: degC
+        rel_tol: 1.0e-06
+      design_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-7209-B2
+  title: Low design pressure
+  kind: boundary
+  source: 200 kPa against 150 kPa.
+  inputs:
+    volumes:
+    - volume: 10 m**3
+      pressure: 100 kPa
+      temperature: 20 degC
+      compressibility: 1
+    - volume: 2 m**3
+      pressure: 700 kPa
+      temperature: 20 degC
+      compressibility: 1
+    suction_design_pressure: 150 kPa
+  expect:
+    warnings:
+    - above_design
+    results:
+      design_share:
+        value: 1.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-7209-R1
+  title: One volume
+  kind: reject
+  source: At least two parts are needed.
+  inputs:
+    volumes:
+    - *id002
+  expect_error: invalid_value
+- id: Q-7209-R2
+  title: Vacuum
+  kind: reject
+  source: A pressure of zero.
+  inputs:
+    volumes:
+    - *id002
+    - volume: 5 m**3
+      pressure: 0 kPa
+      temperature: 110 degC
+      compressibility: 0.93
+  expect_error: out_of_scope

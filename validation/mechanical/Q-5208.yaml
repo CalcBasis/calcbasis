@@ -1,0 +1,150 @@
+calculation: mechanical/Q-5208
+cases:
+- id: Q-5208-V1
+  title: 500 m³ of oil between two tanks
+  kind: cross_check
+  source: ∫dV/Q and ∫H·dV by numerical integration (scipy quad).
+  inputs:
+    volume: 500 m**3
+    start_static_head: 10 m
+    source_area: 100 m**2
+    target_area: 80 m**2
+    shutoff_head: 30 m
+    curve_flow: 150 m**3/h
+    curve_head: 22 m
+    friction_head: 6 m
+    density: 870 kg/m**3
+    overall_efficiency: 0.6
+  expect:
+    no_warnings: true
+    results:
+      time:
+        value: 201.430354
+        unit: min
+        rel_tol: 1.0e-06
+      first_flow:
+        value: 179.284291
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      last_flow:
+        value: 118.585412
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      mean_flow:
+        value: 148.934852
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      end_static_head:
+        value: 21.25
+        unit: m
+        rel_tol: 1.0e-06
+      energy:
+        value: 43.025704
+        unit: kW*hour
+        rel_tol: 1.0e-06
+      mean_head:
+        value: 21.7857143
+        unit: m
+        rel_tol: 1.0e-06
+- id: Q-5208-V2
+  title: Sump into an open channel
+  kind: cross_check
+  source: Only the source level falls.
+  inputs:
+    volume: 60 m**3
+    start_static_head: 8 m
+    source_area: 20 m**2
+    shutoff_head: 20 m
+    curve_flow: 50 m**3/h
+    curve_head: 15 m
+    friction_head: 3 m
+  expect:
+    no_warnings: true
+    results:
+      time:
+        value: 63.0085247
+        unit: min
+        rel_tol: 1.0e-06
+      last_flow:
+        value: 53.0330086
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      first_flow:
+        value: 61.2372436
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: Q-5208-B1
+  title: Levels that stay
+  kind: boundary
+  source: 'Without areas the flow is constant: at 12 m of static head the point itself, 50 m³/h.'
+  inputs:
+    volume: 25 m**3
+    start_static_head: 12 m
+    shutoff_head: 20 m
+    curve_flow: 50 m**3/h
+    curve_head: 15 m
+    friction_head: 3 m
+  expect:
+    no_warnings: true
+    results:
+      time:
+        value: 30.0
+        unit: min
+        rel_tol: 1.0e-06
+      first_flow:
+        value: 50.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      last_flow:
+        value: 50.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      mean_head:
+        value: 15.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: Q-5208-B2
+  title: Source far above the target
+  kind: boundary
+  source: The flow starts at √(38/8)·50 = 109 m³/h.
+  inputs:
+    volume: 25 m**3
+    start_static_head: -18 m
+    shutoff_head: 20 m
+    curve_flow: 50 m**3/h
+    curve_head: 15 m
+    friction_head: 3 m
+  expect:
+    warnings:
+    - far_out_on_curve
+    results:
+      first_flow:
+        value: 108.972474
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: Q-5208-R1
+  title: Head of the pump exceeded
+  kind: reject
+  source: The levels would end 32 m apart.
+  inputs:
+    volume: 600 m**3
+    start_static_head: 2 m
+    source_area: 20 m**2
+    shutoff_head: 20 m
+    curve_flow: 50 m**3/h
+    curve_head: 15 m
+    friction_head: 3 m
+  expect_error: out_of_scope
+- id: Q-5208-R2
+  title: Efficiency without density
+  kind: reject
+  source: Both are needed for the energy.
+  inputs:
+    volume: 25 m**3
+    start_static_head: 12 m
+    shutoff_head: 20 m
+    curve_flow: 50 m**3/h
+    curve_head: 15 m
+    friction_head: 3 m
+    overall_efficiency: 0.6
+  expect_error: missing_input

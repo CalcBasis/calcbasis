@@ -1,0 +1,158 @@
+calculation: mechanical/Q-5003
+cases:
+- id: Q-5003-V1
+  title: Two pumps in a well of 6 m²
+  kind: hand_calculation
+  source: V_1 = 180/(4·6) = 7.5 m³ or 1.25 m; the second adds 100/(24) = 4.1667 m³ or 0.6944 m above its stop, less
+    than one step above the first start.
+  inputs:
+    plan_area: 6 m**2
+    stop_level: 1 m
+    flow_one: 180 m**3/h
+    flow_two: 280 m**3/h
+    starts_per_hour: 6 1/hour
+    level_step: 0.2 m
+    overflow_level: 4 m
+    inflow: 250 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      start_one:
+        value: 2.25
+        unit: m
+        rel_tol: 1.0e-06
+      stop_two:
+        value: 1.2
+        unit: m
+        rel_tol: 1.0e-06
+      start_two:
+        value: 2.45
+        unit: m
+        rel_tol: 1.0e-06
+      alarm_level:
+        value: 2.65
+        unit: m
+        rel_tol: 1.0e-06
+      volume_one:
+        value: 7.5
+        unit: m**3
+        rel_tol: 1.0e-06
+      freeboard:
+        value: 1.35
+        unit: m
+        rel_tol: 1.0e-06
+      time_to_overflow:
+        value: 1.944
+        unit: min
+        rel_tol: 1.0e-06
+- id: Q-5003-V2
+  title: Three pumps, the third with a large share
+  kind: hand_calculation
+  source: V_3 = (600 − 250)/(4·10) = 8.75 m³, 0.875 m above its stop at 0.8 m.
+  inputs:
+    plan_area: 10 m**2
+    stop_level: 0.5 m
+    flow_one: 150 m**3/h
+    flow_two: 250 m**3/h
+    flow_three: 600 m**3/h
+    starts_per_hour: 10 1/hour
+    level_step: 0.15 m
+  expect:
+    no_warnings: true
+    results:
+      start_one:
+        value: 0.875
+        unit: m
+        rel_tol: 1.0e-06
+      stop_two:
+        value: 0.65
+        unit: m
+        rel_tol: 1.0e-06
+      start_two:
+        value: 1.025
+        unit: m
+        rel_tol: 1.0e-06
+      stop_three:
+        value: 0.8
+        unit: m
+        rel_tol: 1.0e-06
+      start_three:
+        value: 1.675
+        unit: m
+        rel_tol: 1.0e-06
+      alarm_level:
+        value: 1.825
+        unit: m
+        rel_tol: 1.0e-06
+- id: Q-5003-B1
+  title: 'Large well: the step decides'
+  kind: boundary
+  source: 0.1 m of volume against a step of 0.3 m.
+  inputs:
+    plan_area: 50 m**2
+    stop_level: 0 m
+    flow_one: 200 m**3/h
+    starts_per_hour: 10 1/hour
+    level_step: 0.3 m
+  expect:
+    no_warnings: true
+    results:
+      start_one:
+        value: 0.3
+        unit: m
+        rel_tol: 1.0e-06
+      volume_one:
+        value: 15.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      alarm_level:
+        value: 0.6
+        unit: m
+        rel_tol: 1.0e-06
+- id: Q-5003-B2
+  title: Overflow below the alarm
+  kind: boundary
+  source: The well overflows at 1.5 m.
+  inputs:
+    plan_area: 6 m**2
+    stop_level: 1 m
+    flow_one: 180 m**3/h
+    starts_per_hour: 6 1/hour
+    level_step: 0.2 m
+    overflow_level: 1.5 m
+  expect:
+    warnings:
+    - overflow_first
+    results:
+      alarm_level:
+        value: 2.45
+        unit: m
+        rel_tol: 1.0e-06
+      freeboard:
+        value: -0.95
+        unit: m
+        rel_tol: 1.0e-06
+- id: Q-5003-R1
+  title: Third pump without the second
+  kind: reject
+  source: flow_two is missing.
+  inputs:
+    plan_area: 6 m**2
+    stop_level: 1 m
+    flow_one: 180 m**3/h
+    flow_three: 300 m**3/h
+    starts_per_hour: 6 1/hour
+    level_step: 0.2 m
+  expect_error: missing_input
+- id: Q-5003-R2
+  title: Second pump adds nothing
+  kind: reject
+  source: The flow must rise.
+  inputs:
+    plan_area: 6 m**2
+    stop_level: 1 m
+    flow_one: 180 m**3/h
+    flow_two: 180 m**3/h
+    starts_per_hour: 6 1/hour
+    level_step: 0.2 m
+  expect_error: invalid_value

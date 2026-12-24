@@ -80,8 +80,8 @@ Numbers from the catalog on 2026-12-23. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **3,972** in total: 3,420 open source, 552 closed source in the hosted service |
-| **Verification cases** | **23,058**: 1,919 from published literature, 9,199 hand calculations, 1,551 cross-checks, 4,587 boundary and 5,802 reject cases |
+| **Calculations** | **3,962** in total: 3,410 open source, 552 closed source in the hosted service |
+| **Verification cases** | **23,012**: 1,889 from published literature, 9,208 hand calculations, 1,531 cross-checks, 4,584 boundary and 5,800 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 21 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -611,27 +611,30 @@ the wall.
 </details>
 
 <details>
-<summary><b>🌀 Pumps, fans and compressors</b> · 26 open, more being added</summary>
+<summary><b>🌀 Pumps, fans and compressors</b> · 44 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Specific speed and test data of pumps and fans](https://calcbasis.com/calculations/mechanical/machine-selection/) | 4 |
-| [Centrifugal pumps](https://calcbasis.com/calculations/mechanical/centrifugal-pumps/) | 6 |
+| [Specific speed and test data of pumps and fans](https://calcbasis.com/calculations/mechanical/machine-selection/) | 6 |
+| [Centrifugal pumps](https://calcbasis.com/calculations/mechanical/centrifugal-pumps/) | 7 |
 | [Positive displacement and metering pumps](https://calcbasis.com/calculations/mechanical/displacement-pumps/) | 2 |
-| [Pump stations](https://calcbasis.com/calculations/mechanical/pump-stations/) | 2 |
-| [Fans](https://calcbasis.com/calculations/mechanical/fans-ducts/) | 3 |
-| [Gas compression](https://calcbasis.com/calculations/mechanical/gas-compression/) | 5 |
-| [Reciprocating compressors and lobe blowers](https://calcbasis.com/calculations/mechanical/displacement-compressors/) | 3 |
+| [Pump stations](https://calcbasis.com/calculations/mechanical/pump-stations/) | 7 |
+| [Fans](https://calcbasis.com/calculations/mechanical/fans-ducts/) | 5 |
+| [Gas compression](https://calcbasis.com/calculations/mechanical/gas-compression/) | 7 |
+| [Reciprocating compressors and lobe blowers](https://calcbasis.com/calculations/mechanical/displacement-compressors/) | 7 |
 | [Vacuum systems](https://calcbasis.com/calculations/mechanical/vacuum-systems/) | 1 |
+| [Expanders, drives and noise](https://calcbasis.com/calculations/mechanical/expanders-drives-noise/) | 2 |
 
 Specific speed in five systems, coefficients and test curves, efficiency of a pump set from site readings. Centrifugal
 pumps: speed control and impeller trimming against a system curve, height above the water at altitude, head from
 gauges, velocity triangles, blade pass frequency. Plunger pumps and metering pumps, wet wells and the run-down after a
 power failure. Fans: total and static pressure, altitude and hot gas, temperature rise. Compressors: work and
 discharge temperature, polytropic and isentropic efficiency, normal and standard flow, stages with intercooling,
-aeration blowers, reciprocating cylinders with their rod load, lobe blowers. Vacuum: effective pumping speed.
+aeration blowers, reciprocating cylinders with their rod load, lobe blowers, water condensed in
+intercoolers, screw compressors. Vacuum: effective pumping speed. Also hydraulic grade lines and booster stations,
+transfer between tanks, pump starting, fans on a duct system, expanders on gas let-down and noise of several machines.
 
 </details>
 
