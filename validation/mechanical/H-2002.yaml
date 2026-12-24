@@ -1,0 +1,108 @@
+calculation: mechanical/H-2002
+cases:
+- id: H-2002-V1
+  title: Steel part in air
+  kind: cross_check
+  source: Runge-Kutta solution over 30 min; the time to 100 °C by Simpson integration of m·c/Q.
+  inputs:
+    mass: 1 kg
+    specific_heat: 600 J/(kg*K)
+    area: 0.02 m**2
+    emissivity: 0.8
+    initial_temperature: 900 degC
+    radiant_temperature: 20 degC
+    coefficient: 10 W/(m**2*K)
+    time: 30 min
+    target_temperature: 100 degC
+  expect:
+    no_warnings: true
+    results:
+      steady_temperature:
+        value: 20.0
+        unit: degC
+        rel_tol: 1.0e-06
+      temperature:
+        value: 154.570147
+        unit: degC
+        rel_tol: 1.0e-06
+      time_to_target:
+        value: 2683.34804
+        unit: s
+        rel_tol: 1.0e-06
+      initial_heat_flow:
+        value: 1887.78535
+        unit: W
+        rel_tol: 1.0e-06
+      radiation_share:
+        value: 0.906769062
+        unit: '1'
+        rel_tol: 1.0e-06
+      final_heat_flow:
+        value: 50.5785832
+        unit: W
+        rel_tol: 1.0e-05
+- id: H-2002-V2
+  title: Plate heated in a furnace with cooler gas
+  kind: cross_check
+  source: Walls at 1000 °C and gas at 900 °C; Runge-Kutta solution over 10 min, the steady temperature by bisection.
+  inputs:
+    mass: 2 kg
+    specific_heat: 600 J/(kg*K)
+    area: 0.05 m**2
+    emissivity: 0.9
+    initial_temperature: 20 degC
+    radiant_temperature: 1000 degC
+    fluid_temperature: 900 degC
+    coefficient: 20 W/(m**2*K)
+    time: 10 min
+  expect:
+    no_warnings: true
+    results:
+      steady_temperature:
+        value: 995.444263
+        unit: degC
+        rel_tol: 1.0e-06
+      temperature:
+        value: 995.367919
+        unit: degC
+        rel_tol: 1.0e-06
+      initial_heat_flow:
+        value: -7565.2874
+        unit: W
+        rel_tol: 1.0e-06
+- id: H-2002-B1
+  title: Radiation into deep space
+  kind: boundary
+  source: With surroundings near absolute zero τ = m·c/(3·ε·σ·A)·(1/T_t³ − 1/T_i³).
+  inputs:
+    mass: 1 kg
+    specific_heat: 600 J/(kg*K)
+    area: 0.02 m**2
+    emissivity: 0.8
+    initial_temperature: 726.85 degC
+    radiant_temperature: -270.15 degC
+    target_temperature: 26.85 degC
+  expect:
+    results:
+      time_to_target:
+        value: 7944.14848
+        unit: s
+        rel_tol: 1.0e-06
+      radiation_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-2002-R1
+  title: Target colder than the surroundings
+  kind: reject
+  source: The body stops at 20 °C.
+  inputs:
+    mass: 1 kg
+    specific_heat: 600 J/(kg*K)
+    area: 0.02 m**2
+    emissivity: 0.8
+    initial_temperature: 900 degC
+    radiant_temperature: 20 degC
+    coefficient: 10 W/(m**2*K)
+    target_temperature: 10 degC
+  expect_error: out_of_scope

@@ -1,0 +1,146 @@
+calculation: mechanical/H-4104
+cases:
+- id: H-4104-P1
+  title: Strips 1 m wide and 2.4 m apart
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, example 10.9: F = 0.2, from √(1 + (h/w)²) − h/w.'
+  inputs:
+    x_1a: 0 mm
+    y_1a: 0 mm
+    x_1b: 1000 mm
+    y_1b: 0 mm
+    x_2a: 0 mm
+    y_2a: 2400 mm
+    x_2b: 1000 mm
+    y_2b: 2400 mm
+  expect:
+    no_warnings: true
+    results:
+      view_factor:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      view_factor_back:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-4104-V1
+  title: Inclined strip
+  kind: cross_check
+  source: Double integral of cos β_1·cos β_2/(2·s) over both strips.
+  inputs:
+    x_1a: 0 mm
+    y_1a: 0 mm
+    x_1b: 400 mm
+    y_1b: 0 mm
+    x_2a: 600 mm
+    y_2a: 100 mm
+    x_2b: 900 mm
+    y_2b: 500 mm
+  expect:
+    no_warnings: true
+    results:
+      view_factor:
+        value: 0.077766528
+        unit: '1'
+        rel_tol: 1.0e-07
+      view_factor_back:
+        value: 0.0622132224
+        unit: '1'
+        rel_tol: 1.0e-07
+      width_2:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: H-4104-P2
+  title: Triangular duct
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, table 10.2, case 4, and example 10.10: sides 0.5, 0.3 and 0.4 give 0.4.'
+  inputs:
+    x_1a: 0 mm
+    y_1a: 0 mm
+    x_1b: 500 mm
+    y_1b: 0 mm
+    x_2a: 500 mm
+    y_2a: 0 mm
+    x_2b: 320 mm
+    y_2b: 240 mm
+  expect:
+    no_warnings: true
+    results:
+      view_factor:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-4104-P3
+  title: Wedge of 60°
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, table 10.2, case 2: 1 − sin(α/2) = 0.5.'
+  inputs:
+    x_1a: 0 mm
+    y_1a: 0 mm
+    x_1b: 100 mm
+    y_1b: 0 mm
+    x_2a: 0 mm
+    y_2a: 0 mm
+    x_2b: 50 mm
+    y_2b: 86.60254037844386 mm
+  expect:
+    no_warnings: true
+    results:
+      view_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-4104-B1
+  title: Bent surface opposite
+  kind: boundary
+  source: With a profile twice as long the share back halves.
+  inputs:
+    x_1a: 0 mm
+    y_1a: 0 mm
+    x_1b: 1000 mm
+    y_1b: 0 mm
+    x_2a: 0 mm
+    y_2a: 2400 mm
+    x_2b: 1000 mm
+    y_2b: 2400 mm
+    profile_2: 2000 mm
+  expect:
+    results:
+      view_factor:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      view_factor_back:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-4104-R1
+  title: Strips side by side
+  kind: reject
+  source: In one plane they do not see each other.
+  inputs:
+    x_1a: 0 mm
+    y_1a: 0 mm
+    x_1b: 100 mm
+    y_1b: 0 mm
+    x_2a: 200 mm
+    y_2a: 0 mm
+    x_2b: 300 mm
+    y_2b: 0 mm
+  expect_error: out_of_scope
+- id: H-4104-R2
+  title: Strip that crosses the plane of the other
+  kind: reject
+  source: Only a part is seen.
+  inputs:
+    x_1a: 0 mm
+    y_1a: 0 mm
+    x_1b: 100 mm
+    y_1b: 0 mm
+    x_2a: 200 mm
+    y_2a: -50 mm
+    x_2b: 200 mm
+    y_2b: 50 mm
+  expect_error: out_of_scope

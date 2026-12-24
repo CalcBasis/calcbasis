@@ -1,0 +1,14 @@
+---
+/** A warm surface that gives off heat by convection and radiation. Slots: ts, tf (air), tr (surroundings), e, hc, hr, qc, qr. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 270" role="img" aria-label="A warm surface loses heat to the air and by radiation to the walls around it.">
+  <Defs />
+
+  <rect x="50" y="30" width="60" height="200" fill="#f3d9cf" stroke="#14232b" stroke-width="2" /><rect x="392" y="30" width="22" height="200" fill="#cfe3ee" stroke="#14232b" stroke-width="2" /><g stroke="#2f6f8f" stroke-width="1.5" fill="none"><path d="M130 214 C150 170 124 130 134 50" marker-end="url(#ah)" /><path d="M150 214 C168 170 142 130 152 50" marker-end="url(#ah)" /></g>
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="114" y1="86" x2="206" y2="86" marker-end="url(#af)" /><path d="M168 176 q9 -12 18 0 t18 0 q9 -12 18 0 t18 0 q9 -12 18 0 t18 0 q9 -12 18 0 t18 0 q9 -12 18 0 t18 0 h12" marker-end="url(#af)" /></g>
+  <g class="sym"><Sym s={l.ts} x={80} y={134} anchor="middle" /><Sym s={l.tf} x={240} y={46} anchor="middle" /><Sym s={l.tr} x={384} y={60} anchor="end" /><Sym s={l.e} x={118} y={166} /><Sym s={l.hc} x={216} y={91} /><Sym s={l.qc} x={190} y={74} anchor="middle" /><Sym s={l.hr} x={276} y={154} anchor="middle" /><Sym s={l.qr} x={276} y={206} anchor="middle" /></g>
+</svg>

@@ -1,0 +1,118 @@
+calculation: mechanical/H-2202
+cases:
+- id: H-2202-V1
+  title: Water at 10 °C freezing at a wall of −10 °C
+  kind: cross_check
+  source: Heat balance at the front with both temperature fields integrated numerically over x/(2·√(α·τ)).
+  inputs:
+    surface_temperature: -10 degC
+    melting_temperature: 0 degC
+    density: 1000 kg/m**3
+    latent_heat: 334 kJ/kg
+    conductivity_new: 2.2 W/(m*K)
+    specific_heat_new: 2050 J/(kg*K)
+    initial_temperature: 10 degC
+    conductivity_old: 0.57 W/(m*K)
+    specific_heat_old: 4200 J/(kg*K)
+    thickness: 50 mm
+    time: 10 hour
+  expect:
+    no_warnings: true
+    results:
+      growth_constant:
+        value: 0.155432287
+        unit: '1'
+        rel_tol: 1.0e-06
+      time_to_thickness:
+        value: 6.69616619
+        unit: hour
+        rel_tol: 1.0e-06
+      thickness_reached:
+        value: 61.1022063
+        unit: mm
+        rel_tol: 1.0e-06
+      stefan_number:
+        value: 0.0613772455
+        unit: '1'
+        rel_tol: 1.0e-06
+      quasi_steady_ratio:
+        value: 1.12706111
+        unit: '1'
+        rel_tol: 1.0e-06
+      growth_rate:
+        value: 19.3222142
+        unit: mm/hour**0.5
+        rel_tol: 1.0e-06
+- id: H-2202-V2
+  title: Large Stefan number
+  kind: cross_check
+  source: Steel at its melting point against a wall 1400 K colder; the same balance.
+  inputs:
+    surface_temperature: 100 degC
+    melting_temperature: 1500 degC
+    density: 7500 kg/m**3
+    latent_heat: 270 kJ/kg
+    conductivity_new: 30 W/(m*K)
+    specific_heat_new: 700 J/(kg*K)
+    time: 0.1 hour
+  expect:
+    no_warnings: true
+    results:
+      growth_constant:
+        value: 0.967947085
+        unit: '1'
+        rel_tol: 1.0e-06
+      stefan_number:
+        value: 3.6296296
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-2202-B1
+  title: Small Stefan number
+  kind: boundary
+  source: 'The simple formula holds: λ = √(Ste/2) with an error of Ste/6.'
+  inputs:
+    surface_temperature: -0.01 degC
+    melting_temperature: 0 degC
+    density: 1000 kg/m**3
+    latent_heat: 334 kJ/kg
+    conductivity_new: 2.2 W/(m*K)
+    specific_heat_new: 2050 J/(kg*K)
+    time: 1 hour
+  expect:
+    results:
+      growth_constant:
+        value: 0.00553973129
+        unit: '1'
+        rel_tol: 2.0e-05
+      quasi_steady_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-05
+- id: H-2202-R1
+  title: Body already frozen
+  kind: reject
+  source: It starts at −5 °C.
+  inputs:
+    surface_temperature: -10 degC
+    melting_temperature: 0 degC
+    density: 1000 kg/m**3
+    latent_heat: 334 kJ/kg
+    conductivity_new: 2.2 W/(m*K)
+    specific_heat_new: 2050 J/(kg*K)
+    initial_temperature: -5 degC
+    time: 1 hour
+  expect_error: out_of_scope
+- id: H-2202-R2
+  title: Properties of the liquid missing
+  kind: reject
+  source: They are needed when it is warmer than its melting point.
+  inputs:
+    surface_temperature: -10 degC
+    melting_temperature: 0 degC
+    density: 1000 kg/m**3
+    latent_heat: 334 kJ/kg
+    conductivity_new: 2.2 W/(m*K)
+    specific_heat_new: 2050 J/(kg*K)
+    initial_temperature: 10 degC
+    time: 1 hour
+  expect_error: missing_input

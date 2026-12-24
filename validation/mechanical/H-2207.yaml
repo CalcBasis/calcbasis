@@ -1,0 +1,183 @@
+calculation: mechanical/H-2207
+cases:
+- id: H-2207-V1
+  title: Ice bank tube
+  kind: cross_check
+  source: Integration of ρ·L_h·A·R/Δt over the layer.
+  inputs:
+    diameter: 50 mm
+    conductivity: 2.2 W/(m*K)
+    density: 917 kg/m**3
+    latent_heat: 334 kJ/kg
+    melting_temperature: 0 degC
+    outer_temperature: -10 degC
+    surface_resistance: 0.01 m**2*K/W
+    shape: cylinder
+    direction: outward
+    thickness: 30 mm
+    time: 4 hour
+  expect:
+    no_warnings: true
+    results:
+      time_to_thickness:
+        value: 6.37515243
+        unit: hour
+        rel_tol: 1.0e-06
+      thickness_reached:
+        value: 22.5045024
+        unit: mm
+        rel_tol: 1.0e-06
+      heat:
+        value: 2309.28172
+        unit: kJ
+        rel_tol: 1.0e-06
+      flat_ratio:
+        value: 1.48517275
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-2207-V2
+  title: Ice on a cold ball
+  kind: cross_check
+  source: The same with spherical shells.
+  inputs:
+    diameter: 50 mm
+    conductivity: 2.2 W/(m*K)
+    density: 917 kg/m**3
+    latent_heat: 334 kJ/kg
+    melting_temperature: 0 degC
+    outer_temperature: -10 degC
+    surface_resistance: 0.01 m**2*K/W
+    shape: sphere
+    direction: outward
+    thickness: 10 mm
+  expect:
+    no_warnings: true
+    results:
+      time_to_thickness:
+        value: 1.48137491
+        unit: hour
+        rel_tol: 1.0e-06
+      heat:
+        value: 34.9599593
+        unit: kJ
+        rel_tol: 1.0e-06
+- id: H-2207-V3
+  title: Water rod freezing inwards
+  kind: cross_check
+  source: The same from the surface to the axis.
+  inputs:
+    diameter: 50 mm
+    conductivity: 2.2 W/(m*K)
+    density: 917 kg/m**3
+    latent_heat: 334 kJ/kg
+    melting_temperature: 0 degC
+    outer_temperature: -10 degC
+    surface_resistance: 0.01 m**2*K/W
+    shape: cylinder
+    direction: inward
+    thickness: 10 mm
+    time: 1 hour
+  expect:
+    no_warnings: true
+    results:
+      time_to_thickness:
+        value: 0.845095705
+        unit: hour
+        rel_tol: 1.0e-06
+      thickness_reached:
+        value: 11.9601732
+        unit: mm
+        rel_tol: 1.0e-06
+      through_time:
+        value: 1.66770691
+        unit: hour
+        rel_tol: 1.0e-06
+- id: H-2207-V4
+  title: Drop frozen through
+  kind: cross_check
+  source: The same for a sphere; r_0²/(6·k) + R_s·r_0/3.
+  inputs:
+    diameter: 50 mm
+    conductivity: 2.2 W/(m*K)
+    density: 917 kg/m**3
+    latent_heat: 334 kJ/kg
+    melting_temperature: 0 degC
+    outer_temperature: -10 degC
+    surface_resistance: 0.01 m**2*K/W
+    shape: sphere
+    direction: inward
+  expect:
+    no_warnings: true
+    results:
+      through_time:
+        value: 1.11180461
+        unit: hour
+        rel_tol: 1.0e-06
+      time_to_thickness:
+        value: 1.11180461
+        unit: hour
+        rel_tol: 1.0e-06
+      heat:
+        value: 20.0458482
+        unit: kJ
+        rel_tol: 1.0e-06
+- id: H-2207-B1
+  title: Thin layer
+  kind: boundary
+  source: Like a flat one.
+  inputs:
+    diameter: 50 mm
+    conductivity: 2.2 W/(m*K)
+    density: 917 kg/m**3
+    latent_heat: 334 kJ/kg
+    melting_temperature: 0 degC
+    outer_temperature: -10 degC
+    surface_resistance: 0.01 m**2*K/W
+    shape: cylinder
+    direction: outward
+    thickness: 0.001 mm
+  expect:
+    results:
+      flat_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 0.0001
+- id: H-2207-B2
+  title: More time than needed
+  kind: boundary
+  source: The rod is frozen through after about two hours.
+  inputs:
+    diameter: 50 mm
+    conductivity: 2.2 W/(m*K)
+    density: 917 kg/m**3
+    latent_heat: 334 kJ/kg
+    melting_temperature: 0 degC
+    outer_temperature: -10 degC
+    surface_resistance: 0.01 m**2*K/W
+    shape: cylinder
+    direction: inward
+    time: 10 hour
+  expect:
+    warnings:
+    - frozen_through
+    results:
+      thickness_reached:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: H-2207-R1
+  title: Layer thicker than the radius
+  kind: reject
+  source: The radius is 25 mm.
+  inputs:
+    diameter: 50 mm
+    conductivity: 2.2 W/(m*K)
+    density: 917 kg/m**3
+    latent_heat: 334 kJ/kg
+    melting_temperature: 0 degC
+    outer_temperature: -10 degC
+    surface_resistance: 0.01 m**2*K/W
+    shape: cylinder
+    direction: inward
+    thickness: 30 mm
+  expect_error: out_of_scope
