@@ -1613,7 +1613,7 @@ def test_tie_beam_without_load_leaves_equal_piers_under_equal_push_with_equal_mo
         "horizontal_1": q(40.0, "kN"),
         "horizontal_2": q(40.0, "kN"),
         "tie_beam": "yes",
-        "column_spacing": q(5.0, "m"),
+        "span": q(5.0, "m"),
         "pier_side": q(600.0, "mm"),
         "pier_width": q(600.0, "mm"),
         "beam_height": q(500.0, "mm"),
