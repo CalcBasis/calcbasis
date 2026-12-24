@@ -1,0 +1,15 @@
+---
+/** Pile test with a load cell inside the pile, section, and its two curves. Slots: W, Lu, Qu, Qd, sd. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 336" role="img" aria-label="A flat jack inside the pile pushes the upper part up and the lower part down. The curves show both movements.">
+  <Defs />
+  <rect x="10" y="40" width="200" height="290" fill="#efe6d5" /><path d="M10 40 H210" fill="none" stroke="#5c4a1e" stroke-width="2" /><rect x="90" y="26" width="44" height="190" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="90" y="230" width="44" height="74" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="84" y="216" width="56" height="14" fill="#b93a0a" stroke="#14232b" stroke-width="1.6" />
+  {l.Qu && <g><line x1="112" y1="212" x2="112" y2="166" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="112" y1="234" x2="112" y2="280" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}{l.W && <line x1="112" y1="60" x2="112" y2="104" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}
+  <path d="M250 40 V310 M250 175 H424" stroke="#3a4a52" stroke-width="1.4" /><path d="M250 175 C320 170 380 160 392 70" stroke="#2f6f8f" stroke-width="2.6" fill="none" /><path d="M250 175 C320 182 384 200 400 296" stroke="#b93a0a" stroke-width="2.6" fill="none" /><path d="M389 100 V175 M392 252 V175" stroke="#3a4a52" stroke-width="1" stroke-dasharray="4 4" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.Lu && <g><path d="M88 26 H38 M82 216 H38" stroke-dasharray="4 4" /><line x1="48" y1="28" x2="48" y2="214" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.sd && <g><path d="M252 238 H388" stroke-dasharray="4 4" /><line x1="264" y1="177" x2="264" y2="236" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.Lu} x={56} y={130} /><Sym s={l.sd} x={272} y={214} /></g><g class="sym load"><Sym s={l.W} x={142} y={92} /><Sym s={l.Qu} x={144} y={184} /><Sym s={l.Qd} x={144} y={262} /></g><g class="sym"><Sym s={l.Qu} x={352} y={84} /><Sym s={l.Qd} x={346} y={276} /></g>
+</svg>

@@ -158,7 +158,6 @@ from . import (  # noqa: F401
     c4407_crossing_strips,
     c4408_strip_beam_section,
     c4409_tie_beam,
-    c4410_beam_under_wall_on_piles,
     c4501_pedestal_steel,
     c4502_pedestal_aci,
     c4503_anchor_tension_lap,

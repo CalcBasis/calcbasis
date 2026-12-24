@@ -1,0 +1,15 @@
+---
+/** Slab of a motor on cross frames, plan. Slots: Fv, l0, lp, ld, ux, up. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 304" role="img" aria-label="Seen from above: a long slab stands on cross frames. The motor pushes it sideways, and the slab moves and turns.">
+  <Defs />
+  <g transform="rotate(-4 220 150)"><rect x="50" y="90" width="340" height="120" fill="none" stroke="#b93a0a" stroke-width="1.6" stroke-dasharray="6 4" /></g>
+  <rect x="50" y="104" width="340" height="104" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="72" y="96" width="18" height="120" fill="#b9c4ca" stroke="#14232b" stroke-width="1.6" /><rect x="211" y="96" width="18" height="120" fill="#b9c4ca" stroke="#14232b" stroke-width="1.6" /><rect x="350" y="96" width="18" height="120" fill="#b9c4ca" stroke="#14232b" stroke-width="1.6" /><rect x="140" y="128" width="56" height="56" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /><rect x="196" y="146" width="60" height="20" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /><rect x="256" y="134" width="48" height="44" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /><path d="M36 156 H410" stroke-dasharray="10 4 2 4" stroke="#3a4a52" fill="none" /><circle cx="220" cy="156" r="4" fill="#14232b" /><circle cx="390" cy="104" r="4.5" fill="#b93a0a" />
+  {l.Fv && <line x1="168" y1="40" x2="168" y2="90" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}{l.ux && <line x1="220" y1="250" x2="220" y2="216" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}{l.up && <path d="M412 196 A196 196 0 0 0 414 124" stroke="#b93a0a" stroke-width="2.4" fill="none" marker-end="url(#af)" />}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.l0 && <g><path d="M81 220 V262" stroke-dasharray="4 4" /><path d="M220 160 V262" stroke-dasharray="4 4" /><line x1="83" y1="232" x2="218" y2="232" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.lp && <g><path d="M220 150 V56 M390 98 V56" stroke-dasharray="4 4" /><line x1="222" y1="64" x2="388" y2="64" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.ld && <g><path d="M50 212 V294 M390 212 V294" stroke-dasharray="4 4" /><line x1="52" y1="286" x2="388" y2="286" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.l0} x={138} y={250} /><Sym s={l.lp} x={298} y={56} /><Sym s={l.ld} x={290} y={278} /></g><g class="sym load"><Sym s={l.Fv} x={178} y={52} /><Sym s={l.ux} x={230} y={250} /><Sym s={l.up} x={404} y={214} /></g>
+</svg>
