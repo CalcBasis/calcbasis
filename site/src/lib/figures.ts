@@ -11,6 +11,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'pipe-anchors' | 'surge-line' | 'guided-cantilever' | 'expansion-loop' | 'flex-layout'
   | 'pipe-span' | 'insulated-pipe' | 'pump-suction' | 'nozzle' | 'relief-valve'
   | 'i-section' | 'box-section' | 'column-buckling' | 'beam-ltb' | 'alu-haz' | 'alu-plates' | 'alu-plate-stress' | 'alu-channel' | 'alu-load-height' | 'alu-weld-section' | 'alu-ribs' | 'alu-truss-lengths' | 'alu-panel' | 'alu-clip' | 'alu-curve' | 'alu-web-load' | 'alu-sn' | 'alu-hot-strength' | 'alu-fire-heating' | 'alu-fire-section' | 'alu-sheet-screw' | 'alu-stagger' | 'alu-built-up' | 'alu-shear-lag' | 'alu-girder' | 'alu-rib-plate' | 'alu-pin' | 'alu-close-parts' | 'alu-walkway' | 'alu-rib-shear' | 'alu-hollow-deck' | 'alu-corrugated' | 'alu-hybrid-joint' | 'alu-joint-curves' | 'alu-wheel-patch' | 'alu-ladder' | 'alu-grating' | 'alu-hollow-rivet' | 'alu-fire-void' | 'alu-contact' | 'alu-embedded' | 'alu-seam-roof' | 'alu-diaphragm' | 'alu-stepped-shell' | 'alu-cone' | 'alu-vessel-end' | 'alu-bimetal' | 'alu-extrusion' | 'alu-cells' | 'alu-plate-pressure' | 'alu-dome' | 'alu-truss-types' | 'alu-sleeve' | 'alu-thermal-break' | 'alu-form-panel' | 'alu-form-corner' | 'alu-waler' | 'alu-form-stability' | 'alu-shell' | 'alu-mullion' | 'alu-transom' | 'alu-spans' | 'alu-railing' | 'alu-roof-move' | 'alu-folded-flange'
+  | 'con-tee-slab' | 'con-tee-stress' | 'con-strains' | 'con-bar-gaps' | 'con-side-bars' | 'con-web-crush' | 'con-stirrups' | 'con-hanger' | 'con-torsion-parts' | 'con-torsion-cage' | 'con-torsion-bars' | 'con-crack-width' | 'con-stiffness' | 'con-deflection'
   | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'tank-level' | 'tank-shapes' | 'tank-courses' | 'tank-stress' | 'tank-bottom-edge' | 'tank-shell-load' | 'tank-roof' | 'tank-girder' | 'tank-wind' | 'tank-bottom-plates' | 'tank-rolling-ladder' | 'tank-strap' | 'tank-dike' | 'tank-gap' | 'tank-horizontal' | 'tank-buried' | 'tank-small-vertical' | 'tank-sphere' | 'tank-proportions' | 'tank-hot-corner' | 'tank-bleeder' | 'tank-cold' | 'tank-breathing' | 'tank-floating-losses' | 'vapour-pressure-curve' | 'tank-sun' | 'silo-hopper' | 'tank-plates' | 'tank-volume' | 'tank-roof-loads' | 'tank-ringwall' | 'tank-level-survey' | 'tank-footing' | 'tank-walkway' | 'silo-pressure' | 'tank-alarms' | 'tank-holding-time' | 'tank-nozzle-move' | 'tank-water-test' | 'tank-rafter-load' | 'tank-girder-ring' | 'tank-roof-column' | 'tank-wall-panel' | 'tank-lift' | 'tank-opening' | 'tank-opening-gaps' | 'tank-rafters' | 'tank-floating-roof' | 'tank-roof-drain' | 'tank-roof-legs' | 'tank-internal-roof' | 'tank-vents' | 'tank-corroded-area' | 'tank-thickness-time' | 'tank-bottom-corrosion' | 'tank-fracture-curve' | 'tank-repair' | 'tank-hot-tap' | 'tank-shape-errors' | 'tank-pressure' | 'tank-roof-joint' | 'tank-flood' | 'tank-ring-section' | 'tank-spectrum' | 'tank-seismic' | 'tank-slosh' | 'tank-dynamic-hoop' | 'tank-uplift' | 'tank-buckle' | 'tank-anchor' | 'tank-slide' | 'flat-cover' | 'exchanger-temps'
   | 'tower-ring' | 'antenna-tower-legs' | 'tower-pier' | 'solar-support' | 'water-behind-wall' | 'u-trench' | 'anchor-pockets' | 'cave-below-footing' | 'sump-in-raft' | 'layered-soil-stress' | 'liquefaction-settlement' | 'settlement-forecast' | 'hot-chimney-base' | 'shell-footing' | 'box-wall-opening' | 'floor-joints' | 'movement-joints' | 'turbine-forces' | 'turbine-frame-sizes' | 'hillside-wall' | 'growing-building-piles' | 'cone-wave-test' | 'cracked-rock-footing' | 'composite-pile' | 'small-piles' | 'uplift-h-pile' | 'frozen-pile' | 'scour-pile' | 'spreading-ground' | 'press-block' | 'wave-trench' | 'pile-vibration' | 'tower-surface-base' | 'motor-frames' | 'two-machine-slab' | 'crusher-walls' | 'mill-foundation' | 'shaking-table' | 'load-cell-test' | 'displacement-pile' | 'pile-on-rock' | 'thaw-footing' | 'vented-footing'
   | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'crane-spectrum' | 'crane-skew' | 'crane-buffer' | 'crane-hook-wind' | 'crane-wind-girders' | 'crane-tower' | 'crane-box' | 'crane-deflection' | 'crane-wheel-loads' | 'crane-outriggers' | 'crane-pad' | 'crane-tipping' | 'crane-mobile' | 'crane-drift' | 'tank-level' | 'tank-shapes' | 'tank-courses' | 'tank-stress' | 'tank-bottom-edge' | 'tank-shell-load' | 'tank-roof' | 'tank-girder' | 'tank-wind' | 'tank-bottom-plates' | 'tank-rolling-ladder' | 'tank-strap' | 'tank-dike' | 'tank-gap' | 'tank-horizontal' | 'tank-buried' | 'tank-small-vertical' | 'tank-sphere' | 'tank-proportions' | 'tank-hot-corner' | 'tank-bleeder' | 'tank-cold' | 'silo-hopper' | 'tank-plates' | 'tank-volume' | 'tank-roof-loads' | 'tank-ringwall' | 'tank-level-survey' | 'tank-footing' | 'tank-walkway' | 'silo-pressure' | 'tank-alarms' | 'tank-holding-time' | 'tank-nozzle-move' | 'tank-water-test' | 'tank-rafter-load' | 'tank-girder-ring' | 'tank-roof-column' | 'tank-wall-panel' | 'tank-lift' | 'tank-opening' | 'tank-opening-gaps' | 'tank-rafters' | 'tank-floating-roof' | 'tank-roof-drain' | 'tank-roof-legs' | 'tank-internal-roof' | 'tank-vents' | 'tank-corroded-area' | 'tank-thickness-time' | 'tank-bottom-corrosion' | 'tank-fracture-curve' | 'tank-repair' | 'tank-hot-tap' | 'tank-shape-errors' | 'tank-pressure' | 'tank-roof-joint' | 'tank-flood' | 'tank-ring-section' | 'tank-spectrum' | 'tank-seismic' | 'tank-slosh' | 'tank-dynamic-hoop' | 'tank-uplift' | 'tank-buckle' | 'tank-anchor' | 'tank-slide' | 'flat-cover' | 'exchanger-temps'
@@ -7903,6 +7904,91 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'rolling-bearing', title: 'Rolling bearing under load',
     labels: { P: 'P', n: 'n' },
     caption: 'The load P and the number of revolutions wanted set the dynamic load rating to look for in the catalogue. A higher reliability than 90 % calls for a larger rating.',
+  },
+  'mechanical/R-1409': {
+    figure: 'con-tee-slab', title: 'Part of the slab that works with the beam',
+    labels: { bf: 'b\'_f', b: 'b', hf: 'h\'_f', h0: 'h_0', sn: 's_n', bo: 'b_o' },
+    caption: 'The coloured strip counts as the compressed flange of the beam. Outside it the stress in the slab is too low.',
+  },
+  'mechanical/R-2001': {
+    figure: 'con-tee-stress', title: 'T-section with its stress block',
+    labels: { M: 'M', b: 'b', h: 'h', h0: 'h_0', bf: 'b\'_f', hf: 'h\'_f', x: 'x', a: 'a_s', As: 'A_s', At: 'A\'_s' },
+    caption: 'The compressed zone of depth x balances the pull in the bars. Here it reaches from the slab into the web.',
+  },
+  'mechanical/R-2002': {
+    figure: 'con-tee-stress', title: 'Section with given bars',
+    labels: { M: 'M_u', b: 'b', h: 'h', h0: 'h_0', bf: 'b\'_f', hf: 'h\'_f', x: 'x', a: 'a_s', As: 'A_s', At: 'A\'_s' },
+    caption: 'The pull in the bars sets the depth of the compressed zone, and the lever arm between the two gives the strength.',
+  },
+  'mechanical/R-2003': {
+    figure: 'con-strains', title: 'Strain and stress over the height',
+    labels: { e: 'ε_cu', xn: 'x_n', x: 'x', h0: 'h_0i', ss: 'σ_s' },
+    caption: 'The strain is a straight line. The deeper the neutral axis, the less the bars stretch.',
+  },
+  'mechanical/R-2004': {
+    figure: 'con-bar-gaps', title: 'Bars side by side in a beam',
+    labels: { b: 'b', h: 'h', c1: 'c_1', d: 'd', sc: 's_c', As: 'A_s' },
+    caption: 'The gap between the bars must let the concrete through. The distance c_1 has the cover and the stirrup in it.',
+  },
+  'mechanical/R-2007': {
+    figure: 'con-side-bars', title: 'Bars along the sides of the web',
+    labels: { b: 'b', h: 'h', h0: 'h_0', hw: 'h_w', s: 's', hf: 'h\'_f' },
+    caption: 'The red bars hold the sides of the web together between the slab and the main bars.',
+  },
+  'mechanical/R-2101': {
+    figure: 'con-web-crush', title: 'Struts between the cracks of a web',
+    labels: { V: 'V', h0: 'h_0', hw: 'h_w', b: 'b' },
+    caption: 'The arrows show the concrete struts. When they crush, more stirrups do not help.',
+  },
+  'mechanical/R-2102': {
+    figure: 'con-stirrups', title: 'Stirrups across a sloping crack',
+    labels: { V: 'V', a: 'a', s: 's', h0: 'h_0' },
+    caption: 'Each stirrup that crosses the crack takes a part of the shear force. The concrete takes the rest.',
+  },
+  'mechanical/R-2106': {
+    figure: 'con-stirrups', title: 'Spacing of the stirrups',
+    labels: { V: 'V', s: 's_max', h0: 'h_0' },
+    caption: 'No crack may pass between two stirrups, so the spacing has a limit even where the strength asks for none.',
+  },
+  'mechanical/R-2107': {
+    figure: 'con-hanger', title: 'Steel beside a secondary beam',
+    labels: { F: 'F', b: 'b', h1: 'h_1', s: 's', al: 'α' },
+    caption: 'The extra stirrups belong into the zone of length s. The red bars are bent hanger bars.',
+  },
+  'mechanical/R-2201': {
+    figure: 'con-torsion-parts', title: 'Section cut into rectangles',
+    labels: { T: 'T', b: 'b', h: 'h', bf: 'b\'_f', hf: 'h\'_f', w: 'W_tw', f: 'W\'_tf' },
+    caption: 'The web has its full height. Only the parts of the flange beside it count as flange.',
+  },
+  'mechanical/R-2202': {
+    figure: 'con-torsion-parts', title: 'Torsion shared by web and flange',
+    labels: { T: 'T', b: 'b', h: 'h', bf: 'b\'_f', hf: 'h\'_f', w: 'T_w', f: 'T\'_f' },
+    caption: 'Each rectangle takes torsion in proportion to its modulus and gets its own closed stirrups.',
+  },
+  'mechanical/R-2204': {
+    figure: 'con-torsion-cage', title: 'Beam under shear and torsion',
+    labels: { T: 'T', V: 'V', b: 'b', h: 'h', s: 's' },
+    caption: 'The cracks wind around the beam like a screw, so every side needs steel.',
+  },
+  'mechanical/R-2205': {
+    figure: 'con-torsion-bars', title: 'Bars for bending and torsion',
+    labels: { Ab: 'A_b', Am: 'A_m', At: 'A_t', b: 'b', h: 'h' },
+    caption: 'The torsion bars stand around the whole edge. The bottom bars carry the bending moment as well.',
+  },
+  'mechanical/R-2401': {
+    figure: 'con-crack-width', title: 'Cracks across the bars',
+    labels: { M: 'M_q', w: 'w_max', cs: 'c_s', h0: 'h_0' },
+    caption: 'The bars hold the cracks together. Thin bars at close spacing give many fine cracks.',
+  },
+  'mechanical/R-2402': {
+    figure: 'con-stiffness', title: 'Moment and curvature of a beam',
+    labels: { B0: 'B_0', Bs: 'B_s', M: 'M_q' },
+    caption: 'The slope of a dashed line from the origin is a stiffness. After the first crack it falls.',
+  },
+  'mechanical/R-2403': {
+    figure: 'con-deflection', title: 'Beam that sags at midspan',
+    labels: { f: 'f', L: 'L', M: 'M_q' },
+    caption: 'The deflection is measured from the straight line between the supports. The red area is the bending moment.',
   },
   'mechanical/S-1001': {
     figure: 'settling-droplet', title: 'Forces on a falling droplet',

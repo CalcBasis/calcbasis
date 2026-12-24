@@ -1,0 +1,16 @@
+---
+/** T-section in bending with its stress block. Slots: M, b, h, h0, bf, hf, x, a, As, At, fc. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 272" role="img" aria-label="Left: a T-shaped concrete section, compressed at the top, with bars at the bottom. Right: the block of pressure at the top and the pull in the bars.">
+  <Defs />
+  <path d="M66 40 H224 V80 H175 V230 H115 V80 H66 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M67 41 H223 V79 H174 V106 H116 V79 H67 Z" fill="#f3ddd3" /><circle cx="128" cy="210" r="5" fill="#2f6f8f" /><circle cx="145" cy="210" r="5" fill="#2f6f8f" /><circle cx="162" cy="210" r="5" fill="#2f6f8f" />
+  {l.At && <g><circle cx="128" cy="54" r="4" fill="#2f6f8f" /><circle cx="162" cy="54" r="4" fill="#2f6f8f" /></g>}
+  <path d="M286 40 V230" stroke="#14232b" stroke-width="2" /><path d="M286 40 H346 V106 H286" fill="#f3ddd3" stroke="#b93a0a" stroke-width="1.5" /><line x1="346" y1="54" x2="290" y2="54" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="346" y1="73" x2="290" y2="73" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="346" y1="92" x2="290" y2="92" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><path d="M286 210 H352" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <path d="M398 84 A 50 50 0 0 1 398 176" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M66 36 V20 M224 36 V20" /><line x1="68" y1="26" x2="222" y2="26" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M115 234 V250 M175 234 V250" /><line x1="117" y1="244" x2="173" y2="244" marker-start="url(#ah)" marker-end="url(#ah)" />{l.h && <g><path d="M62 40 H12 M111 230 H12" /><line x1="18" y1="42" x2="18" y2="228" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.h0 && <g><path d="M111 210 H40" /><line x1="48" y1="42" x2="48" y2="208" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.x && <g><path d="M228 40 H252 M179 106 H252" /><line x1="244" y1="42" x2="244" y2="104" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.hf && <g><path d="M228 80 H238" /><path d="M233 24 V38" marker-end="url(#ah)" /><path d="M233 96 V82" marker-end="url(#ah)" /></g>}{l.a && <g><path d="M179 210 H206 M179 230 H206" /><path d="M198 194 V208" marker-end="url(#ah)" /><path d="M198 246 V232" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.bf} x={138} y={16} /><Sym s={l.b} x={138} y={264} /><Sym s={l.h} x={2} y={140} /><Sym s={l.h0} x={54} y={150} /><Sym s={l.hf} x={242} y={24} /><Sym s={l.x} x={252} y={92} /><Sym s={l.a} x={206} y={226} /><Sym s={l.As} x={136} y={196} /><Sym s={l.At} x={138} y={68} /></g><g class="sym load"><Sym s={l.M} x={382} y={136} /><Sym s={l.fc} x={354} y={78} /></g>
+</svg>

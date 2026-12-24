@@ -1,0 +1,259 @@
+calculation: mechanical/R-2403
+cases:
+- id: R-2403-V1
+  title: Floor beam of 6 m
+  kind: cross_check
+  source: Unit load method over the parabola of the moment; θ = 2.
+  inputs:
+    moment:
+      value: 90.0
+      unit: kN*m
+    span:
+      value: 6.0
+      unit: m
+    short_term_stiffness:
+      value: 32000.0
+      unit: kN*m**2
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 21.09375
+        unit: mm
+        rel_tol: 1.0e-05
+      stiffness:
+        value: 16000.0
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      limit:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+      growth_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      coefficient_used:
+        value: 0.104166667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-2403-V2
+  title: Point load, compression steel and camber
+  kind: cross_check
+  source: θ = 2 − 0.4·0.5 = 1.8; 8 m allow l_0/250.
+  inputs:
+    moment:
+      value: 200.0
+      unit: kN*m
+    span:
+      value: 8.0
+      unit: m
+    short_term_stiffness:
+      value: 60000.0
+      unit: kN*m**2
+    steel_share:
+      value: 0.5
+      unit: '1'
+    camber:
+      value: 10.0
+      unit: mm
+    load_case: midspan_load
+  expect:
+    no_warnings: true
+    results:
+      growth_factor:
+        value: 1.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      deflection:
+        value: 31.9999999
+        unit: mm
+        rel_tol: 1.0e-05
+      limit:
+        value: 32.0
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection_less_camber:
+        value: 21.9999999
+        unit: mm
+        rel_tol: 1.0e-05
+- id: R-2403-V3
+  title: Cantilever with an even load
+  kind: cross_check
+  source: 'Its span counts twice: 4.8 m/200 = 24 mm.'
+  inputs:
+    moment:
+      value: 60.0
+      unit: kN*m
+    span:
+      value: 2.4
+      unit: m
+    short_term_stiffness:
+      value: 9000.0
+      unit: kN*m**2
+    load_case: cantilever_even_load
+  expect:
+    results:
+      limit:
+        value: 24.0
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection:
+        value: 19.2
+        unit: mm
+        rel_tol: 1.0e-05
+      coefficient_used:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-2403-V4
+  title: Crane beam with your own coefficient
+  kind: hand_calculation
+  source: 0.08·150·36·2/90 000 = 9.6 mm; 6000/600 = 10 mm.
+  inputs:
+    moment:
+      value: 150.0
+      unit: kN*m
+    span:
+      value: 6.0
+      unit: m
+    short_term_stiffness:
+      value: 90000.0
+      unit: kN*m**2
+    coefficient:
+      value: 0.08
+      unit: '1'
+    load_case: other
+    member: crane_electric
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 9.6
+        unit: mm
+        rel_tol: 1.0e-06
+      limit:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 96.0
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_stiffness:
+        value: 86400.0
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+- id: R-2403-B1
+  title: Span of 7 m
+  kind: boundary
+  source: From 7 m on the limit is l_0/250.
+  inputs:
+    moment:
+      value: 100.0
+      unit: kN*m
+    span:
+      value: 7.0
+      unit: m
+    short_term_stiffness:
+      value: 60000.0
+      unit: kN*m**2
+  expect:
+    results:
+      limit:
+        value: 28.0
+        unit: mm
+        rel_tol: 1.0e-06
+      limit_part:
+        value: 250.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-2403-B2
+  title: Span of 9 m, strict limit
+  kind: boundary
+  source: Up to 9 m l_0/300 in brackets.
+  inputs:
+    moment:
+      value: 100.0
+      unit: kN*m
+    span:
+      value: 9.0
+      unit: m
+    short_term_stiffness:
+      value: 60000.0
+      unit: kN*m**2
+    strict_limit: 'yes'
+  expect:
+    results:
+      limit:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2403-B3
+  title: Inverted T with equal steel on both sides
+  kind: boundary
+  source: θ = 1.6·1.2.
+  inputs:
+    moment:
+      value: 200.0
+      unit: kN*m
+    span:
+      value: 9.5
+      unit: m
+    short_term_stiffness:
+      value: 60000.0
+      unit: kN*m**2
+    steel_share:
+      value: 1.0
+      unit: '1'
+    inverted_t: 'yes'
+  expect:
+    warnings:
+    - deflection_too_large
+    results:
+      growth_factor:
+        value: 1.92
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_part:
+        value: 300.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      deflection:
+        value: 60.1666667
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2403-R1
+  title: Own load case without a coefficient
+  kind: reject
+  source: coefficient is missing.
+  inputs:
+    moment:
+      value: 100.0
+      unit: kN*m
+    span:
+      value: 6.0
+      unit: m
+    short_term_stiffness:
+      value: 60000.0
+      unit: kN*m**2
+    load_case: other
+  expect_error: missing_input
+- id: R-2403-R2
+  title: Coefficient with a named load case
+  kind: reject
+  source: It goes only with other.
+  inputs:
+    moment:
+      value: 100.0
+      unit: kN*m
+    span:
+      value: 6.0
+      unit: m
+    short_term_stiffness:
+      value: 60000.0
+      unit: kN*m**2
+    coefficient:
+      value: 0.1
+      unit: '1'
+  expect_error: invalid_value

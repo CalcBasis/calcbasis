@@ -1,0 +1,345 @@
+calculation: mechanical/R-2102
+cases:
+- id: R-2102-V1
+  title: Floor beam with stirrups of 8 mm
+  kind: hand_calculation
+  source: 'GB/T 50010, 6.3.4: V_c = 0.7·1.43·250·560 = 140.14 kN; the ratio of 0.24·f_t/f_yv is below the need.'
+  inputs:
+    shear:
+      value: 220.0
+      unit: kN
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    stirrup_diameter:
+      value: 8.0
+      unit: mm
+    concrete: C30
+  expect:
+    no_warnings: true
+    results:
+      concrete_share:
+        value: 140.14
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_steel:
+        value: 396.130952
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+      table_spacing:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+      minimum_ratio:
+        value: 0.0953333333
+        unit: percent
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 500.5
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-2102-V2
+  title: Chosen spacing of 150 mm
+  kind: hand_calculation
+  source: V_s = 360·100.5/150·560.
+  inputs:
+    shear:
+      value: 220.0
+      unit: kN
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    stirrup_diameter:
+      value: 8.0
+      unit: mm
+    spacing:
+      value: 150.0
+      unit: mm
+    concrete: C30
+  expect:
+    no_warnings: true
+    results:
+      stirrup_share:
+        value: 135.113617
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 275.253617
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 79.9262885
+        unit: percent
+        rel_tol: 1.0e-06
+      stirrup_ratio:
+        value: 0.268082573
+        unit: percent
+        rel_tol: 1.0e-06
+      steel:
+        value: 670.206433
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: R-2102-V3
+  title: Separate beam with a point load
+  kind: hand_calculation
+  source: λ = 1200/550 = 2.18, α_cv = 1.75/3.18.
+  inputs:
+    shear:
+      value: 260.0
+      unit: kN
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 550.0
+      unit: mm
+    stirrup_diameter:
+      value: 10.0
+      unit: mm
+    shear_span:
+      value: 1200.0
+      unit: mm
+    spacing:
+      value: 200.0
+      unit: mm
+    concrete: C35
+    load_kind: concentrated
+  expect:
+    no_warnings: true
+    results:
+      shear_span_ratio:
+        value: 2.18181818
+        unit: '1'
+        rel_tol: 1.0e-06
+      share_factor:
+        value: 0.55
+        unit: '1'
+        rel_tol: 1.0e-06
+      concrete_share:
+        value: 118.73125
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 274.240086
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-2102-V4
+  title: Large beam with four legs of HRB500
+  kind: hand_calculation
+  source: Only 360 MPa count.
+  inputs:
+    shear:
+      value: 900.0
+      unit: kN
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 1000.0
+      unit: mm
+    effective_depth:
+      value: 930.0
+      unit: mm
+    stirrup_diameter:
+      value: 10.0
+      unit: mm
+    legs:
+      value: 4.0
+      unit: '1'
+    concrete: C40
+    stirrup_steel: HRB500
+  expect:
+    no_warnings: true
+    results:
+      needed_steel:
+        value: 1358.17204
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 231.310361
+        unit: mm
+        rel_tol: 1.0e-06
+      table_spacing:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2102-B1
+  title: Shear force that the concrete just carries
+  kind: boundary
+  source: 'V = 0.7·f_t·b·h_0: only the wider column of the table.'
+  inputs:
+    shear:
+      value: 140.14
+      unit: kN
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    stirrup_diameter:
+      value: 8.0
+      unit: mm
+    concrete: C30
+  expect:
+    warnings:
+    - minimum_stirrups
+    results:
+      largest_spacing:
+        value: 350.0
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_steel:
+        value: 0.0
+        unit: mm**2/m
+        abs_tol: 1.0e-09
+      minimum_ratio:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+- id: R-2102-B2
+  title: Load close to the support
+  kind: boundary
+  source: a/h_0 = 0.87 counts as 1.5, so α_cv = 0.7.
+  inputs:
+    shear:
+      value: 150.0
+      unit: kN
+    width:
+      value: 200.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 460.0
+      unit: mm
+    stirrup_diameter:
+      value: 8.0
+      unit: mm
+    shear_span:
+      value: 400.0
+      unit: mm
+    concrete: C30
+    load_kind: concentrated
+  expect:
+    results:
+      shear_span_ratio:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      share_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      concrete_share:
+        value: 92.092
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-2102-B3
+  title: Shear force above the section limit
+  kind: boundary
+  source: The strength stops at 0.25·14.3·200·460 = 328.9 kN.
+  inputs:
+    shear:
+      value: 350.0
+      unit: kN
+    width:
+      value: 200.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 460.0
+      unit: mm
+    stirrup_diameter:
+      value: 12.0
+      unit: mm
+    spacing:
+      value: 80.0
+      unit: mm
+    concrete: C30
+  expect:
+    warnings:
+    - section_too_small
+    - overloaded
+    results:
+      capacity:
+        value: 328.9
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 106.415324
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2102-R1
+  title: Point load without its distance
+  kind: reject
+  source: The shear span is missing.
+  inputs:
+    shear:
+      value: 150.0
+      unit: kN
+    width:
+      value: 200.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 460.0
+      unit: mm
+    stirrup_diameter:
+      value: 8.0
+      unit: mm
+    concrete: C30
+    load_kind: concentrated
+  expect_error: missing_input
+- id: R-2102-R2
+  title: Web higher than the effective depth
+  kind: reject
+  source: h_w above h_0.
+  inputs:
+    shear:
+      value: 150.0
+      unit: kN
+    width:
+      value: 200.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 460.0
+      unit: mm
+    stirrup_diameter:
+      value: 8.0
+      unit: mm
+    web_height:
+      value: 480.0
+      unit: mm
+    concrete: C30
+  expect_error: invalid_value
