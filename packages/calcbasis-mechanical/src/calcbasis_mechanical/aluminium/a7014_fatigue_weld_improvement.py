@@ -101,7 +101,7 @@ def _formula(v, ctx):
 register(
     Calculation(
         id=CALC_ID,
-        name="Fatigue strength of aluminium welds after toe treatment (EN 1999-1-3)",
+        name="Fatigue strength of aluminium joints after toe grinding or peening (EN 1999-1-3)",
         version="1.0.0",
         summary=(
             "Fatigue curve, strength and life of an aluminium weld whose toe is ground, remelted or peened, with the gain "

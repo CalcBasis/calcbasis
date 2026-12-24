@@ -621,7 +621,7 @@ export const FIGURES: Record<string, FigureSpec> = {
   },
   'mechanical/A-7014': {
     figure: 'alu-sn', title: 'Curve after the treatment',
-    labels: { C: 'Δσ_C,i', D: 'Δσ_D,i', L: 'Δσ_L,i', m1: 'm_i' },
+    labels: { C: 'Δ σ_C,i', D: 'Δ σ_D,i', L: 'Δ σ_L,i', m1: 'm_i' },
     caption: 'The curve keeps its strength at 100 000 cycles and falls more slowly from there.',
   },
   'mechanical/A-7013': {
