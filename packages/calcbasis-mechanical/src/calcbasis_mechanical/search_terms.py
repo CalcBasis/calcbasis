@@ -1509,7 +1509,11 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/C-5402": ("two-way basement wall steel", "地下室外墙配筋"),
     "mechanical/C-5403": ("crack width of a slab", "外墙裂缝验算"),
     "mechanical/C-5404": ("hydrostatic slab moments", "抗浮板配筋"),
-    "mechanical/C-5406": ("IS 3370 crack width calculation tank wall", "印度标准水池裂缝宽度计算"),
+    "mechanical/C-5406": (
+        "水池池壁会不会开裂漏水",
+        "IS 3370 crack width calculation tank wall",
+        "印度标准水池裂缝宽度计算",
+    ),
     "mechanical/C-5407": ("concrete tank flotation", "水池抗浮验算"),
     "mechanical/C-5408": ("U shaped channel flotation wall moment cover", "U形地沟 抗浮 侧壁弯矩 盖板"),
     "mechanical/C-5409": ("water tank movement joint GB 50069 6.2.1", "水池 伸缩缝 沉降缝 缝宽 GB 50069 6.2.1"),
@@ -2952,6 +2956,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     ),
     "mechanical/R-3209": ("head of a column under a flat slab", "无梁楼盖柱帽尺寸"),
     "mechanical/R-3210": (
+        "无梁楼盖板格中心的挠度怎么估算",
         "crossing beam method column strip plus middle strip deflection creep",
         "柱上板带挠度加跨中板带挠度 交叉梁法 徐变",
     ),
@@ -3019,6 +3024,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/L-7105": ("distribute Eurocode 8 base shear to each floor",),
     "mechanical/L-7108": ("combine 100 % x and 30 % y earthquake Eurocode 8",),
     "mechanical/L-1101": ("钢筋混凝土和隔墙的自重按荷载规范取多少",),
+    "mechanical/L-9007": ("给一段地震加速度记录，求 0.6 秒周期的谱加速度",),
     "mechanical/R-3604": (
         "楼板能不能把地震力传给核心筒",
         "diaphragm interface shear 1.5 fctd overstrength DCH 5.10",
@@ -3216,6 +3222,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/R-5105": ("least thickness of a shear wall and its spread bars", "剪力墙最小厚度和分布筋"),
     "mechanical/R-5106": ("wall with short legs", "短肢剪力墙要求"),
     "mechanical/R-5107": (
+        "does a shear wall between two columns need a beam at each floor",
         "wall bars anchored in edge columns hidden beam depth twice wall thickness 8.2.2",
         "带边框剪力墙 暗梁高度 墙厚2倍 水平钢筋锚入边框柱 8.2.2",
     ),
@@ -3328,6 +3335,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "内置钢板 端部型钢 剪力墙 11.4.13",
     ),
     "mechanical/R-5602": (
+        "柱子中间放一根钢管混凝土能承受多大压力",
         "concrete encased concrete filled steel tube confinement factor axial tension shear",
         "叠合柱 套箍系数 钢管混凝土 轴心受拉 斜截面",
     ),
@@ -3770,6 +3778,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "离心混凝土电杆 锥形 导线拉力 根部弯矩 挠度",
     ),
     "mechanical/R-9405": (
+        "屋顶混凝土女儿墙要配多少钢筋",
         "parapet non-structural equivalent lateral force cornice moment at foot",
         "女儿墙 非结构构件 等效侧力法 压顶 根部弯矩",
     ),
