@@ -85,6 +85,13 @@ EDITIONS: tuple[Edition, ...] = (
         "https://standards.iteh.ai/catalog/standards/cen/48c3d834-f7c9-4b16-931a-29d04e40306a/en-14439-2025",
         "2026-12-24",
     ),
+    Edition(
+        "SAE J1063 NOV93",
+        r"SAE J1063 NOV93\b",
+        "SAE J1063_202603",
+        "https://saemobilus.sae.org/standards/j1063_201306-cantilevered-boom-crane-structures-method-test",
+        "2026-12-24",
+    ),
     *_iso("2026-12-24", {"ISO 8686-1:1989": "ISO 8686-1:2012"}),
     Edition(
         "AS 1170.4-2007",

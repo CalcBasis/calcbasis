@@ -1,0 +1,246 @@
+calculation: mechanical/K-3413
+cases:
+- id: K-3413-V1
+  title: Workshop crane with trolley at midspan
+  kind: cross_check
+  source: Virtual work with numerical integration of the moments along girder and leg, in the script of this page.
+  inputs:
+    span:
+      value: 18.0
+      unit: m
+    leg_height:
+      value: 7.5
+      unit: m
+    trolley_load:
+      value: 130.0
+      unit: kN
+    trolley_position:
+      value: 9.0
+      unit: m
+    girder_weight:
+      value: 3.4
+      unit: kN/m
+    leg_weight:
+      value: 22.0
+      unit: kN
+    side_force:
+      value: 9.0
+      unit: kN
+    inertia_ratio:
+      value: 1.8
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      runway_reaction:
+        value: 91.85
+        unit: kN
+        rel_tol: 1.0e-06
+      leg_reaction:
+        value: 121.35
+        unit: kN
+        rel_tol: 1.0e-06
+      load_moment:
+        value: 688.95
+        unit: kN*m
+        rel_tol: 1.0e-06
+      corner_moment:
+        value: -67.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      thrust:
+        value: 43.92
+        unit: kN
+        rel_tol: 1.0e-07
+      runway_push:
+        value: 34.92
+        unit: kN
+        rel_tol: 1.0e-06
+      runway_reaction_held:
+        value: 77.3
+        unit: kN
+        rel_tol: 1.0e-07
+      leg_reaction_held:
+        value: 135.9
+        unit: kN
+        rel_tol: 1.0e-07
+      load_moment_held:
+        value: 558.0
+        unit: kN*m
+        rel_tol: 1.0e-07
+      corner_moment_held:
+        value: -329.4
+        unit: kN*m
+        rel_tol: 1.0e-07
+- id: K-3413-V2
+  title: Trolley near the leg, force away from the leg
+  kind: cross_check
+  source: Virtual work with numerical integration of the moments along girder and leg, in the script of this page.
+  inputs:
+    span:
+      value: 24.0
+      unit: m
+    leg_height:
+      value: 10.0
+      unit: m
+    trolley_load:
+      value: 260.0
+      unit: kN
+    trolley_position:
+      value: 21.0
+      unit: m
+    girder_weight:
+      value: 5.5
+      unit: kN/m
+    leg_weight:
+      value: 40.0
+      unit: kN
+    side_force:
+      value: -18.0
+      unit: kN
+    inertia_ratio:
+      value: 0.9
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      runway_reaction:
+        value: 106.0
+        unit: kN
+        rel_tol: 1.0e-06
+      leg_reaction:
+        value: 326.0
+        unit: kN
+        rel_tol: 1.0e-06
+      load_moment:
+        value: 1013.25
+        unit: kN*m
+        rel_tol: 1.0e-06
+      corner_moment:
+        value: 180.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      thrust:
+        value: 75.3340909
+        unit: kN
+        rel_tol: 1.0e-07
+      runway_push:
+        value: 93.3340909
+        unit: kN
+        rel_tol: 1.0e-06
+      runway_reaction_held:
+        value: 67.1107955
+        unit: kN
+        rel_tol: 1.0e-07
+      leg_reaction_held:
+        value: 364.889205
+        unit: kN
+        rel_tol: 1.0e-07
+      load_moment_held:
+        value: 196.576705
+        unit: kN*m
+        rel_tol: 1.0e-07
+      corner_moment_held:
+        value: -753.340909
+        unit: kN*m
+        rel_tol: 1.0e-07
+- id: K-3413-V3
+  title: Empty crane in a strong side force
+  kind: cross_check
+  source: Virtual work with numerical integration of the moments along girder and leg, in the script of this page.
+  inputs:
+    span:
+      value: 10.0
+      unit: m
+    leg_height:
+      value: 9.0
+      unit: m
+    trolley_load:
+      value: 20.0
+      unit: kN
+    trolley_position:
+      value: 9.5
+      unit: m
+    girder_weight:
+      value: 1.2
+      unit: kN/m
+    side_force:
+      value: 12.0
+      unit: kN
+  expect:
+    warnings:
+    - lifts_off
+    results:
+      runway_reaction:
+        value: -3.8
+        unit: kN
+        rel_tol: 1.0e-06
+      leg_reaction:
+        value: 35.8
+        unit: kN
+        rel_tol: 1.0e-06
+      load_moment:
+        value: -90.25
+        unit: kN*m
+        rel_tol: 1.0e-06
+      corner_moment:
+        value: -108.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: K-3413-B1
+  title: Trolley above the leg
+  kind: boundary
+  source: The leg carries the whole trolley and the frame does not bend.
+  inputs:
+    span:
+      value: 12.0
+      unit: m
+    leg_height:
+      value: 6.0
+      unit: m
+    trolley_load:
+      value: 100.0
+      unit: kN
+    trolley_position:
+      value: 12.0
+      unit: m
+    inertia_ratio:
+      value: 1.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      runway_reaction:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      leg_reaction:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-06
+      thrust:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      corner_moment_held:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+- id: K-3413-R1
+  title: Trolley beyond the leg
+  kind: reject
+  source: The frame has no overhang.
+  inputs:
+    span:
+      value: 12.0
+      unit: m
+    leg_height:
+      value: 6.0
+      unit: m
+    trolley_load:
+      value: 100.0
+      unit: kN
+    trolley_position:
+      value: 13.0
+      unit: m
+  expect_error: invalid_value
