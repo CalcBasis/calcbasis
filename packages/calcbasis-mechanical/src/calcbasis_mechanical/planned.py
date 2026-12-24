@@ -5163,6 +5163,42 @@ _PLANNED = (
         keywords=("variable underflow leaching", "leaching stages stage by stage", "solid liquid extraction stages", "solution retained by solids", "oil extraction stages", "变底流浸取", "逐级浸取计算", "固液萃取级数", "底流含液量", "油脂浸出级数",),
         related=("mechanical/D-6002", "mechanical/D-6001", "mechanical/D-6005",),
     ),
+    PlannedCalculation(
+        id="mechanical/D-4502",
+        name="Agitated contact dryer under vacuum: drying time by the penetration model",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Drying time, drying rates and end temperature of a granular bed that is mixed on a heated wall, as in paddle, disc, tray and drum dryers under vacuum. Between two mixings a drying front moves into the bed."
+        ),
+        methods=("Penetration model with a drying front between two mixings",),
+        keywords=("vacuum contact dryer", "paddle dryer drying time", "agitated vacuum dryer", "penetration model", "conduction dryer", "indirect dryer", "rake dryer", "真空耙式干燥", "桨叶干燥机", "搅拌真空干燥时间", "渗透模型", "传导干燥", "圆盘干燥机",),
+        related=("mechanical/D-4501", "mechanical/D-4503", "mechanical/D-4505",),
+    ),
+    PlannedCalculation(
+        id="mechanical/D-5109",
+        name="Metal solvent extraction and stripping circuit",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Steady state of a closed solvent extraction circuit: raffinate, loaded and stripped organic phase, rich electrolyte and every mixer-settler stage, from the isotherms, the flows and the stage efficiencies."
+        ),
+        methods=("Stage balances of both sections, coupled by the organic phase",),
+        keywords=("solvent extraction circuit", "extraction and stripping", "copper solvent extraction", "mixer-settler", "McCabe-Thiele extraction stripping", "stripped organic", "loaded organic", "hydrometallurgy", "萃取与反萃回路", "溶剂萃取", "反萃取", "铜萃取", "混合澄清槽", "负载有机相", "湿法冶金",),
+        related=("mechanical/D-5102", "mechanical/D-5103", "mechanical/D-5104",),
+    ),
+    PlannedCalculation(
+        id="mechanical/D-6102",
+        name="Supercritical extraction curve with broken and intact cells",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Extract over time from a fixed bed of milled plant material in supercritical carbon dioxide: constant rate, falling rate and slow diffusion from intact cells, with the time for a wanted yield."
+        ),
+        methods=("Broken and intact cell model after Sovová (1994)",),
+        keywords=("supercritical extraction curve", "Sovova model", "broken and intact cells", "SFE kinetics", "supercritical CO2 extraction time", "extraction yield curve", "超临界萃取曲线", "Sovová模型", "破碎与完整细胞模型", "超临界CO2萃取时间", "萃取动力学",),
+        related=("mechanical/D-6101", "mechanical/D-6103",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

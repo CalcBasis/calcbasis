@@ -150,6 +150,36 @@ UNITOPS_SYMBOLS = {
 }
 
 UNITOPS = {
+    "mechanical/D-4502": {
+        "group": "drying",
+        "slug": "d-4502-agitated-contact-dryer",
+        "guidance": (
+            "Use this to size a paddle, disc or tray dryer under vacuum, or to see what limits it. If the "
+            "coefficient of the bed is far below the contact coefficient, mix faster or use a thinner bed; a "
+            "hotter wall helps in both cases. Fit the mixing number to one drying test before you scale up. "
+            "It is part of the hosted service."
+        ),
+    },
+    "mechanical/D-5109": {
+        "group": "extraction-leaching",
+        "slug": "d-5109-extraction-stripping-circuit",
+        "guidance": (
+            "Use this to balance a copper or similar metal circuit: change the flows and the stages and "
+            "watch the raffinate and the rich electrolyte together. The stripped organic phase sets the "
+            "lowest raffinate, so more acid in the electrolyte often helps more than another extraction "
+            "stage. It is part of the hosted service."
+        ),
+    },
+    "mechanical/D-6102": {
+        "group": "extraction-leaching",
+        "slug": "d-6102-supercritical-extraction-curve",
+        "guidance": (
+            "Fit the two parameters and the share in broken cells to a small test, then use this to choose "
+            "the time of a batch. Stop soon after the falling rate ends: later the solvent leaves almost "
+            "empty. When you scale up, keep the same solvent per solid and time, or enter the transfer "
+            "coefficients. It is part of the hosted service."
+        ),
+    },
     "mechanical/D-2104": {
         "group": "evaporators",
         "slug": "d-2104-evaporator-preheaters-condensate-flash",
