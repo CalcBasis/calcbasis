@@ -886,7 +886,7 @@ HEAT = {
     },
     "mechanical/H-1010": {
         "group": "heat-conduction",
-        "slug": "h-1010-resistance-from-heat-flux-readings",
+        "slug": "h-1010-measured-thermal-resistance",
         "featured_case": "H-1010-V1",
         "guidance": (
             "Use this for a heat flow meter, a guarded hot plate or sensors on a wall. For a wall "

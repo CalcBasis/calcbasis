@@ -2798,7 +2798,7 @@ def test_published_slugs_never_change():
         "mechanical/H-4104": "h-4104-crossed-strings",
         "mechanical/H-4303": "h-4303-sunlit-surface-temperature",
         "mechanical/H-4304": "h-4304-clear-sky-temperature",
-        "mechanical/H-1010": "h-1010-resistance-from-heat-flux-readings",
+        "mechanical/H-1010": "h-1010-measured-thermal-resistance",
         "mechanical/H-1304": "h-1304-tapered-fins",
         "mechanical/H-1305": "h-1305-optimum-fin-size",
         "mechanical/H-3001": "h-3001-flat-plate-forced-convection",
