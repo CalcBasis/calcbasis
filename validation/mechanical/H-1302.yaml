@@ -1,0 +1,97 @@
+calculation: mechanical/H-1302
+cases:
+- id: H-1302-V1
+  title: Aluminium pin in air
+  kind: hand_calculation
+  source: Convective tip, effectiveness against the endless pin √(4·k/(h·D)) = 70.7.
+  inputs:
+    section: pin
+    diameter: 4 mm
+    length: 50 mm
+    conductivity: 200 W/(m*K)
+    coefficient: 40 W/(m**2*K)
+    target_effectiveness: 20
+  expect:
+    no_warnings: true
+    results:
+      largest_effectiveness:
+        value: 70.7106781
+        unit: '1'
+        rel_tol: 1.0e-06
+      effectiveness:
+        value: 43.6767766
+        unit: '1'
+        rel_tol: 1.0e-06
+      reached_share:
+        value: 0.617682898
+        unit: '1'
+        rel_tol: 1.0e-06
+      useful_length:
+        value: 129.526464
+        unit: mm
+        rel_tol: 1.0e-06
+      smallest_conductivity:
+        value: 16.0
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 0.856407384
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-1302-P1
+  title: Rod of the textbook
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, example 4.8: mL = 0.8656. Its Θ of the tip gives Q/(M·θ) = (0.0541 + 0.6992)/(1
+    + 0.0541 x 0.6992) = 0.726.'
+  inputs:
+    section: pin
+    diameter: 20 mm
+    length: 80 mm
+    conductivity: 205 W/(m*K)
+    coefficient: 120 W/(m**2*K)
+  expect:
+    no_warnings: true
+    results:
+      fin_number:
+        value: 0.8656
+        unit: '1'
+        rel_tol: 0.0001
+      reached_share:
+        value: 0.726
+        unit: '1'
+        rel_tol: 0.001
+- id: H-1302-B1
+  title: Fin that insulates
+  kind: boundary
+  source: 'Bi = 1000 x 0.01/(4 x 0.2) = 12.5: less heat than from the bare wall.'
+  inputs:
+    section: pin
+    diameter: 10 mm
+    length: 20 mm
+    conductivity: 0.2 W/(m*K)
+    coefficient: 1000 W/(m**2*K)
+  expect:
+    warnings:
+    - thick_fin
+    - no_gain
+    results:
+      biot:
+        value: 12.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_effectiveness:
+        value: 0.282842712
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-1302-R1
+  title: Share of one
+  kind: reject
+  source: Only an endless fin reaches the limit.
+  inputs:
+    section: pin
+    diameter: 4 mm
+    length: 50 mm
+    conductivity: 200 W/(m*K)
+    coefficient: 40 W/(m**2*K)
+    limit_share: 1
+  expect_error: out_of_scope

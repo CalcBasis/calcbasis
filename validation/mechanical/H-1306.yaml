@@ -1,0 +1,162 @@
+calculation: mechanical/H-1306
+cases:
+- id: H-1306-V1
+  title: Steel rod between two vessels
+  kind: cross_check
+  source: Runge-Kutta solution of the fin equation; the coldest place by bisection on its slope.
+  inputs:
+    section: pin
+    diameter: 16 mm
+    length: 400 mm
+    conductivity: 50 W/(m*K)
+    coefficient: 25 W/(m**2*K)
+    temperature_1: 150 degC
+    temperature_2: 80 degC
+    fluid_temperature: 20 degC
+    position: 100 mm
+  expect:
+    no_warnings: true
+    results:
+      heat_in_1:
+        value: 14.4613403
+        unit: W
+        rel_tol: 1.0e-06
+      heat_in_2:
+        value: 6.41172495
+        unit: W
+        rel_tol: 1.0e-05
+      heat_to_fluid:
+        value: 20.8730652
+        unit: W
+        rel_tol: 1.0e-05
+      plain_conduction:
+        value: 1.75929189
+        unit: W
+        rel_tol: 1.0e-06
+      extreme_position:
+        value: 235.462466
+        unit: mm
+        rel_tol: 1.0e-05
+      extreme_temperature:
+        value: 38.5965423
+        unit: degC
+        rel_tol: 1.0e-06
+      position_temperature:
+        value: 64.3261245
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-1306-V2
+  title: One end colder than the air
+  kind: cross_check
+  source: The rod has the temperature of the fluid where the solution crosses zero.
+  inputs:
+    section: pin
+    diameter: 16 mm
+    length: 400 mm
+    conductivity: 50 W/(m*K)
+    coefficient: 25 W/(m**2*K)
+    temperature_1: 100 degC
+    temperature_2: -10 degC
+    fluid_temperature: 20 degC
+  expect:
+    no_warnings: true
+    results:
+      heat_in_1:
+        value: 9.07115369
+        unit: W
+        rel_tol: 1.0e-06
+      heat_in_2:
+        value: -3.5782418
+        unit: W
+        rel_tol: 1.0e-05
+      extreme_position:
+        value: 242.713253
+        unit: mm
+        rel_tol: 1.0e-05
+      extreme_temperature:
+        value: 20.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-1306-B1
+  title: Hardly any exchange
+  kind: boundary
+  source: With a coefficient near zero only conduction is left, and the colder end is the extreme.
+  inputs:
+    section: pin
+    diameter: 16 mm
+    length: 400 mm
+    conductivity: 50 W/(m*K)
+    coefficient: 1e-9 W/(m**2*K)
+    temperature_1: 150 degC
+    temperature_2: 80 degC
+    fluid_temperature: 20 degC
+  expect:
+    results:
+      heat_in_1:
+        value: 1.75929189
+        unit: W
+        rel_tol: 1.0e-06
+      heat_in_2:
+        value: -1.75929189
+        unit: W
+        rel_tol: 1.0e-06
+      extreme_position:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      extreme_temperature:
+        value: 80.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-1306-B2
+  title: Equal ends
+  kind: boundary
+  source: The middle is the coldest place, at θ/cosh(m·L/2).
+  inputs:
+    section: pin
+    diameter: 16 mm
+    length: 400 mm
+    conductivity: 50 W/(m*K)
+    coefficient: 25 W/(m**2*K)
+    temperature_1: 150 degC
+    temperature_2: 150 degC
+    fluid_temperature: 20 degC
+  expect:
+    results:
+      extreme_position:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      extreme_temperature:
+        value: 47.4744233
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-1306-R1
+  title: Position beyond the rod
+  kind: reject
+  source: The rod is 400 mm long.
+  inputs:
+    section: pin
+    diameter: 16 mm
+    length: 400 mm
+    conductivity: 50 W/(m*K)
+    coefficient: 25 W/(m**2*K)
+    temperature_1: 150 degC
+    temperature_2: 80 degC
+    fluid_temperature: 20 degC
+    position: 500 mm
+  expect_error: out_of_scope
+- id: H-1306-R2
+  title: Endless rod
+  kind: reject
+  source: The ends do not feel each other.
+  inputs:
+    section: pin
+    diameter: 16 mm
+    length: 100 m
+    conductivity: 50 W/(m*K)
+    coefficient: 25 W/(m**2*K)
+    temperature_1: 150 degC
+    temperature_2: 80 degC
+    fluid_temperature: 20 degC
+  expect_error: out_of_scope

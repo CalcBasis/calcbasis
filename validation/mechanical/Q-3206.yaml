@@ -1,0 +1,79 @@
+calculation: mechanical/Q-3206
+cases:
+- id: Q-3206-V1
+  title: Five vanes at 2950 rpm
+  kind: hand_calculation
+  source: 2950/60 = 49.1667 Hz, times 5.
+  inputs:
+    speed: 2950 rpm
+    blades: 5
+  expect:
+    no_warnings: true
+    results:
+      speed_frequency:
+        value: 49.1666667
+        unit: Hz
+        rel_tol: 1.0e-06
+      blade_frequency:
+        value: 245.833333
+        unit: Hz
+        rel_tol: 1.0e-06
+      blade_second:
+        value: 491.666667
+        unit: Hz
+        rel_tol: 1.0e-06
+      blade_third:
+        value: 737.5
+        unit: Hz
+        rel_tol: 1.0e-06
+- id: Q-3206-V2
+  title: Pipe with 200 Hz
+  kind: hand_calculation
+  source: Six vanes at 1480 rpm give 148 and 296 Hz; 148 is nearer to 200 in relative terms after 296.
+  inputs:
+    speed: 1480 rpm
+    blades: 6
+    natural_frequency: 200 Hz
+  expect:
+    no_warnings: true
+    results:
+      nearest_excitation:
+        value: 296.0
+        unit: Hz
+        rel_tol: 1.0e-06
+      separation:
+        value: 0.324324324
+        unit: '1'
+        rel_tol: 1.0e-06
+      resonance_speed:
+        value: 2000.0
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: Q-3206-B1
+  title: One blade in resonance
+  kind: boundary
+  source: Blade and speed frequency coincide at 25 Hz.
+  inputs:
+    speed: 1500 rpm
+    blades: 1
+    natural_frequency: 25 Hz
+  expect:
+    warnings:
+    - near_resonance
+    results:
+      separation:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      blade_frequency:
+        value: 25.0
+        unit: Hz
+        rel_tol: 1.0e-06
+- id: Q-3206-R1
+  title: Half a blade
+  kind: reject
+  source: The number must be whole.
+  inputs:
+    speed: 1500 rpm
+    blades: 4.5
+  expect_error: out_of_scope

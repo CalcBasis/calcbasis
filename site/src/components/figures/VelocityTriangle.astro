@@ -1,0 +1,15 @@
+---
+/** Velocities at the outlet of an impeller. Slots: u (tip speed), cu, cm, c (absolute velocity), w (relative velocity), b (angle of the relative velocity), a (angle of the absolute velocity). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="A triangle of the tip speed, the absolute velocity and the relative velocity of the water.">
+  <Defs />
+  <g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><line x1="250" y1="80" x2="250" y2="220" /></g>
+  <line x1="60" y1="220" x2="400" y2="220" stroke="#14232b" stroke-width="2" marker-end="url(#ah)" /><line x1="60" y1="220" x2="250" y2="80" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" /><line x1="400" y1="220" x2="250" y2="80" stroke="#2f6f8f" stroke-width="2" marker-end="url(#ah)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M106 220 A46 46 0 0 0 97 193" /><path d="M354 220 A46 46 0 0 1 366 189" /><line x1="60" y1="248" x2="250" y2="248" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="250" y1="224" x2="250" y2="254" /><line x1="60" y1="224" x2="60" y2="254" /></g>
+  <g class="sym"><Sym s={l.u} x={330} y={240} anchor="middle" /><Sym s={l.cu} x={155} y={266} anchor="middle" /><Sym s={l.cm} x={242} y={170} anchor="end" /><Sym s={l.c} x={138} y={144} anchor="end" /><Sym s={l.w} x={340} y={144} /><Sym s={l.b} x={344} y={206} anchor="end" /><Sym s={l.a} x={114} y={208} /></g>
+  <g class="note"><text x="250" y="66" text-anchor="middle">along the blade, less the slip</text></g>
+</svg>

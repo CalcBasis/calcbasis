@@ -1,0 +1,306 @@
+calculation: mechanical/R-2002
+cases:
+- id: R-2002-V1
+  title: Beam of 250 × 500 mm with four bars of 20 mm
+  kind: hand_calculation
+  source: x = 360·1256/(14.3·250) = 126.5 mm, M_u = f_y·A_s·(h_0 − x/2).
+  inputs:
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    tension_cover:
+      value: 40.0
+      unit: mm
+    tension_steel:
+      value: 1256.0
+      unit: mm**2
+    concrete: C30
+    steel: HRB400
+    moment:
+      value: 150.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 179.399381
+        unit: kN*m
+        rel_tol: 1.0e-06
+      block_depth:
+        value: 126.478322
+        unit: mm
+        rel_tol: 1.0e-06
+      case:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 83.6123286
+        unit: percent
+        rel_tol: 1.0e-06
+      minimum_steel:
+        value: 250.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-2002-V2
+  title: T-beam with the block in the web
+  kind: cross_check
+  source: Depth from the balance of the forces by bisection.
+  inputs:
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 700.0
+      unit: mm
+    tension_cover:
+      value: 60.0
+      unit: mm
+    tension_steel:
+      value: 3041.0
+      unit: mm**2
+    concrete: C30
+    steel: HRB400
+    flange_width:
+      value: 500.0
+      unit: mm
+    flange_height:
+      value: 100.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 606.750098
+        unit: kN*m
+        rel_tol: 1.0e-06
+      block_depth:
+        value: 206.226573
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2002-V3
+  title: Bars on both sides
+  kind: hand_calculation
+  source: x = 360·(2454 − 628)/(14.3·250); concrete and couple of steel added.
+  inputs:
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    tension_cover:
+      value: 60.0
+      unit: mm
+    tension_steel:
+      value: 2454.0
+      unit: mm**2
+    concrete: C30
+    steel: HRB400
+    compression_steel:
+      value: 628.0
+      unit: mm**2
+    compression_cover:
+      value: 40.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 319.233733
+        unit: kN*m
+        rel_tol: 1.0e-06
+      block_depth:
+        value: 183.876923
+        unit: mm
+        rel_tol: 1.0e-06
+      counted_compression_steel:
+        value: 628.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-2002-V4
+  title: Compression bars that do not yield
+  kind: hand_calculation
+  source: x is below 2·a'_s. Without the compression bars the section gives more than f_y·A_s·(h − a_s − a'_s).
+  inputs:
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    tension_cover:
+      value: 40.0
+      unit: mm
+    tension_steel:
+      value: 942.0
+      unit: mm**2
+    concrete: C30
+    steel: HRB400
+    compression_steel:
+      value: 628.0
+      unit: mm**2
+    compression_cover:
+      value: 40.0
+      unit: mm
+  expect:
+    warnings:
+    - compression_steel_not_yielding
+    results:
+      capacity:
+        value: 142.4304
+        unit: kN*m
+        rel_tol: 1.0e-06
+      case:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-2002-V5
+  title: Moment about the compression bars
+  kind: hand_calculation
+  source: '6.2.14: 360·942·(500 − 40 − 30).'
+  inputs:
+    width:
+      value: 200.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    tension_cover:
+      value: 40.0
+      unit: mm
+    tension_steel:
+      value: 942.0
+      unit: mm**2
+    concrete: C30
+    steel: HRB400
+    compression_steel:
+      value: 804.0
+      unit: mm**2
+    compression_cover:
+      value: 30.0
+      unit: mm
+  expect:
+    warnings:
+    - compression_steel_not_yielding
+    results:
+      capacity:
+        value: 145.8216
+        unit: kN*m
+        rel_tol: 1.0e-06
+      case:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-2002-B1
+  title: Too much steel
+  kind: boundary
+  source: The block stays at ξ_b·h_0 = 0.5176·440 mm.
+  inputs:
+    width:
+      value: 200.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    tension_cover:
+      value: 60.0
+      unit: mm
+    tension_steel:
+      value: 2945.0
+      unit: mm**2
+    concrete: C25
+    steel: HRB400
+  expect:
+    warnings:
+    - too_much_steel
+    results:
+      block_depth:
+        value: 227.764706
+        unit: mm
+        rel_tol: 1.0e-06
+      capacity:
+        value: 176.781854
+        unit: kN*m
+        rel_tol: 1.0e-06
+      relative_depth:
+        value: 0.517647059
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-2002-B2
+  title: Less than the smallest steel
+  kind: boundary
+  source: 200 mm² are below 0.2 % of 250·500 = 250 mm².
+  inputs:
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    tension_cover:
+      value: 40.0
+      unit: mm
+    tension_steel:
+      value: 200.0
+      unit: mm**2
+    concrete: C30
+    steel: HRB400
+  expect:
+    warnings:
+    - too_little_steel
+    results:
+      minimum_steel:
+        value: 250.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      capacity:
+        value: 32.394965
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-2002-R1
+  title: Compression bars without their place
+  kind: reject
+  source: a'_s missing.
+  inputs:
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    tension_cover:
+      value: 40.0
+      unit: mm
+    tension_steel:
+      value: 1256.0
+      unit: mm**2
+    concrete: C30
+    steel: HRB400
+    compression_steel:
+      value: 400.0
+      unit: mm**2
+  expect_error: missing_input
+- id: R-2002-R2
+  title: Bars outside the section
+  kind: reject
+  source: a_s above h.
+  inputs:
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    tension_cover:
+      value: 520.0
+      unit: mm
+    tension_steel:
+      value: 1256.0
+      unit: mm**2
+    concrete: C30
+    steel: HRB400
+  expect_error: invalid_value

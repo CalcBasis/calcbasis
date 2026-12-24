@@ -1,0 +1,374 @@
+calculation: mechanical/R-2205
+cases:
+- id: R-2205-V1
+  title: Edge beam of 250 × 500 mm
+  kind: cross_check
+  source: Bending by bisection, shear and torsion as in R-2204; four levels, each with the edge nearest to it.
+  inputs:
+    moment:
+      value: 100.0
+      unit: kN*m
+    shear:
+      value: 150.0
+      unit: kN
+    torsion:
+      value: 20.0
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    tension_cover:
+      value: 40.0
+      unit: mm
+    core_cover:
+      value: 35.0
+      unit: mm
+    stirrup_diameter:
+      value: 10.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+  expect:
+    no_warnings: true
+    results:
+      bending_steel:
+        value: 650.12801
+        unit: mm**2
+        rel_tol: 1.0e-06
+      torsion_bars:
+        value: 538.907998
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tension_side:
+        value: 792.953354
+        unit: mm**2
+        rel_tol: 1.0e-06
+      compressed_side:
+        value: 142.825344
+        unit: mm**2
+        rel_tol: 1.0e-06
+      each_level:
+        value: 126.628655
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bar_levels:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      outer_leg:
+        value: 647.220385
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: R-2205-V2
+  title: T-beam with torsion
+  kind: cross_check
+  source: '6.4.9: the web takes the shear force and T_w, the flange its own share.'
+  inputs:
+    moment:
+      value: 400.0
+      unit: kN*m
+    shear:
+      value: 250.0
+      unit: kN
+    torsion:
+      value: 45.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 700.0
+      unit: mm
+    tension_cover:
+      value: 60.0
+      unit: mm
+    core_cover:
+      value: 38.0
+      unit: mm
+    stirrup_diameter:
+      value: 12.0
+      unit: mm
+    flange_width:
+      value: 900.0
+      unit: mm
+    flange_height:
+      value: 120.0
+      unit: mm
+    concrete: C35
+    steel: HRB400
+  expect:
+    results:
+      web_torsion:
+        value: 38.7931034
+        unit: kN*m
+        rel_tol: 1.0e-06
+      torsion_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_steel:
+        value: 1796.50461
+        unit: mm**2
+        rel_tol: 1.0e-06
+      outer_leg:
+        value: 675.75122
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      torsion_bars:
+        value: 737.098216
+        unit: mm**2
+        rel_tol: 1.0e-06
+      flange_stirrups:
+        value: 351.307073
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: R-2205-V3
+  title: Torsion small enough to leave out
+  kind: hand_calculation
+  source: T = 2.5 kN·m is below 0.175·f_t·W_t; the stirrups follow from shear alone.
+  inputs:
+    moment:
+      value: 180.0
+      unit: kN*m
+    shear:
+      value: 250.0
+      unit: kN
+    torsion:
+      value: 2.5
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    tension_cover:
+      value: 40.0
+      unit: mm
+    core_cover:
+      value: 35.0
+      unit: mm
+    stirrup_diameter:
+      value: 8.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+  expect:
+    warnings:
+    - torsion_neglected
+    results:
+      bending_steel:
+        value: 979.03721
+        unit: mm**2
+        rel_tol: 1.0e-06
+      shear_steel:
+        value: 544.940476
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      torsion_leg:
+        value: 0.0
+        unit: mm**2/m
+        abs_tol: 1.0e-09
+      outer_leg:
+        value: 272.470238
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: R-2205-V4
+  title: Shear small enough to leave out
+  kind: hand_calculation
+  source: V = 60 kN is below 0.35·f_t·b·h_0 = 69 kN; the concrete keeps its full part in torsion.
+  inputs:
+    moment:
+      value: 80.0
+      unit: kN*m
+    shear:
+      value: 60.0
+      unit: kN
+    torsion:
+      value: 30.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    tension_cover:
+      value: 40.0
+      unit: mm
+    core_cover:
+      value: 35.0
+      unit: mm
+    stirrup_diameter:
+      value: 12.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+  expect:
+    warnings:
+    - shear_neglected
+    results:
+      torsion_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_steel:
+        value: 0.0
+        unit: mm**2/m
+        abs_tol: 1.0e-09
+      torsion_leg:
+        value: 448.50002
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: R-2205-B1
+  title: Torsion at the lower limit
+  kind: boundary
+  source: T = 0.175·f_t·W_t may still be left out.
+  inputs:
+    moment:
+      value: 100.0
+      unit: kN*m
+    shear:
+      value: 150.0
+      unit: kN
+    torsion:
+      value: 3.25846353841
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    tension_cover:
+      value: 40.0
+      unit: mm
+    core_cover:
+      value: 35.0
+      unit: mm
+    stirrup_diameter:
+      value: 8.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+  expect:
+    warnings:
+    - torsion_neglected
+    results:
+      torsion_leg:
+        value: 0.0
+        unit: mm**2/m
+        abs_tol: 1.0e-09
+- id: R-2205-B2
+  title: Compression steel is needed
+  kind: boundary
+  source: The part of the moment above M_1 goes into a couple of steel.
+  inputs:
+    moment:
+      value: 330.0
+      unit: kN*m
+    shear:
+      value: 150.0
+      unit: kN
+    torsion:
+      value: 20.0
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    tension_cover:
+      value: 40.0
+      unit: mm
+    core_cover:
+      value: 35.0
+      unit: mm
+    stirrup_diameter:
+      value: 10.0
+      unit: mm
+    compression_cover:
+      value: 40.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+  expect:
+    warnings:
+    - compression_steel
+    results:
+      compressed_side:
+        value: 405.833308
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tension_side:
+        value: 2770.47383
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-2205-R1
+  title: Moment too large
+  kind: reject
+  source: No compression_cover given.
+  inputs:
+    moment:
+      value: 330.0
+      unit: kN*m
+    shear:
+      value: 150.0
+      unit: kN
+    torsion:
+      value: 20.0
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    tension_cover:
+      value: 40.0
+      unit: mm
+    core_cover:
+      value: 35.0
+      unit: mm
+    stirrup_diameter:
+      value: 10.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+  expect_error: out_of_scope
+- id: R-2205-R2
+  title: Tension bars above the section
+  kind: reject
+  source: a_s above h.
+  inputs:
+    moment:
+      value: 100.0
+      unit: kN*m
+    shear:
+      value: 150.0
+      unit: kN
+    torsion:
+      value: 20.0
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    tension_cover:
+      value: 520.0
+      unit: mm
+    core_cover:
+      value: 35.0
+      unit: mm
+    stirrup_diameter:
+      value: 10.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+  expect_error: invalid_value

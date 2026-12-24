@@ -1,0 +1,14 @@
+---
+/** A leg that gets thinner from the warm to the cold end. Slots: A1, A2 (areas), t1, t2, tm (middle), L, Q (heat flow of one). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 240" role="img" aria-label="Heat flows along a leg whose section shrinks towards the cold end.">
+  <Defs />
+
+  <rect x="40" y="30" width="44" height="150" fill="#f3d9cf" stroke="#14232b" stroke-width="2" /><rect x="370" y="30" width="44" height="150" fill="#cfe3ee" stroke="#14232b" stroke-width="2" /><path d="M84 58 L370 86 V124 L84 152 Z" fill="#d7dee2" stroke="#14232b" stroke-width="2" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="110" y1="105" x2="338" y2="105" marker-end="url(#af)" /></g><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="227" y1="66" x2="227" y2="144" stroke-dasharray="5 4" />{l.L && <><line x1="84" y1="184" x2="84" y2="212" /><line x1="370" y1="184" x2="370" y2="212" /><line x1="86" y1="204" x2="368" y2="204" marker-start="url(#ah)" marker-end="url(#ah)" /></>}</g>
+  <g class="sym"><Sym s={l.t1} x={62} y={110} anchor="middle" /><Sym s={l.t2} x={392} y={110} anchor="middle" /><Sym s={l.tm} x={227} y={58} anchor="middle" /><Sym s={l.A1} x={98} y={48} /><Sym s={l.A2} x={356} y={74} anchor="end" /><Sym s={l.Q} x={285} y={97} anchor="middle" /><Sym s={l.L} x={227} y={228} anchor="middle" /></g>
+</svg>

@@ -1,0 +1,88 @@
+calculation: mechanical/Q-2102
+cases:
+- id: Q-2102-V1
+  title: Cold water at sea level
+  kind: cross_check
+  source: 'Density from CoolProp and vapour pressure from the iapws package: about 5.8 m.'
+  inputs:
+    npsh_required: 3 m
+    suction_loss: 0.8 m
+    water_temperature: 20 degC
+    atmospheric_pressure: 101.325 kPa
+  expect:
+    no_warnings: true
+    results:
+      installation_height:
+        value: 5.81187007
+        unit: m
+        rel_tol: 0.0001
+      vapor_pressure:
+        value: 2.33921477
+        unit: kPa
+        rel_tol: 1.0e-05
+      density_used:
+        value: 998.20715
+        unit: kg/m**3
+        rel_tol: 0.0001
+- id: Q-2102-V2
+  title: Warm water at 2000 m
+  kind: cross_check
+  source: Same packages; 79.50 kPa at 2000 m.
+  inputs:
+    npsh_required: 3 m
+    suction_loss: 0.8 m
+    water_temperature: 60 degC
+    altitude: 2000 m
+    margin: 1 m
+  expect:
+    no_warnings: true
+    results:
+      installation_height:
+        value: 1.37612562
+        unit: m
+        rel_tol: 0.001
+      site_pressure:
+        value: 79.495124
+        unit: kPa
+        rel_tol: 1.0e-06
+      vapor_head:
+        value: 2.06866802
+        unit: m
+        rel_tol: 0.0001
+- id: Q-2102-B1
+  title: Pump below the water
+  kind: boundary
+  source: The height is negative.
+  inputs:
+    npsh_required: 6 m
+    suction_loss: 1 m
+    water_temperature: 60 degC
+    altitude: 2000 m
+  expect:
+    warnings:
+    - flooded_suction
+    results:
+      installation_height:
+        value: -1.32387438
+        unit: m
+        rel_tol: 0.001
+- id: Q-2102-R1
+  title: Boiling water
+  kind: reject
+  source: At 110 °C an open tank boils.
+  inputs:
+    npsh_required: 3 m
+    suction_loss: 0.8 m
+    water_temperature: 110 degC
+  expect_error: out_of_scope
+- id: Q-2102-R2
+  title: Pressure and altitude
+  kind: reject
+  source: Only one may be given.
+  inputs:
+    npsh_required: 3 m
+    suction_loss: 0.8 m
+    water_temperature: 20 degC
+    altitude: 100 m
+    atmospheric_pressure: 100 kPa
+  expect_error: invalid_value

@@ -1,0 +1,156 @@
+calculation: mechanical/Q-7009
+cases:
+- id: Q-7009-V1
+  title: Three stages with 40 °C after the coolers
+  kind: cross_check
+  source: The sum of the stage works minimised numerically (Nelder-Mead) over the two free ratios.
+  inputs:
+    suction_pressure: 100 kPa
+    discharge_pressure: 3000 kPa
+    suction_temperature: 20 degC
+    intercooled_temperature: 40 degC
+    molar_mass: 28.9647 g/mol
+    heat_capacity_ratio: 1.4
+    polytropic_efficiency: 0.8
+    stages: 3
+    cooler_loss: 0.02
+  expect:
+    no_warnings: true
+    results:
+      work:
+        value: 467.114859
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      first_stage_ratio:
+        value: 3.56226643
+        unit: '1'
+        rel_tol: 0.0001
+      later_stage_ratio:
+        value: 2.96122467
+        unit: '1'
+        rel_tol: 0.0001
+      discharge_temperature:
+        value: 188.31104
+        unit: degC
+        rel_tol: 0.0001
+      single_stage_work:
+        value: 697.827854
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      saving:
+        value: 0.330615915
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: Q-7009-V2
+  title: Two equal stages, 100 to 900 kPa
+  kind: hand_calculation
+  source: Cooled back to the suction temperature the best ratio is √9 = 3.
+  inputs:
+    suction_pressure: 100 kPa
+    discharge_pressure: 900 kPa
+    suction_temperature: 20 degC
+    intercooled_temperature: 20 degC
+    molar_mass: 28.9647 g/mol
+    heat_capacity_ratio: 1.4
+    temperature_limit: 150 degC
+  expect:
+    no_warnings: true
+    results:
+      stage_count:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      first_stage_ratio:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      later_stage_ratio:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      first_interstage_pressure:
+        value: 300.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      work:
+        value: 217.205646
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      cooler_heat:
+        value: 108.602823
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+- id: Q-7009-B1
+  title: One stage
+  kind: boundary
+  source: No saving.
+  inputs:
+    suction_pressure: 100 kPa
+    discharge_pressure: 300 kPa
+    suction_temperature: 20 degC
+    intercooled_temperature: 20 degC
+    molar_mass: 28.9647 g/mol
+    heat_capacity_ratio: 1.4
+    stages: 1
+  expect:
+    no_warnings: true
+    results:
+      first_stage_ratio:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      saving:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      cooler_heat:
+        value: 0.0
+        unit: kJ/kg
+        abs_tol: 1.0e-06
+- id: Q-7009-B2
+  title: Coolers that lose too much
+  kind: boundary
+  source: At a small ratio the pressure loss costs more than cooling saves.
+  inputs:
+    suction_pressure: 100 kPa
+    discharge_pressure: 130 kPa
+    suction_temperature: 20 degC
+    intercooled_temperature: 20 degC
+    molar_mass: 28.9647 g/mol
+    heat_capacity_ratio: 1.4
+    stages: 2
+    cooler_loss: 0.1
+  expect:
+    warnings:
+    - no_saving
+    results:
+      first_stage_ratio:
+        value: 1.20185043
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-7009-R1
+  title: Limit below the cooled gas
+  kind: reject
+  source: No number of stages gives 30 °C after 40 °C.
+  inputs:
+    suction_pressure: 100 kPa
+    discharge_pressure: 900 kPa
+    suction_temperature: 20 degC
+    intercooled_temperature: 40 degC
+    molar_mass: 29 g/mol
+    heat_capacity_ratio: 1.4
+    temperature_limit: 30 degC
+  expect_error: out_of_scope
+- id: Q-7009-R2
+  title: First stage without work
+  kind: reject
+  source: Suction at 150 °C and a small ratio.
+  inputs:
+    suction_pressure: 100 kPa
+    discharge_pressure: 120 kPa
+    suction_temperature: 150 degC
+    intercooled_temperature: 20 degC
+    molar_mass: 29 g/mol
+    heat_capacity_ratio: 1.4
+    stages: 2
+  expect_error: out_of_scope

@@ -4,13 +4,13 @@ cases:
     title: Q345R joint 36 mm thick
     kind: published
     source: >-
-      GB 150.4-2011 8.2.2 table: carbon steel, Q345R, Q370R: heat treatment above 32 mm (38 mm with preheat of
+      GB/T 150.4-2024 Table 4: Q245R, Q345R, Q370R, Q420R: heat treatment above 32 mm (38 mm with preheat of
       100 C or more). 36 > 32: required.
     inputs:
       preheat: below_100_degC
       toxicity: moderate
       stress_corrosion: none_noted
-      steel_group: carbon_q345r_q370r
+      steel_group: carbon_q345r_q370r_q420r
       joint_thickness: {value: 36, unit: mm}
     expect:
       warnings: [pwht_reasons]
@@ -26,7 +26,7 @@ cases:
       preheat: 100_degC_or_more
       toxicity: moderate
       stress_corrosion: none_noted
-      steel_group: carbon_q345r_q370r
+      steel_group: carbon_q345r_q370r_q420r
       joint_thickness: {value: 36, unit: mm}
     expect:
       no_warnings: true
@@ -37,13 +37,13 @@ cases:
     title: 09MnNiDR at -50 C
     kind: published
     source: >-
-      15MnNiDR / 09MnNiDR group: above 20 mm for design temperatures not below -45 C, any thickness below -45
+      Table 4, 09MnNiDR and 15MnNiNbDR: above 20 mm for design temperatures not below -45 C, any thickness below -45
       C. At -50 C a 12 mm joint is heat treated.
     inputs:
       preheat: below_100_degC
       toxicity: moderate
       stress_corrosion: none_noted
-      steel_group: 15mnnidr_09mnnidr
+      steel_group: 09mnnidr_15mnninbdr
       joint_thickness: {value: 12, unit: mm}
       design_temperature: -50 degC
     expect:
@@ -51,23 +51,71 @@ cases:
       results:
         pwht_required: {value: 1, unit: "1", rel_tol: 1.0e-6}
         thickness_limit: {value: 0, unit: mm, abs_tol: 1.0e-9}
-  - id: V-1021-V1
-    title: Thin carbon steel vessel for a highly toxic medium
-    kind: hand_calculation
+  - id: V-1021-P4
+    title: 16MnDR joint 28 mm thick
+    kind: published
     source: >-
-      10 mm is below 32 mm, but 8.2.2 also requires heat treatment of carbon and low-alloy steel vessels
-      holding media of extreme or high toxicity.
+      GB/T 150.4-2024 Table 4: 16MnDR above 25 mm. 28 > 25: required.
     inputs:
       preheat: below_100_degC
-      toxicity: high
+      toxicity: moderate
       stress_corrosion: none_noted
-      steel_group: carbon_q345r_q370r
+      steel_group: 16mndr
+      joint_thickness: {value: 28, unit: mm}
+    expect:
+      warnings: [pwht_reasons]
+      results:
+        pwht_required: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        thickness_limit: {value: 25, unit: mm, rel_tol: 1.0e-6}
+  - id: V-1021-V1
+    title: Thin carbon steel vessel for an extremely toxic medium
+    kind: hand_calculation
+    source: >-
+      10 mm is below 32 mm, but 8.4.3 c) also requires heat treatment of non-alloy and low-alloy steel
+      vessels holding media of extreme toxicity.
+    inputs:
+      preheat: below_100_degC
+      toxicity: extreme
+      stress_corrosion: none_noted
+      steel_group: carbon_q345r_q370r_q420r
       joint_thickness: {value: 10, unit: mm}
     expect:
       warnings: [pwht_reasons]
       results:
         pwht_required: {value: 1, unit: "1", rel_tol: 1.0e-6}
         thickness_limit: {value: 32, unit: mm, rel_tol: 1.0e-6}
+  - id: V-1021-V3
+    title: Same thin vessel for a medium of high toxicity
+    kind: hand_calculation
+    source: >-
+      8.4.3 c) names extreme toxicity only, so high toxicity alone does not require heat treatment.
+    inputs:
+      preheat: below_100_degC
+      toxicity: high
+      stress_corrosion: none_noted
+      steel_group: carbon_q345r_q370r_q420r
+      joint_thickness: {value: 10, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        pwht_required: {value: 0, unit: "1", abs_tol: 1.0e-9}
+        thickness_limit: {value: 32, unit: mm, rel_tol: 1.0e-6}
+  - id: V-1021-V4
+    title: Thin ferritic stainless vessel for an extremely toxic medium
+    kind: hand_calculation
+    source: >-
+      8.4.3 c) covers non-alloy and low-alloy steel; S11306 is high-alloy, and 8 mm is below its 10 mm limit.
+    inputs:
+      preheat: below_100_degC
+      toxicity: extreme
+      stress_corrosion: none_noted
+      steel_group: ferritic_s11306_s11348_s11972
+      joint_thickness: {value: 8, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        pwht_required: {value: 0, unit: "1", abs_tol: 1.0e-9}
+        thickness_limit: {value: 10, unit: mm, rel_tol: 1.0e-6}
   - id: V-1021-B1
     title: Joint exactly at the 32 mm limit
     kind: boundary
@@ -77,7 +125,7 @@ cases:
       preheat: below_100_degC
       toxicity: moderate
       stress_corrosion: none_noted
-      steel_group: carbon_q345r_q370r
+      steel_group: carbon_q345r_q370r_q420r
       joint_thickness: {value: 32, unit: mm}
     expect:
       no_warnings: true
@@ -88,8 +136,8 @@ cases:
     title: Austenitic stainless steel
     kind: hand_calculation
     source: >-
-      8.2.4 and 8.2.5 leave austenitic and duplex stainless steels to the design documents: not required by
-      the standard, and no thickness limit is returned.
+      8.4.6: austenitic and duplex stainless steels need no heat treatment unless the design documents ask
+      for it, and no thickness limit is returned.
     inputs:
       preheat: below_100_degC
       toxicity: moderate

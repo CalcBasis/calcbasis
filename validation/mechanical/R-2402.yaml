@@ -1,0 +1,251 @@
+calculation: mechanical/R-2402
+cases:
+- id: R-2402-V1
+  title: Rectangle of 250 × 500 mm
+  kind: hand_calculation
+  source: GB/T 50010, 7.2.3-1 with E_c = 30 000 MPa; the uncracked section has b·h³/12.
+  inputs:
+    moment:
+      value: 90.0
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 460.0
+      unit: mm
+    tension_steel:
+      value: 1256.0
+      unit: mm**2
+    concrete: C30
+    steel: HRB400
+  expect:
+    no_warnings: true
+    results:
+      stiffness:
+        value: 35810.6039
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      strain_factor:
+        value: 0.736901875
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_stress:
+        value: 179.050602
+        unit: MPa
+        rel_tol: 1.0e-06
+      modulus_ratio:
+        value: 6.66666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      uncracked_stiffness:
+        value: 78125.0
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+- id: R-2402-V2
+  title: T-beam
+  kind: hand_calculation
+  source: γ'_f = 950·100/(250·555); the whole section by the theorem of parallel axes.
+  inputs:
+    moment:
+      value: 160.0
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 555.0
+      unit: mm
+    tension_steel:
+      value: 1520.0
+      unit: mm**2
+    flange_width:
+      value: 1200.0
+      unit: mm
+    flange_height:
+      value: 100.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+  expect:
+    results:
+      flange_factor:
+        value: 0.684684685
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 74675.438
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      uncracked_stiffness:
+        value: 246431.122
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+- id: R-2402-V3
+  title: Inverted T in C40
+  kind: hand_calculation
+  source: The tension flange only changes ρ_te; E_c = 32 500 MPa.
+  inputs:
+    moment:
+      value: 200.0
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 540.0
+      unit: mm
+    tension_steel:
+      value: 2945.0
+      unit: mm**2
+    tension_flange_width:
+      value: 550.0
+      unit: mm
+    tension_flange_height:
+      value: 120.0
+      unit: mm
+    concrete: C40
+    steel: HRB400
+  expect:
+    results:
+      concrete_modulus:
+        value: 32500.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 95171.9623
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      tension_ratio:
+        value: 2.65315315
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2402-B1
+  title: Thick flange
+  kind: boundary
+  source: Only 0.2·h_0 = 92 mm of the 120 mm count.
+  inputs:
+    moment:
+      value: 100.0
+      unit: kN*m
+    width:
+      value: 200.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 460.0
+      unit: mm
+    tension_steel:
+      value: 1256.0
+      unit: mm**2
+    flange_width:
+      value: 1000.0
+      unit: mm
+    flange_height:
+      value: 120.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+  expect:
+    results:
+      flange_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 40635.6321
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+- id: R-2402-B2
+  title: Small moment
+  kind: boundary
+  source: ψ stops at 0.2.
+  inputs:
+    moment:
+      value: 20.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 550.0
+      unit: mm
+    tension_steel:
+      value: 900.0
+      unit: mm**2
+    concrete: C30
+    steel: HRB400
+  expect:
+    results:
+      strain_factor:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 84004.2076
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      tension_ratio:
+        value: 1.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2402-R1
+  title: No steel
+  kind: reject
+  source: Zero area.
+  inputs:
+    moment:
+      value: 90.0
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 460.0
+      unit: mm
+    tension_steel:
+      value: 0.0
+      unit: mm**2
+    concrete: C30
+    steel: HRB400
+  expect_error: out_of_scope
+- id: R-2402-R2
+  title: Effective depth above the height
+  kind: reject
+  source: h_0 must be below h.
+  inputs:
+    moment:
+      value: 90.0
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 520.0
+      unit: mm
+    tension_steel:
+      value: 1256.0
+      unit: mm**2
+    concrete: C30
+    steel: HRB400
+  expect_error: invalid_value

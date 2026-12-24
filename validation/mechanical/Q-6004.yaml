@@ -1,0 +1,88 @@
+calculation: mechanical/Q-6004
+cases:
+- id: Q-6004-V1
+  title: Hot gas at 1500 m
+  kind: hand_calculation
+  source: Ideal gas law in SI units with 84.56 kPa less 2 kPa of suction.
+  inputs:
+    needed_pressure: 2500 Pa
+    gas_temperature: 200 degC
+    altitude: 1500 m
+    inlet_gauge_pressure: -2000 Pa
+    catalogue_power: 40 kW
+    start_temperature: 20 degC
+  expect:
+    warnings:
+    - cold_start
+    results:
+      site_pressure:
+        value: 84.5559323
+        unit: kPa
+        rel_tol: 1.0e-06
+      density:
+        value: 0.607833023
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      catalogue_pressure:
+        value: 4935.56599
+        unit: Pa
+        rel_tol: 1.0e-06
+      power:
+        value: 20.2611008
+        unit: kW
+        rel_tol: 1.0e-06
+      cold_power:
+        value: 32.7018244
+        unit: kW
+        rel_tol: 1.0e-06
+      cold_density:
+        value: 0.981054733
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+- id: Q-6004-V2
+  title: Warm air at sea level
+  kind: cross_check
+  source: Density of air of 40 °C from CoolProp (real gas, 0.1 % apart at most).
+  inputs:
+    needed_pressure: 1000 Pa
+    gas_temperature: 40 degC
+    atmospheric_pressure: 101.325 kPa
+  expect:
+    no_warnings: true
+    results:
+      density:
+        value: 1.1274497
+        unit: kg/m**3
+        rel_tol: 0.001
+      catalogue_pressure:
+        value: 1064.34904
+        unit: Pa
+        rel_tol: 0.001
+- id: Q-6004-B1
+  title: Air of the catalogue density
+  kind: boundary
+  source: At the temperature where air weighs 1.2 kg/m³ nothing is corrected.
+  inputs:
+    needed_pressure: 1000 Pa
+    gas_temperature: 21.0009233508 degC
+    atmospheric_pressure: 101.325 kPa
+  expect:
+    no_warnings: true
+    results:
+      density_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      catalogue_pressure:
+        value: 1000.0
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: Q-6004-R1
+  title: Pressure below vacuum
+  kind: reject
+  source: 101 kPa less 150 kPa.
+  inputs:
+    needed_pressure: 1000 Pa
+    gas_temperature: 20 degC
+    inlet_gauge_pressure: -150000 Pa
+  expect_error: out_of_scope

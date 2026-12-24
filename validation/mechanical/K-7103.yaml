@@ -1,0 +1,299 @@
+calculation: mechanical/K-7103
+cases:
+- id: K-7103-V1
+  title: Two clamps with worn jaws
+  kind: cross_check
+  source: Balance of the lever as linear equations, and needed forces by a root search, in the script of this page.
+  inputs:
+    spring_force:
+      value: 40.0
+      unit: kN
+    spring_arm:
+      value: 500.0
+      unit: mm
+    jaw_arm:
+      value: 100.0
+      unit: mm
+    friction:
+      value: 0.25
+      unit: '1'
+    clamps:
+      value: 2.0
+      unit: '1'
+    efficiency:
+      value: 0.9
+      unit: '1'
+    spring_rate:
+      value: 0.2
+      unit: kN/mm
+    jaw_wear:
+      value: 3.0
+      unit: mm
+    storm_force:
+      value: 160.0
+      unit: kN
+    safety:
+      value: 1.1
+      unit: '1'
+    jaw_area:
+      value: 60.0
+      unit: cm**2
+    lever_modulus:
+      value: 220.0
+      unit: cm**3
+  expect:
+    warnings:
+    - does_not_hold
+    results:
+      left_spring:
+        value: 37.0
+        unit: kN
+        rel_tol: 1.0e-06
+      jaw_force:
+        value: 166.5
+        unit: kN
+        rel_tol: 1.0e-06
+      clamp_hold:
+        value: 83.25
+        unit: kN
+        rel_tol: 1.0e-06
+      total_hold:
+        value: 166.5
+        unit: kN
+        rel_tol: 1.0e-06
+      pin_load:
+        value: 203.5
+        unit: kN
+        rel_tol: 1.0e-06
+      lever_moment:
+        value: 18.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      holding_safety:
+        value: 1.040625
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_spring_force:
+        value: 42.1111111
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_jaw_force:
+        value: 176.0
+        unit: kN
+        rel_tol: 1.0e-06
+      jaw_pressure:
+        value: 27.75
+        unit: MPa
+        rel_tol: 1.0e-06
+      lever_stress:
+        value: 84.0909091
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-7103-V2
+  title: New jaws, stronger spring
+  kind: cross_check
+  source: Balance of the lever as linear equations, and needed forces by a root search, in the script of this page.
+  inputs:
+    spring_force:
+      value: 60.0
+      unit: kN
+    spring_arm:
+      value: 500.0
+      unit: mm
+    jaw_arm:
+      value: 100.0
+      unit: mm
+    friction:
+      value: 0.25
+      unit: '1'
+    clamps:
+      value: 2.0
+      unit: '1'
+    storm_force:
+      value: 200.0
+      unit: kN
+    safety:
+      value: 1.25
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      left_spring:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-06
+      jaw_force:
+        value: 300.0
+        unit: kN
+        rel_tol: 1.0e-06
+      clamp_hold:
+        value: 150.0
+        unit: kN
+        rel_tol: 1.0e-06
+      total_hold:
+        value: 300.0
+        unit: kN
+        rel_tol: 1.0e-06
+      pin_load:
+        value: 360.0
+        unit: kN
+        rel_tol: 1.0e-06
+      lever_moment:
+        value: 30.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      holding_safety:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_spring_force:
+        value: 50.0
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_jaw_force:
+        value: 250.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-7103-V3
+  title: Short lever holds too little
+  kind: cross_check
+  source: Balance of the lever as linear equations, and needed forces by a root search, in the script of this page.
+  inputs:
+    spring_force:
+      value: 40.0
+      unit: kN
+    spring_arm:
+      value: 250.0
+      unit: mm
+    jaw_arm:
+      value: 100.0
+      unit: mm
+    friction:
+      value: 0.25
+      unit: '1'
+    clamps:
+      value: 2.0
+      unit: '1'
+    storm_force:
+      value: 160.0
+      unit: kN
+  expect:
+    warnings:
+    - does_not_hold
+    results:
+      left_spring:
+        value: 40.0
+        unit: kN
+        rel_tol: 1.0e-06
+      jaw_force:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-06
+      clamp_hold:
+        value: 50.0
+        unit: kN
+        rel_tol: 1.0e-06
+      total_hold:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-06
+      pin_load:
+        value: 140.0
+        unit: kN
+        rel_tol: 1.0e-06
+      lever_moment:
+        value: 10.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      holding_safety:
+        value: 0.625
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_spring_force:
+        value: 64.0
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_jaw_force:
+        value: 160.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-7103-B1
+  title: Spring just empty
+  kind: boundary
+  source: c·e·a/b = S_0, so nothing is left.
+  inputs:
+    spring_force:
+      value: 40.0
+      unit: kN
+    spring_arm:
+      value: 500.0
+      unit: mm
+    jaw_arm:
+      value: 100.0
+      unit: mm
+    friction:
+      value: 0.25
+      unit: '1'
+    clamps:
+      value: 2.0
+      unit: '1'
+    spring_rate:
+      value: 2.0
+      unit: kN/mm
+    jaw_wear:
+      value: 4.0
+      unit: mm
+  expect:
+    warnings:
+    - spring_empty
+    results:
+      left_spring:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      total_hold:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+- id: K-7103-R1
+  title: Friction above 1
+  kind: reject
+  source: Steel on steel does not reach this value.
+  inputs:
+    spring_force:
+      value: 40.0
+      unit: kN
+    spring_arm:
+      value: 500.0
+      unit: mm
+    jaw_arm:
+      value: 100.0
+      unit: mm
+    friction:
+      value: 1.4
+      unit: '1'
+    clamps:
+      value: 2.0
+      unit: '1'
+  expect_error: out_of_scope
+- id: K-7103-R2
+  title: One and a half clamps
+  kind: reject
+  source: Clamps are counted in whole numbers.
+  inputs:
+    spring_force:
+      value: 40.0
+      unit: kN
+    spring_arm:
+      value: 500.0
+      unit: mm
+    jaw_arm:
+      value: 100.0
+      unit: mm
+    friction:
+      value: 0.25
+      unit: '1'
+    clamps:
+      value: 1.5
+      unit: '1'
+  expect_error: out_of_scope
