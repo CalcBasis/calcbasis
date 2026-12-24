@@ -3463,10 +3463,10 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/V-1016`](#mechanicalv-1016) | Dimensions of DIN dished heads (Klöpper and Korbbogen) | `open` | available | 1.0.0 | 5 |
 | [`mechanical/V-1017`](#mechanicalv-1017) | Vessel empty, operating and test weight with centres of gravity | `open` | available | 1.0.0 | 4 |
 | [`mechanical/V-1018`](#mechanicalv-1018) | Mass of insulation, cladding, platforms and ladders | `open` | available | 1.0.0 | 4 |
-| [`mechanical/V-1019`](#mechanicalv-1019) | Shell fabrication tolerances: misalignment, peaking and out-of-roundness (GB/T 150.4) | `open` | available | 1.0.0 | 5 |
+| [`mechanical/V-1019`](#mechanicalv-1019) | Shell fabrication tolerances: misalignment, peaking and out-of-roundness (GB/T 150.4) | `open` | available | 2.0.0 | 6 |
 | [`mechanical/V-1020`](#mechanicalv-1020) | Cold forming strain and heat treatment threshold (UCS-79) | `open` | available | 1.0.0 | 8 |
-| [`mechanical/V-1021`](#mechanicalv-1021) | Post-weld heat treatment requirement (GB/T 150.4) | `open` | available | 1.0.0 | 7 |
-| [`mechanical/V-1022`](#mechanicalv-1022) | Extent of radiographic or ultrasonic examination of butt joints (GB/T 150.4) | `open` | available | 1.0.0 | 6 |
+| [`mechanical/V-1021`](#mechanicalv-1021) | Post-weld heat treatment requirement (GB/T 150.4) | `open` | available | 2.0.0 | 10 |
+| [`mechanical/V-1022`](#mechanicalv-1022) | Extent of radiographic or ultrasonic examination of butt joints (GB/T 150.4) | `open` | available | 2.0.0 | 8 |
 | [`mechanical/V-1102`](#mechanicalv-1102) | Allowable stress from strength criteria (ASME II-D Appendix 1) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/V-1103`](#mechanicalv-1103) | Allowable stress on the ASME VIII-2 basis (tensile over 2.4) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/V-1107`](#mechanicalv-1107) | Nominal design stress by the European rules (PED Annex I, EN 13445-3) | `open` | available | 1.0.0 | 6 |
@@ -3501,7 +3501,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/V-2010`](#mechanicalv-2010) | Shell thickness by six pressure vessel codes compared | `open` | available | 1.0.0 | 7 |
 | [`mechanical/V-2011`](#mechanicalv-2011) | Cylinder longitudinal stress under pressure, axial force and bending | `open` | available | 1.0.0 | 4 |
 | [`mechanical/V-2012`](#mechanicalv-2012) | Pipe as shell or nozzle neck: nominal wall with mill under-tolerance | `open` | available | 1.0.0 | 5 |
-| [`mechanical/V-2013`](#mechanicalv-2013) | Taper length at a butt joint between unequal thicknesses | `open` | available | 1.0.0 | 6 |
+| [`mechanical/V-2013`](#mechanicalv-2013) | Taper length at a butt joint between unequal thicknesses | `open` | available | 1.1.0 | 6 |
 | [`mechanical/V-2014`](#mechanicalv-2014) | Edge bending and discontinuity stress at a shell junction | `open` | available | 1.0.0 | 7 |
 | [`mechanical/V-2015`](#mechanicalv-2015) | Radial growth and volume increase of a shell under pressure | `open` | available | 1.1.0 | 6 |
 | [`mechanical/V-2016`](#mechanicalv-2016) | Thermal stress from a temperature difference through the wall | `open` | available | 1.0.0 | 5 |
@@ -220941,9 +220941,9 @@ Related: `mechanical/V-1017`, `mechanical/V-1015`, `mechanical/V-1011`, `mechani
 
 **Shell fabrication tolerances: misalignment, peaking and out-of-roundness (GB/T 150.4)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 2.0.0 · verified by test cases, open to community checking
 
-Limits of GB/T 150.4 for a welded shell: offset at category A and B joints, peaking at longitudinal joints, difference between largest and smallest inside diameter (also near an opening) and straightness, with a check of measured values.
+Limits of GB/T 150.4 for a welded shell: offset at category A and B joints, peaking at welded joints, difference between largest and smallest inside diameter (also near an opening) and straightness, with a check of measured values.
 
 When to use: Use this in fabrication or inspection of a GB/T 150 vessel to get the allowed joint offset, peaking, difference of diameters and straightness for a shell course, and to check measured values against them.
 
@@ -220952,9 +220952,9 @@ When to use: Use this in fabrication or inspection of a GB/T 150 vessel to get t
 | Name | Unit | Required | Limits | Description |
 | --- | --- | --- | --- | --- |
 | `plate_thickness` | mm | yes | > 0 | Thickness of the plate at the joint (the thinner one if they differ). |
-| `joint_category` | — | yes | one of: `A`, `B` | Joint category: A (longitudinal) or B (circumferential). |
+| `joint_category` | — | yes | one of: `A`, `B` | Joint category: A (longitudinal) or B (circumferential). Choose B for the joint between a hemispherical head and the shell and for butt-welded inset nozzles. |
 | `inside_diameter` | mm | yes | > 0 | Inside diameter of the shell at the section. |
-| `construction` | — | yes | one of: `welded`, `forged_welded` | Rolled and welded shell, or forged-and-welded vessel. |
+| `cladding_thickness` | mm | no | > 0 | Thickness of the cladding, for clad plate only (optional). |
 | `opening_diameter` | mm | no | > 0 | Diameter of a nearby opening (optional). |
 | `distance_to_opening` | mm | no | ≥ 0 | Distance from the checked section to the centre of that opening. |
 | `shell_length` | mm | no | > 0 | Length of the shell, for the straightness limit (optional). |
@@ -220968,7 +220968,7 @@ When to use: Use this in fabrication or inspection of a GB/T 150 vessel to get t
 | Name | Unit | Description |
 | --- | --- | --- |
 | `misalignment_limit` | mm | Largest offset at the joint. |
-| `peaking_limit` | mm | Largest peaking at a longitudinal joint. |
+| `peaking_limit` | mm | Largest peaking at a longitudinal or circumferential joint. |
 | `roundness_limit` | mm | Largest difference of inside diameters at one section. |
 | `straightness_limit` | mm | Straightness tolerance of the shell. |
 | `template_chord` | mm | Chord of the template for the peaking check. |
@@ -220977,8 +220977,9 @@ When to use: Use this in fabrication or inspection of a GB/T 150 vessel to get t
 
 - `A joints: b ≤ δ_s/4 (δ_s ≤ 12), 3 mm (12 < δ_s ≤ 50), min(δ_s/16, 10 mm) (δ_s > 50)`
 - `B joints: b ≤ δ_s/4 (δ_s ≤ 20), 5 mm (20 < δ_s ≤ 40), δ_s/8 (40 < δ_s ≤ 50), min(δ_s/8, 20 mm) (δ_s > 50)`
+- `Clad plate: also b ≤ min(δ_c/2, 2 mm)`
 - `E ≤ min(δ_s/10 + 2 mm, 5 mm), template chord max(D_i/6, 300 mm)`
-- `e ≤ min(1 %·D_i (0.1 % forged-welded) + 2 %·d within one opening diameter, 25 mm)`
+- `e ≤ min(1 %·D_i + 2 %·d within one opening diameter, 25 mm)`
 - `ΔL ≤ L/1000; vertical shells over 30 m: 0.5·L/1000 + 15 mm`
 
 **Assumptions**
@@ -220987,19 +220988,20 @@ When to use: Use this in fabrication or inspection of a GB/T 150 vessel to get t
 
 **Limitations**
 
-- Out-of-roundness of vessels under external pressure follows a chart of the standard and is not covered; nor are clad plates, whose offset is limited by the cladding.
-- GB/T 150.4 only; ASME and EN fabrication tolerances are not included.
+- Out-of-roundness of vessels under external pressure follows a chart of the standard and is not covered.
+- GB/T 150.4-2024 only; ASME and EN fabrication tolerances are not included.
 
 **Methods and sources**
 
-- GB 150.4-2011 压力容器 第4部分：制造、检验和验收, 6.5 壳体. Status: method_cited. Clauses 6.5.1 (misalignment of category A and B joints, Table 1), 6.5.2 (peaking), 6.5.4 (straightness) and 6.5.10 (difference of diameters) were read in the public copy of the standard at law.resource.org, which is the draft submitted for approval. The text extraction gives the five values of Table 1 but not their cells; they are assigned by the thickness ranges so that the limits join without a step at 12, 20, 40 and 50 mm, which is the only arrangement that does. Out-of-roundness of vessels under external pressure (6.5.11) is read from a chart and is not included. The ASME (UG-80, UW-33) and EN 13445-4 tolerances were not read and are not included.
+- GB/T 150.4-2024 压力容器 第4部分：制造、检验和验收, 6.5 圆筒与壳体. Status: method_cited. Clauses 6.5.1 (misalignment of category A and B joints, Table 1, and of clad plates), 6.5.2 (peaking), 6.5.4 (straightness) and 6.5.10 (difference of diameters) were read on 2026-12-24 in the official online reading copy at openstd.samr.gov.cn. The separate, tighter limits that the 2011 edition had for forged-and-welded vessels are not in this edition. Out-of-roundness of vessels under external pressure (6.5.11) is read from a chart and is not included. The ASME (UG-80, UW-33) and EN 13445-4 tolerances were not read and are not included.
 
-**Verification**: 5 cases (1 boundary, 1 hand_calculation, 2 published, 1 reject), in [`validation/mechanical/V-1019.yaml`](validation/mechanical/V-1019.yaml).
+**Verification**: 6 cases (1 boundary, 1 hand_calculation, 3 published, 1 reject), in [`validation/mechanical/V-1019.yaml`](validation/mechanical/V-1019.yaml).
 
 Related: `mechanical/V-2013`, `mechanical/V-1005`, `mechanical/V-2007`
 
 **History**
 
+- 2026-12-24 · 2.0.0 · change · The limits follow clause 6.5 of GB/T 150.4-2024 instead of the 2011 edition. The choice between a welded and a forged-and-welded vessel is gone, and the offset of clad plate can now be checked. ([#571](https://github.com/CalcBasis/calcbasis/pull/571))
 - 2026-12-17 · 1.0.0 · added · First release. ([#240](https://github.com/CalcBasis/calcbasis/pull/240))
 
 ## mechanical/V-1020
@@ -221063,7 +221065,7 @@ Related: `mechanical/V-1015`, `mechanical/V-2212`, `mechanical/V-1004`
 
 **Post-weld heat treatment requirement (GB/T 150.4)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 2.0.0 · verified by test cases, open to community checking
 
 Tells whether GB/T 150.4 requires post-weld heat treatment of a vessel joint, from the steel group, the joint thickness, preheat, design temperature, stress corrosion and the toxicity of the medium, and gives the thickness limit that applies.
 
@@ -221073,12 +221075,12 @@ When to use: Use this to decide whether a welded joint of a GB/T 150 vessel must
 
 | Name | Unit | Required | Limits | Description |
 | --- | --- | --- | --- | --- |
-| `steel_group` | — | yes | one of: `carbon_q345r_q370r`, `07mnmovr_07mnnivdr_12mnnivr`, `16mndr`, `20mnmod`, `15mnnidr_09mnnidr`, `18mnmonbr_13mnnimor_20mnmo`, `chromium_molybdenum`, `s11306_s11348`, `08ni3dr`, `austenitic_or_duplex_stainless` | Steel group of the joint (the more demanding one for dissimilar steels). |
-| `joint_thickness` | mm | yes | > 0 | Thickness of the welded joint. |
+| `steel_group` | — | yes | one of: `carbon_q345r_q370r_q420r`, `q490r_12mnnivr_08mnnimovd_10ni3movd`, `16mndr`, `20mnmod`, `09mnnidr_15mnninbdr`, `20mnmo_13mnnimor_18mnmonbr`, `chromium_molybdenum`, `08ni3dr`, `ferritic_s11306_s11348_s11972`, `austenitic_or_duplex_stainless` | Steel group of the joint (the more demanding one for dissimilar steels). |
+| `joint_thickness` | mm | yes | > 0 | Post-weld heat treatment thickness of the joint: the plate thickness for a full-penetration butt joint of equal plates, the thinner one for unequal plates, the throat for a fillet weld, the base plate only for clad plate; clause 8.4.2 has the other joint types. |
 | `preheat` | — | yes | one of: `below_100_degC`, `100_degC_or_more` | Preheat before welding. |
 | `toxicity` | — | yes | one of: `extreme`, `high`, `moderate`, `mild_or_none` | Toxicity class of the medium. |
-| `stress_corrosion` | — | yes | one of: `stress_corrosion_noted`, `none_noted` | Whether the drawing notes stress corrosion. |
-| `design_temperature` | degC | no | ≥ -196, ≤ 700 | Design temperature (needed for 20MnMoD and the 15MnNiDR / 09MnNiDR group). |
+| `stress_corrosion` | — | yes | one of: `stress_corrosion_noted`, `none_noted` | Whether the design documents note stress corrosion. |
+| `design_temperature` | degC | no | ≥ -196, ≤ 700 | Design temperature (needed for 20MnMoD and the 09MnNiDR / 15MnNiNbDR group). |
 
 **Outputs**
 
@@ -221089,34 +221091,36 @@ When to use: Use this to decide whether a welded joint of a GB/T 150 vessel must
 
 **Formulas**
 
-- `PWHT required if δ > δ_lim(steel, preheat, T), or stress corrosion, or toxic medium in carbon or low-alloy steel`
+- `PWHT required if δ_PWHT > δ_lim(steel, preheat, T), or stress corrosion, or extremely toxic medium in non-alloy or low-alloy steel`
 
 **Assumptions**
 
-- The joint thickness is taken as the standard defines it for the joint type.
+- The joint thickness is taken as clause 8.4.2 defines it for the joint type.
 
 **Limitations**
 
-- Heat treatment after cold forming, holding temperatures and times are not covered.
-- GB/T 150.4-2011 only; ASME UCS-56 and EN 13445-4 are not included.
+- Heat treatment after forming, holding temperatures and times are not covered.
+- A weld must be heat treated without causing reheat cracks; other standards or the design documents may ask for heat treatment where this rule does not.
+- GB/T 150.4-2024 only; ASME UCS-56 and EN 13445-4 are not included.
 
 **Methods and sources**
 
-- GB 150.4-2011 压力容器 第4部分：制造、检验和验收, 8.2 焊后热处理. Status: method_cited. Clause 8.2.2 and its table of joint thicknesses were read in the public copy of the standard at law.resource.org (the draft submitted for approval) and are restated here by steel group in this project's own wording: post-weld heat treatment is required above the listed joint thickness, where the drawing notes stress corrosion, and for carbon and low-alloy steel vessels holding media of extreme or high toxicity. For austenitic and duplex stainless steels the standard leaves it to the design documents. The 2024 edition, ASME UCS-56 and EN 13445-4 clause 10 were not read and are not included.
+- GB/T 150.4-2024 压力容器 第4部分：制造、检验和验收, 8.4 焊后热处理. Status: method_cited. Clauses 8.4.2 to 8.4.6 and Table 4 were read on 2026-12-24 in the official online reading copy at openstd.samr.gov.cn and are restated here by steel group in this project's own wording: post-weld heat treatment is required above the listed thickness, where the design documents note stress corrosion, and for non-alloy and low-alloy steel vessels holding media of extreme toxicity. Austenitic and duplex stainless steels need none unless the design documents ask for it. ASME UCS-56 and EN 13445-4 clause 10 were not read and are not included.
 
-**Verification**: 7 cases (1 boundary, 2 hand_calculation, 3 published, 1 reject), in [`validation/mechanical/V-1021.yaml`](validation/mechanical/V-1021.yaml).
+**Verification**: 10 cases (1 boundary, 4 hand_calculation, 4 published, 1 reject), in [`validation/mechanical/V-1021.yaml`](validation/mechanical/V-1021.yaml).
 
 Related: `mechanical/V-1022`, `mechanical/V-1019`, `mechanical/V-1005`
 
 **History**
 
+- 2026-12-24 · 2.0.0 · change · The rule follows clause 8.4 and Table 4 of GB/T 150.4-2024 instead of 8.2.2 of the 2011 edition, with the steel groups of the new table. ([#571](https://github.com/CalcBasis/calcbasis/pull/571))
 - 2026-12-17 · 1.0.0 · added · First release. ([#240](https://github.com/CalcBasis/calcbasis/pull/240))
 
 ## mechanical/V-1022
 
 **Extent of radiographic or ultrasonic examination of butt joints (GB/T 150.4)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 2.0.0 · verified by test cases, open to community checking
 
 Tells whether GB/T 150.4 requires all or part of the category A and B joints of a vessel to be examined by radiography or ultrasonics, the minimum fraction for spot examination, and the acceptance level that goes with it.
 
@@ -221130,11 +221134,12 @@ When to use: Use this to decide between full and spot radiographic or ultrasonic
 | `design_pressure` | MPa | yes | > 0 | Design pressure. |
 | `pressure_test` | — | yes | one of: `hydraulic`, `pneumatic_or_combined` | Kind of pressure test. |
 | `joint_coefficient` | — | yes | > 0, ≤ 1 | Welded joint coefficient used in design (1.0 or 0.85 for double-welded butt joints). No default. |
-| `internal_inspection` | — | yes | one of: `possible`, `not_possible` | Whether the vessel can be inspected inside once in service. |
+| `design_documents` | — | yes | one of: `full_examination_specified`, `not_specified` | Whether the design documents specify full examination, for instance because the vessel cannot be inspected inside once in service. |
+| `welding` | — | yes | one of: `flux_cored_wire`, `other` | Welding with flux-cored wire or another way. |
 | `toxicity` | — | yes | one of: `extreme`, `high`, `moderate`, `mild_or_none` | Toxicity class of the medium. |
 | `service` | — | yes | one of: `low_temperature_vessel`, `not_low_temperature` | Low-temperature vessel or not. |
 | `design_temperature` | degC | yes | ≥ -196, ≤ 700 | Design temperature. |
-| `steel_group` | — | yes | one of: `carbon_q345r_q370r_austenitic`, `18mnmonbr_13mnnimor_12mnnivr`, `15crmor_14cr1mor_08ni3dr_duplex`, `ferritic_stainless_or_other_crmo`, `low_alloy_rm_540_or_more`, `other` | Steel group of the joints. |
+| `steel_group` | — | yes | one of: `carbon_q345r_q370r_austenitic`, `15crmor_14cr1mor_duplex`, `ferritic_stainless_or_other_crmo`, `low_alloy_rm_over_540`, `other` | Steel group of the joints, with matching forgings. A low-alloy steel whose specified minimum tensile strength is above 540 MPa goes in low_alloy_rm_over_540. |
 | `joint_thickness` | mm | yes | > 0 | Thickness of the welded joint. |
 
 **Outputs**
@@ -221144,12 +221149,15 @@ When to use: Use this to decide between full and spot radiographic or ultrasonic
 | `examination_extent` | — | Fraction of each A and B joint to examine. |
 | `full_examination` | — | 1 if all of every joint is examined, 0 for spot examination. |
 | `minimum_length` | mm | Shortest length examined on each joint (spot examination). |
-| `radiographic_level` | — | Acceptance level for radiography (2 = II, 3 = III). |
-| `ultrasonic_level` | — | Acceptance level for pulse-echo ultrasonics (1 = I, 2 = II). |
+| `radiographic_level` | — | Acceptance level for radiography: RT, DR and CR (2 = II, 3 = III). |
+| `ultrasonic_level` | — | Acceptance level for pulse-echo and phased-array ultrasonics (1 = I, 2 = II). |
+| `tofd_level` | — | Acceptance level for time-of-flight diffraction (2 = II). |
+| `second_method_extent` | — | Fraction of each joint to examine again with a different method (0 if none). |
 
 **Formulas**
 
 - `x_NDT = 1 if any condition of 10.3.1 holds; otherwise 0.2 (0.5 for low-temperature vessels), at least 250 mm per joint`
+- `x_2 = 0.2 for low-alloy steel with R_m > 540 MPa and δ > 20 mm; otherwise 0`
 
 **Assumptions**
 
@@ -221157,19 +221165,21 @@ When to use: Use this to decide between full and spot radiographic or ultrasonic
 
 **Limitations**
 
-- Joints that are always examined in full (seams of formed heads, joints covered by pads, crossings and others) and surface examination are not listed here.
-- GB/T 150.4-2011 only; ASME UW-11 and EN 13445-5 are not included.
+- Joints that are always examined in full (seams of formed heads, joints covered by pads, crossings and others), nozzle joints and surface examination are not listed here.
+- Pulse-echo ultrasonics without a record needs a further spot examination of 20 % by another method (10.1.3), and panoramic gamma radiography one of 50 % (10.5.3); these are not in the result.
+- GB/T 150.4-2024 only; ASME UW-11 and EN 13445-5 are not included.
 
 **Methods and sources**
 
-- GB 150.4-2011 压力容器 第4部分：制造、检验和验收, 10.3 无损检测的实施范围, 10.6 合格级别. Status: method_cited. Clauses 10.3.1 (conditions for examining all of every category A and B joint), 10.3.2 (spot examination: at least 20 % of each joint, 50 % for low-temperature vessels, never less than 250 mm) and the acceptance levels of 10.6 were read in the public copy of the standard at law.resource.org (the draft submitted for approval) and are restated in this project's own wording. Places that are always examined in full, surface examination and the 2024 edition are not covered. ASME UW-11 and EN 13445-5 were not read and are not included.
+- GB/T 150.4-2024 压力容器 第4部分：制造、检验和验收, 10.3 射线和超声检测, 10.5 组合检测, 10.7 无损检测的技术要求. Status: method_cited. Clauses 10.3.1 (conditions for examining all of every category A and B joint), 10.3.2 (spot examination: at least 20 % of each joint, 50 % for low-temperature vessels, never less than 250 mm), 10.5.2 (second method for high-strength steel) and Table 5 (acceptance levels) were read on 2026-12-24 in the official online reading copy at openstd.samr.gov.cn and are restated in this project's own wording. ASME UW-11 and EN 13445-5 were not read and are not included.
 
-**Verification**: 6 cases (1 boundary, 1 hand_calculation, 3 published, 1 reject), in [`validation/mechanical/V-1022.yaml`](validation/mechanical/V-1022.yaml).
+**Verification**: 8 cases (1 boundary, 1 hand_calculation, 5 published, 1 reject), in [`validation/mechanical/V-1022.yaml`](validation/mechanical/V-1022.yaml).
 
 Related: `mechanical/V-1005`, `mechanical/V-1021`, `mechanical/V-1019`
 
 **History**
 
+- 2026-12-24 · 2.0.0 · change · The conditions follow clause 10.3 and Table 5 of GB/T 150.4-2024 instead of the 2011 edition. Welding with flux-cored wire is a new condition, and the second method for high-strength steel and the level for time-of-flight diffraction are now given. ([#571](https://github.com/CalcBasis/calcbasis/pull/571))
 - 2026-12-17 · 1.0.0 · added · First release. ([#240](https://github.com/CalcBasis/calcbasis/pull/240))
 
 ## mechanical/V-1102
@@ -223107,7 +223117,7 @@ Related: `mechanical/V-2002`, `mechanical/V-1003`, `mechanical/P-102`, `mechanic
 
 **Taper length at a butt joint between unequal thicknesses**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 Whether a butt joint between two sections of different thickness needs a tapered transition under ASME VIII-1 or GB/T 150.4, and the minimum length of the taper for the offset on each side.
 
@@ -223150,7 +223160,7 @@ When to use: Use this where a thicker head or shell course is butt welded to a t
 
 **Methods and sources**
 
-- ASME Boiler and Pressure Vessel Code, Section VIII Division 1, UW-9(c); GB/T 150.4-2011, 6.5.3 and Figure 7. Status: method_cited. GB/T 150.4-2011 6.5.3 was read in a public copy: for a thinner plate up to 10 mm a taper is needed when the thickness difference exceeds 3 mm; above 10 mm, when it exceeds 30 % of the thinner plate or 5 mm; the taper length on each side is at least three times the offset on that side (the figure's formula was only partly legible in the copy). UW-9(c) is restated from memory, except that the threshold was found on 2026-12-22 quoted in an Eng-Tips thread: a taper of at least 3 to 1 where the sections differ by more than one quarter of the thinner one or 3.2 mm (1/8 in), whichever is less. The current editions were not read.
+- ASME Boiler and Pressure Vessel Code, Section VIII Division 1, UW-9(c); GB/T 150.4-2024, 6.5.3 and Figure 7. Status: method_cited. GB/T 150.4-2024 6.5.3 and Figure 7 were read on 2026-12-24 in the official online reading copy at openstd.samr.gov.cn: for a thinner plate up to 10 mm a taper is needed when the thickness difference exceeds 3 mm; above 10 mm, when it exceeds 30 % of the thinner plate or 5 mm; the taper length on each side is at least three times the offset on that side, and the tapered part must still meet the design strength. UW-9(c) is restated from memory, except that the threshold was found on 2026-12-22 quoted in an Eng-Tips thread: a taper of at least 3 to 1 where the sections differ by more than one quarter of the thinner one or 3.2 mm (1/8 in), whichever is less. The current edition of the ASME code was not read.
 
 **Verification**: 6 cases (1 boundary, 4 hand_calculation, 1 reject), in [`validation/mechanical/V-2013.yaml`](validation/mechanical/V-2013.yaml).
 
@@ -223158,6 +223168,7 @@ Related: `mechanical/V-2002`, `mechanical/V-1003`, `mechanical/V-2014`
 
 **History**
 
+- 2026-12-24 · 1.1.0 · change · The GB/T 150.4 rule cites clause 6.5.3 of the 2024 edition instead of the 2011 edition. ([#571](https://github.com/CalcBasis/calcbasis/pull/571))
 - 2026-12-17 · 1.0.0 · added · First release. ([#225](https://github.com/CalcBasis/calcbasis/pull/225))
 
 ## mechanical/V-2014
