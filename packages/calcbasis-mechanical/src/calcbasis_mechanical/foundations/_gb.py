@@ -230,6 +230,30 @@ jgj403 = _read(
     2017,
     _LIBRARY + "b372068950.html",
 )
+jgj327 = _read(
+    "JGJ/T 327-2014, Technical specification for strength composite piles",
+    _MOHURD,
+    2014,
+    _LIBRARY + "1acecab8a8.html",
+)
+jgj330 = _read(
+    "JGJ/T 330-2014, Technical specification for pile foundation of pipe pile embedded in cement soil",
+    _MOHURD,
+    2014,
+    _LIBRARY + "3dac065fc0.html",
+)
+jgj135 = _read(
+    "JGJ/T 135-2018, Technical standard for ram-compacted piles with bearing base",
+    _MOHURD,
+    2018,
+    _LIBRARY + "5c8cbbc809.html",
+)
+is2974_5 = _read(
+    "IS 2974 (Part 5):1987, Code of practice for design and construction of machine foundations, Part 5, Foundations for impact machines other than hammers",
+    "Bureau of Indian Standards",
+    1987,
+    "https://law.resource.org/pub/in/bis/S03/is.2974.5.1987.pdf",
+)
 statics = Source(
     title="Own derivation from statics",
     publisher="CalcBasis",
