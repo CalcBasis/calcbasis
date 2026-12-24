@@ -20,8 +20,11 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/D-2204` 1.0.0 · added · First release.
 - `mechanical/D-2205` 1.0.0 · added · First release.
 - `mechanical/D-2302` 1.0.0 · added · First release.
+- `mechanical/D-4502` 1.0.0 · added · First release.
 - `mechanical/D-5104` 1.0.0 · added · First release.
+- `mechanical/D-5109` 1.0.0 · added · First release.
 - `mechanical/D-6003` 1.0.0 · added · First release.
+- `mechanical/D-6102` 1.0.0 · added · First release.
 
 ## 2026-12-23
 
