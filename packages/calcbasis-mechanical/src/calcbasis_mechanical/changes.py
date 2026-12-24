@@ -668,6 +668,17 @@ CATALOG_CHANGES = {
     ],
     "mechanical/A-6203": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 554},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-24",
+            "kind": "correction",
+            "summary": "The numbers of rivets and shear planes must be whole numbers within their limits.",
+            "reason": "Both inputs were declared with a kind that the engine does not know, so it skipped their checks.",
+            "effect_on_results": "Fractions, more than 2 shear planes or more than 1000 rivets were accepted and gave "
+            "a load; they are refused now. Results for valid input are unchanged.",
+            "erratum": "E-0018",
+            "pr": 564,
+        },
     ],
     "mechanical/A-6208": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 554},
