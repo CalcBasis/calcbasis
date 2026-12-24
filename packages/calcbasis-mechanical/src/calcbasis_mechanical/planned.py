@@ -5795,7 +5795,7 @@ _PLANNED = (
         summary=(
             "Bending, shear, lateral buckling and deflection of a simply supported extruded aluminium I-beam or box by GB 50429-2007, from the dimensions and the load, with the effective section for local buckling."
         ),
-        methods=("GB 50429-2007 chapter 6",),
+        methods=("GB 50429-2007 clauses 5.4, 6.1 and 6.2",),
         keywords=("aluminium beam design GB 50429", "aluminum beam complete check China", "aluminium I-beam strength stability deflection", "铝合金梁 成套校核", "铝合金梁 强度 稳定 挠度 国标", "GB 50429 铝合金简支梁 计算",),
         related=("mechanical/A-1403", "mechanical/A-3002", "mechanical/A-3003", "mechanical/A-1101",),
     ),
@@ -5819,7 +5819,7 @@ _PLANNED = (
         summary=(
             "Strength and stability of an extruded aluminium I-section or box under compression and bending about both axes by GB 50429-2007, from the dimensions, with the effective section for local buckling."
         ),
-        methods=("GB 50429-2007 chapter 9",),
+        methods=("GB 50429-2007 clauses 5.4, 7.2 and 8.1 to 8.2",),
         keywords=("aluminium beam-column design GB 50429", "aluminum column with bending effective section", "aluminium profile compression bending complete check", "铝合金压弯构件 成套校核", "国标 铝合金柱 压弯 有效截面", "铝型材立柱 压弯 按尺寸计算",),
         related=("mechanical/A-1403", "mechanical/G-7407", "mechanical/A-4004", "mechanical/A-1101",),
     ),
