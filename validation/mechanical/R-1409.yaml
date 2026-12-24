@@ -1,0 +1,295 @@
+calculation: mechanical/R-1409
+cases:
+- id: R-1409-V1
+  title: Floor beam of 6 m
+  kind: hand_calculation
+  source: 'GB/T 50010, Table 5.2.4: 6000/3 = 2000; 250 + 3350 = 3600; h''_f/h_0 = 0.179, so the slab sets no limit.'
+  inputs:
+    span:
+      value: 6.0
+      unit: m
+    web_width:
+      value: 250.0
+      unit: mm
+    slab_thickness:
+      value: 100.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    clear_distance:
+      value: 3350.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      flange_width:
+        value: 2000.0
+        unit: mm
+        rel_tol: 1.0e-06
+      by_span:
+        value: 2000.0
+        unit: mm
+        rel_tol: 1.0e-06
+      by_distance:
+        value: 3600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      overhang:
+        value: 875.0
+        unit: mm
+        rel_tol: 1.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      thickness_ratio:
+        value: 0.178571429
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-1409-V2
+  title: Edge beam with a thin slab
+  kind: hand_calculation
+  source: 'GB/T 50010, Table 5.2.4, inverted L: 7200/6 = 1200; 300 + 2700/2 = 1650; 300 + 5·60 = 600.'
+  inputs:
+    span:
+      value: 7.2
+      unit: m
+    web_width:
+      value: 300.0
+      unit: mm
+    slab_thickness:
+      value: 60.0
+      unit: mm
+    effective_depth:
+      value: 740.0
+      unit: mm
+    clear_distance:
+      value: 2700.0
+      unit: mm
+    section: inverted_L
+  expect:
+    results:
+      flange_width:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      by_span:
+        value: 1200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      by_distance:
+        value: 1650.0
+        unit: mm
+        rel_tol: 1.0e-06
+      by_thickness:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      overhang:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      governing:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-1409-V3
+  title: Separate T-beam
+  kind: hand_calculation
+  source: 'GB/T 50010, Table 5.2.4: 200 + 12·80 = 1160 below 9000/3.'
+  inputs:
+    span:
+      value: 9.0
+      unit: m
+    web_width:
+      value: 200.0
+      unit: mm
+    slab_thickness:
+      value: 80.0
+      unit: mm
+    effective_depth:
+      value: 640.0
+      unit: mm
+    beam: separate
+  expect:
+    results:
+      flange_width:
+        value: 1160.0
+        unit: mm
+        rel_tol: 1.0e-06
+      by_span:
+        value: 3000.0
+        unit: mm
+        rel_tol: 1.0e-06
+      governing:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-1409-V4
+  title: Ribs close together
+  kind: hand_calculation
+  source: 'GB/T 50010, Table 5.2.4: 120 + 580 = 700.'
+  inputs:
+    span:
+      value: 5.4
+      unit: m
+    web_width:
+      value: 120.0
+      unit: mm
+    slab_thickness:
+      value: 50.0
+      unit: mm
+    effective_depth:
+      value: 360.0
+      unit: mm
+    clear_distance:
+      value: 580.0
+      unit: mm
+  expect:
+    results:
+      flange_width:
+        value: 700.0
+        unit: mm
+        rel_tol: 1.0e-06
+      overhang:
+        value: 290.0
+        unit: mm
+        rel_tol: 1.0e-06
+      governing:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-1409-B1
+  title: Slab of a tenth of the effective depth
+  kind: boundary
+  source: h'_f/h_0 = 0.1 is the first ratio without a limit from the slab.
+  inputs:
+    span:
+      value: 12.0
+      unit: m
+    web_width:
+      value: 250.0
+      unit: mm
+    slab_thickness:
+      value: 80.0
+      unit: mm
+    effective_depth:
+      value: 800.0
+      unit: mm
+    clear_distance:
+      value: 4000.0
+      unit: mm
+  expect:
+    results:
+      flange_width:
+        value: 4000.0
+        unit: mm
+        rel_tol: 1.0e-06
+      thickness_ratio:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-1409-B2
+  title: Separate beam with a very thin flange
+  kind: boundary
+  source: h'_f/h_0 = 0.04 is below 0.05, so only the web counts.
+  inputs:
+    span:
+      value: 9.0
+      unit: m
+    web_width:
+      value: 300.0
+      unit: mm
+    slab_thickness:
+      value: 40.0
+      unit: mm
+    effective_depth:
+      value: 1000.0
+      unit: mm
+    beam: separate
+  expect:
+    warnings:
+    - no_flange
+    results:
+      flange_width:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      overhang:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: R-1409-B3
+  title: Cross ribs lift the limit of a thin slab
+  kind: boundary
+  source: 'Note 2: without case 3 the span decides, 6000/3.'
+  inputs:
+    span:
+      value: 6.0
+      unit: m
+    web_width:
+      value: 250.0
+      unit: mm
+    slab_thickness:
+      value: 50.0
+      unit: mm
+    effective_depth:
+      value: 740.0
+      unit: mm
+    clear_distance:
+      value: 3000.0
+      unit: mm
+    cross_ribs: 'yes'
+  expect:
+    results:
+      flange_width:
+        value: 2000.0
+        unit: mm
+        rel_tol: 1.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-1409-R1
+  title: Floor beam without the distance
+  kind: reject
+  source: Case 2 of the table needs s_n.
+  inputs:
+    span:
+      value: 6.0
+      unit: m
+    web_width:
+      value: 250.0
+      unit: mm
+    slab_thickness:
+      value: 100.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+  expect_error: missing_input
+- id: R-1409-R2
+  title: Separate beam with a flange on one side
+  kind: reject
+  source: The table has no column for it.
+  inputs:
+    span:
+      value: 6.0
+      unit: m
+    web_width:
+      value: 250.0
+      unit: mm
+    slab_thickness:
+      value: 100.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    section: inverted_L
+    beam: separate
+  expect_error: out_of_scope

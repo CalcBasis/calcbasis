@@ -1,0 +1,257 @@
+calculation: mechanical/R-2201
+cases:
+- id: R-2201-V1
+  title: Rectangle of 250 × 500 mm
+  kind: cross_check
+  source: Twice the volume of a sand heap over the rectangle, the usual picture of plastic torsion.
+  inputs:
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 460.0
+      unit: mm
+    torsion:
+      value: 10.0
+      unit: kN*m
+    shear:
+      value: 80.0
+      unit: kN
+    concrete: C30
+  expect:
+    warnings:
+    - design_steel
+    results:
+      torsion_modulus:
+        value: 13020833.3
+        unit: mm**3
+        rel_tol: 1.0e-06
+      limit_use:
+        value: 46.3119489
+        unit: percent
+        rel_tol: 1.0e-06
+      minimum_use:
+        value: 146.218998
+        unit: percent
+        rel_tol: 1.0e-06
+      negligible_torsion:
+        value: 3.25846354
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-2201-V2
+  title: T-section with a wide slab
+  kind: hand_calculation
+  source: The flange counts up to 250 + 6·120 = 970 mm; 800 mm are less.
+  inputs:
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    torsion:
+      value: 8.0
+      unit: kN*m
+    flange_width:
+      value: 800.0
+      unit: mm
+    flange_height:
+      value: 120.0
+      unit: mm
+    concrete: C30
+  expect:
+    results:
+      web_modulus:
+        value: 16145833.3
+        unit: mm**3
+        rel_tol: 1.0e-06
+      flange_modulus:
+        value: 3960000.0
+        unit: mm**3
+        rel_tol: 1.0e-06
+      torsion_modulus:
+        value: 20105833.3
+        unit: mm**3
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 1.76
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-2201-V3
+  title: Box section
+  kind: cross_check
+  source: Sand heap over the outer rectangle less the one over the hole.
+  inputs:
+    width:
+      value: 800.0
+      unit: mm
+    height:
+      value: 1200.0
+      unit: mm
+    effective_depth:
+      value: 1130.0
+      unit: mm
+    torsion:
+      value: 300.0
+      unit: kN*m
+    shear:
+      value: 500.0
+      unit: kN
+    wall:
+      value: 150.0
+      unit: mm
+    slab_wall:
+      value: 200.0
+      unit: mm
+    concrete: C40
+  expect:
+    results:
+      torsion_modulus:
+        value: 219500000.0
+        unit: mm**3
+        rel_tol: 1.0e-06
+      wall_factor:
+        value: 0.46875
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 5.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_use:
+        value: 76.9235884
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2201-V4
+  title: Compression force helps
+  kind: hand_calculation
+  source: N is above 0.3·f_c·A = 643.5 kN, so this value counts.
+  inputs:
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 460.0
+      unit: mm
+    torsion:
+      value: 5.0
+      unit: kN*m
+    axial_force:
+      value: 900.0
+      unit: kN
+    concrete: C30
+  expect:
+    no_warnings: true
+    results:
+      free_stress:
+        value: 1.32741304
+        unit: MPa
+        rel_tol: 1.0e-06
+      minimum_use:
+        value: 20.9262504
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2201-B1
+  title: Flange wider than six thicknesses
+  kind: boundary
+  source: Only 6·80 = 480 mm beyond the web count.
+  inputs:
+    width:
+      value: 200.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 460.0
+      unit: mm
+    torsion:
+      value: 3.0
+      unit: kN*m
+    flange_width:
+      value: 2000.0
+      unit: mm
+    flange_height:
+      value: 80.0
+      unit: mm
+    concrete: C30
+  expect:
+    results:
+      flange_modulus:
+        value: 1536000.0
+        unit: mm**3
+        rel_tol: 1.0e-06
+- id: R-2201-B2
+  title: Square
+  kind: boundary
+  source: 'Both formulas of the short side agree: b³/3.'
+  inputs:
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 400.0
+      unit: mm
+    effective_depth:
+      value: 360.0
+      unit: mm
+    torsion:
+      value: 5.0
+      unit: kN*m
+    concrete: C30
+  expect:
+    results:
+      torsion_modulus:
+        value: 21333333.3
+        unit: mm**3
+        rel_tol: 1.0e-06
+- id: R-2201-R1
+  title: Web too thin
+  kind: reject
+  source: h_w/b = 6.4.
+  inputs:
+    width:
+      value: 150.0
+      unit: mm
+    height:
+      value: 1000.0
+      unit: mm
+    effective_depth:
+      value: 960.0
+      unit: mm
+    torsion:
+      value: 5.0
+      unit: kN*m
+    concrete: C30
+  expect_error: out_of_scope
+- id: R-2201-R2
+  title: Walls below a seventh of the width
+  kind: reject
+  source: 800/7 = 114 mm.
+  inputs:
+    width:
+      value: 800.0
+      unit: mm
+    height:
+      value: 1200.0
+      unit: mm
+    effective_depth:
+      value: 1130.0
+      unit: mm
+    torsion:
+      value: 100.0
+      unit: kN*m
+    wall:
+      value: 100.0
+      unit: mm
+    concrete: C30
+  expect_error: out_of_scope

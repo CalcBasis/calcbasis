@@ -61,6 +61,23 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/M-4207` 1.0.0 · added · First release. ([#559](https://github.com/CalcBasis/calcbasis/pull/559))
 - `mechanical/M-4313` 1.0.0 · added · First release. ([#551](https://github.com/CalcBasis/calcbasis/pull/551))
 - `mechanical/M-4509` 1.0.0 · added · First release.
+- `mechanical/R-1409` 1.0.0 · added · First release. ([#566](https://github.com/CalcBasis/calcbasis/pull/566))
+- `mechanical/R-2001` 1.0.0 · added · First release. ([#566](https://github.com/CalcBasis/calcbasis/pull/566))
+- `mechanical/R-2002` 1.0.0 · added · First release. ([#566](https://github.com/CalcBasis/calcbasis/pull/566))
+- `mechanical/R-2003` 1.0.0 · added · First release. ([#566](https://github.com/CalcBasis/calcbasis/pull/566))
+- `mechanical/R-2004` 1.0.0 · added · First release. ([#566](https://github.com/CalcBasis/calcbasis/pull/566))
+- `mechanical/R-2007` 1.0.0 · added · First release. ([#566](https://github.com/CalcBasis/calcbasis/pull/566))
+- `mechanical/R-2101` 1.0.0 · added · First release. ([#566](https://github.com/CalcBasis/calcbasis/pull/566))
+- `mechanical/R-2102` 1.0.0 · added · First release. ([#566](https://github.com/CalcBasis/calcbasis/pull/566))
+- `mechanical/R-2106` 1.0.0 · added · First release. ([#566](https://github.com/CalcBasis/calcbasis/pull/566))
+- `mechanical/R-2107` 1.0.0 · added · First release. ([#566](https://github.com/CalcBasis/calcbasis/pull/566))
+- `mechanical/R-2201` 1.0.0 · added · First release. ([#566](https://github.com/CalcBasis/calcbasis/pull/566))
+- `mechanical/R-2202` 1.0.0 · added · First release. ([#566](https://github.com/CalcBasis/calcbasis/pull/566))
+- `mechanical/R-2204` 1.0.0 · added · First release. ([#566](https://github.com/CalcBasis/calcbasis/pull/566))
+- `mechanical/R-2205` 1.0.0 · added · First release. ([#566](https://github.com/CalcBasis/calcbasis/pull/566))
+- `mechanical/R-2401` 1.0.0 · added · First release. ([#566](https://github.com/CalcBasis/calcbasis/pull/566))
+- `mechanical/R-2402` 1.0.0 · added · First release. ([#566](https://github.com/CalcBasis/calcbasis/pull/566))
+- `mechanical/R-2403` 1.0.0 · added · First release. ([#566](https://github.com/CalcBasis/calcbasis/pull/566))
 
 ## 2026-12-23
 

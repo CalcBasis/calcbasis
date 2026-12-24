@@ -1733,6 +1733,57 @@ CATALOG_CHANGES = {
     "mechanical/S-4009": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
     ],
+    "mechanical/R-1409": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 566},
+    ],
+    "mechanical/R-2001": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 566},
+    ],
+    "mechanical/R-2002": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 566},
+    ],
+    "mechanical/R-2003": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 566},
+    ],
+    "mechanical/R-2004": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 566},
+    ],
+    "mechanical/R-2007": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 566},
+    ],
+    "mechanical/R-2101": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 566},
+    ],
+    "mechanical/R-2102": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 566},
+    ],
+    "mechanical/R-2106": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 566},
+    ],
+    "mechanical/R-2107": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 566},
+    ],
+    "mechanical/R-2201": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 566},
+    ],
+    "mechanical/R-2202": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 566},
+    ],
+    "mechanical/R-2204": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 566},
+    ],
+    "mechanical/R-2205": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 566},
+    ],
+    "mechanical/R-2401": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 566},
+    ],
+    "mechanical/R-2402": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 566},
+    ],
+    "mechanical/R-2403": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 566},
+    ],
     "mechanical/S-1006": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 507},
     ],

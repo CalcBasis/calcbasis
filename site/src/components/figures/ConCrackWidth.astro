@@ -1,0 +1,15 @@
+---
+/** Cracks at the bottom of a beam in bending. Slots: M, w, cs, h0, d. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="A piece of a beam bent by two moments. Cracks open at the bottom, across the bars.">
+  <Defs />
+  <path d="M80 50 H360 V210 H80 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M84 190 H356" stroke="#2f6f8f" stroke-width="7" />
+  <path d="M137 211 L141 120 L145 211 Z M215 211 L220 96 L225 211 Z M295 211 L299 120 L303 211 Z" fill="#ffffff" stroke="#b93a0a" stroke-width="1.5" />
+  <path d="M58 176 A 56 56 0 0 1 58 84" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><path d="M382 176 A 56 56 0 0 0 382 84" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M215 214 V240 M225 214 V240" /><path d="M196 232 H213" marker-end="url(#ah)" /><path d="M244 232 H227" marker-end="url(#ah)" /><path d="M364 210 H392 M364 194 H392" /><path d="M384 180 V192" marker-end="url(#ah)" /><path d="M384 226 V212" marker-end="url(#ah)" /><line x1="180" y1="52" x2="180" y2="188" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.w} x={248} y={238} /><Sym s={l.cs} x={392} y={208} /><Sym s={l.h0} x={154} y={96} /></g><g class="sym load"><Sym s={l.M} x={411} y={136} /></g>
+</svg>
