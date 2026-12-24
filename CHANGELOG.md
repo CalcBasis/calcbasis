@@ -17,6 +17,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 ## 2026-12-24
 
 - `mechanical/M-2303` 1.0.0 · added · First release. ([#551](https://github.com/CalcBasis/calcbasis/pull/551))
+- `mechanical/M-4024` 1.0.0 · added · First release. ([#551](https://github.com/CalcBasis/calcbasis/pull/551))
 - `mechanical/M-4509` 1.0.0 · added · First release.
 
 ## 2026-12-23

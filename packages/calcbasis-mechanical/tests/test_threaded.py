@@ -1890,6 +1890,7 @@ def test_pack_registers_open_calculations_with_sources():
         "mechanical/M-4018",
         "mechanical/M-4019",
         "mechanical/M-4020",
+        "mechanical/M-4024",
         "mechanical/M-4101",
         "mechanical/M-4102",
         "mechanical/M-4103",

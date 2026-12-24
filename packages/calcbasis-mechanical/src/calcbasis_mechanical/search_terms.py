@@ -1312,6 +1312,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/M-4011": ("sliding between gear flanks", "齿面滑动"),
     "mechanical/M-4012": ("how thick is the gear tooth", "齿厚"),
     "mechanical/M-4018": ("rack moves per pinion turn", "转一圈走"),
+    "mechanical/M-4024": ("circular arc gear", "圆弧齿轮"),
     "mechanical/M-4101": ("disc micrometer gear", "公法线千分尺 量齿轮"),
     "mechanical/M-4102": ("gear over two pins", "量棒量齿轮"),
     "mechanical/M-4103": ("gear tooth caliper setting", "齿厚卡尺设定"),

@@ -204,6 +204,12 @@ MACHINE_SYMBOLS = {
     "F_a/F_r": r"F_a/F_r",
     "1/D": r"1/D",
     "1/b": r"1/b",
+    "α_e": r"\alpha_e",
+    "δ": r"\delta",
+    "ε_β": r"\varepsilon_{\beta}",
+    "ν_2": r"\nu_2",
+    "ρ_1": r"\rho_1",
+    "ρ_2": r"\rho_2",
     "D_Fe": r"D_{Fe}",
     "D_Fi": r"D_{Fi}",
     "D_re": r"D_{re}",
@@ -1753,6 +1759,27 @@ MACHINE = {
             "Outside they are undercut or run to a point. For bevel gears take mechanical/M-4501. It is part "
             "of the hosted service."
         ),
+    },
+    "mechanical/M-4024": {
+        "group": "cylindrical-gears",
+        "slug": "m-4024-circular-arc-gears",
+        "featured_case": "M-4024-V1",
+        "guidance": (
+            "Use this for slow, heavily loaded gears with round teeth, to size them or to check a set that "
+            "you have. The hollow flank must be a little rounder than the convex one. If the radii are very "
+            "close, the stress falls but the gears need an exact centre distance. For involute gears use "
+            "M-4203."
+        ),
+        "formulas_latex": [
+            r"d = \frac{m_n z}{\cos \beta}, \quad a = \frac{d_1 + d_2}{2}",
+            r"p_x = \frac{\pi m_n}{\sin \beta}, \quad \varepsilon_\beta = \frac{b}{p_x}, \quad n = k \lfloor \varepsilon_\beta \rfloor",
+            r"F_t = \frac{2 T_1}{d_1}, \quad F_n = \frac{K F_t}{n \cos \alpha \cos \beta}",
+            r"s = \sin^2 \beta \sin \alpha, \quad q = 1 - \frac{\rho_1}{\rho_2}, \quad N = \frac{d_2}{2} \sin \alpha - \rho_1 \left( q \cos^2 \beta + s \sin \alpha \right)",
+            r"\kappa_P = \frac{1}{\rho_1} - \frac{1}{\rho_2} + \frac{q^2 \cos^2 \beta}{N}, \quad \kappa_L = \frac{s}{d_1 / 2 + \rho_1 s} + \frac{s \sin \alpha}{N}, \quad \kappa_M = \frac{q \cos \beta \sin \beta \sin \alpha}{N}",
+            r"\frac{1}{R_L}, \frac{1}{R_P} = \frac{\kappa_P + \kappa_L}{2} \mp \sqrt{\left( \frac{\kappa_P - \kappa_L}{2} \right)^2 + \kappa_M^2}",
+            r"p_{max} = \frac{6 F_n}{\pi l_a l_b}",
+            r"\sin \alpha_e = \sin \alpha - \frac{\Delta a}{\rho_2 - \rho_1}",
+        ],
     },
     "mechanical/M-4106": {
         "group": "cylindrical-gears",

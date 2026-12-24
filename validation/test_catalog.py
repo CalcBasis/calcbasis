@@ -2840,6 +2840,7 @@ def test_published_slugs_never_change():
         "mechanical/M-4018": "m-4018-rack-and-pinion",
         "mechanical/M-4019": "m-4019-gear-ratio-matching",
         "mechanical/M-4020": "m-4020-gear-mass-inertia",
+        "mechanical/M-4024": "m-4024-circular-arc-gears",
         "mechanical/M-4101": "m-4101-gear-span-measurement",
         "mechanical/M-4102": "m-4102-gear-over-pins",
         "mechanical/M-4103": "m-4103-chordal-tooth-thickness",

@@ -187,6 +187,7 @@ from . import (  # noqa: F401
     m4018_rack_pinion,
     m4019_gear_ratio_matching,
     m4020_gear_inertia,
+    m4024_circular_arc_gears,
     m4101_span_measurement,
     m4102_measurement_over_pins,
     m4103_chordal_thickness,
