@@ -1,0 +1,230 @@
+calculation: mechanical/M-4105
+cases:
+- id: M-4105-H1
+  title: Spur gear of module 2 with 40 teeth in class R44
+  kind: hand_calculation
+  source: 'ISO 1328-2:2020, formulas (1) to (5): F_0 = 0.08·40·2 + 64 = 70.4 µm; R_x = 5·(1 − 1.12^(−34.82)) = 4.90.'
+  inputs:
+    module:
+      value: 2
+      unit: mm
+    teeth:
+      value: 40
+      unit: '1'
+    tolerance_class:
+      value: 44
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      exact_total:
+        value: 70.4
+        unit: um
+        rel_tol: 1.0e-06
+      exact_tooth:
+        value: 30.0993812
+        unit: um
+        rel_tol: 1.0e-06
+      class_modifier:
+        value: 4.9033664
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_tolerance:
+        value: 70.0
+        unit: um
+        rel_tol: 1.0e-06
+      tooth_tolerance:
+        value: 30.0
+        unit: um
+        rel_tol: 1.0e-06
+      reference_diameter:
+        value: 80.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-4105-H2
+  title: Helical gear, class R40, with measured values
+  kind: hand_calculation
+  source: 'ISO 1328-2:2020, formulas (1) to (5): four classes finer than R44, so half; the next classes are 2^(1/4)
+    = 1.19 apart.'
+  inputs:
+    module:
+      value: 1.5
+      unit: mm
+    teeth:
+      value: 25
+      unit: '1'
+    tolerance_class:
+      value: 40
+      unit: '1'
+    helix_angle:
+      value: 20
+      unit: deg
+    measured_total:
+      value: 30
+      unit: um
+    measured_tooth:
+      value: 14
+      unit: um
+  expect:
+    no_warnings: true
+    results:
+      exact_total:
+        value: 33.5962667
+        unit: um
+        rel_tol: 1.0e-06
+      exact_tooth:
+        value: 15.2468928
+        unit: um
+        rel_tol: 1.0e-06
+      reached_total_class:
+        value: 40.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      reached_tooth_class:
+        value: 40.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4105-H3
+  title: Sector gear with 15 of 60 teeth
+  kind: hand_calculation
+  source: 'ISO 1328-2:2020, formulas (1) to (5): u = 1.5·14/60 = 0.35.'
+  inputs:
+    module:
+      value: 2
+      unit: mm
+    teeth:
+      value: 60
+      unit: '1'
+    tolerance_class:
+      value: 44
+      unit: '1'
+    sector_teeth:
+      value: 15
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      exact_total:
+        value: 45.9188063
+        unit: um
+        rel_tol: 1.0e-06
+      exact_tooth:
+        value: 31.0135482
+        unit: um
+        rel_tol: 1.0e-06
+      total_tolerance:
+        value: 46.0
+        unit: um
+        rel_tol: 1.0e-06
+- id: M-4105-H4
+  title: Gear with more than 200 teeth that misses its class
+  kind: hand_calculation
+  source: 'ISO 1328-2:2020, formulas (1) to (5): z_c = 200: F_0 = 80/4 = 20 µm.'
+  inputs:
+    module:
+      value: 1
+      unit: mm
+    teeth:
+      value: 300
+      unit: '1'
+    tolerance_class:
+      value: 36
+      unit: '1'
+    measured_total:
+      value: 40
+      unit: um
+  expect:
+    warnings:
+    - class_missed
+    results:
+      exact_total:
+        value: 20.0
+        unit: um
+        rel_tol: 1.0e-06
+      total_tolerance:
+        value: 20.0
+        unit: um
+        rel_tol: 1.0e-06
+      reached_total_class:
+        value: 40.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4105-B1
+  title: Largest diameter of the standard
+  kind: boundary
+  source: 'd = 600 mm: F_0 = 48 + 64 = 112 µm.'
+  inputs:
+    module:
+      value: 10
+      unit: mm
+    teeth:
+      value: 60
+      unit: '1'
+    tolerance_class:
+      value: 44
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      reference_diameter:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      total_tolerance:
+        value: 112.0
+        unit: um
+        rel_tol: 1.0e-06
+- id: M-4105-B2
+  title: Sector of just two thirds and a full gear
+  kind: boundary
+  source: 'z_k/z = 2/3 still counts as a sector: u = 1.5·19/30 = 0.95.'
+  inputs:
+    module:
+      value: 2
+      unit: mm
+    teeth:
+      value: 30
+      unit: '1'
+    tolerance_class:
+      value: 44
+      unit: '1'
+    sector_teeth:
+      value: 20
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      exact_total:
+        value: 66.874521
+        unit: um
+        rel_tol: 1.0e-06
+- id: M-4105-R1
+  title: Gear of 610 mm
+  kind: reject
+  source: The standard ends at 600 mm.
+  inputs:
+    module:
+      value: 10
+      unit: mm
+    teeth:
+      value: 61
+      unit: '1'
+    tolerance_class:
+      value: 44
+      unit: '1'
+  expect_error: out_of_scope
+- id: M-4105-R2
+  title: Class number of the other part
+  kind: reject
+  source: Class 8 belongs to ISO 1328-1.
+  inputs:
+    module:
+      value: 2
+      unit: mm
+    teeth:
+      value: 40
+      unit: '1'
+    tolerance_class:
+      value: 8
+      unit: '1'
+  expect_error: out_of_scope
