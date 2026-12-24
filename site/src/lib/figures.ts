@@ -6964,7 +6964,7 @@ export const FIGURES: Record<string, FigureSpec> = {
   },
   'mechanical/K-1105': {
     figure: 'crane-drive-factor', title: 'Force in the structure after a drive change',
-    labels: { F0: 'F_0', F1: 'F_1', F: 'F', dF: 'ΔF' },
+    labels: { F0: 'F_0', F1: 'F_1', F: 'F', dF: 'Δ F' },
     caption: 'The drive force jumps, and the structure swings above the new level before it settles.',
   },
   'mechanical/K-1108': {
