@@ -43,6 +43,45 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/A-9602` 1.0.0 · added · First release. ([#554](https://github.com/CalcBasis/calcbasis/pull/554))
 - `mechanical/A-9604` 1.0.0 · added · First release. ([#554](https://github.com/CalcBasis/calcbasis/pull/554))
 - `mechanical/A-9605` 1.0.0 · added · First release. ([#554](https://github.com/CalcBasis/calcbasis/pull/554))
+- `mechanical/C-2002` 1.0.0 · added · First release.
+- `mechanical/C-2006` 1.0.0 · added · First release.
+- `mechanical/C-2107` 1.0.0 · added · First release.
+- `mechanical/C-2404` 1.0.0 · added · First release.
+- `mechanical/C-3202` 1.0.0 · added · First release.
+- `mechanical/C-3307` 1.0.0 · added · First release.
+- `mechanical/C-4107` 1.0.0 · added · First release.
+- `mechanical/C-4305` 1.0.0 · added · First release.
+- `mechanical/C-4308` 1.0.0 · added · First release.
+- `mechanical/C-4406` 1.0.0 · added · First release.
+- `mechanical/C-4605` 1.0.0 · added · First release.
+- `mechanical/C-4607` 1.0.0 · added · First release.
+- `mechanical/C-4609` 1.0.0 · added · First release.
+- `mechanical/C-5005` 1.0.0 · added · First release.
+- `mechanical/C-5112` 1.0.0 · added · First release.
+- `mechanical/C-5203` 1.0.0 · added · First release.
+- `mechanical/C-5405` 1.0.0 · added · First release.
+- `mechanical/C-6006` 1.0.0 · added · First release.
+- `mechanical/C-6102` 1.0.0 · added · First release.
+- `mechanical/C-6113` 1.0.0 · added · First release.
+- `mechanical/C-6212` 1.0.0 · added · First release.
+- `mechanical/C-6604` 1.0.0 · added · First release.
+- `mechanical/C-6605` 1.0.0 · added · First release.
+- `mechanical/C-6609` 1.0.0 · added · First release.
+- `mechanical/C-6703` 1.0.0 · added · First release.
+- `mechanical/C-7012` 1.0.0 · added · First release.
+- `mechanical/C-7106` 1.0.0 · added · First release.
+- `mechanical/C-7207` 1.0.0 · added · First release.
+- `mechanical/C-8105` 1.0.0 · added · First release.
+- `mechanical/C-8114` 1.0.0 · added · First release.
+- `mechanical/C-8205` 1.0.0 · added · First release.
+- `mechanical/C-8601` 1.0.0 · added · First release.
+- `mechanical/C-8602` 1.0.0 · added · First release.
+- `mechanical/C-8605` 1.0.0 · added · First release.
+- `mechanical/C-9006` 1.0.0 · added · First release.
+- `mechanical/C-9402` 1.0.0 · added · First release.
+- `mechanical/C-9403` 1.0.0 · added · First release.
+- `mechanical/C-9409` 1.0.0 · added · First release.
+- `mechanical/C-9503` 1.0.0 · added · First release.
 - `mechanical/D-2006` 1.0.0 · added · First release.
 - `mechanical/D-2103` 1.0.1 · correction · liquid_path must be a whole number. Reason: The input was declared with an input kind that the engine does not know, so its limits and the whole number check were skipped without a message. Effect on results: No result changes for a path of whole digits. A fraction was cut off (231.5 was read as 231) and is now refused. Erratum E-0021. Reported by Found in our own review.
 - `mechanical/D-2104` 1.0.0 · added · First release.
