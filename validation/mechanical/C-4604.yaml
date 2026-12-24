@@ -1,0 +1,340 @@
+calculation: mechanical/C-4604
+cases:
+- id: C-4604-V1
+  title: Slab with constant conductivities
+  kind: hand_calculation
+  source: R = 1/38 + 0.15 + 1.0 + 0.588 + 0.5; no resistance at the far side.
+  inputs:
+    part: slab
+    gas_temperature:
+      value: 200.0
+      unit: degC
+    layers:
+    - thickness:
+        value: 0.12
+        unit: m
+      conductivity:
+        value: 0.8
+        unit: W/(m*K)
+      conductivity_slope:
+        value: 0.0
+        unit: W/(m*K**2)
+    - thickness:
+        value: 0.1
+        unit: m
+      conductivity:
+        value: 0.1
+        unit: W/(m*K)
+      conductivity_slope:
+        value: 0.0
+        unit: W/(m*K**2)
+    - thickness:
+        value: 1.0
+        unit: m
+      conductivity:
+        value: 1.7
+        unit: W/(m*K)
+      conductivity_slope:
+        value: 0.0
+        unit: W/(m*K**2)
+    concrete_layer:
+      value: 3.0
+      unit: '1'
+    soil_conductivity:
+      value: 0.6
+      unit: W/(m*K)
+  expect:
+    no_warnings: true
+    results:
+      lining_face:
+        value: 197.850161
+        unit: degC
+        rel_tol: 1.0e-06
+      concrete_hot_face:
+        value: 103.902181
+        unit: degC
+        rel_tol: 1.0e-06
+      concrete_cold_face:
+        value: 55.8469478
+        unit: degC
+        rel_tol: 1.0e-06
+      temperature_difference:
+        value: 48.0552328
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      soil_layer:
+        value: 0.3
+        unit: m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 69.2681204
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-4604-V2
+  title: Ring wall with conductivities that grow with the temperature
+  kind: cross_check
+  source: The heat flow through each ring integrated exactly, dT/dr with λ = a + b·T, and matched to 30 °C outside.
+  inputs:
+    part: ring_wall
+    gas_temperature:
+      value: 250.0
+      unit: degC
+    air_temperature:
+      value: 30.0
+      unit: degC
+    inner_diameter:
+      value: 6.0
+      unit: m
+    wall_depth:
+      value: 3.0
+      unit: m
+    layers:
+    - thickness:
+        value: 0.12
+        unit: m
+      conductivity:
+        value: 0.81
+        unit: W/(m*K)
+      conductivity_slope:
+        value: 0.0006
+        unit: W/(m*K**2)
+    - thickness:
+        value: 0.08
+        unit: m
+      conductivity:
+        value: 0.12
+        unit: W/(m*K)
+      conductivity_slope:
+        value: 0.0
+        unit: W/(m*K**2)
+    - thickness:
+        value: 0.5
+        unit: m
+      conductivity:
+        value: 1.74
+        unit: W/(m*K)
+      conductivity_slope:
+        value: 0.0005
+        unit: W/(m*K**2)
+    concrete_layer:
+      value: 3.0
+      unit: '1'
+    soil_conductivity:
+      value: 1.2
+      unit: W/(m*K)
+  expect:
+    warnings:
+    - concrete_too_hot
+    results:
+      concrete_hot_face:
+        value: 174.226607
+        unit: degC
+        rel_tol: 1.0e-06
+      concrete_cold_face:
+        value: 151.06922
+        unit: degC
+        rel_tol: 1.0e-06
+      temperature_difference:
+        value: 23.1573866
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      soil_layer:
+        value: 2.3
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-4604-V3
+  title: Largest difference in winter, ring wall
+  kind: cross_check
+  source: Same integration with the winter values.
+  inputs:
+    part: ring_wall
+    check: difference
+    gas_temperature:
+      value: 350.0
+      unit: degC
+    air_temperature:
+      value: -10.0
+      unit: degC
+    inner_diameter:
+      value: 5.0
+      unit: m
+    wall_depth:
+      value: 2.0
+      unit: m
+    layers:
+    - thickness:
+        value: 0.24
+        unit: m
+      conductivity:
+        value: 0.81
+        unit: W/(m*K)
+      conductivity_slope:
+        value: 0.0
+        unit: W/(m*K**2)
+    - thickness:
+        value: 0.4
+        unit: m
+      conductivity:
+        value: 1.74
+        unit: W/(m*K)
+      conductivity_slope:
+        value: 0.0
+        unit: W/(m*K**2)
+    concrete_layer:
+      value: 2.0
+      unit: '1'
+    soil_conductivity:
+      value: 0.8
+      unit: W/(m*K)
+  expect:
+    no_warnings: true
+    results:
+      temperature_difference:
+        value: 43.7207192
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      concrete_hot_face:
+        value: 282.969515
+        unit: degC
+        rel_tol: 1.0e-06
+- id: C-4604-V4
+  title: Slab without insulation gets too hot
+  kind: hand_calculation
+  source: The brick alone keeps little heat back.
+  inputs:
+    part: slab
+    gas_temperature:
+      value: 400.0
+      unit: degC
+    layers:
+    - thickness:
+        value: 0.12
+        unit: m
+      conductivity:
+        value: 0.8
+        unit: W/(m*K)
+      conductivity_slope:
+        value: 0.0
+        unit: W/(m*K**2)
+    - thickness:
+        value: 1.0
+        unit: m
+      conductivity:
+        value: 1.7
+        unit: W/(m*K)
+      conductivity_slope:
+        value: 0.0
+        unit: W/(m*K**2)
+    concrete_layer:
+      value: 2.0
+      unit: '1'
+    soil_conductivity:
+      value: 0.6
+      unit: W/(m*K)
+  expect:
+    warnings:
+    - concrete_too_hot
+    results:
+      concrete_hot_face:
+        value: 348.714355
+        unit: degC
+        rel_tol: 1.0e-06
+      utilization:
+        value: 232.476237
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-4604-B1
+  title: Gas of 100 °C, bare slab, winter
+  kind: boundary
+  source: α = 33 up to 100 °C; 0.2 m of soil and 10 °C.
+  inputs:
+    part: slab
+    check: difference
+    gas_temperature:
+      value: 100.0
+      unit: degC
+    layers:
+    - thickness:
+        value: 1.0
+        unit: m
+      conductivity:
+        value: 1.7
+        unit: W/(m*K)
+      conductivity_slope:
+        value: 0.0
+        unit: W/(m*K**2)
+    concrete_layer:
+      value: 1.0
+      unit: '1'
+    soil_conductivity:
+      value: 1.0
+      unit: W/(m*K)
+  expect:
+    no_warnings: true
+    results:
+      temperature_difference:
+        value: 64.6777003
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      soil_layer:
+        value: 0.2
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-4604-R1
+  title: Ring wall without air temperature
+  kind: reject
+  source: The outside is open.
+  inputs:
+    part: ring_wall
+    gas_temperature:
+      value: 200.0
+      unit: degC
+    inner_diameter:
+      value: 6.0
+      unit: m
+    wall_depth:
+      value: 3.0
+      unit: m
+    layers:
+    - thickness:
+        value: 0.5
+        unit: m
+      conductivity:
+        value: 1.7
+        unit: W/(m*K)
+      conductivity_slope:
+        value: 0.0
+        unit: W/(m*K**2)
+    concrete_layer:
+      value: 1.0
+      unit: '1'
+    soil_conductivity:
+      value: 1.0
+      unit: W/(m*K)
+  expect_error: missing_input
+- id: C-4604-R2
+  title: Layer number too large
+  kind: reject
+  source: Only one layer is given.
+  inputs:
+    part: slab
+    gas_temperature:
+      value: 200.0
+      unit: degC
+    layers:
+    - thickness:
+        value: 0.5
+        unit: m
+      conductivity:
+        value: 1.7
+        unit: W/(m*K)
+      conductivity_slope:
+        value: 0.0
+        unit: W/(m*K**2)
+    concrete_layer:
+      value: 2.0
+      unit: '1'
+    soil_conductivity:
+      value: 1.0
+      unit: W/(m*K)
+  expect_error: invalid_value

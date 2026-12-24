@@ -254,6 +254,36 @@ is2974_5 = _read(
     1987,
     "https://law.resource.org/pub/in/bis/S03/is.2974.5.1987.pdf",
 )
+jgj186 = _read(
+    "JGJ/T 186-2009, Technical specification for composite pile foundation by top-down method",
+    _MOHURD,
+    2009,
+    _LIBRARY + "97da006275.html",
+)
+is9456 = _read(
+    "IS 9456:1980, Code of practice for design and construction of conical and hyperbolic paraboloidal types of shell foundations",
+    "Bureau of Indian Standards",
+    1980,
+    "https://law.resource.org/pub/in/bis/S03/is.9456.1980.pdf",
+)
+is14458_2 = _read(
+    "IS 14458 (Part 2):1997, Retaining wall for hill area, Guidelines, Part 2, Design of retaining and breast walls",
+    "Bureau of Indian Standards",
+    1997,
+    "https://law.resource.org/pub/in/bis/S03/is.14458.2.1997.pdf",
+)
+is2974_3 = _read(
+    "IS 2974 (Part 3):1992, Design and construction of machine foundations, Code of practice, Part 3, Foundations for rotary type machines (medium and high frequency)",
+    "Bureau of Indian Standards",
+    1992,
+    "https://law.resource.org/pub/in/bis/S03/is.2974.3.1992.pdf",
+)
+dod_floor_slabs = _read(
+    "Design of concrete floor slabs-on-ground for DoD facilities, 1 March 2025",
+    "U.S. Department of Defense",
+    2025,
+    "https://www.wbdg.org/FFC/DOD/UFC/floor_slabs_for_dod_facilities_03_2025.pdf",
+)
 statics = Source(
     title="Own derivation from statics",
     publisher="CalcBasis",
