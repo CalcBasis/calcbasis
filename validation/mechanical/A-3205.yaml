@@ -1,0 +1,479 @@
+calculation: mechanical/A-3205
+cases:
+- id: A-3205-P1
+  title: I 12 × 14.3 in 6061-T6
+  kind: published
+  source: 'Kissell lecture, slides 62, 63, 72: M_np = 2043 in-k, M_nu = 2218 in-k, available 1238, 1137 and 1236 in-k.'
+  inputs:
+    plastic_modulus:
+      value: 956349.055
+      unit: mm**3
+    modulus_compression:
+      value: 866711.815
+      unit: mm**3
+    modulus_tension:
+      value: 866711.815
+      unit: mm**3
+    compressive_yield:
+      value: 241.3165053
+      unit: MPa
+    tensile_yield:
+      value: 241.3165053
+      unit: MPa
+    tensile_ultimate:
+      value: 262.0007771
+      unit: MPa
+    elements:
+    - element_stress:
+        value: 241.1786101
+        unit: MPa
+      element_inertia:
+        value: 117085900.0
+        unit: mm**4
+      element_distance:
+        value: 144.526
+        unit: mm
+    - element_stress:
+        value: 357.2173754
+        unit: MPa
+      element_inertia:
+        value: 13394327.28
+        unit: mm**4
+      element_distance:
+        value: 136.652
+        unit: mm
+  expect:
+    no_warnings: true
+    results:
+      yield_moment:
+        value: 230.828006
+        unit: kN*m
+        rel_tol: 0.004
+      rupture_moment:
+        value: 250.600351
+        unit: kN*m
+        rel_tol: 0.004
+      local_moment:
+        value: 230.42126
+        unit: kN*m
+        rel_tol: 0.004
+      available_moment:
+        value: 128.463751
+        unit: kN*m
+        rel_tol: 0.004
+      governing:
+        value: 2.0
+        unit: '1'
+        rel_tol: 0.004
+      shape_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 0.004
+- id: A-3205-P2
+  title: 1060-H12 I-section about the strong axis
+  kind: published
+  source: 'SkyCiv example report, 1060-H12 I-section 7 × 4.5 in, pages 5, 6: M_np = 27.675, local 17.527 + 10.158 = 27.686,
+    rupture 45.415·1.95 kip-in; yielding governs with 16.773 kip-in.'
+  inputs:
+    plastic_modulus:
+      value: 181404.7985
+      unit: mm**3
+    modulus_compression:
+      value: 152563.5658
+      unit: mm**3
+    modulus_tension:
+      value: 152563.5658
+      unit: mm**3
+    compressive_yield:
+      value: 17.23689323
+      unit: MPa
+    tensile_yield:
+      value: 17.23689323
+      unit: MPa
+    tensile_ultimate:
+      value: 55.15805834
+      unit: MPa
+    elements:
+    - element_stress:
+        value: 17.23689323
+        unit: MPa
+      element_inertia:
+        value: 9878004.192
+        unit: mm**4
+      element_distance:
+        value: 85.979
+        unit: mm
+    - element_stress:
+        value: 25.85533985
+        unit: MPa
+      element_inertia:
+        value: 3686977.968
+        unit: mm**4
+      element_distance:
+        value: 83.058
+        unit: mm
+    moment:
+      value: 3.389544871
+      unit: kN*m
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      yield_moment:
+        value: 3.12685514
+        unit: kN*m
+        rel_tol: 0.0015
+      local_moment:
+        value: 3.12809798
+        unit: kN*m
+        rel_tol: 0.0015
+      rupture_moment:
+        value: 10.0058517
+        unit: kN*m
+        rel_tol: 0.0015
+      available_moment:
+        value: 1.89509454
+        unit: kN*m
+        rel_tol: 0.0015
+      utilization:
+        value: 1.79
+        unit: '1'
+        rel_tol: 0.0015
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 0.0015
+- id: A-3205-P3
+  title: 1060-H12 I-section about the weak axis
+  kind: published
+  source: 'SkyCiv example report, 1060-H12 I-section 7 × 4.5 in, page 7: 1.5·S governs: M_np = 5.888 kip-in, 3.568 available;
+    rupture 10.503; local 5.616 kip-in, 3.404 available.'
+  inputs:
+    plastic_modulus:
+      value: 41950.88384
+      unit: mm**3
+    modulus_compression:
+      value: 25727.69048
+      unit: mm**3
+    modulus_tension:
+      value: 25727.69048
+      unit: mm**3
+    compressive_yield:
+      value: 17.23689323
+      unit: MPa
+    tensile_yield:
+      value: 17.23689323
+      unit: MPa
+    tensile_ultimate:
+      value: 55.15805834
+      unit: MPa
+    elements:
+    - element_stress:
+        value: 24.75217868
+        unit: MPa
+      element_inertia:
+        value: 1465134.618
+        unit: mm**4
+      element_distance:
+        value: 57.15
+        unit: mm
+  expect:
+    no_warnings: true
+    results:
+      yield_moment:
+        value: 0.665254673
+        unit: kN*m
+        rel_tol: 0.001
+      rupture_moment:
+        value: 2.31402534
+        unit: kN*m
+        rel_tol: 0.001
+      local_moment:
+        value: 0.6345228
+        unit: kN*m
+        rel_tol: 0.001
+      available_moment:
+        value: 0.384600358
+        unit: kN*m
+        rel_tol: 0.001
+      governing:
+        value: 3.0
+        unit: '1'
+        rel_tol: 0.001
+- id: A-3205-V1
+  title: Casting, factored loads
+  kind: hand_calculation
+  source: min(S_t·F_ty, S_c·F_cy).
+  inputs:
+    plastic_modulus:
+      value: 131096.512
+      unit: mm**3
+    modulus_compression:
+      value: 98322.384
+      unit: mm**3
+    modulus_tension:
+      value: 81935.32
+      unit: mm**3
+    compressive_yield:
+      value: 137.8951459
+      unit: MPa
+    tensile_yield:
+      value: 137.8951459
+      unit: MPa
+    tensile_ultimate:
+      value: 206.8427188
+      unit: MPa
+    product: cast
+    method: lrfd
+    moment:
+      value: 6.779089742
+      unit: kN*m
+  expect:
+    warnings:
+    - local_buckling_open
+    results:
+      yield_moment:
+        value: 11.2984829
+        unit: kN*m
+        rel_tol: 2.0e-06
+      rupture_moment:
+        value: 27.116359
+        unit: kN*m
+        rel_tol: 2.0e-06
+      available_moment:
+        value: 10.1686346
+        unit: kN*m
+        rel_tol: 2.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      shape_factor:
+        value: 1.33333333
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-3205-V2
+  title: Notch-sensitive alloy 2014-T6
+  kind: hand_calculation
+  source: k_t = 1.25.
+  inputs:
+    plastic_modulus:
+      value: 163870.64
+      unit: mm**3
+    modulus_compression:
+      value: 139290.044
+      unit: mm**3
+    modulus_tension:
+      value: 139290.044
+      unit: mm**3
+    compressive_yield:
+      value: 358.5273792
+      unit: MPa
+    tensile_yield:
+      value: 365.4221365
+      unit: MPa
+    tensile_ultimate:
+      value: 413.6854376
+      unit: MPa
+    tension_factor:
+      value: 1.25
+      unit: '1'
+    elements:
+    - element_stress:
+        value: 344.7378647
+        unit: MPa
+      element_inertia:
+        value: 12486942.77
+        unit: mm**4
+      element_distance:
+        value: 101.6
+        unit: mm
+    - element_stress:
+        value: 413.6854376
+        unit: MPa
+      element_inertia:
+        value: 2497388.554
+        unit: mm**4
+      element_distance:
+        value: 96.52
+        unit: mm
+    moment:
+      value: 16.94772435
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      yield_moment:
+        value: 58.7521111
+        unit: kN*m
+        rel_tol: 2.0e-06
+      rupture_moment:
+        value: 54.2327179
+        unit: kN*m
+        rel_tol: 2.0e-06
+      local_moment:
+        value: 53.0731368
+        unit: kN*m
+        rel_tol: 2.0e-06
+      available_moment:
+        value: 27.8116502
+        unit: kN*m
+        rel_tol: 2.0e-06
+      governing:
+        value: 2.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      shape_factor:
+        value: 1.17647059
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.609375
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-3205-V3
+  title: Tee with much shape factor, overloaded
+  kind: hand_calculation
+  source: 1.5·S_c·F_cy governs.
+  inputs:
+    plastic_modulus:
+      value: 65548.256
+      unit: mm**3
+    modulus_compression:
+      value: 32774.128
+      unit: mm**3
+    modulus_tension:
+      value: 49161.192
+      unit: mm**3
+    compressive_yield:
+      value: 241.3165053
+      unit: MPa
+    tensile_yield:
+      value: 241.3165053
+      unit: MPa
+    tensile_ultimate:
+      value: 262.0007771
+      unit: MPa
+    moment:
+      value: 9.038786322
+      unit: kN*m
+  expect:
+    warnings:
+    - local_buckling_open
+    - limit_exceeded
+    results:
+      yield_moment:
+        value: 11.863407
+        unit: kN*m
+        rel_tol: 2.0e-06
+      rupture_moment:
+        value: 17.173694
+        unit: kN*m
+        rel_tol: 2.0e-06
+      available_moment:
+        value: 7.18994367
+        unit: kN*m
+        rel_tol: 2.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      shape_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 1.25714286
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-3205-B1
+  title: Plastic modulus of exactly 1.5·S
+  kind: boundary
+  source: 'Flat bar: Z = 1.5·S.'
+  inputs:
+    plastic_modulus:
+      value: 49161.192
+      unit: mm**3
+    modulus_compression:
+      value: 32774.128
+      unit: mm**3
+    modulus_tension:
+      value: 32774.128
+      unit: mm**3
+    compressive_yield:
+      value: 241.3165053
+      unit: MPa
+    tensile_yield:
+      value: 241.3165053
+      unit: MPa
+    tensile_ultimate:
+      value: 262.0007771
+      unit: MPa
+  expect:
+    warnings:
+    - local_buckling_open
+    results:
+      yield_moment:
+        value: 11.863407
+        unit: kN*m
+        rel_tol: 2.0e-06
+      rupture_moment:
+        value: 12.8802705
+        unit: kN*m
+        rel_tol: 2.0e-06
+      available_moment:
+        value: 6.60526693
+        unit: kN*m
+        rel_tol: 2.0e-06
+      governing:
+        value: 2.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      shape_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-3205-R1
+  title: Plastic modulus below the elastic one
+  kind: reject
+  source: Z ≥ S for every section.
+  inputs:
+    plastic_modulus:
+      value: 90000.0
+      unit: mm**3
+    modulus_compression: &id001
+      value: 100000.0
+      unit: mm**3
+    modulus_tension: &id002
+      value: 100000.0
+      unit: mm**3
+    compressive_yield: &id003
+      value: 240.0
+      unit: MPa
+    tensile_yield: &id004
+      value: 240.0
+      unit: MPa
+    tensile_ultimate:
+      value: 262.0
+      unit: MPa
+  expect_error: invalid_value
+- id: A-3205-R2
+  title: Strengths swapped
+  kind: reject
+  source: F_tu < F_ty.
+  inputs:
+    plastic_modulus:
+      value: 110000.0
+      unit: mm**3
+    modulus_compression: *id001
+    modulus_tension: *id002
+    compressive_yield: *id003
+    tensile_yield: *id004
+    tensile_ultimate:
+      value: 200.0
+      unit: MPa
+  expect_error: invalid_value

@@ -55,6 +55,21 @@ def _iso(checked: str, rows: dict[str, str | None]) -> tuple[Edition, ...]:
 
 
 EDITIONS: tuple[Edition, ...] = (
+    # International Institute of Welding
+    Edition(
+        "IIW-1823-07 (2008)",
+        r"IIW-1823-07\b",
+        "IIW fatigue recommendations, third edition 2024",
+        "https://link.springer.com/book/9783031576669",
+        "2026-12-24",
+    ),
+    Edition(
+        "IIW-2259-15 (2016)",
+        r"IIW-2259-15\b",
+        "IIW fatigue recommendations, third edition 2024",
+        "https://link.springer.com/book/9783031576669",
+        "2026-12-24",
+    ),
     # Australia
     Edition(
         "AS 1170.4-2007",
@@ -114,6 +129,35 @@ EDITIONS: tuple[Edition, ...] = (
         "Aluminum Sheet Metal Work in Building Construction (ASM 35), fourth edition, 2000",
         "https://regulations.justia.com/states/massachusetts/780-cmr/chapter-35",
         "2026-12-24",
+    ),
+    Edition(
+        "Aluminum Design Manual 2020",
+        r"Aluminum Design Manual 2020\b",
+        "Aluminum Design Manual, Part I: Specification for Aluminum Structures, 2026",
+        "https://webstore.ansi.org/standards/aa/aaadm2020",
+        "2026-12-24",
+    ),
+    Edition(
+        "Aluminum Design Manual 2015",
+        r"Aluminum Design Manual 2015\b",
+        "Aluminum Design Manual, Part I: Specification for Aluminum Structures, 2026",
+        "https://webstore.ansi.org/standards/aa/aaadm2020",
+        "2026-12-24",
+    ),
+    Edition(
+        "Aluminum Standards and Data 1982",
+        r"Aluminum Standards and Data 1982\b",
+        "Aluminum Standards and Data 2024",
+        "https://webstore.ansi.org/standards/aa/aaasd2024",
+        "2026-12-24",
+    ),
+    Edition(
+        "Shanghai aluminium fire standard, consultation draft 2021",
+        r"long-span aluminium alloy structures, consultation draft 2021",
+        "DG/TJ 08-2420-2023",
+        "https://zjw.sh.gov.cn/cmsres/8d/8d81049c771a45fe9779481ace989cef/b80791aa8c389e36eb5f8dc5f0058ce6.pdf",
+        "2026-12-24",
+        note="The 2021 text is a draft for comments, not a standard in force. The final text was not available.",
     ),
     Edition("AISI S100-16", r"AISI S100-16\b", "ANSI/SDI AISI S100-24", "https://sdi.org/2025/03/05/", "2026-12-23"),
     Edition(

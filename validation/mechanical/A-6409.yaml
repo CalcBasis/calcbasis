@@ -1,0 +1,783 @@
+calculation: mechanical/A-6409
+cases:
+- id: A-6409-V1
+  title: Butt weld in 6061-T6 with filler 5356
+  kind: hand_calculation
+  source: 165·8·100 = 132 kN; /1.95 = 67.69 kN.
+  inputs:
+    weld: complete_groove
+    load: normal
+    base_strength:
+      value: 165.0
+      unit: MPa
+    filler_strength:
+      value: 240.0
+      unit: MPa
+    size:
+      value: 8.0
+      unit: mm
+    length:
+      value: 100.0
+      unit: mm
+    force:
+      value: 50.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 67.6923077
+        unit: kN
+        rel_tol: 2.0e-06
+      nominal_strength:
+        value: 132.0
+        unit: kN
+        rel_tol: 2.0e-06
+      base_strength_nominal:
+        value: 132.0
+        unit: kN
+        rel_tol: 2.0e-06
+      weld_strength_nominal:
+        value: 192.0
+        unit: kN
+        rel_tol: 2.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      weld_area:
+        value: 800.0
+        unit: mm**2
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.738636364
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-6409-V2
+  title: Partial penetration in tension
+  kind: hand_calculation
+  source: '0.6·240 = 144 < 165 MPa: the weld metal governs.'
+  inputs:
+    weld: partial_groove
+    load: normal
+    base_strength:
+      value: 165.0
+      unit: MPa
+    filler_strength:
+      value: 240.0
+      unit: MPa
+    size:
+      value: 5.0
+      unit: mm
+    length:
+      value: 100.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 36.9230769
+        unit: kN
+        rel_tol: 2.0e-06
+      nominal_strength:
+        value: 72.0
+        unit: kN
+        rel_tol: 2.0e-06
+      base_strength_nominal:
+        value: 82.5
+        unit: kN
+        rel_tol: 2.0e-06
+      weld_strength_nominal:
+        value: 72.0
+        unit: kN
+        rel_tol: 2.0e-06
+      governing:
+        value: 2.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      weld_area:
+        value: 500.0
+        unit: mm**2
+        rel_tol: 2.0e-06
+- id: A-6409-V3
+  title: Groove weld in shear, factored loads
+  kind: hand_calculation
+  source: 0.6·165·8·100 = 79.2 kN; ·0.75 = 59.4 kN.
+  inputs:
+    weld: complete_groove
+    load: shear
+    base_strength:
+      value: 165.0
+      unit: MPa
+    filler_strength:
+      value: 240.0
+      unit: MPa
+    size:
+      value: 8.0
+      unit: mm
+    length:
+      value: 100.0
+      unit: mm
+    method: lrfd
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 59.4
+        unit: kN
+        rel_tol: 2.0e-06
+      nominal_strength:
+        value: 79.2
+        unit: kN
+        rel_tol: 2.0e-06
+      base_strength_nominal:
+        value: 79.2
+        unit: kN
+        rel_tol: 2.0e-06
+      weld_strength_nominal:
+        value: 115.2
+        unit: kN
+        rel_tol: 2.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      weld_area:
+        value: 800.0
+        unit: mm**2
+        rel_tol: 2.0e-06
+- id: A-6409-V4
+  title: Fillet weld along its length
+  kind: hand_calculation
+  source: Weld metal 0.51·240·6/√2·100 = 51.93 kN; base metal 0.6·165·6·100 = 59.4 kN.
+  inputs:
+    weld: fillet
+    load: shear
+    base_strength:
+      value: 165.0
+      unit: MPa
+    filler_strength:
+      value: 240.0
+      unit: MPa
+    size:
+      value: 6.0
+      unit: mm
+    length:
+      value: 100.0
+      unit: mm
+    thicker_part:
+      value: 10.0
+      unit: mm
+    force:
+      value: 20.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      least_size:
+        value: 5.0
+        unit: mm
+        rel_tol: 2.0e-06
+      available_strength:
+        value: 26.6307292
+        unit: kN
+        rel_tol: 2.0e-06
+      nominal_strength:
+        value: 51.929922
+        unit: kN
+        rel_tol: 2.0e-06
+      base_strength_nominal:
+        value: 59.4
+        unit: kN
+        rel_tol: 2.0e-06
+      weld_strength_nominal:
+        value: 51.929922
+        unit: kN
+        rel_tol: 2.0e-06
+      governing:
+        value: 2.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      weld_area:
+        value: 424.264069
+        unit: mm**2
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.751012104
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-6409-V5
+  title: Fillet weld across its length, soft filler
+  kind: hand_calculation
+  source: 1.36·0.51·165·6/√2·100.
+  inputs:
+    weld: fillet
+    load: transverse
+    base_strength:
+      value: 165.0
+      unit: MPa
+    filler_strength:
+      value: 165.0
+      unit: MPa
+    size:
+      value: 6.0
+      unit: mm
+    length:
+      value: 100.0
+      unit: mm
+    force:
+      value: 30.0
+      unit: kN
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      available_strength:
+        value: 24.8997318
+        unit: kN
+        rel_tol: 2.0e-06
+      nominal_strength:
+        value: 48.5544771
+        unit: kN
+        rel_tol: 2.0e-06
+      base_strength_nominal:
+        value: 80.784
+        unit: kN
+        rel_tol: 2.0e-06
+      weld_strength_nominal:
+        value: 48.5544771
+        unit: kN
+        rel_tol: 2.0e-06
+      governing:
+        value: 2.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      weld_area:
+        value: 424.264069
+        unit: mm**2
+        rel_tol: 2.0e-06
+      utilization:
+        value: 1.20483225
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-6409-V6
+  title: Fillet weld with a deeper throat
+  kind: hand_calculation
+  source: 'Throat 5 mm: 0.51·240·5·100 = 61.2 kN, base metal 59.4 kN governs.'
+  inputs:
+    weld: fillet
+    load: shear
+    base_strength:
+      value: 165.0
+      unit: MPa
+    filler_strength:
+      value: 240.0
+      unit: MPa
+    size:
+      value: 6.0
+      unit: mm
+    length:
+      value: 100.0
+      unit: mm
+    throat:
+      value: 5.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 30.4615385
+        unit: kN
+        rel_tol: 2.0e-06
+      nominal_strength:
+        value: 59.4
+        unit: kN
+        rel_tol: 2.0e-06
+      base_strength_nominal:
+        value: 59.4
+        unit: kN
+        rel_tol: 2.0e-06
+      weld_strength_nominal:
+        value: 61.2
+        unit: kN
+        rel_tol: 2.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      weld_area:
+        value: 500.0
+        unit: mm**2
+        rel_tol: 2.0e-06
+- id: A-6409-V7
+  title: Plug weld
+  kind: hand_calculation
+  source: 0.6·165·200 = 19.8 kN.
+  inputs:
+    weld: plug
+    load: shear
+    base_strength:
+      value: 165.0
+      unit: MPa
+    filler_strength:
+      value: 240.0
+      unit: MPa
+    plug_area:
+      value: 200.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 10.1538461
+        unit: kN
+        rel_tol: 2.0e-06
+      nominal_strength:
+        value: 19.8
+        unit: kN
+        rel_tol: 2.0e-06
+      base_strength_nominal:
+        value: 19.8
+        unit: kN
+        rel_tol: 2.0e-06
+      weld_strength_nominal:
+        value: 28.8
+        unit: kN
+        rel_tol: 2.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      weld_area:
+        value: 200.0
+        unit: mm**2
+        rel_tol: 2.0e-06
+- id: A-6409-V8
+  title: Stud M8 in tension
+  kind: hand_calculation
+  source: π/4·(8 − 1.191·1.25)² = 33.30 mm².
+  inputs:
+    weld: stud
+    load: normal
+    base_strength:
+      value: 165.0
+      unit: MPa
+    filler_strength:
+      value: 240.0
+      unit: MPa
+    diameter:
+      value: 8.0
+      unit: mm
+    pitch:
+      value: 1.25
+      unit: mm
+    force:
+      value: 3.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 4.09821985
+        unit: kN
+        rel_tol: 2.0e-06
+      nominal_strength:
+        value: 7.99152871
+        unit: kN
+        rel_tol: 2.0e-06
+      base_strength_nominal:
+        value: 8.29380461
+        unit: kN
+        rel_tol: 2.0e-06
+      weld_strength_nominal:
+        value: 7.99152871
+        unit: kN
+        rel_tol: 2.0e-06
+      governing:
+        value: 2.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      weld_area:
+        value: 33.2980363
+        unit: mm**2
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.73202515
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-6409-V9
+  title: Stud M8 in shear
+  kind: hand_calculation
+  source: 0.6 of the tension value.
+  inputs:
+    weld: stud
+    load: shear
+    base_strength:
+      value: 165.0
+      unit: MPa
+    filler_strength:
+      value: 240.0
+      unit: MPa
+    diameter:
+      value: 8.0
+      unit: mm
+    pitch:
+      value: 1.25
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 2.45893191
+        unit: kN
+        rel_tol: 2.0e-06
+      nominal_strength:
+        value: 4.79491722
+        unit: kN
+        rel_tol: 2.0e-06
+      base_strength_nominal:
+        value: 4.97628276
+        unit: kN
+        rel_tol: 2.0e-06
+      weld_strength_nominal:
+        value: 4.79491722
+        unit: kN
+        rel_tol: 2.0e-06
+      governing:
+        value: 2.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      weld_area:
+        value: 33.2980363
+        unit: mm**2
+        rel_tol: 2.0e-06
+- id: A-6409-B1
+  title: Short fillet weld
+  kind: boundary
+  source: '20 mm < 4·6 mm: the size counts as 5 mm.'
+  inputs:
+    weld: fillet
+    load: shear
+    base_strength:
+      value: 165.0
+      unit: MPa
+    filler_strength:
+      value: 240.0
+      unit: MPa
+    size:
+      value: 6.0
+      unit: mm
+    length:
+      value: 20.0
+      unit: mm
+  expect:
+    warnings:
+    - short_weld
+    results:
+      available_strength:
+        value: 4.43845487
+        unit: kN
+        rel_tol: 2.0e-06
+      nominal_strength:
+        value: 8.654987
+        unit: kN
+        rel_tol: 2.0e-06
+      base_strength_nominal:
+        value: 9.9
+        unit: kN
+        rel_tol: 2.0e-06
+      weld_strength_nominal:
+        value: 8.654987
+        unit: kN
+        rel_tol: 2.0e-06
+      governing:
+        value: 2.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      weld_area:
+        value: 70.7106781
+        unit: mm**2
+        rel_tol: 2.0e-06
+- id: A-6409-B2
+  title: Very long weld loaded from its end, too small for the part
+  kind: boundary
+  source: Only 100·4 = 400 mm count; 5 mm would be the least size.
+  inputs:
+    weld: fillet
+    load: shear
+    base_strength:
+      value: 165.0
+      unit: MPa
+    filler_strength:
+      value: 240.0
+      unit: MPa
+    size:
+      value: 4.0
+      unit: mm
+    length:
+      value: 600.0
+      unit: mm
+    thicker_part:
+      value: 13.0
+      unit: mm
+    end_loaded: 'yes'
+  expect:
+    warnings:
+    - long_weld
+    - small_weld
+    results:
+      least_size:
+        value: 5.0
+        unit: mm
+        rel_tol: 2.0e-06
+      available_strength:
+        value: 71.015278
+        unit: kN
+        rel_tol: 2.0e-06
+      nominal_strength:
+        value: 138.479792
+        unit: kN
+        rel_tol: 2.0e-06
+      base_strength_nominal:
+        value: 158.4
+        unit: kN
+        rel_tol: 2.0e-06
+      weld_strength_nominal:
+        value: 138.479792
+        unit: kN
+        rel_tol: 2.0e-06
+      governing:
+        value: 2.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      weld_area:
+        value: 1131.37085
+        unit: mm**2
+        rel_tol: 2.0e-06
+- id: A-6409-B3
+  title: Weld exactly 4 times its size
+  kind: boundary
+  source: No reduction.
+  inputs:
+    weld: fillet
+    load: shear
+    base_strength:
+      value: 165.0
+      unit: MPa
+    filler_strength:
+      value: 240.0
+      unit: MPa
+    size:
+      value: 6.0
+      unit: mm
+    length:
+      value: 24.0
+      unit: mm
+    thicker_part:
+      value: 20.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      least_size:
+        value: 6.0
+        unit: mm
+        rel_tol: 2.0e-06
+      available_strength:
+        value: 6.39137502
+        unit: kN
+        rel_tol: 2.0e-06
+      nominal_strength:
+        value: 12.4631813
+        unit: kN
+        rel_tol: 2.0e-06
+      base_strength_nominal:
+        value: 14.256
+        unit: kN
+        rel_tol: 2.0e-06
+      weld_strength_nominal:
+        value: 12.4631813
+        unit: kN
+        rel_tol: 2.0e-06
+      governing:
+        value: 2.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      weld_area:
+        value: 101.823376
+        unit: mm**2
+        rel_tol: 2.0e-06
+- id: A-6409-P1
+  title: Least size for 5 mm
+  kind: published
+  source: 'Errata 1, table J.2.1: 3 mm.'
+  inputs:
+    weld: fillet
+    load: shear
+    base_strength:
+      value: 165.0
+      unit: MPa
+    filler_strength:
+      value: 240.0
+      unit: MPa
+    size:
+      value: 8.0
+      unit: mm
+    length:
+      value: 100.0
+      unit: mm
+    thicker_part:
+      value: 5.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      least_size:
+        value: 3.0
+        unit: mm
+        rel_tol: 2.0e-06
+- id: A-6409-P2
+  title: Least size for 10 mm
+  kind: published
+  source: 'Errata 1, table J.2.1: 5 mm.'
+  inputs:
+    weld: fillet
+    load: shear
+    base_strength:
+      value: 165.0
+      unit: MPa
+    filler_strength:
+      value: 240.0
+      unit: MPa
+    size:
+      value: 8.0
+      unit: mm
+    length:
+      value: 100.0
+      unit: mm
+    thicker_part:
+      value: 10.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      least_size:
+        value: 5.0
+        unit: mm
+        rel_tol: 2.0e-06
+- id: A-6409-P3
+  title: Least size for 18 mm
+  kind: published
+  source: 'Errata 1, table J.2.1: 6 mm.'
+  inputs:
+    weld: fillet
+    load: shear
+    base_strength:
+      value: 165.0
+      unit: MPa
+    filler_strength:
+      value: 240.0
+      unit: MPa
+    size:
+      value: 8.0
+      unit: mm
+    length:
+      value: 100.0
+      unit: mm
+    thicker_part:
+      value: 18.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      least_size:
+        value: 6.0
+        unit: mm
+        rel_tol: 2.0e-06
+- id: A-6409-P4
+  title: Least size for 25 mm
+  kind: published
+  source: 'Errata 1, table J.2.1: 8 mm.'
+  inputs:
+    weld: fillet
+    load: shear
+    base_strength:
+      value: 165.0
+      unit: MPa
+    filler_strength:
+      value: 240.0
+      unit: MPa
+    size:
+      value: 8.0
+      unit: mm
+    length:
+      value: 100.0
+      unit: mm
+    thicker_part:
+      value: 25.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      least_size:
+        value: 8.0
+        unit: mm
+        rel_tol: 2.0e-06
+- id: A-6409-R1
+  title: Fillet weld as a butt weld
+  kind: reject
+  source: A fillet weld counts as loaded in shear.
+  inputs:
+    weld: fillet
+    load: normal
+    base_strength: &id001
+      value: 165.0
+      unit: MPa
+    filler_strength: &id002
+      value: 240.0
+      unit: MPa
+    size: &id003
+      value: 6.0
+      unit: mm
+    length: &id004
+      value: 100.0
+      unit: mm
+  expect_error: invalid_value
+- id: A-6409-R2
+  title: Plug weld in tension
+  kind: reject
+  source: Only for shear.
+  inputs:
+    weld: plug
+    load: normal
+    base_strength: *id001
+    filler_strength: *id002
+    size: *id003
+    length: *id004
+    plug_area:
+      value: 200.0
+      unit: mm**2
+  expect_error: out_of_scope
+- id: A-6409-R3
+  title: No size
+  kind: reject
+  source: It is needed.
+  inputs:
+    weld: fillet
+    load: shear
+    base_strength: *id001
+    filler_strength: *id002
+    length: *id004
+  expect_error: missing_input
+- id: A-6409-R4
+  title: Transverse groove weld
+  kind: reject
+  source: Only for fillet welds.
+  inputs:
+    weld: complete_groove
+    load: transverse
+    base_strength: *id001
+    filler_strength: *id002
+    size: *id003
+    length: *id004
+  expect_error: invalid_value

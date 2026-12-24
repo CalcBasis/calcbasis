@@ -1,0 +1,514 @@
+calculation: mechanical/A-2302
+cases:
+- id: A-2302-P1
+  title: I 6 × 4.03, 95 in long
+  kind: published
+  source: 'Kissell lecture, slides 29, 30, 54, 55: 6061-T6, kL/r = 100: F_c/Ω = 5.1 ksi, F_c = 8.5 ksi; F_e = 47.9 ksi does
+    not reduce it. A = 1 in² here.'
+  inputs:
+    slenderness:
+      value: 100.0
+      unit: '1'
+    area:
+      value: 645.16
+      unit: mm**2
+    temper: aged
+    compressive_yield:
+      value: 241.3165053
+      unit: MPa
+    elastic_stress:
+      value: 330.2588743
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      member_stress:
+        value: 58.605437
+        unit: MPa
+        rel_tol: 0.005
+      available_strength:
+        value: 22.841618
+        unit: kN
+        rel_tol: 0.005
+- id: A-2302-P2
+  title: I 6 × 4.03, weighted average
+  kind: published
+  source: 'Kissell lecture, slide 52: 21.2·2.32 + 19.0·1.03 over 3.35 in² = 20.5 ksi; λ = 10 so that the plates govern.'
+  inputs:
+    slenderness:
+      value: 10.0
+      unit: '1'
+    area:
+      value: 2161.286
+      unit: mm**2
+    temper: aged
+    compressive_yield:
+      value: 241.3165053
+      unit: MPa
+    elements:
+    - element_area:
+        value: 1496.7712
+        unit: mm**2
+      element_stress:
+        value: 241.1786101
+        unit: MPa
+    - element_area:
+        value: 664.5148
+        unit: mm**2
+      element_stress:
+        value: 216.1506411
+        unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 305.481619
+        unit: kN
+        rel_tol: 0.003
+      governing:
+        value: 2.0
+        unit: '1'
+        rel_tol: 0.003
+- id: A-2302-P3
+  title: 6061-T6 in the middle range
+  kind: published
+  source: 'Kissell lecture, slide 27: F_c/Ω = 25.2 − 0.232·40 + 0.000465·40² = 16.66 ksi, limits 17.8 and 66.'
+  inputs:
+    slenderness:
+      value: 40.0
+      unit: '1'
+    area:
+      value: 645.16
+      unit: mm**2
+    temper: aged
+    compressive_yield:
+      value: 241.3165053
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 74.125165
+        unit: kN
+        rel_tol: 0.006
+      first_limit:
+        value: 17.8
+        unit: '1'
+        rel_tol: 0.006
+      second_limit:
+        value: 66.0
+        unit: '1'
+        rel_tol: 0.006
+- id: A-2302-P4
+  title: 1060-H12 I-section about the weak axis
+  kind: published
+  source: 'SkyCiv example report, 1060-H12 I-section 7 × 4.5 in, pages 3 to 5: λ = 54.545, F_c = 2.308 ksi, P_c = 6.379 kip;
+    local strength 11.4 kip; limits 24.117 and 337.644.'
+  inputs:
+    slenderness:
+      value: 54.545
+      unit: '1'
+    area:
+      value: 2941.9296
+      unit: mm**2
+    temper: other
+    compressive_yield:
+      value: 17.23689323
+      unit: MPa
+    elements:
+    - element_area:
+        value: 1223.22336
+        unit: mm**2
+      element_stress:
+        value: 17.23689323
+        unit: MPa
+    - element_area:
+        value: 1603.2226
+        unit: mm**2
+      element_stress:
+        value: 17.23689323
+        unit: MPa
+    elastic_stress:
+      value: 342.7039112
+      unit: MPa
+    compression:
+      value: 4.448221615
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      member_stress:
+        value: 15.9130998
+        unit: MPa
+        rel_tol: 0.0003
+      available_strength:
+        value: 28.3752057
+        unit: kN
+        rel_tol: 0.0003
+      local_strength:
+        value: 50.7097264
+        unit: kN
+        rel_tol: 0.0003
+      first_limit:
+        value: 24.117
+        unit: '1'
+        rel_tol: 0.0003
+      second_limit:
+        value: 337.644
+        unit: '1'
+        rel_tol: 0.0003
+      utilization:
+        value: 0.156764383
+        unit: '1'
+        rel_tol: 0.0003
+- id: A-2302-P5
+  title: 1060-H12 I-section about the strong axis
+  kind: published
+  source: 'SkyCiv example report, 1060-H12 I-section 7 × 4.5 in, page 3: λ = 17.978 below 24.117: P_c = 6.909 kip.'
+  inputs:
+    slenderness:
+      value: 17.978
+      unit: '1'
+    area:
+      value: 2941.9296
+      unit: mm**2
+    temper: other
+    compressive_yield:
+      value: 17.23689323
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      member_stress:
+        value: 17.2368932
+        unit: MPa
+        rel_tol: 0.0001
+      available_strength:
+        value: 30.7327631
+        unit: kN
+        rel_tol: 0.0001
+- id: A-2302-V1
+  title: Slender web buckles first
+  kind: hand_calculation
+  source: 'F_e = 8 ksi: (0.85·π²·E/60²)^(1/3)·8^(2/3) = 11.45 ksi.'
+  inputs:
+    slenderness:
+      value: 60.0
+      unit: '1'
+    area:
+      value: 1935.48
+      unit: mm**2
+    temper: aged
+    compressive_yield:
+      value: 241.3165053
+      unit: MPa
+    elements:
+    - element_area:
+        value: 967.74
+        unit: mm**2
+      element_stress:
+        value: 241.3165053
+        unit: MPa
+    - element_area:
+        value: 903.224
+        unit: mm**2
+      element_stress:
+        value: 103.4213594
+        unit: MPa
+    elastic_stress:
+      value: 55.15805834
+      unit: MPa
+    compression:
+      value: 66.72332423
+      unit: kN
+  expect:
+    warnings:
+    - buckled_plates
+    results:
+      member_stress:
+        value: 147.299997
+        unit: MPa
+        rel_tol: 2.0e-06
+      local_strength:
+        value: 342.513064
+        unit: kN
+        rel_tol: 2.0e-06
+      reduced_stress:
+        value: 79.0359579
+        unit: MPa
+        rel_tol: 2.0e-06
+      nominal_strength:
+        value: 152.972516
+        unit: kN
+        rel_tol: 2.0e-06
+      available_strength:
+        value: 92.7106156
+        unit: kN
+        rel_tol: 2.0e-06
+      governing:
+        value: 3.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.719694544
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-2302-V2
+  title: Weld along the column
+  kind: hand_calculation
+  source: A_wz/A_g = 0.25.
+  inputs:
+    slenderness:
+      value: 50.0
+      unit: '1'
+    area:
+      value: 2580.64
+      unit: mm**2
+    temper: aged
+    compressive_yield:
+      value: 241.3165053
+      unit: MPa
+    welds: lengthwise
+    welded_yield:
+      value: 103.4213594
+      unit: MPa
+    welded_area:
+      value: 645.16
+      unit: mm**2
+    compression:
+      value: 133.4466485
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      member_stress:
+        value: 146.827051
+        unit: MPa
+        rel_tol: 2.0e-06
+      nominal_strength:
+        value: 378.907761
+        unit: kN
+        rel_tol: 2.0e-06
+      available_strength:
+        value: 229.641067
+        unit: kN
+        rel_tol: 2.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.581109686
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-2302-V3
+  title: Weld across the column at mid-length, factored loads
+  kind: hand_calculation
+  source: The smaller of parent and welded metal.
+  inputs:
+    slenderness:
+      value: 30.0
+      unit: '1'
+    area:
+      value: 2580.64
+      unit: mm**2
+    temper: aged
+    compressive_yield:
+      value: 241.3165053
+      unit: MPa
+    welds: crosswise
+    welded_yield:
+      value: 103.4213594
+      unit: MPa
+    method: lrfd
+  expect:
+    no_warnings: true
+    results:
+      member_stress:
+        value: 97.5868117
+        unit: MPa
+        rel_tol: 2.0e-06
+      nominal_strength:
+        value: 251.83643
+        unit: kN
+        rel_tol: 2.0e-06
+      available_strength:
+        value: 226.652787
+        unit: kN
+        rel_tol: 2.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-2302-V4
+  title: Slender column with a weld across it
+  kind: hand_calculation
+  source: Past both limits the two curves are the same.
+  inputs:
+    slenderness:
+      value: 130.0
+      unit: '1'
+    area:
+      value: 2580.64
+      unit: mm**2
+    temper: aged
+    compressive_yield:
+      value: 241.3165053
+      unit: MPa
+    welds: crosswise
+    welded_yield:
+      value: 103.4213594
+      unit: MPa
+    compression:
+      value: 88.96443231
+      unit: kN
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      member_stress:
+        value: 34.5678222
+        unit: MPa
+        rel_tol: 2.0e-06
+      nominal_strength:
+        value: 89.2071047
+        unit: kN
+        rel_tol: 2.0e-06
+      available_strength:
+        value: 54.064912
+        unit: kN
+        rel_tol: 2.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 1.64551146
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-2302-B1
+  title: No softened area
+  kind: boundary
+  source: A_wz = 0 gives the parent metal.
+  inputs:
+    slenderness:
+      value: 50.0
+      unit: '1'
+    area:
+      value: 2580.64
+      unit: mm**2
+    temper: aged
+    compressive_yield:
+      value: 241.3165053
+      unit: MPa
+    welds: lengthwise
+    welded_yield:
+      value: 103.4213594
+      unit: MPa
+    welded_area:
+      value: 0.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      member_stress:
+        value: 167.848746
+        unit: MPa
+        rel_tol: 2.0e-06
+      nominal_strength:
+        value: 433.157188
+        unit: kN
+        rel_tol: 2.0e-06
+      available_strength:
+        value: 262.519508
+        unit: kN
+        rel_tol: 2.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-2302-B2
+  title: At the limit C_c
+  kind: boundary
+  source: 0.85·π²·E/C_c². The straight line gives 0.59·B_c·0.85, which is 0.2 % less.
+  inputs:
+    slenderness:
+      value: 65.67314157
+      unit: '1'
+    area:
+      value: 645.16
+      unit: mm**2
+    temper: aged
+    compressive_yield:
+      value: 241.3165053
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      member_stress:
+        value: 135.451289
+        unit: MPa
+        rel_tol: 2.0e-06
+      nominal_strength:
+        value: 87.3877533
+        unit: kN
+        rel_tol: 2.0e-06
+      available_strength:
+        value: 52.9622747
+        unit: kN
+        rel_tol: 2.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-2302-R1
+  title: Plates larger than the section
+  kind: reject
+  source: 2100 mm² > 2000 mm².
+  inputs:
+    slenderness: &id001
+      value: 60.0
+      unit: '1'
+    area: &id002
+      value: 2000.0
+      unit: mm**2
+    temper: aged
+    compressive_yield: &id003
+      value: 240.0
+      unit: MPa
+    elements:
+    - element_area:
+        value: 2100.0
+        unit: mm**2
+      element_stress:
+        value: 200.0
+        unit: MPa
+  expect_error: invalid_value
+- id: A-2302-R2
+  title: Welds without the welded strength
+  kind: reject
+  source: It is needed.
+  inputs:
+    slenderness: *id001
+    area: *id002
+    temper: aged
+    compressive_yield: *id003
+    welds: crosswise
+  expect_error: missing_input
+- id: A-2302-R3
+  title: Softened area larger than the section
+  kind: reject
+  source: 2500 mm² > 2000 mm².
+  inputs:
+    slenderness: *id001
+    area: *id002
+    temper: aged
+    compressive_yield: *id003
+    welds: lengthwise
+    welded_yield:
+      value: 105.0
+      unit: MPa
+    welded_area:
+      value: 2500.0
+      unit: mm**2
+  expect_error: invalid_value
