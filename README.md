@@ -220,7 +220,7 @@ floating roof tanks, true vapour pressure and tank temperatures to AP-42 (June 2
 </details>
 
 <details>
-<summary><b>🪝 Cranes</b> · 127 open, more being added</summary>
+<summary><b>🪝 Cranes</b> · 135 open, more being added</summary>
 
 <br>
 
@@ -228,10 +228,10 @@ floating roof tanks, true vapour pressure and tank temperatures to AP-42 (June 2
 | --- | ---: |
 | [Crane duty and loads](https://calcbasis.com/calculations/mechanical/crane-loads/) | 14 |
 | [Crane strength and buckling](https://calcbasis.com/calculations/mechanical/crane-members/) | 15 |
-| [Crane girders and wheel loads](https://calcbasis.com/calculations/mechanical/crane-girders/) | 26 |
-| [Booms, jibs and ropes of cranes](https://calcbasis.com/calculations/mechanical/crane-booms/) | 30 |
+| [Crane girders and wheel loads](https://calcbasis.com/calculations/mechanical/crane-girders/) | 29 |
+| [Booms, jibs and ropes of cranes](https://calcbasis.com/calculations/mechanical/crane-booms/) | 34 |
 | [Tower crane masts and ties](https://calcbasis.com/calculations/mechanical/crane-towers/) | 19 |
-| [Crane stability and supports](https://calcbasis.com/calculations/mechanical/crane-stability/) | 23 |
+| [Crane stability and supports](https://calcbasis.com/calculations/mechanical/crane-stability/) | 24 |
 
 Group of a crane from its loads and lifts (ISO 4301-1), side forces from skewing, buffers and end stops, wind in service on
 the crane, its hook load, girders, frames and lattice towers with shielding (ISO 4302), wheel loads of bridge cranes,
@@ -263,6 +263,8 @@ Side movement of gantries, articulated jibs, flat-top jibs, tower heads, two shi
 storm anchor pins and hook blocks, from statics.
 Lower cross beams of gantries, stays of quay cranes, spring rail clamps, wheel slip, wheel loads per metre of quay, drum
 supports, container spreaders and strain gauge readings, from statics and elasticity.
+Bridge frames that run skew, diaphragms of box girders, hangers of underslung runways, foot sections of lattice booms,
+boom counterweights, jib rollers, bridge girder erecting machines and support loads from load cases, from statics.
 
 </details>
 
