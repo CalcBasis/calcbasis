@@ -198,6 +198,7 @@ from . import (  # noqa: F401
     m4202_tooth_bending,
     m4203_tooth_contact,
     m4204_gear_sizing,
+    m4207_case_depth,
     m4301_agma_contact_stress,
     m4302_agma_bending_stress,
     m4303_pitting_geometry_factor,

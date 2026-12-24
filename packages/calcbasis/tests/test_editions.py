@@ -88,6 +88,7 @@ def test_entries_are_complete():
     assert len(cited) == len(set(cited))
     for e in editions.EDITIONS:
         re.compile(e.pattern)
+        assert e.status in ("superseded", "transition"), e.cited
         assert e.url.startswith("https://") and re.fullmatch(r"\d{4}-\d\d-\d\d", e.checked)
         # The replacement must not itself be listed as an old edition.
         assert not e.current or not editions.cited_editions([e.current])[0], e.cited
