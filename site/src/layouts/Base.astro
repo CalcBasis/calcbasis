@@ -159,7 +159,7 @@ const jsonLd = {
     <a class="to-top" href="#top" aria-label={s.nav.toTop} title={s.nav.toTop}>
       <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M12 20V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
     </a>
-    <noscript><style>{'.to-top { opacity: 1; visibility: visible; transform: none; }'}</style></noscript>
+    {/* The Content-Security-Policy in public/_headers names the hash of this script; check-site.mjs prints the new hash after an edit. */}
     <script is:inline>
       // Back to top: shown once the header is well out of view. No scroll listener.
       new IntersectionObserver(([e]) => document.querySelector('.to-top').classList.toggle('on', !e.isIntersecting), { rootMargin: '480px 0px 0px' }).observe(document.querySelector('.site-header'));

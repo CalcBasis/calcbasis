@@ -1,6 +1,7 @@
 // Checks the built site against the catalog. Run after `astro build`; a failure fails the build.
 // Content rules for a calculation page (a page must be worth reading on its own):
 // summary, guidance, at least one formula, one source, assumptions, limits and a worked example.
+import { createHash } from 'node:crypto';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 
 const root = new URL('../', import.meta.url);
@@ -215,6 +216,41 @@ for (const f of readdirSync(notesDir).filter((n) => n.endsWith('.mdx'))) {
     const [domain, id] = c.id.toLowerCase().split('/');
     if (c.slug !== id && short.get(`/calculations/${domain}/${id}/`) !== `/calculations/${domain}/${c.slug}/`) problems.push(`${c.id}: the short address does not lead to its page`);
   }
+}
+
+// Content-Security-Policy (public/_headers): whatever the policy would block on a page fails the build instead.
+{
+  const policy = /^\s+Content-Security-Policy: (.+)$/m.exec(read('dist/_headers'))?.[1] ?? '';
+  if (!policy) problems.push('_headers: no Content-Security-Policy');
+  if (policy.length > 1900) problems.push(`_headers: the policy has ${policy.length} characters, Cloudflare allows 2000 a line`);
+  const scripts = /(?:^|; )script-src ([^;]+)/.exec(policy)?.[1].split(' ') ?? [];
+  if (scripts.includes("'unsafe-inline'") || scripts.includes("'unsafe-eval'")) problems.push('_headers: script-src must not allow unsafe-inline or unsafe-eval');
+  const blocked = new Map(); // what -> first page that has it
+  const note = (what, page) => { if (!blocked.has(what)) blocked.set(what, page); };
+  const own = (address) => address.startsWith('/') && !address.startsWith('//');
+  for (const f of readdirSync(new URL('dist/', root), { recursive: true }).filter((n) => n.endsWith('.html'))) {
+    const page = `dist/${f}`;
+    const html = read(page);
+    for (const [, attrs, code] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
+      if (/type="application\/ld\+json"/.test(attrs)) continue; // data, not run
+      const src = /\bsrc="([^"]*)"/.exec(attrs)?.[1];
+      if (src !== undefined) { if (!own(src)) note(`script from ${src}`, page); continue; }
+      const hash = `'sha256-${createHash('sha256').update(code).digest('base64')}'`;
+      if (!scripts.includes(hash)) note(`inline script; if it is meant to be there, put ${hash} in script-src`, page);
+    }
+    // Attributes only: page text may hold these words too.
+    const tags = html.replace(/<script\b[\s\S]*?<\/script>/g, '').match(/<[a-z][^>]*>/gi) ?? [];
+    for (const tag of tags) {
+      const name = /^<([a-z0-9-]+)/i.exec(tag)[1].toLowerCase();
+      if (name === 'style') note('<style> element; use a style sheet', page);
+      if (['iframe', 'object', 'embed', 'base', 'video', 'audio'].includes(name)) note(`<${name}> element`, page);
+      if (/\son[a-z]+="/i.test(tag)) note(`event handler attribute in <${name}>`, page);
+      if (/\shref="javascript:/i.test(tag)) note('javascript: link', page);
+      const loads = name === 'img' ? /\ssrc="([^"]*)"/.exec(tag) : name === 'link' && /rel="(?:stylesheet|preload|modulepreload|icon|apple-touch-icon)"/.test(tag) ? /\shref="([^"]*)"/.exec(tag) : name === 'form' ? /\saction="([^"]*)"/.exec(tag) : null;
+      if (loads && !own(loads[1])) note(`<${name}> with ${loads[1]}`, page);
+    }
+  }
+  for (const [what, page] of blocked) problems.push(`Content-Security-Policy blocks: ${what} (${page})`);
 }
 
 // Every hosted calculation in the catalog should have its public description; say so when one is missing.

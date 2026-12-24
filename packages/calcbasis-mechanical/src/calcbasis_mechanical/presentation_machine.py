@@ -204,6 +204,10 @@ MACHINE_SYMBOLS = {
     "F_a/F_r": r"F_a/F_r",
     "1/D": r"1/D",
     "1/b": r"1/b",
+    "f_ptT": r"f_{ptT}",
+    "h_am": r"h_{am}",
+    "h_am2": r"h_{am2}",
+    "m_mn": r"m_{mn}",
     "HV_req": r"HV_{req}",
     "S_Hst": r"S_{Hst}",
     "S_sub": r"S_{sub}",
@@ -637,6 +641,26 @@ MACHINE_SYMBOLS = {
 }
 
 MACHINE = {
+    "mechanical/M-4015": {
+        "group": "cylindrical-gears",
+        "slug": "m-4015-gear-centre-distance-tolerance",
+        "guidance": (
+            "Use this for the drawing of a gear housing: how far the bores for two gear shafts may be off, "
+            "by the accuracy grade of the gears. It gives the deviation of the centre distance and how far "
+            "the axes may be from parallel. The backlash that follows from the tolerances is in "
+            "mechanical/M-4109, the tolerances of the teeth in mechanical/M-4104. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/M-4107": {
+        "group": "cylindrical-gears",
+        "slug": "m-4107-gear-tooth-contact-pattern",
+        "guidance": (
+            "Use this when gears are marked with colour at assembly. It tells how long and how high the "
+            "marking must be for spur, helical, bevel and worm gears, and checks a measured marking. It is "
+            "part of the hosted service."
+        ),
+    },
     "mechanical/M-2310": {
         "group": "shafts",
         "slug": "m-2310-involute-spline-strength",
@@ -666,6 +690,23 @@ MACHINE = {
             "against pitting and tooth breakage is in mechanical/M-4506 and mechanical/M-4507; cylindrical "
             "gears are in mechanical/M-4401. It is part of the hosted service."
         ),
+    },
+    "mechanical/M-4511": {
+        "group": "bevel-worm-gears",
+        "slug": "m-4511-bevel-gear-tolerances",
+        "featured_case": "M-4511-H1",
+        "guidance": (
+            "Use this to write the accuracy of a bevel gear on its drawing, or to judge measured pitch and "
+            "runout. Use the module and diameter in the middle of the face, not the outer ones. For spur and "
+            "helical gears use M-4104."
+        ),
+        "formulas_latex": [
+            r"d_T = d_m + (h_{am} - h_{am2}) \cos \delta",
+            r"f_{ptT} = (0.003 d_T + 0.3 m_{mn} + 5) \sqrt{2}^{\,B - 4}",
+            r"F_{pT} = (0.025 d_T + 0.3 m_{mn} + 19) \sqrt{2}^{\,B - 4}",
+            r"F_{rT} = 0.8 F_{pT}",
+            r"q = \sqrt{2}^{\,B - 4}",
+        ],
     },
     "mechanical/M-4607": {
         "group": "bevel-worm-gears",

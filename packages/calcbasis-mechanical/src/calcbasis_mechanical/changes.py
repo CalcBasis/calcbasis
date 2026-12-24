@@ -6,6 +6,24 @@ kinds. The history is published in catalog.json and CHANGELOG.md.
 """
 
 CATALOG_CHANGES = {
+    "mechanical/L-4311": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/L-4312": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/L-8309": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/K-7105": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
+    ],
+    "mechanical/K-7106": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
+    ],
+    "mechanical/K-7107": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
+    ],
     "mechanical/D-2006": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
     ],
@@ -71,6 +89,9 @@ CATALOG_CHANGES = {
     ],
     "mechanical/L-8304": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/K-7204": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
     ],
     "mechanical/K-8001": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 553},
@@ -932,6 +953,7 @@ CATALOG_CHANGES = {
     ],
     "mechanical/L-9009": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
+        {"version": "2.0.0", "date": "2026-12-23", "kind": "change", "summary": "The Indian values follow IS 1893 (Part 1):2016 clause 7.2.4 and IS 875 (Part 3):2015 clause 10.2.1 and Table 36. The rows of IS 1893 (Part 1):2002, IS 1893:1984 and IS 875 (Part 3):1987 are removed. The rows of IS 1893 (Part 4):2005 stay with a warning, because the 2024 edition was not available.", "reason": "The earlier editions are superseded.", "effect_on_results": "Steel buildings in an earthquake: 5 % instead of 2 %. Reinforced concrete in wind: 2.0 % instead of 1.6 %. Prestressed concrete (1.6 %) and the peak acceleration of concrete structures (1.1 %) are new. The names of the changed rows are different. European and Chinese values do not change."},
     ],
     "mechanical/L-9104": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
@@ -1212,11 +1234,20 @@ CATALOG_CHANGES = {
     "mechanical/K-1001": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 529},
     ],
+    "mechanical/K-1110": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
+    ],
     "mechanical/K-1201": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 541},
     ],
+    "mechanical/K-1204": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
+    ],
     "mechanical/K-1205": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 541},
+    ],
+    "mechanical/K-1206": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
     ],
     "mechanical/K-1301": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 529},
@@ -1224,6 +1255,9 @@ CATALOG_CHANGES = {
     "mechanical/K-1306": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 529},
         {"version": "1.1.0", "date": "2026-12-23", "kind": "change", "summary": "Moved from IS 3177:1999 to IS 3177:2020. Clause 13.2 keeps half of the rated speed and 5 m/s² for the stop at the end of the track. The new rules for two cranes that meet (13.3) and for 70 % of the speed on request (13.5) are described in the inputs and limits.", "reason": "The 1999 edition has been replaced.", "effect_on_results": "None. The formulas and the default values are the same.", "pr": 552},
+    ],
+    "mechanical/K-1308": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
     ],
     "mechanical/K-1401": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 529},
@@ -1234,8 +1268,14 @@ CATALOG_CHANGES = {
     "mechanical/K-1404": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 529},
     ],
+    "mechanical/K-1413": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
+    ],
     "mechanical/K-2002": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 541},
+    ],
+    "mechanical/K-2010": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
     ],
     "mechanical/K-2101": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 541},
@@ -1245,6 +1285,9 @@ CATALOG_CHANGES = {
     ],
     "mechanical/K-2201": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 541},
+    ],
+    "mechanical/K-2208": [
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 556},
     ],
     "mechanical/K-2301": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 541},
@@ -1266,6 +1309,15 @@ CATALOG_CHANGES = {
     ],
     "mechanical/K-2505": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 553},
+    ],
+    "mechanical/K-2506": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
+    ],
+    "mechanical/K-2508": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
+    ],
+    "mechanical/K-3002": [
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 556},
     ],
     "mechanical/K-3004": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 553},
@@ -1294,6 +1346,9 @@ CATALOG_CHANGES = {
     "mechanical/K-3306": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 541},
     ],
+    "mechanical/K-3307": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
+    ],
     "mechanical/K-3308": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 553},
     ],
@@ -1303,14 +1358,29 @@ CATALOG_CHANGES = {
     "mechanical/K-3405": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 541},
     ],
+    "mechanical/K-3410": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
+    ],
     "mechanical/K-3411": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 553},
+    ],
+    "mechanical/K-3412": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
     ],
     "mechanical/K-4001": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 541},
     ],
+    "mechanical/K-4002": [
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 556},
+    ],
+    "mechanical/K-4003": [
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 556},
+    ],
     "mechanical/K-4004": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 553},
+    ],
+    "mechanical/K-4011": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
     ],
     "mechanical/K-4015": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 553},
@@ -1330,14 +1400,38 @@ CATALOG_CHANGES = {
     "mechanical/K-4109": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 541},
     ],
+    "mechanical/K-4113": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
+    ],
     "mechanical/K-4202": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 541},
+    ],
+    "mechanical/K-4207": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
+    ],
+    "mechanical/K-4208": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
     ],
     "mechanical/K-4301": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 553},
     ],
+    "mechanical/K-4302": [
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 556},
+    ],
     "mechanical/K-4305": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 541},
+    ],
+    "mechanical/K-4306": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
+    ],
+    "mechanical/K-4308": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
+    ],
+    "mechanical/K-4309": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
+    ],
+    "mechanical/K-4310": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
     ],
     "mechanical/K-5001": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 553},
@@ -1347,6 +1441,9 @@ CATALOG_CHANGES = {
     ],
     "mechanical/K-5009": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 553},
+    ],
+    "mechanical/K-5011": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
     ],
     "mechanical/K-5101": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 553},
@@ -1360,8 +1457,17 @@ CATALOG_CHANGES = {
     "mechanical/K-5104": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 553},
     ],
+    "mechanical/K-5106": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
+    ],
+    "mechanical/K-5107": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
+    ],
     "mechanical/K-5108": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 553},
+    ],
+    "mechanical/K-5109": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
     ],
     "mechanical/K-5111": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 553},
@@ -1375,11 +1481,17 @@ CATALOG_CHANGES = {
     "mechanical/K-5204": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 553},
     ],
+    "mechanical/K-5208": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
+    ],
     "mechanical/K-5210": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 553},
     ],
     "mechanical/K-6001": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 529},
+    ],
+    "mechanical/K-6003": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
     ],
     "mechanical/K-6004": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 529},
@@ -1390,14 +1502,29 @@ CATALOG_CHANGES = {
     "mechanical/K-6008": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 553},
     ],
+    "mechanical/K-6010": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
+    ],
     "mechanical/K-6012": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 541},
     ],
     "mechanical/K-6102": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 553},
     ],
+    "mechanical/K-6103": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
+    ],
+    "mechanical/K-6109": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
+    ],
+    "mechanical/K-6207": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
+    ],
     "mechanical/K-6301": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 553},
+    ],
+    "mechanical/K-6303": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
     ],
     "mechanical/K-6304": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 553},
@@ -1405,14 +1532,32 @@ CATALOG_CHANGES = {
     "mechanical/K-6306": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 541},
     ],
+    "mechanical/K-6307": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
+    ],
+    "mechanical/K-6309": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
+    ],
+    "mechanical/K-6313": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
+    ],
+    "mechanical/K-7001": [
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 556},
+    ],
     "mechanical/K-7002": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 529},
     ],
     "mechanical/K-7003": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 529},
     ],
+    "mechanical/K-7005": [
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 556},
+    ],
     "mechanical/K-7013": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 553},
+    ],
+    "mechanical/K-7015": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
     ],
     "mechanical/K-7101": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 529},
@@ -1545,6 +1690,9 @@ CATALOG_CHANGES = {
     ],
     "mechanical/M-4106": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/M-4107": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
     ],
     "mechanical/M-4108": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 551},
@@ -4390,6 +4538,15 @@ CATALOG_CHANGES = {
     ],
     "mechanical/V-1307": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 235},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-23",
+            "kind": "change",
+            "summary": "The check follows clause 5.6.3 of GB/T 150.1-2024 instead of 4.6.3 of the 2011 edition.",
+            "reason": "GB/T 150.1-2024 replaces the 2011 edition.",
+            "effect_on_results": "None. The limits 0.9·R_eL·φ and 0.8·R_eL·φ are the same.",
+            "pr": 558,
+        },
     ],
     "mechanical/V-1308": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 239},
@@ -5653,6 +5810,7 @@ CATALOG_CHANGES = {
     ],
     'mechanical/G-7204': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {"version": "1.1.0", "date": "2026-12-23", "kind": "change", "summary": "The section tables follow appendix D of GB/T 50018-2025 instead of appendix B of GB 50018-2002.", "reason": "GB/T 50018-2025 replaces GB 50018-2002.", "effect_on_results": "None. All 74 rows were compared with the new edition and are the same."},
     ],
     'mechanical/G-9206': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
@@ -6987,21 +7145,27 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-7201": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 392},
+        {"version": "2.0.0", "date": "2026-12-23", "kind": "change", "summary": "Moved from GB 50018-2002 to GB/T 50018-2025. The buckling factor of a lipped (partially stiffened) element now follows from its lip, its width and the distortional half-wavelength (5.6.3-3 to 5.6.3-6). New inputs lip_height (now needed for lipped elements), web_depth, adjacent_lip_height and member_length. New warnings for the largest b/t of table 3.2.2 and for plates under 2 mm without restraint factor (5.6.5).", "reason": "The 2002 edition has been replaced by GB/T 50018-2025.", "effect_on_results": "Lipped elements get another k, and so another effective width; it can be larger or smaller, depending on the lip. Stiffened and unstiffened elements next to elements of the same kinds keep their results. Calls for a lipped element without the lip height or the web depth are no longer accepted.", "pr": 558},
     ],
     "mechanical/G-7202": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 392},
+        {"version": "1.1.0", "date": "2026-12-23", "kind": "change", "summary": "Moved from GB 50018-2002 to GB/T 50018-2025. The stability factor and its table are the same (now B.2.1). New checks: shear buckling of the web (5.3.2) and moment with shear at one section (5.3.11), with the inputs web_count and shear_with_moment.", "reason": "The 2002 edition has been replaced by GB/T 50018-2025.", "effect_on_results": "None for the existing outputs. When a shear is given, slender webs can now fail the new web shear check.", "pr": 558},
     ],
     "mechanical/G-7203": [
         {"version": "1.0.0", "date": "2026-12-21", "kind": "added", "summary": "First release.", "pr": 436},
+        {"version": "1.1.0", "date": "2026-12-23", "kind": "change", "summary": "Moved from GB 50018-2002 to GB/T 50018-2025. The new input steel sets the resistance factor in N'_E: 1.125 for Q390, 1.165 for other steels (5.5.2). The other formulas are the same; some have new numbers.", "reason": "The 2002 edition has been replaced by GB/T 50018-2025.", "effect_on_results": "None unless steel is set to Q390, which makes N'_E 3.6 % larger.", "pr": 558},
     ],
     "mechanical/G-7205": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 392},
+        {"version": "2.0.0", "date": "2026-12-23", "kind": "change", "summary": "Moved from GB 50018-2002 appendix C to GB/T 50018-2025 appendix A. The grade Q345 is now Q355, with the same ratio of 1.48.", "reason": "The 2002 edition has been replaced by GB/T 50018-2025.", "effect_on_results": "None for the formula. Q345 is no longer accepted as steel_grade; use Q355, or other with your own ratio.", "pr": 558},
     ],
     "mechanical/G-7302": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 393},
+        {"version": "2.0.0", "date": "2026-12-23", "kind": "change", "summary": "Moved from GB 50018-2002 to GB/T 50018-2025. Under wind suction the bottom flange is checked by M_x/(0.9 phi_bx W_x), or 0.72 instead of 0.9 for Z purlins when the roof does not restrain the top flange (9.2.1-3, 9.2.1-4). New inputs section_shape and roof_restraint. The sag rod warning follows 9.3.3.", "reason": "The 2002 edition has been replaced by GB/T 50018-2025.", "effect_on_results": "The stability stress under wind suction changes: it uses the gross modulus, leaves out M_y and is divided by 0.9 or 0.72. Without M_y it rises by up to 39 %. The strength check, the unrestrained check and the deflection stay the same.", "pr": 558},
     ],
     "mechanical/G-7306": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 393},
+        {"version": "1.1.0", "date": "2026-12-23", "kind": "change", "summary": "Moved from GB 50018-2002 to GB/T 50018-2025 (clause 9.4). New check of shear buckling of the web by 5.3.2.", "reason": "The 2002 edition has been replaced by GB/T 50018-2025.", "effect_on_results": "None for the existing outputs. Very slender webs can fail the new check.", "pr": 558},
     ],
     "mechanical/G-8009": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 393},
@@ -8912,6 +9076,18 @@ CATALOG_CHANGES = {
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 267},
         {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory.", "pr": 303},
     ],
+    "mechanical/K-8006": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
+    ],
+    "mechanical/K-8101": [
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 556},
+    ],
+    "mechanical/K-8106": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
+    ],
+    "mechanical/K-8209": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
+    ],
     "mechanical/L-1002": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 496},
     ],
@@ -8933,6 +9109,9 @@ CATALOG_CHANGES = {
     ],
     "mechanical/L-1008": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 496},
+    ],
+    "mechanical/L-1010": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 560},
     ],
     "mechanical/L-1102": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 496},
@@ -9005,6 +9184,9 @@ CATALOG_CHANGES = {
     ],
     "mechanical/L-1219": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 504},
+    ],
+    "mechanical/L-1221": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 560},
     ],
     "mechanical/L-1301": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 483},
@@ -9379,6 +9561,21 @@ CATALOG_CHANGES = {
     ],
     "mechanical/L-5210": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 504},
+    ],
+    "mechanical/L-5212": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 560},
+    ],
+    "mechanical/L-5213": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 560},
+    ],
+    "mechanical/L-5214": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 560},
+    ],
+    "mechanical/L-5215": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 560},
+    ],
+    "mechanical/L-5216": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 560},
     ],
     "mechanical/L-5301": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 501},
@@ -10270,6 +10467,9 @@ CATALOG_CHANGES = {
     "mechanical/M-4014": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 505},
     ],
+    "mechanical/M-4015": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
     "mechanical/M-4016": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 505},
     ],
@@ -10410,6 +10610,9 @@ CATALOG_CHANGES = {
     ],
     "mechanical/M-4509": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/M-4511": [
+        {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 561},
     ],
     "mechanical/M-4601": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 474},
@@ -11695,6 +11898,23 @@ CATALOG_CHANGES = {
     ],
     "mechanical/P-907": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 91},
+        {
+            "version": "2.0.0",
+            "date": "2026-12-23",
+            "kind": "change",
+            "summary": (
+                "The equations follow Annex B of GB/T 150.1-2024. New: superheated steam, balanced valves with K_b or "
+                "K_w, a bursting disc before the valve (K_c = 0.9), and the capacity and Reynolds number of a selected "
+                "area for liquids."
+            ),
+            "reason": "GB/T 150.1-2024 replaces the 2011 edition and rewrites the sizing equations.",
+            "effect_on_results": (
+                "gas_characteristic is now C_g of equation (B.1), for example 0.0270 instead of 356 at k = 1.4. Areas "
+                "change by less than 1 %: gas about +0.1 %, steam about −0.25 %. The steam correction starts at 10.34 MPa and "
+                "ends at 22.06 MPa."
+            ),
+            "pr": 558,
+        },
     ],
     "mechanical/P-622": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 92},

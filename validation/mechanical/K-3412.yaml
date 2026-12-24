@@ -1,0 +1,213 @@
+calculation: mechanical/K-3412
+cases:
+- id: K-3412-V1
+  title: Side rollers above each other
+  kind: hand_calculation
+  source: M_K = (10·1.5 + 4·0.5)·g = 17·g, H = 10·g, V = 14·g, T = (17 + 14·0.6)·g.
+  inputs:
+    type: horizontal
+    load_mass:
+      value: 10.0
+      unit: t
+    hook_offset:
+      value: 1.5
+      unit: m
+    trolley_mass:
+      value: 4.0
+      unit: t
+    trolley_offset:
+      value: 0.5
+      unit: m
+    roller_distance:
+      value: 1.7
+      unit: m
+    wheels:
+      value: 2.0
+      unit: '1'
+    rollers:
+      value: 2.0
+      unit: '1'
+    rail_offset:
+      value: 0.6
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      weight:
+        value: 137.2931
+        unit: kN
+        rel_tol: 1.0e-06
+      tilting_moment:
+        value: 166.71305
+        unit: kN*m
+        rel_tol: 1.0e-06
+      main_force:
+        value: 137.2931
+        unit: kN
+        rel_tol: 1.0e-06
+      wheel_load:
+        value: 68.64655
+        unit: kN
+        rel_tol: 1.0e-06
+      holding_force:
+        value: 98.0665
+        unit: kN
+        rel_tol: 1.0e-06
+      roller_load:
+        value: 49.03325
+        unit: kN
+        rel_tol: 1.0e-06
+      girder_torque:
+        value: 249.08891
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: K-3412-V2
+  title: Upward rollers and dynamic factor
+  kind: cross_check
+  source: 'Two equations for main wheels and rollers, solved as a matrix: forces up and down, and moments about
+    the main rail.'
+  inputs:
+    type: vertical
+    load_mass:
+      value: 12.0
+      unit: t
+    hook_offset:
+      value: 1.8
+      unit: m
+    trolley_mass:
+      value: 5.0
+      unit: t
+    trolley_offset:
+      value: -0.3
+      unit: m
+    roller_distance:
+      value: 1.2
+      unit: m
+    wheels:
+      value: 2.0
+      unit: '1'
+    rollers:
+      value: 2.0
+      unit: '1'
+    load_factor:
+      value: 1.25
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      main_force:
+        value: 404.524312
+        unit: kN
+        rel_tol: 1.0e-06
+      holding_force:
+        value: 208.391312
+        unit: kN
+        rel_tol: 1.0e-06
+      wheel_load:
+        value: 202.262156
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-3412-V3
+  title: Four wheels, one roller
+  kind: hand_calculation
+  source: M_K = 17·g, H = 17·g/2, P = 14·g/4.
+  inputs:
+    type: horizontal
+    load_mass:
+      value: 10.0
+      unit: t
+    hook_offset:
+      value: 1.5
+      unit: m
+    trolley_mass:
+      value: 4.0
+      unit: t
+    trolley_offset:
+      value: 0.5
+      unit: m
+    roller_distance:
+      value: 2.0
+      unit: m
+    wheels:
+      value: 4.0
+      unit: '1'
+    rollers:
+      value: 1.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      roller_load:
+        value: 83.356525
+        unit: kN
+        rel_tol: 1.0e-06
+      wheel_load:
+        value: 34.323275
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-3412-B1
+  title: Trolley in balance
+  kind: boundary
+  source: 10·1.5 = 6·2.5, so the rollers carry nothing.
+  inputs:
+    type: vertical
+    load_mass:
+      value: 10.0
+      unit: t
+    hook_offset:
+      value: 1.5
+      unit: m
+    trolley_mass:
+      value: 6.0
+      unit: t
+    trolley_offset:
+      value: -2.5
+      unit: m
+    roller_distance:
+      value: 1.7
+      unit: m
+    wheels:
+      value: 2.0
+      unit: '1'
+    rollers:
+      value: 2.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      holding_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      main_force:
+        value: 156.9064
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-3412-R1
+  title: Trolley leans to the girder
+  kind: reject
+  source: 10·1.5 is less than 8·2.5.
+  inputs:
+    type: horizontal
+    load_mass:
+      value: 10.0
+      unit: t
+    hook_offset:
+      value: 1.5
+      unit: m
+    trolley_mass:
+      value: 8.0
+      unit: t
+    trolley_offset:
+      value: -2.5
+      unit: m
+    roller_distance:
+      value: 1.7
+      unit: m
+    wheels:
+      value: 2.0
+      unit: '1'
+    rollers:
+      value: 2.0
+      unit: '1'
+  expect_error: invalid_value
