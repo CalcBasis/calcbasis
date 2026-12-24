@@ -85,6 +85,9 @@ register(
         version="1.0.0",
         summary="Mean settlement of a footing or a building after an earthquake from the layers of sand and silt that turn to liquid, to the commentary of GB 50011, 4.3.6, and the check for soft silty clay that settles in an earthquake, 4.3.11.",
         keywords=(
+            "砂土液化后 房子下沉",
+            "液化后下沉多少",
+            "building sinks when the sand turns liquid",
             "liquefaction settlement",
             "earthquake settlement",
             "settlement after an earthquake",

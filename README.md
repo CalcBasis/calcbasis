@@ -307,7 +307,7 @@ sheeting (EN 1999-1-4).
 </details>
 
 <details>
-<summary><b>🧱 Concrete foundations</b> · 416 open, more being added</summary>
+<summary><b>🧱 Concrete foundations</b> · 428 open, more being added</summary>
 
 <br>
 
@@ -315,24 +315,24 @@ sheeting (EN 1999-1-4).
 | --- | ---: |
 | [Soil properties and field tests](https://calcbasis.com/calculations/mechanical/foundation-soil/) | 17 |
 | [Soil pressure and bearing capacity](https://calcbasis.com/calculations/mechanical/foundation-bearing/) | 31 |
-| [Stress in the ground](https://calcbasis.com/calculations/mechanical/foundation-stress/) | 9 |
+| [Stress in the ground](https://calcbasis.com/calculations/mechanical/foundation-stress/) | 10 |
 | [Sliding, uplift and floating](https://calcbasis.com/calculations/mechanical/foundation-stability/) | 14 |
-| [Earthquakes and liquefaction](https://calcbasis.com/calculations/mechanical/foundation-seismic/) | 11 |
-| [Settlement and consolidation](https://calcbasis.com/calculations/mechanical/foundation-settlement/) | 35 |
+| [Earthquakes and liquefaction](https://calcbasis.com/calculations/mechanical/foundation-seismic/) | 12 |
+| [Settlement and consolidation](https://calcbasis.com/calculations/mechanical/foundation-settlement/) | 36 |
 | [Concrete and reinforcement](https://calcbasis.com/calculations/mechanical/foundation-concrete/) | 20 |
-| [Spread footings](https://calcbasis.com/calculations/mechanical/foundation-footings/) | 56 |
-| [Rafts and elastic ground](https://calcbasis.com/calculations/mechanical/foundation-rafts/) | 20 |
-| [Basement walls, uplift slabs and tanks](https://calcbasis.com/calculations/mechanical/foundation-basements/) | 6 |
-| [Pile foundations](https://calcbasis.com/calculations/mechanical/foundation-piles/) | 62 |
+| [Spread footings](https://calcbasis.com/calculations/mechanical/foundation-footings/) | 58 |
+| [Rafts and elastic ground](https://calcbasis.com/calculations/mechanical/foundation-rafts/) | 21 |
+| [Basement walls, uplift slabs and tanks](https://calcbasis.com/calculations/mechanical/foundation-basements/) | 8 |
+| [Pile foundations](https://calcbasis.com/calculations/mechanical/foundation-piles/) | 63 |
 | [Laterally loaded piles](https://calcbasis.com/calculations/mechanical/foundation-lateral-piles/) | 10 |
 | [Strength of piles](https://calcbasis.com/calculations/mechanical/foundation-pile-bodies/) | 15 |
 | [Pile caps and anchors](https://calcbasis.com/calculations/mechanical/foundation-pile-caps/) | 25 |
-| [Machine foundations](https://calcbasis.com/calculations/mechanical/foundation-machines/) | 44 |
+| [Machine foundations](https://calcbasis.com/calculations/mechanical/foundation-machines/) | 46 |
 | [Treated ground](https://calcbasis.com/calculations/mechanical/foundation-ground-treatment/) | 16 |
 | [Mass concrete and site work](https://calcbasis.com/calculations/mechanical/foundation-mass-concrete/) | 10 |
 | [Anchors and grout in concrete](https://calcbasis.com/calculations/mechanical/foundation-anchor-bolts/) | 7 |
 | [Foundations of equipment and tower cranes](https://calcbasis.com/calculations/mechanical/foundation-equipment/) | 4 |
-| [Retaining walls](https://calcbasis.com/calculations/mechanical/foundation-retaining-walls/) | 4 |
+| [Retaining walls](https://calcbasis.com/calculations/mechanical/foundation-retaining-walls/) | 5 |
 
 Soil properties and the correction of blow counts, soil pressure below rectangular, strip, round, ring-shaped and eight-sided footings with one edge lifting off, bearing capacity corrected for width and depth,
 from the shear strength and on rock, after Terzaghi, Meyerhof and Brinch Hansen and to IS 6403, weak layers below the footing, stress in the ground, settlement by layers,

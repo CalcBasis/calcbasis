@@ -129,6 +129,8 @@ register(
         version="1.0.0",
         summary="Temperatures from the hot gas through the lining, the insulation, the concrete and the soil next to it, for the ring wall or the base slab of a chimney foundation, and the check against the limit of the concrete.",
         keywords=(
+            "烟囱下面的混凝土 多热",
+            "how hot is the concrete below a chimney",
             "chimney foundation",
             "flue gas",
             "temperature",

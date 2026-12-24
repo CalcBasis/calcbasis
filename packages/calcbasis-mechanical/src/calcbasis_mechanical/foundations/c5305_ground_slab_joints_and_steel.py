@@ -85,6 +85,9 @@ register(
         version="1.0.0",
         summary="Spacing of contraction joints and steel against shrinkage for a concrete floor on ground, to the guide of the U.S. Department of Defense: subgrade drag, plain slabs and slabs with 0.05 to 0.5 % steel.",
         keywords=(
+            "混凝土地面切缝",
+            "混凝土地面多远切一道缝",
+            "cut joints in a concrete floor",
             "slab on ground",
             "floor slab",
             "contraction joint",

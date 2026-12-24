@@ -110,6 +110,9 @@ register(
         version="1.0.0",
         summary="Final settlement, degree of consolidation and later settlement from measured settlements under a constant load, by the hyperbolic method or by Asaoka's method for readings at equal times.",
         keywords=(
+            "沉降观测数据推算",
+            "根据沉降观测推算还会沉多少",
+            "how far will my building still sink",
             "final settlement",
             "settlement readings",
             "settlement prediction",

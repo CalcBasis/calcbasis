@@ -86,6 +86,8 @@ register(
         version="1.0.0",
         summary="Vertical stress below a point load or a loaded rectangle in clay with thin stiff layers (Westergaard) or in sand that gets stiffer with depth (Fröhlich, concentration factor 4), next to the result of Boussinesq.",
         keywords=(
+            "夹薄砂层的黏土 荷载扩散",
+            "load spread in clay with thin sand layers",
             "stress in the ground",
             "Westergaard",
             "Fröhlich",

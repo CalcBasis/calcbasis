@@ -140,6 +140,9 @@ register(
         version="1.0.0",
         summary="Load shared by soil and piles, number of piles and settlement of a foundation that first stands on soil and gets its piles through holes in the cap while the building goes up.",
         keywords=(
+            "边盖边压桩",
+            "房子边盖边压桩",
+            "press piles in while the building goes up",
             "top-down piles",
             "composite pile foundation",
             "load sharing",

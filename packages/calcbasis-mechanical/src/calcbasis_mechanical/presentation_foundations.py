@@ -715,6 +715,22 @@ FOUNDATIONS = {
             r"r = \frac{\sigma_c}{\sigma_{21}}",
         ],
     },
+    "mechanical/C-1309": {
+        "group": "foundation-stress",
+        "slug": "c-1309-layered-soil-stress",
+        "featured_case": "C-1309-V1",
+        "guidance": (
+            "Use this for a load on clay with thin hard layers, or on sand that gets firmer with depth. The "
+            "usual theory takes the soil as even. The result gives the stress for your soil and for even soil "
+            "side by side."
+        ),
+        "formulas_latex": [
+            r"\eta = \sqrt{\frac{1 - 2\nu}{2 - 2\nu}}",
+            r"\text{Westergaard, point load: } \sigma_z = \frac{Q\,\eta\,z}{2\pi\,(x^2 + y^2 + \eta^2 z^2)^{1.5}}",
+            r"\text{Fröhlich, point load: } \sigma_z = \frac{2\,Q\,z^4}{\pi\,(x^2 + y^2 + z^2)^3}",
+            r"\text{Westergaard, rectangle: } \sigma_z = \frac{q}{2\pi}\sum \arctan\frac{a\,b}{\eta\,z\,\sqrt{a^2 + b^2 + \eta^2 z^2}}",
+        ],
+    },
     "mechanical/C-1310": {
         "group": "foundation-stress",
         "slug": "c-1310-pile-stress-mindlin",
@@ -1787,6 +1803,21 @@ FOUNDATIONS = {
             r"F_L = \frac{r_c \sigma_e}{\tau_e} \ge \frac{1}{\lambda}",
         ],
     },
+    "mechanical/C-2507": {
+        "group": "foundation-seismic",
+        "slug": "c-2507-liquefaction-settlement",
+        "featured_case": "C-2507-V1",
+        "guidance": (
+            "Use this after you find that wet sand below a building can turn to liquid in an earthquake. The "
+            "result gives how far the building may sink. It is an estimate."
+        ),
+        "formulas_latex": [
+            r"\text{sand: } S_E = \sum \frac{0.44}{B}\,\xi\,S_0\,(d_1^2 - d_2^2)\,(0.01\,p)^{0.6}\left(\frac{1 - D_r}{0.5}\right)^{1.5}",
+            r"\text{silt: } S_E = \sum \frac{0.44}{B}\,\xi\,k\,S_0\,(d_1^2 - d_2^2)\,(0.01\,p)^{0.6}",
+            r"D_r = \sqrt{\frac{N}{0.23\,\sigma_v' + 16}}",
+            r"\text{soft clay: } w_s \ge 0.9\,w_L,\quad I_L \ge 0.75,\quad I_P < 15",
+        ],
+    },
     "mechanical/C-2508": {
         "group": "foundation-seismic",
         "slug": "c-2508-soft-clay-earthquake",
@@ -2231,6 +2262,23 @@ FOUNDATIONS = {
             r"U_r = 1 - e^{-\beta_r t}",
             r"U = 1 - \frac{8}{\pi^2} e^{-\left( \beta_r + \frac{\pi^2 c_v}{4 H^2} \right) t} \text{ with vertical flow, else } U_r",
             r"t_w \text{ from } U(t_w) = U_w",
+        ],
+    },
+    "mechanical/C-3205": {
+        "group": "foundation-settlement",
+        "slug": "c-3205-final-settlement-forecast",
+        "featured_case": "C-3205-V1",
+        "guidance": (
+            "Use this when you have measured how a building or a fill sinks over time. The result tells how "
+            "far it will sink in the end and how much is still to come."
+        ),
+        "formulas_latex": [
+            r"\text{hyperbolic: } \frac{t - t_0}{s - s_0} = a + b\,(t - t_0)",
+            r"s_f = s_0 + \frac{1}{b}",
+            r"\text{Asaoka: } s_n = \beta_0 + \beta_1\,s_{n-1}",
+            r"s_f = \frac{\beta_0}{1 - \beta_1}",
+            r"c_v = -\frac{4\,H_d^2\,\ln\beta_1}{\pi^2\,\Delta t}",
+            r"U = \frac{s_{last}}{s_f}",
         ],
     },
     "mechanical/C-3301": {
@@ -3218,6 +3266,41 @@ FOUNDATIONS = {
             r"h_1 \ge \frac{h}{2}, \quad h_2 \ge \frac{h}{2}",
         ],
     },
+    "mechanical/C-4604": {
+        "group": "foundation-footings",
+        "slug": "c-4604-hot-chimney-foundation",
+        "featured_case": "C-4604-V1",
+        "guidance": (
+            "Use this for the base of a chimney with hot gas inside. Brick and insulation keep the heat away "
+            "from the concrete. The result gives the temperature on both sides of the concrete."
+        ),
+        "formulas_latex": [
+            r"T_j = T_g - \frac{T_g - T_a}{R_{tot}}\left(R_{in} + \sum R_i\right)",
+            r"\text{ring wall: } R_i = \frac{1}{2\,\lambda_i}\,\ln\frac{d_i}{d_{i-1}}",
+            r"\text{slab: } R_i = \frac{t_i}{\lambda_i}",
+            r"H_s = 0.505\,H_w - 0.325 + 0.05\,D\,H_w",
+            r"\lambda_i = \lambda_{0i} + b_i\,T_{mi}",
+        ],
+    },
+    "mechanical/C-4606": {
+        "group": "foundation-footings",
+        "slug": "c-4606-shell-footing",
+        "featured_case": "C-4606-V1",
+        "guidance": (
+            "Use this for a thin footing in the shape of a cone or a saddle. The shape carries the load with "
+            "little concrete. The result gives the forces in the shell and the steel it needs."
+        ),
+        "formulas_latex": [
+            r"p_v = \frac{P}{\pi\,r_2^2}",
+            r"N_r = p_v\,\tan\alpha\,\frac{s_2^2 - s_1^2}{2\,s_1}",
+            r"\text{normal pressure: } N_\theta = p_v\,s_2\,\tan\alpha",
+            r"\text{vertical pressure: } N_\theta = p_v\,s_2\,\frac{\sin^3\alpha}{\cos\alpha}",
+            r"\text{hypar: } t_s = \frac{p_v\,r_2^2}{2\,f}",
+            r"T_e = t_s\,r_2",
+            r"C_r = 2\,t_s\,\sqrt{r_2^2 + f^2}",
+            r"P_u = \min\left(8 N_u f + \frac{12 N_b f}{r_2} + \frac{6 M_r}{r_2},\ 4 N_u f + \frac{8 N_b f}{r_2} + \frac{8}{\sqrt{2}}\,\frac{M_r}{r_2}\right)",
+        ],
+    },
     "mechanical/C-4608": {
         "group": "foundation-rafts",
         "slug": "c-4608-round-slab-moments",
@@ -3538,6 +3621,23 @@ FOUNDATIONS = {
             r"t_o \ge 250 \text{ mm}, \quad t_i \ge 200 \text{ mm}",
         ],
     },
+    "mechanical/C-5204": {
+        "group": "foundation-basements",
+        "slug": "c-5204-box-foundation-lintel",
+        "featured_case": "C-5204-V1",
+        "guidance": (
+            "Use this when a wall in a box foundation has a door. The parts of the wall above and below the "
+            "door work as short beams. The result gives the force in each and if they are large enough."
+        ),
+        "formulas_latex": [
+            r"\mu = \frac{1}{2}\left(\frac{b_1 h_1}{b_1 h_1 + b_2 h_2} + \frac{b_1 h_1^3}{b_1 h_1^3 + b_2 h_2^3}\right)",
+            r"V_1 = \mu\,V + \frac{q_1\,l}{2}",
+            r"V_2 = (1 - \mu)\,V + \frac{q_2\,l}{2}",
+            r"M_1 = \frac{\mu\,V\,l}{2} + \frac{q_1\,l^2}{12}",
+            r"M_2 = \frac{(1 - \mu)\,V\,l}{2} + \frac{q_2\,l^2}{12}",
+            r"V_{max} = 0.25\,f_c\,A \ (h/b \le 4),\quad V_{max} = 0.20\,f_c\,A \ (h/b \ge 6)",
+        ],
+    },
     "mechanical/C-5301": {
         "group": "foundation-rafts",
         "slug": "c-5301-raft-punching-moment",
@@ -3594,6 +3694,21 @@ FOUNDATIONS = {
             r"M_{xy} = \sum (M_r - M_t) \sin \theta \cos \theta",
             r"M_{max} = \frac{M_x + M_y}{2} + \sqrt{\left( \frac{M_x - M_y}{2} \right)^2 + M_{xy}^2}",
             r"\sigma_b = \frac{6 M_{max}}{h^2}",
+        ],
+    },
+    "mechanical/C-5305": {
+        "group": "foundation-rafts",
+        "slug": "c-5305-floor-slab-joints",
+        "featured_case": "C-5305-V1",
+        "guidance": (
+            "Use this for a concrete floor on the ground. Concrete shrinks when it dries, and saw cuts decide "
+            "where it cracks. The result gives the distance between the cuts and the steel."
+        ),
+        "formulas_latex": [
+            r"A_s = \frac{\mu\,\gamma_c\,h\,L}{2\,f_s}",
+            r"f_s = \frac{2}{3}\,f_y \text{ (steel)},\quad f_s = 0.0012\,E_f \text{ (frp)}",
+            r"L_r = \sqrt[3]{0.0109\,h\,(\rho\,f_y)^2} \le 23\ \text{m}",
+            r"L_p \le \min(24\,h,\ 4.5\ \text{m}) \text{ with high shrinkage}",
         ],
     },
     "mechanical/C-5401": {
@@ -3717,6 +3832,21 @@ FOUNDATIONS = {
             r"K = \frac{G_c + G_s + G_r}{F_w} \ge K_s",
             r"\Delta G = \max(K_s F_w - G, 0)",
             r"h_{max} = \frac{G}{K_s \gamma_w A_b}, \quad q_b = \gamma_w h_w - \gamma_c t_b",
+        ],
+    },
+    "mechanical/C-5409": {
+        "group": "foundation-basements",
+        "slug": "c-5409-movement-joint-spacing",
+        "featured_case": "C-5409-V1",
+        "guidance": (
+            "Use this for a long building, wall or tank. It grows in summer and shrinks in winter, so it "
+            "needs gaps. The result gives how far apart the gaps may be and how wide they should be."
+        ),
+        "formulas_latex": [
+            r"n_s = \left\lceil \frac{L}{l_{max}} \right\rceil",
+            r"\Delta_c = \alpha_c\,\Delta T_u\,l_j",
+            r"\Delta_o = \left(\alpha_c\,\Delta T_d + \varepsilon_s\cdot 10^{-6}\right) l_j",
+            r"w_{min} = \max\left(20\ \text{mm},\ \frac{\Delta_c}{c_f}\right) \text{ for a tank}",
         ],
     },
     "mechanical/C-6001": {
@@ -6354,6 +6484,38 @@ FOUNDATIONS = {
             r"u = u_x + u_\psi\,l_\psi",
         ],
     },
+    "mechanical/C-8208": {
+        "group": "foundation-machines",
+        "slug": "c-8208-turbine-generator-forces",
+        "featured_case": "C-8208-V1",
+        "guidance": (
+            "Use this for a foundation below a turbine and its generator. A rotor is never in perfect balance "
+            "and shakes the deck. The result gives this force and the twist from a short circuit."
+        ),
+        "formulas_latex": [
+            r"e = \frac{G_d}{\omega}",
+            r"F_u = m_r\,e\,\omega^2",
+            r"F_d = k_f\,F_u",
+            r"M(t) = T_n\left(10\,e^{-t/0.4}\sin\omega_e t - 5\,e^{-t/0.4}\sin 2\omega_e t + e^{-t/0.15}\right)",
+            r"r_n < 0.8 \quad\text{or}\quad r_n > 1.2",
+        ],
+    },
+    "mechanical/C-8209": {
+        "group": "foundation-machines",
+        "slug": "c-8209-turbine-frame-sizes",
+        "featured_case": "C-8209-V1",
+        "guidance": (
+            "Use this for the first sketch of a frame that carries a turbine. Rules from long practice give "
+            "the sizes of beams, columns and base. The result shows which part is outside the rules."
+        ),
+        "formulas_latex": [
+            r"f_i = \frac{\beta_i^2}{2\pi\,H_c^2}\sqrt{\frac{E_d\,I_c}{\rho_c\,A_c}},\quad \beta_1 = 4.730,\ \beta_2 = 7.853",
+            r"\text{IS 2974, on soil: } t_{min} = 0.07\,L_m^{4/3}",
+            r"\text{GB 50040: } t_{min} = \max\left(\frac{L_t}{12},\ h_c,\ h_g\right)",
+            r"r_s = \frac{b_m\,t_m^3 / L_m}{b_c\,h_c^3 / H_c}",
+            r"\text{GB 50040: } b_{min} = \max\left(\frac{H_c}{10},\ 0.45\ \text{m}\right)",
+        ],
+    },
     "mechanical/C-8301": {
         "group": "foundation-machines",
         "slug": "c-8301-hammer-foundation-vibration",
@@ -7399,6 +7561,24 @@ FOUNDATIONS = {
             r"K_o = \frac{W\,(1 \pm k_v)\,x_W + E_d\cos(\psi - \delta)\left(B - \frac{z_E}{\tan\psi}\right)}{E_d\sin(\psi - \delta)\,z_E + k_h\,W\,y_W}",
         ],
     },
+    "mechanical/C-9406": {
+        "group": "foundation-retaining-walls",
+        "slug": "c-9406-hillside-retaining-wall",
+        "featured_case": "C-9406-V1",
+        "guidance": (
+            "Use this for a stone wall that holds a hillside, for example next to a mountain road. The base "
+            "can dip toward the hill, which helps against sliding. The result gives the safety and the "
+            "pressure on the soil."
+        ),
+        "formulas_latex": [
+            r"P_a = K_a\left(\frac{\gamma\,h^2}{2} + q\,h\,\frac{\cos\theta\,\cos\beta}{\cos(\beta - \theta)}\right)",
+            r"P_w = \frac{r_w\,\gamma_w\,h_w^2}{2}",
+            r"U = \frac{r_w\,\gamma_w\,h_w\,L_b}{2}",
+            r"F_o = \frac{\sum M_{hold}}{\sum M_{tip}}",
+            r"F_s = \frac{N\,\tan\delta_b + c_b\,L_b}{T}",
+            r"p_t = \frac{N}{L_b}\left(1 + \frac{6\,e}{L_b}\right)",
+        ],
+    },
     "mechanical/C-9407": {
         "group": "foundation-retaining-walls",
         "slug": "c-9407-wall-load-pressure",
@@ -7716,6 +7896,24 @@ FOUNDATIONS = {
             r"\rho_n = \max\left(\frac{\tau - 1.2\,f_t}{0.85\,f_{yv}},\ 0.24\,\frac{f_t}{f_{yv}}\right),\quad \rho_n = 0 \text{ for } \tau \le 0.4\,\text{MPa}",
         ],
     },
+    "mechanical/C-9607": {
+        "group": "foundation-piles",
+        "slug": "c-9607-top-down-piles",
+        "featured_case": "C-9607-V1",
+        "guidance": (
+            "Use this when a building goes up before its piles are in. The soil carries the first floors, and "
+            "the piles help later. The result gives the share of the piles and how far the building sinks."
+        ),
+        "formulas_latex": [
+            r"\lambda_s = \frac{(1 - \alpha_{rp})\,K_r}{K_p + K_r\,(1 - 2\,\alpha_{rp})}",
+            r"P_s = F_1 + F_2 + G + \lambda_s\,F_3 - (1 - \lambda_s)(1 - U_{t2})(F_1 + F_2)",
+            r"n_{min} = \frac{F_k - \xi\,f_a\,A_c}{\zeta\,Q_{uk}}",
+            r"K_r = \frac{E_0\,B_c}{(1 - \nu^2)\,p_m}",
+            r"K_p = n^{1 - \omega}\,k_p",
+            r"\alpha_{rp} = 1 - \frac{\ln(r_r / r_p)}{\ln(r_m / r_p)}",
+            r"s = s_1 - s_2 + s_3 + s_4",
+        ],
+    },
 }
 
 # Symbols that the automatic conversion does not set well.
@@ -7798,6 +7996,7 @@ FOUNDATION_SYMBOLS = {
     "FS_bc": r"FS_{bc}",
     "F_01": r"F_{01}",
     "F_0max": r"F_{0max}",
+    "F_3q": r"F_{3q}",
     "F_Rd": r"F_{Rd}",
     "F_bk": r"F_{bk}",
     "F_gi": r"F_{gi}",
@@ -7961,11 +8160,13 @@ FOUNDATION_SYMBOLS = {
     "N_max": r"N_{max}",
     "N_min": r"N_{min}",
     "N_q0": r"N_{q0}",
+    "N_rθ": r"N_{r\theta}",
     "N_s1": r"N_{s1}",
     "N_s2": r"N_{s2}",
     "N_t0": r"N_{t0}",
     "N_u2": r"N_{u2}",
     "N_γ": r"N_{\gamma}",
+    "N_θ": r"N_{\theta}",
     "P_cr": r"P_{cr}",
     "P_cw": r"P_{cw}",
     "P_mean": r"P_{mean}",
@@ -8030,12 +8231,15 @@ FOUNDATION_SYMBOLS = {
     "T_bi": r"T_{bi}",
     "T_di": r"T_{di}",
     "T_gk": r"T_{gk}",
+    "T_lim": r"T_{lim}",
     "T_max": r"T_{max}",
     "T_mi": r"T_{mi}",
     "T_min": r"T_{min}",
     "T_rod": r"T_{rod}",
     "T_uk": r"T_{uk}",
     "T_yi": r"T_{yi}",
+    "U_t1": r"U_{t1}",
+    "U_t2": r"U_{t2}",
     "V_Ed": r"V_{Ed}",
     "V_Fd": r"V_{Fd}",
     "V_Rdc": r"V_{Rdc}",
@@ -8046,6 +8250,8 @@ FOUNDATION_SYMBOLS = {
     "V_eff": r"V_{eff}",
     "V_fu": r"V_{fu}",
     "V_max": r"V_{max}",
+    "V_max1": r"V_{max1}",
+    "V_max2": r"V_{max2}",
     "V_min": r"V_{min}",
     "V_red": r"V_{red}",
     "X_21": r"X_{21}",
@@ -8072,6 +8278,7 @@ FOUNDATION_SYMBOLS = {
     "b_c1": r"b_{c1}",
     "b_cs": r"b_{cs}",
     "b_max": r"b_{max}",
+    "b_min": r"b_{min}",
     "b_ms": r"b_{ms}",
     "b_req": r"b_{req}",
     "b_γ": r"b_{\gamma}",
@@ -8189,6 +8396,7 @@ FOUNDATION_SYMBOLS = {
     "l_ei": r"l_{ei}",
     "l_lc": r"l_{lc}",
     "l_lim": r"l_{lim}",
+    "l_max": r"l_{max}",
     "l_min": r"l_{min}",
     "l_n0": r"l_{n0}",
     "l_n1": r"l_{n1}",
@@ -8354,16 +8562,20 @@ FOUNDATION_SYMBOLS = {
     "ΔT_1": r"\Delta T_1",
     "ΔT_2": r"\Delta T_2",
     "ΔT_c": r"\Delta T_c",
+    "ΔT_d": r"\Delta T_d",
     "ΔT_i": r"\Delta T_i",
     "ΔT_m": r"\Delta T_m",
     "ΔT_s": r"\Delta T_s",
+    "ΔT_u": r"\Delta T_u",
     "ΔV_0": r"\Delta V_0",
     "ΔW": r"\Delta W",
     "Δ_L": r"\Delta_L",
     "Δ_a": r"\Delta_a",
     "Δ_b": r"\Delta_b",
+    "Δ_c": r"\Delta_c",
     "Δ_d": r"\Delta_d",
     "Δ_i": r"\Delta_i",
+    "Δ_o": r"\Delta_o",
     "Δ_r": r"\Delta_r",
     "Δ_s": r"\Delta_s",
     "Δ_zs": r"\Delta_{zs}",
@@ -8408,6 +8620,7 @@ FOUNDATION_SYMBOLS = {
     "α_S": r"\alpha_S",
     "α_V": r"\alpha_V",
     "α_b": r"\alpha_b",
+    "α_c": r"\alpha_c",
     "α_cc": r"\alpha_{cc}",
     "α_ct": r"\alpha_{ct}",
     "α_d": r"\alpha_d",
@@ -8422,6 +8635,7 @@ FOUNDATION_SYMBOLS = {
     "α_n": r"\alpha_n",
     "α_p": r"\alpha_p",
     "α_r": r"\alpha_r",
+    "α_rp": r"\alpha_{rp}",
     "α_s": r"\alpha_s",
     "α_spt": r"\alpha_{spt}",
     "α_t": r"\alpha_t",
@@ -8490,6 +8704,7 @@ FOUNDATION_SYMBOLS = {
     "γ_u": r"\gamma_u",
     "γ_v": r"\gamma_v",
     "γ_w": r"\gamma_w",
+    "γ_w1": r"\gamma_{w1}",
     "γ_x": r"\gamma_x",
     "γ_y": r"\gamma_y",
     "γ_Ω": r"\gamma_Ω",
@@ -8629,6 +8844,7 @@ FOUNDATION_SYMBOLS = {
     "λ_i": r"\lambda_i",
     "λ_j": r"\lambda_j",
     "λ_p": r"\lambda_p",
+    "λ_s": r"\lambda_s",
     "λ_si": r"\lambda_{si}",
     "λ_z": r"\lambda_z",
     "λ·L": r"\lambda ·L",
@@ -8675,7 +8891,7 @@ FOUNDATION_SYMBOLS = {
     "σ": r"\sigma",
     "σ'": r"\sigma '",
     "σ'_s": r"\sigma '_s",
-    "σ'_v": r"\sigma'_v",
+    "σ'_v": r"\sigma '_v",
     "σ'_z": r"\sigma'_z",
     "σ_0": r"\sigma_0",
     "σ_0i": r"\sigma_{0i}",
@@ -8724,6 +8940,7 @@ FOUNDATION_SYMBOLS = {
     "σ_z": r"\sigma_z",
     "σ_z1": r"\sigma_{z1}",
     "σ_z2": r"\sigma_{z2}",
+    "σ_zB": r"\sigma_{zB}",
     "σ_zp": r"\sigma_{zp}",
     "σ_θ": r"\sigma_{\theta}",
     "τ": r"\tau",

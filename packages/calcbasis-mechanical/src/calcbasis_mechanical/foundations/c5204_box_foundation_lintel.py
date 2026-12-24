@@ -69,6 +69,8 @@ register(
         version="1.0.0",
         summary="Shear, moment and least section of the two lintels at a door opening in a wall of a box foundation, to JGJ 6-2011, 6.3.12 and 6.3.13.",
         keywords=(
+            "箱基墙上开门洞",
+            "door in a box foundation wall",
             "box foundation",
             "lintel",
             "coupling beam",

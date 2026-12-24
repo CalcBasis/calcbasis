@@ -104,7 +104,14 @@ def _formula(v, ctx):
             hint="Drain the wall or use a heavier one.",
         )
     static = v["seismic_coefficient"] == 0.0
-    result = {"active_coefficient": shaken, "horizontal_force": across, "wall_weight": weight, "uplift": lift}
+    result = {
+        "active_coefficient": shaken,
+        "earth_force": sum(p for p, _ in pushes),
+        "water_force": push,
+        "horizontal_force": across,
+        "wall_weight": weight,
+        "uplift": lift,
+    }
     asked = (2.0, 1.5) if static else (1.5, 1.0)
     if upset > 0.0:
         turn = hold / upset
@@ -168,6 +175,9 @@ register(
         version="1.0.0",
         summary="Overturning, sliding, soil pressure and uplift of a gravity wall in a hill area, with a base that dips to the hill, a back that leans to the hill and at least 30 % water pressure.",
         keywords=(
+            "山路边的石头挡墙",
+            "石头挡墙 挡山坡",
+            "stone wall above a mountain road",
             "retaining wall",
             "breast wall",
             "hill road",
@@ -287,6 +297,8 @@ register(
                 "1",
                 "K_a",
             ),
+            Output("earth_force", "Earth pressure on the back, with surcharge and earthquake.", "kN/m", "P_a"),
+            Output("water_force", "Horizontal water pressure on the back.", "kN/m", "P_w"),
             Output("horizontal_force", "Horizontal force on the wall.", "kN/m", "H_t"),
             Output("wall_weight", "Weight of the wall.", "kN/m", "W"),
             Output("uplift", "Uplift of the water, square to the base.", "kN/m", "U"),

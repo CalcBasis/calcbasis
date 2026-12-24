@@ -82,6 +82,8 @@ register(
         version="1.0.0",
         summary="Unbalance force of a turbine or generator rotor from its balance grade, torque of a short circuit at the generator, and the rules for the natural frequencies of the foundation.",
         keywords=(
+            "汽轮机转子 扰力",
+            "turbine rotor shakes its foundation",
             "turbine generator",
             "turbo generator",
             "turbine foundation",

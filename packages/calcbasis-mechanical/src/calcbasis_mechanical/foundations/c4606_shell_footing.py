@@ -134,6 +134,8 @@ register(
         version="1.0.0",
         summary="Forces in a cone or a hypar shell footing under a column load by the membrane theory of IS 9456, with the steel, the compression in the concrete, the ultimate load and the shape rules.",
         keywords=(
+            "圆锥形的薄壳基础",
+            "cone shaped footing",
             "shell footing",
             "shell foundation",
             "conical shell",

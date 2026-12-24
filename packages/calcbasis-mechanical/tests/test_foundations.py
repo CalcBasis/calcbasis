@@ -1856,3 +1856,42 @@ def test_liquefied_crust_pushes_with_the_same_pressure_in_both_methods():
     row = out("C-6614", method="row_gb50011", **crust, row_width=q(6.0, "m"), liquefied_unit_weight=q(19.0, "kN/m**3"))
     single = out("C-6614", method="piles_fhwa", **crust, pile_diameter=q(0.5, "m"), pile_count=q(4.0, "1"))
     assert row["crust_force"] == pytest.approx(single["crust_force"], rel=1e-9)
+
+
+def test_stress_in_layered_clay_follows_a_load_from_the_far_side_too():
+    common = {
+        "soil": "layered_clay",
+        "pressure": q(100.0, "kPa"),
+        "length": q(3.0, "m"),
+        "width": q(2.0, "m"),
+        "depth": q(2.0, "m"),
+        "poisson_ratio": q(0.0, "1"),
+    }
+    left = out("C-1309", **common, offset_x=q(-2.0, "m"), offset_y=q(0.7, "m"))
+    right = out("C-1309", **common, offset_x=q(2.0, "m"), offset_y=q(-0.7, "m"))
+    assert left["stress"] == pytest.approx(right["stress"], rel=1e-9)
+
+
+def test_hill_wall_agrees_with_the_gravity_wall_without_water():
+    level = {
+        "height": q(4.0, "m"),
+        "base_width": q(2.4, "m"),
+        "top_width": q(0.8, "m"),
+        "wall_unit_weight": q(22.0, "kN/m**3"),
+        "soil_unit_weight": q(18.0, "kN/m**3"),
+        "friction_angle": q(32.0, "deg"),
+        "base_friction_angle": q(30.0, "deg"),
+        "water_height": q(0.001, "m"),
+        "surcharge": q(0.0, "kPa"),
+    }
+    wall = out("C-9406", **level)
+    push = wall["earth_force"]
+    weight = 22.0 * 4.0 * 1.6
+    assert push == pytest.approx(math.tan(math.radians(29.0)) ** 2 * 18.0 * 16.0 / 2.0, rel=1e-9)
+    assert wall["sliding_safety"] == pytest.approx(weight * math.tan(math.radians(30.0)) / push, rel=1e-3)
+
+
+def test_saw_cuts_of_a_floor_get_closer_with_more_shrinkage():
+    normal = out("C-5305", thickness=q(150.0, "mm"), shrinkage="normal")
+    high = out("C-5305", thickness=q(150.0, "mm"), shrinkage="high")
+    assert high["plain_joint_spacing"] < normal["plain_joint_spacing"]

@@ -94,6 +94,8 @@ register(
         version="1.0.0",
         summary="Largest distance between expansion joints of concrete buildings, basement and retaining walls and of water tanks and channels, with the movement of the joint by temperature and shrinkage.",
         keywords=(
+            "混凝土房子多长设伸缩缝",
+            "how long can a building be without a joint",
             "expansion joint",
             "movement joint",
             "settlement joint",

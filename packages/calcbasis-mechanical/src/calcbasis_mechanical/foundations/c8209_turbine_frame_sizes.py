@@ -113,6 +113,8 @@ register(
         version="1.0.0",
         summary="Checks the first sizes of deck girders, columns and base mat of a frame foundation, with the two lowest bending frequencies of the column.",
         keywords=(
+            "汽轮机框架基础 底板厚度",
+            "base below a turbine frame thickness",
             "turbine foundation",
             "frame foundation",
             "preliminary sizing",
