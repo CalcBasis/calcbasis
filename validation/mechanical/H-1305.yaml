@@ -1,0 +1,147 @@
+calculation: mechanical/H-1305
+cases:
+- id: H-1305-V1
+  title: Straight fin of 100 mm²
+  kind: cross_check
+  source: Thickness found by a search for the greatest heat flow √(2·h·k·t)·Δt·tanh(m·L) at t·L = 100 mm². The product m·L
+    = 1.4192 is the known optimum.
+  inputs:
+    coefficient: 40 W/(m**2*K)
+    conductivity: 200 W/(m*K)
+    temperature_difference: 60 delta_degC
+    profile: straight
+    section_area: 100 mm**2
+  expect:
+    no_warnings: true
+    results:
+      thickness:
+        value: 1.25695444
+        unit: mm
+        rel_tol: 1.0e-05
+      length:
+        value: 79.5573785
+        unit: mm
+        rel_tol: 1.0e-05
+      fin_parameter:
+        value: 1.4192
+        unit: '1'
+        rel_tol: 0.0001
+      heat_flow:
+        value: 239.323906
+        unit: W
+        rel_tol: 1.0e-06
+      effectiveness:
+        value: 79.3332605
+        unit: '1'
+        rel_tol: 1.0e-05
+      needed_area:
+        value: 100.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: H-1305-V2
+  title: Round pin of 1 cm³
+  kind: cross_check
+  source: Diameter found by a search for the greatest heat flow at constant volume; m·L = 0.9193.
+  inputs:
+    coefficient: 40 W/(m**2*K)
+    conductivity: 200 W/(m*K)
+    temperature_difference: 60 delta_degC
+    profile: pin
+    volume: 1000 mm**3
+  expect:
+    no_warnings: true
+    results:
+      thickness:
+        value: 4.33710391
+        unit: mm
+        rel_tol: 1.0e-05
+      length:
+        value: 67.6878103
+        unit: mm
+        rel_tol: 1.0e-05
+      fin_parameter:
+        value: 0.9193
+        unit: '1'
+        rel_tol: 0.0001
+      heat_flow:
+        value: 1.74699561
+        unit: W
+        rel_tol: 1.0e-06
+      needed_volume:
+        value: 1000.0
+        unit: mm**3
+        rel_tol: 1.0e-06
+- id: H-1305-V3
+  title: Triangular fin of 100 mm²
+  kind: cross_check
+  source: The same search with the power series of the triangular fin.
+  inputs:
+    coefficient: 40 W/(m**2*K)
+    conductivity: 200 W/(m*K)
+    temperature_difference: 60 delta_degC
+    profile: triangular
+    section_area: 100 mm**2
+  expect:
+    no_warnings: true
+    results:
+      thickness:
+        value: 2.10535167
+        unit: mm
+        rel_tol: 1.0e-05
+      length:
+        value: 94.9960061
+        unit: mm
+        rel_tol: 1.0e-05
+      heat_flow:
+        value: 270.692479
+        unit: W
+        rel_tol: 1.0e-06
+- id: H-1305-B1
+  title: Back from the heat flow
+  kind: boundary
+  source: The heat flow of case V1 as the wanted one gives the same fin.
+  inputs:
+    coefficient: 40 W/(m**2*K)
+    conductivity: 200 W/(m*K)
+    temperature_difference: 60 delta_degC
+    profile: straight
+    wanted_heat_flow: 239.323905571 W
+  expect:
+    results:
+      thickness:
+        value: 1.25695444
+        unit: mm
+        rel_tol: 1.0e-05
+      needed_area:
+        value: 100.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+- id: H-1305-R1
+  title: Pin with a section area
+  kind: reject
+  source: A pin needs a volume.
+  inputs:
+    coefficient: 40 W/(m**2*K)
+    conductivity: 200 W/(m*K)
+    temperature_difference: 60 delta_degC
+    profile: pin
+    section_area: 100 mm**2
+  expect_error: missing_input
+- id: H-1305-W1
+  title: Bad conductor in water
+  kind: boundary
+  source: Best fin shorter than twice its thickness.
+  inputs:
+    profile: straight
+    coefficient: 5000 W/(m**2*K)
+    conductivity: 1 W/(m*K)
+    temperature_difference: 10 delta_degC
+    section_area: 100 mm**2
+  expect:
+    warnings:
+    - stubby_fin
+    results:
+      fin_parameter:
+        value: 1.4192
+        unit: '1'
+        rel_tol: 0.0001

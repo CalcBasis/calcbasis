@@ -1,0 +1,172 @@
+calculation: mechanical/H-3002
+cases:
+- id: H-3002-P1
+  title: Heating panel with an even flux
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, example 6.6: 89.6 K at the end of the panel, 104.6 °C.'
+  inputs:
+    heating: flux
+    velocity: 1.8 m/s
+    unheated_length: 0 mm
+    heated_length: 600 mm
+    fluid_temperature: 15 degC
+    heat_flux: 420 W/m**2
+    density: 1.09 kg/m**3
+    dynamic_viscosity: 0.0195873 mPa*s
+    specific_heat: 1011.39513869 J/(kg*K)
+    conductivity: 0.0281 W/(m*K)
+  expect:
+    no_warnings: true
+    results:
+      end_temperature:
+        value: 104.6
+        unit: degC
+        rel_tol: 0.002
+      mean_flux:
+        value: 420.0
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: H-3002-P2
+  title: Mean coefficient without an unheated start
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, example 6.5: h = 21.4 W/(m²·K) and 10.7 at the end, Nu = 0.664·√Re·Pr^(1/3).'
+  inputs:
+    heating: temperature
+    velocity: 15 m/s
+    fluid_temperature: 20 degC
+    surface_temperature: 110 degC
+    density: 1.04 kg/m**3
+    dynamic_viscosity: 0.02028 mPa*s
+    specific_heat: 1012.20907298 J/(kg*K)
+    conductivity: 0.0292 W/(m*K)
+    unheated_length: 0 mm
+    heated_length: 500 mm
+  expect:
+    warnings:
+    - may_be_turbulent
+    results:
+      mean_coefficient:
+        value: 21.4
+        unit: W/(m**2*K)
+        rel_tol: 0.002
+      end_coefficient:
+        value: 10.7
+        unit: W/(m**2*K)
+        rel_tol: 0.002
+      gain:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_flux:
+        value: 1928.0
+        unit: W/m**2
+        rel_tol: 0.002
+- id: H-3002-V1
+  title: Chip on a board in an air stream
+  kind: cross_check
+  source: The local equation integrated along the strip after x = x_0 + u³.
+  inputs:
+    heating: temperature
+    surface_temperature: 75 degC
+    velocity: 5 m/s
+    unheated_length: 100 mm
+    heated_length: 50 mm
+    fluid_temperature: 25 degC
+    density: 1.2 kg/m**3
+    dynamic_viscosity: 0.018 mPa*s
+    specific_heat: 1007 J/(kg*K)
+    conductivity: 0.026 W/(m*K)
+  expect:
+    no_warnings: true
+    results:
+      mean_coefficient:
+        value: 28.0457937
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-05
+      end_coefficient:
+        value: 17.8264076
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      gain:
+        value: 2.23249729
+        unit: '1'
+        rel_tol: 1.0e-05
+      mean_flux:
+        value: 1402.28969
+        unit: W/m**2
+        rel_tol: 1.0e-05
+      reynolds:
+        value: 50000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-3002-V2
+  title: Film heater with an even flux
+  kind: cross_check
+  source: Mean of q/h_x by the same integration.
+  inputs:
+    heating: flux
+    heat_flux: 800 W/m**2
+    velocity: 5 m/s
+    unheated_length: 100 mm
+    heated_length: 50 mm
+    fluid_temperature: 25 degC
+    density: 1.2 kg/m**3
+    dynamic_viscosity: 0.018 mPa*s
+    specific_heat: 1007 J/(kg*K)
+    conductivity: 0.026 W/(m*K)
+  expect:
+    no_warnings: true
+    results:
+      mean_coefficient:
+        value: 33.9240714
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-05
+      mean_temperature:
+        value: 48.5820751
+        unit: degC
+        rel_tol: 1.0e-05
+      end_temperature:
+        value: 57.4814566
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-3002-B1
+  title: Even flux from the front edge
+  kind: boundary
+  source: Mean over local coefficient 1.5 for h ~ x^(−1/2) with the mean of the temperature difference.
+  inputs:
+    heating: flux
+    heat_flux: 800 W/m**2
+    velocity: 5 m/s
+    unheated_length: 0 mm
+    heated_length: 50 mm
+    fluid_temperature: 25 degC
+    density: 1.2 kg/m**3
+    dynamic_viscosity: 0.018 mPa*s
+    specific_heat: 1007 J/(kg*K)
+    conductivity: 0.026 W/(m*K)
+  expect:
+    results:
+      mean_coefficient:
+        value: 40.9566029
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      gain:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-3002-R1
+  title: Too fast for laminar flow
+  kind: reject
+  source: Re = 5·10⁶.
+  inputs:
+    heating: flux
+    heat_flux: 800 W/m**2
+    velocity: 500 m/s
+    unheated_length: 100 mm
+    heated_length: 50 mm
+    fluid_temperature: 25 degC
+    density: 1.2 kg/m**3
+    dynamic_viscosity: 0.018 mPa*s
+    specific_heat: 1007 J/(kg*K)
+    conductivity: 0.026 W/(m*K)
+  expect_error: out_of_scope

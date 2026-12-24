@@ -32,6 +32,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
+  | 'heat-flow-meter' | 'tapered-fin' | 'plate-flow' | 'cross-flow-cylinder' | 'tube-entry' | 'duct-section' | 'rough-tube-wall' | 'duct-run' | 'insulated-air-duct' | 'inclined-plate' | 'cabinet-cooling' | 'air-properties'
   | 'lumped-body' | 'sensor-lag' | 'plate-cooling' | 'round-cooling' | 'short-bodies' | 'thick-body' | 'contact-pair' | 'ground-wave' | 'freezing-layer' | 'round-freezing' | 'freezing-food' | 'heat-store' | 'radiation-spectrum' | 'radiation-shields' | 'radiant-enclosure' | 'reradiating-walls' | 'surface-exchange' | 'view-factor-rectangles' | 'view-factor-discs' | 'crossed-strings' | 'night-sky'
   | 'double-barrel'
   | 'gas-coalescer' | 'steam-drum' | 'fibre-bed' | 'bed-support' | 'float-valve' | 'pulsation-bottle' | 'reflux-drum' | 'structured-packing'
@@ -6884,6 +6885,81 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'night-sky', title: 'A roof under a clear sky',
     labels: { tk: 't_k', tf: 't_f', td: 't_d', ts: 't_s', h: 'h', q: 'q_0', qb: 'q_b' },
     caption: 'The clear sky acts like a cold surface. Dry air lets more heat out than humid air.',
+  },
+  'mechanical/H-1010': {
+    figure: 'heat-flow-meter', title: 'Flux and two temperatures',
+    labels: { t1: 't_1j', t2: 't_2j', q: 'q_j', d: 'd', k: 'k', R: 'R' },
+    caption: 'The same heat passes the sensor and the sample. Difference of temperature over flux gives the resistance.',
+  },
+  'mechanical/H-1304': {
+    figure: 'tapered-fin', title: 'Three tapering fins',
+    labels: { t0: 't_0', L: 'L', tb: 't_b', tf: 't_f', tt: 't_t', h: 'h', A: 'η_f' },
+    caption: 'Little heat is left near the tip, so little material is needed there.',
+  },
+  'mechanical/H-1305': {
+    figure: 'tapered-fin', title: 'Thickness against length',
+    labels: { t0: 't_0', L: 'L', h: 'h' },
+    caption: 'For the same material a thick fin has too little surface and a long thin one is cold at its tip. The best lies between.',
+  },
+  'mechanical/H-3001': {
+    figure: 'plate-flow', title: 'Laminar first, turbulent later',
+    labels: { v: 'v', tf: 't_f', ts: 't_s', L: 'L', xl: 'x_l', he: 'h_e', hm: 'h_a' },
+    caption: 'Where the layer turns turbulent the coefficient rises steeply.',
+  },
+  'mechanical/H-3002': {
+    figure: 'plate-flow', title: 'A heated strip behind a cold start',
+    labels: { v: 'v', tf: 't_f', ts: 't_s', L: 'L', x0: 'x_0', he: 'h_e', hm: 'h_a' },
+    caption: 'The warm layer starts anew at the strip and is thin there, so the heat passes easily.',
+  },
+  'mechanical/H-3003': {
+    figure: 'cross-flow-cylinder', title: 'A cylinder in the stream',
+    labels: { v: 'v', tf: 't_f', ts: 't_s', D: 'D', h: 'h', Q: 'Q_L' },
+    caption: 'The coefficient is an average round the surface: high in front, low where the flow breaks away.',
+  },
+  'mechanical/H-3101': {
+    figure: 'tube-entry', title: 'The profile grows from the wall',
+    labels: { v: 'v', t1: 't_1', tw: 't_w', t2: 't_2', D: 'D', L: 'L', Le: 'L_e', h: 'h_a' },
+    caption: 'Near the start only a thin layer has changed its temperature, so the coefficient is high.',
+  },
+  'mechanical/H-3104': {
+    figure: 'duct-section', title: 'Channel and gap',
+    labels: { a: 'a', b: 'b', v: 'v', k: 'k', h: 'h' },
+    caption: 'The fluid hardly moves in the corners. A wide flat channel has the higher coefficient.',
+  },
+  'mechanical/H-3105': {
+    figure: 'tube-entry', title: 'Metal conducts across the whole tube',
+    labels: { v: 'v', q: 'q_w', D: 'D', h: 'h' },
+    caption: 'Liquid metal conducts so well that heat reaches the middle without turbulence.',
+  },
+  'mechanical/H-3106': {
+    figure: 'rough-tube-wall', title: 'Smooth and rough wall',
+    labels: { v: 'v', D: 'D', e: 'ε', h: 'h' },
+    caption: 'Roughness counts once its peaks stand out of the slow layer at the wall.',
+  },
+  'mechanical/H-3107': {
+    figure: 'duct-run', title: 'Temperature along the duct',
+    labels: { m: 'q_m', t1: 't_1', t2: 't_2', tw: 't_w', L: 'L', h: 'h', dtm: 'Δ t_m' },
+    caption: 'The difference to the wall falls by the same share on each metre.',
+  },
+  'mechanical/H-3108': {
+    figure: 'insulated-air-duct', title: 'Heat on its way into the air',
+    labels: { a: 'a', b: 'b', s: 's', t1: 't_1', v: 'v', hi: 'h_1', to: 't_o', ts: 't_s', ho: 'h_o', tp: 't_p' },
+    caption: 'Insulation slows the heat down and keeps the outer surface above the dew point.',
+  },
+  'mechanical/H-3201': {
+    figure: 'inclined-plate', title: 'A leaning warm plate',
+    labels: { th: 'θ', L: 'L', ts: 't_s', tf: 't_f', h: 'h', up: 'h' },
+    caption: 'From the upper face warm air can leave anywhere. Under the lower face it has to follow the plate.',
+  },
+  'mechanical/H-3208': {
+    figure: 'cabinet-cooling', title: 'Ways out of a closed cabinet',
+    labels: { P: 'P', ts: 't_s', tf: 't_f', H: 'H', B: 'B', T: 'T', h1: 'h_1', h2: 'h_2', hr: 'h_r' },
+    caption: 'Rising air and radiation both count: from a painted cabinet more than half leaves by radiation.',
+  },
+  'mechanical/H-3402': {
+    figure: 'air-properties', title: 'Air over the temperature',
+    labels: { k: 'k', nu: 'ν', rho: 'ρ', t: 't' },
+    caption: 'Take the values at the mean of surface and air temperature.',
   },
   'mechanical/H-7001': {
     figure: 'layered-wall', title: 'Resistances in a row',

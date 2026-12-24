@@ -1,0 +1,145 @@
+calculation: mechanical/H-3003
+cases:
+- id: H-3003-P1
+  title: Hot wire
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, example 7.8: 17.8 W/m give Nu = 10.69, h = 2833 W/(m²·K), Re = 457 and 73.2 m/s.
+    The book leaves out the last factor of the equation, which takes 1.6 % off the speed here.'
+  inputs:
+    diameter: 0.1 mm
+    surface_temperature: 40 degC
+    fluid_temperature: 20 degC
+    density: 1.164 kg/m**3
+    dynamic_viscosity: 0.01864728 mPa*s
+    specific_heat: 1011.83657885 J/(kg*K)
+    conductivity: 0.0265 W/(m*K)
+    heat_loss: 17.8 W/m
+  expect:
+    no_warnings: true
+    results:
+      nusselt:
+        value: 10.69
+        unit: '1'
+        rel_tol: 0.001
+      coefficient:
+        value: 2833.0
+        unit: W/(m**2*K)
+        rel_tol: 0.001
+      stream_velocity:
+        value: 73.2
+        unit: m/s
+        rel_tol: 0.04
+      reynolds:
+        value: 457.0
+        unit: '1'
+        rel_tol: 0.04
+- id: H-3003-V1
+  title: Pipe in the wind
+  kind: hand_calculation
+  source: Re = 66 667 lies in the range with its own equation.
+  inputs:
+    diameter: 100 mm
+    velocity: 10 m/s
+    surface_temperature: 60 degC
+    fluid_temperature: 10 degC
+    density: 1.2 kg/m**3
+    dynamic_viscosity: 0.018 mPa*s
+    specific_heat: 1007 J/(kg*K)
+    conductivity: 0.026 W/(m*K)
+  expect:
+    no_warnings: true
+    results:
+      reynolds:
+        value: 66666.6667
+        unit: '1'
+        rel_tol: 1.0e-06
+      prandtl:
+        value: 0.697153846
+        unit: '1'
+        rel_tol: 1.0e-06
+      nusselt:
+        value: 185.312707
+        unit: '1'
+        rel_tol: 1.0e-06
+      coefficient:
+        value: 48.1813039
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      loss_per_length:
+        value: 756.830152
+        unit: W/m
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: 2409.0652
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: H-3003-V2
+  title: Rod in water
+  kind: hand_calculation
+  source: Re = 9980, general equation.
+  inputs:
+    diameter: 20 mm
+    velocity: 0.5 m/s
+    surface_temperature: 30 degC
+    fluid_temperature: 20 degC
+    density: 998 kg/m**3
+    dynamic_viscosity: 1 mPa*s
+    specific_heat: 4180 J/(kg*K)
+    conductivity: 0.6 W/(m*K)
+  expect:
+    no_warnings: true
+    results:
+      nusselt:
+        value: 125.753192
+        unit: '1'
+        rel_tol: 1.0e-06
+      coefficient:
+        value: 3772.59576
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+- id: H-3003-B1
+  title: Very fine wire in slow air
+  kind: boundary
+  source: 'Pe is below 0.2: Nu = 1/(0.8237 − ln √Pe).'
+  inputs:
+    diameter: 0.01 mm
+    velocity: 0.01 m/s
+    surface_temperature: 60 degC
+    fluid_temperature: 10 degC
+    density: 1.2 kg/m**3
+    dynamic_viscosity: 0.018 mPa*s
+    specific_heat: 1007 J/(kg*K)
+    conductivity: 0.026 W/(m*K)
+  expect:
+    results:
+      nusselt:
+        value: 0.284949625
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-3003-R1
+  title: Heat loss of a surface that is too cold
+  kind: reject
+  source: The wire has to be warmer than the air.
+  inputs:
+    diameter: 0.1 mm
+    surface_temperature: 20 degC
+    fluid_temperature: 20 degC
+    density: 1.164 kg/m**3
+    dynamic_viscosity: 0.01864728 mPa*s
+    specific_heat: 1011.83657885 J/(kg*K)
+    conductivity: 0.0265 W/(m*K)
+    heat_loss: 17.8 W/m
+  expect_error: out_of_scope
+- id: H-3003-R2
+  title: Neither speed nor heat loss
+  kind: reject
+  source: One is needed.
+  inputs:
+    diameter: 0.1 mm
+    surface_temperature: 40 degC
+    fluid_temperature: 20 degC
+    density: 1.164 kg/m**3
+    dynamic_viscosity: 0.01864728 mPa*s
+    specific_heat: 1011.83657885 J/(kg*K)
+    conductivity: 0.0265 W/(m*K)
+  expect_error: missing_input

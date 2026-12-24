@@ -1,0 +1,157 @@
+calculation: mechanical/H-1304
+cases:
+- id: H-1304-V1
+  title: Triangular aluminium fin
+  kind: cross_check
+  source: The equation of the fin solved by a power series from the tip, per metre of fin.
+  inputs:
+    base_thickness: 4 mm
+    length: 60 mm
+    coefficient: 50 W/(m**2*K)
+    conductivity: 200 W/(m*K)
+    base_temperature: 80 degC
+    fluid_temperature: 20 degC
+    profile: triangular
+    density: 2700 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      fin_parameter:
+        value: 0.670820393
+        unit: '1'
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 0.826568994
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_flow:
+        value: 297.564838
+        unit: W
+        rel_tol: 1.0e-06
+      effectiveness:
+        value: 24.7970698
+        unit: '1'
+        rel_tol: 1.0e-06
+      tip_temperature:
+        value: 59.9140852
+        unit: degC
+        rel_tol: 1.0e-06
+      volume:
+        value: 120.0
+        unit: cm**3
+        rel_tol: 1.0e-06
+      mass:
+        value: 0.324
+        unit: kg
+        rel_tol: 1.0e-06
+      straight_heat_flow:
+        value: 314.222618
+        unit: W
+        rel_tol: 1.0e-06
+- id: H-1304-V2
+  title: Conical spine
+  kind: cross_check
+  source: The equation of the spine solved by a power series from the tip.
+  inputs:
+    base_thickness: 4 mm
+    length: 60 mm
+    coefficient: 50 W/(m**2*K)
+    conductivity: 200 W/(m*K)
+    base_temperature: 80 degC
+    fluid_temperature: 20 degC
+    profile: cone
+  expect:
+    no_warnings: true
+    results:
+      fin_parameter:
+        value: 0.948683298
+        unit: '1'
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 0.877236209
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_flow:
+        value: 0.992130779
+        unit: W
+        rel_tol: 1.0e-06
+      tip_temperature:
+        value: 59.4011732
+        unit: degC
+        rel_tol: 1.0e-06
+      volume:
+        value: 0.251327412
+        unit: cm**3
+        rel_tol: 1.0e-06
+      straight_heat_flow:
+        value: 1.76244294
+        unit: W
+        rel_tol: 1.0e-06
+- id: H-1304-V3
+  title: Concave parabolic fin
+  kind: hand_calculation
+  source: The excess temperature goes with (s/L)^p, p·(p + 1) = (m·L)²; the heat flow is k·w·t_0·Δt·p/L.
+  inputs:
+    base_thickness: 4 mm
+    length: 60 mm
+    coefficient: 50 W/(m**2*K)
+    conductivity: 200 W/(m*K)
+    base_temperature: 80 degC
+    fluid_temperature: 20 degC
+    profile: parabolic
+  expect:
+    no_warnings: true
+    results:
+      heat_flow:
+        value: 269.328021
+        unit: W
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 0.748133392
+        unit: '1'
+        rel_tol: 1.0e-06
+      tip_temperature:
+        value: 20.0
+        unit: degC
+        rel_tol: 1.0e-06
+      volume:
+        value: 80.0
+        unit: cm**3
+        rel_tol: 1.0e-06
+- id: H-1304-B1
+  title: Very short fin
+  kind: boundary
+  source: With m·L = 0.0177 the whole fin has the temperature of the base.
+  inputs:
+    base_thickness: 4 mm
+    length: 1.58 mm
+    coefficient: 50 W/(m**2*K)
+    conductivity: 200 W/(m*K)
+    base_temperature: 80 degC
+    fluid_temperature: 20 degC
+    profile: triangular
+  expect:
+    warnings:
+    - thick_fin
+    results:
+      efficiency:
+        value: 1.0
+        unit: '1'
+        rel_tol: 0.002
+      tip_temperature:
+        value: 80.0
+        unit: degC
+        rel_tol: 0.001
+- id: H-1304-R1
+  title: No temperature difference
+  kind: reject
+  source: Nothing flows.
+  inputs:
+    base_thickness: 4 mm
+    length: 60 mm
+    coefficient: 50 W/(m**2*K)
+    conductivity: 200 W/(m*K)
+    base_temperature: 80 degC
+    fluid_temperature: 80 degC
+    profile: cone
+  expect_error: out_of_scope
