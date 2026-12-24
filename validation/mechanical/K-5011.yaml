@@ -1,0 +1,262 @@
+calculation: mechanical/K-5011
+cases:
+- id: K-5011-V1
+  title: Crane in work
+  kind: cross_check
+  source: Rigid base on four equal springs that can only press, solved in the script of this page.
+  inputs:
+    mast_force:
+      value: 600.0
+      unit: kN
+    mast_moment:
+      value: 1500.0
+      unit: kN*m
+    side_force:
+      value: 40.0
+      unit: kN
+    base_height:
+      value: 1.5
+      unit: m
+    ballast_mass:
+      value: 80.0
+      unit: t
+    base_mass:
+      value: 8.0
+      unit: t
+    corner_distance:
+      value: 6.0
+      unit: m
+    mast_width:
+      value: 1.8
+      unit: m
+    safety:
+      value: 1.5
+      unit: '1'
+    ballast_lever:
+      value: 1.0
+      unit: m
+    beam_modulus:
+      value: 8000.0
+      unit: cm**3
+  expect:
+    no_warnings: true
+    results:
+      total_force:
+        value: 1462.9852
+        unit: kN
+        rel_tol: 1.0e-06
+      base_moment:
+        value: 1560.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tipping_safety:
+        value: 2.81343308
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_corner:
+        value: 549.594063
+        unit: kN
+        rel_tol: 1.0e-06
+      smallest_corner:
+        value: 181.898537
+        unit: kN
+        rel_tol: 1.0e-06
+      side_corner:
+        value: 365.7463
+        unit: kN
+        rel_tol: 1.0e-06
+      edge_corner:
+        value: 495.7463
+        unit: kN
+        rel_tol: 1.0e-06
+      least_ballast:
+        value: 10.3548918
+        unit: t
+        rel_tol: 1.0e-06
+      beam_moment:
+        value: 1436.07809
+        unit: kN*m
+        rel_tol: 1.0e-06
+      beam_stress:
+        value: 179.509762
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-5011-V2
+  title: Storm, one corner lifts
+  kind: cross_check
+  source: Rigid base on four equal springs that can only press, solved in the script of this page.
+  inputs:
+    mast_force:
+      value: 500.0
+      unit: kN
+    mast_moment:
+      value: 2600.0
+      unit: kN*m
+    side_force:
+      value: 0.0
+      unit: kN
+    base_height:
+      value: 1.5
+      unit: m
+    ballast_mass:
+      value: 60.0
+      unit: t
+    base_mass:
+      value: 8.0
+      unit: t
+    corner_distance:
+      value: 6.0
+      unit: m
+    mast_width:
+      value: 1.8
+      unit: m
+    safety:
+      value: 1.5
+      unit: '1'
+  expect:
+    warnings:
+    - corner_lifts
+    - too_little_ballast
+    results:
+      tipping_safety:
+        value: 1.34636792
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_corner:
+        value: 612.825877
+        unit: kN
+        rel_tol: 1.0e-06
+      smallest_corner:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      side_corner:
+        value: 277.013161
+        unit: kN
+        rel_tol: 1.0e-06
+      edge_corner:
+        value: 508.379717
+        unit: kN
+        rel_tol: 1.0e-06
+      least_ballast:
+        value: 73.577297
+        unit: t
+        rel_tol: 1.0e-06
+- id: K-5011-B1
+  title: Exactly the least ballast
+  kind: boundary
+  source: The safety is then 1.5.
+  inputs:
+    mast_force:
+      value: 500.0
+      unit: kN
+    mast_moment:
+      value: 2600.0
+      unit: kN*m
+    side_force:
+      value: 0.0
+      unit: kN
+    base_height:
+      value: 1.5
+      unit: m
+    ballast_mass:
+      value: 73.5772970456
+      unit: t
+    base_mass:
+      value: 8.0
+      unit: t
+    corner_distance:
+      value: 6.0
+      unit: m
+    mast_width:
+      value: 1.8
+      unit: m
+    safety:
+      value: 1.5
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      tipping_safety:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_ballast:
+        value: 73.577297
+        unit: t
+        rel_tol: 1.0e-06
+- id: K-5011-B2
+  title: One corner just without load
+  kind: boundary
+  source: G/4 = M/(√2·s), so the largest corner carries G/2.
+  inputs:
+    mast_force:
+      value: 1137.0148
+      unit: kN
+    mast_moment:
+      value: 4242.64068712
+      unit: kN*m
+    side_force:
+      value: 0.0
+      unit: kN
+    base_height:
+      value: 1.5
+      unit: m
+    ballast_mass:
+      value: 80.0
+      unit: t
+    base_mass:
+      value: 8.0
+      unit: t
+    corner_distance:
+      value: 6.0
+      unit: m
+    mast_width:
+      value: 1.8
+      unit: m
+    safety:
+      value: 1.5
+      unit: '1'
+  expect:
+    results:
+      largest_corner:
+        value: 1000.0
+        unit: kN
+        rel_tol: 1.0e-06
+      side_corner:
+        value: 500.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-5011-R1
+  title: Crane tips over
+  kind: reject
+  source: The moment is too large for the weight.
+  inputs:
+    mast_force:
+      value: 600.0
+      unit: kN
+    mast_moment:
+      value: 6000.0
+      unit: kN*m
+    side_force:
+      value: 40.0
+      unit: kN
+    base_height:
+      value: 1.5
+      unit: m
+    ballast_mass:
+      value: 80.0
+      unit: t
+    base_mass:
+      value: 8.0
+      unit: t
+    corner_distance:
+      value: 6.0
+      unit: m
+    mast_width:
+      value: 1.8
+      unit: m
+    safety:
+      value: 1.5
+      unit: '1'
+  expect_error: out_of_scope
