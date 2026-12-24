@@ -80,15 +80,15 @@ Numbers from the catalog on 2026-12-23. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **4,247** in total: 3,704 open source, 543 closed source in the hosted service |
-| **Verification cases** | **26,046**: 1,803 from published literature, 10,545 hand calculations, 1,480 cross-checks, 5,571 boundary and 6,647 reject cases |
+| **Calculations** | **4,273** in total: 3,730 open source, 543 closed source in the hosted service |
+| **Verification cases** | **26,173**: 1,803 from published literature, 10,578 hand calculations, 1,499 cross-checks, 5,607 boundary and 6,686 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 21 confirmed errors, all fixed and [logged in public](ERRATA.md) |
 
 ## What it covers
 
-Fifteen areas of mechanical, process-equipment, fluid power and structural engineering. Each group links to its pages on
+Sixteen areas of mechanical, process-equipment, fluid power and structural engineering. Each group links to its pages on
 [calcbasis.com](https://calcbasis.com/calculations/), where every calculation shows its inputs, formulas,
 limits, sources and a worked case.
 
@@ -626,6 +626,31 @@ floors and basement walls, surface condensation, vapour pressure and condensatio
 
 </details>
 
+<details>
+<summary><b>🌀 Pumps, fans and compressors</b> · 26 open, more being added</summary>
+
+<br>
+
+| Group | Open |
+| --- | ---: |
+| [Specific speed and test data of pumps and fans](https://calcbasis.com/calculations/mechanical/machine-selection/) | 4 |
+| [Centrifugal pumps](https://calcbasis.com/calculations/mechanical/centrifugal-pumps/) | 6 |
+| [Positive displacement and metering pumps](https://calcbasis.com/calculations/mechanical/displacement-pumps/) | 2 |
+| [Pump stations](https://calcbasis.com/calculations/mechanical/pump-stations/) | 2 |
+| [Fans](https://calcbasis.com/calculations/mechanical/fans-ducts/) | 3 |
+| [Gas compression](https://calcbasis.com/calculations/mechanical/gas-compression/) | 5 |
+| [Reciprocating compressors and lobe blowers](https://calcbasis.com/calculations/mechanical/displacement-compressors/) | 3 |
+| [Vacuum systems](https://calcbasis.com/calculations/mechanical/vacuum-systems/) | 1 |
+
+Specific speed in five systems, coefficients and test curves, efficiency of a pump set from site readings. Centrifugal
+pumps: speed control and impeller trimming against a system curve, height above the water at altitude, head from
+gauges, velocity triangles, blade pass frequency. Plunger pumps and metering pumps, wet wells and the run-down after a
+power failure. Fans: total and static pressure, altitude and hot gas, temperature rise. Compressors: work and
+discharge temperature, polytropic and isentropic efficiency, normal and standard flow, stages with intercooling,
+aeration blowers, reciprocating cylinders with their rod load, lobe blowers. Vacuum: effective pumping speed.
+
+</details>
+
 The full list, with every input, output, limit, source and verification case, is in the
 [capability catalog](CATALOG.md) ([`catalog.json`](catalog.json) for programs). Closed-source calculations are
 listed there too, with a summary of their methods, and their pages on calcbasis.com show the formulas, sources and a worked case. When run, they return the same audit trail as the open ones.
@@ -758,7 +783,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 3,704 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 3,730 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

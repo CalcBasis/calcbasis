@@ -1,0 +1,147 @@
+calculation: mechanical/Q-1201
+cases:
+- id: Q-1201-V1
+  title: Five head points and four of the efficiency
+  kind: cross_check
+  source: numpy.polyfit and numpy.linalg.lstsq.
+  inputs:
+    head_points: &id001
+    - flow: 0 m**3/h
+      head: 50.2 m
+    - flow: 50 m**3/h
+      head: 49.1 m
+    - flow: 100 m**3/h
+      head: 45.8 m
+    - flow: 150 m**3/h
+      head: 40.1 m
+    - flow: 200 m**3/h
+      head: 32.3 m
+    efficiency_points:
+    - flow: 50 m**3/h
+      efficiency: 0.45
+    - flow: 100 m**3/h
+      efficiency: 0.7
+    - flow: 150 m**3/h
+      efficiency: 0.78
+    - flow: 200 m**3/h
+      efficiency: 0.71
+    flow: 120 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      shutoff_head:
+        value: 50.2028571
+        unit: m
+        rel_tol: 1.0e-05
+      linear_coefficient:
+        value: 0.000685714286
+        unit: hour/m**2
+        rel_tol: 1.0e-05
+      quadratic_coefficient:
+        value: -0.000451428571
+        unit: hour**2/m**5
+        rel_tol: 1.0e-05
+      largest_deviation:
+        value: 0.0485714286
+        unit: m
+        rel_tol: 1.0e-05
+      determination:
+        value: 0.999979082
+        unit: '1'
+        rel_tol: 1.0e-05
+      head:
+        value: 43.7845714
+        unit: m
+        rel_tol: 1.0e-05
+      best_flow:
+        value: 150.471349
+        unit: m**3/h
+        rel_tol: 1.0e-05
+      best_efficiency:
+        value: 0.790265819
+        unit: '1'
+        rel_tol: 1.0e-05
+      head_at_best:
+        value: 40.0849602
+        unit: m
+        rel_tol: 1.0e-05
+- id: Q-1201-V2
+  title: Points taken from H = 40 − 0.002·Q²
+  kind: hand_calculation
+  source: The fit must give the curve back.
+  inputs:
+    head_points:
+    - flow: 0 m**3/h
+      head: 40.0 m
+    - flow: 40 m**3/h
+      head: 36.8 m
+    - flow: 80 m**3/h
+      head: 27.2 m
+    - flow: 100 m**3/h
+      head: 20 m
+  expect:
+    no_warnings: true
+    results:
+      shutoff_head:
+        value: 40.0
+        unit: m
+        rel_tol: 1.0e-06
+      quadratic_coefficient:
+        value: -0.002
+        unit: hour**2/m**5
+        rel_tol: 1.0e-06
+      determination:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-1201-B1
+  title: Three points on a rising curve
+  kind: boundary
+  source: Three points fix the parabola H = 30 + 0.1·Q − 0.002·Q².
+  inputs:
+    head_points:
+    - flow: 0 m**3/h
+      head: 30.0 m
+    - flow: 20 m**3/h
+      head: 31.2 m
+    - flow: 60 m**3/h
+      head: 28.8 m
+    flow: 70 m**3/h
+  expect:
+    warnings:
+    - rising_curve
+    - outside_points
+    results:
+      linear_coefficient:
+        value: 0.1
+        unit: hour/m**2
+        rel_tol: 1.0e-06
+      head:
+        value: 27.2
+        unit: m
+        rel_tol: 1.0e-06
+- id: Q-1201-R1
+  title: Only two different flows
+  kind: reject
+  source: A parabola needs three.
+  inputs:
+    head_points:
+    - flow: 0 m**3/h
+      head: 30 m
+    - flow: 50 m**3/h
+      head: 25 m
+    - flow: 50 m**3/h
+      head: 24 m
+  expect_error: invalid_value
+- id: Q-1201-R2
+  title: Efficiency that never falls
+  kind: reject
+  source: The points bend upwards.
+  inputs:
+    head_points: *id001
+    efficiency_points:
+    - flow: 50 m**3/h
+      efficiency: 0.2
+    - flow: 100 m**3/h
+      efficiency: 0.6
+  expect_error: out_of_scope
