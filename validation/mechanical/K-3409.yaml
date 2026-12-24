@@ -1,0 +1,339 @@
+calculation: mechanical/K-3409
+cases:
+- id: K-3409-V1
+  title: Leg flange below a box girder
+  kind: cross_check
+  source: Rigid plane through all bolts and sums over 20 000 strips of the flange, in the script of this page.
+  inputs:
+    flange_length:
+      value: 1200.0
+      unit: mm
+    flange_width:
+      value: 600.0
+      unit: mm
+    rows: 9
+    columns: 5
+    row_distance:
+      value: 1100.0
+      unit: mm
+    column_distance:
+      value: 500.0
+      unit: mm
+    preload:
+      value: 155.0
+      unit: kN
+    friction:
+      value: 0.3
+      unit: '1'
+    axial_force:
+      value: 420.0
+      unit: kN
+    moment_x:
+      value: 310.0
+      unit: kN*m
+    moment_y:
+      value: 60.0
+      unit: kN*m
+    shear_x:
+      value: 25.0
+      unit: kN
+    shear_y:
+      value: 70.0
+      unit: kN
+    torque:
+      value: 20.0
+      unit: kN*m
+    opening_length:
+      value: 900.0
+      unit: mm
+    opening_width:
+      value: 300.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      bolt_count:
+        value: 24.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bolt_pull:
+        value: 36.8824207
+        unit: kN
+        rel_tol: 1.0e-06
+      pull_ratio:
+        value: 23.7951101
+        unit: percent
+        rel_tol: 1.0e-06
+      smallest_pressure:
+        value: 5.55218694
+        unit: MPa
+        rel_tol: 1.0e-05
+      largest_pressure:
+        value: 12.8478131
+        unit: MPa
+        rel_tol: 2.0e-06
+      slip_force:
+        value: 117.005863
+        unit: kN
+        rel_tol: 1.0e-06
+      opening_factor:
+        value: 2.52205906
+        unit: '1'
+        rel_tol: 2.0e-06
+      slip_safety:
+        value: 10.6148527
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-3409-V2
+  title: Pulled joint that opens
+  kind: cross_check
+  source: Rigid plane through all bolts and sums over 20 000 strips of the flange, in the script of this page.
+  inputs:
+    flange_length:
+      value: 500.0
+      unit: mm
+    flange_width:
+      value: 400.0
+      unit: mm
+    rows: 4
+    columns: 3
+    row_distance:
+      value: 400.0
+      unit: mm
+    column_distance:
+      value: 300.0
+      unit: mm
+    preload:
+      value: 80.0
+      unit: kN
+    friction:
+      value: 0.3
+      unit: '1'
+    axial_force:
+      value: -150.0
+      unit: kN
+    moment_x:
+      value: 95.0
+      unit: kN*m
+    moment_y:
+      value: 30.0
+      unit: kN*m
+    shear_y:
+      value: 260.0
+      unit: kN
+  expect:
+    warnings:
+    - gap
+    - slips
+    - preload_lost
+    results:
+      bolt_count:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bolt_pull:
+        value: 113.706897
+        unit: kN
+        rel_tol: 1.0e-06
+      pull_ratio:
+        value: 142.133621
+        unit: percent
+        rel_tol: 1.0e-06
+      smallest_pressure:
+        value: -4.70000002
+        unit: MPa
+        rel_tol: 1.0e-05
+      largest_pressure:
+        value: 11.2
+        unit: MPa
+        rel_tol: 2.0e-06
+      slip_force:
+        value: 260.0
+        unit: kN
+        rel_tol: 1.0e-06
+      opening_factor:
+        value: 0.40880503
+        unit: '1'
+        rel_tol: 2.0e-06
+      slip_safety:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-3409-V3
+  title: Bolts in every row and column
+  kind: cross_check
+  source: Rigid plane through all bolts and sums over 20 000 strips of the flange, in the script of this page.
+  inputs:
+    flange_length:
+      value: 800.0
+      unit: mm
+    flange_width:
+      value: 500.0
+      unit: mm
+    rows: 5
+    columns: 4
+    row_distance:
+      value: 680.0
+      unit: mm
+    column_distance:
+      value: 380.0
+      unit: mm
+    preload:
+      value: 125.0
+      unit: kN
+    friction:
+      value: 0.35
+      unit: '1'
+    axial_force:
+      value: 200.0
+      unit: kN
+    moment_x:
+      value: 130.0
+      unit: kN*m
+    moment_y:
+      value: 25.0
+      unit: kN*m
+    shear_x:
+      value: 40.0
+      unit: kN
+    torque:
+      value: 15.0
+      unit: kN*m
+    pattern: full
+  expect:
+    no_warnings: true
+    results:
+      bolt_count:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bolt_pull:
+        value: 40.0773994
+        unit: kN
+        rel_tol: 1.0e-06
+      pull_ratio:
+        value: 32.0619195
+        unit: percent
+        rel_tol: 1.0e-06
+      smallest_pressure:
+        value: 3.56249999
+        unit: MPa
+        rel_tol: 1.0e-05
+      largest_pressure:
+        value: 9.93750001
+        unit: MPa
+        rel_tol: 2.0e-06
+      slip_force:
+        value: 93.7584149
+        unit: kN
+        rel_tol: 1.0e-06
+      opening_factor:
+        value: 2.11764705
+        unit: '1'
+        rel_tol: 2.0e-06
+      slip_safety:
+        value: 10.0790953
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-3409-B1
+  title: Preload only
+  kind: boundary
+  source: Four bolts press on the flange, and no bolt gets an outside pull.
+  inputs:
+    flange_length:
+      value: 200.0
+      unit: mm
+    flange_width:
+      value: 200.0
+      unit: mm
+    rows: 2
+    columns: 2
+    row_distance:
+      value: 120.0
+      unit: mm
+    column_distance:
+      value: 120.0
+      unit: mm
+    preload:
+      value: 100.0
+      unit: kN
+    friction:
+      value: 0.3
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      bolt_count:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bolt_pull:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      smallest_pressure:
+        value: 10.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      slip_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+- id: K-3409-R1
+  title: Bolts outside the flange
+  kind: reject
+  source: The bolt distance must be smaller than the flange.
+  inputs:
+    flange_length:
+      value: 200.0
+      unit: mm
+    flange_width:
+      value: 200.0
+      unit: mm
+    rows: 2
+    columns: 2
+    row_distance:
+      value: 220.0
+      unit: mm
+    column_distance:
+      value: 120.0
+      unit: mm
+    preload:
+      value: 100.0
+      unit: kN
+    friction:
+      value: 0.3
+      unit: '1'
+  expect_error: invalid_value
+- id: K-3409-R2
+  title: Opening larger than the flange
+  kind: reject
+  source: The hole is 250 mm long.
+  inputs:
+    flange_length:
+      value: 200.0
+      unit: mm
+    flange_width:
+      value: 200.0
+      unit: mm
+    rows: 2
+    columns: 2
+    row_distance:
+      value: 120.0
+      unit: mm
+    column_distance:
+      value: 120.0
+      unit: mm
+    preload:
+      value: 100.0
+      unit: kN
+    friction:
+      value: 0.3
+      unit: '1'
+    opening_length:
+      value: 250.0
+      unit: mm
+    opening_width:
+      value: 50.0
+      unit: mm
+  expect_error: invalid_value
