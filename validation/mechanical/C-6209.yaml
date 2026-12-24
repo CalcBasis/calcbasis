@@ -1,0 +1,277 @@
+calculation: mechanical/C-6209
+cases:
+- id: C-6209-V1
+  title: Pipe of 610 mm in sand, 20 m
+  kind: hand_calculation
+  source: Steel ring π·(D − t)·t; the unplugged case governs or not by the smaller sum.
+  inputs:
+    outer_diameter:
+      value: 0.61
+      unit: m
+    wall_thickness:
+      value: 12.7
+      unit: mm
+    length:
+      value: 20.0
+      unit: m
+    soil: sand
+    unit_side:
+      value: 50.0
+      unit: kPa
+    unit_tip:
+      value: 4500.0
+      unit: kPa
+    plug_unit_weight:
+      value: 9.0
+      unit: kN/m**3
+  expect:
+    no_warnings: true
+    results:
+      plugged_resistance:
+        value: 3231.48147
+        unit: kN
+        rel_tol: 1.0e-06
+      unplugged_resistance:
+        value: 2587.48888
+        unit: kN
+        rel_tol: 1.0e-06
+      nominal_resistance:
+        value: 2587.48888
+        unit: kN
+        rel_tol: 1.0e-06
+      outer_side:
+        value: 1916.37152
+        unit: kN
+        rel_tol: 1.0e-06
+      inner_side:
+        value: 612.191688
+        unit: kN
+        rel_tol: 1.0e-06
+      depth_ratio:
+        value: 32.7868852
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6209-V2
+  title: Pipe of 1.2 m, high tip value cut, measured resistance
+  kind: hand_calculation
+  source: 5027.4 kPa; 1 + 0.2·log(14/0.5) = 1.2894.
+  inputs:
+    outer_diameter:
+      value: 1.2
+      unit: m
+    wall_thickness:
+      value: 20.0
+      unit: mm
+    length:
+      value: 30.0
+      unit: m
+    plug_length:
+      value: 27.0
+      unit: m
+    soil: sand
+    unit_side:
+      value: 60.0
+      unit: kPa
+    inner_side_ratio: 0.5
+    unit_tip:
+      value: 8000.0
+      unit: kPa
+    plug_unit_weight:
+      value: 10.0
+      unit: kN/m**3
+    measured_resistance:
+      value: 6000.0
+      unit: kN
+    days_after_driving:
+      value: 14.0
+      unit: day
+  expect:
+    warnings:
+    - tip_limited
+    - large_pipe
+    results:
+      plugged_resistance:
+        value: 12471.7263
+        unit: kN
+        rel_tol: 1.0e-06
+      unplugged_resistance:
+        value: 9825.07744
+        unit: kN
+        rel_tol: 1.0e-06
+      nominal_resistance:
+        value: 9825.07744
+        unit: kN
+        rel_tol: 1.0e-06
+      outer_side:
+        value: 6785.84013
+        unit: kN
+        rel_tol: 1.0e-06
+      inner_side:
+        value: 2951.84046
+        unit: kN
+        rel_tol: 1.0e-06
+      depth_ratio:
+        value: 25.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      unit_tip_used:
+        value: 5027.42719
+        unit: kPa
+        rel_tol: 1.0e-06
+      setup_factor:
+        value: 1.28943161
+        unit: '1'
+        rel_tol: 1.0e-06
+      later_resistance:
+        value: 7736.58964
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6209-V3
+  title: 'Short pile in clay: a plug is not certain'
+  kind: hand_calculation
+  source: The plugged sum is the smaller one, the pile is 15 diameters long.
+  inputs:
+    outer_diameter:
+      value: 0.8
+      unit: m
+    wall_thickness:
+      value: 16.0
+      unit: mm
+    length:
+      value: 12.0
+      unit: m
+    soil: clay
+    unit_side:
+      value: 80.0
+      unit: kPa
+    unit_tip:
+      value: 500.0
+      unit: kPa
+    plug_unit_weight:
+      value: 8.0
+      unit: kN/m**3
+  expect:
+    warnings:
+    - plug_uncertain
+    results:
+      plugged_resistance:
+        value: 2664.07057
+        unit: kN
+        rel_tol: 1.0e-06
+      unplugged_resistance:
+        value: 3160.05336
+        unit: kN
+        rel_tol: 1.0e-06
+      nominal_resistance:
+        value: 2664.07057
+        unit: kN
+        rel_tol: 1.0e-06
+      outer_side:
+        value: 2412.74316
+        unit: kN
+        rel_tol: 1.0e-06
+      inner_side:
+        value: 772.077811
+        unit: kN
+        rel_tol: 1.0e-06
+      depth_ratio:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6209-B1
+  title: Clay one day after driving
+  kind: boundary
+  source: 'log(1) = 0: no gain yet.'
+  inputs:
+    outer_diameter:
+      value: 0.5
+      unit: m
+    wall_thickness:
+      value: 10.0
+      unit: mm
+    length:
+      value: 15.0
+      unit: m
+    soil: clay
+    unit_side:
+      value: 40.0
+      unit: kPa
+    unit_tip:
+      value: 600.0
+      unit: kPa
+    plug_unit_weight:
+      value: 8.0
+      unit: kN/m**3
+    measured_resistance:
+      value: 900.0
+      unit: kN
+    days_after_driving:
+      value: 1.0
+      unit: day
+  expect:
+    no_warnings: true
+    results:
+      setup_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      later_resistance:
+        value: 900.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6209-R1
+  title: Wall thicker than the radius
+  kind: reject
+  source: Two walls of 300 mm in 500 mm.
+  inputs:
+    outer_diameter:
+      value: 0.5
+      unit: m
+    wall_thickness:
+      value: 300.0
+      unit: mm
+    length:
+      value: 15.0
+      unit: m
+    soil: clay
+    unit_side:
+      value: 40.0
+      unit: kPa
+    unit_tip:
+      value: 600.0
+      unit: kPa
+    plug_unit_weight:
+      value: 8.0
+      unit: kN/m**3
+  expect_error: invalid_value
+- id: C-6209-R2
+  title: Clay, half a day
+  kind: reject
+  source: The formula starts after one day.
+  inputs:
+    outer_diameter:
+      value: 0.5
+      unit: m
+    wall_thickness:
+      value: 10.0
+      unit: mm
+    length:
+      value: 15.0
+      unit: m
+    soil: clay
+    unit_side:
+      value: 40.0
+      unit: kPa
+    unit_tip:
+      value: 600.0
+      unit: kPa
+    plug_unit_weight:
+      value: 8.0
+      unit: kN/m**3
+    measured_resistance:
+      value: 900.0
+      unit: kN
+    days_after_driving:
+      value: 0.5
+      unit: day
+  expect_error: out_of_scope

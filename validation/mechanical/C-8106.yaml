@@ -1,0 +1,233 @@
+calculation: mechanical/C-8106
+cases:
+- id: C-8106-V1
+  title: Vertical forces on ground of 40000 kN/m³
+  kind: hand_calculation
+  source: 0.288·2.5 = 0.72 m, 0.6 m, 0.15·2.8 = 0.42 m; 1.3·60·12 = 936 r/min; √(20² + 30² + 60²) = 70 µm.
+  inputs:
+    arrangement: vertical
+    ground_coefficient:
+      value: 40000.0
+      unit: kN/m**3
+    slab_thickness:
+      value: 0.8
+      unit: m
+    gap:
+      value: 2.5
+      unit: m
+    total_height:
+      value: 2.8
+      unit: m
+    speed:
+      value: 600.0
+      unit: rpm
+    single_frequency:
+      value: 12.0
+      unit: Hz
+    vibrations:
+    - displacement:
+        value: 20.0
+        unit: um
+    - displacement:
+        value: 30.0
+        unit: um
+    - displacement:
+        value: 60.0
+        unit: um
+  expect:
+    no_warnings: true
+    results:
+      needed_thickness:
+        value: 0.72
+        unit: m
+        rel_tol: 1.0e-06
+      needed_ratio:
+        value: 0.288
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio:
+        value: 0.32
+        unit: '1'
+        rel_tol: 1.0e-06
+      height_ratio:
+        value: 0.285714286
+        unit: '1'
+        rel_tol: 1.0e-06
+      thickness_utilization:
+        value: 90.0
+        unit: percent
+        rel_tol: 1.0e-06
+      highest_speed:
+        value: 936.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      speed_utilization:
+        value: 64.1025641
+        unit: percent
+        rel_tol: 1.0e-06
+      total_displacement:
+        value: 70.0
+        unit: um
+        rel_tol: 1.0e-06
+- id: C-8106-V2
+  title: Machines in line, between two columns of the table
+  kind: hand_calculation
+  source: 'C_z = 45000: (0.238 + 0.251)/2 = 0.2445; ·4 m = 0.978 m.'
+  inputs:
+    arrangement: horizontal_in_line
+    ground_coefficient:
+      value: 45000.0
+      unit: kN/m**3
+    slab_thickness:
+      value: 1.0
+      unit: m
+    gap:
+      value: 4.0
+      unit: m
+    total_height:
+      value: 3.0
+      unit: m
+    speed:
+      value: 500.0
+      unit: rpm
+    single_frequency:
+      value: 8.0
+      unit: Hz
+  expect:
+    no_warnings: true
+    results:
+      needed_ratio:
+        value: 0.2445
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_thickness:
+        value: 0.978
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-8106-V3
+  title: Side by side, slab too thin, machine too fast
+  kind: hand_calculation
+  source: 0.177·5 = 0.885 m; 1.3·60·5 = 390 r/min.
+  inputs:
+    arrangement: horizontal_side_by_side
+    ground_coefficient:
+      value: 20000.0
+      unit: kN/m**3
+    slab_thickness:
+      value: 0.7
+      unit: m
+    gap:
+      value: 5.0
+      unit: m
+    total_height:
+      value: 3.0
+      unit: m
+    speed:
+      value: 500.0
+      unit: rpm
+    single_frequency:
+      value: 5.0
+      unit: Hz
+  expect:
+    warnings:
+    - slab_too_thin
+    - speed_too_high
+    results:
+      needed_thickness:
+        value: 0.885
+        unit: m
+        rel_tol: 1.0e-06
+      highest_speed:
+        value: 390.0
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: C-8106-B1
+  title: 'Small gap: 0.6 m governs, soft ground'
+  kind: boundary
+  source: 0.236·1 = 0.236 m, 0.15·3 = 0.45 m, 0.6 m.
+  inputs:
+    arrangement: vertical
+    ground_coefficient:
+      value: 15000.0
+      unit: kN/m**3
+    slab_thickness:
+      value: 0.6
+      unit: m
+    gap:
+      value: 1.0
+      unit: m
+    total_height:
+      value: 3.0
+      unit: m
+    speed:
+      value: 300.0
+      unit: rpm
+    single_frequency:
+      value: 6.0
+      unit: Hz
+  expect:
+    warnings:
+    - soft_ground
+    results:
+      needed_thickness:
+        value: 0.6
+        unit: m
+        rel_tol: 1.0e-06
+      thickness_utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_ratio:
+        value: 0.236
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-8106-R1
+  title: Very stiff ground
+  kind: reject
+  source: The table ends at 80000 kN/m³.
+  inputs:
+    arrangement: vertical
+    ground_coefficient:
+      value: 90000.0
+      unit: kN/m**3
+    slab_thickness:
+      value: 1.0
+      unit: m
+    gap:
+      value: 2.0
+      unit: m
+    total_height:
+      value: 3.0
+      unit: m
+    speed:
+      value: 300.0
+      unit: rpm
+    single_frequency:
+      value: 20.0
+      unit: Hz
+  expect_error: out_of_scope
+- id: C-8106-R2
+  title: Slab thicker than the foundation
+  kind: reject
+  source: 3.5 m is more than 3 m.
+  inputs:
+    arrangement: vertical
+    ground_coefficient:
+      value: 40000.0
+      unit: kN/m**3
+    slab_thickness:
+      value: 3.5
+      unit: m
+    gap:
+      value: 2.0
+      unit: m
+    total_height:
+      value: 3.0
+      unit: m
+    speed:
+      value: 300.0
+      unit: rpm
+    single_frequency:
+      value: 20.0
+      unit: Hz
+  expect_error: invalid_value

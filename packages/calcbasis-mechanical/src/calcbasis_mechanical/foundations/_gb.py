@@ -224,6 +224,12 @@ is14593 = _read(
     1998,
     "https://law.resource.org/pub/in/bis/S03/is.14593.1998.pdf",
 )
+jgj403 = _read(
+    "JGJ/T 403-2017, Technical specification for static loading test of self-balanced method of building foundation piles",
+    _MOHURD,
+    2017,
+    _LIBRARY + "b372068950.html",
+)
 statics = Source(
     title="Own derivation from statics",
     publisher="CalcBasis",

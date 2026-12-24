@@ -1,0 +1,170 @@
+calculation: mechanical/C-6811
+cases:
+- id: C-6811-V1
+  title: Pipe pile of 500 mm for 4500 kN
+  kind: published
+  source: 'Table H.0.1: 450 to 500 mm and 3000 to 5000 kN belong to D45.'
+  inputs:
+    pile: precast_concrete
+    pile_size:
+      value: 500.0
+      unit: mm
+    ultimate_capacity:
+      value: 4500.0
+      unit: kN
+    pile_length:
+      value: 30.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      ram_mass:
+        value: 4.5
+        unit: t
+        rel_tol: 1.0e-06
+      hammer_mass:
+        value: 9.6
+        unit: t
+        rel_tol: 1.0e-06
+      impact_force:
+        value: 4000.0
+        unit: kN
+        rel_tol: 1.0e-06
+      set_low:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+      set_high:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+      set_per_blow:
+        value: 3.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-6811-V2
+  title: Steel pipe of 900 mm for 8000 kN
+  kind: published
+  source: The size gives D60, the capacity D72.
+  inputs:
+    pile: steel_pipe
+    pile_size:
+      value: 900.0
+      unit: mm
+    ultimate_capacity:
+      value: 8000.0
+      unit: kN
+    pile_length:
+      value: 50.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      ram_mass:
+        value: 7.2
+        unit: t
+        rel_tol: 1.0e-06
+      ram_mass_from_capacity:
+        value: 7.2
+        unit: t
+        rel_tol: 1.0e-06
+      ram_mass_from_size:
+        value: 6.0
+        unit: t
+        rel_tol: 1.0e-06
+      set_low:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+      set_high:
+        value: 80.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-6811-V3
+  title: Large pile with a small load, short
+  kind: published
+  source: 600 mm asks for D72, 1500 kN only for D25.
+  inputs:
+    pile: precast_concrete
+    pile_size:
+      value: 600.0
+      unit: mm
+    ultimate_capacity:
+      value: 1500.0
+      unit: kN
+    pile_length:
+      value: 15.0
+      unit: m
+  expect:
+    warnings:
+    - size_and_load_differ
+    - pile_length
+    results:
+      ram_mass:
+        value: 7.2
+        unit: t
+        rel_tol: 1.0e-06
+      ram_mass_from_capacity:
+        value: 2.5
+        unit: t
+        rel_tol: 1.0e-06
+- id: C-6811-B1
+  title: Capacity at the end of a range
+  kind: boundary
+  source: 1600 kN is still D25, 400 mm too.
+  inputs:
+    pile: precast_concrete
+    pile_size:
+      value: 400.0
+      unit: mm
+    ultimate_capacity:
+      value: 1600.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      ram_mass:
+        value: 2.5
+        unit: t
+        rel_tol: 1.0e-06
+      set_low:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-6811-W1
+  title: More than 10000 kN
+  kind: boundary
+  source: D80 or D100.
+  inputs:
+    pile: steel_pipe
+    pile_size:
+      value: 1200.0
+      unit: mm
+    ultimate_capacity:
+      value: 14000.0
+      unit: kN
+  expect:
+    warnings:
+    - largest_hammer
+    results:
+      ram_mass:
+        value: 8.0
+        unit: t
+        rel_tol: 1.0e-06
+      set_high:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-6811-R1
+  title: Thin pile
+  kind: reject
+  source: The table starts at 350 mm.
+  inputs:
+    pile: precast_concrete
+    pile_size:
+      value: 250.0
+      unit: mm
+    ultimate_capacity:
+      value: 600.0
+      unit: kN
+  expect_error: out_of_scope
