@@ -894,7 +894,7 @@
     }
   },
   "counts": {
-    "available": 3653,
+    "available": 3665,
     "hosted": 543,
     "planned": 0
   },
@@ -423583,7 +423583,7 @@
         },
         "file": "validation/mechanical/G-4301.yaml"
       },
-      "name_zh": "近似二阶分析弯矩放大系数 B1（P-δ，AISC 360 附录 8）",
+      "name_zh": "近似二阶效应弯矩放大系数 B1（P-δ，AISC 360 附录 8）",
       "keywords": [
         "AISC 360",
         "B1",
@@ -428962,7 +428962,7 @@
         },
         "file": "validation/mechanical/G-4501.yaml"
       },
-      "name_zh": "梁与连续梁的塑性极限荷载（机构法）",
+      "name_zh": "梁与连续梁的塑性极限荷载（塑性铰机构法）",
       "keywords": [
         "plastic collapse load",
         "mechanism method",
@@ -906914,6 +906914,839 @@
       "featured_case": "R-1002-V1"
     },
     {
+      "id": "mechanical/R-1003",
+      "name": "Stress-strain curve of bars, first and repeated loading (GB/T 50010)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Stress of a reinforcing bar at a given strain when it is loaded for the first time, or when it is pushed back the other way, to GB/T 50010, C.1.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "kind",
+          "description": "yield_plateau: hot-rolled bars with a clear yield point. no_plateau: bars and tendons without one.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "yield_plateau",
+            "no_plateau"
+          ]
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength: design, characteristic or mean value, as the analysis needs.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y,r",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{y,r}"
+        },
+        {
+          "name": "ultimate_strength",
+          "description": "Tensile strength of the same kind.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_st,r",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{st,r}"
+        },
+        {
+          "name": "modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E_s",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 200000.0,
+            "reason": "HRB400 and HRB500 bars",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_s"
+        },
+        {
+          "name": "hardening_strain",
+          "description": "Strain at the end of the yield plateau.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ε_uy",
+          "unit": "percent",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "percent"
+          },
+          "symbol_latex": "\\varepsilon_{uy}"
+        },
+        {
+          "name": "peak_strain",
+          "description": "Strain at the tensile strength. Without tests the total elongation at the largest force of 4.2.4 may be used.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ε_u",
+          "unit": "percent",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "percent"
+          },
+          "symbol_latex": "\\varepsilon_u"
+        },
+        {
+          "name": "strain",
+          "description": "Strain at which you need the stress. For a repeated loading count it positive in the new direction.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ε_s",
+          "unit": "percent",
+          "symbol_latex": "\\varepsilon_s"
+        },
+        {
+          "name": "start_strain",
+          "description": "Repeated loading: strain left when the stress is zero, positive in the new direction. After pull, a push starts at a negative value.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ε_a",
+          "unit": "percent",
+          "symbol_latex": "\\varepsilon_a"
+        },
+        {
+          "name": "reached_strain",
+          "description": "Repeated loading: largest strain that the bar reached before in the new direction. Leave it out if it did not yield in this direction.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ε_m",
+          "unit": "percent",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "percent"
+          },
+          "symbol_latex": "\\varepsilon_m"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stress",
+          "description": "Stress of the bar.",
+          "unit": "MPa",
+          "symbol": "σ_s",
+          "symbol_latex": "\\sigma_s"
+        },
+        {
+          "name": "slope",
+          "description": "Slope of the curve at this point.",
+          "unit": "MPa",
+          "symbol": "E_t",
+          "symbol_latex": "E_t"
+        },
+        {
+          "name": "yield_strain",
+          "description": "Strain at first yield.",
+          "unit": "percent",
+          "symbol": "ε_y",
+          "symbol_latex": "\\varepsilon_y"
+        },
+        {
+          "name": "hardening_slope",
+          "description": "Slope of the hardening part.",
+          "unit": "MPa",
+          "symbol": "k",
+          "symbol_latex": "k"
+        },
+        {
+          "name": "exponent",
+          "description": "Exponent of the curve of the repeated loading.",
+          "unit": "1",
+          "symbol": "p",
+          "symbol_latex": "p"
+        },
+        {
+          "name": "end_strain",
+          "description": "Strain at the end of this curve.",
+          "unit": "percent",
+          "symbol": "ε_b",
+          "symbol_latex": "\\varepsilon_b"
+        },
+        {
+          "name": "end_stress",
+          "description": "Stress at the end of this curve.",
+          "unit": "MPa",
+          "symbol": "σ_b",
+          "symbol_latex": "\\sigma_b"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "ε_s ≤ ε_y: σ_s = E_s·ε_s, ε_y = f_y,r/E_s",
+          "latex": "\\sigma_s = E_s \\varepsilon_s \\text{ for } \\varepsilon_s \\le \\varepsilon_y = \\frac{f_{y,r}}{E_s}"
+        },
+        {
+          "text": "plateau, ε_y < ε_s ≤ ε_uy: σ_s = f_y,r",
+          "latex": "\\sigma_s = f_{y,r} \\text{ for } \\varepsilon_y < \\varepsilon_s \\le \\varepsilon_{uy}"
+        },
+        {
+          "text": "hardening, up to ε_u: σ_s = f_y,r + k·(ε_s − ε_uy)",
+          "latex": "\\sigma_s = f_{y,r} + k(\\varepsilon_s - \\varepsilon_{uy}) \\text{ for } \\varepsilon_{uy} < \\varepsilon_s \\le \\varepsilon_u"
+        },
+        {
+          "text": "k = (f_st,r − f_y,r)/(ε_u − ε_uy), without a plateau ε_uy = ε_y",
+          "latex": "k = \\frac{f_{st,r} - f_{y,r}}{\\varepsilon_u - \\varepsilon_{uy}}, \\quad \\varepsilon_{uy} = \\varepsilon_y \\text{ without a plateau}"
+        },
+        {
+          "text": "repeated: σ_s = E_s·(ε_s − ε_a) − [(ε_s − ε_a)/(ε_b − ε_a)]^p·[E_s·(ε_b − ε_a) − σ_b]",
+          "latex": "\\sigma_s = E_s(\\varepsilon_s - \\varepsilon_a) - \\left(\\frac{\\varepsilon_s - \\varepsilon_a}{\\varepsilon_b - \\varepsilon_a}\\right)^p \\left[E_s(\\varepsilon_b - \\varepsilon_a) - \\sigma_b\\right]"
+        },
+        {
+          "text": "p = (E_s − k)·(ε_b − ε_a)/[E_s·(ε_b − ε_a) − σ_b]",
+          "latex": "p = \\frac{(E_s - k)(\\varepsilon_b - \\varepsilon_a)}{E_s(\\varepsilon_b - \\varepsilon_a) - \\sigma_b}"
+        },
+        {
+          "text": "ε_b = max(ε_y, ε_m), σ_b is the stress of the first curve at ε_b",
+          "latex": "\\varepsilon_b = \\max(\\varepsilon_y,\\; \\varepsilon_m), \\quad \\sigma_b \\text{ from the first curve}"
+        }
+      ],
+      "assumptions": [
+        "The curve is the same for pull and push.",
+        "The bar unloads in a straight line with the slope E_s."
+      ],
+      "limitations": [
+        "Follows GB/T 50010 with its partial revision of 2024, which dropped C15 concrete and HRB335 steel.",
+        "Bars that buckle between the ties carry less in compression than this curve gives.",
+        "For an analysis of the structure. The design of sections uses the simpler curve of 6.2.1."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 50010-2010 (2015 edition with the partial revision of 2024), Standard for design of concrete structures",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2024,
+          "section": "C.1.2",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/2a78afff0b.html",
+          "note": "First loading. Read from a public full-text copy."
+        },
+        {
+          "title": "GB/T 50010-2010 (2015 edition with the partial revision of 2024), Standard for design of concrete structures",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2024,
+          "section": "C.1.3",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/2a78afff0b.html",
+          "note": "Repeated loading. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/R-1001",
+        "mechanical/R-1002",
+        "mechanical/R-1004"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 12,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 6,
+          "reject": 4
+        },
+        "file": "validation/mechanical/R-1003.yaml"
+      },
+      "name_zh": "钢筋单调与反复加载应力-应变曲线（GB/T 50010）",
+      "keywords": [
+        "steel stress strain curve",
+        "constitutive law",
+        "reinforcement",
+        "cyclic loading",
+        "hardening",
+        "Bauschinger effect",
+        "nonlinear analysis",
+        "钢筋本构关系",
+        "应力应变曲线",
+        "反复加载",
+        "强化段",
+        "包辛格效应",
+        "弹塑性分析",
+        "rebar constitutive model hardening Bauschinger GB 50010 C.1.2",
+        "钢筋本构关系 附录C 反复加卸载"
+      ],
+      "group": "concrete-analysis",
+      "slug": "r-1003-bar-stress-strain-curve",
+      "guidance": "Use this to get the stress of a bar for an analysis beyond the elastic range, also when the load changes its direction. The design of sections uses a simpler curve.",
+      "updated": "2026-12-24T17:03:05+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 577,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/577"
+            }
+          ]
+        }
+      ],
+      "featured_case": "R-1003-V1"
+    },
+    {
+      "id": "mechanical/R-1004",
+      "name": "Bond stress and slip of ribbed bars (GB/T 50010)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Bond stress between concrete and a hot-rolled ribbed bar for a given slip, for loading and unloading, to GB/T 50010, C.3.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "tensile_strength",
+          "description": "Tensile strength of the concrete: design, characteristic or mean value, as the analysis needs.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_t,r",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{t,r}"
+        },
+        {
+          "name": "bar_diameter",
+          "description": "Diameter of the bar.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "slip",
+          "description": "Slip between bar and concrete.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "largest_slip",
+          "description": "Unloading: slip at which the unloading began.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s_un",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s_{un}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "bond_stress",
+          "description": "Bond stress at this slip.",
+          "unit": "MPa",
+          "symbol": "τ",
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "bond_force",
+          "description": "Bond force per length of the bar.",
+          "unit": "N/mm",
+          "symbol": "q_b",
+          "symbol_latex": "q_b"
+        },
+        {
+          "name": "peak_stress",
+          "description": "Highest bond stress.",
+          "unit": "MPa",
+          "symbol": "τ_u",
+          "symbol_latex": "\\tau_u"
+        },
+        {
+          "name": "peak_slip",
+          "description": "Slip at the highest stress.",
+          "unit": "mm",
+          "symbol": "s_u",
+          "symbol_latex": "s_{u}"
+        },
+        {
+          "name": "split_stress",
+          "description": "Stress at which the concrete starts to split.",
+          "unit": "MPa",
+          "symbol": "τ_cr",
+          "symbol_latex": "\\tau_{cr}"
+        },
+        {
+          "name": "split_slip",
+          "description": "Slip at this point.",
+          "unit": "mm",
+          "symbol": "s_cr",
+          "symbol_latex": "s_{cr}"
+        },
+        {
+          "name": "rest_stress",
+          "description": "Stress that remains for large slips.",
+          "unit": "MPa",
+          "symbol": "τ_r",
+          "symbol_latex": "\\tau_r"
+        },
+        {
+          "name": "last_slip",
+          "description": "Slip from which this stress holds.",
+          "unit": "mm",
+          "symbol": "s_r",
+          "symbol_latex": "s_r"
+        },
+        {
+          "name": "linear_slope",
+          "description": "Slope of the first part.",
+          "unit": "MPa/mm",
+          "symbol": "k_1",
+          "symbol_latex": "k_1"
+        },
+        {
+          "name": "split_slope",
+          "description": "Slope up to the peak.",
+          "unit": "MPa/mm",
+          "symbol": "k_2",
+          "symbol_latex": "k_{2}"
+        },
+        {
+          "name": "falling_slope",
+          "description": "Slope after the peak.",
+          "unit": "MPa/mm",
+          "symbol": "k_3",
+          "symbol_latex": "k_{3}"
+        },
+        {
+          "name": "unload_stress",
+          "description": "Stress at which the unloading began.",
+          "unit": "MPa",
+          "symbol": "τ_un",
+          "symbol_latex": "\\tau_{un}"
+        },
+        {
+          "name": "rest_slip",
+          "description": "Slip that remains when the stress is back at zero.",
+          "unit": "mm",
+          "symbol": "s_0",
+          "symbol_latex": "s_{0}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "τ_cr = 2.5·f_t,r at s_cr = 0.025·d",
+          "latex": "\\tau_{cr} = 2.5 f_{t,r}, \\quad s_{cr} = 0.025 d"
+        },
+        {
+          "text": "τ_u = 3·f_t,r at s_u = 0.04·d",
+          "latex": "\\tau_u = 3 f_{t,r}, \\quad s_u = 0.04 d"
+        },
+        {
+          "text": "τ_r = f_t,r from s_r = 0.55·d on",
+          "latex": "\\tau_r = f_{t,r}, \\quad s_r = 0.55 d"
+        },
+        {
+          "text": "straight lines between these points with the slopes k_1, k_2, k_3",
+          "latex": "\\text{straight lines between these points with the slopes } k_1,\\; k_2,\\; k_3"
+        },
+        {
+          "text": "unloading: τ = τ_un + k_1·(s − s_un)",
+          "latex": "\\tau = \\tau_{un} + k_1(s - s_{un}) \\text{ while the bar unloads}"
+        },
+        {
+          "text": "q_b = π·d·τ",
+          "latex": "q_b = \\pi d \\tau"
+        }
+      ],
+      "assumptions": [
+        "The bar has ribs and enough concrete and ties around it, as the code asks for."
+      ],
+      "limitations": [
+        "Follows GB/T 50010 with its partial revision of 2024, which dropped C15 concrete and HRB335 steel.",
+        "Only for hot-rolled ribbed bars. Plain bars hold much less.",
+        "This is a mean curve for an analysis with bond elements. For the length of an anchorage use mechanical/R-6403 or the rules of 8.3."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 50010-2010 (2015 edition with the partial revision of 2024), Standard for design of concrete structures",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2024,
+          "section": "C.3.1",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/2a78afff0b.html",
+          "note": "Bond stress and slip. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/R-1003",
+        "mechanical/R-1001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 4,
+          "reject": 3
+        },
+        "file": "validation/mechanical/R-1004.yaml"
+      },
+      "name_zh": "带肋钢筋粘结应力-滑移关系（GB/T 50010）",
+      "keywords": [
+        "bond slip",
+        "bond stress",
+        "ribbed bar",
+        "nonlinear analysis",
+        "interface",
+        "粘结滑移",
+        "粘结应力",
+        "本构关系",
+        "带肋钢筋",
+        "钢筋与混凝土粘结",
+        "bond slip constitutive law splitting peak residual stress C.3",
+        "粘结滑移本构 附录C.3 峰值 残余"
+      ],
+      "group": "concrete-analysis",
+      "slug": "r-1004-bond-stress-slip",
+      "guidance": "Use this for bond elements in an analysis of cracks or of the pull-out of a bar. It gives the bond stress for a slip, and the points of the curve.",
+      "updated": "2026-12-24T17:03:05+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 577,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/577"
+            }
+          ]
+        }
+      ],
+      "featured_case": "R-1004-V1"
+    },
+    {
+      "id": "mechanical/R-1005",
+      "name": "Strength of concrete under stresses in two or three directions (GB/T 50010)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Check of the principal stresses of concrete against the strength envelope for two directions, and against the triaxial strength for pull or push in all three, to GB/T 50010, C.4.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "compressive_strength",
+          "description": "Compressive strength of the concrete in one direction: design, characteristic or mean value.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_c,r",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{c,r}"
+        },
+        {
+          "name": "tensile_strength",
+          "description": "Tensile strength of the same kind.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_t,r",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{t,r}"
+        },
+        {
+          "name": "stress_a",
+          "description": "First principal stress, compression positive, tension negative.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "σ_a",
+          "unit": "MPa",
+          "symbol_latex": "\\sigma_a"
+        },
+        {
+          "name": "stress_b",
+          "description": "Second principal stress, compression positive, tension negative.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "σ_b",
+          "unit": "MPa",
+          "symbol_latex": "\\sigma_b"
+        },
+        {
+          "name": "stress_c",
+          "description": "Third principal stress. Leave it out for plates and walls.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_c",
+          "unit": "MPa",
+          "symbol_latex": "\\sigma_c"
+        },
+        {
+          "name": "biaxial_factor",
+          "description": "Strength for equal pressure in two directions over the strength in one, 1.15 to 1.30.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.15,
+            "hard_min_exclusive": false,
+            "hard_max": 1.3,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.2,
+            "reason": "C.2.6, without tests",
+            "unit": "1"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "poisson_ratio",
+          "description": "Poisson's ratio, 0.18 to 0.22.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.18,
+            "hard_min_exclusive": false,
+            "hard_max": 0.22,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.2,
+            "reason": "C.2.6",
+            "unit": "1"
+          },
+          "symbol_latex": "\\nu"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Stresses over the strength along the same ratio of stresses.",
+          "unit": "percent",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "load_factor",
+          "description": "Factor by which all stresses may grow together.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "largest_strength",
+          "description": "Strength in the direction of the largest stress, compression positive.",
+          "unit": "MPa",
+          "symbol": "f_1",
+          "symbol_latex": "f_{1}"
+        },
+        {
+          "name": "smallest_strength",
+          "description": "Strength in the direction of the smallest stress.",
+          "unit": "MPa",
+          "symbol": "f_3",
+          "symbol_latex": "f_{3}"
+        },
+        {
+          "name": "zone",
+          "description": "Part of the rule: 1 pull and pull, 2 push and push, 3 pull and push, 5 pull in three, 6 push in three directions.",
+          "unit": "1",
+          "symbol": "L",
+          "symbol_latex": "L"
+        },
+        {
+          "name": "shear_parameter",
+          "description": "Parameter of the envelope.",
+          "unit": "1",
+          "symbol": "α_s",
+          "symbol_latex": "\\alpha_s"
+        },
+        {
+          "name": "triaxial_gain",
+          "description": "Strength for push in three directions over the strength in one.",
+          "unit": "1",
+          "symbol": "k_3",
+          "symbol_latex": "k_{3}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "push and push: √(f_1² + f_2² − f_1·f_2) − α_s·(f_1 + f_2) = (1 − α_s)·f_c,r",
+          "latex": "\\sqrt{f_1^2 + f_2^2 - f_1 f_2} - \\alpha_s(f_1 + f_2) = (1 - \\alpha_s) f_{c,r} \\text{ for push and push}"
+        },
+        {
+          "text": "α_s = (r − 1)/(2·r − 1)",
+          "latex": "\\alpha_s = \\frac{r - 1}{2r - 1}"
+        },
+        {
+          "text": "pull and pull: f_1² + f_2² − 2·ν·f_1·f_2 = f_t,r²",
+          "latex": "f_1^2 + f_2^2 - 2\\nu f_1 f_2 = f_{t,r}^2 \\text{ for pull and pull}"
+        },
+        {
+          "text": "pull and push: push/f_c,r + pull/f_t,r = 1",
+          "latex": "\\frac{f_1}{f_{c,r}} + \\frac{|f_3|}{f_{t,r}} = 1 \\text{ for push and pull}"
+        },
+        {
+          "text": "three times pull: f_3 = 0.9·f_t,r",
+          "latex": "|f_3| = 0.9 f_{t,r} \\text{ for pull in three directions}"
+        },
+        {
+          "text": "three times push: k_3 = 1.2 + 33·(σ_3/σ_1)^1.8 ≤ 3, f_1 = k_3·f_c,r",
+          "latex": "k_3 = 1.2 + 33\\left(\\frac{\\sigma_3}{\\sigma_1}\\right)^{1.8} \\le 3, \\quad f_1 = k_3 f_{c,r} \\text{ for push in three directions}"
+        },
+        {
+          "text": "λ = f/σ on the ray through the given stresses, η = 1/λ",
+          "latex": "\\lambda = \\frac{f}{\\sigma}, \\quad \\eta = \\frac{1}{\\lambda}"
+        }
+      ],
+      "assumptions": [
+        "All stresses grow in the same ratio until the concrete fails."
+      ],
+      "limitations": [
+        "Follows GB/T 50010 with its partial revision of 2024, which dropped C15 concrete and HRB335 steel.",
+        "In the triaxial formula σ_1 is the largest and σ_3 the smallest pressure. It comes from the commentary of C.4.3 and lies close to Table C.4.3-2, up to 5 % below it.",
+        "With elastic stresses use the design strengths, see C.4.1.",
+        "A plate that is pulled usually cracks and needs bars for the whole pull."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 50010-2010 (2015 edition with the partial revision of 2024), Standard for design of concrete structures",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2024,
+          "section": "C.4.2",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/2a78afff0b.html",
+          "note": "Envelope for two directions. Read from a public full-text copy."
+        },
+        {
+          "title": "GB/T 50010-2010 (2015 edition with the partial revision of 2024), Standard for design of concrete structures",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2024,
+          "section": "C.4.3",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/2a78afff0b.html",
+          "note": "Three directions, with its commentary. Read from a public full-text copy."
+        },
+        {
+          "title": "GB/T 50010-2010 (2015 edition with the partial revision of 2024), Standard for design of concrete structures",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2024,
+          "section": "C.2.6",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/2a78afff0b.html",
+          "note": "Parameter of the envelope. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/R-1001",
+        "mechanical/R-1009"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 12,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 6,
+          "reject": 3
+        },
+        "file": "validation/mechanical/R-1005.yaml"
+      },
+      "name_zh": "混凝土多轴应力强度准则（GB/T 50010）",
+      "keywords": [
+        "biaxial strength",
+        "triaxial strength",
+        "strength envelope",
+        "principal stress",
+        "multiaxial",
+        "finite element check",
+        "二轴强度",
+        "三轴强度",
+        "多轴强度准则",
+        "主应力",
+        "强度包络",
+        "混凝土双向受压强度提高多少",
+        "biaxial failure envelope Kupfer triaxial strength principal stress check",
+        "多轴强度准则 主应力 包络线 附录C.4"
+      ],
+      "group": "concrete-analysis",
+      "slug": "r-1005-concrete-multiaxial-strength",
+      "guidance": "Use this to check principal stresses from a finite element analysis of a concrete part. Compression is positive.",
+      "updated": "2026-12-24T17:03:05+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 577,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/577"
+            }
+          ]
+        }
+      ],
+      "featured_case": "R-1005-V1"
+    },
+    {
       "id": "mechanical/R-1007",
       "name": "Strength, stiffness and strains of a concrete class (EN 1992-1-1)",
       "version": "1.0.0",
@@ -907475,6 +908308,8 @@
         "抛物线矩形应力图",
         "混凝土应力应变",
         "矩形应力图系数",
+        "给定应变 混凝土应力 欧标",
+        "stress in concrete at a given strain",
         "design stress block of concrete to Eurocode 2",
         "欧洲规范混凝土应力应变曲线"
       ],
@@ -908019,6 +908854,461 @@
         }
       ],
       "featured_case": "R-1010-V1"
+    },
+    {
+      "id": "mechanical/R-1011",
+      "name": "Lightweight aggregate concrete: design values and shear (EN 1992-1-1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Strength, modulus, strains and creep factors of lightweight aggregate concrete from its class and density, and the shear strength of a member without links, to EN 1992-1-1, section 11.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "concrete_class",
+          "description": "Strength class. The number is the characteristic cylinder strength in MPa.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LC12",
+            "LC16",
+            "LC20",
+            "LC25",
+            "LC30",
+            "LC35",
+            "LC40",
+            "LC45",
+            "LC50",
+            "LC55",
+            "LC60",
+            "LC70",
+            "LC80"
+          ]
+        },
+        {
+          "name": "density_class",
+          "description": "Density class to EN 206. 1.8 means an oven-dry density of 1601 to 1800 kg/m3.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "1.0",
+            "1.2",
+            "1.4",
+            "1.6",
+            "1.8",
+            "2.0"
+          ]
+        },
+        {
+          "name": "dry_density",
+          "description": "Measured oven-dry density, for the modulus. Without it the upper limit of the class counts.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_d",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_d"
+        },
+        {
+          "name": "fine_aggregate",
+          "description": "sand: normal sand as the fine part. light: all aggregate is light.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "sand",
+            "light"
+          ],
+          "default": {
+            "value": "sand",
+            "reason": "usual mix"
+          }
+        },
+        {
+          "name": "concrete_factor",
+          "description": "Partial factor of the concrete: 1.5 for normal design cases, 1.2 for accidents.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.5,
+            "reason": "normal design cases (2.4.2.4)",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_c"
+        },
+        {
+          "name": "long_term_factor",
+          "description": "Factor of the design compressive strength. Your National Annex may differ.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α_lcc",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.8,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.85,
+            "reason": "recommended, 11.3.5",
+            "unit": "1"
+          },
+          "symbol_latex": "\\alpha_{lcc}"
+        },
+        {
+          "name": "tension_factor",
+          "description": "Factor of the design tensile strength. Your National Annex may differ.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α_lct",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.8,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.85,
+            "reason": "recommended, 11.3.5",
+            "unit": "1"
+          },
+          "symbol_latex": "\\alpha_{lct}"
+        },
+        {
+          "name": "width",
+          "description": "Smallest width of the section in the pulled zone.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{w}"
+        },
+        {
+          "name": "effective_depth",
+          "description": "Effective depth.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "steel_area",
+          "description": "Bars in the pulled zone that are anchored past the section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_sl",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{sl}"
+        },
+        {
+          "name": "shear",
+          "description": "Design shear force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_Ed",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "V_{Ed}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "design_strength",
+          "description": "Design compressive strength.",
+          "unit": "MPa",
+          "symbol": "f_lcd",
+          "symbol_latex": "f_{lcd}"
+        },
+        {
+          "name": "mean_strength",
+          "description": "Mean compressive strength.",
+          "unit": "MPa",
+          "symbol": "f_lcm",
+          "symbol_latex": "f_{lcm}"
+        },
+        {
+          "name": "mean_tension",
+          "description": "Mean tensile strength.",
+          "unit": "MPa",
+          "symbol": "f_lctm",
+          "symbol_latex": "f_{lctm}"
+        },
+        {
+          "name": "design_tension",
+          "description": "Design tensile strength.",
+          "unit": "MPa",
+          "symbol": "f_lctd",
+          "symbol_latex": "f_{lctd}"
+        },
+        {
+          "name": "modulus",
+          "description": "Modulus of elasticity.",
+          "unit": "GPa",
+          "symbol": "E_lcm",
+          "symbol_latex": "E_{lcm}"
+        },
+        {
+          "name": "tension_ratio",
+          "description": "Tensile strength over that of normal concrete.",
+          "unit": "1",
+          "symbol": "η_1",
+          "symbol_latex": "\\eta_1"
+        },
+        {
+          "name": "modulus_ratio",
+          "description": "Modulus over that of normal concrete.",
+          "unit": "1",
+          "symbol": "η_E",
+          "symbol_latex": "\\eta_E"
+        },
+        {
+          "name": "peak_strain",
+          "description": "Strain at the highest stress, for an analysis.",
+          "unit": "mm/m",
+          "symbol": "ε_lc1",
+          "symbol_latex": "\\varepsilon_{lc1}"
+        },
+        {
+          "name": "design_strain",
+          "description": "Strain at the start of the flat part of the design curve.",
+          "unit": "mm/m",
+          "symbol": "ε_lc2",
+          "symbol_latex": "\\varepsilon_{lc2}"
+        },
+        {
+          "name": "last_strain",
+          "description": "Largest strain of the design curve.",
+          "unit": "mm/m",
+          "symbol": "ε_lcu2",
+          "symbol_latex": "\\varepsilon_{lcu2}"
+        },
+        {
+          "name": "curve_power",
+          "description": "Exponent of the design curve.",
+          "unit": "1",
+          "symbol": "n",
+          "symbol_latex": "n"
+        },
+        {
+          "name": "creep_factor",
+          "description": "Creep over that of normal concrete.",
+          "unit": "1",
+          "symbol": "k_cr",
+          "symbol_latex": "k_{cr}"
+        },
+        {
+          "name": "shrinkage_factor",
+          "description": "Drying shrinkage over that of normal concrete.",
+          "unit": "1",
+          "symbol": "η_3",
+          "symbol_latex": "\\eta_3"
+        },
+        {
+          "name": "weight",
+          "description": "Weight of reinforced lightweight concrete for the dead load.",
+          "unit": "kN/m**3",
+          "symbol": "γ_l",
+          "symbol_latex": "\\gamma_l"
+        },
+        {
+          "name": "shear_strength",
+          "description": "Shear strength without links.",
+          "unit": "kN",
+          "symbol": "V_lRd,c",
+          "symbol_latex": "V_{lRd,c}"
+        },
+        {
+          "name": "least_shear",
+          "description": "Least value of this strength.",
+          "unit": "kN",
+          "symbol": "V_l,min",
+          "symbol_latex": "V_{l,\\min}"
+        },
+        {
+          "name": "crushing_shear",
+          "description": "Limit of the shear force from the crushing of the web.",
+          "unit": "kN",
+          "symbol": "V_l,max",
+          "symbol_latex": "V_{l,\\max}"
+        },
+        {
+          "name": "utilization",
+          "description": "Shear force over the shear strength.",
+          "unit": "percent",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "η_1 = 0.40 + 0.60·ρ/2200, ρ is the upper limit of the class",
+          "latex": "\\eta_1 = 0.40 + 0.60\\,\\frac{\\rho}{2200}"
+        },
+        {
+          "text": "η_E = (ρ_d/2200)²",
+          "latex": "\\eta_E = \\left(\\frac{\\rho_d}{2200}\\right)^2"
+        },
+        {
+          "text": "f_lctm = η_1·f_ctm, f_lctd = α_lct·0.7·f_lctm/γ_c, f_lcd = α_lcc·f_lck/γ_c",
+          "latex": "f_{lctm} = \\eta_1 f_{ctm}, \\quad f_{lctd} = \\frac{0.7\\,\\alpha_{lct} f_{lctm}}{\\gamma_c}, \\quad f_{lcd} = \\frac{\\alpha_{lcc} f_{lck}}{\\gamma_c}"
+        },
+        {
+          "text": "E_lcm = η_E·22·[(f_lck + 8)/10]^0.3 in GPa",
+          "latex": "E_{lcm} = \\eta_E \\cdot 22\\left(\\frac{f_{lck} + 8}{10}\\right)^{0.3} \\text{ GPa}"
+        },
+        {
+          "text": "ε_lc1 = k·f_lcm/E_lcm, k = 1.1 with sand, 1.0 without",
+          "latex": "\\varepsilon_{lc1} = \\frac{k f_{lcm}}{E_{lcm}}, \\quad k = 1.1 \\text{ with sand}, \\; 1.0 \\text{ without}"
+        },
+        {
+          "text": "ε_lcu2 = 3.5·η_1 up to LC50, less above",
+          "latex": "\\varepsilon_{lcu2} = 3.5\\,\\eta_1 \\text{ up to LC50, less above}"
+        },
+        {
+          "text": "k_cr = η_E·η_2, η_2 = 1.3 and η_3 = 1.5 up to LC16, then 1.0 and 1.2",
+          "latex": "k_{cr} = \\eta_E \\eta_2, \\quad \\eta_2 = 1.3, \\; \\eta_3 = 1.5 \\text{ up to LC16, then } 1.0 \\text{ and } 1.2"
+        },
+        {
+          "text": "V_lRd,c = 0.15/γ_c·η_1·k·(100·ρ_l·f_lck)^(1/3)·b_w·d ≥ η_1·0.028·k^1.5·√f_lck·b_w·d",
+          "latex": "V_{lRd,c} = \\frac{0.15}{\\gamma_c}\\,\\eta_1 k\\,(100 \\rho_l f_{lck})^{1/3} b_w d \\ge \\eta_1 \\cdot 0.028\\, k^{1.5}\\sqrt{f_{lck}}\\; b_w d"
+        },
+        {
+          "text": "k = 1 + √(200/d) ≤ 2, ρ_l = A_sl/(b_w·d) ≤ 0.02",
+          "latex": "k = 1 + \\sqrt{\\frac{200}{d}} \\le 2, \\quad \\rho_l = \\frac{A_{sl}}{b_w d} \\le 0.02"
+        },
+        {
+          "text": "V_l,max = 0.5·b_w·d·ν_1·f_lcd, ν_1 = 0.5·(1 − f_lck/250)",
+          "latex": "V_{l,max} = 0.5\\, b_w d\\, \\nu_1 f_{lcd}, \\quad \\nu_1 = 0.5\\left(1 - \\frac{f_{lck}}{250}\\right)"
+        }
+      ],
+      "assumptions": [
+        "The concrete is closed, with natural or made light aggregates.",
+        "No axial force and no prestress in the shear check."
+      ],
+      "limitations": [
+        "Uses the values that EN 1992-1-1 recommends. A National Annex may change them.",
+        "Not for aerated concrete or concrete with open pores.",
+        "The cover of the bars must be 5 mm larger than for normal concrete (11.4.2).",
+        "The strength of light concrete depends on the aggregate. Ask the maker for tests if deflections matter."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1992-1-1:2004 with AC:2010, Eurocode 2, Design of concrete structures, General rules and rules for buildings",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "year": 2004,
+          "section": "11.3.1, Table 11.1",
+          "url": "https://www.phd.eng.br/",
+          "note": "Density and tensile strength. Read from a public full-text copy."
+        },
+        {
+          "title": "EN 1992-1-1:2004 with AC:2010, Eurocode 2, Design of concrete structures, General rules and rules for buildings",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "year": 2004,
+          "section": "11.3.2 to 11.3.6, Table 11.3.1",
+          "url": "https://www.phd.eng.br/",
+          "note": "Modulus, strains, creep and design strengths. Read from a public full-text copy."
+        },
+        {
+          "title": "EN 1992-1-1:2004 with AC:2010, Eurocode 2, Design of concrete structures, General rules and rules for buildings",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "year": 2004,
+          "section": "11.6.1 and 11.6.2",
+          "url": "https://www.phd.eng.br/",
+          "note": "Shear. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/R-1007",
+        "mechanical/R-2504",
+        "mechanical/R-1101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 4,
+          "reject": 3
+        },
+        "file": "validation/mechanical/R-1011.yaml"
+      },
+      "name_zh": "轻骨料混凝土设计参数与受剪（EN 1992-1-1）",
+      "keywords": [
+        "lightweight concrete",
+        "lightweight aggregate concrete",
+        "LWAC",
+        "density class",
+        "modulus of elasticity",
+        "tensile strength",
+        "EN 1992-1-1",
+        "轻骨料混凝土",
+        "轻质混凝土",
+        "密度等级",
+        "弹性模量",
+        "欧标轻骨料",
+        "flcd flctm Elcm eta1 etaE lightweight section 11",
+        "轻骨料混凝土 LC30 密度等级 1.8 受剪"
+      ],
+      "group": "concrete-material",
+      "slug": "r-1011-lightweight-concrete-values",
+      "guidance": "Use this to turn the class and the density of lightweight concrete into the values that a design to EN 1992 needs. With a section it also gives the shear strength without links.",
+      "updated": "2026-12-24T17:03:05+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 577,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/577"
+            }
+          ]
+        }
+      ],
+      "featured_case": "R-1011-V1"
     },
     {
       "id": "mechanical/R-1012",
@@ -908688,6 +909978,8 @@
         "混凝土徐变",
         "加载龄期",
         "有效模量",
+        "混凝土多年后的徐变系数",
+        "creep coefficient after many years",
         "how much does concrete creep under a lasting load",
         "混凝土长期受压徐变"
       ],
@@ -910868,6 +912160,8 @@
         "用水量",
         "胶凝材料用量",
         "砂率",
+        "C30 混凝土配合比",
+        "mix design of C30 concrete",
         "concrete mix design, water-binder ratio",
         "混凝土配合比水胶比"
       ],
@@ -911215,6 +912509,8 @@
         "质量法",
         "体积法",
         "假定容重法",
+        "每立方米砂石用量",
+        "sand and gravel in a cubic metre of concrete",
         "sand and stone of a concrete mix",
         "每方混凝土砂子和石子用量"
       ],
@@ -911457,6 +912753,8 @@
         "标准差已知",
         "标准差未知",
         "试块",
+        "12组试块 混凝土强度 是否合格",
+        "do concrete cube results pass",
         "accept concrete by cube results with statistics",
         "混凝土强度统计方法评定"
       ],
@@ -911658,6 +912956,8 @@
         "试块",
         "检验批",
         "少于10组",
+        "5组试块 非统计评定",
+        "few cube results",
         "accept concrete with few cube results",
         "混凝土强度非统计方法评定"
       ],
@@ -912974,6 +914274,8 @@
         "聚丙烯纤维",
         "配制强度",
         "JGJ/T 221",
+        "每立方米混凝土纤维掺量",
+        "kilograms of steel fibres in a cubic metre",
         "polypropylene fibre dosage for a wall",
         "合成纤维混凝土最小胶凝材料用量"
       ],
@@ -920358,13 +921660,15 @@
         "最大剪力",
         "梁截面够不够",
         "GB 50010",
+        "梁截面尺寸 抗剪 够不够",
+        "beam section large enough for shear",
         "concrete beam wide enough for the shear force",
         "梁截面太小抗剪不够"
       ],
       "group": "concrete-shear",
       "slug": "r-2101-shear-section-limit",
       "guidance": "Use this before you size any stirrups. The concrete of the web is squeezed between the sloping cracks, and no amount of stirrups helps when it crushes. The least width tells you at once how much wider the beam has to be. Thin webs of I-beams get a lower limit.",
-      "updated": "2026-12-24T05:56:32+00:00",
+      "updated": "2026-12-24T16:49:32+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -921180,6 +922484,8 @@
         "斜截面受剪承载力",
         "箍筋",
         "弯起角度",
+        "弯起钢筋承担的剪力",
+        "shear taken by bent-up bars",
         "shear with bent bars in a concrete beam",
         "弯起钢筋受剪"
       ],
@@ -921203,6 +922509,413 @@
         }
       ],
       "featured_case": "R-2103-V1"
+    },
+    {
+      "id": "mechanical/R-2104",
+      "name": "Shear of a beam with a sloping tension side (GB/T 50010)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Shear strength with stirrups of a beam or bracket slab whose tension side slopes, with the vertical part of the sloping bars, to GB/T 50010, 6.3.8.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shear",
+          "description": "Design shear force at the section where the crack starts at the tension side.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "moment",
+          "description": "Design moment at the section where this crack ends at the compressed side.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "width",
+          "description": "Width of the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "effective_depth",
+          "description": "Effective depth of the section where the crack starts.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_0"
+        },
+        {
+          "name": "slope",
+          "description": "Angle between the sloping tension bars and the axis of the beam. The beam must get deeper where the moment gets larger.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 45.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "a level tension side",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "concrete",
+          "description": "Strength grade of the concrete.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "C20",
+            "C25",
+            "C30",
+            "C35",
+            "C40",
+            "C45",
+            "C50",
+            "C55",
+            "C60",
+            "C65",
+            "C70",
+            "C75",
+            "C80"
+          ]
+        },
+        {
+          "name": "steel",
+          "description": "Grade of the bars along the beam. HRB400 also stands for HRBF400 and RRB400, HRB500 for HRBF500.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "HPB300",
+            "HRB400",
+            "HRB500"
+          ]
+        },
+        {
+          "name": "steel_area",
+          "description": "Sloping bars at the tension side.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_s",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_s"
+        },
+        {
+          "name": "stirrup_steel",
+          "description": "Grade of the stirrups. At most 360 MPa count (4.2.3).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "HPB300",
+            "HRB400",
+            "HRB500"
+          ],
+          "default": {
+            "value": "HRB400",
+            "reason": "the usual grade of stirrups"
+          }
+        },
+        {
+          "name": "stirrup_diameter",
+          "description": "Diameter of the stirrups.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_v",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{v}"
+        },
+        {
+          "name": "legs",
+          "description": "Number of legs across the width.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 12.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 2.0,
+            "reason": "one closed stirrup",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "spacing",
+          "description": "Spacing of the stirrups.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "load_kind",
+          "description": "concentrated: a separate beam where point loads cause at least 75 % of the shear at the support. general: all other beams.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "general",
+            "concentrated"
+          ],
+          "default": {
+            "value": "general",
+            "reason": "floor beams that are cast with their slab"
+          }
+        },
+        {
+          "name": "shear_span",
+          "description": "Distance from the point load to the support, for load_kind concentrated.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Shear force over the shear strength.",
+          "unit": "percent",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "capacity",
+          "description": "Shear strength, not above the limit of the section.",
+          "unit": "kN",
+          "symbol": "V_u",
+          "symbol_latex": "V_u"
+        },
+        {
+          "name": "concrete_share",
+          "description": "Part of the concrete.",
+          "unit": "kN",
+          "symbol": "V_c",
+          "symbol_latex": "V_c"
+        },
+        {
+          "name": "stirrup_share",
+          "description": "Part of the stirrups.",
+          "unit": "kN",
+          "symbol": "V_s",
+          "symbol_latex": "V_s"
+        },
+        {
+          "name": "slope_share",
+          "description": "Vertical part of the force in the sloping bars.",
+          "unit": "kN",
+          "symbol": "V_sp",
+          "symbol_latex": "V_{sp}"
+        },
+        {
+          "name": "level_capacity",
+          "description": "Strength without the slope, for the place where the beam changes its depth.",
+          "unit": "kN",
+          "symbol": "V_cs",
+          "symbol_latex": "V_{cs}"
+        },
+        {
+          "name": "section_limit",
+          "description": "Largest shear force of the section.",
+          "unit": "kN",
+          "symbol": "V_max",
+          "symbol_latex": "V_{max}"
+        },
+        {
+          "name": "needed_steel",
+          "description": "Stirrups needed for each metre, all legs.",
+          "unit": "mm**2/m",
+          "symbol": "a_sv",
+          "symbol_latex": "a_{sv}"
+        },
+        {
+          "name": "stirrup_ratio",
+          "description": "Amount of the stirrups.",
+          "unit": "percent",
+          "symbol": "ρ_sv",
+          "symbol_latex": "\\rho_{sv}"
+        },
+        {
+          "name": "least_stirrup_ratio",
+          "description": "Least amount where V > 0.7·f_t·b·h_0.",
+          "unit": "percent",
+          "symbol": "ρ_min",
+          "symbol_latex": "\\rho_{min}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "V ≤ V_u = V_c + V_s + V_sp ≤ V_max",
+          "latex": "V \\le V_u = V_c + V_s + V_{sp} \\le V_{max}"
+        },
+        {
+          "text": "V_c = α_cv·f_t·b·h_0, α_cv = 0.7, or 1.75/(λ + 1) for point loads",
+          "latex": "V_c = \\alpha_{cv} f_t b h_0, \\quad \\alpha_{cv} = 0.7 \\text{ or } \\frac{1.75}{\\lambda + 1} \\text{ for point loads}"
+        },
+        {
+          "text": "V_s = f_yv·A_sv/s·h_0, A_sv = n·π·d_v²/4",
+          "latex": "V_s = f_{yv}\\,\\frac{A_{sv}}{s}\\,h_0, \\quad A_{sv} = \\frac{n \\pi d_v^2}{4}"
+        },
+        {
+          "text": "V_sp = (M − 0.8·V_s·c/2)/(z + c·tanβ)·tanβ ≤ f_y·A_s·sinβ",
+          "latex": "V_{sp} = \\frac{M - 0.8 V_s\\, c/2}{z + c\\tan\\beta}\\,\\tan\\beta \\le f_y A_s \\sin\\beta"
+        },
+        {
+          "text": "z = 0.9·h_0, c = h_0",
+          "latex": "z = 0.9 h_0, \\quad c = h_0"
+        },
+        {
+          "text": "V_max = 0.25·β_c·f_c·b·h_0 up to h_0/b = 4, 0.20 from 6 on",
+          "latex": "V_{max} = 0.25 \\beta_c f_c b h_0 \\text{ up to } \\frac{h_0}{b} = 4, \\; 0.20 \\text{ from } 6 \\text{ on}"
+        }
+      ],
+      "assumptions": [
+        "The stirrups across the crack are spread evenly, so they act c/2 away from its end."
+      ],
+      "limitations": [
+        "Follows GB/T 50010 with its partial revision of 2024, which dropped C15 concrete and HRB335 steel.",
+        "Without bent-up bars and without prestress.",
+        "Check the place where the depth changes also as a beam of constant depth: there compare V with level_capacity.",
+        "If the beam gets deeper where the moment gets smaller, the slope takes strength away. Do not use this calculation then."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 50010-2010 (2015 edition with the partial revision of 2024), Standard for design of concrete structures",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2024,
+          "section": "6.3.8",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/2a78afff0b.html",
+          "note": "Shear of beams with a sloping tension side. Read from a public full-text copy."
+        },
+        {
+          "title": "GB/T 50010-2010 (2015 edition with the partial revision of 2024), Standard for design of concrete structures",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2024,
+          "section": "6.3.1 and 6.3.4",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/2a78afff0b.html",
+          "note": "Limit of the section, concrete and stirrups. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/R-2101",
+        "mechanical/R-2102",
+        "mechanical/R-2108"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/R-2104.yaml"
+      },
+      "name_zh": "受拉边倾斜的变截面梁斜截面受剪（GB/T 50010）",
+      "keywords": [
+        "haunched beam",
+        "tapered beam",
+        "variable depth beam",
+        "shear strength",
+        "sloping tension bars",
+        "cantilever",
+        "变截面梁",
+        "受拉边倾斜",
+        "变高度梁",
+        "斜截面受剪",
+        "加腋梁",
+        "悬臂梁受剪",
+        "haunched cantilever Vsp vertical part of the inclined tension bars 6.3.8",
+        "受拉边倾斜 Vsp 6.3.8 加腋梁受剪"
+      ],
+      "group": "concrete-shear",
+      "slug": "r-2104-haunched-beam-shear",
+      "guidance": "Use this for a cantilever or a beam with a haunch where the tension side slopes and the beam gets deeper towards the larger moment. Check the place where the depth changes with level_capacity.",
+      "updated": "2026-12-24T17:03:05+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 577,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/577"
+            }
+          ]
+        }
+      ],
+      "featured_case": "R-2104-V1"
     },
     {
       "id": "mechanical/R-2105",
@@ -921898,13 +923611,15 @@
         "复合箍筋",
         "梁箍筋构造",
         "GB 50010",
+        "梁箍筋 最大间距 规范允许",
+        "largest stirrup spacing of a beam",
         "largest stirrup spacing allowed",
         "箍筋间距最大多少"
       ],
       "group": "concrete-shear",
       "slug": "r-2106-stirrup-detailing-rules",
       "guidance": "Use this for the parts of a beam where the strength asks for few stirrups or none. The spacing must stay small enough that every sloping crack meets a stirrup. Compression bars need closer stirrups, or they buckle out of the beam. Enter your stirrups to have them compared with the rules.",
-      "updated": "2026-12-24T05:56:32+00:00",
+      "updated": "2026-12-24T16:49:32+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -923852,6 +925567,8 @@
         "剪扭构件",
         "箱梁",
         "受扭箍筋",
+        "箱形截面混凝土梁 剪扭配筋",
+        "box beam shear and torsion bars",
         "torsion of a hollow concrete box",
         "箱形截面受扭"
       ],
@@ -924890,6 +926607,460 @@
       "featured_case": "R-2205-V1"
     },
     {
+      "id": "mechanical/R-2206",
+      "name": "Frame column in compression or tension with shear and torsion (GB/T 50010)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Ties and bars along a rectangular frame column that carries an axial force, shear and torsion together, to GB/T 50010, 6.4.14 to 6.4.19.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "force",
+          "description": "Design axial force that belongs to the shear force and the torsion.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "axial_kind",
+          "description": "compression or tension.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "compression",
+            "tension"
+          ]
+        },
+        {
+          "name": "shear",
+          "description": "Design shear force.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "torsion",
+          "description": "Design torsion moment.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "width",
+          "description": "Shorter side of the column, across the shear force.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "height",
+          "description": "Side along the shear force.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "effective_depth",
+          "description": "Effective depth along the shear force.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_0"
+        },
+        {
+          "name": "shear_span_ratio",
+          "description": "Shear span ratio. For a frame column with the zero moment within the storey it is H_n/(2·h_0). Counted from 1 to 3.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "λ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "core_cover",
+          "description": "Distance from the edge to the inner face of the outer tie.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 35.0,
+            "reason": "25 mm cover and a 10 mm tie",
+            "unit": "mm"
+          },
+          "symbol_latex": "c_c"
+        },
+        {
+          "name": "concrete",
+          "description": "Strength grade of the concrete.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "C20",
+            "C25",
+            "C30",
+            "C35",
+            "C40",
+            "C45",
+            "C50",
+            "C55",
+            "C60",
+            "C65",
+            "C70",
+            "C75",
+            "C80"
+          ]
+        },
+        {
+          "name": "steel",
+          "description": "Grade of the bars along the beam. HRB400 also stands for HRBF400 and RRB400, HRB500 for HRBF500.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "HPB300",
+            "HRB400",
+            "HRB500"
+          ]
+        },
+        {
+          "name": "stirrup_steel",
+          "description": "Grade of the stirrups. At most 360 MPa count (4.2.3).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "HPB300",
+            "HRB400",
+            "HRB500"
+          ],
+          "default": {
+            "value": "HRB400",
+            "reason": "the usual grade of stirrups"
+          }
+        },
+        {
+          "name": "tie_diameter",
+          "description": "Diameter of the ties.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_v",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{v}"
+        },
+        {
+          "name": "legs",
+          "description": "Number of tie legs along the shear force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 2.0,
+            "hard_min_exclusive": false,
+            "hard_max": 16.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 2.0,
+            "reason": "one closed tie",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "steel_ratio",
+          "description": "Strength of the torsion bars along the column over that of the torsion ties, 0.6 to 1.7.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ζ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.6,
+            "hard_min_exclusive": false,
+            "hard_max": 1.7,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.2,
+            "reason": "the usual choice",
+            "unit": "1"
+          },
+          "symbol_latex": "\\zeta"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "outer_leg",
+          "description": "Steel needed in one outer leg for each metre, for shear and torsion.",
+          "unit": "mm**2/m",
+          "symbol": "a_1",
+          "symbol_latex": "a_1"
+        },
+        {
+          "name": "largest_spacing",
+          "description": "Largest spacing of the ties for this need.",
+          "unit": "mm",
+          "symbol": "s",
+          "symbol_latex": "s"
+        },
+        {
+          "name": "shear_steel",
+          "description": "Ties for shear for each metre, all legs.",
+          "unit": "mm**2/m",
+          "symbol": "a_sv",
+          "symbol_latex": "a_{sv}"
+        },
+        {
+          "name": "torsion_leg",
+          "description": "Ties for torsion for each metre, one outer leg.",
+          "unit": "mm**2/m",
+          "symbol": "a_st1",
+          "symbol_latex": "a_{st1}"
+        },
+        {
+          "name": "torsion_bars",
+          "description": "Extra bars along the column for torsion, spread around the section.",
+          "unit": "mm**2",
+          "symbol": "A_stl",
+          "symbol_latex": "A_{stl}"
+        },
+        {
+          "name": "torsion_factor",
+          "description": "Factor for the concrete under shear and torsion.",
+          "unit": "1",
+          "symbol": "β_t",
+          "symbol_latex": "\\beta_t"
+        },
+        {
+          "name": "concrete_shear",
+          "description": "Shear force that needs no ties.",
+          "unit": "kN",
+          "symbol": "V_c",
+          "symbol_latex": "V_c"
+        },
+        {
+          "name": "concrete_torsion",
+          "description": "Torsion that needs no ties.",
+          "unit": "kN*m",
+          "symbol": "T_c",
+          "symbol_latex": "T_{c}"
+        },
+        {
+          "name": "small_torsion",
+          "description": "Torsion up to which it may be left out.",
+          "unit": "kN*m",
+          "symbol": "T_0",
+          "symbol_latex": "T_{0}"
+        },
+        {
+          "name": "utilization",
+          "description": "Stress from shear and torsion over the limit of the section.",
+          "unit": "percent",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "torsion_ignored",
+          "description": "1: the torsion is small and left out. 0: it counts.",
+          "unit": "1",
+          "symbol": "k_0",
+          "symbol_latex": "k_{0}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "β_t = 1.5/[1 + 0.2·(λ + 1)·V·W_t/(T·b·h_0)], 0.5 to 1",
+          "latex": "\\beta_t = \\frac{1.5}{1 + 0.2(\\lambda + 1)\\dfrac{V W_t}{T b h_0}}, \\quad 0.5 \\le \\beta_t \\le 1"
+        },
+        {
+          "text": "compression: V_c = (1.5 − β_t)·[1.75/(λ + 1)·f_t·b·h_0 + 0.07·N]",
+          "latex": "V_c = (1.5 - \\beta_t)\\left(\\frac{1.75}{\\lambda + 1} f_t b h_0 + 0.07 N\\right) \\text{ in compression}"
+        },
+        {
+          "text": "compression: T_c = β_t·(0.35·f_t + 0.07·N/A)·W_t, N ≤ 0.3·f_c·A",
+          "latex": "T_c = \\beta_t\\left(0.35 f_t + 0.07\\,\\frac{N}{A}\\right) W_t, \\quad N \\le 0.3 f_c A"
+        },
+        {
+          "text": "tension: −0.2·N in place of 0.07·N in both, V_c ≥ 0, T_c ≥ 0",
+          "latex": "-0.2 N \\text{ in place of } 0.07 N \\text{ in tension}, \\quad V_c \\ge 0, \\; T_c \\ge 0"
+        },
+        {
+          "text": "a_sv = (V − V_c)/(f_yv·h_0), in tension at least 0.36·f_t·b/f_yv",
+          "latex": "a_{sv} = \\frac{V - V_c}{f_{yv} h_0}, \\quad a_{sv} \\ge 0.36\\,\\frac{f_t b}{f_{yv}} \\text{ in tension}"
+        },
+        {
+          "text": "a_st1 = (T − T_c)/(1.2·√ζ·f_yv·A_cor), A_stl = ζ·f_yv·a_st1·u_cor/f_y",
+          "latex": "a_{st1} = \\frac{T - T_c}{1.2\\sqrt{\\zeta}\\, f_{yv} A_{cor}}, \\quad A_{stl} = \\frac{\\zeta f_{yv} a_{st1} u_{cor}}{f_y}"
+        },
+        {
+          "text": "a_1 = a_sv/n + a_st1, s = π·d_v²/(4·a_1)",
+          "latex": "a_1 = \\frac{a_{sv}}{n} + a_{st1}, \\quad s = \\frac{\\pi d_v^2}{4 a_1}"
+        },
+        {
+          "text": "T_0 = (0.175·f_t + 0.035·N/A)·W_t, in tension (0.175·f_t − 0.1·N/A)·W_t",
+          "latex": "T_0 = \\left(0.175 f_t + 0.035\\,\\frac{N}{A}\\right) W_t, \\quad \\left(0.175 f_t - 0.1\\,\\frac{N}{A}\\right) W_t \\text{ in tension}"
+        },
+        {
+          "text": "T ≤ T_0: torsion left out, V_c without the factor (1.5 − β_t)",
+          "latex": "T \\le T_0: \\text{ torsion left out, } V_c \\text{ without } (1.5 - \\beta_t)"
+        },
+        {
+          "text": "W_t = b²·(3·h − b)/6, η = [V/(b·h_0) + T/(0.8·W_t)]/(0.25·β_c·f_c)",
+          "latex": "W_t = \\frac{b^2}{6}(3h - b), \\quad \\eta = \\frac{V/(b h_0) + T/(0.8 W_t)}{0.25 \\beta_c f_c}"
+        }
+      ],
+      "assumptions": [
+        "The outer tie carries the torsion around the core A_cor with the perimeter u_cor."
+      ],
+      "limitations": [
+        "Follows GB/T 50010 with its partial revision of 2024, which dropped C15 concrete and HRB335 steel.",
+        "Without an earthquake. The bars for axial force and bending come on top of the torsion bars.",
+        "The least ties of 6.3.14 for tension are used here with torsion too. This is on the safe side.",
+        "Least ties and bars and their spacing follow the rules for columns (9.3).",
+        "For h_0/b above 4 the 0.25 of the limit falls in a line to 0.20 at 6."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 50010-2010 (2015 edition with the partial revision of 2024), Standard for design of concrete structures",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2024,
+          "section": "6.4.14 to 6.4.19",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/2a78afff0b.html",
+          "note": "Columns with axial force, shear and torsion. Read from a public full-text copy."
+        },
+        {
+          "title": "GB/T 50010-2010 (2015 edition with the partial revision of 2024), Standard for design of concrete structures",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2024,
+          "section": "6.3.12 and 6.3.14",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/2a78afff0b.html",
+          "note": "Shear of columns. Read from a public full-text copy."
+        },
+        {
+          "title": "GB/T 50010-2010 (2015 edition with the partial revision of 2024), Standard for design of concrete structures",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2024,
+          "section": "6.4.1, 6.4.4 and 6.4.8",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/2a78afff0b.html",
+          "note": "Limit of the section, core and factor of the concrete. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/R-2204",
+        "mechanical/R-2202",
+        "mechanical/R-2205"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 4,
+          "reject": 3
+        },
+        "file": "validation/mechanical/R-2206.yaml"
+      },
+      "name_zh": "框架柱压（拉）弯剪扭承载力（GB/T 50010）",
+      "keywords": [
+        "column torsion",
+        "shear and torsion",
+        "axial force and torsion",
+        "ties",
+        "corner column",
+        "框架柱受扭",
+        "压弯剪扭",
+        "拉弯剪扭",
+        "剪扭承载力",
+        "柱箍筋",
+        "受扭纵筋",
+        "column under compression bending shear and torsion 6.4.14",
+        "压弯剪扭 拉弯剪扭 框架柱 6.4.14 6.4.17"
+      ],
+      "group": "concrete-torsion",
+      "slug": "r-2206-column-shear-torsion",
+      "guidance": "Use this for a frame column that is twisted while it carries an axial force and shear, for example an edge column that holds a beam beside its axis. It gives ties and extra bars.",
+      "updated": "2026-12-24T17:03:05+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 577,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/577"
+            }
+          ]
+        }
+      ],
+      "featured_case": "R-2206-V1"
+    },
+    {
       "id": "mechanical/R-2301",
       "name": "Bending of deep and short beams (GB/T 50010)",
       "version": "1.0.0",
@@ -925653,6 +927824,8 @@
         "竖向分布钢筋",
         "斜裂缝",
         "GB 50010",
+        "深梁竖向箍筋 抗剪作用",
+        "vertical stirrups in a deep beam",
         "shear in a very deep concrete beam",
         "深梁抗剪水平钢筋"
       ],
@@ -927353,13 +929526,15 @@
         "受弯构件刚度",
         "应变不均匀系数",
         "GB 50010",
+        "梁开裂后刚度",
+        "stiffness of a cracked concrete beam",
         "stiffness of a cracked concrete beam",
         "开裂梁的刚度"
       ],
       "group": "concrete-cracks",
       "slug": "r-2402-cracked-beam-stiffness",
       "guidance": "Use this for the stiffness of a beam that has cracked. It is often only a third to a half of the stiffness of the plain concrete section, and the share in the result shows it. The slab of a T-beam helps a little, more steel helps more. Go on with mechanical/R-2403 for the deflection.",
-      "updated": "2026-12-24T05:56:32+00:00",
+      "updated": "2026-12-24T16:49:32+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -927719,13 +929894,15 @@
         "准永久组合",
         "悬臂梁挠度",
         "GB 50010",
+        "梁长期挠度 几年后",
+        "beam sag after years",
         "concrete beam sags over the years",
         "混凝土梁长期下挠"
       ],
       "group": "concrete-cracks",
       "slug": "r-2403-long-term-deflection",
       "guidance": "Use this for the sag that people will see after some years. Concrete creeps under a load that stays, so the deflection about doubles; bars on the compressed side slow it down. If the limit is not met, a deeper beam helps far more than more steel. A camber takes off the part you can foresee.",
-      "updated": "2026-12-24T05:56:32+00:00",
+      "updated": "2026-12-24T16:49:32+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -928784,6 +930961,8 @@
         "欧标受剪",
         "变角桁架",
         "箍筋计算",
+        "欧洲规范 梁配箍筋",
+        "stirrups of a beam to Eurocode 2",
         "shear stirrups to Eurocode 2",
         "欧洲规范梁箍筋计算"
       ],
@@ -929953,6 +932132,8 @@
         "弯剪扭",
         "抗扭箍筋",
         "抗扭纵筋",
+        "欧洲规范 边梁受扭",
+        "torsion of an edge beam to Eurocode 2",
         "torsion reinforcement of a twisted concrete beam to Eurocode 2",
         "欧洲规范边梁受扭配筋"
       ],
@@ -930340,6 +932521,8 @@
         "欧标最小配筋",
         "箍筋间距",
         "表层钢筋",
+        "欧洲规范 梁箍筋最大间距 最小配筋",
+        "least bars of a beam to Eurocode 2",
         "beam detailing rules of Eurocode 2",
         "欧洲规范梁构造要求"
       ],
@@ -930696,6 +932879,8 @@
         "钢筋截断",
         "拉力平移",
         "支座锚固力",
+        "欧标 梁纵筋截断",
+        "where bottom bars may stop",
         "tension in the bottom bars at the end support of a beam",
         "支座处纵筋要锚固多大的力"
       ],
@@ -931494,6 +933679,8 @@
         "欧标裂缝宽度",
         "梁裂缝",
         "受拉构件裂缝",
+        "欧洲规范 梁裂缝宽度",
+        "crack width of a beam to Eurocode 2",
         "crack width of a concrete beam or tie",
         "欧洲规范梁和拉杆裂缝有多宽"
       ],
@@ -931824,6 +934011,8 @@
         "最小配筋",
         "最大钢筋直径",
         "免算裂缝",
+        "不算裂缝宽度 钢筋最大直径",
+        "bar diameter without a crack width calculation",
         "minimum steel against cracks when a wall cannot shorten",
         "墙受约束时防裂最小配筋"
       ],
@@ -932241,6 +934430,8 @@
         "应力限值",
         "开裂截面应力",
         "使用阶段应力",
+        "正常使用 钢筋应力 混凝土应力 欧洲规范",
+        "stresses in service to Eurocode 2",
         "service stress of a cracked concrete section",
         "开裂截面钢筋应力"
       ],
@@ -932589,6 +934780,8 @@
         "跨高比",
         "挠度免算",
         "梁高估算",
+        "不用算挠度 楼板厚度 跨高比 欧洲规范",
+        "slab thickness without a deflection check",
         "slab depth for a span to Eurocode 2",
         "按跨度估算板厚"
       ],
@@ -933065,6 +935258,8 @@
         "欧标挠度",
         "曲率插值",
         "收缩徐变挠度",
+        "欧标 梁长期挠度 徐变 收缩",
+        "long-term deflection with creep and shrinkage",
         "sag of a concrete beam after years with creep and shrinkage",
         "混凝土梁长期挠度 收缩徐变"
       ],
@@ -936523,6 +938718,8 @@
         "T形梁受弯",
         "双筋梁",
         "极限弯矩",
+        "印度规范 梁受弯配筋",
+        "steel of a beam for bending to IS 456",
         "limiting moment of a beam to IS 456",
         "印度规范梁极限弯矩",
         "按印度规范梁受弯要配多少钢筋"
@@ -937028,6 +939225,8 @@
         "梁受剪",
         "箍筋",
         "弯起钢筋",
+        "印度规范 梁箍筋",
+        "stirrups of a beam to IS 456",
         "design shear strength of concrete to IS 456",
         "印度规范混凝土抗剪强度"
       ],
@@ -937527,6 +939726,8 @@
         "等效剪力",
         "等效弯矩",
         "抗扭箍筋",
+        "印度规范 边梁受扭",
+        "torsion of an edge beam to IS 456",
         "edge beam with torsion to the Indian code IS 456",
         "印度规范梁受扭等效弯矩"
       ],
@@ -938089,6 +940290,8 @@
         "跨高比",
         "徐变挠度",
         "收缩挠度",
+        "印度规范 梁高 挠度",
+        "beam deep enough for deflection IS 456",
         "deflection of a beam with creep and shrinkage to IS 456",
         "印度规范梁长期挠度"
       ],
@@ -938520,6 +940723,8 @@
         "裂缝宽度",
         "梁裂缝",
         "正常使用",
+        "印度规范 梁裂缝宽度",
+        "crack width of a beam to IS 456",
         "IS 456 crack width",
         "印度规范裂缝宽度"
       ],
@@ -939353,6 +941558,8 @@
         "锚固长度",
         "延伸长度",
         "反弯点",
+        "印度规范 梁钢筋截断",
+        "where beam bars end IS 456",
         "IS 456 bar curtailment",
         "印度规范钢筋截断"
       ],
@@ -939732,6 +941939,8 @@
         "抗震等级",
         "GB 50010",
         "GB 50011",
+        "抗震框架梁剪力设计值",
+        "design shear force of a frame beam in an earthquake",
         "shear force of a frame beam in an earthquake",
         "框架梁剪力放大"
       ],
@@ -940109,6 +942318,8 @@
         "跨高比",
         "斜截面抗震",
         "GB 50010",
+        "抗震框架梁 箍筋计算",
+        "stirrups of a frame beam in an earthquake",
         "frame beam stirrups in an earthquake",
         "抗震梁箍筋计算"
       ],
@@ -940580,6 +942791,427 @@
       "featured_case": "R-2803-V1"
     },
     {
+      "id": "mechanical/R-2804",
+      "name": "Frame beam of the special seismic grade (JGJ 3)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Design shear force and dense stirrups at the ends of a frame beam of the special seismic grade in a tall building, to JGJ 3-2010, 3.10.3.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "end_moments",
+          "description": "Sum of the design moments at both ends for the sense of the earthquake that gives the larger sum. If both moments pull the top, take the smaller one as zero.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_s",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_s"
+        },
+        {
+          "name": "clear_span",
+          "description": "Clear span between the columns.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_n",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l_n"
+        },
+        {
+          "name": "gravity_shear",
+          "description": "Shear force at the end as a simple beam under the representative gravity load, design value.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V_Gb",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "V_{Gb}"
+        },
+        {
+          "name": "combined_shear",
+          "description": "Shear force of the load combination with the earthquake.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_E",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "V_E"
+        },
+        {
+          "name": "strict",
+          "description": "yes: a structure of frames alone, or a site of intensity 9.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "a tall building with walls"
+          }
+        },
+        {
+          "name": "real_moments",
+          "description": "Sum of the real moment strengths of both ends. Needed with strict.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_ua",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{ua}"
+        },
+        {
+          "name": "width",
+          "description": "Width of the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "height",
+          "description": "Height of the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "concrete",
+          "description": "Strength grade of the concrete.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "C20",
+            "C25",
+            "C30",
+            "C35",
+            "C40",
+            "C45",
+            "C50",
+            "C55",
+            "C60",
+            "C65",
+            "C70",
+            "C75",
+            "C80"
+          ]
+        },
+        {
+          "name": "stirrup_steel",
+          "description": "Grade of the stirrups. At most 360 MPa count (4.2.3).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "HPB300",
+            "HRB400",
+            "HRB500"
+          ],
+          "default": {
+            "value": "HRB400",
+            "reason": "the usual grade of stirrups"
+          }
+        },
+        {
+          "name": "stirrup_diameter",
+          "description": "Diameter of the stirrups.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_v",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{v}"
+        },
+        {
+          "name": "legs",
+          "description": "Number of legs across the width.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 2.0,
+            "hard_min_exclusive": false,
+            "hard_max": 12.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 4.0,
+            "reason": "two closed stirrups",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "bar_diameter",
+          "description": "Diameter of the thinnest bar along the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "top_ratio",
+          "description": "Tension bars at the end over the area b·h_0.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "percent",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.75,
+            "unit": "percent"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "below 2 %",
+            "unit": "percent"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "spacing",
+          "description": "Spacing of the dense stirrups, if it is known.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "design_shear",
+          "description": "Design shear force at the end of the beam.",
+          "unit": "kN",
+          "symbol": "V_b",
+          "symbol_latex": "V_b"
+        },
+        {
+          "name": "moment_shear",
+          "description": "Part from the end moments.",
+          "unit": "kN",
+          "symbol": "V_M",
+          "symbol_latex": "V_{M}"
+        },
+        {
+          "name": "shear_factor",
+          "description": "Factor on the end moments.",
+          "unit": "1",
+          "symbol": "η_vb",
+          "symbol_latex": "\\eta_{vb}"
+        },
+        {
+          "name": "real_shear",
+          "description": "Shear force from the real moment strengths.",
+          "unit": "kN",
+          "symbol": "V_ua",
+          "symbol_latex": "V_{ua}"
+        },
+        {
+          "name": "dense_length",
+          "description": "Length of the zone with dense stirrups.",
+          "unit": "mm",
+          "symbol": "l_d",
+          "symbol_latex": "l_d"
+        },
+        {
+          "name": "largest_spacing",
+          "description": "Largest spacing in this zone.",
+          "unit": "mm",
+          "symbol": "s_max",
+          "symbol_latex": "s_{\\max}"
+        },
+        {
+          "name": "least_stirrup_ratio",
+          "description": "Least amount of stirrups in this zone.",
+          "unit": "percent",
+          "symbol": "ρ_min",
+          "symbol_latex": "\\rho_{min}"
+        },
+        {
+          "name": "stirrup_ratio",
+          "description": "Amount at the given or largest spacing.",
+          "unit": "percent",
+          "symbol": "ρ_sv",
+          "symbol_latex": "\\rho_{sv}"
+        },
+        {
+          "name": "least_diameter",
+          "description": "Least diameter of the stirrups.",
+          "unit": "mm",
+          "symbol": "d_min",
+          "symbol_latex": "d_{min}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "V_b = η_vb·M_s/l_n + V_Gb, η_vb = 1.2·1.3 = 1.56",
+          "latex": "V_b = \\eta_{vb}\\,\\frac{M_s}{l_n} + V_{Gb}, \\quad \\eta_{vb} = 1.2 \\cdot 1.3 = 1.56"
+        },
+        {
+          "text": "strict: also V_ua = 1.1·M_ua/l_n + V_Gb, the larger one counts",
+          "latex": "V_{ua} = 1.1\\,\\frac{M_{ua}}{l_n} + V_{Gb} \\text{ too, if strict; the larger counts}"
+        },
+        {
+          "text": "ρ_min = 1.1·0.30·f_t/f_yv",
+          "latex": "\\rho_{min} = 1.1 \\cdot 0.30\\,\\frac{f_t}{f_{yv}}"
+        },
+        {
+          "text": "s_max = min(h/4, 6·d, 100 mm, n·π·d_v²/(4·ρ_min·b))",
+          "latex": "s_{max} = \\min\\left(\\frac{h}{4},\\; 6d,\\; 100 \\text{ mm},\\; \\frac{n \\pi d_v^2}{4 \\rho_{min} b}\\right)"
+        },
+        {
+          "text": "l_d = max(2·h, 500 mm), d_min = 10 mm, 12 mm for ρ > 2 %",
+          "latex": "l_d = \\max(2h,\\; 500 \\text{ mm}), \\quad d_{min} = 10 \\text{ mm}, \\; 12 \\text{ mm for } \\rho > 2\\,\\%"
+        }
+      ],
+      "assumptions": [
+        "The real strengths use the real bars, characteristic strengths and the factor γ_RE."
+      ],
+      "limitations": [
+        "Follows JGJ 3-2010 for tall buildings. No newer edition was found in December 2026; check before use.",
+        "Only for the special seismic grade, the strictest of JGJ 3-2010.",
+        "JGJ 3 raises only the factor 1.3 by 20 %. It does not say so for the 1.1 on the real strengths, so the larger of both rules is used.",
+        "All other rules are those of grade one, see mechanical/R-2803. For the strength of the section see mechanical/R-2802."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "JGJ 3-2010, Technical specification for concrete structures of tall building",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2010,
+          "section": "3.10.3",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/15d1501d.html",
+          "note": "Special grade: beams. Read from a public full-text copy."
+        },
+        {
+          "title": "JGJ 3-2010, Technical specification for concrete structures of tall building",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2010,
+          "section": "6.2.5",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/15d1501d.html",
+          "note": "Design shear force of grade one. Read from a public full-text copy."
+        },
+        {
+          "title": "JGJ 3-2010, Technical specification for concrete structures of tall building",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2010,
+          "section": "6.3.2 and 6.3.5",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/15d1501d.html",
+          "note": "Dense stirrups of grade one. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/R-2801",
+        "mechanical/R-2802",
+        "mechanical/R-2803"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/R-2804.yaml"
+      },
+      "name_zh": "特一级框架梁剪力与加密箍筋（JGJ 3）",
+      "keywords": [
+        "special seismic grade",
+        "frame beam",
+        "design shear force",
+        "dense stirrups",
+        "tall building",
+        "特一级框架梁",
+        "特一级",
+        "强剪弱弯",
+        "剪力增大系数",
+        "箍筋加密区",
+        "高层建筑",
+        "JGJ 3 3.10.3 beam shear factor 1.56 dense stirrups",
+        "高规 3.10.3 特一级框架梁 加密区箍筋"
+      ],
+      "group": "concrete-seismic",
+      "slug": "r-2804-special-grade-beam",
+      "guidance": "Use this for frame beams of very tall buildings where JGJ 3 asks for the special seismic grade. It raises the shear force and the stirrups of grade one.",
+      "updated": "2026-12-24T17:03:05+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 577,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/577"
+            }
+          ]
+        }
+      ],
+      "featured_case": "R-2804-V1"
+    },
+    {
       "id": "mechanical/R-2805",
       "name": "Seismic beam: shear force from plastic hinges (EN 1998-1)",
       "version": "1.0.0",
@@ -940969,6 +943601,8 @@
         "欧标抗震梁",
         "能力设计剪力",
         "强剪弱弯",
+        "欧洲规范 抗震框架梁设计剪力",
+        "capacity design shear of a beam to Eurocode 8",
         "capacity shear of a beam to Eurocode 8",
         "欧洲规范抗震梁剪力"
       ],
@@ -941976,6 +944610,8 @@
         "延性梁",
         "能力设计剪力",
         "箍筋加密区",
+        "印度规范 梁端箍筋间距",
+        "stirrup spacing at beam ends IS 13920",
         "ductile detailing of a beam to IS 13920",
         "印度抗震规范延性梁构造"
       ],
@@ -943650,6 +946286,8 @@
         "吊车梁疲劳",
         "疲劳应力幅",
         "换算截面惯性矩",
+        "混凝土吊车梁 钢筋疲劳",
+        "bars of a concrete crane beam under many cycles",
         "concrete crane beam under repeated load",
         "吊车梁疲劳验算"
       ],
@@ -945552,6 +948190,8 @@
         "最小配筋",
         "分布钢筋",
         "钢筋间距",
+        "欧洲规范 板钢筋间距",
+        "distance of slab bars Eurocode 2",
         "smallest steel and bar spacing of a slab to Eurocode 2",
         "欧标板最小配筋，欧标楼板钢筋最大间距"
       ],
@@ -948600,6 +951240,8 @@
         "升板结构",
         "板柱结构",
         "GB/T 50130",
+        "无梁楼盖 经验系数法 弯矩分配",
+        "column strip and middle strip share",
         "coefficient method for a flat plate floor GB/T 50130",
         "无梁楼盖总弯矩 M0"
       ],
@@ -949079,6 +951721,8 @@
         "升板结构",
         "板柱结构",
         "GB/T 50130",
+        "无梁楼盖 等代框架 计算",
+        "flat slab as a frame",
         "flat plate as an equivalent frame with live load on every second span",
         "板柱结构等代框架弯矩 等代框架法 板柱结构 活荷载不利布置"
       ],
@@ -952275,6 +954919,8 @@
         "受冲切承载力",
         "配箍筋板",
         "GB 50010",
+        "无梁楼板 柱边 抗冲切箍筋",
+        "punching stirrups of a flat slab",
         "stirrups against punching in a slab",
         "楼板抗冲切箍筋"
       ],
@@ -952654,6 +955300,8 @@
         "偏心冲切",
         "类似极惯性矩",
         "GB 50010",
+        "板柱边柱 冲切 不平衡弯矩",
+        "edge column punching with a moment",
         "punching with a moment at the column",
         "边柱有弯矩时的楼板冲切",
         "有弯矩的板柱冲切"
@@ -953109,6 +955757,8 @@
         "边柱",
         "角柱",
         "控制周长",
+        "欧洲规范 无梁楼板 柱 冲切",
+        "flat slab punching at a column Eurocode 2",
         "punching of a flat slab to Eurocode 2",
         "欧标无梁楼盖冲切"
       ],
@@ -956581,6 +959231,8 @@
         "双向板弯矩",
         "填充管",
         "JGJ/T 268",
+        "四边支承空心板弯矩",
+        "hollow slab on four sides moments",
         "moments of a hollow slab stiffer along the tubes",
         "正交各向异性空心板弯矩"
       ],
@@ -960806,6 +963458,8 @@
         "雨篷",
         "抗倾覆",
         "悬臂板配筋",
+        "雨篷倾覆",
+        "concrete canopy tips over",
         "cantilever slab, balcony and canopy",
         "悬挑板雨篷阳台配筋与抗倾覆"
       ],
@@ -961485,6 +964139,8 @@
         "层剪力分配",
         "从属面积",
         "楼板平面内弯矩",
+        "刚性楼盖 柔性楼盖 分配地震剪力",
+        "earthquake shear shared by stiff and soft floors",
         "stiff floor or soft floor",
         "楼层剪力按刚度分配"
       ],
@@ -962847,6 +965503,8 @@
         "柱承载力",
         "长细比",
         "GB 50010",
+        "混凝土柱能承受多大轴力",
+        "400x400 column axial load",
         "weight that a square concrete column can carry",
         "混凝土方柱能承受多大轴力"
       ],
@@ -964084,6 +966742,8 @@
         "复合箍筋",
         "纵筋间距",
         "GB 50010",
+        "柱箍筋间距最大",
+        "largest tie spacing of a column",
         "spacing of the ties of a concrete column",
         "混凝土柱箍筋间距"
       ],
@@ -967541,6 +970201,8 @@
         "拉杆配筋",
         "受拉构件",
         "GB 50010",
+        "混凝土拉杆 受拉配筋",
+        "bars of a concrete tie in tension",
         "bars of a concrete tie under a pull",
         "混凝土拉杆配筋"
       ],
@@ -967564,6 +970226,326 @@
         }
       ],
       "featured_case": "R-4112-V2"
+    },
+    {
+      "id": "mechanical/R-4113",
+      "name": "Rectangular member pulled off centre in two directions (GB/T 50010)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Tension strength of a rectangle with the same bars at opposite faces when the pull acts off centre in both directions, to GB/T 50010, 6.2.25.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "force",
+          "description": "Design pull.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "moment_x",
+          "description": "Design moment that pulls the face of width b, with the height h.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_x",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_x"
+        },
+        {
+          "name": "moment_y",
+          "description": "Design moment that pulls the side of height h, with the width b.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_y",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_y"
+        },
+        {
+          "name": "width",
+          "description": "Width of the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "height",
+          "description": "Height of the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "bar_distance",
+          "description": "Distance from each face to the centre of the bars there.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a_s"
+        },
+        {
+          "name": "steel",
+          "description": "Grade of the bars along the beam. HRB400 also stands for HRBF400 and RRB400, HRB500 for HRBF500.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "HPB300",
+            "HRB400",
+            "HRB500"
+          ]
+        },
+        {
+          "name": "corner_area",
+          "description": "Area of one corner bar. All four are the same.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_c",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_c"
+        },
+        {
+          "name": "face_bars_x",
+          "description": "Bars between the corners at one face of width b, the same at the other.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_x",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{x}"
+        },
+        {
+          "name": "face_bars_y",
+          "description": "Bars between the corners at one side of height h, the same at the other.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_y",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{y}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Sum of the shares of pull and moments, 100 % is the limit.",
+          "unit": "percent",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "capacity",
+          "description": "Pull that this section carries at the same eccentricities.",
+          "unit": "kN",
+          "symbol": "N_u",
+          "symbol_latex": "N_u"
+        },
+        {
+          "name": "axial_strength",
+          "description": "Strength for a pull through the centre.",
+          "unit": "kN",
+          "symbol": "N_u0",
+          "symbol_latex": "N_{u0}"
+        },
+        {
+          "name": "moment_strength_x",
+          "description": "Moment strength for M_x alone.",
+          "unit": "kN*m",
+          "symbol": "M_ux",
+          "symbol_latex": "M_{ux}"
+        },
+        {
+          "name": "moment_strength_y",
+          "description": "Moment strength for M_y alone.",
+          "unit": "kN*m",
+          "symbol": "M_uy",
+          "symbol_latex": "M_{uy}"
+        },
+        {
+          "name": "eccentricity_x",
+          "description": "Eccentricity along h.",
+          "unit": "mm",
+          "symbol": "e_x",
+          "symbol_latex": "e_x"
+        },
+        {
+          "name": "eccentricity_y",
+          "description": "Eccentricity along b.",
+          "unit": "mm",
+          "symbol": "e_y",
+          "symbol_latex": "e_y"
+        },
+        {
+          "name": "total_steel",
+          "description": "All bars together.",
+          "unit": "mm**2",
+          "symbol": "A_t",
+          "symbol_latex": "A_t"
+        },
+        {
+          "name": "steel_factor",
+          "description": "Factor on all bars that just fits.",
+          "unit": "1",
+          "symbol": "k_s",
+          "symbol_latex": "k_{s}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "N ≤ N_u = 1/(1/N_u0 + e_0/M_u)",
+          "latex": "N \\le N_u = \\frac{1}{\\dfrac{1}{N_{u0}} + \\dfrac{e_0}{M_u}}"
+        },
+        {
+          "text": "e_0/M_u = √[(e_x/M_ux)² + (e_y/M_uy)²], e_x = M_x/N, e_y = M_y/N",
+          "latex": "\\frac{e_0}{M_u} = \\sqrt{\\left(\\frac{e_x}{M_{ux}}\\right)^2 + \\left(\\frac{e_y}{M_{uy}}\\right)^2}, \\quad e_x = \\frac{M_x}{N}, \\; e_y = \\frac{M_y}{N}"
+        },
+        {
+          "text": "N_u0 = f_y·A_t, A_t = 4·A_c + 2·A_x + 2·A_y",
+          "latex": "N_{u0} = f_y A_t, \\quad A_t = 4A_c + 2A_x + 2A_y"
+        },
+        {
+          "text": "M_ux = f_y·(2·A_c + A_x)·(h − 2·a_s)",
+          "latex": "M_{ux} = f_y (2A_c + A_x)(h - 2a_s)"
+        },
+        {
+          "text": "M_uy = f_y·(2·A_c + A_y)·(b − 2·a_s)",
+          "latex": "M_{uy} = f_y (2A_c + A_y)(b - 2a_s)"
+        },
+        {
+          "text": "η = k_s = N/N_u",
+          "latex": "\\eta = k_s = \\frac{N}{N_u}"
+        }
+      ],
+      "assumptions": [
+        "Opposite faces have the same bars.",
+        "The concrete carries no tension."
+      ],
+      "limitations": [
+        "Follows GB/T 50010 with its partial revision of 2024, which dropped C15 concrete and HRB335 steel.",
+        "The moment strengths come from 6.2.14, the rule for a section with the same bars at both faces. The bars at the two other sides are left out, which is on the safe side.",
+        "Check the crack width too, it often decides for tension members."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 50010-2010 (2015 edition with the partial revision of 2024), Standard for design of concrete structures",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2024,
+          "section": "6.2.25",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/2a78afff0b.html",
+          "note": "Pull off centre in two directions. Read from a public full-text copy."
+        },
+        {
+          "title": "GB/T 50010-2010 (2015 edition with the partial revision of 2024), Standard for design of concrete structures",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2024,
+          "section": "6.2.14 and 6.2.22",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/2a78afff0b.html",
+          "note": "Moment strength with the same bars at both faces, and pull through the centre. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/R-4112",
+        "mechanical/R-2401"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/R-4113.yaml"
+      },
+      "name_zh": "对称配筋矩形截面双向偏心受拉（GB/T 50010）",
+      "keywords": [
+        "biaxial eccentric tension",
+        "tension member",
+        "bending in two directions",
+        "symmetric bars",
+        "双向偏心受拉",
+        "偏心受拉构件",
+        "对称配筋",
+        "受拉承载力",
+        "轴心受拉",
+        "eccentric tension in two directions Nu0 Mux Muy 6.2.25",
+        "双向偏拉 6.2.25 Nu0 Mux Muy"
+      ],
+      "group": "concrete-columns",
+      "slug": "r-4113-two-way-eccentric-tension",
+      "guidance": "Use this for a tie or a hanger that is pulled and bent in both directions at once, with the same bars at opposite faces.",
+      "updated": "2026-12-24T17:03:05+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 577,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/577"
+            }
+          ]
+        }
+      ],
+      "featured_case": "R-4113-V1"
     },
     {
       "id": "mechanical/R-4114",
@@ -969815,6 +972797,8 @@
         "剪跨比",
         "柱箍筋",
         "GB 50010",
+        "地震作用 短柱箍筋",
+        "ties of a short column in an earthquake",
         "ties of a short column in an earthquake",
         "短柱抗震箍筋"
       ],
@@ -970123,6 +973107,7 @@
         "框架柱",
         "GB 50010",
         "GB 50011",
+        "axial force ratio limit frame column seismic grade",
         "limit of the axial force ratio of a column",
         "柱轴压比最大多少",
         "how hard a concrete column may be pressed in an earthquake region"
@@ -970546,6 +973531,8 @@
         "抗震构造",
         "GB 55008",
         "GB 50010",
+        "柱箍筋加密区长度",
+        "length of the dense ties of a column",
         "close ties at the ends of a column",
         "柱端箍筋加密区长度"
       ],
@@ -971450,6 +974437,8 @@
         "内力调整",
         "轴力增大系数",
         "框支层剪力",
+        "转换柱轴力放大",
+        "raised axial force of a transfer column",
         "column below a transfer beam",
         "框支柱内力调整"
       ],
@@ -971473,6 +974462,777 @@
         }
       ],
       "featured_case": "R-4307-V1"
+    },
+    {
+      "id": "mechanical/R-4308",
+      "name": "Frame column or transfer column of the special seismic grade (JGJ 3)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Design moment, shear and axial force of one column end, and the least ties and bars, for the special seismic grade in a tall building, to JGJ 3-2010, 3.10.2 and 3.10.4.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "column_kind",
+          "description": "frame: a column of a frame. transfer: a column that carries walls which end above it.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "frame",
+            "transfer"
+          ]
+        },
+        {
+          "name": "end_place",
+          "description": "joint: an ordinary end at a joint with beams. transfer_end: foot of the lowest storey, or the top next to the transfer floor, of a transfer column.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "joint",
+            "transfer_end"
+          ],
+          "default": {
+            "value": "joint",
+            "reason": "most ends"
+          }
+        },
+        {
+          "name": "corner",
+          "description": "Is this a corner column?",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "an inner or edge column"
+          }
+        },
+        {
+          "name": "beam_moments",
+          "description": "Sum of the design moments of the beam ends at the joint, for one sense. For joint.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_b",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_b"
+        },
+        {
+          "name": "moment_share",
+          "description": "Share of this column end in the column moments at the joint, from the elastic analysis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.5,
+            "reason": "columns above and below alike",
+            "unit": "1"
+          },
+          "symbol_latex": "k_c"
+        },
+        {
+          "name": "combined_moment",
+          "description": "Moment of this column end from the load combination.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_0",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{0}"
+        },
+        {
+          "name": "end_moments",
+          "description": "Sum of the design moments at both ends of the column, raised as above but without the factor for corner columns, for the shear force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_s",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_s"
+        },
+        {
+          "name": "clear_height",
+          "description": "Clear height of the column.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H_n",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H_{n}"
+        },
+        {
+          "name": "gravity_force",
+          "description": "Design axial force from gravity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_G",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "N_G"
+        },
+        {
+          "name": "quake_force",
+          "description": "Design axial force from the earthquake.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_E",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "N_E"
+        },
+        {
+          "name": "area",
+          "description": "Area of the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "axial_ratio",
+          "description": "Axial force ratio (mechanical/R-4304). For it the factor 1.8 on the earthquake may be left out.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_N",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu_N"
+        },
+        {
+          "name": "concrete",
+          "description": "Strength grade of the concrete.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "C20",
+            "C25",
+            "C30",
+            "C35",
+            "C40",
+            "C45",
+            "C50",
+            "C55",
+            "C60",
+            "C65",
+            "C70",
+            "C75",
+            "C80"
+          ]
+        },
+        {
+          "name": "tie_form",
+          "description": "ties: crossed or ordinary ties. spiral: spirals, crossed spirals or one continuous crossed tie.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "ties",
+            "spiral"
+          ],
+          "default": {
+            "value": "ties",
+            "reason": "the usual form"
+          }
+        },
+        {
+          "name": "tie_steel",
+          "description": "Grade of the ties.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "HPB300",
+            "HRB400",
+            "HRB500"
+          ],
+          "default": {
+            "value": "HRB400",
+            "reason": "the usual grade of ties"
+          }
+        },
+        {
+          "name": "short_column",
+          "description": "yes: the shear span ratio is 2 or less.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "an ordinary column"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "design_moment",
+          "description": "Design moment of this column end.",
+          "unit": "kN*m",
+          "symbol": "M_c",
+          "symbol_latex": "M_c"
+        },
+        {
+          "name": "moment_factor",
+          "description": "Factor on the moment.",
+          "unit": "1",
+          "symbol": "η_c",
+          "symbol_latex": "\\eta_c"
+        },
+        {
+          "name": "design_shear",
+          "description": "Design shear force.",
+          "unit": "kN",
+          "symbol": "V_c",
+          "symbol_latex": "V_c"
+        },
+        {
+          "name": "shear_factor",
+          "description": "Factor on the end moments.",
+          "unit": "1",
+          "symbol": "η_vc",
+          "symbol_latex": "\\eta_{vc}"
+        },
+        {
+          "name": "design_axial",
+          "description": "Axial force for the strength check.",
+          "unit": "kN",
+          "symbol": "N",
+          "symbol_latex": "N"
+        },
+        {
+          "name": "axial_factor",
+          "description": "Factor on the axial force from the earthquake.",
+          "unit": "1",
+          "symbol": "k_N",
+          "symbol_latex": "k_{N}"
+        },
+        {
+          "name": "tie_value",
+          "description": "Least characteristic value of the ties at the ends.",
+          "unit": "1",
+          "symbol": "λ_v",
+          "symbol_latex": "\\lambda_v"
+        },
+        {
+          "name": "tie_volume",
+          "description": "Least amount of ties by volume at the ends.",
+          "unit": "percent",
+          "symbol": "ρ_v",
+          "symbol_latex": "\\rho_v"
+        },
+        {
+          "name": "least_bar_ratio",
+          "description": "Least amount of all bars along the column.",
+          "unit": "percent",
+          "symbol": "ρ_min",
+          "symbol_latex": "\\rho_{min}"
+        },
+        {
+          "name": "least_steel",
+          "description": "Least area of these bars.",
+          "unit": "mm**2",
+          "symbol": "A_min",
+          "symbol_latex": "A_{min}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "joint: M_c = k·η_c·M_b·k_c, η_c = 1.2·1.4 = 1.68",
+          "latex": "M_c = k\\, \\eta_c M_b k_c, \\quad \\eta_c = 1.2 \\cdot 1.4 = 1.68 \\text{ at a joint}"
+        },
+        {
+          "text": "transfer_end: M_c = k·1.8·M_0",
+          "latex": "M_c = k \\cdot 1.8\\, M_0 \\text{ at a transfer end}"
+        },
+        {
+          "text": "V_c = k·η_vc·M_s/H_n, η_vc = 1.2·1.4 = 1.68, k = 1.1 for corner columns, else 1",
+          "latex": "V_c = k\\, \\eta_{vc}\\,\\frac{M_s}{H_n}, \\quad \\eta_{vc} = 1.68, \\quad k = 1.1 \\text{ for corner columns}"
+        },
+        {
+          "text": "transfer column: N = N_G + 1.8·N_E",
+          "latex": "N = N_G + 1.8 N_E \\text{ for transfer columns}"
+        },
+        {
+          "text": "λ_v = value of the table for grade one + 0.02, for transfer columns + 0.03",
+          "latex": "\\lambda_v = \\lambda_{v,table} + 0.02, \\quad +\\,0.03 \\text{ for transfer columns}"
+        },
+        {
+          "text": "ρ_v = λ_v·f_c/f_yv ≥ 0.8 %, transfer columns ≥ 1.6 %, f_c at least that of C35",
+          "latex": "\\rho_v = \\lambda_v\\,\\frac{f_c}{f_{yv}} \\ge 0.8\\,\\%, \\quad \\ge 1.6\\,\\% \\text{ for transfer columns}"
+        },
+        {
+          "text": "ρ_min = 1.4 %, corner and transfer columns 1.6 %, A_min = ρ_min·A",
+          "latex": "\\rho_{min} = 1.4\\,\\%, \\; 1.6\\,\\% \\text{ for corner and transfer columns}, \\quad A_{min} = \\rho_{min} A"
+        }
+      ],
+      "assumptions": [
+        "The frame stands together with walls or a tube, so the factors of grade one before the rise are 1.4."
+      ],
+      "limitations": [
+        "Follows JGJ 3-2010 for tall buildings. No newer edition was found in December 2026; check before use.",
+        "Only for the special seismic grade, the strictest of JGJ 3-2010.",
+        "Not for structures of frames alone or intensity 9. There the real strengths of the beams count too (6.2.1 and 6.2.3).",
+        "Above C60 the table value rises by 0.02, or by 0.03 for a ratio above 0.6.",
+        "JGJ 3 advises composite columns of steel and concrete for this grade.",
+        "All other rules are those of grade one, see mechanical/R-4305 and mechanical/R-4307."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "JGJ 3-2010, Technical specification for concrete structures of tall building",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2010,
+          "section": "3.10.2",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/15d1501d.html",
+          "note": "Special grade: frame columns. Read from a public full-text copy."
+        },
+        {
+          "title": "JGJ 3-2010, Technical specification for concrete structures of tall building",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2010,
+          "section": "3.10.4",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/15d1501d.html",
+          "note": "Special grade: transfer columns. Read from a public full-text copy."
+        },
+        {
+          "title": "JGJ 3-2010, Technical specification for concrete structures of tall building",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2010,
+          "section": "6.2.1 and 6.2.3",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/15d1501d.html",
+          "note": "Moments and shear force of grade one. Read from a public full-text copy."
+        },
+        {
+          "title": "JGJ 3-2010, Technical specification for concrete structures of tall building",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2010,
+          "section": "6.4.7",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/15d1501d.html",
+          "note": "Ties at the ends of columns. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/R-4301",
+        "mechanical/R-4302",
+        "mechanical/R-4306",
+        "mechanical/R-4307"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 4,
+          "reject": 4
+        },
+        "file": "validation/mechanical/R-4308.yaml"
+      },
+      "name_zh": "特一级框架柱与框支柱（JGJ 3）",
+      "keywords": [
+        "special seismic grade",
+        "frame column",
+        "transfer column",
+        "strong column weak beam",
+        "tie volume",
+        "tall building",
+        "特一级框架柱",
+        "特一级框支柱",
+        "特一级",
+        "强柱弱梁",
+        "配箍特征值",
+        "转换柱",
+        "JGJ 3 3.10.2 3.10.4 transfer column 1.8 axial force earthquake",
+        "高规 3.10.4 特一级框支柱 轴力增大系数 1.8"
+      ],
+      "group": "concrete-seismic",
+      "slug": "r-4308-special-grade-column",
+      "guidance": "Use this for columns of very tall buildings, or of high buildings with walls that end on columns, where JGJ 3 asks for the special seismic grade.",
+      "updated": "2026-12-24T17:03:05+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 577,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/577"
+            }
+          ]
+        }
+      ],
+      "featured_case": "R-4308-V1"
+    },
+    {
+      "id": "mechanical/R-4309",
+      "name": "Extra seismic rules for frames of high-strength concrete (GB/T 50011)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "How the limits for beams and columns of an earthquake-resisting frame change for concrete from C55 to C80: axial force ratio, ties, bars and stirrups, to GB/T 50011, annex B.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "concrete",
+          "description": "Strength grade of the concrete.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "C55",
+            "C60",
+            "C65",
+            "C70",
+            "C75",
+            "C80"
+          ]
+        },
+        {
+          "name": "seismic_grade",
+          "description": "Seismic grade of the frame, one is the strictest (mechanical/L-8116).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "one",
+            "two",
+            "three",
+            "four"
+          ]
+        },
+        {
+          "name": "system",
+          "description": "frame: frames alone. wall: frames together with walls or a tube.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "frame",
+            "wall"
+          ]
+        },
+        {
+          "name": "axial_ratio",
+          "description": "Axial force ratio of the column (mechanical/R-4304).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_N",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu_N"
+        },
+        {
+          "name": "tie_form",
+          "description": "ties: crossed or ordinary ties. spiral: spirals, crossed spirals or one continuous crossed tie.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "ties",
+            "spiral"
+          ],
+          "default": {
+            "value": "ties",
+            "reason": "the usual form"
+          }
+        },
+        {
+          "name": "tie_steel",
+          "description": "Grade of the ties.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "HPB300",
+            "HRB400",
+            "HRB500"
+          ],
+          "default": {
+            "value": "HRB400",
+            "reason": "the usual grade of ties"
+          }
+        },
+        {
+          "name": "beam_steel",
+          "description": "Grade of the tension bars of the beam.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "HRB335",
+            "HRB400",
+            "HRB500"
+          ],
+          "default": {
+            "value": "HRB400",
+            "reason": "the usual grade"
+          }
+        },
+        {
+          "name": "beam_ratio",
+          "description": "Tension bars at the end of the beam over b·h_0.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_b",
+          "unit": "percent",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "percent"
+          },
+          "symbol_latex": "\\rho_b"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "strength_factor",
+          "description": "Factor on f_c in the limits for shear.",
+          "unit": "1",
+          "symbol": "β_c",
+          "symbol_latex": "\\beta_c"
+        },
+        {
+          "name": "axial_limit",
+          "description": "Largest axial force ratio of the column, without the notes for dense ties or short columns.",
+          "unit": "1",
+          "symbol": "μ_l",
+          "symbol_latex": "\\mu_l"
+        },
+        {
+          "name": "limit_drop",
+          "description": "How much lower this is than for ordinary concrete.",
+          "unit": "1",
+          "symbol": "Δ μ",
+          "symbol_latex": "\\Delta  \\mu"
+        },
+        {
+          "name": "utilization",
+          "description": "Axial force ratio over its limit.",
+          "unit": "percent",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "tie_value",
+          "description": "Least characteristic value of the ties at the ends.",
+          "unit": "1",
+          "symbol": "λ_v",
+          "symbol_latex": "\\lambda_v"
+        },
+        {
+          "name": "value_rise",
+          "description": "Part of it that comes from the annex.",
+          "unit": "1",
+          "symbol": "Δ λ",
+          "symbol_latex": "\\Delta  \\lambda"
+        },
+        {
+          "name": "tie_volume",
+          "description": "Least amount of ties by volume.",
+          "unit": "percent",
+          "symbol": "ρ_v",
+          "symbol_latex": "\\rho_v"
+        },
+        {
+          "name": "bar_ratio_rise",
+          "description": "How much more bars the column needs at least.",
+          "unit": "percent",
+          "symbol": "Δ ρ",
+          "symbol_latex": "\\Delta  \\rho"
+        },
+        {
+          "name": "beam_stirrup_diameter",
+          "description": "Least diameter of the dense stirrups of the beam.",
+          "unit": "mm",
+          "symbol": "d_min",
+          "symbol_latex": "d_{min}"
+        },
+        {
+          "name": "beam_bar_limit",
+          "description": "Most tension bars at the end of the beam. None is given for HRB500.",
+          "unit": "percent",
+          "symbol": "ρ_max",
+          "symbol_latex": "\\rho_{max}"
+        },
+        {
+          "name": "stress_limit",
+          "description": "Largest mean shear stress V/(b·h_0) for spans above 2.5 times the height, with γ_RE.",
+          "unit": "MPa",
+          "symbol": "τ_max",
+          "symbol_latex": "\\tau_{max}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "β_c = 1.0 at C50 to 0.8 at C80, a line between",
+          "latex": "\\beta_c = 1.0 \\text{ at C50 to } 0.8 \\text{ at C80}"
+        },
+        {
+          "text": "Δ μ = 0 up to C60, 0.05 for C65 and C70, 0.10 for C75 and C80",
+          "latex": "\\Delta\\mu = 0 \\text{ up to C60}, \\; 0.05 \\text{ for C65, C70}, \\; 0.10 \\text{ for C75, C80}"
+        },
+        {
+          "text": "above C60: Δ λ = 0.02 for μ_N ≤ 0.6, else 0.03; Δ ρ = 0.1 %",
+          "latex": "\\Delta\\lambda = 0.02 \\text{ for } \\mu_N \\le 0.6, \\text{ else } 0.03, \\quad \\Delta\\rho = 0.1\\,\\% \\text{ above C60}"
+        },
+        {
+          "text": "ρ_v = λ_v·f_c/f_yv, not below 0.8, 0.6, 0.4, 0.4 % for grades one to four",
+          "latex": "\\rho_v = \\lambda_v\\,\\frac{f_c}{f_{yv}}, \\text{ at least } 0.8,\\; 0.6,\\; 0.4,\\; 0.4\\,\\%"
+        },
+        {
+          "text": "ρ_max = 3 % for HRB335, 2.6 % for HRB400",
+          "latex": "\\rho_{max} = 3\\,\\% \\text{ for HRB335}, \\; 2.6\\,\\% \\text{ for HRB400}"
+        },
+        {
+          "text": "d_min = 12, 10, 10, 8 mm for grades one to four",
+          "latex": "d_{min} = 12,\\; 10,\\; 10,\\; 8 \\text{ mm for grades one to four}"
+        },
+        {
+          "text": "τ_max = 0.20·β_c·f_c/γ_RE, γ_RE = 0.85",
+          "latex": "\\tau_{max} = \\frac{0.20 \\beta_c f_c}{\\gamma_{RE}}, \\quad \\gamma_{RE} = 0.85"
+        }
+      ],
+      "assumptions": [
+        "The design strengths are those of GB/T 50010."
+      ],
+      "limitations": [
+        "Follows GB/T 50010 with its partial revision of 2024, which dropped C15 concrete and HRB335 steel.",
+        "Walls above C60 need a special study (B.0.4).",
+        "The code allows such concrete only up to C60 at intensity 9 and up to C70 at intensity 8 (3.9.3).",
+        "A beam with more than 2 % of tension bars at its end needs stirrups 2 mm thicker still (mechanical/R-2803)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 50011-2010 (2024 edition), Standard for seismic design of buildings",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "B.0.2",
+          "note": "Factor of the strength in the limits for shear. Read from a public full-text copy (yuanlin8.com building code library)."
+        },
+        {
+          "title": "GB/T 50011-2010 (2024 edition), Standard for seismic design of buildings",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "B.0.3",
+          "note": "Beams and columns of high-strength concrete. Read from a public full-text copy (yuanlin8.com building code library)."
+        },
+        {
+          "title": "GB/T 50010-2010 (2015 edition with the partial revision of 2024), Standard for design of concrete structures",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2024,
+          "section": "11.4.16 and 11.4.17",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/2a78afff0b.html",
+          "note": "Axial force ratio and ties. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/R-4304",
+        "mechanical/R-4305",
+        "mechanical/R-4306"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/R-4309.yaml"
+      },
+      "name_zh": "高强混凝土框架的附加抗震要求（GB/T 50011）",
+      "keywords": [
+        "high-strength concrete",
+        "seismic frame",
+        "axial force ratio limit",
+        "ties",
+        "C60",
+        "C80",
+        "高强混凝土",
+        "高强混凝土结构抗震",
+        "轴压比限值",
+        "附录B",
+        "配箍特征值",
+        "混凝土强度影响系数",
+        "high strength concrete column axial ratio limit lower ties B.0.3",
+        "高强混凝土框架 抗震构造 B.0.3 梁配筋率 2.6%"
+      ],
+      "group": "concrete-seismic",
+      "slug": "r-4309-high-strength-frame",
+      "guidance": "Use this to see all extra rules at once when the concrete of a frame in an earthquake zone is stronger than C50.",
+      "updated": "2026-12-24T17:03:05+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 577,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/577"
+            }
+          ]
+        }
+      ],
+      "featured_case": "R-4309-V1"
     },
     {
       "id": "mechanical/R-4402",
@@ -973330,6 +977090,8 @@
         "计算长度",
         "长细比限值",
         "二阶效应",
+        "柱二阶效应可否忽略 欧洲规范",
+        "ignore second order effects in a column",
         "slenderness limit of a concrete column to Eurocode 2",
         "欧洲规范柱长细比限值"
       ],
@@ -973633,6 +977395,8 @@
         "初始倾斜",
         "最小偏心距",
         "假想水平力",
+        "柱子不垂直 水平力 几何偏差 欧标",
+        "columns that are not upright side force",
         "imperfection of a concrete column",
         "混凝土柱几何缺陷偏心"
       ],
@@ -974926,6 +978690,8 @@
         "双向偏压",
         "双向压弯",
         "欧标柱验算",
+        "欧洲规范 角柱双向受弯",
+        "corner column bent in both directions Eurocode 2",
         "concrete column with moments about both axes",
         "混凝土柱双向弯矩"
       ],
@@ -976717,6 +980483,8 @@
         "约束箍筋",
         "能力设计",
         "延性",
+        "欧洲规范 抗震柱端箍筋",
+        "column end ties to Eurocode 8",
         "confining hoops of a column to Eurocode 8",
         "欧洲规范抗震柱约束箍筋"
       ],
@@ -979608,6 +983376,8 @@
         "N-M曲线",
         "偏心受压柱",
         "柱配筋",
+        "印度规范 柱子轴力和弯矩配筋",
+        "column with moment to IS 456",
         "interaction curve of a column to IS 456 and SP 16",
         "印度规范柱轴力弯矩曲线"
       ],
@@ -979966,6 +983736,8 @@
         "双向偏心受压",
         "双向压弯",
         "角柱",
+        "印度规范 角柱双向受弯",
+        "corner column moments in two directions IS 456",
         "biaxial bending of a column to IS 456",
         "印度规范柱双向受弯"
       ],
@@ -981839,6 +985611,8 @@
         "偏心受压",
         "正截面承载力",
         "JGJ 3",
+        "剪力墙端部配筋 轴力和弯矩",
+        "end bars of a wall with moment",
         "bars at the ends of a shear wall for a moment",
         "剪力墙压弯墙端配筋"
       ],
@@ -982918,6 +986692,8 @@
         "剪压比",
         "短肢剪力墙",
         "JGJ 3",
+        "地震时剪力墙剪力放大",
+        "raised shear force of a wall",
         "raise the shear force of a wall for an earthquake",
         "剪力墙剪力放大系数"
       ],
@@ -983441,6 +987217,8 @@
         "附录D",
         "墙厚",
         "JGJ 3",
+        "剪力墙很高很薄 失稳",
+        "slender shear wall buckling",
         "buckling of a thin concrete wall",
         "薄剪力墙平面外失稳"
       ],
@@ -983822,6 +987600,286 @@
         }
       ],
       "featured_case": "R-5008-V1"
+    },
+    {
+      "id": "mechanical/R-5009",
+      "name": "Walls of low buildings with few bars (GB/T 50010)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Least thickness and spread bars of the concrete walls of a building up to 10 m high and up to three storeys, to GB/T 50010, 9.4.5.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "building_height",
+          "description": "Height of the building.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "storeys",
+          "description": "Number of storeys.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 1,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n_s"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{w}"
+        },
+        {
+          "name": "bar_diameter",
+          "description": "Diameter of the bars.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "layers",
+          "description": "Number of layers of bars.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1,
+            "reason": "a thin wall",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "spacing",
+          "description": "Spacing of the bars in both directions. Left out: the largest one, rounded down to 10 mm.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "least_thickness",
+          "description": "Least thickness of the wall.",
+          "unit": "mm",
+          "symbol": "b_min",
+          "symbol_latex": "b_{min}"
+        },
+        {
+          "name": "needed_steel",
+          "description": "Bars needed for each metre, in each direction, all layers.",
+          "unit": "mm**2/m",
+          "symbol": "a_min",
+          "symbol_latex": "a_{min}"
+        },
+        {
+          "name": "largest_spacing",
+          "description": "Largest spacing of these bars.",
+          "unit": "mm",
+          "symbol": "s_max",
+          "symbol_latex": "s_{\\max}"
+        },
+        {
+          "name": "used_spacing",
+          "description": "Spacing that is used.",
+          "unit": "mm",
+          "symbol": "s_1",
+          "symbol_latex": "s_{1}"
+        },
+        {
+          "name": "steel",
+          "description": "Bars at this spacing for each metre.",
+          "unit": "mm**2/m",
+          "symbol": "a_s",
+          "symbol_latex": "a_s"
+        },
+        {
+          "name": "bar_ratio",
+          "description": "Ratio of the bars.",
+          "unit": "percent",
+          "symbol": "ρ",
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "utilization",
+          "description": "Spacing over the largest spacing.",
+          "unit": "percent",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "ordinary_steel",
+          "description": "For comparison: bars that a wall of a higher building needs, with 0.20 %.",
+          "unit": "mm**2/m",
+          "symbol": "a_2",
+          "symbol_latex": "a_2"
+        },
+        {
+          "name": "mass",
+          "description": "Mass of the bars of both directions for each square metre of the wall.",
+          "unit": "kg/m**2",
+          "symbol": "m",
+          "symbol_latex": "m"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "H ≤ 10 m and at most 3 storeys: b_min = 120 mm, ρ_min = 0.15 % in both directions",
+          "latex": "H \\le 10 \\text{ m, at most 3 storeys}: \\; b_{min} = 120 \\text{ mm}, \\; \\rho_{min} = 0.15\\,\\%"
+        },
+        {
+          "text": "a_min = ρ_min·b_w",
+          "latex": "a_{min} = \\rho_{min} b_w"
+        },
+        {
+          "text": "s_max = min(n·π·d²/(4·a_min), 300 mm)",
+          "latex": "s_{max} = \\min\\left(\\frac{n \\pi d^2}{4 a_{min}},\\; 300 \\text{ mm}\\right)"
+        },
+        {
+          "text": "a_s = n·π·d²/(4·s_1), ρ = a_s/b_w, η = s_1/s_max",
+          "latex": "a_s = \\frac{n \\pi d^2}{4 s_1}, \\quad \\rho = \\frac{a_s}{b_w}, \\quad \\eta = \\frac{s_1}{s_{max}}"
+        },
+        {
+          "text": "a_2 = 0.0020·b_w, m = 2·7850 kg/m³·a_s",
+          "latex": "a_2 = 0.0020\\, b_w, \\quad m = 2 \\cdot 7850\\, a_s"
+        }
+      ],
+      "assumptions": [
+        "The same bars stand in both directions."
+      ],
+      "limitations": [
+        "Follows GB/T 50010 with its partial revision of 2024, which dropped C15 concrete and HRB335 steel.",
+        "The strength of the wall and the bars at its ends are separate checks.",
+        "Large openings and warm or drying walls need more bars."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 50010-2010 (2015 edition with the partial revision of 2024), Standard for design of concrete structures",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2024,
+          "section": "9.4.5",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/2a78afff0b.html",
+          "note": "Walls of low buildings. Read from a public full-text copy."
+        },
+        {
+          "title": "GB/T 50010-2010 (2015 edition with the partial revision of 2024), Standard for design of concrete structures",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2024,
+          "section": "9.4.2 and 9.4.4",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/2a78afff0b.html",
+          "note": "Layers, diameter and spacing of the bars. Read from a public full-text copy."
+        },
+        {
+          "title": "GB/T 50010-2010 (2015 edition with the partial revision of 2024), Standard for design of concrete structures",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2024,
+          "section": "8.5.1",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/2a78afff0b.html",
+          "note": "Usual least bars. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/R-5105",
+        "mechanical/R-5007"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/R-5009.yaml"
+      },
+      "name_zh": "低层房屋混凝土墙最小厚度与配筋（GB/T 50010）",
+      "keywords": [
+        "low-rise wall",
+        "thin wall",
+        "minimum reinforcement",
+        "house",
+        "distributed bars",
+        "低层房屋墙",
+        "多层剪力墙",
+        "墙最小配筋率",
+        "分布钢筋",
+        "120mm厚墙",
+        "低层住宅",
+        "wall of building up to 10 m and 3 storeys distributed bars 9.4.5",
+        "高度不大于10m 不超过3层 墙 9.4.5"
+      ],
+      "group": "concrete-walls",
+      "slug": "r-5009-low-building-wall",
+      "guidance": "Use this for the concrete walls of a house or another low building. It shows how thin the wall may be and how few bars are enough.",
+      "updated": "2026-12-24T17:03:05+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 577,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/577"
+            }
+          ]
+        }
+      ],
+      "featured_case": "R-5009-V1"
     },
     {
       "id": "mechanical/R-5101",
@@ -984349,6 +988407,8 @@
         "墙肢轴压比",
         "短肢剪力墙",
         "JGJ 3",
+        "剪力墙轴压比",
+        "gravity compression of a shear wall",
         "limit of the axial force ratio of a shear wall",
         "剪力墙轴压比最大多少"
       ],
@@ -985816,6 +989876,439 @@
       "featured_case": "R-5106-V1"
     },
     {
+      "id": "mechanical/R-5108",
+      "name": "Concrete wall of the special seismic grade (JGJ 3)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Design moment and shear force, spread bars and end bars of a wall of the special seismic grade in a tall building, to JGJ 3-2010, 3.10.5.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "zone",
+          "description": "bottom: the strengthened zone at the foot of the wall (mechanical/R-5101). upper: above it.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "bottom",
+            "upper"
+          ]
+        },
+        {
+          "name": "moment",
+          "description": "Moment of the load combination, before any factor.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_w",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_w"
+        },
+        {
+          "name": "shear",
+          "description": "Shear force of the load combination, before any factor.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V_w",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "V_w"
+        },
+        {
+          "name": "length",
+          "description": "Length of the wall section in the plane of the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_w"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{w}"
+        },
+        {
+          "name": "end_cover",
+          "description": "Distance from the end of the wall to the centre of the bars at that end.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a'_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\mathrm{a'}_{s}"
+        },
+        {
+          "name": "shear_span_ratio",
+          "description": "Shear span ratio M/(V·h_w0) with the moment and shear force before any seismic factor. Take the larger one of the two ends of the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "λ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "concrete",
+          "description": "Strength grade of the concrete.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "C20",
+            "C25",
+            "C30",
+            "C35",
+            "C40",
+            "C45",
+            "C50",
+            "C55",
+            "C60",
+            "C65",
+            "C70",
+            "C75",
+            "C80"
+          ]
+        },
+        {
+          "name": "bar_diameter",
+          "description": "Diameter of the spread bars.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "layers",
+          "description": "Number of layers of these bars.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 2,
+            "reason": "a wall up to 400 mm",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "end_kind",
+          "description": "confined: ends of the bottom zone and the storey above it. ordinary: all other ends.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "confined",
+            "ordinary"
+          ]
+        },
+        {
+          "name": "end_area",
+          "description": "Area of the end of the wall that holds the vertical bars (mechanical/R-5103 or mechanical/R-5104).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_c",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_c"
+        },
+        {
+          "name": "axial_ratio",
+          "description": "Axial force ratio of the wall under gravity. For a confined end.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ_N",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu_N"
+        },
+        {
+          "name": "tie_steel",
+          "description": "Grade of the ties.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "HPB300",
+            "HRB400",
+            "HRB500"
+          ],
+          "default": {
+            "value": "HRB400",
+            "reason": "the usual grade of ties"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "design_moment",
+          "description": "Design moment.",
+          "unit": "kN*m",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "design_shear",
+          "description": "Design shear force.",
+          "unit": "kN",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "moment_factor",
+          "description": "Factor on the moment.",
+          "unit": "1",
+          "symbol": "k_M",
+          "symbol_latex": "k_M"
+        },
+        {
+          "name": "shear_factor",
+          "description": "Factor on the shear force.",
+          "unit": "1",
+          "symbol": "k_V",
+          "symbol_latex": "k_{V}"
+        },
+        {
+          "name": "section_limit",
+          "description": "Largest shear force of the section.",
+          "unit": "kN",
+          "symbol": "V_max",
+          "symbol_latex": "V_{max}"
+        },
+        {
+          "name": "utilization",
+          "description": "Design shear force over this limit.",
+          "unit": "percent",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "least_ratio",
+          "description": "Least ratio of the vertical and of the horizontal spread bars.",
+          "unit": "percent",
+          "symbol": "ρ_min",
+          "symbol_latex": "\\rho_{min}"
+        },
+        {
+          "name": "needed_steel",
+          "description": "Spread bars needed for each metre, all layers.",
+          "unit": "mm**2/m",
+          "symbol": "a_min",
+          "symbol_latex": "a_{min}"
+        },
+        {
+          "name": "largest_spacing",
+          "description": "Largest spacing of these bars.",
+          "unit": "mm",
+          "symbol": "s_max",
+          "symbol_latex": "s_{\\max}"
+        },
+        {
+          "name": "end_ratio",
+          "description": "Least ratio of the vertical bars in the end of the wall.",
+          "unit": "percent",
+          "symbol": "ρ_e",
+          "symbol_latex": "\\rho_e"
+        },
+        {
+          "name": "end_steel",
+          "description": "Least area of these bars.",
+          "unit": "mm**2",
+          "symbol": "A_e",
+          "symbol_latex": "A_e"
+        },
+        {
+          "name": "tie_value",
+          "description": "Characteristic value of the ties in a confined end.",
+          "unit": "1",
+          "symbol": "λ_v",
+          "symbol_latex": "\\lambda_v"
+        },
+        {
+          "name": "tie_volume",
+          "description": "Least volume of these ties.",
+          "unit": "percent",
+          "symbol": "ρ_v",
+          "symbol_latex": "\\rho_v"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "bottom zone: M = 1.1·M_w, V = 1.9·V_w",
+          "latex": "M = 1.1 M_w, \\quad V = 1.9 V_w \\text{ in the bottom zone}"
+        },
+        {
+          "text": "above it: M = 1.3·M_w, V = 1.4·V_w",
+          "latex": "M = 1.3 M_w, \\quad V = 1.4 V_w \\text{ above it}"
+        },
+        {
+          "text": "V_max = k_s·β_c·f_c·b_w·h_w0/γ_RE, k_s = 0.20 for λ > 2.5, else 0.15, γ_RE = 0.85",
+          "latex": "V_{max} = \\frac{k_s \\beta_c f_c b_w h_{w0}}{\\gamma_{RE}}, \\quad k_s = 0.20 \\text{ for } \\lambda > 2.5, \\text{ else } 0.15"
+        },
+        {
+          "text": "ρ_min = 0.40 % in the bottom zone, 0.35 % above it, a_min = ρ_min·b_w",
+          "latex": "\\rho_{min} = 0.40\\,\\% \\text{ in the bottom zone}, \\; 0.35\\,\\% \\text{ above}, \\quad a_{min} = \\rho_{min} b_w"
+        },
+        {
+          "text": "s_max = min(n·π·d²/(4·a_min), 300 mm)",
+          "latex": "s_{max} = \\min\\left(\\frac{n \\pi d^2}{4 a_{min}},\\; 300 \\text{ mm}\\right)"
+        },
+        {
+          "text": "confined end: A_e = 1.4 % of A_c, at least 8 bars of 16 mm; other ends 1.2 %",
+          "latex": "A_e = 1.4\\,\\% \\cdot A_c \\text{ in a confined end, at least 8 bars of 16 mm}, \\; 1.2\\,\\% \\text{ in other ends}"
+        },
+        {
+          "text": "λ_v = 1.2·0.12, or 1.2·0.20 for μ_N > 0.3; ρ_v = λ_v·f_c/f_yv, f_c at least that of C35",
+          "latex": "\\lambda_v = 1.2 \\cdot 0.12, \\; 1.2 \\cdot 0.20 \\text{ for } \\mu_N > 0.3, \\quad \\rho_v = \\frac{\\lambda_v f_c}{f_{yv}}"
+        }
+      ],
+      "assumptions": [
+        "The forces come from an elastic analysis of the whole building."
+      ],
+      "limitations": [
+        "Follows JGJ 3-2010 for tall buildings. No newer edition was found in December 2026; check before use.",
+        "Only for the special seismic grade, the strictest of JGJ 3-2010.",
+        "Not for intensity 9.",
+        "Coupling beams follow the rules of grade one.",
+        "In the bottom zone of walls beside open storeys JGJ 3 advises steel sections in the ends of the wall.",
+        "All other rules are those of grade one, see mechanical/R-5103 to mechanical/R-5105."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "JGJ 3-2010, Technical specification for concrete structures of tall building",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2010,
+          "section": "3.10.5",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/15d1501d.html",
+          "note": "Special grade: walls and tubes. Read from a public full-text copy."
+        },
+        {
+          "title": "JGJ 3-2010, Technical specification for concrete structures of tall building",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2010,
+          "section": "7.2.7",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/15d1501d.html",
+          "note": "Limit of the section. Read from a public full-text copy."
+        },
+        {
+          "title": "JGJ 3-2010, Technical specification for concrete structures of tall building",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "year": 2010,
+          "section": "7.2.15",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/15d1501d.html",
+          "note": "Confined ends of walls. Read from a public full-text copy."
+        }
+      ],
+      "related": [
+        "mechanical/R-5003",
+        "mechanical/R-5004",
+        "mechanical/R-5103",
+        "mechanical/R-5105"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/R-5108.yaml"
+      },
+      "name_zh": "特一级剪力墙与筒体墙（JGJ 3）",
+      "keywords": [
+        "special seismic grade",
+        "shear wall",
+        "design shear force",
+        "edge member",
+        "tube wall",
+        "tall building",
+        "特一级剪力墙",
+        "特一级筒体",
+        "特一级",
+        "约束边缘构件",
+        "构造边缘构件",
+        "分布钢筋",
+        "JGJ 3 3.10.5 wall edge member 1.4 percent distributed bars 0.40",
+        "高规 3.10.5 特一级 约束边缘构件 1.4%"
+      ],
+      "group": "concrete-walls",
+      "slug": "r-5108-special-grade-wall",
+      "guidance": "Use this for walls and tubes of very tall buildings where JGJ 3 asks for the special seismic grade. It raises forces and least bars above those of grade one.",
+      "updated": "2026-12-24T17:03:05+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 577,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/577"
+            }
+          ]
+        }
+      ],
+      "featured_case": "R-5108-V1"
+    },
+    {
       "id": "mechanical/R-5201",
       "name": "Design shear force of a coupling beam (JGJ 3)",
       "version": "1.0.0",
@@ -986117,6 +990610,8 @@
         "强剪弱弯",
         "连梁剪压比",
         "JGJ 3",
+        "门洞上面的连梁 剪力",
+        "beam above a door in a shear wall",
         "shear force of a coupling beam between walls"
       ],
       "group": "concrete-walls",
@@ -986467,6 +990962,8 @@
         "连梁箍筋",
         "跨高比",
         "JGJ 3",
+        "地震作用 连梁箍筋",
+        "stirrups of a coupling beam",
         "stirrups of a coupling beam",
         "连梁箍筋计算"
       ],
@@ -989040,6 +993537,8 @@
         "连续连杆法",
         "连梁剪力",
         "整体性系数",
+        "连梁剪力 两墙肢之间",
+        "shear of the coupling beams between two walls",
         "two walls joined by beams",
         "联肢墙内力"
       ],
@@ -989608,6 +994107,8 @@
         "框架总剪力",
         "二道防线",
         "JGJ 3",
+        "框剪结构 框架剪力调整",
+        "frame shear too small beside walls",
         "least shear force of frames beside walls",
         "框架剪力调整0.2V0"
       ],
@@ -989777,6 +994278,8 @@
         "框架-剪力墙",
         "少墙框架",
         "JGJ 3",
+        "剪力墙很少 按框架还是框剪设计",
+        "building with few walls frame or wall system",
         "frame building or wall building, share of the frames in the overturning moment",
         "框架承担的倾覆力矩比例"
       ],
@@ -992268,6 +996771,8 @@
         "素混凝土墙",
         "墙计算高度",
         "墙体最小配筋",
+        "素混凝土墙 承载力 欧标",
+        "concrete wall without reinforcement",
         "concrete wall without reinforcement",
         "不配筋混凝土墙承载力"
       ],
@@ -995283,6 +999788,8 @@
         "节点箍筋",
         "正交梁约束",
         "GB 50010",
+        "梁柱节点核心区 抗剪验算 够不够",
+        "joint core shear check",
         "strength of the joint of beam and column",
         "梁柱节点抗剪验算",
         "is the joint between beam and column strong enough"
@@ -996118,6 +1000625,8 @@
         "配箍特征值",
         "节点箍筋间距",
         "GB 50010",
+        "节点核心区箍筋数量",
+        "ties in the joint of beam and column",
         "ties inside a beam column joint",
         "节点区箍筋间距"
       ],
@@ -999969,6 +1004478,8 @@
         "欧标牛腿",
         "牛腿拉压杆",
         "牛腿配筋",
+        "欧洲规范 牛腿配筋",
+        "corbel to Eurocode 2",
         "corbel strut and tie",
         "欧洲规范牛腿设计"
       ],
@@ -1001236,6 +1005747,8 @@
         "牛腿",
         "柱牛腿",
         "水平箍筋",
+        "印度规范 牛腿配筋",
+        "corbel to IS 456",
         "IS 456 corbel",
         "印度规范牛腿"
       ],
@@ -1001792,6 +1006305,8 @@
         "压杆横向拉力",
         "劈裂力",
         "局部受压分叉",
+        "局部荷载 劈裂力 欧标",
+        "splitting force under a load on a small area",
         "splitting tension below a concentrated load on concrete",
         "混凝土劈裂拉力"
       ],
@@ -1002684,6 +1007199,8 @@
         "锚固长度",
         "粘结条件",
         "锚固修正系数",
+        "保护层厚 箍筋 锚固长度减小 欧洲规范",
+        "shorter anchorage from cover and links",
         "anchorage length to Eurocode 2 with all factors",
         "欧洲规范钢筋锚固长度"
       ],
@@ -1003341,6 +1007858,7 @@
         "锚固长度修正系数",
         "钢筋搭接",
         "GB 50010",
+        "lap of bars in an earthquake region",
         "anchorage length in an earthquake",
         "钢筋抗震锚固长度"
       ],
@@ -1008042,6 +1012560,8 @@
         "反摩擦",
         "预应力损失",
         "附录J",
+        "锚具回缩 预应力损失多少",
+        "loss from anchor slip",
         "prestress loss from anchor slip",
         "锚具内缩预应力损失"
       ],
@@ -1013530,6 +1018050,8 @@
         "箍筋",
         "弯起预应力筋",
         "截面限制条件",
+        "预应力对梁抗剪的帮助",
+        "prestress helps a beam in shear",
         "shear strength of a prestressed beam",
         "预应力梁受剪承载力"
       ],
@@ -1017221,6 +1021743,8 @@
         "有效预应力",
         "预加力",
         "消压",
+        "预应力在混凝土中产生的应力",
+        "stress that prestress puts into the concrete",
         "concrete stress from prestress",
         "预应力混凝土法向应力"
       ],
@@ -1019419,6 +1023943,8 @@
         "放张",
         "预拉区",
         "吊装",
+        "预应力梁起吊 上缘开裂",
+        "lift a prestressed beam without cracks at the top",
         "prestressed concrete stress during construction",
         "预应力施工阶段验算"
       ],
@@ -1024492,6 +1029018,8 @@
         "受弯承载力",
         "受剪承载力",
         "欧洲规范",
+        "预应力梁受弯承载力 欧标",
+        "moment of a prestressed beam Eurocode 2",
         "prestressed beam to EN 1992",
         "欧标预应力梁受弯受剪"
       ],
@@ -1027491,6 +1032019,8 @@
         "两阶段受力",
         "钢筋应力超前",
         "装配式",
+        "无支撑叠合梁",
+        "precast beam with topping without props",
         "precast beam with a topping in two stages",
         "叠合梁两阶段计算"
       ],
@@ -1029098,6 +1033628,8 @@
         "新旧混凝土",
         "叠合面",
         "结合面抗剪",
+        "欧标 叠合面抗剪验算",
+        "joint between precast concrete and topping Eurocode 2",
         "shear between concrete cast at different times",
         "欧标新旧混凝土结合面"
       ],
@@ -1030986,6 +1035518,8 @@
         "预制构件",
         "混凝土拉应力",
         "叠合板",
+        "预制板吊装开裂",
+        "precast slab cracks when lifted",
         "stresses of a precast member while it is lifted",
         "预制构件施工阶段应力"
       ],
@@ -1031829,6 +1036363,8 @@
         "柱耐火极限",
         "方法A",
         "保护层",
+        "混凝土柱耐火时间 分钟",
+        "minutes a concrete column stands in a fire",
         "fire resistance of a concrete column",
         "混凝土柱耐火时间"
       ],
@@ -1032133,6 +1036669,8 @@
         "高温强度",
         "强度折减系数",
         "应力应变曲线",
+        "500度 混凝土和钢筋剩余强度",
+        "strength left at 500 degrees",
         "how strong concrete and rebar are at 500 degrees in a fire",
         "高温混凝土钢筋强度折减"
       ],
@@ -1032406,6 +1036944,8 @@
         "比热容",
         "热膨胀",
         "高温",
+        "600度 混凝土导热系数",
+        "conductivity of hot concrete",
         "heat data of concrete in a fire",
         "高温混凝土热工性能"
       ],
@@ -1034970,6 +1039510,8 @@
         "轴心受压",
         "偏心受压",
         "外包混凝土",
+        "柱子加大截面加固",
+        "column with a larger section",
         "concrete jacket on an old column",
         "增大截面加固柱"
       ],
@@ -1035430,6 +1039972,8 @@
         "轴心受压",
         "偏心受压",
         "GB 50367",
+        "外包角钢加固柱",
+        "angles around a column strengthening",
         "column strengthened with steel angles",
         "外粘型钢加固柱"
       ],
@@ -1037137,6 +1041681,8 @@
         "U形箍",
         "抗剪加固",
         "GB 50367",
+        "粘钢加固梁受剪",
+        "glued steel plates for shear",
         "steel U strips glued to a beam for shear",
         "粘钢抗剪加固"
       ],
@@ -1038566,6 +1043112,8 @@
         "体积配箍率",
         "抗震加固",
         "GB 50367",
+        "碳纤维布包柱",
+        "carbon sheet around a column",
         "column confined with fibre sheets",
         "碳纤维环向围束加固柱"
       ],
@@ -1043525,6 +1048073,8 @@
         "薄壳外环",
         "水塔环梁",
         "JGJ 22",
+        "支柱上环梁 弯矩和扭矩",
+        "ring beam on columns moment and torsion",
         "circular beam on evenly spaced columns",
         "圆形曲梁内力计算"
       ],
@@ -1043908,6 +1048458,8 @@
         "地下通道",
         "土压力",
         "内力计算",
+        "箱形涵洞内力",
+        "forces in a box culvert",
         "rigid box under soil pressure closed frame",
         "地下箱形通道闭合框架内力"
       ],
@@ -1044611,6 +1049163,8 @@
         "位移比",
         "风荷载位移",
         "高层建筑",
+        "高层混凝土结构 层间侧移",
+        "sway per storey of a tall concrete building",
         "storey drift of a tall building to JGJ 3",
         "高层层间位移角限值"
       ],
@@ -1045239,6 +1049793,8 @@
         "软弱层",
         "薄弱层",
         "竖向不规则",
+        "软弱层判断",
+        "ground floor soft storey",
         "soft storey of a tall building",
         "楼层侧向刚度比软弱层"
       ],
@@ -1046023,6 +1050579,7 @@
         "顺风向",
         "高层建筑",
         "JGJ 3",
+        "高层混凝土住宅顶点加速度限值是多少",
         "wind comfort of a tall concrete building",
         "高规风振舒适度验算"
       ],
@@ -1046360,6 +1050917,8 @@
         "零应力区",
         "高宽比",
         "基底",
+        "高层建筑基底零应力区",
+        "zero stress area under a tall building",
         "zone without pressure under a tower, tower that loses contact with the ground under wind",
         "高层整体倾覆与基底零应力区"
       ],
@@ -1047463,13 +1052022,15 @@
         "对拉螺栓",
         "侧压力",
         "挠度",
+        "墙模板 对拉螺栓间距",
+        "ties of wall formwork",
         "wall formwork panel, joists, walers and ties",
         "模板面板次楞主楞对拉螺栓"
       ],
       "group": "concrete-formwork",
       "slug": "r-9701-formwork-panel-ties",
       "guidance": "Use this to space the joists, walers and ties of formwork for walls, columns and slabs. Get the pressure of the fresh concrete first. Often the deflection of the panel decides the spacing of the joists.",
-      "updated": "2026-12-24T16:51:24+00:00",
+      "updated": "2026-12-24T17:28:19+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -1049409,6 +1053970,8 @@
         "特征值",
         "置信度",
         "GB/T 50784",
+        "检测批 混凝土强度推定区间",
+        "estimate interval of tested concrete strength",
         "confidence interval of the mean strength in a structure test",
         "现场检测推定区间上限值和下限值系数"
       ],

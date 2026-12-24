@@ -1,0 +1,15 @@
+---
+/** Column with an axial force, a shear force and torsion, and its section. Slots: N, V, T, b, h, cc. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 246" role="img" aria-label="The cracks wind around the column. The outer tie carries the torsion, all legs carry the shear.">
+  <Defs />
+  <rect x="70" y="60" width="80" height="170" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M70 100 L150 66 M70 150 L150 112 M70 200 L150 162" stroke="#b93a0a" stroke-width="2" /><path d="M50 230 H172" stroke="#14232b" stroke-width="2" /><path d="M60 230 l-8 10" stroke="#14232b" stroke-width="1" /><path d="M76 230 l-8 10" stroke="#14232b" stroke-width="1" /><path d="M92 230 l-8 10" stroke="#14232b" stroke-width="1" /><path d="M108 230 l-8 10" stroke="#14232b" stroke-width="1" /><path d="M124 230 l-8 10" stroke="#14232b" stroke-width="1" /><path d="M140 230 l-8 10" stroke="#14232b" stroke-width="1" /><path d="M156 230 l-8 10" stroke="#14232b" stroke-width="1" /><path d="M172 230 l-8 10" stroke="#14232b" stroke-width="1" />
+  <line x1="110" y1="12" x2="110" y2="56" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="16" y1="80" x2="64" y2="80" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><path d="M76 46 A40 12 0 1 0 146 46" stroke="#b93a0a" stroke-width="3" fill="none" marker-end="url(#af)" />
+  <rect x="236" y="60" width="130" height="130" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="250" y="74" width="102" height="102" rx="6" fill="#f3ddd3" stroke="#2f6f8f" stroke-width="4" /><circle cx="258" cy="82" r="5" fill="#2f6f8f" /><circle cx="301" cy="82" r="5" fill="#2f6f8f" /><circle cx="344" cy="82" r="5" fill="#2f6f8f" /><circle cx="258" cy="125" r="5" fill="#2f6f8f" /><circle cx="344" cy="125" r="5" fill="#2f6f8f" /><circle cx="258" cy="168" r="5" fill="#2f6f8f" /><circle cx="301" cy="168" r="5" fill="#2f6f8f" /><circle cx="344" cy="168" r="5" fill="#2f6f8f" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M236 194 V222 M366 194 V222" /><line x1="238" y1="214" x2="364" y2="214" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M370 60 H402 M370 190 H402" /><line x1="394" y1="62" x2="394" y2="188" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M236 56 V34 M252 72 V34" /><line x1="224" y1="42" x2="236" y2="42" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="264" y1="42" x2="252" y2="42" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.N} x={120} y={28} /><Sym s={l.V} x={20} y={70} /><Sym s={l.T} x={156} y={44} /><Sym s={l.h} x={294} y={232} /><Sym s={l.b} x={402} y={130} /><Sym s={l.cc} x={268} y={36} /></g>
+</svg>

@@ -80,8 +80,8 @@ Numbers from the catalog on 2026-12-23. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **4,196** in total: 3,653 open source, 543 closed source in the hosted service |
-| **Verification cases** | **25,689**: 1,783 from published literature, 10,418 hand calculations, 1,464 cross-checks, 5,481 boundary and 6,543 reject cases |
+| **Calculations** | **4,208** in total: 3,665 open source, 543 closed source in the hosted service |
+| **Verification cases** | **25,799**: 1,783 from published literature, 10,465 hand calculations, 1,464 cross-checks, 5,511 boundary and 6,576 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 21 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -369,13 +369,13 @@ GB 55003-2021.
 </details>
 
 <details>
-<summary><b>🏢 Concrete structures</b> · 372 open, more being added</summary>
+<summary><b>🏢 Concrete structures</b> · 384 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Strength, creep and shrinkage of concrete](https://calcbasis.com/calculations/mechanical/concrete-material/) | 11 |
+| [Strength, creep and shrinkage of concrete](https://calcbasis.com/calculations/mechanical/concrete-material/) | 12 |
 | [Prestressed concrete](https://calcbasis.com/calculations/mechanical/concrete-prestress/) | 43 |
 | [Tall concrete buildings](https://calcbasis.com/calculations/mechanical/concrete-tall/) | 9 |
 | [Precast and topped concrete](https://calcbasis.com/calculations/mechanical/concrete-precast/) | 13 |
@@ -385,16 +385,16 @@ GB 55003-2021.
 | [Concrete shells and silos](https://calcbasis.com/calculations/mechanical/concrete-shells/) | 7 |
 | [Formwork and shoring](https://calcbasis.com/calculations/mechanical/concrete-formwork/) | 5 |
 | [Concrete in a fire](https://calcbasis.com/calculations/mechanical/concrete-fire/) | 6 |
-| [Analysis of concrete beams and frames](https://calcbasis.com/calculations/mechanical/concrete-analysis/) | 16 |
+| [Analysis of concrete beams and frames](https://calcbasis.com/calculations/mechanical/concrete-analysis/) | 19 |
 | [Concrete beams in bending](https://calcbasis.com/calculations/mechanical/concrete-bending/) | 19 |
-| [Concrete beams in shear](https://calcbasis.com/calculations/mechanical/concrete-shear/) | 18 |
-| [Concrete beams in torsion](https://calcbasis.com/calculations/mechanical/concrete-torsion/) | 9 |
+| [Concrete beams in shear](https://calcbasis.com/calculations/mechanical/concrete-shear/) | 19 |
+| [Concrete beams in torsion](https://calcbasis.com/calculations/mechanical/concrete-torsion/) | 10 |
 | [Cracks and deflection of concrete beams](https://calcbasis.com/calculations/mechanical/concrete-cracks/) | 13 |
-| [Concrete frames in earthquakes](https://calcbasis.com/calculations/mechanical/concrete-seismic/) | 20 |
+| [Concrete frames in earthquakes](https://calcbasis.com/calculations/mechanical/concrete-seismic/) | 23 |
 | [Concrete slabs](https://calcbasis.com/calculations/mechanical/concrete-slabs/) | 34 |
 | [Punching of concrete slabs](https://calcbasis.com/calculations/mechanical/concrete-punching/) | 14 |
-| [Concrete columns](https://calcbasis.com/calculations/mechanical/concrete-columns/) | 37 |
-| [Concrete walls and coupling beams](https://calcbasis.com/calculations/mechanical/concrete-walls/) | 40 |
+| [Concrete columns](https://calcbasis.com/calculations/mechanical/concrete-columns/) | 38 |
+| [Concrete walls and coupling beams](https://calcbasis.com/calculations/mechanical/concrete-walls/) | 42 |
 | [Concrete joints, corbels and bars](https://calcbasis.com/calculations/mechanical/concrete-joints/) | 31 |
 
 Reinforced concrete beams, slabs, columns and walls to GB/T 50010-2010 (2024 edition): the flange width of T-beams, bending of rectangular, T- and
@@ -738,7 +738,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 3,653 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 3,665 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

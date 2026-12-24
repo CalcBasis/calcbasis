@@ -1,0 +1,432 @@
+calculation: mechanical/R-1003
+cases:
+- id: R-1003-V1
+  title: HRB400 bar in the hardening part
+  kind: hand_calculation
+  source: First curve as a table of points, slopes by differences. GB/T 50010-2010 (2024 edition), C.1.2 and C.1.3.
+  inputs:
+    kind: yield_plateau
+    yield_strength:
+      value: 400.0
+      unit: MPa
+    ultimate_strength:
+      value: 540.0
+      unit: MPa
+    peak_strain:
+      value: 7.5
+      unit: percent
+    strain:
+      value: 3.0
+      unit: percent
+    hardening_strain:
+      value: 1.5
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      yield_strain:
+        value: 0.2
+        unit: percent
+        rel_tol: 1.0e-06
+      hardening_slope:
+        value: 2333.33333
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress:
+        value: 435.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      slope:
+        value: 2333.33333
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-1003-V3
+  title: Bar without a plateau
+  kind: hand_calculation
+  source: First curve as a table of points, slopes by differences. GB/T 50010-2010 (2024 edition), C.1.2 and C.1.3.
+  inputs:
+    kind: no_plateau
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    ultimate_strength:
+      value: 650.0
+      unit: MPa
+    peak_strain:
+      value: 5.0
+      unit: percent
+    strain:
+      value: 2.0
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      yield_strain:
+        value: 0.25
+        unit: percent
+        rel_tol: 1.0e-06
+      hardening_slope:
+        value: 3157.89474
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress:
+        value: 555.263158
+        unit: MPa
+        rel_tol: 1.0e-06
+      slope:
+        value: 3157.89474
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-1003-V4
+  title: Push after pull, no yield in push before
+  kind: hand_calculation
+  source: First curve as a table of points, slopes by differences. GB/T 50010-2010 (2024 edition), C.1.2 and C.1.3.
+  inputs:
+    kind: yield_plateau
+    yield_strength:
+      value: 400.0
+      unit: MPa
+    ultimate_strength:
+      value: 540.0
+      unit: MPa
+    peak_strain:
+      value: 7.5
+      unit: percent
+    strain:
+      value: 0.1
+      unit: percent
+    hardening_strain:
+      value: 1.5
+      unit: percent
+    start_strain:
+      value: -0.8
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      yield_strain:
+        value: 0.2
+        unit: percent
+        rel_tol: 1.0e-06
+      hardening_slope:
+        value: 2333.33333
+        unit: MPa
+        rel_tol: 1.0e-06
+      exponent:
+        value: 1.23541667
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_strain:
+        value: 0.2
+        unit: percent
+        rel_tol: 1.0e-06
+      end_stress:
+        value: 400.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress:
+        value: 395.277896
+        unit: MPa
+        rel_tol: 1.0e-06
+      slope:
+        value: 7175.87798
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-1003-V5
+  title: Pulled again beyond an earlier strain
+  kind: hand_calculation
+  source: First curve as a table of points, slopes by differences. GB/T 50010-2010 (2024 edition), C.1.2 and C.1.3.
+  inputs:
+    kind: no_plateau
+    yield_strength:
+      value: 400.0
+      unit: MPa
+    ultimate_strength:
+      value: 540.0
+      unit: MPa
+    peak_strain:
+      value: 7.5
+      unit: percent
+    strain:
+      value: 2.5
+      unit: percent
+    start_strain:
+      value: 1.2
+      unit: percent
+    reached_strain:
+      value: 2.0
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      yield_strain:
+        value: 0.2
+        unit: percent
+        rel_tol: 1.0e-06
+      hardening_slope:
+        value: 1917.80822
+        unit: MPa
+        rel_tol: 1.0e-06
+      exponent:
+        value: 1.3596615
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_strain:
+        value: 2.0
+        unit: percent
+        rel_tol: 1.0e-06
+      end_stress:
+        value: 434.520548
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress:
+        value: 444.109589
+        unit: MPa
+        rel_tol: 1.0e-06
+      slope:
+        value: 1917.80822
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-1003-V6
+  title: Pulled again below the earlier strain
+  kind: hand_calculation
+  source: First curve as a table of points, slopes by differences. GB/T 50010-2010 (2024 edition), C.1.2 and C.1.3.
+  inputs:
+    kind: no_plateau
+    yield_strength:
+      value: 400.0
+      unit: MPa
+    ultimate_strength:
+      value: 540.0
+      unit: MPa
+    peak_strain:
+      value: 7.5
+      unit: percent
+    strain:
+      value: 1.5
+      unit: percent
+    start_strain:
+      value: 1.2
+      unit: percent
+    reached_strain:
+      value: 2.0
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      yield_strain:
+        value: 0.2
+        unit: percent
+        rel_tol: 1.0e-06
+      hardening_slope:
+        value: 1917.80822
+        unit: MPa
+        rel_tol: 1.0e-06
+      exponent:
+        value: 1.3596615
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_strain:
+        value: 2.0
+        unit: percent
+        rel_tol: 1.0e-06
+      end_stress:
+        value: 434.520548
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress:
+        value: 292.863566
+        unit: MPa
+        rel_tol: 1.0e-06
+      slope:
+        value: 60799.4729
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-1003-B1
+  title: Just at the peak strain
+  kind: boundary
+  source: First curve as a table of points, slopes by differences. GB/T 50010-2010 (2024 edition), C.1.2 and C.1.3.
+  inputs:
+    kind: yield_plateau
+    yield_strength:
+      value: 400.0
+      unit: MPa
+    ultimate_strength:
+      value: 540.0
+      unit: MPa
+    peak_strain:
+      value: 7.5
+      unit: percent
+    strain:
+      value: 7.5
+      unit: percent
+    hardening_strain:
+      value: 1.5
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      yield_strain:
+        value: 0.2
+        unit: percent
+        rel_tol: 1.0e-06
+      hardening_slope:
+        value: 2333.33333
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress:
+        value: 540.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      slope:
+        value: 2333.33333
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-1003-V2
+  title: On the yield plateau
+  kind: hand_calculation
+  source: First curve as a table of points, slopes by differences. GB/T 50010-2010 (2024 edition), C.1.2 and C.1.3.
+  inputs:
+    kind: yield_plateau
+    yield_strength:
+      value: 400.0
+      unit: MPa
+    ultimate_strength:
+      value: 540.0
+      unit: MPa
+    peak_strain:
+      value: 7.5
+      unit: percent
+    strain:
+      value: 1.0
+      unit: percent
+    hardening_strain:
+      value: 1.5
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      yield_strain:
+        value: 0.2
+        unit: percent
+        rel_tol: 1.0e-06
+      hardening_slope:
+        value: 2333.33333
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress:
+        value: 400.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      slope:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+- id: R-1003-B2
+  title: Beyond the peak strain
+  kind: boundary
+  source: First curve as a table of points, slopes by differences. GB/T 50010-2010 (2024 edition), C.1.2 and C.1.3.
+  inputs:
+    kind: yield_plateau
+    yield_strength:
+      value: 400.0
+      unit: MPa
+    ultimate_strength:
+      value: 540.0
+      unit: MPa
+    peak_strain:
+      value: 7.5
+      unit: percent
+    strain:
+      value: 8.0
+      unit: percent
+    hardening_strain:
+      value: 1.5
+      unit: percent
+  expect:
+    warnings:
+    - bar_breaks
+    results:
+      yield_strain:
+        value: 0.2
+        unit: percent
+        rel_tol: 1.0e-06
+      hardening_slope:
+        value: 2333.33333
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      slope:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+- id: R-1003-R1
+  title: Plateau without its end
+  kind: reject
+  source: hardening_strain is needed.
+  inputs:
+    kind: yield_plateau
+    yield_strength: &id001
+      value: 400.0
+      unit: MPa
+    ultimate_strength: &id002
+      value: 540.0
+      unit: MPa
+    peak_strain: &id003
+      value: 7.5
+      unit: percent
+    strain: &id004
+      value: 3.0
+      unit: percent
+  expect_error: missing_input
+- id: R-1003-R2
+  title: Negative strain in the first loading
+  kind: reject
+  source: The curve is given for one direction.
+  inputs:
+    kind: yield_plateau
+    yield_strength: *id001
+    ultimate_strength: *id002
+    peak_strain: *id003
+    strain:
+      value: -1.0
+      unit: percent
+    hardening_strain: &id005
+      value: 1.5
+      unit: percent
+  expect_error: invalid_value
+- id: R-1003-R3
+  title: Tensile strength below the yield strength
+  kind: reject
+  source: Must be at least equal.
+  inputs:
+    kind: yield_plateau
+    yield_strength: *id001
+    ultimate_strength:
+      value: 390.0
+      unit: MPa
+    peak_strain: *id003
+    strain: *id004
+    hardening_strain: *id005
+  expect_error: invalid_value
+- id: R-1003-R4
+  title: Reached strain beyond the peak
+  kind: reject
+  source: The bar broke.
+  inputs:
+    kind: yield_plateau
+    yield_strength: *id001
+    ultimate_strength: *id002
+    peak_strain: *id003
+    strain: *id004
+    hardening_strain: *id005
+    start_strain:
+      value: -1.0
+      unit: percent
+    reached_strain:
+      value: 9.0
+      unit: percent
+  expect_error: out_of_scope

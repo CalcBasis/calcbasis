@@ -204,6 +204,59 @@ CONCRETES = {
             r"\sigma_s = E_s \varepsilon_s \le f_y, \quad \varepsilon_y = \frac{f_y}{E_s}",
         ],
     },
+    "mechanical/R-1003": {
+        "group": "concrete-analysis",
+        "slug": "r-1003-bar-stress-strain-curve",
+        "featured_case": "R-1003-V1",
+        "guidance": (
+            "Use this to get the stress of a bar for an analysis beyond the elastic range, also when the load "
+            "changes its direction. The design of sections uses a simpler curve."
+        ),
+        "formulas_latex": [
+            r"\sigma_s = E_s \varepsilon_s \text{ for } \varepsilon_s \le \varepsilon_y = \frac{f_{y,r}}{E_s}",
+            r"\sigma_s = f_{y,r} \text{ for } \varepsilon_y < \varepsilon_s \le \varepsilon_{uy}",
+            r"\sigma_s = f_{y,r} + k(\varepsilon_s - \varepsilon_{uy}) \text{ for } \varepsilon_{uy} < \varepsilon_s \le \varepsilon_u",
+            r"k = \frac{f_{st,r} - f_{y,r}}{\varepsilon_u - \varepsilon_{uy}}, \quad \varepsilon_{uy} = \varepsilon_y \text{ without a plateau}",
+            r"\sigma_s = E_s(\varepsilon_s - \varepsilon_a) - \left(\frac{\varepsilon_s - \varepsilon_a}{\varepsilon_b - \varepsilon_a}\right)^p \left[E_s(\varepsilon_b - \varepsilon_a) - \sigma_b\right]",
+            r"p = \frac{(E_s - k)(\varepsilon_b - \varepsilon_a)}{E_s(\varepsilon_b - \varepsilon_a) - \sigma_b}",
+            r"\varepsilon_b = \max(\varepsilon_y,\; \varepsilon_m), \quad \sigma_b \text{ from the first curve}",
+        ],
+    },
+    "mechanical/R-1004": {
+        "group": "concrete-analysis",
+        "slug": "r-1004-bond-stress-slip",
+        "featured_case": "R-1004-V1",
+        "guidance": (
+            "Use this for bond elements in an analysis of cracks or of the pull-out of a bar. It gives the "
+            "bond stress for a slip, and the points of the curve."
+        ),
+        "formulas_latex": [
+            r"\tau_{cr} = 2.5 f_{t,r}, \quad s_{cr} = 0.025 d",
+            r"\tau_u = 3 f_{t,r}, \quad s_u = 0.04 d",
+            r"\tau_r = f_{t,r}, \quad s_r = 0.55 d",
+            r"\text{straight lines between these points with the slopes } k_1,\; k_2,\; k_3",
+            r"\tau = \tau_{un} + k_1(s - s_{un}) \text{ while the bar unloads}",
+            r"q_b = \pi d \tau",
+        ],
+    },
+    "mechanical/R-1005": {
+        "group": "concrete-analysis",
+        "slug": "r-1005-concrete-multiaxial-strength",
+        "featured_case": "R-1005-V1",
+        "guidance": (
+            "Use this to check principal stresses from a finite element analysis of a concrete part. "
+            "Compression is positive."
+        ),
+        "formulas_latex": [
+            r"\sqrt{f_1^2 + f_2^2 - f_1 f_2} - \alpha_s(f_1 + f_2) = (1 - \alpha_s) f_{c,r} \text{ for push and push}",
+            r"\alpha_s = \frac{r - 1}{2r - 1}",
+            r"f_1^2 + f_2^2 - 2\nu f_1 f_2 = f_{t,r}^2 \text{ for pull and pull}",
+            r"\frac{f_1}{f_{c,r}} + \frac{|f_3|}{f_{t,r}} = 1 \text{ for push and pull}",
+            r"|f_3| = 0.9 f_{t,r} \text{ for pull in three directions}",
+            r"k_3 = 1.2 + 33\left(\frac{\sigma_3}{\sigma_1}\right)^{1.8} \le 3, \quad f_1 = k_3 f_{c,r} \text{ for push in three directions}",
+            r"\lambda = \frac{f}{\sigma}, \quad \eta = \frac{1}{\lambda}",
+        ],
+    },
     "mechanical/R-1007": {
         "group": "concrete-material",
         "slug": "r-1007-concrete-class-properties",
@@ -285,6 +338,27 @@ CONCRETES = {
             r"f_{ctmt} = \beta_{cc}^{\alpha} f_{ctm}, \quad t < 28: \; \alpha = 1, \quad t \ge 28: \; \alpha = \frac{2}{3}",
             r"E_{cmt} = 22 \beta_{cc}^{0.3} \left( \frac{f_{ck} + 8}{10} \right)^{0.3} \text{ GPa}",
             r"t_w = \frac{28}{\left[ 1 - \frac{1}{s} \ln \frac{f_w}{f_{ck} + 8} \right]^2}",
+        ],
+    },
+    "mechanical/R-1011": {
+        "group": "concrete-material",
+        "slug": "r-1011-lightweight-concrete-values",
+        "featured_case": "R-1011-V1",
+        "guidance": (
+            "Use this to turn the class and the density of lightweight concrete into the values that a design "
+            "to EN 1992 needs. With a section it also gives the shear strength without links."
+        ),
+        "formulas_latex": [
+            r"\eta_1 = 0.40 + 0.60\,\frac{\rho}{2200}",
+            r"\eta_E = \left(\frac{\rho_d}{2200}\right)^2",
+            r"f_{lctm} = \eta_1 f_{ctm}, \quad f_{lctd} = \frac{0.7\,\alpha_{lct} f_{lctm}}{\gamma_c}, \quad f_{lcd} = \frac{\alpha_{lcc} f_{lck}}{\gamma_c}",
+            r"E_{lcm} = \eta_E \cdot 22\left(\frac{f_{lck} + 8}{10}\right)^{0.3} \text{ GPa}",
+            r"\varepsilon_{lc1} = \frac{k f_{lcm}}{E_{lcm}}, \quad k = 1.1 \text{ with sand}, \; 1.0 \text{ without}",
+            r"\varepsilon_{lcu2} = 3.5\,\eta_1 \text{ up to LC50, less above}",
+            r"k_{cr} = \eta_E \eta_2, \quad \eta_2 = 1.3, \; \eta_3 = 1.5 \text{ up to LC16, then } 1.0 \text{ and } 1.2",
+            r"V_{lRd,c} = \frac{0.15}{\gamma_c}\,\eta_1 k\,(100 \rho_l f_{lck})^{1/3} b_w d \ge \eta_1 \cdot 0.028\, k^{1.5}\sqrt{f_{lck}}\; b_w d",
+            r"k = 1 + \sqrt{\frac{200}{d}} \le 2, \quad \rho_l = \frac{A_{sl}}{b_w d} \le 0.02",
+            r"V_{l,max} = 0.5\, b_w d\, \nu_1 f_{lcd}, \quad \nu_1 = 0.5\left(1 - \frac{f_{lck}}{250}\right)",
         ],
     },
     "mechanical/R-1012": {
@@ -995,6 +1069,24 @@ CONCRETES = {
             r"\eta = \frac{V}{V_u}",
         ],
     },
+    "mechanical/R-2104": {
+        "group": "concrete-shear",
+        "slug": "r-2104-haunched-beam-shear",
+        "featured_case": "R-2104-V1",
+        "guidance": (
+            "Use this for a cantilever or a beam with a haunch where the tension side slopes and the beam "
+            "gets deeper towards the larger moment. Check the place where the depth changes with "
+            "level_capacity."
+        ),
+        "formulas_latex": [
+            r"V \le V_u = V_c + V_s + V_{sp} \le V_{max}",
+            r"V_c = \alpha_{cv} f_t b h_0, \quad \alpha_{cv} = 0.7 \text{ or } \frac{1.75}{\lambda + 1} \text{ for point loads}",
+            r"V_s = f_{yv}\,\frac{A_{sv}}{s}\,h_0, \quad A_{sv} = \frac{n \pi d_v^2}{4}",
+            r"V_{sp} = \frac{M - 0.8 V_s\, c/2}{z + c\tan\beta}\,\tan\beta \le f_y A_s \sin\beta",
+            r"z = 0.9 h_0, \quad c = h_0",
+            r"V_{max} = 0.25 \beta_c f_c b h_0 \text{ up to } \frac{h_0}{b} = 4, \; 0.20 \text{ from } 6 \text{ on}",
+        ],
+    },
     "mechanical/R-2105": {
         "group": "concrete-shear",
         "slug": "r-2105-top-bar-cut-off",
@@ -1168,6 +1260,27 @@ CONCRETES = {
             r"A_b = A_s + k_e A_{stl}, \quad A_t = A'_s + k_e A_{stl}, \quad k_e = \frac{b_{cor} + h_{cor} / (m - 1)}{u_{cor}}",
             r"A_m = \frac{2 h_{cor}}{(m - 1) u_{cor}} A_{stl}, \text{ levels at most } 200 \text{ mm and } b \text{ apart}",
             r"\text{flanges: torsion alone as in R-2202}",
+        ],
+    },
+    "mechanical/R-2206": {
+        "group": "concrete-torsion",
+        "slug": "r-2206-column-shear-torsion",
+        "featured_case": "R-2206-V1",
+        "guidance": (
+            "Use this for a frame column that is twisted while it carries an axial force and shear, for "
+            "example an edge column that holds a beam beside its axis. It gives ties and extra bars."
+        ),
+        "formulas_latex": [
+            r"\beta_t = \frac{1.5}{1 + 0.2(\lambda + 1)\dfrac{V W_t}{T b h_0}}, \quad 0.5 \le \beta_t \le 1",
+            r"V_c = (1.5 - \beta_t)\left(\frac{1.75}{\lambda + 1} f_t b h_0 + 0.07 N\right) \text{ in compression}",
+            r"T_c = \beta_t\left(0.35 f_t + 0.07\,\frac{N}{A}\right) W_t, \quad N \le 0.3 f_c A",
+            r"-0.2 N \text{ in place of } 0.07 N \text{ in tension}, \quad V_c \ge 0, \; T_c \ge 0",
+            r"a_{sv} = \frac{V - V_c}{f_{yv} h_0}, \quad a_{sv} \ge 0.36\,\frac{f_t b}{f_{yv}} \text{ in tension}",
+            r"a_{st1} = \frac{T - T_c}{1.2\sqrt{\zeta}\, f_{yv} A_{cor}}, \quad A_{stl} = \frac{\zeta f_{yv} a_{st1} u_{cor}}{f_y}",
+            r"a_1 = \frac{a_{sv}}{n} + a_{st1}, \quad s = \frac{\pi d_v^2}{4 a_1}",
+            r"T_0 = \left(0.175 f_t + 0.035\,\frac{N}{A}\right) W_t, \quad \left(0.175 f_t - 0.1\,\frac{N}{A}\right) W_t \text{ in tension}",
+            r"T \le T_0: \text{ torsion left out, } V_c \text{ without } (1.5 - \beta_t)",
+            r"W_t = \frac{b^2}{6}(3h - b), \quad \eta = \frac{V/(b h_0) + T/(0.8 W_t)}{0.25 \beta_c f_c}",
         ],
     },
     "mechanical/R-2301": {
@@ -1961,6 +2074,22 @@ CONCRETES = {
             r"s_o = \min \left( 2 \min(s, s_{max}), \frac{n \pi d_v^2}{4 \rho_{svm} b} \right)",
             r"s_{bm} = \max(200 \text{ mm}, 20 d_v), \quad 250 \text{ mm for grades two and three}, \quad 300 \text{ mm at most}",
             r"A_t = \max \left( 2 \text{ bars of } 14 \text{ mm}, \frac{\max(A_s, A'_s)}{4} \right) \text{ for grades one and two}, \quad 2 \text{ bars of } 12 \text{ mm for three and four}",
+        ],
+    },
+    "mechanical/R-2804": {
+        "group": "concrete-seismic",
+        "slug": "r-2804-special-grade-beam",
+        "featured_case": "R-2804-V1",
+        "guidance": (
+            "Use this for frame beams of very tall buildings where JGJ 3 asks for the special seismic grade. "
+            "It raises the shear force and the stirrups of grade one."
+        ),
+        "formulas_latex": [
+            r"V_b = \eta_{vb}\,\frac{M_s}{l_n} + V_{Gb}, \quad \eta_{vb} = 1.2 \cdot 1.3 = 1.56",
+            r"V_{ua} = 1.1\,\frac{M_{ua}}{l_n} + V_{Gb} \text{ too, if strict; the larger counts}",
+            r"\rho_{min} = 1.1 \cdot 0.30\,\frac{f_t}{f_{yv}}",
+            r"s_{max} = \min\left(\frac{h}{4},\; 6d,\; 100 \text{ mm},\; \frac{n \pi d_v^2}{4 \rho_{min} b}\right)",
+            r"l_d = \max(2h,\; 500 \text{ mm}), \quad d_{min} = 10 \text{ mm}, \; 12 \text{ mm for } \rho > 2\,\%",
         ],
     },
     "mechanical/R-2805": {
@@ -3289,6 +3418,23 @@ CONCRETES = {
             r"\text{with an earthquake } \gamma_{RE} N \text{ and } \gamma_{RE} M \text{ in place of } N \text{ and } M",
         ],
     },
+    "mechanical/R-4113": {
+        "group": "concrete-columns",
+        "slug": "r-4113-two-way-eccentric-tension",
+        "featured_case": "R-4113-V1",
+        "guidance": (
+            "Use this for a tie or a hanger that is pulled and bent in both directions at once, with the same "
+            "bars at opposite faces."
+        ),
+        "formulas_latex": [
+            r"N \le N_u = \frac{1}{\dfrac{1}{N_{u0}} + \dfrac{e_0}{M_u}}",
+            r"\frac{e_0}{M_u} = \sqrt{\left(\frac{e_x}{M_{ux}}\right)^2 + \left(\frac{e_y}{M_{uy}}\right)^2}, \quad e_x = \frac{M_x}{N}, \; e_y = \frac{M_y}{N}",
+            r"N_{u0} = f_y A_t, \quad A_t = 4A_c + 2A_x + 2A_y",
+            r"M_{ux} = f_y (2A_c + A_x)(h - 2a_s)",
+            r"M_{uy} = f_y (2A_c + A_y)(b - 2a_s)",
+            r"\eta = k_s = \frac{N}{N_u}",
+        ],
+    },
     "mechanical/R-4114": {
         "group": "concrete-columns",
         "slug": "r-4114-i-section-crack-width",
@@ -3477,6 +3623,42 @@ CONCRETES = {
             r"V_{c1} = \max (V_c, \; V_{min}), \quad k_V = \frac{V_{c1}}{V_c}",
             r"b_{min} = 450 \text{ mm}, \quad h_{min} = \max \left( \frac{L_b}{12}, \; 450 \text{ mm} \right)",
             r"s_{max} = \min (100 \text{ mm}, \; 6 d), \quad \rho_v = 1.5 \, \%",
+        ],
+    },
+    "mechanical/R-4308": {
+        "group": "concrete-seismic",
+        "slug": "r-4308-special-grade-column",
+        "featured_case": "R-4308-V1",
+        "guidance": (
+            "Use this for columns of very tall buildings, or of high buildings with walls that end on "
+            "columns, where JGJ 3 asks for the special seismic grade."
+        ),
+        "formulas_latex": [
+            r"M_c = k\, \eta_c M_b k_c, \quad \eta_c = 1.2 \cdot 1.4 = 1.68 \text{ at a joint}",
+            r"M_c = k \cdot 1.8\, M_0 \text{ at a transfer end}",
+            r"V_c = k\, \eta_{vc}\,\frac{M_s}{H_n}, \quad \eta_{vc} = 1.68, \quad k = 1.1 \text{ for corner columns}",
+            r"N = N_G + 1.8 N_E \text{ for transfer columns}",
+            r"\lambda_v = \lambda_{v,table} + 0.02, \quad +\,0.03 \text{ for transfer columns}",
+            r"\rho_v = \lambda_v\,\frac{f_c}{f_{yv}} \ge 0.8\,\%, \quad \ge 1.6\,\% \text{ for transfer columns}",
+            r"\rho_{min} = 1.4\,\%, \; 1.6\,\% \text{ for corner and transfer columns}, \quad A_{min} = \rho_{min} A",
+        ],
+    },
+    "mechanical/R-4309": {
+        "group": "concrete-seismic",
+        "slug": "r-4309-high-strength-frame",
+        "featured_case": "R-4309-V1",
+        "guidance": (
+            "Use this to see all extra rules at once when the concrete of a frame in an earthquake zone is "
+            "stronger than C50."
+        ),
+        "formulas_latex": [
+            r"\beta_c = 1.0 \text{ at C50 to } 0.8 \text{ at C80}",
+            r"\Delta\mu = 0 \text{ up to C60}, \; 0.05 \text{ for C65, C70}, \; 0.10 \text{ for C75, C80}",
+            r"\Delta\lambda = 0.02 \text{ for } \mu_N \le 0.6, \text{ else } 0.03, \quad \Delta\rho = 0.1\,\% \text{ above C60}",
+            r"\rho_v = \lambda_v\,\frac{f_c}{f_{yv}}, \text{ at least } 0.8,\; 0.6,\; 0.4,\; 0.4\,\%",
+            r"\rho_{max} = 3\,\% \text{ for HRB335}, \; 2.6\,\% \text{ for HRB400}",
+            r"d_{min} = 12,\; 10,\; 10,\; 8 \text{ mm for grades one to four}",
+            r"\tau_{max} = \frac{0.20 \beta_c f_c}{\gamma_{RE}}, \quad \gamma_{RE} = 0.85",
         ],
     },
     "mechanical/R-4402": {
@@ -4081,6 +4263,22 @@ CONCRETES = {
             r"n = \frac{N}{f_c t}",
         ],
     },
+    "mechanical/R-5009": {
+        "group": "concrete-walls",
+        "slug": "r-5009-low-building-wall",
+        "featured_case": "R-5009-V1",
+        "guidance": (
+            "Use this for the concrete walls of a house or another low building. It shows how thin the wall "
+            "may be and how few bars are enough."
+        ),
+        "formulas_latex": [
+            r"H \le 10 \text{ m, at most 3 storeys}: \; b_{min} = 120 \text{ mm}, \; \rho_{min} = 0.15\,\%",
+            r"a_{min} = \rho_{min} b_w",
+            r"s_{max} = \min\left(\frac{n \pi d^2}{4 a_{min}},\; 300 \text{ mm}\right)",
+            r"a_s = \frac{n \pi d^2}{4 s_1}, \quad \rho = \frac{a_s}{b_w}, \quad \eta = \frac{s_1}{s_{max}}",
+            r"a_2 = 0.0020\, b_w, \quad m = 2 \cdot 7850\, a_s",
+        ],
+    },
     "mechanical/R-5101": {
         "group": "concrete-walls",
         "slug": "r-5101-wall-bottom-zone",
@@ -4195,6 +4393,24 @@ CONCRETES = {
             r"\eta_N = \frac{\mu_N}{\mu_{lim}}",
             r"k_m = 1 \text{ for } p_M \ge 30 \, \%",
             r"H_{max} = 100, \; 80, \; 60 \text{ m for intensity 7, 8 (0.20 g), 8 (0.30 g)}",
+        ],
+    },
+    "mechanical/R-5108": {
+        "group": "concrete-walls",
+        "slug": "r-5108-special-grade-wall",
+        "featured_case": "R-5108-V1",
+        "guidance": (
+            "Use this for walls and tubes of very tall buildings where JGJ 3 asks for the special seismic "
+            "grade. It raises forces and least bars above those of grade one."
+        ),
+        "formulas_latex": [
+            r"M = 1.1 M_w, \quad V = 1.9 V_w \text{ in the bottom zone}",
+            r"M = 1.3 M_w, \quad V = 1.4 V_w \text{ above it}",
+            r"V_{max} = \frac{k_s \beta_c f_c b_w h_{w0}}{\gamma_{RE}}, \quad k_s = 0.20 \text{ for } \lambda > 2.5, \text{ else } 0.15",
+            r"\rho_{min} = 0.40\,\% \text{ in the bottom zone}, \; 0.35\,\% \text{ above}, \quad a_{min} = \rho_{min} b_w",
+            r"s_{max} = \min\left(\frac{n \pi d^2}{4 a_{min}},\; 300 \text{ mm}\right)",
+            r"A_e = 1.4\,\% \cdot A_c \text{ in a confined end, at least 8 bars of 16 mm}, \; 1.2\,\% \text{ in other ends}",
+            r"\lambda_v = 1.2 \cdot 0.12, \; 1.2 \cdot 0.20 \text{ for } \mu_N > 0.3, \quad \rho_v = \frac{\lambda_v f_c}{f_{yv}}",
         ],
     },
     "mechanical/R-5201": {
@@ -7374,6 +7590,7 @@ CONCRETE_SYMBOLS = {
     "E_ef": r"E_{ef}",
     "E_eff": r"E_{eff}",
     "E_eq": r"E_{eq}",
+    "E_lcm": r"E_{lcm}",
     "E_lim": r"E_{lim}",
     "E_max": r"E_{max}",
     "E_sp": r"E_{sp}",
@@ -7549,6 +7766,7 @@ CONCRETE_SYMBOLS = {
     "M_tua": r"M_{tua}",
     "M_u0": r"M_{u0}",
     "M_uR": r"M_{uR}",
+    "M_ua": r"M_{ua}",
     "M_ud": r"M_{ud}",
     "M_ue": r"M_{ue}",
     "M_ux": r"M_{ux}",
@@ -7578,6 +7796,7 @@ CONCRETE_SYMBOLS = {
     "N_s1": r"N_{s1}",
     "N_s2": r"N_{s2}",
     "N_sw": r"N_{sw}",
+    "N_u0": r"N_{u0}",
     "N_uc": r"N_{uc}",
     "N_θ": r"N_{\theta}",
     "P_bx": r"P_{bx}",
@@ -7650,6 +7869,7 @@ CONCRETE_SYMBOLS = {
     "V_f1": r"V_{f1}",
     "V_fil": r"V_{fil}",
     "V_fmax": r"V_{fmax}",
+    "V_lRd,c": r"V_{lRd,c}",
     "V_lim": r"V_{lim}",
     "V_max": r"V_{max}",
     "V_max1": r"V_{max1}",
@@ -7666,6 +7886,7 @@ CONCRETE_SYMBOLS = {
     "V_sv": r"V_{sv}",
     "V_u0": r"V_{u0}",
     "V_uE": r"V_{uE}",
+    "V_ua": r"V_{ua}",
     "V_ui": r"V_{ui}",
     "V_uo": r"V_{uo}",
     "V_ux": r"V_{ux}",
@@ -7699,6 +7920,7 @@ CONCRETE_SYMBOLS = {
     "a_sh": r"a_{sh}",
     "a_sm": r"a_{sm}",
     "a_st": r"a_{st}",
+    "a_st1": r"a_{st1}",
     "a_su": r"a_{su}",
     "a_sv": r"a_{sv}",
     "a_sw": r"a_{sw}",
@@ -7784,6 +8006,10 @@ CONCRETE_SYMBOLS = {
     "f_fv": r"f_{fv}",
     "f_int": r"f_{int}",
     "f_j1": r"f_{j1}",
+    "f_lcd": r"f_{lcd}",
+    "f_lcm": r"f_{lcm}",
+    "f_lctd": r"f_{lctd}",
+    "f_lctm": r"f_{lctm}",
     "f_lim": r"f_{lim}",
     "f_m1": r"f_{m1}",
     "f_min": r"f_{min}",
@@ -7808,6 +8034,7 @@ CONCRETE_SYMBOLS = {
     "f_sp": r"f_{sp}",
     "f_spk": r"f_{spk}",
     "f_spθ": r"f_{sp\theta}",
+    "f_st,r": r"f_{st,r}",
     "f_syθ": r"f_{sy\theta}",
     "f_t0": r"f_{t0}",
     "f_tf": r"f_{tf}",
@@ -7846,6 +8073,7 @@ CONCRETE_SYMBOLS = {
     "k_Ww": r"k_{Ww}",
     "k_cM": r"k_{cM}",
     "k_cm": r"k_{cm}",
+    "k_cr": r"k_{cr}",
     "k_cs": r"k_{cs}",
     "k_ct": r"k_{ct}",
     "k_ec": r"k_{ec}",
@@ -7944,6 +8172,7 @@ CONCRETE_SYMBOLS = {
     "s_2m": r"s_{2m}",
     "s_Tmax": r"s_{Tmax}",
     "s_bm": r"s_{bm}",
+    "s_cr": r"s_{cr}",
     "s_cu": r"s_{cu}",
     "s_end": r"s_{end}",
     "s_max": r"s_{max}",
@@ -7951,6 +8180,7 @@ CONCRETE_SYMBOLS = {
     "s_rm": r"s_{rm}",
     "s_sp": r"s_{sp}",
     "s_tm": r"s_{tm}",
+    "s_un": r"s_{un}",
     "t_0c": r"t_{0c}",
     "t_cr": r"t_{cr}",
     "t_ef": r"t_{ef}",
@@ -7987,6 +8217,9 @@ CONCRETE_SYMBOLS = {
     "z_max": r"z_{max}",
     "Δ": r"\Delta",
     "Δ Q": r"\Delta  Q",
+    "Δ λ": r"\Delta  \lambda",
+    "Δ μ": r"\Delta  \mu",
+    "Δ ρ": r"\Delta  \rho",
     "ΔF_d": r"\Delta F_d",
     "ΔF_td": r"\Delta F_{td}",
     "ΔH": r"\Delta H",
@@ -8075,6 +8308,8 @@ CONCRETE_SYMBOLS = {
     "α_g": r"\alpha_g",
     "α_h": r"\alpha_h",
     "α_l": r"\alpha_l",
+    "α_lcc": r"\alpha_{lcc}",
+    "α_lct": r"\alpha_{lct}",
     "α_m": r"\alpha_m",
     "α_min": r"\alpha_{min}",
     "α_n": r"\alpha_n",
@@ -8151,6 +8386,8 @@ CONCRETE_SYMBOLS = {
     "δ_s": r"\delta_s",
     "ε": r"\varepsilon",
     "ε_0": r"\varepsilon_0",
+    "ε_a": r"\varepsilon_a",
+    "ε_b": r"\varepsilon_b",
     "ε_c": r"\varepsilon_c",
     "ε_c1": r"\varepsilon_{c1}",
     "ε_c2": r"\varepsilon_{c2}",
@@ -8174,6 +8411,9 @@ CONCRETE_SYMBOLS = {
     "ε_free": r"\varepsilon_{free}",
     "ε_inf": r"\varepsilon_{inf}",
     "ε_l": r"\varepsilon_l",
+    "ε_lc1": r"\varepsilon_{lc1}",
+    "ε_lc2": r"\varepsilon_{lc2}",
+    "ε_lcu2": r"\varepsilon_{lcu2}",
     "ε_m": r"\varepsilon_m",
     "ε_p": r"\varepsilon_p",
     "ε_pθ": r"\varepsilon_{p\theta}",
@@ -8186,6 +8426,8 @@ CONCRETE_SYMBOLS = {
     "ε_sθ": r"\varepsilon_{s\theta}",
     "ε_t": r"\varepsilon_t",
     "ε_tr": r"\varepsilon_{tr}",
+    "ε_u": r"\varepsilon_u",
+    "ε_uy": r"\varepsilon_{uy}",
     "ε_y": r"\varepsilon_y",
     "ε_Δ": r"\varepsilon_{\Delta}",
     "ζ": r"\zeta",
@@ -8206,6 +8448,7 @@ CONCRETE_SYMBOLS = {
     "η_A": r"\eta_A",
     "η_C": r"\eta_C",
     "η_Cl": r"\eta_{Cl}",
+    "η_E": r"\eta_E",
     "η_M": r"\eta_M",
     "η_N": r"\eta_N",
     "η_P": r"\eta_P",
@@ -8236,6 +8479,7 @@ CONCRETE_SYMBOLS = {
     "η_u": r"\eta_u",
     "η_v": r"\eta_v",
     "η_vb": r"\eta_{vb}",
+    "η_vc": r"\eta_{vc}",
     "η_w": r"\eta_w",
     "η_x": r"\eta_x",
     "η_y": r"\eta_y",
@@ -8322,6 +8566,7 @@ CONCRETE_SYMBOLS = {
     "ρ_a": r"\rho_a",
     "ρ_b": r"\rho_b",
     "ρ_c": r"\rho_c",
+    "ρ_d": r"\rho_d",
     "ρ_e": r"\rho_e",
     "ρ_f": r"\rho_f",
     "ρ_g": r"\rho_g",
@@ -8470,11 +8715,14 @@ CONCRETE_SYMBOLS = {
     "τ_bd": r"\tau_{bd}",
     "τ_c": r"\tau_c",
     "τ_cmax": r"\tau_{cmax}",
+    "τ_cr": r"\tau_{cr}",
     "τ_cw": r"\tau_{cw}",
     "τ_e": r"\tau_e",
     "τ_j": r"\tau_j",
     "τ_max": r"\tau_{max}",
+    "τ_r": r"\tau_r",
     "τ_u": r"\tau_u",
+    "τ_un": r"\tau_{un}",
     "τ_v": r"\tau_v",
     "τ_ve": r"\tau_{ve}",
     "τ_vw": r"\tau_{vw}",

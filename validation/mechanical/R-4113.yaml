@@ -1,0 +1,417 @@
+calculation: mechanical/R-4113
+cases:
+- id: R-4113-V1
+  title: Pull with both moments
+  kind: hand_calculation
+  source: Pull from a root search on the interaction formula. GB/T 50010-2010 (2024 edition), 6.2.25.
+  inputs:
+    steel: HRB400
+    force:
+      value: 500.0
+      unit: kN
+    moment_x:
+      value: 60.0
+      unit: kN*m
+    moment_y:
+      value: 40.0
+      unit: kN*m
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    bar_distance:
+      value: 45.0
+      unit: mm
+    corner_area:
+      value: 380.0
+      unit: mm**2
+    face_bars_x:
+      value: 628.0
+      unit: mm**2
+    face_bars_y:
+      value: 314.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 85.2028929
+        unit: percent
+        rel_tol: 1.0e-06
+      capacity:
+        value: 586.834535
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_strength:
+        value: 1225.44
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_strength_x:
+        value: 204.8688
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_strength_y:
+        value: 119.8584
+        unit: kN*m
+        rel_tol: 1.0e-06
+      eccentricity_x:
+        value: 120.0
+        unit: mm
+        rel_tol: 1.0e-06
+      eccentricity_y:
+        value: 80.0
+        unit: mm
+        rel_tol: 1.0e-06
+      total_steel:
+        value: 3404.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_factor:
+        value: 0.852028929
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-4113-V2
+  title: One moment only
+  kind: hand_calculation
+  source: Pull from a root search on the interaction formula. GB/T 50010-2010 (2024 edition), 6.2.25.
+  inputs:
+    steel: HRB400
+    force:
+      value: 400.0
+      unit: kN
+    moment_x:
+      value: 80.0
+      unit: kN*m
+    moment_y:
+      value: 0.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    bar_distance:
+      value: 45.0
+      unit: mm
+    corner_area:
+      value: 314.0
+      unit: mm**2
+    face_bars_x:
+      value: 628.0
+      unit: mm**2
+    face_bars_y:
+      value: 0.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 78.9239971
+        unit: percent
+        rel_tol: 1.0e-06
+      capacity:
+        value: 506.816703
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_strength:
+        value: 904.32
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_strength_x:
+        value: 230.6016
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_strength_y:
+        value: 47.4768
+        unit: kN*m
+        rel_tol: 1.0e-06
+      eccentricity_x:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      eccentricity_y:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      total_steel:
+        value: 2512.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_factor:
+        value: 0.789239971
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-4113-V3
+  title: HRB500, too weak
+  kind: hand_calculation
+  source: Pull from a root search on the interaction formula. GB/T 50010-2010 (2024 edition), 6.2.25.
+  inputs:
+    steel: HRB500
+    force:
+      value: 1500.0
+      unit: kN
+    moment_x:
+      value: 150.0
+      unit: kN*m
+    moment_y:
+      value: 90.0
+      unit: kN*m
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    bar_distance:
+      value: 45.0
+      unit: mm
+    corner_area:
+      value: 490.0
+      unit: mm**2
+    face_bars_x:
+      value: 490.0
+      unit: mm**2
+    face_bars_y:
+      value: 490.0
+      unit: mm**2
+  expect:
+    warnings:
+    - too_weak
+    results:
+      utilization:
+        value: 161.005618
+        unit: percent
+        rel_tol: 1.0e-06
+      capacity:
+        value: 931.644508
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_strength:
+        value: 1705.2
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_strength_x:
+        value: 262.1745
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_strength_y:
+        value: 198.2295
+        unit: kN*m
+        rel_tol: 1.0e-06
+      eccentricity_x:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      eccentricity_y:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-06
+      total_steel:
+        value: 3920.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_factor:
+        value: 1.61005618
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-4113-B1
+  title: Pull through the centre
+  kind: boundary
+  source: Pull from a root search on the interaction formula. GB/T 50010-2010 (2024 edition), 6.2.25.
+  inputs:
+    steel: HRB400
+    force:
+      value: 900.0
+      unit: kN
+    moment_x:
+      value: 0.0
+      unit: kN*m
+    moment_y:
+      value: 0.0
+      unit: kN*m
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 400.0
+      unit: mm
+    bar_distance:
+      value: 40.0
+      unit: mm
+    corner_area:
+      value: 314.0
+      unit: mm**2
+    face_bars_x:
+      value: 314.0
+      unit: mm**2
+    face_bars_y:
+      value: 314.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 99.522293
+        unit: percent
+        rel_tol: 1.0e-06
+      capacity:
+        value: 904.32
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_strength:
+        value: 904.32
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_strength_x:
+        value: 108.5184
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_strength_y:
+        value: 108.5184
+        unit: kN*m
+        rel_tol: 1.0e-06
+      eccentricity_x:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      eccentricity_y:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      total_steel:
+        value: 2512.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_factor:
+        value: 0.99522293
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-4113-B2
+  title: Pull equal to the strength
+  kind: boundary
+  source: Pull from a root search on the interaction formula. GB/T 50010-2010 (2024 edition), 6.2.25.
+  inputs:
+    steel: HRB400
+    force:
+      value: 904.32
+      unit: kN
+    moment_x:
+      value: 0.0
+      unit: kN*m
+    moment_y:
+      value: 0.0
+      unit: kN*m
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 400.0
+      unit: mm
+    bar_distance:
+      value: 40.0
+      unit: mm
+    corner_area:
+      value: 314.0
+      unit: mm**2
+    face_bars_x:
+      value: 314.0
+      unit: mm**2
+    face_bars_y:
+      value: 314.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      capacity:
+        value: 904.32
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_strength:
+        value: 904.32
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_strength_x:
+        value: 108.5184
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_strength_y:
+        value: 108.5184
+        unit: kN*m
+        rel_tol: 1.0e-06
+      eccentricity_x:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      eccentricity_y:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      total_steel:
+        value: 2512.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-4113-R1
+  title: Bars beyond the middle
+  kind: reject
+  source: No lever arm is left.
+  inputs:
+    steel: HRB400
+    force:
+      value: 500.0
+      unit: kN
+    moment_x: &id001
+      value: 60.0
+      unit: kN*m
+    moment_y: &id002
+      value: 40.0
+      unit: kN*m
+    width: &id003
+      value: 400.0
+      unit: mm
+    height: &id004
+      value: 500.0
+      unit: mm
+    bar_distance:
+      value: 200.0
+      unit: mm
+    corner_area: &id005
+      value: 380.0
+      unit: mm**2
+    face_bars_x: &id006
+      value: 628.0
+      unit: mm**2
+    face_bars_y: &id007
+      value: 314.0
+      unit: mm**2
+  expect_error: invalid_value
+- id: R-4113-R2
+  title: No pull
+  kind: reject
+  source: The rule is for tension.
+  inputs:
+    steel: HRB400
+    force:
+      value: 0.0
+      unit: kN
+    moment_x: *id001
+    moment_y: *id002
+    width: *id003
+    height: *id004
+    bar_distance:
+      value: 45.0
+      unit: mm
+    corner_area: *id005
+    face_bars_x: *id006
+    face_bars_y: *id007
+  expect_error: out_of_scope
