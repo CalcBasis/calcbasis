@@ -1,0 +1,431 @@
+calculation: mechanical/R-1503
+cases:
+- id: R-1503-V1
+  title: Office building
+  kind: hand_calculation
+  source: 'EN 1992-1-1, 9.10.2, (9.15) and (9.16): 80 kN, 150 kN, 120 kN.'
+  inputs:
+    end_span:
+      value: 8.0
+      unit: m
+    left_span:
+      value: 7.0
+      unit: m
+    right_span:
+      value: 8.0
+      unit: m
+    facade_length:
+      value: 6.0
+      unit: m
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    storeys: 4
+  expect:
+    no_warnings: true
+    results:
+      edge_force:
+        value: 80.0
+        unit: kN
+        rel_tol: 1.0e-06
+      edge_steel:
+        value: 160.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      floor_force:
+        value: 20.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      floor_steel:
+        value: 40.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      line_force:
+        value: 150.0
+        unit: kN
+        rel_tol: 1.0e-06
+      line_steel:
+        value: 300.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      column_force:
+        value: 120.0
+        unit: kN
+        rel_tol: 1.0e-06
+      column_steel:
+        value: 240.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      wall_force:
+        value: 20.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: R-1503-V2
+  title: Tall panel building with vertical ties
+  kind: hand_calculation
+  source: 'EN 1992-1-1, 9.10.2, 9.10.2.5: the load of one floor.'
+  inputs:
+    end_span:
+      value: 9.0
+      unit: m
+    left_span:
+      value: 6.0
+      unit: m
+    right_span:
+      value: 6.0
+      unit: m
+    facade_length:
+      value: 3.0
+      unit: m
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    storeys: 10
+    floor_load:
+      value: 8.0
+      unit: kN/m**2
+    loaded_area:
+      value: 18.0
+      unit: m**2
+  expect:
+    no_warnings: true
+    results:
+      edge_force:
+        value: 90.0
+        unit: kN
+        rel_tol: 1.0e-06
+      edge_steel:
+        value: 180.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      floor_force:
+        value: 20.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      floor_steel:
+        value: 40.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      line_force:
+        value: 120.0
+        unit: kN
+        rel_tol: 1.0e-06
+      line_steel:
+        value: 240.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      column_force:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-06
+      column_steel:
+        value: 120.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      wall_force:
+        value: 20.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      vertical_force:
+        value: 144.0
+        unit: kN
+        rel_tol: 1.0e-06
+      vertical_steel:
+        value: 288.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-1503-V3
+  title: Bars of 400 MPa
+  kind: hand_calculation
+  source: EN 1992-1-1, 9.10.2, with F/f_yk.
+  inputs:
+    end_span:
+      value: 12.0
+      unit: m
+    left_span:
+      value: 9.0
+      unit: m
+    right_span:
+      value: 10.0
+      unit: m
+    facade_length:
+      value: 5.0
+      unit: m
+    yield_strength:
+      value: 400.0
+      unit: MPa
+    storeys: 3
+  expect:
+    no_warnings: true
+    results:
+      edge_force:
+        value: 120.0
+        unit: kN
+        rel_tol: 1.0e-06
+      edge_steel:
+        value: 300.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      floor_force:
+        value: 20.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      floor_steel:
+        value: 50.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      line_force:
+        value: 190.0
+        unit: kN
+        rel_tol: 1.0e-06
+      line_steel:
+        value: 475.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      column_force:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-06
+      column_steel:
+        value: 250.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      wall_force:
+        value: 20.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: R-1503-B1
+  title: Short spans
+  kind: boundary
+  source: EN 1992-1-1, 9.10.2, both forces are at least 70 kN.
+  inputs:
+    end_span:
+      value: 5.0
+      unit: m
+    left_span:
+      value: 3.0
+      unit: m
+    right_span:
+      value: 3.5
+      unit: m
+    facade_length:
+      value: 4.0
+      unit: m
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    storeys: 3
+  expect:
+    no_warnings: true
+    results:
+      edge_force:
+        value: 70.0
+        unit: kN
+        rel_tol: 1.0e-06
+      edge_steel:
+        value: 140.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      floor_force:
+        value: 20.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      floor_steel:
+        value: 40.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      line_force:
+        value: 70.0
+        unit: kN
+        rel_tol: 1.0e-06
+      line_steel:
+        value: 140.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      column_force:
+        value: 80.0
+        unit: kN
+        rel_tol: 1.0e-06
+      column_steel:
+        value: 160.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      wall_force:
+        value: 20.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: R-1503-B2
+  title: Long facade
+  kind: boundary
+  source: 'EN 1992-1-1, 9.10.2, 9.10.2.4: at most 150 kN for a column.'
+  inputs:
+    end_span:
+      value: 8.0
+      unit: m
+    left_span:
+      value: 7.0
+      unit: m
+    right_span:
+      value: 8.0
+      unit: m
+    facade_length:
+      value: 9.0
+      unit: m
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    storeys: 4
+  expect:
+    no_warnings: true
+    results:
+      edge_force:
+        value: 80.0
+        unit: kN
+        rel_tol: 1.0e-06
+      edge_steel:
+        value: 160.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      floor_force:
+        value: 20.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      floor_steel:
+        value: 40.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      line_force:
+        value: 150.0
+        unit: kN
+        rel_tol: 1.0e-06
+      line_steel:
+        value: 300.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      column_force:
+        value: 150.0
+        unit: kN
+        rel_tol: 1.0e-06
+      column_steel:
+        value: 300.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      wall_force:
+        value: 20.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: R-1503-B3
+  title: Five storeys without vertical ties
+  kind: boundary
+  source: EN 1992-1-1, 9.10.2, 9.10.2.5 (1).
+  inputs:
+    end_span:
+      value: 8.0
+      unit: m
+    left_span:
+      value: 7.0
+      unit: m
+    right_span:
+      value: 8.0
+      unit: m
+    facade_length:
+      value: 6.0
+      unit: m
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    storeys: 5
+  expect:
+    warnings:
+    - vertical_ties_missing
+    results:
+      edge_force:
+        value: 80.0
+        unit: kN
+        rel_tol: 1.0e-06
+      edge_steel:
+        value: 160.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      floor_force:
+        value: 20.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      floor_steel:
+        value: 40.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      line_force:
+        value: 150.0
+        unit: kN
+        rel_tol: 1.0e-06
+      line_steel:
+        value: 300.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      column_force:
+        value: 120.0
+        unit: kN
+        rel_tol: 1.0e-06
+      column_steel:
+        value: 240.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      wall_force:
+        value: 20.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: R-1503-R1
+  title: Load without its area
+  kind: reject
+  source: Both belong together.
+  inputs:
+    end_span: &id001
+      value: 8.0
+      unit: m
+    left_span: &id002
+      value: 7.0
+      unit: m
+    right_span: &id003
+      value: 8.0
+      unit: m
+    facade_length: &id004
+      value: 6.0
+      unit: m
+    yield_strength: &id005
+      value: 500.0
+      unit: MPa
+    storeys: 4
+    floor_load:
+      value: 8.0
+      unit: kN/m**2
+  expect_error: missing_input
+- id: R-1503-R2
+  title: Bars too weak
+  kind: reject
+  source: EN 1992-1-1 covers 400 to 600 MPa.
+  inputs:
+    end_span: *id001
+    left_span: *id002
+    right_span: *id003
+    facade_length: *id004
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    storeys: 4
+  expect_error: out_of_scope
+- id: R-1503-R3
+  title: Area without its load
+  kind: reject
+  source: Both belong together.
+  inputs:
+    end_span: *id001
+    left_span: *id002
+    right_span: *id003
+    facade_length: *id004
+    yield_strength: *id005
+    storeys: 4
+    loaded_area:
+      value: 20.0
+      unit: m**2
+  expect_error: missing_input

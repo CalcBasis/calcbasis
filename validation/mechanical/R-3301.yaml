@@ -1,0 +1,575 @@
+calculation: mechanical/R-3301
+cases:
+- id: R-3301-V1
+  title: Inner column of 500 mm
+  kind: hand_calculation
+  source: GB/T 50010, 6.5.1, perimeter added up as a polygon.
+  inputs:
+    force:
+      value: 480.0
+      unit: kN
+    column_width:
+      value: 500.0
+      unit: mm
+    thickness:
+      value: 220.0
+      unit: mm
+    effective_depth:
+      value: 190.0
+      unit: mm
+    concrete: C30
+    place: inner
+    column_depth:
+      value: 500.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 524.9244
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 91.441739
+        unit: percent
+        rel_tol: 1.0e-06
+      perimeter:
+        value: 2760.0
+        unit: mm
+        rel_tol: 1.0e-06
+      cut_length:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      shape_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      size_factor:
+        value: 1.1884058
+        unit: '1'
+        rel_tol: 1.0e-06
+      depth_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-3301-V2
+  title: Edge column
+  kind: hand_calculation
+  source: GB/T 50010, 6.5.1, perimeter added up as a polygon.
+  inputs:
+    force:
+      value: 300.0
+      unit: kN
+    column_width:
+      value: 400.0
+      unit: mm
+    thickness:
+      value: 220.0
+      unit: mm
+    effective_depth:
+      value: 190.0
+      unit: mm
+    concrete: C30
+    place: edge
+    column_depth:
+      value: 600.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 376.5762
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 79.6651514
+        unit: percent
+        rel_tol: 1.0e-06
+      perimeter:
+        value: 1980.0
+        unit: mm
+        rel_tol: 1.0e-06
+      cut_length:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      shape_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      size_factor:
+        value: 1.21969697
+        unit: '1'
+        rel_tol: 1.0e-06
+      depth_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-3301-V3
+  title: Corner column
+  kind: hand_calculation
+  source: GB/T 50010, 6.5.1, perimeter added up as a polygon.
+  inputs:
+    force:
+      value: 150.0
+      unit: kN
+    column_width:
+      value: 400.0
+      unit: mm
+    thickness:
+      value: 220.0
+      unit: mm
+    effective_depth:
+      value: 190.0
+      unit: mm
+    concrete: C35
+    place: corner
+    column_depth:
+      value: 400.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 206.7219
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 72.5612526
+        unit: percent
+        rel_tol: 1.0e-06
+      perimeter:
+        value: 990.0
+        unit: mm
+        rel_tol: 1.0e-06
+      cut_length:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      shape_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      size_factor:
+        value: 1.45959596
+        unit: '1'
+        rel_tol: 1.0e-06
+      depth_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-3301-V4
+  title: Round column with prestress
+  kind: hand_calculation
+  source: GB/T 50010, 6.5.1, perimeter added up as a polygon.
+  inputs:
+    force:
+      value: 850.0
+      unit: kN
+    column_width:
+      value: 600.0
+      unit: mm
+    thickness:
+      value: 250.0
+      unit: mm
+    effective_depth:
+      value: 215.0
+      unit: mm
+    concrete: C40
+    place: inner
+    shape: circle
+    prestress:
+      value: 1.5
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 865.36332
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 98.2246393
+        unit: percent
+        rel_tol: 1.0e-06
+      perimeter:
+        value: 2560.39801
+        unit: mm
+        rel_tol: 1.0e-06
+      cut_length:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      shape_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      size_factor:
+        value: 1.3397132
+        unit: '1'
+        rel_tol: 1.0e-06
+      depth_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-3301-V5
+  title: Opening beside the column
+  kind: cross_check
+  source: GB/T 50010, 6.5.1, perimeter added up as a polygon. The two tangents are laid out by their angles.
+  inputs:
+    force:
+      value: 450.0
+      unit: kN
+    column_width:
+      value: 500.0
+      unit: mm
+    thickness:
+      value: 220.0
+      unit: mm
+    effective_depth:
+      value: 190.0
+      unit: mm
+    concrete: C30
+    place: inner
+    column_depth:
+      value: 500.0
+      unit: mm
+    opening_width:
+      value: 300.0
+      unit: mm
+    opening_length:
+      value: 400.0
+      unit: mm
+    opening_distance:
+      value: 400.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 489.955333
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 91.845107
+        unit: percent
+        rel_tol: 1.0e-06
+      perimeter:
+        value: 2576.13615
+        unit: mm
+        rel_tol: 1.0e-06
+      cut_length:
+        value: 183.863855
+        unit: mm
+        rel_tol: 1.0e-06
+      shape_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      size_factor:
+        value: 1.23753866
+        unit: '1'
+        rel_tol: 1.0e-06
+      depth_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-3301-B1
+  title: Long column
+  kind: boundary
+  source: GB/T 50010, 6.5.1, perimeter added up as a polygon. The ratio of the sides counts with at most 4.
+  inputs:
+    force:
+      value: 500.0
+      unit: kN
+    column_width:
+      value: 250.0
+      unit: mm
+    thickness:
+      value: 220.0
+      unit: mm
+    effective_depth:
+      value: 190.0
+      unit: mm
+    concrete: C30
+    place: inner
+    column_depth:
+      value: 1400.0
+      unit: mm
+  expect:
+    results:
+      capacity:
+        value: 540.51998
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 92.5035186
+        unit: percent
+        rel_tol: 1.0e-06
+      perimeter:
+        value: 4060.0
+        unit: mm
+        rel_tol: 1.0e-06
+      cut_length:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      shape_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      size_factor:
+        value: 0.967980296
+        unit: '1'
+        rel_tol: 1.0e-06
+      depth_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-3301-B2
+  title: Slab of 2 m
+  kind: boundary
+  source: GB/T 50010, 6.5.1, perimeter added up as a polygon. β_h = 0.9.
+  inputs:
+    force:
+      value: 30000.0
+      unit: kN
+    column_width:
+      value: 1500.0
+      unit: mm
+    thickness:
+      value: 2000.0
+      unit: mm
+    effective_depth:
+      value: 1900.0
+      unit: mm
+    concrete: C40
+    place: inner
+    column_depth:
+      value: 1500.0
+      unit: mm
+  expect:
+    results:
+      capacity:
+        value: 27837.432
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 107.768561
+        unit: percent
+        rel_tol: 1.0e-06
+      perimeter:
+        value: 13600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      cut_length:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      shape_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      size_factor:
+        value: 1.89705882
+        unit: '1'
+        rel_tol: 1.0e-06
+      depth_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-3301-B3
+  title: Opening far away
+  kind: boundary
+  source: Beyond 6·h_0 = 1140 mm it does not count.
+  inputs:
+    force:
+      value: 450.0
+      unit: kN
+    column_width:
+      value: 500.0
+      unit: mm
+    thickness:
+      value: 220.0
+      unit: mm
+    effective_depth:
+      value: 190.0
+      unit: mm
+    concrete: C30
+    place: inner
+    column_depth:
+      value: 500.0
+      unit: mm
+    opening_width:
+      value: 300.0
+      unit: mm
+    opening_length:
+      value: 300.0
+      unit: mm
+    opening_distance:
+      value: 1200.0
+      unit: mm
+  expect:
+    results:
+      capacity:
+        value: 524.9244
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 85.7266303
+        unit: percent
+        rel_tol: 1.0e-06
+      perimeter:
+        value: 2760.0
+        unit: mm
+        rel_tol: 1.0e-06
+      cut_length:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      shape_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      size_factor:
+        value: 1.1884058
+        unit: '1'
+        rel_tol: 1.0e-06
+      depth_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-3301-B4
+  title: Force above the strength
+  kind: boundary
+  source: GB/T 50010, 6.5.1, perimeter added up as a polygon.
+  inputs:
+    force:
+      value: 900.0
+      unit: kN
+    column_width:
+      value: 500.0
+      unit: mm
+    thickness:
+      value: 220.0
+      unit: mm
+    effective_depth:
+      value: 190.0
+      unit: mm
+    concrete: C30
+    place: inner
+    column_depth:
+      value: 500.0
+      unit: mm
+  expect:
+    warnings:
+    - punching_exceeded
+    results:
+      capacity:
+        value: 524.9244
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 171.453261
+        unit: percent
+        rel_tol: 1.0e-06
+      perimeter:
+        value: 2760.0
+        unit: mm
+        rel_tol: 1.0e-06
+      cut_length:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      shape_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      size_factor:
+        value: 1.1884058
+        unit: '1'
+        rel_tol: 1.0e-06
+      depth_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-3301-R1
+  title: Round column at an edge
+  kind: reject
+  source: Only covered inside the slab.
+  inputs:
+    force:
+      value: 300.0
+      unit: kN
+    column_width:
+      value: 500.0
+      unit: mm
+    thickness:
+      value: 220.0
+      unit: mm
+    effective_depth:
+      value: 190.0
+      unit: mm
+    concrete: C30
+    place: edge
+    shape: circle
+  expect_error: out_of_scope
+- id: R-3301-R2
+  title: Prestress too low
+  kind: reject
+  source: The mean value must lie between 1.0 and 3.5 MPa.
+  inputs:
+    force:
+      value: 300.0
+      unit: kN
+    column_width:
+      value: 500.0
+      unit: mm
+    thickness:
+      value: 220.0
+      unit: mm
+    effective_depth:
+      value: 190.0
+      unit: mm
+    concrete: C30
+    place: inner
+    column_depth:
+      value: 500.0
+      unit: mm
+    prestress:
+      value: 0.5
+      unit: MPa
+  expect_error: out_of_scope
+- id: R-3301-R3
+  title: Wide opening at the column
+  kind: reject
+  source: It takes away more than one side.
+  inputs:
+    force:
+      value: 300.0
+      unit: kN
+    column_width:
+      value: 500.0
+      unit: mm
+    thickness:
+      value: 220.0
+      unit: mm
+    effective_depth:
+      value: 190.0
+      unit: mm
+    concrete: C30
+    place: inner
+    column_depth:
+      value: 500.0
+      unit: mm
+    opening_width:
+      value: 800.0
+      unit: mm
+    opening_length:
+      value: 300.0
+      unit: mm
+    opening_distance:
+      value: 50.0
+      unit: mm
+  expect_error: out_of_scope

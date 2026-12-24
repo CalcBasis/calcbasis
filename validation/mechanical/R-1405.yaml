@@ -1,0 +1,490 @@
+calculation: mechanical/R-1405
+cases:
+- id: R-1405-V1
+  title: End span of a beam that starts at a column
+  kind: hand_calculation
+  source: Coefficients of 8.3.3 read by hand. ACI 318-95, 8.3.3.
+  inputs:
+    dead_load:
+      value: 20.0
+      unit: kN/m
+    live_load:
+      value: 15.0
+      unit: kN/m
+    clear_span:
+      value: 7.0
+      unit: m
+    next_span:
+      value: 6.5
+      unit: m
+    spans:
+      value: 3.0
+      unit: '1'
+    span_place: end
+    member: beam
+    outer_support: column
+  expect:
+    no_warnings: true
+    results:
+      design_load:
+        value: 53.5
+        unit: kN/m
+        rel_tol: 1.0e-06
+      mean_span:
+        value: 6.75
+        unit: m
+        rel_tol: 1.0e-06
+      outer_shear:
+        value: 187.25
+        unit: kN
+        rel_tol: 1.0e-06
+      outer_moment:
+        value: 163.84375
+        unit: kN*m
+        rel_tol: 1.0e-06
+      span_moment:
+        value: 187.25
+        unit: kN*m
+        rel_tol: 1.0e-06
+      support_moment:
+        value: 243.759375
+        unit: kN*m
+        rel_tol: 1.0e-06
+      support_shear:
+        value: 215.3375
+        unit: kN
+        rel_tol: 1.0e-06
+      span_divisor:
+        value: 14.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      support_divisor:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-1405-V2
+  title: Two spans on simple outer supports
+  kind: hand_calculation
+  source: Coefficients of 8.3.3 read by hand. ACI 318-95, 8.3.3.
+  inputs:
+    dead_load:
+      value: 12.0
+      unit: kN/m
+    live_load:
+      value: 18.0
+      unit: kN/m
+    clear_span:
+      value: 6.0
+      unit: m
+    next_span:
+      value: 6.0
+      unit: m
+    spans:
+      value: 2.0
+      unit: '1'
+    span_place: end
+    member: beam
+    outer_support: unrestrained
+  expect:
+    no_warnings: true
+    results:
+      design_load:
+        value: 47.4
+        unit: kN/m
+        rel_tol: 1.0e-06
+      mean_span:
+        value: 6.0
+        unit: m
+        rel_tol: 1.0e-06
+      outer_shear:
+        value: 142.2
+        unit: kN
+        rel_tol: 1.0e-06
+      span_moment:
+        value: 155.127273
+        unit: kN*m
+        rel_tol: 1.0e-06
+      support_moment:
+        value: 189.6
+        unit: kN*m
+        rel_tol: 1.0e-06
+      support_shear:
+        value: 163.53
+        unit: kN
+        rel_tol: 1.0e-06
+      span_divisor:
+        value: 11.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      support_divisor:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-1405-V3
+  title: Inner span of a beam
+  kind: hand_calculation
+  source: Coefficients of 8.3.3 read by hand. ACI 318-95, 8.3.3.
+  inputs:
+    dead_load:
+      value: 25.0
+      unit: kN/m
+    live_load:
+      value: 20.0
+      unit: kN/m
+    clear_span:
+      value: 7.2
+      unit: m
+    next_span:
+      value: 8.0
+      unit: m
+    spans:
+      value: 4.0
+      unit: '1'
+    span_place: inner
+    member: beam
+    dead_factor:
+      value: 1.2
+      unit: '1'
+    live_factor:
+      value: 1.6
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      design_load:
+        value: 62.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      mean_span:
+        value: 7.6
+        unit: m
+        rel_tol: 1.0e-06
+      span_moment:
+        value: 200.88
+        unit: kN*m
+        rel_tol: 1.0e-06
+      support_moment:
+        value: 325.556364
+        unit: kN*m
+        rel_tol: 1.0e-06
+      support_shear:
+        value: 223.2
+        unit: kN
+        rel_tol: 1.0e-06
+      span_divisor:
+        value: 16.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      support_divisor:
+        value: 11.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-1405-V4
+  title: End span beside an edge beam
+  kind: hand_calculation
+  source: Coefficients of 8.3.3 read by hand. ACI 318-95, 8.3.3.
+  inputs:
+    dead_load:
+      value: 18.0
+      unit: kN/m
+    live_load:
+      value: 9.0
+      unit: kN/m
+    clear_span:
+      value: 5.5
+      unit: m
+    next_span:
+      value: 6.0
+      unit: m
+    spans:
+      value: 5.0
+      unit: '1'
+    span_place: end
+    member: beam
+    outer_support: spandrel
+  expect:
+    no_warnings: true
+    results:
+      design_load:
+        value: 40.5
+        unit: kN/m
+        rel_tol: 1.0e-06
+      mean_span:
+        value: 5.75
+        unit: m
+        rel_tol: 1.0e-06
+      outer_shear:
+        value: 111.375
+        unit: kN
+        rel_tol: 1.0e-06
+      outer_moment:
+        value: 51.046875
+        unit: kN*m
+        rel_tol: 1.0e-06
+      span_moment:
+        value: 87.5089286
+        unit: kN*m
+        rel_tol: 1.0e-06
+      support_moment:
+        value: 133.903125
+        unit: kN*m
+        rel_tol: 1.0e-06
+      support_shear:
+        value: 128.08125
+        unit: kN
+        rel_tol: 1.0e-06
+      span_divisor:
+        value: 14.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      support_divisor:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-1405-B1
+  title: Short slab spans of exactly 10 ft
+  kind: boundary
+  source: Coefficients of 8.3.3 read by hand. ACI 318-95, 8.3.3.
+  inputs:
+    dead_load:
+      value: 5.0
+      unit: kN/m
+    live_load:
+      value: 4.0
+      unit: kN/m
+    clear_span:
+      value: 3.048
+      unit: m
+    next_span:
+      value: 3.0
+      unit: m
+    spans:
+      value: 4.0
+      unit: '1'
+    span_place: end
+    member: slab
+    outer_support: spandrel
+  expect:
+    no_warnings: true
+    results:
+      design_load:
+        value: 13.8
+        unit: kN/m
+        rel_tol: 1.0e-06
+      mean_span:
+        value: 3.024
+        unit: m
+        rel_tol: 1.0e-06
+      outer_shear:
+        value: 21.0312
+        unit: kN
+        rel_tol: 1.0e-06
+      outer_moment:
+        value: 10.6838496
+        unit: kN*m
+        rel_tol: 1.0e-06
+      span_moment:
+        value: 9.15758537
+        unit: kN*m
+        rel_tol: 1.0e-06
+      support_moment:
+        value: 10.5162624
+        unit: kN*m
+        rel_tol: 1.0e-06
+      support_shear:
+        value: 24.18588
+        unit: kN
+        rel_tol: 1.0e-06
+      span_divisor:
+        value: 14.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      support_divisor:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-1405-B2
+  title: Live load just 3 times the dead load, spans 20 % apart
+  kind: boundary
+  source: Coefficients of 8.3.3 read by hand. ACI 318-95, 8.3.3.
+  inputs:
+    dead_load:
+      value: 10.0
+      unit: kN/m
+    live_load:
+      value: 30.0
+      unit: kN/m
+    clear_span:
+      value: 5.0
+      unit: m
+    next_span:
+      value: 6.0
+      unit: m
+    spans:
+      value: 3.0
+      unit: '1'
+    span_place: inner
+    member: beam
+  expect:
+    no_warnings: true
+    results:
+      design_load:
+        value: 65.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      mean_span:
+        value: 5.5
+        unit: m
+        rel_tol: 1.0e-06
+      span_moment:
+        value: 101.5625
+        unit: kN*m
+        rel_tol: 1.0e-06
+      support_moment:
+        value: 178.75
+        unit: kN*m
+        rel_tol: 1.0e-06
+      support_shear:
+        value: 162.5
+        unit: kN
+        rel_tol: 1.0e-06
+      span_divisor:
+        value: 16.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      support_divisor:
+        value: 11.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-1405-B3
+  title: Stiff columns
+  kind: boundary
+  source: Coefficients of 8.3.3 read by hand. ACI 318-95, 8.3.3.
+  inputs:
+    dead_load:
+      value: 20.0
+      unit: kN/m
+    live_load:
+      value: 10.0
+      unit: kN/m
+    clear_span:
+      value: 6.0
+      unit: m
+    next_span:
+      value: 6.0
+      unit: m
+    spans:
+      value: 3.0
+      unit: '1'
+    span_place: end
+    member: beam
+    outer_support: column
+    stiff_columns: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      design_load:
+        value: 45.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      mean_span:
+        value: 6.0
+        unit: m
+        rel_tol: 1.0e-06
+      outer_shear:
+        value: 135.0
+        unit: kN
+        rel_tol: 1.0e-06
+      outer_moment:
+        value: 135.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      span_moment:
+        value: 115.714286
+        unit: kN*m
+        rel_tol: 1.0e-06
+      support_moment:
+        value: 135.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      support_shear:
+        value: 155.25
+        unit: kN
+        rel_tol: 1.0e-06
+      span_divisor:
+        value: 14.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      support_divisor:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-1405-R1
+  title: Spans that differ too much
+  kind: reject
+  source: 8 m is more than 1.2 times 6 m.
+  inputs:
+    dead_load:
+      value: 20.0
+      unit: kN/m
+    live_load:
+      value: 15.0
+      unit: kN/m
+    clear_span:
+      value: 6.0
+      unit: m
+    next_span:
+      value: 8.0
+      unit: m
+    spans:
+      value: 3.0
+      unit: '1'
+    span_place: inner
+    member: beam
+  expect_error: out_of_scope
+- id: R-1405-R2
+  title: Too much live load
+  kind: reject
+  source: The limit is 3 times the dead load.
+  inputs:
+    dead_load:
+      value: 5.0
+      unit: kN/m
+    live_load:
+      value: 16.0
+      unit: kN/m
+    clear_span:
+      value: 6.0
+      unit: m
+    next_span:
+      value: 6.0
+      unit: m
+    spans:
+      value: 3.0
+      unit: '1'
+    span_place: inner
+    member: beam
+  expect_error: out_of_scope
+- id: R-1405-R3
+  title: End span without its outer support
+  kind: reject
+  source: The outer support is needed.
+  inputs:
+    dead_load:
+      value: 20.0
+      unit: kN/m
+    live_load:
+      value: 15.0
+      unit: kN/m
+    clear_span:
+      value: 7.0
+      unit: m
+    next_span:
+      value: 6.5
+      unit: m
+    spans:
+      value: 3.0
+      unit: '1'
+    span_place: end
+    member: beam
+  expect_error: missing_input

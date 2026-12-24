@@ -1,0 +1,310 @@
+calculation: mechanical/R-5101
+cases:
+- id: R-5101-V1
+  title: Building of 99 m
+  kind: hand_calculation
+  source: 'JGJ 3, 7.1.4: a tenth of the height governs.'
+  inputs:
+    total_height:
+      value: 99.0
+      unit: m
+    two_storeys:
+      value: 7.8
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      zone_height:
+        value: 9.9
+        unit: m
+        rel_tol: 1.0e-06
+      with_basement:
+        value: 9.9
+        unit: m
+        rel_tol: 1.0e-06
+      by_storeys:
+        value: 7.8
+        unit: m
+        rel_tol: 1.0e-06
+      by_height:
+        value: 9.9
+        unit: m
+        rel_tol: 1.0e-06
+      share:
+        value: 10.0
+        unit: percent
+        rel_tol: 1.0e-06
+      low_building:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: R-5101-V2
+  title: Building of 60 m
+  kind: hand_calculation
+  source: 'JGJ 3, 7.1.4: two storeys govern.'
+  inputs:
+    total_height:
+      value: 60.0
+      unit: m
+    two_storeys:
+      value: 8.4
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      zone_height:
+        value: 8.4
+        unit: m
+        rel_tol: 1.0e-06
+      with_basement:
+        value: 8.4
+        unit: m
+        rel_tol: 1.0e-06
+      by_storeys:
+        value: 8.4
+        unit: m
+        rel_tol: 1.0e-06
+      by_height:
+        value: 6.0
+        unit: m
+        rel_tol: 1.0e-06
+      share:
+        value: 14.0
+        unit: percent
+        rel_tol: 1.0e-06
+      low_building:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: R-5101-V3
+  title: Walls on a transfer storey
+  kind: hand_calculation
+  source: 'JGJ 3, 10.2.2: transfer storey at 9.6 m and two more storeys.'
+  inputs:
+    total_height:
+      value: 96.0
+      unit: m
+    two_storeys:
+      value: 6.0
+      unit: m
+    transfer_height:
+      value: 9.6
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      zone_height:
+        value: 15.6
+        unit: m
+        rel_tol: 1.0e-06
+      with_basement:
+        value: 15.6
+        unit: m
+        rel_tol: 1.0e-06
+      by_storeys:
+        value: 15.6
+        unit: m
+        rel_tol: 1.0e-06
+      by_height:
+        value: 9.6
+        unit: m
+        rel_tol: 1.0e-06
+      share:
+        value: 16.25
+        unit: percent
+        rel_tol: 1.0e-06
+      low_building:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: R-5101-V4
+  title: Fixed one storey down in the basement
+  kind: hand_calculation
+  source: 'JGJ 3, 7.1.4: the zone goes on down to the fixed level.'
+  inputs:
+    total_height:
+      value: 100.0
+      unit: m
+    two_storeys:
+      value: 6.6
+      unit: m
+    fixity_depth:
+      value: 4.5
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      zone_height:
+        value: 10.0
+        unit: m
+        rel_tol: 1.0e-06
+      with_basement:
+        value: 14.5
+        unit: m
+        rel_tol: 1.0e-06
+      by_storeys:
+        value: 6.6
+        unit: m
+        rel_tol: 1.0e-06
+      by_height:
+        value: 10.0
+        unit: m
+        rel_tol: 1.0e-06
+      share:
+        value: 10.0
+        unit: percent
+        rel_tol: 1.0e-06
+      low_building:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: R-5101-B1
+  title: Building of 24 m
+  kind: boundary
+  source: 'GB/T 50011, 6.1.10: one storey is enough up to 24 m.'
+  inputs:
+    total_height:
+      value: 24.0
+      unit: m
+    two_storeys:
+      value: 6.6
+      unit: m
+    first_storey:
+      value: 3.6
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      zone_height:
+        value: 3.6
+        unit: m
+        rel_tol: 1.0e-06
+      with_basement:
+        value: 3.6
+        unit: m
+        rel_tol: 1.0e-06
+      by_storeys:
+        value: 6.6
+        unit: m
+        rel_tol: 1.0e-06
+      by_height:
+        value: 2.4
+        unit: m
+        rel_tol: 1.0e-06
+      share:
+        value: 15.0
+        unit: percent
+        rel_tol: 1.0e-06
+      low_building:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-5101-B2
+  title: Just above 24 m
+  kind: boundary
+  source: 'GB/T 50011, 6.1.10: two storeys above 24 m.'
+  inputs:
+    total_height:
+      value: 24.1
+      unit: m
+    two_storeys:
+      value: 6.6
+      unit: m
+    first_storey:
+      value: 3.6
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      zone_height:
+        value: 6.6
+        unit: m
+        rel_tol: 1.0e-06
+      with_basement:
+        value: 6.6
+        unit: m
+        rel_tol: 1.0e-06
+      by_storeys:
+        value: 6.6
+        unit: m
+        rel_tol: 1.0e-06
+      by_height:
+        value: 2.41
+        unit: m
+        rel_tol: 1.0e-06
+      share:
+        value: 27.3858921
+        unit: percent
+        rel_tol: 1.0e-06
+      low_building:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: R-5101-B3
+  title: High building on a transfer storey
+  kind: boundary
+  source: 'JGJ 3, 10.2.2: a tenth of the height of the building.'
+  inputs:
+    total_height:
+      value: 180.0
+      unit: m
+    two_storeys:
+      value: 6.0
+      unit: m
+    transfer_height:
+      value: 9.6
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      zone_height:
+        value: 18.0
+        unit: m
+        rel_tol: 1.0e-06
+      with_basement:
+        value: 18.0
+        unit: m
+        rel_tol: 1.0e-06
+      by_storeys:
+        value: 15.6
+        unit: m
+        rel_tol: 1.0e-06
+      by_height:
+        value: 18.0
+        unit: m
+        rel_tol: 1.0e-06
+      share:
+        value: 10.0
+        unit: percent
+        rel_tol: 1.0e-06
+      low_building:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: R-5101-R1
+  title: Storeys higher than the wall
+  kind: reject
+  source: The two storeys belong to the wall.
+  inputs:
+    total_height:
+      value: 6.0
+      unit: m
+    two_storeys:
+      value: 7.0
+      unit: m
+  expect_error: invalid_value
+- id: R-5101-R2
+  title: First storey above both storeys
+  kind: reject
+  source: Both storeys together must be higher.
+  inputs:
+    total_height:
+      value: 20.0
+      unit: m
+    two_storeys:
+      value: 6.0
+      unit: m
+    first_storey:
+      value: 6.5
+      unit: m
+  expect_error: invalid_value

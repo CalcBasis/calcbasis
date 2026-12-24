@@ -1,0 +1,692 @@
+calculation: mechanical/R-4303
+cases:
+- id: R-4303-V1
+  title: Column of 600 mm
+  kind: hand_calculation
+  source: GB/T 50010, 11.4.6 to 11.4.8, γ_RE = 0.85. λ = 3.0/(2·0.555).
+  inputs:
+    shear:
+      value: 520.0
+      unit: kN
+    force:
+      value: 3000.0
+      unit: kN
+    width:
+      value: 600.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 555.0
+      unit: mm
+    tie_diameter:
+      value: 10.0
+      unit: mm
+    legs:
+      value: 4.0
+      unit: '1'
+    concrete: C40
+    stirrup_steel: HRB400
+    clear_height:
+      value: 3.0
+      unit: m
+    spacing:
+      value: 100.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      concrete_share:
+        value: 189.972997
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_share:
+        value: 135.902118
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 1496.54118
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_steel:
+        value: 825.856619
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      shear_span_ratio:
+        value: 2.7027027
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_ratio:
+        value: 0.436300175
+        unit: '1'
+        rel_tol: 1.0e-06
+      section_factor:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 380.404126
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_share:
+        value: 738.459073
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 1064.33419
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 48.8568352
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4303-V2
+  title: Spacing that is needed
+  kind: hand_calculation
+  source: GB/T 50010, 11.4.6 to 11.4.8, γ_RE = 0.85.
+  inputs:
+    shear:
+      value: 450.0
+      unit: kN
+    force:
+      value: 2000.0
+      unit: kN
+    width:
+      value: 500.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 455.0
+      unit: mm
+    tie_diameter:
+      value: 10.0
+      unit: mm
+    legs:
+      value: 4.0
+      unit: '1'
+    concrete: C35
+    stirrup_steel: HRB400
+    clear_height:
+      value: 3.2
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      concrete_share:
+        value: 110.304044
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_share:
+        value: 82.5176471
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 893.941176
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_steel:
+        value: 1334.56387
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      shear_span_ratio:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_ratio:
+        value: 0.479041916
+        unit: '1'
+        rel_tol: 1.0e-06
+      section_factor:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 235.402195
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_share:
+        value: 257.178309
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 450.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4303-V3
+  title: Pull in an earthquake
+  kind: hand_calculation
+  source: GB/T 50010, 11.4.6 to 11.4.8, γ_RE = 0.85.
+  inputs:
+    shear:
+      value: 250.0
+      unit: kN
+    force:
+      value: 400.0
+      unit: kN
+    width:
+      value: 500.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 455.0
+      unit: mm
+    tie_diameter:
+      value: 10.0
+      unit: mm
+    legs:
+      value: 3.0
+      unit: '1'
+    concrete: C30
+    stirrup_steel: HRB400
+    clear_height:
+      value: 3.0
+      unit: m
+    axial_kind: tension
+    spacing:
+      value: 100.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      concrete_share:
+        value: 100.468015
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_share:
+        value: -94.1176471
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 765.470588
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_steel:
+        value: 1264.36012
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      shear_span_ratio:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_ratio:
+        value: 0.111888112
+        unit: '1'
+        rel_tol: 1.0e-06
+      section_factor:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 186.354699
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_share:
+        value: 454.052538
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 460.402906
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 54.3002654
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4303-V4
+  title: Transfer column
+  kind: hand_calculation
+  source: GB/T 50010, 11.4.6 to 11.4.8, γ_RE = 0.85. The section limit has the factor 0.15.
+  inputs:
+    shear:
+      value: 900.0
+      unit: kN
+    force:
+      value: 8000.0
+      unit: kN
+    width:
+      value: 800.0
+      unit: mm
+    height:
+      value: 800.0
+      unit: mm
+    effective_depth:
+      value: 750.0
+      unit: mm
+    tie_diameter:
+      value: 12.0
+      unit: mm
+    legs:
+      value: 5.0
+      unit: '1'
+    concrete: C40
+    stirrup_steel: HRB400
+    clear_height:
+      value: 4.5
+      unit: m
+    transfer: 'yes'
+    spacing:
+      value: 100.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      concrete_share:
+        value: 316.852941
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_share:
+        value: 241.603765
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 2022.35294
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_steel:
+        value: 1075.22889
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      shear_span_ratio:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_ratio:
+        value: 0.654450262
+        unit: '1'
+        rel_tol: 1.0e-06
+      section_factor:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 525.922139
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_share:
+        value: 1796.2518
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 2022.35294
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 44.5026178
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4303-B1
+  title: Short column at λ = 2
+  kind: boundary
+  source: GB/T 50010, 11.4.6 to 11.4.8, γ_RE = 0.85. The factor falls to 0.15.
+  inputs:
+    shear:
+      value: 350.0
+      unit: kN
+    force:
+      value: 1500.0
+      unit: kN
+    width:
+      value: 500.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 450.0
+      unit: mm
+    tie_diameter:
+      value: 10.0
+      unit: mm
+    legs:
+      value: 4.0
+      unit: '1'
+    concrete: C40
+    stirrup_steel: HRB400
+    clear_height:
+      value: 1.8
+      unit: m
+    spacing:
+      value: 100.0
+      unit: mm
+  expect:
+    warnings:
+    - short_column
+    results:
+      concrete_share:
+        value: 158.426471
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_share:
+        value: 94.3764706
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 758.382353
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_steel:
+        value: 509.984568
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      shear_span_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_ratio:
+        value: 0.314136126
+        unit: '1'
+        rel_tol: 1.0e-06
+      section_factor:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 616.0172
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_share:
+        value: 598.7506
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 758.382353
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 46.1508629
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4303-B2
+  title: Very short column
+  kind: boundary
+  source: GB/T 50010, 11.4.6 to 11.4.8, γ_RE = 0.85. λ is raised to 1.
+  inputs:
+    shear:
+      value: 350.0
+      unit: kN
+    force:
+      value: 1500.0
+      unit: kN
+    width:
+      value: 600.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 550.0
+      unit: mm
+    tie_diameter:
+      value: 10.0
+      unit: mm
+    legs:
+      value: 4.0
+      unit: '1'
+    concrete: C40
+    stirrup_steel: HRB400
+    clear_height:
+      value: 1.0
+      unit: m
+    spacing:
+      value: 100.0
+      unit: mm
+  expect:
+    warnings:
+    - short_column
+    results:
+      concrete_share:
+        value: 348.538235
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_share:
+        value: 98.8235294
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 1112.29412
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_steel:
+        value: 0.0
+        unit: mm**2/m
+        abs_tol: 1.0e-09
+      shear_span_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_ratio:
+        value: 0.218150087
+        unit: '1'
+        rel_tol: 1.0e-06
+      section_factor:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      tie_share:
+        value: 731.806289
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 1112.29412
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 31.4664974
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4303-B3
+  title: Section too small
+  kind: boundary
+  source: GB/T 50010, 11.4.6 to 11.4.8, γ_RE = 0.85.
+  inputs:
+    shear:
+      value: 800.0
+      unit: kN
+    force:
+      value: 1500.0
+      unit: kN
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 455.0
+      unit: mm
+    tie_diameter:
+      value: 10.0
+      unit: mm
+    legs:
+      value: 3.0
+      unit: '1'
+    concrete: C30
+    stirrup_steel: HRB400
+    clear_height:
+      value: 3.0
+      unit: m
+    spacing:
+      value: 100.0
+      unit: mm
+  expect:
+    warnings:
+    - section_too_small
+    results:
+      concrete_share:
+        value: 80.3744118
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_share:
+        value: 56.5270588
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 612.376471
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_steel:
+        value: 3440.98748
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      shear_span_ratio:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_ratio:
+        value: 0.524475524
+        unit: '1'
+        rel_tol: 1.0e-06
+      section_factor:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 68.4743697
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_share:
+        value: 454.052538
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 590.954009
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 135.374325
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4303-B4
+  title: Too few ties
+  kind: boundary
+  source: GB/T 50010, 11.4.6 to 11.4.8, γ_RE = 0.85.
+  inputs:
+    shear:
+      value: 450.0
+      unit: kN
+    force:
+      value: 800.0
+      unit: kN
+    width:
+      value: 500.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 455.0
+      unit: mm
+    tie_diameter:
+      value: 8.0
+      unit: mm
+    legs:
+      value: 2.0
+      unit: '1'
+    concrete: C35
+    stirrup_steel: HRB400
+    clear_height:
+      value: 3.0
+      unit: m
+    spacing:
+      value: 150.0
+      unit: mm
+  expect:
+    warnings:
+    - too_few_ties
+    results:
+      concrete_share:
+        value: 110.304044
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_share:
+        value: 52.7058824
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 893.941176
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_steel:
+        value: 1489.26473
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      shear_span_ratio:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_ratio:
+        value: 0.191616766
+        unit: '1'
+        rel_tol: 1.0e-06
+      section_factor:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 67.5037574
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_share:
+        value: 129.152722
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 292.162648
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 154.023795
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4303-R1
+  title: No clear height and no moment
+  kind: reject
+  source: The shear span ratio is needed.
+  inputs:
+    shear: &id001
+      value: 100.0
+      unit: kN
+    force: &id002
+      value: 500.0
+      unit: kN
+    width: &id003
+      value: 400.0
+      unit: mm
+    height: &id004
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 460.0
+      unit: mm
+    tie_diameter: &id005
+      value: 8.0
+      unit: mm
+    concrete: C30
+  expect_error: missing_input
+- id: R-4303-R2
+  title: Effective depth above the height
+  kind: reject
+  source: h_0 must be below h.
+  inputs:
+    shear: *id001
+    force: *id002
+    width: *id003
+    height: *id004
+    effective_depth:
+      value: 520.0
+      unit: mm
+    tie_diameter: *id005
+    concrete: C30
+    clear_height:
+      value: 3.0
+      unit: m
+  expect_error: invalid_value

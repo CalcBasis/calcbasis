@@ -1,0 +1,608 @@
+calculation: mechanical/R-6005
+cases:
+- id: R-6005-V1
+  title: Beam bar at the edge of the frame
+  kind: hand_calculation
+  source: 'GB/T 50010, 9.3.4: 0.4·l_ab and 15·d.'
+  inputs:
+    bar_diameter:
+      value: 22.0
+      unit: mm
+    place: beam_edge
+    concrete: C30
+    steel: HRB400
+    column_depth:
+      value: 500.0
+      unit: mm
+    room:
+      value: 440.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      basic_length:
+        value: 775.384615
+        unit: mm
+        rel_tol: 1.0e-06
+      quake_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      straight_length:
+        value: 775.384615
+        unit: mm
+        rel_tol: 1.0e-06
+      hook_length:
+        value: 310.153846
+        unit: mm
+        rel_tol: 1.0e-06
+      tail_length:
+        value: 330.0
+        unit: mm
+        rel_tol: 1.0e-06
+      straight_fits:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      hook_fits:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-6005-V2
+  title: The same in an earthquake
+  kind: hand_calculation
+  source: 'GB/T 50010, 11.6.7: 0.4·l_abE, ζ_aE = 1.15.'
+  inputs:
+    bar_diameter:
+      value: 25.0
+      unit: mm
+    place: beam_edge
+    concrete: C35
+    steel: HRB400
+    seismic_grade: two
+    column_depth:
+      value: 600.0
+      unit: mm
+    room:
+      value: 540.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      basic_length:
+        value: 922.929936
+        unit: mm
+        rel_tol: 1.0e-06
+      quake_factor:
+        value: 1.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      straight_length:
+        value: 922.929936
+        unit: mm
+        rel_tol: 1.0e-06
+      hook_length:
+        value: 369.171975
+        unit: mm
+        rel_tol: 1.0e-06
+      tail_length:
+        value: 375.0
+        unit: mm
+        rel_tol: 1.0e-06
+      straight_fits:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      hook_fits:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-6005-V3
+  title: Bottom bar in a middle joint
+  kind: hand_calculation
+  source: GB/T 50010, 9.3.5, 11.6.7.
+  inputs:
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    place: beam_middle
+    concrete: C40
+    steel: HRB500
+    seismic_grade: three
+    room:
+      value: 560.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      basic_length:
+        value: 747.894737
+        unit: mm
+        rel_tol: 1.0e-06
+      quake_factor:
+        value: 1.05
+        unit: '1'
+        rel_tol: 1.0e-06
+      straight_length:
+        value: 747.894737
+        unit: mm
+        rel_tol: 1.0e-06
+      hook_length:
+        value: 299.157895
+        unit: mm
+        rel_tol: 1.0e-06
+      tail_length:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      straight_fits:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      hook_fits:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-6005-V4
+  title: Column bar at the roof
+  kind: hand_calculation
+  source: 'GB/T 50010, 9.3.6: 0.5·l_ab and 12·d.'
+  inputs:
+    bar_diameter:
+      value: 25.0
+      unit: mm
+    place: column_top
+    concrete: C30
+    steel: HRB400
+    room:
+      value: 560.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      basic_length:
+        value: 881.118881
+        unit: mm
+        rel_tol: 1.0e-06
+      quake_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      straight_length:
+        value: 881.118881
+        unit: mm
+        rel_tol: 1.0e-06
+      hook_length:
+        value: 440.559441
+        unit: mm
+        rel_tol: 1.0e-06
+      tail_length:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      straight_fits:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      hook_fits:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-6005-V5
+  title: Corner of the top floor
+  kind: hand_calculation
+  source: 'GB/T 50010, 9.3.7, 9.3.8: 0.35·1.0·14.3·300·560/360.'
+  inputs:
+    bar_diameter:
+      value: 22.0
+      unit: mm
+    place: top_corner
+    concrete: C30
+    steel: HRB400
+    seismic_grade: one
+    beam_width:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    beam_steel:
+      value: 1520.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      basic_length:
+        value: 891.692308
+        unit: mm
+        rel_tol: 1.0e-06
+      quake_factor:
+        value: 1.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      lap_around:
+        value: 1337.53846
+        unit: mm
+        rel_tol: 1.0e-06
+      lap_straight:
+        value: 1515.87692
+        unit: mm
+        rel_tol: 1.0e-06
+      tail_length:
+        value: 176.0
+        unit: mm
+        rel_tol: 1.0e-06
+      cut_distance:
+        value: 440.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bend_radius:
+        value: 132.0
+        unit: mm
+        rel_tol: 1.0e-06
+      most_steel:
+        value: 2335.66667
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-6005-V6
+  title: Bar through a middle joint, grade one
+  kind: hand_calculation
+  source: 'GB/T 50010, 11.6.7: h_c/25.'
+  inputs:
+    bar_diameter:
+      value: 22.0
+      unit: mm
+    place: through
+    concrete: C40
+    steel: HRB400
+    seismic_grade: one
+    column_depth:
+      value: 600.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      basic_length:
+        value: 745.684211
+        unit: mm
+        rel_tol: 1.0e-06
+      quake_factor:
+        value: 1.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_diameter:
+        value: 24.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-6005-V7
+  title: Bar through a middle joint, grade three
+  kind: hand_calculation
+  source: 'GB/T 50010, 11.6.7: h_c/20.'
+  inputs:
+    bar_diameter:
+      value: 25.0
+      unit: mm
+    place: through
+    concrete: C35
+    steel: HRB400
+    seismic_grade: three
+    column_depth:
+      value: 500.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      basic_length:
+        value: 842.675159
+        unit: mm
+        rel_tol: 1.0e-06
+      quake_factor:
+        value: 1.05
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_diameter:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-6005-B1
+  title: Large column and thin bar
+  kind: boundary
+  source: 'GB/T 50010, 9.3.4: the bar goes 5·d past the axis of the column, 500 + 60 = 560.'
+  inputs:
+    bar_diameter:
+      value: 12.0
+      unit: mm
+    place: beam_edge
+    concrete: C40
+    steel: HRB400
+    column_depth:
+      value: 1000.0
+      unit: mm
+    room:
+      value: 950.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      basic_length:
+        value: 353.684211
+        unit: mm
+        rel_tol: 1.0e-06
+      quake_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      straight_length:
+        value: 560.0
+        unit: mm
+        rel_tol: 1.0e-06
+      hook_length:
+        value: 141.473684
+        unit: mm
+        rel_tol: 1.0e-06
+      tail_length:
+        value: 180.0
+        unit: mm
+        rel_tol: 1.0e-06
+      straight_fits:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      hook_fits:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-6005-B2
+  title: Thick bar at the corner
+  kind: boundary
+  source: 'GB/T 50010, 8.3.2 and 9.3.8: radius 8·d above 25 mm.'
+  inputs:
+    bar_diameter:
+      value: 28.0
+      unit: mm
+    place: top_corner
+    concrete: C40
+    steel: HRB400
+    seismic_grade: two
+  expect:
+    no_warnings: true
+    results:
+      basic_length:
+        value: 949.052632
+        unit: mm
+        rel_tol: 1.0e-06
+      quake_factor:
+        value: 1.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      lap_around:
+        value: 1423.57895
+        unit: mm
+        rel_tol: 1.0e-06
+      lap_straight:
+        value: 1613.38947
+        unit: mm
+        rel_tol: 1.0e-06
+      tail_length:
+        value: 224.0
+        unit: mm
+        rel_tol: 1.0e-06
+      cut_distance:
+        value: 560.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bend_radius:
+        value: 224.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-6005-B3
+  title: Not even a hook fits
+  kind: boundary
+  source: GB/T 50010, 9.3.4.
+  inputs:
+    bar_diameter:
+      value: 25.0
+      unit: mm
+    place: beam_edge
+    concrete: C30
+    steel: HRB400
+    seismic_grade: one
+    column_depth:
+      value: 350.0
+      unit: mm
+    room:
+      value: 300.0
+      unit: mm
+  expect:
+    warnings:
+    - no_room
+    results:
+      basic_length:
+        value: 1013.28671
+        unit: mm
+        rel_tol: 1.0e-06
+      quake_factor:
+        value: 1.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      straight_length:
+        value: 1013.28671
+        unit: mm
+        rel_tol: 1.0e-06
+      hook_length:
+        value: 405.314685
+        unit: mm
+        rel_tol: 1.0e-06
+      tail_length:
+        value: 375.0
+        unit: mm
+        rel_tol: 1.0e-06
+      straight_fits:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      hook_fits:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: R-6005-B4
+  title: Too thick through the joint
+  kind: boundary
+  source: 'GB/T 50010, 11.6.7: 450/25 = 18.'
+  inputs:
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    place: through
+    concrete: C40
+    steel: HRB400
+    seismic_grade: one
+    column_depth:
+      value: 450.0
+      unit: mm
+  expect:
+    warnings:
+    - bar_too_thick
+    results:
+      basic_length:
+        value: 677.894737
+        unit: mm
+        rel_tol: 1.0e-06
+      quake_factor:
+        value: 1.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_diameter:
+        value: 18.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-6005-B5
+  title: Grade one beside walls
+  kind: boundary
+  source: 'GB/T 50010, 11.6.7: h_c/20 outside frames alone and intensity 9.'
+  inputs:
+    bar_diameter:
+      value: 22.0
+      unit: mm
+    place: through
+    concrete: C40
+    steel: HRB400
+    system: other
+    seismic_grade: one
+    column_depth:
+      value: 500.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      basic_length:
+        value: 745.684211
+        unit: mm
+        rel_tol: 1.0e-06
+      quake_factor:
+        value: 1.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_diameter:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-6005-B6
+  title: Too much steel at the corner
+  kind: boundary
+  source: GB/T 50010, 9.3.8 with β_c = 0.8; f_t of C60 in l_ab.
+  inputs:
+    bar_diameter:
+      value: 25.0
+      unit: mm
+    place: top_corner
+    concrete: C80
+    steel: HRB400
+    beam_width:
+      value: 250.0
+      unit: mm
+    effective_depth:
+      value: 450.0
+      unit: mm
+    beam_steel:
+      value: 4000.0
+      unit: mm**2
+  expect:
+    warnings:
+    - too_much_steel
+    results:
+      basic_length:
+        value: 617.647059
+        unit: mm
+        rel_tol: 1.0e-06
+      quake_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      lap_around:
+        value: 926.470588
+        unit: mm
+        rel_tol: 1.0e-06
+      lap_straight:
+        value: 1050.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tail_length:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      cut_distance:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bend_radius:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      most_steel:
+        value: 3141.25
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-6005-R1
+  title: Bar through a joint without an earthquake
+  kind: reject
+  source: The code gives no limit.
+  inputs:
+    bar_diameter:
+      value: 22.0
+      unit: mm
+    place: through
+    concrete: C30
+    steel: HRB400
+    column_depth:
+      value: 500.0
+      unit: mm
+  expect_error: out_of_scope
+- id: R-6005-R2
+  title: Bar through a joint, column unknown
+  kind: reject
+  source: The limit depends on the column.
+  inputs:
+    bar_diameter:
+      value: 22.0
+      unit: mm
+    place: through
+    concrete: C30
+    steel: HRB400
+    seismic_grade: two
+  expect_error: missing_input
+- id: R-6005-R3
+  title: Beam steel without the beam
+  kind: reject
+  source: The limit needs the beam.
+  inputs:
+    bar_diameter:
+      value: 22.0
+      unit: mm
+    place: top_corner
+    concrete: C30
+    steel: HRB400
+    beam_steel:
+      value: 1500.0
+      unit: mm**2
+  expect_error: missing_input

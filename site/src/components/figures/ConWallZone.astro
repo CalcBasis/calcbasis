@@ -1,0 +1,13 @@
+---
+/** Wall of a tall building with its bottom zone. Slots: H, hz, h2, hd. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 264" role="img" aria-label="A wall that runs through all storeys. The coloured part at its foot is the strengthened zone.">
+  <Defs />
+  <rect x="160" y="20" width="110" height="200" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="160" y="164" width="110" height="56" fill="#f3ddd3" stroke="#b4532f" stroke-width="1.8" /><path d="M130 24 H300 M130 52 H300 M130 80 H300 M130 108 H300 M130 136 H300 M130 164 H300 M130 192 H300 M130 220 H300" stroke="#14232b" stroke-width="3" /><path d="M160 222 H270 V252 H160 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M60 220 H130 M300 220 H400" stroke="#14232b" stroke-width="3" /><path d="M130 252 H300" stroke="#14232b" stroke-width="3" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M126 20 H74 M126 220 H74" /><line x1="84" y1="22" x2="84" y2="218" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M304 164 H356" /><line x1="346" y1="166" x2="346" y2="218" marker-start="url(#ah)" marker-end="url(#ah)" />{l.hd && <g><path d="M304 252 H356" /><line x1="346" y1="222" x2="346" y2="250" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.H} x={64} y={126} /><Sym s={l.hz} x={360} y={198} /><Sym s={l.hd} x={360} y={242} /></g><text x="352" y="150" text-anchor="middle" font-size="13" fill="#3a4a52">strengthened</text>
+</svg>

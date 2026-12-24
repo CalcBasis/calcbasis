@@ -1,0 +1,446 @@
+calculation: mechanical/R-7503
+cases:
+- id: R-7503-V1
+  title: Inner joint with tendons in the middle third
+  kind: hand_calculation
+  source: Each share of the strength by hand in kN. JGJ/T 140-2019, 4.3.8; GB 50011, Appendix D.
+  inputs:
+    shear:
+      value: 2600.0
+      unit: kN
+    column_width:
+      value: 600.0
+      unit: mm
+    column_depth:
+      value: 600.0
+      unit: mm
+    beam_width:
+      value: 350.0
+      unit: mm
+    effective_depth:
+      value: 730.0
+      unit: mm
+    compression_cover:
+      value: 45.0
+      unit: mm
+    prestress_force:
+      value: 1200.0
+      unit: kN
+    concrete: C40
+    force:
+      value: 1800.0
+      unit: kN
+    duct_width:
+      value: 80.0
+      unit: mm
+    tie_area:
+      value: 452.0
+      unit: mm**2
+    spacing:
+      value: 100.0
+      unit: mm
+    held: 'yes'
+    tendons_in_middle: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      section_limit:
+        value: 3154.87059
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_ties:
+        value: 2971.17599
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      concrete_part:
+        value: 1035.65647
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_part:
+        value: 137.647059
+        unit: kN
+        rel_tol: 1.0e-06
+      prestress_part:
+        value: 564.705882
+        unit: kN
+        rel_tol: 1.0e-06
+      joint_width:
+        value: 520.0
+        unit: mm
+        rel_tol: 1.0e-06
+      beam_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      tie_part:
+        value: 1311.33176
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 3049.34118
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 85.2643194
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-7503-V2
+  title: 'Edge joint: the prestress does not count'
+  kind: hand_calculation
+  source: Each share of the strength by hand in kN. JGJ/T 140-2019, 4.3.8; GB 50011, Appendix D.
+  inputs:
+    shear:
+      value: 1500.0
+      unit: kN
+    column_width:
+      value: 600.0
+      unit: mm
+    column_depth:
+      value: 700.0
+      unit: mm
+    beam_width:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 740.0
+      unit: mm
+    compression_cover:
+      value: 50.0
+      unit: mm
+    prestress_force:
+      value: 1000.0
+      unit: kN
+    concrete: C40
+    force:
+      value: 900.0
+      unit: kN
+    tie_area:
+      value: 452.0
+      unit: mm**2
+    spacing:
+      value: 100.0
+      unit: mm
+  expect:
+    warnings:
+    - prestress_not_counted
+    results:
+      section_limit:
+        value: 2831.29412
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_ties:
+        value: 1771.25604
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      concrete_part:
+        value: 929.435294
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_part:
+        value: 52.9411765
+        unit: kN
+        rel_tol: 1.0e-06
+      prestress_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      joint_width:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      beam_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      tie_part:
+        value: 1320.90353
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 2303.28
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 65.1245181
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-7503-V3
+  title: 'Slim beam and high force: both limits of width and force'
+  kind: hand_calculation
+  source: Each share of the strength by hand in kN. JGJ/T 140-2019, 4.3.8; GB 50011, Appendix D.
+  inputs:
+    shear:
+      value: 1300.0
+      unit: kN
+    column_width:
+      value: 800.0
+      unit: mm
+    column_depth:
+      value: 600.0
+      unit: mm
+    beam_width:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 650.0
+      unit: mm
+    compression_cover:
+      value: 45.0
+      unit: mm
+    prestress_force:
+      value: 0.0
+      unit: kN
+    concrete: C50
+    force:
+      value: 6500.0
+      unit: kN
+    tie_area:
+      value: 616.0
+      unit: mm**2
+    spacing:
+      value: 100.0
+      unit: mm
+    stirrup_steel: HRB500
+  expect:
+    no_warnings: true
+    results:
+      section_limit:
+        value: 2935.05882
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_ties:
+        value: 682.552801
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      concrete_part:
+        value: 880.517647
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_part:
+        value: 244.588235
+        unit: kN
+        rel_tol: 1.0e-06
+      prestress_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      joint_width:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      beam_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      tie_part:
+        value: 1578.40941
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 2703.51529
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 48.0855427
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-7503-B1
+  title: Concrete alone is enough
+  kind: boundary
+  source: Each share of the strength by hand in kN. JGJ/T 140-2019, 4.3.8; GB 50011, Appendix D.
+  inputs:
+    shear:
+      value: 900.0
+      unit: kN
+    column_width:
+      value: 700.0
+      unit: mm
+    column_depth:
+      value: 700.0
+      unit: mm
+    beam_width:
+      value: 350.0
+      unit: mm
+    effective_depth:
+      value: 740.0
+      unit: mm
+    compression_cover:
+      value: 50.0
+      unit: mm
+    prestress_force:
+      value: 0.0
+      unit: kN
+    concrete: C50
+  expect:
+    no_warnings: true
+    results:
+      section_limit:
+        value: 3994.94118
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_ties:
+        value: 0.0
+        unit: mm**2/m
+        abs_tol: 1.0e-09
+      concrete_part:
+        value: 1198.48235
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      prestress_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      joint_width:
+        value: 700.0
+        unit: mm
+        rel_tol: 1.0e-06
+      beam_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-7503-B2
+  title: Joint too small and too weak
+  kind: boundary
+  source: Each share of the strength by hand in kN. JGJ/T 140-2019, 4.3.8; GB 50011, Appendix D.
+  inputs:
+    shear:
+      value: 2500.0
+      unit: kN
+    column_width:
+      value: 450.0
+      unit: mm
+    column_depth:
+      value: 450.0
+      unit: mm
+    beam_width:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 540.0
+      unit: mm
+    compression_cover:
+      value: 45.0
+      unit: mm
+    prestress_force:
+      value: 800.0
+      unit: kN
+    concrete: C40
+    force:
+      value: 500.0
+      unit: kN
+    tie_area:
+      value: 226.0
+      unit: mm**2
+    spacing:
+      value: 100.0
+      unit: mm
+  expect:
+    warnings:
+    - prestress_not_counted
+    - joint_too_small
+    - too_weak
+    results:
+      section_limit:
+        value: 1365.08824
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_ties:
+        value: 9647.01178
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      concrete_part:
+        value: 448.120588
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_part:
+        value: 29.4117647
+        unit: kN
+        rel_tol: 1.0e-06
+      prestress_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      joint_width:
+        value: 450.0
+        unit: mm
+        rel_tol: 1.0e-06
+      beam_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      tie_part:
+        value: 473.802353
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 951.334706
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 262.788689
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-7503-R1
+  title: Ducts as wide as the column
+  kind: reject
+  source: Nothing of the joint is left.
+  inputs:
+    shear: &id001
+      value: 2600.0
+      unit: kN
+    column_width: &id002
+      value: 600.0
+      unit: mm
+    column_depth: &id003
+      value: 600.0
+      unit: mm
+    beam_width: &id004
+      value: 350.0
+      unit: mm
+    effective_depth: &id005
+      value: 730.0
+      unit: mm
+    compression_cover: &id006
+      value: 45.0
+      unit: mm
+    prestress_force: &id007
+      value: 1200.0
+      unit: kN
+    concrete: C40
+    force: &id008
+      value: 1800.0
+      unit: kN
+    tie_area: &id009
+      value: 452.0
+      unit: mm**2
+    spacing:
+      value: 100.0
+      unit: mm
+    held: 'yes'
+    tendons_in_middle: 'yes'
+    duct_width:
+      value: 600.0
+      unit: mm
+  expect_error: invalid_value
+- id: R-7503-R2
+  title: Ties without spacing
+  kind: reject
+  source: Area and spacing belong together.
+  inputs:
+    shear: *id001
+    column_width: *id002
+    column_depth: *id003
+    beam_width: *id004
+    effective_depth: *id005
+    compression_cover: *id006
+    prestress_force: *id007
+    concrete: C40
+    force: *id008
+    tie_area: *id009
+    held: 'yes'
+    tendons_in_middle: 'yes'
+  expect_error: missing_input

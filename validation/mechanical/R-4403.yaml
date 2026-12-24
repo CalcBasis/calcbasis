@@ -1,0 +1,536 @@
+calculation: mechanical/R-4403
+cases:
+- id: R-4403-V1
+  title: L-shaped column with an earthquake, clear height known
+  kind: hand_calculation
+  source: By hand from JGJ 149-2017, 5.2.1 and 5.2.2.
+  inputs:
+    shear:
+      value: 140.0
+      unit: kN
+    force:
+      value: 1100.0
+      unit: kN
+    limb_thickness:
+      value: 200.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    area:
+      value: 200000.0
+      unit: mm**2
+    tie_legs:
+      value: 2.0
+      unit: '1'
+    tie_diameter:
+      value: 8.0
+      unit: mm
+    tie_spacing:
+      value: 100.0
+      unit: mm
+    concrete: C35
+    stirrup_steel: HRB400
+    clear_height:
+      value: 2.8
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 38.1980258
+        unit: percent
+        rel_tol: 1.0e-06
+      strength:
+        value: 366.511089
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 440.094118
+        unit: kN
+        rel_tol: 1.0e-06
+      concrete_part:
+        value: 62.0611765
+        unit: kN
+        rel_tol: 1.0e-06
+      tie_part:
+        value: 238.435794
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_part:
+        value: 66.0141176
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_ratio_used:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-4403-V2
+  title: Thicker limb without an earthquake, shear span ratio known
+  kind: hand_calculation
+  source: By hand from JGJ 149-2017, 5.2.1 and 5.2.2.
+  inputs:
+    shear:
+      value: 260.0
+      unit: kN
+    force:
+      value: 1500.0
+      unit: kN
+    limb_thickness:
+      value: 250.0
+      unit: mm
+    effective_depth:
+      value: 660.0
+      unit: mm
+    area:
+      value: 300000.0
+      unit: mm**2
+    tie_legs:
+      value: 2.0
+      unit: '1'
+    tie_diameter:
+      value: 8.0
+      unit: mm
+    tie_spacing:
+      value: 150.0
+      unit: mm
+    concrete: C40
+    stirrup_steel: HRB400
+    shear_ratio:
+      value: 2.4
+      unit: '1'
+    seismic: 'no'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 63.4974421
+        unit: percent
+        rel_tol: 1.0e-06
+      strength:
+        value: 409.465313
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 787.875
+        unit: kN
+        rel_tol: 1.0e-06
+      concrete_part:
+        value: 145.224265
+        unit: kN
+        rel_tol: 1.0e-06
+      tie_part:
+        value: 159.241048
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_part:
+        value: 105.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_ratio_used:
+        value: 2.4
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-4403-V3
+  title: Column under tension
+  kind: hand_calculation
+  source: By hand from JGJ 149-2017, 5.2.1 and 5.2.2.
+  inputs:
+    shear:
+      value: 90.0
+      unit: kN
+    force:
+      value: -150.0
+      unit: kN
+    limb_thickness:
+      value: 200.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    area:
+      value: 200000.0
+      unit: mm**2
+    tie_legs:
+      value: 2.0
+      unit: '1'
+    tie_diameter:
+      value: 8.0
+      unit: mm
+    tie_spacing:
+      value: 100.0
+      unit: mm
+    concrete: C30
+    stirrup_steel: HRB400
+    shear_ratio:
+      value: 2.2
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 33.9663469
+        unit: percent
+        rel_tol: 1.0e-06
+      strength:
+        value: 264.968147
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 376.847059
+        unit: kN
+        rel_tol: 1.0e-06
+      concrete_part:
+        value: 61.8264706
+        unit: kN
+        rel_tol: 1.0e-06
+      tie_part:
+        value: 238.435794
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_part:
+        value: -35.2941176
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_ratio_used:
+        value: 2.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-4403-B1
+  title: 'Short column: the limit of the section governs'
+  kind: boundary
+  source: By hand from JGJ 149-2017, 5.2.1 and 5.2.2.
+  inputs:
+    shear:
+      value: 180.0
+      unit: kN
+    force:
+      value: 2500.0
+      unit: kN
+    limb_thickness:
+      value: 200.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    area:
+      value: 200000.0
+      unit: mm**2
+    tie_legs:
+      value: 2.0
+      unit: '1'
+    tie_diameter:
+      value: 10.0
+      unit: mm
+    tie_spacing:
+      value: 80.0
+      unit: mm
+    concrete: C30
+    stirrup_steel: HRB400
+    shear_ratio:
+      value: 1.4
+      unit: '1'
+  expect:
+    warnings:
+    - short_column
+    results:
+      utilization:
+        value: 63.6863137
+        unit: percent
+        rel_tol: 1.0e-06
+      strength:
+        value: 282.635294
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 282.635294
+        unit: kN
+        rel_tol: 1.0e-06
+      concrete_part:
+        value: 82.4352941
+        unit: kN
+        rel_tol: 1.0e-06
+      tie_part:
+        value: 465.694911
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_part:
+        value: 56.5270588
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_ratio_used:
+        value: 1.4
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-4403-B2
+  title: High compression stops at 0.3·f_c·A, long column stops at λ = 3
+  kind: boundary
+  source: By hand from JGJ 149-2017, 5.2.1 and 5.2.2.
+  inputs:
+    shear:
+      value: 100.0
+      unit: kN
+    force:
+      value: 3000.0
+      unit: kN
+    limb_thickness:
+      value: 200.0
+      unit: mm
+    effective_depth:
+      value: 460.0
+      unit: mm
+    area:
+      value: 160000.0
+      unit: mm**2
+    tie_legs:
+      value: 2.0
+      unit: '1'
+    tie_diameter:
+      value: 8.0
+      unit: mm
+    tie_spacing:
+      value: 100.0
+      unit: mm
+    concrete: C40
+    stirrup_steel: HRB400
+    shear_ratio:
+      value: 4.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 32.8037676
+        unit: percent
+        rel_tol: 1.0e-06
+      strength:
+        value: 304.843033
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 413.458824
+        unit: kN
+        rel_tol: 1.0e-06
+      concrete_part:
+        value: 48.5841176
+        unit: kN
+        rel_tol: 1.0e-06
+      tie_part:
+        value: 195.857974
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_part:
+        value: 60.4009412
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_ratio_used:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-4403-B3
+  title: 'Strong tension with few ties: only the ties are left'
+  kind: boundary
+  source: By hand from JGJ 149-2017, 5.2.1 and 5.2.2.
+  inputs:
+    shear:
+      value: 40.0
+      unit: kN
+    force:
+      value: -900.0
+      unit: kN
+    limb_thickness:
+      value: 200.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    area:
+      value: 200000.0
+      unit: mm**2
+    tie_legs:
+      value: 2.0
+      unit: '1'
+    tie_diameter:
+      value: 6.0
+      unit: mm
+    tie_spacing:
+      value: 250.0
+      unit: mm
+    concrete: C40
+    stirrup_steel: HRB400
+    shear_ratio:
+      value: 2.5
+      unit: '1'
+    seismic: 'no'
+  expect:
+    warnings:
+    - few_ties_in_tension
+    results:
+      utilization:
+        value: 87.7176715
+        unit: percent
+        rel_tol: 1.0e-06
+      strength:
+        value: 45.6008457
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 534.8
+        unit: kN
+        rel_tol: 1.0e-06
+      concrete_part:
+        value: 95.76
+        unit: kN
+        rel_tol: 1.0e-06
+      tie_part:
+        value: 45.6008457
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_part:
+        value: -180.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_ratio_used:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-4403-B4
+  title: Thin limb with a shear force above every limit
+  kind: boundary
+  source: By hand from JGJ 149-2017, 5.2.1 and 5.2.2.
+  inputs:
+    shear:
+      value: 400.0
+      unit: kN
+    force:
+      value: 800.0
+      unit: kN
+    limb_thickness:
+      value: 180.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    area:
+      value: 180000.0
+      unit: mm**2
+    tie_legs:
+      value: 2.0
+      unit: '1'
+    tie_diameter:
+      value: 8.0
+      unit: mm
+    tie_spacing:
+      value: 100.0
+      unit: mm
+    concrete: C30
+    stirrup_steel: HRB400
+    shear_ratio:
+      value: 2.5
+      unit: '1'
+  expect:
+    warnings:
+    - thin_limb
+    - section_too_small
+    results:
+      utilization:
+        value: 117.937618
+        unit: percent
+        rel_tol: 1.0e-06
+      strength:
+        value: 339.162353
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 339.162353
+        unit: kN
+        rel_tol: 1.0e-06
+      concrete_part:
+        value: 50.8743529
+        unit: kN
+        rel_tol: 1.0e-06
+      tie_part:
+        value: 238.435794
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_part:
+        value: 50.8743529
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_ratio_used:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-4403-R1
+  title: Two ways to give the shear span ratio
+  kind: reject
+  source: One of them is enough.
+  inputs:
+    shear: &id001
+      value: 140.0
+      unit: kN
+    force: &id002
+      value: 1100.0
+      unit: kN
+    limb_thickness: &id003
+      value: 200.0
+      unit: mm
+    effective_depth: &id004
+      value: 560.0
+      unit: mm
+    area: &id005
+      value: 200000.0
+      unit: mm**2
+    tie_legs: &id006
+      value: 2.0
+      unit: '1'
+    tie_diameter: &id007
+      value: 8.0
+      unit: mm
+    tie_spacing: &id008
+      value: 100.0
+      unit: mm
+    concrete: C35
+    stirrup_steel: HRB400
+    clear_height: &id009
+      value: 2.8
+      unit: m
+    shear_ratio:
+      value: 2.0
+      unit: '1'
+  expect_error: invalid_value
+- id: R-4403-R2
+  title: No shear span ratio at all
+  kind: reject
+  source: One of them is needed.
+  inputs:
+    shear: *id001
+    force: *id002
+    limb_thickness: *id003
+    effective_depth: *id004
+    area: *id005
+    tie_legs: *id006
+    tie_diameter: *id007
+    tie_spacing: *id008
+    concrete: C35
+    stirrup_steel: HRB400
+  expect_error: missing_input
+- id: R-4403-R3
+  title: Limb larger than the section
+  kind: reject
+  source: The area is wrong.
+  inputs:
+    shear: *id001
+    force: *id002
+    limb_thickness: *id003
+    effective_depth: *id004
+    area:
+      value: 100000.0
+      unit: mm**2
+    tie_legs: *id006
+    tie_diameter: *id007
+    tie_spacing: *id008
+    concrete: C35
+    stirrup_steel: HRB400
+    clear_height: *id009
+  expect_error: invalid_value

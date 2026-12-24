@@ -1,0 +1,13 @@
+---
+/** Floor plan with walls of different stiffness. Slots: V, e, xc, V1, V2, V3. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 258" role="img" aria-label="Plan of a stiff floor on walls. The force does not pass through the centre of stiffness, so the floor also twists.">
+  <Defs />
+  <rect x="50" y="50" width="340" height="130" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="60" y="62" width="14" height="106" fill="#8fa0a8" stroke="#14232b" stroke-width="1.4" /><rect x="176" y="92" width="14" height="60" fill="#8fa0a8" stroke="#14232b" stroke-width="1.4" /><rect x="366" y="96" width="14" height="46" fill="#8fa0a8" stroke="#14232b" stroke-width="1.4" /><circle cx="146" cy="115" r="6" fill="#b4532f" /><line x1="226" y1="246" x2="226" y2="186" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><path d="M200 74 A 52 46 0 0 0 112 74" fill="none" stroke="#b93a0a" stroke-width="2.6" marker-end="url(#af)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M146 126 V214 M226 186 V214" /><line x1="148" y1="206" x2="224" y2="206" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M50 44 V22 M146 104 V22" /><line x1="52" y1="30" x2="144" y2="30" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.e} x={186} y={226} /><Sym s={l.xc} x={98} y={20} /><Sym s={l.V1} x={86} y={150} /><Sym s={l.V2} x={204} y={146} /><Sym s={l.V3} x={332} y={126} /></g><g class="sym load"><Sym s={l.V} x={240} y={240} /></g>
+</svg>

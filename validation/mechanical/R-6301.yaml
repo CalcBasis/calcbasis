@@ -1,0 +1,377 @@
+calculation: mechanical/R-6301
+cases:
+- id: R-6301-V1
+  title: Strut in a cracked zone
+  kind: hand_calculation
+  source: 'EN 1992-1-1, 6.5.2 (2): 0.6·0.88·20 = 10.56 MPa.'
+  inputs:
+    part: cracked_strut
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    force:
+      value: 800.0
+      unit: kN
+    breadth:
+      value: 300.0
+      unit: mm
+    thickness:
+      value: 300.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      strength:
+        value: 10.56
+        unit: MPa
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 20.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      softening:
+        value: 0.88
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_area:
+        value: 75757.5758
+        unit: mm**2
+        rel_tol: 1.0e-06
+      stress:
+        value: 8.88888889
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 84.1750842
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-6301-V2
+  title: Strut without tension across it
+  kind: hand_calculation
+  source: 'EN 1992-1-1, 6.5.2 (1): f_cd = 20 MPa.'
+  inputs:
+    part: free_strut
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    force:
+      value: 800.0
+      unit: kN
+    breadth:
+      value: 300.0
+      unit: mm
+    thickness:
+      value: 300.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      strength:
+        value: 20.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 20.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      softening:
+        value: 0.88
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_area:
+        value: 40000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      stress:
+        value: 8.88888889
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 44.4444444
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-6301-V3
+  title: Node over a support with one tie
+  kind: hand_calculation
+  source: 'EN 1992-1-1, 6.5.4: 0.85·0.88·20 = 14.96 MPa. Steel 400·1.15/500 = 920 mm².'
+  inputs:
+    part: node_one_tie
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    force:
+      value: 600.0
+      unit: kN
+    breadth:
+      value: 250.0
+      unit: mm
+    thickness:
+      value: 300.0
+      unit: mm
+    tie_force:
+      value: 400.0
+      unit: kN
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      strength:
+        value: 14.96
+        unit: MPa
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 20.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      softening:
+        value: 0.88
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_area:
+        value: 40106.9519
+        unit: mm**2
+        rel_tol: 1.0e-06
+      stress:
+        value: 8.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 53.4759358
+        unit: percent
+        rel_tol: 1.0e-06
+      tie_steel:
+        value: 920.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-6301-V4
+  title: Node where only struts meet
+  kind: hand_calculation
+  source: 'EN 1992-1-1, 6.5.4: 1.0·0.84·(40/1.5) = 22.4 MPa.'
+  inputs:
+    part: node_struts_only
+    concrete_strength:
+      value: 40.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      strength:
+        value: 22.4
+        unit: MPa
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 26.6666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      softening:
+        value: 0.84
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-6301-V5
+  title: Node with ties in two directions
+  kind: hand_calculation
+  source: 'EN 1992-1-1, 6.5.4: 0.75·0.8·(50/1.5) = 20 MPa.'
+  inputs:
+    part: node_more_ties
+    concrete_strength:
+      value: 50.0
+      unit: MPa
+    force:
+      value: 1000.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      strength:
+        value: 20.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 33.3333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      softening:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_area:
+        value: 50000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-6301-V6
+  title: Favourable node
+  kind: hand_calculation
+  source: 'EN 1992-1-1, 6.5.4: 14.96·1.1 = 16.456 MPa.'
+  inputs:
+    part: node_one_tie
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    favourable: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      strength:
+        value: 16.456
+        unit: MPa
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 20.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      softening:
+        value: 0.88
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-6301-V7
+  title: Node pressed from three sides
+  kind: hand_calculation
+  source: 'EN 1992-1-1, 6.5.4: (6.63): 3.0·0.88·20 = 52.8 MPa.'
+  inputs:
+    part: squeezed_node
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      strength:
+        value: 52.8
+        unit: MPa
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 20.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      softening:
+        value: 0.88
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-6301-V8
+  title: α_cc of 0.85 and an accident
+  kind: hand_calculation
+  source: 'EN 1992-1-1, 6.5.4: 0.85·0.88·(0.85·30/1.2) = 15.895 MPa.'
+  inputs:
+    part: node_one_tie
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    long_term_factor:
+      value: 0.85
+      unit: '1'
+    concrete_factor:
+      value: 1.2
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      strength:
+        value: 15.895
+        unit: MPa
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 21.25
+        unit: MPa
+        rel_tol: 1.0e-06
+      softening:
+        value: 0.88
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-6301-B1
+  title: Stress above the strength
+  kind: boundary
+  source: EN 1992-1-1, 6.5.2 (2).
+  inputs:
+    part: cracked_strut
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    force:
+      value: 1000.0
+      unit: kN
+    breadth:
+      value: 300.0
+      unit: mm
+    thickness:
+      value: 300.0
+      unit: mm
+  expect:
+    warnings:
+    - too_weak
+    results:
+      strength:
+        value: 10.56
+        unit: MPa
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 20.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      softening:
+        value: 0.88
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_area:
+        value: 94696.9697
+        unit: mm**2
+        rel_tol: 1.0e-06
+      stress:
+        value: 11.1111111
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 105.218855
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-6301-R1
+  title: Bonus for a strut
+  kind: reject
+  source: The 10 % are for nodes.
+  inputs:
+    part: cracked_strut
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    favourable: 'yes'
+  expect_error: invalid_value
+- id: R-6301-R2
+  title: Tie without its strength
+  kind: reject
+  source: The steel needs f_yk.
+  inputs:
+    part: node_one_tie
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    tie_force:
+      value: 100.0
+      unit: kN
+  expect_error: missing_input
+- id: R-6301-R3
+  title: Concrete too strong
+  kind: reject
+  source: EN 1992-1-1 ends at C90/105.
+  inputs:
+    part: free_strut
+    concrete_strength:
+      value: 100.0
+      unit: MPa
+  expect_error: out_of_scope
+- id: R-6301-R4
+  title: Sizes without a force
+  kind: reject
+  source: There is no stress without a force.
+  inputs:
+    part: free_strut
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    breadth:
+      value: 300.0
+      unit: mm
+    thickness:
+      value: 300.0
+      unit: mm
+  expect_error: missing_input

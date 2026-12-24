@@ -1,0 +1,293 @@
+calculation: mechanical/R-1203
+cases:
+- id: R-1203-V1
+  title: Beam of C35
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), 3.5.5 and 8.2.1, by hand.
+  inputs:
+    member: reinforced
+    surface: beam_column
+    concrete: C35
+    cover:
+      value: 30.0
+      unit: mm
+    chloride:
+      value: 0.04
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      least_grade:
+        value: 30.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_cover:
+        value: 28.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_chloride:
+        value: 0.06
+        unit: percent
+        rel_tol: 1.0e-06
+      grade_utilization:
+        value: 85.7142857
+        unit: percent
+        rel_tol: 1.0e-06
+      cover_utilization:
+        value: 93.3333333
+        unit: percent
+        rel_tol: 1.0e-06
+      chloride_utilization:
+        value: 66.6666667
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-1203-V2
+  title: Prestressed slab with reactive aggregate
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), 3.5.5 and 8.2.1, by hand.
+  inputs:
+    member: prestressed
+    surface: slab_wall
+    concrete: C40
+    cover:
+      value: 25.0
+      unit: mm
+    chloride:
+      value: 0.05
+      unit: percent
+    aggregate_reacts: 'yes'
+    alkali:
+      value: 2.4
+      unit: kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      least_grade:
+        value: 40.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_cover:
+        value: 21.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_chloride:
+        value: 0.06
+        unit: percent
+        rel_tol: 1.0e-06
+      grade_utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      cover_utilization:
+        value: 84.0
+        unit: percent
+        rel_tol: 1.0e-06
+      chloride_utilization:
+        value: 83.3333333
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_alkali:
+        value: 3.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      alkali_utilization:
+        value: 80.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-1203-V3
+  title: Column with thick bars
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), 3.5.5 and 8.2.1, by hand.
+  inputs:
+    member: reinforced
+    surface: beam_column
+    concrete: C40
+    cover:
+      value: 35.0
+      unit: mm
+    bar_diameter:
+      value: 32.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      least_grade:
+        value: 30.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_cover:
+        value: 32.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_chloride:
+        value: 0.06
+        unit: percent
+        rel_tol: 1.0e-06
+      grade_utilization:
+        value: 75.0
+        unit: percent
+        rel_tol: 1.0e-06
+      cover_utilization:
+        value: 91.4285714
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-1203-B1
+  title: Everything at its limit
+  kind: boundary
+  source: GB/T 50010-2010 (2024 edition), 3.5.5 and 8.2.1, by hand.
+  inputs:
+    member: reinforced
+    surface: slab_wall
+    concrete: C30
+    cover:
+      value: 21.0
+      unit: mm
+    chloride:
+      value: 0.06
+      unit: percent
+    aggregate_reacts: 'yes'
+    alkali:
+      value: 3.0
+      unit: kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      least_grade:
+        value: 30.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_cover:
+        value: 21.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_chloride:
+        value: 0.06
+        unit: percent
+        rel_tol: 1.0e-06
+      grade_utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      cover_utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      chloride_utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_alkali:
+        value: 3.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      alkali_utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-1203-B2
+  title: Everything too low
+  kind: boundary
+  source: GB/T 50010-2010 (2024 edition), 3.5.5 and 8.2.1, by hand.
+  inputs:
+    member: reinforced
+    surface: beam_column
+    concrete: C25
+    cover:
+      value: 25.0
+      unit: mm
+    chloride:
+      value: 0.1
+      unit: percent
+    aggregate_reacts: 'yes'
+    alkali:
+      value: 4.0
+      unit: kg/m**3
+  expect:
+    warnings:
+    - grade_too_low
+    - cover_too_small
+    - too_much_chloride
+    - too_much_alkali
+    results:
+      least_grade:
+        value: 30.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_cover:
+        value: 35.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_chloride:
+        value: 0.06
+        unit: percent
+        rel_tol: 1.0e-06
+      grade_utilization:
+        value: 120.0
+        unit: percent
+        rel_tol: 1.0e-06
+      cover_utilization:
+        value: 140.0
+        unit: percent
+        rel_tol: 1.0e-06
+      chloride_utilization:
+        value: 166.666667
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_alkali:
+        value: 3.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      alkali_utilization:
+        value: 133.333333
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-1203-B3
+  title: Reactive aggregate without a test
+  kind: boundary
+  source: GB/T 50010-2010 (2024 edition), 3.5.5 and 8.2.1, by hand.
+  inputs:
+    member: reinforced
+    surface: beam_column
+    concrete: C30
+    aggregate_reacts: 'yes'
+  expect:
+    warnings:
+    - alkali_unknown
+    results:
+      least_grade:
+        value: 30.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_cover:
+        value: 28.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_chloride:
+        value: 0.06
+        unit: percent
+        rel_tol: 1.0e-06
+      grade_utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_alkali:
+        value: 3.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+- id: R-1203-R1
+  title: Unknown grade
+  kind: reject
+  source: It is not in the code.
+  inputs:
+    member: reinforced
+    surface: beam_column
+    concrete: C33
+  expect_error: invalid_value
+- id: R-1203-R2
+  title: No grade
+  kind: reject
+  source: It is needed.
+  inputs:
+    member: reinforced
+    surface: beam_column
+  expect_error: missing_input

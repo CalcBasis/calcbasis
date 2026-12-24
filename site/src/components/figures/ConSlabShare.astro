@@ -1,0 +1,14 @@
+---
+/** Load of a slab on the beams around it. Slots: l1, l2, p, q. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 268" role="img" aria-label="Slab seen from above, split by lines at 45 degrees. Below, the load on the long beam as a trapezoid; at the right, the load on the short beam as a triangle.">
+  <Defs />
+  <rect x="60" y="24" width="220" height="130" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M60 24 L125 89 L60 154 Z M280 24 L215 89 L280 154 Z" fill="#f3ddd3" /><path d="M60 24 L125 89 L60 154 M280 24 L215 89 L280 154 M125 89 H215" fill="none" stroke="#14232b" stroke-width="1.5" stroke-dasharray="6 4" /><rect x="60" y="24" width="220" height="130" fill="none" stroke="#14232b" stroke-width="3" />
+  <path d="M60 254 L125 200 H215 L280 254 Z" fill="#f3ddd3" stroke="#b93a0a" stroke-width="1.5" /><path d="M54 256 H286" stroke="#14232b" stroke-width="3" /><path d="M336 24 L390 89 L336 154 Z" fill="#f3ddd3" stroke="#b93a0a" stroke-width="1.5" /><path d="M334 18 V160" stroke="#14232b" stroke-width="3" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M60 160 V182 M280 160 V182" /><line x1="62" y1="174" x2="278" y2="174" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M56 24 H26 M56 154 H26" /><line x1="34" y1="26" x2="34" y2="152" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="170" y1="202" x2="170" y2="253" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="338" y1="89" x2="388" y2="89" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.l2} x={164} y={192} /><Sym s={l.l1} x={8} y={94} /></g><g class="sym load"><Sym s={l.p} x={178} y={234} /><Sym s={l.q} x={164} y={62} /></g>
+</svg>

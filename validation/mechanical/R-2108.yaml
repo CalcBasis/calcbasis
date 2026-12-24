@@ -1,0 +1,369 @@
+calculation: mechanical/R-2108
+cases:
+- id: R-2108-V1
+  title: Roof beam with a corner of 160°
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), 9.2.12. The force follows from the change of direction of the bars.
+  inputs:
+    steel: HRB400
+    stirrup_steel: HPB300
+    tension_steel:
+      value: 1256.0
+      unit: mm**2
+    corner_angle:
+      value: 160.0
+      unit: deg
+    height:
+      value: 500.0
+      unit: mm
+    stirrup_diameter:
+      value: 8.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      needed_steel:
+        value: 581.60563
+        unit: mm**2
+        rel_tol: 1.0e-06
+      stirrup_count:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      zone_length:
+        value: 866.025404
+        unit: mm
+        rel_tol: 1.0e-06
+      outward_force:
+        value: 157.03352
+        unit: kN
+        rel_tol: 1.0e-06
+      loose_force:
+        value: 157.03352
+        unit: kN
+        rel_tol: 1.0e-06
+      least_force:
+        value: 54.961732
+        unit: kN
+        rel_tol: 1.0e-06
+      stirrup_distance:
+        value: 173.205081
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2108-V2
+  title: Half of the bars anchored in the pressed zone
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), 9.2.12. The force follows from the change of direction of the bars.
+  inputs:
+    steel: HRB400
+    stirrup_steel: HRB400
+    tension_steel:
+      value: 1520.0
+      unit: mm**2
+    corner_angle:
+      value: 150.0
+      unit: deg
+    height:
+      value: 600.0
+      unit: mm
+    stirrup_diameter:
+      value: 10.0
+      unit: mm
+    loose_steel:
+      value: 760.0
+      unit: mm**2
+  expect:
+    warnings:
+    - better_split_the_bars
+    results:
+      needed_steel:
+        value: 393.404949
+        unit: mm**2
+        rel_tol: 1.0e-06
+      stirrup_count:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      zone_length:
+        value: 897.963458
+        unit: mm
+        rel_tol: 1.0e-06
+      outward_force:
+        value: 141.625781
+        unit: kN
+        rel_tol: 1.0e-06
+      loose_force:
+        value: 141.625781
+        unit: kN
+        rel_tol: 1.0e-06
+      least_force:
+        value: 99.138047
+        unit: kN
+        rel_tol: 1.0e-06
+      stirrup_distance:
+        value: 448.981729
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2108-V3
+  title: Stair beam at 145°
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), 9.2.12. The force follows from the change of direction of the bars.
+  inputs:
+    steel: HRB400
+    stirrup_steel: HPB300
+    tension_steel:
+      value: 942.0
+      unit: mm**2
+    corner_angle:
+      value: 145.0
+      unit: deg
+    height:
+      value: 400.0
+      unit: mm
+    stirrup_diameter:
+      value: 10.0
+      unit: mm
+  expect:
+    warnings:
+    - better_split_the_bars
+    results:
+      needed_steel:
+        value: 755.372968
+        unit: mm**2
+        rel_tol: 1.0e-06
+      stirrup_count:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      zone_length:
+        value: 558.199354
+        unit: mm
+        rel_tol: 1.0e-06
+      outward_force:
+        value: 203.950701
+        unit: kN
+        rel_tol: 1.0e-06
+      loose_force:
+        value: 203.950701
+        unit: kN
+        rel_tol: 1.0e-06
+      least_force:
+        value: 71.3827455
+        unit: kN
+        rel_tol: 1.0e-06
+      stirrup_distance:
+        value: 139.549838
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2108-B1
+  title: All bars anchored
+  kind: boundary
+  source: GB/T 50010-2010 (2024 edition), 9.2.12. The force follows from the change of direction of the bars.
+  inputs:
+    steel: HRB400
+    stirrup_steel: HPB300
+    tension_steel:
+      value: 1256.0
+      unit: mm**2
+    corner_angle:
+      value: 160.0
+      unit: deg
+    height:
+      value: 500.0
+      unit: mm
+    stirrup_diameter:
+      value: 8.0
+      unit: mm
+    loose_steel:
+      value: 0.0
+      unit: mm**2
+  expect:
+    warnings:
+    - least_force_governs
+    results:
+      needed_steel:
+        value: 203.56197
+        unit: mm**2
+        rel_tol: 1.0e-06
+      stirrup_count:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      zone_length:
+        value: 866.025404
+        unit: mm
+        rel_tol: 1.0e-06
+      outward_force:
+        value: 54.961732
+        unit: kN
+        rel_tol: 1.0e-06
+      loose_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      least_force:
+        value: 54.961732
+        unit: kN
+        rel_tol: 1.0e-06
+      stirrup_distance:
+        value: 433.012702
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2108-B2
+  title: Nearly straight beam
+  kind: boundary
+  source: GB/T 50010-2010 (2024 edition), 9.2.12. The force follows from the change of direction of the bars.
+  inputs:
+    steel: HRB400
+    stirrup_steel: HPB300
+    tension_steel:
+      value: 628.0
+      unit: mm**2
+    corner_angle:
+      value: 178.0
+      unit: deg
+    height:
+      value: 500.0
+      unit: mm
+    stirrup_diameter:
+      value: 8.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      needed_steel:
+        value: 29.2269633
+        unit: mm**2
+        rel_tol: 1.0e-06
+      stirrup_count:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      zone_length:
+        value: 1163.78152
+        unit: mm
+        rel_tol: 1.0e-06
+      outward_force:
+        value: 7.89128009
+        unit: kN
+        rel_tol: 1.0e-06
+      loose_force:
+        value: 7.89128009
+        unit: kN
+        rel_tol: 1.0e-06
+      least_force:
+        value: 2.76194803
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-2108-B3
+  title: Many bars at a sharp corner
+  kind: boundary
+  source: GB/T 50010-2010 (2024 edition), 9.2.12. The force follows from the change of direction of the bars.
+  inputs:
+    steel: HRB400
+    stirrup_steel: HPB300
+    tension_steel:
+      value: 2454.0
+      unit: mm**2
+    corner_angle:
+      value: 120.0
+      unit: deg
+    height:
+      value: 500.0
+      unit: mm
+    stirrup_diameter:
+      value: 8.0
+      unit: mm
+  expect:
+    warnings:
+    - better_split_the_bars
+    - stirrups_too_close
+    results:
+      needed_steel:
+        value: 3272.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      stirrup_count:
+        value: 33.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      zone_length:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      outward_force:
+        value: 883.44
+        unit: kN
+        rel_tol: 1.0e-06
+      loose_force:
+        value: 883.44
+        unit: kN
+        rel_tol: 1.0e-06
+      least_force:
+        value: 309.204
+        unit: kN
+        rel_tol: 1.0e-06
+      stirrup_distance:
+        value: 15.625
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2108-R1
+  title: More loose bars than bars
+  kind: reject
+  source: This cannot be.
+  inputs:
+    steel: HRB400
+    stirrup_steel: HPB300
+    tension_steel:
+      value: 1256.0
+      unit: mm**2
+    corner_angle:
+      value: 160.0
+      unit: deg
+    height:
+      value: 500.0
+      unit: mm
+    stirrup_diameter:
+      value: 8.0
+      unit: mm
+    loose_steel:
+      value: 1500.0
+      unit: mm**2
+  expect_error: invalid_value
+- id: R-2108-R2
+  title: Straight beam
+  kind: reject
+  source: There is no corner.
+  inputs:
+    steel: HRB400
+    stirrup_steel: HPB300
+    tension_steel:
+      value: 1256.0
+      unit: mm**2
+    corner_angle:
+      value: 180.0
+      unit: deg
+    height:
+      value: 500.0
+      unit: mm
+    stirrup_diameter:
+      value: 8.0
+      unit: mm
+  expect_error: out_of_scope
+- id: R-2108-R3
+  title: No angle
+  kind: reject
+  source: It is needed.
+  inputs:
+    steel: HRB400
+    stirrup_steel: HPB300
+    tension_steel:
+      value: 1256.0
+      unit: mm**2
+    height:
+      value: 500.0
+      unit: mm
+    stirrup_diameter:
+      value: 8.0
+      unit: mm
+  expect_error: missing_input

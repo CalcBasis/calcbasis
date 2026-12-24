@@ -1,0 +1,305 @@
+calculation: mechanical/R-7004
+cases:
+- id: R-7004-V1
+  title: Low relaxation at 0.75
+  kind: hand_calculation
+  source: 0.2·(0.75 − 0.575)·1395 = 48.825 MPa.
+  inputs:
+    tendon: low
+    control_stress:
+      value: 1395.0
+      unit: MPa
+    strength:
+      value: 1860.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      loss:
+        value: 48.825
+        unit: MPa
+        rel_tol: 1.0e-06
+      loss_share:
+        value: 3.5
+        unit: percent
+        rel_tol: 1.0e-06
+      stress_ratio:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-7004-V2
+  title: Low relaxation below 0.7
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024), Table 10.2.1, multiplied out.
+  inputs:
+    tendon: low
+    control_stress:
+      value: 1200.0
+      unit: MPa
+    strength:
+      value: 1860.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      stress_ratio:
+        value: 0.64516129
+        unit: '1'
+        rel_tol: 1.0e-06
+      loss:
+        value: 21.7741935
+        unit: MPa
+        rel_tol: 1.0e-06
+      loss_share:
+        value: 1.81451613
+        unit: percent
+        rel_tol: 1.0e-06
+      stress_left:
+        value: 1178.22581
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-7004-V3
+  title: Normal relaxation after 15 days
+  kind: hand_calculation
+  source: 'GB/T 50010-2010 (2024), Table 10.2.1, multiplied out. K.0.2: halfway between 0.77 and 0.88.'
+  inputs:
+    tendon: normal
+    control_stress:
+      value: 1300.0
+      unit: MPa
+    strength:
+      value: 1860.0
+      unit: MPa
+    days:
+      value: 15.0
+      unit: day
+  expect:
+    no_warnings: true
+    results:
+      stress_ratio:
+        value: 0.698924731
+        unit: '1'
+        rel_tol: 1.0e-06
+      loss:
+        value: 103.44086
+        unit: MPa
+        rel_tol: 1.0e-06
+      loss_share:
+        value: 7.95698925
+        unit: percent
+        rel_tol: 1.0e-06
+      stress_left:
+        value: 1196.55914
+        unit: MPa
+        rel_tol: 1.0e-06
+      time_factor:
+        value: 0.825
+        unit: '1'
+        rel_tol: 1.0e-06
+      loss_so_far:
+        value: 85.3387097
+        unit: MPa
+        rel_tol: 1.0e-06
+      loss_to_come:
+        value: 18.1021505
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-7004-V4
+  title: Medium wires
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024), Table 10.2.1, multiplied out.
+  inputs:
+    tendon: medium_wire
+    control_stress:
+      value: 850.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      loss:
+        value: 68.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      loss_share:
+        value: 8.0
+        unit: percent
+        rel_tol: 1.0e-06
+      stress_left:
+        value: 782.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-7004-V5
+  title: Threaded bars after 10 days
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024), Table 10.2.1, multiplied out.
+  inputs:
+    tendon: threaded_bar
+    control_stress:
+      value: 790.0
+      unit: MPa
+    days:
+      value: 10.0
+      unit: day
+  expect:
+    no_warnings: true
+    results:
+      loss:
+        value: 23.7
+        unit: MPa
+        rel_tol: 1.0e-06
+      loss_share:
+        value: 3.0
+        unit: percent
+        rel_tol: 1.0e-06
+      stress_left:
+        value: 766.3
+        unit: MPa
+        rel_tol: 1.0e-06
+      time_factor:
+        value: 0.77
+        unit: '1'
+        rel_tol: 1.0e-06
+      loss_so_far:
+        value: 18.249
+        unit: MPa
+        rel_tol: 1.0e-06
+      loss_to_come:
+        value: 5.451
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-7004-B1
+  title: Ratio of 0.7
+  kind: boundary
+  source: Both formulas give 0.025·σ_con there.
+  inputs:
+    tendon: low
+    control_stress:
+      value: 1302.0
+      unit: MPa
+    strength:
+      value: 1860.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      loss:
+        value: 32.55
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-7004-B2
+  title: Half of the strength
+  kind: boundary
+  source: 'GB/T 50010-2010 (2024), Table 10.2.1, multiplied out. Note 2: no loss.'
+  inputs:
+    tendon: low
+    control_stress:
+      value: 930.0
+      unit: MPa
+    strength:
+      value: 1860.0
+      unit: MPa
+  expect:
+    warnings:
+    - no_relaxation
+    results:
+      stress_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      loss:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      loss_share:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      stress_left:
+        value: 930.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-7004-B3
+  title: After 40 days and more
+  kind: boundary
+  source: 'GB/T 50010-2010 (2024), Table 10.2.1, multiplied out. K.0.2: all of it.'
+  inputs:
+    tendon: low
+    control_stress:
+      value: 1395.0
+      unit: MPa
+    strength:
+      value: 1860.0
+      unit: MPa
+    days:
+      value: 100.0
+      unit: day
+  expect:
+    no_warnings: true
+    results:
+      stress_ratio:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      loss:
+        value: 48.825
+        unit: MPa
+        rel_tol: 1.0e-06
+      loss_share:
+        value: 3.5
+        unit: percent
+        rel_tol: 1.0e-06
+      stress_left:
+        value: 1346.175
+        unit: MPa
+        rel_tol: 1.0e-06
+      time_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      loss_so_far:
+        value: 48.825
+        unit: MPa
+        rel_tol: 1.0e-06
+      loss_to_come:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+- id: R-7004-R1
+  title: Strand without its strength
+  kind: reject
+  source: The formula needs the ratio.
+  inputs:
+    tendon: low
+    control_stress:
+      value: 1395.0
+      unit: MPa
+  expect_error: missing_input
+- id: R-7004-R2
+  title: Stress above 0.8
+  kind: reject
+  source: The table ends there.
+  inputs:
+    tendon: low
+    control_stress:
+      value: 1550.0
+      unit: MPa
+    strength:
+      value: 1860.0
+      unit: MPa
+  expect_error: out_of_scope
+- id: R-7004-R3
+  title: First day
+  kind: reject
+  source: The table starts at 2 days.
+  inputs:
+    tendon: low
+    control_stress:
+      value: 1395.0
+      unit: MPa
+    strength:
+      value: 1860.0
+      unit: MPa
+    days:
+      value: 1.0
+      unit: day
+  expect_error: out_of_scope

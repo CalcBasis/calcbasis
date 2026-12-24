@@ -1,0 +1,13 @@
+---
+/** Strength that is left over temperature for concrete and bars. Slots: kc, ks, th. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 232" role="img" aria-label="Two falling curves. Concrete loses strength step by step. Bars keep theirs up to 400 degrees and then lose it fast.">
+  <Defs />
+  <path d="M70 206 V24" stroke="#14232b" stroke-width="1.5" marker-end="url(#ah)" /><path d="M64 200 H394" stroke="#14232b" stroke-width="1.5" marker-end="url(#ah)" /><path d="M75 50 L97 50 L124 58 L151 72 L178 88 L205 110 L232 132 L259 155 L286 178 L313 188 L340 194 L367 198 L394 200" fill="none" stroke="#14232b" stroke-width="3" /><path d="M75 50 L97 50 L124 50 L151 50 L178 50 L205 83 L232 130 L259 166 L286 184 L313 191 L340 194 L367 197 L394 200" fill="none" stroke="#2f6f8f" stroke-width="3" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M205 204 V83" stroke-dasharray="6 4" /></g>
+  <text x="62" y="55" text-anchor="middle" font-size="13" fill="#3a4a52">1</text><text x="62" y="205" text-anchor="middle" font-size="13" fill="#3a4a52">0</text><text x="205.0" y="220" text-anchor="middle" font-size="13" fill="#3a4a52">500 °C</text><text x="140" y="132" text-anchor="middle" font-size="13" fill="#3a4a52">concrete</text><text x="254" y="74" text-anchor="middle" font-size="13" fill="#3a4a52">bars</text><path d="M150 118 L166 68" stroke="#14232b" stroke-width="1" /><g class="sym"><Sym s={l.kc} x={130} y={152} /><Sym s={l.ks} x={246} y={92} /><Sym s={l.th} x={408} y={206} /></g>
+</svg>

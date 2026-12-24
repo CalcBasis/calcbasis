@@ -1,0 +1,463 @@
+calculation: mechanical/R-2301
+cases:
+- id: R-2301-V1
+  title: Wall beam of 6 m
+  kind: cross_check
+  source: GB/T 50010, G.0.2, steel by bisection on the moment.
+  inputs:
+    moment:
+      value: 4000.0
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 4000.0
+      unit: mm
+    span:
+      value: 6.0
+      unit: m
+    system: simple
+    place: midspan
+    concrete: C30
+    steel: HRB400
+  expect:
+    no_warnings: true
+    results:
+      steel_by_moment:
+        value: 3987.62242
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 2000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_area_needed:
+        value: 3987.62242
+        unit: mm**2
+        rel_tol: 1.0e-06
+      capacity:
+        value: 4000.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      deep:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 3600.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2301-V2
+  title: Short transfer beam
+  kind: cross_check
+  source: GB/T 50010, G.0.2, steel by bisection on the moment.
+  inputs:
+    moment:
+      value: 2500.0
+      unit: kN*m
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 1500.0
+      unit: mm
+    span:
+      value: 6.0
+      unit: m
+    system: simple
+    place: midspan
+    concrete: C40
+    steel: HRB400
+    tension_cover:
+      value: 80.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      steel_by_moment:
+        value: 5660.24749
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 1282.5
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_area_needed:
+        value: 5660.24749
+        unit: mm**2
+        rel_tol: 1.0e-06
+      capacity:
+        value: 2500.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      deep:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      effective_depth:
+        value: 1420.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2301-V3
+  title: Short beam with a deep stress block
+  kind: cross_check
+  source: GB/T 50010, G.0.2, steel by bisection on the moment.
+  inputs:
+    moment:
+      value: 4800.0
+      unit: kN*m
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 1500.0
+      unit: mm
+    span:
+      value: 6.0
+      unit: m
+    system: simple
+    place: midspan
+    concrete: C40
+    steel: HRB500
+    tension_cover:
+      value: 100.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      steel_by_moment:
+        value: 10416.6157
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 1200.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_area_needed:
+        value: 10416.6157
+        unit: mm**2
+        rel_tol: 1.0e-06
+      capacity:
+        value: 4800.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      deep:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      effective_depth:
+        value: 1400.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2301-V4
+  title: Support of a beam over several spans
+  kind: cross_check
+  source: GB/T 50010, G.0.2, steel by bisection on the moment. a_s = 0.2·h.
+  inputs:
+    moment:
+      value: 1800.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 3000.0
+      unit: mm
+    span:
+      value: 5.4
+      unit: m
+    system: continuous
+    place: support
+    concrete: C30
+    steel: HRB400
+  expect:
+    no_warnings: true
+    results:
+      steel_by_moment:
+        value: 2654.60415
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 1800.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_area_needed:
+        value: 2654.60415
+        unit: mm**2
+        rel_tol: 1.0e-06
+      capacity:
+        value: 1800.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 1.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      deep:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 2400.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2301-V5
+  title: Check of given bars
+  kind: hand_calculation
+  source: x is raised to 0.2·h_0 = 284 mm; M_u = f_y·A_s·0.96·(1420 − 142).
+  inputs:
+    moment:
+      value: 1500.0
+      unit: kN*m
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 1500.0
+      unit: mm
+    span:
+      value: 6.0
+      unit: m
+    tension_cover:
+      value: 80.0
+      unit: mm
+    steel_area:
+      value: 3000.0
+      unit: mm**2
+    system: simple
+    concrete: C40
+    steel: HRB400
+  expect:
+    results:
+      capacity:
+        value: 1325.0304
+        unit: kN*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 113.20495
+        unit: percent
+        rel_tol: 1.0e-06
+      lever_arm:
+        value: 1226.88
+        unit: mm
+        rel_tol: 1.0e-06
+      block_depth:
+        value: 284.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2301-B1
+  title: Span below the height
+  kind: boundary
+  source: z = 0.6·l_0 = 2.4 m.
+  inputs:
+    moment:
+      value: 1500.0
+      unit: kN*m
+    width:
+      value: 200.0
+      unit: mm
+    height:
+      value: 5000.0
+      unit: mm
+    span:
+      value: 4.0
+      unit: m
+    system: simple
+    place: midspan
+    concrete: C30
+    steel: HRB400
+  expect:
+    no_warnings: true
+    results:
+      steel_by_moment:
+        value: 1736.11111
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 2000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_area_needed:
+        value: 2000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      capacity:
+        value: 1728.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      deep:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 4500.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2301-B2
+  title: Span of twice the height
+  kind: boundary
+  source: At l_0/h = 2 the simple beam is a short beam, but a_s is still 0.1·h.
+  inputs:
+    moment:
+      value: 3000.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 3000.0
+      unit: mm
+    span:
+      value: 6.0
+      unit: m
+    system: simple
+    place: midspan
+    concrete: C30
+    steel: HRB400
+  expect:
+    results:
+      steel_by_moment:
+        value: 3896.99464
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 1800.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_area_needed:
+        value: 3896.99464
+        unit: mm**2
+        rel_tol: 1.0e-06
+      capacity:
+        value: 3000.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      deep:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      effective_depth:
+        value: 2700.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2301-B3
+  title: Too few bars
+  kind: boundary
+  source: 1000 mm² against the need of the moment.
+  inputs:
+    moment:
+      value: 4000.0
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 4000.0
+      unit: mm
+    span:
+      value: 6.0
+      unit: m
+    steel_area:
+      value: 1000.0
+      unit: mm**2
+    system: simple
+    concrete: C30
+    steel: HRB400
+  expect:
+    warnings:
+    - too_little_steel
+    results:
+      block_depth:
+        value: 720.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2301-R1
+  title: Ordinary beam
+  kind: reject
+  source: l_0/h = 10.
+  inputs:
+    moment:
+      value: 200.0
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    span:
+      value: 6.0
+      unit: m
+    tension_cover:
+      value: 40.0
+      unit: mm
+    system: simple
+    concrete: C30
+    steel: HRB400
+  expect_error: out_of_scope
+- id: R-2301-R2
+  title: Short beam without the cover
+  kind: reject
+  source: tension_cover is needed above l_0/h = 2.
+  inputs:
+    moment:
+      value: 200.0
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 2000.0
+      unit: mm
+    span:
+      value: 6.0
+      unit: m
+    system: simple
+    concrete: C30
+    steel: HRB400
+  expect_error: missing_input
+- id: R-2301-R3
+  title: Moment that crushes the concrete
+  kind: reject
+  source: Above the strength at ξ_b.
+  inputs:
+    moment:
+      value: 9000.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 1500.0
+      unit: mm
+    span:
+      value: 6.0
+      unit: m
+    tension_cover:
+      value: 100.0
+      unit: mm
+    system: simple
+    concrete: C30
+    steel: HRB400
+  expect_error: out_of_scope

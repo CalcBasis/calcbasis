@@ -1,0 +1,557 @@
+calculation: mechanical/R-8506
+cases:
+- id: R-8506-V1
+  title: Rigid prop at the middle
+  kind: hand_calculation
+  source: Virtual work with numerical integration instead of the closed formulas. GB 50367-2013, 12.2.
+  inputs:
+    span:
+      value: 8.0
+      unit: m
+    position:
+      value: 4.0
+      unit: m
+    first_load:
+      value: 15.0
+      unit: kN/m
+    added_load:
+      value: 10.0
+      unit: kN/m
+    beam_stiffness:
+      value: 40000.0
+      unit: kN*m**2
+    sagging_strength:
+      value: 140.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      reaction:
+        value: 50.0
+        unit: kN
+        rel_tol: 1.0e-06
+      span_moment:
+        value: 112.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      old_moment:
+        value: 200.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      prop_moment:
+        value: 100.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      hogging_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      shear:
+        value: 75.0
+        unit: kN
+        rel_tol: 1.0e-06
+      left_reaction:
+        value: 75.0
+        unit: kN
+        rel_tol: 1.0e-06
+      right_reaction:
+        value: 75.0
+        unit: kN
+        rel_tol: 1.0e-06
+      prop_movement:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      needed_reaction:
+        value: 32.6679947
+        unit: kN
+        rel_tol: 1.0e-06
+      span_utilization:
+        value: 80.3571429
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_stiffness:
+        value: 7068.13654
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: R-8506-V2
+  title: Elastic prop with a preload
+  kind: hand_calculation
+  source: Virtual work with numerical integration instead of the closed formulas. GB 50367-2013, 12.2.
+  inputs:
+    span:
+      value: 8.0
+      unit: m
+    position:
+      value: 4.0
+      unit: m
+    first_load:
+      value: 15.0
+      unit: kN/m
+    added_load:
+      value: 10.0
+      unit: kN/m
+    beam_stiffness:
+      value: 40000.0
+      unit: kN*m**2
+    preload:
+      value: 30.0
+      unit: kN
+    prop_stiffness:
+      value: 8000.0
+      unit: kN/m
+    sagging_strength:
+      value: 130.0
+      unit: kN*m
+    hogging_strength:
+      value: 40.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      reaction:
+        value: 64.0425532
+        unit: kN
+        rel_tol: 1.0e-06
+      span_moment:
+        value: 92.4221367
+        unit: kN*m
+        rel_tol: 1.0e-06
+      old_moment:
+        value: 200.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      prop_moment:
+        value: 71.9148936
+        unit: kN*m
+        rel_tol: 1.0e-06
+      hogging_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      shear:
+        value: 67.9787234
+        unit: kN
+        rel_tol: 1.0e-06
+      left_reaction:
+        value: 67.9787234
+        unit: kN
+        rel_tol: 1.0e-06
+      right_reaction:
+        value: 67.9787234
+        unit: kN
+        rel_tol: 1.0e-06
+      prop_movement:
+        value: 4.25531915
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_reaction:
+        value: 38.754845
+        unit: kN
+        rel_tol: 1.0e-06
+      span_utilization:
+        value: 71.0939513
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_stiffness:
+        value: 795.988496
+        unit: kN/m
+        rel_tol: 1.0e-06
+      prop_utilization:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+- id: R-8506-V3
+  title: Prop outside the middle
+  kind: hand_calculation
+  source: Virtual work with numerical integration instead of the closed formulas. GB 50367-2013, 12.2.
+  inputs:
+    span:
+      value: 9.0
+      unit: m
+    position:
+      value: 3.5
+      unit: m
+    first_load:
+      value: 12.0
+      unit: kN/m
+    added_load:
+      value: 16.0
+      unit: kN/m
+    beam_stiffness:
+      value: 60000.0
+      unit: kN*m**2
+    preload:
+      value: 20.0
+      unit: kN
+    prop_stiffness:
+      value: 20000.0
+      unit: kN/m
+    sagging_strength:
+      value: 170.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      reaction:
+        value: 96.9253979
+        unit: kN
+        rel_tol: 1.0e-06
+      span_moment:
+        value: 139.251591
+        unit: kN*m
+        rel_tol: 1.0e-06
+      old_moment:
+        value: 283.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      prop_moment:
+        value: 62.1873433
+        unit: kN*m
+        rel_tol: 1.0e-06
+      hogging_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      shear:
+        value: 88.3067897
+        unit: kN
+        rel_tol: 1.0e-06
+      left_reaction:
+        value: 66.7678124
+        unit: kN
+        rel_tol: 1.0e-06
+      right_reaction:
+        value: 88.3067897
+        unit: kN
+        rel_tol: 1.0e-06
+      prop_movement:
+        value: 3.8462699
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_reaction:
+        value: 73.1044611
+        unit: kN
+        rel_tol: 1.0e-06
+      span_utilization:
+        value: 81.9127007
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_stiffness:
+        value: 5713.15167
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: R-8506-V4
+  title: Large preload bends the beam up
+  kind: hand_calculation
+  source: Virtual work with numerical integration instead of the closed formulas. GB 50367-2013, 12.2.
+  inputs:
+    span:
+      value: 8.0
+      unit: m
+    position:
+      value: 4.0
+      unit: m
+    first_load:
+      value: 10.0
+      unit: kN/m
+    added_load:
+      value: 20.0
+      unit: kN/m
+    beam_stiffness:
+      value: 40000.0
+      unit: kN*m**2
+    preload:
+      value: 60.0
+      unit: kN
+    sagging_strength:
+      value: 140.0
+      unit: kN*m
+    hogging_strength:
+      value: 80.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      reaction:
+        value: 160.0
+        unit: kN
+        rel_tol: 1.0e-06
+      span_moment:
+        value: 26.6666667
+        unit: kN*m
+        rel_tol: 1.0e-06
+      old_moment:
+        value: 240.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      prop_moment:
+        value: -80.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      hogging_moment:
+        value: 80.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear:
+        value: 80.0
+        unit: kN
+        rel_tol: 1.0e-06
+      left_reaction:
+        value: 40.0
+        unit: kN
+        rel_tol: 1.0e-06
+      right_reaction:
+        value: 40.0
+        unit: kN
+        rel_tol: 1.0e-06
+      prop_movement:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      needed_reaction:
+        value: 56.6969722
+        unit: kN
+        rel_tol: 1.0e-06
+      span_utilization:
+        value: 19.047619
+        unit: percent
+        rel_tol: 1.0e-06
+      prop_utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-8506-B1
+  title: A rigid prop under half of the load
+  kind: boundary
+  source: Virtual work with numerical integration instead of the closed formulas. GB 50367-2013, 12.2.
+  inputs:
+    span:
+      value: 6.0
+      unit: m
+    position:
+      value: 3.0
+      unit: m
+    first_load:
+      value: 20.0
+      unit: kN/m
+    added_load:
+      value: 20.0
+      unit: kN/m
+    beam_stiffness:
+      value: 30000.0
+      unit: kN*m**2
+  expect:
+    no_warnings: true
+    results:
+      reaction:
+        value: 75.0
+        unit: kN
+        rel_tol: 1.0e-06
+      span_moment:
+        value: 85.078125
+        unit: kN*m
+        rel_tol: 1.0e-06
+      old_moment:
+        value: 180.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      prop_moment:
+        value: 67.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      hogging_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      shear:
+        value: 82.5
+        unit: kN
+        rel_tol: 1.0e-06
+      left_reaction:
+        value: 82.5
+        unit: kN
+        rel_tol: 1.0e-06
+      right_reaction:
+        value: 82.5
+        unit: kN
+        rel_tol: 1.0e-06
+      prop_movement:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: R-8506-B2
+  title: No load comes after the prop
+  kind: boundary
+  source: Virtual work with numerical integration instead of the closed formulas. GB 50367-2013, 12.2.
+  inputs:
+    span:
+      value: 6.0
+      unit: m
+    position:
+      value: 3.0
+      unit: m
+    first_load:
+      value: 20.0
+      unit: kN/m
+    added_load:
+      value: 0.0
+      unit: kN/m
+    beam_stiffness:
+      value: 30000.0
+      unit: kN*m**2
+    sagging_strength:
+      value: 100.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      reaction:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      span_moment:
+        value: 90.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      old_moment:
+        value: 90.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      prop_moment:
+        value: 90.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      hogging_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      shear:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-06
+      left_reaction:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-06
+      right_reaction:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-06
+      prop_movement:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      needed_reaction:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      span_utilization:
+        value: 90.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-8506-B3
+  title: A rigid prop is not enough
+  kind: boundary
+  source: Virtual work with numerical integration instead of the closed formulas. GB 50367-2013, 12.2.
+  inputs:
+    span:
+      value: 8.0
+      unit: m
+    position:
+      value: 4.0
+      unit: m
+    first_load:
+      value: 20.0
+      unit: kN/m
+    added_load:
+      value: 10.0
+      unit: kN/m
+    beam_stiffness:
+      value: 40000.0
+      unit: kN*m**2
+    sagging_strength:
+      value: 60.0
+      unit: kN*m
+  expect:
+    warnings:
+    - more_preload
+    - span_too_weak
+    results:
+      reaction:
+        value: 50.0
+        unit: kN
+        rel_tol: 1.0e-06
+      span_moment:
+        value: 150.416667
+        unit: kN*m
+        rel_tol: 1.0e-06
+      old_moment:
+        value: 240.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      prop_moment:
+        value: 140.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      hogging_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      shear:
+        value: 95.0
+        unit: kN
+        rel_tol: 1.0e-06
+      left_reaction:
+        value: 95.0
+        unit: kN
+        rel_tol: 1.0e-06
+      right_reaction:
+        value: 95.0
+        unit: kN
+        rel_tol: 1.0e-06
+      prop_movement:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      needed_reaction:
+        value: 120.0
+        unit: kN
+        rel_tol: 1.0e-06
+      span_utilization:
+        value: 250.694444
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-8506-R1
+  title: Prop outside the beam
+  kind: reject
+  source: It must stand in the span.
+  inputs:
+    span: &id001
+      value: 8.0
+      unit: m
+    position:
+      value: 8.5
+      unit: m
+    first_load: &id002
+      value: 15.0
+      unit: kN/m
+    added_load: &id003
+      value: 10.0
+      unit: kN/m
+    beam_stiffness:
+      value: 40000.0
+      unit: kN*m**2
+  expect_error: invalid_value
+- id: R-8506-R2
+  title: No stiffness of the beam
+  kind: reject
+  source: It is needed.
+  inputs:
+    span: *id001
+    position:
+      value: 4.0
+      unit: m
+    first_load: *id002
+    added_load: *id003
+  expect_error: missing_input

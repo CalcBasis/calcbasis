@@ -1,0 +1,848 @@
+calculation: mechanical/R-4706
+cases:
+- id: R-4706-V1
+  title: Square inner column
+  kind: hand_calculation
+  source: IS 13920:2016, clauses 7 and 8.1.
+  inputs:
+    height:
+      value: 500.0
+      unit: mm
+    axial_force:
+      value: 1800.0
+      unit: kN
+    clear_height:
+      value: 2.7
+      unit: m
+    clear_cover:
+      value: 40.0
+      unit: mm
+    link_diameter:
+      value: 10.0
+      unit: mm
+    link_spacing:
+      value: 75.0
+      unit: mm
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    link_strength:
+      value: 415.0
+      unit: MPa
+    width:
+      value: 500.0
+      unit: mm
+    leg_spacing:
+      value: 140.0
+      unit: mm
+    largest_bar:
+      value: 25.0
+      unit: mm
+    beam_bar:
+      value: 20.0
+      unit: mm
+    storey_height:
+      value: 3.2
+      unit: m
+    analysis_shear:
+      value: 90.0
+      unit: kN
+    column_strengths:
+      value: 700.0
+      unit: kN*m
+    top_strength_1:
+      value: 250.0
+      unit: kN*m
+    bottom_strength_1:
+      value: 140.0
+      unit: kN*m
+    top_strength_2:
+      value: 250.0
+      unit: kN*m
+    bottom_strength_2:
+      value: 140.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      axial_stress_ratio:
+        value: 0.24
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_link_bar:
+        value: 57.0051635
+        unit: mm**2
+        rel_tol: 1.0e-06
+      link_bar:
+        value: 78.5398163
+        unit: mm**2
+        rel_tol: 1.0e-06
+      utilization:
+        value: 72.5812284
+        unit: percent
+        rel_tol: 1.0e-06
+      spacing_by_area:
+        value: 103.332503
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      confined_length:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      other_spacing:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+      smallest_link:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_size:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      hinge_shear:
+        value: 170.625
+        unit: kN
+        rel_tol: 1.0e-06
+      design_shear:
+        value: 170.625
+        unit: kN
+        rel_tol: 1.0e-06
+      strength_ratio:
+        value: 1.79487179
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_column_strengths:
+        value: 546.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-4706-V2
+  title: Round column
+  kind: hand_calculation
+  source: IS 13920:2016, clauses 7 and 8.1.
+  inputs:
+    height:
+      value: 500.0
+      unit: mm
+    axial_force:
+      value: 1500.0
+      unit: kN
+    clear_height:
+      value: 3.0
+      unit: m
+    clear_cover:
+      value: 40.0
+      unit: mm
+    link_diameter:
+      value: 10.0
+      unit: mm
+    link_spacing:
+      value: 60.0
+      unit: mm
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    link_strength:
+      value: 415.0
+      unit: MPa
+    shape: circular
+  expect:
+    no_warnings: true
+    results:
+      axial_stress_ratio:
+        value: 0.305577491
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_link_bar:
+        value: 57.0051635
+        unit: mm**2
+        rel_tol: 1.0e-06
+      link_bar:
+        value: 78.5398163
+        unit: mm**2
+        rel_tol: 1.0e-06
+      utilization:
+        value: 72.5812284
+        unit: percent
+        rel_tol: 1.0e-06
+      spacing_by_area:
+        value: 82.6660023
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      confined_length:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      other_spacing:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+      smallest_link:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_size:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-4706-V3
+  title: Edge column, analysis governs the shear
+  kind: hand_calculation
+  source: IS 13920:2016, clauses 7 and 8.1.
+  inputs:
+    height:
+      value: 600.0
+      unit: mm
+    axial_force:
+      value: 1500.0
+      unit: kN
+    clear_height:
+      value: 3.0
+      unit: m
+    clear_cover:
+      value: 40.0
+      unit: mm
+    link_diameter:
+      value: 12.0
+      unit: mm
+    link_spacing:
+      value: 80.0
+      unit: mm
+    bar_diameter:
+      value: 25.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    link_strength:
+      value: 415.0
+      unit: MPa
+    width:
+      value: 400.0
+      unit: mm
+    leg_spacing:
+      value: 180.0
+      unit: mm
+    beam_bar:
+      value: 16.0
+      unit: mm
+    storey_height:
+      value: 3.5
+      unit: m
+    analysis_shear:
+      value: 200.0
+      unit: kN
+    column_strengths:
+      value: 500.0
+      unit: kN*m
+    top_strength_1:
+      value: 300.0
+      unit: kN*m
+    bottom_strength_1:
+      value: 160.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      axial_stress_ratio:
+        value: 0.208333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_link_bar:
+        value: 82.8767377
+        unit: mm**2
+        rel_tol: 1.0e-06
+      link_bar:
+        value: 113.097336
+        unit: mm**2
+        rel_tol: 1.0e-06
+      utilization:
+        value: 73.2791249
+        unit: percent
+        rel_tol: 1.0e-06
+      spacing_by_area:
+        value: 109.171609
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      confined_length:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      other_spacing:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      smallest_link:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_size:
+        value: 320.0
+        unit: mm
+        rel_tol: 1.0e-06
+      hinge_shear:
+        value: 120.0
+        unit: kN
+        rel_tol: 1.0e-06
+      design_shear:
+        value: 200.0
+        unit: kN
+        rel_tol: 1.0e-06
+      strength_ratio:
+        value: 1.66666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_column_strengths:
+        value: 420.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-4706-V4
+  title: Thick bars
+  kind: hand_calculation
+  source: IS 13920:2016, clauses 7 and 8.1.
+  inputs:
+    height:
+      value: 900.0
+      unit: mm
+    axial_force:
+      value: 6000.0
+      unit: kN
+    clear_height:
+      value: 4.5
+      unit: m
+    clear_cover:
+      value: 40.0
+      unit: mm
+    link_diameter:
+      value: 12.0
+      unit: mm
+    link_spacing:
+      value: 90.0
+      unit: mm
+    bar_diameter:
+      value: 25.0
+      unit: mm
+    concrete_strength:
+      value: 40.0
+      unit: MPa
+    link_strength:
+      value: 500.0
+      unit: MPa
+    width:
+      value: 700.0
+      unit: mm
+    leg_spacing:
+      value: 210.0
+      unit: mm
+    largest_bar:
+      value: 36.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      axial_stress_ratio:
+        value: 0.238095238
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_link_bar:
+        value: 75.6
+        unit: mm**2
+        rel_tol: 1.0e-06
+      link_bar:
+        value: 113.097336
+        unit: mm**2
+        rel_tol: 1.0e-06
+      utilization:
+        value: 66.8450761
+        unit: percent
+        rel_tol: 1.0e-06
+      spacing_by_area:
+        value: 134.639685
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      confined_length:
+        value: 900.0
+        unit: mm
+        rel_tol: 1.0e-06
+      other_spacing:
+        value: 350.0
+        unit: mm
+        rel_tol: 1.0e-06
+      smallest_link:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_size:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-4706-B1
+  title: Smallest spacing by the short side
+  kind: boundary
+  source: IS 13920:2016, clauses 7 and 8.1. 300/4 = 75 mm.
+  inputs:
+    height:
+      value: 300.0
+      unit: mm
+    axial_force:
+      value: 700.0
+      unit: kN
+    clear_height:
+      value: 2.8
+      unit: m
+    clear_cover:
+      value: 30.0
+      unit: mm
+    link_diameter:
+      value: 10.0
+      unit: mm
+    link_spacing:
+      value: 75.0
+      unit: mm
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    link_strength:
+      value: 415.0
+      unit: MPa
+    width:
+      value: 300.0
+      unit: mm
+    leg_spacing:
+      value: 120.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      axial_stress_ratio:
+        value: 0.311111111
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_link_bar:
+        value: 54.8945783
+        unit: mm**2
+        rel_tol: 1.0e-06
+      link_bar:
+        value: 78.5398163
+        unit: mm**2
+        rel_tol: 1.0e-06
+      utilization:
+        value: 69.8939479
+        unit: percent
+        rel_tol: 1.0e-06
+      spacing_by_area:
+        value: 107.305428
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 75.0
+        unit: mm
+        rel_tol: 1.0e-06
+      confined_length:
+        value: 466.666667
+        unit: mm
+        rel_tol: 1.0e-06
+      other_spacing:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      smallest_link:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_size:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-4706-B2
+  title: Rules that are broken
+  kind: boundary
+  source: IS 13920:2016, clauses 7 and 8.1.
+  inputs:
+    height:
+      value: 800.0
+      unit: mm
+    axial_force:
+      value: 3200.0
+      unit: kN
+    clear_height:
+      value: 3.0
+      unit: m
+    clear_cover:
+      value: 40.0
+      unit: mm
+    link_diameter:
+      value: 6.0
+      unit: mm
+    link_spacing:
+      value: 150.0
+      unit: mm
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    link_strength:
+      value: 415.0
+      unit: MPa
+    width:
+      value: 300.0
+      unit: mm
+    leg_spacing:
+      value: 290.0
+      unit: mm
+    beam_bar:
+      value: 20.0
+      unit: mm
+  expect:
+    warnings:
+    - axial_stress_too_high
+    - column_too_small
+    - column_too_flat
+    - links_too_weak
+    - links_too_far_apart
+    - links_too_thin
+    results:
+      axial_stress_ratio:
+        value: 0.533333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_link_bar:
+        value: 242.990142
+        unit: mm**2
+        rel_tol: 1.0e-06
+      link_bar:
+        value: 28.2743339
+        unit: mm**2
+        rel_tol: 1.0e-06
+      utilization:
+        value: 859.401829
+        unit: percent
+        rel_tol: 1.0e-06
+      spacing_by_area:
+        value: 17.4540006
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 75.0
+        unit: mm
+        rel_tol: 1.0e-06
+      confined_length:
+        value: 800.0
+        unit: mm
+        rel_tol: 1.0e-06
+      other_spacing:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      smallest_link:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_size:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-4706-B3
+  title: Weak columns and no cross-ties
+  kind: boundary
+  source: IS 13920:2016, clauses 7 and 8.1.
+  inputs:
+    height:
+      value: 500.0
+      unit: mm
+    axial_force:
+      value: 1800.0
+      unit: kN
+    clear_height:
+      value: 2.7
+      unit: m
+    clear_cover:
+      value: 40.0
+      unit: mm
+    link_diameter:
+      value: 16.0
+      unit: mm
+    link_spacing:
+      value: 60.0
+      unit: mm
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    link_strength:
+      value: 415.0
+      unit: MPa
+    width:
+      value: 500.0
+      unit: mm
+    storey_height:
+      value: 3.2
+      unit: m
+    column_strengths:
+      value: 450.0
+      unit: kN*m
+    top_strength_1:
+      value: 250.0
+      unit: kN*m
+    bottom_strength_1:
+      value: 140.0
+      unit: kN*m
+    top_strength_2:
+      value: 250.0
+      unit: kN*m
+    bottom_strength_2:
+      value: 140.0
+      unit: kN*m
+  expect:
+    warnings:
+    - columns_too_weak
+    - cross_ties_needed
+    results:
+      axial_stress_ratio:
+        value: 0.24
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_link_bar:
+        value: 136.812392
+        unit: mm**2
+        rel_tol: 1.0e-06
+      link_bar:
+        value: 201.06193
+        unit: mm**2
+        rel_tol: 1.0e-06
+      utilization:
+        value: 68.0449017
+        unit: percent
+        rel_tol: 1.0e-06
+      spacing_by_area:
+        value: 88.1770692
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      confined_length:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      other_spacing:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+      smallest_link:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_size:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      hinge_shear:
+        value: 170.625
+        unit: kN
+        rel_tol: 1.0e-06
+      design_shear:
+        value: 170.625
+        unit: kN
+        rel_tol: 1.0e-06
+      strength_ratio:
+        value: 1.15384615
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_column_strengths:
+        value: 546.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-4706-B4
+  title: Low axial force
+  kind: boundary
+  source: IS 13920:2016, clauses 7 and 8.1.
+  inputs:
+    height:
+      value: 500.0
+      unit: mm
+    axial_force:
+      value: 300.0
+      unit: kN
+    clear_height:
+      value: 2.7
+      unit: m
+    clear_cover:
+      value: 40.0
+      unit: mm
+    link_diameter:
+      value: 10.0
+      unit: mm
+    link_spacing:
+      value: 75.0
+      unit: mm
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    link_strength:
+      value: 415.0
+      unit: MPa
+    width:
+      value: 500.0
+      unit: mm
+    leg_spacing:
+      value: 140.0
+      unit: mm
+  expect:
+    warnings:
+    - beam_rules_apply
+    results:
+      axial_stress_ratio:
+        value: 0.04
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_link_bar:
+        value: 57.0051635
+        unit: mm**2
+        rel_tol: 1.0e-06
+      link_bar:
+        value: 78.5398163
+        unit: mm**2
+        rel_tol: 1.0e-06
+      utilization:
+        value: 72.5812284
+        unit: percent
+        rel_tol: 1.0e-06
+      spacing_by_area:
+        value: 103.332503
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      confined_length:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      other_spacing:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+      smallest_link:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_size:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-4706-R1
+  title: Beam strengths without the storey
+  kind: reject
+  source: The shear force needs the height.
+  inputs:
+    height: &id001
+      value: 500.0
+      unit: mm
+    axial_force: &id002
+      value: 1800.0
+      unit: kN
+    clear_height: &id003
+      value: 2.7
+      unit: m
+    clear_cover: &id004
+      value: 40.0
+      unit: mm
+    link_diameter: &id005
+      value: 10.0
+      unit: mm
+    link_spacing: &id006
+      value: 75.0
+      unit: mm
+    bar_diameter: &id007
+      value: 20.0
+      unit: mm
+    concrete_strength: &id011
+      value: 30.0
+      unit: MPa
+    link_strength: &id008
+      value: 415.0
+      unit: MPa
+    width: &id009
+      value: 500.0
+      unit: mm
+    leg_spacing: &id010
+      value: 140.0
+      unit: mm
+    top_strength_1:
+      value: 250.0
+      unit: kN*m
+  expect_error: missing_input
+- id: R-4706-R2
+  title: Concrete too weak
+  kind: reject
+  source: IS 13920 starts at M20.
+  inputs:
+    height: *id001
+    axial_force: *id002
+    clear_height: *id003
+    clear_cover: *id004
+    link_diameter: *id005
+    link_spacing: *id006
+    bar_diameter: *id007
+    concrete_strength:
+      value: 15.0
+      unit: MPa
+    link_strength: *id008
+    width: *id009
+    leg_spacing: *id010
+  expect_error: out_of_scope
+- id: R-4706-R3
+  title: Leg longer than the core
+  kind: reject
+  source: The core is 420 mm.
+  inputs:
+    height: *id001
+    axial_force: *id002
+    clear_height: *id003
+    clear_cover: *id004
+    link_diameter: *id005
+    link_spacing: *id006
+    bar_diameter: *id007
+    concrete_strength: *id011
+    link_strength: *id008
+    width: *id009
+    leg_spacing:
+      value: 450.0
+      unit: mm
+  expect_error: invalid_value

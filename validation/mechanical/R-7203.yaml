@@ -1,0 +1,517 @@
+calculation: mechanical/R-7203
+cases:
+- id: R-7203-V1
+  title: Web at the centroid
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), 7.1.6 and 7.1.7. Principal stresses as the eigenvalues of the stress matrix.
+  inputs:
+    prestress:
+      value: 5.0
+      unit: MPa
+    moment:
+      value: 900.0
+      unit: kN*m
+    shear:
+      value: 450.0
+      unit: kN
+    inertia:
+      value: 55000000000.0
+      unit: mm**4
+    first_moment:
+      value: 75000000.0
+      unit: mm**3
+    web_width:
+      value: 200.0
+      unit: mm
+    crack_class: two
+    concrete: C40
+  expect:
+    no_warnings: true
+    results:
+      principal_tension:
+        value: 1.45774427
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_limit:
+        value: 2.2705
+        unit: MPa
+        rel_tol: 1.0e-06
+      principal_compression:
+        value: 6.45774427
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_limit:
+        value: 16.08
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_utilization:
+        value: 40.1601012
+        unit: percent
+        rel_tol: 1.0e-06
+      normal_stress:
+        value: -5.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_utilization:
+        value: 64.2036673
+        unit: percent
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 3.06818182
+        unit: MPa
+        rel_tol: 1.0e-06
+      crack_angle:
+        value: 25.413171
+        unit: deg
+        rel_tol: 1.0e-06
+- id: R-7203-V2
+  title: Bent tendons
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), 7.1.6 and 7.1.7. Principal stresses as the eigenvalues of the stress matrix.
+  inputs:
+    prestress:
+      value: 6.5
+      unit: MPa
+    moment:
+      value: 1500.0
+      unit: kN*m
+    shear:
+      value: 650.0
+      unit: kN
+    inertia:
+      value: 80000000000.0
+      unit: mm**4
+    first_moment:
+      value: 90000000.0
+      unit: mm**3
+    web_width:
+      value: 180.0
+      unit: mm
+    crack_class: one
+    concrete: C50
+    bent_tendon_area:
+      value: 980.0
+      unit: mm**2
+    bent_tendon_stress:
+      value: 1050.0
+      unit: MPa
+    bent_tendon_angle:
+      value: 8.0
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      principal_tension:
+        value: 1.28819294
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_limit:
+        value: 2.244
+        unit: MPa
+        rel_tol: 1.0e-06
+      principal_compression:
+        value: 7.78819294
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_limit:
+        value: 19.44
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_utilization:
+        value: 40.0627209
+        unit: percent
+        rel_tol: 1.0e-06
+      normal_stress:
+        value: -6.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_utilization:
+        value: 57.4061023
+        unit: percent
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 3.16744299
+        unit: MPa
+        rel_tol: 1.0e-06
+      tendon_shear:
+        value: 143.209121
+        unit: kN
+        rel_tol: 1.0e-06
+      crack_angle:
+        value: 22.1314804
+        unit: deg
+        rel_tol: 1.0e-06
+- id: R-7203-V3
+  title: Web at the bottom flange, wheel load
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), 7.1.6 and 7.1.7. Principal stresses as the eigenvalues of the stress matrix.
+  inputs:
+    prestress:
+      value: 9.0
+      unit: MPa
+    moment:
+      value: 1200.0
+      unit: kN*m
+    shear:
+      value: 500.0
+      unit: kN
+    inertia:
+      value: 80000000000.0
+      unit: mm**4
+    first_moment:
+      value: 65000000.0
+      unit: mm**3
+    web_width:
+      value: 180.0
+      unit: mm
+    crack_class: two
+    concrete: C50
+    fibre_distance:
+      value: 350.0
+      unit: mm
+    vertical_pressure:
+      value: 1.2
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      principal_tension:
+        value: 0.117185029
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_limit:
+        value: 2.508
+        unit: MPa
+        rel_tol: 1.0e-06
+      principal_compression:
+        value: 5.06718503
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_limit:
+        value: 19.44
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_utilization:
+        value: 26.0657666
+        unit: percent
+        rel_tol: 1.0e-06
+      normal_stress:
+        value: -3.75
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_utilization:
+        value: 4.67244933
+        unit: percent
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 2.25694444
+        unit: MPa
+        rel_tol: 1.0e-06
+      crack_angle:
+        value: 30.2684464
+        unit: deg
+        rel_tol: 1.0e-06
+- id: R-7203-V4
+  title: Fibre above the centroid
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), 7.1.6 and 7.1.7. Principal stresses as the eigenvalues of the stress matrix.
+  inputs:
+    prestress:
+      value: 3.0
+      unit: MPa
+    moment:
+      value: 1200.0
+      unit: kN*m
+    shear:
+      value: 650.0
+      unit: kN
+    inertia:
+      value: 80000000000.0
+      unit: mm**4
+    first_moment:
+      value: 60000000.0
+      unit: mm**3
+    web_width:
+      value: 200.0
+      unit: mm
+    crack_class: one
+    concrete: C60
+    fibre_distance:
+      value: -400.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      principal_tension:
+        value: 0.617754024
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_limit:
+        value: 2.4225
+        unit: MPa
+        rel_tol: 1.0e-06
+      principal_compression:
+        value: 9.61775402
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_limit:
+        value: 23.1
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_utilization:
+        value: 41.6352988
+        unit: percent
+        rel_tol: 1.0e-06
+      normal_stress:
+        value: -9.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_utilization:
+        value: 25.5006821
+        unit: percent
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 2.4375
+        unit: MPa
+        rel_tol: 1.0e-06
+      crack_angle:
+        value: 14.2214643
+        unit: deg
+        rel_tol: 1.0e-06
+- id: R-7203-B1
+  title: No shear force and no prestress
+  kind: boundary
+  source: GB/T 50010-2010 (2024 edition), 7.1.6 and 7.1.7. Principal stresses as the eigenvalues of the stress matrix.
+  inputs:
+    prestress:
+      value: 0.0
+      unit: MPa
+    moment:
+      value: 300.0
+      unit: kN*m
+    shear:
+      value: 0.0
+      unit: kN
+    inertia:
+      value: 55000000000.0
+      unit: mm**4
+    first_moment:
+      value: 60000000.0
+      unit: mm**3
+    web_width:
+      value: 200.0
+      unit: mm
+    crack_class: two
+    concrete: C40
+    fibre_distance:
+      value: 300.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      principal_tension:
+        value: 1.63636364
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_limit:
+        value: 2.2705
+        unit: MPa
+        rel_tol: 1.0e-06
+      principal_compression:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      compression_limit:
+        value: 16.08
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_utilization:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      normal_stress:
+        value: 1.63636364
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_utilization:
+        value: 72.0706292
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-7203-B2
+  title: Pressed in both directions
+  kind: boundary
+  source: GB/T 50010-2010 (2024 edition), 7.1.6 and 7.1.7. Principal stresses as the eigenvalues of the stress matrix.
+  inputs:
+    prestress:
+      value: 5.0
+      unit: MPa
+    moment:
+      value: 0.0
+      unit: kN*m
+    shear:
+      value: 0.0
+      unit: kN
+    inertia:
+      value: 55000000000.0
+      unit: mm**4
+    first_moment:
+      value: 75000000.0
+      unit: mm**3
+    web_width:
+      value: 200.0
+      unit: mm
+    crack_class: one
+    concrete: C40
+    vertical_pressure:
+      value: 1.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      principal_tension:
+        value: -1.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_limit:
+        value: 2.0315
+        unit: MPa
+        rel_tol: 1.0e-06
+      principal_compression:
+        value: 5.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_limit:
+        value: 16.08
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_utilization:
+        value: 31.0945274
+        unit: percent
+        rel_tol: 1.0e-06
+      normal_stress:
+        value: -5.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-7203-B3
+  title: Inclined cracks
+  kind: boundary
+  source: GB/T 50010-2010 (2024 edition), 7.1.6 and 7.1.7. Principal stresses as the eigenvalues of the stress matrix.
+  inputs:
+    prestress:
+      value: 1.0
+      unit: MPa
+    moment:
+      value: 900.0
+      unit: kN*m
+    shear:
+      value: 800.0
+      unit: kN
+    inertia:
+      value: 55000000000.0
+      unit: mm**4
+    first_moment:
+      value: 75000000.0
+      unit: mm**3
+    web_width:
+      value: 160.0
+      unit: mm
+    crack_class: one
+    concrete: C40
+  expect:
+    warnings:
+    - inclined_crack
+    results:
+      principal_tension:
+        value: 6.33649057
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_limit:
+        value: 2.0315
+        unit: MPa
+        rel_tol: 1.0e-06
+      principal_compression:
+        value: 7.33649057
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_limit:
+        value: 16.08
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_utilization:
+        value: 45.6249414
+        unit: percent
+        rel_tol: 1.0e-06
+      normal_stress:
+        value: -1.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_utilization:
+        value: 311.911916
+        unit: percent
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 6.81818182
+        unit: MPa
+        rel_tol: 1.0e-06
+      crack_angle:
+        value: 42.9029086
+        unit: deg
+        rel_tol: 1.0e-06
+- id: R-7203-R1
+  title: Bent tendons without a slope
+  kind: reject
+  source: It is needed.
+  inputs:
+    prestress:
+      value: 6.5
+      unit: MPa
+    moment:
+      value: 1500.0
+      unit: kN*m
+    shear:
+      value: 650.0
+      unit: kN
+    inertia:
+      value: 80000000000.0
+      unit: mm**4
+    first_moment:
+      value: 90000000.0
+      unit: mm**3
+    web_width:
+      value: 180.0
+      unit: mm
+    crack_class: one
+    concrete: C50
+    bent_tendon_area:
+      value: 980.0
+      unit: mm**2
+    bent_tendon_stress:
+      value: 1050.0
+      unit: MPa
+  expect_error: missing_input
+- id: R-7203-R2
+  title: Web without width
+  kind: reject
+  source: It must be above zero.
+  inputs:
+    prestress:
+      value: 5.0
+      unit: MPa
+    moment:
+      value: 900.0
+      unit: kN*m
+    shear:
+      value: 600.0
+      unit: kN
+    inertia:
+      value: 55000000000.0
+      unit: mm**4
+    first_moment:
+      value: 75000000.0
+      unit: mm**3
+    web_width:
+      value: 0.0
+      unit: mm
+    crack_class: two
+    concrete: C40
+  expect_error: out_of_scope

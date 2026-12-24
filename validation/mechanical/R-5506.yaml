@@ -1,0 +1,808 @@
+calculation: mechanical/R-5506
+cases:
+- id: R-5506-V1
+  title: Storey wall between floors
+  kind: hand_calculation
+  source: IS 456:2000, 32.2.5 and 32.4 by hand. 0.3·(150 − 9 − 48)·25 with e_a = 3000²/(2500·150) = 24 mm.
+  inputs:
+    thickness:
+      value: 150.0
+      unit: mm
+    height:
+      value: 3.0
+      unit: m
+    length:
+      value: 4.0
+      unit: m
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+    axial_load:
+      value: 500.0
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      axial_strength:
+        value: 697.5
+        unit: kN/m
+        rel_tol: 1.0e-06
+      effective_height:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentricity_used:
+        value: 7.5
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_eccentricity:
+        value: 24.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_vertical:
+        value: 180.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_horizontal:
+        value: 300.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      spacing_limit:
+        value: 450.0
+        unit: mm
+        rel_tol: 1.0e-06
+      axial_utilization:
+        value: 71.6845878
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-5506-V2
+  title: Low wall with shear
+  kind: hand_calculation
+  source: 'IS 456:2000, 32.2.5 and 32.4 by hand. H_w/L_w = 0.75: τ_cw = 2.25·0.2·5 = 2.25 MPa.'
+  inputs:
+    thickness:
+      value: 150.0
+      unit: mm
+    height:
+      value: 3.0
+      unit: m
+    length:
+      value: 4.0
+      unit: m
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+    shear:
+      value: 1300.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      axial_strength:
+        value: 697.5
+        unit: kN/m
+        rel_tol: 1.0e-06
+      effective_height:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentricity_used:
+        value: 7.5
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_eccentricity:
+        value: 24.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_vertical:
+        value: 180.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_horizontal:
+        value: 300.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      spacing_limit:
+        value: 450.0
+        unit: mm
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 2.70833333
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_limit:
+        value: 4.25
+        unit: MPa
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 2.25
+        unit: MPa
+        rel_tol: 1.0e-06
+      horizontal_steel:
+        value: 300.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      vertical_steel:
+        value: 190.41684
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: R-5506-V3
+  title: Tall wall with shear
+  kind: hand_calculation
+  source: 'IS 456:2000, 32.2.5 and 32.4 by hand. H_w/L_w = 2: min(1.0, 0.045·5·3) = 0.675, but at least 0.15·5 = 0.75 MPa.'
+  inputs:
+    thickness:
+      value: 200.0
+      unit: mm
+    height:
+      value: 6.0
+      unit: m
+    length:
+      value: 3.0
+      unit: m
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+    shear:
+      value: 700.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      axial_strength:
+        value: 330.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      effective_height:
+        value: 6.0
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 30.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentricity_used:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_eccentricity:
+        value: 72.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_vertical:
+        value: 240.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_horizontal:
+        value: 400.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      spacing_limit:
+        value: 450.0
+        unit: mm
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 1.45833333
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_limit:
+        value: 4.25
+        unit: MPa
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 0.75
+        unit: MPa
+        rel_tol: 1.0e-06
+      horizontal_steel:
+        value: 400.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: R-5506-V4
+  title: Wall a little higher than long
+  kind: hand_calculation
+  source: 'IS 456:2000, 32.2.5 and 32.4 by hand. H_w/L_w = 1.25: min(1.75, 0.045·5·9 = 2.025) = 1.75 MPa.'
+  inputs:
+    thickness:
+      value: 200.0
+      unit: mm
+    height:
+      value: 5.0
+      unit: m
+    length:
+      value: 4.0
+      unit: m
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+    shear:
+      value: 1500.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      axial_strength:
+        value: 660.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      effective_height:
+        value: 5.0
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 25.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentricity_used:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_eccentricity:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_vertical:
+        value: 240.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_horizontal:
+        value: 400.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      spacing_limit:
+        value: 450.0
+        unit: mm
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 2.34375
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_limit:
+        value: 4.25
+        unit: MPa
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 1.75
+        unit: MPa
+        rel_tol: 1.0e-06
+      horizontal_steel:
+        value: 400.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: R-5506-V5
+  title: Held by cross walls, fixed ends
+  kind: hand_calculation
+  source: IS 456:2000, 32.2.5 and 32.4 by hand. H_we = 0.75·2.4 m.
+  inputs:
+    thickness:
+      value: 120.0
+      unit: mm
+    height:
+      value: 3.0
+      unit: m
+    length:
+      value: 2.4
+      unit: m
+    concrete_strength:
+      value: 20.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+    cross_wall_distance:
+      value: 2.4
+      unit: m
+    ends_fixed: 'yes'
+    eccentricity:
+      value: 15.0
+      unit: mm
+    axial_load:
+      value: 300.0
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      axial_strength:
+        value: 482.4
+        unit: kN/m
+        rel_tol: 1.0e-06
+      effective_height:
+        value: 1.8
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentricity_used:
+        value: 15.0
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_eccentricity:
+        value: 10.8
+        unit: mm
+        rel_tol: 1.0e-06
+      least_vertical:
+        value: 144.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_horizontal:
+        value: 240.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      spacing_limit:
+        value: 360.0
+        unit: mm
+        rel_tol: 1.0e-06
+      axial_utilization:
+        value: 62.1890547
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-5506-V6
+  title: Thick bars of 250 MPa
+  kind: hand_calculation
+  source: IS 456:2000, 32.2.5 and 32.4 by hand. Least steel 0.0015 and 0.0025.
+  inputs:
+    thickness:
+      value: 150.0
+      unit: mm
+    height:
+      value: 3.0
+      unit: m
+    length:
+      value: 4.0
+      unit: m
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    bars: other
+  expect:
+    no_warnings: true
+    results:
+      axial_strength:
+        value: 697.5
+        unit: kN/m
+        rel_tol: 1.0e-06
+      effective_height:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentricity_used:
+        value: 7.5
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_eccentricity:
+        value: 24.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_vertical:
+        value: 225.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_horizontal:
+        value: 375.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      spacing_limit:
+        value: 450.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-5506-V7
+  title: Bars of 500 MPa in shear
+  kind: hand_calculation
+  source: 'IS 456:2000, 40.4: at most 415 MPa count. H_w/L_w = 1.5: min(1.5, 0.045·5·5) = 1.125 MPa.'
+  inputs:
+    thickness:
+      value: 200.0
+      unit: mm
+    height:
+      value: 4.5
+      unit: m
+    length:
+      value: 3.0
+      unit: m
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    shear:
+      value: 900.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      axial_strength:
+        value: 802.5
+        unit: kN/m
+        rel_tol: 1.0e-06
+      effective_height:
+        value: 4.5
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 22.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentricity_used:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_eccentricity:
+        value: 40.5
+        unit: mm
+        rel_tol: 1.0e-06
+      least_vertical:
+        value: 240.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_horizontal:
+        value: 400.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      spacing_limit:
+        value: 450.0
+        unit: mm
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 1.875
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_limit:
+        value: 4.25
+        unit: MPa
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 1.125
+        unit: MPa
+        rel_tol: 1.0e-06
+      horizontal_steel:
+        value: 415.454923
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: R-5506-B1
+  title: Thicker than 200 mm
+  kind: boundary
+  source: IS 456:2000, 32.2.5 and 32.4 by hand.
+  inputs:
+    thickness:
+      value: 250.0
+      unit: mm
+    height:
+      value: 3.0
+      unit: m
+    length:
+      value: 4.0
+      unit: m
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+  expect:
+    warnings:
+    - two_grids
+    results:
+      axial_strength:
+        value: 1546.5
+        unit: kN/m
+        rel_tol: 1.0e-06
+      effective_height:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentricity_used:
+        value: 12.5
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_eccentricity:
+        value: 14.4
+        unit: mm
+        rel_tol: 1.0e-06
+      least_vertical:
+        value: 300.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_horizontal:
+        value: 500.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      spacing_limit:
+        value: 450.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-5506-B2
+  title: Overloaded
+  kind: boundary
+  source: IS 456:2000, 32.2.5 and 32.4 by hand.
+  inputs:
+    thickness:
+      value: 150.0
+      unit: mm
+    height:
+      value: 3.0
+      unit: m
+    length:
+      value: 4.0
+      unit: m
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+    axial_load:
+      value: 900.0
+      unit: kN/m
+  expect:
+    warnings:
+    - too_weak
+    results:
+      axial_strength:
+        value: 697.5
+        unit: kN/m
+        rel_tol: 1.0e-06
+      effective_height:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentricity_used:
+        value: 7.5
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_eccentricity:
+        value: 24.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_vertical:
+        value: 180.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_horizontal:
+        value: 300.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      spacing_limit:
+        value: 450.0
+        unit: mm
+        rel_tol: 1.0e-06
+      axial_utilization:
+        value: 129.032258
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-5506-B3
+  title: Shear above the limit
+  kind: boundary
+  source: IS 456:2000, 32.2.5 and 32.4 by hand. 0.17·25 = 4.25 MPa.
+  inputs:
+    thickness:
+      value: 150.0
+      unit: mm
+    height:
+      value: 3.0
+      unit: m
+    length:
+      value: 4.0
+      unit: m
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+    shear:
+      value: 2200.0
+      unit: kN
+  expect:
+    warnings:
+    - wall_too_thin
+    results:
+      axial_strength:
+        value: 697.5
+        unit: kN/m
+        rel_tol: 1.0e-06
+      effective_height:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentricity_used:
+        value: 7.5
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_eccentricity:
+        value: 24.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_vertical:
+        value: 180.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_horizontal:
+        value: 300.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      spacing_limit:
+        value: 450.0
+        unit: mm
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 4.58333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_limit:
+        value: 4.25
+        unit: MPa
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 2.25
+        unit: MPa
+        rel_tol: 1.0e-06
+      horizontal_steel:
+        value: 969.394821
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      vertical_steel:
+        value: 969.394821
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: R-5506-B4
+  title: Slenderness at the limit
+  kind: boundary
+  source: IS 456:2000, 32.2.5 and 32.4 by hand. H_we/t = 30.
+  inputs:
+    thickness:
+      value: 100.0
+      unit: mm
+    height:
+      value: 3.0
+      unit: m
+    length:
+      value: 4.0
+      unit: m
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      axial_strength:
+        value: 165.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      effective_height:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 30.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentricity_used:
+        value: 5.0
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_eccentricity:
+        value: 36.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_vertical:
+        value: 120.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_horizontal:
+        value: 200.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      spacing_limit:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-5506-R1
+  title: Too slender
+  kind: reject
+  source: H_we/t = 40.
+  inputs:
+    thickness:
+      value: 100.0
+      unit: mm
+    height:
+      value: 4.0
+      unit: m
+    length:
+      value: 4.0
+      unit: m
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+  expect_error: out_of_scope
+- id: R-5506-R2
+  title: Too thin
+  kind: reject
+  source: Walls start at 100 mm.
+  inputs:
+    thickness:
+      value: 80.0
+      unit: mm
+    height:
+      value: 2.0
+      unit: m
+    length:
+      value: 4.0
+      unit: m
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+  expect_error: out_of_scope
+- id: R-5506-R3
+  title: Load off the wall
+  kind: reject
+  source: Nothing of the wall works.
+  inputs:
+    thickness:
+      value: 150.0
+      unit: mm
+    height:
+      value: 3.0
+      unit: m
+    length:
+      value: 4.0
+      unit: m
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+    eccentricity:
+      value: 100.0
+      unit: mm
+  expect_error: out_of_scope

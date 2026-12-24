@@ -1,0 +1,537 @@
+calculation: mechanical/R-7105
+cases:
+- id: R-7105-V1
+  title: Prestressed tie of a truss
+  kind: hand_calculation
+  source: 'Eccentric cases: force and moment about mid height for two million depths of the pressed zone, then the depth with the wanted eccentricity. The rest by hand. JGJ 369-2016, 5.3.1, 5.4.1, 5.4.2.'
+  inputs:
+    force:
+      value: 900.0
+      unit: kN
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 220.0
+      unit: mm
+    loading: tension
+    concrete: C40
+    steel: HRB400
+    bar_area:
+      value: 804.0
+      unit: mm**2
+    tendon_area:
+      value: 556.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      strength:
+        value: 1023.36
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 87.945591
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-7105-V2
+  title: Column under a central push
+  kind: hand_calculation
+  source: 'Eccentric cases: force and moment about mid height for two million depths of the pressed zone, then the depth with the wanted eccentricity. The rest by hand. JGJ 369-2016, 5.3.1, 5.4.1, 5.4.2.'
+  inputs:
+    force:
+      value: 3500.0
+      unit: kN
+    width:
+      value: 450.0
+      unit: mm
+    height:
+      value: 450.0
+      unit: mm
+    loading: compression
+    concrete: C40
+    steel: HRB400
+    bar_area:
+      value: 2513.0
+      unit: mm**2
+    free_length:
+      value: 5.4
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      strength:
+        value: 4080.42765
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 85.7753231
+        unit: percent
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-7105-V3
+  title: Edge column with a large moment and tendons on the pulled side
+  kind: hand_calculation
+  source: 'Eccentric cases: force and moment about mid height for two million depths of the pressed zone, then the depth with the wanted eccentricity. The rest by hand. JGJ 369-2016, 5.3.1, 5.4.1, 5.4.2.'
+  inputs:
+    force:
+      value: 800.0
+      unit: kN
+    width:
+      value: 500.0
+      unit: mm
+    height:
+      value: 700.0
+      unit: mm
+    loading: eccentric
+    concrete: C40
+    steel: HRB400
+    bar_area:
+      value: 1256.0
+      unit: mm**2
+    tendon_area:
+      value: 834.0
+      unit: mm**2
+    near_bar_area:
+      value: 1256.0
+      unit: mm**2
+    moment:
+      value: 640.0
+      unit: kN*m
+    edge:
+      value: 70.0
+      unit: mm
+    near_edge:
+      value: 45.0
+      unit: mm
+    zero_stress:
+      value: 1050.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      pressed_depth:
+        value: 254.781908
+        unit: mm
+        rel_tol: 1.0e-05
+      relative_depth:
+        value: 0.404415727
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit_ratio:
+        value: 0.394936709
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 823.333333
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_eccentricity:
+        value: 23.3333333
+        unit: mm
+        rel_tol: 1.0e-06
+      case:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength:
+        value: 1348.13788
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization:
+        value: 59.3411115
+        unit: percent
+        rel_tol: 1.0e-05
+- id: R-7105-V4
+  title: Small eccentricity, tendons on both sides
+  kind: hand_calculation
+  source: 'Eccentric cases: force and moment about mid height for two million depths of the pressed zone, then the depth with the wanted eccentricity. The rest by hand. JGJ 369-2016, 5.3.1, 5.4.1, 5.4.2.'
+  inputs:
+    force:
+      value: 4000.0
+      unit: kN
+    width:
+      value: 500.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    loading: eccentric
+    concrete: C50
+    steel: HRB400
+    bar_area:
+      value: 1256.0
+      unit: mm**2
+    tendon_area:
+      value: 417.0
+      unit: mm**2
+    near_bar_area:
+      value: 1256.0
+      unit: mm**2
+    near_tendon_area:
+      value: 417.0
+      unit: mm**2
+    moment:
+      value: 350.0
+      unit: kN*m
+    edge:
+      value: 60.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      pressed_depth:
+        value: 446.373073
+        unit: mm
+        rel_tol: 1.0e-05
+      relative_depth:
+        value: 0.826616802
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit_ratio:
+        value: 0.380347248
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 107.5
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_eccentricity:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      case:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength:
+        value: 4973.54113
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization:
+        value: 80.4255941
+        unit: percent
+        rel_tol: 1.0e-05
+- id: R-7105-V5
+  title: Large moment, thin pressed zone
+  kind: hand_calculation
+  source: 'Eccentric cases: force and moment about mid height for two million depths of the pressed zone, then the depth with the wanted eccentricity. The rest by hand. JGJ 369-2016, 5.3.1, 5.4.1, 5.4.2.'
+  inputs:
+    force:
+      value: 150.0
+      unit: kN
+    width:
+      value: 500.0
+      unit: mm
+    height:
+      value: 700.0
+      unit: mm
+    loading: eccentric
+    concrete: C40
+    steel: HRB400
+    bar_area:
+      value: 1520.0
+      unit: mm**2
+    near_bar_area:
+      value: 1520.0
+      unit: mm**2
+    moment:
+      value: 300.0
+      unit: kN*m
+    edge:
+      value: 50.0
+      unit: mm
+  expect:
+    warnings:
+    - top_steel_not_at_yield
+    results:
+      pressed_depth:
+        value: 20.4206511
+        unit: mm
+        rel_tol: 1.0e-05
+      relative_depth:
+        value: 0.0314163862
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit_ratio:
+        value: 0.517647059
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 2023.33333
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_eccentricity:
+        value: 23.3333333
+        unit: mm
+        rel_tol: 1.0e-06
+      case:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength:
+        value: 190.514507
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization:
+        value: 78.7341618
+        unit: percent
+        rel_tol: 1.0e-05
+- id: R-7105-B1
+  title: More than 3 % of bars, HRB500, slenderness between the values
+  kind: boundary
+  source: 'Eccentric cases: force and moment about mid height for two million depths of the pressed zone, then the depth with the wanted eccentricity. The rest by hand. JGJ 369-2016, 5.3.1, 5.4.1, 5.4.2.'
+  inputs:
+    force:
+      value: 3000.0
+      unit: kN
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 400.0
+      unit: mm
+    loading: compression
+    concrete: C50
+    steel: HRB500
+    bar_area:
+      value: 6434.0
+      unit: mm**2
+    free_length:
+      value: 5.2
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      strength:
+        value: 5150.80013
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 58.2433782
+        unit: percent
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.935
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 13.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-7105-B2
+  title: 'Almost central, large force: the far side crushes'
+  kind: boundary
+  source: 'Eccentric cases: force and moment about mid height for two million depths of the pressed zone, then the depth with the wanted eccentricity. The rest by hand. JGJ 369-2016, 5.3.1, 5.4.1, 5.4.2.'
+  inputs:
+    force:
+      value: 7000.0
+      unit: kN
+    width:
+      value: 500.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    loading: eccentric
+    concrete: C40
+    steel: HRB400
+    bar_area:
+      value: 628.0
+      unit: mm**2
+    tendon_area:
+      value: 417.0
+      unit: mm**2
+    near_bar_area:
+      value: 3695.0
+      unit: mm**2
+    moment:
+      value: 30.0
+      unit: kN*m
+    edge:
+      value: 45.0
+      unit: mm
+  expect:
+    warnings:
+    - far_side
+    - too_weak
+    results:
+      pressed_depth:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-05
+      relative_depth:
+        value: 1.08108108
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit_ratio:
+        value: 0.380347248
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 24.2857143
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_eccentricity:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      case:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      far_side_strength:
+        value: 5344.09219
+        unit: kN
+        rel_tol: 1.0e-06
+      strength:
+        value: 5344.09219
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization:
+        value: 130.985764
+        unit: percent
+        rel_tol: 1.0e-05
+- id: R-7105-B3
+  title: Force above the strength
+  kind: boundary
+  source: 'Eccentric cases: force and moment about mid height for two million depths of the pressed zone, then the depth with the wanted eccentricity. The rest by hand. JGJ 369-2016, 5.3.1, 5.4.1, 5.4.2.'
+  inputs:
+    force:
+      value: 1200.0
+      unit: kN
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 220.0
+      unit: mm
+    loading: tension
+    concrete: C40
+    steel: HRB400
+    bar_area:
+      value: 804.0
+      unit: mm**2
+    tendon_area:
+      value: 556.0
+      unit: mm**2
+  expect:
+    warnings:
+    - too_weak
+    results:
+      strength:
+        value: 1023.36
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 117.260788
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-7105-R1
+  title: No moment for an eccentric push
+  kind: reject
+  source: The moment is needed.
+  inputs:
+    force: &id001
+      value: 800.0
+      unit: kN
+    width: &id002
+      value: 500.0
+      unit: mm
+    height: &id003
+      value: 700.0
+      unit: mm
+    loading: eccentric
+    concrete: C40
+    steel: HRB400
+    bar_area: &id004
+      value: 1256.0
+      unit: mm**2
+    tendon_area: &id005
+      value: 834.0
+      unit: mm**2
+    near_bar_area: &id006
+      value: 1256.0
+      unit: mm**2
+    edge:
+      value: 70.0
+      unit: mm
+    near_edge: &id007
+      value: 45.0
+      unit: mm
+    zero_stress: &id008
+      value: 1050.0
+      unit: MPa
+  expect_error: missing_input
+- id: R-7105-R2
+  title: Slenderness of 60
+  kind: reject
+  source: The table ends at 50.
+  inputs:
+    force:
+      value: 300.0
+      unit: kN
+    width:
+      value: 200.0
+      unit: mm
+    height:
+      value: 200.0
+      unit: mm
+    loading: compression
+    concrete: C40
+    steel: HRB400
+    bar_area:
+      value: 804.0
+      unit: mm**2
+    free_length:
+      value: 12.0
+      unit: m
+  expect_error: out_of_scope
+- id: R-7105-R3
+  title: No steel
+  kind: reject
+  source: The member has no steel.
+  inputs:
+    force:
+      value: 900.0
+      unit: kN
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 220.0
+      unit: mm
+    loading: tension
+    concrete: C40
+    steel: HRB400
+  expect_error: missing_input
+- id: R-7105-R4
+  title: Steel beyond the middle
+  kind: reject
+  source: The distance is to the nearer face.
+  inputs:
+    force: *id001
+    width: *id002
+    height: *id003
+    loading: eccentric
+    concrete: C40
+    steel: HRB400
+    bar_area: *id004
+    tendon_area: *id005
+    near_bar_area: *id006
+    moment:
+      value: 640.0
+      unit: kN*m
+    edge:
+      value: 400.0
+      unit: mm
+    near_edge: *id007
+    zero_stress: *id008
+  expect_error: invalid_value

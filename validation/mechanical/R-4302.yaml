@@ -1,0 +1,251 @@
+calculation: mechanical/R-4302
+cases:
+- id: R-4302-V1
+  title: Frame of grade two
+  kind: hand_calculation
+  source: 'GB/T 50010, 11.4.3: 1.3.'
+  inputs:
+    seismic_grade: two
+    system: frame
+    clear_height:
+      value: 3.0
+      unit: m
+    top_moment:
+      value: 420.0
+      unit: kN*m
+    bottom_moment:
+      value: 450.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      design_shear:
+        value: 377.0
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_sum:
+        value: 870.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      corner_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-4302-V2
+  title: Frame with walls, grade one
+  kind: hand_calculation
+  source: 'GB/T 50010, 11.4.3: 1.4.'
+  inputs:
+    seismic_grade: one
+    system: other
+    clear_height:
+      value: 3.2
+      unit: m
+    top_moment:
+      value: 500.0
+      unit: kN*m
+    bottom_moment:
+      value: 520.0
+      unit: kN*m
+    combined_shear:
+      value: 300.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      design_shear:
+        value: 446.25
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_sum:
+        value: 1020.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      corner_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-4302-V3
+  title: Grade one with the real strength
+  kind: hand_calculation
+  source: 'GB/T 50010, 11.4.3-1: 1.2.'
+  inputs:
+    seismic_grade: one
+    system: frame
+    clear_height:
+      value: 2.9
+      unit: m
+    real_top_moment:
+      value: 900.0
+      unit: kN*m
+    real_bottom_moment:
+      value: 950.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      design_shear:
+        value: 765.517241
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_sum:
+        value: 1850.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      corner_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-4302-V4
+  title: Corner column of grade three
+  kind: hand_calculation
+  source: GB/T 50010, 1.2 and 1.1 (11.4.5).
+  inputs:
+    seismic_grade: three
+    system: frame
+    clear_height:
+      value: 3.3
+      unit: m
+    top_moment:
+      value: 260.0
+      unit: kN*m
+    bottom_moment:
+      value: 280.0
+      unit: kN*m
+    corner: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      design_shear:
+        value: 216.0
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_sum:
+        value: 540.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      corner_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-4302-B1
+  title: Moment at one end only
+  kind: boundary
+  source: GB/T 50010, The other end is a hinge.
+  inputs:
+    seismic_grade: four
+    system: frame
+    clear_height:
+      value: 3.0
+      unit: m
+    top_moment:
+      value: 200.0
+      unit: kN*m
+    bottom_moment:
+      value: 0.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      design_shear:
+        value: 73.3333333
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_sum:
+        value: 200.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      corner_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-4302-B2
+  title: Combination gives more
+  kind: boundary
+  source: GB/T 50010, The larger shear force counts.
+  inputs:
+    seismic_grade: three
+    system: other
+    clear_height:
+      value: 3.0
+      unit: m
+    top_moment:
+      value: 100.0
+      unit: kN*m
+    bottom_moment:
+      value: 120.0
+      unit: kN*m
+    combined_shear:
+      value: 150.0
+      unit: kN
+  expect:
+    warnings:
+    - combination_governs
+    results:
+      design_shear:
+        value: 150.0
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_sum:
+        value: 220.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      corner_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-4302-R1
+  title: Grade one without the real strength
+  kind: reject
+  source: The real bars count.
+  inputs:
+    seismic_grade: one
+    system: frame
+    clear_height:
+      value: 3.0
+      unit: m
+    top_moment:
+      value: 300.0
+      unit: kN*m
+    bottom_moment:
+      value: 300.0
+      unit: kN*m
+  expect_error: missing_input
+- id: R-4302-R2
+  title: One end missing
+  kind: reject
+  source: Both moments are needed.
+  inputs:
+    seismic_grade: two
+    system: frame
+    clear_height:
+      value: 3.0
+      unit: m
+    top_moment:
+      value: 300.0
+      unit: kN*m
+  expect_error: missing_input

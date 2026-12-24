@@ -1,0 +1,429 @@
+calculation: mechanical/R-5007
+cases:
+- id: R-5007-V1
+  title: Straight wall of 3 m
+  kind: hand_calculation
+  source: JGJ 3, Annex D.
+  inputs:
+    load:
+      value: 1500.0
+      unit: kN/m
+    storey_height:
+      value: 3.0
+      unit: m
+    thickness:
+      value: 200.0
+      unit: mm
+    kind: single
+    concrete: C30
+  expect:
+    no_warnings: true
+    results:
+      largest_load:
+        value: 2666.66667
+        unit: kN/m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 56.25
+        unit: percent
+        rel_tol: 1.0e-06
+      effective_height:
+        value: 3000.0
+        unit: mm
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 165.096362
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-5007-V2
+  title: Flange of 1.5 m in a storey of 6 m
+  kind: hand_calculation
+  source: JGJ 3, Annex D.
+  inputs:
+    load:
+      value: 2500.0
+      unit: kN/m
+    storey_height:
+      value: 6.0
+      unit: m
+    thickness:
+      value: 250.0
+      unit: mm
+    kind: flange
+    concrete: C40
+    width:
+      value: 1500.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      largest_load:
+        value: 7052.95139
+        unit: kN/m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 35.4461538
+        unit: percent
+        rel_tol: 1.0e-06
+      effective_height:
+        value: 2683.28157
+        unit: mm
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 0.447213595
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 176.927924
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 10.7331263
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-5007-V3
+  title: Web of an I
+  kind: hand_calculation
+  source: JGJ 3, Annex D.
+  inputs:
+    load:
+      value: 3000.0
+      unit: kN/m
+    storey_height:
+      value: 4.0
+      unit: m
+    thickness:
+      value: 200.0
+      unit: mm
+    kind: web_two_flanges
+    concrete: C40
+    width:
+      value: 3000.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      largest_load:
+        value: 8125.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 36.9230769
+        unit: percent
+        rel_tol: 1.0e-06
+      effective_height:
+        value: 1788.85438
+        unit: mm
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 0.447213595
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 143.481516
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 8.94427191
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-5007-V4
+  title: Web of a T with the check of the whole wall
+  kind: hand_calculation
+  source: JGJ 3, Annex D.
+  inputs:
+    load:
+      value: 2000.0
+      unit: kN/m
+    storey_height:
+      value: 3.0
+      unit: m
+    thickness:
+      value: 200.0
+      unit: mm
+    kind: web_one_flange
+    concrete: C30
+    width:
+      value: 600.0
+      unit: mm
+    total_force:
+      value: 2500.0
+      unit: kN
+    inertia:
+      value: 0.004
+      unit: m**4
+  expect:
+    no_warnings: true
+    results:
+      largest_load:
+        value: 19333.3333
+        unit: kN/m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 10.3448276
+        unit: percent
+        rel_tol: 1.0e-06
+      effective_height:
+        value: 1114.17203
+        unit: mm
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 0.371390676
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 93.8867735
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 5.57086015
+        unit: '1'
+        rel_tol: 1.0e-06
+      whole_capacity:
+        value: 16000.0
+        unit: kN
+        rel_tol: 1.0e-06
+      whole_utilization:
+        value: 15.625
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-5007-B1
+  title: Short flange, least factor
+  kind: boundary
+  source: JGJ 3, Annex D.
+  inputs:
+    load:
+      value: 1000.0
+      unit: kN/m
+    storey_height:
+      value: 5.0
+      unit: m
+    thickness:
+      value: 200.0
+      unit: mm
+    kind: flange
+    concrete: C30
+    width:
+      value: 500.0
+      unit: mm
+  expect:
+    warnings:
+    - check_whole_wall
+    results:
+      largest_load:
+        value: 15360.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 6.51041667
+        unit: percent
+        rel_tol: 1.0e-06
+      effective_height:
+        value: 1250.0
+        unit: mm
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 80.4574487
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 6.25
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-5007-B2
+  title: High web, least factor
+  kind: boundary
+  source: JGJ 3, Annex D.
+  inputs:
+    load:
+      value: 1000.0
+      unit: kN/m
+    storey_height:
+      value: 10.0
+      unit: m
+    thickness:
+      value: 200.0
+      unit: mm
+    kind: web_two_flanges
+    concrete: C30
+    width:
+      value: 2000.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      largest_load:
+        value: 6000.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 16.6666667
+        unit: percent
+        rel_tol: 1.0e-06
+      effective_height:
+        value: 2000.0
+        unit: mm
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 110.064242
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-5007-B3
+  title: Too thin
+  kind: boundary
+  source: JGJ 3, Annex D.
+  inputs:
+    load:
+      value: 3000.0
+      unit: kN/m
+    storey_height:
+      value: 4.5
+      unit: m
+    thickness:
+      value: 200.0
+      unit: mm
+    kind: single
+    concrete: C30
+  expect:
+    warnings:
+    - buckles
+    results:
+      largest_load:
+        value: 1185.18519
+        unit: kN/m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 253.125
+        unit: percent
+        rel_tol: 1.0e-06
+      effective_height:
+        value: 4500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 272.568089
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 22.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-5007-B4
+  title: Whole wall too slender
+  kind: boundary
+  source: JGJ 3, Annex D.
+  inputs:
+    load:
+      value: 1000.0
+      unit: kN/m
+    storey_height:
+      value: 6.0
+      unit: m
+    thickness:
+      value: 200.0
+      unit: mm
+    kind: flange
+    concrete: C30
+    width:
+      value: 500.0
+      unit: mm
+    total_force:
+      value: 5000.0
+      unit: kN
+    inertia:
+      value: 0.001
+      unit: m**4
+  expect:
+    warnings:
+    - whole_wall_buckles
+    results:
+      largest_load:
+        value: 10666.6667
+        unit: kN/m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 9.375
+        unit: percent
+        rel_tol: 1.0e-06
+      effective_height:
+        value: 1500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 90.8560296
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 7.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      whole_capacity:
+        value: 1000.0
+        unit: kN
+        rel_tol: 1.0e-06
+      whole_utilization:
+        value: 500.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-5007-R1
+  title: Flange without its length
+  kind: reject
+  source: The factor needs it.
+  inputs:
+    load: &id001
+      value: 1000.0
+      unit: kN/m
+    storey_height: &id002
+      value: 3.0
+      unit: m
+    thickness: &id003
+      value: 200.0
+      unit: mm
+    kind: flange
+    concrete: C30
+  expect_error: missing_input
+- id: R-5007-R2
+  title: Total force without the moment of inertia
+  kind: reject
+  source: Both belong together.
+  inputs:
+    load: *id001
+    storey_height: *id002
+    thickness: *id003
+    kind: flange
+    concrete: C30
+    width:
+      value: 1000.0
+      unit: mm
+    total_force:
+      value: 100.0
+      unit: kN
+  expect_error: missing_input

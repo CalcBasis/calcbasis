@@ -1,0 +1,337 @@
+calculation: mechanical/R-9304
+cases:
+- id: R-9304-V1
+  title: Ring on 8 columns with the push of a dome
+  kind: hand_calculation
+  source: Statics of the arc by integration from the middle of a span, with no twist at the columns. The values for a load and radius of 1 agree with the table of JGJ 22-2012, 5.5.3.
+  inputs:
+    load:
+      value: 40.0
+      unit: kN/m
+    radius:
+      value: 8.0
+      unit: m
+    columns:
+      value: 8.0
+      unit: '1'
+    push:
+      value: 60.0
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      span_moment:
+        value: 67.0007116
+        unit: kN*m
+        rel_tol: 1.0e-06
+      support_moment:
+        value: -132.967811
+        unit: kN*m
+        rel_tol: 1.0e-06
+      largest_torsion:
+        value: 10.1010965
+        unit: kN*m
+        rel_tol: 1.0e-05
+      torsion_angle:
+        value: 12.9680487
+        unit: deg
+        rel_tol: 1.0e-05
+      shear:
+        value: 125.663706
+        unit: kN
+        rel_tol: 1.0e-06
+      column_load:
+        value: 251.327412
+        unit: kN
+        rel_tol: 1.0e-06
+      column_distance:
+        value: 6.12293492
+        unit: m
+        rel_tol: 1.0e-06
+      axial_force:
+        value: 480.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-9304-V2
+  title: Ring on 6 columns, values at 15° from the middle
+  kind: hand_calculation
+  source: Statics of the arc by integration from the middle of a span, with no twist at the columns. The values for a load and radius of 1 agree with the table of JGJ 22-2012, 5.5.3.
+  inputs:
+    load:
+      value: 55.0
+      unit: kN/m
+    radius:
+      value: 6.0
+      unit: m
+    columns:
+      value: 6.0
+      unit: '1'
+    angle:
+      value: 15.0
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      span_moment:
+        value: 93.4511514
+        unit: kN*m
+        rel_tol: 1.0e-06
+      support_moment:
+        value: -184.338629
+        unit: kN*m
+        rel_tol: 1.0e-06
+      largest_torsion:
+        value: 18.7472925
+        unit: kN*m
+        rel_tol: 1.0e-05
+      torsion_angle:
+        value: 17.2674359
+        unit: deg
+        rel_tol: 1.0e-05
+      shear:
+        value: 172.787596
+        unit: kN
+        rel_tol: 1.0e-06
+      column_load:
+        value: 345.575192
+        unit: kN
+        rel_tol: 1.0e-06
+      column_distance:
+        value: 6.0
+        unit: m
+        rel_tol: 1.0e-06
+      axial_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      moment_at_angle:
+        value: 22.8000167
+        unit: kN*m
+        rel_tol: 1.0e-05
+      torsion_at_angle:
+        value: 18.2858592
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: R-9304-V3
+  title: Ring on 12 columns
+  kind: hand_calculation
+  source: Statics of the arc by integration from the middle of a span, with no twist at the columns. The values for a load and radius of 1 agree with the table of JGJ 22-2012, 5.5.3.
+  inputs:
+    load:
+      value: 80.0
+      unit: kN/m
+    radius:
+      value: 12.0
+      unit: m
+    columns:
+      value: 12.0
+      unit: '1'
+    push:
+      value: 100.0
+      unit: kN/m
+    angle:
+      value: 5.0
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      span_moment:
+        value: 132.654642
+        unit: kN*m
+        rel_tol: 1.0e-06
+      support_moment:
+        value: -264.399936
+        unit: kN*m
+        rel_tol: 1.0e-06
+      largest_torsion:
+        value: 13.3518845
+        unit: kN*m
+        rel_tol: 1.0e-05
+      torsion_angle:
+        value: 8.65364918
+        unit: deg
+        rel_tol: 1.0e-05
+      shear:
+        value: 251.327412
+        unit: kN
+        rel_tol: 1.0e-06
+      column_load:
+        value: 502.654825
+        unit: kN
+        rel_tol: 1.0e-06
+      column_distance:
+        value: 6.21165708
+        unit: m
+        rel_tol: 1.0e-06
+      axial_force:
+        value: 1200.0
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_at_angle:
+        value: 88.3127734
+        unit: kN*m
+        rel_tol: 1.0e-05
+      torsion_at_angle:
+        value: 10.2861212
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: R-9304-B1
+  title: Three columns, the fewest
+  kind: boundary
+  source: Statics of the arc by integration from the middle of a span, with no twist at the columns. The values for a load and radius of 1 agree with the table of JGJ 22-2012, 5.5.3.
+  inputs:
+    load:
+      value: 20.0
+      unit: kN/m
+    radius:
+      value: 4.0
+      unit: m
+    columns:
+      value: 3.0
+      unit: '1'
+    angle:
+      value: 60.0
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      span_moment:
+        value: 66.9438644
+        unit: kN*m
+        rel_tol: 1.0e-06
+      support_moment:
+        value: -126.528068
+        unit: kN*m
+        rel_tol: 1.0e-06
+      largest_torsion:
+        value: 26.4858836
+        unit: kN*m
+        rel_tol: 1.0e-05
+      torsion_angle:
+        value: 34.2088909
+        unit: deg
+        rel_tol: 1.0e-05
+      shear:
+        value: 83.7758041
+        unit: kN
+        rel_tol: 1.0e-06
+      column_load:
+        value: 167.551608
+        unit: kN
+        rel_tol: 1.0e-06
+      column_distance:
+        value: 6.92820323
+        unit: m
+        rel_tol: 1.0e-06
+      axial_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      moment_at_angle:
+        value: -126.528068
+        unit: kN*m
+        rel_tol: 1.0e-05
+      torsion_at_angle:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+- id: R-9304-B2
+  title: 'Middle of the span: no twist'
+  kind: boundary
+  source: Statics of the arc by integration from the middle of a span, with no twist at the columns. The values for a load and radius of 1 agree with the table of JGJ 22-2012, 5.5.3.
+  inputs:
+    load:
+      value: 30.0
+      unit: kN/m
+    radius:
+      value: 5.0
+      unit: m
+    columns:
+      value: 8.0
+      unit: '1'
+    angle:
+      value: 0.0
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      span_moment:
+        value: 19.6291147
+        unit: kN*m
+        rel_tol: 1.0e-06
+      support_moment:
+        value: -38.9554133
+        unit: kN*m
+        rel_tol: 1.0e-06
+      largest_torsion:
+        value: 2.95930562
+        unit: kN*m
+        rel_tol: 1.0e-05
+      torsion_angle:
+        value: 12.9680487
+        unit: deg
+        rel_tol: 1.0e-05
+      shear:
+        value: 58.9048623
+        unit: kN
+        rel_tol: 1.0e-06
+      column_load:
+        value: 117.809725
+        unit: kN
+        rel_tol: 1.0e-06
+      column_distance:
+        value: 3.82683432
+        unit: m
+        rel_tol: 1.0e-06
+      axial_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      moment_at_angle:
+        value: 19.6291147
+        unit: kN*m
+        rel_tol: 1.0e-05
+      torsion_at_angle:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+- id: R-9304-R1
+  title: Two columns
+  kind: reject
+  source: Three at least.
+  inputs:
+    load: &id001
+      value: 40.0
+      unit: kN/m
+    radius: &id002
+      value: 8.0
+      unit: m
+    columns:
+      value: 2.0
+      unit: '1'
+  expect_error: out_of_scope
+- id: R-9304-R2
+  title: Place beyond the column
+  kind: reject
+  source: The angle ends at 22.5°.
+  inputs:
+    load: *id001
+    radius: *id002
+    columns: &id003
+      value: 8.0
+      unit: '1'
+    angle:
+      value: 30.0
+      unit: deg
+  expect_error: invalid_value
+- id: R-9304-R3
+  title: No load
+  kind: reject
+  source: The load is needed.
+  inputs:
+    load:
+      value: 0.0
+      unit: kN/m
+    radius: *id002
+    columns: *id003
+  expect_error: out_of_scope

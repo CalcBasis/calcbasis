@@ -1,0 +1,588 @@
+calculation: mechanical/R-8007
+cases:
+- id: R-8007-V1
+  title: Rough topping on a precast beam
+  kind: hand_calculation
+  source: EN 1992-1-1, 6.2.5, by hand.
+  inputs:
+    surface: rough
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    joint_width:
+      value: 300.0
+      unit: mm
+    shear:
+      value: 180.0
+      unit: kN
+    lever_arm:
+      value: 450.0
+      unit: mm
+    steel_area:
+      value: 157.0
+      unit: mm**2
+    steel_spacing:
+      value: 200.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      joint_shear:
+        value: 1.33333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      joint_strength:
+        value: 1.33705087
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 99.7219602
+        unit: percent
+        rel_tol: 1.0e-06
+      bond_part:
+        value: 0.540674055
+        unit: MPa
+        rel_tol: 1.0e-06
+      friction_part:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      bar_part:
+        value: 0.796376812
+        unit: MPa
+        rel_tol: 1.0e-06
+      upper_limit:
+        value: 5.28
+        unit: MPa
+        rel_tol: 1.0e-06
+      needed_steel:
+        value: 781.335574
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: R-8007-V2
+  title: Slab without bars across the joint
+  kind: hand_calculation
+  source: EN 1992-1-1, 6.2.5, by hand.
+  inputs:
+    surface: smooth
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    joint_width:
+      value: 1000.0
+      unit: mm
+    shear:
+      value: 35.0
+      unit: kN
+    lever_arm:
+      value: 180.0
+      unit: mm
+    force_share:
+      value: 0.8
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      joint_shear:
+        value: 0.155555556
+        unit: MPa
+        rel_tol: 1.0e-06
+      joint_strength:
+        value: 0.239396633
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 64.978172
+        unit: percent
+        rel_tol: 1.0e-06
+      bond_part:
+        value: 0.239396633
+        unit: MPa
+        rel_tol: 1.0e-06
+      friction_part:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      bar_part:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      upper_limit:
+        value: 4.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      needed_steel:
+        value: 0.0
+        unit: mm**2/m
+        abs_tol: 1.0e-09
+- id: R-8007-V3
+  title: Keys, pressure and sloped bars
+  kind: hand_calculation
+  source: EN 1992-1-1, 6.2.5, by hand.
+  inputs:
+    surface: indented
+    concrete_strength:
+      value: 35.0
+      unit: MPa
+    joint_width:
+      value: 400.0
+      unit: mm
+    joint_stress:
+      value: 2.2
+      unit: MPa
+    normal_stress:
+      value: 1.0
+      unit: MPa
+    steel_area:
+      value: 226.0
+      unit: mm**2
+    steel_spacing:
+      value: 250.0
+      unit: mm
+    steel_angle:
+      value: 60.0
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      joint_shear:
+        value: 2.2
+        unit: MPa
+        rel_tol: 1.0e-06
+      joint_strength:
+        value: 2.90616327
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 75.7011839
+        unit: percent
+        rel_tol: 1.0e-06
+      bond_part:
+        value: 0.748991236
+        unit: MPa
+        rel_tol: 1.0e-06
+      friction_part:
+        value: 0.9
+        unit: MPa
+        rel_tol: 1.0e-06
+      bar_part:
+        value: 1.25717203
+        unit: MPa
+        rel_tol: 1.0e-06
+      upper_limit:
+        value: 6.02
+        unit: MPa
+        rel_tol: 1.0e-06
+      needed_steel:
+        value: 396.216198
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: R-8007-V4
+  title: Cracked rough joint with pressure
+  kind: hand_calculation
+  source: EN 1992-1-1, 6.2.5, by hand.
+  inputs:
+    surface: rough
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    joint_width:
+      value: 200.0
+      unit: mm
+    joint_stress:
+      value: 0.9
+      unit: MPa
+    normal_stress:
+      value: 0.8
+      unit: MPa
+    steel_area:
+      value: 101.0
+      unit: mm**2
+    steel_spacing:
+      value: 200.0
+      unit: mm
+    cracked: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      joint_shear:
+        value: 0.9
+        unit: MPa
+        rel_tol: 1.0e-06
+      joint_strength:
+        value: 1.32847826
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 67.7466863
+        unit: percent
+        rel_tol: 1.0e-06
+      bond_part:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      friction_part:
+        value: 0.56
+        unit: MPa
+        rel_tol: 1.0e-06
+      bar_part:
+        value: 0.768478261
+        unit: MPa
+        rel_tol: 1.0e-06
+      upper_limit:
+        value: 5.28
+        unit: MPa
+        rel_tol: 1.0e-06
+      needed_steel:
+        value: 223.428571
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: R-8007-B1
+  title: Upper limit decides
+  kind: boundary
+  source: EN 1992-1-1, 6.2.5, by hand.
+  inputs:
+    surface: rough
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    joint_width:
+      value: 300.0
+      unit: mm
+    joint_stress:
+      value: 4.0
+      unit: MPa
+    steel_area:
+      value: 628.0
+      unit: mm**2
+    steel_spacing:
+      value: 150.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      joint_shear:
+        value: 4.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      joint_strength:
+        value: 4.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 88.8888889
+        unit: percent
+        rel_tol: 1.0e-06
+      bond_part:
+        value: 0.478793265
+        unit: MPa
+        rel_tol: 1.0e-06
+      friction_part:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      bar_part:
+        value: 4.247343
+        unit: MPa
+        rel_tol: 1.0e-06
+      upper_limit:
+        value: 4.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      needed_steel:
+        value: 3470.90378
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: R-8007-B2
+  title: Repeated loads, very smooth with its largest factor
+  kind: boundary
+  source: EN 1992-1-1, 6.2.5, by hand.
+  inputs:
+    surface: very_smooth
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    joint_width:
+      value: 1000.0
+      unit: mm
+    joint_stress:
+      value: 0.05
+      unit: MPa
+    cohesion:
+      value: 0.1
+      unit: '1'
+    repeated_loads: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      joint_shear:
+        value: 0.05
+        unit: MPa
+        rel_tol: 1.0e-06
+      joint_strength:
+        value: 0.0675842569
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 73.9817263
+        unit: percent
+        rel_tol: 1.0e-06
+      bond_part:
+        value: 0.0675842569
+        unit: MPa
+        rel_tol: 1.0e-06
+      friction_part:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      bar_part:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      upper_limit:
+        value: 5.28
+        unit: MPa
+        rel_tol: 1.0e-06
+      needed_steel:
+        value: 0.0
+        unit: mm**2/m
+        abs_tol: 1.0e-09
+- id: R-8007-B3
+  title: 'Tension across the joint: no bond'
+  kind: boundary
+  source: EN 1992-1-1, 6.2.5, by hand.
+  inputs:
+    surface: rough
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    joint_width:
+      value: 300.0
+      unit: mm
+    joint_stress:
+      value: 0.4
+      unit: MPa
+    normal_stress:
+      value: -0.3
+      unit: MPa
+    steel_area:
+      value: 157.0
+      unit: mm**2
+    steel_spacing:
+      value: 200.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      joint_shear:
+        value: 0.4
+        unit: MPa
+        rel_tol: 1.0e-06
+      joint_strength:
+        value: 0.586376812
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 68.2155215
+        unit: percent
+        rel_tol: 1.0e-06
+      bond_part:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      friction_part:
+        value: -0.21
+        unit: MPa
+        rel_tol: 1.0e-06
+      bar_part:
+        value: 0.796376812
+        unit: MPa
+        rel_tol: 1.0e-06
+      upper_limit:
+        value: 5.28
+        unit: MPa
+        rel_tol: 1.0e-06
+      needed_steel:
+        value: 601.285714
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: R-8007-B4
+  title: Stress above every strength
+  kind: boundary
+  source: EN 1992-1-1, 6.2.5, by hand.
+  inputs:
+    surface: rough
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    joint_width:
+      value: 300.0
+      unit: mm
+    joint_stress:
+      value: 5.0
+      unit: MPa
+    steel_area:
+      value: 628.0
+      unit: mm**2
+    steel_spacing:
+      value: 150.0
+      unit: mm
+  expect:
+    warnings:
+    - joint_crushes
+    results:
+      joint_shear:
+        value: 5.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      joint_strength:
+        value: 4.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 111.111111
+        unit: percent
+        rel_tol: 1.0e-06
+      bond_part:
+        value: 0.478793265
+        unit: MPa
+        rel_tol: 1.0e-06
+      friction_part:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      bar_part:
+        value: 4.247343
+        unit: MPa
+        rel_tol: 1.0e-06
+      upper_limit:
+        value: 4.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      needed_steel:
+        value: 3963.76092
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: R-8007-B5
+  title: Too few bars
+  kind: boundary
+  source: EN 1992-1-1, 6.2.5, by hand.
+  inputs:
+    surface: smooth
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    joint_width:
+      value: 300.0
+      unit: mm
+    shear:
+      value: 250.0
+      unit: kN
+    lever_arm:
+      value: 450.0
+      unit: mm
+    steel_area:
+      value: 100.0
+      unit: mm**2
+    steel_spacing:
+      value: 300.0
+      unit: mm
+  expect:
+    warnings:
+    - joint_too_weak
+    results:
+      joint_shear:
+        value: 1.85185185
+        unit: MPa
+        rel_tol: 1.0e-06
+      joint_strength:
+        value: 0.5601921
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 330.574432
+        unit: percent
+        rel_tol: 1.0e-06
+      bond_part:
+        value: 0.270337028
+        unit: MPa
+        rel_tol: 1.0e-06
+      friction_part:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      bar_part:
+        value: 0.289855072
+        unit: MPa
+        rel_tol: 1.0e-06
+      upper_limit:
+        value: 5.28
+        unit: MPa
+        rel_tol: 1.0e-06
+      needed_steel:
+        value: 1818.74205
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: R-8007-R1
+  title: Two ways to give the stress
+  kind: reject
+  source: Only one may be given.
+  inputs:
+    surface: rough
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    joint_width:
+      value: 300.0
+      unit: mm
+    shear:
+      value: 180.0
+      unit: kN
+    lever_arm:
+      value: 450.0
+      unit: mm
+    joint_stress:
+      value: 1.0
+      unit: MPa
+  expect_error: missing_input
+- id: R-8007-R2
+  title: Tension without bars
+  kind: reject
+  source: Nothing holds the joint.
+  inputs:
+    surface: rough
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    joint_width:
+      value: 300.0
+      unit: mm
+    joint_stress:
+      value: 0.5
+      unit: MPa
+    steel_area:
+      value: 0.0
+      unit: mm**2
+    normal_stress:
+      value: -0.5
+      unit: MPa
+  expect_error: out_of_scope
+- id: R-8007-R3
+  title: Own factor for a rough surface
+  kind: reject
+  source: It is only for very smooth ones.
+  inputs:
+    surface: rough
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    joint_width:
+      value: 300.0
+      unit: mm
+    joint_stress:
+      value: 0.5
+      unit: MPa
+    cohesion:
+      value: 0.05
+      unit: '1'
+  expect_error: invalid_value

@@ -1,0 +1,14 @@
+---
+/** Beam with the moment line and the bars that end. Slots: e, en, es, L0, M. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 256" role="img" aria-label="The bars run on past the point where the moment no longer needs them, and past the point of zero moment.">
+  <Defs />
+  <rect x="50" y="40" width="350" height="70" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M36 124 h28 l-14 -14 Z M386 124 h28 l-14 -14 Z" fill="#8fa0a8" /><path d="M38 100 H404" stroke="#2f6f8f" stroke-width="4" fill="none" /><path d="M150 92 H292" stroke="#2f6f8f" stroke-width="4" fill="none" /><path d="M236 50 H406" stroke="#2f6f8f" stroke-width="4" fill="none" />
+  <path d="M50 170 C110 244 210 262 290 170 C330 134 370 136 400 136" fill="none" stroke="#b93a0a" stroke-width="2.5" /><path d="M50 170 H400" stroke="#14232b" stroke-width="1.5" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M184 96 V226 M150 96 V226 M290 54 V170 M236 54 V170" stroke-dasharray="6 4" /><line x1="152" y1="140" x2="182" y2="140" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="238" y1="140" x2="288" y2="140" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M38 104 V148 M50 128 V148" /><line x1="20" y1="144" x2="37" y2="144" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="68" y1="144" x2="51" y2="144" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.e} x={160} y={160} /><Sym s={l.en} x={254} y={132} /><Sym s={l.L0} x={4} y={164} /><Sym s={l.M} x={206} y={216} /></g>
+</svg>

@@ -1,0 +1,687 @@
+calculation: mechanical/R-7205
+cases:
+- id: R-7205-V1
+  title: Beam without cracks
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024), 7.2.2 to 7.2.6. Deflection and camber by the unit-load method in 20000 steps.
+  inputs:
+    concrete: C40
+    moment:
+      value: 600.0
+      unit: kN*m
+    quasi_moment:
+      value: 450.0
+      unit: kN*m
+    span:
+      value: 15.0
+      unit: m
+    inertia:
+      value: 24000000000.0
+      unit: mm**4
+    section_modulus:
+      value: 50000000.0
+      unit: mm**3
+    height:
+      value: 1000.0
+      unit: mm
+    prestress:
+      value: 10.0
+      unit: MPa
+    allowed_deflection:
+      value: 50.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      cracking_moment:
+        value: 651.8845
+        unit: kN*m
+        rel_tol: 1.0e-06
+      plastic_factor:
+        value: 1.271
+        unit: '1'
+        rel_tol: 1.0e-06
+      short_stiffness:
+        value: 663.0
+        unit: MN*m**2
+        rel_tol: 1.0e-06
+      long_stiffness:
+        value: 378.857143
+        unit: MN*m**2
+        rel_tol: 1.0e-06
+      deflection:
+        value: 37.1182127
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 74.2364255
+        unit: percent
+        rel_tol: 1.0e-05
+- id: R-7205-V2
+  title: Beam with camber
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024), 7.2.2 to 7.2.6. Deflection and camber by the unit-load method in 20000 steps.
+  inputs:
+    concrete: C50
+    moment:
+      value: 900.0
+      unit: kN*m
+    quasi_moment:
+      value: 700.0
+      unit: kN*m
+    span:
+      value: 18.0
+      unit: m
+    inertia:
+      value: 36000000000.0
+      unit: mm**4
+    section_modulus:
+      value: 70000000.0
+      unit: mm**3
+    height:
+      value: 1100.0
+      unit: mm
+    prestress:
+      value: 11.0
+      unit: MPa
+    shape: i_thick
+    tendon_force:
+      value: 1500.0
+      unit: kN
+    middle_eccentricity:
+      value: 380.0
+      unit: mm
+    allowed_deflection:
+      value: 60.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      cracking_moment:
+        value: 986.804
+        unit: kN*m
+        rel_tol: 1.0e-06
+      plastic_factor:
+        value: 1.17318182
+        unit: '1'
+        rel_tol: 1.0e-06
+      short_stiffness:
+        value: 1055.7
+        unit: MN*m**2
+        rel_tol: 1.0e-06
+      long_stiffness:
+        value: 593.83125
+        unit: MN*m**2
+        rel_tol: 1.0e-06
+      deflection:
+        value: 51.1508952
+        unit: mm
+        rel_tol: 1.0e-06
+      short_camber:
+        value: 15.4891305
+        unit: mm
+        rel_tol: 1.0e-06
+      camber:
+        value: 30.9782609
+        unit: mm
+        rel_tol: 1.0e-06
+      net_deflection:
+        value: 20.1726343
+        unit: mm
+        rel_tol: 1.0e-05
+      utilization:
+        value: 33.6210572
+        unit: percent
+        rel_tol: 1.0e-05
+- id: R-7205-V3
+  title: Beam that may crack
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024), 7.2.2 to 7.2.6. Deflection and camber by the unit-load method in 20000 steps.
+  inputs:
+    concrete: C40
+    moment:
+      value: 820.0
+      unit: kN*m
+    quasi_moment:
+      value: 560.0
+      unit: kN*m
+    span:
+      value: 15.0
+      unit: m
+    inertia:
+      value: 20000000000.0
+      unit: mm**4
+    section_modulus:
+      value: 44000000.0
+      unit: mm**3
+    height:
+      value: 900.0
+      unit: mm
+    prestress:
+      value: 9.0
+      unit: MPa
+    tendon_force:
+      value: 1450.0
+      unit: kN
+    middle_eccentricity:
+      value: 320.0
+      unit: mm
+    cracks_allowed: 'yes'
+    tendon_area:
+      value: 1400.0
+      unit: mm**2
+    width:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 790.0
+      unit: mm
+    bar_area:
+      value: 1520.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      steel_ratio:
+        value: 1.23206751
+        unit: percent
+        rel_tol: 1.0e-06
+      crack_share:
+        value: 0.648575203
+        unit: '1'
+        rel_tol: 1.0e-06
+      crack_factor:
+        value: 3.14075342
+        unit: '1'
+        rel_tol: 1.0e-06
+      cracking_moment:
+        value: 531.831667
+        unit: kN*m
+        rel_tol: 1.0e-06
+      plastic_factor:
+        value: 1.29166667
+        unit: '1'
+        rel_tol: 1.0e-06
+      short_stiffness:
+        value: 315.297402
+        unit: MN*m**2
+        rel_tol: 1.0e-06
+      long_stiffness:
+        value: 187.35063
+        unit: MN*m**2
+        rel_tol: 1.0e-06
+      deflection:
+        value: 102.581721
+        unit: mm
+        rel_tol: 1.0e-06
+      short_camber:
+        value: 16.7307693
+        unit: mm
+        rel_tol: 1.0e-06
+      camber:
+        value: 33.4615385
+        unit: mm
+        rel_tol: 1.0e-06
+      net_deflection:
+        value: 69.1201823
+        unit: mm
+        rel_tol: 1.0e-05
+- id: R-7205-V4
+  title: Unbonded tendons and a flange in tension
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024), 7.2.2 to 7.2.6. Deflection and camber by the unit-load method in 20000 steps.
+  inputs:
+    concrete: C40
+    moment:
+      value: 700.0
+      unit: kN*m
+    quasi_moment:
+      value: 480.0
+      unit: kN*m
+    span:
+      value: 14.0
+      unit: m
+    inertia:
+      value: 22000000000.0
+      unit: mm**4
+    section_modulus:
+      value: 50000000.0
+      unit: mm**3
+    height:
+      value: 900.0
+      unit: mm
+    prestress:
+      value: 8.0
+      unit: MPa
+    shape: bottom_flange_thick
+    cracks_allowed: 'yes'
+    tendon_area:
+      value: 980.0
+      unit: mm**2
+    width:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 820.0
+      unit: mm
+    bar_area:
+      value: 1884.0
+      unit: mm**2
+    unbonded: 'yes'
+    tension_flange_width:
+      value: 500.0
+      unit: mm
+    tension_flange_height:
+      value: 150.0
+      unit: mm
+    steel_modulus:
+      value: 200000.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      steel_ratio:
+        value: 0.885365854
+        unit: percent
+        rel_tol: 1.0e-06
+      crack_share:
+        value: 0.784821429
+        unit: '1'
+        rel_tol: 1.0e-06
+      crack_factor:
+        value: 4.42073549
+        unit: '1'
+        rel_tol: 1.0e-06
+      cracking_moment:
+        value: 549.375
+        unit: kN*m
+        rel_tol: 1.0e-06
+      plastic_factor:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      short_stiffness:
+        value: 350.072496
+        unit: MN*m**2
+        rel_tol: 1.0e-06
+      long_stiffness:
+        value: 207.670125
+        unit: MN*m**2
+        rel_tol: 1.0e-06
+      deflection:
+        value: 68.8190788
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-7205-V5
+  title: Point load, straight tendon, top cracked
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024), 7.2.2 to 7.2.6. Deflection and camber by the unit-load method in 20000 steps.
+  inputs:
+    concrete: C50
+    moment:
+      value: 400.0
+      unit: kN*m
+    quasi_moment:
+      value: 250.0
+      unit: kN*m
+    span:
+      value: 12.0
+      unit: m
+    inertia:
+      value: 14000000000.0
+      unit: mm**4
+    section_modulus:
+      value: 36000000.0
+      unit: mm**3
+    height:
+      value: 800.0
+      unit: mm
+    prestress:
+      value: 8.0
+      unit: MPa
+    shape: top_flange
+    load_factor:
+      value: 0.0833333333333
+      unit: '1'
+    top_cracked: 'yes'
+    tendon_force:
+      value: 900.0
+      unit: kN
+    middle_eccentricity:
+      value: 250.0
+      unit: mm
+    end_eccentricity:
+      value: 250.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      cracking_moment:
+        value: 409.176
+        unit: kN*m
+        rel_tol: 1.0e-06
+      plastic_factor:
+        value: 1.275
+        unit: '1'
+        rel_tol: 1.0e-06
+      short_stiffness:
+        value: 369.495
+        unit: MN*m**2
+        rel_tol: 1.0e-06
+      long_stiffness:
+        value: 227.381538
+        unit: MN*m**2
+        rel_tol: 1.0e-06
+      deflection:
+        value: 21.1098932
+        unit: mm
+        rel_tol: 1.0e-06
+      short_camber:
+        value: 8.38509317
+        unit: mm
+        rel_tol: 1.0e-06
+      camber:
+        value: 16.7701863
+        unit: mm
+        rel_tol: 1.0e-06
+      net_deflection:
+        value: 4.3397069
+        unit: mm
+        rel_tol: 1.0e-05
+- id: R-7205-B1
+  title: Low beam
+  kind: boundary
+  source: GB/T 50010-2010 (2024), 7.2.2 to 7.2.6. Deflection and camber by the unit-load method in 20000 steps. h counts as 400 mm.
+  inputs:
+    concrete: C40
+    moment:
+      value: 60.0
+      unit: kN*m
+    quasi_moment:
+      value: 40.0
+      unit: kN*m
+    span:
+      value: 8.0
+      unit: m
+    inertia:
+      value: 1100000000.0
+      unit: mm**4
+    section_modulus:
+      value: 7000000.0
+      unit: mm**3
+    height:
+      value: 250.0
+      unit: mm
+    prestress:
+      value: 6.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      cracking_moment:
+        value: 67.9315
+        unit: kN*m
+        rel_tol: 1.0e-06
+      plastic_factor:
+        value: 1.55
+        unit: '1'
+        rel_tol: 1.0e-06
+      short_stiffness:
+        value: 30.3875
+        unit: MN*m**2
+        rel_tol: 1.0e-06
+      long_stiffness:
+        value: 18.2325
+        unit: MN*m**2
+        rel_tol: 1.0e-06
+      deflection:
+        value: 21.9388455
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-7205-B2
+  title: Moment above the cracking moment
+  kind: boundary
+  source: GB/T 50010-2010 (2024), 7.2.2 to 7.2.6. Deflection and camber by the unit-load method in 20000 steps.
+  inputs:
+    concrete: C40
+    moment:
+      value: 900.0
+      unit: kN*m
+    quasi_moment:
+      value: 600.0
+      unit: kN*m
+    span:
+      value: 15.0
+      unit: m
+    inertia:
+      value: 24000000000.0
+      unit: mm**4
+    section_modulus:
+      value: 50000000.0
+      unit: mm**3
+    height:
+      value: 1000.0
+      unit: mm
+    prestress:
+      value: 10.0
+      unit: MPa
+  expect:
+    warnings:
+    - beam_cracks
+    results:
+      cracking_moment:
+        value: 651.8845
+        unit: kN*m
+        rel_tol: 1.0e-06
+      plastic_factor:
+        value: 1.271
+        unit: '1'
+        rel_tol: 1.0e-06
+      short_stiffness:
+        value: 663.0
+        unit: MN*m**2
+        rel_tol: 1.0e-06
+      long_stiffness:
+        value: 397.8
+        unit: MN*m**2
+        rel_tol: 1.0e-06
+      deflection:
+        value: 53.0260182
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-7205-B3
+  title: Beam that stays bent up
+  kind: boundary
+  source: GB/T 50010-2010 (2024), 7.2.2 to 7.2.6. Deflection and camber by the unit-load method in 20000 steps.
+  inputs:
+    concrete: C50
+    moment:
+      value: 300.0
+      unit: kN*m
+    quasi_moment:
+      value: 250.0
+      unit: kN*m
+    span:
+      value: 18.0
+      unit: m
+    inertia:
+      value: 36000000000.0
+      unit: mm**4
+    section_modulus:
+      value: 70000000.0
+      unit: mm**3
+    height:
+      value: 1100.0
+      unit: mm
+    prestress:
+      value: 11.0
+      unit: MPa
+    tendon_force:
+      value: 2500.0
+      unit: kN
+    middle_eccentricity:
+      value: 400.0
+      unit: mm
+    allowed_deflection:
+      value: 60.0
+      unit: mm
+  expect:
+    warnings:
+    - beam_stays_up
+    results:
+      cracking_moment:
+        value: 1001.756
+        unit: kN*m
+        rel_tol: 1.0e-06
+      plastic_factor:
+        value: 1.25409091
+        unit: '1'
+        rel_tol: 1.0e-06
+      short_stiffness:
+        value: 1055.7
+        unit: MN*m**2
+        rel_tol: 1.0e-06
+      long_stiffness:
+        value: 575.836364
+        unit: MN*m**2
+        rel_tol: 1.0e-06
+      deflection:
+        value: 17.5831202
+        unit: mm
+        rel_tol: 1.0e-06
+      short_camber:
+        value: 27.1739131
+        unit: mm
+        rel_tol: 1.0e-06
+      camber:
+        value: 54.3478262
+        unit: mm
+        rel_tol: 1.0e-06
+      net_deflection:
+        value: -36.764706
+        unit: mm
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+- id: R-7205-B4
+  title: Deflection above the limit
+  kind: boundary
+  source: GB/T 50010-2010 (2024), 7.2.2 to 7.2.6. Deflection and camber by the unit-load method in 20000 steps.
+  inputs:
+    concrete: C40
+    moment:
+      value: 600.0
+      unit: kN*m
+    quasi_moment:
+      value: 450.0
+      unit: kN*m
+    span:
+      value: 15.0
+      unit: m
+    inertia:
+      value: 24000000000.0
+      unit: mm**4
+    section_modulus:
+      value: 50000000.0
+      unit: mm**3
+    height:
+      value: 1000.0
+      unit: mm
+    prestress:
+      value: 10.0
+      unit: MPa
+    allowed_deflection:
+      value: 30.0
+      unit: mm
+  expect:
+    warnings:
+    - deflection_too_large
+    results:
+      cracking_moment:
+        value: 651.8845
+        unit: kN*m
+        rel_tol: 1.0e-06
+      plastic_factor:
+        value: 1.271
+        unit: '1'
+        rel_tol: 1.0e-06
+      short_stiffness:
+        value: 663.0
+        unit: MN*m**2
+        rel_tol: 1.0e-06
+      long_stiffness:
+        value: 378.857143
+        unit: MN*m**2
+        rel_tol: 1.0e-06
+      deflection:
+        value: 37.1182127
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 123.727376
+        unit: percent
+        rel_tol: 1.0e-05
+- id: R-7205-R1
+  title: Quasi-permanent moment above the characteristic one
+  kind: reject
+  source: It is a part of it.
+  inputs:
+    concrete: C40
+    moment: &id001
+      value: 600.0
+      unit: kN*m
+    quasi_moment:
+      value: 700.0
+      unit: kN*m
+    span: &id002
+      value: 15.0
+      unit: m
+    inertia: &id003
+      value: 24000000000.0
+      unit: mm**4
+    section_modulus: &id004
+      value: 50000000.0
+      unit: mm**3
+    height: &id005
+      value: 1000.0
+      unit: mm
+    prestress: &id006
+      value: 10.0
+      unit: MPa
+  expect_error: invalid_value
+- id: R-7205-R2
+  title: Beam that may crack without its steel
+  kind: reject
+  source: ρ needs it.
+  inputs:
+    concrete: C40
+    moment: *id001
+    quasi_moment: &id007
+      value: 450.0
+      unit: kN*m
+    span: *id002
+    inertia: *id003
+    section_modulus: *id004
+    height: *id005
+    prestress: *id006
+    cracks_allowed: 'yes'
+  expect_error: missing_input
+- id: R-7205-R3
+  title: Tendon force without its place
+  kind: reject
+  source: The camber needs both.
+  inputs:
+    concrete: C40
+    moment: *id001
+    quasi_moment: *id007
+    span: *id002
+    inertia: *id003
+    section_modulus: *id004
+    height: *id005
+    prestress: *id006
+    tendon_force:
+      value: 1000.0
+      unit: kN
+  expect_error: missing_input

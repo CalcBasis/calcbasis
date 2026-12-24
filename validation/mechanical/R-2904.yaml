@@ -1,0 +1,487 @@
+calculation: mechanical/R-2904
+cases:
+- id: R-2904-V1
+  title: Canopy of 1.2 m
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), 6.4.1 and 6.4.12. Torsion and tipping by integration over the slab.
+  inputs:
+    concrete: C30
+    projection:
+      value: 1.2
+      unit: m
+    clear_span:
+      value: 2.4
+      unit: m
+    width:
+      value: 240.0
+      unit: mm
+    height:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 260.0
+      unit: mm
+    slab_load:
+      value: 6.0
+      unit: kN/m**2
+    edge_load:
+      value: 1.0
+      unit: kN/m
+    beam_load:
+      value: 12.0
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      torsion:
+        value: 7.8048
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear:
+        value: 24.24
+        unit: kN
+        rel_tol: 1.0e-06
+      moment:
+        value: 14.544
+        unit: kN*m
+        rel_tol: 1.0e-06
+      slab_moment:
+        value: 5.52
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      limit_use:
+        value: 53.9366228
+        unit: percent
+        rel_tol: 1.0e-06
+      small_shear:
+        value: 31.2312
+        unit: kN
+        rel_tol: 1.0e-06
+      small_torsion:
+        value: 1.585584
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear_counts:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      torsion_counts:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-2904-V2
+  title: With the weight of the wall
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), 6.4.1 and 6.4.12. Torsion and tipping by integration over the slab.
+  inputs:
+    concrete: C30
+    projection:
+      value: 1.5
+      unit: m
+    clear_span:
+      value: 3.0
+      unit: m
+    width:
+      value: 370.0
+      unit: mm
+    height:
+      value: 400.0
+      unit: mm
+    effective_depth:
+      value: 360.0
+      unit: mm
+    slab_load:
+      value: 7.0
+      unit: kN/m**2
+    edge_load:
+      value: 1.4
+      unit: kN/m
+    beam_load:
+      value: 15.0
+      unit: kN/m
+    holding_weight:
+      value: 350.0
+      unit: kN
+    holding_distance:
+      value: 0.185
+      unit: m
+    pivot_distance:
+      value: 50.0
+      unit: mm
+    canopy_width:
+      value: 3.2
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      torsion:
+        value: 18.26475
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear:
+        value: 40.35
+        unit: kN
+        rel_tol: 1.0e-06
+      moment:
+        value: 30.2625
+        unit: kN*m
+        rel_tol: 1.0e-06
+      slab_moment:
+        value: 9.975
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      limit_use:
+        value: 42.1958257
+        unit: percent
+        rel_tol: 1.0e-06
+      small_shear:
+        value: 66.6666
+        unit: kN
+        rel_tol: 1.0e-06
+      small_torsion:
+        value: 4.73919279
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear_counts:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      torsion_counts:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      tipping_moment:
+        value: 33.824
+        unit: kN*m
+        rel_tol: 1.0e-06
+      holding_moment:
+        value: 47.25
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tipping_utilization:
+        value: 71.5851852
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2904-V3
+  title: Edge load only, small torsion
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), 6.4.1 and 6.4.12. Torsion and tipping by integration over the slab.
+  inputs:
+    concrete: C25
+    projection:
+      value: 0.6
+      unit: m
+    clear_span:
+      value: 1.5
+      unit: m
+    width:
+      value: 240.0
+      unit: mm
+    height:
+      value: 240.0
+      unit: mm
+    effective_depth:
+      value: 200.0
+      unit: mm
+    edge_load:
+      value: 1.0
+      unit: kN/m
+    beam_load:
+      value: 5.0
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      torsion:
+        value: 0.54
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear:
+        value: 4.5
+        unit: kN
+        rel_tol: 1.0e-06
+      moment:
+        value: 1.6875
+        unit: kN*m
+        rel_tol: 1.0e-06
+      slab_moment:
+        value: 0.6
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      limit_use:
+        value: 8.07510504
+        unit: percent
+        rel_tol: 1.0e-06
+      small_shear:
+        value: 21.336
+        unit: kN
+        rel_tol: 1.0e-06
+      small_torsion:
+        value: 1.024128
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear_counts:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      torsion_counts:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: R-2904-B1
+  title: Tips around the outer face, overturns
+  kind: boundary
+  source: GB/T 50010-2010 (2024 edition), 6.4.1 and 6.4.12. Torsion and tipping by integration over the slab.
+  inputs:
+    concrete: C30
+    projection:
+      value: 1.2
+      unit: m
+    clear_span:
+      value: 2.4
+      unit: m
+    width:
+      value: 240.0
+      unit: mm
+    height:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 260.0
+      unit: mm
+    slab_load:
+      value: 6.0
+      unit: kN/m**2
+    edge_load:
+      value: 1.0
+      unit: kN/m
+    beam_load:
+      value: 12.0
+      unit: kN/m
+    holding_weight:
+      value: 60.0
+      unit: kN
+    holding_distance:
+      value: 0.12
+      unit: m
+  expect:
+    warnings:
+    - tips_over
+    results:
+      torsion:
+        value: 7.8048
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear:
+        value: 24.24
+        unit: kN
+        rel_tol: 1.0e-06
+      moment:
+        value: 14.544
+        unit: kN*m
+        rel_tol: 1.0e-06
+      slab_moment:
+        value: 5.52
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      limit_use:
+        value: 53.9366228
+        unit: percent
+        rel_tol: 1.0e-06
+      small_shear:
+        value: 31.2312
+        unit: kN
+        rel_tol: 1.0e-06
+      small_torsion:
+        value: 1.585584
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear_counts:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      torsion_counts:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      tipping_moment:
+        value: 13.248
+        unit: kN*m
+        rel_tol: 1.0e-06
+      holding_moment:
+        value: 7.2
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tipping_utilization:
+        value: 184.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2904-B2
+  title: Section too small
+  kind: boundary
+  source: GB/T 50010-2010 (2024 edition), 6.4.1 and 6.4.12. Torsion and tipping by integration over the slab.
+  inputs:
+    concrete: C30
+    projection:
+      value: 2.0
+      unit: m
+    clear_span:
+      value: 5.0
+      unit: m
+    width:
+      value: 240.0
+      unit: mm
+    height:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 260.0
+      unit: mm
+    slab_load:
+      value: 9.0
+      unit: kN/m**2
+    edge_load:
+      value: 2.0
+      unit: kN/m
+    beam_load:
+      value: 20.0
+      unit: kN/m
+  expect:
+    warnings:
+    - section_too_small
+    results:
+      torsion:
+        value: 61.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-06
+      moment:
+        value: 125.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      slab_moment:
+        value: 22.0
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      limit_use:
+        value: 381.453725
+        unit: percent
+        rel_tol: 1.0e-06
+      small_shear:
+        value: 31.2312
+        unit: kN
+        rel_tol: 1.0e-06
+      small_torsion:
+        value: 1.585584
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear_counts:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      torsion_counts:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-2904-R1
+  title: No load on the canopy
+  kind: reject
+  source: Then there is no torsion.
+  inputs:
+    concrete: C30
+    projection:
+      value: 1.2
+      unit: m
+    clear_span:
+      value: 2.4
+      unit: m
+    width:
+      value: 240.0
+      unit: mm
+    height:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 260.0
+      unit: mm
+    beam_load:
+      value: 12.0
+      unit: kN/m
+  expect_error: missing_input
+- id: R-2904-R2
+  title: Holding weight without its distance
+  kind: reject
+  source: Both are needed.
+  inputs:
+    concrete: C30
+    projection:
+      value: 1.2
+      unit: m
+    clear_span:
+      value: 2.4
+      unit: m
+    width:
+      value: 240.0
+      unit: mm
+    height:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 260.0
+      unit: mm
+    slab_load:
+      value: 6.0
+      unit: kN/m**2
+    edge_load:
+      value: 1.0
+      unit: kN/m
+    beam_load:
+      value: 12.0
+      unit: kN/m
+    holding_weight:
+      value: 50.0
+      unit: kN
+  expect_error: missing_input
+- id: R-2904-R3
+  title: Weight outside the pivot
+  kind: reject
+  source: It would not hold.
+  inputs:
+    concrete: C30
+    projection:
+      value: 1.2
+      unit: m
+    clear_span:
+      value: 2.4
+      unit: m
+    width:
+      value: 240.0
+      unit: mm
+    height:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 260.0
+      unit: mm
+    slab_load:
+      value: 6.0
+      unit: kN/m**2
+    edge_load:
+      value: 1.0
+      unit: kN/m
+    beam_load:
+      value: 12.0
+      unit: kN/m
+    holding_weight:
+      value: 50.0
+      unit: kN
+    holding_distance:
+      value: 0.05
+      unit: m
+    pivot_distance:
+      value: 60.0
+      unit: mm
+  expect_error: invalid_value

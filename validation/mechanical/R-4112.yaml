@@ -1,0 +1,516 @@
+calculation: mechanical/R-4112
+cases:
+- id: R-4112-V1
+  title: Tie without a moment
+  kind: hand_calculation
+  source: Moments about the two layers of bars, GB/T 50010, 6.2.22 and 6.2.23.
+  inputs:
+    force:
+      value: 600.0
+      unit: kN
+    moment:
+      value: 0.0
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 300.0
+      unit: mm
+    tension_cover:
+      value: 40.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+  expect:
+    no_warnings: true
+    results:
+      eccentricity:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      small_eccentricity:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      far_by_force:
+        value: 833.333333
+        unit: mm**2
+        rel_tol: 1.0e-06
+      near_by_force:
+        value: 833.333333
+        unit: mm**2
+        rel_tol: 1.0e-06
+      far_steel:
+        value: 833.333333
+        unit: mm**2
+        rel_tol: 1.0e-06
+      near_steel:
+        value: 833.333333
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_side:
+        value: 150.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 2.22222222
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4112-V2
+  title: Pull between the bars
+  kind: hand_calculation
+  source: Moments about the two layers of bars, GB/T 50010, 6.2.22 and 6.2.23.
+  inputs:
+    force:
+      value: 500.0
+      unit: kN
+    moment:
+      value: 40.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 400.0
+      unit: mm
+    tension_cover:
+      value: 45.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+    layout: least
+  expect:
+    no_warnings: true
+    results:
+      eccentricity:
+        value: 80.0
+        unit: mm
+        rel_tol: 1.0e-06
+      small_eccentricity:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      far_by_force:
+        value: 1052.86738
+        unit: mm**2
+        rel_tol: 1.0e-06
+      near_by_force:
+        value: 336.021505
+        unit: mm**2
+        rel_tol: 1.0e-06
+      far_steel:
+        value: 1052.86738
+        unit: mm**2
+        rel_tol: 1.0e-06
+      near_steel:
+        value: 336.021505
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_side:
+        value: 240.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 1.15740741
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4112-V3
+  title: Pull outside the bars
+  kind: cross_check
+  source: Moments about the two layers of bars, GB/T 50010, 6.2.22 and 6.2.23. Depth by bisection.
+  inputs:
+    force:
+      value: 200.0
+      unit: kN
+    moment:
+      value: 180.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    tension_cover:
+      value: 45.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+    layout: least
+  expect:
+    no_warnings: true
+    results:
+      eccentricity:
+        value: 900.0
+        unit: mm
+        rel_tol: 1.0e-06
+      small_eccentricity:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      block_depth:
+        value: 77.8751729
+        unit: mm
+        rel_tol: 1.0e-06
+      far_by_force:
+        value: 1483.56803
+        unit: mm**2
+        rel_tol: 1.0e-06
+      near_by_force:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      far_steel:
+        value: 1483.56803
+        unit: mm**2
+        rel_tol: 1.0e-06
+      near_steel:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      least_side:
+        value: 300.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 0.989045355
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4112-V4
+  title: Equal bars, pull outside
+  kind: hand_calculation
+  source: Moments about the two layers of bars, GB/T 50010, 6.2.22 and 6.2.23.
+  inputs:
+    force:
+      value: 200.0
+      unit: kN
+    moment:
+      value: 180.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    tension_cover:
+      value: 45.0
+      unit: mm
+    concrete: C35
+    steel: HRB400
+  expect:
+    no_warnings: true
+    results:
+      eccentricity:
+        value: 900.0
+        unit: mm
+        rel_tol: 1.0e-06
+      small_eccentricity:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      far_by_force:
+        value: 1497.28997
+        unit: mm**2
+        rel_tol: 1.0e-06
+      near_by_force:
+        value: 1497.28997
+        unit: mm**2
+        rel_tol: 1.0e-06
+      far_steel:
+        value: 1497.28997
+        unit: mm**2
+        rel_tol: 1.0e-06
+      near_steel:
+        value: 1497.28997
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_side:
+        value: 300.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 1.99638663
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4112-V5
+  title: Combination with an earthquake
+  kind: hand_calculation
+  source: Moments about the two layers of bars, GB/T 50010, 6.2.22 and 6.2.23. Times 0.85.
+  inputs:
+    force:
+      value: 700.0
+      unit: kN
+    moment:
+      value: 90.0
+      unit: kN*m
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 400.0
+      unit: mm
+    tension_cover:
+      value: 45.0
+      unit: mm
+    concrete: C40
+    steel: HRB500
+    seismic_factor:
+      value: 0.85
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      eccentricity:
+        value: 128.571429
+        unit: mm
+        rel_tol: 1.0e-06
+      small_eccentricity:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      far_by_force:
+        value: 1251.20504
+        unit: mm**2
+        rel_tol: 1.0e-06
+      near_by_force:
+        value: 1251.20504
+        unit: mm**2
+        rel_tol: 1.0e-06
+      far_steel:
+        value: 1251.20504
+        unit: mm**2
+        rel_tol: 1.0e-06
+      near_steel:
+        value: 1251.20504
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_side:
+        value: 320.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 1.5640063
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4112-V6
+  title: Large moment, compressed bars needed
+  kind: cross_check
+  source: Moments about the two layers of bars, GB/T 50010, 6.2.22 and 6.2.23. The near bars are found at x = ξ_b·h_0.
+  inputs:
+    force:
+      value: 200.0
+      unit: kN
+    moment:
+      value: 600.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    tension_cover:
+      value: 45.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+    layout: least
+  expect:
+    results:
+      eccentricity:
+        value: 3000.0
+        unit: mm
+        rel_tol: 1.0e-06
+      small_eccentricity:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      block_depth:
+        value: 235.529412
+        unit: mm
+        rel_tol: 1.0e-06
+      far_by_force:
+        value: 4840.94173
+        unit: mm**2
+        rel_tol: 1.0e-06
+      near_by_force:
+        value: 1478.66069
+        unit: mm**2
+        rel_tol: 1.0e-06
+      far_steel:
+        value: 4840.94173
+        unit: mm**2
+        rel_tol: 1.0e-06
+      near_steel:
+        value: 1478.66069
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_side:
+        value: 300.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 4.21306828
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4112-B1
+  title: Small pull, least bars
+  kind: boundary
+  source: Moments about the two layers of bars, GB/T 50010, 6.2.22 and 6.2.23.
+  inputs:
+    force:
+      value: 50.0
+      unit: kN
+    moment:
+      value: 2.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 400.0
+      unit: mm
+    tension_cover:
+      value: 45.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+    layout: least
+  expect:
+    no_warnings: true
+    results:
+      eccentricity:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+      small_eccentricity:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      far_by_force:
+        value: 87.3655914
+        unit: mm**2
+        rel_tol: 1.0e-06
+      near_by_force:
+        value: 51.5232975
+        unit: mm**2
+        rel_tol: 1.0e-06
+      far_steel:
+        value: 240.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      near_steel:
+        value: 240.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_side:
+        value: 240.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 0.4
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4112-B2
+  title: Pull in the line of the bars
+  kind: boundary
+  source: Moments about the two layers of bars, GB/T 50010, 6.2.22 and 6.2.23. The other face gets no force.
+  inputs:
+    force:
+      value: 300.0
+      unit: kN
+    moment:
+      value: 46.5
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 400.0
+      unit: mm
+    tension_cover:
+      value: 45.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+    layout: least
+  expect:
+    no_warnings: true
+    results:
+      eccentricity:
+        value: 155.0
+        unit: mm
+        rel_tol: 1.0e-06
+      small_eccentricity:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      far_by_force:
+        value: 833.333333
+        unit: mm**2
+        rel_tol: 1.0e-06
+      near_by_force:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      far_steel:
+        value: 833.333333
+        unit: mm**2
+        rel_tol: 1.0e-06
+      near_steel:
+        value: 240.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_side:
+        value: 240.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 0.894444444
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4112-R1
+  title: Bars of both faces meet
+  kind: reject
+  source: No lever arm is left.
+  inputs:
+    force:
+      value: 300.0
+      unit: kN
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 200.0
+      unit: mm
+    tension_cover:
+      value: 100.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+  expect_error: out_of_scope
+- id: R-4112-R2
+  title: Equal bars with different covers
+  kind: reject
+  source: The rule needs a symmetric section.
+  inputs:
+    force:
+      value: 300.0
+      unit: kN
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 400.0
+      unit: mm
+    tension_cover:
+      value: 45.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+    compression_cover:
+      value: 60.0
+      unit: mm
+  expect_error: invalid_value

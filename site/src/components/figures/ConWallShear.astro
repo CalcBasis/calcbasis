@@ -1,0 +1,13 @@
+---
+/** Wall with a sloping crack. Slots: V, N, hw, s. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 286" role="img" aria-label="A wall is pushed sideways at its top. A sloping crack crosses its horizontal bars.">
+  <Defs />
+  <rect x="140" y="70" width="170" height="160" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M144 84 H306 M144 104 H306 M144 124 H306 M144 144 H306 M144 164 H306 M144 184 H306 M144 204 H306 M144 224 H306" stroke="#2f6f8f" stroke-width="2.2" /><path d="M146 78 L304 226" stroke="#b93a0a" stroke-width="2.6" stroke-dasharray="6 4" /><path d="M100 231 H350" stroke="#14232b" stroke-width="3" /><line x1="76" y1="84" x2="136" y2="84" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="225" y1="16" x2="225" y2="66" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M140 236 V264 M310 236 V264" /><line x1="142" y1="256" x2="308" y2="256" marker-start="url(#ah)" marker-end="url(#ah)" />{l.s && <g><path d="M314 144 H352 M314 164 H352" /><line x1="342" y1="145" x2="342" y2="163" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.hw} x={225} y={276} /><Sym s={l.s} x={360} y={159} /></g><g class="sym load"><Sym s={l.V} x={70} y={72} /><Sym s={l.N} x={238} y={34} /></g>
+</svg>

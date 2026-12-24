@@ -1,0 +1,428 @@
+calculation: mechanical/R-2105
+cases:
+- id: R-2105-V1
+  title: Large shear, the bar ends beyond the zero moment
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), 9.2.3 and 9.2.8, by hand with the case chosen by eye.
+  inputs:
+    concrete: C30
+    shear:
+      value: 200.0
+      unit: kN
+    width:
+      value: 250.0
+      unit: mm
+    effective_depth:
+      value: 455.0
+      unit: mm
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    anchorage_length:
+      value: 705.0
+      unit: mm
+    gap:
+      value: 600.0
+      unit: mm
+    tension_length:
+      value: 1200.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      cut_off:
+        value: 1301.0
+        unit: mm
+        rel_tol: 1.0e-06
+      beyond_not_needed:
+        value: 455.0
+        unit: mm
+        rel_tol: 1.0e-06
+      beyond_full_use:
+        value: 1301.0
+        unit: mm
+        rel_tol: 1.0e-06
+      case:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_limit:
+        value: 113.86375
+        unit: kN
+        rel_tol: 1.0e-06
+      least_bend_start:
+        value: 227.5
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2105-V2
+  title: Large shear, still in the tension zone
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), 9.2.3 and 9.2.8, by hand with the case chosen by eye.
+  inputs:
+    concrete: C30
+    shear:
+      value: 200.0
+      unit: kN
+    width:
+      value: 250.0
+      unit: mm
+    effective_depth:
+      value: 455.0
+      unit: mm
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    anchorage_length:
+      value: 705.0
+      unit: mm
+    gap:
+      value: 600.0
+      unit: mm
+    tension_length:
+      value: 2500.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      cut_off:
+        value: 1619.5
+        unit: mm
+        rel_tol: 1.0e-06
+      beyond_not_needed:
+        value: 591.5
+        unit: mm
+        rel_tol: 1.0e-06
+      beyond_full_use:
+        value: 1619.5
+        unit: mm
+        rel_tol: 1.0e-06
+      case:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_limit:
+        value: 113.86375
+        unit: kN
+        rel_tol: 1.0e-06
+      least_bend_start:
+        value: 227.5
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2105-V3
+  title: Small shear
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), 9.2.3 and 9.2.8, by hand with the case chosen by eye.
+  inputs:
+    concrete: C30
+    shear:
+      value: 80.0
+      unit: kN
+    width:
+      value: 250.0
+      unit: mm
+    effective_depth:
+      value: 455.0
+      unit: mm
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    anchorage_length:
+      value: 705.0
+      unit: mm
+    gap:
+      value: 900.0
+      unit: mm
+    tension_length:
+      value: 1200.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      cut_off:
+        value: 1300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      beyond_not_needed:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      beyond_full_use:
+        value: 846.0
+        unit: mm
+        rel_tol: 1.0e-06
+      case:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_limit:
+        value: 113.86375
+        unit: kN
+        rel_tol: 1.0e-06
+      least_bend_start:
+        value: 227.5
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2105-V4
+  title: Thick bars in a low beam
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), 9.2.3 and 9.2.8, by hand with the case chosen by eye.
+  inputs:
+    concrete: C40
+    shear:
+      value: 300.0
+      unit: kN
+    width:
+      value: 400.0
+      unit: mm
+    effective_depth:
+      value: 350.0
+      unit: mm
+    bar_diameter:
+      value: 28.0
+      unit: mm
+    anchorage_length:
+      value: 900.0
+      unit: mm
+    gap:
+      value: 1100.0
+      unit: mm
+    tension_length:
+      value: 1500.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      cut_off:
+        value: 1660.0
+        unit: mm
+        rel_tol: 1.0e-06
+      beyond_not_needed:
+        value: 560.0
+        unit: mm
+        rel_tol: 1.0e-06
+      beyond_full_use:
+        value: 1430.0
+        unit: mm
+        rel_tol: 1.0e-06
+      case:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_limit:
+        value: 167.58
+        unit: kN
+        rel_tol: 1.0e-06
+      least_bend_start:
+        value: 175.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2105-B1
+  title: Shear exactly at the limit
+  kind: boundary
+  source: GB/T 50010-2010 (2024 edition), 9.2.3 and 9.2.8, by hand with the case chosen by eye.
+  inputs:
+    concrete: C30
+    shear:
+      value: 100.1
+      unit: kN
+    width:
+      value: 250.0
+      unit: mm
+    effective_depth:
+      value: 400.0
+      unit: mm
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    anchorage_length:
+      value: 705.0
+      unit: mm
+    gap:
+      value: 300.0
+      unit: mm
+    tension_length:
+      value: 840.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      cut_off:
+        value: 846.0
+        unit: mm
+        rel_tol: 1.0e-06
+      beyond_not_needed:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      beyond_full_use:
+        value: 846.0
+        unit: mm
+        rel_tol: 1.0e-06
+      case:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_limit:
+        value: 100.1
+        unit: kN
+        rel_tol: 1.0e-06
+      least_bend_start:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2105-B2
+  title: Bar no longer needed at the support itself
+  kind: boundary
+  source: GB/T 50010-2010 (2024 edition), 9.2.3 and 9.2.8, by hand with the case chosen by eye.
+  inputs:
+    concrete: C30
+    shear:
+      value: 200.0
+      unit: kN
+    width:
+      value: 250.0
+      unit: mm
+    effective_depth:
+      value: 455.0
+      unit: mm
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    anchorage_length:
+      value: 705.0
+      unit: mm
+    gap:
+      value: 0.0
+      unit: mm
+    tension_length:
+      value: 1000.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      cut_off:
+        value: 1301.0
+        unit: mm
+        rel_tol: 1.0e-06
+      beyond_not_needed:
+        value: 455.0
+        unit: mm
+        rel_tol: 1.0e-06
+      beyond_full_use:
+        value: 1301.0
+        unit: mm
+        rel_tol: 1.0e-06
+      case:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_limit:
+        value: 113.86375
+        unit: kN
+        rel_tol: 1.0e-06
+      least_bend_start:
+        value: 227.5
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2105-B3
+  title: Zero of the moment not given
+  kind: boundary
+  source: GB/T 50010-2010 (2024 edition), 9.2.3 and 9.2.8, by hand with the case chosen by eye.
+  inputs:
+    concrete: C30
+    shear:
+      value: 200.0
+      unit: kN
+    width:
+      value: 250.0
+      unit: mm
+    effective_depth:
+      value: 455.0
+      unit: mm
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    anchorage_length:
+      value: 705.0
+      unit: mm
+    gap:
+      value: 600.0
+      unit: mm
+  expect:
+    warnings:
+    - zero_moment_unknown
+    results:
+      cut_off:
+        value: 1301.0
+        unit: mm
+        rel_tol: 1.0e-06
+      beyond_not_needed:
+        value: 455.0
+        unit: mm
+        rel_tol: 1.0e-06
+      beyond_full_use:
+        value: 1301.0
+        unit: mm
+        rel_tol: 1.0e-06
+      case:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_limit:
+        value: 113.86375
+        unit: kN
+        rel_tol: 1.0e-06
+      least_bend_start:
+        value: 227.5
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2105-R1
+  title: Zero of the moment too near
+  kind: reject
+  source: The bar would still be needed there.
+  inputs:
+    concrete: C30
+    shear:
+      value: 200.0
+      unit: kN
+    width:
+      value: 250.0
+      unit: mm
+    effective_depth:
+      value: 455.0
+      unit: mm
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    anchorage_length:
+      value: 705.0
+      unit: mm
+    gap:
+      value: 600.0
+      unit: mm
+    tension_length:
+      value: 500.0
+      unit: mm
+  expect_error: invalid_value
+- id: R-2105-R2
+  title: No anchorage length
+  kind: reject
+  source: It is needed.
+  inputs:
+    concrete: C30
+    shear:
+      value: 200.0
+      unit: kN
+    width:
+      value: 250.0
+      unit: mm
+    effective_depth:
+      value: 455.0
+      unit: mm
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    gap:
+      value: 600.0
+      unit: mm
+  expect_error: missing_input

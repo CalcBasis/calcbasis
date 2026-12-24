@@ -1,0 +1,542 @@
+calculation: mechanical/R-9510
+cases:
+- id: R-9510-V1
+  title: Building of 40 floors, every floor built level
+  kind: hand_calculation
+  source: Every storey and every floor load added one by one. EN 1992-1-1, Table 3.1; statics
+  inputs:
+    storeys:
+      value: 40.0
+      unit: '1'
+    storey_height:
+      value: 3.6
+      unit: m
+    concrete_strength:
+      value: 50.0
+      unit: MPa
+    column_load:
+      value: 900.0
+      unit: kN
+    column_area:
+      value: 1440000.0
+      unit: mm**2
+    column_steel:
+      value: 28800.0
+      unit: mm**2
+    column_creep:
+      value: 1.6
+      unit: '1'
+    column_shrinkage:
+      value: 0.25
+      unit: mm/m
+    wall_load:
+      value: 1500.0
+      unit: kN
+    wall_area:
+      value: 4500000.0
+      unit: mm**2
+    wall_steel:
+      value: 27000.0
+      unit: mm**2
+    wall_creep:
+      value: 1.4
+      unit: '1'
+    wall_shrinkage:
+      value: 0.2
+      unit: mm/m
+    beam_span:
+      value: 9.0
+      unit: m
+    beam_inertia:
+      value: 1200000.0
+      unit: cm**4
+  expect:
+    warnings:
+    - high_stress
+    results:
+      largest_difference:
+        value: 30.7604551
+        unit: mm
+        rel_tol: 1.0e-06
+      worst_floor:
+        value: 28.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_shortening:
+        value: 91.1210473
+        unit: mm
+        rel_tol: 1.0e-06
+      wall_shortening:
+        value: 60.3605922
+        unit: mm
+        rel_tol: 1.0e-06
+      roof_difference:
+        value: 25.5424355
+        unit: mm
+        rel_tol: 1.0e-06
+      column_roof:
+        value: 86.9347966
+        unit: mm
+        rel_tol: 1.0e-06
+      wall_roof:
+        value: 61.3923611
+        unit: mm
+        rel_tol: 1.0e-06
+      column_stress:
+        value: 22.9926863
+        unit: MPa
+        rel_tol: 1.0e-06
+      wall_stress:
+        value: 12.9930368
+        unit: MPa
+        rel_tol: 1.0e-06
+      slope:
+        value: 3.41782835
+        unit: mm/m
+        rel_tol: 1.0e-06
+      beam_moment:
+        value: 1019.27486
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-9510-V2
+  title: The same without levelling
+  kind: hand_calculation
+  source: Every storey and every floor load added one by one. EN 1992-1-1, Table 3.1; statics
+  inputs:
+    storeys:
+      value: 40.0
+      unit: '1'
+    storey_height:
+      value: 3.6
+      unit: m
+    concrete_strength:
+      value: 50.0
+      unit: MPa
+    column_load:
+      value: 900.0
+      unit: kN
+    column_area:
+      value: 1440000.0
+      unit: mm**2
+    column_steel:
+      value: 28800.0
+      unit: mm**2
+    column_creep:
+      value: 1.6
+      unit: '1'
+    column_shrinkage:
+      value: 0.25
+      unit: mm/m
+    wall_load:
+      value: 1500.0
+      unit: kN
+    wall_area:
+      value: 4500000.0
+      unit: mm**2
+    wall_steel:
+      value: 27000.0
+      unit: mm**2
+    wall_creep:
+      value: 1.4
+      unit: '1'
+    wall_shrinkage:
+      value: 0.2
+      unit: mm/m
+    levelling: none
+  expect:
+    warnings:
+    - high_stress
+    results:
+      largest_difference:
+        value: 44.3733239
+        unit: mm
+        rel_tol: 1.0e-06
+      worst_floor:
+        value: 40.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_shortening:
+        value: 130.233585
+        unit: mm
+        rel_tol: 1.0e-06
+      wall_shortening:
+        value: 85.8602615
+        unit: mm
+        rel_tol: 1.0e-06
+      roof_difference:
+        value: 44.3733239
+        unit: mm
+        rel_tol: 1.0e-06
+      column_roof:
+        value: 130.233585
+        unit: mm
+        rel_tol: 1.0e-06
+      wall_roof:
+        value: 85.8602615
+        unit: mm
+        rel_tol: 1.0e-06
+      column_stress:
+        value: 22.9926863
+        unit: MPa
+        rel_tol: 1.0e-06
+      wall_stress:
+        value: 12.9930368
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-9510-V3
+  title: Low creep and soft beam after creep
+  kind: hand_calculation
+  source: Every storey and every floor load added one by one. EN 1992-1-1, Table 3.1; statics
+  inputs:
+    storeys:
+      value: 25.0
+      unit: '1'
+    storey_height:
+      value: 4.0
+      unit: m
+    concrete_strength:
+      value: 40.0
+      unit: MPa
+    column_load:
+      value: 700.0
+      unit: kN
+    column_area:
+      value: 1210000.0
+      unit: mm**2
+    column_steel:
+      value: 16000.0
+      unit: mm**2
+    column_creep:
+      value: 1.2
+      unit: '1'
+    column_shrinkage:
+      value: 0.3
+      unit: mm/m
+    wall_load:
+      value: 1100.0
+      unit: kN
+    wall_area:
+      value: 3200000.0
+      unit: mm**2
+    wall_steel:
+      value: 16000.0
+      unit: mm**2
+    wall_creep:
+      value: 1.2
+      unit: '1'
+    wall_shrinkage:
+      value: 0.3
+      unit: mm/m
+    beam_span:
+      value: 8.0
+      unit: m
+    beam_inertia:
+      value: 600000.0
+      unit: cm**4
+    beam_creep:
+      value: 1.5
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      largest_difference:
+        value: 7.93964663
+        unit: mm
+        rel_tol: 1.0e-06
+      worst_floor:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_shortening:
+        value: 42.8004122
+        unit: mm
+        rel_tol: 1.0e-06
+      wall_shortening:
+        value: 34.8607656
+        unit: mm
+        rel_tol: 1.0e-06
+      roof_difference:
+        value: 4.73502084
+        unit: mm
+        rel_tol: 1.0e-06
+      column_roof:
+        value: 47.9153231
+        unit: mm
+        rel_tol: 1.0e-06
+      wall_roof:
+        value: 43.1803023
+        unit: mm
+        rel_tol: 1.0e-06
+      column_stress:
+        value: 13.6202004
+        unit: MPa
+        rel_tol: 1.0e-06
+      wall_stress:
+        value: 8.39731509
+        unit: MPa
+        rel_tol: 1.0e-06
+      slope:
+        value: 0.992455829
+        unit: mm/m
+        rel_tol: 1.0e-06
+      beam_moment:
+        value: 62.9185556
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-9510-V4
+  title: Column with a high stress
+  kind: hand_calculation
+  source: Every storey and every floor load added one by one. EN 1992-1-1, Table 3.1; statics
+  inputs:
+    storeys:
+      value: 50.0
+      unit: '1'
+    storey_height:
+      value: 3.6
+      unit: m
+    concrete_strength:
+      value: 40.0
+      unit: MPa
+    column_load:
+      value: 1100.0
+      unit: kN
+    column_area:
+      value: 1600000.0
+      unit: mm**2
+    column_steel:
+      value: 40000.0
+      unit: mm**2
+    column_creep:
+      value: 1.8
+      unit: '1'
+    column_shrinkage:
+      value: 0.3
+      unit: mm/m
+    wall_load:
+      value: 1600.0
+      unit: kN
+    wall_area:
+      value: 6000000.0
+      unit: mm**2
+    wall_steel:
+      value: 36000.0
+      unit: mm**2
+    wall_creep:
+      value: 1.5
+      unit: '1'
+    wall_shrinkage:
+      value: 0.2
+      unit: mm/m
+  expect:
+    warnings:
+    - high_stress
+    results:
+      largest_difference:
+        value: 74.667117
+        unit: mm
+        rel_tol: 1.0e-06
+      worst_floor:
+        value: 36.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_shortening:
+        value: 155.715296
+        unit: mm
+        rel_tol: 1.0e-06
+      wall_shortening:
+        value: 81.0481794
+        unit: mm
+        rel_tol: 1.0e-06
+      roof_difference:
+        value: 62.8882126
+        unit: mm
+        rel_tol: 1.0e-06
+      column_roof:
+        value: 144.075756
+        unit: mm
+        rel_tol: 1.0e-06
+      wall_roof:
+        value: 81.1875429
+        unit: mm
+        rel_tol: 1.0e-06
+      column_stress:
+        value: 30.7754171
+        unit: MPa
+        rel_tol: 1.0e-06
+      wall_stress:
+        value: 12.9692716
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-9510-B1
+  title: Two floors, no creep, no shrinkage
+  kind: boundary
+  source: Every storey and every floor load added one by one. EN 1992-1-1, Table 3.1; statics
+  inputs:
+    storeys:
+      value: 2.0
+      unit: '1'
+    storey_height:
+      value: 3.0
+      unit: m
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    column_load:
+      value: 500.0
+      unit: kN
+    column_area:
+      value: 250000.0
+      unit: mm**2
+    column_steel:
+      value: 3000.0
+      unit: mm**2
+    column_creep:
+      value: 0.0
+      unit: '1'
+    column_shrinkage:
+      value: 0.0
+      unit: mm/m
+    wall_load:
+      value: 600.0
+      unit: kN
+    wall_area:
+      value: 800000.0
+      unit: mm**2
+    wall_steel:
+      value: 4000.0
+      unit: mm**2
+    wall_creep:
+      value: 0.0
+      unit: '1'
+    wall_shrinkage:
+      value: 0.0
+      unit: mm/m
+  expect:
+    no_warnings: true
+    results:
+      largest_difference:
+        value: 0.210766019
+        unit: mm
+        rel_tol: 1.0e-06
+      worst_floor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_shortening:
+        value: 0.344406685
+        unit: mm
+        rel_tol: 1.0e-06
+      wall_shortening:
+        value: 0.133640667
+        unit: mm
+        rel_tol: 1.0e-06
+      roof_difference:
+        value: 0.210766019
+        unit: mm
+        rel_tol: 1.0e-06
+      column_roof:
+        value: 0.344406685
+        unit: mm
+        rel_tol: 1.0e-06
+      wall_roof:
+        value: 0.133640667
+        unit: mm
+        rel_tol: 1.0e-06
+      column_stress:
+        value: 3.76971119
+        unit: MPa
+        rel_tol: 1.0e-06
+      wall_stress:
+        value: 1.46276695
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-9510-R1
+  title: More bars than section
+  kind: reject
+  source: The areas are mixed up.
+  inputs:
+    storeys: &id001
+      value: 5.0
+      unit: '1'
+    storey_height: &id002
+      value: 3.6
+      unit: m
+    concrete_strength: &id003
+      value: 50.0
+      unit: MPa
+    column_load: &id004
+      value: 900.0
+      unit: kN
+    column_area: &id005
+      value: 1440000.0
+      unit: mm**2
+    column_steel:
+      value: 2000000.0
+      unit: mm**2
+    column_creep: &id006
+      value: 1.6
+      unit: '1'
+    column_shrinkage: &id007
+      value: 0.25
+      unit: mm/m
+    wall_load: &id008
+      value: 1500.0
+      unit: kN
+    wall_area: &id009
+      value: 4500000.0
+      unit: mm**2
+    wall_steel: &id010
+      value: 27000.0
+      unit: mm**2
+    wall_creep: &id011
+      value: 1.4
+      unit: '1'
+    wall_shrinkage: &id012
+      value: 0.2
+      unit: mm/m
+  expect_error: invalid_value
+- id: R-9510-R2
+  title: Beam without its span
+  kind: reject
+  source: It is needed.
+  inputs:
+    storeys: *id001
+    storey_height: *id002
+    concrete_strength: *id003
+    column_load: *id004
+    column_area: *id005
+    column_steel: &id013
+      value: 28800.0
+      unit: mm**2
+    column_creep: *id006
+    column_shrinkage: *id007
+    wall_load: *id008
+    wall_area: *id009
+    wall_steel: *id010
+    wall_creep: *id011
+    wall_shrinkage: *id012
+    beam_inertia:
+      value: 1000000.0
+      unit: cm**4
+  expect_error: missing_input
+- id: R-9510-R3
+  title: One floor
+  kind: reject
+  source: The page starts at two floors.
+  inputs:
+    storeys:
+      value: 1.0
+      unit: '1'
+    storey_height: *id002
+    concrete_strength: *id003
+    column_load: *id004
+    column_area: *id005
+    column_steel: *id013
+    column_creep: *id006
+    column_shrinkage: *id007
+    wall_load: *id008
+    wall_area: *id009
+    wall_steel: *id010
+    wall_creep: *id011
+    wall_shrinkage: *id012
+  expect_error: out_of_scope

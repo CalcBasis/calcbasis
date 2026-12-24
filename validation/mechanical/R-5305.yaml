@@ -1,0 +1,237 @@
+calculation: mechanical/R-5305
+cases:
+- id: R-5305-V1
+  title: Upper storey, 1.5 times the largest value governs
+  kind: hand_calculation
+  source: JGJ 3, 8.1.4.
+  inputs:
+    base_shear:
+      value: 10000.0
+      unit: kN
+    frame_shear:
+      value: 800.0
+      unit: kN
+    largest_frame_shear:
+      value: 1200.0
+      unit: kN
+    column_shear:
+      value: 60.0
+      unit: kN
+    column_moment:
+      value: 110.0
+      unit: kN*m
+    beam_moment:
+      value: 150.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      adjusted_shear:
+        value: 1800.0
+        unit: kN
+        rel_tol: 1.0e-06
+      factor:
+        value: 2.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_share:
+        value: 2000.0
+        unit: kN
+        rel_tol: 1.0e-06
+      frame_limit:
+        value: 1800.0
+        unit: kN
+        rel_tol: 1.0e-06
+      frame_share:
+        value: 8.0
+        unit: percent
+        rel_tol: 1.0e-06
+      adjusted_column_shear:
+        value: 135.0
+        unit: kN
+        rel_tol: 1.0e-06
+      adjusted_column_moment:
+        value: 247.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      adjusted_beam_moment:
+        value: 337.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-5305-V2
+  title: 0.2 of the base shear governs
+  kind: hand_calculation
+  source: JGJ 3, 8.1.4.
+  inputs:
+    base_shear:
+      value: 8000.0
+      unit: kN
+    frame_shear:
+      value: 1000.0
+      unit: kN
+    largest_frame_shear:
+      value: 1400.0
+      unit: kN
+    column_shear:
+      value: 80.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      adjusted_shear:
+        value: 1600.0
+        unit: kN
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_share:
+        value: 1600.0
+        unit: kN
+        rel_tol: 1.0e-06
+      frame_limit:
+        value: 2100.0
+        unit: kN
+        rel_tol: 1.0e-06
+      frame_share:
+        value: 12.5
+        unit: percent
+        rel_tol: 1.0e-06
+      adjusted_column_shear:
+        value: 128.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-5305-V3
+  title: Weak frames
+  kind: hand_calculation
+  source: JGJ 3, 8.1.4.
+  inputs:
+    base_shear:
+      value: 20000.0
+      unit: kN
+    frame_shear:
+      value: 500.0
+      unit: kN
+    largest_frame_shear:
+      value: 900.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      adjusted_shear:
+        value: 1350.0
+        unit: kN
+        rel_tol: 1.0e-06
+      factor:
+        value: 2.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_share:
+        value: 4000.0
+        unit: kN
+        rel_tol: 1.0e-06
+      frame_limit:
+        value: 1350.0
+        unit: kN
+        rel_tol: 1.0e-06
+      frame_share:
+        value: 2.5
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-5305-B1
+  title: Exactly 0.2 of the base shear
+  kind: boundary
+  source: JGJ 3, 8.1.4.
+  inputs:
+    base_shear:
+      value: 5000.0
+      unit: kN
+    frame_shear:
+      value: 1000.0
+      unit: kN
+    largest_frame_shear:
+      value: 1100.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      adjusted_shear:
+        value: 1000.0
+        unit: kN
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_share:
+        value: 1000.0
+        unit: kN
+        rel_tol: 1.0e-06
+      frame_limit:
+        value: 1650.0
+        unit: kN
+        rel_tol: 1.0e-06
+      frame_share:
+        value: 20.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-5305-B2
+  title: Strong frames, no change
+  kind: boundary
+  source: JGJ 3, 8.1.4.
+  inputs:
+    base_shear:
+      value: 5000.0
+      unit: kN
+    frame_shear:
+      value: 1500.0
+      unit: kN
+    largest_frame_shear:
+      value: 1800.0
+      unit: kN
+    beam_moment:
+      value: 100.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      adjusted_shear:
+        value: 1500.0
+        unit: kN
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_share:
+        value: 1000.0
+        unit: kN
+        rel_tol: 1.0e-06
+      frame_limit:
+        value: 2700.0
+        unit: kN
+        rel_tol: 1.0e-06
+      frame_share:
+        value: 30.0
+        unit: percent
+        rel_tol: 1.0e-06
+      adjusted_beam_moment:
+        value: 100.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-5305-R1
+  title: Storey above the largest value
+  kind: reject
+  source: The largest value holds for all storeys.
+  inputs:
+    base_shear:
+      value: 5000.0
+      unit: kN
+    frame_shear:
+      value: 900.0
+      unit: kN
+    largest_frame_shear:
+      value: 800.0
+      unit: kN
+  expect_error: invalid_value

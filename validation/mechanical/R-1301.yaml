@@ -1,0 +1,456 @@
+calculation: mechanical/R-1301
+cases:
+- id: R-1301-V1
+  title: C30 with crushed stone
+  kind: hand_calculation
+  source: f_cu,0 = 30 + 1.645·5 = 38.225; f_b = 1.16·42.5 = 49.3; W/B = 0.53·49.3/(38.225 + 0.53·0.2·49.3) = 26.129/43.4508 = 0.601347; 195/0.601347 = 324.27 kg.
+  inputs:
+    stone: crushed
+    cube_strength:
+      value: 30.0
+      unit: MPa
+    base_water:
+      value: 195.0
+      unit: kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      target_strength:
+        value: 38.225
+        unit: MPa
+        rel_tol: 1.0e-06
+      binder_strength:
+        value: 49.3
+        unit: MPa
+        rel_tol: 1.0e-06
+      water_binder_ratio:
+        value: 0.601347
+        unit: '1'
+        rel_tol: 3.0e-06
+      binder:
+        value: 324.272
+        unit: kg/m**3
+        rel_tol: 3.0e-06
+      cement:
+        value: 324.272
+        unit: kg/m**3
+        rel_tol: 3.0e-06
+- id: R-1301-V2
+  title: Pumped C40 with fly ash, slag and admixture
+  kind: hand_calculation
+  source: JGJ 55-2011, chapters 4 and 5, with the strength line solved for binder over water
+  inputs:
+    stone: crushed
+    cube_strength:
+      value: 40.0
+      unit: MPa
+    base_water:
+      value: 205.0
+      unit: kg/m**3
+    scatter:
+      value: 4.5
+      unit: MPa
+    fly_ash_share:
+      value: 15.0
+      unit: percent
+    fly_ash_factor:
+      value: 0.82
+      unit: '1'
+    slag_share:
+      value: 20.0
+      unit: percent
+    slag_factor:
+      value: 0.98
+      unit: '1'
+    slump:
+      value: 180.0
+      unit: mm
+    water_cut:
+      value: 20.0
+      unit: percent
+    admixture_share:
+      value: 1.2
+      unit: percent
+    base_sand_ratio:
+      value: 32.0
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      target_strength:
+        value: 47.4025
+        unit: MPa
+        rel_tol: 1.0e-06
+      scatter_used:
+        value: 4.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      binder_strength:
+        value: 39.61748
+        unit: MPa
+        rel_tol: 1.0e-06
+      ratio_by_strength:
+        value: 0.406908329
+        unit: '1'
+        rel_tol: 1.0e-06
+      water_binder_ratio:
+        value: 0.406908329
+        unit: '1'
+        rel_tol: 1.0e-06
+      water:
+        value: 182.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      binder:
+        value: 447.27519
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      cement:
+        value: 290.728874
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      fly_ash:
+        value: 67.0912785
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      slag:
+        value: 89.455038
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      admixture:
+        value: 5.36730228
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      sand_ratio:
+        value: 38.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-1301-V3
+  title: C25 with gravel, held by durability
+  kind: hand_calculation
+  source: JGJ 55-2011, chapters 4 and 5, with the strength line solved for binder over water
+  inputs:
+    stone: gravel
+    cube_strength:
+      value: 25.0
+      unit: MPa
+    base_water:
+      value: 170.0
+      unit: kg/m**3
+    cement_class: '32.5'
+    slump:
+      value: 50.0
+      unit: mm
+    largest_ratio:
+      value: 0.45
+      unit: '1'
+    base_sand_ratio:
+      value: 30.0
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      target_strength:
+        value: 33.225
+        unit: MPa
+        rel_tol: 1.0e-06
+      scatter_used:
+        value: 5.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      binder_strength:
+        value: 36.4
+        unit: MPa
+        rel_tol: 1.0e-06
+      ratio_by_strength:
+        value: 0.501805103
+        unit: '1'
+        rel_tol: 1.0e-06
+      water_binder_ratio:
+        value: 0.45
+        unit: '1'
+        rel_tol: 1.0e-06
+      water:
+        value: 170.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      binder:
+        value: 377.777778
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      cement:
+        value: 377.777778
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      fly_ash:
+        value: 0.0
+        unit: kg/m**3
+        abs_tol: 1.0e-09
+      slag:
+        value: 0.0
+        unit: kg/m**3
+        abs_tol: 1.0e-09
+      admixture:
+        value: 0.0
+        unit: kg/m**3
+        abs_tol: 1.0e-09
+      sand_ratio:
+        value: 30.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-1301-V4
+  title: C50 with measured cement
+  kind: hand_calculation
+  source: JGJ 55-2011, chapters 4 and 5, with the strength line solved for binder over water
+  inputs:
+    stone: crushed
+    cube_strength:
+      value: 50.0
+      unit: MPa
+    base_water:
+      value: 185.0
+      unit: kg/m**3
+    cement_class: '52.5'
+    cement_strength:
+      value: 58.0
+      unit: MPa
+    slump:
+      value: 160.0
+      unit: mm
+    water_cut:
+      value: 18.0
+      unit: percent
+    admixture_share:
+      value: 1.0
+      unit: percent
+    base_sand_ratio:
+      value: 30.0
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      target_strength:
+        value: 59.87
+        unit: MPa
+        rel_tol: 1.0e-06
+      scatter_used:
+        value: 6.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      binder_strength:
+        value: 58.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      ratio_by_strength:
+        value: 0.465630586
+        unit: '1'
+        rel_tol: 1.0e-06
+      water_binder_ratio:
+        value: 0.465630586
+        unit: '1'
+        rel_tol: 1.0e-06
+      water:
+        value: 166.05
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      binder:
+        value: 356.613172
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      cement:
+        value: 356.613172
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      fly_ash:
+        value: 0.0
+        unit: kg/m**3
+        abs_tol: 1.0e-09
+      slag:
+        value: 0.0
+        unit: kg/m**3
+        abs_tol: 1.0e-09
+      admixture:
+        value: 3.56613172
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      sand_ratio:
+        value: 35.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-1301-B1
+  title: 'Steady plant: the least scatter counts'
+  kind: boundary
+  source: JGJ 55-2011, chapters 4 and 5, with the strength line solved for binder over water
+  inputs:
+    stone: crushed
+    cube_strength:
+      value: 30.0
+      unit: MPa
+    base_water:
+      value: 195.0
+      unit: kg/m**3
+    scatter:
+      value: 2.1
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      target_strength:
+        value: 34.935
+        unit: MPa
+        rel_tol: 1.0e-06
+      scatter_used:
+        value: 3.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      binder_strength:
+        value: 49.3
+        unit: MPa
+        rel_tol: 1.0e-06
+      ratio_by_strength:
+        value: 0.65060955
+        unit: '1'
+        rel_tol: 1.0e-06
+      water_binder_ratio:
+        value: 0.65060955
+        unit: '1'
+        rel_tol: 1.0e-06
+      water:
+        value: 195.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      binder:
+        value: 299.718933
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      cement:
+        value: 299.718933
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      fly_ash:
+        value: 0.0
+        unit: kg/m**3
+        abs_tol: 1.0e-09
+      slag:
+        value: 0.0
+        unit: kg/m**3
+        abs_tol: 1.0e-09
+      admixture:
+        value: 0.0
+        unit: kg/m**3
+        abs_tol: 1.0e-09
+- id: R-1301-B2
+  title: Weak concrete outside the tests
+  kind: boundary
+  source: JGJ 55-2011, chapters 4 and 5, with the strength line solved for binder over water
+  inputs:
+    stone: crushed
+    cube_strength:
+      value: 15.0
+      unit: MPa
+    base_water:
+      value: 195.0
+      unit: kg/m**3
+    cement_class: '52.5'
+  expect:
+    warnings:
+    - ratio_outside_tests
+    results:
+      target_strength:
+        value: 21.58
+        unit: MPa
+        rel_tol: 1.0e-06
+      scatter_used:
+        value: 4.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      binder_strength:
+        value: 57.75
+        unit: MPa
+        rel_tol: 1.0e-06
+      ratio_by_strength:
+        value: 1.10490407
+        unit: '1'
+        rel_tol: 1.0e-06
+      water_binder_ratio:
+        value: 1.10490407
+        unit: '1'
+        rel_tol: 1.0e-06
+      water:
+        value: 195.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      binder:
+        value: 176.48591
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      cement:
+        value: 176.48591
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      fly_ash:
+        value: 0.0
+        unit: kg/m**3
+        abs_tol: 1.0e-09
+      slag:
+        value: 0.0
+        unit: kg/m**3
+        abs_tol: 1.0e-09
+      admixture:
+        value: 0.0
+        unit: kg/m**3
+        abs_tol: 1.0e-09
+- id: R-1301-R1
+  title: C60
+  kind: reject
+  source: The formula ends below C60.
+  inputs:
+    stone: crushed
+    cube_strength:
+      value: 60.0
+      unit: MPa
+    base_water:
+      value: 195.0
+      unit: kg/m**3
+  expect_error: out_of_scope
+- id: R-1301-R2
+  title: Fly ash without its factor
+  kind: reject
+  source: The factor is needed.
+  inputs:
+    stone: crushed
+    cube_strength:
+      value: 30.0
+      unit: MPa
+    base_water:
+      value: 195.0
+      unit: kg/m**3
+    fly_ash_share:
+      value: 20.0
+      unit: percent
+  expect_error: missing_input
+- id: R-1301-R3
+  title: No cement left
+  kind: reject
+  source: 80 % additions are too much.
+  inputs:
+    stone: crushed
+    cube_strength:
+      value: 30.0
+      unit: MPa
+    base_water:
+      value: 195.0
+      unit: kg/m**3
+    fly_ash_share:
+      value: 50.0
+      unit: percent
+    fly_ash_factor:
+      value: 0.6
+      unit: '1'
+    slag_share:
+      value: 60.0
+      unit: percent
+    slag_factor:
+      value: 0.7
+      unit: '1'
+  expect_error: invalid_value

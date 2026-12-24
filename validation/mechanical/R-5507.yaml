@@ -1,0 +1,795 @@
+calculation: mechanical/R-5507
+cases:
+- id: R-5507-V1
+  title: Intermediate wall
+  kind: hand_calculation
+  source: IS 13920:2016, 10.1, 10.2 and 10.4 by hand. τ_c by the formula behind Table 19 of IS 456 (0.36 in the table).
+  inputs:
+    thickness:
+      value: 180.0
+      unit: mm
+    length:
+      value: 4.0
+      unit: m
+    height:
+      value: 8.0
+      unit: m
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+    shear:
+      value: 500.0
+      unit: kN
+    axial_force:
+      value: 1500.0
+      unit: kN
+    moment:
+      value: 1000.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      shear_stress:
+        value: 0.868055556
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_limit:
+        value: 3.1
+        unit: MPa
+        rel_tol: 1.0e-06
+      horizontal_ratio:
+        value: 0.25
+        unit: percent
+        rel_tol: 1.0e-06
+      horizontal_steel:
+        value: 450.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 0.364750676
+        unit: MPa
+        rel_tol: 1.0e-06
+      wall_kind:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      edge_stress:
+        value: 4.16666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      edge_limit:
+        value: 5.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      end_stress:
+        value: 3.75
+        unit: MPa
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_bar:
+        value: 18.0
+        unit: mm
+        rel_tol: 1.0e-06
+      spacing_limit:
+        value: 450.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-5507-V2
+  title: Wall that needs more horizontal bars
+  kind: hand_calculation
+  source: IS 13920:2016, 10.1, 10.2 and 10.4 by hand. τ_c by the formula behind Table 19 of IS 456 (0.49 in the table).
+  inputs:
+    thickness:
+      value: 190.0
+      unit: mm
+    length:
+      value: 4.0
+      unit: m
+    height:
+      value: 6.0
+      unit: m
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+    shear:
+      value: 1100.0
+      unit: kN
+    vertical_ratio:
+      value: 0.5
+      unit: percent
+  expect:
+    warnings:
+    - two_curtains
+    results:
+      shear_stress:
+        value: 1.80921053
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_limit:
+        value: 3.1
+        unit: MPa
+        rel_tol: 1.0e-06
+      horizontal_ratio:
+        value: 0.365694164
+        unit: percent
+        rel_tol: 1.0e-06
+      horizontal_steel:
+        value: 694.818911
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 0.488871748
+        unit: MPa
+        rel_tol: 1.0e-06
+      wall_kind:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      edge_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      edge_limit:
+        value: 5.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      end_stress:
+        value: 3.75
+        unit: MPa
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_bar:
+        value: 19.0
+        unit: mm
+        rel_tol: 1.0e-06
+      spacing_limit:
+        value: 450.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-5507-V3
+  title: Slender wall with boundary elements
+  kind: hand_calculation
+  source: IS 13920:2016, 10.1, 10.2 and 10.4 by hand. τ_c by the formula behind Table 19 of IS 456 (0.37 in the table). Edge stress 3000/1.25 + 6·9000/(0.25·25).
+  inputs:
+    thickness:
+      value: 250.0
+      unit: mm
+    length:
+      value: 5.0
+      unit: m
+    height:
+      value: 30.0
+      unit: m
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    shear:
+      value: 700.0
+      unit: kN
+    axial_force:
+      value: 3000.0
+      unit: kN
+    moment:
+      value: 9000.0
+      unit: kN*m
+    link_core:
+      value: 230.0
+      unit: mm
+    link_spacing:
+      value: 80.0
+      unit: mm
+  expect:
+    warnings:
+    - two_curtains
+    - boundary_needed
+    results:
+      shear_stress:
+        value: 0.7
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_limit:
+        value: 3.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      horizontal_ratio:
+        value: 0.25
+        unit: percent
+        rel_tol: 1.0e-06
+      horizontal_steel:
+        value: 625.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 0.36891273
+        unit: MPa
+        rel_tol: 1.0e-06
+      wall_kind:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      edge_stress:
+        value: 11.04
+        unit: MPa
+        rel_tol: 1.0e-06
+      edge_limit:
+        value: 6.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      end_stress:
+        value: 4.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_bar:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-06
+      spacing_limit:
+        value: 450.0
+        unit: mm
+        rel_tol: 1.0e-06
+      link_area:
+        value: 55.2
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-5507-V4
+  title: Coupled wall
+  kind: hand_calculation
+  source: IS 13920:2016, 10.1, 10.2 and 10.4 by hand. τ_c by the formula behind Table 19 of IS 456 (0.38 in the table).
+  inputs:
+    thickness:
+      value: 300.0
+      unit: mm
+    length:
+      value: 4.0
+      unit: m
+    height:
+      value: 8.0
+      unit: m
+    concrete_strength:
+      value: 40.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+    shear:
+      value: 900.0
+      unit: kN
+    coupled: 'yes'
+  expect:
+    warnings:
+    - two_curtains
+    results:
+      shear_stress:
+        value: 0.9375
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_limit:
+        value: 4.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      horizontal_ratio:
+        value: 0.25
+        unit: percent
+        rel_tol: 1.0e-06
+      horizontal_steel:
+        value: 750.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 0.37484475
+        unit: MPa
+        rel_tol: 1.0e-06
+      wall_kind:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      edge_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      edge_limit:
+        value: 8.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      end_stress:
+        value: 6.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_bar:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+      spacing_limit:
+        value: 450.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-5507-B1
+  title: Coupled wall too thin
+  kind: boundary
+  source: IS 13920:2016, 10.1, 10.2 and 10.4 by hand. τ_c by the formula behind Table 19 of IS 456
+  inputs:
+    thickness:
+      value: 180.0
+      unit: mm
+    length:
+      value: 4.0
+      unit: m
+    height:
+      value: 8.0
+      unit: m
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+    shear:
+      value: 500.0
+      unit: kN
+    coupled: 'yes'
+  expect:
+    warnings:
+    - too_thin
+    results:
+      shear_stress:
+        value: 0.868055556
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_limit:
+        value: 3.1
+        unit: MPa
+        rel_tol: 1.0e-06
+      horizontal_ratio:
+        value: 0.25
+        unit: percent
+        rel_tol: 1.0e-06
+      horizontal_steel:
+        value: 450.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 0.364750676
+        unit: MPa
+        rel_tol: 1.0e-06
+      wall_kind:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      edge_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      edge_limit:
+        value: 5.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      end_stress:
+        value: 3.75
+        unit: MPa
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_bar:
+        value: 18.0
+        unit: mm
+        rel_tol: 1.0e-06
+      spacing_limit:
+        value: 450.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-5507-B2
+  title: Shear above the limit
+  kind: boundary
+  source: IS 13920:2016, 10.1, 10.2 and 10.4 by hand. τ_c by the formula behind Table 19 of IS 456 3.1 MPa for M25.
+  inputs:
+    thickness:
+      value: 150.0
+      unit: mm
+    length:
+      value: 3.0
+      unit: m
+    height:
+      value: 4.5
+      unit: m
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+    shear:
+      value: 1300.0
+      unit: kN
+  expect:
+    warnings:
+    - wall_too_thin
+    - two_curtains
+    results:
+      shear_stress:
+        value: 3.61111111
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_limit:
+        value: 3.1
+        unit: MPa
+        rel_tol: 1.0e-06
+      horizontal_ratio:
+        value: 0.899144283
+        unit: percent
+        rel_tol: 1.0e-06
+      horizontal_steel:
+        value: 1348.71643
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 0.364750676
+        unit: MPa
+        rel_tol: 1.0e-06
+      wall_kind:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      edge_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      edge_limit:
+        value: 5.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      end_stress:
+        value: 3.75
+        unit: MPa
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_bar:
+        value: 15.0
+        unit: mm
+        rel_tol: 1.0e-06
+      spacing_limit:
+        value: 450.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-5507-B3
+  title: Squat wall with more steel
+  kind: boundary
+  source: IS 13920:2016, 10.1, 10.2 and 10.4 by hand. τ_c by the formula behind Table 19 of IS 456. Table 1 asks for more.
+  inputs:
+    thickness:
+      value: 180.0
+      unit: mm
+    length:
+      value: 5.0
+      unit: m
+    height:
+      value: 4.0
+      unit: m
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+    shear:
+      value: 1200.0
+      unit: kN
+    vertical_ratio:
+      value: 0.5
+      unit: percent
+  expect:
+    warnings:
+    - two_curtains
+    - read_table_1
+    results:
+      shear_stress:
+        value: 1.66666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_limit:
+        value: 3.1
+        unit: MPa
+        rel_tol: 1.0e-06
+      horizontal_ratio:
+        value: 0.326213798
+        unit: percent
+        rel_tol: 1.0e-06
+      horizontal_steel:
+        value: 587.184837
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 0.488871748
+        unit: MPa
+        rel_tol: 1.0e-06
+      wall_kind:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      edge_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      edge_limit:
+        value: 5.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      end_stress:
+        value: 3.75
+        unit: MPa
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_bar:
+        value: 18.0
+        unit: mm
+        rel_tol: 1.0e-06
+      spacing_limit:
+        value: 450.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-5507-B4
+  title: Too few upright bars
+  kind: boundary
+  source: IS 13920:2016, 10.1, 10.2 and 10.4 by hand. τ_c by the formula behind Table 19 of IS 456
+  inputs:
+    thickness:
+      value: 180.0
+      unit: mm
+    length:
+      value: 4.0
+      unit: m
+    height:
+      value: 8.0
+      unit: m
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+    shear:
+      value: 500.0
+      unit: kN
+    vertical_ratio:
+      value: 0.2
+      unit: percent
+  expect:
+    warnings:
+    - little_steel
+    results:
+      shear_stress:
+        value: 0.868055556
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_limit:
+        value: 3.1
+        unit: MPa
+        rel_tol: 1.0e-06
+      horizontal_ratio:
+        value: 0.25
+        unit: percent
+        rel_tol: 1.0e-06
+      horizontal_steel:
+        value: 450.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 0.330759697
+        unit: MPa
+        rel_tol: 1.0e-06
+      wall_kind:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      edge_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      edge_limit:
+        value: 5.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      end_stress:
+        value: 3.75
+        unit: MPa
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_bar:
+        value: 18.0
+        unit: mm
+        rel_tol: 1.0e-06
+      spacing_limit:
+        value: 450.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-5507-B5
+  title: Links too far apart
+  kind: boundary
+  source: IS 13920:2016, 10.1, 10.2 and 10.4 by hand. τ_c by the formula behind Table 19 of IS 456
+  inputs:
+    thickness:
+      value: 180.0
+      unit: mm
+    length:
+      value: 4.0
+      unit: m
+    height:
+      value: 8.0
+      unit: m
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+    shear:
+      value: 500.0
+      unit: kN
+    link_core:
+      value: 150.0
+      unit: mm
+    link_spacing:
+      value: 90.0
+      unit: mm
+  expect:
+    warnings:
+    - links_too_far
+    results:
+      shear_stress:
+        value: 0.868055556
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_limit:
+        value: 3.1
+        unit: MPa
+        rel_tol: 1.0e-06
+      horizontal_ratio:
+        value: 0.25
+        unit: percent
+        rel_tol: 1.0e-06
+      horizontal_steel:
+        value: 450.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 0.364750676
+        unit: MPa
+        rel_tol: 1.0e-06
+      wall_kind:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      edge_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      edge_limit:
+        value: 5.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      end_stress:
+        value: 3.75
+        unit: MPa
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_bar:
+        value: 18.0
+        unit: mm
+        rel_tol: 1.0e-06
+      spacing_limit:
+        value: 450.0
+        unit: mm
+        rel_tol: 1.0e-06
+      link_area:
+        value: 40.6626506
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-5507-R1
+  title: A column, not a wall
+  kind: reject
+  source: L_w/t_w must be at least 4.
+  inputs:
+    thickness: &id001
+      value: 180.0
+      unit: mm
+    length:
+      value: 0.6
+      unit: m
+    height: &id002
+      value: 8.0
+      unit: m
+    concrete_strength: &id003
+      value: 25.0
+      unit: MPa
+    yield_strength: &id004
+      value: 415.0
+      unit: MPa
+    shear: &id005
+      value: 500.0
+      unit: kN
+  expect_error: out_of_scope
+- id: R-5507-R2
+  title: Link too long
+  kind: reject
+  source: At most 300 mm.
+  inputs:
+    thickness: *id001
+    length: &id006
+      value: 4.0
+      unit: m
+    height: *id002
+    concrete_strength: *id003
+    yield_strength: *id004
+    shear: *id005
+    link_core:
+      value: 400.0
+      unit: mm
+    link_spacing:
+      value: 60.0
+      unit: mm
+  expect_error: out_of_scope
+- id: R-5507-R3
+  title: Link without spacing
+  kind: reject
+  source: Both are needed.
+  inputs:
+    thickness: *id001
+    length: *id006
+    height: *id002
+    concrete_strength: *id003
+    yield_strength: *id004
+    shear: *id005
+    link_core:
+      value: 200.0
+      unit: mm
+  expect_error: missing_input
+- id: R-5507-R4
+  title: Bars of 600 MPa
+  kind: reject
+  source: IS 13920 allows grade 550 at most.
+  inputs:
+    thickness: *id001
+    length: *id006
+    height: *id002
+    concrete_strength: *id003
+    yield_strength:
+      value: 600.0
+      unit: MPa
+    shear: *id005
+  expect_error: out_of_scope

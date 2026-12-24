@@ -1,0 +1,344 @@
+calculation: mechanical/R-9102
+cases:
+- id: R-9102-V1
+  title: Square tank wall under water
+  kind: hand_calculation
+  source: Finite elements (Adini, Clough and Melosh) on half of the wall with 32 and 64 elements a side, extended to zero size
+  inputs:
+    length:
+      value: 4.0
+      unit: m
+    height:
+      value: 4.0
+      unit: m
+    base_load:
+      value: 40.0
+      unit: kN/m**2
+  expect:
+    no_warnings: true
+    results:
+      side_moment:
+        value: 19.1004356
+        unit: kN*m/m
+        rel_tol: 0.03
+      base_moment:
+        value: 22.3862737
+        unit: kN*m/m
+        rel_tol: 0.003
+      level_moment:
+        value: 8.4577517
+        unit: kN*m/m
+        rel_tol: 0.01
+      upright_moment:
+        value: 6.67712518
+        unit: kN*m/m
+        rel_tol: 0.005
+      cantilever_moment:
+        value: 106.666667
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+- id: R-9102-V2
+  title: Wall twice as long as high
+  kind: hand_calculation
+  source: Finite elements (Adini, Clough and Melosh) on half of the wall with 32 and 64 elements a side, extended to zero size
+  inputs:
+    length:
+      value: 8.0
+      unit: m
+    height:
+      value: 4.0
+      unit: m
+    base_load:
+      value: 40.0
+      unit: kN/m**2
+    thickness:
+      value: 300.0
+      unit: mm
+    concrete_modulus:
+      value: 30000.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      side_moment:
+        value: 43.7619815
+        unit: kN*m/m
+        rel_tol: 0.03
+      base_moment:
+        value: 55.0503459
+        unit: kN*m/m
+        rel_tol: 0.003
+      level_moment:
+        value: 17.6732741
+        unit: kN*m/m
+        rel_tol: 0.01
+      upright_moment:
+        value: 10.2970138
+        unit: kN*m/m
+        rel_tol: 0.005
+      cantilever_moment:
+        value: 106.666667
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      deflection:
+        value: 1.12329383
+        unit: mm
+        rel_tol: 0.002
+- id: R-9102-V3
+  title: Basement wall with load on the ground
+  kind: hand_calculation
+  source: Finite elements (Adini, Clough and Melosh) on half of the wall with 32 and 64 elements a side, extended to zero size
+  inputs:
+    length:
+      value: 6.0
+      unit: m
+    height:
+      value: 4.5
+      unit: m
+    base_load:
+      value: 45.0
+      unit: kN/m**2
+    top_load:
+      value: 8.0
+      unit: kN/m**2
+    poisson:
+      value: 0.17
+      unit: '1'
+    thickness:
+      value: 350.0
+      unit: mm
+    concrete_modulus:
+      value: 31500.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      side_moment:
+        value: 49.6795295
+        unit: kN*m/m
+        rel_tol: 0.03
+      base_moment:
+        value: 54.9746942
+        unit: kN*m/m
+        rel_tol: 0.003
+      level_moment:
+        value: 24.2915161
+        unit: kN*m/m
+        rel_tol: 0.01
+      upright_moment:
+        value: 13.5061853
+        unit: kN*m/m
+        rel_tol: 0.005
+      cantilever_moment:
+        value: 205.875
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      deflection:
+        value: 0.483649804
+        unit: mm
+        rel_tol: 0.002
+- id: R-9102-V4
+  title: Even pressure
+  kind: hand_calculation
+  source: Finite elements (Adini, Clough and Melosh) on half of the wall with 32 and 64 elements a side, extended to zero size
+  inputs:
+    length:
+      value: 6.0
+      unit: m
+    height:
+      value: 4.0
+      unit: m
+    base_load:
+      value: 20.0
+      unit: kN/m**2
+    top_load:
+      value: 20.0
+      unit: kN/m**2
+  expect:
+    no_warnings: true
+    results:
+      side_moment:
+        value: 62.4572964
+        unit: kN*m/m
+        rel_tol: 0.03
+      base_moment:
+        value: 39.6033845
+        unit: kN*m/m
+        rel_tol: 0.003
+      level_moment:
+        value: 25.8960104
+        unit: kN*m/m
+        rel_tol: 0.01
+      upright_moment:
+        value: 7.88335982
+        unit: kN*m/m
+        rel_tol: 0.005
+      cantilever_moment:
+        value: 160.0
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+- id: R-9102-B1
+  title: Narrow high wall
+  kind: boundary
+  source: Finite elements (Adini, Clough and Melosh) on half of the wall with 32 and 64 elements a side, extended to zero size
+  inputs:
+    length:
+      value: 3.0
+      unit: m
+    height:
+      value: 6.0
+      unit: m
+    base_load:
+      value: 60.0
+      unit: kN/m**2
+  expect:
+    no_warnings: true
+    results:
+      side_moment:
+        value: 26.9408869
+        unit: kN*m/m
+        rel_tol: 0.03
+      base_moment:
+        value: 24.7376526
+        unit: kN*m/m
+        rel_tol: 0.003
+      level_moment:
+        value: 12.7646717
+        unit: kN*m/m
+        rel_tol: 0.01
+      upright_moment:
+        value: 6.96121311
+        unit: kN*m/m
+        rel_tol: 0.005
+      cantilever_moment:
+        value: 360.0
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+- id: R-9102-B2
+  title: Longest wall
+  kind: boundary
+  source: Finite elements (Adini, Clough and Melosh) on half of the wall with 32 and 64 elements a side, extended to zero size
+  inputs:
+    length:
+      value: 9.0
+      unit: m
+    height:
+      value: 3.0
+      unit: m
+    base_load:
+      value: 30.0
+      unit: kN/m**2
+    thickness:
+      value: 250.0
+      unit: mm
+    concrete_modulus:
+      value: 30000.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      side_moment:
+        value: 26.4541642
+        unit: kN*m/m
+        rel_tol: 0.03
+      base_moment:
+        value: 34.2642549
+        unit: kN*m/m
+        rel_tol: 0.003
+      level_moment:
+        value: 6.52933264
+        unit: kN*m/m
+        rel_tol: 0.01
+      upright_moment:
+        value: 2.90772453
+        unit: kN*m/m
+        rel_tol: 0.005
+      cantilever_moment:
+        value: 45.0
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      deflection:
+        value: 1.09865126
+        unit: mm
+        rel_tol: 0.002
+- id: R-9102-B3
+  title: Thick wall
+  kind: boundary
+  source: Finite elements (Adini, Clough and Melosh) on half of the wall with 32 and 64 elements a side, extended to zero size
+  inputs:
+    length:
+      value: 4.0
+      unit: m
+    height:
+      value: 3.0
+      unit: m
+    base_load:
+      value: 30.0
+      unit: kN/m**2
+    thickness:
+      value: 700.0
+      unit: mm
+    concrete_modulus:
+      value: 30000.0
+      unit: MPa
+  expect:
+    warnings:
+    - thick_wall
+    results:
+      side_moment:
+        value: 10.7249262
+        unit: kN*m/m
+        rel_tol: 0.03
+      base_moment:
+        value: 14.0231757
+        unit: kN*m/m
+        rel_tol: 0.003
+      level_moment:
+        value: 4.75975638
+        unit: kN*m/m
+        rel_tol: 0.01
+      upright_moment:
+        value: 3.84993528
+        unit: kN*m/m
+        rel_tol: 0.005
+      cantilever_moment:
+        value: 45.0
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      deflection:
+        value: 0.00531128261
+        unit: mm
+        rel_tol: 0.002
+- id: R-9102-R1
+  title: Too long
+  kind: reject
+  source: Above 3 times the height.
+  inputs:
+    length:
+      value: 20.0
+      unit: m
+    height:
+      value: 4.0
+      unit: m
+    base_load:
+      value: 40.0
+      unit: kN/m**2
+  expect_error: out_of_scope
+- id: R-9102-R2
+  title: Thickness without modulus
+  kind: reject
+  source: Both are needed.
+  inputs:
+    length:
+      value: 4.0
+      unit: m
+    height:
+      value: 4.0
+      unit: m
+    base_load:
+      value: 40.0
+      unit: kN/m**2
+    thickness:
+      value: 300.0
+      unit: mm
+  expect_error: missing_input

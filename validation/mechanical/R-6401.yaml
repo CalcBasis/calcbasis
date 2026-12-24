@@ -1,0 +1,736 @@
+calculation: mechanical/R-6401
+cases:
+- id: R-6401-V1
+  title: Bottom bar without any bonus
+  kind: hand_calculation
+  source: 'EN 1992-1-1, 8.4.2 to 8.4.4, Table 8.2, factors worked out by hand. C30, 16 mm: f_bd = 3.04 MPa, l_b = 572 mm.'
+  inputs:
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    bond: good
+  expect:
+    no_warnings: true
+    results:
+      shape_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cover_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      link_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      weld_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      anchorage_length:
+        value: 571.839431
+        unit: mm
+        rel_tol: 1.0e-06
+      basic_length:
+        value: 571.839431
+        unit: mm
+        rel_tol: 1.0e-06
+      bond_strength:
+        value: 3.04129156
+        unit: MPa
+        rel_tol: 1.0e-06
+      least_length:
+        value: 171.551829
+        unit: mm
+        rel_tol: 1.0e-06
+      joint_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-6401-V2
+  title: Top bar with good cover
+  kind: hand_calculation
+  source: EN 1992-1-1, 8.4.2 to 8.4.4, Table 8.2, factors worked out by hand. α_2 = 1 − 0.15·(30 − 20)/20 = 0.925.
+  inputs:
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    bond: poor
+    concrete_around:
+      value: 30.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      shape_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cover_factor:
+        value: 0.925
+        unit: '1'
+        rel_tol: 1.0e-06
+      link_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      weld_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      anchorage_length:
+        value: 944.556202
+        unit: mm
+        rel_tol: 1.0e-06
+      basic_length:
+        value: 1021.14184
+        unit: mm
+        rel_tol: 1.0e-06
+      bond_strength:
+        value: 2.12890409
+        unit: MPa
+        rel_tol: 1.0e-06
+      least_length:
+        value: 306.342552
+        unit: mm
+        rel_tol: 1.0e-06
+      joint_factor:
+        value: 0.925
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-6401-V3
+  title: Hook with wide cover
+  kind: hand_calculation
+  source: EN 1992-1-1, 8.4.2 to 8.4.4, Table 8.2, factors worked out by hand. c_d = 64 > 3·16, so α_1 = 0.7 and α_2 = 1 − 0.15·16/16 = 0.85.
+  inputs:
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    bond: good
+    shape: bent
+    concrete_around:
+      value: 64.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      shape_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      cover_factor:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+      link_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      weld_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      anchorage_length:
+        value: 340.244461
+        unit: mm
+        rel_tol: 1.0e-06
+      basic_length:
+        value: 571.839431
+        unit: mm
+        rel_tol: 1.0e-06
+      bond_strength:
+        value: 3.04129156
+        unit: MPa
+        rel_tol: 1.0e-06
+      least_length:
+        value: 171.551829
+        unit: mm
+        rel_tol: 1.0e-06
+      joint_factor:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-6401-V4
+  title: Links and pressure at a support
+  kind: hand_calculation
+  source: EN 1992-1-1, 8.4.2 to 8.4.4, Table 8.2, factors worked out by hand. ΣA_st = 1.25·A_s gives λ = 1 and α_3 = 0.9; α_5 = 1 − 0.04·3 = 0.88.
+  inputs:
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    concrete_strength:
+      value: 35.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    bond: good
+    link_area:
+      value: 392.699081699
+      unit: mm**2
+    link_place: in_bend_of_link
+    pressure:
+      value: 3.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      shape_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cover_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      link_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      weld_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_factor:
+        value: 0.88
+        unit: '1'
+        rel_tol: 1.0e-06
+      anchorage_length:
+        value: 510.832006
+        unit: mm
+        rel_tol: 1.0e-06
+      basic_length:
+        value: 644.989906
+        unit: mm
+        rel_tol: 1.0e-06
+      bond_strength:
+        value: 3.37046056
+        unit: MPa
+        rel_tol: 1.0e-06
+      least_length:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      joint_factor:
+        value: 0.792
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-6401-V5
+  title: Welded cross bar in a slab
+  kind: hand_calculation
+  source: EN 1992-1-1, 8.4.2 to 8.4.4, Table 8.2, factors worked out by hand. λ = 1.0 without the 0.25, K = 0.05.
+  inputs:
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    bond: good
+    link_area:
+      value: 314.159265359
+      unit: mm**2
+    link_place: outside
+    member: slab
+    welded_bar: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      shape_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cover_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      link_factor:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-06
+      weld_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      anchorage_length:
+        value: 475.341527
+        unit: mm
+        rel_tol: 1.0e-06
+      basic_length:
+        value: 714.799288
+        unit: mm
+        rel_tol: 1.0e-06
+      bond_strength:
+        value: 3.04129156
+        unit: MPa
+        rel_tol: 1.0e-06
+      least_length:
+        value: 214.439786
+        unit: mm
+        rel_tol: 1.0e-06
+      joint_factor:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-6401-V6
+  title: Thick bar in compression
+  kind: hand_calculation
+  source: EN 1992-1-1, 8.4.2 to 8.4.4, Table 8.2, factors worked out by hand. η_2 = 0.92, and only α_4 may help.
+  inputs:
+    bar_diameter:
+      value: 40.0
+      unit: mm
+    concrete_strength:
+      value: 40.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    bond: good
+    concrete_around:
+      value: 200.0
+      unit: mm
+    pressure:
+      value: 5.0
+      unit: MPa
+    direction: compression
+  expect:
+    no_warnings: true
+    results:
+      shape_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cover_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      link_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      weld_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      anchorage_length:
+        value: 1282.72568
+        unit: mm
+        rel_tol: 1.0e-06
+      basic_length:
+        value: 1282.72568
+        unit: mm
+        rel_tol: 1.0e-06
+      bond_strength:
+        value: 3.38952136
+        unit: MPa
+        rel_tol: 1.0e-06
+      least_length:
+        value: 769.635407
+        unit: mm
+        rel_tol: 1.0e-06
+      joint_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-6401-V7
+  title: Bar that is partly used
+  kind: hand_calculation
+  source: EN 1992-1-1, 8.4.2 to 8.4.4, Table 8.2, factors worked out by hand.
+  inputs:
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    bond: good
+    bar_stress:
+      value: 300.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      shape_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cover_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      link_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      weld_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      anchorage_length:
+        value: 445.564608
+        unit: mm
+        rel_tol: 1.0e-06
+      basic_length:
+        value: 445.564608
+        unit: mm
+        rel_tol: 1.0e-06
+      bond_strength:
+        value: 2.69321212
+        unit: MPa
+        rel_tol: 1.0e-06
+      least_length:
+        value: 160.0
+        unit: mm
+        rel_tol: 1.0e-06
+      joint_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-6401-B1
+  title: Product of the factors at 0.7
+  kind: boundary
+  source: EN 1992-1-1, 8.4.2 to 8.4.4, Table 8.2, factors worked out by hand. α_2 = 0.7 and α_5 = 0.8 would give 0.56.
+  inputs:
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    bond: good
+    concrete_around:
+      value: 80.0
+      unit: mm
+    pressure:
+      value: 5.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      shape_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cover_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      link_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      weld_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      anchorage_length:
+        value: 400.287601
+        unit: mm
+        rel_tol: 1.0e-06
+      basic_length:
+        value: 571.839431
+        unit: mm
+        rel_tol: 1.0e-06
+      bond_strength:
+        value: 3.04129156
+        unit: MPa
+        rel_tol: 1.0e-06
+      least_length:
+        value: 171.551829
+        unit: mm
+        rel_tol: 1.0e-06
+      joint_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-6401-B2
+  title: Least length decides
+  kind: boundary
+  source: EN 1992-1-1, 8.4.2 to 8.4.4, Table 8.2, factors worked out by hand. 10·φ = 160 mm.
+  inputs:
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    bond: good
+    bar_stress:
+      value: 50.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      shape_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cover_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      link_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      weld_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      anchorage_length:
+        value: 160.0
+        unit: mm
+        rel_tol: 1.0e-06
+      basic_length:
+        value: 65.7615345
+        unit: mm
+        rel_tol: 1.0e-06
+      bond_strength:
+        value: 3.04129156
+        unit: MPa
+        rel_tol: 1.0e-06
+      least_length:
+        value: 160.0
+        unit: mm
+        rel_tol: 1.0e-06
+      joint_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-6401-B3
+  title: Concrete C80
+  kind: boundary
+  source: EN 1992-1-1, 8.4.2 to 8.4.4, Table 8.2, factors worked out by hand. The strength counts up to C60.
+  inputs:
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    concrete_strength:
+      value: 80.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    bond: good
+  expect:
+    no_warnings: true
+    results:
+      shape_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cover_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      link_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      weld_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      anchorage_length:
+        value: 380.34735
+        unit: mm
+        rel_tol: 1.0e-06
+      basic_length:
+        value: 380.34735
+        unit: mm
+        rel_tol: 1.0e-06
+      bond_strength:
+        value: 4.57247943
+        unit: MPa
+        rel_tol: 1.0e-06
+      least_length:
+        value: 160.0
+        unit: mm
+        rel_tol: 1.0e-06
+      joint_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-6401-B4
+  title: Hook with little cover
+  kind: boundary
+  source: EN 1992-1-1, 8.4.2 to 8.4.4, Table 8.2, factors worked out by hand. c_d = 3·φ gives no bonus.
+  inputs:
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    bond: good
+    shape: bent
+    concrete_around:
+      value: 60.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      shape_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cover_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      link_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      weld_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      anchorage_length:
+        value: 714.799288
+        unit: mm
+        rel_tol: 1.0e-06
+      basic_length:
+        value: 714.799288
+        unit: mm
+        rel_tol: 1.0e-06
+      bond_strength:
+        value: 3.04129156
+        unit: MPa
+        rel_tol: 1.0e-06
+      least_length:
+        value: 214.439786
+        unit: mm
+        rel_tol: 1.0e-06
+      joint_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-6401-R1
+  title: Hook in compression
+  kind: reject
+  source: A bend does not help there.
+  inputs:
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    bond: good
+    shape: bent
+    direction: compression
+  expect_error: invalid_value
+- id: R-6401-R2
+  title: Stress above the design strength
+  kind: reject
+  source: 500/1.15 = 435 MPa.
+  inputs:
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    bond: good
+    bar_stress:
+      value: 480.0
+      unit: MPa
+  expect_error: invalid_value
+- id: R-6401-R3
+  title: Bar of 140 mm
+  kind: reject
+  source: η_2 would be negative.
+  inputs:
+    bar_diameter:
+      value: 140.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    bond: good
+  expect_error: out_of_scope

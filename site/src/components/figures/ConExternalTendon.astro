@@ -1,0 +1,14 @@
+---
+/** Beam with a tendon below it, and its section with the forces. Slots: b, h, h0, x, Ap, As, a. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="The tendon outside the beam pulls like extra bars. Near the supports it slopes upwards and helps in shear.">
+  <Defs />
+  <rect x="20" y="60" width="240" height="60" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M24 70 L80 132 H200 L256 70" stroke="#2f6f8f" stroke-width="3.5" fill="none" /><path d="M80 120 V130 M200 120 V130" stroke="#14232b" stroke-width="6" /><path d="M30 122 l-10 18 h20 Z M250 122 l-10 18 h20 Z" fill="none" stroke="#14232b" stroke-width="2" />
+  <rect x="310" y="40" width="70" height="130" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="310" y="40" width="70" height="32" fill="#cfd8dc" stroke="#14232b" stroke-width="1.5" /><circle cx="326" cy="154" r="5" fill="#2f6f8f" /><circle cx="345" cy="154" r="5" fill="#2f6f8f" /><circle cx="364" cy="154" r="5" fill="#2f6f8f" /><circle cx="302" cy="184" r="6" fill="#b93a0a" /><circle cx="388" cy="184" r="6" fill="#b93a0a" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M384 40 H430 M396 184 H430" /><line x1="414" y1="42" x2="414" y2="182" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M306 40 H282 M306 154 H282" /><line x1="290" y1="42" x2="290" y2="152" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M384 72 H404" /><line x1="396" y1="42" x2="396" y2="70" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M310 196 V222 M380 196 V222" /><line x1="312" y1="214" x2="378" y2="214" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M94 132 A22 22 0 0 0 66 116" opacity="0" /><path d="M80 132 H36" stroke-dasharray="6 4" /></g>
+  <g class="sym"><Sym s={l.h} x={418} y={120} /><Sym s={l.h0} x={266} y={102} /><Sym s={l.x} x={400} y={60} /><Sym s={l.b} x={340} y={232} /><Sym s={l.Ap} x={128} y={152} /><Sym s={l.As} x={318} y={142} /><Sym s={l.a} x={52} y={150} /></g>
+</svg>

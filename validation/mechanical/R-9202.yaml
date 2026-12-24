@@ -1,0 +1,430 @@
+calculation: mechanical/R-9202
+cases:
+- id: R-9202-V1
+  title: Tower shaft of 180 m
+  kind: hand_calculation
+  source: Differential equation of the bent shaft solved with scipy. GB 50342-2003, 7.2
+  inputs:
+    height:
+      value: 180.0
+      unit: m
+    base_diameter:
+      value: 14000.0
+      unit: mm
+    top_diameter:
+      value: 8000.0
+      unit: mm
+    base_wall:
+      value: 600.0
+      unit: mm
+    top_wall:
+      value: 300.0
+      unit: mm
+    top_weight:
+      value: 12000.0
+      unit: kN
+    base_wind:
+      value: 18.0
+      unit: kN/m
+    top_wind:
+      value: 26.0
+      unit: kN/m
+    concrete: C40
+  expect:
+    no_warnings: true
+    results:
+      wind_movement:
+        value: 412.7227
+        unit: mm
+        rel_tol: 0.0002
+      sun_movement:
+        value: 205.614949
+        unit: mm
+        rel_tol: 0.0002
+      lean_movement:
+        value: 580.0
+        unit: mm
+        rel_tol: 0.0002
+      total_movement:
+        value: 1259.20677
+        unit: mm
+        rel_tol: 0.0002
+      weight:
+        value: 81130.7463
+        unit: kN
+        rel_tol: 0.0002
+      wind_moment:
+        value: 378000.0
+        unit: kN*m
+        rel_tol: 0.0002
+      extra_moment:
+        value: 42988.223
+        unit: kN*m
+        rel_tol: 0.0002
+      total_moment:
+        value: 420988.223
+        unit: kN*m
+        rel_tol: 0.0002
+- id: R-9202-V2
+  title: Prestressed shaft with a head and an acceleration
+  kind: hand_calculation
+  source: Differential equation of the bent shaft solved with scipy. GB 50342-2003, 7.2
+  inputs:
+    height:
+      value: 250.0
+      unit: m
+    base_diameter:
+      value: 20000.0
+      unit: mm
+    top_diameter:
+      value: 9000.0
+      unit: mm
+    base_wall:
+      value: 900.0
+      unit: mm
+    top_wall:
+      value: 400.0
+      unit: mm
+    top_weight:
+      value: 30000.0
+      unit: kN
+    base_wind:
+      value: 25.0
+      unit: kN/m
+    top_wind:
+      value: 30.0
+      unit: kN/m
+    concrete: C50
+    prestressed: 'yes'
+    top_force:
+      value: 800.0
+      unit: kN
+    period:
+      value: 8.0
+      unit: s
+    dynamic_movement:
+      value: 150.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      wind_movement:
+        value: 484.214206
+        unit: mm
+        rel_tol: 0.0002
+      sun_movement:
+        value: 295.462092
+        unit: mm
+        rel_tol: 0.0002
+      lean_movement:
+        value: 650.0
+        unit: mm
+        rel_tol: 0.0002
+      total_movement:
+        value: 1498.53337
+        unit: mm
+        rel_tol: 0.0002
+      weight:
+        value: 215353.967
+        unit: kN
+        rel_tol: 0.0002
+      wind_moment:
+        value: 1085416.67
+        unit: kN*m
+        rel_tol: 0.0002
+      extra_moment:
+        value: 123743.367
+        unit: kN*m
+        rel_tol: 0.0002
+      total_moment:
+        value: 1209160.03
+        unit: kN*m
+        rel_tol: 0.0002
+      acceleration:
+        value: 0.0925275413
+        unit: m/s**2
+        rel_tol: 0.0002
+- id: R-9202-V3
+  title: Slender shaft with a large extra moment
+  kind: hand_calculation
+  source: Differential equation of the bent shaft solved with scipy. GB 50342-2003, 7.2
+  inputs:
+    height:
+      value: 150.0
+      unit: m
+    base_diameter:
+      value: 7000.0
+      unit: mm
+    top_diameter:
+      value: 5000.0
+      unit: mm
+    base_wall:
+      value: 400.0
+      unit: mm
+    top_wall:
+      value: 300.0
+      unit: mm
+    top_weight:
+      value: 9000.0
+      unit: kN
+    base_wind:
+      value: 10.0
+      unit: kN/m
+    top_wind:
+      value: 12.0
+      unit: kN/m
+    concrete: C40
+    building_lean:
+      value: 2.0
+      unit: mm/m
+  expect:
+    no_warnings: true
+    results:
+      wind_movement:
+        value: 980.199814
+        unit: mm
+        rel_tol: 0.0002
+      sun_movement:
+        value: 268.007752
+        unit: mm
+        rel_tol: 0.0002
+      lean_movement:
+        value: 700.0
+        unit: mm
+        rel_tol: 0.0002
+      total_movement:
+        value: 2407.3959
+        unit: mm
+        rel_tol: 0.0002
+      weight:
+        value: 32483.4051
+        unit: kN
+        rel_tol: 0.0002
+      wind_moment:
+        value: 127500.0
+        unit: kN*m
+        rel_tol: 0.0002
+      extra_moment:
+        value: 41521.7415
+        unit: kN*m
+        rel_tol: 0.0002
+      total_moment:
+        value: 169021.742
+        unit: kN*m
+        rel_tol: 0.0002
+- id: R-9202-V4
+  title: Straight shaft of a small tower
+  kind: hand_calculation
+  source: Differential equation of the bent shaft solved with scipy. GB 50342-2003, 7.2
+  inputs:
+    height:
+      value: 60.0
+      unit: m
+    base_diameter:
+      value: 5000.0
+      unit: mm
+    top_diameter:
+      value: 5000.0
+      unit: mm
+    base_wall:
+      value: 250.0
+      unit: mm
+    top_wall:
+      value: 250.0
+      unit: mm
+    top_weight:
+      value: 1000.0
+      unit: kN
+    base_wind:
+      value: 5.0
+      unit: kN/m
+    top_wind:
+      value: 7.0
+      unit: kN/m
+    concrete: C30
+    unit_weight:
+      value: 26.0
+      unit: kN/m**3
+    sun_difference:
+      value: 20.0
+      unit: K
+    settlement_movement:
+      value: 100.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      wind_movement:
+        value: 50.9188734
+        unit: mm
+        rel_tol: 0.0002
+      sun_movement:
+        value: 72.0
+        unit: mm
+        rel_tol: 0.0002
+      lean_movement:
+        value: 160.0
+        unit: mm
+        rel_tol: 0.0002
+      total_movement:
+        value: 288.39066
+        unit: mm
+        rel_tol: 0.0002
+      weight:
+        value: 6819.80039
+        unit: kN
+        rel_tol: 0.0002
+      wind_moment:
+        value: 11400.0
+        unit: kN*m
+        rel_tol: 0.0002
+      extra_moment:
+        value: 1024.03976
+        unit: kN*m
+        rel_tol: 0.0002
+      total_moment:
+        value: 12424.0398
+        unit: kN*m
+        rel_tol: 0.0002
+- id: R-9202-B1
+  title: No wind, no sun, no head
+  kind: boundary
+  source: Differential equation of the bent shaft solved with scipy. GB 50342-2003, 7.2
+  inputs:
+    height:
+      value: 120.0
+      unit: m
+    base_diameter:
+      value: 10000.0
+      unit: mm
+    top_diameter:
+      value: 7000.0
+      unit: mm
+    base_wall:
+      value: 400.0
+      unit: mm
+    top_wall:
+      value: 250.0
+      unit: mm
+    top_weight:
+      value: 0.0
+      unit: kN
+    base_wind:
+      value: 0.0
+      unit: kN/m
+    top_wind:
+      value: 0.0
+      unit: kN/m
+    concrete: C40
+    sun_difference:
+      value: 0.0
+      unit: K
+  expect:
+    no_warnings: true
+    results:
+      wind_movement:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      sun_movement:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      lean_movement:
+        value: 520.0
+        unit: mm
+        rel_tol: 0.0002
+      total_movement:
+        value: 528.896088
+        unit: mm
+        rel_tol: 0.0002
+      weight:
+        value: 25376.2147
+        unit: kN
+        rel_tol: 0.0002
+      wind_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      extra_moment:
+        value: 5789.54723
+        unit: kN*m
+        rel_tol: 0.0002
+      total_moment:
+        value: 5789.54723
+        unit: kN*m
+        rel_tol: 0.0002
+- id: R-9202-R1
+  title: Wall thicker than the radius
+  kind: reject
+  source: There is no shaft.
+  inputs:
+    height: &id001
+      value: 180.0
+      unit: m
+    base_diameter: &id005
+      value: 14000.0
+      unit: mm
+    top_diameter: &id006
+      value: 8000.0
+      unit: mm
+    base_wall: &id007
+      value: 600.0
+      unit: mm
+    top_wall:
+      value: 4500.0
+      unit: mm
+    top_weight: &id002
+      value: 12000.0
+      unit: kN
+    base_wind: &id003
+      value: 18.0
+      unit: kN/m
+    top_wind: &id004
+      value: 26.0
+      unit: kN/m
+    concrete: C40
+  expect_error: invalid_value
+- id: R-9202-R2
+  title: Heavy head on a thin pole
+  kind: reject
+  source: It falls over.
+  inputs:
+    height: *id001
+    base_diameter:
+      value: 1500.0
+      unit: mm
+    top_diameter:
+      value: 1200.0
+      unit: mm
+    base_wall:
+      value: 200.0
+      unit: mm
+    top_wall:
+      value: 200.0
+      unit: mm
+    top_weight: *id002
+    base_wind: *id003
+    top_wind: *id004
+    concrete: C40
+  expect_error: no_solution
+- id: R-9202-R3
+  title: Period without the movement
+  kind: reject
+  source: Both are needed.
+  inputs:
+    height: *id001
+    base_diameter: *id005
+    top_diameter: *id006
+    base_wall: *id007
+    top_wall:
+      value: 300.0
+      unit: mm
+    top_weight: *id002
+    base_wind: *id003
+    top_wind: *id004
+    concrete: C40
+    period:
+      value: 6.0
+      unit: s
+  expect_error: missing_input

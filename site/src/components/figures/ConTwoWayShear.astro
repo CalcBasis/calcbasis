@@ -1,0 +1,13 @@
+---
+/** Column section with a shear force at an angle. Slots: b, h, Vx, Vy, V, th. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="A rectangular section with ties. The shear force points between the two sides and has a part along each of them.">
+  <Defs />
+  <rect x="70" y="60" width="220" height="150" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="82" y="72" width="196" height="126" stroke="#2f6f8f" stroke-width="2.5" fill="none" /><circle cx="92" cy="82" r="6" fill="#2f6f8f" /><circle cx="92" cy="188" r="6" fill="#2f6f8f" /><circle cx="180" cy="82" r="6" fill="#2f6f8f" /><circle cx="180" cy="188" r="6" fill="#2f6f8f" /><circle cx="268" cy="82" r="6" fill="#2f6f8f" /><circle cx="268" cy="188" r="6" fill="#2f6f8f" /><circle cx="92" cy="135" r="6" fill="#2f6f8f" /><circle cx="268" cy="135" r="6" fill="#2f6f8f" /><line x1="180" y1="135" x2="340" y2="135" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="180" y1="135" x2="180" y2="30" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="180" y1="135" x2="338" y2="32" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><path d="M340 135 V32 H180" stroke="#b93a0a" stroke-width="1" stroke-dasharray="6 4" fill="none" /><path d="M228 135 A48 48 0 0 0 220 109" stroke="#14232b" stroke-width="1.2" fill="none" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M70 214 V244 M290 214 V244" /><line x1="72" y1="236" x2="288" y2="236" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M66 60 H30 M66 210 H30" /><line x1="40" y1="62" x2="40" y2="208" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.h} x={180} y={230} /><Sym s={l.b} x={28} y={140} /><Sym s={l.Vx} x={356} y={140} /><Sym s={l.Vy} x={164} y={30} /><Sym s={l.V} x={352} y={28} /><Sym s={l.th} x={238} y={126} /></g>
+</svg>

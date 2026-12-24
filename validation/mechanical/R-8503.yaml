@@ -1,0 +1,721 @@
+calculation: mechanical/R-8503
+cases:
+- id: R-8503-V1
+  title: Column with axial force
+  kind: hand_calculation
+  source: l_0/b = 7.5, φ = 1. N_u = 0.9·(9.6·160000 + 2·300·763 + 0.8·(14.3·200000 + 2·360·1017)) = 0.9·4867592 N = 4380.83 kN.
+  inputs:
+    concrete: C30
+    axial_force:
+      value: 3500.0
+      unit: kN
+    moment:
+      value: 0.0
+      unit: kN*m
+    width:
+      value: 600.0
+      unit: mm
+    depth:
+      value: 600.0
+      unit: mm
+    old_width:
+      value: 400.0
+      unit: mm
+    old_depth:
+      value: 400.0
+      unit: mm
+    buckling_length:
+      value: 4.5
+      unit: m
+    old_concrete_strength:
+      value: 9.6
+      unit: MPa
+    new_bars:
+      value: 1017.0
+      unit: mm**2
+    old_bars:
+      value: 763.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    old_bar_edge:
+      value: 140.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      stability_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_strength:
+        value: 4380.8328
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 79.8935
+        unit: percent
+        rel_tol: 2.0e-06
+- id: R-8503-V2
+  title: Column with a large moment
+  kind: hand_calculation
+  source: GB 50367-2013, 5.4.1 to 5.4.3; depth from a scan, moments about the middle of the section
+  inputs:
+    concrete: C30
+    axial_force:
+      value: 1200.0
+      unit: kN
+    moment:
+      value: 380.0
+      unit: kN*m
+    width:
+      value: 600.0
+      unit: mm
+    depth:
+      value: 600.0
+      unit: mm
+    old_width:
+      value: 400.0
+      unit: mm
+    old_depth:
+      value: 400.0
+      unit: mm
+    buckling_length:
+      value: 4.5
+      unit: m
+    old_concrete_strength:
+      value: 9.6
+      unit: MPa
+    new_bars:
+      value: 1017.0
+      unit: mm**2
+    old_bars:
+      value: 763.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    old_bar_edge:
+      value: 140.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      axial_strength:
+        value: 4380.8328
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_utilization:
+        value: 27.392052
+        unit: percent
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 96.6796625
+        unit: percent
+        rel_tol: 1.0e-05
+      bending_utilization:
+        value: 96.6796625
+        unit: percent
+        rel_tol: 1.0e-05
+      moment_strength:
+        value: 482.99415
+        unit: kN*m
+        rel_tol: 1.0e-05
+      design_moment:
+        value: 456.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 655.0
+        unit: mm
+        rel_tol: 1.0e-06
+      mixed_strength:
+        value: 11.235
+        unit: MPa
+        rel_tol: 1.0e-06
+      depth:
+        value: 187.356182
+        unit: mm
+        rel_tol: 1.0e-05
+      new_bar_stress:
+        value: 360.0
+        unit: MPa
+        rel_tol: 0.0001
+      old_bar_stress:
+        value: 300.0
+        unit: MPa
+        rel_tol: 0.0001
+- id: R-8503-V3
+  title: Column with a small moment
+  kind: hand_calculation
+  source: GB 50367-2013, 5.4.1 to 5.4.3; depth from a scan, moments about the middle of the section
+  inputs:
+    concrete: C35
+    axial_force:
+      value: 3000.0
+      unit: kN
+    moment:
+      value: 200.0
+      unit: kN*m
+    width:
+      value: 600.0
+      unit: mm
+    depth:
+      value: 700.0
+      unit: mm
+    old_width:
+      value: 450.0
+      unit: mm
+    old_depth:
+      value: 550.0
+      unit: mm
+    buckling_length:
+      value: 6.0
+      unit: m
+    old_concrete_strength:
+      value: 11.9
+      unit: MPa
+    new_bars:
+      value: 1256.0
+      unit: mm**2
+    old_bars:
+      value: 1017.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    old_bar_edge:
+      value: 120.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      axial_strength:
+        value: 5806.65229
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_utilization:
+        value: 51.6648811
+        unit: percent
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.98
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 69.744951
+        unit: percent
+        rel_tol: 1.0e-05
+      bending_utilization:
+        value: 69.744951
+        unit: percent
+        rel_tol: 1.0e-05
+      moment_strength:
+        value: 771.399542
+        unit: kN*m
+        rel_tol: 1.0e-05
+      design_moment:
+        value: 240.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 408.333333
+        unit: mm
+        rel_tol: 1.0e-06
+      mixed_strength:
+        value: 13.465
+        unit: MPa
+        rel_tol: 1.0e-06
+      depth:
+        value: 348.267656
+        unit: mm
+        rel_tol: 1.0e-05
+      new_bar_stress:
+        value: 333.029338
+        unit: MPa
+        rel_tol: 0.0001
+      old_bar_stress:
+        value: 105.618039
+        unit: MPa
+        rel_tol: 0.0001
+- id: R-8503-V4
+  title: Slender column without second-order effects
+  kind: hand_calculation
+  source: GB 50367-2013, 5.4.1 to 5.4.3; depth from a scan, moments about the middle of the section
+  inputs:
+    concrete: C40
+    axial_force:
+      value: 1100.0
+      unit: kN
+    moment:
+      value: 120.0
+      unit: kN*m
+    width:
+      value: 400.0
+      unit: mm
+    depth:
+      value: 520.0
+      unit: mm
+    old_width:
+      value: 250.0
+      unit: mm
+    old_depth:
+      value: 370.0
+      unit: mm
+    buckling_length:
+      value: 5.6
+      unit: m
+    old_concrete_strength:
+      value: 9.6
+      unit: MPa
+    new_bars:
+      value: 763.0
+      unit: mm**2
+    old_bars:
+      value: 603.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    old_bar_edge:
+      value: 115.0
+      unit: mm
+    bar_edge:
+      value: 50.0
+      unit: mm
+    steel: HRB500
+    second_order: 'no'
+  expect:
+    no_warnings: true
+    results:
+      axial_strength:
+        value: 2900.45088
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_utilization:
+        value: 37.925138
+        unit: percent
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.92
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 64.9506482
+        unit: percent
+        rel_tol: 1.0e-05
+      bending_utilization:
+        value: 64.9506482
+        unit: percent
+        rel_tol: 1.0e-05
+      moment_strength:
+        value: 321.282183
+        unit: kN*m
+        rel_tol: 1.0e-05
+      design_moment:
+        value: 120.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 339.090909
+        unit: mm
+        rel_tol: 1.0e-06
+      mixed_strength:
+        value: 13.395
+        unit: MPa
+        rel_tol: 1.0e-06
+      depth:
+        value: 204.043889
+        unit: mm
+        rel_tol: 1.0e-05
+      new_bar_stress:
+        value: 435.0
+        unit: MPa
+        rel_tol: 0.0001
+      old_bar_stress:
+        value: 193.933929
+        unit: MPa
+        rel_tol: 0.0001
+- id: R-8503-B1
+  title: Moment too large
+  kind: boundary
+  source: GB 50367-2013, 5.4.1 to 5.4.3; depth from a scan, moments about the middle of the section
+  inputs:
+    concrete: C30
+    axial_force:
+      value: 1500.0
+      unit: kN
+    moment:
+      value: 600.0
+      unit: kN*m
+    width:
+      value: 600.0
+      unit: mm
+    depth:
+      value: 600.0
+      unit: mm
+    old_width:
+      value: 400.0
+      unit: mm
+    old_depth:
+      value: 400.0
+      unit: mm
+    buckling_length:
+      value: 4.5
+      unit: m
+    old_concrete_strength:
+      value: 9.6
+      unit: MPa
+    new_bars:
+      value: 1017.0
+      unit: mm**2
+    old_bars:
+      value: 763.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    old_bar_edge:
+      value: 140.0
+      unit: mm
+  expect:
+    warnings:
+    - too_weak
+    results:
+      axial_strength:
+        value: 4380.8328
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_utilization:
+        value: 34.240065
+        unit: percent
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 125.406663
+        unit: percent
+        rel_tol: 1.0e-05
+      bending_utilization:
+        value: 125.406663
+        unit: percent
+        rel_tol: 1.0e-05
+      moment_strength:
+        value: 490.562068
+        unit: kN*m
+        rel_tol: 1.0e-05
+      design_moment:
+        value: 720.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 755.0
+        unit: mm
+        rel_tol: 1.0e-06
+      mixed_strength:
+        value: 11.235
+        unit: MPa
+        rel_tol: 1.0e-06
+      depth:
+        value: 217.987134
+        unit: mm
+        rel_tol: 1.0e-05
+      new_bar_stress:
+        value: 360.0
+        unit: MPa
+        rel_tol: 0.0001
+      old_bar_stress:
+        value: 211.97807
+        unit: MPa
+        rel_tol: 0.0001
+- id: R-8503-B2
+  title: Axial force too large
+  kind: boundary
+  source: GB 50367-2013, 5.4.1 to 5.4.3; depth from a scan, moments about the middle of the section
+  inputs:
+    concrete: C30
+    axial_force:
+      value: 4700.0
+      unit: kN
+    moment:
+      value: 0.0
+      unit: kN*m
+    width:
+      value: 600.0
+      unit: mm
+    depth:
+      value: 600.0
+      unit: mm
+    old_width:
+      value: 400.0
+      unit: mm
+    old_depth:
+      value: 400.0
+      unit: mm
+    buckling_length:
+      value: 4.5
+      unit: m
+    old_concrete_strength:
+      value: 9.6
+      unit: MPa
+    new_bars:
+      value: 1017.0
+      unit: mm**2
+    old_bars:
+      value: 763.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    old_bar_edge:
+      value: 140.0
+      unit: mm
+  expect:
+    warnings:
+    - axial_too_weak
+    results:
+      axial_strength:
+        value: 4380.8328
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_utilization:
+        value: 107.285537
+        unit: percent
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 107.285537
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-8503-B3
+  title: Small axial force
+  kind: boundary
+  source: GB 50367-2013, 5.4.1 to 5.4.3; depth from a scan, moments about the middle of the section
+  inputs:
+    concrete: C30
+    axial_force:
+      value: 150.0
+      unit: kN
+    moment:
+      value: 200.0
+      unit: kN*m
+    width:
+      value: 600.0
+      unit: mm
+    depth:
+      value: 600.0
+      unit: mm
+    old_width:
+      value: 400.0
+      unit: mm
+    old_depth:
+      value: 400.0
+      unit: mm
+    buckling_length:
+      value: 4.5
+      unit: m
+    old_concrete_strength:
+      value: 9.6
+      unit: MPa
+    new_bars:
+      value: 763.0
+      unit: mm**2
+    old_bars:
+      value: 603.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    old_bar_edge:
+      value: 140.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      axial_strength:
+        value: 4162.7592
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_utilization:
+        value: 3.60337922
+        unit: percent
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 90.4630181
+        unit: percent
+        rel_tol: 1.0e-05
+      bending_utilization:
+        value: 90.4630181
+        unit: percent
+        rel_tol: 1.0e-05
+      moment_strength:
+        value: 269.650527
+        unit: kN*m
+        rel_tol: 1.0e-05
+      design_moment:
+        value: 240.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 1875.0
+        unit: mm
+        rel_tol: 1.0e-06
+      mixed_strength:
+        value: 11.235
+        unit: MPa
+        rel_tol: 1.0e-06
+      depth:
+        value: 78.4311979
+        unit: mm
+        rel_tol: 1.0e-05
+      new_bar_stress:
+        value: 360.0
+        unit: MPa
+        rel_tol: 0.0001
+      old_bar_stress:
+        value: 300.0
+        unit: MPa
+        rel_tol: 0.0001
+- id: R-8503-R1
+  title: Axial force above the section
+  kind: reject
+  source: No balance is possible.
+  inputs:
+    concrete: C30
+    axial_force:
+      value: 9000.0
+      unit: kN
+    moment:
+      value: 100.0
+      unit: kN*m
+    width:
+      value: 600.0
+      unit: mm
+    depth:
+      value: 600.0
+      unit: mm
+    old_width:
+      value: 400.0
+      unit: mm
+    old_depth:
+      value: 400.0
+      unit: mm
+    buckling_length:
+      value: 4.5
+      unit: m
+    old_concrete_strength:
+      value: 9.6
+      unit: MPa
+    new_bars:
+      value: 1017.0
+      unit: mm**2
+    old_bars:
+      value: 763.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    old_bar_edge:
+      value: 140.0
+      unit: mm
+  expect_error: out_of_scope
+- id: R-8503-R2
+  title: Old column larger than the new one
+  kind: reject
+  source: This cannot be.
+  inputs:
+    concrete: C30
+    axial_force:
+      value: 3500.0
+      unit: kN
+    moment:
+      value: 0.0
+      unit: kN*m
+    width:
+      value: 350.0
+      unit: mm
+    depth:
+      value: 600.0
+      unit: mm
+    old_width:
+      value: 400.0
+      unit: mm
+    old_depth:
+      value: 400.0
+      unit: mm
+    buckling_length:
+      value: 4.5
+      unit: m
+    old_concrete_strength:
+      value: 9.6
+      unit: MPa
+    new_bars:
+      value: 1017.0
+      unit: mm**2
+    old_bars:
+      value: 763.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    old_bar_edge:
+      value: 140.0
+      unit: mm
+  expect_error: invalid_value
+- id: R-8503-R3
+  title: Too slender
+  kind: reject
+  source: The table ends at 50.
+  inputs:
+    concrete: C30
+    axial_force:
+      value: 500.0
+      unit: kN
+    moment:
+      value: 0.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    depth:
+      value: 300.0
+      unit: mm
+    old_width:
+      value: 200.0
+      unit: mm
+    old_depth:
+      value: 200.0
+      unit: mm
+    buckling_length:
+      value: 16.0
+      unit: m
+    old_concrete_strength:
+      value: 9.6
+      unit: MPa
+    new_bars:
+      value: 509.0
+      unit: mm**2
+    old_bars:
+      value: 402.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    old_bar_edge:
+      value: 95.0
+      unit: mm
+  expect_error: out_of_scope

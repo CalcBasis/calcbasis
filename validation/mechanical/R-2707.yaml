@@ -1,0 +1,393 @@
+calculation: mechanical/R-2707
+cases:
+- id: R-2707-V1
+  title: Bars of 20 mm at a simple support
+  kind: hand_calculation
+  source: IS 456:2000, 26.2.1 and 26.2.3, by hand.
+  inputs:
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    effective_depth:
+      value: 500.0
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    moment_strength:
+      value: 120.0
+      unit: kN*m
+    shear:
+      value: 150.0
+      unit: kN
+    end_anchorage:
+      value: 200.0
+      unit: mm
+    pressed_ends: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      bond_stress:
+        value: 2.24
+        unit: MPa
+        rel_tol: 1.0e-06
+      development_length:
+        value: 970.982143
+        unit: mm
+        rel_tol: 1.0e-06
+      extension:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      support_share:
+        value: 33.3333333
+        unit: percent
+        rel_tol: 1.0e-06
+      into_support:
+        value: 323.660714
+        unit: mm
+        rel_tol: 1.0e-06
+      room:
+        value: 1240.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 78.3050115
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_diameter:
+        value: 25.5411494
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2707-V2
+  title: Continuous beam, point of zero moment
+  kind: hand_calculation
+  source: IS 456:2000, 26.2.1 and 26.2.3, by hand.
+  inputs:
+    bar_diameter:
+      value: 25.0
+      unit: mm
+    effective_depth:
+      value: 600.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    clear_span:
+      value: 8.0
+      unit: m
+    moment_strength:
+      value: 260.0
+      unit: kN*m
+    shear:
+      value: 210.0
+      unit: kN
+    end_anchorage:
+      value: 900.0
+      unit: mm
+    member: continuous
+    place: zero_moment
+  expect:
+    no_warnings: true
+    results:
+      bond_stress:
+        value: 2.4
+        unit: MPa
+        rel_tol: 1.0e-06
+      development_length:
+        value: 1132.8125
+        unit: mm
+        rel_tol: 1.0e-06
+      extension:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      support_share:
+        value: 25.0
+        unit: percent
+        rel_tol: 1.0e-06
+      into_support:
+        value: 377.604167
+        unit: mm
+        rel_tol: 1.0e-06
+      past_zero_moment:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      room:
+        value: 1838.09524
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 61.6296956
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_diameter:
+        value: 40.5648604
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2707-V3
+  title: Bars that end in a tension zone
+  kind: hand_calculation
+  source: IS 456:2000, 26.2.1 and 26.2.3, by hand.
+  inputs:
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    effective_depth:
+      value: 450.0
+      unit: mm
+    concrete_strength:
+      value: 20.0
+      unit: MPa
+    bar_area:
+      value: 1206.0
+      unit: mm**2
+    cut_area:
+      value: 402.0
+      unit: mm**2
+    width:
+      value: 300.0
+      unit: mm
+    yield_strength:
+      value: 415.0
+      unit: MPa
+    link_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      bond_stress:
+        value: 1.92
+        unit: MPa
+        rel_tol: 1.0e-06
+      development_length:
+        value: 752.1875
+        unit: mm
+        rel_tol: 1.0e-06
+      extension:
+        value: 450.0
+        unit: mm
+        rel_tol: 1.0e-06
+      support_share:
+        value: 33.3333333
+        unit: percent
+        rel_tol: 1.0e-06
+      into_support:
+        value: 250.729167
+        unit: mm
+        rel_tol: 1.0e-06
+      link_spacing_limit:
+        value: 168.75
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_links:
+        value: 240.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: R-2707-V4
+  title: Plain bars, long clear span
+  kind: hand_calculation
+  source: IS 456:2000, 26.2.1 and 26.2.3, by hand.
+  inputs:
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    effective_depth:
+      value: 300.0
+      unit: mm
+    concrete_strength:
+      value: 32.0
+      unit: MPa
+    clear_span:
+      value: 12.0
+      unit: m
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    surface: plain
+    member: continuous
+  expect:
+    no_warnings: true
+    results:
+      bond_stress:
+        value: 1.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      development_length:
+        value: 580.0
+        unit: mm
+        rel_tol: 1.0e-06
+      extension:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      support_share:
+        value: 25.0
+        unit: percent
+        rel_tol: 1.0e-06
+      into_support:
+        value: 193.333333
+        unit: mm
+        rel_tol: 1.0e-06
+      past_zero_moment:
+        value: 750.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2707-B1
+  title: Thick bars, 12 diameters decide
+  kind: boundary
+  source: IS 456:2000, 26.2.1 and 26.2.3, by hand.
+  inputs:
+    bar_diameter:
+      value: 32.0
+      unit: mm
+    effective_depth:
+      value: 350.0
+      unit: mm
+    concrete_strength:
+      value: 40.0
+      unit: MPa
+    clear_span:
+      value: 5.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      bond_stress:
+        value: 3.04
+        unit: MPa
+        rel_tol: 1.0e-06
+      development_length:
+        value: 1144.73684
+        unit: mm
+        rel_tol: 1.0e-06
+      extension:
+        value: 384.0
+        unit: mm
+        rel_tol: 1.0e-06
+      support_share:
+        value: 33.3333333
+        unit: percent
+        rel_tol: 1.0e-06
+      into_support:
+        value: 381.578947
+        unit: mm
+        rel_tol: 1.0e-06
+      past_zero_moment:
+        value: 384.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2707-B2
+  title: Bars too thick
+  kind: boundary
+  source: IS 456:2000, 26.2.1 and 26.2.3, by hand.
+  inputs:
+    bar_diameter:
+      value: 32.0
+      unit: mm
+    effective_depth:
+      value: 500.0
+      unit: mm
+    concrete_strength:
+      value: 20.0
+      unit: MPa
+    moment_strength:
+      value: 140.0
+      unit: kN*m
+    shear:
+      value: 180.0
+      unit: kN
+  expect:
+    warnings:
+    - bars_too_thick
+    results:
+      bond_stress:
+        value: 1.92
+        unit: MPa
+        rel_tol: 1.0e-06
+      development_length:
+        value: 1812.5
+        unit: mm
+        rel_tol: 1.0e-06
+      extension:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      support_share:
+        value: 33.3333333
+        unit: percent
+        rel_tol: 1.0e-06
+      into_support:
+        value: 604.166667
+        unit: mm
+        rel_tol: 1.0e-06
+      room:
+        value: 777.777778
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 233.035714
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_diameter:
+        value: 13.7318008
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2707-R1
+  title: M15 concrete
+  kind: reject
+  source: No bond stress in the table.
+  inputs:
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    effective_depth:
+      value: 500.0
+      unit: mm
+    concrete_strength:
+      value: 15.0
+      unit: MPa
+  expect_error: out_of_scope
+- id: R-2707-R2
+  title: Shear force missing
+  kind: reject
+  source: The check needs both.
+  inputs:
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    effective_depth:
+      value: 500.0
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    moment_strength:
+      value: 120.0
+      unit: kN*m
+  expect_error: missing_input
+- id: R-2707-R3
+  title: Pressed ends at a point of zero moment
+  kind: reject
+  source: Only a support presses.
+  inputs:
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    effective_depth:
+      value: 500.0
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    moment_strength:
+      value: 120.0
+      unit: kN*m
+    shear:
+      value: 150.0
+      unit: kN
+    place: zero_moment
+    pressed_ends: 'yes'
+  expect_error: invalid_value

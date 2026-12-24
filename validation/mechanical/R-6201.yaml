@@ -1,0 +1,863 @@
+calculation: mechanical/R-6201
+cases:
+- id: R-6201-V1
+  title: Corbel under a crane beam
+  kind: hand_calculation
+  source: GB/T 50010, 9.3.10 to 9.3.13; the needed depth by bisection of the crack formula.
+  inputs:
+    load:
+      value: 700.0
+      unit: kN
+    service_load:
+      value: 500.0
+      unit: kN
+    distance:
+      value: 180.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 800.0
+      unit: mm
+    edge_height:
+      value: 500.0
+      unit: mm
+    projection:
+      value: 400.0
+      unit: mm
+    crane: 'yes'
+    concrete: C30
+    steel: HRB400
+    pull:
+      value: 25.0
+      unit: kN
+    service_pull:
+      value: 18.0
+      unit: kN
+    bearing_area:
+      value: 100000.0
+      unit: mm**2
+    steel_area:
+      value: 1256.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      effective_depth:
+        value: 760.0
+        unit: mm
+        rel_tol: 1.0e-06
+      load_distance:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 0.263157895
+        unit: '1'
+        rel_tol: 1.0e-06
+      crack_limit:
+        value: 511.069642
+        unit: kN
+        rel_tol: 1.0e-06
+      crack_utilization:
+        value: 97.8340248
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_depth:
+        value: 747.741795
+        unit: mm
+        rel_tol: 1.0e-06
+      main_steel:
+        value: 769.607843
+        unit: mm**2
+        rel_tol: 1.0e-06
+      load_steel:
+        value: 686.27451
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 640.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      pull_steel:
+        value: 83.3333333
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tie_steel:
+        value: 343.137255
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tie_zone:
+        value: 506.666667
+        unit: mm
+        rel_tol: 1.0e-06
+      bearing_stress:
+        value: 5.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      bearing_limit:
+        value: 10.725
+        unit: MPa
+        rel_tol: 1.0e-06
+      steel_utilization:
+        value: 61.2745098
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-6201-V2
+  title: Corbel for a floor beam
+  kind: hand_calculation
+  source: GB/T 50010, 9.3.10 to 9.3.13; the needed depth by bisection of the crack formula.
+  inputs:
+    load:
+      value: 300.0
+      unit: kN
+    service_load:
+      value: 215.0
+      unit: kN
+    distance:
+      value: 130.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    edge_height:
+      value: 300.0
+      unit: mm
+    projection:
+      value: 250.0
+      unit: mm
+    crane: 'no'
+    concrete: C35
+    steel: HRB400
+  expect:
+    no_warnings: true
+    results:
+      effective_depth:
+        value: 460.0
+        unit: mm
+        rel_tol: 1.0e-06
+      load_distance:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 0.326086957
+        unit: '1'
+        rel_tol: 1.0e-06
+      crack_limit:
+        value: 392.016842
+        unit: kN
+        rel_tol: 1.0e-06
+      crack_utilization:
+        value: 54.8445824
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_depth:
+        value: 303.591362
+        unit: mm
+        rel_tol: 1.0e-06
+      main_steel:
+        value: 400.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      load_steel:
+        value: 319.693095
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 400.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      pull_steel:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      tie_steel:
+        value: 200.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tie_zone:
+        value: 306.666667
+        unit: mm
+        rel_tol: 1.0e-06
+      bent_steel:
+        value: 226.194671
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-6201-V3
+  title: Steep underside
+  kind: hand_calculation
+  source: 'GB/T 50010, 9.3.10 to 9.3.13; the needed depth by bisection of the crack formula. The slope counts up to 45°: h_0 = 300 − 40 + 200.'
+  inputs:
+    load:
+      value: 400.0
+      unit: kN
+    service_load:
+      value: 290.0
+      unit: kN
+    distance:
+      value: 80.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    edge_height:
+      value: 300.0
+      unit: mm
+    projection:
+      value: 200.0
+      unit: mm
+    crane: 'no'
+    concrete: C30
+    steel: HRB400
+  expect:
+    no_warnings: true
+    results:
+      effective_depth:
+        value: 460.0
+        unit: mm
+        rel_tol: 1.0e-06
+      load_distance:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 0.217391304
+        unit: '1'
+        rel_tol: 1.0e-06
+      crack_limit:
+        value: 412.427636
+        unit: kN
+        rel_tol: 1.0e-06
+      crack_utilization:
+        value: 70.3153655
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_depth:
+        value: 353.118028
+        unit: mm
+        rel_tol: 1.0e-06
+      main_steel:
+        value: 480.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      load_steel:
+        value: 392.156863
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 480.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      pull_steel:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      tie_steel:
+        value: 240.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tie_zone:
+        value: 306.666667
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-6201-V4
+  title: Strong bars, two layers
+  kind: hand_calculation
+  source: GB/T 50010, 9.3.10 to 9.3.13; the needed depth by bisection of the crack formula.
+  inputs:
+    load:
+      value: 1200.0
+      unit: kN
+    service_load:
+      value: 850.0
+      unit: kN
+    distance:
+      value: 250.0
+      unit: mm
+    width:
+      value: 500.0
+      unit: mm
+    height:
+      value: 1100.0
+      unit: mm
+    edge_height:
+      value: 600.0
+      unit: mm
+    projection:
+      value: 500.0
+      unit: mm
+    crane: 'yes'
+    concrete: C40
+    steel: HRB500
+    pull:
+      value: 60.0
+      unit: kN
+    service_pull:
+      value: 40.0
+      unit: kN
+    tension_cover:
+      value: 65.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      effective_depth:
+        value: 1035.0
+        unit: mm
+        rel_tol: 1.0e-06
+      load_distance:
+        value: 270.0
+        unit: mm
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 0.260869565
+        unit: '1'
+        rel_tol: 1.0e-06
+      crack_limit:
+        value: 1031.74071
+        unit: kN
+        rel_tol: 1.0e-06
+      crack_utilization:
+        value: 82.3850406
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_depth:
+        value: 897.481132
+        unit: mm
+        rel_tol: 1.0e-06
+      main_steel:
+        value: 1265.51724
+        unit: mm**2
+        rel_tol: 1.0e-06
+      load_steel:
+        value: 973.630832
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 1100.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      pull_steel:
+        value: 165.517241
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tie_steel:
+        value: 550.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tie_zone:
+        value: 690.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-6201-V5
+  title: Load above the lower column
+  kind: hand_calculation
+  source: GB/T 50010, 9.3.10 to 9.3.13; the needed depth by bisection of the crack formula. a = 0, and 0.3·h_0 in the formula for the bars.
+  inputs:
+    load:
+      value: 500.0
+      unit: kN
+    service_load:
+      value: 360.0
+      unit: kN
+    distance:
+      value: -120.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 700.0
+      unit: mm
+    edge_height:
+      value: 400.0
+      unit: mm
+    projection:
+      value: 300.0
+      unit: mm
+    crane: 'yes'
+    concrete: C30
+    steel: HRB400
+  expect:
+    no_warnings: true
+    results:
+      effective_depth:
+        value: 660.0
+        unit: mm
+        rel_tol: 1.0e-06
+      load_distance:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      span_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      crack_limit:
+        value: 689.832
+        unit: kN
+        rel_tol: 1.0e-06
+      crack_utilization:
+        value: 52.1866194
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_depth:
+        value: 344.431688
+        unit: mm
+        rel_tol: 1.0e-06
+      main_steel:
+        value: 560.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      load_steel:
+        value: 490.196078
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 560.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      pull_steel:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      tie_steel:
+        value: 280.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tie_zone:
+        value: 440.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-6201-B1
+  title: Load at a distance of h_0
+  kind: boundary
+  source: GB/T 50010, 9.3.10 to 9.3.13; the needed depth by bisection of the crack formula. λ = 1.
+  inputs:
+    load:
+      value: 200.0
+      unit: kN
+    service_load:
+      value: 140.0
+      unit: kN
+    distance:
+      value: 440.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    edge_height:
+      value: 300.0
+      unit: mm
+    projection:
+      value: 500.0
+      unit: mm
+    crane: 'no'
+    concrete: C30
+    steel: HRB400
+  expect:
+    no_warnings: true
+    results:
+      effective_depth:
+        value: 460.0
+        unit: mm
+        rel_tol: 1.0e-06
+      load_distance:
+        value: 460.0
+        unit: mm
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      crack_limit:
+        value: 197.248
+        unit: kN
+        rel_tol: 1.0e-06
+      crack_utilization:
+        value: 70.9766385
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_depth:
+        value: 375.4846
+        unit: mm
+        rel_tol: 1.0e-06
+      main_steel:
+        value: 653.594771
+        unit: mm**2
+        rel_tol: 1.0e-06
+      load_steel:
+        value: 653.594771
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 400.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      pull_steel:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      tie_steel:
+        value: 326.797386
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tie_zone:
+        value: 306.666667
+        unit: mm
+        rel_tol: 1.0e-06
+      bent_steel:
+        value: 326.797386
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-6201-B2
+  title: Distance of 0.3 of the depth
+  kind: boundary
+  source: GB/T 50010, 9.3.10 to 9.3.13; the needed depth by bisection of the crack formula. Bent bars start here.
+  inputs:
+    load:
+      value: 400.0
+      unit: kN
+    service_load:
+      value: 280.0
+      unit: kN
+    distance:
+      value: 118.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    edge_height:
+      value: 300.0
+      unit: mm
+    projection:
+      value: 300.0
+      unit: mm
+    crane: 'no'
+    concrete: C30
+    steel: HRB400
+  expect:
+    no_warnings: true
+    results:
+      effective_depth:
+        value: 460.0
+        unit: mm
+        rel_tol: 1.0e-06
+      load_distance:
+        value: 138.0
+        unit: mm
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      crack_limit:
+        value: 369.84
+        unit: kN
+        rel_tol: 1.0e-06
+      crack_utilization:
+        value: 75.7084144
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_depth:
+        value: 377.007616
+        unit: mm
+        rel_tol: 1.0e-06
+      main_steel:
+        value: 400.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      load_steel:
+        value: 392.156863
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 400.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      pull_steel:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      tie_steel:
+        value: 200.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tie_zone:
+        value: 306.666667
+        unit: mm
+        rel_tol: 1.0e-06
+      bent_steel:
+        value: 226.194671
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-6201-B3
+  title: Corbel too small
+  kind: boundary
+  source: GB/T 50010, 9.3.10 to 9.3.13; the needed depth by bisection of the crack formula.
+  inputs:
+    load:
+      value: 1100.0
+      unit: kN
+    service_load:
+      value: 800.0
+      unit: kN
+    distance:
+      value: 250.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    edge_height:
+      value: 150.0
+      unit: mm
+    projection:
+      value: 450.0
+      unit: mm
+    crane: 'yes'
+    concrete: C30
+    steel: HRB400
+    bearing_area:
+      value: 60000.0
+      unit: mm**2
+    steel_area:
+      value: 1000.0
+      unit: mm**2
+  expect:
+    warnings:
+    - section_too_small
+    - edge_too_low
+    - much_steel
+    - bearing_too_small
+    - too_little_steel
+    results:
+      effective_depth:
+        value: 560.0
+        unit: mm
+        rel_tol: 1.0e-06
+      load_distance:
+        value: 270.0
+        unit: mm
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 0.482142857
+        unit: '1'
+        rel_tol: 1.0e-06
+      crack_limit:
+        value: 297.977018
+        unit: kN
+        rel_tol: 1.0e-06
+      crack_utilization:
+        value: 268.477081
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_depth:
+        value: 1130.88551
+        unit: mm
+        rel_tol: 1.0e-06
+      main_steel:
+        value: 1733.19328
+        unit: mm**2
+        rel_tol: 1.0e-06
+      load_steel:
+        value: 1733.19328
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 480.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      pull_steel:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      tie_steel:
+        value: 866.596639
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tie_zone:
+        value: 373.333333
+        unit: mm
+        rel_tol: 1.0e-06
+      bent_steel:
+        value: 866.596639
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bearing_stress:
+        value: 13.3333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      bearing_limit:
+        value: 10.725
+        unit: MPa
+        rel_tol: 1.0e-06
+      steel_utilization:
+        value: 173.319328
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-6201-B4
+  title: Light load on a large corbel
+  kind: boundary
+  source: GB/T 50010, 9.3.10 to 9.3.13; the needed depth by bisection of the crack formula. The least steel decides.
+  inputs:
+    load:
+      value: 100.0
+      unit: kN
+    service_load:
+      value: 70.0
+      unit: kN
+    distance:
+      value: 100.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 800.0
+      unit: mm
+    edge_height:
+      value: 500.0
+      unit: mm
+    projection:
+      value: 300.0
+      unit: mm
+    crane: 'no'
+    concrete: C30
+    steel: HRB400
+  expect:
+    no_warnings: true
+    results:
+      effective_depth:
+        value: 760.0
+        unit: mm
+        rel_tol: 1.0e-06
+      load_distance:
+        value: 120.0
+        unit: mm
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 0.157894737
+        unit: '1'
+        rel_tol: 1.0e-06
+      crack_limit:
+        value: 743.02464
+        unit: kN
+        rel_tol: 1.0e-06
+      crack_utilization:
+        value: 9.42095272
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_depth:
+        value: 144.680947
+        unit: mm
+        rel_tol: 1.0e-06
+      main_steel:
+        value: 640.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      load_steel:
+        value: 98.0392157
+        unit: mm**2
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 640.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      pull_steel:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      tie_steel:
+        value: 320.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tie_zone:
+        value: 506.666667
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-6201-R1
+  title: Load too far out
+  kind: reject
+  source: Beyond h_0 it is a beam.
+  inputs:
+    load: &id001
+      value: 300.0
+      unit: kN
+    service_load: &id002
+      value: 215.0
+      unit: kN
+    distance:
+      value: 450.0
+      unit: mm
+    width: &id003
+      value: 400.0
+      unit: mm
+    height: &id004
+      value: 500.0
+      unit: mm
+    edge_height: &id007
+      value: 300.0
+      unit: mm
+    projection: &id005
+      value: 250.0
+      unit: mm
+    crane: 'no'
+    concrete: C35
+    steel: HRB400
+  expect_error: out_of_scope
+- id: R-6201-R2
+  title: Outer edge above the height
+  kind: reject
+  source: The corbel is highest at the column.
+  inputs:
+    load: *id001
+    service_load: *id002
+    distance: &id006
+      value: 130.0
+      unit: mm
+    width: *id003
+    height: *id004
+    edge_height:
+      value: 600.0
+      unit: mm
+    projection: *id005
+    crane: 'no'
+    concrete: C35
+    steel: HRB400
+  expect_error: invalid_value
+- id: R-6201-R3
+  title: Very large horizontal force
+  kind: reject
+  source: 1 − 0.5·F_hk/F_vk would vanish.
+  inputs:
+    load: *id001
+    service_load: *id002
+    distance: *id006
+    width: *id003
+    height: *id004
+    edge_height: *id007
+    projection: *id005
+    crane: 'no'
+    concrete: C35
+    steel: HRB400
+    service_pull:
+      value: 430.0
+      unit: kN
+  expect_error: out_of_scope

@@ -1,0 +1,963 @@
+calculation: mechanical/R-2703
+cases:
+- id: R-2703-V1
+  title: Beam with bending and torsion
+  kind: hand_calculation
+  source: IS 456:2000, 41.3, 41.4 and 26.5.1.7.
+  inputs:
+    torsion:
+      value: 20.0
+      unit: kN*m
+    shear:
+      value: 80.0
+      unit: kN
+    moment:
+      value: 120.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 550.0
+      unit: mm
+    steel_area:
+      value: 1257.0
+      unit: mm**2
+    bar_distance_width:
+      value: 220.0
+      unit: mm
+    bar_distance_height:
+      value: 500.0
+      unit: mm
+    link_width:
+      value: 240.0
+      unit: mm
+    link_height:
+      value: 540.0
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+    link_strength:
+      value: 415.0
+      unit: MPa
+    link_area:
+      value: 157.0
+      unit: mm**2
+    link_spacing:
+      value: 100.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      equivalent_shear:
+        value: 186.666667
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 1.13131313
+        unit: MPa
+        rel_tol: 1.0e-06
+      concrete_stress:
+        value: 0.578281442
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_limit:
+        value: 3.1
+        unit: MPa
+        rel_tol: 1.0e-06
+      torsion_moment:
+        value: 35.2941176
+        unit: kN*m
+        rel_tol: 1.0e-06
+      equivalent_moment:
+        value: 155.294118
+        unit: kN*m
+        rel_tol: 1.0e-06
+      opposite_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      limiting_moment:
+        value: 312.569421
+        unit: kN*m
+        rel_tol: 1.0e-06
+      needed_links:
+        value: 680.842492
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 195.0
+        unit: mm
+        rel_tol: 1.0e-06
+      side_steel:
+        value: 180.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      needed_steel:
+        value: 857.03778
+        unit: mm**2
+        rel_tol: 1.0e-06
+      opposite_steel:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      link_utilization:
+        value: 43.3657638
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2703-V2
+  title: Torsion larger than bending
+  kind: hand_calculation
+  source: IS 456:2000, 41.3, 41.4 and 26.5.1.7. The other face needs bars too.
+  inputs:
+    torsion:
+      value: 40.0
+      unit: kN*m
+    shear:
+      value: 60.0
+      unit: kN
+    moment:
+      value: 30.0
+      unit: kN*m
+    width:
+      value: 350.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 550.0
+      unit: mm
+    steel_area:
+      value: 1257.0
+      unit: mm**2
+    bar_distance_width:
+      value: 270.0
+      unit: mm
+    bar_distance_height:
+      value: 500.0
+      unit: mm
+    link_width:
+      value: 290.0
+      unit: mm
+    link_height:
+      value: 540.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    link_strength:
+      value: 415.0
+      unit: MPa
+    link_area:
+      value: 226.0
+      unit: mm**2
+    link_spacing:
+      value: 120.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      equivalent_shear:
+        value: 242.857143
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 1.26159555
+        unit: MPa
+        rel_tol: 1.0e-06
+      concrete_stress:
+        value: 0.554292732
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_limit:
+        value: 3.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      torsion_moment:
+        value: 63.8655462
+        unit: kN*m
+        rel_tol: 1.0e-06
+      equivalent_moment:
+        value: 93.8655462
+        unit: kN*m
+        rel_tol: 1.0e-06
+      opposite_moment:
+        value: 33.8655462
+        unit: kN*m
+        rel_tol: 1.0e-06
+      limiting_moment:
+        value: 421.570527
+        unit: kN*m
+        rel_tol: 1.0e-06
+      needed_links:
+        value: 953.597275
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 207.5
+        unit: mm
+        rel_tol: 1.0e-06
+      side_steel:
+        value: 210.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      needed_steel:
+        value: 406.881004
+        unit: mm**2
+        rel_tol: 1.0e-06
+      opposite_steel:
+        value: 143.354743
+        unit: mm**2
+        rel_tol: 1.0e-06
+      link_utilization:
+        value: 50.6334837
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2703-V3
+  title: Edge beam that is not deeper than 450 mm
+  kind: hand_calculation
+  source: IS 456:2000, 41.3, 41.4 and 26.5.1.7.
+  inputs:
+    torsion:
+      value: 12.0
+      unit: kN*m
+    shear:
+      value: 50.0
+      unit: kN
+    moment:
+      value: 60.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 450.0
+      unit: mm
+    effective_depth:
+      value: 400.0
+      unit: mm
+    steel_area:
+      value: 942.0
+      unit: mm**2
+    bar_distance_width:
+      value: 220.0
+      unit: mm
+    bar_distance_height:
+      value: 350.0
+      unit: mm
+    link_width:
+      value: 240.0
+      unit: mm
+    link_height:
+      value: 390.0
+      unit: mm
+    concrete_strength:
+      value: 20.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+    link_strength:
+      value: 415.0
+      unit: MPa
+    link_area:
+      value: 157.0
+      unit: mm**2
+    link_spacing:
+      value: 90.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      equivalent_shear:
+        value: 114.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.95
+        unit: MPa
+        rel_tol: 1.0e-06
+      concrete_stress:
+        value: 0.569651134
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_limit:
+        value: 2.8
+        unit: MPa
+        rel_tol: 1.0e-06
+      torsion_moment:
+        value: 17.6470588
+        unit: kN*m
+        rel_tol: 1.0e-06
+      equivalent_moment:
+        value: 77.6470588
+        unit: kN*m
+        rel_tol: 1.0e-06
+      opposite_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      limiting_moment:
+        value: 132.26078
+        unit: kN*m
+        rel_tol: 1.0e-06
+      needed_links:
+        value: 589.910021
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 157.5
+        unit: mm
+        rel_tol: 1.0e-06
+      side_steel:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      needed_steel:
+        value: 601.053339
+        unit: mm**2
+        rel_tol: 1.0e-06
+      opposite_steel:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      link_utilization:
+        value: 33.816498
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2703-P1
+  title: Example 11 of SP 16
+  kind: published
+  source: 'SP 16:1980, Example 11: V_e = 335 kN, τ_ve = 1.99 MPa, τ_c = 0.46 MPa, M_t = 79.4 kN·m, M_e1 = 194.4 kN·m, A_st = 11.95 cm².'
+  inputs: &id001
+    torsion:
+      value: 45.0
+      unit: kN*m
+    shear:
+      value: 95.0
+      unit: kN
+    moment:
+      value: 115.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 562.5
+      unit: mm
+    steel_area:
+      value: 843.75
+      unit: mm**2
+    bar_distance_width:
+      value: 230.0
+      unit: mm
+    bar_distance_height:
+      value: 534.0
+      unit: mm
+    link_width:
+      value: 250.0
+      unit: mm
+    link_height:
+      value: 554.0
+      unit: mm
+    concrete_strength:
+      value: 15.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+    link_strength:
+      value: 415.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      equivalent_shear:
+        value: 335.0
+        unit: kN
+        rel_tol: 0.002
+      shear_stress:
+        value: 1.99
+        unit: MPa
+        rel_tol: 0.003
+      concrete_stress:
+        value: 0.46
+        unit: MPa
+        rel_tol: 0.01
+      stress_limit:
+        value: 2.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      torsion_moment:
+        value: 79.4
+        unit: kN*m
+        rel_tol: 0.001
+      equivalent_moment:
+        value: 194.4
+        unit: kN*m
+        rel_tol: 0.001
+      needed_steel:
+        value: 1195.0
+        unit: mm**2
+        rel_tol: 0.005
+- id: R-2703-V4
+  title: The beam of this example in full
+  kind: hand_calculation
+  source: IS 456:2000, 41.3, 41.4 and 26.5.1.7.
+  inputs: *id001
+  expect:
+    no_warnings: true
+    results:
+      equivalent_shear:
+        value: 335.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 1.98518519
+        unit: MPa
+        rel_tol: 1.0e-06
+      concrete_stress:
+        value: 0.463717602
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_limit:
+        value: 2.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      torsion_moment:
+        value: 79.4117647
+        unit: kN*m
+        rel_tol: 1.0e-06
+      equivalent_moment:
+        value: 194.411765
+        unit: kN*m
+        rel_tol: 1.0e-06
+      opposite_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      limiting_moment:
+        value: 196.163144
+        unit: kN*m
+        rel_tol: 1.0e-06
+      needed_links:
+        value: 1264.2024
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 201.0
+        unit: mm
+        rel_tol: 1.0e-06
+      side_steel:
+        value: 180.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      needed_steel:
+        value: 1194.83984
+        unit: mm**2
+        rel_tol: 1.0e-06
+      opposite_steel:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+- id: R-2703-B1
+  title: Torsion so small that the smallest links do
+  kind: boundary
+  source: IS 456:2000, 41.3, 41.4 and 26.5.1.7.
+  inputs:
+    torsion:
+      value: 2.0
+      unit: kN*m
+    shear:
+      value: 20.0
+      unit: kN
+    moment:
+      value: 50.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 450.0
+      unit: mm
+    steel_area:
+      value: 942.0
+      unit: mm**2
+    bar_distance_width:
+      value: 220.0
+      unit: mm
+    bar_distance_height:
+      value: 400.0
+      unit: mm
+    link_width:
+      value: 240.0
+      unit: mm
+    link_height:
+      value: 440.0
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+    link_strength:
+      value: 415.0
+      unit: MPa
+  expect:
+    warnings:
+    - smallest_links_suffice
+    results:
+      equivalent_shear:
+        value: 30.6666667
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.227160494
+        unit: MPa
+        rel_tol: 1.0e-06
+      concrete_stress:
+        value: 0.558782116
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_limit:
+        value: 3.1
+        unit: MPa
+        rel_tol: 1.0e-06
+      torsion_moment:
+        value: 3.1372549
+        unit: kN*m
+        rel_tol: 1.0e-06
+      equivalent_moment:
+        value: 53.1372549
+        unit: kN*m
+        rel_tol: 1.0e-06
+      opposite_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      limiting_moment:
+        value: 209.240687
+        unit: kN*m
+        rel_tol: 1.0e-06
+      needed_links:
+        value: 332.363939
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 170.0
+        unit: mm
+        rel_tol: 1.0e-06
+      side_steel:
+        value: 150.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      needed_steel:
+        value: 341.619334
+        unit: mm**2
+        rel_tol: 1.0e-06
+      opposite_steel:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+- id: R-2703-B2
+  title: Stress above the limit
+  kind: boundary
+  source: IS 456:2000, 41.3, 41.4 and 26.5.1.7.
+  inputs:
+    torsion:
+      value: 60.0
+      unit: kN*m
+    shear:
+      value: 150.0
+      unit: kN
+    moment:
+      value: 60.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 550.0
+      unit: mm
+    steel_area:
+      value: 1257.0
+      unit: mm**2
+    bar_distance_width:
+      value: 220.0
+      unit: mm
+    bar_distance_height:
+      value: 500.0
+      unit: mm
+    link_width:
+      value: 240.0
+      unit: mm
+    link_height:
+      value: 540.0
+      unit: mm
+    concrete_strength:
+      value: 20.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+    link_strength:
+      value: 415.0
+      unit: MPa
+  expect:
+    warnings:
+    - section_too_small
+    results:
+      equivalent_shear:
+        value: 470.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 2.84848485
+        unit: MPa
+        rel_tol: 1.0e-06
+      concrete_stress:
+        value: 0.563282645
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_limit:
+        value: 2.8
+        unit: MPa
+        rel_tol: 1.0e-06
+      torsion_moment:
+        value: 105.882353
+        unit: kN*m
+        rel_tol: 1.0e-06
+      equivalent_moment:
+        value: 165.882353
+        unit: kN*m
+        rel_tol: 1.0e-06
+      opposite_moment:
+        value: 45.8823529
+        unit: kN*m
+        rel_tol: 1.0e-06
+      limiting_moment:
+        value: 250.055537
+        unit: kN*m
+        rel_tol: 1.0e-06
+      needed_links:
+        value: 1898.79701
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 195.0
+        unit: mm
+        rel_tol: 1.0e-06
+      side_steel:
+        value: 180.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      needed_steel:
+        value: 950.728653
+        unit: mm**2
+        rel_tol: 1.0e-06
+      opposite_steel:
+        value: 238.303883
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-2703-B3
+  title: Moment that needs steel in compression
+  kind: boundary
+  source: IS 456:2000, 41.3, 41.4 and 26.5.1.7.
+  inputs:
+    torsion:
+      value: 30.0
+      unit: kN*m
+    shear:
+      value: 60.0
+      unit: kN
+    moment:
+      value: 280.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 550.0
+      unit: mm
+    steel_area:
+      value: 1257.0
+      unit: mm**2
+    bar_distance_width:
+      value: 220.0
+      unit: mm
+    bar_distance_height:
+      value: 500.0
+      unit: mm
+    link_width:
+      value: 240.0
+      unit: mm
+    link_height:
+      value: 540.0
+      unit: mm
+    concrete_strength:
+      value: 20.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+    link_strength:
+      value: 415.0
+      unit: MPa
+  expect:
+    warnings:
+    - compression_steel_needed
+    results:
+      equivalent_shear:
+        value: 220.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 1.33333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      concrete_stress:
+        value: 0.563282645
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_limit:
+        value: 2.8
+        unit: MPa
+        rel_tol: 1.0e-06
+      torsion_moment:
+        value: 52.9411765
+        unit: kN*m
+        rel_tol: 1.0e-06
+      equivalent_moment:
+        value: 332.941176
+        unit: kN*m
+        rel_tol: 1.0e-06
+      opposite_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      limiting_moment:
+        value: 250.055537
+        unit: kN*m
+        rel_tol: 1.0e-06
+      needed_links:
+        value: 888.318163
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 195.0
+        unit: mm
+        rel_tol: 1.0e-06
+      side_steel:
+        value: 180.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-2703-B4
+  title: Links too weak and too far apart
+  kind: boundary
+  source: IS 456:2000, 41.3, 41.4 and 26.5.1.7.
+  inputs:
+    torsion:
+      value: 20.0
+      unit: kN*m
+    shear:
+      value: 80.0
+      unit: kN
+    moment:
+      value: 120.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 550.0
+      unit: mm
+    steel_area:
+      value: 1257.0
+      unit: mm**2
+    bar_distance_width:
+      value: 220.0
+      unit: mm
+    bar_distance_height:
+      value: 500.0
+      unit: mm
+    link_width:
+      value: 240.0
+      unit: mm
+    link_height:
+      value: 540.0
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+    link_strength:
+      value: 415.0
+      unit: MPa
+    link_area:
+      value: 100.0
+      unit: mm**2
+    link_spacing:
+      value: 250.0
+      unit: mm
+  expect:
+    warnings:
+    - too_few_links
+    - links_too_far_apart
+    results:
+      equivalent_shear:
+        value: 186.666667
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 1.13131313
+        unit: MPa
+        rel_tol: 1.0e-06
+      concrete_stress:
+        value: 0.578281442
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_limit:
+        value: 3.1
+        unit: MPa
+        rel_tol: 1.0e-06
+      torsion_moment:
+        value: 35.2941176
+        unit: kN*m
+        rel_tol: 1.0e-06
+      equivalent_moment:
+        value: 155.294118
+        unit: kN*m
+        rel_tol: 1.0e-06
+      opposite_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      limiting_moment:
+        value: 312.569421
+        unit: kN*m
+        rel_tol: 1.0e-06
+      needed_links:
+        value: 680.842492
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 195.0
+        unit: mm
+        rel_tol: 1.0e-06
+      side_steel:
+        value: 180.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      needed_steel:
+        value: 857.03778
+        unit: mm**2
+        rel_tol: 1.0e-06
+      opposite_steel:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      link_utilization:
+        value: 170.210623
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2703-R1
+  title: Link wider than the beam
+  kind: reject
+  source: x_1 is below b.
+  inputs:
+    torsion:
+      value: 20.0
+      unit: kN*m
+    shear: &id002
+      value: 80.0
+      unit: kN
+    moment: &id003
+      value: 120.0
+      unit: kN*m
+    width: &id004
+      value: 300.0
+      unit: mm
+    height: &id005
+      value: 600.0
+      unit: mm
+    effective_depth: &id006
+      value: 550.0
+      unit: mm
+    steel_area: &id007
+      value: 1257.0
+      unit: mm**2
+    bar_distance_width: &id008
+      value: 220.0
+      unit: mm
+    bar_distance_height: &id009
+      value: 500.0
+      unit: mm
+    link_width:
+      value: 320.0
+      unit: mm
+    link_height: &id010
+      value: 540.0
+      unit: mm
+    concrete_strength: &id011
+      value: 25.0
+      unit: MPa
+    yield_strength: &id012
+      value: 415.0
+      unit: MPa
+    link_strength: &id013
+      value: 415.0
+      unit: MPa
+  expect_error: invalid_value
+- id: R-2703-R2
+  title: No torsion
+  kind: reject
+  source: Use the shear calculation.
+  inputs:
+    torsion:
+      value: 0.0
+      unit: kN*m
+    shear: *id002
+    moment: *id003
+    width: *id004
+    height: *id005
+    effective_depth: *id006
+    steel_area: *id007
+    bar_distance_width: *id008
+    bar_distance_height: *id009
+    link_width:
+      value: 240.0
+      unit: mm
+    link_height: *id010
+    concrete_strength: *id011
+    yield_strength: *id012
+    link_strength: *id013
+  expect_error: out_of_scope

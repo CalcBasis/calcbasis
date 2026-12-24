@@ -1,0 +1,524 @@
+calculation: mechanical/R-9508
+cases:
+- id: R-9508-V1
+  title: Slender tower with full contact
+  kind: hand_calculation
+  source: e = 900000/450000 = 2.0 m; B/6 = 5 m; p = 450000/1200·(1 ± 0.4).
+  inputs:
+    weight:
+      value: 450000.0
+      unit: kN
+    moment:
+      value: 900000.0
+      unit: kN*m
+    base_width:
+      value: 30.0
+      unit: m
+    base_length:
+      value: 40.0
+      unit: m
+    building_height:
+      value: 130.0
+      unit: m
+    building_width:
+      value: 28.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      eccentricity:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+      largest_pressure:
+        value: 525.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      smallest_pressure:
+        value: 225.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      zero_stress_share:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      tipping_safety:
+        value: 7.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 40.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-9508-V2
+  title: Low building with a small open zone
+  kind: hand_calculation
+  source: Balance of force and moment on a base with a straight-line pressure; JGJ 3-2010, 12.1.7
+  inputs:
+    weight:
+      value: 180000.0
+      unit: kN
+    moment:
+      value: 540000.0
+      unit: kN*m
+    base_width:
+      value: 16.0
+      unit: m
+    base_length:
+      value: 45.0
+      unit: m
+    building_height:
+      value: 50.0
+      unit: m
+    building_width:
+      value: 15.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      eccentricity:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+      contact_width:
+        value: 15.0
+        unit: m
+        rel_tol: 1.0e-06
+      largest_pressure:
+        value: 533.333333
+        unit: kPa
+        rel_tol: 1.0e-06
+      smallest_pressure:
+        value: 0.0
+        unit: kPa
+        abs_tol: 1.0e-09
+      zero_stress_share:
+        value: 6.25
+        unit: percent
+        rel_tol: 1.0e-06
+      zero_stress_limit:
+        value: 15.0
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 86.5384615
+        unit: percent
+        rel_tol: 1.0e-06
+      eccentricity_limit:
+        value: 3.46666667
+        unit: m
+        rel_tol: 1.0e-06
+      height_ratio:
+        value: 3.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_moment:
+        value: 540000.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tipping_safety:
+        value: 2.66666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-9508-V3
+  title: Shear force and a weight off the middle
+  kind: hand_calculation
+  source: Balance of force and moment on a base with a straight-line pressure; JGJ 3-2010, 12.1.7
+  inputs:
+    weight:
+      value: 260000.0
+      unit: kN
+    moment:
+      value: 600000.0
+      unit: kN*m
+    base_width:
+      value: 24.0
+      unit: m
+    base_length:
+      value: 36.0
+      unit: m
+    building_height:
+      value: 90.0
+      unit: m
+    building_width:
+      value: 22.0
+      unit: m
+    base_shear:
+      value: 14000.0
+      unit: kN
+    base_depth:
+      value: 6.0
+      unit: m
+    weight_offset:
+      value: 0.5
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      eccentricity:
+        value: 3.13076923
+        unit: m
+        rel_tol: 1.0e-06
+      contact_width:
+        value: 24.0
+        unit: m
+        rel_tol: 1.0e-06
+      largest_pressure:
+        value: 536.458333
+        unit: kPa
+        rel_tol: 1.0e-06
+      smallest_pressure:
+        value: 65.3935185
+        unit: kPa
+        rel_tol: 1.0e-06
+      zero_stress_share:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      zero_stress_limit:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      utilization:
+        value: 78.2692308
+        unit: percent
+        rel_tol: 1.0e-06
+      eccentricity_limit:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-06
+      height_ratio:
+        value: 4.09090909
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_moment:
+        value: 684000.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tipping_safety:
+        value: 4.37134503
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-9508-B1
+  title: Slender tower with the force at one sixth
+  kind: boundary
+  source: The edge pressure is just zero.
+  inputs:
+    weight:
+      value: 300000.0
+      unit: kN
+    moment:
+      value: 1200000.0
+      unit: kN*m
+    base_width:
+      value: 24.0
+      unit: m
+    base_length:
+      value: 30.0
+      unit: m
+    building_height:
+      value: 120.0
+      unit: m
+    building_width:
+      value: 22.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      eccentricity:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-06
+      contact_width:
+        value: 24.0
+        unit: m
+        rel_tol: 1.0e-06
+      largest_pressure:
+        value: 833.333333
+        unit: kPa
+        rel_tol: 1.0e-06
+      smallest_pressure:
+        value: 0.0
+        unit: kPa
+        abs_tol: 1.0e-09
+      zero_stress_share:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      zero_stress_limit:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      eccentricity_limit:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-06
+      height_ratio:
+        value: 5.45454545
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_moment:
+        value: 1200000.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tipping_safety:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-9508-B2
+  title: Slender tower with an open zone
+  kind: boundary
+  source: Balance of force and moment on a base with a straight-line pressure; JGJ 3-2010, 12.1.7
+  inputs:
+    weight:
+      value: 300000.0
+      unit: kN
+    moment:
+      value: 1500000.0
+      unit: kN*m
+    base_width:
+      value: 24.0
+      unit: m
+    base_length:
+      value: 30.0
+      unit: m
+    building_height:
+      value: 120.0
+      unit: m
+    building_width:
+      value: 22.0
+      unit: m
+  expect:
+    warnings:
+    - zero_stress
+    results:
+      eccentricity:
+        value: 5.0
+        unit: m
+        rel_tol: 1.0e-06
+      contact_width:
+        value: 21.0
+        unit: m
+        rel_tol: 1.0e-06
+      largest_pressure:
+        value: 952.380952
+        unit: kPa
+        rel_tol: 1.0e-06
+      smallest_pressure:
+        value: 0.0
+        unit: kPa
+        abs_tol: 1.0e-09
+      zero_stress_share:
+        value: 12.5
+        unit: percent
+        rel_tol: 1.0e-06
+      zero_stress_limit:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      utilization:
+        value: 125.0
+        unit: percent
+        rel_tol: 1.0e-06
+      eccentricity_limit:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-06
+      height_ratio:
+        value: 5.45454545
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_moment:
+        value: 1500000.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tipping_safety:
+        value: 2.4
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-9508-B3
+  title: Low building above 15 %
+  kind: boundary
+  source: Balance of force and moment on a base with a straight-line pressure; JGJ 3-2010, 12.1.7
+  inputs:
+    weight:
+      value: 100000.0
+      unit: kN
+    moment:
+      value: 400000.0
+      unit: kN*m
+    base_width:
+      value: 16.0
+      unit: m
+    base_length:
+      value: 30.0
+      unit: m
+    building_height:
+      value: 50.0
+      unit: m
+    building_width:
+      value: 15.0
+      unit: m
+  expect:
+    warnings:
+    - zero_stress
+    results:
+      eccentricity:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-06
+      contact_width:
+        value: 12.0
+        unit: m
+        rel_tol: 1.0e-06
+      largest_pressure:
+        value: 555.555556
+        unit: kPa
+        rel_tol: 1.0e-06
+      smallest_pressure:
+        value: 0.0
+        unit: kPa
+        abs_tol: 1.0e-09
+      zero_stress_share:
+        value: 25.0
+        unit: percent
+        rel_tol: 1.0e-06
+      zero_stress_limit:
+        value: 15.0
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 115.384615
+        unit: percent
+        rel_tol: 1.0e-06
+      eccentricity_limit:
+        value: 3.46666667
+        unit: m
+        rel_tol: 1.0e-06
+      height_ratio:
+        value: 3.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_moment:
+        value: 400000.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tipping_safety:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-9508-B4
+  title: No side load
+  kind: boundary
+  source: Balance of force and moment on a base with a straight-line pressure; JGJ 3-2010, 12.1.7
+  inputs:
+    weight:
+      value: 100000.0
+      unit: kN
+    moment:
+      value: 0.0
+      unit: kN*m
+    base_width:
+      value: 16.0
+      unit: m
+    base_length:
+      value: 30.0
+      unit: m
+    building_height:
+      value: 50.0
+      unit: m
+    building_width:
+      value: 15.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      eccentricity:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+      contact_width:
+        value: 16.0
+        unit: m
+        rel_tol: 1.0e-06
+      largest_pressure:
+        value: 208.333333
+        unit: kPa
+        rel_tol: 1.0e-06
+      smallest_pressure:
+        value: 208.333333
+        unit: kPa
+        rel_tol: 1.0e-06
+      zero_stress_share:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      zero_stress_limit:
+        value: 15.0
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      eccentricity_limit:
+        value: 3.46666667
+        unit: m
+        rel_tol: 1.0e-06
+      height_ratio:
+        value: 3.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+- id: R-9508-R1
+  title: The building tips over
+  kind: reject
+  source: The force lies outside the base.
+  inputs:
+    weight:
+      value: 100000.0
+      unit: kN
+    moment:
+      value: 900000.0
+      unit: kN*m
+    base_width:
+      value: 16.0
+      unit: m
+    base_length:
+      value: 30.0
+      unit: m
+    building_height:
+      value: 50.0
+      unit: m
+    building_width:
+      value: 15.0
+      unit: m
+  expect_error: out_of_scope
+- id: R-9508-R2
+  title: No weight
+  kind: reject
+  source: It is needed.
+  inputs:
+    moment:
+      value: 400000.0
+      unit: kN*m
+    base_width:
+      value: 16.0
+      unit: m
+    base_length:
+      value: 30.0
+      unit: m
+    building_height:
+      value: 50.0
+      unit: m
+    building_width:
+      value: 15.0
+      unit: m
+  expect_error: missing_input

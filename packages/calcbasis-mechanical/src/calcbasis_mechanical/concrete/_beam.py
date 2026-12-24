@@ -17,7 +17,7 @@ from ..foundations._concrete import (  # noqa: F401  (used by the calculations)
     stress_block,
     weak_concrete,
 )
-from ..foundations._gb import positive
+from ..foundations._gb import _LIBRARY, _MOHURD, _read, positive
 
 SCOPE = SCOPE_CONCRETE
 statics = Source(
@@ -25,6 +25,25 @@ statics = Source(
     publisher="CalcBasis",
     license_status="own_derivation",
     note="Equilibrium and beam theory; no coefficient of a code is used.",
+)
+gb50011 = _read(
+    "GB/T 50011-2010 (2024 edition), Standard for seismic design of buildings",
+    _MOHURD,
+    2024,
+    _LIBRARY + "2d595270e2.html",
+)
+gb55008 = _read("GB 55008-2021, General code for concrete structures", _MOHURD, 2021, _LIBRARY + "f79ac9fc89.html")
+jgj3 = _read(
+    "JGJ 3-2010, Technical specification for concrete structures of tall building",
+    _MOHURD,
+    2010,
+    _LIBRARY + "15d1501d.html",
+)
+GRADES = Param(
+    "seismic_grade",
+    "Seismic grade of the frame, one is the strictest (mechanical/L-8116).",
+    kind="choice",
+    choices=("one", "two", "three", "four"),
 )
 CONCRETE_GRADE = Param("concrete", "Strength grade of the concrete.", kind="choice", choices=tuple(CONCRETE))
 BARS = Param(
@@ -274,3 +293,12 @@ def side_share(b: float, core_width: float, core_height: float) -> tuple[int, fl
     gaps = max(math.ceil(core_height / min(200.0, b) * (1.0 - 1e-9)), 1)
     around = 2.0 * (core_width + core_height)
     return gaps + 1, (core_width + core_height / gaps) / around, 2.0 * core_height / gaps / around
+
+
+def one_side_steel(moment: float, b: float, h0: float, stress: float, strength: float) -> tuple[float, float] | None:
+    """Steel area and block depth of a rectangle without compression steel, moment in N·mm. None if it crushes."""
+    rest = 1.0 - 2.0 * moment / (stress * b * h0**2)
+    if rest < 0.0:
+        return None
+    x = h0 * (1.0 - math.sqrt(rest))
+    return stress * b * x / strength, x

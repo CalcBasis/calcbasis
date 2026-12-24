@@ -1,0 +1,282 @@
+calculation: mechanical/R-9303
+cases:
+- id: R-9303-V1
+  title: Plain dome with a radius of 20 m
+  kind: hand_calculation
+  source: Section of the ribbed shell from the corners of its polygon; the rest by hand from JGJ 22-2012, 5.4.1 to 5.4.3.
+  inputs:
+    load:
+      value: 5.5
+      unit: kPa
+    radius:
+      value: 20.0
+      unit: m
+    thickness:
+      value: 100.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 200.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_thickness:
+        value: 34.9602949
+        unit: mm
+        rel_tol: 1.0e-06
+      allowed_load:
+        value: 45.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 12.2222222
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-9303-V2
+  title: Ribbed dome with a radius of 40 m
+  kind: hand_calculation
+  source: Section of the ribbed shell from the corners of its polygon; the rest by hand from JGJ 22-2012, 5.4.1 to 5.4.3.
+  inputs:
+    load:
+      value: 5.0
+      unit: kPa
+    radius:
+      value: 40.0
+      unit: m
+    thickness:
+      value: 80.0
+      unit: mm
+    rib_width:
+      value: 150.0
+      unit: mm
+    rib_depth:
+      value: 250.0
+      unit: mm
+    hoop_spacing:
+      value: 2500.0
+      unit: mm
+    meridian_spacing:
+      value: 2000.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 500.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      inertia_thickness:
+        value: 149.05571
+        unit: mm
+        rel_tol: 1.0e-06
+      area_thickness:
+        value: 87.6176578
+        unit: mm
+        rel_tol: 1.0e-06
+      allowed_load:
+        value: 19.1633429
+        unit: kPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 26.0914812
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-9303-V3
+  title: Ribs with different spacing, C40
+  kind: hand_calculation
+  source: Section of the ribbed shell from the corners of its polygon; the rest by hand from JGJ 22-2012, 5.4.1 to 5.4.3.
+  inputs:
+    load:
+      value: 4.5
+      unit: kPa
+    radius:
+      value: 50.0
+      unit: m
+    thickness:
+      value: 70.0
+      unit: mm
+    modulus:
+      value: 32.5
+      unit: GPa
+    rib_width:
+      value: 150.0
+      unit: mm
+    rib_depth:
+      value: 300.0
+      unit: mm
+    hoop_spacing:
+      value: 3000.0
+      unit: mm
+    meridian_spacing:
+      value: 1500.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 714.285714
+        unit: '1'
+        rel_tol: 1.0e-06
+      inertia_thickness:
+        value: 168.452076
+        unit: mm
+        rel_tol: 1.0e-06
+      area_thickness:
+        value: 79.4657763
+        unit: mm
+        rel_tol: 1.0e-06
+      allowed_load:
+        value: 15.2019471
+        unit: kPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 29.6014712
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-9303-B1
+  title: Large plain dome that is too thin
+  kind: boundary
+  source: Section of the ribbed shell from the corners of its polygon; the rest by hand from JGJ 22-2012, 5.4.1 to 5.4.3.
+  inputs:
+    load:
+      value: 6.0
+      unit: kPa
+    radius:
+      value: 50.0
+      unit: m
+    thickness:
+      value: 80.0
+      unit: mm
+  expect:
+    warnings:
+    - buckles
+    results:
+      slenderness:
+        value: 625.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_thickness:
+        value: 91.2870929
+        unit: mm
+        rel_tol: 1.0e-06
+      allowed_load:
+        value: 4.608
+        unit: kPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 130.208333
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-9303-B2
+  title: Shell of 40 mm with ribs
+  kind: boundary
+  source: Section of the ribbed shell from the corners of its polygon; the rest by hand from JGJ 22-2012, 5.4.1 to 5.4.3.
+  inputs:
+    load:
+      value: 3.0
+      unit: kPa
+    radius:
+      value: 15.0
+      unit: m
+    thickness:
+      value: 40.0
+      unit: mm
+    rib_width:
+      value: 100.0
+      unit: mm
+    rib_depth:
+      value: 150.0
+      unit: mm
+    hoop_spacing:
+      value: 1500.0
+      unit: mm
+    meridian_spacing:
+      value: 1500.0
+      unit: mm
+  expect:
+    warnings:
+    - thin_shell
+    results:
+      slenderness:
+        value: 375.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      inertia_thickness:
+        value: 84.7953554
+        unit: mm
+        rel_tol: 1.0e-06
+      area_thickness:
+        value: 44.4444444
+        unit: mm
+        rel_tol: 1.0e-06
+      allowed_load:
+        value: 41.6444207
+        unit: kPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 7.20384615
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-9303-R1
+  title: Ribs 4 m apart
+  kind: reject
+  source: 5.4.1 ends at 3 m.
+  inputs:
+    load: &id001
+      value: 5.0
+      unit: kPa
+    radius: &id002
+      value: 40.0
+      unit: m
+    thickness: &id003
+      value: 80.0
+      unit: mm
+    rib_width:
+      value: 150.0
+      unit: mm
+    rib_depth: &id004
+      value: 250.0
+      unit: mm
+    hoop_spacing:
+      value: 4000.0
+      unit: mm
+    meridian_spacing: &id005
+      value: 2000.0
+      unit: mm
+  expect_error: out_of_scope
+- id: R-9303-R2
+  title: Only the width of the ribs
+  kind: reject
+  source: All four values are needed.
+  inputs:
+    load:
+      value: 5.0
+      unit: kPa
+    radius:
+      value: 40.0
+      unit: m
+    thickness:
+      value: 80.0
+      unit: mm
+    rib_width:
+      value: 150.0
+      unit: mm
+  expect_error: missing_input
+- id: R-9303-R3
+  title: Ribs wider than their spacing
+  kind: reject
+  source: The sizes are wrong.
+  inputs:
+    load: *id001
+    radius: *id002
+    thickness: *id003
+    rib_width:
+      value: 2200.0
+      unit: mm
+    rib_depth: *id004
+    hoop_spacing:
+      value: 2500.0
+      unit: mm
+    meridian_spacing: *id005
+  expect_error: invalid_value

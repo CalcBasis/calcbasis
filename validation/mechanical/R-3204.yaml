@@ -1,0 +1,563 @@
+calculation: mechanical/R-3204
+cases:
+- id: R-3204-V1
+  title: Inner panel
+  kind: hand_calculation
+  source: IS 456:2000, 31.4 and 31.5.5.
+  inputs:
+    panel: interior
+    span:
+      value: 6.0
+      unit: m
+    cross_span:
+      value: 5.0
+      unit: m
+    column_size:
+      value: 500.0
+      unit: mm
+    dead_load:
+      value: 9.0
+      unit: kPa
+    live_load:
+      value: 4.5
+      unit: kPa
+    thickness:
+      value: 200.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      total_moment:
+        value: 255.234375
+        unit: kN*m
+        rel_tol: 1.0e-06
+      clear_span:
+        value: 5.5
+        unit: m
+        rel_tol: 1.0e-06
+      negative_moment:
+        value: -165.902344
+        unit: kN*m
+        rel_tol: 1.0e-06
+      positive_moment:
+        value: 89.3320312
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_strip_negative:
+        value: -124.426758
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_strip_negative:
+        value: -41.4755859
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_strip_positive:
+        value: 53.5992187
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_strip_positive:
+        value: 35.7328125
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_strip_width:
+        value: 2.5
+        unit: m
+        rel_tol: 1.0e-06
+      middle_strip_width:
+        value: 2.5
+        unit: m
+        rel_tol: 1.0e-06
+      raise_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-3204-V2
+  title: End panel with stiff columns
+  kind: hand_calculation
+  source: IS 456:2000, 31.4 and 31.5.5.
+  inputs:
+    panel: end
+    span:
+      value: 6.5
+      unit: m
+    cross_span:
+      value: 6.0
+      unit: m
+    column_size:
+      value: 600.0
+      unit: mm
+    dead_load:
+      value: 10.0
+      unit: kPa
+    live_load:
+      value: 5.0
+      unit: kPa
+    stiffness_ratio:
+      value: 1.2
+      unit: '1'
+    next_span:
+      value: 6.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      total_moment:
+        value: 391.6125
+        unit: kN*m
+        rel_tol: 1.0e-06
+      clear_span:
+        value: 5.9
+        unit: m
+        rel_tol: 1.0e-06
+      negative_moment:
+        value: -272.348693
+        unit: kN*m
+        rel_tol: 1.0e-06
+      positive_moment:
+        value: 186.905966
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_strip_negative:
+        value: -204.26152
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_strip_negative:
+        value: -68.0871733
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_strip_positive:
+        value: 112.14358
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_strip_positive:
+        value: 74.7623864
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_strip_width:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+      middle_strip_width:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+      raise_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      outer_moment:
+        value: -138.844432
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_moment:
+        value: 37.5774545
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-3204-V3
+  title: Heavy live load and soft columns
+  kind: hand_calculation
+  source: IS 456:2000, 31.4 and 31.5.5.
+  inputs:
+    panel: interior
+    span:
+      value: 6.0
+      unit: m
+    cross_span:
+      value: 6.0
+      unit: m
+    column_size:
+      value: 500.0
+      unit: mm
+    dead_load:
+      value: 7.0
+      unit: kPa
+    live_load:
+      value: 7.0
+      unit: kPa
+    stiffness_ratio:
+      value: 0.4
+      unit: '1'
+    least_stiffness_ratio:
+      value: 0.7
+      unit: '1'
+  expect:
+    warnings:
+    - soft_columns
+    results:
+      total_moment:
+        value: 317.625
+        unit: kN*m
+        rel_tol: 1.0e-06
+      clear_span:
+        value: 5.5
+        unit: m
+        rel_tol: 1.0e-06
+      negative_moment:
+        value: -206.45625
+        unit: kN*m
+        rel_tol: 1.0e-06
+      positive_moment:
+        value: 120.6975
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_strip_negative:
+        value: -154.842188
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_strip_negative:
+        value: -51.6140625
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_strip_positive:
+        value: 72.4185
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_strip_positive:
+        value: 48.279
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_strip_width:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+      middle_strip_width:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+      raise_factor:
+        value: 1.08571429
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_moment:
+        value: 14.52
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-3204-V4
+  title: Heavy live load on an end panel with stiff columns
+  kind: hand_calculation
+  source: IS 456:2000, 31.4 and 31.5.5.
+  inputs:
+    panel: end
+    span:
+      value: 5.0
+      unit: m
+    cross_span:
+      value: 7.0
+      unit: m
+    column_size:
+      value: 450.0
+      unit: mm
+    dead_load:
+      value: 8.0
+      unit: kPa
+    live_load:
+      value: 8.0
+      unit: kPa
+    stiffness_ratio:
+      value: 1.5
+      unit: '1'
+    least_stiffness_ratio:
+      value: 0.8
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      total_moment:
+        value: 289.835
+        unit: kN*m
+        rel_tol: 1.0e-06
+      clear_span:
+        value: 4.55
+        unit: m
+        rel_tol: 1.0e-06
+      negative_moment:
+        value: -199.98615
+        unit: kN*m
+        rel_tol: 1.0e-06
+      positive_moment:
+        value: 133.90377
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_strip_negative:
+        value: -149.989612
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_strip_negative:
+        value: -49.9965375
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_strip_positive:
+        value: 80.342262
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_strip_positive:
+        value: 53.561508
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_strip_width:
+        value: 2.5
+        unit: m
+        rel_tol: 1.0e-06
+      middle_strip_width:
+        value: 4.5
+        unit: m
+        rel_tol: 1.0e-06
+      raise_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      outer_moment:
+        value: -113.03565
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_moment:
+        value: 27.82416
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-3204-V5
+  title: Round numbers
+  kind: hand_calculation
+  source: 'w = 8 kPa, l_2 = 5 m, l_n = 4 m: M_o = 80 kN·m, −52 and +28 kN·m.'
+  inputs:
+    panel: interior
+    span:
+      value: 4.5
+      unit: m
+    cross_span:
+      value: 5.0
+      unit: m
+    column_size:
+      value: 500.0
+      unit: mm
+    dead_load:
+      value: 8.0
+      unit: kPa
+    live_load:
+      value: 0.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      total_moment:
+        value: 80.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      negative_moment:
+        value: -52.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      positive_moment:
+        value: 28.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_strip_negative:
+        value: -39.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-3204-B1
+  title: 'Wide column head: the clear span has a least value'
+  kind: boundary
+  source: IS 456:2000, 31.4 and 31.5.5. 0.65·5 m counts.
+  inputs:
+    panel: interior
+    span:
+      value: 5.0
+      unit: m
+    cross_span:
+      value: 5.0
+      unit: m
+    column_size:
+      value: 2000.0
+      unit: mm
+    dead_load:
+      value: 8.0
+      unit: kPa
+    live_load:
+      value: 4.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      total_moment:
+        value: 79.21875
+        unit: kN*m
+        rel_tol: 1.0e-06
+      clear_span:
+        value: 3.25
+        unit: m
+        rel_tol: 1.0e-06
+      negative_moment:
+        value: -51.4921875
+        unit: kN*m
+        rel_tol: 1.0e-06
+      positive_moment:
+        value: 27.7265625
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_strip_negative:
+        value: -38.6191406
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_strip_negative:
+        value: -12.8730469
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_strip_positive:
+        value: 16.6359375
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_strip_positive:
+        value: 11.090625
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_strip_width:
+        value: 2.5
+        unit: m
+        rel_tol: 1.0e-06
+      middle_strip_width:
+        value: 2.5
+        unit: m
+        rel_tol: 1.0e-06
+      raise_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-3204-B2
+  title: Panel twice as long as wide, thin slab
+  kind: boundary
+  source: IS 456:2000, 31.4 and 31.5.5.
+  inputs:
+    panel: interior
+    span:
+      value: 8.0
+      unit: m
+    cross_span:
+      value: 4.0
+      unit: m
+    column_size:
+      value: 400.0
+      unit: mm
+    dead_load:
+      value: 8.0
+      unit: kPa
+    live_load:
+      value: 3.0
+      unit: kPa
+    thickness:
+      value: 120.0
+      unit: mm
+  expect:
+    warnings:
+    - slab_too_thin
+    results:
+      total_moment:
+        value: 317.68
+        unit: kN*m
+        rel_tol: 1.0e-06
+      clear_span:
+        value: 7.6
+        unit: m
+        rel_tol: 1.0e-06
+      negative_moment:
+        value: -206.492
+        unit: kN*m
+        rel_tol: 1.0e-06
+      positive_moment:
+        value: 111.188
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_strip_negative:
+        value: -154.869
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_strip_negative:
+        value: -51.623
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_strip_positive:
+        value: 66.7128
+        unit: kN*m
+        rel_tol: 1.0e-06
+      middle_strip_positive:
+        value: 44.4752
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_strip_width:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+      middle_strip_width:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+      raise_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-3204-R1
+  title: Panel too long
+  kind: reject
+  source: The ratio is above 2.
+  inputs:
+    panel: interior
+    span: &id001
+      value: 6.0
+      unit: m
+    cross_span:
+      value: 2.5
+      unit: m
+    column_size: &id002
+      value: 500.0
+      unit: mm
+    dead_load: &id003
+      value: 9.0
+      unit: kPa
+    live_load: &id005
+      value: 4.0
+      unit: kPa
+  expect_error: out_of_scope
+- id: R-3204-R2
+  title: Live load above three times the dead load
+  kind: reject
+  source: 31.4.1 e.
+  inputs:
+    panel: interior
+    span: *id001
+    cross_span: &id004
+      value: 5.0
+      unit: m
+    column_size: *id002
+    dead_load: *id003
+    live_load:
+      value: 28.0
+      unit: kPa
+  expect_error: out_of_scope
+- id: R-3204-R3
+  title: End panel without the stiffness
+  kind: reject
+  source: The shares need α_c.
+  inputs:
+    panel: end
+    span: *id001
+    cross_span: *id004
+    column_size: *id002
+    dead_load: *id003
+    live_load: *id005
+  expect_error: missing_input
+- id: R-3204-R4
+  title: Heavy live load without Table 17
+  kind: reject
+  source: The least ratio is needed.
+  inputs:
+    panel: interior
+    span: *id001
+    cross_span: *id004
+    column_size: *id002
+    dead_load: *id003
+    live_load:
+      value: 8.0
+      unit: kPa
+    stiffness_ratio:
+      value: 1.0
+      unit: '1'
+  expect_error: missing_input

@@ -1,0 +1,290 @@
+calculation: mechanical/R-1205
+cases:
+- id: R-1205-V1
+  title: Sea wall after 50 years with ageing
+  kind: hand_calculation
+  source: Fick's second law with a constant surface content. The profile is found by summing up the bell curve, the time by a search.
+  inputs:
+    surface_content:
+      value: 3.0
+      unit: percent
+    critical_content:
+      value: 0.4
+      unit: percent
+    cover:
+      value: 60.0
+      unit: mm
+    diffusion:
+      value: 8.0e-12
+      unit: m**2/s
+    age:
+      value: 50.0
+      unit: year
+    ageing_exponent:
+      value: 0.4
+      unit: '1'
+  expect:
+    warnings:
+    - bars_may_rust
+    results:
+      content:
+        value: 0.502596675
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 125.649169
+        unit: percent
+        rel_tol: 1.0e-06
+      mean_diffusion:
+        value: 5.98865243e-13
+        unit: m**2/s
+        rel_tol: 1.0e-06
+      critical_depth:
+        value: 65.2562475
+        unit: mm
+        rel_tol: 1.0e-06
+      time_to_critical:
+        value: 37.7920558
+        unit: year
+        rel_tol: 1.0e-06
+- id: R-1205-V2
+  title: Road deck with a constant diffusion
+  kind: hand_calculation
+  source: Fick's second law with a constant surface content. The profile is found by summing up the bell curve, the time by a search.
+  inputs:
+    surface_content:
+      value: 1.5
+      unit: percent
+    critical_content:
+      value: 0.4
+      unit: percent
+    cover:
+      value: 45.0
+      unit: mm
+    diffusion:
+      value: 1.0e-12
+      unit: m**2/s
+    age:
+      value: 30.0
+      unit: year
+    initial_content:
+      value: 0.05
+      unit: percent
+  expect:
+    warnings:
+    - bars_may_rust
+    results:
+      content:
+        value: 0.486543556
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 121.635889
+        unit: percent
+        rel_tol: 1.0e-06
+      mean_diffusion:
+        value: 1.0e-12
+        unit: m**2/s
+        rel_tol: 1.0e-06
+      critical_depth:
+        value: 50.9784959
+        unit: mm
+        rel_tol: 1.0e-06
+      time_to_critical:
+        value: 23.3761102
+        unit: year
+        rel_tol: 1.0e-06
+- id: R-1205-V3
+  title: Diffusion test at 90 days
+  kind: hand_calculation
+  source: Fick's second law with a constant surface content. The profile is found by summing up the bell curve, the time by a search.
+  inputs:
+    surface_content:
+      value: 2.0
+      unit: percent
+    critical_content:
+      value: 0.5
+      unit: percent
+    cover:
+      value: 50.0
+      unit: mm
+    diffusion:
+      value: 4.0e-12
+      unit: m**2/s
+    age:
+      value: 75.0
+      unit: year
+    ageing_exponent:
+      value: 0.5
+      unit: '1'
+    reference_age:
+      value: 90.0
+      unit: day
+  expect:
+    no_warnings: true
+    results:
+      content:
+        value: 0.258164742
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 51.6329483
+        unit: percent
+        rel_tol: 1.0e-06
+      mean_diffusion:
+        value: 2.29274366e-13
+        unit: m**2/s
+        rel_tol: 1.0e-06
+      critical_depth:
+        value: 37.8970258
+        unit: mm
+        rel_tol: 1.0e-06
+      time_to_critical:
+        value: 227.258833
+        unit: year
+        rel_tol: 1.0e-06
+- id: R-1205-B1
+  title: Surface content below the critical one
+  kind: boundary
+  source: Fick's second law with a constant surface content. The profile is found by summing up the bell curve, the time by a search.
+  inputs:
+    surface_content:
+      value: 0.3
+      unit: percent
+    critical_content:
+      value: 0.4
+      unit: percent
+    cover:
+      value: 40.0
+      unit: mm
+    diffusion:
+      value: 1.0e-12
+      unit: m**2/s
+    age:
+      value: 50.0
+      unit: year
+  expect:
+    warnings:
+    - never_critical
+    results:
+      content:
+        value: 0.142930901
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 35.7327252
+        unit: percent
+        rel_tol: 1.0e-06
+      mean_diffusion:
+        value: 1.0e-12
+        unit: m**2/s
+        rel_tol: 1.0e-06
+- id: R-1205-B2
+  title: Deep cover and strong ageing
+  kind: boundary
+  source: Fick's second law with a constant surface content. The profile is found by summing up the bell curve, the time by a search.
+  inputs:
+    surface_content:
+      value: 2.0
+      unit: percent
+    critical_content:
+      value: 0.6
+      unit: percent
+    cover:
+      value: 100.0
+      unit: mm
+    diffusion:
+      value: 3.0e-11
+      unit: m**2/s
+    age:
+      value: 100.0
+      unit: year
+    ageing_exponent:
+      value: 0.6
+      unit: '1'
+  expect:
+    warnings:
+    - very_long_time
+    results:
+      content:
+        value: 0.0960880151
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 16.0146692
+        unit: percent
+        rel_tol: 1.0e-06
+      mean_diffusion:
+        value: 4.05379646e-13
+        unit: m**2/s
+        rel_tol: 1.0e-06
+      critical_depth:
+        value: 52.4251095
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-1205-R1
+  title: Too much chloride from the start
+  kind: reject
+  source: The bars rust from the first day.
+  inputs:
+    surface_content:
+      value: 3.0
+      unit: percent
+    critical_content:
+      value: 0.4
+      unit: percent
+    cover:
+      value: 60.0
+      unit: mm
+    diffusion:
+      value: 8.0e-12
+      unit: m**2/s
+    age:
+      value: 50.0
+      unit: year
+    initial_content:
+      value: 0.5
+      unit: percent
+  expect_error: invalid_value
+- id: R-1205-R2
+  title: Surface as clean as the concrete
+  kind: reject
+  source: No chloride moves.
+  inputs:
+    surface_content:
+      value: 0.2
+      unit: percent
+    critical_content:
+      value: 0.4
+      unit: percent
+    cover:
+      value: 60.0
+      unit: mm
+    diffusion:
+      value: 8.0e-12
+      unit: m**2/s
+    age:
+      value: 50.0
+      unit: year
+    initial_content:
+      value: 0.2
+      unit: percent
+  expect_error: invalid_value
+- id: R-1205-R3
+  title: No cover
+  kind: reject
+  source: It is needed.
+  inputs:
+    surface_content:
+      value: 3.0
+      unit: percent
+    critical_content:
+      value: 0.4
+      unit: percent
+    diffusion:
+      value: 8.0e-12
+      unit: m**2/s
+    age:
+      value: 50.0
+      unit: year
+  expect_error: missing_input

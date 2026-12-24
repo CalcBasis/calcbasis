@@ -1,0 +1,372 @@
+calculation: mechanical/R-1303
+cases:
+- id: R-1303-V1
+  title: 12 results of C30
+  kind: hand_calculation
+  source: 30 + 1.15·3 = 33.45; 0.9·30 = 27.
+  inputs:
+    count: 12
+    cube_strength:
+      value: 30.0
+      unit: MPa
+    mean_strength:
+      value: 35.0
+      unit: MPa
+    least_strength:
+      value: 30.5
+      unit: MPa
+    scatter:
+      value: 3.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      needed_mean:
+        value: 33.45
+        unit: MPa
+        rel_tol: 1.0e-06
+      needed_least:
+        value: 27.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 95.57143
+        unit: percent
+        rel_tol: 1.0e-06
+      scatter_used:
+        value: 3.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-1303-V2
+  title: 25 results of C40
+  kind: hand_calculation
+  source: GB/T 50107-2010, 5.1.2 and 5.1.3 by hand
+  inputs:
+    count: 25
+    cube_strength:
+      value: 40.0
+      unit: MPa
+    mean_strength:
+      value: 45.2
+      unit: MPa
+    least_strength:
+      value: 36.4
+      unit: MPa
+    scatter:
+      value: 4.1
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 97.1128319
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_mean:
+        value: 43.895
+        unit: MPa
+        rel_tol: 1.0e-06
+      needed_least:
+        value: 34.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_utilization:
+        value: 97.1128319
+        unit: percent
+        rel_tol: 1.0e-06
+      least_utilization:
+        value: 93.4065934
+        unit: percent
+        rel_tol: 1.0e-06
+      scatter_used:
+        value: 4.1
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-1303-V3
+  title: Steady production of C35
+  kind: hand_calculation
+  source: GB/T 50107-2010, 5.1.2 and 5.1.3 by hand
+  inputs:
+    count: 3
+    cube_strength:
+      value: 35.0
+      unit: MPa
+    mean_strength:
+      value: 38.1
+      unit: MPa
+    least_strength:
+      value: 34.8
+      unit: MPa
+    scatter:
+      value: 3.2
+      unit: MPa
+    method: known_scatter
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 97.7427822
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_mean:
+        value: 37.24
+        unit: MPa
+        rel_tol: 1.0e-06
+      needed_least:
+        value: 32.76
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_utilization:
+        value: 97.7427822
+        unit: percent
+        rel_tol: 1.0e-06
+      least_utilization:
+        value: 94.137931
+        unit: percent
+        rel_tol: 1.0e-06
+      scatter_used:
+        value: 3.2
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-1303-V4
+  title: 16 results of C60
+  kind: hand_calculation
+  source: GB/T 50107-2010, 5.1.2 and 5.1.3 by hand
+  inputs:
+    count: 16
+    cube_strength:
+      value: 60.0
+      unit: MPa
+    mean_strength:
+      value: 66.1
+      unit: MPa
+    least_strength:
+      value: 55.0
+      unit: MPa
+    scatter:
+      value: 3.7
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 96.6490166
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_mean:
+        value: 63.885
+        unit: MPa
+        rel_tol: 1.0e-06
+      needed_least:
+        value: 51.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_utilization:
+        value: 96.6490166
+        unit: percent
+        rel_tol: 1.0e-06
+      least_utilization:
+        value: 92.7272727
+        unit: percent
+        rel_tol: 1.0e-06
+      scatter_used:
+        value: 3.7
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-1303-B1
+  title: 'Even batch: the least scatter counts'
+  kind: boundary
+  source: GB/T 50107-2010, 5.1.2 and 5.1.3 by hand
+  inputs:
+    count: 10
+    cube_strength:
+      value: 30.0
+      unit: MPa
+    mean_strength:
+      value: 32.9
+      unit: MPa
+    least_strength:
+      value: 31.0
+      unit: MPa
+    scatter:
+      value: 1.2
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 99.9240122
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_mean:
+        value: 32.875
+        unit: MPa
+        rel_tol: 1.0e-06
+      needed_least:
+        value: 27.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_utilization:
+        value: 99.9240122
+        unit: percent
+        rel_tol: 1.0e-06
+      least_utilization:
+        value: 87.0967742
+        unit: percent
+        rel_tol: 1.0e-06
+      scatter_used:
+        value: 2.5
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-1303-B2
+  title: Mean too low
+  kind: boundary
+  source: GB/T 50107-2010, 5.1.2 and 5.1.3 by hand
+  inputs:
+    count: 14
+    cube_strength:
+      value: 30.0
+      unit: MPa
+    mean_strength:
+      value: 32.0
+      unit: MPa
+    least_strength:
+      value: 28.0
+      unit: MPa
+    scatter:
+      value: 3.4
+      unit: MPa
+  expect:
+    warnings:
+    - mean_too_low
+    results:
+      utilization:
+        value: 105.96875
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_mean:
+        value: 33.91
+        unit: MPa
+        rel_tol: 1.0e-06
+      needed_least:
+        value: 27.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_utilization:
+        value: 105.96875
+        unit: percent
+        rel_tol: 1.0e-06
+      least_utilization:
+        value: 96.4285714
+        unit: percent
+        rel_tol: 1.0e-06
+      scatter_used:
+        value: 3.4
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-1303-B3
+  title: Lowest of C20 with a known scatter
+  kind: boundary
+  source: GB/T 50107-2010, 5.1.2 and 5.1.3 by hand
+  inputs:
+    count: 3
+    cube_strength:
+      value: 20.0
+      unit: MPa
+    mean_strength:
+      value: 24.0
+      unit: MPa
+    least_strength:
+      value: 16.0
+      unit: MPa
+    scatter:
+      value: 6.0
+      unit: MPa
+    method: known_scatter
+  expect:
+    warnings:
+    - mean_too_low
+    - lowest_too_low
+    results:
+      utilization:
+        value: 106.25
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_mean:
+        value: 24.2
+        unit: MPa
+        rel_tol: 1.0e-06
+      needed_least:
+        value: 17.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_utilization:
+        value: 100.833333
+        unit: percent
+        rel_tol: 1.0e-06
+      least_utilization:
+        value: 106.25
+        unit: percent
+        rel_tol: 1.0e-06
+      scatter_used:
+        value: 6.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-1303-R1
+  title: Only 8 results
+  kind: reject
+  source: They need the other method.
+  inputs:
+    count: 8
+    cube_strength:
+      value: 30.0
+      unit: MPa
+    mean_strength:
+      value: 35.0
+      unit: MPa
+    least_strength:
+      value: 30.5
+      unit: MPa
+    scatter:
+      value: 3.0
+      unit: MPa
+  expect_error: out_of_scope
+- id: R-1303-R2
+  title: Known scatter with 6 results
+  kind: reject
+  source: The method takes 3 results.
+  inputs:
+    count: 6
+    cube_strength:
+      value: 30.0
+      unit: MPa
+    mean_strength:
+      value: 35.0
+      unit: MPa
+    least_strength:
+      value: 30.5
+      unit: MPa
+    scatter:
+      value: 3.0
+      unit: MPa
+    method: known_scatter
+  expect_error: out_of_scope
+- id: R-1303-R3
+  title: Lowest above the mean
+  kind: reject
+  source: This cannot be.
+  inputs:
+    count: 12
+    cube_strength:
+      value: 30.0
+      unit: MPa
+    mean_strength:
+      value: 30.0
+      unit: MPa
+    least_strength:
+      value: 31.0
+      unit: MPa
+    scatter:
+      value: 3.0
+      unit: MPa
+  expect_error: invalid_value

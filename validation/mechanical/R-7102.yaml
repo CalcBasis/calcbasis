@@ -1,0 +1,791 @@
+calculation: mechanical/R-7102
+cases:
+- id: R-7102-V1
+  title: Simple beam
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024), 10.1.14 and 10.1.15; the bending strength from 400000 strips.
+  inputs:
+    concrete: C40
+    steel: HRB400
+    member: beam
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 800.0
+      unit: mm
+    tendon_area:
+      value: 980.0
+      unit: mm**2
+    tendon_edge:
+      value: 90.0
+      unit: mm
+    design_strength:
+      value: 1320.0
+      unit: MPa
+    effective_stress:
+      value: 1050.0
+      unit: MPa
+    bar_area:
+      value: 1520.0
+      unit: mm**2
+    bar_edge:
+      value: 45.0
+      unit: mm
+    span:
+      value: 14.0
+      unit: m
+    moment:
+      value: 700.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      tendon_stress:
+        value: 1134.23149
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_gain:
+        value: 84.2314884
+        unit: MPa
+        rel_tol: 1.0e-06
+      steel_index:
+        value: 0.387434555
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_strength:
+        value: 962.241879
+        unit: kN*m
+        rel_tol: 2.0e-05
+      pressed_depth:
+        value: 289.484618
+        unit: mm
+        rel_tol: 2.0e-05
+      relative_depth:
+        value: 0.399374543
+        unit: '1'
+        rel_tol: 2.0e-05
+      limit_ratio:
+        value: 0.517647059
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 724.844941
+        unit: mm
+        rel_tol: 1.0e-06
+      least_bar_area:
+        value: 967.866409
+        unit: mm**2
+        rel_tol: 1.0e-06
+      utilization:
+        value: 72.7467818
+        unit: percent
+        rel_tol: 2.0e-05
+- id: R-7102-V2
+  title: Strip of a slab over many spans
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024), 10.1.14 and 10.1.15; the bending strength from 400000 strips.
+  inputs:
+    concrete: C40
+    steel: HRB400
+    member: slab
+    width:
+      value: 1000.0
+      unit: mm
+    height:
+      value: 220.0
+      unit: mm
+    tendon_area:
+      value: 560.0
+      unit: mm**2
+    tendon_edge:
+      value: 40.0
+      unit: mm
+    design_strength:
+      value: 1320.0
+      unit: MPa
+    effective_stress:
+      value: 1080.0
+      unit: MPa
+    bar_area:
+      value: 450.0
+      unit: mm**2
+    bar_edge:
+      value: 30.0
+      unit: mm
+    span:
+      value: 8.4
+      unit: m
+    three_spans: 'yes'
+    tendon_length:
+      value: 42.0
+      unit: m
+    loaded_length:
+      value: 16.8
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      tendon_stress:
+        value: 1130.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_gain:
+        value: 50.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      steel_index:
+        value: 0.223036649
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_strength:
+        value: 128.146857
+        unit: kN*m
+        rel_tol: 2.0e-05
+      pressed_depth:
+        value: 41.6125654
+        unit: mm
+        rel_tol: 2.0e-05
+      relative_depth:
+        value: 0.228592429
+        unit: '1'
+        rel_tol: 2.0e-05
+      limit_ratio:
+        value: 0.517647059
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 182.038249
+        unit: mm
+        rel_tol: 1.0e-06
+      least_bar_area:
+        value: 440.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-7102-V3
+  title: T-beam with the pressed zone in the web
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024), 10.1.14 and 10.1.15; the bending strength from 400000 strips.
+  inputs:
+    concrete: C40
+    steel: HRB400
+    member: beam
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 900.0
+      unit: mm
+    tendon_area:
+      value: 1400.0
+      unit: mm**2
+    tendon_edge:
+      value: 110.0
+      unit: mm
+    design_strength:
+      value: 1320.0
+      unit: MPa
+    effective_stress:
+      value: 1020.0
+      unit: MPa
+    bar_area:
+      value: 1520.0
+      unit: mm**2
+    bar_edge:
+      value: 50.0
+      unit: mm
+    span:
+      value: 16.0
+      unit: m
+    flange_width:
+      value: 500.0
+      unit: mm
+    flange_height:
+      value: 100.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      tendon_stress:
+        value: 1112.71565
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_gain:
+        value: 92.7156496
+        unit: MPa
+        rel_tol: 1.0e-06
+      steel_index:
+        value: 0.351956171
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_strength:
+        value: 1417.63054
+        unit: kN*m
+        rel_tol: 2.0e-05
+      pressed_depth:
+        value: 300.69908
+        unit: mm
+        rel_tol: 2.0e-05
+      relative_depth:
+        value: 0.37326235
+        unit: '1'
+        rel_tol: 2.0e-05
+      limit_ratio:
+        value: 0.517647059
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 805.597135
+        unit: mm
+        rel_tol: 1.0e-06
+      least_bar_area:
+        value: 1340.59206
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-7102-V4
+  title: T-beam with the pressed zone in the flange
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024), 10.1.14 and 10.1.15; the bending strength from 400000 strips.
+  inputs:
+    concrete: C40
+    steel: HRB400
+    member: beam
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 900.0
+      unit: mm
+    tendon_area:
+      value: 980.0
+      unit: mm**2
+    tendon_edge:
+      value: 100.0
+      unit: mm
+    design_strength:
+      value: 1320.0
+      unit: MPa
+    effective_stress:
+      value: 1020.0
+      unit: MPa
+    bar_area:
+      value: 1520.0
+      unit: mm**2
+    bar_edge:
+      value: 45.0
+      unit: mm
+    span:
+      value: 16.0
+      unit: m
+    flange_width:
+      value: 1500.0
+      unit: mm
+    flange_height:
+      value: 120.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      tendon_stress:
+        value: 1185.08196
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_gain:
+        value: 165.081963
+        unit: MPa
+        rel_tol: 1.0e-06
+      steel_index:
+        value: 0.067486911
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_strength:
+        value: 1346.01221
+        unit: kN*m
+        rel_tol: 2.0e-05
+      pressed_depth:
+        value: 59.6363115
+        unit: mm
+        rel_tol: 2.0e-05
+      relative_depth:
+        value: 0.0729393894
+        unit: '1'
+        rel_tol: 2.0e-05
+      limit_ratio:
+        value: 0.517647059
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 817.614624
+        unit: mm
+        rel_tol: 1.0e-06
+      least_bar_area:
+        value: 1006.17745
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-7102-V5
+  title: Mean index of a continuous beam
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024), 10.1.14 and 10.1.15; the bending strength from 400000 strips.
+  inputs:
+    concrete: C50
+    steel: HRB400
+    member: beam
+    width:
+      value: 350.0
+      unit: mm
+    height:
+      value: 900.0
+      unit: mm
+    tendon_area:
+      value: 1400.0
+      unit: mm**2
+    tendon_edge:
+      value: 100.0
+      unit: mm
+    design_strength:
+      value: 1320.0
+      unit: MPa
+    effective_stress:
+      value: 1000.0
+      unit: MPa
+    bar_area:
+      value: 1900.0
+      unit: mm**2
+    bar_edge:
+      value: 50.0
+      unit: mm
+    span:
+      value: 15.0
+      unit: m
+    tendon_length:
+      value: 30.0
+      unit: m
+    loaded_length:
+      value: 15.0
+      unit: m
+    mean_index:
+      value: 0.22
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      tendon_stress:
+        value: 1064.857
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_gain:
+        value: 64.857
+        unit: MPa
+        rel_tol: 1.0e-06
+      steel_index:
+        value: 0.322201608
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_strength:
+        value: 1481.53832
+        unit: kN*m
+        rel_tol: 2.0e-05
+      pressed_depth:
+        value: 268.991936
+        unit: mm
+        rel_tol: 2.0e-05
+      relative_depth:
+        value: 0.329757875
+        unit: '1'
+        rel_tol: 2.0e-05
+      limit_ratio:
+        value: 0.517647059
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 815.725585
+        unit: mm
+        rel_tol: 1.0e-06
+      least_bar_area:
+        value: 1299.17194
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-7102-B1
+  title: Stress at the design strength
+  kind: boundary
+  source: GB/T 50010-2010 (2024), 10.1.14 and 10.1.15; the bending strength from 400000 strips. f_py is the cap.
+  inputs:
+    concrete: C50
+    steel: HRB400
+    member: beam
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 1200.0
+      unit: mm
+    tendon_area:
+      value: 560.0
+      unit: mm**2
+    tendon_edge:
+      value: 100.0
+      unit: mm
+    design_strength:
+      value: 1320.0
+      unit: MPa
+    effective_stress:
+      value: 1200.0
+      unit: MPa
+    bar_area:
+      value: 1520.0
+      unit: mm**2
+    bar_edge:
+      value: 45.0
+      unit: mm
+    span:
+      value: 10.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      tendon_stress:
+        value: 1320.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_gain:
+        value: 221.795561
+        unit: MPa
+        rel_tol: 1.0e-06
+      steel_index:
+        value: 0.119952774
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_strength:
+        value: 1355.5912
+        unit: kN*m
+        rel_tol: 2.0e-05
+      pressed_depth:
+        value: 139.220779
+        unit: mm
+        rel_tol: 2.0e-05
+      relative_depth:
+        value: 0.123928551
+        unit: '1'
+        rel_tol: 2.0e-05
+      limit_ratio:
+        value: 0.517647059
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 1123.39552
+        unit: mm
+        rel_tol: 1.0e-06
+      least_bar_area:
+        value: 1440.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-7102-B2
+  title: Gain of at least 50 MPa
+  kind: boundary
+  source: GB/T 50010-2010 (2024), 10.1.14 and 10.1.15; the bending strength from 400000 strips.
+  inputs:
+    concrete: C40
+    steel: HRB400
+    member: slab
+    width:
+      value: 1000.0
+      unit: mm
+    height:
+      value: 180.0
+      unit: mm
+    tendon_area:
+      value: 420.0
+      unit: mm**2
+    tendon_edge:
+      value: 35.0
+      unit: mm
+    design_strength:
+      value: 1320.0
+      unit: MPa
+    effective_stress:
+      value: 1100.0
+      unit: MPa
+    bar_area:
+      value: 380.0
+      unit: mm**2
+    bar_edge:
+      value: 28.0
+      unit: mm
+    span:
+      value: 7.2
+      unit: m
+    three_spans: 'yes'
+    tendon_length:
+      value: 43.2
+      unit: m
+    loaded_length:
+      value: 7.2
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      tendon_stress:
+        value: 1150.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_gain:
+        value: 50.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      steel_index:
+        value: 0.216212313
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_strength:
+        value: 80.7725651
+        unit: kN*m
+        rel_tol: 2.0e-05
+      pressed_depth:
+        value: 32.4502618
+        unit: mm
+        rel_tol: 2.0e-05
+      relative_depth:
+        value: 0.221435454
+        unit: '1'
+        rel_tol: 2.0e-05
+      limit_ratio:
+        value: 0.517647059
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 146.545015
+        unit: mm
+        rel_tol: 1.0e-06
+      least_bar_area:
+        value: 360.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-7102-B3
+  title: Too few plain bars
+  kind: boundary
+  source: GB/T 50010-2010 (2024), 10.1.14 and 10.1.15; the bending strength from 400000 strips.
+  inputs:
+    concrete: C40
+    steel: HRB400
+    member: beam
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 800.0
+      unit: mm
+    tendon_area:
+      value: 980.0
+      unit: mm**2
+    tendon_edge:
+      value: 90.0
+      unit: mm
+    design_strength:
+      value: 1320.0
+      unit: MPa
+    effective_stress:
+      value: 1050.0
+      unit: MPa
+    bar_area:
+      value: 628.0
+      unit: mm**2
+    bar_edge:
+      value: 40.0
+      unit: mm
+    span:
+      value: 14.0
+      unit: m
+  expect:
+    warnings:
+    - too_few_bars
+    results:
+      tendon_stress:
+        value: 1154.44096
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_gain:
+        value: 104.440959
+        unit: MPa
+        rel_tol: 1.0e-06
+      steel_index:
+        value: 0.308502323
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_strength:
+        value: 814.295898
+        unit: kN*m
+        rel_tol: 2.0e-05
+      pressed_depth:
+        value: 236.899152
+        unit: mm
+        rel_tol: 2.0e-05
+      relative_depth:
+        value: 0.329792686
+        unit: '1'
+        rel_tol: 2.0e-05
+      limit_ratio:
+        value: 0.517647059
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 718.327488
+        unit: mm
+        rel_tol: 1.0e-06
+      least_bar_area:
+        value: 978.630628
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-7102-B4
+  title: Steel index above 0.4
+  kind: boundary
+  source: GB/T 50010-2010 (2024), 10.1.14 and 10.1.15; the bending strength from 400000 strips.
+  inputs:
+    concrete: C40
+    steel: HRB400
+    member: beam
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 700.0
+      unit: mm
+    tendon_area:
+      value: 1400.0
+      unit: mm**2
+    tendon_edge:
+      value: 80.0
+      unit: mm
+    design_strength:
+      value: 1320.0
+      unit: MPa
+    effective_stress:
+      value: 1050.0
+      unit: MPa
+    bar_area:
+      value: 1256.0
+      unit: mm**2
+    bar_edge:
+      value: 45.0
+      unit: mm
+    span:
+      value: 12.0
+      unit: m
+  expect:
+    warnings:
+    - index_too_large
+    results:
+      tendon_stress:
+        value: 1067.33988
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_gain:
+        value: 17.3398835
+        unit: MPa
+        rel_tol: 1.0e-06
+      steel_index:
+        value: 0.649268705
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_strength:
+        value: 722.817478
+        unit: kN*m
+        rel_tol: 2.0e-05
+      pressed_depth:
+        value: 407.630542
+        unit: mm
+        rel_tol: 2.0e-05
+      relative_depth:
+        value: 0.648958309
+        unit: '1'
+        rel_tol: 2.0e-05
+      limit_ratio:
+        value: 0.517647059
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 628.130553
+        unit: mm
+        rel_tol: 1.0e-06
+      least_bar_area:
+        value: 1309.65652
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: R-7102-R1
+  title: Effective stress above the design strength
+  kind: reject
+  source: The losses are missing.
+  inputs:
+    concrete: C40
+    steel: HRB400
+    member: beam
+    width: &id001
+      value: 300.0
+      unit: mm
+    height: &id002
+      value: 800.0
+      unit: mm
+    tendon_area: &id003
+      value: 980.0
+      unit: mm**2
+    tendon_edge: &id004
+      value: 90.0
+      unit: mm
+    design_strength: &id005
+      value: 1320.0
+      unit: MPa
+    effective_stress:
+      value: 1395.0
+      unit: MPa
+    bar_area: &id006
+      value: 1520.0
+      unit: mm**2
+    bar_edge: &id007
+      value: 45.0
+      unit: mm
+    span: &id008
+      value: 14.0
+      unit: m
+  expect_error: invalid_value
+- id: R-7102-R2
+  title: Loaded length without tendon length
+  kind: reject
+  source: The ratio needs both.
+  inputs:
+    concrete: C40
+    steel: HRB400
+    member: beam
+    width: *id001
+    height: *id002
+    tendon_area: *id003
+    tendon_edge: *id004
+    design_strength: *id005
+    effective_stress: &id009
+      value: 1050.0
+      unit: MPa
+    bar_area: *id006
+    bar_edge: *id007
+    span: *id008
+    loaded_length:
+      value: 14.0
+      unit: m
+  expect_error: missing_input
+- id: R-7102-R3
+  title: No plain bars
+  kind: reject
+  source: An unbonded member needs some.
+  inputs:
+    concrete: C40
+    steel: HRB400
+    member: beam
+    width: *id001
+    height: *id002
+    tendon_area: *id003
+    tendon_edge: *id004
+    design_strength: *id005
+    effective_stress: *id009
+    bar_area:
+      value: 0.0
+      unit: mm**2
+    bar_edge: *id007
+    span: *id008
+  expect_error: out_of_scope

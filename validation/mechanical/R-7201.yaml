@@ -1,0 +1,585 @@
+calculation: mechanical/R-7201
+cases:
+- id: R-7201-V1
+  title: Rectangle with the force at the kern
+  kind: hand_calculation
+  source: '300 by 600 mm: N = 1000 kN at h/6 = 100 mm gives 0 at the top and 2·N/A = 11.111 MPa at the bottom.'
+  inputs:
+    method: post_tensioned
+    section_area:
+      value: 180000.0
+      unit: mm**2
+    inertia:
+      value: 5400000000.0
+      unit: mm**4
+    bottom_distance:
+      value: 300.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    tendon_area:
+      value: 1000.0
+      unit: mm**2
+    tendon_distance:
+      value: 100.0
+      unit: mm
+    control_stress:
+      value: 1200.0
+      unit: MPa
+    loss:
+      value: 200.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      prestressing_force:
+        value: 1000.0
+        unit: kN
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bottom_stress:
+        value: 11.1111111
+        unit: MPa
+        rel_tol: 1.0e-06
+      effective_stress:
+        value: 1000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-7201-V2
+  title: Post-tensioned beam in service with bars
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024), 10.1.6 and 10.1.7, with each force taken alone and the stresses added.
+  inputs:
+    method: post_tensioned
+    section_area:
+      value: 310000.0
+      unit: mm**2
+    inertia:
+      value: 24000000000.0
+      unit: mm**4
+    bottom_distance:
+      value: 520.0
+      unit: mm
+    height:
+      value: 1000.0
+      unit: mm
+    tendon_area:
+      value: 1400.0
+      unit: mm**2
+    tendon_distance:
+      value: 400.0
+      unit: mm
+    control_stress:
+      value: 1395.0
+      unit: MPa
+    loss:
+      value: 300.0
+      unit: MPa
+    bar_area:
+      value: 1256.0
+      unit: mm**2
+    bar_distance:
+      value: 470.0
+      unit: mm
+    creep_loss:
+      value: 120.0
+      unit: MPa
+  expect:
+    warnings:
+    - tension_from_prestress
+    results:
+      prestressing_force:
+        value: 1382.28
+        unit: kN
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 392.367393
+        unit: mm
+        rel_tol: 1.0e-06
+      bottom_stress:
+        value: 16.2101357
+        unit: MPa
+        rel_tol: 1.0e-06
+      top_stress:
+        value: -6.38826426
+        unit: MPa
+        rel_tol: 1.0e-06
+      tendon_level_stress:
+        value: 13.4983277
+        unit: MPa
+        rel_tol: 1.0e-06
+      effective_stress:
+        value: 1095.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      zero_stress:
+        value: 1171.26555
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-7201-V3
+  title: Pretensioned beam with tendons at both faces
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024), 10.1.6 and 10.1.7, with each force taken alone and the stresses added.
+  inputs:
+    method: pretensioned
+    section_area:
+      value: 200000.0
+      unit: mm**2
+    inertia:
+      value: 11000000000.0
+      unit: mm**4
+    bottom_distance:
+      value: 380.0
+      unit: mm
+    height:
+      value: 800.0
+      unit: mm
+    tendon_area:
+      value: 980.0
+      unit: mm**2
+    tendon_distance:
+      value: 300.0
+      unit: mm
+    control_stress:
+      value: 1300.0
+      unit: MPa
+    loss:
+      value: 120.0
+      unit: MPa
+    modulus_ratio:
+      value: 6.0
+      unit: '1'
+    top_tendon_area:
+      value: 280.0
+      unit: mm**2
+    top_tendon_distance:
+      value: 370.0
+      unit: mm
+    top_control_stress:
+      value: 1200.0
+      unit: MPa
+    top_loss:
+      value: 90.0
+      unit: MPa
+  expect:
+    warnings:
+    - tension_from_prestress
+    results:
+      prestressing_force:
+        value: 1467.2
+        unit: kN
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 158.072519
+        unit: mm
+        rel_tol: 1.0e-06
+      bottom_stress:
+        value: 15.34792
+        unit: MPa
+        rel_tol: 1.0e-06
+      top_stress:
+        value: -1.51928
+        unit: MPa
+        rel_tol: 1.0e-06
+      tendon_level_stress:
+        value: 13.6612
+        unit: MPa
+        rel_tol: 1.0e-06
+      effective_stress:
+        value: 1098.0328
+        unit: MPa
+        rel_tol: 1.0e-06
+      zero_stress:
+        value: 1180.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      top_level_stress:
+        value: -0.46508
+        unit: MPa
+        rel_tol: 1.0e-06
+      top_effective_stress:
+        value: 1112.79048
+        unit: MPa
+        rel_tol: 1.0e-06
+      top_zero_stress:
+        value: 1110.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-7201-V4
+  title: All four layers of steel
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024), 10.1.6 and 10.1.7, with each force taken alone and the stresses added.
+  inputs:
+    method: pretensioned
+    section_area:
+      value: 200000.0
+      unit: mm**2
+    inertia:
+      value: 11000000000.0
+      unit: mm**4
+    bottom_distance:
+      value: 380.0
+      unit: mm
+    height:
+      value: 800.0
+      unit: mm
+    tendon_area:
+      value: 980.0
+      unit: mm**2
+    tendon_distance:
+      value: 200.0
+      unit: mm
+    control_stress:
+      value: 1300.0
+      unit: MPa
+    loss:
+      value: 220.0
+      unit: MPa
+    top_tendon_area:
+      value: 280.0
+      unit: mm**2
+    top_tendon_distance:
+      value: 370.0
+      unit: mm
+    top_loss:
+      value: 190.0
+      unit: MPa
+    bar_area:
+      value: 600.0
+      unit: mm**2
+    bar_distance:
+      value: 340.0
+      unit: mm
+    creep_loss:
+      value: 95.0
+      unit: MPa
+    top_bar_area:
+      value: 400.0
+      unit: mm**2
+    top_bar_distance:
+      value: 380.0
+      unit: mm
+    top_creep_loss:
+      value: 60.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      prestressing_force:
+        value: 1288.2
+        unit: kN
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 67.0889613
+        unit: mm
+        rel_tol: 1.0e-06
+      bottom_stress:
+        value: 9.42655636
+        unit: MPa
+        rel_tol: 1.0e-06
+      top_stress:
+        value: 3.14117455
+        unit: MPa
+        rel_tol: 1.0e-06
+      tendon_level_stress:
+        value: 8.01234545
+        unit: MPa
+        rel_tol: 1.0e-06
+      effective_stress:
+        value: 1034.73025
+        unit: MPa
+        rel_tol: 1.0e-06
+      zero_stress:
+        value: 1080.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      top_level_stress:
+        value: 3.53401091
+        unit: MPa
+        rel_tol: 1.0e-06
+      top_effective_stress:
+        value: 1090.03284
+        unit: MPa
+        rel_tol: 1.0e-06
+      top_zero_stress:
+        value: 1110.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-7201-V5
+  title: Continuous beam with a secondary moment
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024), 10.1.6 and 10.1.7, with each force taken alone and the stresses added.
+  inputs:
+    method: post_tensioned
+    section_area:
+      value: 310000.0
+      unit: mm**2
+    inertia:
+      value: 24000000000.0
+      unit: mm**4
+    bottom_distance:
+      value: 520.0
+      unit: mm
+    height:
+      value: 1000.0
+      unit: mm
+    tendon_area:
+      value: 1400.0
+      unit: mm**2
+    tendon_distance:
+      value: 300.0
+      unit: mm
+    control_stress:
+      value: 1395.0
+      unit: MPa
+    loss:
+      value: 300.0
+      unit: MPa
+    secondary_moment:
+      value: 120.0
+      unit: kN*m
+  expect:
+    warnings:
+    - tension_from_prestress
+    results:
+      prestressing_force:
+        value: 1533.0
+        unit: kN
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bottom_stress:
+        value: 12.3096613
+        unit: MPa
+        rel_tol: 1.0e-06
+      top_stress:
+        value: -1.85283871
+        unit: MPa
+        rel_tol: 1.0e-06
+      tendon_level_stress:
+        value: 9.19391129
+        unit: MPa
+        rel_tol: 1.0e-06
+      effective_stress:
+        value: 1095.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      zero_stress:
+        value: 1146.9456
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-7201-B1
+  title: Tendon at the centroid
+  kind: boundary
+  source: GB/T 50010-2010 (2024), 10.1.6 and 10.1.7, with each force taken alone and the stresses added. The stress is even.
+  inputs:
+    method: post_tensioned
+    section_area:
+      value: 180000.0
+      unit: mm**2
+    inertia:
+      value: 5400000000.0
+      unit: mm**4
+    bottom_distance:
+      value: 300.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    tendon_area:
+      value: 1000.0
+      unit: mm**2
+    tendon_distance:
+      value: 0.0
+      unit: mm
+    control_stress:
+      value: 1200.0
+      unit: MPa
+    loss:
+      value: 200.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      prestressing_force:
+        value: 1000.0
+        unit: kN
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      bottom_stress:
+        value: 5.55555556
+        unit: MPa
+        rel_tol: 1.0e-06
+      top_stress:
+        value: 5.55555556
+        unit: MPa
+        rel_tol: 1.0e-06
+      tendon_level_stress:
+        value: 5.55555556
+        unit: MPa
+        rel_tol: 1.0e-06
+      effective_stress:
+        value: 1000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      zero_stress:
+        value: 1031.38889
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-7201-B2
+  title: Tension at the top edge
+  kind: boundary
+  source: GB/T 50010-2010 (2024), 10.1.6 and 10.1.7, with each force taken alone and the stresses added.
+  inputs:
+    method: post_tensioned
+    section_area:
+      value: 180000.0
+      unit: mm**2
+    inertia:
+      value: 5400000000.0
+      unit: mm**4
+    bottom_distance:
+      value: 300.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    tendon_area:
+      value: 1000.0
+      unit: mm**2
+    tendon_distance:
+      value: 240.0
+      unit: mm
+    control_stress:
+      value: 1200.0
+      unit: MPa
+    loss:
+      value: 200.0
+      unit: MPa
+  expect:
+    warnings:
+    - tension_from_prestress
+    results:
+      prestressing_force:
+        value: 1000.0
+        unit: kN
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 240.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bottom_stress:
+        value: 18.8888889
+        unit: MPa
+        rel_tol: 1.0e-06
+      top_stress:
+        value: -7.77777778
+        unit: MPa
+        rel_tol: 1.0e-06
+      tendon_level_stress:
+        value: 16.2222222
+        unit: MPa
+        rel_tol: 1.0e-06
+      effective_stress:
+        value: 1000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      zero_stress:
+        value: 1091.65556
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-7201-R1
+  title: Bars without their place
+  kind: reject
+  source: The moment of their force needs it.
+  inputs:
+    method: pretensioned
+    section_area: &id001
+      value: 200000.0
+      unit: mm**2
+    inertia: &id002
+      value: 11000000000.0
+      unit: mm**4
+    bottom_distance: &id003
+      value: 380.0
+      unit: mm
+    height: &id004
+      value: 800.0
+      unit: mm
+    tendon_area: &id005
+      value: 980.0
+      unit: mm**2
+    tendon_distance: &id008
+      value: 300.0
+      unit: mm
+    control_stress: &id006
+      value: 1300.0
+      unit: MPa
+    loss: &id007
+      value: 120.0
+      unit: MPa
+    bar_area:
+      value: 500.0
+      unit: mm**2
+  expect_error: missing_input
+- id: R-7201-R2
+  title: Tendon outside the section
+  kind: reject
+  source: y_p is at most y_b.
+  inputs:
+    method: pretensioned
+    section_area: *id001
+    inertia: *id002
+    bottom_distance: *id003
+    height: *id004
+    tendon_area: *id005
+    tendon_distance:
+      value: 400.0
+      unit: mm
+    control_stress: *id006
+    loss: *id007
+  expect_error: invalid_value
+- id: R-7201-R3
+  title: Secondary moment of a pretensioned member
+  kind: reject
+  source: It has none.
+  inputs:
+    method: pretensioned
+    section_area: *id001
+    inertia: *id002
+    bottom_distance: *id003
+    height: *id004
+    tendon_area: *id005
+    tendon_distance: *id008
+    control_stress: *id006
+    loss: *id007
+    secondary_moment:
+      value: 50.0
+      unit: kN*m
+  expect_error: invalid_value
+- id: R-7201-R4
+  title: Loss above the control stress
+  kind: reject
+  source: Nothing is left.
+  inputs:
+    method: pretensioned
+    section_area: *id001
+    inertia: *id002
+    bottom_distance: *id003
+    height: *id004
+    tendon_area: *id005
+    tendon_distance: *id008
+    control_stress: *id006
+    loss:
+      value: 1400.0
+      unit: MPa
+  expect_error: invalid_value

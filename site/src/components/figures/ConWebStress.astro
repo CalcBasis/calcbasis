@@ -1,0 +1,14 @@
+---
+/** Web of a prestressed beam with the stresses at one point. Slots: V, Mk, sx, tau, sy, th. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="A small square in the web is pressed along the beam and sheared. A crack would run at a flat angle.">
+  <Defs />
+  <path d="M20 60 H210 V82 H20 Z M20 82 H210 V150 H20 Z M20 150 H210 V180 H20 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M20 166 H210" stroke="#2f6f8f" stroke-width="4" fill="none" /><path d="M80 144 L150 92" stroke="#b93a0a" stroke-width="3" /><rect x="104" y="106" width="22" height="22" fill="none" stroke="#14232b" stroke-width="2" /><path d="M14 186 h28 l-14 -16 Z" fill="#8fa0a8" /><line x1="28" y1="228" x2="28" y2="192" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <rect x="290" y="80" width="80" height="80" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><line x1="246" y1="120" x2="286" y2="120" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="414" y1="120" x2="374" y2="120" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="330" y1="44" x2="330" y2="76" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="330" y1="196" x2="330" y2="164" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="296" y1="70" x2="362" y2="70" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="364" y1="170" x2="298" y2="170" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="280" y1="156" x2="280" y2="90" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="380" y1="84" x2="380" y2="150" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><path d="M296 146 L364 94" stroke="#b93a0a" stroke-width="3" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M127 106 L286 82 M127 128 L286 158" stroke-dasharray="6 4" /></g>
+  <g class="sym"><Sym s={l.V} x={38} y={222} /><Sym s={l.sx} x={248} y={110} /><Sym s={l.sy} x={338} y={44} /><Sym s={l.tau} x={384} y={170} /><Sym s={l.Mk} x={214} y={60} /><Sym s={l.th} x={310} y={136} /></g>
+</svg>

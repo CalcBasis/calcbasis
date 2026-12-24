@@ -1,0 +1,453 @@
+calculation: mechanical/R-4704
+cases:
+- id: R-4704-V1
+  title: Corner column
+  kind: hand_calculation
+  source: IS 456:2000, 39.6.
+  inputs:
+    axial_force:
+      value: 1200.0
+      unit: kN
+    moment_x:
+      value: 110.0
+      unit: kN*m
+    moment_y:
+      value: 70.0
+      unit: kN*m
+    strength_x:
+      value: 260.0
+      unit: kN*m
+    strength_y:
+      value: 190.0
+      unit: kN*m
+    gross_area:
+      value: 200000.0
+      unit: mm**2
+    steel_area:
+      value: 3000.0
+      unit: mm**2
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+    length:
+      value: 3.5
+      unit: m
+    height:
+      value: 500.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      contour:
+        value: 0.643947202
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 69.7811603
+        unit: percent
+        rel_tol: 1.0e-06
+      exponent:
+        value: 1.22326585
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_strength:
+        value: 3593.25
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_ratio:
+        value: 0.333959507
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_x:
+        value: 0.423076923
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_y:
+        value: 0.368421053
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_moment_x:
+        value: 28.4
+        unit: kN*m
+        rel_tol: 1.0e-06
+      least_moment_y:
+        value: 24.4
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-4704-V2
+  title: High axial force
+  kind: hand_calculation
+  source: IS 456:2000, 39.6.
+  inputs:
+    axial_force:
+      value: 3000.0
+      unit: kN
+    moment_x:
+      value: 60.0
+      unit: kN*m
+    moment_y:
+      value: 50.0
+      unit: kN*m
+    strength_x:
+      value: 150.0
+      unit: kN*m
+    strength_y:
+      value: 130.0
+      unit: kN*m
+    gross_area:
+      value: 240000.0
+      unit: mm**2
+    steel_area:
+      value: 4000.0
+      unit: mm**2
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      contour:
+        value: 0.39501833
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 58.5227891
+        unit: percent
+        rel_tol: 1.0e-06
+      exponent:
+        value: 1.73367478
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_strength:
+        value: 4686.0
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_ratio:
+        value: 0.640204866
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_x:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_y:
+        value: 0.384615385
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-4704-P1
+  title: Example 8 of SP 16
+  kind: published
+  source: 'SP 16:1980, Example 8: P_uz = 2496 kN, 120/185 and 90/119.5 for the final steel of 30.5 cm²; exponent from P_u/P_uz of about 0.64.'
+  inputs:
+    axial_force:
+      value: 1600.0
+      unit: kN
+    moment_x:
+      value: 120.0
+      unit: kN*m
+    moment_y:
+      value: 90.0
+      unit: kN*m
+    strength_x:
+      value: 194.4
+      unit: kN*m
+    strength_y:
+      value: 119.52
+      unit: kN*m
+    gross_area:
+      value: 240000.0
+      unit: mm**2
+    steel_area:
+      value: 2880.0
+      unit: mm**2
+    concrete_strength:
+      value: 15.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+  expect:
+    warnings:
+    - too_weak
+    results:
+      axial_strength:
+        value: 2496.0
+        unit: kN
+        rel_tol: 0.005
+      ratio_x:
+        value: 0.617
+        unit: '1'
+        rel_tol: 0.001
+      axial_ratio:
+        value: 0.64
+        unit: '1'
+        rel_tol: 0.01
+- id: R-4704-B1
+  title: Exponent of 1
+  kind: boundary
+  source: IS 456:2000, 39.6. P_u is 0.2 of P_uz.
+  inputs:
+    axial_force:
+      value: 718.65
+      unit: kN
+    moment_x:
+      value: 60.0
+      unit: kN*m
+    moment_y:
+      value: 60.0
+      unit: kN*m
+    strength_x:
+      value: 200.0
+      unit: kN*m
+    strength_y:
+      value: 150.0
+      unit: kN*m
+    gross_area:
+      value: 200000.0
+      unit: mm**2
+    steel_area:
+      value: 3000.0
+      unit: mm**2
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      contour:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 70.0
+        unit: percent
+        rel_tol: 1.0e-06
+      exponent:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_strength:
+        value: 3593.25
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_ratio:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_x:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_y:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-4704-B2
+  title: Exponent of 2
+  kind: boundary
+  source: IS 456:2000, 39.6. P_u is 0.8 of P_uz.
+  inputs:
+    axial_force:
+      value: 2874.6
+      unit: kN
+    moment_x:
+      value: 60.0
+      unit: kN*m
+    moment_y:
+      value: 64.0
+      unit: kN*m
+    strength_x:
+      value: 100.0
+      unit: kN*m
+    strength_y:
+      value: 100.0
+      unit: kN*m
+    gross_area:
+      value: 200000.0
+      unit: mm**2
+    steel_area:
+      value: 3000.0
+      unit: mm**2
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      contour:
+        value: 0.7696
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 87.7268488
+        unit: percent
+        rel_tol: 1.0e-06
+      exponent:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_strength:
+        value: 3593.25
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_ratio:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_x:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_y:
+        value: 0.64
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-4704-B3
+  title: Both moments below the least eccentricity
+  kind: boundary
+  source: IS 456:2000, 39.6.
+  inputs:
+    axial_force:
+      value: 1200.0
+      unit: kN
+    moment_x:
+      value: 5.0
+      unit: kN*m
+    moment_y:
+      value: 5.0
+      unit: kN*m
+    strength_x:
+      value: 260.0
+      unit: kN*m
+    strength_y:
+      value: 190.0
+      unit: kN*m
+    gross_area:
+      value: 200000.0
+      unit: mm**2
+    steel_area:
+      value: 3000.0
+      unit: mm**2
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+    length:
+      value: 3.5
+      unit: m
+    height:
+      value: 500.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+  expect:
+    warnings:
+    - least_eccentricity_governs
+    results:
+      contour:
+        value: 0.0196409054
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 4.0242708
+        unit: percent
+        rel_tol: 1.0e-06
+      exponent:
+        value: 1.22326585
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_strength:
+        value: 3593.25
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_ratio:
+        value: 0.333959507
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_x:
+        value: 0.0192307692
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_y:
+        value: 0.0263157895
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_moment_x:
+        value: 28.4
+        unit: kN*m
+        rel_tol: 1.0e-06
+      least_moment_y:
+        value: 24.4
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-4704-R1
+  title: Axial force too high
+  kind: reject
+  source: P_uz is 3593 kN.
+  inputs:
+    axial_force:
+      value: 3700.0
+      unit: kN
+    moment_x: &id001
+      value: 110.0
+      unit: kN*m
+    moment_y: &id002
+      value: 70.0
+      unit: kN*m
+    strength_x: &id003
+      value: 260.0
+      unit: kN*m
+    strength_y: &id004
+      value: 190.0
+      unit: kN*m
+    gross_area: &id005
+      value: 200000.0
+      unit: mm**2
+    steel_area: &id006
+      value: 3000.0
+      unit: mm**2
+    concrete_strength: &id007
+      value: 30.0
+      unit: MPa
+    yield_strength: &id008
+      value: 415.0
+      unit: MPa
+  expect_error: out_of_scope
+- id: R-4704-R2
+  title: Length without the sizes
+  kind: reject
+  source: The least eccentricity needs all three.
+  inputs:
+    axial_force:
+      value: 1200.0
+      unit: kN
+    moment_x: *id001
+    moment_y: *id002
+    strength_x: *id003
+    strength_y: *id004
+    gross_area: *id005
+    steel_area: *id006
+    concrete_strength: *id007
+    yield_strength: *id008
+    length:
+      value: 3.5
+      unit: m
+  expect_error: missing_input

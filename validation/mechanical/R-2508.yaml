@@ -1,0 +1,356 @@
+calculation: mechanical/R-2508
+cases:
+- id: R-2508-V1
+  title: Secondary beam on a main beam
+  kind: hand_calculation
+  source: EN 1992-1-1, 9.2.5 and Figure 9.7, by hand.
+  inputs:
+    force:
+      value: 250.0
+      unit: kN
+    main_height:
+      value: 700.0
+      unit: mm
+    main_width:
+      value: 300.0
+      unit: mm
+    cross_height:
+      value: 500.0
+      unit: mm
+    cross_width:
+      value: 250.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      needed_area:
+        value: 575.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      link_count:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      count_area:
+        value: 628.318531
+        unit: mm**2
+        rel_tol: 1.0e-06
+      main_zone:
+        value: 700.0
+        unit: mm
+        rel_tol: 1.0e-06
+      main_reach:
+        value: 225.0
+        unit: mm
+        rel_tol: 1.0e-06
+      cross_reach:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2508-V2
+  title: Four legs, 12 mm, area given
+  kind: hand_calculation
+  source: EN 1992-1-1, 9.2.5 and Figure 9.7, by hand.
+  inputs:
+    force:
+      value: 620.0
+      unit: kN
+    main_height:
+      value: 900.0
+      unit: mm
+    main_width:
+      value: 400.0
+      unit: mm
+    cross_height:
+      value: 600.0
+      unit: mm
+    cross_width:
+      value: 300.0
+      unit: mm
+    link_diameter:
+      value: 12.0
+      unit: mm
+    legs:
+      value: 4.0
+      unit: '1'
+    link_area:
+      value: 1810.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      needed_area:
+        value: 1426.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      link_count:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      count_area:
+        value: 1809.55737
+        unit: mm**2
+        rel_tol: 1.0e-06
+      main_zone:
+        value: 900.0
+        unit: mm
+        rel_tol: 1.0e-06
+      main_reach:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      cross_reach:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 78.7845304
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2508-V3
+  title: Weaker links
+  kind: hand_calculation
+  source: EN 1992-1-1, 9.2.5 and Figure 9.7, by hand.
+  inputs:
+    force:
+      value: 180.0
+      unit: kN
+    main_height:
+      value: 600.0
+      unit: mm
+    main_width:
+      value: 300.0
+      unit: mm
+    cross_height:
+      value: 600.0
+      unit: mm
+    cross_width:
+      value: 250.0
+      unit: mm
+    link_strength:
+      value: 420.0
+      unit: MPa
+    link_diameter:
+      value: 8.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      needed_area:
+        value: 492.857143
+        unit: mm**2
+        rel_tol: 1.0e-06
+      link_count:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      count_area:
+        value: 502.654825
+        unit: mm**2
+        rel_tol: 1.0e-06
+      main_zone:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      main_reach:
+        value: 175.0
+        unit: mm
+        rel_tol: 1.0e-06
+      cross_reach:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2508-B1
+  title: 'Wide carried beam: h/2 from the axis decides'
+  kind: boundary
+  source: EN 1992-1-1, 9.2.5 and Figure 9.7, by hand.
+  inputs:
+    force:
+      value: 300.0
+      unit: kN
+    main_height:
+      value: 600.0
+      unit: mm
+    main_width:
+      value: 300.0
+      unit: mm
+    cross_height:
+      value: 450.0
+      unit: mm
+    cross_width:
+      value: 500.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      needed_area:
+        value: 690.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      link_count:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      count_area:
+        value: 785.398163
+        unit: mm**2
+        rel_tol: 1.0e-06
+      main_zone:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      main_reach:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+      cross_reach:
+        value: 75.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2508-B2
+  title: Main beam wider than the carried beam is high
+  kind: boundary
+  source: EN 1992-1-1, 9.2.5 and Figure 9.7, by hand.
+  inputs:
+    force:
+      value: 150.0
+      unit: kN
+    main_height:
+      value: 500.0
+      unit: mm
+    main_width:
+      value: 600.0
+      unit: mm
+    cross_height:
+      value: 400.0
+      unit: mm
+    cross_width:
+      value: 250.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      needed_area:
+        value: 345.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      link_count:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      count_area:
+        value: 471.238898
+        unit: mm**2
+        rel_tol: 1.0e-06
+      main_zone:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      main_reach:
+        value: 125.0
+        unit: mm
+        rel_tol: 1.0e-06
+      cross_reach:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: R-2508-B3
+  title: Given links too weak
+  kind: boundary
+  source: EN 1992-1-1, 9.2.5 and Figure 9.7, by hand.
+  inputs:
+    force:
+      value: 400.0
+      unit: kN
+    main_height:
+      value: 700.0
+      unit: mm
+    main_width:
+      value: 300.0
+      unit: mm
+    cross_height:
+      value: 500.0
+      unit: mm
+    cross_width:
+      value: 250.0
+      unit: mm
+    link_area:
+      value: 628.0
+      unit: mm**2
+  expect:
+    warnings:
+    - links_too_weak
+    results:
+      needed_area:
+        value: 920.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      link_count:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      count_area:
+        value: 942.477796
+        unit: mm**2
+        rel_tol: 1.0e-06
+      main_zone:
+        value: 700.0
+        unit: mm
+        rel_tol: 1.0e-06
+      main_reach:
+        value: 225.0
+        unit: mm
+        rel_tol: 1.0e-06
+      cross_reach:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 146.496815
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2508-R1
+  title: Carried beam deeper
+  kind: reject
+  source: The rule is for h_1 not below h_2.
+  inputs:
+    force:
+      value: 250.0
+      unit: kN
+    main_height:
+      value: 500.0
+      unit: mm
+    main_width:
+      value: 300.0
+      unit: mm
+    cross_height:
+      value: 600.0
+      unit: mm
+    cross_width:
+      value: 250.0
+      unit: mm
+  expect_error: out_of_scope
+- id: R-2508-R2
+  title: Half a leg
+  kind: reject
+  source: Legs are whole numbers.
+  inputs:
+    force:
+      value: 250.0
+      unit: kN
+    main_height:
+      value: 700.0
+      unit: mm
+    main_width:
+      value: 300.0
+      unit: mm
+    cross_height:
+      value: 500.0
+      unit: mm
+    cross_width:
+      value: 250.0
+      unit: mm
+    legs:
+      value: 2.5
+      unit: '1'
+  expect_error: out_of_scope

@@ -1,0 +1,378 @@
+calculation: mechanical/R-2905
+cases:
+- id: R-2905-V1
+  title: One crane on a 6 m girder
+  kind: hand_calculation
+  source: Wheels moved along the girder step by step, influence lines. GB/T 50010-2010 (2024), 6.4.12; statics
+  inputs:
+    span:
+      value: 6.0
+      unit: m
+    wheel_load:
+      value: 115.0
+      unit: kN
+    wheel_base:
+      value: 4.4
+      unit: m
+    side_load:
+      value: 4.0
+      unit: kN
+    dead_load:
+      value: 10.0
+      unit: kN/m
+    cranes: one
+  expect:
+    no_warnings: true
+    results:
+      wheel_design_load:
+        value: 181.125
+        unit: kN
+        rel_tol: 1.0e-06
+      moment:
+        value: 330.1875
+        unit: kN*m
+        rel_tol: 1.0e-06
+      crane_moment:
+        value: 271.6875
+        unit: kN*m
+        rel_tol: 1.0e-06
+      wheel_sum:
+        value: 1.26666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear:
+        value: 268.425
+        unit: kN
+        rel_tol: 1.0e-06
+      side_moment:
+        value: 9.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      side_shear:
+        value: 7.6
+        unit: kN
+        rel_tol: 1.0e-06
+      torsion:
+        value: 4.5885
+        unit: kN*m
+        rel_tol: 1.0e-06
+      ground_load:
+        value: 145.666667
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-2905-V2
+  title: Two cranes on a 6 m girder
+  kind: hand_calculation
+  source: Wheels moved along the girder step by step, influence lines. GB/T 50010-2010 (2024), 6.4.12; statics
+  inputs:
+    span:
+      value: 6.0
+      unit: m
+    wheel_load:
+      value: 115.0
+      unit: kN
+    wheel_base:
+      value: 4.4
+      unit: m
+    side_load:
+      value: 4.0
+      unit: kN
+    dead_load:
+      value: 10.0
+      unit: kN/m
+    cranes: two
+    crane_gap:
+      value: 1.2
+      unit: m
+    rail_height:
+      value: 900.0
+      unit: mm
+    crane_factor:
+      value: 0.9
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      wheel_design_load:
+        value: 163.0125
+        unit: kN
+        rel_tol: 1.0e-06
+      moment:
+        value: 454.097878
+        unit: kN*m
+        rel_tol: 1.0e-06
+      crane_moment:
+        value: 396.06455
+        unit: kN*m
+        rel_tol: 1.0e-06
+      wheel_sum:
+        value: 1.86666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear:
+        value: 343.29
+        unit: kN
+        rel_tol: 1.0e-06
+      side_moment:
+        value: 13.1201507
+        unit: kN*m
+        rel_tol: 1.0e-06
+      side_shear:
+        value: 10.08
+        unit: kN
+        rel_tol: 1.0e-06
+      torsion:
+        value: 15.1578
+        unit: kN*m
+        rel_tol: 1.0e-06
+      ground_load:
+        value: 193.2
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-2905-V3
+  title: Two cranes on a 12 m girder
+  kind: hand_calculation
+  source: Wheels moved along the girder step by step, influence lines. GB/T 50010-2010 (2024), 6.4.12; statics
+  inputs:
+    span:
+      value: 12.0
+      unit: m
+    wheel_load:
+      value: 210.0
+      unit: kN
+    wheel_base:
+      value: 4.0
+      unit: m
+    side_load:
+      value: 8.0
+      unit: kN
+    dead_load:
+      value: 18.0
+      unit: kN/m
+    cranes: two
+    crane_gap:
+      value: 2.0
+      unit: m
+    rail_height:
+      value: 1100.0
+      unit: mm
+    rail_offset:
+      value: 30.0
+      unit: mm
+    impact_factor:
+      value: 1.1
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      wheel_design_load:
+        value: 346.5
+        unit: kN
+        rel_tol: 1.0e-06
+      moment:
+        value: 2526.41904
+        unit: kN*m
+        rel_tol: 1.0e-06
+      crane_moment:
+        value: 2107.6307
+        unit: kN*m
+        rel_tol: 1.0e-06
+      wheel_sum:
+        value: 2.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear:
+        value: 948.9
+        unit: kN
+        rel_tol: 1.0e-06
+      side_moment:
+        value: 72.9915395
+        unit: kN*m
+        rel_tol: 1.0e-06
+      side_shear:
+        value: 28.0
+        unit: kN
+        rel_tol: 1.0e-06
+      torsion:
+        value: 55.055
+        unit: kN*m
+        rel_tol: 1.0e-06
+      ground_load:
+        value: 490.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-2905-V4
+  title: Characteristic loads for fatigue, one crane
+  kind: hand_calculation
+  source: Wheels moved along the girder step by step, influence lines. GB/T 50010-2010 (2024), 6.4.12; statics
+  inputs:
+    span:
+      value: 9.0
+      unit: m
+    wheel_load:
+      value: 180.0
+      unit: kN
+    wheel_base:
+      value: 3.5
+      unit: m
+    side_load:
+      value: 0.0
+      unit: kN
+    dead_load:
+      value: 14.0
+      unit: kN/m
+    cranes: one
+    live_factor:
+      value: 1.0
+      unit: '1'
+    dead_factor:
+      value: 1.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      wheel_design_load:
+        value: 189.0
+        unit: kN
+        rel_tol: 1.0e-06
+      moment:
+        value: 689.0625
+        unit: kN*m
+        rel_tol: 1.0e-06
+      crane_moment:
+        value: 551.25
+        unit: kN*m
+        rel_tol: 1.0e-06
+      wheel_sum:
+        value: 1.61111111
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear:
+        value: 367.5
+        unit: kN
+        rel_tol: 1.0e-06
+      side_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      side_shear:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      torsion:
+        value: 6.09
+        unit: kN*m
+        rel_tol: 1.0e-06
+      ground_load:
+        value: 290.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-2905-B1
+  title: Girder shorter than the wheel base
+  kind: boundary
+  source: Wheels moved along the girder step by step, influence lines. GB/T 50010-2010 (2024), 6.4.12; statics
+  inputs:
+    span:
+      value: 4.0
+      unit: m
+    wheel_load:
+      value: 80.0
+      unit: kN
+    wheel_base:
+      value: 4.4
+      unit: m
+    side_load:
+      value: 0.0
+      unit: kN
+    dead_load:
+      value: 8.0
+      unit: kN/m
+    cranes: one
+  expect:
+    no_warnings: true
+    results:
+      wheel_design_load:
+        value: 126.0
+        unit: kN
+        rel_tol: 1.0e-06
+      moment:
+        value: 146.8
+        unit: kN*m
+        rel_tol: 1.0e-06
+      crane_moment:
+        value: 126.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      wheel_sum:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear:
+        value: 146.8
+        unit: kN
+        rel_tol: 1.0e-06
+      side_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      side_shear:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      torsion:
+        value: 2.52
+        unit: kN*m
+        rel_tol: 1.0e-06
+      ground_load:
+        value: 80.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-2905-R1
+  title: Two cranes without their distance
+  kind: reject
+  source: It is needed.
+  inputs:
+    span: &id001
+      value: 6.0
+      unit: m
+    wheel_load: &id002
+      value: 115.0
+      unit: kN
+    wheel_base: &id003
+      value: 4.4
+      unit: m
+    side_load: &id004
+      value: 0.0
+      unit: kN
+    dead_load: &id005
+      value: 10.0
+      unit: kN/m
+    cranes: two
+  expect_error: missing_input
+- id: R-2905-R2
+  title: One crane with a distance
+  kind: reject
+  source: There is no second crane.
+  inputs:
+    span: *id001
+    wheel_load: *id002
+    wheel_base: *id003
+    side_load: *id004
+    dead_load: *id005
+    cranes: one
+    crane_gap: &id006
+      value: 1.2
+      unit: m
+  expect_error: invalid_value
+- id: R-2905-R3
+  title: No wheel load
+  kind: reject
+  source: It is needed.
+  inputs:
+    span: *id001
+    wheel_base: *id003
+    side_load: *id004
+    dead_load: *id005
+    cranes: two
+    crane_gap: *id006
+  expect_error: missing_input
