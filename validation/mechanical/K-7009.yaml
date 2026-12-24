@@ -1,0 +1,279 @@
+calculation: mechanical/K-7009
+cases:
+- id: K-7009-V1
+  title: Jib crane outdoors
+  kind: cross_check
+  source: Largest load from a root search on the three moment balances, in the script of this page.
+  inputs:
+    crane_use: general
+    crane_mass:
+      value: 62.0
+      unit: t
+    front_lever:
+      value: 3.2
+      unit: m
+    rear_lever:
+      value: 2.4
+      unit: m
+    load_mass:
+      value: 5.0
+      unit: t
+    load_lever:
+      value: 18.0
+      unit: m
+    motion_moment:
+      value: 90.0
+      unit: kN*m
+    work_wind_moment:
+      value: 75.0
+      unit: kN*m
+    storm_moment:
+      value: 1100.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      front_hold:
+        value: 1945.63936
+        unit: kN*m
+        rel_tol: 1.0e-06
+      rear_hold:
+        value: 1459.22952
+        unit: kN*m
+        rel_tol: 1.0e-06
+      recoil_moment:
+        value: 347.15541
+        unit: kN*m
+        rel_tol: 1.0e-06
+      static_moment:
+        value: 1412.1576
+        unit: kN*m
+        rel_tol: 1.0e-06
+      dynamic_moment:
+        value: 1356.50797
+        unit: kN*m
+        rel_tol: 1.0e-06
+      recoil_ratio:
+        value: 4.20338983
+        unit: '1'
+        rel_tol: 1.0e-06
+      static_ratio:
+        value: 1.37777778
+        unit: '1'
+        rel_tol: 1.0e-06
+      dynamic_ratio:
+        value: 1.43429998
+        unit: '1'
+        rel_tol: 1.0e-06
+      smallest_ratio:
+        value: 1.32657229
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_load:
+        value: 6.88888889
+        unit: t
+        rel_tol: 1.0e-08
+      storm_ratio:
+        value: 1.32657229
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-7009-V2
+  title: Construction crane
+  kind: cross_check
+  source: Largest load from a root search on the three moment balances, in the script of this page.
+  inputs:
+    crane_use: construction
+    crane_mass:
+      value: 40.0
+      unit: t
+    front_lever:
+      value: 2.6
+      unit: m
+    rear_lever:
+      value: 1.4
+      unit: m
+    load_mass:
+      value: 6.0
+      unit: t
+    load_lever:
+      value: 12.0
+      unit: m
+    motion_moment:
+      value: 120.0
+      unit: kN*m
+    work_wind_moment:
+      value: 60.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      front_hold:
+        value: 1019.8916
+        unit: kN*m
+        rel_tol: 1.0e-06
+      rear_hold:
+        value: 549.1724
+        unit: kN*m
+        rel_tol: 1.0e-06
+      recoil_moment:
+        value: 282.43152
+        unit: kN*m
+        rel_tol: 1.0e-06
+      static_moment:
+        value: 988.51032
+        unit: kN*m
+        rel_tol: 1.0e-06
+      dynamic_moment:
+        value: 956.68668
+        unit: kN*m
+        rel_tol: 1.0e-06
+      recoil_ratio:
+        value: 1.94444444
+        unit: '1'
+        rel_tol: 1.0e-06
+      static_ratio:
+        value: 1.03174603
+        unit: '1'
+        rel_tol: 1.0e-06
+      dynamic_ratio:
+        value: 1.06606648
+        unit: '1'
+        rel_tol: 1.0e-06
+      smallest_ratio:
+        value: 1.03174603
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_load:
+        value: 6.19047619
+        unit: t
+        rel_tol: 1.0e-08
+- id: K-7009-V3
+  title: Too much load
+  kind: cross_check
+  source: Largest load from a root search on the three moment balances, in the script of this page.
+  inputs:
+    crane_use: general
+    crane_mass:
+      value: 40.0
+      unit: t
+    front_lever:
+      value: 2.6
+      unit: m
+    rear_lever:
+      value: 1.0
+      unit: m
+    load_mass:
+      value: 8.0
+      unit: t
+    load_lever:
+      value: 12.0
+      unit: m
+    storm_moment:
+      value: 500.0
+      unit: kN*m
+  expect:
+    warnings:
+    - not_stable
+    results:
+      front_hold:
+        value: 1019.8916
+        unit: kN*m
+        rel_tol: 1.0e-06
+      rear_hold:
+        value: 392.266
+        unit: kN*m
+        rel_tol: 1.0e-06
+      recoil_moment:
+        value: 367.160976
+        unit: kN*m
+        rel_tol: 1.0e-06
+      static_moment:
+        value: 1506.30144
+        unit: kN*m
+        rel_tol: 1.0e-06
+      dynamic_moment:
+        value: 1270.94184
+        unit: kN*m
+        rel_tol: 1.0e-06
+      recoil_ratio:
+        value: 1.06837607
+        unit: '1'
+        rel_tol: 1.0e-06
+      static_ratio:
+        value: 0.677083333
+        unit: '1'
+        rel_tol: 1.0e-06
+      dynamic_ratio:
+        value: 0.802469136
+        unit: '1'
+        rel_tol: 1.0e-06
+      smallest_ratio:
+        value: 0.677083333
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_load:
+        value: 5.41666667
+        unit: t
+        rel_tol: 1.0e-08
+      storm_ratio:
+        value: 0.784532
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-7009-B1
+  title: Just stable with overload
+  kind: boundary
+  source: 16 t at 2 m hold 1.6 times 2 t at 10 m.
+  inputs:
+    crane_use: general
+    crane_mass:
+      value: 16.0
+      unit: t
+    front_lever:
+      value: 2.0
+      unit: m
+    rear_lever:
+      value: 2.0
+      unit: m
+    load_mass:
+      value: 2.0
+      unit: t
+    load_lever:
+      value: 10.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      static_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_load:
+        value: 2.0
+        unit: t
+        rel_tol: 1.0e-06
+      smallest_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-7009-R1
+  title: Load inside the tipping line
+  kind: reject
+  source: The load must hang outside the tipping line.
+  inputs:
+    crane_use: general
+    crane_mass:
+      value: 16.0
+      unit: t
+    front_lever:
+      value: 2.0
+      unit: m
+    rear_lever:
+      value: 2.0
+      unit: m
+    load_mass:
+      value: 2.0
+      unit: t
+    load_lever:
+      value: 0.0
+      unit: m
+  expect_error: out_of_scope

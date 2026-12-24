@@ -1,0 +1,130 @@
+calculation: mechanical/Q-2011
+cases:
+- id: Q-2011-V1
+  title: Brine instead of water
+  kind: hand_calculation
+  source: Pressure and power rise by a quarter.
+  inputs:
+    flow: 120 m**3/h
+    head: 35 m
+    efficiency: 0.76
+    design_density: 1000 kg/m**3
+    density: 1250 kg/m**3
+    suction_pressure: 20 kPa
+    motor_rating: 18.5 kW
+  expect:
+    warnings:
+    - motor_overloaded
+    results:
+      design_pressure_rise:
+        value: 343.23275
+        unit: kPa
+        rel_tol: 1.0e-06
+      pressure_rise:
+        value: 429.040937
+        unit: kPa
+        rel_tol: 1.0e-06
+      discharge_pressure:
+        value: 449.040937
+        unit: kPa
+        rel_tol: 1.0e-06
+      design_shaft_power:
+        value: 15.054068
+        unit: kW
+        rel_tol: 1.0e-06
+      shaft_power:
+        value: 18.817585
+        unit: kW
+        rel_tol: 1.0e-06
+      mass_flow:
+        value: 150000.0
+        unit: kg/hour
+        rel_tol: 1.0e-06
+      head_for_design_pressure:
+        value: 28.0
+        unit: m
+        rel_tol: 1.0e-06
+      speed_ratio_for_design_pressure:
+        value: 0.894427191
+        unit: '1'
+        rel_tol: 1.0e-06
+      motor_load:
+        value: 1.01716676
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_density:
+        value: 1228.90371
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+- id: Q-2011-V2
+  title: Light oil
+  kind: hand_calculation
+  source: At 0.81 of the density the speed must rise to 1/0.9.
+  inputs:
+    flow: 120 m**3/h
+    head: 35 m
+    efficiency: 0.76
+    design_density: 1000 kg/m**3
+    density: 810 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      shaft_power:
+        value: 12.1937951
+        unit: kW
+        rel_tol: 1.0e-06
+      speed_ratio_for_design_pressure:
+        value: 1.11111111
+        unit: '1'
+        rel_tol: 1.0e-06
+      head_for_design_pressure:
+        value: 43.2098765
+        unit: m
+        rel_tol: 1.0e-06
+- id: Q-2011-B1
+  title: Same liquid
+  kind: boundary
+  source: Nothing changes.
+  inputs:
+    flow: 120 m**3/h
+    head: 35 m
+    efficiency: 0.76
+    design_density: 1000 kg/m**3
+    density: 1000 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      speed_ratio_for_design_pressure:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      head_for_design_pressure:
+        value: 35.0
+        unit: m
+        rel_tol: 1.0e-06
+      shaft_power:
+        value: 15.054068
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Q-2011-R1
+  title: No density
+  kind: reject
+  source: The density must be positive.
+  inputs:
+    flow: 120 m**3/h
+    head: 35 m
+    efficiency: 0.76
+    design_density: 1000 kg/m**3
+    density: 0 kg/m**3
+  expect_error: out_of_scope
+- id: Q-2011-R2
+  title: Efficiency above 1
+  kind: reject
+  source: 70 instead of 0.70.
+  inputs:
+    flow: 120 m**3/h
+    head: 35 m
+    efficiency: 70
+    design_density: 1000 kg/m**3
+    density: 1250 kg/m**3
+  expect_error: out_of_scope

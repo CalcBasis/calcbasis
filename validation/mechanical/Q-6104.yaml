@@ -1,0 +1,124 @@
+calculation: mechanical/Q-6104
+cases:
+- id: Q-6104-V1
+  title: Two round sections and a rectangular one
+  kind: cross_check
+  source: Friction factors by root search on the Colebrook equation (scipy brentq).
+  inputs:
+    round_sections: &id001
+    - flow: 6000 m**3/h
+      diameter: 500 mm
+      length: 20 m
+      loss_factor: 1.2
+      equipment_loss: 150 Pa
+    - flow: 3000 m**3/h
+      diameter: 355 mm
+      length: 12 m
+      loss_factor: 0.8
+      equipment_loss: 0 Pa
+    rectangular_sections: &id002
+    - flow: 4500 m**3/h
+      width: 600 mm
+      height: 300 mm
+      length: 15 m
+      loss_factor: 0.6
+      equipment_loss: 40 Pa
+    roughness: 0.15 mm
+    reserve: 0.1
+    branch_loss: 180 Pa
+  expect:
+    no_warnings: true
+    results:
+      total_loss:
+        value: 369.166993
+        unit: Pa
+        rel_tol: 1.0e-06
+      fan_pressure:
+        value: 406.083692
+        unit: Pa
+        rel_tol: 1.0e-06
+      friction_part:
+        value: 75.9054199
+        unit: Pa
+        rel_tol: 1.0e-06
+      fitting_part:
+        value: 103.261573
+        unit: Pa
+        rel_tol: 1.0e-06
+      equipment_part:
+        value: 190.0
+        unit: Pa
+        rel_tol: 1.0e-06
+      largest_velocity:
+        value: 8.48826363
+        unit: m/s
+        rel_tol: 1.0e-06
+      damper_loss:
+        value: 189.166993
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: Q-6104-V2
+  title: One bend at 1 m/s
+  kind: hand_calculation
+  source: 2·0.6 = 1.2 Pa; the other run loses more.
+  inputs:
+    round_sections:
+    - flow: 2827.43338823 m**3/h
+      diameter: 1000 mm
+      length: 0 m
+      loss_factor: 2
+      equipment_loss: 0 Pa
+    roughness: 0.1 mm
+    branch_loss: 2 Pa
+  expect:
+    warnings:
+    - other_run_decides
+    results:
+      total_loss:
+        value: 1.2
+        unit: Pa
+        rel_tol: 1.0e-06
+      friction_part:
+        value: 0.0
+        unit: Pa
+        abs_tol: 1.0e-06
+      damper_loss:
+        value: -0.8
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: Q-6104-B1
+  title: Laminar flow
+  kind: boundary
+  source: 32·μ·v·L/D² = 32·1.81·10⁻⁵·0.2·10/0.01.
+  inputs:
+    round_sections:
+    - flow: 5.65486677646 m**3/h
+      diameter: 100 mm
+      length: 10 m
+      loss_factor: 0
+      equipment_loss: 0 Pa
+    roughness: 0.1 mm
+  expect:
+    warnings:
+    - not_turbulent
+    results:
+      total_loss:
+        value: 0.11584
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: Q-6104-R1
+  title: No section
+  kind: reject
+  source: Both tables are empty.
+  inputs:
+    roughness: 0.1 mm
+  expect_error: missing_input
+- id: Q-6104-R2
+  title: Wall too rough
+  kind: reject
+  source: 30 mm in a duct of 355 mm.
+  inputs:
+    round_sections: *id001
+    rectangular_sections: *id002
+    roughness: 30 mm
+  expect_error: out_of_scope

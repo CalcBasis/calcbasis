@@ -1,0 +1,12 @@
+---
+/** Hoisting coefficient over speed for two crane types. Slots: psi, V, Vm. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 258" role="img" aria-label="Chart of the hoisting coefficient over the speed. The line starts flat, rises, and stays flat from 1 m/s. The line for rigid cranes is twice as steep.">
+  <Defs />
+  <path d="M60 24 V226 H414" fill="none" stroke="#14232b" stroke-width="2" /><path d="M60 172 H140 L300 118 H400" fill="none" stroke="#b93a0a" stroke-width="2.8" /><path d="M60 172 H100 L300 40 H400" fill="none" stroke="#14232b" stroke-width="2.8" />  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M140 176 V226 M300 40 V226" stroke-dasharray="4 4" /></g>  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M60 208 H400" stroke-dasharray="6 4" /></g>
+  <g class="sym"><Sym s={l.psi} x={22} y={40} /><Sym s={l.V} x={402} y={246} /><Sym s={l.Vm} x={130} y={246} /></g><g class="note"><text x="312" y="34" text-anchor="start">rigid</text><text x="312" y="112" text-anchor="start">rope or cylinder</text><text x="284" y="246" text-anchor="start">1 m/s</text><text x="40" y="212" text-anchor="start">1</text></g>
+</svg>

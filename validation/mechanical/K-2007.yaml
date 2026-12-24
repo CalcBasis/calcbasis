@@ -1,0 +1,392 @@
+calculation: mechanical/K-2007
+cases:
+- id: K-2007-V1
+  title: Jib tube in compression with bending
+  kind: cross_check
+  source: Buckling coefficient from a root search on the equation of a bowed strut, comparison stress from principal
+    stresses, in the script of this page.
+  inputs:
+    load_case: with_wind
+    yield_strength:
+      value: 355.0
+      unit: MPa
+    tensile_strength:
+      value: 490.0
+      unit: MPa
+    axial_stress:
+      value: -62.0
+      unit: MPa
+    bending_stress:
+      value: 48.0
+      unit: MPa
+    shear_stress:
+      value: 15.0
+      unit: MPa
+    buckling_length:
+      value: 14.0
+      unit: m
+    gyration_radius:
+      value: 18.0
+      unit: cm
+  expect:
+    no_warnings: true
+    results:
+      design_yield:
+        value: 355.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_stress:
+        value: 266.25
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_shear:
+        value: 153.719509
+        unit: MPa
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 77.7777778
+        unit: '1'
+        rel_tol: 1.0e-06
+      corrected_slenderness:
+        value: 95.5951317
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_factor:
+        value: 1.51221321
+        unit: '1'
+        rel_tol: 1.0e-07
+      permissible_compression:
+        value: 176.066443
+        unit: MPa
+        rel_tol: 1.0e-07
+      comparison_stress:
+        value: 144.118386
+        unit: MPa
+        rel_tol: 1.0e-07
+      utilization:
+        value: 54.1289712
+        unit: percent
+        rel_tol: 1.0e-07
+- id: K-2007-V2
+  title: Open section, high strength steel limited by its tensile strength
+  kind: cross_check
+  source: Buckling coefficient from a root search on the equation of a bowed strut, comparison stress from principal
+    stresses, in the script of this page.
+  inputs:
+    load_case: no_wind
+    yield_strength:
+      value: 690.0
+      unit: MPa
+    tensile_strength:
+      value: 770.0
+      unit: MPa
+    axial_stress:
+      value: -190.0
+      unit: MPa
+    bending_stress:
+      value: 60.0
+      unit: MPa
+    buckling_length:
+      value: 4.2
+      unit: m
+    gyration_radius:
+      value: 5.5
+      unit: cm
+    section: open
+  expect:
+    warnings:
+    - overloaded
+    results:
+      design_yield:
+        value: 641.666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_stress:
+        value: 429.916667
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_shear:
+        value: 248.212503
+        unit: MPa
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 76.3636364
+        unit: '1'
+        rel_tol: 1.0e-06
+      corrected_slenderness:
+        value: 126.184906
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_factor:
+        value: 2.45091567
+        unit: '1'
+        rel_tol: 1.0e-07
+      permissible_compression:
+        value: 175.410632
+        unit: MPa
+        rel_tol: 1.0e-07
+      comparison_stress:
+        value: 525.673978
+        unit: MPa
+        rel_tol: 1.0e-07
+      utilization:
+        value: 122.273459
+        unit: percent
+        rel_tol: 1.0e-07
+- id: K-2007-V3
+  title: Tie in tension with shear
+  kind: cross_check
+  source: Buckling coefficient from a root search on the equation of a bowed strut, comparison stress from principal
+    stresses, in the script of this page.
+  inputs:
+    load_case: exceptional
+    yield_strength:
+      value: 235.0
+      unit: MPa
+    tensile_strength:
+      value: 360.0
+      unit: MPa
+    axial_stress:
+      value: 120.0
+      unit: MPa
+    bending_stress:
+      value: 40.0
+      unit: MPa
+    shear_stress:
+      value: 35.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      design_yield:
+        value: 235.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_stress:
+        value: 211.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_shear:
+        value: 122.109582
+        unit: MPa
+        rel_tol: 1.0e-06
+      comparison_stress:
+        value: 171.099386
+        unit: MPa
+        rel_tol: 1.0e-07
+      utilization:
+        value: 80.898055
+        unit: percent
+        rel_tol: 1.0e-07
+- id: K-2007-P1
+  title: Table value for 50, closed section
+  kind: published
+  source: NR526, chapter 2, section 3, table 2
+  inputs:
+    load_case: no_wind
+    yield_strength:
+      value: 235.0
+      unit: MPa
+    tensile_strength:
+      value: 360.0
+      unit: MPa
+    axial_stress:
+      value: -50.0
+      unit: MPa
+    buckling_length:
+      value: 5.0
+      unit: m
+    gyration_radius:
+      value: 10.0
+      unit: cm
+    section: closed
+  expect:
+    results:
+      corrected_slenderness:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_factor:
+        value: 1.09
+        unit: '1'
+        rel_tol: 0.002
+- id: K-2007-P2
+  title: Table value for 100, closed section
+  kind: published
+  source: NR526, chapter 2, section 3, table 2
+  inputs:
+    load_case: no_wind
+    yield_strength:
+      value: 235.0
+      unit: MPa
+    tensile_strength:
+      value: 360.0
+      unit: MPa
+    axial_stress:
+      value: -50.0
+      unit: MPa
+    buckling_length:
+      value: 10.0
+      unit: m
+    gyration_radius:
+      value: 10.0
+      unit: cm
+    section: closed
+  expect:
+    results:
+      corrected_slenderness:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_factor:
+        value: 1.593
+        unit: '1'
+        rel_tol: 0.002
+- id: K-2007-P3
+  title: Table value for 150, closed section
+  kind: published
+  source: NR526, chapter 2, section 3, table 2
+  inputs:
+    load_case: no_wind
+    yield_strength:
+      value: 235.0
+      unit: MPa
+    tensile_strength:
+      value: 360.0
+      unit: MPa
+    axial_stress:
+      value: -50.0
+      unit: MPa
+    buckling_length:
+      value: 15.0
+      unit: m
+    gyration_radius:
+      value: 10.0
+      unit: cm
+    section: closed
+  expect:
+    results:
+      corrected_slenderness:
+        value: 150.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_factor:
+        value: 2.963
+        unit: '1'
+        rel_tol: 0.002
+- id: K-2007-P4
+  title: Table value for 100, open section
+  kind: published
+  source: NR526, chapter 2, section 3, table 3
+  inputs:
+    load_case: no_wind
+    yield_strength:
+      value: 235.0
+      unit: MPa
+    tensile_strength:
+      value: 360.0
+      unit: MPa
+    axial_stress:
+      value: -50.0
+      unit: MPa
+    buckling_length:
+      value: 10.0
+      unit: m
+    gyration_radius:
+      value: 10.0
+      unit: cm
+    section: open
+  expect:
+    results:
+      corrected_slenderness:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_factor:
+        value: 1.793
+        unit: '1'
+        rel_tol: 0.002
+- id: K-2007-P5
+  title: Table value for 150, open section
+  kind: published
+  source: NR526, chapter 2, section 3, table 3
+  inputs:
+    load_case: no_wind
+    yield_strength:
+      value: 235.0
+      unit: MPa
+    tensile_strength:
+      value: 360.0
+      unit: MPa
+    axial_stress:
+      value: -50.0
+      unit: MPa
+    buckling_length:
+      value: 15.0
+      unit: m
+    gyration_radius:
+      value: 10.0
+      unit: cm
+    section: open
+  expect:
+    results:
+      corrected_slenderness:
+        value: 150.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_factor:
+        value: 3.229
+        unit: '1'
+        rel_tol: 0.002
+- id: K-2007-B1
+  title: Short strut
+  kind: boundary
+  source: Below a corrected slenderness of 20 the coefficient is 1.
+  inputs:
+    load_case: no_wind
+    yield_strength:
+      value: 300.0
+      unit: MPa
+    tensile_strength:
+      value: 360.0
+      unit: MPa
+    axial_stress:
+      value: -201.0
+      unit: MPa
+    buckling_length:
+      value: 1.0
+      unit: m
+    gyration_radius:
+      value: 10.0
+      unit: cm
+  expect:
+    no_warnings: true
+    results:
+      buckling_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      design_yield:
+        value: 300.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-2007-R1
+  title: Compression without buckling length
+  kind: reject
+  source: Compression needs a buckling check.
+  inputs:
+    load_case: no_wind
+    yield_strength:
+      value: 300.0
+      unit: MPa
+    tensile_strength:
+      value: 360.0
+      unit: MPa
+    axial_stress:
+      value: -100.0
+      unit: MPa
+  expect_error: missing_input

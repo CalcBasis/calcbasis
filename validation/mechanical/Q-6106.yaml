@@ -1,0 +1,121 @@
+calculation: mechanical/Q-6106
+cases:
+- id: Q-6106-V1
+  title: Round duct behind a branch
+  kind: cross_check
+  source: Balance of regain and loss solved with scipy brentq, friction factor from the Colebrook equation.
+  inputs:
+    upstream_velocity: 12 m/s
+    flow: 6000 m**3/h
+    length: 8 m
+    regain_factor: 0.75
+    roughness: 0.15 mm
+  expect:
+    no_warnings: true
+    results:
+      velocity:
+        value: 10.1442598
+        unit: m/s
+        rel_tol: 1.0e-06
+      diameter:
+        value: 457.371661
+        unit: mm
+        rel_tol: 1.0e-06
+      static_regain:
+        value: 18.4922967
+        unit: Pa
+        rel_tol: 1.0e-06
+      velocity_pressure:
+        value: 61.7436044
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: Q-6106-V2
+  title: Duct 400 mm high with a bend
+  kind: cross_check
+  source: As before with a loss factor of 0.3.
+  inputs:
+    upstream_velocity: 12 m/s
+    flow: 6000 m**3/h
+    length: 8 m
+    regain_factor: 0.75
+    roughness: 0.15 mm
+    height: 400 mm
+    loss_factor: 0.3
+  expect:
+    no_warnings: true
+    results:
+      velocity:
+        value: 8.86285781
+        unit: m/s
+        rel_tol: 1.0e-06
+      width:
+        value: 470.126765
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Q-6106-B1
+  title: Full regain and no length
+  kind: boundary
+  source: (1 + ζ)·v² = v1² with ζ = 3 gives half the velocity.
+  inputs:
+    upstream_velocity: 12 m/s
+    flow: 6000 m**3/h
+    length: 0 m
+    regain_factor: 1
+    roughness: 0.15 mm
+    loss_factor: 3
+  expect:
+    no_warnings: true
+    results:
+      velocity:
+        value: 6.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      static_regain:
+        value: 64.8
+        unit: Pa
+        rel_tol: 1.0e-06
+      diameter:
+        value: 594.708039
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Q-6106-B2
+  title: Large loss
+  kind: boundary
+  source: ζ = 24 gives a fifth of the velocity.
+  inputs:
+    upstream_velocity: 12 m/s
+    flow: 6000 m**3/h
+    length: 0 m
+    regain_factor: 1
+    roughness: 0.15 mm
+    loss_factor: 24
+  expect:
+    warnings:
+    - large_duct
+    results:
+      velocity:
+        value: 2.4
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: Q-6106-R1
+  title: Regain factor above 1
+  kind: reject
+  source: More than all cannot return.
+  inputs:
+    upstream_velocity: 12 m/s
+    flow: 6000 m**3/h
+    length: 8 m
+    regain_factor: 1.2
+    roughness: 0.15 mm
+  expect_error: out_of_scope
+- id: Q-6106-R2
+  title: No flow behind the branch
+  kind: reject
+  source: The flow must be positive.
+  inputs:
+    upstream_velocity: 12 m/s
+    flow: 0 m**3/h
+    length: 8 m
+    regain_factor: 0.75
+    roughness: 0.15 mm
+  expect_error: out_of_scope

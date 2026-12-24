@@ -1,0 +1,111 @@
+calculation: mechanical/Q-2110
+cases:
+- id: Q-2110-V1
+  title: Carbon dioxide in a solution
+  kind: cross_check
+  source: Moles from Henry's law before and after, their volume from the gas law; pressure by root search (scipy
+    brentq).
+  inputs:
+    source_pressure: 400 kPa
+    inlet_pressure: 420 kPa
+    vapour_pressure: 20 kPa
+    solubility: 0.8
+    temperature: 40 degC
+    allowed_gas_share: 0.03
+    density: 950 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      artificial_vapour_pressure:
+        value: 387.603807
+        unit: kPa
+        rel_tol: 1.0e-06
+      effective_suction_head:
+        value: 3.47736032
+        unit: m
+        rel_tol: 1.0e-06
+      plain_suction_head:
+        value: 42.9354195
+        unit: m
+        rel_tol: 1.0e-06
+      gas_share_at_inlet:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      dissolved_volume:
+        value: 0.917151748
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-2110-V2
+  title: Suction lift from the saturated liquid
+  kind: cross_check
+  source: The pressure falls to 330 kPa on the way.
+  inputs:
+    source_pressure: 400 kPa
+    inlet_pressure: 330 kPa
+    vapour_pressure: 20 kPa
+    solubility: 0.8
+    temperature: 40 degC
+    allowed_gas_share: 0.03
+    density: 950 kg/m**3
+  expect:
+    warnings:
+    - too_much_gas
+    results:
+      gas_share_at_inlet:
+        value: 0.171567385
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_suction_head:
+        value: -6.18310906
+        unit: m
+        rel_tol: 1.0e-06
+- id: Q-2110-B1
+  title: Hardly soluble gas
+  kind: boundary
+  source: 'The limit goes to the vapour pressure: 1/(1 + 0.5/(0.5·10⁻⁹)) of the rest.'
+  inputs:
+    source_pressure: 400 kPa
+    inlet_pressure: 420 kPa
+    vapour_pressure: 20 kPa
+    solubility: 1.0e-09
+    temperature: 0 degC
+    allowed_gas_share: 0.5
+    density: 950 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      artificial_vapour_pressure:
+        value: 20.0000004
+        unit: kPa
+        rel_tol: 1.0e-06
+      effective_suction_head:
+        value: 42.9354195
+        unit: m
+        rel_tol: 1.0e-06
+- id: Q-2110-R1
+  title: Boiling at the inlet
+  kind: reject
+  source: 15 kPa are below the vapour pressure.
+  inputs:
+    source_pressure: 400 kPa
+    inlet_pressure: 15 kPa
+    vapour_pressure: 20 kPa
+    solubility: 0.8
+    temperature: 40 degC
+    allowed_gas_share: 0.03
+    density: 950 kg/m**3
+  expect_error: out_of_scope
+- id: Q-2110-R2
+  title: Gauge pressure for the source
+  kind: reject
+  source: 10 kPa are below the vapour pressure.
+  inputs:
+    source_pressure: 10 kPa
+    inlet_pressure: 420 kPa
+    vapour_pressure: 20 kPa
+    solubility: 0.8
+    temperature: 40 degC
+    allowed_gas_share: 0.03
+    density: 950 kg/m**3
+  expect_error: invalid_value

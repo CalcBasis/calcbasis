@@ -1,0 +1,208 @@
+calculation: mechanical/K-1105
+cases:
+- id: K-1105-V1
+  title: Long travel start with load tests
+  kind: cross_check
+  source: Weighted mean of the two drive forces, table interpolation for the buffer, in the script of this page.
+  inputs:
+    force_after:
+      value: 42.0
+      unit: kN
+    drive_factor:
+      value: 1.5
+      unit: '1'
+    moving_mass:
+      value: 120.0
+      unit: t
+    rated_mass:
+      value: 32.0
+      unit: t
+    hoist_factor:
+      value: 1.35
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      peak_force:
+        value: 63.0
+        unit: kN
+        rel_tol: 1.0e-06
+      force_change:
+        value: 42.0
+        unit: kN
+        rel_tol: 1.0e-06
+      elastic_part:
+        value: 21.0
+        unit: kN
+        rel_tol: 1.0e-06
+      acceleration:
+        value: 0.35
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      test_factor:
+        value: 1.175
+        unit: '1'
+        rel_tol: 1.0e-06
+      dynamic_test_force:
+        value: 405.603044
+        unit: kN
+        rel_tol: 1.0e-06
+      static_test_force:
+        value: 392.266
+        unit: kN
+        rel_tol: 1.0e-06
+      service_force:
+        value: 423.64728
+        unit: kN
+        rel_tol: 1.0e-06
+      test_ratio:
+        value: 0.957407407
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-1105-V2
+  title: Reversing under power, low hoisting factor
+  kind: cross_check
+  source: Weighted mean of the two drive forces, table interpolation for the buffer, in the script of this page.
+  inputs:
+    force_before:
+      value: 30.0
+      unit: kN
+    force_after:
+      value: -55.0
+      unit: kN
+    moving_mass:
+      value: 85.0
+      unit: t
+    rated_mass:
+      value: 10.0
+      unit: t
+    hoist_factor:
+      value: 1.05
+      unit: '1'
+  expect:
+    warnings:
+    - test_governs
+    results:
+      peak_force:
+        value: -140.0
+        unit: kN
+        rel_tol: 1.0e-06
+      force_change:
+        value: -85.0
+        unit: kN
+        rel_tol: 1.0e-06
+      elastic_part:
+        value: -85.0
+        unit: kN
+        rel_tol: 1.0e-06
+      acceleration:
+        value: -1.0
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      test_factor:
+        value: 1.025
+        unit: '1'
+        rel_tol: 1.0e-06
+      dynamic_test_force:
+        value: 110.569979
+        unit: kN
+        rel_tol: 1.0e-06
+      static_test_force:
+        value: 122.583125
+        unit: kN
+        rel_tol: 1.0e-06
+      service_force:
+        value: 102.969825
+        unit: kN
+        rel_tol: 1.0e-06
+      test_ratio:
+        value: 1.19047619
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-1105-V3
+  title: Buffer with a rising curve
+  kind: cross_check
+  source: Weighted mean of the two drive forces, table interpolation for the buffer, in the script of this page.
+  inputs:
+    force_before:
+      value: -12.0
+      unit: kN
+    force_after:
+      value: 0.0
+      unit: kN
+    drive_factor:
+      value: 1.8
+      unit: '1'
+    buffer_force:
+      value: 310.0
+      unit: kN
+    buffer_shape:
+      value: 0.72
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      peak_force:
+        value: 9.6
+        unit: kN
+        rel_tol: 1.0e-06
+      force_change:
+        value: 12.0
+        unit: kN
+        rel_tol: 1.0e-06
+      elastic_part:
+        value: 9.6
+        unit: kN
+        rel_tol: 1.0e-06
+      buffer_factor:
+        value: 1.404
+        unit: '1'
+        rel_tol: 1.0e-06
+      buffer_design_force:
+        value: 435.24
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-1105-B1
+  title: Spring buffer and a smooth drive
+  kind: boundary
+  source: With a factor of 1 there is no elastic part, and a spring has the factor 1.25.
+  inputs:
+    force_after:
+      value: 20.0
+      unit: kN
+    drive_factor:
+      value: 1.0
+      unit: '1'
+    buffer_force:
+      value: 100.0
+      unit: kN
+    buffer_shape:
+      value: 0.5
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      peak_force:
+        value: 20.0
+        unit: kN
+        rel_tol: 1.0e-06
+      elastic_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      buffer_design_force:
+        value: 125.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-1105-R1
+  title: Factor above the range
+  kind: reject
+  source: The standard ends at 2.
+  inputs:
+    force_after:
+      value: 20.0
+      unit: kN
+    drive_factor:
+      value: 2.5
+      unit: '1'
+  expect_error: out_of_scope
