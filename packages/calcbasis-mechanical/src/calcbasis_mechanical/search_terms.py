@@ -1325,6 +1325,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/M-4412": ("gear frequency in a spectrum", "振动频谱 边频"),
     "mechanical/M-4501": ("cone angles bevel", "伞齿轮 锥角"),
     "mechanical/M-4504": ("which way does a bevel pinion push", "弧齿锥齿轮 正反转"),
+    "mechanical/M-4511": ("bevel gear tolerances", "锥齿轮精度公差 锥齿轮齿距偏差 锥齿轮允许齿距偏差"),
     "mechanical/M-4601": ("worm gear centre distance", "蜗轮蜗杆中心距"),
     "mechanical/M-4602": ("load drives the worm backwards", "蜗杆会不会自锁"),
     "mechanical/M-4604": ("worm bends between bearings", "蜗杆太细"),

@@ -1925,6 +1925,7 @@ def test_pack_registers_open_calculations_with_sources():
         "mechanical/M-4501",
         "mechanical/M-4504",
         "mechanical/M-4505",
+        "mechanical/M-4511",
         "mechanical/M-4601",
         "mechanical/M-4602",
         "mechanical/M-4603",

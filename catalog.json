@@ -709,8 +709,8 @@
     }
   },
   "counts": {
-    "available": 2740,
-    "hosted": 468,
+    "available": 2741,
+    "hosted": 470,
     "planned": 0
   },
   "engine_changes": [
@@ -579942,6 +579942,55 @@
       "featured_case": "M-4014-P1"
     },
     {
+      "id": "mechanical/M-4015",
+      "name": "Centre distance and axis parallelism tolerances of spur and helical gears (JGMA 1101, ISO/TR 10064-3)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Permitted deviation of the centre distance of a gear pair by accuracy grade N3 to N12, the recommended one-sided limits, and the permitted deviation of the axes from parallel, in their common plane and out of it, over the bearing distance.",
+      "methods": [
+        "JGMA 1101-01:2000 and JGMA 1102-01:2000 tables, as given by two gear makers"
+      ],
+      "related": [
+        "mechanical/M-4109",
+        "mechanical/M-4104",
+        "mechanical/M-4005",
+        "mechanical/M-4014",
+        "mechanical/M-4107"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "齿轮中心距与轴平行度公差（JGMA 1101、ISO/TR 10064-3）",
+      "keywords": [
+        "gear centre distance tolerance",
+        "center distance tolerance gears",
+        "gearbox housing tolerance",
+        "axis parallelism gears",
+        "shaft parallelism tolerance",
+        "JGMA 1101",
+        "JGMA 1102",
+        "ISO/TR 10064-3",
+        "housing bore position",
+        "gear mounting accuracy",
+        "中心距公差",
+        "中心距极限偏差",
+        "轴线平行度",
+        "齿轮箱孔距公差",
+        "齿轮安装精度"
+      ],
+      "group": "cylindrical-gears",
+      "slug": "m-4015-gear-centre-distance-tolerance",
+      "guidance": "Use this for the drawing of a gear housing: how far the bores for two gear shafts may be off, by the accuracy grade of the gears. It gives the deviation of the centre distance and how far the axes may be from parallel. The backlash that follows from the tolerances is in mechanical/M-4109, the tolerances of the teeth in mechanical/M-4104. It is part of the hosted service.",
+      "updated": "2026-12-24T03:03:50+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/M-4016",
       "name": "Tip shortening of a gear pair to keep the tip clearance",
       "version": "1.0.0",
@@ -583799,6 +583848,54 @@
         {
           "version": "1.0.0",
           "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "id": "mechanical/M-4107",
+      "name": "Tooth contact pattern of cylindrical, bevel and worm gears (JGMA 1002-01)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Least length and height of the contact marking on the tooth flanks for the classes A, B and C, in percent and in mm, and the check of a measured marking.",
+      "methods": [
+        "JGMA 1002-01:2003 table of the tooth contact, as given by two gear makers"
+      ],
+      "related": [
+        "mechanical/M-4015",
+        "mechanical/M-4104",
+        "mechanical/M-4109",
+        "mechanical/M-4017"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "齿面接触斑点要求与检查（圆柱、锥齿轮、蜗轮）",
+      "keywords": [
+        "tooth contact pattern",
+        "tooth bearing",
+        "contact marking",
+        "gear contact check",
+        "blue marking gears",
+        "JGMA 1002-01",
+        "JIS B 1741",
+        "contact percentage face width",
+        "worm wheel contact pattern",
+        "bevel gear contact pattern",
+        "齿面接触斑点",
+        "接触斑点",
+        "涂色检验",
+        "接触率",
+        "锥齿轮接触区"
+      ],
+      "group": "cylindrical-gears",
+      "slug": "m-4107-gear-tooth-contact-pattern",
+      "guidance": "Use this when gears are marked with colour at assembly. It tells how long and how high the marking must be for spur, helical, bevel and worm gears, and checks a measured marking. It is part of the hosted service.",
+      "updated": "2026-12-24T03:03:50+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
           "kind": "added",
           "summary": "First release.",
           "references": []
@@ -595292,6 +595389,277 @@
           "references": []
         }
       ]
+    },
+    {
+      "id": "mechanical/M-4511",
+      "name": "Bevel gear tolerances by accuracy grade: pitch and runout (ISO 17485)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Permitted single pitch deviation, total cumulative pitch deviation and runout of a bevel or hypoid gear for the accuracy grades 2 to 11, from the module and the diameter in the middle of the face.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "mean_normal_module",
+          "description": "Normal module in the middle of the face.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_mn",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "m_{mn}"
+        },
+        {
+          "name": "teeth",
+          "description": "Number of teeth of this gear.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "z"
+        },
+        {
+          "name": "mean_pitch_diameter",
+          "description": "Pitch diameter in the middle of the face.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_m",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_m"
+        },
+        {
+          "name": "accuracy_grade",
+          "description": "Accuracy grade from 2 (finest) to 11.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "B",
+          "unit": "1",
+          "range": {
+            "hard_min": 2,
+            "hard_min_exclusive": false,
+            "hard_max": 11,
+            "unit": "1",
+            "reason": "the standard has the grades 2 to 11"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "mean_addendum",
+          "description": "Addendum of this gear in the middle of the face. Only needed if the two gears have different addenda.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_am",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{am}"
+        },
+        {
+          "name": "mate_addendum",
+          "description": "Addendum of the mating gear in the middle of the face.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_am2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{am2}"
+        },
+        {
+          "name": "pitch_angle",
+          "description": "Pitch angle of this gear, with the addenda.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 90.0,
+            "unit": "deg",
+            "reason": "from a slim pinion to a crown gear"
+          },
+          "symbol_latex": "\\delta"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pitch_tolerance",
+          "description": "Single pitch tolerance, plus or minus.",
+          "unit": "um",
+          "symbol": "f_ptT",
+          "symbol_latex": "f_{ptT}"
+        },
+        {
+          "name": "total_pitch_tolerance",
+          "description": "Tolerance of the total cumulative pitch deviation.",
+          "unit": "um",
+          "symbol": "F_pT",
+          "symbol_latex": "F_{pT}"
+        },
+        {
+          "name": "runout_tolerance",
+          "description": "Runout tolerance.",
+          "unit": "um",
+          "symbol": "F_rT",
+          "symbol_latex": "F_{rT}"
+        },
+        {
+          "name": "tolerance_diameter",
+          "description": "Diameter at the middle of the working depth, where it is measured.",
+          "unit": "mm",
+          "symbol": "d_T",
+          "symbol_latex": "d_{T}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "grade_factor",
+          "description": "Factor of the grade against grade 4.",
+          "unit": "1",
+          "symbol": "q",
+          "symbol_latex": "q"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "d_T = d_m + (h_am − h_am2)·cos δ; d_T = d_m with equal addenda",
+          "latex": "d_T = d_m + (h_{am} - h_{am2}) \\cos \\delta"
+        },
+        {
+          "text": "q = √2^(B − 4); mm in, µm out",
+          "latex": "f_{ptT} = (0.003 d_T + 0.3 m_{mn} + 5) \\sqrt{2}^{\\,B - 4}"
+        },
+        {
+          "text": "f_ptT = (0.003·d_T + 0.3·m_mn + 5)·q",
+          "latex": "F_{pT} = (0.025 d_T + 0.3 m_{mn} + 19) \\sqrt{2}^{\\,B - 4}"
+        },
+        {
+          "text": "F_pT = (0.025·d_T + 0.3·m_mn + 19)·q",
+          "latex": "F_{rT} = 0.8 F_{pT}"
+        },
+        {
+          "text": "F_rT = 0.8·F_pT",
+          "latex": "q = \\sqrt{2}^{\\,B - 4}"
+        }
+      ],
+      "assumptions": [
+        "Pitch and runout are measured on the tolerance diameter in the transverse section, against the axis of the bore or shaft.",
+        "Results are not rounded. The report used for comparison rounds to whole micrometres."
+      ],
+      "limitations": [
+        "The tolerance formulas were read in a paper that quotes the standard, and the runout in a calculation report. Compare a drawing for a contract with the text of the standard.",
+        "The composite (single-flank) tolerances and the contact pattern are not covered. For the contact pattern see mechanical/M-4107.",
+        "Grades of JIS B 1704:1978 (0 to 8), DIN 3965 and AGMA 390 give other values. Name the edition on the drawing.",
+        "ISO plans to replace ISO 17485 by ISO 1328-3."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ISO 17485:2006, Bevel gears — ISO system of accuracy",
+          "license_status": "method_cited",
+          "publisher": "ISO, 2006 (confirmed 2021)",
+          "section": "Clause 1, 3.1.8 with equations (2) and (3), table 1",
+          "url": "https://cdn.standards.iteh.ai/samples/33094/c8862975b8d64d589fc6789af8217b7a/ISO-17485-2006.pdf",
+          "note": "The public preview was read for the range of application, the symbols and the tolerance diameter. It ends before the tolerance formulas. GB/T 11365-2019 and JIS B 1704:2010 are based on this standard."
+        },
+        {
+          "title": "C. Lin, C. Huang, X.-J. Cao, Y. Fan, Geometric error detection of curve-face gear pairs",
+          "license_status": "method_cited",
+          "publisher": "Advances in Mechanical Engineering 8 (11), 2016",
+          "section": "Equations (17) and (18)",
+          "url": "https://journals.sagepub.com/doi/pdf/10.1177/1687814016679311",
+          "note": "Open-access paper that quotes the formulas of ISO 17485 for the single pitch and the total cumulative pitch."
+        },
+        {
+          "title": "Bevel gear pair S01 (ISO 10300, sample 1), calculation report",
+          "license_status": "method_cited",
+          "publisher": "KADKRAFT, 2022",
+          "section": "Tolerances by ISO 17485",
+          "url": "https://www.kadkraft.com/wp-content/uploads/2022/11/Bevel-Gear.pdf",
+          "note": "Lists the tolerances of a pinion of grade 6 and a wheel of grade 8. Both pitch formulas agree with it after rounding. The runout tolerance, 0.8 times the total cumulative pitch tolerance, comes from its two gears."
+        }
+      ],
+      "related": [
+        "mechanical/M-4501",
+        "mechanical/M-4104",
+        "mechanical/M-4108",
+        "mechanical/M-4504"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 17,
+        "by_kind": {
+          "boundary": 4,
+          "cross_check": 1,
+          "hand_calculation": 4,
+          "published": 2,
+          "reject": 6
+        },
+        "file": "validation/mechanical/M-4511.yaml"
+      },
+      "name_zh": "锥齿轮精度：齿距与径向跳动公差（ISO 17485）",
+      "keywords": [
+        "bevel gear accuracy",
+        "bevel gear tolerance",
+        "bevel gear quality grade",
+        "hypoid gear accuracy",
+        "bevel gear runout",
+        "bevel gear pitch deviation",
+        "ISO 17485",
+        "GB/T 11365",
+        "JIS B 1704",
+        "tolerance diameter",
+        "锥齿轮精度",
+        "锥齿轮公差",
+        "锥齿轮精度等级",
+        "准双曲面齿轮精度",
+        "锥齿轮径向跳动",
+        "bevel gear tolerances",
+        "锥齿轮精度公差"
+      ],
+      "group": "bevel-worm-gears",
+      "slug": "m-4511-bevel-gear-tolerances",
+      "guidance": "Use this to write the accuracy of a bevel gear on its drawing, or to judge measured pitch and runout. Use the module and diameter in the middle of the face, not the outer ones. For spur and helical gears use M-4104.",
+      "updated": "2026-12-24T03:03:50+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 561,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/561"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-4511-H1"
     },
     {
       "id": "mechanical/M-4601",

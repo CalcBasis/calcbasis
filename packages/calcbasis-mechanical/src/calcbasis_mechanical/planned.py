@@ -5643,6 +5643,30 @@ _PLANNED = (
         keywords=("NBC 2025 Table C-2", "NBCC climatic data", "ground snow load by city Canada", "hourly wind pressure by city Canada", "Ss Sr q50 Toronto Montreal Vancouver Calgary", "1/500 wind pressure", "1/1000 snow load", "Canadian design temperature January July", "加拿大城市雪压风压", "加拿大气候设计数据", "多伦多 温哥华 蒙特利尔 雪荷载 风压",),
         related=("mechanical/L-8303", "mechanical/L-5201",),
     ),
+    PlannedCalculation(
+        id="mechanical/M-4015",
+        name="Centre distance and axis parallelism tolerances of spur and helical gears (JGMA 1101, ISO/TR 10064-3)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Permitted deviation of the centre distance of a gear pair by accuracy grade N3 to N12, the recommended one-sided limits, and the permitted deviation of the axes from parallel, in their common plane and out of it, over the bearing distance."
+        ),
+        methods=("JGMA 1101-01:2000 and JGMA 1102-01:2000 tables, as given by two gear makers",),
+        keywords=("gear centre distance tolerance", "center distance tolerance gears", "gearbox housing tolerance", "axis parallelism gears", "shaft parallelism tolerance", "JGMA 1101", "JGMA 1102", "ISO/TR 10064-3", "housing bore position", "gear mounting accuracy", "中心距公差", "中心距极限偏差", "轴线平行度", "齿轮箱孔距公差", "齿轮安装精度",),
+        related=("mechanical/M-4109", "mechanical/M-4104", "mechanical/M-4005", "mechanical/M-4014", "mechanical/M-4107",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4107",
+        name="Tooth contact pattern of cylindrical, bevel and worm gears (JGMA 1002-01)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Least length and height of the contact marking on the tooth flanks for the classes A, B and C, in percent and in mm, and the check of a measured marking."
+        ),
+        methods=("JGMA 1002-01:2003 table of the tooth contact, as given by two gear makers",),
+        keywords=("tooth contact pattern", "tooth bearing", "contact marking", "gear contact check", "blue marking gears", "JGMA 1002-01", "JIS B 1741", "contact percentage face width", "worm wheel contact pattern", "bevel gear contact pattern", "齿面接触斑点", "接触斑点", "涂色检验", "接触率", "锥齿轮接触区",),
+        related=("mechanical/M-4015", "mechanical/M-4104", "mechanical/M-4109", "mechanical/M-4017",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
