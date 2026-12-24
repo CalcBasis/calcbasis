@@ -1,0 +1,312 @@
+calculation: mechanical/K-3004
+cases:
+- id: K-3004-V1
+  title: Two equal wheels
+  kind: hand_calculation
+  source: 'The wheel stands c/4 = 0.5 m from the middle: M = 2·P/(4·S)·(S − c/2)² = 200/80·19² = 902.5 kN·m at 9.5
+    m. Reaction 100 + 100·18/20.'
+  inputs:
+    span:
+      value: 20.0
+      unit: m
+    left_wheel:
+      value: 100.0
+      unit: kN
+    right_wheel:
+      value: 100.0
+      unit: kN
+    wheel_distance:
+      value: 2.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      largest_moment:
+        value: 902.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_place:
+        value: 9.5
+        unit: m
+        rel_tol: 1.0e-06
+      trolley_moment:
+        value: 902.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      left_reaction:
+        value: 190.0
+        unit: kN
+        rel_tol: 1.0e-06
+      right_reaction:
+        value: 190.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-3004-V2
+  title: Unequal wheels, own weight and three fixed loads
+  kind: cross_check
+  source: Search over 4501 sections and 3778 trolley positions in the script of this page.
+  inputs:
+    span:
+      value: 22.5
+      unit: m
+    left_wheel:
+      value: 130.0
+      unit: kN
+    right_wheel:
+      value: 90.0
+      unit: kN
+    wheel_distance:
+      value: 2.4
+      unit: m
+    end_gap:
+      value: 0.8
+      unit: m
+    line_load:
+      value: 4.2
+      unit: kN/m
+    fixed_loads:
+    - force:
+        value: 15.0
+        unit: kN
+      position:
+        value: 1.5
+        unit: m
+    - force:
+        value: 12.0
+        unit: kN
+      position:
+        value: 6.0
+        unit: m
+    - force:
+        value: 8.0
+        unit: kN
+      position:
+        value: 17.0
+        unit: m
+  expect:
+    no_warnings: true
+    results:
+      largest_moment:
+        value: 1467.43803
+        unit: kN*m
+        rel_tol: 0.0001
+      moment_place:
+        value: 10.73
+        unit: m
+        rel_tol: 0.002
+      trolley_moment:
+        value: 1131.80764
+        unit: kN*m
+        rel_tol: 0.0001
+- id: K-3004-V3
+  title: Reactions of the same girder
+  kind: hand_calculation
+  source: 'Fixed: q·S/2 plus the lever share of each load. Trolley at 0.8 m from each end.'
+  inputs:
+    span:
+      value: 22.5
+      unit: m
+    left_wheel:
+      value: 130.0
+      unit: kN
+    right_wheel:
+      value: 90.0
+      unit: kN
+    wheel_distance:
+      value: 2.4
+      unit: m
+    end_gap:
+      value: 0.8
+      unit: m
+    line_load:
+      value: 4.2
+      unit: kN/m
+    fixed_loads:
+    - force:
+        value: 15.0
+        unit: kN
+      position:
+        value: 1.5
+        unit: m
+    - force:
+        value: 12.0
+        unit: kN
+      position:
+        value: 6.0
+        unit: m
+    - force:
+        value: 8.0
+        unit: kN
+      position:
+        value: 17.0
+        unit: m
+  expect:
+    no_warnings: true
+    results:
+      fixed_left:
+        value: 72.0055556
+        unit: kN
+        rel_tol: 1.0e-06
+      fixed_right:
+        value: 57.4944444
+        unit: kN
+        rel_tol: 1.0e-06
+      left_reaction:
+        value: 274.583333
+        unit: kN
+        rel_tol: 1.0e-06
+      right_reaction:
+        value: 255.805556
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-3004-V4
+  title: Heavy girder, light trolley
+  kind: hand_calculation
+  source: 'The moment stays near the middle: q·S²/8 = 500 kN·m. One wheel at x: 10·x·(20 − x)/2 + x·(20 − x)/20
+    has its top at 10 m. The second wheel weighs almost nothing.'
+  inputs:
+    span:
+      value: 20.0
+      unit: m
+    left_wheel:
+      value: 1.0
+      unit: kN
+    right_wheel:
+      value: 1.0e-09
+      unit: kN
+    wheel_distance:
+      value: 2.0
+      unit: m
+    line_load:
+      value: 10.0
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      largest_moment:
+        value: 505.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_place:
+        value: 10.0
+        unit: m
+        rel_tol: 1.0e-06
+      fixed_moment:
+        value: 500.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: K-3004-V5
+  title: Long trolley on a short span
+  kind: cross_check
+  source: The wheels cannot reach every section. Search over 2001 sections and 5001 positions.
+  inputs:
+    span:
+      value: 10.0
+      unit: m
+    left_wheel:
+      value: 50.0
+      unit: kN
+    right_wheel:
+      value: 80.0
+      unit: kN
+    wheel_distance:
+      value: 7.0
+      unit: m
+    end_gap:
+      value: 0.5
+      unit: m
+    line_load:
+      value: 2.0
+      unit: kN/m
+    fixed_loads:
+    - force:
+        value: 30.0
+        unit: kN
+      position:
+        value: 4.0
+        unit: m
+  expect:
+    no_warnings: true
+    results:
+      largest_moment:
+        value: 205.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      trolley_moment:
+        value: 156.25
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: K-3004-B1
+  title: Trolley as long as the span
+  kind: boundary
+  source: 'The wheels stand on the supports, so only the own weight bends the girder: 3·20²/8.'
+  inputs:
+    span:
+      value: 20.0
+      unit: m
+    left_wheel:
+      value: 100.0
+      unit: kN
+    right_wheel:
+      value: 100.0
+      unit: kN
+    wheel_distance:
+      value: 20.0
+      unit: m
+    line_load:
+      value: 3.0
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      largest_moment:
+        value: 150.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      left_reaction:
+        value: 130.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-3004-R1
+  title: Trolley longer than the span
+  kind: reject
+  source: It does not fit.
+  inputs:
+    span:
+      value: 20.0
+      unit: m
+    left_wheel:
+      value: 100.0
+      unit: kN
+    right_wheel:
+      value: 100.0
+      unit: kN
+    wheel_distance:
+      value: 21.0
+      unit: m
+  expect_error: invalid_value
+- id: K-3004-R2
+  title: Fixed load outside the span
+  kind: reject
+  source: Positions run from the left rail to the right rail.
+  inputs:
+    span:
+      value: 20.0
+      unit: m
+    left_wheel:
+      value: 100.0
+      unit: kN
+    right_wheel:
+      value: 100.0
+      unit: kN
+    wheel_distance:
+      value: 2.0
+      unit: m
+    fixed_loads:
+    - force:
+        value: 5.0
+        unit: kN
+      position:
+        value: 25.0
+        unit: m
+  expect_error: invalid_value

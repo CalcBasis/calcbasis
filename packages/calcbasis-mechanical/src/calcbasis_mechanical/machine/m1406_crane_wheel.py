@@ -11,14 +11,14 @@ from ._strength import optional
 
 CALC_ID = "mechanical/M-1406"
 IS_3177 = Source(
-    title="IS 3177:1999, Code of practice for electric overhead travelling cranes and gantry cranes other than steel work cranes (second "
-    "revision), with amendments 1 and 2",
-    publisher="Bureau of Indian Standards, 1999",
+    title="IS 3177:2020, Electric overhead travelling crane and gantry crane for all applications: Code of practice (third "
+    "revision)",
+    publisher="Bureau of Indian Standards, 2020",
     license_status="cite_only",
-    section="7.4.3 and 8.6",
-    url="https://law.resource.org/pub/in/bis/S08/is.3177.1999.pdf",
-    note="Read for the wheel diameter with the mean load (amendment 2), the useful rail width, the standard diameters and the friction of "
-    "driven wheels. Tables 9 and 10 with C_bh and C_sp are not reproduced; their values are inputs.",
+    section="12.2 to 12.5, 12.8, tables 6 to 8",
+    url="https://archive.org/details/gov.in.is.3177.2020",
+    note="Read for the wheel diameter with the mean load, the check of the largest load, the useful rail width, the standard diameters "
+    "and the friction of driven wheels. Tables 6 and 7 with P_L and c_1 are not reproduced; their values are inputs.",
 )
 HERTZ = Source(
     title="Hertz line contact of a cylinder on a flat rail",
@@ -26,10 +26,9 @@ HERTZ = Source(
     note="p_0 = √(P·E/(2·π·(1 − ν²)·R·a)) for a wheel and a rail of steel, E = 206000 MPa and ν = 0.3. For information; the standard "
     "limits the diameter, not this pressure.",
 )
-CLASSES = {"M1": 1.00, "M2": 1.06, "M3": 1.12, "M4": 1.18, "M5": 1.25, "M6": 1.32, "M7": 1.40, "M8": 1.50}
-MATERIAL = {"cast_or_forged": 1.25, "mild_steel": 1.12}
-SIZES = (160.0, 200.0, 250.0, 315.0, 400.0, 500.0, 630.0, 710.0, 800.0, 900.0, 1000.0, 1250.0)
-FRICTION = {"dry": 0.15, "damp": 0.10}
+CLASSES = {"M1": 1.25, "M2": 1.25, "M3": 1.12, "M4": 1.12, "M5": 1.00, "M6": 0.90, "M7": 0.80, "M8": 0.80}
+SIZES = (160.0, 200.0, 250.0, 320.0, 400.0, 500.0, 630.0, 710.0, 800.0, 900.0, 1000.0, 1120.0, 1250.0)
+FRICTION = {"dry": 0.20, "damp": 0.15}
 
 
 def _formula(v, ctx):
@@ -48,14 +47,14 @@ def _formula(v, ctx):
             hint="Check rail_width and corner_radius.",
         )
     mean = (2.0 * high + low) / 3.0
-    duty, safety = CLASSES[v["mechanism_class"]], MATERIAL[v["wheel_material"]]
-    need = mean * 1e3 * duty * safety / (1.5 * width * v["hardness_factor"] * v["speed_factor"])
+    duty, limit = CLASSES[v["mechanism_class"]], v["limiting_pressure"]
+    # running (mean load, speed and duty) and strength (largest load)
+    need = max(mean * 1e3 / (limit * width * v["speed_factor"] * duty), high * 1e3 / (1.9 * limit * width))
     out = {
         "required_diameter": need,
         "mean_load": mean,
         "useful_width": width,
         "duty_factor": duty,
-        "material_factor": safety,
     }
     size = next((s for s in SIZES if s >= need * (1.0 - 1e-9)), None)
     if size is not None:
@@ -70,6 +69,7 @@ def _formula(v, ctx):
         if chosen < need * (1.0 - 1e-9):
             ctx.warn("wheel_too_small", f"The wheel is smaller than the required diameter of {need:.4g} mm.")
     if chosen is not None:
+        out["largest_allowed_load"] = 1.9 * limit * chosen * width / 1e3
         out["contact_pressure"] = math.sqrt(high * 1e3 * 206000.0 / (math.pi * 2.0 * 0.91 * (chosen / 2.0) * width))
         if v["travel_speed"] is not None:
             out["wheel_speed"] = v["travel_speed"] * 1e3 / (math.pi * chosen)
@@ -81,7 +81,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Crane wheel diameter on a rail",
-        version="1.0.0",
+        version="2.0.0",
         summary="Least tread diameter of a crane or trolley wheel for its loads, rail and duty by IS 3177, the next standard size, the contact "
         "pressure and the grip of a driven wheel.",
         keywords=(
@@ -121,16 +121,20 @@ register(
             ),
             Param("mechanism_class", "Class of the travel drive.", kind="choice", choices=tuple(CLASSES)),
             Param(
-                "wheel_material",
-                "Wheel material: cast or forged, or mild steel Fe 310 or Fe 410.",
-                kind="choice",
-                choices=tuple(MATERIAL),
-                default="cast_or_forged",
-                default_reason="usual wheel, larger safety factor",
+                "limiting_pressure",
+                "Limiting pressure for the tensile strength of the wheel, table 6 of the standard: 5.0 to 8.5 MPa. The table also asks for "
+                "a least strength of the rail.",
+                unit="MPa",
+                symbol="P_L",
+                hard_min=5.0,
+                hard_max=8.5,
             ),
-            positive("hardness_factor", "Factor for the hardness of the wheel, table 9 of the standard.", None, "C_bh"),
-            positive(
-                "speed_factor", "Factor for the speed of the wheel, table 10; 1 at 31.5 turns a minute.", None, "C_sp"
+            Param(
+                "speed_factor",
+                "Factor for the speed of the wheel, table 7; 1 at 31.5 turns a minute, less when it turns faster.",
+                symbol="c_1",
+                hard_min=0.66,
+                hard_max=1.17,
             ),
             optional("wheel_diameter", "Tread diameter of the chosen wheel.", "mm", "D_w"),
             optional("travel_speed", "Travel speed, to find the speed of the wheel.", "m/min", "v"),
@@ -157,28 +161,28 @@ register(
             Output(
                 "traction_limit", "Drive force that the least loaded wheel can pass on without slipping.", "kN", "F_t"
             ),
-            Output("mean_load", "Mean wheel load.", "kN", "P", intermediate=True),
-            Output("useful_width", "Useful width of the rail.", "mm", "a", intermediate=True),
-            Output("duty_factor", "Factor for the class of the drive.", "1", "C_df", intermediate=True),
-            Output("material_factor", "Safety factor for the material.", "1", "C_sf", intermediate=True),
+            Output("largest_allowed_load", "Largest static load that the chosen wheel may carry.", "kN", "P_all"),
+            Output("mean_load", "Mean wheel load.", "kN", "P_mean", intermediate=True),
+            Output("useful_width", "Useful width of the rail.", "mm", "w", intermediate=True),
+            Output("duty_factor", "Factor for the class of the drive.", "1", "c_2", intermediate=True),
         ),
         formulas=(
-            "P = (2·P_max + P_min)/3",
-            "a = B − 2·r for a flat head, a = B − 4·r/3 for a convex head",
-            "D = P·C_df·C_sf/(1.5·a·C_bh·C_sp), P in N, a and D in mm",
-            "M1 to M8: C_df = 1, 1.06, 1.12, 1.18, 1.25, 1.32, 1.4, 1.5",
-            "C_sf = 1.25 cast or forged, 1.12 mild steel",
-            "p_0 = √(P_max·E/(2·π·(1 − ν²)·(D_w/2)·a)), n = v/(π·D_w)",
-            "F_t = μ·P_min, μ = 0.15 on dry and 0.1 on damp rails",
+            "P_mean = (2·P_max + P_min)/3",
+            "w = B − 2·r for a flat head, w = B − 4·r/3 for a convex head",
+            "D = max(P_mean/(P_L·w·c_1·c_2); P_max/(1.9·P_L·w)), P in N, w and D in mm",
+            "c_2 = 1.25 for M1 and M2, 1.12 for M3 and M4, 1 for M5, 0.9 for M6, 0.8 for M7 and M8",
+            "P_all = 1.9·P_L·D_w·w",
+            "p_0 = √(P_max·E/(2·π·(1 − ν²)·(D_w/2)·w)), n = v/(π·D_w)",
+            "F_t = μ·P_min, μ = 0.2 on dry and 0.15 on damp rails",
         ),
         assumptions=(
             "The rail is straight and well aligned, and the wheel runs without skew.",
             "Without wheel_diameter the pressure and the speed are for the next standard diameter.",
         ),
         limitations=(
-            "The formula has the form of IS 3177 and goes only with the factors of that standard. ISO 16881-1 and DIN 15070 use others.",
-            "The first formula printed in 8.6.6, D = 1.5·W/a, does not fit newtons and is not used.",
-            "The standard also sets the hardness of the wheel to that of the rail, the travel length and the number of wheels (8.6.3).",
+            "The formula has the form of IS 3177 and goes only with the factors of that standard. ISO 16881-1 uses others.",
+            "Loads are static, without the dynamic factor (12.4).",
+            "A surface-hardened wheel counts only with the strength of its steel before the treatment (12.2).",
         ),
         sources=(IS_3177, HERTZ),
         related=("mechanical/M-7308", "mechanical/M-1402", "mechanical/M-6401"),

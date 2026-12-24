@@ -992,7 +992,7 @@ def test_restraint_factor_of_pipe_racks_is_continuous_and_grows_with_the_hot_pip
 
 
 def test_indian_risk_coefficient_reproduces_table_1():
-    """IS 875 (Part 3):1987, Table 1: k1 for 5, 25 and 100 years, printed to two decimals."""
+    """IS 875 (Part 3):2015, Table 1: k1 for 5, 25 and 100 years, printed to two decimals."""
     from calcbasis_mechanical.loads.l4303_is_875_wind_load import risk_coefficient
 
     table = {

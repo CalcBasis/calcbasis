@@ -1,0 +1,219 @@
+calculation: mechanical/K-6008
+cases:
+- id: K-6008-V1
+  title: Mat strong enough
+  kind: hand_calculation
+  source: '300 kN/m on 3 m: 100 kPa. Overhang 1 m: M = 50 kN·m/m, σ = 6·50/0.2² = 7.5 MPa, τ = 1.5·100/0.2 = 0.75
+    MPa.'
+  inputs:
+    track_pressure:
+      value: 300.0
+      unit: kPa
+    track_width:
+      value: 1.0
+      unit: m
+    mat_length:
+      value: 3.0
+      unit: m
+    thickness:
+      value: 200.0
+      unit: mm
+    allowable_bending:
+      value: 12.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      track_load:
+        value: 300.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      useful_length:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+      ground_pressure:
+        value: 100.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      moment:
+        value: 50.0
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 7.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.75
+        unit: MPa
+        rel_tol: 1.0e-06
+      pressure_ratio:
+        value: 33.3333333
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-6008-V2
+  title: Long mat, bending decides
+  kind: cross_check
+  source: The overhang at which the stress reaches 12 MPa, found by a root search.
+  inputs:
+    track_pressure:
+      value: 300.0
+      unit: kPa
+    track_width:
+      value: 1.0
+      unit: m
+    mat_length:
+      value: 6.0
+      unit: m
+    thickness:
+      value: 200.0
+      unit: mm
+    allowable_bending:
+      value: 12.0
+      unit: MPa
+  expect:
+    warnings:
+    - mat_partly_used
+    results:
+      overhang:
+        value: 1.437644
+        unit: m
+        rel_tol: 1.0e-06
+      useful_length:
+        value: 3.875288
+        unit: m
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 12.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-6008-V3
+  title: Timber, shear decides
+  kind: cross_check
+  source: The overhang at which the shear stress reaches 0.6 MPa, found by a root search.
+  inputs:
+    track_pressure:
+      value: 300.0
+      unit: kPa
+    track_width:
+      value: 1.0
+      unit: m
+    mat_length:
+      value: 3.0
+      unit: m
+    thickness:
+      value: 200.0
+      unit: mm
+    allowable_bending:
+      value: 12.0
+      unit: MPa
+    allowable_shear:
+      value: 0.6
+      unit: MPa
+  expect:
+    warnings:
+    - mat_partly_used
+    results:
+      overhang:
+        value: 0.571428571
+        unit: m
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.6
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-6008-V4
+  title: Own weight and soft ground
+  kind: hand_calculation
+  source: Timber of 700 kg/m³ and 0.2 m adds 1.373 kPa. Needed length 300/(90 − 1.373) = 3.385 m.
+  inputs:
+    track_pressure:
+      value: 300.0
+      unit: kPa
+    track_width:
+      value: 1.0
+      unit: m
+    mat_length:
+      value: 3.0
+      unit: m
+    thickness:
+      value: 200.0
+      unit: mm
+    allowable_bending:
+      value: 12.0
+      unit: MPa
+    density:
+      value: 700.0
+      unit: kg/m**3
+    soil_pressure:
+      value: 90.0
+      unit: kPa
+  expect:
+    warnings:
+    - ground_overloaded
+    results:
+      ground_pressure:
+        value: 101.372931
+        unit: kPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 112.63659
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_length:
+        value: 3.38497034
+        unit: m
+        rel_tol: 1.0e-06
+- id: K-6008-B1
+  title: Mat as wide as the track
+  kind: boundary
+  source: No overhang, no bending.
+  inputs:
+    track_pressure:
+      value: 300.0
+      unit: kPa
+    track_width:
+      value: 1.0
+      unit: m
+    mat_length:
+      value: 1.0
+      unit: m
+    thickness:
+      value: 200.0
+      unit: mm
+    allowable_bending:
+      value: 12.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 0.0
+        unit: kN*m/m
+        abs_tol: 1.0e-09
+      ground_pressure:
+        value: 300.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: K-6008-R1
+  title: Mat shorter than the track is wide
+  kind: reject
+  source: The mat must carry the whole track.
+  inputs:
+    track_pressure:
+      value: 300.0
+      unit: kPa
+    track_width:
+      value: 1.0
+      unit: m
+    mat_length:
+      value: 0.8
+      unit: m
+    thickness:
+      value: 200.0
+      unit: mm
+    allowable_bending:
+      value: 12.0
+      unit: MPa
+  expect_error: invalid_value
