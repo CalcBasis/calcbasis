@@ -1,0 +1,12 @@
+---
+/** Three boom sections. Slots: b, hs, to, ts, tu, df, bf. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 300" role="img" aria-label="Sections of a telescopic boom: a box, a section with two bends at the bottom, and one with a round bottom.">
+  <Defs />
+  <path d="M30 60 H120 V210 H30 Z" fill="none" stroke="#14232b" stroke-width="6" /><path d="M178 60 H278 V174 L248 214 H208 L178 174 Z" fill="none" stroke="#14232b" stroke-width="6" /><path d="M336 60 H416 V170 A40 40 0 0 1 336 170 Z" fill="none" stroke="#14232b" stroke-width="6" />  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M178 52 V22 M278 52 V22" /><line x1="180" y1="30" x2="276" y2="30" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M174 60 H146 M174 174 H146 M204 214 H146" /><line x1="154" y1="62" x2="154" y2="172" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="154" y1="176" x2="154" y2="212" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M208 222 V250 M248 222 V250" /><line x1="210" y1="242" x2="246" y2="242" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M228 88 V66" marker-end="url(#ah)" /><path d="M252 130 H272" marker-end="url(#ah)" /><path d="M228 186 V208" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.b} x={222} y={24} /><Sym s={l.hs} x={126} y={124} /><Sym s={l.df} x={126} y={200} /><Sym s={l.bf} x={220} y={262} /><Sym s={l.to} x={222} y={104} /><Sym s={l.ts} x={232} y={134} /><Sym s={l.tu} x={222} y={180} /></g><g class="note"><text x="75" y="250" text-anchor="middle">flat</text><text x="228" y="288" text-anchor="middle">folded</text><text x="376" y="250" text-anchor="middle">round</text></g>
+</svg>

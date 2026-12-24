@@ -1,0 +1,215 @@
+calculation: mechanical/K-5103
+cases:
+- id: K-5103-V1
+  title: Bending with the top in tension
+  kind: hand_calculation
+  source: 600/1.2 = 500 kN at the top, 250 kN of compression in each bottom chord.
+  inputs:
+    truss_height:
+      value: 1.2
+      unit: m
+    chord_spacing:
+      value: 1.8
+      unit: m
+    top_area:
+      value: 40.0
+      unit: cm**2
+    bottom_area:
+      value: 30.0
+      unit: cm**2
+    vertical_moment:
+      value: 600.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      top_chord:
+        value: 500.0
+        unit: kN
+        rel_tol: 1.0e-06
+      bottom_chord_low:
+        value: -250.0
+        unit: kN
+        rel_tol: 1.0e-06
+      bottom_chord_high:
+        value: -250.0
+        unit: kN
+        rel_tol: 1.0e-06
+      top_stress:
+        value: 125.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      bottom_stress:
+        value: 83.3333333
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-5103-V2
+  title: Compression and side bending
+  kind: hand_calculation
+  source: '300 kN over 100 cm²: 120 kN and 90 kN. Side: 90/1.8 = 50 kN.'
+  inputs:
+    truss_height:
+      value: 1.2
+      unit: m
+    chord_spacing:
+      value: 1.8
+      unit: m
+    top_area:
+      value: 40.0
+      unit: cm**2
+    bottom_area:
+      value: 30.0
+      unit: cm**2
+    compression:
+      value: 300.0
+      unit: kN
+    horizontal_moment:
+      value: 90.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      top_chord:
+        value: -120.0
+        unit: kN
+        rel_tol: 1.0e-06
+      bottom_chord_low:
+        value: -140.0
+        unit: kN
+        rel_tol: 1.0e-06
+      bottom_chord_high:
+        value: -40.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-5103-V3
+  title: Vertical shear
+  kind: hand_calculation
+  source: 'Side faces are 1.5 m along the slope: 48·1.5/2.4 = 30 kN each. A diagonal over 2 m: 30·2.5/1.5 = 50 kN.'
+  inputs:
+    truss_height:
+      value: 1.2
+      unit: m
+    chord_spacing:
+      value: 1.8
+      unit: m
+    top_area:
+      value: 40.0
+      unit: cm**2
+    bottom_area:
+      value: 30.0
+      unit: cm**2
+    vertical_shear:
+      value: 48.0
+      unit: kN
+    side_advance:
+      value: 2.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      side_face_shear:
+        value: 30.0
+        unit: kN
+        rel_tol: 1.0e-06
+      side_diagonal:
+        value: 50.0
+        unit: kN
+        rel_tol: 1.0e-06
+      bottom_face_shear:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+- id: K-5103-V4
+  title: Shear in both directions with torsion
+  kind: cross_check
+  source: Three equations for the shear forces of the faces (sideways, upward, torsion) solved as a system.
+  inputs:
+    truss_height:
+      value: 1.2
+      unit: m
+    chord_spacing:
+      value: 1.8
+      unit: m
+    top_area:
+      value: 40.0
+      unit: cm**2
+    bottom_area:
+      value: 30.0
+      unit: cm**2
+    vertical_shear:
+      value: 25.0
+      unit: kN
+    horizontal_shear:
+      value: 8.0
+      unit: kN
+    torsion:
+      value: 36.0
+      unit: kN*m
+    bottom_advance:
+      value: 1.8
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      side_face_shear:
+        value: 40.625
+        unit: kN
+        rel_tol: 1.0e-06
+      bottom_face_shear:
+        value: 38.0
+        unit: kN
+        rel_tol: 1.0e-06
+      bottom_diagonal:
+        value: 53.7401154
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-5103-B1
+  title: No forces
+  kind: boundary
+  source: Nothing acts on the jib.
+  inputs:
+    truss_height:
+      value: 1.2
+      unit: m
+    chord_spacing:
+      value: 1.8
+      unit: m
+    top_area:
+      value: 40.0
+      unit: cm**2
+    bottom_area:
+      value: 30.0
+      unit: cm**2
+  expect:
+    no_warnings: true
+    results:
+      top_chord:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      bottom_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      side_diagonal:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+- id: K-5103-R1
+  title: Chords in one line
+  kind: reject
+  source: The bottom chords need a distance.
+  inputs:
+    truss_height:
+      value: 1.2
+      unit: m
+    chord_spacing:
+      value: 0.0
+      unit: m
+    top_area:
+      value: 40.0
+      unit: cm**2
+    bottom_area:
+      value: 30.0
+      unit: cm**2
+  expect_error: out_of_scope
