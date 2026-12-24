@@ -1,0 +1,300 @@
+calculation: mechanical/K-6109
+cases:
+- id: K-6109-V1
+  title: Load at the outreach
+  kind: hand_calculation
+  source: G = 800·g, M_x = (3600 + 3200)·g. R = 200·g ± 6800·g/60.
+  inputs:
+    parts:
+    - mass:
+        value: 600.0
+        unit: t
+      distance:
+        value: 0.0
+        unit: m
+      side:
+        value: 0.0
+        unit: m
+    - mass:
+        value: 120.0
+        unit: t
+      distance:
+        value: 30.0
+        unit: m
+      side:
+        value: 0.0
+        unit: m
+    - mass:
+        value: 80.0
+        unit: t
+      distance:
+        value: 40.0
+        unit: m
+      side:
+        value: 0.0
+        unit: m
+    gauge:
+      value: 30.0
+      unit: m
+    wheel_base:
+      value: 20.0
+      unit: m
+    wheels:
+      value: 8.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      weight:
+        value: 7845.32
+        unit: kN
+        rel_tol: 1.0e-06
+      center_distance:
+        value: 8.5
+        unit: m
+        rel_tol: 1.0e-06
+      first_leg:
+        value: 3072.75033
+        unit: kN
+        rel_tol: 1.0e-06
+      third_leg:
+        value: 849.909667
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_wheel:
+        value: 384.093792
+        unit: kN
+        rel_tol: 1.0e-06
+      uplift:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+- id: K-6109-V2
+  title: Wind in both directions
+  kind: cross_check
+  source: Rigid frame on four equal springs, in the script of this page.
+  inputs:
+    parts:
+    - mass:
+        value: 650.0
+        unit: t
+      distance:
+        value: -2.0
+        unit: m
+      side:
+        value: 0.5
+        unit: m
+    - mass:
+        value: 180.0
+        unit: t
+      distance:
+        value: 28.0
+        unit: m
+      side:
+        value: 0.0
+        unit: m
+    - mass:
+        value: 75.0
+        unit: t
+      distance:
+        value: -35.0
+        unit: m
+      side:
+        value: 0.0
+        unit: m
+    - mass:
+        value: 35.0
+        unit: t
+      distance:
+        value: 48.0
+        unit: m
+      side:
+        value: 2.0
+        unit: m
+    - mass:
+        value: 60.0
+        unit: t
+      distance:
+        value: 50.0
+        unit: m
+      side:
+        value: 2.0
+        unit: m
+    gauge:
+      value: 30.5
+      unit: m
+    wheel_base:
+      value: 18.3
+      unit: m
+    wheels:
+      value: 8.0
+      unit: '1'
+    cross_wind:
+      value: -400.0
+      unit: kN
+    cross_wind_height:
+      value: 38.0
+      unit: m
+    side_wind:
+      value: 520.0
+      unit: kN
+    side_wind_height:
+      value: 41.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      first_leg:
+        value: 3854.61733
+        unit: kN
+        rel_tol: 1.0e-06
+      second_leg:
+        value: 2413.61051
+        unit: kN
+        rel_tol: 1.0e-06
+      third_leg:
+        value: 2489.71449
+        unit: kN
+        rel_tol: 1.0e-06
+      fourth_leg:
+        value: 1048.70767
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_leg:
+        value: 3854.61733
+        unit: kN
+        rel_tol: 1.0e-06
+      smallest_leg:
+        value: 1048.70767
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-6109-V3
+  title: Storm wind lifts a leg
+  kind: cross_check
+  source: Same model with one common center of 900 t.
+  inputs:
+    parts:
+    - mass:
+        value: 900.0
+        unit: t
+      distance:
+        value: -3.0
+        unit: m
+      side:
+        value: 0.0
+        unit: m
+    gauge:
+      value: 30.0
+      unit: m
+    wheel_base:
+      value: 15.0
+      unit: m
+    wheels:
+      value: 8.0
+      unit: '1'
+    cross_wind:
+      value: 1800.0
+      unit: kN
+    cross_wind_height:
+      value: 45.0
+      unit: m
+    side_wind:
+      value: 3000.0
+      unit: kN
+    side_wind_height:
+      value: 40.0
+      unit: m
+  expect:
+    warnings:
+    - leg_uplift
+    results:
+      smallest_leg:
+        value: -2702.2045
+        unit: kN
+        rel_tol: 1.0e-06
+      uplift:
+        value: 2702.2045
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-6109-B1
+  title: Center above a rail
+  kind: boundary
+  source: With x_S = S/2, the land side legs carry nothing.
+  inputs:
+    parts:
+    - mass:
+        value: 400.0
+        unit: t
+      distance:
+        value: 15.0
+        unit: m
+      side:
+        value: 0.0
+        unit: m
+    gauge:
+      value: 30.0
+      unit: m
+    wheel_base:
+      value: 20.0
+      unit: m
+    wheels:
+      value: 8.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      third_leg:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      first_leg:
+        value: 1961.33
+        unit: kN
+        rel_tol: 1.0e-06
+      uplift:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+- id: K-6109-R1
+  title: No gauge
+  kind: reject
+  source: The rails cannot lie on one line.
+  inputs:
+    parts:
+    - mass:
+        value: 600.0
+        unit: t
+      distance:
+        value: 0.0
+        unit: m
+      side:
+        value: 0.0
+        unit: m
+    - mass:
+        value: 120.0
+        unit: t
+      distance:
+        value: 30.0
+        unit: m
+      side:
+        value: 0.0
+        unit: m
+    - mass:
+        value: 80.0
+        unit: t
+      distance:
+        value: 40.0
+        unit: m
+      side:
+        value: 0.0
+        unit: m
+    gauge:
+      value: 0.0
+      unit: m
+    wheel_base:
+      value: 20.0
+      unit: m
+    wheels:
+      value: 8.0
+      unit: '1'
+  expect_error: out_of_scope

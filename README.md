@@ -219,18 +219,18 @@ automatic bleeder vents, the boil-off of cold tanks, and hopper pressures (EN 19
 </details>
 
 <details>
-<summary><b>🪝 Cranes</b> · 86 open, more being added</summary>
+<summary><b>🪝 Cranes</b> · 95 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Crane duty and loads](https://calcbasis.com/calculations/mechanical/crane-loads/) | 10 |
-| [Crane strength and buckling](https://calcbasis.com/calculations/mechanical/crane-members/) | 9 |
-| [Crane girders and wheel loads](https://calcbasis.com/calculations/mechanical/crane-girders/) | 20 |
-| [Booms, jibs and ropes of cranes](https://calcbasis.com/calculations/mechanical/crane-booms/) | 19 |
+| [Crane duty and loads](https://calcbasis.com/calculations/mechanical/crane-loads/) | 12 |
+| [Crane strength and buckling](https://calcbasis.com/calculations/mechanical/crane-members/) | 10 |
+| [Crane girders and wheel loads](https://calcbasis.com/calculations/mechanical/crane-girders/) | 21 |
+| [Booms, jibs and ropes of cranes](https://calcbasis.com/calculations/mechanical/crane-booms/) | 23 |
 | [Tower crane masts and ties](https://calcbasis.com/calculations/mechanical/crane-towers/) | 14 |
-| [Crane stability and supports](https://calcbasis.com/calculations/mechanical/crane-stability/) | 14 |
+| [Crane stability and supports](https://calcbasis.com/calculations/mechanical/crane-stability/) | 15 |
 
 Group of a crane from its loads and lifts (ISO 4301-1), side forces from skewing, buffers and end stops, wind in service on
 the crane, its hook load, girders, frames and lattice towers with shielding (ISO 4302), wheel loads of bridge cranes,
@@ -252,6 +252,8 @@ plane, anchor bolts of jib crane columns, tipping about every edge and rated loa
 walkways with hand rails (IS 807).
 Swing of the hook load, two cranes that collide, corner loads on uneven rails, folding booms, stiff-leg derricks, storm
 tie-downs, tower cranes that turn with the wind, and girders strengthened with plates, from statics and dynamics.
+Lifting a load off the ground, temperature forces in frames, combined stress, trolleys beside the girder, level-luffing
+jibs, jib cranes on walls and below ceilings, legs of quay cranes and towers of cable cranes, from statics and dynamics.
 
 </details>
 
