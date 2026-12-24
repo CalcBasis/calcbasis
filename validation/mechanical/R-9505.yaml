@@ -1,0 +1,352 @@
+calculation: mechanical/R-9505
+cases:
+- id: R-9505-V1
+  title: Even building
+  kind: hand_calculation
+  source: 1.6/2.0 = 0.80; 12/((12+10)/2) = 1.0909.
+  inputs:
+    torsion_period:
+      value: 1.6
+      unit: s
+    sway_period:
+      value: 2.0
+      unit: s
+    edge_one:
+      value: 12.0
+      unit: mm
+    edge_two:
+      value: 10.0
+      unit: mm
+    width:
+      value: 40.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      period_ratio:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      displacement_ratio:
+        value: 1.090909
+        unit: '1'
+        rel_tol: 1.0e-06
+      rotation:
+        value: 0.05
+        unit: mm/m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 88.88889
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-9505-V2
+  title: Class b
+  kind: hand_calculation
+  source: JGJ 3-2010, 3.4.5, worked by hand
+  inputs:
+    torsion_period:
+      value: 2.3
+      unit: s
+    sway_period:
+      value: 3.1
+      unit: s
+    height_class: b
+    edge_one:
+      value: 18.0
+      unit: mm
+    edge_two:
+      value: 14.0
+      unit: mm
+    width:
+      value: 52.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      period_ratio:
+        value: 0.741935484
+        unit: '1'
+        rel_tol: 1.0e-06
+      period_limit:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 87.2865275
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_torsion_period:
+        value: 2.635
+        unit: s
+        rel_tol: 1.0e-06
+      displacement_ratio:
+        value: 1.125
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_limit:
+        value: 1.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_utilization:
+        value: 80.3571429
+        unit: percent
+        rel_tol: 1.0e-06
+      rotation:
+        value: 0.0769230769
+        unit: mm/m
+        rel_tol: 1.0e-06
+- id: R-9505-V3
+  title: Periods only
+  kind: hand_calculation
+  source: JGJ 3-2010, 3.4.5, worked by hand
+  inputs:
+    torsion_period:
+      value: 0.95
+      unit: s
+    sway_period:
+      value: 1.3
+      unit: s
+  expect:
+    no_warnings: true
+    results:
+      period_ratio:
+        value: 0.730769231
+        unit: '1'
+        rel_tol: 1.0e-06
+      period_limit:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 81.1965812
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_torsion_period:
+        value: 1.17
+        unit: s
+        rel_tol: 1.0e-06
+- id: R-9505-V4
+  title: Small drift with much twist
+  kind: cross_check
+  source: JGJ 3-2010, 3.4.5, worked by hand
+  inputs:
+    torsion_period:
+      value: 1.1
+      unit: s
+    sway_period:
+      value: 1.5
+      unit: s
+    small_drift: 'yes'
+    edge_one:
+      value: 6.0
+      unit: mm
+    edge_two:
+      value: 1.8
+      unit: mm
+    width:
+      value: 30.0
+      unit: m
+  expect:
+    warnings:
+    - irregular
+    results:
+      period_ratio:
+        value: 0.733333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      period_limit:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 81.4814815
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_torsion_period:
+        value: 1.35
+        unit: s
+        rel_tol: 1.0e-06
+      displacement_ratio:
+        value: 1.53846154
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_limit:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_utilization:
+        value: 96.1538462
+        unit: percent
+        rel_tol: 1.0e-06
+      rotation:
+        value: 0.14
+        unit: mm/m
+        rel_tol: 1.0e-06
+- id: R-9505-B1
+  title: Period ratio exactly 0.9
+  kind: boundary
+  source: JGJ 3-2010, 3.4.5, worked by hand
+  inputs:
+    torsion_period:
+      value: 1.8
+      unit: s
+    sway_period:
+      value: 2.0
+      unit: s
+  expect:
+    no_warnings: true
+    results:
+      period_ratio:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      period_limit:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_torsion_period:
+        value: 1.8
+        unit: s
+        rel_tol: 1.0e-06
+- id: R-9505-B2
+  title: Twists before it sways
+  kind: boundary
+  source: JGJ 3-2010, 3.4.5, worked by hand
+  inputs:
+    torsion_period:
+      value: 2.1
+      unit: s
+    sway_period:
+      value: 2.0
+      unit: s
+    edge_one:
+      value: 10.0
+      unit: mm
+    edge_two:
+      value: 9.0
+      unit: mm
+  expect:
+    warnings:
+    - twists_first
+    results:
+      period_ratio:
+        value: 1.05
+        unit: '1'
+        rel_tol: 1.0e-06
+      period_limit:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 116.666667
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_torsion_period:
+        value: 1.8
+        unit: s
+        rel_tol: 1.0e-06
+      displacement_ratio:
+        value: 1.05263158
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_limit:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_utilization:
+        value: 70.1754386
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-9505-B3
+  title: One edge stays in place
+  kind: boundary
+  source: JGJ 3-2010, 3.4.5, worked by hand
+  inputs:
+    torsion_period:
+      value: 1.2
+      unit: s
+    sway_period:
+      value: 1.6
+      unit: s
+    edge_one:
+      value: 9.0
+      unit: mm
+    edge_two:
+      value: 0.0
+      unit: mm
+    width:
+      value: 24.0
+      unit: m
+  expect:
+    warnings:
+    - twist_too_large
+    results:
+      period_ratio:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      period_limit:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 83.3333333
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_torsion_period:
+        value: 1.44
+        unit: s
+        rel_tol: 1.0e-06
+      displacement_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_limit:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_utilization:
+        value: 133.333333
+        unit: percent
+        rel_tol: 1.0e-06
+      rotation:
+        value: 0.375
+        unit: mm/m
+        rel_tol: 1.0e-06
+- id: R-9505-R1
+  title: Only one edge
+  kind: reject
+  source: Both are needed.
+  inputs:
+    torsion_period:
+      value: 1.2
+      unit: s
+    sway_period:
+      value: 1.6
+      unit: s
+    edge_one:
+      value: 9.0
+      unit: mm
+  expect_error: missing_input
+- id: R-9505-R2
+  title: No movement
+  kind: reject
+  source: One edge must move.
+  inputs:
+    torsion_period:
+      value: 1.2
+      unit: s
+    sway_period:
+      value: 1.6
+      unit: s
+    edge_one:
+      value: 0.0
+      unit: mm
+    edge_two:
+      value: 0.0
+      unit: mm
+  expect_error: invalid_value

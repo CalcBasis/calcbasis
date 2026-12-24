@@ -1,0 +1,586 @@
+calculation: mechanical/R-7604
+cases:
+- id: R-7604-V1
+  title: Pre-tensioned rectangle
+  kind: hand_calculation
+  source: IS 1343:2012, Annex D and 23.4, with Tables 8, 9 and 11 read by hand.
+  inputs:
+    method: pre_tensioned
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 520.0
+      unit: mm
+    tendon_area:
+      value: 900.0
+      unit: mm**2
+    tendon_strength:
+      value: 1860.0
+      unit: MPa
+    effective_stress:
+      value: 1000.0
+      unit: MPa
+    concrete_strength:
+      value: 40.0
+      unit: MPa
+    moment:
+      value: 500.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      moment_strength:
+        value: 571.789061
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tendon_stress:
+        value: 1618.2
+        unit: MPa
+        rel_tol: 1.0e-06
+      pressed_depth:
+        value: 303.31
+        unit: mm
+        rel_tol: 1.0e-06
+      steel_index:
+        value: 0.268269231
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_utilization:
+        value: 87.4448349
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-7604-V2
+  title: Post-tensioned T-beam with shear
+  kind: hand_calculation
+  source: IS 1343:2012, Annex D and 23.4, with Tables 8, 9 and 11 read by hand.
+  inputs:
+    method: post_tensioned
+    width:
+      value: 200.0
+      unit: mm
+    height:
+      value: 1000.0
+      unit: mm
+    effective_depth:
+      value: 880.0
+      unit: mm
+    tendon_area:
+      value: 1400.0
+      unit: mm**2
+    tendon_strength:
+      value: 1860.0
+      unit: MPa
+    effective_stress:
+      value: 1000.0
+      unit: MPa
+    concrete_strength:
+      value: 40.0
+      unit: MPa
+    flange_width:
+      value: 800.0
+      unit: mm
+    flange_thickness:
+      value: 200.0
+      unit: mm
+    moment:
+      value: 900.0
+      unit: kN*m
+    shear:
+      value: 300.0
+      unit: kN
+    centroid_stress:
+      value: 4.0
+      unit: MPa
+    zero_moment:
+      value: 600.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      moment_strength:
+        value: 1825.53964
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tendon_stress:
+        value: 1618.2
+        unit: MPa
+        rel_tol: 1.0e-06
+      pressed_depth:
+        value: 176.65
+        unit: mm
+        rel_tol: 1.0e-06
+      steel_index:
+        value: 0.0924715909
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_utilization:
+        value: 49.3004906
+        unit: percent
+        rel_tol: 1.0e-06
+      shear_uncracked:
+        value: 358.591073
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_cracked:
+        value: 276.177204
+        unit: kN
+        rel_tol: 0.012
+      concrete_shear:
+        value: 276.177204
+        unit: kN
+        rel_tol: 0.012
+      largest_shear:
+        value: 704.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_utilization:
+        value: 42.6136364
+        unit: percent
+        rel_tol: 1.0e-06
+      links_per_length:
+        value: 221.575959
+        unit: mm**2/m
+        rel_tol: 0.036000000000000004
+      largest_spacing:
+        value: 660.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-7604-V3
+  title: Rectangle near a support
+  kind: hand_calculation
+  source: IS 1343:2012, Annex D and 23.4, with Tables 8, 9 and 11 read by hand.
+  inputs:
+    method: post_tensioned
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 700.0
+      unit: mm
+    effective_depth:
+      value: 600.0
+      unit: mm
+    tendon_area:
+      value: 1000.0
+      unit: mm**2
+    tendon_strength:
+      value: 1860.0
+      unit: MPa
+    effective_stress:
+      value: 1050.0
+      unit: MPa
+    concrete_strength:
+      value: 45.0
+      unit: MPa
+    moment:
+      value: 150.0
+      unit: kN*m
+    shear:
+      value: 350.0
+      unit: kN
+    centroid_stress:
+      value: 4.8
+      unit: MPa
+    zero_moment:
+      value: 330.0
+      unit: kN*m
+    tendon_lift:
+      value: 40.0
+      unit: kN
+    link_strength:
+      value: 500.0
+      unit: MPa
+    link_depth:
+      value: 650.0
+      unit: mm
+  expect:
+    warnings:
+    - extra_strength_needed
+    results:
+      moment_strength:
+        value: 721.767552
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tendon_stress:
+        value: 1489.34333
+        unit: MPa
+        rel_tol: 1.0e-06
+      pressed_depth:
+        value: 274.711111
+        unit: mm
+        rel_tol: 1.0e-06
+      steel_index:
+        value: 0.22962963
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_utilization:
+        value: 23.8996613
+        unit: percent
+        rel_tol: 1.0e-06
+      shear_uncracked:
+        value: 456.773273
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_cracked:
+        value: 835.779839
+        unit: kN
+        rel_tol: 0.012
+      concrete_shear:
+        value: 456.773273
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_shear:
+        value: 774.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_utilization:
+        value: 45.2196382
+        unit: percent
+        rel_tol: 1.0e-06
+      links_per_length:
+        value: 332.363939
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 487.5
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-7604-V4
+  title: Post-tensioned with a high steel index
+  kind: hand_calculation
+  source: IS 1343:2012, Annex D and 23.4, with Tables 8, 9 and 11 read by hand.
+  inputs:
+    method: post_tensioned
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 520.0
+      unit: mm
+    tendon_area:
+      value: 1000.0
+      unit: mm**2
+    tendon_strength:
+      value: 1860.0
+      unit: MPa
+    effective_stress:
+      value: 1000.0
+      unit: MPa
+    concrete_strength:
+      value: 35.0
+      unit: MPa
+    moment:
+      value: 500.0
+      unit: kN*m
+  expect:
+    warnings:
+    - extra_strength_needed
+    results:
+      moment_strength:
+        value: 510.376178
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tendon_stress:
+        value: 1309.67505
+        unit: MPa
+        rel_tol: 1.0e-06
+      pressed_depth:
+        value: 310.245714
+        unit: mm
+        rel_tol: 1.0e-06
+      steel_index:
+        value: 0.340659341
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_utilization:
+        value: 112.661998
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-7604-B1
+  title: Least shear strength of a cracked section
+  kind: boundary
+  source: IS 1343:2012, Annex D and 23.4, with Tables 8, 9 and 11 read by hand.
+  inputs:
+    method: pre_tensioned
+    width:
+      value: 150.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 440.0
+      unit: mm
+    tendon_area:
+      value: 200.0
+      unit: mm**2
+    tendon_strength:
+      value: 1860.0
+      unit: MPa
+    effective_stress:
+      value: 1100.0
+      unit: MPa
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    moment:
+      value: 100.0
+      unit: kN*m
+    shear:
+      value: 60.0
+      unit: kN
+    centroid_stress:
+      value: 2.0
+      unit: MPa
+    zero_moment:
+      value: 10.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      moment_strength:
+        value: 117.965227
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tendon_stress:
+        value: 1618.2
+        unit: MPa
+        rel_tol: 1.0e-06
+      pressed_depth:
+        value: 179.773333
+        unit: mm
+        rel_tol: 1.0e-06
+      steel_index:
+        value: 0.187878788
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_utilization:
+        value: 84.7707438
+        unit: percent
+        rel_tol: 1.0e-06
+      shear_uncracked:
+        value: 98.3572944
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_cracked:
+        value: 36.1496888
+        unit: kN
+        rel_tol: 0.012
+      concrete_shear:
+        value: 36.1496888
+        unit: kN
+        rel_tol: 0.012
+      largest_shear:
+        value: 231.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_utilization:
+        value: 25.974026
+        unit: percent
+        rel_tol: 1.0e-06
+      links_per_length:
+        value: 166.181969
+        unit: mm**2/m
+        rel_tol: 0.036000000000000004
+      largest_spacing:
+        value: 330.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-7604-B2
+  title: Shear above Table 9 and overloaded
+  kind: boundary
+  source: IS 1343:2012, Annex D and 23.4, with Tables 8, 9 and 11 read by hand.
+  inputs:
+    method: pre_tensioned
+    width:
+      value: 150.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 520.0
+      unit: mm
+    tendon_area:
+      value: 500.0
+      unit: mm**2
+    tendon_strength:
+      value: 1860.0
+      unit: MPa
+    effective_stress:
+      value: 1000.0
+      unit: MPa
+    concrete_strength:
+      value: 40.0
+      unit: MPa
+    moment:
+      value: 450.0
+      unit: kN*m
+    shear:
+      value: 400.0
+      unit: kN
+    centroid_stress:
+      value: 5.0
+      unit: MPa
+    zero_moment:
+      value: 150.0
+      unit: kN*m
+  expect:
+    warnings:
+    - overloaded
+    - section_too_small
+    results:
+      moment_strength:
+        value: 305.756625
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tendon_stress:
+        value: 1618.2
+        unit: MPa
+        rel_tol: 1.0e-06
+      pressed_depth:
+        value: 338.34
+        unit: mm
+        rel_tol: 1.0e-06
+      steel_index:
+        value: 0.298076923
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_utilization:
+        value: 147.175879
+        unit: percent
+        rel_tol: 1.0e-06
+      shear_uncracked:
+        value: 174.511712
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_cracked:
+        value: 164.139462
+        unit: kN
+        rel_tol: 0.012
+      concrete_shear:
+        value: 164.139462
+        unit: kN
+        rel_tol: 0.012
+      largest_shear:
+        value: 312.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_utilization:
+        value: 128.205128
+        unit: percent
+        rel_tol: 1.0e-06
+      links_per_length:
+        value: 1256.27464
+        unit: mm**2/m
+        rel_tol: 0.036000000000000004
+      largest_spacing:
+        value: 260.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-7604-R1
+  title: Too little prestress
+  kind: reject
+  source: Table 11 needs 0.45 f_pu.
+  inputs:
+    method: pre_tensioned
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 520.0
+      unit: mm
+    tendon_area:
+      value: 900.0
+      unit: mm**2
+    tendon_strength:
+      value: 1860.0
+      unit: MPa
+    effective_stress:
+      value: 700.0
+      unit: MPa
+    concrete_strength:
+      value: 40.0
+      unit: MPa
+  expect_error: out_of_scope
+- id: R-7604-R2
+  title: Neutral axis below the flange
+  kind: reject
+  source: Annex D does not cover it.
+  inputs:
+    method: pre_tensioned
+    width:
+      value: 200.0
+      unit: mm
+    height:
+      value: 900.0
+      unit: mm
+    effective_depth:
+      value: 800.0
+      unit: mm
+    tendon_area:
+      value: 2500.0
+      unit: mm**2
+    tendon_strength:
+      value: 1860.0
+      unit: MPa
+    effective_stress:
+      value: 1000.0
+      unit: MPa
+    concrete_strength:
+      value: 40.0
+      unit: MPa
+    flange_width:
+      value: 800.0
+      unit: mm
+    flange_thickness:
+      value: 100.0
+      unit: mm
+  expect_error: out_of_scope
+- id: R-7604-R3
+  title: Shear without the stress at the centroid
+  kind: reject
+  source: It is needed.
+  inputs:
+    method: pre_tensioned
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 520.0
+      unit: mm
+    tendon_area:
+      value: 900.0
+      unit: mm**2
+    tendon_strength:
+      value: 1860.0
+      unit: MPa
+    effective_stress:
+      value: 1000.0
+      unit: MPa
+    concrete_strength:
+      value: 40.0
+      unit: MPa
+    moment:
+      value: 400.0
+      unit: kN*m
+    shear:
+      value: 200.0
+      unit: kN
+    zero_moment:
+      value: 200.0
+      unit: kN*m
+  expect_error: missing_input

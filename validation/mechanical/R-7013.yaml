@@ -1,0 +1,487 @@
+calculation: mechanical/R-7013
+cases:
+- id: R-7013-V1
+  title: Parabola of a simple beam
+  kind: hand_calculation
+  source: 8·1000·0.45/15² = 16 kN/m; 16·15²/8 = 450 kN·m.
+  inputs:
+    profile: parabola
+    span:
+      value: 15.0
+      unit: m
+    sag:
+      value: 450.0
+      unit: mm
+    tendon_force:
+      value: 1000.0
+      unit: kN
+    load:
+      value: 20.0
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      balanced_load:
+        value: 16.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      lift_moment:
+        value: 450.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      radius:
+        value: 62.5
+        unit: m
+        rel_tol: 1.0e-06
+      balanced_share:
+        value: 80.0
+        unit: percent
+        rel_tol: 1.0e-06
+      whole_angle:
+        value: 13.7509871
+        unit: deg
+        rel_tol: 1.0e-06
+- id: R-7013-V2
+  title: Parabola with ends at different depths
+  kind: hand_calculation
+  source: 'Tendon as a line of 200000 pieces: slopes, turn, length and depth come from the points.'
+  inputs:
+    profile: parabola
+    span:
+      value: 18.0
+      unit: m
+    sag:
+      value: 500.0
+      unit: mm
+    tendon_force:
+      value: 1500.0
+      unit: kN
+    left_eccentricity:
+      value: -150.0
+      unit: mm
+    right_eccentricity:
+      value: -300.0
+      unit: mm
+    distance:
+      value: 7.0
+      unit: m
+    load:
+      value: 30.0
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      left_slope:
+        value: 102.777222
+        unit: mm/m
+        rel_tol: 0.0001
+      right_slope:
+        value: 119.443889
+        unit: mm/m
+        rel_tol: 0.0001
+      whole_angle:
+        value: 12.7323318
+        unit: deg
+        rel_tol: 0.0001
+      tendon_length:
+        value: 18.0375899
+        unit: m
+        rel_tol: 1.0e-06
+      left_moment:
+        value: 225.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      right_moment:
+        value: 450.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      lift_moment:
+        value: 750.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      balanced_load:
+        value: 18.5184259
+        unit: kN/m
+        rel_tol: 0.0001
+      radius:
+        value: 81.0
+        unit: m
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 266.975309
+        unit: mm
+        rel_tol: 0.0001
+      balanced_share:
+        value: 61.7283951
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-7013-V3
+  title: One bend off the middle
+  kind: hand_calculation
+  source: 'Tendon as a line of 200000 pieces: slopes, turn, length and depth come from the points.'
+  inputs:
+    profile: one_bend
+    span:
+      value: 12.0
+      unit: m
+    sag:
+      value: 400.0
+      unit: mm
+    tendon_force:
+      value: 800.0
+      unit: kN
+    right_eccentricity:
+      value: -100.0
+      unit: mm
+    bend_share:
+      value: 0.4
+      unit: '1'
+    distance:
+      value: 5.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      left_slope:
+        value: 75.0
+        unit: mm/m
+        rel_tol: 0.0001
+      right_slope:
+        value: 63.8888889
+        unit: mm/m
+        rel_tol: 0.0001
+      whole_angle:
+        value: 7.95775651
+        unit: deg
+        rel_tol: 0.0001
+      tendon_length:
+        value: 12.0281605
+        unit: m
+        rel_tol: 1.0e-06
+      left_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      right_moment:
+        value: 80.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      lift_moment:
+        value: 266.666667
+        unit: kN*m
+        rel_tol: 1.0e-06
+      bend_force:
+        value: 111.111111
+        unit: kN
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 347.222222
+        unit: mm
+        rel_tol: 0.0001
+- id: R-7013-V4
+  title: Two bends
+  kind: hand_calculation
+  source: 'Tendon as a line of 200000 pieces: slopes, turn, length and depth come from the points.'
+  inputs:
+    profile: two_bends
+    span:
+      value: 20.0
+      unit: m
+    sag:
+      value: 600.0
+      unit: mm
+    tendon_force:
+      value: 1200.0
+      unit: kN
+    left_eccentricity:
+      value: -100.0
+      unit: mm
+    right_eccentricity:
+      value: -100.0
+      unit: mm
+    bend_share:
+      value: 0.35
+      unit: '1'
+    distance:
+      value: 3.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      left_slope:
+        value: 85.7142857
+        unit: mm/m
+        rel_tol: 0.0001
+      right_slope:
+        value: 85.7142857
+        unit: mm/m
+        rel_tol: 0.0001
+      whole_angle:
+        value: 9.82214218
+        unit: deg
+        rel_tol: 0.0001
+      tendon_length:
+        value: 20.0513345
+        unit: m
+        rel_tol: 1.0e-06
+      left_moment:
+        value: 120.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      right_moment:
+        value: 120.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      lift_moment:
+        value: 720.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      bend_force:
+        value: 102.857143
+        unit: kN
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 157.142857
+        unit: mm
+        rel_tol: 0.0001
+- id: R-7013-B1
+  title: Section at the support
+  kind: boundary
+  source: 'Tendon as a line of 200000 pieces: slopes, turn, length and depth come from the points.'
+  inputs:
+    profile: parabola
+    span:
+      value: 18.0
+      unit: m
+    sag:
+      value: 500.0
+      unit: mm
+    tendon_force:
+      value: 1500.0
+      unit: kN
+    left_eccentricity:
+      value: -150.0
+      unit: mm
+    right_eccentricity:
+      value: 100.0
+      unit: mm
+    distance:
+      value: 0.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      left_slope:
+        value: 124.999444
+        unit: mm/m
+        rel_tol: 0.0001
+      right_slope:
+        value: 97.2216667
+        unit: mm/m
+        rel_tol: 0.0001
+      whole_angle:
+        value: 12.7323318
+        unit: deg
+        rel_tol: 0.0001
+      tendon_length:
+        value: 18.0386942
+        unit: m
+        rel_tol: 1.0e-06
+      left_moment:
+        value: 225.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      right_moment:
+        value: -150.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      lift_moment:
+        value: 750.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      balanced_load:
+        value: 18.5184259
+        unit: kN/m
+        rel_tol: 0.0001
+      radius:
+        value: 81.0
+        unit: m
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: -150.0
+        unit: mm
+        rel_tol: 0.0001
+- id: R-7013-B2
+  title: Bend at the middle
+  kind: boundary
+  source: 'Tendon as a line of 200000 pieces: slopes, turn, length and depth come from the points.'
+  inputs:
+    profile: one_bend
+    span:
+      value: 12.0
+      unit: m
+    sag:
+      value: 400.0
+      unit: mm
+    tendon_force:
+      value: 800.0
+      unit: kN
+    bend_share:
+      value: 0.5
+      unit: '1'
+    distance:
+      value: 6.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      left_slope:
+        value: 66.6666667
+        unit: mm/m
+        rel_tol: 0.0001
+      right_slope:
+        value: 66.6666667
+        unit: mm/m
+        rel_tol: 0.0001
+      whole_angle:
+        value: 7.63944584
+        unit: deg
+        rel_tol: 0.0001
+      tendon_length:
+        value: 12.0266371
+        unit: m
+        rel_tol: 1.0e-06
+      left_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      right_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      lift_moment:
+        value: 320.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      bend_force:
+        value: 106.666667
+        unit: kN
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 400.0
+        unit: mm
+        rel_tol: 0.0001
+- id: R-7013-B3
+  title: Steep tendon
+  kind: boundary
+  source: 'Tendon as a line of 200000 pieces: slopes, turn, length and depth come from the points.'
+  inputs:
+    profile: parabola
+    span:
+      value: 8.0
+      unit: m
+    sag:
+      value: 900.0
+      unit: mm
+    tendon_force:
+      value: 500.0
+      unit: kN
+  expect:
+    warnings:
+    - steep_tendon
+    results:
+      left_slope:
+        value: 449.99775
+        unit: mm/m
+        rel_tol: 0.0001
+      right_slope:
+        value: 449.99775
+        unit: mm/m
+        rel_tol: 0.0001
+      whole_angle:
+        value: 51.5659437
+        unit: deg
+        rel_tol: 0.0001
+      tendon_length:
+        value: 8.2623395
+        unit: m
+        rel_tol: 1.0e-06
+      left_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      right_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      lift_moment:
+        value: 450.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      balanced_load:
+        value: 56.2497187
+        unit: kN/m
+        rel_tol: 0.0001
+      radius:
+        value: 8.88888889
+        unit: m
+        rel_tol: 1.0e-06
+- id: R-7013-R1
+  title: Bend without its place
+  kind: reject
+  source: bend_share is needed.
+  inputs:
+    profile: one_bend
+    span: &id001
+      value: 12.0
+      unit: m
+    sag: &id002
+      value: 400.0
+      unit: mm
+    tendon_force: &id003
+      value: 800.0
+      unit: kN
+  expect_error: missing_input
+- id: R-7013-R2
+  title: Two bends that cross
+  kind: reject
+  source: Each one lies in its own half.
+  inputs:
+    profile: two_bends
+    span: *id001
+    sag: *id002
+    tendon_force: *id003
+    bend_share:
+      value: 0.6
+      unit: '1'
+  expect_error: invalid_value
+- id: R-7013-R3
+  title: Even load against a bend
+  kind: reject
+  source: Only a parabola gives an even load.
+  inputs:
+    profile: one_bend
+    span: *id001
+    sag: *id002
+    tendon_force: *id003
+    bend_share: &id004
+      value: 0.4
+      unit: '1'
+    load:
+      value: 10.0
+      unit: kN/m
+  expect_error: invalid_value
+- id: R-7013-R4
+  title: Section outside the span
+  kind: reject
+  source: x is at most l.
+  inputs:
+    profile: one_bend
+    span: *id001
+    sag: *id002
+    tendon_force: *id003
+    bend_share: *id004
+    distance:
+      value: 13.0
+      unit: m
+  expect_error: invalid_value

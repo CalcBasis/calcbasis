@@ -1,0 +1,509 @@
+calculation: mechanical/R-8404
+cases:
+- id: R-8404-V1
+  title: Concrete and bars at 500 °C
+  kind: hand_calculation
+  source: EN 1992-1-2:2004, Tables 3.1 and 3.2a, Figure 3.3. The bar curve is built as an ellipse from its two tangents.
+  inputs:
+    temperature:
+      value: 500.0
+      unit: degC
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      concrete_factor:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      hot_concrete_strength:
+        value: 18.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_factor:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_factor:
+        value: 0.78
+        unit: '1'
+        rel_tol: 1.0e-06
+      hot_yield_strength:
+        value: 390.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      hot_limit:
+        value: 180.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      hot_modulus:
+        value: 120.0
+        unit: GPa
+        rel_tol: 1.0e-06
+      peak_strain:
+        value: 15.0
+        unit: mm/m
+        rel_tol: 1.0e-06
+      end_strain:
+        value: 32.5
+        unit: mm/m
+        rel_tol: 1.0e-06
+- id: R-8404-V2
+  title: Hot-rolled bars at 550 °C with 5 mm/m
+  kind: hand_calculation
+  source: EN 1992-1-2:2004, Tables 3.1 and 3.2a, Figure 3.3. The bar curve is built as an ellipse from its two tangents.
+  inputs:
+    temperature:
+      value: 550.0
+      unit: degC
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    strain:
+      value: 5.0
+      unit: mm/m
+  expect:
+    results:
+      concrete_factor:
+        value: 0.525
+        unit: '1'
+        rel_tol: 1.0e-06
+      hot_concrete_strength:
+        value: 15.75
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_factor:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_factor:
+        value: 0.625
+        unit: '1'
+        rel_tol: 1.0e-06
+      hot_yield_strength:
+        value: 312.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      hot_limit:
+        value: 135.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      hot_modulus:
+        value: 91.0
+        unit: GPa
+        rel_tol: 1.0e-06
+      peak_strain:
+        value: 20.0
+        unit: mm/m
+        rel_tol: 1.0e-06
+      end_strain:
+        value: 33.75
+        unit: mm/m
+        rel_tol: 1.0e-06
+      concrete_stress:
+        value: 5.86046512
+        unit: MPa
+        rel_tol: 1.0e-06
+      bar_stress:
+        value: 230.820319
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: R-8404-V3
+  title: Limestone concrete at 650 °C, bars at 480 °C
+  kind: hand_calculation
+  source: EN 1992-1-2:2004, Tables 3.1 and 3.2a, Figure 3.3. The bar curve is built as an ellipse from its two tangents.
+  inputs:
+    temperature:
+      value: 650.0
+      unit: degC
+    concrete_strength:
+      value: 40.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    aggregate: calcareous
+    bar_process: cold_worked
+    bar_temperature:
+      value: 480.0
+      unit: degC
+    strain:
+      value: 10.0
+      unit: mm/m
+  expect:
+    no_warnings: true
+    results:
+      concrete_factor:
+        value: 0.515
+        unit: '1'
+        rel_tol: 1.0e-06
+      hot_concrete_strength:
+        value: 20.6
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      bar_factor:
+        value: 0.724
+        unit: '1'
+        rel_tol: 1.0e-06
+      hot_yield_strength:
+        value: 362.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      hot_limit:
+        value: 239.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      hot_modulus:
+        value: 86.4
+        unit: GPa
+        rel_tol: 1.0e-06
+      peak_strain:
+        value: 25.0
+        unit: mm/m
+        rel_tol: 1.0e-06
+      end_strain:
+        value: 36.25
+        unit: mm/m
+        rel_tol: 1.0e-06
+      concrete_stress:
+        value: 11.9767442
+        unit: MPa
+        rel_tol: 1.0e-06
+      bar_stress:
+        value: 337.143195
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: R-8404-V4
+  title: Falling branches at 20 mm/m
+  kind: hand_calculation
+  source: EN 1992-1-2:2004, Tables 3.1 and 3.2a, Figure 3.3. The bar curve is built as an ellipse from its two tangents.
+  inputs:
+    temperature:
+      value: 300.0
+      unit: degC
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    strain:
+      value: 20.0
+      unit: mm/m
+  expect:
+    no_warnings: true
+    results:
+      concrete_factor:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+      hot_concrete_strength:
+        value: 25.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_factor:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      hot_yield_strength:
+        value: 500.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      hot_limit:
+        value: 305.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      hot_modulus:
+        value: 160.0
+        unit: GPa
+        rel_tol: 1.0e-06
+      peak_strain:
+        value: 7.0
+        unit: mm/m
+        rel_tol: 1.0e-06
+      end_strain:
+        value: 27.5
+        unit: mm/m
+        rel_tol: 1.0e-06
+      concrete_stress:
+        value: 9.32926829
+        unit: MPa
+        rel_tol: 1.0e-06
+      bar_stress:
+        value: 500.0
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: R-8404-V6
+  title: Elastic bar at 200 °C
+  kind: hand_calculation
+  source: EN 1992-1-2:2004, Tables 3.1 and 3.2a, Figure 3.3. The bar curve is built as an ellipse from its two tangents.
+  inputs:
+    temperature:
+      value: 200.0
+      unit: degC
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    strain:
+      value: 1.0
+      unit: mm/m
+  expect:
+    no_warnings: true
+    results:
+      concrete_factor:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-06
+      hot_concrete_strength:
+        value: 28.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      hot_yield_strength:
+        value: 500.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      hot_limit:
+        value: 405.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      hot_modulus:
+        value: 180.0
+        unit: GPa
+        rel_tol: 1.0e-06
+      peak_strain:
+        value: 5.5
+        unit: mm/m
+        rel_tol: 1.0e-06
+      end_strain:
+        value: 25.0
+        unit: mm/m
+        rel_tol: 1.0e-06
+      concrete_stress:
+        value: 7.7494382
+        unit: MPa
+        rel_tol: 1.0e-06
+      bar_stress:
+        value: 180.0
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: R-8404-B1
+  title: At 20 °C nothing is lost
+  kind: boundary
+  source: EN 1992-1-2:2004, Tables 3.1 and 3.2a, Figure 3.3. The bar curve is built as an ellipse from its two tangents.
+  inputs:
+    temperature:
+      value: 20.0
+      unit: degC
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      concrete_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      hot_concrete_strength:
+        value: 30.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      hot_yield_strength:
+        value: 500.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      hot_limit:
+        value: 500.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      hot_modulus:
+        value: 200.0
+        unit: GPa
+        rel_tol: 1.0e-06
+      peak_strain:
+        value: 2.5
+        unit: mm/m
+        rel_tol: 1.0e-06
+      end_strain:
+        value: 20.0
+        unit: mm/m
+        rel_tol: 1.0e-06
+- id: R-8404-B2
+  title: At 1200 °C nothing is left
+  kind: boundary
+  source: EN 1992-1-2:2004, Tables 3.1 and 3.2a, Figure 3.3. The bar curve is built as an ellipse from its two tangents.
+  inputs:
+    temperature:
+      value: 1200.0
+      unit: degC
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    warnings:
+    - weak_concrete
+    results:
+      concrete_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      hot_concrete_strength:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      tension_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      bar_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      hot_yield_strength:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      hot_limit:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      hot_modulus:
+        value: 0.0
+        unit: GPa
+        abs_tol: 1.0e-09
+- id: R-8404-B3
+  title: At 900 °C
+  kind: boundary
+  source: EN 1992-1-2:2004, Tables 3.1 and 3.2a, Figure 3.3. The bar curve is built as an ellipse from its two tangents.
+  inputs:
+    temperature:
+      value: 900.0
+      unit: degC
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    strain:
+      value: 30.0
+      unit: mm/m
+  expect:
+    warnings:
+    - weak_concrete
+    results:
+      concrete_factor:
+        value: 0.08
+        unit: '1'
+        rel_tol: 1.0e-06
+      hot_concrete_strength:
+        value: 2.4
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      bar_factor:
+        value: 0.06
+        unit: '1'
+        rel_tol: 1.0e-06
+      hot_yield_strength:
+        value: 30.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      hot_limit:
+        value: 20.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      hot_modulus:
+        value: 14.0
+        unit: GPa
+        rel_tol: 1.0e-06
+      peak_strain:
+        value: 25.0
+        unit: mm/m
+        rel_tol: 1.0e-06
+      end_strain:
+        value: 42.5
+        unit: mm/m
+        rel_tol: 1.0e-06
+      concrete_stress:
+        value: 1.71428571
+        unit: MPa
+        rel_tol: 1.0e-06
+      bar_stress:
+        value: 30.0
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: R-8404-R1
+  title: Above 1200 °C
+  kind: reject
+  source: The tables end at 1200 °C.
+  inputs:
+    temperature:
+      value: 1300.0
+      unit: degC
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect_error: out_of_scope
+- id: R-8404-R2
+  title: High strength concrete
+  kind: reject
+  source: It has its own values.
+  inputs:
+    temperature:
+      value: 500.0
+      unit: degC
+    concrete_strength:
+      value: 60.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect_error: out_of_scope

@@ -1,0 +1,724 @@
+calculation: mechanical/R-9701
+cases:
+- id: R-9701-V1
+  title: Wall form with ties
+  kind: hand_calculation
+  source: p = 1.35·0.9·50 + 1.4·0.9·2 = 63.27 kN/m²; F = 63.27·0.45·0.45 = 12.812 kN; panel 0.1·0.06327·200²/(15²/6) = 6.7488 MPa.
+  inputs:
+    form: side
+    dead_pressure:
+      value: 50.0
+      unit: kN/m**2
+    live_pressure:
+      value: 2.0
+      unit: kN/m**2
+    panel_thickness:
+      value: 15.0
+      unit: mm
+    panel_strength:
+      value: 15.0
+      unit: MPa
+    panel_modulus:
+      value: 6000.0
+      unit: MPa
+    joist_spacing:
+      value: 200.0
+      unit: mm
+    joist_section:
+      value: 64000.0
+      unit: mm**3
+    joist_inertia:
+      value: 2560000.0
+      unit: mm**4
+    joist_strength:
+      value: 15.0
+      unit: MPa
+    joist_modulus:
+      value: 9000.0
+      unit: MPa
+    waler_spacing:
+      value: 450.0
+      unit: mm
+    waler_section:
+      value: 8980.0
+      unit: mm**3
+    waler_inertia:
+      value: 215600.0
+      unit: mm**4
+    waler_strength:
+      value: 205.0
+      unit: MPa
+    tie_spacing:
+      value: 450.0
+      unit: mm
+    tie_strength:
+      value: 14.4
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      design_pressure:
+        value: 63.27
+        unit: kN/m**2
+        rel_tol: 1.0e-06
+      tie_force:
+        value: 12.812175
+        unit: kN
+        rel_tol: 1.0e-06
+      panel_stress:
+        value: 6.7488
+        unit: MPa
+        rel_tol: 1.0e-06
+      tie_utilization:
+        value: 88.97344
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-9701-V2
+  title: Same form, all values
+  kind: hand_calculation
+  source: GB 50666-2011, 4.3.5 to 4.3.9; the three spans solved with 1800 beam elements
+  inputs:
+    form: side
+    dead_pressure:
+      value: 50.0
+      unit: kN/m**2
+    live_pressure:
+      value: 2.0
+      unit: kN/m**2
+    panel_thickness:
+      value: 15.0
+      unit: mm
+    panel_strength:
+      value: 15.0
+      unit: MPa
+    panel_modulus:
+      value: 6000.0
+      unit: MPa
+    joist_spacing:
+      value: 200.0
+      unit: mm
+    joist_section:
+      value: 64000.0
+      unit: mm**3
+    joist_inertia:
+      value: 2560000.0
+      unit: mm**4
+    joist_strength:
+      value: 15.0
+      unit: MPa
+    joist_modulus:
+      value: 9000.0
+      unit: MPa
+    waler_spacing:
+      value: 450.0
+      unit: mm
+    waler_section:
+      value: 8980.0
+      unit: mm**3
+    waler_inertia:
+      value: 215600.0
+      unit: mm**4
+    waler_strength:
+      value: 205.0
+      unit: MPa
+    tie_spacing:
+      value: 450.0
+      unit: mm
+    tie_strength:
+      value: 14.4
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      design_pressure:
+        value: 63.27
+        unit: kN/m**2
+        rel_tol: 1.0e-06
+      panel_stress:
+        value: 6.7488
+        unit: MPa
+        rel_tol: 1.0e-06
+      panel_deflection:
+        value: 0.32636205
+        unit: mm
+        rel_tol: 0.003
+      panel_utilization:
+        value: 65.2724101
+        unit: percent
+        rel_tol: 0.003
+      joist_stress:
+        value: 4.00380469
+        unit: MPa
+        rel_tol: 1.0e-06
+      joist_deflection:
+        value: 0.122523961
+        unit: mm
+        rel_tol: 0.003
+      joist_utilization:
+        value: 26.6920313
+        unit: percent
+        rel_tol: 0.003
+      waler_stress:
+        value: 64.2035496
+        unit: MPa
+        rel_tol: 1.0e-06
+      waler_deflection:
+        value: 0.143011198
+        unit: mm
+        rel_tol: 0.003
+      waler_utilization:
+        value: 31.3188047
+        unit: percent
+        rel_tol: 0.003
+      tie_force:
+        value: 12.812175
+        unit: kN
+        rel_tol: 1.0e-06
+      tie_utilization:
+        value: 88.9734375
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 88.9734375
+        unit: percent
+        rel_tol: 0.003
+- id: R-9701-V3
+  title: Slab form on props
+  kind: hand_calculation
+  source: GB 50666-2011, 4.3.5 to 4.3.9; the three spans solved with 1800 beam elements
+  inputs:
+    form: bottom
+    dead_pressure:
+      value: 6.5
+      unit: kN/m**2
+    live_pressure:
+      value: 3.0
+      unit: kN/m**2
+    panel_thickness:
+      value: 15.0
+      unit: mm
+    panel_strength:
+      value: 15.0
+      unit: MPa
+    panel_modulus:
+      value: 6000.0
+      unit: MPa
+    joist_spacing:
+      value: 250.0
+      unit: mm
+    joist_section:
+      value: 64000.0
+      unit: mm**3
+    joist_inertia:
+      value: 2560000.0
+      unit: mm**4
+    joist_strength:
+      value: 15.0
+      unit: MPa
+    joist_modulus:
+      value: 9000.0
+      unit: MPa
+    waler_spacing:
+      value: 900.0
+      unit: mm
+    waler_section:
+      value: 8980.0
+      unit: mm**3
+    waler_inertia:
+      value: 215600.0
+      unit: mm**4
+    waler_strength:
+      value: 205.0
+      unit: MPa
+    tie_spacing:
+      value: 900.0
+      unit: mm
+    importance:
+      value: 0.9
+      unit: '1'
+    reuse_factor:
+      value: 1.1
+      unit: '1'
+    visible: 'no'
+  expect:
+    no_warnings: true
+    results:
+      design_pressure:
+        value: 12.42945
+        unit: kN/m**2
+        rel_tol: 1.0e-06
+      panel_stress:
+        value: 2.071575
+        unit: MPa
+        rel_tol: 1.0e-06
+      panel_deflection:
+        value: 0.103581705
+        unit: mm
+        rel_tol: 0.003
+      panel_utilization:
+        value: 13.8105
+        unit: percent
+        rel_tol: 0.003
+      joist_stress:
+        value: 3.93275566
+        unit: MPa
+        rel_tol: 1.0e-06
+      joist_deflection:
+        value: 0.318562298
+        unit: mm
+        rel_tol: 0.003
+      joist_utilization:
+        value: 26.2183711
+        unit: percent
+        rel_tol: 0.003
+      waler_stress:
+        value: 100.902773
+        unit: MPa
+        rel_tol: 1.0e-06
+      waler_deflection:
+        value: 0.594926582
+        unit: mm
+        rel_tol: 0.003
+      waler_utilization:
+        value: 49.2208651
+        unit: percent
+        rel_tol: 0.003
+      tie_force:
+        value: 10.0678545
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 49.2208651
+        unit: percent
+        rel_tol: 0.003
+- id: R-9701-V4
+  title: Single spans
+  kind: hand_calculation
+  source: GB 50666-2011, 4.3.5 to 4.3.9; the three spans solved with 1800 beam elements
+  inputs:
+    form: bottom
+    dead_pressure:
+      value: 5.0
+      unit: kN/m**2
+    live_pressure:
+      value: 2.5
+      unit: kN/m**2
+    panel_thickness:
+      value: 18.0
+      unit: mm
+    panel_strength:
+      value: 15.0
+      unit: MPa
+    panel_modulus:
+      value: 6000.0
+      unit: MPa
+    joist_spacing:
+      value: 300.0
+      unit: mm
+    joist_section:
+      value: 64000.0
+      unit: mm**3
+    joist_inertia:
+      value: 2560000.0
+      unit: mm**4
+    joist_strength:
+      value: 15.0
+      unit: MPa
+    joist_modulus:
+      value: 9000.0
+      unit: MPa
+    waler_spacing:
+      value: 800.0
+      unit: mm
+    waler_section:
+      value: 8980.0
+      unit: mm**3
+    waler_inertia:
+      value: 215600.0
+      unit: mm**4
+    waler_strength:
+      value: 205.0
+      unit: MPa
+    tie_spacing:
+      value: 800.0
+      unit: mm
+    tie_strength:
+      value: 12.0
+      unit: kN
+    live_factor:
+      value: 1.0
+      unit: '1'
+    spans: one
+  expect:
+    no_warnings: true
+    results:
+      design_pressure:
+        value: 10.25
+        unit: kN/m**2
+        rel_tol: 1.0e-06
+      panel_stress:
+        value: 2.13541667
+        unit: MPa
+        rel_tol: 1.0e-06
+      panel_deflection:
+        value: 0.180844907
+        unit: mm
+        rel_tol: 1.0e-09
+      panel_utilization:
+        value: 24.1126543
+        unit: percent
+        rel_tol: 1.0e-09
+      joist_stress:
+        value: 3.84375
+        unit: MPa
+        rel_tol: 1.0e-06
+      joist_deflection:
+        value: 0.347222222
+        unit: mm
+        rel_tol: 1.0e-09
+      joist_utilization:
+        value: 25.625
+        unit: percent
+        rel_tol: 1.0e-09
+      waler_stress:
+        value: 73.0512249
+        unit: MPa
+        rel_tol: 1.0e-06
+      waler_deflection:
+        value: 0.480333351
+        unit: mm
+        rel_tol: 1.0e-09
+      waler_utilization:
+        value: 35.6347439
+        unit: percent
+        rel_tol: 1.0e-09
+      tie_force:
+        value: 6.56
+        unit: kN
+        rel_tol: 1.0e-06
+      tie_utilization:
+        value: 54.6666667
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 54.6666667
+        unit: percent
+        rel_tol: 0.003
+- id: R-9701-B1
+  title: Ties too far apart
+  kind: boundary
+  source: GB 50666-2011, 4.3.5 to 4.3.9; the three spans solved with 1800 beam elements
+  inputs:
+    form: side
+    dead_pressure:
+      value: 60.0
+      unit: kN/m**2
+    live_pressure:
+      value: 4.0
+      unit: kN/m**2
+    panel_thickness:
+      value: 18.0
+      unit: mm
+    panel_strength:
+      value: 15.0
+      unit: MPa
+    panel_modulus:
+      value: 6000.0
+      unit: MPa
+    joist_spacing:
+      value: 200.0
+      unit: mm
+    joist_section:
+      value: 64000.0
+      unit: mm**3
+    joist_inertia:
+      value: 2560000.0
+      unit: mm**4
+    joist_strength:
+      value: 15.0
+      unit: MPa
+    joist_modulus:
+      value: 9000.0
+      unit: MPa
+    waler_spacing:
+      value: 600.0
+      unit: mm
+    waler_section:
+      value: 18000.0
+      unit: mm**3
+    waler_inertia:
+      value: 431200.0
+      unit: mm**4
+    waler_strength:
+      value: 205.0
+      unit: MPa
+    tie_spacing:
+      value: 600.0
+      unit: mm
+    tie_strength:
+      value: 17.8
+      unit: kN
+  expect:
+    warnings:
+    - tie_too_weak
+    results:
+      design_pressure:
+        value: 77.94
+        unit: kN/m**2
+        rel_tol: 1.0e-06
+      panel_stress:
+        value: 5.77333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      panel_deflection:
+        value: 0.226640313
+        unit: mm
+        rel_tol: 0.003
+      panel_utilization:
+        value: 45.3280625
+        unit: percent
+        rel_tol: 0.003
+      joist_stress:
+        value: 8.76825
+        unit: MPa
+        rel_tol: 1.0e-06
+      joist_deflection:
+        value: 0.464683466
+        unit: mm
+        rel_tol: 0.003
+      joist_utilization:
+        value: 58.455
+        unit: percent
+        rel_tol: 0.003
+      waler_stress:
+        value: 93.528
+        unit: MPa
+        rel_tol: 1.0e-06
+      waler_deflection:
+        value: 0.361588806
+        unit: mm
+        rel_tol: 0.003
+      waler_utilization:
+        value: 45.6234146
+        unit: percent
+        rel_tol: 0.003
+      tie_force:
+        value: 28.0584
+        unit: kN
+        rel_tol: 1.0e-06
+      tie_utilization:
+        value: 157.631461
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 157.631461
+        unit: percent
+        rel_tol: 0.003
+- id: R-9701-B2
+  title: Panel too soft
+  kind: boundary
+  source: GB 50666-2011, 4.3.5 to 4.3.9; the three spans solved with 1800 beam elements
+  inputs:
+    form: side
+    dead_pressure:
+      value: 50.0
+      unit: kN/m**2
+    live_pressure:
+      value: 2.0
+      unit: kN/m**2
+    panel_thickness:
+      value: 12.0
+      unit: mm
+    panel_strength:
+      value: 15.0
+      unit: MPa
+    panel_modulus:
+      value: 4500.0
+      unit: MPa
+    joist_spacing:
+      value: 250.0
+      unit: mm
+    joist_section:
+      value: 64000.0
+      unit: mm**3
+    joist_inertia:
+      value: 2560000.0
+      unit: mm**4
+    joist_strength:
+      value: 15.0
+      unit: MPa
+    joist_modulus:
+      value: 9000.0
+      unit: MPa
+    waler_spacing:
+      value: 400.0
+      unit: mm
+    waler_section:
+      value: 8980.0
+      unit: mm**3
+    waler_inertia:
+      value: 215600.0
+      unit: mm**4
+    waler_strength:
+      value: 205.0
+      unit: MPa
+    tie_spacing:
+      value: 400.0
+      unit: mm
+  expect:
+    warnings:
+    - panel_too_weak
+    - panel_bends_too_much
+    results:
+      design_pressure:
+        value: 63.27
+        unit: kN/m**2
+        rel_tol: 1.0e-06
+      panel_stress:
+        value: 16.4765625
+        unit: MPa
+        rel_tol: 1.0e-06
+      panel_deflection:
+        value: 2.07495403
+        unit: mm
+        rel_tol: 0.003
+      panel_utilization:
+        value: 331.992646
+        unit: percent
+        rel_tol: 0.003
+      joist_stress:
+        value: 3.954375
+        unit: MPa
+        rel_tol: 1.0e-06
+      joist_deflection:
+        value: 0.0956138819
+        unit: mm
+        rel_tol: 0.003
+      joist_utilization:
+        value: 26.3625
+        unit: percent
+        rel_tol: 0.003
+      waler_stress:
+        value: 45.0922049
+        unit: MPa
+        rel_tol: 1.0e-06
+      waler_deflection:
+        value: 0.0793610548
+        unit: mm
+        rel_tol: 0.003
+      waler_utilization:
+        value: 21.9961975
+        unit: percent
+        rel_tol: 0.003
+      tie_force:
+        value: 10.1232
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 331.992646
+        unit: percent
+        rel_tol: 0.003
+- id: R-9701-R1
+  title: Importance factor too low
+  kind: reject
+  source: The code asks for 0.9 or more.
+  inputs:
+    form: side
+    dead_pressure:
+      value: 50.0
+      unit: kN/m**2
+    live_pressure:
+      value: 2.0
+      unit: kN/m**2
+    panel_thickness:
+      value: 15.0
+      unit: mm
+    panel_strength:
+      value: 15.0
+      unit: MPa
+    panel_modulus:
+      value: 6000.0
+      unit: MPa
+    joist_spacing:
+      value: 200.0
+      unit: mm
+    joist_section:
+      value: 64000.0
+      unit: mm**3
+    joist_inertia:
+      value: 2560000.0
+      unit: mm**4
+    joist_strength:
+      value: 15.0
+      unit: MPa
+    joist_modulus:
+      value: 9000.0
+      unit: MPa
+    waler_spacing:
+      value: 450.0
+      unit: mm
+    waler_section:
+      value: 8980.0
+      unit: mm**3
+    waler_inertia:
+      value: 215600.0
+      unit: mm**4
+    waler_strength:
+      value: 205.0
+      unit: MPa
+    tie_spacing:
+      value: 450.0
+      unit: mm
+    importance:
+      value: 0.8
+      unit: '1'
+  expect_error: out_of_scope
+- id: R-9701-R2
+  title: No spacing of ties
+  kind: reject
+  source: It is needed.
+  inputs:
+    form: side
+    dead_pressure:
+      value: 50.0
+      unit: kN/m**2
+    live_pressure:
+      value: 2.0
+      unit: kN/m**2
+    panel_thickness:
+      value: 15.0
+      unit: mm
+    panel_strength:
+      value: 15.0
+      unit: MPa
+    panel_modulus:
+      value: 6000.0
+      unit: MPa
+    joist_spacing:
+      value: 200.0
+      unit: mm
+    joist_section:
+      value: 64000.0
+      unit: mm**3
+    joist_inertia:
+      value: 2560000.0
+      unit: mm**4
+    joist_strength:
+      value: 15.0
+      unit: MPa
+    joist_modulus:
+      value: 9000.0
+      unit: MPa
+    waler_spacing:
+      value: 450.0
+      unit: mm
+    waler_section:
+      value: 8980.0
+      unit: mm**3
+    waler_inertia:
+      value: 215600.0
+      unit: mm**4
+    waler_strength:
+      value: 205.0
+      unit: MPa
+  expect_error: missing_input

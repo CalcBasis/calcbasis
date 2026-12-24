@@ -1,0 +1,462 @@
+calculation: mechanical/R-5301
+cases:
+- id: R-5301-V1
+  title: Solid wall under wind
+  kind: cross_check
+  source: Numerical integration of curvature, shear strain and sway of the piers over the height.
+  inputs:
+    length:
+      value: 6000.0
+      unit: mm
+    thickness:
+      value: 250.0
+      unit: mm
+    total_height:
+      value: 45.0
+      unit: m
+    modulus:
+      value: 30000.0
+      unit: MPa
+    load_kind: uniform
+    force:
+      value: 800.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      equivalent_stiffness:
+        value: 132641922.0
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      equivalent_inertia:
+        value: 4.42139739
+        unit: m**4
+        rel_tol: 1.0e-06
+      reduction:
+        value: 0.982532752
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_part:
+        value: 98.2532751
+        unit: percent
+        rel_tol: 1.0e-06
+      shear_part:
+        value: 1.74672489
+        unit: percent
+        rel_tol: 1.0e-06
+      pier_part:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      solid_inertia:
+        value: 4.5
+        unit: m**4
+        rel_tol: 1.0e-06
+      solid_area:
+        value: 1.5
+        unit: m**2
+        rel_tol: 1.0e-06
+      top_deflection:
+        value: 68.6999999
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-5301-V2
+  title: Solid wall in an earthquake
+  kind: cross_check
+  source: Numerical integration of curvature, shear strain and sway of the piers over the height.
+  inputs:
+    length:
+      value: 5000.0
+      unit: mm
+    thickness:
+      value: 200.0
+      unit: mm
+    total_height:
+      value: 30.0
+      unit: m
+    modulus:
+      value: 32500.0
+      unit: MPa
+    load_kind: triangle
+  expect:
+    no_warnings: true
+    results:
+      equivalent_stiffness:
+        value: 66040640.5
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      equivalent_inertia:
+        value: 2.03201971
+        unit: m**4
+        rel_tol: 1.0e-06
+      reduction:
+        value: 0.975369459
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_part:
+        value: 97.5369458
+        unit: percent
+        rel_tol: 1.0e-06
+      shear_part:
+        value: 2.46305419
+        unit: percent
+        rel_tol: 1.0e-06
+      pier_part:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      solid_inertia:
+        value: 2.08333333
+        unit: m**4
+        rel_tol: 1.0e-06
+      solid_area:
+        value: 1.0
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: R-5301-V3
+  title: Wall with a row of small windows
+  kind: cross_check
+  source: Numerical integration of curvature, shear strain and sway of the piers over the height.
+  inputs:
+    length:
+      value: 8000.0
+      unit: mm
+    thickness:
+      value: 250.0
+      unit: mm
+    total_height:
+      value: 36.0
+      unit: m
+    modulus:
+      value: 30000.0
+      unit: MPa
+    load_kind: triangle
+    opening_width:
+      value: 1000.0
+      unit: mm
+    opening_height:
+      value: 1200.0
+      unit: mm
+    storey_height:
+      value: 3.0
+      unit: m
+    force:
+      value: 1000.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      equivalent_stiffness:
+        value: 305039157.0
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      equivalent_inertia:
+        value: 10.1679719
+        unit: m**4
+        rel_tol: 1.0e-06
+      reduction:
+        value: 0.953247367
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_part:
+        value: 95.3993548
+        unit: percent
+        rel_tol: 1.0e-06
+      shear_part:
+        value: 4.52398943
+        unit: percent
+        rel_tol: 1.0e-06
+      pier_part:
+        value: 0.0766557944
+        unit: percent
+        rel_tol: 1.0e-06
+      solid_inertia:
+        value: 10.6666667
+        unit: m**4
+        rel_tol: 1.0e-06
+      solid_area:
+        value: 2.0
+        unit: m**2
+        rel_tol: 1.0e-06
+      opening_inertia:
+        value: 10.6458333
+        unit: m**4
+        rel_tol: 1.0e-06
+      opening_share:
+        value: 5.0
+        unit: percent
+        rel_tol: 1.0e-06
+      top_deflection:
+        value: 28.0409901
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-5301-V4
+  title: Doors beside the middle
+  kind: cross_check
+  source: Numerical integration of curvature, shear strain and sway of the piers over the height.
+  inputs:
+    length:
+      value: 7000.0
+      unit: mm
+    thickness:
+      value: 200.0
+      unit: mm
+    total_height:
+      value: 30.0
+      unit: m
+    modulus:
+      value: 30000.0
+      unit: MPa
+    load_kind: top
+    opening_width:
+      value: 1000.0
+      unit: mm
+    opening_height:
+      value: 1900.0
+      unit: mm
+    storey_height:
+      value: 3.0
+      unit: m
+    opening_offset:
+      value: 1500.0
+      unit: mm
+    force:
+      value: 300.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      equivalent_stiffness:
+        value: 153985726.0
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      equivalent_inertia:
+        value: 5.13285752
+        unit: m**4
+        rel_tol: 1.0e-06
+      reduction:
+        value: 0.897875951
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_part:
+        value: 95.7396981
+        unit: percent
+        rel_tol: 1.0e-06
+      shear_part:
+        value: 4.05332796
+        unit: percent
+        rel_tol: 1.0e-06
+      pier_part:
+        value: 0.206973955
+        unit: percent
+        rel_tol: 1.0e-06
+      solid_inertia:
+        value: 5.71666667
+        unit: m**4
+        rel_tol: 1.0e-06
+      solid_area:
+        value: 1.4
+        unit: m**2
+        rel_tol: 1.0e-06
+      opening_inertia:
+        value: 5.175
+        unit: m**4
+        rel_tol: 1.0e-06
+      opening_share:
+        value: 9.04761905
+        unit: percent
+        rel_tol: 1.0e-06
+      top_deflection:
+        value: 17.5340928
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-5301-B1
+  title: Low wall, mostly shear
+  kind: boundary
+  source: Numerical integration of curvature, shear strain and sway of the piers over the height.
+  inputs:
+    length:
+      value: 6000.0
+      unit: mm
+    thickness:
+      value: 200.0
+      unit: mm
+    total_height:
+      value: 3.0
+      unit: m
+    modulus:
+      value: 30000.0
+      unit: MPa
+    load_kind: top
+    force:
+      value: 1000.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      equivalent_stiffness:
+        value: 27000000.0
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      equivalent_inertia:
+        value: 0.9
+        unit: m**4
+        rel_tol: 1.0e-06
+      reduction:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_part:
+        value: 25.0
+        unit: percent
+        rel_tol: 1.0e-06
+      shear_part:
+        value: 75.0
+        unit: percent
+        rel_tol: 1.0e-06
+      pier_part:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      solid_inertia:
+        value: 3.6
+        unit: m**4
+        rel_tol: 1.0e-06
+      solid_area:
+        value: 1.2
+        unit: m**2
+        rel_tol: 1.0e-06
+      top_deflection:
+        value: 0.333333333
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-5301-B2
+  title: Wide openings with low lintels
+  kind: boundary
+  source: Numerical integration of curvature, shear strain and sway of the piers over the height.
+  inputs:
+    length:
+      value: 8000.0
+      unit: mm
+    thickness:
+      value: 200.0
+      unit: mm
+    total_height:
+      value: 30.0
+      unit: m
+    modulus:
+      value: 30000.0
+      unit: MPa
+    load_kind: uniform
+    opening_width:
+      value: 2500.0
+      unit: mm
+    opening_height:
+      value: 2200.0
+      unit: mm
+    storey_height:
+      value: 3.0
+      unit: m
+  expect:
+    warnings:
+    - soft_lintel
+    results:
+      equivalent_stiffness:
+        value: 225733521.0
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      equivalent_inertia:
+        value: 7.52445071
+        unit: m**4
+        rel_tol: 1.0e-06
+      reduction:
+        value: 0.881771568
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_part:
+        value: 90.2126404
+        unit: percent
+        rel_tol: 1.0e-06
+      shear_part:
+        value: 8.36050079
+        unit: percent
+        rel_tol: 1.0e-06
+      pier_part:
+        value: 1.4268588
+        unit: percent
+        rel_tol: 1.0e-06
+      solid_inertia:
+        value: 8.53333333
+        unit: m**4
+        rel_tol: 1.0e-06
+      solid_area:
+        value: 1.6
+        unit: m**2
+        rel_tol: 1.0e-06
+      opening_inertia:
+        value: 8.27291667
+        unit: m**4
+        rel_tol: 1.0e-06
+      opening_share:
+        value: 22.9166667
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-5301-R1
+  title: Opening without its height
+  kind: reject
+  source: All three sizes belong together.
+  inputs:
+    length: &id001
+      value: 5000.0
+      unit: mm
+    thickness: &id002
+      value: 200.0
+      unit: mm
+    total_height: &id003
+      value: 30.0
+      unit: m
+    modulus: &id004
+      value: 30000.0
+      unit: MPa
+    load_kind: top
+    opening_width:
+      value: 1000.0
+      unit: mm
+  expect_error: missing_input
+- id: R-5301-R2
+  title: Opening beyond the end of the wall
+  kind: reject
+  source: Wall must stay on both sides.
+  inputs:
+    length: *id001
+    thickness: *id002
+    total_height: *id003
+    modulus: *id004
+    load_kind: top
+    opening_width:
+      value: 1000.0
+      unit: mm
+    opening_height:
+      value: 2000.0
+      unit: mm
+    storey_height:
+      value: 3.0
+      unit: m
+    opening_offset:
+      value: 2200.0
+      unit: mm
+  expect_error: invalid_value
+- id: R-5301-R3
+  title: Offset without an opening
+  kind: reject
+  source: The offset belongs to the opening.
+  inputs:
+    length: *id001
+    thickness: *id002
+    total_height: *id003
+    modulus: *id004
+    load_kind: top
+    opening_offset:
+      value: 500.0
+      unit: mm
+  expect_error: missing_input

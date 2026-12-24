@@ -1,0 +1,436 @@
+calculation: mechanical/R-9503
+cases:
+- id: R-9503-V1
+  title: Frame with even storeys
+  kind: hand_calculation
+  source: 'K_i = 4000/5 = 800, K_1 = 3700/4.625 = 800: γ = 1.'
+  inputs:
+    system: frame
+    shear:
+      value: 4000.0
+      unit: kN
+    drift:
+      value: 5.0
+      unit: mm
+    shear_above:
+      value: 3700.0
+      unit: kN
+    drift_above:
+      value: 4.625
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      stiffness_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      storey_stiffness:
+        value: 800.0
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      shear_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 70.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-9503-V2
+  title: Frame against three storeys
+  kind: hand_calculation
+  source: JGJ 3-2010, 3.5.2 and 3.5.8, worked by hand
+  inputs:
+    system: frame
+    shear:
+      value: 4200.0
+      unit: kN
+    drift:
+      value: 6.0
+      unit: mm
+    shear_above:
+      value: 3900.0
+      unit: kN
+    drift_above:
+      value: 5.0
+      unit: mm
+    shear_second:
+      value: 3500.0
+      unit: kN
+    drift_second:
+      value: 4.2
+      unit: mm
+    shear_third:
+      value: 3000.0
+      unit: kN
+    drift_third:
+      value: 3.4
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      storey_stiffness:
+        value: 700.0
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      stiffness_above:
+        value: 780.0
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      average_ratio:
+        value: 0.841451917
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness_ratio:
+        value: 0.897435897
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_limit:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 95.0737628
+        unit: percent
+        rel_tol: 1.0e-06
+      shear_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      raised_shear:
+        value: 4200.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-9503-V3
+  title: Building with walls
+  kind: hand_calculation
+  source: JGJ 3-2010, 3.5.2 and 3.5.8, worked by hand
+  inputs:
+    system: walls
+    shear:
+      value: 9000.0
+      unit: kN
+    drift:
+      value: 3.1
+      unit: mm
+    shear_above:
+      value: 8600.0
+      unit: kN
+    drift_above:
+      value: 3.2
+      unit: mm
+    storey_height:
+      value: 3.6
+      unit: m
+    height_above:
+      value: 3.3
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      storey_stiffness:
+        value: 2903.22581
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      stiffness_above:
+        value: 2687.5
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      stiffness_ratio:
+        value: 1.17847644
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_limit:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 76.3697917
+        unit: percent
+        rel_tol: 1.0e-06
+      shear_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      raised_shear:
+        value: 9000.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-9503-V4
+  title: Lowest storey on a fixed base
+  kind: hand_calculation
+  source: JGJ 3-2010, 3.5.2 and 3.5.8, worked by hand
+  inputs:
+    system: walls
+    shear:
+      value: 12000.0
+      unit: kN
+    drift:
+      value: 1.9
+      unit: mm
+    shear_above:
+      value: 11500.0
+      unit: kN
+    drift_above:
+      value: 3.0
+      unit: mm
+    storey_height:
+      value: 4.5
+      unit: m
+    height_above:
+      value: 3.6
+      unit: m
+    fixed_base: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      storey_stiffness:
+        value: 6315.78947
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      stiffness_above:
+        value: 3833.33333
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      stiffness_ratio:
+        value: 2.05949657
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_limit:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 72.8333333
+        unit: percent
+        rel_tol: 1.0e-06
+      shear_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      raised_shear:
+        value: 12000.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-9503-B1
+  title: 'Tall storey: at least 1.1'
+  kind: boundary
+  source: JGJ 3-2010, 3.5.2 and 3.5.8, worked by hand 5.2/3.3 = 1.576.
+  inputs:
+    system: walls
+    shear:
+      value: 9000.0
+      unit: kN
+    drift:
+      value: 4.3
+      unit: mm
+    shear_above:
+      value: 8800.0
+      unit: kN
+    drift_above:
+      value: 3.0
+      unit: mm
+    storey_height:
+      value: 5.2
+      unit: m
+    height_above:
+      value: 3.3
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      storey_stiffness:
+        value: 2093.02326
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      stiffness_above:
+        value: 2933.33333
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      stiffness_ratio:
+        value: 1.12435134
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_limit:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 97.834188
+        unit: percent
+        rel_tol: 1.0e-06
+      shear_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      raised_shear:
+        value: 9000.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-9503-B2
+  title: Soft against the average only
+  kind: boundary
+  source: JGJ 3-2010, 3.5.2 and 3.5.8, worked by hand
+  inputs:
+    system: frame
+    shear:
+      value: 4200.0
+      unit: kN
+    drift:
+      value: 7.0
+      unit: mm
+    shear_above:
+      value: 3900.0
+      unit: kN
+    drift_above:
+      value: 5.0
+      unit: mm
+    shear_second:
+      value: 3500.0
+      unit: kN
+    drift_second:
+      value: 3.8
+      unit: mm
+    shear_third:
+      value: 3000.0
+      unit: kN
+    drift_third:
+      value: 2.9
+      unit: mm
+  expect:
+    warnings:
+    - soft_storey
+    results:
+      storey_stiffness:
+        value: 600.0
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      stiffness_above:
+        value: 780.0
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      average_ratio:
+        value: 0.658006475
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness_ratio:
+        value: 0.769230769
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_limit:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 121.579351
+        unit: percent
+        rel_tol: 1.0e-06
+      shear_factor:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      raised_shear:
+        value: 5250.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-9503-B3
+  title: Soft storey under a building with walls
+  kind: boundary
+  source: JGJ 3-2010, 3.5.2 and 3.5.8, worked by hand
+  inputs:
+    system: walls
+    shear:
+      value: 9000.0
+      unit: kN
+    drift:
+      value: 5.5
+      unit: mm
+    shear_above:
+      value: 8800.0
+      unit: kN
+    drift_above:
+      value: 3.0
+      unit: mm
+    storey_height:
+      value: 3.6
+      unit: m
+    height_above:
+      value: 3.6
+      unit: m
+  expect:
+    warnings:
+    - soft_storey
+    results:
+      storey_stiffness:
+        value: 1636.36364
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      stiffness_above:
+        value: 2933.33333
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      stiffness_ratio:
+        value: 0.55785124
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_limit:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 161.333333
+        unit: percent
+        rel_tol: 1.0e-06
+      shear_factor:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      raised_shear:
+        value: 11250.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-9503-R1
+  title: Walls without storey heights
+  kind: reject
+  source: They are needed.
+  inputs:
+    system: walls
+    shear:
+      value: 9000.0
+      unit: kN
+    drift:
+      value: 5.5
+      unit: mm
+    shear_above:
+      value: 8800.0
+      unit: kN
+    drift_above:
+      value: 3.0
+      unit: mm
+  expect_error: missing_input
+- id: R-9503-R2
+  title: Average given in part
+  kind: reject
+  source: Two storeys are needed.
+  inputs:
+    system: frame
+    shear:
+      value: 4000.0
+      unit: kN
+    drift:
+      value: 5.0
+      unit: mm
+    shear_above:
+      value: 3700.0
+      unit: kN
+    drift_above:
+      value: 4.6
+      unit: mm
+    shear_second:
+      value: 3000.0
+      unit: kN
+    drift_second:
+      value: 4.0
+      unit: mm
+  expect_error: missing_input

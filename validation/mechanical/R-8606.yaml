@@ -1,0 +1,945 @@
+calculation: mechanical/R-8606
+cases:
+- id: R-8606-V1
+  title: One layer of sheet
+  kind: hand_calculation
+  source: k_m = 0.9; A_f = 33.4 mm²; x = (1600·0.9·33.4 + 300·603)/(9.6·250) = 95.415 mm; M_s = 228996·(500 − 47.7075) − 300·603·40 = 96.337e6.
+  inputs:
+    moment:
+      value: 90.0
+      unit: kN*m
+    first_moment:
+      value: 0.0
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    depth:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 460.0
+      unit: mm
+    old_concrete_strength:
+      value: 9.6
+      unit: MPa
+    old_tension_strength:
+      value: 1.1
+      unit: MPa
+    bars:
+      value: 603.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    fibre_width:
+      value: 200.0
+      unit: mm
+    layer_thickness:
+      value: 0.167
+      unit: mm
+    fibre_strength:
+      value: 1600.0
+      unit: MPa
+    fibre_modulus:
+      value: 230000.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      layer_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      fibre_area:
+        value: 33.4
+        unit: mm**2
+        rel_tol: 1.0e-06
+      depth:
+        value: 95.415
+        unit: mm
+        rel_tol: 1.0e-06
+      section_strength:
+        value: 96.33717
+        unit: kN*m
+        rel_tol: 1.0e-06
+      extension:
+        value: 807.2727
+        unit: mm
+        rel_tol: 1.0e-05
+- id: R-8606-V2
+  title: Two layers under load
+  kind: hand_calculation
+  source: GB 50367-2013, 10.2.1 to 10.2.11; depth from a scan of the balance of forces, moments about the top edge
+  inputs:
+    moment:
+      value: 150.0
+      unit: kN*m
+    first_moment:
+      value: 70.0
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    depth:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 440.0
+      unit: mm
+    old_concrete_strength:
+      value: 11.9
+      unit: MPa
+    old_tension_strength:
+      value: 1.27
+      unit: MPa
+    bars:
+      value: 1140.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    bar_layers: two
+    fibre_width:
+      value: 250.0
+      unit: mm
+    layer_thickness:
+      value: 0.167
+      unit: mm
+    fibre_strength:
+      value: 1600.0
+      unit: MPa
+    fibre_modulus:
+      value: 230000.0
+      unit: MPa
+    layers: 2
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 92.1297694
+        unit: percent
+        rel_tol: 1.0e-05
+      strength:
+        value: 162.813823
+        unit: kN*m
+        rel_tol: 1.0e-05
+      section_strength:
+        value: 162.813823
+        unit: kN*m
+        rel_tol: 1.0e-05
+      old_strength:
+        value: 130.822185
+        unit: kN*m
+        rel_tol: 1.0e-05
+      largest_strength:
+        value: 183.151059
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lag_strain:
+        value: 0.841507177
+        unit: '1'
+        rel_tol: 1.0e-06
+      depth:
+        value: 143.979817
+        unit: mm
+        rel_tol: 1.0e-05
+      largest_depth:
+        value: 205.7
+        unit: mm
+        rel_tol: 1.0e-06
+      extension:
+        value: 1251.9685
+        unit: mm
+        rel_tol: 1.0e-06
+      bond_strength:
+        value: 0.508
+        unit: MPa
+        rel_tol: 1.0e-06
+      fibre_area:
+        value: 83.5
+        unit: mm**2
+        rel_tol: 1.0e-06
+      layer_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      fibre_use:
+        value: 0.718063497
+        unit: '1'
+        rel_tol: 1.0e-05
+      fibre_stress:
+        value: 1148.9016
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: R-8606-V3
+  title: Carbon strips on a slab
+  kind: hand_calculation
+  source: GB 50367-2013, 10.2.1 to 10.2.11; depth from a scan of the balance of forces, moments about the top edge
+  inputs:
+    moment:
+      value: 24.0
+      unit: kN*m
+    first_moment:
+      value: 9.0
+      unit: kN*m
+    width:
+      value: 1000.0
+      unit: mm
+    depth:
+      value: 120.0
+      unit: mm
+    effective_depth:
+      value: 100.0
+      unit: mm
+    old_concrete_strength:
+      value: 11.9
+      unit: MPa
+    old_tension_strength:
+      value: 1.27
+      unit: MPa
+    bars:
+      value: 785.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    fibre_width:
+      value: 50.0
+      unit: mm
+    layer_thickness:
+      value: 1.2
+      unit: mm
+    fibre_strength:
+      value: 1000.0
+      unit: MPa
+    fibre_modulus:
+      value: 140000.0
+      unit: MPa
+    form: strip
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 88.6227517
+        unit: percent
+        rel_tol: 1.0e-05
+      strength:
+        value: 27.0810819
+        unit: kN*m
+        rel_tol: 1.0e-05
+      section_strength:
+        value: 27.0810819
+        unit: kN*m
+        rel_tol: 1.0e-05
+      old_strength:
+        value: 21.2197374
+        unit: kN*m
+        rel_tol: 1.0e-05
+      largest_strength:
+        value: 29.7076324
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lag_strain:
+        value: 0.560111465
+        unit: '1'
+        rel_tol: 1.0e-06
+      depth:
+        value: 24.8319328
+        unit: mm
+        rel_tol: 1.0e-05
+      largest_depth:
+        value: 46.75
+        unit: mm
+        rel_tol: 1.0e-06
+      extension:
+        value: 2562.20472
+        unit: mm
+        rel_tol: 1.0e-06
+      bond_strength:
+        value: 0.508
+        unit: MPa
+        rel_tol: 1.0e-06
+      fibre_area:
+        value: 60.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      layer_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      fibre_use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      fibre_stress:
+        value: 1000.0
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: R-8606-V4
+  title: Three layers of a normal member
+  kind: hand_calculation
+  source: GB 50367-2013, 10.2.1 to 10.2.11; depth from a scan of the balance of forces, moments about the top edge
+  inputs:
+    moment:
+      value: 175.0
+      unit: kN*m
+    first_moment:
+      value: 40.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    depth:
+      value: 550.0
+      unit: mm
+    effective_depth:
+      value: 510.0
+      unit: mm
+    old_concrete_strength:
+      value: 14.3
+      unit: MPa
+    old_tension_strength:
+      value: 1.43
+      unit: MPa
+    bars:
+      value: 1140.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    fibre_width:
+      value: 150.0
+      unit: mm
+    layer_thickness:
+      value: 0.111
+      unit: mm
+    fibre_strength:
+      value: 2300.0
+      unit: MPa
+    fibre_modulus:
+      value: 230000.0
+      unit: MPa
+    layers: 3
+    fibre_strain:
+      value: 0.01
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 84.0670824
+        unit: percent
+        rel_tol: 1.0e-05
+      strength:
+        value: 208.167091
+        unit: kN*m
+        rel_tol: 1.0e-05
+      section_strength:
+        value: 208.167091
+        unit: kN*m
+        rel_tol: 1.0e-05
+      old_strength:
+        value: 160.787832
+        unit: kN*m
+        rel_tol: 1.0e-05
+      largest_strength:
+        value: 225.102965
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lag_strain:
+        value: 0.342433624
+        unit: '1'
+        rel_tol: 1.0e-06
+      depth:
+        value: 103.822028
+        unit: mm
+        rel_tol: 1.0e-05
+      largest_depth:
+        value: 238.425
+        unit: mm
+        rel_tol: 1.0e-06
+      extension:
+        value: 1538.98601
+        unit: mm
+        rel_tol: 1.0e-06
+      bond_strength:
+        value: 0.572
+        unit: MPa
+        rel_tol: 1.0e-06
+      fibre_area:
+        value: 49.95
+        unit: mm**2
+        rel_tol: 1.0e-06
+      layer_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      fibre_use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      fibre_stress:
+        value: 2300.0
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: R-8606-V5
+  title: Shallow compression zone
+  kind: hand_calculation
+  source: GB 50367-2013, 10.2.1 to 10.2.11; depth from a scan of the balance of forces, moments about the top edge
+  inputs:
+    moment:
+      value: 105.0
+      unit: kN*m
+    first_moment:
+      value: 30.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    depth:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 460.0
+      unit: mm
+    old_concrete_strength:
+      value: 14.3
+      unit: MPa
+    old_tension_strength:
+      value: 1.43
+      unit: MPa
+    bars:
+      value: 763.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    top_bars:
+      value: 628.0
+      unit: mm**2
+    top_bar_edge:
+      value: 40.0
+      unit: mm
+    fibre_width:
+      value: 200.0
+      unit: mm
+    layer_thickness:
+      value: 0.111
+      unit: mm
+    fibre_strength:
+      value: 1600.0
+      unit: MPa
+    fibre_modulus:
+      value: 230000.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 94.7283408
+        unit: percent
+        rel_tol: 1.0e-05
+      strength:
+        value: 110.84328
+        unit: kN*m
+        rel_tol: 1.0e-05
+      section_strength:
+        value: 110.84328
+        unit: kN*m
+        rel_tol: 1.0e-05
+      old_strength:
+        value: 96.138
+        unit: kN*m
+        rel_tol: 1.0e-05
+      largest_strength:
+        value: 134.5932
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lag_strain:
+        value: 0.386489259
+        unit: '1'
+        rel_tol: 1.0e-06
+      depth:
+        value: 80.0
+        unit: mm
+        rel_tol: 1.0e-05
+      largest_depth:
+        value: 215.05
+        unit: mm
+        rel_tol: 1.0e-06
+      extension:
+        value: 510.48951
+        unit: mm
+        rel_tol: 1.0e-06
+      bond_strength:
+        value: 0.572
+        unit: MPa
+        rel_tol: 1.0e-06
+      fibre_area:
+        value: 22.2
+        unit: mm**2
+        rel_tol: 1.0e-06
+      layer_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      fibre_use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      fibre_stress:
+        value: 1600.0
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: R-8606-B1
+  title: Gain above 40 %
+  kind: boundary
+  source: GB 50367-2013, 10.2.1 to 10.2.11; depth from a scan of the balance of forces, moments about the top edge
+  inputs:
+    moment:
+      value: 90.0
+      unit: kN*m
+    first_moment:
+      value: 10.0
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    depth:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 460.0
+      unit: mm
+    old_concrete_strength:
+      value: 14.3
+      unit: MPa
+    old_tension_strength:
+      value: 1.43
+      unit: MPa
+    bars:
+      value: 402.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    fibre_width:
+      value: 250.0
+      unit: mm
+    layer_thickness:
+      value: 0.167
+      unit: mm
+    fibre_strength:
+      value: 2300.0
+      unit: MPa
+    fibre_modulus:
+      value: 230000.0
+      unit: MPa
+    layers: 2
+    fibre_strain:
+      value: 0.01
+      unit: '1'
+  expect:
+    warnings:
+    - gain_capped
+    results:
+      utilization:
+        value: 120.291019
+        unit: percent
+        rel_tol: 1.0e-05
+      strength:
+        value: 74.8185533
+        unit: kN*m
+        rel_tol: 1.0e-05
+      section_strength:
+        value: 129.855148
+        unit: kN*m
+        rel_tol: 1.0e-05
+      old_strength:
+        value: 53.4418238
+        unit: kN*m
+        rel_tol: 1.0e-05
+      largest_strength:
+        value: 74.8185533
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lag_strain:
+        value: 0.189271036
+        unit: '1'
+        rel_tol: 1.0e-06
+      depth:
+        value: 82.0825175
+        unit: mm
+        rel_tol: 1.0e-05
+      largest_depth:
+        value: 215.05
+        unit: mm
+        rel_tol: 1.0e-06
+      extension:
+        value: 1543.00699
+        unit: mm
+        rel_tol: 1.0e-06
+      bond_strength:
+        value: 0.572
+        unit: MPa
+        rel_tol: 1.0e-06
+      fibre_area:
+        value: 83.5
+        unit: mm**2
+        rel_tol: 1.0e-06
+      layer_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      fibre_use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      fibre_stress:
+        value: 2300.0
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: R-8606-B2
+  title: Six layers of sheet
+  kind: boundary
+  source: GB 50367-2013, 10.2.1 to 10.2.11; depth from a scan of the balance of forces, moments about the top edge
+  inputs:
+    moment:
+      value: 150.0
+      unit: kN*m
+    first_moment:
+      value: 20.0
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    depth:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 460.0
+      unit: mm
+    old_concrete_strength:
+      value: 11.9
+      unit: MPa
+    old_tension_strength:
+      value: 1.27
+      unit: MPa
+    bars:
+      value: 1256.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    fibre_width:
+      value: 250.0
+      unit: mm
+    layer_thickness:
+      value: 0.111
+      unit: mm
+    fibre_strength:
+      value: 1600.0
+      unit: MPa
+    fibre_modulus:
+      value: 230000.0
+      unit: MPa
+    layers: 6
+  expect:
+    warnings:
+    - many_layers
+    results:
+      utilization:
+        value: 79.0582082
+        unit: percent
+        rel_tol: 1.0e-05
+      strength:
+        value: 189.73362
+        unit: kN*m
+        rel_tol: 1.0e-05
+      section_strength:
+        value: 189.73362
+        unit: kN*m
+        rel_tol: 1.0e-05
+      old_strength:
+        value: 149.466111
+        unit: kN*m
+        rel_tol: 1.0e-05
+      largest_strength:
+        value: 209.252555
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lag_strain:
+        value: 0.199127665
+        unit: '1'
+        rel_tol: 1.0e-06
+      depth:
+        value: 164.864878
+        unit: mm
+        rel_tol: 1.0e-05
+      largest_depth:
+        value: 215.05
+        unit: mm
+        rel_tol: 1.0e-06
+      extension:
+        value: 2297.6378
+        unit: mm
+        rel_tol: 1.0e-06
+      bond_strength:
+        value: 0.508
+        unit: MPa
+        rel_tol: 1.0e-06
+      fibre_area:
+        value: 166.5
+        unit: mm**2
+        rel_tol: 1.0e-06
+      layer_factor:
+        value: 0.662662338
+        unit: '1'
+        rel_tol: 1.0e-06
+      fibre_use:
+        value: 0.643918438
+        unit: '1'
+        rel_tol: 1.0e-05
+      fibre_stress:
+        value: 1030.2695
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: R-8606-B3
+  title: Section with too much steel
+  kind: boundary
+  source: GB 50367-2013, 10.2.1 to 10.2.11; depth from a scan of the balance of forces, moments about the top edge
+  inputs:
+    moment:
+      value: 200.0
+      unit: kN*m
+    first_moment:
+      value: 20.0
+      unit: kN*m
+    width:
+      value: 200.0
+      unit: mm
+    depth:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 460.0
+      unit: mm
+    old_concrete_strength:
+      value: 9.6
+      unit: MPa
+    old_tension_strength:
+      value: 1.1
+      unit: MPa
+    bars:
+      value: 1847.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    fibre_width:
+      value: 200.0
+      unit: mm
+    layer_thickness:
+      value: 0.167
+      unit: mm
+    fibre_strength:
+      value: 1600.0
+      unit: MPa
+    fibre_modulus:
+      value: 230000.0
+      unit: MPa
+  expect:
+    warnings:
+    - much_steel
+    - too_weak
+    results:
+      utilization:
+        value: 142.972177
+        unit: percent
+        rel_tol: 1.0e-05
+      strength:
+        value: 139.887358
+        unit: kN*m
+        rel_tol: 1.0e-05
+      section_strength:
+        value: 139.887358
+        unit: kN*m
+        rel_tol: 1.0e-05
+      old_strength:
+        value: 162.00096
+        unit: kN*m
+        rel_tol: 1.0e-05
+      largest_strength:
+        value: 226.801344
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lag_strain:
+        value: 0.145323792
+        unit: '1'
+        rel_tol: 1.0e-06
+      depth:
+        value: 215.05
+        unit: mm
+        rel_tol: 1.0e-05
+      largest_depth:
+        value: 215.05
+        unit: mm
+        rel_tol: 1.0e-06
+      extension:
+        value: 807.272727
+        unit: mm
+        rel_tol: 1.0e-06
+      bond_strength:
+        value: 0.44
+        unit: MPa
+        rel_tol: 1.0e-06
+      fibre_area:
+        value: 33.4
+        unit: mm**2
+        rel_tol: 1.0e-06
+      layer_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      fibre_use:
+        value: 0.384683375
+        unit: '1'
+        rel_tol: 1.0e-05
+      fibre_stress:
+        value: 615.4934
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: R-8606-R1
+  title: Fibre wider than the beam
+  kind: reject
+  source: It does not fit.
+  inputs:
+    moment:
+      value: 120.0
+      unit: kN*m
+    first_moment:
+      value: 0.0
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    depth:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 460.0
+      unit: mm
+    old_concrete_strength:
+      value: 9.6
+      unit: MPa
+    old_tension_strength:
+      value: 1.1
+      unit: MPa
+    bars:
+      value: 942.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    fibre_width:
+      value: 300.0
+      unit: mm
+    layer_thickness:
+      value: 0.167
+      unit: mm
+    fibre_strength:
+      value: 1600.0
+      unit: MPa
+    fibre_modulus:
+      value: 230000.0
+      unit: MPa
+  expect_error: invalid_value
+- id: R-8606-R2
+  title: Far too many thick sheets
+  kind: reject
+  source: The factor for layers falls to zero.
+  inputs:
+    moment:
+      value: 120.0
+      unit: kN*m
+    first_moment:
+      value: 0.0
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    depth:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 460.0
+      unit: mm
+    old_concrete_strength:
+      value: 9.6
+      unit: MPa
+    old_tension_strength:
+      value: 1.1
+      unit: MPa
+    bars:
+      value: 942.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    fibre_width:
+      value: 200.0
+      unit: mm
+    layer_thickness:
+      value: 0.4
+      unit: mm
+    fibre_strength:
+      value: 1600.0
+      unit: MPa
+    fibre_modulus:
+      value: 230000.0
+      unit: MPa
+    layers: 5
+  expect_error: out_of_scope
+- id: R-8606-R3
+  title: No fibre strength
+  kind: reject
+  source: It is needed.
+  inputs:
+    moment:
+      value: 120.0
+      unit: kN*m
+    first_moment:
+      value: 0.0
+      unit: kN*m
+    width:
+      value: 250.0
+      unit: mm
+    depth:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 460.0
+      unit: mm
+    old_concrete_strength:
+      value: 9.6
+      unit: MPa
+    old_tension_strength:
+      value: 1.1
+      unit: MPa
+    bars:
+      value: 942.0
+      unit: mm**2
+    old_steel_strength:
+      value: 300.0
+      unit: MPa
+    fibre_width:
+      value: 200.0
+      unit: mm
+    layer_thickness:
+      value: 0.167
+      unit: mm
+    fibre_modulus:
+      value: 230000.0
+      unit: MPa
+  expect_error: missing_input

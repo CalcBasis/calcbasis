@@ -1,0 +1,586 @@
+calculation: mechanical/R-7101
+cases:
+- id: R-7101-V1
+  title: Rectangle with tendons only
+  kind: hand_calculation
+  source: 1320·980 = 1293.6 kN; x = 1293600/(23.1·300) = 186.67 mm; M = 1293.6·(0.52 − 0.09333) = 551.94 kN·m.
+  inputs:
+    concrete: C50
+    steel: HRB400
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    tendon_area:
+      value: 980.0
+      unit: mm**2
+    tendon_edge:
+      value: 80.0
+      unit: mm
+    design_strength:
+      value: 1320.0
+      unit: MPa
+    zero_stress:
+      value: 1100.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      pressed_depth:
+        value: 186.666667
+        unit: mm
+        rel_tol: 1.0e-06
+      moment_strength:
+        value: 551.936
+        unit: kN*m
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 520.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-7101-V2
+  title: Tendons and bars
+  kind: hand_calculation
+  source: 'GB/T 50010-2010 (2024), 6.2.10, 6.2.11: strips of concrete, 400000 over the height.'
+  inputs:
+    concrete: C40
+    steel: HRB400
+    width:
+      value: 450.0
+      unit: mm
+    height:
+      value: 900.0
+      unit: mm
+    tendon_area:
+      value: 1400.0
+      unit: mm**2
+    tendon_edge:
+      value: 120.0
+      unit: mm
+    design_strength:
+      value: 1320.0
+      unit: MPa
+    zero_stress:
+      value: 1050.0
+      unit: MPa
+    bar_area:
+      value: 1520.0
+      unit: mm**2
+    bar_edge:
+      value: 45.0
+      unit: mm
+    moment:
+      value: 1200.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      moment_strength:
+        value: 1575.5569
+        unit: kN*m
+        rel_tol: 2.0e-05
+      pressed_depth:
+        value: 278.673647
+        unit: mm
+        rel_tol: 2.0e-05
+      relative_depth:
+        value: 0.349594364
+        unit: '1'
+        rel_tol: 2.0e-05
+      limit_ratio:
+        value: 0.394936709
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 797.134269
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 76.1635459
+        unit: percent
+        rel_tol: 2.0e-05
+- id: R-7101-V3
+  title: T-beam with the pressed zone in the web
+  kind: hand_calculation
+  source: 'GB/T 50010-2010 (2024), 6.2.10, 6.2.11: strips of concrete, 400000 over the height.'
+  inputs:
+    concrete: C40
+    steel: HRB400
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 1000.0
+      unit: mm
+    tendon_area:
+      value: 1400.0
+      unit: mm**2
+    tendon_edge:
+      value: 130.0
+      unit: mm
+    design_strength:
+      value: 1320.0
+      unit: MPa
+    zero_stress:
+      value: 1000.0
+      unit: MPa
+    bar_area:
+      value: 1256.0
+      unit: mm**2
+    bar_edge:
+      value: 45.0
+      unit: mm
+    flange_width:
+      value: 700.0
+      unit: mm
+    flange_height:
+      value: 120.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      moment_strength:
+        value: 1809.13165
+        unit: kN*m
+        rel_tol: 2.0e-05
+      pressed_depth:
+        value: 265.708901
+        unit: mm
+        rel_tol: 2.0e-05
+      relative_depth:
+        value: 0.299657352
+        unit: '1'
+        rel_tol: 2.0e-05
+      limit_ratio:
+        value: 0.380347248
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 886.709098
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-7101-V4
+  title: T-beam with the pressed zone in the flange
+  kind: hand_calculation
+  source: 'GB/T 50010-2010 (2024), 6.2.10, 6.2.11: strips of concrete, 400000 over the height.'
+  inputs:
+    concrete: C50
+    steel: HRB500
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 1000.0
+      unit: mm
+    tendon_area:
+      value: 1400.0
+      unit: mm**2
+    tendon_edge:
+      value: 110.0
+      unit: mm
+    design_strength:
+      value: 1320.0
+      unit: MPa
+    zero_stress:
+      value: 1000.0
+      unit: MPa
+    bar_area:
+      value: 942.0
+      unit: mm**2
+    bar_edge:
+      value: 45.0
+      unit: mm
+    flange_width:
+      value: 1800.0
+      unit: mm
+    flange_height:
+      value: 120.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      moment_strength:
+        value: 1974.77289
+        unit: kN*m
+        rel_tol: 2.0e-05
+      pressed_depth:
+        value: 54.2994228
+        unit: mm
+        rel_tol: 2.0e-05
+      relative_depth:
+        value: 0.0602124637
+        unit: '1'
+        rel_tol: 2.0e-05
+      limit_ratio:
+        value: 0.380347248
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 901.797061
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-7101-V5
+  title: Tendons and bars at the top
+  kind: hand_calculation
+  source: 'GB/T 50010-2010 (2024), 6.2.10, 6.2.11: strips of concrete, 400000 over the height.'
+  inputs:
+    concrete: C60
+    steel: HRB400
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 900.0
+      unit: mm
+    tendon_area:
+      value: 1400.0
+      unit: mm**2
+    tendon_edge:
+      value: 90.0
+      unit: mm
+    design_strength:
+      value: 1320.0
+      unit: MPa
+    zero_stress:
+      value: 1080.0
+      unit: MPa
+    bar_area:
+      value: 804.0
+      unit: mm**2
+    bar_edge:
+      value: 40.0
+      unit: mm
+    top_bar_area:
+      value: 603.0
+      unit: mm**2
+    top_bar_edge:
+      value: 40.0
+      unit: mm
+    top_tendon_area:
+      value: 280.0
+      unit: mm**2
+    top_tendon_edge:
+      value: 60.0
+      unit: mm
+    top_zero_stress:
+      value: 950.0
+      unit: MPa
+    pressure_strength:
+      value: 390.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      moment_strength:
+        value: 1479.70055
+        unit: kN*m
+        rel_tol: 2.0e-05
+      pressed_depth:
+        value: 256.915275
+        unit: mm
+        rel_tol: 2.0e-05
+      relative_depth:
+        value: 0.314550057
+        unit: '1'
+        rel_tol: 2.0e-05
+      limit_ratio:
+        value: 0.388133971
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 816.770716
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-7101-V6
+  title: Top bars that do not yield
+  kind: hand_calculation
+  source: 'GB/T 50010-2010 (2024), 6.2.14: moments about the top bars.'
+  inputs:
+    concrete: C50
+    steel: HRB400
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    tendon_area:
+      value: 560.0
+      unit: mm**2
+    tendon_edge:
+      value: 70.0
+      unit: mm
+    design_strength:
+      value: 1320.0
+      unit: MPa
+    zero_stress:
+      value: 1100.0
+      unit: MPa
+    bar_area:
+      value: 628.0
+      unit: mm**2
+    bar_edge:
+      value: 40.0
+      unit: mm
+    top_bar_area:
+      value: 1520.0
+      unit: mm**2
+    top_bar_edge:
+      value: 45.0
+      unit: mm
+  expect:
+    warnings:
+    - top_bars_not_at_yield
+    results:
+      moment_strength:
+        value: 474.9432
+        unit: kN*m
+        rel_tol: 2.0e-05
+      pressed_depth:
+        value: 45.2467532
+        unit: mm
+        rel_tol: 2.0e-05
+      relative_depth:
+        value: 0.0842542509
+        unit: '1'
+        rel_tol: 2.0e-05
+      limit_ratio:
+        value: 0.410690068
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 537.026355
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-7101-V7
+  title: High-strength concrete
+  kind: hand_calculation
+  source: 'GB/T 50010-2010 (2024), 6.2.10, 6.2.11: strips of concrete, 400000 over the height.'
+  inputs:
+    concrete: C60
+    steel: HRB400
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 800.0
+      unit: mm
+    tendon_area:
+      value: 1120.0
+      unit: mm**2
+    tendon_edge:
+      value: 80.0
+      unit: mm
+    design_strength:
+      value: 1390.0
+      unit: MPa
+    zero_stress:
+      value: 1100.0
+      unit: MPa
+    bar_area:
+      value: 628.0
+      unit: mm**2
+    bar_edge:
+      value: 40.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      moment_strength:
+        value: 1096.14317
+        unit: kN*m
+        rel_tol: 2.0e-05
+      pressed_depth:
+        value: 220.517007
+        unit: mm
+        rel_tol: 2.0e-05
+      relative_depth:
+        value: 0.304131084
+        unit: '1'
+        rel_tol: 2.0e-05
+      limit_ratio:
+        value: 0.373251534
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 725.072243
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-7101-B1
+  title: Too much steel
+  kind: boundary
+  source: 'GB/T 50010-2010 (2024), 6.2.10, 6.2.11: strips of concrete, 400000 over the height. The depth stops at ξ_b·h_0.'
+  inputs:
+    concrete: C40
+    steel: HRB400
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    tendon_area:
+      value: 1960.0
+      unit: mm**2
+    tendon_edge:
+      value: 80.0
+      unit: mm
+    design_strength:
+      value: 1320.0
+      unit: MPa
+    zero_stress:
+      value: 1000.0
+      unit: MPa
+    bar_area:
+      value: 628.0
+      unit: mm**2
+    bar_edge:
+      value: 40.0
+      unit: mm
+  expect:
+    warnings:
+    - too_much_steel
+    results:
+      moment_strength:
+        value: 402.629499
+        unit: kN*m
+        rel_tol: 2.0e-05
+      pressed_depth:
+        value: 589.168586
+        unit: mm
+        rel_tol: 2.0e-05
+      relative_depth:
+        value: 1.12605561
+        unit: '1'
+        rel_tol: 2.0e-05
+      limit_ratio:
+        value: 0.380347248
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 523.214469
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-7101-B2
+  title: Moment above the strength
+  kind: boundary
+  source: 'GB/T 50010-2010 (2024), 6.2.10, 6.2.11: strips of concrete, 400000 over the height.'
+  inputs:
+    concrete: C50
+    steel: HRB400
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    tendon_area:
+      value: 980.0
+      unit: mm**2
+    tendon_edge:
+      value: 80.0
+      unit: mm
+    design_strength:
+      value: 1320.0
+      unit: MPa
+    zero_stress:
+      value: 1100.0
+      unit: MPa
+    moment:
+      value: 600.0
+      unit: kN*m
+  expect:
+    warnings:
+    - overloaded
+    results:
+      moment_strength:
+        value: 551.93446
+        unit: kN*m
+        rel_tol: 2.0e-05
+      pressed_depth:
+        value: 186.666667
+        unit: mm
+        rel_tol: 2.0e-05
+      relative_depth:
+        value: 0.358974359
+        unit: '1'
+        rel_tol: 2.0e-05
+      limit_ratio:
+        value: 0.410690068
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 520.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 108.708559
+        unit: percent
+        rel_tol: 2.0e-05
+- id: R-7101-R1
+  title: Bars without their place
+  kind: reject
+  source: The centre of the pull needs it.
+  inputs:
+    concrete: C50
+    steel: HRB400
+    width: &id001
+      value: 300.0
+      unit: mm
+    height: &id002
+      value: 600.0
+      unit: mm
+    tendon_area: &id003
+      value: 980.0
+      unit: mm**2
+    tendon_edge: &id006
+      value: 80.0
+      unit: mm
+    design_strength: &id004
+      value: 1320.0
+      unit: MPa
+    zero_stress: &id005
+      value: 1100.0
+      unit: MPa
+    bar_area:
+      value: 500.0
+      unit: mm**2
+  expect_error: missing_input
+- id: R-7101-R2
+  title: Tendon above the beam
+  kind: reject
+  source: a_p must be inside the section.
+  inputs:
+    concrete: C50
+    steel: HRB400
+    width: *id001
+    height: *id002
+    tendon_area: *id003
+    tendon_edge:
+      value: 650.0
+      unit: mm
+    design_strength: *id004
+    zero_stress: *id005
+  expect_error: invalid_value
+- id: R-7101-R3
+  title: Top tendons without their stress
+  kind: reject
+  source: σ_p02 and f'_py are needed.
+  inputs:
+    concrete: C50
+    steel: HRB400
+    width: *id001
+    height: *id002
+    tendon_area: *id003
+    tendon_edge: *id006
+    design_strength: *id004
+    zero_stress: *id005
+    top_tendon_area:
+      value: 200.0
+      unit: mm**2
+    top_tendon_edge:
+      value: 50.0
+      unit: mm
+  expect_error: missing_input

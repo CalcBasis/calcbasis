@@ -1,0 +1,335 @@
+calculation: mechanical/R-7111
+cases:
+- id: R-7111-V1
+  title: Two equal spans
+  kind: hand_calculation
+  source: 'Force method: 200000 strips of the primary moment −N_p·e(x) and the unit moment x/l. The secondary moment over the middle support is −∫M_1·(x/l)dx/(l/3). M_r is the sum of both.'
+  inputs:
+    tendon_force:
+      value: 1500.0
+      unit: kN
+    span:
+      value: 15.0
+      unit: m
+    left_eccentricity:
+      value: 0.0
+      unit: mm
+    right_eccentricity:
+      value: -300.0
+      unit: mm
+    left_total_moment:
+      value: 0.0
+      unit: kN*m
+    right_total_moment:
+      value: 750.0
+      unit: kN*m
+    distance:
+      value: 7.5
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      left_primary_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      right_primary_moment:
+        value: 450.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      left_secondary_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      right_secondary_moment:
+        value: 300.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      secondary_shear:
+        value: 20.0
+        unit: kN
+        rel_tol: 1.0e-06
+      secondary_moment_here:
+        value: 150.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-7111-V2
+  title: Inner span with secondary moments at both ends
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024), 10.1.5 and 10.1.8.
+  inputs:
+    tendon_force:
+      value: 2000.0
+      unit: kN
+    span:
+      value: 18.0
+      unit: m
+    left_eccentricity:
+      value: -250.0
+      unit: mm
+    right_eccentricity:
+      value: -300.0
+      unit: mm
+    left_total_moment:
+      value: 760.0
+      unit: kN*m
+    right_total_moment:
+      value: 900.0
+      unit: kN*m
+    distance:
+      value: 6.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      left_primary_moment:
+        value: 500.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      right_primary_moment:
+        value: 600.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      left_secondary_moment:
+        value: 260.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      right_secondary_moment:
+        value: 300.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      secondary_shear:
+        value: 2.22222222
+        unit: kN
+        rel_tol: 1.0e-06
+      secondary_moment_here:
+        value: 273.333333
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-7111-V3
+  title: Redistribution over the support
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024), 10.1.5 and 10.1.8.
+  inputs:
+    tendon_force:
+      value: 1500.0
+      unit: kN
+    span:
+      value: 15.0
+      unit: m
+    left_eccentricity:
+      value: 0.0
+      unit: mm
+    right_eccentricity:
+      value: -300.0
+      unit: mm
+    left_total_moment:
+      value: 0.0
+      unit: kN*m
+    right_total_moment:
+      value: 750.0
+      unit: kN*m
+    load_moment:
+      value: -1400.0
+      unit: kN*m
+    neutral_axis_ratio:
+      value: 0.2
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      left_primary_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      right_primary_moment:
+        value: 450.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      left_secondary_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      right_secondary_moment:
+        value: 300.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      secondary_shear:
+        value: 20.0
+        unit: kN
+        rel_tol: 1.0e-06
+      elastic_support_moment:
+        value: -1100.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      cut:
+        value: 10.0
+        unit: percent
+        rel_tol: 1.0e-06
+      support_moment:
+        value: -990.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-7111-B1
+  title: Tendon without a secondary moment
+  kind: boundary
+  source: M_r equals M_1, so nothing is left.
+  inputs:
+    tendon_force:
+      value: 1000.0
+      unit: kN
+    span:
+      value: 12.0
+      unit: m
+    left_eccentricity:
+      value: 0.0
+      unit: mm
+    right_eccentricity:
+      value: -200.0
+      unit: mm
+    left_total_moment:
+      value: 0.0
+      unit: kN*m
+    right_total_moment:
+      value: 200.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      right_secondary_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      secondary_shear:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      right_primary_moment:
+        value: 200.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-7111-B2
+  title: Pressed depth of 0.3
+  kind: boundary
+  source: GB/T 50010-2010 (2024), 10.1.5 and 10.1.8. The cut is 5 %.
+  inputs:
+    tendon_force:
+      value: 1500.0
+      unit: kN
+    span:
+      value: 15.0
+      unit: m
+    left_eccentricity:
+      value: 0.0
+      unit: mm
+    right_eccentricity:
+      value: -300.0
+      unit: mm
+    left_total_moment:
+      value: 0.0
+      unit: kN*m
+    right_total_moment:
+      value: 750.0
+      unit: kN*m
+    load_moment:
+      value: -1400.0
+      unit: kN*m
+    neutral_axis_ratio:
+      value: 0.3
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      left_primary_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      right_primary_moment:
+        value: 450.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      left_secondary_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      right_secondary_moment:
+        value: 300.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      secondary_shear:
+        value: 20.0
+        unit: kN
+        rel_tol: 1.0e-06
+      elastic_support_moment:
+        value: -1100.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      cut:
+        value: 5.0
+        unit: percent
+        rel_tol: 1.0e-06
+      support_moment:
+        value: -1045.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: R-7111-R1
+  title: Pressed depth above 0.3
+  kind: reject
+  source: 10.1.8 ends there.
+  inputs:
+    tendon_force: &id001
+      value: 1500.0
+      unit: kN
+    span: &id002
+      value: 15.0
+      unit: m
+    left_eccentricity: &id003
+      value: 0.0
+      unit: mm
+    right_eccentricity: &id004
+      value: -300.0
+      unit: mm
+    left_total_moment: &id005
+      value: 0.0
+      unit: kN*m
+    right_total_moment: &id006
+      value: 750.0
+      unit: kN*m
+    load_moment: &id007
+      value: -1400.0
+      unit: kN*m
+    neutral_axis_ratio:
+      value: 0.35
+      unit: '1'
+  expect_error: out_of_scope
+- id: R-7111-R2
+  title: Load moment with the wrong sign
+  kind: reject
+  source: Tension is at the top over a support.
+  inputs:
+    tendon_force: *id001
+    span: *id002
+    left_eccentricity: *id003
+    right_eccentricity: *id004
+    left_total_moment: *id005
+    right_total_moment: *id006
+    load_moment:
+      value: 1400.0
+      unit: kN*m
+    neutral_axis_ratio:
+      value: 0.2
+      unit: '1'
+  expect_error: invalid_value
+- id: R-7111-R3
+  title: Load moment alone
+  kind: reject
+  source: The cut needs ξ.
+  inputs:
+    tendon_force: *id001
+    span: *id002
+    left_eccentricity: *id003
+    right_eccentricity: *id004
+    left_total_moment: *id005
+    right_total_moment: *id006
+    load_moment: *id007
+  expect_error: missing_input

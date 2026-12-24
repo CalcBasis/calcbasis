@@ -1,0 +1,221 @@
+calculation: mechanical/R-5307
+cases:
+- id: R-5307-V1
+  title: Earthquake and wind
+  kind: hand_calculation
+  source: JGJ 3-2010, 8.1.10.
+  inputs:
+    quake_shear:
+      value: 4000.0
+      unit: kN
+    wall_quake:
+      value: 3500.0
+      unit: kN
+    wind_shear:
+      value: 2000.0
+      unit: kN
+    wall_wind:
+      value: 1500.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      wall_quake_design:
+        value: 4000.0
+        unit: kN
+        rel_tol: 1.0e-06
+      frame_design:
+        value: 800.0
+        unit: kN
+        rel_tol: 1.0e-06
+      wall_quake_factor:
+        value: 1.14285714
+        unit: '1'
+        rel_tol: 1.0e-06
+      frame_share:
+        value: 12.5
+        unit: percent
+        rel_tol: 1.0e-06
+      frame_factor:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      wall_wind_design:
+        value: 1600.0
+        unit: kN
+        rel_tol: 1.0e-06
+      wall_wind_factor:
+        value: 1.06666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-5307-V2
+  title: Weak walls
+  kind: hand_calculation
+  source: JGJ 3-2010, 8.1.10.
+  inputs:
+    quake_shear:
+      value: 3000.0
+      unit: kN
+    wall_quake:
+      value: 2000.0
+      unit: kN
+    wind_shear:
+      value: 1200.0
+      unit: kN
+    wall_wind:
+      value: 1100.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      wall_quake_design:
+        value: 3000.0
+        unit: kN
+        rel_tol: 1.0e-06
+      frame_design:
+        value: 1000.0
+        unit: kN
+        rel_tol: 1.0e-06
+      wall_quake_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      frame_share:
+        value: 33.3333333
+        unit: percent
+        rel_tol: 1.0e-06
+      frame_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      wall_wind_design:
+        value: 1100.0
+        unit: kN
+        rel_tol: 1.0e-06
+      wall_wind_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-5307-V3
+  title: Only the wind
+  kind: hand_calculation
+  source: JGJ 3-2010, 8.1.10.
+  inputs:
+    wind_shear:
+      value: 1500.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      wall_wind_design:
+        value: 1200.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-5307-B1
+  title: Walls take everything in the analysis
+  kind: boundary
+  source: JGJ 3-2010, 8.1.10.
+  inputs:
+    quake_shear:
+      value: 4000.0
+      unit: kN
+    wall_quake:
+      value: 4000.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      wall_quake_design:
+        value: 4000.0
+        unit: kN
+        rel_tol: 1.0e-06
+      frame_design:
+        value: 800.0
+        unit: kN
+        rel_tol: 1.0e-06
+      wall_quake_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      frame_share:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+- id: R-5307-B2
+  title: Frames at exactly 20 %
+  kind: boundary
+  source: JGJ 3-2010, 8.1.10.
+  inputs:
+    quake_shear:
+      value: 4000.0
+      unit: kN
+    wall_quake:
+      value: 3200.0
+      unit: kN
+    wind_shear:
+      value: 2000.0
+      unit: kN
+    wall_wind:
+      value: 1600.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      wall_quake_design:
+        value: 4000.0
+        unit: kN
+        rel_tol: 1.0e-06
+      frame_design:
+        value: 800.0
+        unit: kN
+        rel_tol: 1.0e-06
+      wall_quake_factor:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      frame_share:
+        value: 20.0
+        unit: percent
+        rel_tol: 1.0e-06
+      frame_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      wall_wind_design:
+        value: 1600.0
+        unit: kN
+        rel_tol: 1.0e-06
+      wall_wind_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-5307-R1
+  title: Nothing given
+  kind: reject
+  source: One of the two forces is needed.
+  inputs: {}
+  expect_error: missing_input
+- id: R-5307-R2
+  title: Walls take more than the storey
+  kind: reject
+  source: This is not possible for the share.
+  inputs:
+    quake_shear:
+      value: 4000.0
+      unit: kN
+    wall_quake:
+      value: 4500.0
+      unit: kN
+  expect_error: invalid_value
+- id: R-5307-R3
+  title: Wall part without the whole
+  kind: reject
+  source: The storey force is missing.
+  inputs:
+    quake_shear:
+      value: 4000.0
+      unit: kN
+    wall_wind:
+      value: 500.0
+      unit: kN
+  expect_error: missing_input

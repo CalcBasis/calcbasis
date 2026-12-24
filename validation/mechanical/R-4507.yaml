@@ -1,0 +1,409 @@
+calculation: mechanical/R-4507
+cases:
+- id: R-4507-V1
+  title: Ten storeys with a core
+  kind: hand_calculation
+  source: EN 1992-1-1, 5.8.3.3 and Annex H, by hand.
+  inputs:
+    total_load:
+      value: 90000.0
+      unit: kN
+    storeys:
+      value: 10.0
+      unit: '1'
+    building_height:
+      value: 32.0
+      unit: m
+    inertia:
+      value: 25.0
+      unit: m**4
+    concrete_strength:
+      value: 35.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      design_modulus:
+        value: 28397.6218
+        unit: MPa
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 283976218.0
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 6.72413793
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_buckling:
+        value: 1864741.47
+        unit: kN
+        rel_tol: 1.0e-06
+      buckling_load:
+        value: 1864741.47
+        unit: kN
+        rel_tol: 1.0e-06
+      load_limit:
+        value: 185278.8
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 48.5754443
+        unit: percent
+        rel_tol: 1.0e-06
+      load_share:
+        value: 4.82640632
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_inertia:
+        value: 12.1438611
+        unit: m**4
+        rel_tol: 1.0e-06
+- id: R-4507-V2
+  title: Uncracked walls
+  kind: hand_calculation
+  source: EN 1992-1-1, 5.8.3.3 and Annex H, by hand.
+  inputs:
+    total_load:
+      value: 150000.0
+      unit: kN
+    storeys:
+      value: 8.0
+      unit: '1'
+    building_height:
+      value: 28.0
+      unit: m
+    inertia:
+      value: 20.0
+      unit: m**4
+    concrete_strength:
+      value: 40.0
+      unit: MPa
+    cracked: 'no'
+  expect:
+    no_warnings: true
+    results:
+      design_modulus:
+        value: 29350.3852
+        unit: MPa
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 469606164.0
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 6.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_buckling:
+        value: 3893418.45
+        unit: kN
+        rel_tol: 1.0e-06
+      buckling_load:
+        value: 3893418.45
+        unit: kN
+        rel_tol: 1.0e-06
+      load_limit:
+        value: 386846.064
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 38.7751134
+        unit: percent
+        rel_tol: 1.0e-06
+      load_share:
+        value: 3.8526555
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_inertia:
+        value: 7.75502268
+        unit: m**4
+        rel_tol: 1.0e-06
+- id: R-4507-V3
+  title: Base that turns
+  kind: hand_calculation
+  source: EN 1992-1-1, 5.8.3.3 and Annex H, by hand.
+  inputs:
+    total_load:
+      value: 60000.0
+      unit: kN
+    storeys:
+      value: 12.0
+      unit: '1'
+    building_height:
+      value: 38.0
+      unit: m
+    inertia:
+      value: 40.0
+      unit: m**4
+    concrete_strength:
+      value: 35.0
+      unit: MPa
+    base_stiffness:
+      value: 60000000.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      design_modulus:
+        value: 28397.6218
+        unit: MPa
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 454361949.0
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 6.03981616
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_buckling:
+        value: 1900458.9
+        unit: kN
+        rel_tol: 1.0e-06
+      buckling_load:
+        value: 1900458.9
+        unit: kN
+        rel_tol: 1.0e-06
+      load_limit:
+        value: 190045.89
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 31.5713221
+        unit: percent
+        rel_tol: 1.0e-06
+      load_share:
+        value: 3.15713221
+        unit: percent
+        rel_tol: 1.0e-06
+      base_flexibility:
+        value: 0.199281557
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-4507-V4
+  title: Coupled walls with shear flexibility
+  kind: hand_calculation
+  source: EN 1992-1-1, 5.8.3.3 and Annex H, by hand.
+  inputs:
+    total_load:
+      value: 60000.0
+      unit: kN
+    storeys:
+      value: 12.0
+      unit: '1'
+    building_height:
+      value: 38.0
+      unit: m
+    inertia:
+      value: 45.0
+      unit: m**4
+    concrete_strength:
+      value: 35.0
+      unit: MPa
+    base_stiffness:
+      value: 90000000.0
+      unit: kN*m
+    shear_stiffness:
+      value: 2500000.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      design_modulus:
+        value: 28397.6218
+        unit: MPa
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 511157193.0
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 6.23050043
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_buckling:
+        value: 2205516.01
+        unit: kN
+        rel_tol: 1.0e-06
+      buckling_load:
+        value: 1171771.6
+        unit: kN
+        rel_tol: 1.0e-06
+      load_limit:
+        value: 117177.16
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 51.2045181
+        unit: percent
+        rel_tol: 1.0e-06
+      load_share:
+        value: 5.12045181
+        unit: percent
+        rel_tol: 1.0e-06
+      base_flexibility:
+        value: 0.149461168
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-4507-B1
+  title: One storey
+  kind: boundary
+  source: EN 1992-1-1, 5.8.3.3 and Annex H, by hand.
+  inputs:
+    total_load:
+      value: 8000.0
+      unit: kN
+    storeys:
+      value: 1.0
+      unit: '1'
+    building_height:
+      value: 4.5
+      unit: m
+    inertia:
+      value: 0.12
+      unit: m**4
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      design_modulus:
+        value: 27363.8067
+        unit: MPa
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 1313462.72
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_buckling:
+        value: 194587.07
+        unit: kN
+        rel_tol: 1.0e-06
+      buckling_load:
+        value: 194587.07
+        unit: kN
+        rel_tol: 1.0e-06
+      load_limit:
+        value: 19333.9717
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 41.3779441
+        unit: percent
+        rel_tol: 1.0e-06
+      load_share:
+        value: 4.11127009
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_inertia:
+        value: 0.049653533
+        unit: m**4
+        rel_tol: 1.0e-06
+- id: R-4507-B2
+  title: Bracing not stiff enough
+  kind: boundary
+  source: EN 1992-1-1, 5.8.3.3 and Annex H, by hand.
+  inputs:
+    total_load:
+      value: 140000.0
+      unit: kN
+    storeys:
+      value: 15.0
+      unit: '1'
+    building_height:
+      value: 48.0
+      unit: m
+    inertia:
+      value: 18.0
+      unit: m**4
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+  expect:
+    warnings:
+    - second_order_needed
+    results:
+      design_modulus:
+        value: 27363.8067
+        unit: MPa
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 197019408.0
+        unit: kN*m**2
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 7.04819277
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_buckling:
+        value: 602704.327
+        unit: kN
+        rel_tol: 1.0e-06
+      buckling_load:
+        value: 602704.327
+        unit: kN
+        rel_tol: 1.0e-06
+      load_limit:
+        value: 59884.0837
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 233.784991
+        unit: percent
+        rel_tol: 1.0e-06
+      load_share:
+        value: 23.228637
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_inertia:
+        value: 42.0812984
+        unit: m**4
+        rel_tol: 1.0e-06
+- id: R-4507-R1
+  title: Half a storey
+  kind: reject
+  source: Storeys are whole numbers.
+  inputs:
+    total_load:
+      value: 90000.0
+      unit: kN
+    storeys:
+      value: 9.5
+      unit: '1'
+    building_height:
+      value: 32.0
+      unit: m
+    inertia:
+      value: 25.0
+      unit: m**4
+    concrete_strength:
+      value: 35.0
+      unit: MPa
+  expect_error: out_of_scope
+- id: R-4507-R2
+  title: Concrete out of range
+  kind: reject
+  source: The code covers 12 to 90 MPa.
+  inputs:
+    total_load:
+      value: 90000.0
+      unit: kN
+    storeys:
+      value: 10.0
+      unit: '1'
+    building_height:
+      value: 32.0
+      unit: m
+    inertia:
+      value: 25.0
+      unit: m**4
+    concrete_strength:
+      value: 100.0
+      unit: MPa
+  expect_error: out_of_scope

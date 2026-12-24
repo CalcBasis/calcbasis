@@ -1,0 +1,570 @@
+calculation: mechanical/R-7605
+cases:
+- id: R-7605-V1
+  title: Post-tensioned rectangle, type 1
+  kind: hand_calculation
+  source: IS 1343:2012, 24.2 and 24.3, by hand.
+  inputs:
+    method: post_tensioned
+    member_type: type_1
+    concrete_strength:
+      value: 45.0
+      unit: MPa
+    release_strength:
+      value: 36.0
+      unit: MPa
+    area:
+      value: 180000.0
+      unit: mm**2
+    top_modulus:
+      value: 18000000.0
+      unit: mm**3
+    bottom_modulus:
+      value: 18000000.0
+      unit: mm**3
+    eccentricity:
+      value: 100.0
+      unit: mm
+    transfer_force:
+      value: 1200.0
+      unit: kN
+    final_force:
+      value: 1000.0
+      unit: kN
+    transfer_moment:
+      value: 60.0
+      unit: kN*m
+    service_moment:
+      value: 190.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      transfer_top:
+        value: 3.33333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      transfer_bottom:
+        value: 10.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      service_top:
+        value: 10.5555556
+        unit: MPa
+        rel_tol: 1.0e-06
+      service_bottom:
+        value: 0.555555556
+        unit: MPa
+        rel_tol: 1.0e-06
+      transfer_limit:
+        value: 16.38
+        unit: MPa
+        rel_tol: 1.0e-06
+      steady_limit:
+        value: 16.65
+        unit: MPa
+        rel_tol: 1.0e-06
+      growing_limit:
+        value: 13.2
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_limit:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      utilization:
+        value: 79.96633
+        unit: percent
+        rel_tol: 1.0e-06
+      tension_ok:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-7605-V2
+  title: Type 2 with lasting loads
+  kind: hand_calculation
+  source: IS 1343:2012, 24.2 and 24.3, by hand.
+  inputs:
+    method: post_tensioned
+    member_type: type_2
+    concrete_strength:
+      value: 50.0
+      unit: MPa
+    release_strength:
+      value: 40.0
+      unit: MPa
+    area:
+      value: 240000.0
+      unit: mm**2
+    top_modulus:
+      value: 32000000.0
+      unit: mm**3
+    bottom_modulus:
+      value: 26000000.0
+      unit: mm**3
+    eccentricity:
+      value: 200.0
+      unit: mm
+    transfer_force:
+      value: 1500.0
+      unit: kN
+    final_force:
+      value: 1250.0
+      unit: kN
+    transfer_moment:
+      value: 120.0
+      unit: kN*m
+    service_moment:
+      value: 430.0
+      unit: kN*m
+    lasting_moment:
+      value: 300.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      lasting_stress:
+        value: 3.28525641
+        unit: MPa
+        rel_tol: 1.0e-06
+      transfer_top:
+        value: 0.625
+        unit: MPa
+        rel_tol: 1.0e-06
+      transfer_bottom:
+        value: 13.1730769
+        unit: MPa
+        rel_tol: 1.0e-06
+      service_top:
+        value: 10.8333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      service_bottom:
+        value: -1.71474359
+        unit: MPa
+        rel_tol: 1.0e-06
+      transfer_limit:
+        value: 17.0666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      steady_limit:
+        value: 18.1
+        unit: MPa
+        rel_tol: 1.0e-06
+      growing_limit:
+        value: 14.2
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_limit:
+        value: 4.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 77.1859976
+        unit: percent
+        rel_tol: 1.0e-06
+      tension_ok:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-7605-V3
+  title: Pre-tensioned with its own factor
+  kind: hand_calculation
+  source: IS 1343:2012, 24.2 and 24.3, by hand.
+  inputs:
+    method: pre_tensioned
+    member_type: type_2
+    concrete_strength:
+      value: 40.0
+      unit: MPa
+    release_strength:
+      value: 30.0
+      unit: MPa
+    area:
+      value: 150000.0
+      unit: mm**2
+    top_modulus:
+      value: 15000000.0
+      unit: mm**3
+    bottom_modulus:
+      value: 15000000.0
+      unit: mm**3
+    eccentricity:
+      value: 90.0
+      unit: mm
+    transfer_force:
+      value: 800.0
+      unit: kN
+    final_force:
+      value: 680.0
+      unit: kN
+    transfer_moment:
+      value: 20.0
+      unit: kN*m
+    service_moment:
+      value: 150.0
+      unit: kN*m
+    transfer_factor:
+      value: 0.51
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      transfer_top:
+        value: 1.86666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      transfer_bottom:
+        value: 8.8
+        unit: MPa
+        rel_tol: 1.0e-06
+      service_top:
+        value: 10.4533333
+        unit: MPa
+        rel_tol: 1.0e-06
+      service_bottom:
+        value: -1.38666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      transfer_limit:
+        value: 15.3
+        unit: MPa
+        rel_tol: 1.0e-06
+      steady_limit:
+        value: 15.2
+        unit: MPa
+        rel_tol: 1.0e-06
+      growing_limit:
+        value: 12.2
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_limit:
+        value: 3.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 85.6830601
+        unit: percent
+        rel_tol: 1.0e-06
+      tension_ok:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-7605-B1
+  title: M60 at the end of the lines
+  kind: boundary
+  source: IS 1343:2012, 24.2 and 24.3, by hand.
+  inputs:
+    method: post_tensioned
+    member_type: type_2
+    concrete_strength:
+      value: 60.0
+      unit: MPa
+    release_strength:
+      value: 50.0
+      unit: MPa
+    area:
+      value: 180000.0
+      unit: mm**2
+    top_modulus:
+      value: 18000000.0
+      unit: mm**3
+    bottom_modulus:
+      value: 18000000.0
+      unit: mm**3
+    eccentricity:
+      value: 120.0
+      unit: mm
+    transfer_force:
+      value: 1800.0
+      unit: kN
+    final_force:
+      value: 1500.0
+      unit: kN
+    transfer_moment:
+      value: 100.0
+      unit: kN*m
+    service_moment:
+      value: 300.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      transfer_top:
+        value: 3.55555556
+        unit: MPa
+        rel_tol: 1.0e-06
+      transfer_bottom:
+        value: 16.4444444
+        unit: MPa
+        rel_tol: 1.0e-06
+      service_top:
+        value: 15.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      service_bottom:
+        value: 1.66666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      transfer_limit:
+        value: 18.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      steady_limit:
+        value: 21.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      growing_limit:
+        value: 16.2
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_limit:
+        value: 3.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 92.5925926
+        unit: percent
+        rel_tol: 1.0e-06
+      tension_ok:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-7605-B2
+  title: Tension in a type 1 member
+  kind: boundary
+  source: IS 1343:2012, 24.2 and 24.3, by hand.
+  inputs:
+    method: post_tensioned
+    member_type: type_1
+    concrete_strength:
+      value: 45.0
+      unit: MPa
+    release_strength:
+      value: 36.0
+      unit: MPa
+    area:
+      value: 180000.0
+      unit: mm**2
+    top_modulus:
+      value: 18000000.0
+      unit: mm**3
+    bottom_modulus:
+      value: 18000000.0
+      unit: mm**3
+    eccentricity:
+      value: 100.0
+      unit: mm
+    transfer_force:
+      value: 1200.0
+      unit: kN
+    final_force:
+      value: 1000.0
+      unit: kN
+    transfer_moment:
+      value: 60.0
+      unit: kN*m
+    service_moment:
+      value: 240.0
+      unit: kN*m
+  expect:
+    warnings:
+    - tension_too_high
+    results:
+      transfer_top:
+        value: 3.33333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      transfer_bottom:
+        value: 10.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      service_top:
+        value: 13.3333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      service_bottom:
+        value: -2.22222222
+        unit: MPa
+        rel_tol: 1.0e-06
+      transfer_limit:
+        value: 16.38
+        unit: MPa
+        rel_tol: 1.0e-06
+      steady_limit:
+        value: 16.65
+        unit: MPa
+        rel_tol: 1.0e-06
+      growing_limit:
+        value: 13.2
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_limit:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      utilization:
+        value: 101.010101
+        unit: percent
+        rel_tol: 1.0e-06
+      tension_ok:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: R-7605-B3
+  title: Too much pressure at the transfer
+  kind: boundary
+  source: IS 1343:2012, 24.2 and 24.3, by hand.
+  inputs:
+    method: post_tensioned
+    member_type: type_2
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    release_strength:
+      value: 20.0
+      unit: MPa
+    area:
+      value: 120000.0
+      unit: mm**2
+    top_modulus:
+      value: 12000000.0
+      unit: mm**3
+    bottom_modulus:
+      value: 12000000.0
+      unit: mm**3
+    eccentricity:
+      value: 80.0
+      unit: mm
+    transfer_force:
+      value: 1100.0
+      unit: kN
+    final_force:
+      value: 900.0
+      unit: kN
+    transfer_moment:
+      value: 60.0
+      unit: kN*m
+    service_moment:
+      value: 130.0
+      unit: kN*m
+  expect:
+    warnings:
+    - pressure_too_high
+    results:
+      transfer_top:
+        value: 6.83333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      transfer_bottom:
+        value: 11.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      service_top:
+        value: 12.3333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      service_bottom:
+        value: 2.66666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      transfer_limit:
+        value: 10.8
+        unit: MPa
+        rel_tol: 1.0e-06
+      steady_limit:
+        value: 12.3
+        unit: MPa
+        rel_tol: 1.0e-06
+      growing_limit:
+        value: 10.2
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_limit:
+        value: 3.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 120.915033
+        unit: percent
+        rel_tol: 1.0e-06
+      tension_ok:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-7605-R1
+  title: Transfer below half of the strength
+  kind: reject
+  source: The code allows no transfer.
+  inputs:
+    method: post_tensioned
+    member_type: type_1
+    concrete_strength:
+      value: 45.0
+      unit: MPa
+    release_strength:
+      value: 20.0
+      unit: MPa
+    area:
+      value: 180000.0
+      unit: mm**2
+    top_modulus:
+      value: 18000000.0
+      unit: mm**3
+    bottom_modulus:
+      value: 18000000.0
+      unit: mm**3
+    eccentricity:
+      value: 100.0
+      unit: mm
+    transfer_force:
+      value: 1200.0
+      unit: kN
+    final_force:
+      value: 1000.0
+      unit: kN
+    transfer_moment:
+      value: 60.0
+      unit: kN*m
+    service_moment:
+      value: 190.0
+      unit: kN*m
+  expect_error: invalid_value
+- id: R-7605-R2
+  title: Pre-tensioned without the factor
+  kind: reject
+  source: It must be read from the code.
+  inputs:
+    method: pre_tensioned
+    member_type: type_2
+    concrete_strength:
+      value: 40.0
+      unit: MPa
+    release_strength:
+      value: 30.0
+      unit: MPa
+    area:
+      value: 150000.0
+      unit: mm**2
+    top_modulus:
+      value: 15000000.0
+      unit: mm**3
+    bottom_modulus:
+      value: 15000000.0
+      unit: mm**3
+    eccentricity:
+      value: 90.0
+      unit: mm
+    transfer_force:
+      value: 800.0
+      unit: kN
+    final_force:
+      value: 680.0
+      unit: kN
+    transfer_moment:
+      value: 20.0
+      unit: kN*m
+    service_moment:
+      value: 150.0
+      unit: kN*m
+  expect_error: missing_input

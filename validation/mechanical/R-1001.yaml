@@ -1,0 +1,426 @@
+calculation: mechanical/R-1001
+cases:
+- id: R-1001-V1
+  title: C30 with characteristic strengths, before the peak
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), C.2.3 and C.2.4. The stress comes from the older form of the curves, y = f(x), and the end strain from a search for half of the strength.
+  inputs:
+    compressive_strength:
+      value: 20.1
+      unit: MPa
+    tensile_strength:
+      value: 2.01
+      unit: MPa
+    elastic_modulus:
+      value: 30000.0
+      unit: MPa
+    compressive_strain:
+      value: 1.0
+      unit: mm/m
+    tensile_strain:
+      value: 0.05
+      unit: mm/m
+  expect:
+    no_warnings: true
+    results:
+      peak_strain:
+        value: 1.471128
+        unit: mm/m
+        rel_tol: 1.0e-06
+      fall_factor:
+        value: 0.750421371
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_strain:
+        value: 4.41214489
+        unit: mm/m
+        rel_tol: 1.0e-06
+      tension_peak_strain:
+        value: 0.0947630931
+        unit: mm/m
+        rel_tol: 1.0e-06
+      tension_fall_factor:
+        value: 1.2605112
+        unit: '1'
+        rel_tol: 1.0e-06
+      compressive_stress:
+        value: 18.8854092
+        unit: MPa
+        rel_tol: 1.0e-06
+      compressive_damage:
+        value: 0.370486361
+        unit: '1'
+        rel_tol: 1.0e-06
+      tensile_stress:
+        value: 1.26397353
+        unit: MPa
+        rel_tol: 1.0e-06
+      tensile_damage:
+        value: 0.157350979
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-1001-V2
+  title: C50 after the peak
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), C.2.3 and C.2.4. The stress comes from the older form of the curves, y = f(x), and the end strain from a search for half of the strength.
+  inputs:
+    compressive_strength:
+      value: 32.4
+      unit: MPa
+    tensile_strength:
+      value: 2.64
+      unit: MPa
+    elastic_modulus:
+      value: 34500.0
+      unit: MPa
+    compressive_strain:
+      value: 3.0
+      unit: mm/m
+    tensile_strain:
+      value: 0.3
+      unit: mm/m
+  expect:
+    warnings:
+    - cracked
+    results:
+      peak_strain:
+        value: 1.67904116
+        unit: mm/m
+        rel_tol: 1.0e-06
+      fall_factor:
+        value: 1.50311646
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_strain:
+        value: 3.71658132
+        unit: mm/m
+        rel_tol: 1.0e-06
+      tension_peak_strain:
+        value: 0.10979422
+        unit: mm/m
+        rel_tol: 1.0e-06
+      tension_fall_factor:
+        value: 2.1745152
+        unit: '1'
+        rel_tol: 1.0e-06
+      compressive_stress:
+        value: 21.3059603
+        unit: MPa
+        rel_tol: 1.0e-06
+      compressive_damage:
+        value: 0.794145311
+        unit: '1'
+        rel_tol: 1.0e-06
+      tensile_stress:
+        value: 0.872605078
+        unit: MPa
+        rel_tol: 1.0e-06
+      tensile_damage:
+        value: 0.915690331
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-1001-V3
+  title: C80 near the peak
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), C.2.3 and C.2.4. The stress comes from the older form of the curves, y = f(x), and the end strain from a search for half of the strength.
+  inputs:
+    compressive_strength:
+      value: 50.2
+      unit: MPa
+    tensile_strength:
+      value: 3.11
+      unit: MPa
+    elastic_modulus:
+      value: 38000.0
+      unit: MPa
+    compressive_strain:
+      value: 2.0
+      unit: mm/m
+    tensile_strain:
+      value: 0.11
+      unit: mm/m
+  expect:
+    no_warnings: true
+    results:
+      peak_strain:
+        value: 1.91865368
+        unit: mm/m
+        rel_tol: 1.0e-06
+      fall_factor:
+        value: 2.49087793
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_strain:
+        value: 3.5790211
+        unit: mm/m
+        rel_tol: 1.0e-06
+      tension_peak_strain:
+        value: 0.119951026
+        unit: mm/m
+        rel_tol: 1.0e-06
+      tension_fall_factor:
+        value: 3.0176952
+        unit: '1'
+        rel_tol: 1.0e-06
+      compressive_stress:
+        value: 49.9852941
+        unit: MPa
+        rel_tol: 1.0e-06
+      compressive_damage:
+        value: 0.342298761
+        unit: '1'
+        rel_tol: 1.0e-06
+      tensile_stress:
+        value: 3.05246406
+        unit: MPa
+        rel_tol: 1.0e-06
+      tensile_damage:
+        value: 0.26974544
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-1001-P1
+  title: Row of Table C.2.4 for 30 MPa
+  kind: published
+  source: GB/T 50010-2010 (2024 edition), Table C.2.4, rounded values.
+  inputs:
+    compressive_strength:
+      value: 30.0
+      unit: MPa
+    tensile_strength:
+      value: 2.5
+      unit: MPa
+    elastic_modulus:
+      value: 42000.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      peak_strain:
+        value: 1.64
+        unit: mm/m
+        rel_tol: 0.004
+      fall_factor:
+        value: 1.36
+        unit: '1'
+        rel_tol: 0.01
+      end_strain:
+        value: 3.772
+        unit: mm/m
+        rel_tol: 0.03
+      tension_peak_strain:
+        value: 0.107
+        unit: mm/m
+        rel_tol: 0.005
+      tension_fall_factor:
+        value: 1.95
+        unit: '1'
+        rel_tol: 0.005
+- id: R-1001-P2
+  title: Row of Table C.2.4 for 50 MPa
+  kind: published
+  source: GB/T 50010-2010 (2024 edition), Table C.2.4, rounded values.
+  inputs:
+    compressive_strength:
+      value: 50.0
+      unit: MPa
+    tensile_strength:
+      value: 2.5
+      unit: MPa
+    elastic_modulus:
+      value: 42000.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      peak_strain:
+        value: 1.92
+        unit: mm/m
+        rel_tol: 0.004
+      fall_factor:
+        value: 2.48
+        unit: '1'
+        rel_tol: 0.01
+      end_strain:
+        value: 3.648
+        unit: mm/m
+        rel_tol: 0.03
+      tension_peak_strain:
+        value: 0.107
+        unit: mm/m
+        rel_tol: 0.005
+      tension_fall_factor:
+        value: 1.95
+        unit: '1'
+        rel_tol: 0.005
+- id: R-1001-P3
+  title: Row of Table C.2.4 for 80 MPa
+  kind: published
+  source: GB/T 50010-2010 (2024 edition), Table C.2.4, rounded values.
+  inputs:
+    compressive_strength:
+      value: 80.0
+      unit: MPa
+    tensile_strength:
+      value: 2.5
+      unit: MPa
+    elastic_modulus:
+      value: 42000.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      peak_strain:
+        value: 2.24
+        unit: mm/m
+        rel_tol: 0.004
+      fall_factor:
+        value: 3.99
+        unit: '1'
+        rel_tol: 0.01
+      end_strain:
+        value: 3.584
+        unit: mm/m
+        rel_tol: 0.03
+      tension_peak_strain:
+        value: 0.107
+        unit: mm/m
+        rel_tol: 0.005
+      tension_fall_factor:
+        value: 1.95
+        unit: '1'
+        rel_tol: 0.005
+- id: R-1001-B1
+  title: At both peaks
+  kind: boundary
+  source: GB/T 50010-2010 (2024 edition), C.2.3 and C.2.4. The stress comes from the older form of the curves, y = f(x), and the end strain from a search for half of the strength.
+  inputs:
+    compressive_strength:
+      value: 20.1
+      unit: MPa
+    tensile_strength:
+      value: 1.0
+      unit: MPa
+    elastic_modulus:
+      value: 30000.0
+      unit: MPa
+    compressive_strain:
+      value: 1.47112800494
+      unit: mm/m
+    tensile_strain:
+      value: 0.065
+      unit: mm/m
+  expect:
+    no_warnings: true
+    results:
+      peak_strain:
+        value: 1.471128
+        unit: mm/m
+        rel_tol: 1.0e-06
+      fall_factor:
+        value: 0.750421371
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_strain:
+        value: 4.41214489
+        unit: mm/m
+        rel_tol: 1.0e-06
+      tension_peak_strain:
+        value: 0.065
+        unit: mm/m
+        rel_tol: 1.0e-06
+      tension_fall_factor:
+        value: 0.312
+        unit: '1'
+        rel_tol: 1.0e-06
+      compressive_stress:
+        value: 20.1
+        unit: MPa
+        rel_tol: 1.0e-06
+      compressive_damage:
+        value: 0.544567164
+        unit: '1'
+        rel_tol: 1.0e-06
+      tensile_stress:
+        value: 1.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      tensile_damage:
+        value: 0.487179487
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-1001-B2
+  title: Design strengths below the tables
+  kind: boundary
+  source: GB/T 50010-2010 (2024 edition), C.2.3 and C.2.4. The stress comes from the older form of the curves, y = f(x), and the end strain from a search for half of the strength.
+  inputs:
+    compressive_strength:
+      value: 9.6
+      unit: MPa
+    tensile_strength:
+      value: 1.1
+      unit: MPa
+    elastic_modulus:
+      value: 25500.0
+      unit: MPa
+    compressive_strain:
+      value: 1.5
+      unit: mm/m
+  expect:
+    warnings:
+    - outside_tables
+    results:
+      peak_strain:
+        value: 1.23292251
+        unit: mm/m
+        rel_tol: 1.0e-06
+      fall_factor:
+        value: 0.0217926274
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_strain:
+        value: 59.015299
+        unit: mm/m
+        rel_tol: 1.0e-06
+      tension_peak_strain:
+        value: 0.0684329728
+        unit: mm/m
+        rel_tol: 1.0e-06
+      tension_fall_factor:
+        value: 0.37752
+        unit: '1'
+        rel_tol: 1.0e-06
+      compressive_stress:
+        value: 9.59193762
+        unit: MPa
+        rel_tol: 1.0e-06
+      compressive_damage:
+        value: 0.749230389
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-1001-R1
+  title: Modulus in GPa entered as MPa
+  kind: reject
+  source: It is far too small.
+  inputs:
+    compressive_strength:
+      value: 20.1
+      unit: MPa
+    tensile_strength:
+      value: 2.0
+      unit: MPa
+    elastic_modulus:
+      value: 30.0
+      unit: MPa
+  expect_error: invalid_value
+- id: R-1001-R2
+  title: No tension strength
+  kind: reject
+  source: It is needed.
+  inputs:
+    compressive_strength:
+      value: 20.1
+      unit: MPa
+    elastic_modulus:
+      value: 30000.0
+      unit: MPa
+  expect_error: missing_input

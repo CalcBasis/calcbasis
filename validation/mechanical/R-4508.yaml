@@ -1,0 +1,502 @@
+calculation: mechanical/R-4508
+cases:
+- id: R-4508-V1
+  title: Rectangular column with 8 bars
+  kind: hand_calculation
+  source: EN 1992-1-1, 9.5.2 and 9.5.3.
+  inputs:
+    height:
+      value: 500.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+    axial_force:
+      value: 2500.0
+      unit: kN
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    tie_diameter:
+      value: 8.0
+      unit: mm
+    chosen_spacing:
+      value: 250.0
+      unit: mm
+    bars: 8
+  expect:
+    no_warnings: true
+    results:
+      minimum_steel:
+        value: 575.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_by_force:
+        value: 575.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      maximum_steel:
+        value: 8000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      maximum_steel_laps:
+        value: 16000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      minimum_tie:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_spacing:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_spacing_ends:
+        value: 240.0
+        unit: mm
+        rel_tol: 1.0e-06
+      dense_length:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      chosen_steel:
+        value: 2513.27412
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 1.25663706
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4508-V2
+  title: Round column with a small force
+  kind: hand_calculation
+  source: EN 1992-1-1, 9.5.2 and 9.5.3.
+  inputs:
+    shape: circular
+    height:
+      value: 500.0
+      unit: mm
+    axial_force:
+      value: 600.0
+      unit: kN
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    tie_diameter:
+      value: 8.0
+      unit: mm
+    chosen_spacing:
+      value: 300.0
+      unit: mm
+    bars: 8
+  expect:
+    no_warnings: true
+    results:
+      minimum_steel:
+        value: 392.699082
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_by_force:
+        value: 138.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      maximum_steel:
+        value: 7853.98163
+        unit: mm**2
+        rel_tol: 1.0e-06
+      maximum_steel_laps:
+        value: 15707.9633
+        unit: mm**2
+        rel_tol: 1.0e-06
+      minimum_tie:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_spacing:
+        value: 320.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_spacing_ends:
+        value: 192.0
+        unit: mm
+        rel_tol: 1.0e-06
+      dense_length:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      chosen_steel:
+        value: 1608.49544
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 0.8192
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4508-V3
+  title: Mixed bars
+  kind: hand_calculation
+  source: EN 1992-1-1, 9.5.2 and 9.5.3. The thinnest bar sets the spacing, the thickest one the ties.
+  inputs:
+    height:
+      value: 400.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+    axial_force:
+      value: 1800.0
+      unit: kN
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    largest_bar:
+      value: 32.0
+      unit: mm
+    steel_area:
+      value: 4021.0
+      unit: mm**2
+    tie_diameter:
+      value: 8.0
+      unit: mm
+    chosen_spacing:
+      value: 300.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      minimum_steel:
+        value: 414.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_by_force:
+        value: 414.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      maximum_steel:
+        value: 6400.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      maximum_steel_laps:
+        value: 12800.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      minimum_tie:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_spacing:
+        value: 320.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_spacing_ends:
+        value: 192.0
+        unit: mm
+        rel_tol: 1.0e-06
+      dense_length:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      chosen_steel:
+        value: 4021.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 2.513125
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4508-V4
+  title: Limits without chosen bars
+  kind: hand_calculation
+  source: EN 1992-1-1, 9.5.2 and 9.5.3.
+  inputs:
+    height:
+      value: 600.0
+      unit: mm
+    width:
+      value: 300.0
+      unit: mm
+    axial_force:
+      value: 3000.0
+      unit: kN
+    bar_diameter:
+      value: 25.0
+      unit: mm
+    yield_strength:
+      value: 400.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      minimum_steel:
+        value: 862.5
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_by_force:
+        value: 862.5
+        unit: mm**2
+        rel_tol: 1.0e-06
+      maximum_steel:
+        value: 7200.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      maximum_steel_laps:
+        value: 14400.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      minimum_tie:
+        value: 6.25
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_spacing:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_spacing_ends:
+        value: 180.0
+        unit: mm
+        rel_tol: 1.0e-06
+      dense_length:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-4508-B1
+  title: Shorter side decides
+  kind: boundary
+  source: EN 1992-1-1, 9.5.2 and 9.5.3. 200 mm is below 20·16 = 320 mm.
+  inputs:
+    height:
+      value: 800.0
+      unit: mm
+    width:
+      value: 200.0
+      unit: mm
+    axial_force:
+      value: 1000.0
+      unit: kN
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      minimum_steel:
+        value: 320.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_by_force:
+        value: 230.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      maximum_steel:
+        value: 6400.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      maximum_steel_laps:
+        value: 12800.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      minimum_tie:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_spacing:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_spacing_ends:
+        value: 120.0
+        unit: mm
+        rel_tol: 1.0e-06
+      dense_length:
+        value: 800.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-4508-B2
+  title: Bars too thin and too few
+  kind: boundary
+  source: EN 1992-1-1, 9.5.2 and 9.5.3.
+  inputs:
+    height:
+      value: 300.0
+      unit: mm
+    width:
+      value: 300.0
+      unit: mm
+    axial_force:
+      value: 900.0
+      unit: kN
+    bar_diameter:
+      value: 6.0
+      unit: mm
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    bars: 3
+  expect:
+    warnings:
+    - bars_too_thin
+    - too_few_bars
+    - steel_below_minimum
+    results:
+      minimum_steel:
+        value: 207.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_by_force:
+        value: 207.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      maximum_steel:
+        value: 3600.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      maximum_steel_laps:
+        value: 7200.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      minimum_tie:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_spacing:
+        value: 120.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_spacing_ends:
+        value: 72.0
+        unit: mm
+        rel_tol: 1.0e-06
+      dense_length:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      chosen_steel:
+        value: 84.8230016
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 0.0942477796
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4508-B3
+  title: Too much steel and weak ties
+  kind: boundary
+  source: EN 1992-1-1, 9.5.2 and 9.5.3.
+  inputs:
+    height:
+      value: 300.0
+      unit: mm
+    width:
+      value: 300.0
+      unit: mm
+    axial_force:
+      value: 900.0
+      unit: kN
+    bar_diameter:
+      value: 32.0
+      unit: mm
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    tie_diameter:
+      value: 6.0
+      unit: mm
+    chosen_spacing:
+      value: 350.0
+      unit: mm
+    bars: 8
+  expect:
+    warnings:
+    - steel_above_maximum
+    - ties_too_thin
+    - ties_too_far_apart
+    results:
+      minimum_steel:
+        value: 207.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_by_force:
+        value: 207.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      maximum_steel:
+        value: 3600.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      maximum_steel_laps:
+        value: 7200.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      minimum_tie:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_spacing:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tie_spacing_ends:
+        value: 180.0
+        unit: mm
+        rel_tol: 1.0e-06
+      dense_length:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      chosen_steel:
+        value: 6433.98175
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 7.14886862
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4508-R1
+  title: Wall
+  kind: reject
+  source: One side is more than 4 times the other.
+  inputs:
+    height:
+      value: 1700.0
+      unit: mm
+    width: &id001
+      value: 400.0
+      unit: mm
+    axial_force: &id002
+      value: 2500.0
+      unit: kN
+    bar_diameter: &id003
+      value: 20.0
+      unit: mm
+    yield_strength: &id004
+      value: 500.0
+      unit: MPa
+  expect_error: out_of_scope
+- id: R-4508-R2
+  title: Thickest bar thinner than the thinnest one
+  kind: reject
+  source: The two are mixed up.
+  inputs:
+    height:
+      value: 500.0
+      unit: mm
+    width: *id001
+    axial_force: *id002
+    bar_diameter: *id003
+    yield_strength: *id004
+    largest_bar:
+      value: 16.0
+      unit: mm
+  expect_error: invalid_value

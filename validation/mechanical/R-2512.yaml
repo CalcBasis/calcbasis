@@ -1,0 +1,630 @@
+calculation: mechanical/R-2512
+cases:
+- id: R-2512-P1
+  title: Table of the code, simple, 1.5 %
+  kind: published
+  source: 'EN 1992-1-1, Table 7.4N, C30/37: 14. The table is rounded.'
+  inputs:
+    system: simple
+    span:
+      value: 5000.0
+      unit: mm
+    steel_ratio:
+      value: 1.5
+      unit: percent
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      limit:
+        value: 14.0
+        unit: '1'
+        rel_tol: 0.08
+- id: R-2512-P2
+  title: Table of the code, end span, 1.5 %
+  kind: published
+  source: 'EN 1992-1-1, Table 7.4N, C30/37: 18. The table is rounded.'
+  inputs:
+    system: end_span
+    span:
+      value: 5000.0
+      unit: mm
+    steel_ratio:
+      value: 1.5
+      unit: percent
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      limit:
+        value: 18.0
+        unit: '1'
+        rel_tol: 0.08
+- id: R-2512-P3
+  title: Table of the code, interior span, 1.5 %
+  kind: published
+  source: 'EN 1992-1-1, Table 7.4N, C30/37: 20. The table is rounded.'
+  inputs:
+    system: interior_span
+    span:
+      value: 5000.0
+      unit: mm
+    steel_ratio:
+      value: 1.5
+      unit: percent
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      limit:
+        value: 20.0
+        unit: '1'
+        rel_tol: 0.08
+- id: R-2512-P4
+  title: Table of the code, interior span, 0.5 %
+  kind: published
+  source: 'EN 1992-1-1, Table 7.4N, C30/37: 30. The table is rounded.'
+  inputs:
+    system: interior_span
+    span:
+      value: 5000.0
+      unit: mm
+    steel_ratio:
+      value: 0.5
+      unit: percent
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      limit:
+        value: 30.0
+        unit: '1'
+        rel_tol: 0.08
+- id: R-2512-P5
+  title: Table of the code, flat slab, 1.5 %
+  kind: published
+  source: 'EN 1992-1-1, Table 7.4N, C30/37: 17. The table is rounded.'
+  inputs:
+    system: flat_slab
+    span:
+      value: 5000.0
+      unit: mm
+    steel_ratio:
+      value: 1.5
+      unit: percent
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      limit:
+        value: 17.0
+        unit: '1'
+        rel_tol: 0.08
+- id: R-2512-P6
+  title: Table of the code, cantilever, 1.5 %
+  kind: published
+  source: 'EN 1992-1-1, Table 7.4N, C30/37: 6. The table is rounded.'
+  inputs:
+    system: cantilever
+    span:
+      value: 5000.0
+      unit: mm
+    steel_ratio:
+      value: 1.5
+      unit: percent
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      limit:
+        value: 6.0
+        unit: '1'
+        rel_tol: 0.08
+- id: R-2512-V1
+  title: Slab with light steel
+  kind: hand_calculation
+  source: EN 1992-1-1, (7.16) and (7.17). √f_ck·ρ_0 = f_ck/1000.
+  inputs:
+    system: end_span
+    span:
+      value: 5000.0
+      unit: mm
+    steel_ratio:
+      value: 0.35
+      unit: percent
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    effective_depth:
+      value: 170.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      limit:
+        value: 40.6889571
+        unit: '1'
+        rel_tol: 1.0e-06
+      basic_ratio:
+        value: 31.2991977
+        unit: '1'
+        rel_tol: 1.0e-06
+      system_factor:
+        value: 1.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      flange_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      span_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      reference_ratio:
+        value: 0.547722558
+        unit: percent
+        rel_tol: 1.0e-06
+      least_depth:
+        value: 122.883464
+        unit: mm
+        rel_tol: 1.0e-06
+      ratio:
+        value: 29.4117647
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 72.2843907
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2512-V2
+  title: Beam with compression steel
+  kind: hand_calculation
+  source: EN 1992-1-1, (7.16) and (7.17). √f_ck·ρ_0 = f_ck/1000.
+  inputs:
+    system: simple
+    span:
+      value: 6000.0
+      unit: mm
+    steel_ratio:
+      value: 1.8
+      unit: percent
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    compression_ratio:
+      value: 0.5
+      unit: percent
+    effective_depth:
+      value: 450.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      limit:
+        value: 14.8976364
+        unit: '1'
+        rel_tol: 1.0e-06
+      basic_ratio:
+        value: 14.8976364
+        unit: '1'
+        rel_tol: 1.0e-06
+      system_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      flange_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      span_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      reference_ratio:
+        value: 0.547722558
+        unit: percent
+        rel_tol: 1.0e-06
+      least_depth:
+        value: 402.748451
+        unit: mm
+        rel_tol: 1.0e-06
+      ratio:
+        value: 13.3333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 89.4996558
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2512-V3
+  title: T-beam with partitions and a long span
+  kind: hand_calculation
+  source: EN 1992-1-1, (7.16) and (7.17). √f_ck·ρ_0 = f_ck/1000. 0.8 for the flange and 7/9 for the span.
+  inputs:
+    system: interior_span
+    span:
+      value: 9000.0
+      unit: mm
+    steel_ratio:
+      value: 0.8
+      unit: percent
+    concrete_strength:
+      value: 35.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    steel_provided:
+      value: 115.0
+      unit: percent
+    effective_depth:
+      value: 550.0
+      unit: mm
+    wide_flange: 'yes'
+    partitions: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      limit:
+        value: 18.8504167
+        unit: '1'
+        rel_tol: 1.0e-06
+      basic_ratio:
+        value: 17.5625
+        unit: '1'
+        rel_tol: 1.0e-06
+      system_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_factor:
+        value: 1.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      flange_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      span_factor:
+        value: 0.777777778
+        unit: '1'
+        rel_tol: 1.0e-06
+      reference_ratio:
+        value: 0.591607978
+        unit: percent
+        rel_tol: 1.0e-06
+      least_depth:
+        value: 477.443027
+        unit: mm
+        rel_tol: 1.0e-06
+      ratio:
+        value: 16.3636364
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 86.8078232
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2512-V4
+  title: Flat slab with partitions
+  kind: hand_calculation
+  source: EN 1992-1-1, (7.16) and (7.17). √f_ck·ρ_0 = f_ck/1000. 8.5/10 for the span.
+  inputs:
+    system: flat_slab
+    span:
+      value: 10000.0
+      unit: mm
+    steel_ratio:
+      value: 0.5
+      unit: percent
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 400.0
+      unit: MPa
+    partitions: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      limit:
+        value: 26.1589483
+        unit: '1'
+        rel_tol: 1.0e-06
+      basic_ratio:
+        value: 20.5168222
+        unit: '1'
+        rel_tol: 1.0e-06
+      system_factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_factor:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      flange_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      span_factor:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+      reference_ratio:
+        value: 0.547722558
+        unit: percent
+        rel_tol: 1.0e-06
+      least_depth:
+        value: 382.278365
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2512-B1
+  title: Steel at the reference ratio
+  kind: boundary
+  source: EN 1992-1-1, (7.16) and (7.17). √f_ck·ρ_0 = f_ck/1000. Both expressions give 11 + 1.5·√f_ck.
+  inputs:
+    system: simple
+    span:
+      value: 5000.0
+      unit: mm
+    steel_ratio:
+      value: 0.5
+      unit: percent
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      limit:
+        value: 18.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      basic_ratio:
+        value: 18.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      system_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      flange_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      span_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      reference_ratio:
+        value: 0.5
+        unit: percent
+        rel_tol: 1.0e-06
+      least_depth:
+        value: 270.27027
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2512-B2
+  title: Too slender
+  kind: boundary
+  source: EN 1992-1-1, (7.16) and (7.17). √f_ck·ρ_0 = f_ck/1000.
+  inputs:
+    system: cantilever
+    span:
+      value: 2500.0
+      unit: mm
+    steel_ratio:
+      value: 1.0
+      unit: percent
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    effective_depth:
+      value: 250.0
+      unit: mm
+  expect:
+    warnings:
+    - too_slender
+    results:
+      limit:
+        value: 6.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      basic_ratio:
+        value: 15.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      system_factor:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      flange_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      span_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      reference_ratio:
+        value: 0.547722558
+        unit: percent
+        rel_tol: 1.0e-06
+      least_depth:
+        value: 403.225806
+        unit: mm
+        rel_tol: 1.0e-06
+      ratio:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 161.290323
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-2512-B3
+  title: Much extra steel
+  kind: boundary
+  source: EN 1992-1-1, (7.16) and (7.17). √f_ck·ρ_0 = f_ck/1000.
+  inputs:
+    system: simple
+    span:
+      value: 6000.0
+      unit: mm
+    steel_ratio:
+      value: 0.6
+      unit: percent
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    steel_provided:
+      value: 180.0
+      unit: percent
+  expect:
+    warnings:
+    - much_extra_steel
+    results:
+      limit:
+        value: 33.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      basic_ratio:
+        value: 18.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      system_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_factor:
+        value: 1.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      flange_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      span_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      reference_ratio:
+        value: 0.547722558
+        unit: percent
+        rel_tol: 1.0e-06
+      least_depth:
+        value: 180.18018
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-2512-R1
+  title: More compression than tension steel
+  kind: reject
+  source: ρ' is below ρ.
+  inputs:
+    system: simple
+    span: &id001
+      value: 6000.0
+      unit: mm
+    steel_ratio: &id002
+      value: 1.0
+      unit: percent
+    concrete_strength: &id004
+      value: 30.0
+      unit: MPa
+    yield_strength: &id003
+      value: 500.0
+      unit: MPa
+    compression_ratio:
+      value: 1.2
+      unit: percent
+  expect_error: invalid_value
+- id: R-2512-R2
+  title: Concrete too strong
+  kind: reject
+  source: EN 1992-1-1 ends at C90/105.
+  inputs:
+    system: simple
+    span: *id001
+    steel_ratio: *id002
+    concrete_strength:
+      value: 100.0
+      unit: MPa
+    yield_strength: *id003
+  expect_error: out_of_scope
+- id: R-2512-R3
+  title: Less steel than needed
+  kind: reject
+  source: The beam would not be strong enough.
+  inputs:
+    system: simple
+    span: *id001
+    steel_ratio: *id002
+    concrete_strength: *id004
+    yield_strength: *id003
+    steel_provided:
+      value: 80.0
+      unit: percent
+  expect_error: out_of_scope

@@ -1,0 +1,14 @@
+---
+/** Bar that is held by bond, with bars across it. Slots: lbd, cd, d, s. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 224" role="img" aria-label="A bar in concrete. The bond along its length holds the pull, and links cross it.">
+  <Defs />
+  <rect x="90" y="50" width="240" height="120" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M40 130 H290" stroke="#2f6f8f" stroke-width="7" /><path d="M40 130 H12" stroke="#b93a0a" stroke-width="2.6" fill="none" marker-end="url(#af)" /><path d="M130 62 V158 M170 62 V158 M210 62 V158 M250 62 V158" stroke="#2f6f8f" stroke-width="2.6" /><path d="M110 118 H282 M110 142 H282" stroke="#b93a0a" stroke-width="1.6" stroke-dasharray="10 5" fill="none" />
+  <rect x="350" y="80" width="80" height="90" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><circle cx="390" cy="130" r="9" fill="#2f6f8f" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="92" y1="190" x2="288" y2="190" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M90 174 V198 M290 136 V198" />{l.cd && <g><path d="M390 139 H336 M350 170 H336" /><line x1="342" y1="141" x2="342" y2="168" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.lbd} x={176} y={210} /><Sym s={l.cd} x={322} y={190} /></g><text x="210" y="40" text-anchor="middle" font-size="13" fill="#3a4a52">concrete</text><text x="390" y="70" text-anchor="middle" font-size="13" fill="#3a4a52">section</text>
+</svg>

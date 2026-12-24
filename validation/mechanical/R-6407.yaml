@@ -1,0 +1,439 @@
+calculation: mechanical/R-6407
+cases:
+- id: R-6407-V1
+  title: Bars of 25 mm at 100 mm
+  kind: hand_calculation
+  source: EN 1992-1-1, 8.3, by hand.
+  inputs:
+    bar_diameter:
+      value: 25.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    bar_spacing:
+      value: 100.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      mandrel:
+        value: 426.846819
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_limit:
+        value: 175.0
+        unit: mm
+        rel_tol: 1.0e-06
+      concrete_limit:
+        value: 426.846819
+        unit: mm
+        rel_tol: 1.0e-06
+      concrete_counts:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mandrel_ratio:
+        value: 17.0738728
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_force:
+        value: 213.42341
+        unit: kN
+        rel_tol: 1.0e-06
+      half_spacing:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-6407-V2
+  title: Bar next to the side face, lower stress
+  kind: hand_calculation
+  source: EN 1992-1-1, 8.3, by hand.
+  inputs:
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    concrete_strength:
+      value: 35.0
+      unit: MPa
+    bar_stress:
+      value: 300.0
+      unit: MPa
+    bar_spacing:
+      value: 150.0
+      unit: mm
+    face_cover:
+      value: 35.0
+      unit: mm
+    mandrel_given:
+      value: 300.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      mandrel:
+        value: 190.739554
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_limit:
+        value: 140.0
+        unit: mm
+        rel_tol: 1.0e-06
+      concrete_limit:
+        value: 190.739554
+        unit: mm
+        rel_tol: 1.0e-06
+      concrete_counts:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mandrel_ratio:
+        value: 9.5369777
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_force:
+        value: 94.2477796
+        unit: kN
+        rel_tol: 1.0e-06
+      half_spacing:
+        value: 45.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 63.5798513
+        unit: percent
+        rel_tol: 1.0e-06
+      stress_limit:
+        value: 300.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-6407-V3
+  title: Cross bar inside the bend
+  kind: hand_calculation
+  source: EN 1992-1-1, 8.3, by hand.
+  inputs:
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    bar_spacing:
+      value: 100.0
+      unit: mm
+    mandrel_given:
+      value: 140.0
+      unit: mm
+    at_edge: 'no'
+    cross_bar: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      mandrel:
+        value: 140.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_limit:
+        value: 140.0
+        unit: mm
+        rel_tol: 1.0e-06
+      concrete_limit:
+        value: 307.32971
+        unit: mm
+        rel_tol: 1.0e-06
+      concrete_counts:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      mandrel_ratio:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_force:
+        value: 136.590982
+        unit: kN
+        rel_tol: 1.0e-06
+      half_spacing:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      stress_limit:
+        value: 434.7826
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-6407-V4
+  title: Short tail, bars of 12 mm
+  kind: hand_calculation
+  source: EN 1992-1-1, 8.3, by hand.
+  inputs:
+    bar_diameter:
+      value: 12.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    bar_spacing:
+      value: 100.0
+      unit: mm
+    short_tail: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      mandrel:
+        value: 48.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_limit:
+        value: 48.0
+        unit: mm
+        rel_tol: 1.0e-06
+      concrete_limit:
+        value: 151.61599
+        unit: mm
+        rel_tol: 1.0e-06
+      concrete_counts:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      mandrel_ratio:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_force:
+        value: 49.1727536
+        unit: kN
+        rel_tol: 1.0e-06
+      half_spacing:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-6407-B1
+  title: 16 mm is still a thin bar
+  kind: boundary
+  source: EN 1992-1-1, 8.3, by hand.
+  inputs:
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    bar_stress:
+      value: 60.0
+      unit: MPa
+    bar_spacing:
+      value: 200.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      mandrel:
+        value: 64.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_limit:
+        value: 64.0
+        unit: mm
+        rel_tol: 1.0e-06
+      concrete_limit:
+        value: 24.8814138
+        unit: mm
+        rel_tol: 1.0e-06
+      concrete_counts:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mandrel_ratio:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_force:
+        value: 12.0637158
+        unit: kN
+        rel_tol: 1.0e-06
+      half_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-6407-B2
+  title: Above C55 the strength counts as C55
+  kind: boundary
+  source: EN 1992-1-1, 8.3, by hand.
+  inputs:
+    bar_diameter:
+      value: 25.0
+      unit: mm
+    concrete_strength:
+      value: 70.0
+      unit: MPa
+    bar_spacing:
+      value: 100.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      mandrel:
+        value: 232.825538
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_limit:
+        value: 175.0
+        unit: mm
+        rel_tol: 1.0e-06
+      concrete_limit:
+        value: 232.825538
+        unit: mm
+        rel_tol: 1.0e-06
+      concrete_counts:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mandrel_ratio:
+        value: 9.31302151
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_force:
+        value: 213.42341
+        unit: kN
+        rel_tol: 1.0e-06
+      half_spacing:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-6407-B3
+  title: Bend too tight
+  kind: boundary
+  source: EN 1992-1-1, 8.3, by hand.
+  inputs:
+    bar_diameter:
+      value: 25.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    bar_spacing:
+      value: 100.0
+      unit: mm
+    mandrel_given:
+      value: 175.0
+      unit: mm
+  expect:
+    warnings:
+    - bend_too_tight
+    results:
+      mandrel:
+        value: 426.846819
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_limit:
+        value: 175.0
+        unit: mm
+        rel_tol: 1.0e-06
+      concrete_limit:
+        value: 426.846819
+        unit: mm
+        rel_tol: 1.0e-06
+      concrete_counts:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mandrel_ratio:
+        value: 17.0738728
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_force:
+        value: 213.42341
+        unit: kN
+        rel_tol: 1.0e-06
+      half_spacing:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 243.912468
+        unit: percent
+        rel_tol: 1.0e-06
+      stress_limit:
+        value: 178.253536
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: R-6407-B4
+  title: Welds near the bend
+  kind: boundary
+  source: EN 1992-1-1, 8.3, by hand.
+  inputs:
+    bar_diameter:
+      value: 10.0
+      unit: mm
+    concrete_strength:
+      value: 40.0
+      unit: MPa
+    bar_stress:
+      value: 250.0
+      unit: MPa
+    bar_spacing:
+      value: 150.0
+      unit: mm
+    weld: near_bend
+  expect:
+    no_warnings: true
+    results:
+      mandrel:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_limit:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      concrete_limit:
+        value: 46.633016
+        unit: mm
+        rel_tol: 1.0e-06
+      concrete_counts:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mandrel_ratio:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_force:
+        value: 19.6349541
+        unit: kN
+        rel_tol: 1.0e-06
+      half_spacing:
+        value: 75.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-6407-R1
+  title: No spacing and no cover
+  kind: reject
+  source: The pressure in the bend depends on it.
+  inputs:
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+  expect_error: missing_input
+- id: R-6407-R2
+  title: Spacing below the diameter
+  kind: reject
+  source: It goes from centre to centre.
+  inputs:
+    bar_diameter:
+      value: 25.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    bar_spacing:
+      value: 20.0
+      unit: mm
+  expect_error: invalid_value

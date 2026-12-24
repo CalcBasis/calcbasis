@@ -1,0 +1,415 @@
+calculation: mechanical/R-8301
+cases:
+- id: R-8301-V1
+  title: Thin floor panel
+  kind: hand_calculation
+  source: 1.2·18 + 1.5·12 = 39.6 kN, above 1.5·18 = 27 kN.
+  inputs:
+    weight:
+      value: 18.0
+      unit: kN
+    mould_area:
+      value: 12.0
+      unit: m**2
+    points: 4
+  expect:
+    no_warnings: true
+    results:
+      release_load:
+        value: 39.6
+        unit: kN
+        rel_tol: 1.0e-06
+      lifting_load:
+        value: 27.0
+        unit: kN
+        rel_tol: 1.0e-06
+      worst_factor:
+        value: 2.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      point_force:
+        value: 9.9
+        unit: kN
+        rel_tol: 1.0e-06
+      sling_force:
+        value: 9.9
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_insert:
+        value: 39.6
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-8301-V2
+  title: Wall panel with slings at 60°
+  kind: hand_calculation
+  source: JGJ 1-2014, 6.2.2 and 6.2.3, and GB 50666-2011, 9.2.2 and 9.2.4, worked by hand
+  inputs:
+    weight:
+      value: 45.0
+      unit: kN
+    mould_area:
+      value: 10.0
+      unit: m**2
+    points: 2
+    sling_angle:
+      value: 60.0
+      unit: deg
+    insert_strength:
+      value: 170.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      release_load:
+        value: 69.0
+        unit: kN
+        rel_tol: 1.0e-06
+      lifting_load:
+        value: 67.5
+        unit: kN
+        rel_tol: 1.0e-06
+      placing_load:
+        value: 54.0
+        unit: kN
+        rel_tol: 1.0e-06
+      worst_load:
+        value: 69.0
+        unit: kN
+        rel_tol: 1.0e-06
+      worst_factor:
+        value: 1.53333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      point_force:
+        value: 34.5
+        unit: kN
+        rel_tol: 1.0e-06
+      sling_force:
+        value: 39.8371686
+        unit: kN
+        rel_tol: 1.0e-06
+      side_force:
+        value: 19.9185843
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_insert:
+        value: 159.348674
+        unit: kN
+        rel_tol: 1.0e-06
+      insert_utilization:
+        value: 93.7345143
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-8301-V3
+  title: 'Heavy column: the factor 1.5 decides'
+  kind: hand_calculation
+  source: JGJ 1-2014, 6.2.2 and 6.2.3, and GB 50666-2011, 9.2.2 and 9.2.4, worked by hand
+  inputs:
+    weight:
+      value: 80.0
+      unit: kN
+    mould_area:
+      value: 4.8
+      unit: m**2
+    points: 2
+    sling_angle:
+      value: 70.0
+      unit: deg
+    insert: multi_use
+    insert_strength:
+      value: 340.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      release_load:
+        value: 120.0
+        unit: kN
+        rel_tol: 1.0e-06
+      lifting_load:
+        value: 120.0
+        unit: kN
+        rel_tol: 1.0e-06
+      placing_load:
+        value: 96.0
+        unit: kN
+        rel_tol: 1.0e-06
+      worst_load:
+        value: 120.0
+        unit: kN
+        rel_tol: 1.0e-06
+      worst_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      point_force:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-06
+      sling_force:
+        value: 63.8506663
+        unit: kN
+        rel_tol: 1.0e-06
+      side_force:
+        value: 21.8382141
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_insert:
+        value: 319.253332
+        unit: kN
+        rel_tol: 1.0e-06
+      insert_utilization:
+        value: 93.8980387
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-8301-V4
+  title: Ribbed panel that sticks
+  kind: hand_calculation
+  source: JGJ 1-2014, 6.2.2 and 6.2.3, and GB 50666-2011, 9.2.2 and 9.2.4, worked by hand
+  inputs:
+    weight:
+      value: 30.0
+      unit: kN
+    mould_area:
+      value: 14.0
+      unit: m**2
+    points: 4
+    sling_angle:
+      value: 65.0
+      unit: deg
+    suction:
+      value: 2.5
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      release_load:
+        value: 71.0
+        unit: kN
+        rel_tol: 1.0e-06
+      lifting_load:
+        value: 45.0
+        unit: kN
+        rel_tol: 1.0e-06
+      placing_load:
+        value: 36.0
+        unit: kN
+        rel_tol: 1.0e-06
+      worst_load:
+        value: 71.0
+        unit: kN
+        rel_tol: 1.0e-06
+      worst_factor:
+        value: 2.36666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      point_force:
+        value: 17.75
+        unit: kN
+        rel_tol: 1.0e-06
+      sling_force:
+        value: 19.5849581
+        unit: kN
+        rel_tol: 1.0e-06
+      side_force:
+        value: 8.27696093
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_insert:
+        value: 78.3398322
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-8301-B1
+  title: Slings at 45°
+  kind: boundary
+  source: JGJ 1-2014, 6.2.2 and 6.2.3, and GB 50666-2011, 9.2.2 and 9.2.4, worked by hand
+  inputs:
+    weight:
+      value: 30.0
+      unit: kN
+    mould_area:
+      value: 10.0
+      unit: m**2
+    points: 4
+    sling_angle:
+      value: 45.0
+      unit: deg
+  expect:
+    warnings:
+    - flat_sling
+    results:
+      release_load:
+        value: 51.0
+        unit: kN
+        rel_tol: 1.0e-06
+      lifting_load:
+        value: 45.0
+        unit: kN
+        rel_tol: 1.0e-06
+      placing_load:
+        value: 36.0
+        unit: kN
+        rel_tol: 1.0e-06
+      worst_load:
+        value: 51.0
+        unit: kN
+        rel_tol: 1.0e-06
+      worst_factor:
+        value: 1.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      point_force:
+        value: 12.75
+        unit: kN
+        rel_tol: 1.0e-06
+      sling_force:
+        value: 18.0312229
+        unit: kN
+        rel_tol: 1.0e-06
+      side_force:
+        value: 12.75
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_insert:
+        value: 72.1248917
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-8301-B2
+  title: Insert too weak
+  kind: boundary
+  source: JGJ 1-2014, 6.2.2 and 6.2.3, and GB 50666-2011, 9.2.2 and 9.2.4, worked by hand
+  inputs:
+    weight:
+      value: 45.0
+      unit: kN
+    mould_area:
+      value: 10.0
+      unit: m**2
+    points: 2
+    sling_angle:
+      value: 60.0
+      unit: deg
+    insert_strength:
+      value: 120.0
+      unit: kN
+  expect:
+    warnings:
+    - insert_too_weak
+    results:
+      release_load:
+        value: 69.0
+        unit: kN
+        rel_tol: 1.0e-06
+      lifting_load:
+        value: 67.5
+        unit: kN
+        rel_tol: 1.0e-06
+      placing_load:
+        value: 54.0
+        unit: kN
+        rel_tol: 1.0e-06
+      worst_load:
+        value: 69.0
+        unit: kN
+        rel_tol: 1.0e-06
+      worst_factor:
+        value: 1.53333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      point_force:
+        value: 34.5
+        unit: kN
+        rel_tol: 1.0e-06
+      sling_force:
+        value: 39.8371686
+        unit: kN
+        rel_tol: 1.0e-06
+      side_force:
+        value: 19.9185843
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_insert:
+        value: 159.348674
+        unit: kN
+        rel_tol: 1.0e-06
+      insert_utilization:
+        value: 132.790562
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-8301-B3
+  title: No area on the mould
+  kind: boundary
+  source: JGJ 1-2014, 6.2.2 and 6.2.3, and GB 50666-2011, 9.2.2 and 9.2.4, worked by hand
+  inputs:
+    weight:
+      value: 45.0
+      unit: kN
+    mould_area:
+      value: 0.0
+      unit: m**2
+    points: 2
+  expect:
+    no_warnings: true
+    results:
+      release_load:
+        value: 67.5
+        unit: kN
+        rel_tol: 1.0e-06
+      lifting_load:
+        value: 67.5
+        unit: kN
+        rel_tol: 1.0e-06
+      placing_load:
+        value: 54.0
+        unit: kN
+        rel_tol: 1.0e-06
+      worst_load:
+        value: 67.5
+        unit: kN
+        rel_tol: 1.0e-06
+      worst_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      point_force:
+        value: 33.75
+        unit: kN
+        rel_tol: 1.0e-06
+      sling_force:
+        value: 33.75
+        unit: kN
+        rel_tol: 1.0e-06
+      side_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      needed_insert:
+        value: 135.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: R-8301-R1
+  title: Slings too flat
+  kind: reject
+  source: The least slope is 45°.
+  inputs:
+    weight:
+      value: 30.0
+      unit: kN
+    mould_area:
+      value: 10.0
+      unit: m**2
+    points: 4
+    sling_angle:
+      value: 40.0
+      unit: deg
+  expect_error: out_of_scope
+- id: R-8301-R2
+  title: No weight
+  kind: reject
+  source: It is needed.
+  inputs:
+    mould_area:
+      value: 10.0
+      unit: m**2
+    points: 4
+  expect_error: missing_input

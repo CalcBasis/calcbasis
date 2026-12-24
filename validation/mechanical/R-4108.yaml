@@ -1,0 +1,450 @@
+calculation: mechanical/R-4108
+cases:
+- id: R-4108-V1
+  title: Hollow column, both sides at work
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), E.0.3 and E.0.4. Bars and pressed segment by integration, root search for the pressed share.
+  inputs:
+    concrete: C30
+    steel: HRB400
+    force:
+      value: 3000.0
+      unit: kN
+    outer_radius:
+      value: 500.0
+      unit: mm
+    inner_radius:
+      value: 350.0
+      unit: mm
+    bar_radius:
+      value: 425.0
+      unit: mm
+    bar_area:
+      value: 6000.0
+      unit: mm**2
+    moment:
+      value: 900.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      moment_strength:
+        value: 1198.93847
+        unit: kN*m
+        rel_tol: 1.0e-06
+      start_eccentricity:
+        value: 432.979491
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_eccentricity:
+        value: 33.3333333
+        unit: mm
+        rel_tol: 1.0e-06
+      pressed_share:
+        value: 0.463698983
+        unit: '1'
+        rel_tol: 1.0e-06
+      pulled_share:
+        value: 0.304451525
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_ratio:
+        value: 0.523751355
+        unit: '1'
+        rel_tol: 1.0e-06
+      ring_area:
+        value: 400553.063
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 1.49792888
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 75.0664042
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4108-V2
+  title: Large force, no bars in tension
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), E.0.3 and E.0.4. Bars and pressed segment by integration, root search for the pressed share.
+  inputs:
+    concrete: C40
+    steel: HRB400
+    force:
+      value: 7000.0
+      unit: kN
+    outer_radius:
+      value: 500.0
+      unit: mm
+    inner_radius:
+      value: 350.0
+      unit: mm
+    bar_radius:
+      value: 425.0
+      unit: mm
+    bar_area:
+      value: 6000.0
+      unit: mm**2
+    moment:
+      value: 400.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      moment_strength:
+        value: 806.301741
+        unit: kN*m
+        rel_tol: 1.0e-06
+      start_eccentricity:
+        value: 148.519296
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_eccentricity:
+        value: 33.3333333
+        unit: mm
+        rel_tol: 1.0e-06
+      pressed_share:
+        value: 0.713516608
+        unit: '1'
+        rel_tol: 1.0e-06
+      pulled_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      axial_ratio:
+        value: 0.914965282
+        unit: '1'
+        rel_tol: 1.0e-06
+      ring_area:
+        value: 400553.063
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 1.49792888
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 49.6092194
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4108-V3
+  title: 'Thick wall and little force: full circle'
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), E.0.3 and E.0.4. Bars and pressed segment by integration, root search for the pressed share.
+  inputs:
+    concrete: C30
+    steel: HRB400
+    force:
+      value: 300.0
+      unit: kN
+    outer_radius:
+      value: 400.0
+      unit: mm
+    inner_radius:
+      value: 210.0
+      unit: mm
+    bar_radius:
+      value: 350.0
+      unit: mm
+    bar_area:
+      value: 3000.0
+      unit: mm**2
+    moment:
+      value: 300.0
+      unit: kN*m
+  expect:
+    warnings:
+    - counted_as_full_circle
+    results:
+      moment_strength:
+        value: 427.099347
+        unit: kN*m
+        rel_tol: 1.0e-06
+      start_eccentricity:
+        value: 1450.33116
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_eccentricity:
+        value: 26.6666667
+        unit: mm
+        rel_tol: 1.0e-06
+      pressed_share:
+        value: 0.267286921
+        unit: '1'
+        rel_tol: 1.0e-06
+      pulled_share:
+        value: 0.715426159
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_ratio:
+        value: 0.0576171681
+        unit: '1'
+        rel_tol: 1.0e-06
+      ring_area:
+        value: 364110.589
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 0.823925503
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 70.2412687
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4108-V4
+  title: C60 with HRB500
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024 edition), E.0.3 and E.0.4. Bars and pressed segment by integration, root search for the pressed share.
+  inputs:
+    concrete: C60
+    steel: HRB500
+    force:
+      value: 9000.0
+      unit: kN
+    outer_radius:
+      value: 600.0
+      unit: mm
+    inner_radius:
+      value: 450.0
+      unit: mm
+    bar_radius:
+      value: 530.0
+      unit: mm
+    bar_area:
+      value: 9000.0
+      unit: mm**2
+    moment:
+      value: 1500.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      moment_strength:
+        value: 2802.30713
+        unit: kN*m
+        rel_tol: 1.0e-06
+      start_eccentricity:
+        value: 351.367458
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_eccentricity:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+      pressed_share:
+        value: 0.558549703
+        unit: '1'
+        rel_tol: 1.0e-06
+      pulled_share:
+        value: 0.162175445
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_ratio:
+        value: 0.66142314
+        unit: '1'
+        rel_tol: 1.0e-06
+      ring_area:
+        value: 494800.843
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 1.81891364
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 53.5273235
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4108-B1
+  title: Hole exactly half of the outer radius
+  kind: boundary
+  source: GB/T 50010-2010 (2024 edition), E.0.3 and E.0.4. Bars and pressed segment by integration, root search for the pressed share.
+  inputs:
+    concrete: C30
+    steel: HRB400
+    force:
+      value: 2500.0
+      unit: kN
+    outer_radius:
+      value: 400.0
+      unit: mm
+    inner_radius:
+      value: 200.0
+      unit: mm
+    bar_radius:
+      value: 350.0
+      unit: mm
+    bar_area:
+      value: 4000.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      moment_strength:
+        value: 737.110954
+        unit: kN*m
+        rel_tol: 1.0e-06
+      start_eccentricity:
+        value: 321.511048
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_eccentricity:
+        value: 26.6666667
+        unit: mm
+        rel_tol: 1.0e-06
+      pressed_share:
+        value: 0.43821731
+        unit: '1'
+        rel_tol: 1.0e-06
+      pulled_share:
+        value: 0.342674035
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_ratio:
+        value: 0.463738179
+        unit: '1'
+        rel_tol: 1.0e-06
+      ring_area:
+        value: 376991.118
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 1.06103295
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4108-B2
+  title: Overloaded
+  kind: boundary
+  source: GB/T 50010-2010 (2024 edition), E.0.3 and E.0.4. Bars and pressed segment by integration, root search for the pressed share.
+  inputs:
+    concrete: C30
+    steel: HRB400
+    force:
+      value: 3000.0
+      unit: kN
+    outer_radius:
+      value: 500.0
+      unit: mm
+    inner_radius:
+      value: 350.0
+      unit: mm
+    bar_radius:
+      value: 425.0
+      unit: mm
+    bar_area:
+      value: 6000.0
+      unit: mm**2
+    moment:
+      value: 1900.0
+      unit: kN*m
+  expect:
+    warnings:
+    - overloaded
+    results:
+      moment_strength:
+        value: 1198.93847
+        unit: kN*m
+        rel_tol: 1.0e-06
+      start_eccentricity:
+        value: 432.979491
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_eccentricity:
+        value: 33.3333333
+        unit: mm
+        rel_tol: 1.0e-06
+      pressed_share:
+        value: 0.463698983
+        unit: '1'
+        rel_tol: 1.0e-06
+      pulled_share:
+        value: 0.304451525
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_ratio:
+        value: 0.523751355
+        unit: '1'
+        rel_tol: 1.0e-06
+      ring_area:
+        value: 400553.063
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 1.49792888
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 158.47352
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-4108-R1
+  title: Force above the strength
+  kind: reject
+  source: The section is crushed.
+  inputs:
+    concrete: C30
+    steel: HRB400
+    force:
+      value: 9000.0
+      unit: kN
+    outer_radius:
+      value: 500.0
+      unit: mm
+    inner_radius:
+      value: 350.0
+      unit: mm
+    bar_radius:
+      value: 425.0
+      unit: mm
+    bar_area:
+      value: 6000.0
+      unit: mm**2
+  expect_error: out_of_scope
+- id: R-4108-R2
+  title: Hole too small
+  kind: reject
+  source: The rule needs half of the outer radius.
+  inputs:
+    concrete: C30
+    steel: HRB400
+    force:
+      value: 3000.0
+      unit: kN
+    outer_radius:
+      value: 500.0
+      unit: mm
+    inner_radius:
+      value: 200.0
+      unit: mm
+    bar_radius:
+      value: 425.0
+      unit: mm
+    bar_area:
+      value: 6000.0
+      unit: mm**2
+  expect_error: out_of_scope
+- id: R-4108-R3
+  title: Bars outside the wall
+  kind: reject
+  source: This cannot be.
+  inputs:
+    concrete: C30
+    steel: HRB400
+    force:
+      value: 3000.0
+      unit: kN
+    outer_radius:
+      value: 500.0
+      unit: mm
+    inner_radius:
+      value: 350.0
+      unit: mm
+    bar_radius:
+      value: 520.0
+      unit: mm
+    bar_area:
+      value: 6000.0
+      unit: mm**2
+  expect_error: invalid_value

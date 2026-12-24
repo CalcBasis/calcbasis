@@ -1,0 +1,479 @@
+calculation: mechanical/R-5201
+cases:
+- id: R-5201-V1
+  title: Beam above a door, grade two
+  kind: hand_calculation
+  source: JGJ 3, 7.2.21 and 7.2.22.
+  inputs:
+    left_moment:
+      value: 150.0
+      unit: kN*m
+    right_moment:
+      value: 150.0
+      unit: kN*m
+    clear_span:
+      value: 1000.0
+      unit: mm
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 700.0
+      unit: mm
+    effective_depth:
+      value: 660.0
+      unit: mm
+    seismic_grade: two
+    concrete: C40
+    gravity_shear:
+      value: 10.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      design_shear:
+        value: 370.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_share:
+        value: 360.0
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 556.147059
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 66.529166
+        unit: percent
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 1.42857143
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-5201-V2
+  title: Longer beam, grade one
+  kind: hand_calculation
+  source: JGJ 3, 7.2.21 and 7.2.22.
+  inputs:
+    left_moment:
+      value: 200.0
+      unit: kN*m
+    right_moment:
+      value: 180.0
+      unit: kN*m
+    clear_span:
+      value: 2000.0
+      unit: mm
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    seismic_grade: one
+    concrete: C40
+    gravity_shear:
+      value: 30.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      design_shear:
+        value: 277.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_factor:
+        value: 1.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_share:
+        value: 247.0
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 629.176471
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 44.025804
+        unit: percent
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 3.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-5201-V3
+  title: Grade three, C60
+  kind: hand_calculation
+  source: JGJ 3, 7.2.21 and 7.2.22.
+  inputs:
+    left_moment:
+      value: 120.0
+      unit: kN*m
+    right_moment:
+      value: 100.0
+      unit: kN*m
+    clear_span:
+      value: 1500.0
+      unit: mm
+    width:
+      value: 200.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    seismic_grade: three
+    concrete: C60
+  expect:
+    no_warnings: true
+    results:
+      design_shear:
+        value: 161.333333
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_share:
+        value: 161.333333
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 507.294118
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 31.8027211
+        unit: percent
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-5201-V4
+  title: Wind
+  kind: hand_calculation
+  source: JGJ 3, 7.2.21 and 7.2.22.
+  inputs:
+    left_moment:
+      value: 100.0
+      unit: kN*m
+    right_moment:
+      value: 100.0
+      unit: kN*m
+    clear_span:
+      value: 1500.0
+      unit: mm
+    width:
+      value: 200.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    seismic_grade: none
+    concrete: C30
+    shear:
+      value: 180.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      design_shear:
+        value: 180.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_share:
+        value: 133.333333
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 400.4
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 44.955045
+        unit: percent
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-5201-B1
+  title: Span of 2.5 times the height
+  kind: boundary
+  source: JGJ 3, 7.2.21 and 7.2.22.
+  inputs:
+    left_moment:
+      value: 200.0
+      unit: kN*m
+    right_moment:
+      value: 200.0
+      unit: kN*m
+    clear_span:
+      value: 1500.0
+      unit: mm
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    seismic_grade: one
+    concrete: C40
+  expect:
+    no_warnings: true
+    results:
+      design_shear:
+        value: 346.666667
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_factor:
+        value: 1.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_share:
+        value: 346.666667
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 471.882353
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 73.4646389
+        unit: percent
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-5201-B2
+  title: Intensity 9 with real strengths
+  kind: boundary
+  source: JGJ 3, 7.2.21 and 7.2.22.
+  inputs:
+    left_moment:
+      value: 220.0
+      unit: kN*m
+    right_moment:
+      value: 220.0
+      unit: kN*m
+    clear_span:
+      value: 1500.0
+      unit: mm
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    seismic_grade: one
+    concrete: C40
+    intensity_9: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      design_shear:
+        value: 322.666667
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_share:
+        value: 322.666667
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 566.258824
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 56.9821879
+        unit: percent
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-5201-B3
+  title: Section too small
+  kind: boundary
+  source: JGJ 3, 7.2.21 and 7.2.22.
+  inputs:
+    left_moment:
+      value: 400.0
+      unit: kN*m
+    right_moment:
+      value: 400.0
+      unit: kN*m
+    clear_span:
+      value: 1000.0
+      unit: mm
+    width:
+      value: 200.0
+      unit: mm
+    height:
+      value: 700.0
+      unit: mm
+    effective_depth:
+      value: 660.0
+      unit: mm
+    seismic_grade: one
+    concrete: C30
+  expect:
+    warnings:
+    - section_too_small
+    results:
+      design_shear:
+        value: 1040.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_factor:
+        value: 1.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_share:
+        value: 1040.0
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 333.105882
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 312.213039
+        unit: percent
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 1.42857143
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-5201-B4
+  title: Slender beam where the combination governs
+  kind: boundary
+  source: JGJ 3, 7.2.21 and 7.2.22.
+  inputs:
+    left_moment:
+      value: 50.0
+      unit: kN*m
+    right_moment:
+      value: 50.0
+      unit: kN*m
+    clear_span:
+      value: 3500.0
+      unit: mm
+    width:
+      value: 200.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 460.0
+      unit: mm
+    seismic_grade: three
+    concrete: C30
+    gravity_shear:
+      value: 20.0
+      unit: kN
+    shear:
+      value: 80.0
+      unit: kN
+  expect:
+    warnings:
+    - combination_governs
+    - frame_beam
+    results:
+      design_shear:
+        value: 80.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_share:
+        value: 31.4285714
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 309.552941
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 25.8437215
+        unit: percent
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-5201-R1
+  title: Grade four without the shear force
+  kind: reject
+  source: The combination value is used there.
+  inputs:
+    left_moment: &id001
+      value: 100.0
+      unit: kN*m
+    right_moment: &id002
+      value: 100.0
+      unit: kN*m
+    clear_span: &id003
+      value: 1500.0
+      unit: mm
+    width: &id004
+      value: 200.0
+      unit: mm
+    height: &id005
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    seismic_grade: four
+    concrete: C30
+  expect_error: missing_input
+- id: R-5201-R2
+  title: Effective depth above the height
+  kind: reject
+  source: The bars lie inside the beam.
+  inputs:
+    left_moment: *id001
+    right_moment: *id002
+    clear_span: *id003
+    width: *id004
+    height: *id005
+    effective_depth:
+      value: 650.0
+      unit: mm
+    seismic_grade: two
+    concrete: C30
+  expect_error: invalid_value

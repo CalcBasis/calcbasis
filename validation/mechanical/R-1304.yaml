@@ -1,0 +1,289 @@
+calculation: mechanical/R-1304
+cases:
+- id: R-1304-V1
+  title: 5 results of C30
+  kind: hand_calculation
+  source: 1.15·30 = 34.5; 0.95·30 = 28.5.
+  inputs:
+    count: 5
+    cube_strength:
+      value: 30.0
+      unit: MPa
+    mean_strength:
+      value: 36.0
+      unit: MPa
+    least_strength:
+      value: 31.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      needed_mean:
+        value: 34.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      needed_least:
+        value: 28.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 95.83333
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-1304-V2
+  title: 9 results of C60
+  kind: hand_calculation
+  source: GB/T 50107-2010, 5.2.2 by hand
+  inputs:
+    count: 9
+    cube_strength:
+      value: 60.0
+      unit: MPa
+    mean_strength:
+      value: 67.0
+      unit: MPa
+    least_strength:
+      value: 58.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 98.5074627
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_mean:
+        value: 66.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      needed_least:
+        value: 57.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_utilization:
+        value: 98.5074627
+        unit: percent
+        rel_tol: 1.0e-06
+      least_utilization:
+        value: 98.2758621
+        unit: percent
+        rel_tol: 1.0e-06
+      mean_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-1304-V3
+  title: 3 results of C25
+  kind: hand_calculation
+  source: GB/T 50107-2010, 5.2.2 by hand
+  inputs:
+    count: 3
+    cube_strength:
+      value: 25.0
+      unit: MPa
+    mean_strength:
+      value: 29.6
+      unit: MPa
+    least_strength:
+      value: 24.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 98.9583333
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_mean:
+        value: 28.75
+        unit: MPa
+        rel_tol: 1.0e-06
+      needed_least:
+        value: 23.75
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_utilization:
+        value: 97.1283784
+        unit: percent
+        rel_tol: 1.0e-06
+      least_utilization:
+        value: 98.9583333
+        unit: percent
+        rel_tol: 1.0e-06
+      mean_factor:
+        value: 1.15
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-1304-B1
+  title: Exactly the needed mean
+  kind: boundary
+  source: GB/T 50107-2010, 5.2.2 by hand
+  inputs:
+    count: 4
+    cube_strength:
+      value: 40.0
+      unit: MPa
+    mean_strength:
+      value: 46.0
+      unit: MPa
+    least_strength:
+      value: 38.5
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_mean:
+        value: 46.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      needed_least:
+        value: 38.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      least_utilization:
+        value: 98.7012987
+        unit: percent
+        rel_tol: 1.0e-06
+      mean_factor:
+        value: 1.15
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-1304-B2
+  title: One result that is too low
+  kind: boundary
+  source: GB/T 50107-2010, 5.2.2 by hand
+  inputs:
+    count: 1
+    cube_strength:
+      value: 30.0
+      unit: MPa
+    mean_strength:
+      value: 33.0
+      unit: MPa
+    least_strength:
+      value: 33.0
+      unit: MPa
+  expect:
+    warnings:
+    - mean_too_low
+    results:
+      utilization:
+        value: 104.545455
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_mean:
+        value: 34.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      needed_least:
+        value: 28.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_utilization:
+        value: 104.545455
+        unit: percent
+        rel_tol: 1.0e-06
+      least_utilization:
+        value: 86.3636364
+        unit: percent
+        rel_tol: 1.0e-06
+      mean_factor:
+        value: 1.15
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-1304-B3
+  title: Lowest result fails
+  kind: boundary
+  source: GB/T 50107-2010, 5.2.2 by hand
+  inputs:
+    count: 6
+    cube_strength:
+      value: 30.0
+      unit: MPa
+    mean_strength:
+      value: 36.0
+      unit: MPa
+    least_strength:
+      value: 27.0
+      unit: MPa
+  expect:
+    warnings:
+    - lowest_too_low
+    results:
+      utilization:
+        value: 105.555556
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_mean:
+        value: 34.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      needed_least:
+        value: 28.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_utilization:
+        value: 95.8333333
+        unit: percent
+        rel_tol: 1.0e-06
+      least_utilization:
+        value: 105.555556
+        unit: percent
+        rel_tol: 1.0e-06
+      mean_factor:
+        value: 1.15
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-1304-R1
+  title: 10 results
+  kind: reject
+  source: They need the statistical method.
+  inputs:
+    count: 10
+    cube_strength:
+      value: 30.0
+      unit: MPa
+    mean_strength:
+      value: 36.0
+      unit: MPa
+    least_strength:
+      value: 31.0
+      unit: MPa
+  expect_error: out_of_scope
+- id: R-1304-R2
+  title: Lowest above the mean
+  kind: reject
+  source: This cannot be.
+  inputs:
+    count: 5
+    cube_strength:
+      value: 30.0
+      unit: MPa
+    mean_strength:
+      value: 30.0
+      unit: MPa
+    least_strength:
+      value: 31.0
+      unit: MPa
+  expect_error: invalid_value
+- id: R-1304-R3
+  title: No mean
+  kind: reject
+  source: It is needed.
+  inputs:
+    count: 5
+    cube_strength:
+      value: 30.0
+      unit: MPa
+    least_strength:
+      value: 31.0
+      unit: MPa
+  expect_error: missing_input

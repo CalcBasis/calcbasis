@@ -1,0 +1,13 @@
+---
+/** Camber from the prestress and deflection from the load. Slots: fp, fl, l, N. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 306" role="img" aria-label="Top: the prestress bends a beam up. Bottom: the load bends it down again, measured from its straight line.">
+  <Defs />
+  <path d="M50 76 Q215 24 380 76 V104 Q215 52 50 104 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M50 92 Q215 72 380 92" stroke="#2f6f8f" stroke-width="3" fill="none" /><path d="M50 104 H380" stroke="#14232b" stroke-width="1" stroke-dasharray="6 4" /><line x1="12" y1="92" x2="46" y2="92" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="418" y1="92" x2="384" y2="92" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><path d="M50 180 Q215 232 380 180 V208 Q215 260 50 208 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M50 208 H380" stroke="#14232b" stroke-width="1" stroke-dasharray="6 4" /><line x1="100" y1="150" x2="100" y2="186" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="160" y1="150" x2="160" y2="196" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="270" y1="150" x2="270" y2="196" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="330" y1="150" x2="330" y2="186" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="215" y1="80" x2="215" y2="102" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="215" y1="210" x2="215" y2="232" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M50 212 V282 M380 212 V282" /><line x1="52" y1="274" x2="378" y2="274" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.N} x={14} y={78} /><Sym s={l.fp} x={215} y={124} /><Sym s={l.fl} x={228} y={226} /><Sym s={l.l} x={215} y={294} /></g>
+</svg>

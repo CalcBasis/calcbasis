@@ -1,0 +1,14 @@
+---
+/** Mean stress of concrete over its strain. Slots: fm, e1, eu, E. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 262" role="img" aria-label="The stress of concrete rises, bends over to its peak and falls a little until the concrete crushes. A straight line shows the modulus.">
+  <Defs />
+  <path d="M80 220 C120 120 160 76 226 76 C270 76 306 96 340 128" stroke="#b93a0a" stroke-width="3" fill="none" /><path d="M80 226 V32" stroke="#14232b" stroke-width="1.5" marker-end="url(#ah)" /><path d="M74 220 H408" stroke="#14232b" stroke-width="1.5" marker-end="url(#ah)" />
+  <path d="M80 220 L142 70" stroke="#2f6f8f" stroke-width="2" stroke-dasharray="6 4" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M74 76 H226 M226 76 V226 M340 128 V226" stroke-dasharray="6 4" /></g>
+  <g class="sym"><Sym s={l.fm} x={22} y={82} /><Sym s={l.e1} x={212} y={248} /><Sym s={l.eu} x={328} y={248} /><Sym s={l.E} x={148} y={64} /></g><text x="92" y="34" text-anchor="start" font-size="13" fill="#3a4a52">stress</text><text x="414" y="212" text-anchor="end" font-size="13" fill="#3a4a52">strain</text>
+</svg>

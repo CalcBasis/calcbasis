@@ -1,0 +1,13 @@
+---
+/** Stress of the steel that falls over time. Slots: s, dl, se, t. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="Diagram of the stress over time. It falls fast at first and then slower, towards a lower level.">
+  <Defs />
+  <path d="M70 206 V24" stroke="#14232b" stroke-width="1.5" marker-end="url(#ah)" /><path d="M64 200 H410" stroke="#14232b" stroke-width="1.5" marker-end="url(#ah)" /><path d="M70 60 C90 110 160 132 390 136" stroke="#b93a0a" stroke-width="3" fill="none" /><path d="M70 60 H390" stroke="#14232b" stroke-width="1" stroke-dasharray="6 4" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="340" y1="62" x2="340" y2="133" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M200 128 V206" /></g>
+  <g class="sym"><Sym s={l.s} x={22} y={64} /><Sym s={l.dl} x={352} y={102} /><Sym s={l.se} x={300} y={160} /><Sym s={l.t} x={200} y={226} /></g><text x="384" y="222" text-anchor="middle" font-size="13" fill="#3a4a52">time</text>
+</svg>

@@ -1,0 +1,465 @@
+calculation: mechanical/R-3508
+cases:
+- id: R-3508-V1
+  title: Balcony of even thickness
+  kind: hand_calculation
+  source: Dead moment 1.3·(3.5·1.4²/2 + 2·1.4) = 8.099 kN·m/m, live moment 1.5·2.5·0.98 = 3.675 kN·m/m.
+  inputs:
+    concrete: C30
+    steel: HRB400
+    overhang:
+      value: 1.4
+      unit: m
+    root_thickness:
+      value: 140.0
+      unit: mm
+    live_load:
+      value: 2.5
+      unit: kPa
+    edge_load:
+      value: 2.0
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 11.774
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      live_moment:
+        value: 3.675
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      shear:
+        value: 14.22
+        unit: kN/m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-3508-V2
+  title: Tapered canopy with a man load
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024), 6.2.10; loads summed over 20000 strips, compressed zone by bisection.
+  inputs:
+    concrete: C25
+    steel: HRB400
+    overhang:
+      value: 1.2
+      unit: m
+    root_thickness:
+      value: 120.0
+      unit: mm
+    live_load:
+      value: 0.5
+      unit: kPa
+    tip_thickness:
+      value: 80.0
+      unit: mm
+    finish_load:
+      value: 0.8
+      unit: kPa
+    point_load:
+      value: 1.0
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 4.7328
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      steel_needed:
+        value: 240.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      steel_by_moment:
+        value: 141.577429
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 240.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      shear:
+        value: 6.648
+        unit: kN/m
+        rel_tol: 1.0e-06
+      shear_utilization:
+        value: 7.87164762
+        unit: percent
+        rel_tol: 1.0e-06
+      live_moment:
+        value: 1.8
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-3508-V3
+  title: Canopy on a wall, checked against overturning
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024), 6.2.10; loads summed over 20000 strips, compressed zone by bisection.
+  inputs:
+    concrete: C25
+    steel: HRB400
+    overhang:
+      value: 1.2
+      unit: m
+    root_thickness:
+      value: 120.0
+      unit: mm
+    live_load:
+      value: 0.5
+      unit: kPa
+    tip_thickness:
+      value: 80.0
+      unit: mm
+    finish_load:
+      value: 0.8
+      unit: kPa
+    point_load:
+      value: 1.0
+      unit: kN/m
+    turning_depth:
+      value: 30.0
+      unit: mm
+    holding_load:
+      value: 90.0
+      unit: kN/m
+    holding_arm:
+      value: 0.12
+      unit: m
+    holding_factor:
+      value: 0.8
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 4.7328
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      steel_needed:
+        value: 240.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      steel_by_moment:
+        value: 141.577429
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 240.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      shear:
+        value: 6.648
+        unit: kN/m
+        rel_tol: 1.0e-06
+      shear_utilization:
+        value: 7.87164762
+        unit: percent
+        rel_tol: 1.0e-06
+      live_moment:
+        value: 1.8
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      overturning_moment:
+        value: 4.93224
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      holding_moment:
+        value: 6.48
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      overturning_utilization:
+        value: 76.1148148
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_holding_load:
+        value: 68.5033333
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: R-3508-V4
+  title: Large balcony
+  kind: hand_calculation
+  source: GB/T 50010-2010 (2024), 6.2.10; loads summed over 20000 strips, compressed zone by bisection.
+  inputs:
+    concrete: C40
+    steel: HRB500
+    overhang:
+      value: 1.8
+      unit: m
+    root_thickness:
+      value: 200.0
+      unit: mm
+    live_load:
+      value: 3.5
+      unit: kPa
+    tip_thickness:
+      value: 140.0
+      unit: mm
+    finish_load:
+      value: 1.5
+      unit: kPa
+    edge_load:
+      value: 2.5
+      unit: kN/m
+    bar_edge:
+      value: 35.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 25.938
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      steel_needed:
+        value: 400.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      steel_by_moment:
+        value: 370.872018
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 400.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      shear:
+        value: 26.155
+        unit: kN/m
+        rel_tol: 1.0e-06
+      shear_utilization:
+        value: 13.2427027
+        unit: percent
+        rel_tol: 1.0e-06
+      live_moment:
+        value: 8.505
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-3508-B1
+  title: Small slab with least steel
+  kind: boundary
+  source: GB/T 50010-2010 (2024), 6.2.10; loads summed over 20000 strips, compressed zone by bisection.
+  inputs:
+    concrete: C30
+    steel: HRB400
+    overhang:
+      value: 0.5
+      unit: m
+    root_thickness:
+      value: 100.0
+      unit: mm
+    live_load:
+      value: 0.5
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 0.5
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      steel_needed:
+        value: 200.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      steel_by_moment:
+        value: 18.5764347
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 200.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      shear:
+        value: 2.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      shear_utilization:
+        value: 2.66400266
+        unit: percent
+        rel_tol: 1.0e-06
+      live_moment:
+        value: 0.09375
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-3508-B2
+  title: Slab tips over
+  kind: boundary
+  source: GB/T 50010-2010 (2024), 6.2.10; loads summed over 20000 strips, compressed zone by bisection.
+  inputs:
+    concrete: C25
+    steel: HRB400
+    overhang:
+      value: 1.2
+      unit: m
+    root_thickness:
+      value: 120.0
+      unit: mm
+    live_load:
+      value: 0.5
+      unit: kPa
+    tip_thickness:
+      value: 80.0
+      unit: mm
+    finish_load:
+      value: 0.8
+      unit: kPa
+    point_load:
+      value: 1.0
+      unit: kN/m
+    turning_depth:
+      value: 30.0
+      unit: mm
+    holding_load:
+      value: 15.0
+      unit: kN/m
+    holding_arm:
+      value: 0.12
+      unit: m
+    holding_factor:
+      value: 0.8
+      unit: '1'
+  expect:
+    warnings:
+    - overturning
+    results:
+      moment:
+        value: 4.7328
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      steel_needed:
+        value: 240.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      steel_by_moment:
+        value: 141.577429
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 240.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      shear:
+        value: 6.648
+        unit: kN/m
+        rel_tol: 1.0e-06
+      shear_utilization:
+        value: 7.87164762
+        unit: percent
+        rel_tol: 1.0e-06
+      live_moment:
+        value: 1.8
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      overturning_moment:
+        value: 4.93224
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      holding_moment:
+        value: 1.08
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      overturning_utilization:
+        value: 456.688889
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_holding_load:
+        value: 68.5033333
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: R-3508-R1
+  title: Holding load without its share
+  kind: reject
+  source: The code for the wall gives it.
+  inputs:
+    concrete: C25
+    steel: HRB400
+    overhang: &id001
+      value: 1.2
+      unit: m
+    root_thickness: &id002
+      value: 120.0
+      unit: mm
+    live_load: &id003
+      value: 0.5
+      unit: kPa
+    tip_thickness: &id006
+      value: 80.0
+      unit: mm
+    finish_load: &id004
+      value: 0.8
+      unit: kPa
+    point_load: &id005
+      value: 1.0
+      unit: kN/m
+    holding_load:
+      value: 60.0
+      unit: kN/m
+    holding_arm:
+      value: 0.12
+      unit: m
+  expect_error: missing_input
+- id: R-3508-R2
+  title: Edge thicker than the root
+  kind: reject
+  source: The slab is thickest at its root.
+  inputs:
+    concrete: C25
+    steel: HRB400
+    overhang: *id001
+    root_thickness: *id002
+    live_load: *id003
+    tip_thickness:
+      value: 150.0
+      unit: mm
+    finish_load: *id004
+    point_load: *id005
+  expect_error: invalid_value
+- id: R-3508-R3
+  title: Holding load in front of the turning line
+  kind: reject
+  source: It would tip the slab over too.
+  inputs:
+    concrete: C25
+    steel: HRB400
+    overhang: *id001
+    root_thickness: *id002
+    live_load: *id003
+    tip_thickness: *id006
+    finish_load: *id004
+    point_load: *id005
+    holding_load:
+      value: 60.0
+      unit: kN/m
+    holding_arm:
+      value: 0.02
+      unit: m
+    holding_factor:
+      value: 0.8
+      unit: '1'
+    turning_depth:
+      value: 30.0
+      unit: mm
+  expect_error: invalid_value

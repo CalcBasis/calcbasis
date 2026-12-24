@@ -1,0 +1,13 @@
+---
+/** Two laps that count apart. Slots: ll, lz, s. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 246" role="img" aria-label="Two pairs of bars in a beam. Their laps stand in different places, and ties stand close along each lap.">
+  <Defs />
+  <rect x="16" y="66" width="408" height="120" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M24 72 V180 M56 72 V180 M74 72 V180 M92 72 V180 M110 72 V180 M128 72 V180 M146 72 V180 M164 72 V180 M214 72 V180 M256 72 V180 M274 72 V180 M292 72 V180 M310 72 V180 M328 72 V180 M346 72 V180 M364 72 V180 M410 72 V180" stroke="#2f6f8f" stroke-width="1.8" /><path d="M16 92 H176 M56 100 H424" stroke="#b4532f" stroke-width="4.5" /><path d="M16 152 H376 M256 160 H424" stroke="#b4532f" stroke-width="4.5" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M56 62 V30 M176 62 V30" /><line x1="58" y1="40" x2="174" y2="40" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M116 190 V222 M316 190 V222" /><line x1="118" y1="212" x2="314" y2="212" marker-start="url(#ah)" marker-end="url(#ah)" />{l.s && <g><path d="M308 62 V40 M326 62 V40" /><path d="M290 48 H306" marker-end="url(#ah)" /><path d="M344 48 H328" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.ll} x={104} y={26} /><Sym s={l.lz} x={208} y={234} /><Sym s={l.s} x={312} y={30} /></g>
+</svg>

@@ -1,0 +1,551 @@
+calculation: mechanical/R-5402
+cases:
+- id: R-5402-V1
+  title: Long beam of a framed tube
+  kind: hand_calculation
+  source: JGJ 3-2010, 9.3.6 to 9.3.8.
+  inputs:
+    earthquake: 'yes'
+    concrete: C40
+    steel: HRB400
+    struts: 'no'
+    shear:
+      value: 900.0
+      unit: kN
+    clear_span:
+      value: 3000.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 900.0
+      unit: mm
+    effective_depth:
+      value: 850.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      section_limit:
+        value: 1528.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 58.9005236
+        unit: percent
+        rel_tol: 1.0e-06
+      limit_factor:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 3.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      stirrup_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stirrup_diameter:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-5402-V2
+  title: Short beam with struts
+  kind: hand_calculation
+  source: JGJ 3-2010, 9.3.6 to 9.3.8.
+  inputs:
+    earthquake: 'yes'
+    concrete: C40
+    steel: HRB400
+    struts: 'yes'
+    shear:
+      value: 1000.0
+      unit: kN
+    clear_span:
+      value: 1000.0
+      unit: mm
+    width:
+      value: 450.0
+      unit: mm
+    height:
+      value: 1100.0
+      unit: mm
+    effective_depth:
+      value: 1050.0
+      unit: mm
+    angle:
+      value: 38.0
+      unit: deg
+    bar_diameter:
+      value: 25.0
+      unit: mm
+    anchorage_length:
+      value: 900.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      section_limit:
+        value: 1592.60294
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 62.7902897
+        unit: percent
+        rel_tol: 1.0e-06
+      limit_factor:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 0.909090909
+        unit: '1'
+        rel_tol: 1.0e-06
+      stirrup_spacing:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stirrup_diameter:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      strength_steel:
+        value: 1917.54008
+        unit: mm**2
+        rel_tol: 1.0e-06
+      strut_steel:
+        value: 1917.54008
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bar_count:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      strut_anchorage:
+        value: 1035.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-5402-V3
+  title: Wind only, struts of HRB500, C60
+  kind: hand_calculation
+  source: JGJ 3-2010, 9.3.6 to 9.3.8.
+  inputs:
+    earthquake: 'no'
+    concrete: C60
+    steel: HRB500
+    struts: 'yes'
+    shear:
+      value: 1500.0
+      unit: kN
+    clear_span:
+      value: 1200.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 1200.0
+      unit: mm
+    effective_depth:
+      value: 1140.0
+      unit: mm
+    angle:
+      value: 40.0
+      unit: deg
+    bar_diameter:
+      value: 22.0
+      unit: mm
+    anchorage_length:
+      value: 700.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      section_limit:
+        value: 2926.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 51.2645249
+        unit: percent
+        rel_tol: 1.0e-06
+      limit_factor:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stirrup_spacing:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stirrup_diameter:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-06
+      strength_steel:
+        value: 2682.28246
+        unit: mm**2
+        rel_tol: 1.0e-06
+      strut_steel:
+        value: 2682.28246
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bar_count:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      strut_anchorage:
+        value: 700.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-5402-B1
+  title: Span exactly 2.5 times the height
+  kind: boundary
+  source: JGJ 3-2010, 9.3.6 to 9.3.8.
+  inputs:
+    earthquake: 'yes'
+    concrete: C40
+    steel: HRB400
+    struts: 'no'
+    shear:
+      value: 600.0
+      unit: kN
+    clear_span:
+      value: 2250.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 900.0
+      unit: mm
+    effective_depth:
+      value: 850.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      section_limit:
+        value: 1146.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 52.3560209
+        unit: percent
+        rel_tol: 1.0e-06
+      limit_factor:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      stirrup_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stirrup_diameter:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-5402-B2
+  title: 'Small force: four bars of 14 mm'
+  kind: boundary
+  source: JGJ 3-2010, 9.3.6 to 9.3.8.
+  inputs:
+    earthquake: 'yes'
+    concrete: C40
+    steel: HRB400
+    struts: 'yes'
+    shear:
+      value: 200.0
+      unit: kN
+    clear_span:
+      value: 900.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 1000.0
+      unit: mm
+    effective_depth:
+      value: 950.0
+      unit: mm
+    angle:
+      value: 40.0
+      unit: deg
+    bar_diameter:
+      value: 14.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      section_limit:
+        value: 1280.82353
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 15.6149536
+        unit: percent
+        rel_tol: 1.0e-06
+      limit_factor:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      stirrup_spacing:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stirrup_diameter:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      strength_steel:
+        value: 367.323681
+        unit: mm**2
+        rel_tol: 1.0e-06
+      strut_steel:
+        value: 615.75216
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bar_count:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-5402-B3
+  title: Short beam without struts
+  kind: boundary
+  source: JGJ 3-2010, 9.3.6 to 9.3.8.
+  inputs:
+    earthquake: 'yes'
+    concrete: C40
+    steel: HRB400
+    struts: 'no'
+    shear:
+      value: 600.0
+      unit: kN
+    clear_span:
+      value: 1000.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 1000.0
+      unit: mm
+    effective_depth:
+      value: 950.0
+      unit: mm
+  expect:
+    warnings:
+    - struts_wanted
+    results:
+      section_limit:
+        value: 1280.82353
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 46.8448608
+        unit: percent
+        rel_tol: 1.0e-06
+      limit_factor:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stirrup_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stirrup_diameter:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-5402-B4
+  title: Too much shear, no diagonal bars
+  kind: boundary
+  source: JGJ 3-2010, 9.3.6 to 9.3.8.
+  inputs:
+    earthquake: 'yes'
+    concrete: C40
+    steel: HRB400
+    struts: 'no'
+    shear:
+      value: 1800.0
+      unit: kN
+    clear_span:
+      value: 1500.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 900.0
+      unit: mm
+    effective_depth:
+      value: 850.0
+      unit: mm
+  expect:
+    warnings:
+    - section_too_small
+    - diagonals_wanted
+    results:
+      section_limit:
+        value: 1146.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 157.068063
+        unit: percent
+        rel_tol: 1.0e-06
+      limit_factor:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 1.66666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      stirrup_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stirrup_diameter:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-5402-B5
+  title: Narrow beam with thin bars
+  kind: boundary
+  source: JGJ 3-2010, 9.3.6 to 9.3.8.
+  inputs:
+    earthquake: 'yes'
+    concrete: C40
+    steel: HRB400
+    struts: 'yes'
+    shear:
+      value: 300.0
+      unit: kN
+    clear_span:
+      value: 900.0
+      unit: mm
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 1000.0
+      unit: mm
+    effective_depth:
+      value: 950.0
+      unit: mm
+    angle:
+      value: 40.0
+      unit: deg
+    bar_diameter:
+      value: 12.0
+      unit: mm
+  expect:
+    warnings:
+    - bars_too_thin
+    - too_narrow
+    results:
+      section_limit:
+        value: 960.617647
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 31.2299072
+        unit: percent
+        rel_tol: 1.0e-06
+      limit_factor:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      stirrup_spacing:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stirrup_diameter:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      strength_steel:
+        value: 550.985522
+        unit: mm**2
+        rel_tol: 1.0e-06
+      strut_steel:
+        value: 615.75216
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bar_count:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-5402-R1
+  title: Struts without their angle
+  kind: reject
+  source: It is needed.
+  inputs:
+    earthquake: 'yes'
+    concrete: C40
+    steel: HRB400
+    struts: 'yes'
+    shear:
+      value: 1000.0
+      unit: kN
+    clear_span:
+      value: 1000.0
+      unit: mm
+    width:
+      value: 450.0
+      unit: mm
+    height:
+      value: 1100.0
+      unit: mm
+    effective_depth:
+      value: 1050.0
+      unit: mm
+  expect_error: missing_input
+- id: R-5402-R2
+  title: Effective depth above the height
+  kind: reject
+  source: This cannot be.
+  inputs:
+    earthquake: 'yes'
+    concrete: C40
+    steel: HRB400
+    struts: 'no'
+    shear:
+      value: 900.0
+      unit: kN
+    clear_span:
+      value: 3000.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 900.0
+      unit: mm
+    effective_depth:
+      value: 950.0
+      unit: mm
+  expect_error: invalid_value

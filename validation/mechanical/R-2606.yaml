@@ -1,0 +1,817 @@
+calculation: mechanical/R-2606
+cases:
+- id: R-2606-V1
+  title: Rectangular floor beam
+  kind: hand_calculation
+  source: Cracked section by the closed form of the quadratic, whole section by moments about the top edge. ACI 318-95, 9.5.2.
+  inputs:
+    span:
+      value: 7.0
+      unit: m
+    dead_moment:
+      value: 90.0
+      unit: kN*m
+    live_moment:
+      value: 60.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 540.0
+      unit: mm
+    steel_area:
+      value: 2000.0
+      unit: mm**2
+    concrete_strength:
+      value: 27.6
+      unit: MPa
+    use: floor
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 28.3781826
+        unit: percent
+        rel_tol: 1.0e-06
+      allowed_deflection:
+        value: 19.4444444
+        unit: mm
+        rel_tol: 1.0e-06
+      live_deflection:
+        value: 5.51797994
+        unit: mm
+        rel_tol: 1.0e-06
+      dead_deflection:
+        value: 5.39511561
+        unit: mm
+        rel_tol: 1.0e-06
+      added_deflection:
+        value: 10.7902312
+        unit: mm
+        rel_tol: 1.0e-06
+      partition_deflection:
+        value: 16.3082112
+        unit: mm
+        rel_tol: 1.0e-06
+      total_deflection:
+        value: 21.7033268
+        unit: mm
+        rel_tol: 1.0e-06
+      partition_ratio:
+        value: 429.231626
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_inertia:
+        value: 2821494840.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      gross_inertia:
+        value: 5400000000.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      cracked_inertia:
+        value: 2655403030.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      neutral_axis:
+        value: 192.909904
+        unit: mm
+        rel_tol: 1.0e-06
+      cracking_moment:
+        value: 58.890847
+        unit: kN*m
+        rel_tol: 1.0e-06
+      time_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      live_ratio:
+        value: 1268.58018
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-2606-V2
+  title: T-beam with partitions and a lasting part of the live load
+  kind: hand_calculation
+  source: Cracked section by the closed form of the quadratic, whole section by moments about the top edge. ACI 318-95, 9.5.2.
+  inputs:
+    span:
+      value: 9.0
+      unit: m
+    dead_moment:
+      value: 140.0
+      unit: kN*m
+    live_moment:
+      value: 100.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 650.0
+      unit: mm
+    effective_depth:
+      value: 580.0
+      unit: mm
+    steel_area:
+      value: 3000.0
+      unit: mm**2
+    concrete_strength:
+      value: 27.6
+      unit: MPa
+    use: with_tough_partitions
+    flange_width:
+      value: 1500.0
+      unit: mm
+    flange_thickness:
+      value: 120.0
+      unit: mm
+    sustained_share:
+      value: 0.3
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 61.0753658
+        unit: percent
+        rel_tol: 1.0e-06
+      allowed_deflection:
+        value: 37.5
+        unit: mm
+        rel_tol: 1.0e-06
+      live_deflection:
+        value: 6.90832797
+        unit: mm
+        rel_tol: 1.0e-06
+      dead_deflection:
+        value: 5.79551648
+        unit: mm
+        rel_tol: 1.0e-06
+      added_deflection:
+        value: 15.9949342
+        unit: mm
+        rel_tol: 1.0e-06
+      partition_deflection:
+        value: 22.9032622
+        unit: mm
+        rel_tol: 1.0e-06
+      total_deflection:
+        value: 28.6987787
+        unit: mm
+        rel_tol: 1.0e-06
+      partition_ratio:
+        value: 392.957123
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_inertia:
+        value: 6410633840.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      gross_inertia:
+        value: 12855292300.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      cracked_inertia:
+        value: 5968206780.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      neutral_axis:
+        value: 121.453645
+        unit: mm
+        rel_tol: 1.0e-06
+      cracking_moment:
+        value: 96.1199005
+        unit: kN*m
+        rel_tol: 1.0e-06
+      time_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      live_ratio:
+        value: 1302.77544
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-2606-V3
+  title: Compression steel, loads for one year
+  kind: hand_calculation
+  source: Cracked section by the closed form of the quadratic, whole section by moments about the top edge. ACI 318-95, 9.5.2.
+  inputs:
+    span:
+      value: 6.0
+      unit: m
+    dead_moment:
+      value: 110.0
+      unit: kN*m
+    live_moment:
+      value: 50.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 440.0
+      unit: mm
+    steel_area:
+      value: 2400.0
+      unit: mm**2
+    concrete_strength:
+      value: 35.0
+      unit: MPa
+    use: with_tough_partitions
+    compression_steel:
+      value: 1000.0
+      unit: mm**2
+    compression_cover:
+      value: 60.0
+      unit: mm
+    long_time: 12_months
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 46.9499673
+        unit: percent
+        rel_tol: 1.0e-06
+      allowed_deflection:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-06
+      live_deflection:
+        value: 3.90280411
+        unit: mm
+        rel_tol: 1.0e-06
+      dead_deflection:
+        value: 7.71598033
+        unit: mm
+        rel_tol: 1.0e-06
+      added_deflection:
+        value: 7.83468772
+        unit: mm
+        rel_tol: 1.0e-06
+      partition_deflection:
+        value: 11.7374918
+        unit: mm
+        rel_tol: 1.0e-06
+      total_deflection:
+        value: 19.4534722
+        unit: mm
+        rel_tol: 1.0e-06
+      partition_ratio:
+        value: 511.182465
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_inertia:
+        value: 1844260170.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      gross_inertia:
+        value: 3125000000.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      cracked_inertia:
+        value: 1812972190.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      neutral_axis:
+        value: 164.785693
+        unit: mm
+        rel_tol: 1.0e-06
+      cracking_moment:
+        value: 46.0537278
+        unit: kN*m
+        rel_tol: 1.0e-06
+      time_factor:
+        value: 1.01538462
+        unit: '1'
+        rel_tol: 1.0e-06
+      live_ratio:
+        value: 1537.35618
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-2606-V4
+  title: Cantilever
+  kind: hand_calculation
+  source: Cracked section by the closed form of the quadratic, whole section by moments about the top edge. ACI 318-95, 9.5.2.
+  inputs:
+    span:
+      value: 2.5
+      unit: m
+    dead_moment:
+      value: 60.0
+      unit: kN*m
+    live_moment:
+      value: 30.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 440.0
+      unit: mm
+    steel_area:
+      value: 1500.0
+      unit: mm**2
+    concrete_strength:
+      value: 27.6
+      unit: MPa
+    use: flat_roof
+    support: cantilever
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 12.6349791
+        unit: percent
+        rel_tol: 1.0e-06
+      allowed_deflection:
+        value: 13.8888889
+        unit: mm
+        rel_tol: 1.0e-06
+      live_deflection:
+        value: 1.75485821
+        unit: mm
+        rel_tol: 1.0e-06
+      dead_deflection:
+        value: 1.97069573
+        unit: mm
+        rel_tol: 1.0e-06
+      added_deflection:
+        value: 3.94139146
+        unit: mm
+        rel_tol: 1.0e-06
+      partition_deflection:
+        value: 5.69624967
+        unit: mm
+        rel_tol: 1.0e-06
+      total_deflection:
+        value: 7.6669454
+        unit: mm
+        rel_tol: 1.0e-06
+      partition_ratio:
+        value: 438.885257
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_inertia:
+        value: 1518038520.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      gross_inertia:
+        value: 3125000000.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      cracked_inertia:
+        value: 1351650210.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      neutral_axis:
+        value: 152.14313
+        unit: mm
+        rel_tol: 1.0e-06
+      cracking_moment:
+        value: 40.8964216
+        unit: kN*m
+        rel_tol: 1.0e-06
+      time_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      live_ratio:
+        value: 1424.61652
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-2606-V5
+  title: Lightweight concrete with its own modulus, point load
+  kind: hand_calculation
+  source: Cracked section by the closed form of the quadratic, whole section by moments about the top edge. ACI 318-95, 9.5.2.
+  inputs:
+    span:
+      value: 6.0
+      unit: m
+    dead_moment:
+      value: 50.0
+      unit: kN*m
+    live_moment:
+      value: 60.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 550.0
+      unit: mm
+    effective_depth:
+      value: 490.0
+      unit: mm
+    steel_area:
+      value: 1800.0
+      unit: mm**2
+    concrete_strength:
+      value: 27.6
+      unit: MPa
+    use: floor
+    shape_factor:
+      value: 0.0833333333333
+      unit: '1'
+    concrete_modulus:
+      value: 17000.0
+      unit: MPa
+    concrete_weight: sand_lightweight
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 28.6073842
+        unit: percent
+        rel_tol: 1.0e-06
+      allowed_deflection:
+        value: 16.6666667
+        unit: mm
+        rel_tol: 1.0e-06
+      live_deflection:
+        value: 4.76789737
+        unit: mm
+        rel_tol: 1.0e-06
+      dead_deflection:
+        value: 2.50643671
+        unit: mm
+        rel_tol: 1.0e-06
+      added_deflection:
+        value: 5.01287342
+        unit: mm
+        rel_tol: 1.0e-06
+      partition_deflection:
+        value: 9.78077079
+        unit: mm
+        rel_tol: 1.0e-06
+      total_deflection:
+        value: 12.2872075
+        unit: mm
+        rel_tol: 1.0e-06
+      partition_ratio:
+        value: 613.448585
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_inertia:
+        value: 2668528070.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      gross_inertia:
+        value: 4159375000.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      cracked_inertia:
+        value: 2580238280.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      neutral_axis:
+        value: 201.714133
+        unit: mm
+        rel_tol: 1.0e-06
+      cracking_moment:
+        value: 42.0619696
+        unit: kN*m
+        rel_tol: 1.0e-06
+      time_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      live_ratio:
+        value: 1258.41635
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-2606-B1
+  title: Not cracked under all loads
+  kind: boundary
+  source: Cracked section by the closed form of the quadratic, whole section by moments about the top edge. ACI 318-95, 9.5.2.
+  inputs:
+    span:
+      value: 5.0
+      unit: m
+    dead_moment:
+      value: 25.0
+      unit: kN*m
+    live_moment:
+      value: 10.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 540.0
+      unit: mm
+    steel_area:
+      value: 1000.0
+      unit: mm**2
+    concrete_strength:
+      value: 27.6
+      unit: MPa
+    use: with_partitions
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 11.1714259
+        unit: percent
+        rel_tol: 1.0e-06
+      allowed_deflection:
+        value: 10.4166667
+        unit: mm
+        rel_tol: 1.0e-06
+      live_deflection:
+        value: 0.193948367
+        unit: mm
+        rel_tol: 1.0e-06
+      dead_deflection:
+        value: 0.484870918
+        unit: mm
+        rel_tol: 1.0e-06
+      added_deflection:
+        value: 0.969741836
+        unit: mm
+        rel_tol: 1.0e-06
+      partition_deflection:
+        value: 1.1636902
+        unit: mm
+        rel_tol: 1.0e-06
+      total_deflection:
+        value: 1.64856112
+        unit: mm
+        rel_tol: 1.0e-06
+      partition_ratio:
+        value: 4296.6762
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_inertia:
+        value: 5400000000.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      gross_inertia:
+        value: 5400000000.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      cracked_inertia:
+        value: 1559501730.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      neutral_axis:
+        value: 145.437477
+        unit: mm
+        rel_tol: 1.0e-06
+      cracking_moment:
+        value: 58.890847
+        unit: kN*m
+        rel_tol: 1.0e-06
+      time_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      live_ratio:
+        value: 25780.0572
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-2606-B2
+  title: Brittle partitions on a slender beam
+  kind: boundary
+  source: Cracked section by the closed form of the quadratic, whole section by moments about the top edge. ACI 318-95, 9.5.2.
+  inputs:
+    span:
+      value: 8.0
+      unit: m
+    dead_moment:
+      value: 90.0
+      unit: kN*m
+    live_moment:
+      value: 60.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 440.0
+      unit: mm
+    steel_area:
+      value: 2000.0
+      unit: mm**2
+    concrete_strength:
+      value: 27.6
+      unit: MPa
+    use: with_partitions
+  expect:
+    warnings:
+    - deflection_too_large
+    results:
+      utilization:
+        value: 222.898091
+        unit: percent
+        rel_tol: 1.0e-06
+      allowed_deflection:
+        value: 16.6666667
+        unit: mm
+        rel_tol: 1.0e-06
+      live_deflection:
+        value: 10.3506593
+        unit: mm
+        rel_tol: 1.0e-06
+      dead_deflection:
+        value: 13.3995113
+        unit: mm
+        rel_tol: 1.0e-06
+      added_deflection:
+        value: 26.7990227
+        unit: mm
+        rel_tol: 1.0e-06
+      partition_deflection:
+        value: 37.1496819
+        unit: mm
+        rel_tol: 1.0e-06
+      total_deflection:
+        value: 50.5491932
+        unit: mm
+        rel_tol: 1.0e-06
+      partition_ratio:
+        value: 215.345047
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_inertia:
+        value: 1693340820.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      gross_inertia:
+        value: 3125000000.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      cracked_inertia:
+        value: 1663725680.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      neutral_axis:
+        value: 170.109097
+        unit: mm
+        rel_tol: 1.0e-06
+      cracking_moment:
+        value: 40.8964216
+        unit: kN*m
+        rel_tol: 1.0e-06
+      time_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      live_ratio:
+        value: 772.897629
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-2606-B3
+  title: No live load
+  kind: boundary
+  source: Cracked section by the closed form of the quadratic, whole section by moments about the top edge. ACI 318-95, 9.5.2.
+  inputs:
+    span:
+      value: 6.0
+      unit: m
+    dead_moment:
+      value: 90.0
+      unit: kN*m
+    live_moment:
+      value: 0.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 540.0
+      unit: mm
+    steel_area:
+      value: 2000.0
+      unit: mm**2
+    concrete_strength:
+      value: 27.6
+      unit: MPa
+    use: floor
+    long_time: 3_months
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      allowed_deflection:
+        value: 16.6666667
+        unit: mm
+        rel_tol: 1.0e-06
+      live_deflection:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      dead_deflection:
+        value: 3.96375841
+        unit: mm
+        rel_tol: 1.0e-06
+      added_deflection:
+        value: 3.96375841
+        unit: mm
+        rel_tol: 1.0e-06
+      partition_deflection:
+        value: 3.96375841
+        unit: mm
+        rel_tol: 1.0e-06
+      total_deflection:
+        value: 7.92751682
+        unit: mm
+        rel_tol: 1.0e-06
+      partition_ratio:
+        value: 1513.71486
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_inertia:
+        value: 3424346570.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      gross_inertia:
+        value: 5400000000.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      cracked_inertia:
+        value: 2655403030.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      neutral_axis:
+        value: 192.909904
+        unit: mm
+        rel_tol: 1.0e-06
+      cracking_moment:
+        value: 58.890847
+        unit: kN*m
+        rel_tol: 1.0e-06
+      time_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: R-2606-R1
+  title: Lightweight concrete without its modulus
+  kind: reject
+  source: The modulus depends on the unit weight.
+  inputs:
+    span: &id001
+      value: 7.0
+      unit: m
+    dead_moment: &id002
+      value: 90.0
+      unit: kN*m
+    live_moment: &id003
+      value: 60.0
+      unit: kN*m
+    width: &id004
+      value: 300.0
+      unit: mm
+    height: &id005
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 540.0
+      unit: mm
+    steel_area: &id006
+      value: 2000.0
+      unit: mm**2
+    concrete_strength: &id007
+      value: 27.6
+      unit: MPa
+    use: floor
+    concrete_weight: all_lightweight
+  expect_error: missing_input
+- id: R-2606-R2
+  title: Depth above the height
+  kind: reject
+  source: The bars must lie in the beam.
+  inputs:
+    span: *id001
+    dead_moment: *id002
+    live_moment: *id003
+    width: *id004
+    height: *id005
+    effective_depth:
+      value: 650.0
+      unit: mm
+    steel_area: *id006
+    concrete_strength: *id007
+    use: floor
+  expect_error: invalid_value

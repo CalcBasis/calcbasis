@@ -1,0 +1,12 @@
+---
+/** Stress at the jack and what is left of it. Slots: s, l1, l2, se. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 256" role="img" aria-label="A column for the stress at the jack. The first losses come off at the top, then the second ones. The effective stress is left.">
+  <Defs />
+  <rect x="90" y="30" width="80" height="190" fill="#f3ddd3" stroke="#14232b" stroke-width="2" /><rect x="230" y="30" width="80" height="34" fill="none" stroke="#14232b" stroke-width="1.5" stroke-dasharray="6 4" /><rect x="230" y="64" width="80" height="44" fill="none" stroke="#14232b" stroke-width="1.5" stroke-dasharray="6 4" /><rect x="230" y="108" width="80" height="112" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M50 220 H350" stroke="#14232b" stroke-width="1.5" /><path d="M170 30 H230" stroke="#14232b" stroke-width="1" stroke-dasharray="6 4" />
+  <g class="sym"><Sym s={l.s} x={114} y={130} /><Sym s={l.l1} x={258} y={52} /><Sym s={l.l2} x={256} y={91} /><Sym s={l.se} x={256} y={170} /></g><text x="130" y="242" text-anchor="middle" font-size="13" fill="#3a4a52">at the jack</text><text x="270" y="242" text-anchor="middle" font-size="13" fill="#3a4a52">in service</text>
+</svg>
