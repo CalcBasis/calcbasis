@@ -10,7 +10,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'eccentric-joint' | 'gasket-flange' | 'pipe-bend' | 'pipe-blank' | 'moody-chart'
   | 'pipe-anchors' | 'surge-line' | 'guided-cantilever' | 'expansion-loop' | 'flex-layout'
   | 'pipe-span' | 'insulated-pipe' | 'pump-suction' | 'nozzle' | 'relief-valve'
-  | 'i-section' | 'box-section' | 'column-buckling' | 'beam-ltb' | 'alu-haz' | 'alu-plates' | 'alu-plate-stress' | 'alu-channel' | 'alu-load-height' | 'alu-weld-section' | 'alu-ribs' | 'alu-truss-lengths' | 'alu-panel' | 'alu-clip' | 'alu-curve' | 'alu-web-load' | 'alu-sn' | 'alu-hot-strength' | 'alu-fire-heating' | 'alu-fire-section' | 'alu-sheet-screw' | 'alu-stagger' | 'alu-built-up' | 'alu-shear-lag' | 'alu-girder' | 'alu-rib-plate' | 'alu-pin' | 'alu-close-parts' | 'alu-walkway' | 'alu-rib-shear' | 'alu-hollow-deck' | 'alu-corrugated' | 'alu-hybrid-joint' | 'alu-joint-curves' | 'alu-wheel-patch' | 'alu-ladder' | 'alu-grating' | 'alu-bimetal' | 'alu-extrusion' | 'alu-cells' | 'alu-plate-pressure' | 'alu-dome' | 'alu-truss-types' | 'alu-sleeve' | 'alu-thermal-break' | 'alu-form-panel' | 'alu-form-corner' | 'alu-waler' | 'alu-form-stability' | 'alu-shell' | 'alu-mullion' | 'alu-transom' | 'alu-spans' | 'alu-railing' | 'alu-roof-move' | 'alu-folded-flange'
+  | 'i-section' | 'box-section' | 'column-buckling' | 'beam-ltb' | 'alu-haz' | 'alu-plates' | 'alu-plate-stress' | 'alu-channel' | 'alu-load-height' | 'alu-weld-section' | 'alu-ribs' | 'alu-truss-lengths' | 'alu-panel' | 'alu-clip' | 'alu-curve' | 'alu-web-load' | 'alu-sn' | 'alu-hot-strength' | 'alu-fire-heating' | 'alu-fire-section' | 'alu-sheet-screw' | 'alu-stagger' | 'alu-built-up' | 'alu-shear-lag' | 'alu-girder' | 'alu-rib-plate' | 'alu-pin' | 'alu-close-parts' | 'alu-walkway' | 'alu-rib-shear' | 'alu-hollow-deck' | 'alu-corrugated' | 'alu-hybrid-joint' | 'alu-joint-curves' | 'alu-wheel-patch' | 'alu-ladder' | 'alu-grating' | 'alu-hollow-rivet' | 'alu-fire-void' | 'alu-contact' | 'alu-embedded' | 'alu-seam-roof' | 'alu-diaphragm' | 'alu-stepped-shell' | 'alu-cone' | 'alu-vessel-end' | 'alu-bimetal' | 'alu-extrusion' | 'alu-cells' | 'alu-plate-pressure' | 'alu-dome' | 'alu-truss-types' | 'alu-sleeve' | 'alu-thermal-break' | 'alu-form-panel' | 'alu-form-corner' | 'alu-waler' | 'alu-form-stability' | 'alu-shell' | 'alu-mullion' | 'alu-transom' | 'alu-spans' | 'alu-railing' | 'alu-roof-move' | 'alu-folded-flange'
   | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'tank-level' | 'tank-shapes' | 'tank-courses' | 'tank-stress' | 'tank-bottom-edge' | 'tank-shell-load' | 'tank-roof' | 'tank-girder' | 'tank-wind' | 'tank-bottom-plates' | 'tank-rolling-ladder' | 'tank-strap' | 'tank-dike' | 'tank-gap' | 'tank-horizontal' | 'tank-buried' | 'tank-small-vertical' | 'tank-sphere' | 'tank-proportions' | 'tank-hot-corner' | 'tank-bleeder' | 'tank-cold' | 'silo-hopper' | 'tank-plates' | 'tank-volume' | 'tank-roof-loads' | 'tank-ringwall' | 'tank-level-survey' | 'tank-footing' | 'tank-walkway' | 'silo-pressure' | 'tank-alarms' | 'tank-holding-time' | 'tank-nozzle-move' | 'tank-water-test' | 'tank-rafter-load' | 'tank-girder-ring' | 'tank-roof-column' | 'tank-wall-panel' | 'tank-lift' | 'tank-opening' | 'tank-opening-gaps' | 'tank-rafters' | 'tank-floating-roof' | 'tank-roof-drain' | 'tank-roof-legs' | 'tank-internal-roof' | 'tank-vents' | 'tank-corroded-area' | 'tank-thickness-time' | 'tank-bottom-corrosion' | 'tank-fracture-curve' | 'tank-repair' | 'tank-hot-tap' | 'tank-shape-errors' | 'tank-pressure' | 'tank-roof-joint' | 'tank-flood' | 'tank-ring-section' | 'tank-spectrum' | 'tank-seismic' | 'tank-slosh' | 'tank-dynamic-hoop' | 'tank-uplift' | 'tank-buckle' | 'tank-anchor' | 'tank-slide' | 'flat-cover' | 'exchanger-temps'
   | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'crane-spectrum' | 'crane-skew' | 'crane-buffer' | 'crane-hook-wind' | 'crane-wind-girders' | 'crane-tower' | 'crane-box' | 'crane-deflection' | 'crane-wheel-loads' | 'crane-outriggers' | 'crane-pad' | 'crane-tipping' | 'crane-mobile' | 'crane-drift' | 'tank-level' | 'tank-shapes' | 'tank-courses' | 'tank-stress' | 'tank-bottom-edge' | 'tank-shell-load' | 'tank-roof' | 'tank-girder' | 'tank-wind' | 'tank-bottom-plates' | 'tank-rolling-ladder' | 'tank-strap' | 'tank-dike' | 'tank-gap' | 'tank-horizontal' | 'tank-buried' | 'tank-small-vertical' | 'tank-sphere' | 'tank-proportions' | 'tank-hot-corner' | 'tank-bleeder' | 'tank-cold' | 'silo-hopper' | 'tank-plates' | 'tank-volume' | 'tank-roof-loads' | 'tank-ringwall' | 'tank-level-survey' | 'tank-footing' | 'tank-walkway' | 'silo-pressure' | 'tank-alarms' | 'tank-holding-time' | 'tank-nozzle-move' | 'tank-water-test' | 'tank-rafter-load' | 'tank-girder-ring' | 'tank-roof-column' | 'tank-wall-panel' | 'tank-lift' | 'tank-opening' | 'tank-opening-gaps' | 'tank-rafters' | 'tank-floating-roof' | 'tank-roof-drain' | 'tank-roof-legs' | 'tank-internal-roof' | 'tank-vents' | 'tank-corroded-area' | 'tank-thickness-time' | 'tank-bottom-corrosion' | 'tank-fracture-curve' | 'tank-repair' | 'tank-hot-tap' | 'tank-shape-errors' | 'tank-pressure' | 'tank-roof-joint' | 'tank-flood' | 'tank-ring-section' | 'tank-spectrum' | 'tank-seismic' | 'tank-slosh' | 'tank-dynamic-hoop' | 'tank-uplift' | 'tank-buckle' | 'tank-anchor' | 'tank-slide' | 'flat-cover' | 'exchanger-temps'
   | 'i-section' | 'box-section' | 'column-buckling' | 'beam-ltb'
@@ -492,6 +492,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { d: 'D_h', p: 'g', s: 's' },
     caption: 'The plate tears along the line with the smallest net width.',
   },
+  'mechanical/A-6203': {
+    figure: 'alu-hollow-rivet', title: 'Rivet with a hollow end',
+    labels: { d: 'd', c: 'c', F: 'P' },
+    caption: 'The solid part of the shank must reach past the plane between the sheets.',
+  },
   'mechanical/A-6301': {
     figure: 'lap-shear', title: 'Bolt or rivet in single shear',
     labels: { F: 'V', d: 'd', t: 't' },
@@ -617,10 +622,30 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { b: 'b', h: 'h' },
     caption: 'The fire heats the whole outline of a bare section. The dashed box is the surface of a casing, and also the part of the outline that the fire can see.',
   },
+  'mechanical/A-8104': {
+    figure: 'alu-fire-void', title: 'Beam above a heat screen',
+    labels: { gv: 'θ_v', al: 'θ_al' },
+    caption: 'The ceiling keeps the flames away. The gas above it still warms the beam slowly.',
+  },
   'mechanical/A-8204': {
     figure: 'column-buckling', title: 'Column in a fire',
     labels: { N: 'N_fi,Ed' },
     caption: 'The hot column bows sideways under a lower force than the cold one.',
+  },
+  'mechanical/A-8301': {
+    figure: 'alu-contact', title: 'Aluminium kept apart from another metal',
+    labels: {},
+    caption: 'The full insulation of level 3: a layer between the plates, and a sleeve and washers around the bolt.',
+  },
+  'mechanical/A-8302': {
+    figure: 'alu-embedded', title: 'Post in concrete',
+    labels: { hc: 'h_c' },
+    caption: 'The coat protects the metal in the concrete and a short piece above it, where water collects.',
+  },
+  'mechanical/A-8304': {
+    figure: 'alu-contact', title: 'Joint of two metals',
+    labels: {},
+    caption: 'Procedure 5 keeps the metals fully apart. Lower procedures only prime or seal the faces.',
   },
   'mechanical/A-9001': {
     figure: 'alu-ribs', title: 'Lip and rib of a flange',
@@ -652,6 +677,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { h: 'h', t: 't' },
     caption: 'Enter the flat width of the flange and the height of the web along its slope.',
   },
+  'mechanical/A-9009': {
+    figure: 'alu-seam-roof', title: 'Folded roof and its seam',
+    labels: { a: 'a', ap: 'a_p', t: 't' },
+    caption: 'The cleat is folded into the seam and nailed to the deck, so no nail goes through the roof sheet.',
+  },
   'mechanical/A-9010': {
     figure: 'alu-roof-move', title: 'Roof sheet with one fixed point',
     labels: { L: 'L', xf: 'x_f', de: 'Δ_e1', dr: 'Δ_r1' },
@@ -672,6 +702,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { theta: 'φ', t: 't' },
     caption: 'The support presses on the corners of the sheet. Every web takes its share.',
   },
+  'mechanical/A-9106': {
+    figure: 'alu-diaphragm', title: 'Roof as a deep beam',
+    labels: { q: 'q_Ed', L: 'L', b: 'b', Fe: 'F_e', V: 'V_Ed' },
+    caption: 'The sheeting carries the shear to the gables. The edge members carry tension and compression.',
+  },
   'mechanical/A-9107': {
     figure: 'alu-sheet-screw', title: 'Screw through the sheet',
     labels: { Ft: 'F_t,Ed', Fv: 'F_v,Ed', t: 't', ts: 't_s', dw: 'd_w', d: 'd' },
@@ -691,6 +726,21 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'alu-shell', title: 'Cylinder with three stresses',
     labels: { r: 'r', t: 't', l: 'l', sx: 'σ_x,Ed', q: 'σ_θ,Ed', tau: 'τ_Ed' },
     caption: 'Compression, pressure from outside and shear can act at the same place.',
+  },
+  'mechanical/A-9204': {
+    figure: 'alu-stepped-shell', title: 'Wall in steps and its plain cylinder',
+    labels: { q: 'q_Ed', la: 'l_a', lb: 'l_b', lc: 'l_c', ta: 't_a', le: 'l_eff', r: 'r' },
+    caption: 'The wall is divided into three parts. A plain cylinder with the thickness of the top part buckles at the same pressure.',
+  },
+  'mechanical/A-9206': {
+    figure: 'alu-cone', title: 'Cone with its loads',
+    labels: { r1: 'r_1', r2: 'r_2', be: 'β', L: 'L', t: 't', N: 'N_Ed', q: 'q_Ed' },
+    caption: 'For each load the cone is replaced by a cylinder that buckles at the same stress.',
+  },
+  'mechanical/A-9208': {
+    figure: 'alu-vessel-end', title: 'Dished and conical end',
+    labels: { r: 'r', rS: 'r_S', rT: 'r_T', tT: 't_T', tC: 't_C', al: 'α' },
+    caption: 'The knuckle joins the end to the cylinder. This is where the end buckles under pressure from inside.',
   },
   'mechanical/A-9304': {
     figure: 'alu-dome', title: 'Dome of triangles',

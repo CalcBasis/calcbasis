@@ -23,6 +23,13 @@ def cite(*titles, note=None, year=None):
             "Specifications for Aluminum Structures, 1967",
             "Aluminum Design Manual, Part I: Specification for Aluminum Structures, 2026",
         ),
+        (
+            "Specifications for Aluminum Sheet Metal Work in Building Construction (Aluminum Construction Manual, section 5), "
+            "second edition, 1971",
+            None,
+            "Specifications for Aluminum Sheet Metal Work in Building Construction, second edition, 1971",
+            "Aluminum Sheet Metal Work in Building Construction (ASM 35), fourth edition, 2000",
+        ),
         ("ISO 9083:2001, Calculation of load capacity", None, "ISO 9083:2001", None),
         (
             "ANSI/AISC 360, section E3",

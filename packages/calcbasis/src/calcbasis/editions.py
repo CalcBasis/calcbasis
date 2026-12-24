@@ -92,6 +92,13 @@ EDITIONS: tuple[Edition, ...] = (
         "https://webstore.ansi.org/standards/aa/aaadm2020",
         "2026-12-23",
     ),
+    Edition(
+        "Specifications for Aluminum Sheet Metal Work in Building Construction, second edition, 1971",
+        r"Specifications for Aluminum Sheet Metal Work in Building Construction\b.*?\b1971\b",
+        "Aluminum Sheet Metal Work in Building Construction (ASM 35), fourth edition, 2000",
+        "https://regulations.justia.com/states/massachusetts/780-cmr/chapter-35",
+        "2026-12-24",
+    ),
     Edition("AISI S100-16", r"AISI S100-16\b", "ANSI/SDI AISI S100-24", "https://sdi.org/2025/03/05/", "2026-12-23"),
     Edition(
         "AISI S310-20",

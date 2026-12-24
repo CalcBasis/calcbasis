@@ -210,6 +210,22 @@ ALUMINIUM = {
             r"U = \max \left( \frac{f}{p_{inc}}, \frac{f_0}{p} \right)",
         ],
     },
+    "mechanical/A-1009": {
+        "group": "aluminium-basis",
+        "slug": "a-1009-en-execution-class",
+        "featured_case": "A-1009-V1",
+        "guidance": (
+            "Use this before you write the specification for the workshop. The class sets how much is checked "
+            "during welding and assembly, so agree it with the client early."
+        ),
+        "formulas_latex": [
+            r"\text{CC1: } EXC = 1 \text{ (SC1)}, \; 1 \text{ (SC2)}, \; 2 \text{ (SC2, welded)}",
+            r"\text{CC2: } EXC = 2 \text{ (SC1)}, \; 3 \text{ (SC2)}",
+            r"\text{CC3: } EXC = 3, \; 4 \text{ (SC2, welded)}",
+            r"\text{CC3, extreme consequences: } EXC = 4",
+            r"U_k = \frac{E_k}{R_k}",
+        ],
+    },
     "mechanical/A-1010": {
         "group": "aluminium-basis",
         "slug": "a-1010-is-member-limits",
@@ -2882,6 +2898,22 @@ ALUMINIUM = {
             r"w_n = \min(w_1, w_2), \quad A_n = w_n t",
         ],
     },
+    "mechanical/A-6203": {
+        "group": "aluminium-joints",
+        "slug": "a-6203-aa-hollow-rivet",
+        "featured_case": "A-6203-V1",
+        "guidance": (
+            "Use this for semi-tubular rivets that are set in one stroke. Look at the length of the solid "
+            "part first, because the hollow end must stay clear of the shear plane."
+        ),
+        "formulas_latex": [
+            r"c \ge c_{min} = 0.25 d",
+            r"P_s = F_s \frac{\pi d^2}{4} m",
+            r"P_b = k_e F_{br} d t, \quad k_e = \frac{e}{2 d} \le 1, \quad e \ge 1.5 d",
+            r"P_a = n \min(P_s, P_b)",
+            r"U = \frac{P}{P_a}",
+        ],
+    },
     "mechanical/A-6208": {
         "group": "aluminium-joints",
         "slug": "a-6208-aa-pin-bearing",
@@ -3353,6 +3385,21 @@ ALUMINIUM = {
             r"U = \frac{\gamma_{Ff} \Delta\tau}{\Delta\tau_{Rd}}",
         ],
     },
+    "mechanical/A-7103": {
+        "group": "aluminium-fatigue",
+        "slug": "a-7103-aa-load-cycles",
+        "featured_case": "A-7103-V1",
+        "guidance": (
+            "Use this to see quickly if fatigue matters for a platform, ramp or crane part. Welds lower the "
+            "limit to a fifth, so a few loads a day can be enough to pass it."
+        ),
+        "formulas_latex": [
+            r"N = n_d D Y",
+            r"N_{lim} = 100\,000 \text{ without welds}, \; 20\,000 \text{ with welds}",
+            r"r_N = \frac{N}{N_{lim}}",
+            r"Y_{lim} = \frac{N_{lim}}{n_d D}, \quad n_{max} = \frac{N_{lim}}{D Y}",
+        ],
+    },
     "mechanical/A-7106": {
         "group": "aluminium-fatigue",
         "slug": "a-7106-is-fatigue-stress",
@@ -3499,6 +3546,37 @@ ALUMINIUM = {
             r"k_{sh} = \frac{F_b}{A_m / V} \le 1, \quad \text{with } 0.9 F_b \text{ for I-sections}",
         ],
     },
+    "mechanical/A-8104": {
+        "group": "aluminium-fire",
+        "slug": "a-8104-en-fire-void",
+        "featured_case": "A-8104-V1",
+        "guidance": (
+            "Use this for beams and hangers above a ceiling that was tested for fire. Enter the temperature "
+            "measured in the void, not the fire curve below the ceiling."
+        ),
+        "formulas_latex": [
+            r"\theta_v(t): \text{ straight lines between the rows of the table}",
+            r"\Delta \theta_{al} = \frac{k_{sh}}{c_{al} \rho_{al}} \frac{A_m}{V} h_{net} \Delta t, \quad \frac{A_m}{V} \ge 10 \text{ 1/m}, \quad \Delta t \le 5 \text{ s}",
+            r"h_{net} = \alpha_c (\theta_v - \theta_{al}) + \varepsilon_m \sigma \left[ (\theta_v + 273)^4 - (\theta_{al} + 273)^4 \right]",
+            r"c_{al} = 0.41 \theta_{al} + 903, \quad \rho_{al} = 2700 \text{ kg/m}^3",
+        ],
+    },
+    "mechanical/A-8201": {
+        "group": "aluminium-fire",
+        "slug": "a-8201-en-fire-class",
+        "featured_case": "A-8201-V1",
+        "guidance": (
+            "Use this before you check a beam or column in fire. The stiffness of hot aluminium falls more "
+            "slowly than its strength, so plates buckle later than at room temperature."
+        ),
+        "formulas_latex": [
+            r"\varepsilon = \sqrt{\frac{250}{f_o}}",
+            r"g_\theta = \sqrt{\frac{k_E}{k_o}}",
+            r"\text{room temperature: } \beta \text{ against } \beta_i = \left( \frac{\beta_i}{\varepsilon} \right) \varepsilon",
+            r"\text{real values: } \beta \text{ against } \beta_i g_\theta",
+            r"\beta_3 = \left( \frac{\beta_3}{\varepsilon} \right) \varepsilon \text{, times } g_\theta \text{ with real values}",
+        ],
+    },
     "mechanical/A-8202": {
         "group": "aluminium-fire",
         "slug": "a-8202-en-fire-tension",
@@ -3548,6 +3626,36 @@ ALUMINIUM = {
             r"U = \frac{N_{fi,Ed}}{N_{b,fi,Rd}}",
         ],
     },
+    "mechanical/A-8301": {
+        "group": "aluminium-basis",
+        "slug": "a-8301-en-contact-protection",
+        "featured_case": "A-8301-V1",
+        "guidance": (
+            "Use this when aluminium is bolted or riveted to steel or stainless steel. The place of the "
+            "structure matters more than the alloy: near the sea the metals must be kept apart."
+        ),
+        "formulas_latex": [
+            r"k_M = 0, 1, 2, 3 \text{ for } 0, \; 0/X, \; X, \; Y \text{ of table D.2}",
+            r"k_1 = 0, 1, 2 \text{ (washers or compound; 1 in brackets)}",
+            r"k_2 = 0, 1, 2 \text{ (prime coat; 1 in brackets)}",
+            r"k_a, \; k_z = 0 \text{ or } 1 \text{ (paint near the contact, more zinc protection)}",
+        ],
+    },
+    "mechanical/A-8302": {
+        "group": "aluminium-basis",
+        "slug": "a-8302-en-durability-protection",
+        "featured_case": "A-8302-V1",
+        "guidance": (
+            "Use this to decide if an aluminium structure needs paint or another coat. Most common alloys "
+            "need none in the country or in towns; the sea and heavy industry change that."
+        ),
+        "formulas_latex": [
+            r"k_D = \max(\text{rating of all alloys}), \; A = 1, \; B = 2, \; C = 3",
+            r"k_P = 0, 1, 2, 3 \text{ from table D.1; B has rows for } t < 3 \text{ and } t \ge 3 \text{ mm}",
+            r"\text{concrete face: } n_c = 1 \text{ (rural)}, \; 2 \text{ (industrial, marine)}",
+            r"\text{in concrete: } n_c = 2, \; h_c = 75 \text{ mm}; \quad \text{in soil: } n_c = 2",
+        ],
+    },
     "mechanical/A-8303": {
         "group": "aluminium-basis",
         "slug": "a-8303-gb-anodic-coating",
@@ -3561,6 +3669,22 @@ ALUMINIUM = {
             r"(s_{am}, s_{lm}) = (15, 12) \text{ AA15}, \; (20, 16) \text{ AA20}, \; (25, 20) \text{ AA25, in } \mu\text{m}",
             r"r_a = \frac{s_a}{s_{am}} \ge 1, \quad r_l = \frac{s_l}{s_{lm}} \ge 1",
             r"n_{AA} = \text{largest class with } s_a \ge s_{am} \text{ and } s_l \ge s_{lm}",
+        ],
+    },
+    "mechanical/A-8304": {
+        "group": "aluminium-basis",
+        "slug": "a-8304-is-corrosion-protection",
+        "featured_case": "A-8304-P1",
+        "guidance": (
+            "Use this for structures to the Indian standard. It gives the protection of the structure as a "
+            "whole and one of five procedures for the contact faces of its joints."
+        ),
+        "formulas_latex": [
+            r"k_P \text{ from table 18; } k_P = 0 \text{ for rating B with } t > 3.15 \text{ mm}",
+            r"k_J \text{ from table 19 (aluminium), 20 (galvanized), 21 (steel), 22 (corrosion resisting)}",
+            r"\text{aluminium, corrosion-resisting bolts: } k_J = 3 \text{ in place of } 4",
+            r"\text{copper: } k_J = 3 \text{ (mild)}, \; 5 \text{ (elsewhere)}",
+            r"k_i = 1 \text{ for } k_J = 5",
         ],
     },
     "mechanical/A-9001": {
@@ -3677,6 +3801,23 @@ ALUMINIUM = {
             r"M_a = \min(F_{ba} S_c, F_{bt} S_t)",
         ],
     },
+    "mechanical/A-9009": {
+        "group": "aluminium-panels",
+        "slug": "a-9009-aa-seam-roof",
+        "featured_case": "A-9009-V1",
+        "guidance": (
+            "Use this for folded aluminium roofs on a wood deck. Narrow pans allow thinner sheet, and long "
+            "runs need cleats that let the roof slide when it gets warm."
+        ),
+        "formulas_latex": [
+            r"t_{min} = 0.6096 \text{ mm } (a \le 508 \text{ mm}), \; 0.8128 \text{ mm } (a \le 660.4 \text{ mm, or not residential})",
+            r"a_p = a - 3.175 \text{ mm}",
+            r"n_c = \left\lceil \frac{L}{304.8} \right\rceil + 1",
+            r"n_s = \left\lceil \frac{L}{L_s} \right\rceil, \quad L_s \le 3048 \text{ mm}",
+            r"s_r \ge \frac{3}{12}, \quad \text{sealed cross seams for } s_r < \frac{6}{12}",
+            r"L \le 9144 \text{ mm with fixed cleats}",
+        ],
+    },
     "mechanical/A-9010": {
         "group": "aluminium-panels",
         "slug": "a-9010-roof-thermal-movement",
@@ -3776,6 +3917,24 @@ ALUMINIUM = {
             r"\frac{M_{tot}}{M_{c,Rd}} - \frac{N_{Ed}}{N_{Rd}} \le 1 \text{ (weaker other edge)}",
             r"U_V = \frac{N_{Ed}}{N_{Rd}} + \frac{M_{tot}}{M_{c,Rd}} + \left( 1 - \frac{M_{f,Rd}}{M_{pl,Rd}} \right) \left( \frac{2 V_{Ed}}{V_{w,Rd}} - 1 \right)^2",
             r"U_F = 0.94 \left( \frac{M_{tot}}{M_{c,Rd}} \right)^2 + \left( \frac{F_{Ed}}{R_{w,Rd}} \right)^2 \le 1",
+        ],
+    },
+    "mechanical/A-9106": {
+        "group": "aluminium-panels",
+        "slug": "a-9106-en-sheeting-diaphragm",
+        "featured_case": "A-9106-V1",
+        "guidance": (
+            "Use this when the roof sheeting holds the building against wind instead of bracing. The "
+            "fasteners nearly always decide, so choose their spacing with care."
+        ),
+        "formulas_latex": [
+            r"V_{Ed} = \frac{q_{Ed} L}{2}, \quad v_{Ed} = \frac{V_{Ed}}{b}, \quad F_e = \frac{q_{Ed} L^2}{8 b}",
+            r"\tau_{Ed} = \frac{v_{Ed}}{t} \le \tau_{lim} = \frac{0.25 f_o}{\gamma_{M1}}",
+            r"v_s = \frac{F_s}{s_s}, \quad s_s \le 500 \text{ mm}, \quad v_c = \frac{F_c}{s_c}",
+            r"v_{Rd} = \min(v_s, v_c)",
+            r"r_p = \frac{v_p}{1.4 v_{Rd}} \ge 1, \quad r_m = \frac{v_o}{1.25 v_{Rd}} \ge 1",
+            r"r_o \le 0.03, \; \text{ or } 0.15 \text{ with a detailed calculation}",
+            r"U = \max \left( \frac{v_{Ed}}{v_{Rd}}, \frac{\tau_{Ed}}{\tau_{lim}} \right)",
         ],
     },
     "mechanical/A-9107": {
@@ -3895,6 +4054,64 @@ ALUMINIUM = {
             r"U = \max(U_x, U_\theta, U_\tau, I)",
             r"\omega_0 \le \rho_w = \omega_0 + (1 - \omega_0) \frac{\lambda - \lambda_0}{\lambda_w - \lambda_0} \le 1",
             r"\lambda_w = \lambda_0 + 1.39 (1 - \rho_{o,haz})(\lambda_{w0} - \lambda_0) \le \lambda_{w0}",
+        ],
+    },
+    "mechanical/A-9204": {
+        "group": "aluminium-shells",
+        "slug": "a-9204-en-stepped-shell",
+        "featured_case": "A-9204-V1",
+        "guidance": (
+            "Use this for silos and tanks whose wall gets thicker towards the bottom. Wind on an empty tank "
+            "is the usual case, and the thin top courses decide."
+        ),
+        "formulas_latex": [
+            r"l_a: \text{ courses with } t \le 1.5 t_{min}, \quad l_a \le \frac{L}{2}",
+            r"l_a \le \frac{L}{3}: \; l_b = l_a, \; l_c = L - 2 l_a; \quad \text{else } l_b = l_c = \frac{L - l_a}{2}",
+            r"t_a = \frac{1}{l_a} \sum l_j t_j, \quad t_b, \; t_c \text{ likewise}",
+            r"l_{eff} = \frac{l_a}{\kappa}, \quad \kappa = \frac{l_a}{L} \text{ without a value}",
+            r"\sigma_{\theta,cr,eff} = 0.92 E \frac{t_a}{\omega r}, \quad \omega = \frac{l_{eff}}{\sqrt{r t_a}}",
+            r"\sigma_{\theta,cr,j} = \sigma_{\theta,cr,eff} \frac{t_a}{t_j}",
+            r"q_{Rd} = \min_j \left( \alpha_\theta \chi_\theta \frac{f_o}{\gamma_{M1}} \frac{t_j}{r} \right), \; \times 0.90 \text{ with lap joints}",
+        ],
+    },
+    "mechanical/A-9206": {
+        "group": "aluminium-shells",
+        "slug": "a-9206-en-conical-shell",
+        "featured_case": "A-9206-V1",
+        "guidance": (
+            "Use this for hoppers, cone roofs and transition pieces. Each load is compared with a cylinder "
+            "that buckles at the same stress, then the loads are combined."
+        ),
+        "formulas_latex": [
+            r"L = \frac{r_2 - r_1}{\sin \beta}",
+            r"N_{Rd} = \min_{r = r_1, r_2} \left( 2 \pi r t \cos \beta \, \sigma_{x,Rd} \right), \quad l_e = L, \; r_e = \frac{r}{\cos \beta}",
+            r"\text{pressure, short: } l_e = L, \quad r_e = \frac{0.55 r_1 + 0.45 r_2}{\cos \beta}",
+            r"\text{long: } l_e = r_2 \frac{0.53 + 0.125 \beta}{\sin \beta} < L, \quad r_e = 0.71 r_2 \frac{1 - 0.1 \beta}{\cos \beta}",
+            r"q_{Rd} = \sigma_{\theta,Rd} \frac{t}{r_e}",
+            r"\text{torsion: } r_e = r_1 \cos \beta (1 - \rho^{2.5})^{0.4}, \quad \rho = \frac{L \sin \beta}{r_2}",
+            r"T_{Rd} = 2 \pi \tau_{Rd} (r_e \cos \beta)^2 t",
+            r"U_i = \sum u^{1.25 + 0.75 \chi} - (\chi_x \chi_\theta)^2 u_x u_\theta, \quad \sigma_{Rd} = \alpha \chi \frac{f_o}{\gamma_{M1}}",
+        ],
+    },
+    "mechanical/A-9208": {
+        "group": "aluminium-shells",
+        "slug": "a-9208-en-vessel-head",
+        "featured_case": "A-9208-V1",
+        "guidance": (
+            "Use this for thin ends of tanks and tank vehicles. Pressure from inside can also make an end "
+            "buckle, because its knuckle is pressed around the circumference."
+        ),
+        "formulas_latex": [
+            r"p_{Rd} = \alpha_\theta \chi_\theta \frac{p_{Rk}}{\gamma_{M1}}, \quad \lambda_\theta = \sqrt{\frac{p_{Rk}}{p_{cr}}}",
+            r"\text{outside, dished: } p_{cr} = 1.21 \left( \frac{r_S}{r} \right)^2 \beta^{0.7 \sqrt{r_S / r - 1}} E \left( \frac{t_T}{r_S} \right)^2",
+            r"\beta = \max \left[ 0.105 \left( \frac{t_C}{r} \right)^{0.19}, 0.088 \left( \frac{r_T}{r} \right)^{0.23} \right]",
+            r"\text{outside, conical: } p_{cr} = \frac{2.42 E \sin \alpha \cos^{1.5} \alpha}{(1 - \nu^2)^{0.75}} \left( \frac{t_T}{r'} \right)^{2.5}",
+            r"r' = r - r_T (1 - \cos \alpha) + \sqrt{r_T t_T} \sin \alpha \le r",
+            r"\text{outside: } p_{Rk} = f_o \left( 14.5 - \frac{450 f_o}{E} \right) \left( 1 + \frac{2 r_T}{r} + \frac{7.13 r_T^2}{r^2} \right) \frac{\cos \alpha}{(2 r / t_T)^{1.5}}",
+            r"\text{inside, dished: } p_{cr} = 100 E \left( \frac{1.85 r_T}{r} + 0.68 \right) \left( \frac{t_T}{r_S} \right)^{2.45}",
+            r"\text{inside, conical: } p_{cr} = 1000 E k \left( \frac{t_T}{2 r} \right)^3, \; k = \frac{56300}{\alpha^{2.5}} - 0.71 \text{ or } \frac{\eta r_T}{2 r}",
+            r"\text{inside: } p_{Rk} = f_o \left( 1.2 - \frac{120 f_o}{E} \right) \left( 1 + \frac{3.9 r_T}{r} + \frac{67 r_T^2}{r^2} \right) \frac{\cos \alpha}{(2 r / t_T)^{1.25}}",
+            r"\text{dished: } \cos \alpha = \frac{r - r_T}{r_S - r_T}",
         ],
     },
     "mechanical/A-9209": {
@@ -4337,6 +4554,7 @@ ALUMINIUM_SYMBOLS = {
     "F_ba": r"F_{ba}",
     "F_bf": r"F_{bf}",
     "F_bh": r"F_{bh}",
+    "F_br": r"F_{br}",
     "F_bt": r"F_{bt}",
     "F_bu": r"F_{bu}",
     "F_by": r"F_{by}",
@@ -4453,6 +4671,7 @@ ALUMINIUM_SYMBOLS = {
     "N_f,Rd": r"N_{f,Rd}",
     "N_fi,Ed": r"N_{fi,Ed}",
     "N_fi,Rd": r"N_{fi,Rd}",
+    "N_lim": r"N_{lim}",
     "N_max": r"N_{max}",
     "N_min": r"N_{min}",
     "N_o,Rd": r"N_{o,Rd}",
@@ -4493,6 +4712,7 @@ ALUMINIUM_SYMBOLS = {
     "V_f,Rd": r"V_{f,Rd}",
     "V_fi,Ed": r"V_{fi,Ed}",
     "V_fi,Rd": r"V_{fi,Rd}",
+    "V_in": r"V_{in}",
     "V_max": r"V_{max}",
     "V_w,Rd": r"V_{w,Rd}",
     "V_y,Rd": r"V_{y,Rd}",
@@ -4514,6 +4734,7 @@ ALUMINIUM_SYMBOLS = {
     "W_req": r"W_{req}",
     "W_x1": r"W_{x1}",
     "W_x2": r"W_{x2}",
+    "Y_lim": r"Y_{lim}",
     "a/t": r"a/t",
     "a_al": r"a_{al}",
     "a_lim": r"a_{lim}",
@@ -4535,6 +4756,9 @@ ALUMINIUM_SYMBOLS = {
     "c_al": r"c_{al}",
     "c_max": r"c_{max}",
     "c_min": r"c_{min}",
+    "c_α": r"c_{\alpha}",
+    "class_20": r"class_{20}",
+    "class_θ": r"class_{\theta}",
     "d/a": r"d/a",
     "d/t": r"d/t",
     "d_f,lim": r"d_{f,lim}",
@@ -4606,6 +4830,7 @@ ALUMINIUM_SYMBOLS = {
     "f_vs": r"f_{vs}",
     "f_vw": r"f_{vw}",
     "f_yb": r"f_{yb}",
+    "g_θ": r"g_{\theta}",
     "h/t": r"h/t",
     "h_fmin": r"h_{fmin}",
     "h_req": r"h_{req}",
@@ -4636,6 +4861,7 @@ ALUMINIUM_SYMBOLS = {
     "n_AA": r"n_{AA}",
     "n_Ed": r"n_{Ed}",
     "n_br": r"n_{br}",
+    "n_max": r"n_{max}",
     "n_req": r"n_{req}",
     "n_st": r"n_{st}",
     "p_1,max": r"p_{1,max}",
@@ -4643,14 +4869,19 @@ ALUMINIUM_SYMBOLS = {
     "p_14": r"p_{14}",
     "p_2,max": r"p_{2,max}",
     "p_2,min": r"p_{2,min}",
+    "p_Ed": r"p_{Ed}",
+    "p_Rd": r"p_{Rd}",
+    "p_Rk": r"p_{Rk}",
     "p_b1": r"p_{b1}",
     "p_bc": r"p_{bc}",
     "p_bt": r"p_{bt}",
+    "p_cr": r"p_{cr}",
     "p_eq": r"p_{eq}",
     "p_inc": r"p_{inc}",
     "p_q,av": r"p_{q,av}",
     "p_wc": r"p_{wc}",
     "p_wt": r"p_{wt}",
+    "q_Ed": r"q_{Ed}",
     "q_Rd": r"q_{Rd}",
     "q_cr": r"q_{cr}",
     "q_max": r"q_{max}",
@@ -4689,11 +4920,13 @@ ALUMINIUM_SYMBOLS = {
     "t_ehaz": r"t_{e,haz}",
     "t_f1": r"t_{f1}",
     "t_f2": r"t_{f2}",
+    "t_max": r"t_{max}",
     "t_min": r"t_{min}",
     "t_red": r"t_{red}",
     "t_req": r"t_{req}",
     "t_s,min": r"t_{s,min}",
     "v_Ed": r"v_{Ed}",
+    "v_Rd": r"v_{Rd}",
     "v_f,lim": r"v_{f,lim}",
     "v_lim": r"v_{lim}",
     "v_s,lim": r"v_{s,lim}",
@@ -4760,6 +4993,7 @@ ALUMINIUM_SYMBOLS = {
     "α_M": r"\alpha_M",
     "α_T": r"\alpha_T",
     "α_b": r"\alpha_b",
+    "α_c": r"\alpha_c",
     "α_cr": r"\alpha_{cr}",
     "α_h": r"\alpha_h",
     "α_m": r"\alpha_m",
@@ -4851,10 +5085,12 @@ ALUMINIUM_SYMBOLS = {
     "θ_j": r"\theta_j",
     "θ_max": r"\theta_{max}",
     "θ_u": r"\theta_u",
+    "θ_v": r"\theta_v",
     "θ_w": r"\theta_w",
     "κ": r"\kappa",
     "κ_N": r"\kappa_N",
     "κ_a,s": r"\kappa_{a,s}",
+    "κ_u": r"\kappa_u",
     "κ_w": r"\kappa_w",
     "κ_wt": r"\kappa_{wt}",
     "λ": r"\lambda",
@@ -4979,6 +5215,7 @@ ALUMINIUM_SYMBOLS = {
     "τ_cr,own": r"\tau_{cr,own}",
     "τ_f": r"\tau_f",
     "τ_haz": r"\tau_{haz}",
+    "τ_lim": r"\tau_{lim}",
     "τ_max": r"\tau_{max}",
     "τ_o": r"\tau_o",
     "τ_t": r"\tau_t",
