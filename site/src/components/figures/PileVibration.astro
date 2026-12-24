@@ -1,0 +1,16 @@
+---
+/** Hammer, pile, and a house beside it, section. Slots: We, x, y, r, v, D, b, Smax. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 326" role="img" aria-label="A hammer drives a pile. Waves run from the tip of the pile to a house. The sand around the pile sinks.">
+  <Defs />
+  <path d="M10 100 H62 C84 100 90 122 100 126 V320 H10 Z" fill="#efe6d5" stroke="none" /><path d="M120 126 C130 122 136 100 158 100 H430 V320 H120 Z" fill="#efe6d5" stroke="none" /><rect x="98" y="110" width="24" height="210" fill="#efe6d5" /><path d="M10 100 H62 C84 100 90 122 100 126 M120 126 C130 122 136 100 158 100 H430" fill="none" stroke="#5c4a1e" stroke-width="2" />
+  <rect x="100" y="60" width="20" height="190" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M100 250 H120 L110 268 Z" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /><rect x="94" y="46" width="32" height="14" fill="#cfd6d9" stroke="#3a4a52" stroke-width="1.6" />{l.We && <g><rect x="94" y="4" width="32" height="26" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /><line x1="140" y1="6" x2="140" y2="42" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}<path d="M310 100 V54 L352.0 28 L394 54 V100 Z" fill="#ffffff" stroke="#14232b" stroke-width="2" /><rect x="325.12" y="66" width="18.48" height="16" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /><rect x="360.4" y="66" width="18.48" height="16" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" />
+  <g stroke="#2f6f8f" stroke-width="1.6" fill="none"><path d="M124 286 A30 30 0 0 0 138 250 M128 306 A54 54 0 0 0 162 240 M150 312 A80 80 0 0 0 186 230" /></g>
+  {l.v && <g><line x1="296" y1="78" x2="296" y2="52" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="296" y1="66" x2="296" y2="94" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.r && <g><path d="M122 262 L308 104" stroke-dasharray="4 4" /></g>}{l.x && <g><path d="M110 270 V300 M310 104 V300" stroke-dasharray="4 4" /><line x1="112" y1="292" x2="308" y2="292" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.y && <g><path d="M96 268 H34" stroke-dasharray="4 4" /><line x1="44" y1="102" x2="44" y2="266" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.Smax && <g><path d="M94 126 H158" stroke-dasharray="4 4" stroke="none" /><line x1="150" y1="102" x2="150" y2="124" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.r} x={232} y={190} /><Sym s={l.x} x={210} y={308} /><Sym s={l.y} x={22} y={190} /><Sym s={l.Smax} x={160} y={122} /></g><g class="sym load"><Sym s={l.We} x={150} y={26} /><Sym s={l.v} x={272} y={70} /></g>
+</svg>
