@@ -8071,6 +8071,7 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'lobe-blower', title: 'Gas carried between lobes and casing',
     labels: { Q1: 'Q_1', t1: 't_1', p1: 'p_1', p2: 'p_2', t2: 't_2', N: 'N', Vg: 'V_g' },
     caption: 'Nothing is compressed on the way. The gas on the discharge side flows back into each pocket and compresses it at once.',
+  },
   'mechanical/R-1409': {
     figure: 'con-tee-slab', title: 'Part of the slab that works with the beam',
     labels: { bf: 'b\'_f', b: 'b', hf: 'h\'_f', h0: 'h_0', sn: 's_n', bo: 'b_o' },
