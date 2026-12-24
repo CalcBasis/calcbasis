@@ -2909,8 +2909,14 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "一个罐打到另一个罐",
         "罐间倒液",
     ),
-    "mechanical/Q-6001": ("fan air power", "FTP FSP", "风机轴功率计算"),
-    "mechanical/Q-6004": ("induced draft fan cold start power", "hot gas fan", "热风机冷态功率"),
+    "mechanical/Q-6001": ("fan air power", "FTP FSP", "风机轴功率计算", "风机全压和静压", "风机全压静压换算"),
+    "mechanical/Q-6004": (
+        "induced draft fan cold start power",
+        "hot gas fan",
+        "热风机冷态功率",
+        "高原选风机",
+        "高原风机风压修正",
+    ),
     "mechanical/Q-6005": ("compressibility of air in a fan", "空气压缩 风机功率"),
     "mechanical/Q-6006": (
         "fan curve intersection",
@@ -2929,7 +2935,15 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "送风升温",
     ),
     "mechanical/Q-6104": ("fan pressure for a duct system", "风管系统阻力", "风管阻力 选风机"),
-    "mechanical/Q-6105": ("ductwork size", "HVAC duct diameter", "风管选型", "风管直径", "风量 风管尺寸"),
+    "mechanical/Q-6105": (
+        "ductwork size",
+        "HVAC duct diameter",
+        "风管选型",
+        "风管直径",
+        "风量 风管尺寸",
+        "duct diameter for a flow at 1 Pa per metre",
+        "duct diameter m3/h Pa per metre",
+    ),
     "mechanical/Q-6106": ("均匀送风 风管 尺寸"),
     "mechanical/Q-6206": ("jet fans road tunnel", "公路隧道 射流风机"),
     "mechanical/Q-7001": (
@@ -3184,6 +3198,8 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "sound power at 50 m",
         "几台风机噪声",
         "噪声叠加后距离",
+        "how loud blowers dB sound power",
+        "three blowers sound power",
     ),
     "mechanical/R-2402": (
         "梁开裂后刚度",
