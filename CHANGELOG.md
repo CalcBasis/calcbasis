@@ -26,6 +26,8 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/A-1107` 1.0.0 · added · First release.
 - `mechanical/A-1109` 1.0.0 · added · First release.
 - `mechanical/A-1303` 1.0.0 · added · First release. ([#554](https://github.com/CalcBasis/calcbasis/pull/554))
+- `mechanical/A-1305` 1.0.0 · added · First release.
+- `mechanical/A-1307` 1.0.0 · added · First release.
 - `mechanical/A-1403` 1.0.0 · added · First release.
 - `mechanical/A-2206` 1.0.0 · added · First release. ([#554](https://github.com/CalcBasis/calcbasis/pull/554))
 - `mechanical/A-2503` 1.0.0 · added · First release. ([#554](https://github.com/CalcBasis/calcbasis/pull/554))
@@ -50,6 +52,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/A-6502` 1.0.0 · added · First release. ([#554](https://github.com/CalcBasis/calcbasis/pull/554))
 - `mechanical/A-6503` 1.0.0 · added · First release. ([#554](https://github.com/CalcBasis/calcbasis/pull/554))
 - `mechanical/A-7008` 1.0.0 · added · First release.
+- `mechanical/A-7014` 1.0.0 · added · First release. ([#575](https://github.com/CalcBasis/calcbasis/pull/575))
 - `mechanical/A-7015` 1.0.0 · added · First release.
 - `mechanical/A-7016` 1.0.0 · added · First release.
 - `mechanical/A-7103` 1.0.0 · added · First release. ([#554](https://github.com/CalcBasis/calcbasis/pull/554))
@@ -74,6 +77,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/A-9602` 1.0.0 · added · First release. ([#554](https://github.com/CalcBasis/calcbasis/pull/554))
 - `mechanical/A-9604` 1.0.0 · added · First release. ([#554](https://github.com/CalcBasis/calcbasis/pull/554))
 - `mechanical/A-9605` 1.0.0 · added · First release. ([#554](https://github.com/CalcBasis/calcbasis/pull/554))
+- `mechanical/A-9702` 1.0.0 · added · First release.
 - `mechanical/A-9705` 1.0.0 · added · First release.
 - `mechanical/C-2002` 1.0.0 · added · First release.
 - `mechanical/C-2006` 1.0.0 · added · First release.
