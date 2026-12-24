@@ -161,6 +161,197 @@ FOUNDATION_GROUPS = {
 }
 
 FOUNDATIONS = {
+    "mechanical/C-3307": {
+        "group": "foundation-settlement",
+        "slug": "c-3307-settlement-with-frame",
+        "guidance": (
+            "Use this when separate footings settle by different amounts and you want to know how much the "
+            "frame evens this out, and what that costs in moments and column loads. For the settlement of "
+            "one footing use mechanical/C-3001 first. It is part of the hosted service."
+        ),
+    },
+    "mechanical/C-4305": {
+        "group": "foundation-footings",
+        "slug": "c-4305-pad-footing-ec2",
+        "guidance": (
+            "Use this to design a pad footing to Eurocode 2 in one go. Leave out the size or the height and "
+            "the calculation finds them. For IS 456 use mechanical/C-4308, for GB 50007 mechanical/C-4107. "
+            "It is part of the hosted service."
+        ),
+    },
+    "mechanical/C-4308": {
+        "group": "foundation-footings",
+        "slug": "c-4308-pad-footing-is456",
+        "guidance": (
+            "Use this to design a pad footing to IS 456 in one go, with the bearing capacity to IS 6403. "
+            "Leave out the size or the height and the calculation finds them. For Eurocode 2 use "
+            "mechanical/C-4305, for GB 50007 mechanical/C-4107. It is part of the hosted service."
+        ),
+    },
+    "mechanical/C-4605": {
+        "group": "foundation-footings",
+        "slug": "c-4605-double-cone-shell",
+        "guidance": (
+            "Use this for the shell foundation of a chimney made of an upper cone and an upturned lower "
+            "cone. For a flat round or ring slab use mechanical/C-4601 or mechanical/C-4602. The code has a "
+            "newer edition, so check the result against it. It is part of the hosted service."
+        ),
+    },
+    "mechanical/C-4607": {
+        "group": "foundation-footings",
+        "slug": "c-4607-ring-foundation-slab",
+        "guidance": (
+            "Use this for the ring slab below a chimney, silo, water tower or round wall with an overturning "
+            "moment. For the short rule of GB 50051 use mechanical/C-4602, for a full round slab "
+            "mechanical/C-4608. It is part of the hosted service."
+        ),
+    },
+    "mechanical/C-5112": {
+        "group": "foundation-rafts",
+        "slug": "c-5112-raft-plate-springs",
+        "guidance": (
+            "Use this for a raft with columns at any place, pads of other height or soft spots in the "
+            "ground. For a raft that is stiff enough for a straight line of pressure use mechanical/C-5101, "
+            "for one strip mechanical/C-5005. It is part of the hosted service."
+        ),
+    },
+    "mechanical/C-5203": {
+        "group": "foundation-rafts",
+        "slug": "c-5203-box-foundation-bending",
+        "guidance": (
+            "Use this for a box foundation below a frame on uneven ground or with uneven loads, where JGJ 6 "
+            "asks for overall bending as well as local bending. Check the size of the box with "
+            "mechanical/C-5201 first. It is part of the hosted service."
+        ),
+    },
+    "mechanical/C-5405": {
+        "group": "foundation-basements",
+        "slug": "c-5405-footing-with-slab",
+        "guidance": (
+            "Use this for a basement floor slab that is cast together with the pad footings, to see how much "
+            "of the column load it takes and which bars it needs. If a soft layer keeps the column load away "
+            "from the slab, the water alone is left, which mechanical/C-5404 covers with the shares of the "
+            "code. It is part of the hosted service."
+        ),
+    },
+    "mechanical/C-6113": {
+        "group": "foundation-piles",
+        "slug": "c-6113-bearing-layer-length",
+        "guidance": (
+            "Use this at the start of a pile design, when several boreholes are known and the bearing layer, "
+            "the length and the number of piles are still open. Check the chosen pile with mechanical/C-6101 "
+            "afterwards. It is part of the hosted service."
+        ),
+    },
+    "mechanical/C-6212": {
+        "group": "foundation-piles",
+        "slug": "c-6212-wave-equation",
+        "guidance": (
+            "Use this to see whether a hammer can drive a pile to the resistance that is needed, and with "
+            "which stresses. Take the allowed stresses from mechanical/C-6210. For a quick look at the blow "
+            "count use mechanical/C-6211. It is part of the hosted service."
+        ),
+    },
+    "mechanical/C-6605": {
+        "group": "foundation-lateral-piles",
+        "slug": "c-6605-pile-group-cap",
+        "guidance": (
+            "Use this to spread a lateral load, a moment and a vertical load over a group of piles below a "
+            "stiff cap, with the help of the soil beside and below the cap. For the pile alone use "
+            "mechanical/C-6604, for the strength of a single pile mechanical/C-6601. It is part of the "
+            "hosted service."
+        ),
+    },
+    "mechanical/C-6609": {
+        "group": "foundation-lateral-piles",
+        "slug": "c-6609-p-y-analysis",
+        "guidance": (
+            "Use this when soft soil or a large load makes the soil yield, so that a pile on linear springs "
+            "(mechanical/C-6604) moves too little. Give the layers with their p-y model; mechanical/C-6608 "
+            "shows a single curve. It is part of the hosted service."
+        ),
+    },
+    "mechanical/C-6703": {
+        "group": "foundation-settlement",
+        "slug": "c-6703-single-pile-settlement",
+        "guidance": (
+            "Use this for a pile below a single column, a row of piles, or piles farther apart than six "
+            "diameters. For piles that stand close together use the equivalent block of mechanical/C-6701. "
+            "It is part of the hosted service."
+        ),
+    },
+    "mechanical/C-7106": {
+        "group": "foundation-pile-caps",
+        "slug": "c-7106-space-truss-cap",
+        "guidance": (
+            "Use this for a cap on more than four piles, on piles out of place, or with moments, to Eurocode "
+            "2. For two, three or four piles in a regular cap mechanical/C-7102 is enough. It is part of the "
+            "hosted service."
+        ),
+    },
+    "mechanical/C-7207": {
+        "group": "foundation-pile-caps",
+        "slug": "c-7207-raft-with-anchors",
+        "guidance": (
+            "Use this when anchors hold a base slab down against ground water and you need the force of each "
+            "anchor and the moments of the slab. For the number of anchors at even forces use "
+            "mechanical/C-7205 first. It is part of the hosted service."
+        ),
+    },
+    "mechanical/C-8114": {
+        "group": "foundation-machines",
+        "slug": "c-8114-six-degree-block",
+        "guidance": (
+            "Use this when the centre of gravity, the springs or the force do not lie above each other, so "
+            "that the usual formulas for each direction no longer hold. For a symmetric block "
+            "mechanical/C-8101 to C-8104 need less input. It is part of the hosted service."
+        ),
+    },
+    "mechanical/C-8205": {
+        "group": "foundation-machines",
+        "slug": "c-8205-space-frame-modes",
+        "guidance": (
+            "Use this for the frame foundation of a turbine or compressor when the check by simple models is "
+            "not enough. Give nodes, members and masses; the calculation finds the modes and the largest "
+            "vibration around the working speed. It is part of the hosted service."
+        ),
+    },
+    "mechanical/C-8605": {
+        "group": "foundation-equipment",
+        "slug": "c-8605-sphere-ring-foundation",
+        "guidance": (
+            "Use this for the ring below the legs of a spherical gas or liquid tank. Get the seismic force "
+            "from mechanical/L-8203 or the wind force from mechanical/L-4406 first. For a ring slab without "
+            "a beam use mechanical/C-4607. It is part of the hosted service."
+        ),
+    },
+    "mechanical/C-9006": {
+        "group": "foundation-footings",
+        "slug": "c-9006-wind-turbine-slab",
+        "guidance": (
+            "Use this for the round gravity foundation of a wind turbine: lift-off, stiffness against "
+            "tilting and fatigue in one step. For the stiffness alone use mechanical/C-9007, for the design "
+            "of the slab in one load case mechanical/C-4609. It is part of the hosted service."
+        ),
+    },
+    "mechanical/C-9403": {
+        "group": "foundation-retaining-walls",
+        "slug": "c-9403-counterfort-wall-design",
+        "guidance": (
+            "Use this for a retaining wall above about 6 m, where a plain cantilever wall gets too thick. "
+            "For lower walls use mechanical/C-9402. It is part of the hosted service."
+        ),
+    },
+    "mechanical/C-9409": {
+        "group": "foundation-basements",
+        "slug": "c-9409-pit-walls-base",
+        "guidance": (
+            "Use this for a rectangular pit, sump or open caisson in the ground, with water. It gives the "
+            "bars of walls and base slab, the safety against floating and, for a caisson, against stopping "
+            "while it sinks. For a long basement wall use mechanical/C-5402. It is part of the hosted "
+            "service."
+        ),
+    },
     "mechanical/C-2002": {
         "group": "foundation-bearing",
         "slug": "c-2002-biaxial-base-pressure",
