@@ -5967,6 +5967,54 @@ _PLANNED = (
         keywords=("longitudinal web stiffener aluminium plate girder", "EN 1999 6.7.3 longitudinally stiffened web", "aluminium girder longitudinal stiffener column buckling", "铝合金 板梁 腹板 纵向加劲肋", "欧标 铝板梁 纵肋 抗弯",),
         related=("mechanical/A-5201", "mechanical/A-5203", "mechanical/A-5205", "mechanical/A-5301", "mechanical/A-1605",),
     ),
+    PlannedCalculation(
+        id="mechanical/A-6111",
+        name="Aluminium beam end plate connection by components (EN 1999-1-1 annex B)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Moment and shear resistance of a bolted end plate at an aluminium I-beam: T-stubs of the plate, bolts with prying, web, compression flange and fillet welds, to Eurocode 9."
+        ),
+        methods=("EN 1999-1-1:2007+A1:2009, annex B",),
+        keywords=("aluminium end plate connection moment resistance", "bolted beam splice end plate aluminum component method", "EN 1999-1-1 annex B end plate T-stub rows", "铝合金 端板连接 组件法", "铝合金梁 端板 螺栓 抗弯承载力",),
+        related=("mechanical/A-6101", "mechanical/A-6103", "mechanical/A-6109", "mechanical/A-6110", "mechanical/A-6406",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-8105",
+        name="Aluminium column outside a building in fire (EN 1999-1-2 annex B)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Highest temperature of an aluminium column in front of a facade when the room behind it burns, from the radiation of windows and flames and the cooling by air, to Eurocode 9 part 1-2."
+        ),
+        methods=("EN 1999-1-2:2007, annex B",),
+        keywords=("external aluminium column fire temperature", "EN 1999-1-2 annex B heat transfer external members", "flames from windows aluminium facade column", "铝合金 外部柱 火灾温度", "窗口火焰 外部铝构件 受火传热", "建筑外面 铝合金柱子 室内着火 温度",),
+        related=("mechanical/A-8001", "mechanical/A-8101", "mechanical/A-8204", "mechanical/G-8401",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-9207",
+        name="Stiffened or corrugated aluminium cylinder (EN 1999-1-5 annex A.5)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Buckling of an aluminium silo or tank wall with stringers, rings or corrugations around it, under compression along the axis and external pressure, to Eurocode 9 part 1-5."
+        ),
+        methods=("EN 1999-1-5:2007, A.5",),
+        keywords=("stiffened aluminium cylindrical shell buckling", "corrugated aluminium silo wall stringer stiffeners", "EN 1999-1-5 A.5 orthotropic shell", "铝合金 加劲圆柱壳 屈曲", "波纹 铝筒仓 壁板 稳定",),
+        related=("mechanical/A-9201", "mechanical/A-9202", "mechanical/A-9203", "mechanical/A-9209",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-9705",
+        name="One aluminium beam to four codes side by side (GB, EN, US 1967, IS)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "The same extruded aluminium beam checked for strength, stability and deflection to GB 50429, Eurocode 9, the 1967 US specification and IS 8147, with the load factors and strengths of each code."
+        ),
+        methods=("GB 50429-2007, EN 1999-1-1:2007, Aluminum Association 1967, IS 8147:1976",),
+        keywords=("compare aluminium design codes beam", "GB 50429 vs Eurocode 9 vs Aluminum Association vs IS 8147", "aluminium beam code comparison utilization", "铝合金梁 四部规范 对比", "国标 欧标 美标 印标 铝合金 比较",),
+        related=("mechanical/A-3005", "mechanical/A-3107", "mechanical/A-3209", "mechanical/A-3301", "mechanical/A-3302",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

@@ -260937,6 +260937,2868 @@
           }
         }
       ]
+    },
+    {
+      "id": "mechanical/A-6111",
+      "name": "Aluminium beam end plate connection by components (EN 1999-1-1 annex B)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Moment and shear resistance of a bolted end plate at an aluminium I-beam: T-stubs of the plate, bolts with prying, web, compression flange and fillet welds, to Eurocode 9.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "depth",
+          "description": "Overall depth of the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "width",
+          "description": "Overall width of the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Thickness of each flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Thickness of the web, for a box of each web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "moment",
+          "description": "Design moment at the end plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_Ed",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{Ed}"
+        },
+        {
+          "name": "shear",
+          "description": "Design shear force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_Ed",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Moment only.",
+            "unit": "kN"
+          },
+          "symbol_latex": "V_{Ed}"
+        },
+        {
+          "name": "plate_width",
+          "description": "Width of the end plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{p}"
+        },
+        {
+          "name": "plate_thickness",
+          "description": "Thickness of the end plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_p"
+        },
+        {
+          "name": "gauge",
+          "description": "Distance between the two bolts of a row.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "inner_distance",
+          "description": "From the inner face of the tension flange to the first inner row.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a_{1}"
+        },
+        {
+          "name": "inner_pitch",
+          "description": "From the first to a second inner row in tension.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "outer_distance",
+          "description": "From the outer face of the tension flange to a row outside it. Leave it out for a flush plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a_x",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a_{x}"
+        },
+        {
+          "name": "outer_edge",
+          "description": "From the outer row to the end of the plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e_x",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "e_{x}"
+        },
+        {
+          "name": "compression_rows",
+          "description": "Rows near the compression flange, which carry shear only.",
+          "kind": "integer",
+          "required": false,
+          "symbol": "n_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0,
+            "hard_min_exclusive": false,
+            "hard_max": 6,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1,
+            "reason": "One row."
+          },
+          "symbol_latex": "n_c"
+        },
+        {
+          "name": "shear_end_distance",
+          "description": "Smallest distance of a bolt to the plate end in the shear direction.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "e_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "e_1"
+        },
+        {
+          "name": "vertical_pitch",
+          "description": "Smallest distance of two rows, for bearing.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "p_{1}"
+        },
+        {
+          "name": "flange_factor",
+          "description": "Factor α of figure B.4 for the row next to the tension flange, read with λ_1 and λ_2 from the results. Without it the help of the flange is not counted.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "1",
+          "range": {
+            "hard_min": 4.0,
+            "hard_min_exclusive": false,
+            "hard_max": 8.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "fastener",
+          "description": "Kind and property class of the bolts.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "steel_4.6_5.6_8.8",
+            "steel_4.8_5.8_6.8_10.9",
+            "stainless_steel",
+            "aluminium_bolt"
+          ]
+        },
+        {
+          "name": "bolt_diameter",
+          "description": "Diameter of the bolts.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "hole_diameter",
+          "description": "Diameter of the holes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_0"
+        },
+        {
+          "name": "stress_area",
+          "description": "Tensile stress area of a bolt.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_s",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_s"
+        },
+        {
+          "name": "head_diameter",
+          "description": "Mean diameter of the bolt head, nut or washer.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_m",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_m"
+        },
+        {
+          "name": "bolt_strength",
+          "description": "Tensile strength of the bolts.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_ub",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{ub}"
+        },
+        {
+          "name": "bolt_proof_strength",
+          "description": "Yield or proof strength of the bolts.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_yb",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{\\mathrm{yb}}"
+        },
+        {
+          "name": "flange_weld_throat",
+          "description": "Throat of the fillet welds on both sides of the flanges.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a_{f}"
+        },
+        {
+          "name": "web_weld_throat",
+          "description": "Throat of the fillet welds on both sides of the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a_w"
+        },
+        {
+          "name": "weld_strength",
+          "description": "Strength of the weld metal, table 8.8.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_w",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_w"
+        },
+        {
+          "name": "proof_strength",
+          "description": "0.2 % proof strength, characteristic value.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_o",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{o}"
+        },
+        {
+          "name": "ultimate_strength",
+          "description": "Tensile strength, characteristic value.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_u",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_u"
+        },
+        {
+          "name": "ultimate_strain",
+          "description": "Strain at the tensile strength of the plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ε_u",
+          "unit": "percent",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 30.0,
+            "unit": "percent"
+          },
+          "symbol_latex": "\\varepsilon_u"
+        },
+        {
+          "name": "haz_proof_factor",
+          "description": "Factor on the proof strength in the soft zone, table 3.2 (A-1203).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_o",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\rho_o"
+        },
+        {
+          "name": "haz_ultimate_factor",
+          "description": "Factor on the tensile strength in the soft zone, table 3.2 (A-1203).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_u",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\rho_{u}"
+        },
+        {
+          "name": "beam_proof_strength",
+          "description": "Proof strength of the beam, if it differs from the plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_o,b",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{o,b}"
+        },
+        {
+          "name": "beam_ultimate_strength",
+          "description": "Tensile strength of the beam, if it differs.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_u,b",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{u,b}"
+        },
+        {
+          "name": "buckling_class",
+          "description": "Buckling class of the alloy and temper, table 3.2: A for most alloys in temper T6, B for most others.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "name": "distribution",
+          "description": "Forces in the bolt rows: linear grows with the distance from the compression flange; plastic lets each row reach its resistance.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "linear",
+            "plastic"
+          ],
+          "default": {
+            "value": "linear",
+            "reason": "EN 1999-1-1, 8.1.3(2): linear elastic analysis is the rule."
+          }
+        },
+        {
+          "name": "gamma_m1",
+          "description": "Partial factor for yielding and buckling.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M1",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.1,
+            "reason": "Recommended value; a national annex may set another.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{M1}"
+        },
+        {
+          "name": "gamma_m2",
+          "description": "Partial factor for fracture, bolts and bearing.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M2",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.25,
+            "reason": "Recommended value; a national annex may set another.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{\\mathrm{M2}}"
+        },
+        {
+          "name": "gamma_mw",
+          "description": "Partial factor for welds.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_Mw",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.25,
+            "reason": "Recommended value; a national annex may set another.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{\\mathrm{Mw}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Largest utilization; at most 1.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "moment_resistance",
+          "description": "Moment resistance of the connection.",
+          "unit": "kN*m",
+          "symbol": "M_j,Rd",
+          "symbol_latex": "M_{j,\\mathrm{Rd}}"
+        },
+        {
+          "name": "shear_resistance",
+          "description": "Shear resistance of the bolts beside the tension.",
+          "unit": "kN",
+          "symbol": "V_j,Rd",
+          "symbol_latex": "V_{j,\\mathrm{Rd}}"
+        },
+        {
+          "name": "moment_utilization",
+          "description": "Moment.",
+          "unit": "1",
+          "symbol": "U_M",
+          "symbol_latex": "U_M"
+        },
+        {
+          "name": "shear_utilization",
+          "description": "Shear in the bolts.",
+          "unit": "1",
+          "symbol": "U_V",
+          "symbol_latex": "U_V"
+        },
+        {
+          "name": "flange_weld_utilization",
+          "description": "Welds of the tension flange.",
+          "unit": "1",
+          "symbol": "U_wf",
+          "symbol_latex": "U_{\\mathrm{wf}}"
+        },
+        {
+          "name": "web_weld_utilization",
+          "description": "Welds of the web.",
+          "unit": "1",
+          "symbol": "U_ww",
+          "symbol_latex": "U_{\\mathrm{ww}}"
+        },
+        {
+          "name": "beam_moment",
+          "description": "Moment resistance of the beam beside the weld.",
+          "unit": "kN*m",
+          "symbol": "M_b,Rd",
+          "symbol_latex": "M_{b,Rd}"
+        },
+        {
+          "name": "strength_ratio",
+          "description": "Connection over beam; 1 is full strength.",
+          "unit": "1",
+          "symbol": "m_j",
+          "symbol_latex": "m_{j}"
+        },
+        {
+          "name": "outer_row_force",
+          "description": "Row outside the flange: tension at the moment resistance.",
+          "unit": "kN",
+          "symbol": "F_x",
+          "symbol_latex": "F_x"
+        },
+        {
+          "name": "outer_row_resistance",
+          "description": "Row outside the flange: resistance on its own.",
+          "unit": "kN",
+          "symbol": "F_x,Rd",
+          "symbol_latex": "F_{x,\\mathrm{Rd}}"
+        },
+        {
+          "name": "first_row_force",
+          "description": "First inner row: tension at the moment resistance.",
+          "unit": "kN",
+          "symbol": "F_1",
+          "symbol_latex": "F_{1}"
+        },
+        {
+          "name": "first_row_resistance",
+          "description": "First inner row: resistance on its own.",
+          "unit": "kN",
+          "symbol": "F_1,Rd",
+          "symbol_latex": "F_{1,\\mathrm{Rd}}"
+        },
+        {
+          "name": "second_row_force",
+          "description": "Second inner row: tension at the moment resistance.",
+          "unit": "kN",
+          "symbol": "F_2",
+          "symbol_latex": "F_{2}"
+        },
+        {
+          "name": "second_row_resistance",
+          "description": "Second inner row: resistance on its own.",
+          "unit": "kN",
+          "symbol": "F_2,Rd",
+          "symbol_latex": "F_{2,\\mathrm{Rd}}"
+        },
+        {
+          "name": "group_resistance",
+          "description": "Both inner rows as a group.",
+          "unit": "kN",
+          "symbol": "F_12,Rd",
+          "symbol_latex": "F_{\\mathrm{12},\\mathrm{Rd}}"
+        },
+        {
+          "name": "compression_resistance",
+          "description": "Compression flange and web of the beam.",
+          "unit": "kN",
+          "symbol": "F_c,Rd",
+          "symbol_latex": "F_{c,\\mathrm{Rd}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "outer_row_mode",
+          "description": "Row outside the flange: failure mode of the plate, 1, 2.1 for 2a, 2.2 for 2b, 3.",
+          "unit": "1",
+          "symbol": "mode_x",
+          "symbol_latex": "\\mathrm{mode}_{x}"
+        },
+        {
+          "name": "first_row_mode",
+          "description": "First inner row: failure mode of the plate, 1, 2.1 for 2a, 2.2 for 2b, 3.",
+          "unit": "1",
+          "symbol": "mode_1",
+          "symbol_latex": "\\mathrm{mode}_{1}"
+        },
+        {
+          "name": "second_row_mode",
+          "description": "Second inner row: failure mode of the plate, 1, 2.1 for 2a, 2.2 for 2b, 3.",
+          "unit": "1",
+          "symbol": "mode_2",
+          "symbol_latex": "\\mathrm{mode}_{2}"
+        },
+        {
+          "name": "bolt_tension_resistance",
+          "description": "One bolt in tension with punching.",
+          "unit": "kN",
+          "symbol": "B_u",
+          "symbol_latex": "B_{u}"
+        },
+        {
+          "name": "arm",
+          "description": "From the bolt to the yield line at the web.",
+          "unit": "mm",
+          "symbol": "m",
+          "symbol_latex": "m"
+        },
+        {
+          "name": "flange_chart_1",
+          "description": "Value for figure B.4.",
+          "unit": "1",
+          "symbol": "λ_1",
+          "symbol_latex": "\\lambda_1"
+        },
+        {
+          "name": "flange_chart_2",
+          "description": "Value for figure B.4.",
+          "unit": "1",
+          "symbol": "λ_2",
+          "symbol_latex": "λ_{2}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "m = (w − t_w)/2 − 0.8·√2·a_w, e = (b_p − w)/2, m_x = a_x − 0.8·√2·a_f",
+          "latex": "m = \\frac{w - t_w}{2} - 0.8 \\sqrt{2} a_w, \\quad e = \\frac{b_p - w}{2}, \\quad m_x = a_x - 0.8 \\sqrt{2} a_f"
+        },
+        {
+          "text": "inner rows: l_cp = 2·π·m, l_nc = 4·m + 1.25·e or α·m; group: l_cp = 2·(π·m + p), l_nc = p + l_nc,1",
+          "latex": "l_{cp} = 2 \\pi m, \\; l_{nc} = 4 m + 1.25 e \\text{ or } \\alpha m; \\quad \\text{group: } l_{cp} = 2 (\\pi m + p), \\; l_{nc} = p + l_{nc,1}"
+        },
+        {
+          "text": "outer row: l_cp = min(2·π·m_x, π·m_x + w, π·m_x + 2·e), l_nc = min(4·m_x + 1.25·e_x, e + 2·m_x + 0.625·e_x, b_p/2, w/2 + 2·m_x + 0.625·e_x)",
+          "latex": "\\begin{aligned} l_{cp} &= \\min(2 \\pi m_x, \\pi m_x + w, \\pi m_x + 2 e) \\\\ l_{nc} &= \\min\\left( 4 m_x + 1.25 e_x, e + 2 m_x + 0.625 e_x, \\frac{b_p}{2}, \\frac{w}{2} + 2 m_x + 0.625 e_x \\right) \\end{aligned}"
+        },
+        {
+          "text": "F_i,Rd = min(T-stub of A-6110, l_eff·t_w·f_s), f_s = min(f_o/γ_M1, ρ_u·f_u/γ_M2)",
+          "latex": "F_{i,Rd} = \\min(F_T, l_{eff} t_w f_s), \\quad f_s = \\min\\left( \\frac{f_o}{\\gamma_{M1}}, \\frac{\\rho_u f_u}{\\gamma_{M2}} \\right)"
+        },
+        {
+          "text": "M_b,Rd = W_el·f_s, F_c,Rd = M_b,Rd/(h − t_f), Σ F_i ≤ F_c,Rd",
+          "latex": "M_{b,Rd} = W_{el} f_s, \\quad F_{c,Rd} = \\frac{M_{b,Rd}}{h - t_f}, \\quad \\sum F_i \\le F_{c,Rd}"
+        },
+        {
+          "text": "M_j,Rd = min(Σ F_i·h_i, M_b,Rd); linear: F_i = k·h_i with F_i ≤ F_i,Rd in every row and group",
+          "latex": "M_{j,Rd} = \\min\\left( \\sum F_i h_i, M_{b,Rd} \\right); \\quad \\text{linear: } F_i = k h_i \\le F_{i,Rd}"
+        },
+        {
+          "text": "V_j,Rd = F_v,Rd·(2·n_c + n_t·(1 − 1/1.4))",
+          "latex": "V_{j,Rd} = F_{v,Rd} \\left( 2 n_c + n_t \\left( 1 - \\frac{1}{1.4} \\right) \\right)"
+        },
+        {
+          "text": "welds: U_w = max(√(2·n^2 + 3·v^2)/(2·a·f_w/γ_Mw), √(n^2 + 3·v^2)/(2·√2·a·ρ_u·f_u/γ_Mw))",
+          "latex": "U_w = \\max\\left( \\frac{\\sqrt{2 n^2 + 3 v^2}}{2 a f_w / \\gamma_{Mw}}, \\frac{\\sqrt{n^2 + 3 v^2}}{2 \\sqrt{2} a \\rho_u f_u / \\gamma_{Mw}} \\right)"
+        }
+      ],
+      "assumptions": [
+        "Two equal end plates of a beam splice, or one plate on a part that is at least as stiff and strong.",
+        "The compression acts in the middle of the compression flange. There is no axial force.",
+        "The effective lengths of the outer row come from table 6.6 of EN 1993-1-8, because annex B gives none for it.",
+        "The soft zone of the weld covers the yield line at the web and the whole beam end. The yield line at the bolts is outside it.",
+        "Without α the row next to the flange counts like any inner row, on the safe side.",
+        "The welds of the flange are checked for the whole flange force M/(h − t_f).",
+        "plastic limits the lower rows by (6.26) of EN 1993-1-8 when the bolts are too brittle."
+      ],
+      "limitations": [
+        "Based on EN 1999-1-1:2007 with amendment A1:2009. A newer edition (EN 1999-1-1:2023) exists, and national annexes may change the partial factors. Check which edition applies to your project.",
+        "A column flange or web on the other side needs its own check.",
+        "The rotational stiffness is not calculated; Eurocode 9 gives no rule for it. A connection of partial strength or low stiffness changes the forces in the frame (annex L).",
+        "Check the spacing of the bolts (A-6103) and the least throat of the welds.",
+        "For fatigue use EN 1999-1-3."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1999-1-1:2007+A1:2009, Eurocode 9: Design of aluminium structures, general structural rules",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "8.1.3, 8.5.5, 8.6.3, annexes B and L",
+          "note": "Equivalent T-stubs, bolts, welds, classes of connections. Method cited; text not reproduced. Read from page images of a public online copy on 2026-12-23."
+        },
+        {
+          "title": "EN 1993-1-8:2005, Eurocode 3: Design of steel structures, Part 1-8: Design of joints",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "6.2.6.5 with table 6.6, 6.2.6.7, 6.2.6.8 and 6.2.7.2",
+          "note": "Outer bolt row, beam web and flange, sum of the rows. Method cited; text not reproduced. Read from page images of a public online copy on 2026-12-24."
+        }
+      ],
+      "related": [
+        "mechanical/A-6101",
+        "mechanical/A-6103",
+        "mechanical/A-6109",
+        "mechanical/A-6110",
+        "mechanical/A-6406"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 12,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 7,
+          "hand_calculation": 1,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "aluminium end plate connection moment resistance",
+        "bolted beam splice end plate aluminum component method",
+        "EN 1999-1-1 annex B end plate T-stub rows",
+        "铝合金 端板连接 组件法",
+        "铝合金梁 端板 螺栓 抗弯承载力"
+      ],
+      "group": "aluminium-joints",
+      "slug": "a-6111-en-aluminium-end-plate",
+      "guidance": "Use this for a beam splice or a beam end with a welded end plate. The soft zone beside the weld usually limits the beam, so a stronger plate stops helping early. A bolt row outside the flange raises the moment more than thicker bolts. It is part of the hosted service.",
+      "updated": "2026-12-24T06:42:16+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "b41c400ce40e4eac",
+      "featured_case": "A-6111-H1",
+      "featured_cases": [
+        {
+          "id": "A-6111-H1",
+          "title": "Flush plate with one row in tension",
+          "kind": "hand_calculation",
+          "source": "m = (90 − 8)/2 − 0.8·√2·5 = 35.34 mm, e = 40 mm, l = 4·m + 1.25·e = 191.4 mm. B_u = 0.9·700·157/1.25 = 79.13 kN. One row: F = 135.6 kN (mode 2.1) at 300 − 12 − 6 − 45 = 237 mm: M = 32.14 kN·m.",
+          "inputs": {
+            "depth": "300.0 mm",
+            "width": "150.0 mm",
+            "flange_thickness": "12.0 mm",
+            "web_thickness": "8.0 mm",
+            "moment": "20.0 kN*m",
+            "shear": "40.0 kN",
+            "plate_width": "170.0 mm",
+            "plate_thickness": "20.0 mm",
+            "gauge": "90.0 mm",
+            "inner_distance": "45.0 mm",
+            "shear_end_distance": "40.0 mm",
+            "fastener": "stainless_steel",
+            "bolt_diameter": "16.0 mm",
+            "hole_diameter": "18.0 mm",
+            "stress_area": "157.0 mm**2",
+            "head_diameter": "25.0 mm",
+            "bolt_strength": "700.0 MPa",
+            "bolt_proof_strength": "450.0 MPa",
+            "flange_weld_throat": "7.0 mm",
+            "web_weld_throat": "5.0 mm",
+            "weld_strength": "210.0 MPa",
+            "proof_strength": "250.0 MPa",
+            "ultimate_strength": "290.0 MPa",
+            "ultimate_strain": "8.0 percent",
+            "haz_proof_factor": 0.5,
+            "haz_ultimate_factor": 0.64,
+            "buckling_class": "A"
+          },
+          "expect": {
+            "warnings": [
+              "partial_strength"
+            ],
+            "results": {
+              "utilization": {
+                "value": 0.622327359,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "moment_resistance": {
+                "value": 32.1374269,
+                "unit": "kN*m",
+                "rel_tol": 1e-06
+              },
+              "shear_resistance": {
+                "value": 113.04,
+                "unit": "kN",
+                "rel_tol": 1e-06
+              },
+              "moment_utilization": {
+                "value": 0.622327359,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "shear_utilization": {
+                "value": 0.353857042,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "flange_weld_utilization": {
+                "value": 0.285997563,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "web_weld_utilization": {
+                "value": 0.400143608,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "beam_moment": {
+                "value": 87.8102643,
+                "unit": "kN*m",
+                "rel_tol": 1e-06
+              },
+              "strength_ratio": {
+                "value": 0.365987133,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "compression_resistance": {
+                "value": 304.896751,
+                "unit": "kN",
+                "rel_tol": 1e-06
+              },
+              "bolt_tension_resistance": {
+                "value": 79.128,
+                "unit": "kN",
+                "rel_tol": 1e-06
+              },
+              "arm": {
+                "value": 35.3431458,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "flange_chart_1": {
+                "value": 0.469095701,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "flange_chart_2": {
+                "value": 0.492153648,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "first_row_force": {
+                "value": 135.600957,
+                "unit": "kN",
+                "rel_tol": 1e-06
+              },
+              "first_row_resistance": {
+                "value": 135.600957,
+                "unit": "kN",
+                "rel_tol": 1e-06
+              },
+              "first_row_mode": {
+                "value": 2.1,
+                "unit": "1",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/A-8105",
+      "name": "Aluminium column outside a building in fire (EN 1999-1-2 annex B)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Highest temperature of an aluminium column in front of a facade when the room behind it burns, from the radiation of windows and flames and the cooling by air, to Eurocode 9 part 1-2.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "position",
+          "description": "opposite: in front of the middle of a window; between: in front of the middle of the wall between two windows.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "opposite",
+            "between"
+          ]
+        },
+        {
+          "name": "distance",
+          "description": "Distance from the wall to the centre line of the column.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "depth",
+          "description": "Size of the column square to the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{1}"
+        },
+        {
+          "name": "width",
+          "description": "Size of the column along the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{2}"
+        },
+        {
+          "name": "screened_faces",
+          "description": "Faces behind a heat screen: none, the one facing the wall, both sides, or these three.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "none",
+            "facing",
+            "sides",
+            "facing_and_sides"
+          ],
+          "default": {
+            "value": "none",
+            "reason": "No heat screen."
+          }
+        },
+        {
+          "name": "room_width",
+          "description": "Width of the burning room along the wall with the windows.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_1",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "W_1"
+        },
+        {
+          "name": "room_depth",
+          "description": "Depth of the room.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_2",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "W_2"
+        },
+        {
+          "name": "room_height",
+          "description": "Height of the room.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5.0,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "window_width",
+          "description": "Width of one window.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "window_height",
+          "description": "Height of the windows.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "windows_left",
+          "description": "Windows to the left of the column, without the one behind it.",
+          "kind": "integer",
+          "required": false,
+          "symbol": "m",
+          "unit": "1",
+          "range": {
+            "hard_min": 0,
+            "hard_min_exclusive": false,
+            "hard_max": 20,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0,
+            "reason": "No further window."
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "windows_right",
+          "description": "Windows to the right of the column, without the one behind it.",
+          "kind": "integer",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0,
+            "hard_min_exclusive": false,
+            "hard_max": 20,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0,
+            "reason": "No further window."
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "window_spacing",
+          "description": "Distance of the windows, centre to centre.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "other_openings",
+          "description": "Area of the openings in the other walls, of about the same height.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_v,2",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m**2"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Windows in one wall only.",
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_{v,2}"
+        },
+        {
+          "name": "fire_load",
+          "description": "Design fire load per floor area (EN 1991-1-2 annex E).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q_f,d",
+          "unit": "MJ/m**2",
+          "range": {
+            "hard_min": 200.0,
+            "hard_min_exclusive": true,
+            "unit": "MJ/m**2"
+          },
+          "symbol_latex": "q_{f,d}"
+        },
+        {
+          "name": "draught",
+          "description": "forced if there are windows on opposite sides of the room or air is fed to the fire, otherwise free.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "free",
+            "forced"
+          ]
+        },
+        {
+          "name": "wall_above",
+          "description": "Without forced draught: yes if there is a wall above the windows.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "yes",
+            "no"
+          ],
+          "default": {
+            "value": "yes",
+            "reason": "The usual facade."
+          }
+        },
+        {
+          "name": "wind_speed",
+          "description": "Wind speed for forced draught.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "u",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "default": {
+            "value": 6.0,
+            "reason": "The value in the notes of EN 1991-1-2 annex B.",
+            "unit": "m/s"
+          },
+          "symbol_latex": "u"
+        },
+        {
+          "name": "alloy",
+          "description": "Alloy and temper. 5005_H14 also covers H12, H24, H32 and H34; 5052_H34 also H12, H22 and H32; 5083_H12 also H22 and H32; 6063_T6 also 6060-T6 and T66; 3003 also 3103. Take other for the lower limit of all other alloys.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "3003_O",
+            "3003_H14",
+            "3004_H34",
+            "3004_H38",
+            "5005_O",
+            "5005_H14",
+            "5005_H18",
+            "5052_O",
+            "5052_H34",
+            "5052_H38",
+            "5083_O",
+            "5083_H12",
+            "5086_O",
+            "5086_H34",
+            "5154_O",
+            "5154_H34",
+            "5454_O",
+            "5454_H32",
+            "5454_H34",
+            "6005_T5",
+            "6061_T6",
+            "6063_T5",
+            "6063_T6",
+            "6082_T4",
+            "6082_T6",
+            "other"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "metal_temperature",
+          "description": "Temperature of the column at the worst height.",
+          "unit": "degC",
+          "symbol": "θ_m",
+          "symbol_latex": "\\theta_{m}"
+        },
+        {
+          "name": "strength_ratio",
+          "description": "Proof strength left at this temperature.",
+          "unit": "1",
+          "symbol": "k_o,θ",
+          "symbol_latex": "k_{o,\\theta}"
+        },
+        {
+          "name": "worst_height",
+          "description": "Worst height above the top of the windows; below it negative.",
+          "unit": "m",
+          "symbol": "y",
+          "symbol_latex": "y"
+        },
+        {
+          "name": "window_heat",
+          "description": "Radiation from the windows.",
+          "unit": "kW/m**2",
+          "symbol": "I_f",
+          "symbol_latex": "I_{f}"
+        },
+        {
+          "name": "flame_heat",
+          "description": "Radiation from the flames.",
+          "unit": "kW/m**2",
+          "symbol": "I_z",
+          "symbol_latex": "I_z"
+        },
+        {
+          "name": "convection_coefficient",
+          "description": "Heat transfer coefficient of the air.",
+          "unit": "W/(m**2*K)",
+          "symbol": "α",
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "room_temperature",
+          "description": "Temperature of the fire in the room.",
+          "unit": "degC",
+          "symbol": "θ_f",
+          "symbol_latex": "\\theta_{f}"
+        },
+        {
+          "name": "flame_temperature",
+          "description": "Temperature of the flame beside the column.",
+          "unit": "degC",
+          "symbol": "θ_z",
+          "symbol_latex": "\\theta_{z}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "heat_release",
+          "description": "Heat release of the fire.",
+          "unit": "MW",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "flame_height",
+          "description": "Height of the flame above the windows.",
+          "unit": "m",
+          "symbol": "L_L",
+          "symbol_latex": "L_{L}"
+        },
+        {
+          "name": "flame_reach",
+          "description": "Horizontal reach of the flame axis.",
+          "unit": "m",
+          "symbol": "L_H",
+          "symbol_latex": "L_{H}"
+        },
+        {
+          "name": "flame_length",
+          "description": "Length of the flame along its axis.",
+          "unit": "m",
+          "symbol": "L_f",
+          "symbol_latex": "L_{f}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "σ·T_m^4 + α·T_m = I_z + I_f + 293·α",
+          "latex": "\\sigma T_m^4 + \\alpha T_m = I_z + I_f + 293 \\alpha"
+        },
+        {
+          "text": "I_f = Σ φ_f·(1 − a_z)·σ·T_f^4, I_z = Σ φ_z·ε_z·σ·T_z^4, ε_z = 1 − e^(−0.3·λ)",
+          "latex": "I_f = \\sum \\phi_f (1 - a_z) \\sigma T_f^4, \\quad I_z = \\sum \\phi_z \\varepsilon_z \\sigma T_z^4, \\quad \\varepsilon_z = 1 - e^{-0.3 \\lambda}"
+        },
+        {
+          "text": "φ = Σ C_i·d_i·φ_i/Σ C_i·d_i, φ_i by annex G of EN 1991-1-2",
+          "latex": "\\phi = \\frac{\\sum C_i d_i \\phi_i}{\\sum C_i d_i}"
+        },
+        {
+          "text": "free: Q = min(A_f·q_f,d/1200, 3.15·(1 − e^(−0.036/O))·A_v·√(h·W/D))",
+          "latex": "\\text{free: } Q = \\min\\left( \\frac{A_f q_{f,d}}{1200}, 3.15 \\left( 1 - e^{-0.036 / O} \\right) A_v \\sqrt{\\frac{h W}{D}} \\right)"
+        },
+        {
+          "text": "free: T_f = 6000·(1 − e^(−0.1/O))·√O·(1 − e^(−0.00286·Ω)) + 293",
+          "latex": "\\text{free: } T_f = 6000 \\left( 1 - e^{-0.1 / O} \\right) \\sqrt{O} \\left( 1 - e^{-0.00286 \\Omega} \\right) + 293"
+        },
+        {
+          "text": "forced: Q = A_f·q_f,d/1200, T_f = 1200·(1 − e^(−0.00228·Ω)) + 293",
+          "latex": "\\text{forced: } Q = \\frac{A_f q_{f,d}}{1200}, \\quad T_f = 1200 \\left( 1 - e^{-0.00228 \\Omega} \\right) + 293"
+        },
+        {
+          "text": "free: α = 4.67·(1/d)^0.4·(Q/A_v)^0.6; forced: α = 9.8·(1/d)^0.4·(Q/(17.5·A_v) + u/1.6)^0.6",
+          "latex": "\\alpha = 4.67 \\left( \\frac{1}{d} \\right)^{0.4} \\left( \\frac{Q}{A_v} \\right)^{0.6} \\text{ (free)}, \\quad \\alpha = 9.8 \\left( \\frac{1}{d} \\right)^{0.4} \\left( \\frac{Q}{17.5 A_v} + \\frac{u}{1.6} \\right)^{0.6} \\text{ (forced)}"
+        }
+      ],
+      "assumptions": [
+        "Steady state: the fire lasts long enough for the column to reach its final temperature.",
+        "All windows in the wall have the same size and spacing. O = A_v·√h/A_t and Ω = A_f·q_f,d/√(A_v·A_t), with A_t the whole inner surface of the room. No core stands in the room.",
+        "Flame sizes and temperatures come from B.4.1 or B.4.2 of EN 1991-1-2. There is no balcony or awning.",
+        "The front of a flame that leans out is set at its outer edge, L_H + h/3 from the wall.",
+        "Between windows without forced draught, the wind turns the flames by 45° and blows from the side with more windows.",
+        "The factors use the middle of each face of the rectangle around the section, at the worst height between the sill and the tip of the flame."
+      ],
+      "limitations": [
+        "Based on EN 1999-1-2:2007. A newer edition (EN 1999-1-2:2023) exists, and national annexes may change the partial factors. Check which edition applies to your project.",
+        "Columns within the flame and beams are not covered.",
+        "The strength ratio holds for up to two hours at the temperature.",
+        "If the windows take more than half of the wall, also check with half of the wall as window area.",
+        "Annex B of both codes is informative; check whether your national annex allows it."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1999-1-2:2007, Eurocode 9: Design of aluminium structures, structural fire design",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "4.2.3.4 and annex B, B.1 and B.2",
+          "note": "Heat balance of external columns outside the flame. Method cited; text not reproduced. Read from page images of a public online copy on 2026-12-23."
+        },
+        {
+          "title": "EN 1991-1-2:2002, Eurocode 1: Actions on structures exposed to fire",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "Annexes B and G",
+          "note": "Fire, flames and configuration factors for external members. Method cited; text not reproduced. Read from page images of a public online copy on 2026-12-24."
+        }
+      ],
+      "related": [
+        "mechanical/A-8001",
+        "mechanical/A-8101",
+        "mechanical/A-8204",
+        "mechanical/G-8401"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 6,
+          "hand_calculation": 1,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "external aluminium column fire temperature",
+        "EN 1999-1-2 annex B heat transfer external members",
+        "flames from windows aluminium facade column",
+        "铝合金 外部柱 火灾温度",
+        "窗口火焰 外部铝构件 受火传热"
+      ],
+      "group": "aluminium-fire",
+      "slug": "a-8105-external-column-fire",
+      "guidance": "Use this for a column in front of a facade that is to stay without fire protection. Distance from the wall and a place between the windows help most; a heat screen on the side facing the wall helps when the flame is behind the column. It is part of the hosted service.",
+      "updated": "2026-12-24T06:42:16+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "b84aad0e52e98e99",
+      "featured_case": "A-8105-H1",
+      "featured_cases": [
+        {
+          "id": "A-8105-H1",
+          "title": "Column in front of a single window, free draught",
+          "kind": "hand_calculation",
+          "source": "A_v = 3 m², A_t = 312 m², O = 3·√1.5/312 = 0.011777, Q = min(48, 3.15·(1 − e^(−3.057))·3·√(1.5/0.6667)) = 13.51 MW, L_L = 5.236 m, L_H = 0.5 m, T_f = 668 °C, T_z = 867.7 °C. I_f + I_z = 3.426 kW/m² against α = 21.93 W/m²K gives 116.6 °C. View factors by integration.",
+          "inputs": {
+            "position": "opposite",
+            "distance": "3.0 m",
+            "depth": "200 mm",
+            "width": "200 mm",
+            "room_width": "12.0 m",
+            "room_depth": "8.0 m",
+            "room_height": "3.0 m",
+            "window_width": "2.0 m",
+            "window_height": "1.5 m",
+            "fire_load": "600 MJ/m**2",
+            "draught": "free",
+            "alloy": "6082_T6"
+          },
+          "expect": {
+            "warnings": [
+              "no_check_needed"
+            ],
+            "results": {
+              "metal_temperature": {
+                "value": 116.642087,
+                "unit": "degC",
+                "rel_tol": 1e-05
+              },
+              "strength_ratio": {
+                "value": 0.86338741,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "worst_height": {
+                "value": 1.67806737,
+                "unit": "m",
+                "rel_tol": 0.005
+              },
+              "window_heat": {
+                "value": 0.488627208,
+                "unit": "kW/m**2",
+                "rel_tol": 0.002
+              },
+              "flame_heat": {
+                "value": 2.93742562,
+                "unit": "kW/m**2",
+                "rel_tol": 0.002
+              },
+              "convection_coefficient": {
+                "value": 21.9277174,
+                "unit": "W/(m**2*K)",
+                "rel_tol": 1e-05
+              },
+              "room_temperature": {
+                "value": 667.994996,
+                "unit": "degC",
+                "rel_tol": 1e-05
+              },
+              "flame_temperature": {
+                "value": 867.748162,
+                "unit": "degC",
+                "rel_tol": 1e-05
+              },
+              "heat_release": {
+                "value": 13.5083455,
+                "unit": "MW",
+                "rel_tol": 1e-05
+              },
+              "flame_height": {
+                "value": 5.23646065,
+                "unit": "m",
+                "rel_tol": 1e-05
+              },
+              "flame_reach": {
+                "value": 0.5,
+                "unit": "m",
+                "rel_tol": 1e-05
+              },
+              "flame_length": {
+                "value": 5.98646065,
+                "unit": "m",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/A-9207",
+      "name": "Stiffened or corrugated aluminium cylinder (EN 1999-1-5 annex A.5)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Buckling of an aluminium silo or tank wall with stringers, rings or corrugations around it, under compression along the axis and external pressure, to Eurocode 9 part 1-5.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "wall",
+          "description": "flat for smooth sheet, corrugated for sheet with waves that run around the shell.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "flat",
+            "corrugated"
+          ]
+        },
+        {
+          "name": "radius",
+          "description": "Radius of the middle of the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the sheet without coatings.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "length",
+          "description": "Height of the wall between the ends that keep it round.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "corrugation_depth",
+          "description": "Corrugated wall: height from trough to crest.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "corrugation_pitch",
+          "description": "Corrugated wall: length of one wave.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_c"
+        },
+        {
+          "name": "corrugation_radius",
+          "description": "Corrugated wall without stringers: radius of the sheet at the crest.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r_φ",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r_{\\varphi}"
+        },
+        {
+          "name": "stringer_area",
+          "description": "Stringers (upright): area of one. Leave it out for a shell without stringers (upright).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_s",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm**2"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No stringers (upright).",
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_s"
+        },
+        {
+          "name": "stringer_inertia",
+          "description": "Stringers (upright): second moment of area about its own centroid, for bending square to the wall.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_s0",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_{\\mathrm{s0}}"
+        },
+        {
+          "name": "stringer_torsion",
+          "description": "Stringers (upright): torsion constant.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_ts",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm**4"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Safe value for open sections.",
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_{\\mathrm{ts}}"
+        },
+        {
+          "name": "stringer_eccentricity",
+          "description": "Stringers (upright): distance of its centroid from the middle of the wall, positive outwards.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e_s",
+          "unit": "mm",
+          "default": {
+            "value": 0.0,
+            "reason": "In the middle of the wall, the weakest place for stiffness.",
+            "unit": "mm"
+          },
+          "symbol_latex": "e_s"
+        },
+        {
+          "name": "stringer_spacing",
+          "description": "Stringers (upright): distance between them, centre to centre.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_s"
+        },
+        {
+          "name": "ring_area",
+          "description": "Rings: area of one. Leave it out for a shell without rings.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_r",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm**2"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No rings.",
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_r"
+        },
+        {
+          "name": "ring_inertia",
+          "description": "Rings: second moment of area about its own centroid, for bending square to the wall.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_r0",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_{\\mathrm{r0}}"
+        },
+        {
+          "name": "ring_torsion",
+          "description": "Rings: torsion constant.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_tr",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm**4"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Safe value for open sections.",
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_{\\mathrm{tr}}"
+        },
+        {
+          "name": "ring_eccentricity",
+          "description": "Rings: distance of its centroid from the middle of the wall, positive outwards.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e_r",
+          "unit": "mm",
+          "default": {
+            "value": 0.0,
+            "reason": "In the middle of the wall, the weakest place for stiffness.",
+            "unit": "mm"
+          },
+          "symbol_latex": "e_{r}"
+        },
+        {
+          "name": "ring_spacing",
+          "description": "Rings: distance between them, centre to centre.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{r}"
+        },
+        {
+          "name": "proof_strength",
+          "description": "0.2 % proof strength, characteristic value.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_o",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{o}"
+        },
+        {
+          "name": "buckling_class",
+          "description": "Buckling class of the alloy and temper, table 3.2: A for most alloys in temper T6, B for most others.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "name": "tolerance_class",
+          "description": "Tolerance class of the shell to EN 1090-3; 4 is the most exact.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ]
+        },
+        {
+          "name": "gamma_m1",
+          "description": "Partial factor for yielding and buckling.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M1",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.1,
+            "reason": "Recommended value; a national annex may set another.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{M1}"
+        },
+        {
+          "name": "axial_force",
+          "description": "Design compression along the axis per length of circumference.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_x,Ed",
+          "unit": "N/mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N/mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No compression.",
+            "unit": "N/mm"
+          },
+          "symbol_latex": "n_{x,\\mathrm{Ed}}"
+        },
+        {
+          "name": "external_pressure",
+          "description": "Design external pressure, uniform. For wind take the equivalent pressure (A-9202).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_Ed",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No external pressure.",
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{\\mathrm{Ed}}"
+        },
+        {
+          "name": "open_top",
+          "description": "yes for a shell without a roof that wind can buckle.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "The shell has a roof."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Sum of both utilizations; at most 1.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "axial_utilization",
+          "description": "Compression along the axis over its resistance.",
+          "unit": "1",
+          "symbol": "U_x",
+          "symbol_latex": "U_x"
+        },
+        {
+          "name": "pressure_utilization",
+          "description": "External pressure over its resistance.",
+          "unit": "1",
+          "symbol": "U_p",
+          "symbol_latex": "U_{p}"
+        },
+        {
+          "name": "axial_resistance",
+          "description": "Design resistance to compression.",
+          "unit": "N/mm",
+          "symbol": "n_x,Rd",
+          "symbol_latex": "n_{x,\\mathrm{Rd}}"
+        },
+        {
+          "name": "pressure_resistance",
+          "description": "Design resistance to external pressure.",
+          "unit": "kPa",
+          "symbol": "p_Rd",
+          "symbol_latex": "p_{\\mathrm{Rd}}"
+        },
+        {
+          "name": "critical_axial_force",
+          "description": "Elastic critical compression.",
+          "unit": "N/mm",
+          "symbol": "n_x,cr",
+          "symbol_latex": "n_{x,\\mathrm{cr}}"
+        },
+        {
+          "name": "critical_pressure",
+          "description": "Elastic critical external pressure.",
+          "unit": "kPa",
+          "symbol": "p_n,cr",
+          "symbol_latex": "p_{n,\\mathrm{cr}}"
+        },
+        {
+          "name": "largest_spacing",
+          "description": "Largest spacing of stringers for the shell model.",
+          "unit": "mm",
+          "symbol": "d_s,max",
+          "symbol_latex": "d_{s,\\max}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "buckle_height",
+          "description": "Height of the buckle under compression.",
+          "unit": "mm",
+          "symbol": "l_i",
+          "symbol_latex": "l_{i}"
+        },
+        {
+          "name": "axial_waves",
+          "description": "Waves around, under compression.",
+          "unit": "1",
+          "symbol": "j_x",
+          "symbol_latex": "j_{x}"
+        },
+        {
+          "name": "pressure_waves",
+          "description": "Waves around, under external pressure.",
+          "unit": "1",
+          "symbol": "j_p",
+          "symbol_latex": "j_{p}"
+        },
+        {
+          "name": "axial_slenderness",
+          "description": "Slenderness under compression.",
+          "unit": "1",
+          "symbol": "λ_x",
+          "symbol_latex": "\\lambda_x"
+        },
+        {
+          "name": "axial_dent_factor",
+          "description": "Factor for dents under compression.",
+          "unit": "1",
+          "symbol": "α_x",
+          "symbol_latex": "\\alpha_x"
+        },
+        {
+          "name": "axial_buckling_factor",
+          "description": "Buckling factor under compression.",
+          "unit": "1",
+          "symbol": "χ_x",
+          "symbol_latex": "χ_{x}"
+        },
+        {
+          "name": "pressure_slenderness",
+          "description": "Slenderness under pressure.",
+          "unit": "1",
+          "symbol": "λ_θ",
+          "symbol_latex": "λ_{\\theta}"
+        },
+        {
+          "name": "pressure_dent_factor",
+          "description": "Factor for dents under pressure.",
+          "unit": "1",
+          "symbol": "α_θ",
+          "symbol_latex": "\\alpha_\\theta"
+        },
+        {
+          "name": "pressure_buckling_factor",
+          "description": "Buckling factor under pressure.",
+          "unit": "1",
+          "symbol": "χ_θ",
+          "symbol_latex": "χ_{\\theta}"
+        },
+        {
+          "name": "wall_support",
+          "description": "Support of a stringer by the wall.",
+          "unit": "N/mm**2",
+          "symbol": "k",
+          "symbol_latex": "k"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "n_x,cr = min over j, l_i of 1.2/(j²·ω²)·(A_1 + A_2/A_3), ω = π·r/(j·l_i)",
+          "latex": "n_{x,cr} = \\min_{j, l_i} \\frac{1.2}{j^2 \\omega^2} \\left( A_1 + \\frac{A_2}{A_3} \\right), \\quad \\omega = \\frac{\\pi r}{j l_i}"
+        },
+        {
+          "text": "p_n,cr = min over j of 1/(r·j²)·(A_1 + A_2/A_3), l_i = l; ·0.6 for an open top; between rings: l = d_r, A_r = 0",
+          "latex": "p_{n,cr} = \\min_j \\frac{1}{r j^2} \\left( A_1 + \\frac{A_2}{A_3} \\right), \\quad l_i = l \\; (\\text{open top: } \\times 0.6)"
+        },
+        {
+          "text": "A_1, A_2, A_3 = (A.55) to (A.57) with C_11 = C_x + E·A_s/d_s, C_22 = C_y + E·A_r/d_r and so on",
+          "latex": "C_{11} = C_x + \\frac{E A_s}{d_s}, \\quad C_{22} = C_y + \\frac{E A_r}{d_r}, \\quad A_1, A_2, A_3 \\text{ (A.55 to A.57)}"
+        },
+        {
+          "text": "n_x,Rd = α_x·χ_x·n_pl/γ_M1, λ_x = √(n_pl/n_x,cr), n_pl = f_o·(t + A_s/d_s), corrugated: f_o·A_s/d_s",
+          "latex": "n_{x,Rd} = \\frac{\\alpha_x \\chi_x n_{pl}}{\\gamma_{M1}}, \\quad \\lambda_x = \\sqrt{\\frac{n_{pl}}{n_{x,cr}}}, \\quad n_{pl} = f_o \\left( t + \\frac{A_s}{d_s} \\right)"
+        },
+        {
+          "text": "p_Rd = α_θ·χ_θ·f_o·t_y/(r·γ_M1), λ_θ = √(f_o·t_y/(r·p_n,cr))",
+          "latex": "p_{Rd} = \\frac{\\alpha_\\theta \\chi_\\theta f_o t_y}{r \\gamma_{M1}}, \\quad \\lambda_\\theta = \\sqrt{\\frac{f_o t_y}{r p_{n,cr}}}"
+        },
+        {
+          "text": "d_s,max = 7.4·(r²·D_y/C_y)^0.25, smooth wall: also 2·√(r·t)",
+          "latex": "d_{s,max} = 7.4 \\left( \\frac{r^2 D_y}{C_y} \\right)^{0.25}, \\quad \\text{smooth: also } 2 \\sqrt{r t}"
+        },
+        {
+          "text": "corrugated, d_s > d_s,max: n_x,Rd = χ·A_s·f_o/(d_s·γ_M1), N_cr = max(π²·E·I_s0/d_r², 2·√(E·I_s0·k)), k = 6·D_y/d_s³",
+          "latex": "n_{x,Rd} = \\frac{\\chi A_s f_o}{d_s \\gamma_{M1}}, \\quad N_{cr} = \\max\\left( \\frac{\\pi^2 E I_{s0}}{d_r^2}, 2 \\sqrt{E I_{s0} k} \\right), \\quad k = \\frac{6 D_y}{d_s^3}"
+        },
+        {
+          "text": "corrugated, no stringers: n_x,Rd = 0.8·max(t²·f_o/(2·d), r_φ·t·f_o/r)/γ_M1",
+          "latex": "n_{x,Rd} = \\frac{0.8}{\\gamma_{M1}} \\max\\left( \\frac{t^2 f_o}{2 d}, \\frac{r_\\varphi t f_o}{r} \\right) \\text{ (no stringers)}"
+        },
+        {
+          "text": "U = n_x,Ed/n_x,Rd + p_Ed/p_Rd",
+          "latex": "U = \\frac{n_{x,Ed}}{n_{x,Rd}} + \\frac{p_{Ed}}{p_{Rd}}"
+        }
+      ],
+      "assumptions": [
+        "The thickness and the stiffeners stay the same over the height. The ends stay round.",
+        "The waves have an arc-and-tangent or sine shape. They count as wall without cross contraction (A.5.7(4)).",
+        "A corrugated wall carries no compression itself when it has stringers, so n_pl counts the stringers only.",
+        "With rings, the wall between two rings is also checked without them, and the smaller critical load counts. The annex does not ask for this, but spreading the rings evenly hides that buckle.",
+        "Stringers further apart than d_s,max are left out for external pressure.",
+        "Compression and pressure at the same time are added on a straight line, on the safe side. The annex gives no rule for stiffened walls.",
+        "The quality factor for dents is 1.3 times higher for smooth stiffened walls (A.5.6.2(2))."
+      ],
+      "limitations": [
+        "Based on EN 1999-1-5:2007. A second generation of the Eurocodes exists, and national annexes may change the partial factors. Check which edition applies to your project.",
+        "Equation (A.61) prints the shear stiffness of corrugated sheet as G·2t. For a wave depth of zero this is twice that of smooth sheet, so G·t is used here, on the safe side.",
+        "Waves along the axis (A.5.5), shear, welds, openings and local loads are not covered.",
+        "Check the stringers for local and torsional buckling, and the bolts between sheets and stringers.",
+        "The stringers must be continuous in bending over the whole height."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1999-1-5:2007, Eurocode 9: Design of aluminium structures, shell structures",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "A.5.2 to A.5.7, A.1.2, A.1.3 and 6.2.3.2",
+          "note": "Stiffened and corrugated cylinders. Method cited; text not reproduced. Read from page images of a public online copy on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/A-9201",
+        "mechanical/A-9202",
+        "mechanical/A-9203",
+        "mechanical/A-9209"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 6,
+          "hand_calculation": 1,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "stiffened aluminium cylindrical shell buckling",
+        "corrugated aluminium silo wall stringer stiffeners",
+        "EN 1999-1-5 A.5 orthotropic shell",
+        "铝合金 加劲圆柱壳 屈曲",
+        "波纹 铝筒仓 壁板 稳定"
+      ],
+      "group": "aluminium-shells",
+      "slug": "a-9207-stiffened-aluminium-cylinder",
+      "guidance": "Use this for silo and tank walls with stringers, rings or corrugated sheet. Stringers mainly help against compression, rings and corrugations against wind and vacuum. Keep the stringers closer than the largest spacing, or each one works as a column on its own. It is part of the hosted service.",
+      "updated": "2026-12-24T06:42:16+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "2f6c5a73dfec8203",
+      "featured_case": "A-9207-H1",
+      "featured_cases": [
+        {
+          "id": "A-9207-H1",
+          "title": "Corrugated wall without stiffeners",
+          "kind": "hand_calculation",
+          "source": "n_x,Rd = 0.8·max(1.5²·200/36, 24·1.5·200/3000)/1.1 = 0.8·12.5/1.1 = 9.0909 N/mm. C_y = E·t·(1 + π²·18²/(4·76²)) = E·1.7076, p_cr = 2.824 kPa at j = 3, λ = 6.349, p_Rd = 1.182 kPa.",
+          "inputs": {
+            "wall": "corrugated",
+            "radius": "3 m",
+            "thickness": "1.5 mm",
+            "length": "6 m",
+            "proof_strength": "200 MPa",
+            "buckling_class": "A",
+            "tolerance_class": "2",
+            "axial_force": "2.0 N/mm",
+            "external_pressure": "0.3 kPa",
+            "corrugation_depth": "18.0 mm",
+            "corrugation_pitch": "76.0 mm",
+            "corrugation_radius": "24.0 mm"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "largest_spacing": {
+                "value": 999.631799,
+                "unit": "mm",
+                "rel_tol": 2e-06
+              },
+              "axial_resistance": {
+                "value": 9.09090909,
+                "unit": "N/mm",
+                "rel_tol": 2e-06
+              },
+              "pressure_resistance": {
+                "value": 1.18234642,
+                "unit": "kPa",
+                "rel_tol": 2e-06
+              },
+              "axial_utilization": {
+                "value": 0.22,
+                "unit": "1",
+                "rel_tol": 2e-06
+              },
+              "pressure_utilization": {
+                "value": 0.253732742,
+                "unit": "1",
+                "rel_tol": 2e-06
+              },
+              "utilization": {
+                "value": 0.473732742,
+                "unit": "1",
+                "rel_tol": 2e-06
+              },
+              "critical_pressure": {
+                "value": 2.82400876,
+                "unit": "kPa",
+                "rel_tol": 2e-06
+              },
+              "pressure_waves": {
+                "value": 3.0,
+                "unit": "1",
+                "rel_tol": 2e-06
+              },
+              "pressure_slenderness": {
+                "value": 6.34915208,
+                "unit": "1",
+                "rel_tol": 2e-06
+              },
+              "pressure_dent_factor": {
+                "value": 0.499444024,
+                "unit": "1",
+                "rel_tol": 2e-06
+              },
+              "pressure_buckling_factor": {
+                "value": 0.0228745788,
+                "unit": "1",
+                "rel_tol": 2e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/A-9705",
+      "name": "One aluminium beam to four codes side by side (GB, EN, US 1967, IS)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "The same extruded aluminium beam checked for strength, stability and deflection to GB 50429, Eurocode 9, the 1967 US specification and IS 8147, with the load factors and strengths of each code.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "section",
+          "description": "Extruded I-section with equal flanges, or rectangular box.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "i_section",
+            "box"
+          ]
+        },
+        {
+          "name": "depth",
+          "description": "Overall depth of the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "width",
+          "description": "Overall width of the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Thickness of each flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Thickness of the web, for a box of each web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "span",
+          "description": "Span between the two supports.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "loading",
+          "description": "Load spread evenly over the span, or one load at midspan.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "uniform_load",
+            "midspan_load"
+          ]
+        },
+        {
+          "name": "side_support",
+          "description": "What holds the flange in compression sideways: nothing between the supports, one support at midspan, or a deck fixed along the whole flange.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "none",
+            "midspan",
+            "continuous"
+          ]
+        },
+        {
+          "name": "load_position",
+          "description": "Height at which the load acts; it has an effect without continuous side support.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "top_flange",
+            "middle",
+            "bottom_flange"
+          ],
+          "default": {
+            "value": "top_flange",
+            "reason": "On the safe side."
+          }
+        },
+        {
+          "name": "permanent_load",
+          "description": "Permanent load on the span with the own weight, without factors.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "variable_load",
+          "description": "Variable load on the span, without factors.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "deflection_ratio",
+          "description": "Span over the largest deflection that you allow, such as 250.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "n_{w}"
+        },
+        {
+          "name": "alloy",
+          "description": "Alloy and temper for the Chinese, European and US code.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "6061-T6",
+            "6063-T5",
+            "6063-T6"
+          ]
+        },
+        {
+          "name": "indian_alloy",
+          "description": "Alloy and condition for the Indian code. Choose the one that you would buy there; none leaves it out.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "none",
+            "65032_WP",
+            "64430_WP",
+            "63400_P",
+            "63400_WP"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "largest_utilization",
+          "description": "Largest utilization of all codes.",
+          "unit": "1",
+          "symbol": "U_max",
+          "symbol_latex": "U_{max}"
+        },
+        {
+          "name": "smallest_utilization",
+          "description": "Smallest utilization of all codes.",
+          "unit": "1",
+          "symbol": "U_min",
+          "symbol_latex": "U_{\\min}"
+        },
+        {
+          "name": "strength_spread",
+          "description": "Largest over smallest utilization for strength.",
+          "unit": "1",
+          "symbol": "k_s",
+          "symbol_latex": "k_{s}"
+        },
+        {
+          "name": "codes_passed",
+          "description": "Number of codes that the beam passes.",
+          "unit": "1",
+          "symbol": "n_ok",
+          "symbol_latex": "n_{\\mathrm{ok}}"
+        },
+        {
+          "name": "codes_compared",
+          "description": "Number of codes compared.",
+          "unit": "1",
+          "symbol": "n_c",
+          "symbol_latex": "n_c"
+        },
+        {
+          "name": "gb_utilization",
+          "description": "GB 50429: largest utilization.",
+          "unit": "1",
+          "symbol": "U_GB",
+          "symbol_latex": "U_{\\mathrm{GB}}"
+        },
+        {
+          "name": "gb_strength",
+          "description": "GB 50429: strength and stability alone.",
+          "unit": "1",
+          "symbol": "U_GB,s",
+          "symbol_latex": "U_{\\mathrm{GB},s}"
+        },
+        {
+          "name": "gb_deflection",
+          "description": "GB 50429: deflection alone.",
+          "unit": "1",
+          "symbol": "U_GB,w",
+          "symbol_latex": "U_{\\mathrm{GB},w}"
+        },
+        {
+          "name": "en_utilization",
+          "description": "EN 1999-1-1: largest utilization.",
+          "unit": "1",
+          "symbol": "U_EN",
+          "symbol_latex": "U_{\\mathrm{EN}}"
+        },
+        {
+          "name": "en_strength",
+          "description": "EN 1999-1-1: strength and stability alone.",
+          "unit": "1",
+          "symbol": "U_EN,s",
+          "symbol_latex": "U_{\\mathrm{EN},s}"
+        },
+        {
+          "name": "en_deflection",
+          "description": "EN 1999-1-1: deflection alone.",
+          "unit": "1",
+          "symbol": "U_EN,w",
+          "symbol_latex": "U_{\\mathrm{EN},w}"
+        },
+        {
+          "name": "us_utilization",
+          "description": "Aluminum Association 1967: largest utilization.",
+          "unit": "1",
+          "symbol": "U_US",
+          "symbol_latex": "U_{\\mathrm{US}}"
+        },
+        {
+          "name": "us_strength",
+          "description": "Aluminum Association 1967: strength and stability alone.",
+          "unit": "1",
+          "symbol": "U_US,s",
+          "symbol_latex": "U_{\\mathrm{US},s}"
+        },
+        {
+          "name": "us_deflection",
+          "description": "Aluminum Association 1967: deflection alone.",
+          "unit": "1",
+          "symbol": "U_US,w",
+          "symbol_latex": "U_{\\mathrm{US},w}"
+        },
+        {
+          "name": "is_utilization",
+          "description": "IS 8147: largest utilization.",
+          "unit": "1",
+          "symbol": "U_IS",
+          "symbol_latex": "U_{\\mathrm{IS}}"
+        },
+        {
+          "name": "is_strength",
+          "description": "IS 8147: strength and stability alone.",
+          "unit": "1",
+          "symbol": "U_IS,s",
+          "symbol_latex": "U_{\\mathrm{IS},s}"
+        },
+        {
+          "name": "is_deflection",
+          "description": "IS 8147: deflection alone.",
+          "unit": "1",
+          "symbol": "U_IS,w",
+          "symbol_latex": "U_{\\mathrm{IS},w}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "gb_moment",
+          "description": "GB 50429: design moment.",
+          "unit": "kN*m",
+          "symbol": "M_GB",
+          "symbol_latex": "M_{\\mathrm{GB}}"
+        },
+        {
+          "name": "en_moment",
+          "description": "EN 1999-1-1: design moment.",
+          "unit": "kN*m",
+          "symbol": "M_EN",
+          "symbol_latex": "M_{\\mathrm{EN}}"
+        },
+        {
+          "name": "us_moment",
+          "description": "Aluminum Association 1967: working moment.",
+          "unit": "kN*m",
+          "symbol": "M_US",
+          "symbol_latex": "M_{\\mathrm{US}}"
+        },
+        {
+          "name": "is_moment",
+          "description": "IS 8147: working moment.",
+          "unit": "kN*m",
+          "symbol": "M_IS",
+          "symbol_latex": "M_{\\mathrm{IS}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "GB: W_d = 1.3·G + 1.5·Q; EN: W_d = 1.35·G + 1.5·Q; US, IS: W = G + Q",
+          "latex": "\\text{GB: } W_d = 1.3 G + 1.5 Q; \\quad \\text{EN: } W_d = 1.35 G + 1.5 Q; \\quad \\text{US, IS: } W = G + Q"
+        },
+        {
+          "text": "U_GB as in A-3005, U_EN as in A-3107, U_US as in A-3209",
+          "latex": "U_{GB} \\text{ (A-3005)}, \\quad U_{EN} \\text{ (A-3107)}, \\quad U_{US} \\text{ (A-3209)}"
+        },
+        {
+          "text": "IS: U_IS,s = max(f_b/p_b, f_b/p_lat, f_q/p_q,av), f_b = M/Z, f_q = V/(h_w·Σt_w)",
+          "latex": "U_{IS,s} = \\max\\left( \\frac{f_b}{p_b}, \\frac{f_b}{p_{lat}}, \\frac{f_q}{p_{q,av}} \\right), \\quad f_b = \\frac{M}{Z}, \\quad f_q = \\frac{V}{h_w \\sum t_w}"
+        },
+        {
+          "text": "k_s = max(U_i,s)/min(U_i,s)",
+          "latex": "k_s = \\frac{\\max U_{i,s}}{\\min U_{i,s}}"
+        }
+      ],
+      "assumptions": [
+        "Extruded section without welds, holes and fillets. The thicker of flange and web picks the strength.",
+        "The variable load is one ordinary live load that leads; other combinations are not made.",
+        "The deflection is compared with the same limit in all codes, under G + Q.",
+        "γ_M1 = 1.10 for the Eurocode; the design strengths of GB 50429 include their factor of 1.2.",
+        "The Indian code counts a flange as evenly compressed, and with a support at midspan it takes the half span with end moments. Its web in shear is a long plate with the depth between the flanges."
+      ],
+      "limitations": [
+        "GB 50429-2007 is the first edition of the code. Check whether a newer edition applies to your project, and use the strengths of your own material certificate or of tables 4.3.4 to 4.3.6.",
+        "Based on EN 1999-1-1:2007 with amendment A1:2009. A newer edition (EN 1999-1-1:2023) exists, and national annexes may change the partial factors. Check which edition applies to your project.",
+        "Follows the Specifications for Aluminum Structures of 1967, an old edition: for reference only. New work in the United States follows the current Aluminum Design Manual, with other formulas and factors.",
+        "Follows IS 8147:1976 (reaffirmed in 2021), a code with permissible stresses for working loads. Do not mix its values with the partial factors of limit state codes.",
+        "The comparison shows how the codes differ. A design must follow the code of its place in full.",
+        "The alloys of the Indian code have their own standards. This calculation does not claim that a pair is equal."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50429-2007, Code for design of aluminium structures (铝合金结构设计规范)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Construction of the PRC",
+          "section": "Chapters 4 to 6",
+          "note": "Beams and design strengths. Method cited; text not reproduced. Read from a public online copy with the formula images on 2026-12-23."
+        },
+        {
+          "title": "EN 1999-1-1:2007+A1:2009, Eurocode 9: Design of aluminium structures, general structural rules",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "3.2, 6.2 and 6.3",
+          "note": "Beams and strengths. Method cited; text not reproduced. Read from page images of a public online copy on 2026-12-23."
+        },
+        {
+          "title": "EN 1990:2002+A1:2005, Eurocode — Basis of structural design",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "6.4.3.2 to 6.4.3.4, expressions (6.10) to (6.12b); tables A1.1, A1.2(A) to (C), A1.3",
+          "note": "Combinations and recommended partial and ψ factors for buildings, read from the page images of a public PDF copy on 2026-12-22. Method cited; text not reproduced."
+        },
+        {
+          "title": "Specifications for Aluminum Structures (Aluminum Construction Manual), first edition, 1967",
+          "license_status": "method_cited",
+          "publisher": "The Aluminum Association",
+          "section": "Tables 3.3.1a and 3.3.6, section 4.9",
+          "note": "Allowable stresses of beams. Method cited; text not reproduced. Read from the public copy of the second printing (1968) at law.resource.org on 2026-12-23."
+        },
+        {
+          "title": "IS 8147:1976, Code of practice for use of aluminium alloys in structures",
+          "license_status": "method_cited",
+          "publisher": "Bureau of Indian Standards",
+          "section": "8.3, 8.4 and tables 1 to 3",
+          "note": "Permissible stresses of beams. Method cited; text not reproduced. Read from the public copy at law.resource.org on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/A-3005",
+        "mechanical/A-3107",
+        "mechanical/A-3209",
+        "mechanical/A-3301",
+        "mechanical/A-3302"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 5,
+          "hand_calculation": 1,
+          "reject": 1
+        }
+      },
+      "keywords": [
+        "compare aluminium design codes beam",
+        "GB 50429 vs Eurocode 9 vs Aluminum Association vs IS 8147",
+        "aluminium beam code comparison utilization",
+        "铝合金梁 四部规范 对比",
+        "国标 欧标 美标 印标 铝合金 比较"
+      ],
+      "group": "aluminium-beams",
+      "slug": "a-9705-aluminium-beam-code-comparison",
+      "guidance": "Use this when a project moves from one country to another, or to see why two offices get different sizes. Deflection often governs and is nearly the same in all codes; the codes differ most for beams without side support. It is part of the hosted service.",
+      "updated": "2026-12-24T06:42:16+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "0b0becf0c92beb88",
+      "featured_case": "A-9705-H1",
+      "featured_cases": [
+        {
+          "id": "A-9705-H1",
+          "title": "I-beam held along its flange, uniform load",
+          "kind": "hand_calculation",
+          "source": "M: 20.2/2 = 10.1 (GB), 10.2 (EN), 7 kN·m (US, IS); W = 209827 mm³. US and IS stress 33.36 MPa: IS bending allows 0.44·235 + 0.14·280 = 142.6 MPa before local buckling (b/t·5.1 = 23.97). Utilizations 0.2407, 0.1976, 0.2483, 0.2657 for strength.",
+          "inputs": {
+            "section": "i_section",
+            "depth": "200 mm",
+            "width": "100 mm",
+            "flange_thickness": "10 mm",
+            "web_thickness": "6 mm",
+            "span": "4 m",
+            "loading": "uniform_load",
+            "permanent_load": "4 kN",
+            "variable_load": "10 kN",
+            "deflection_ratio": 180,
+            "side_support": "continuous",
+            "load_position": "top_flange",
+            "alloy": "6061-T6",
+            "indian_alloy": "65032_WP"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "largest_utilization": {
+                "value": 0.363144441,
+                "unit": "1",
+                "rel_tol": 5e-06
+              },
+              "smallest_utilization": {
+                "value": 0.357437885,
+                "unit": "1",
+                "rel_tol": 5e-06
+              },
+              "strength_spread": {
+                "value": 1.34448107,
+                "unit": "1",
+                "rel_tol": 5e-06
+              },
+              "codes_passed": {
+                "value": 4.0,
+                "unit": "1",
+                "rel_tol": 5e-06
+              },
+              "codes_compared": {
+                "value": 4.0,
+                "unit": "1",
+                "rel_tol": 5e-06
+              },
+              "gb_utilization": {
+                "value": 0.357437885,
+                "unit": "1",
+                "rel_tol": 5e-06
+              },
+              "gb_strength": {
+                "value": 0.240674843,
+                "unit": "1",
+                "rel_tol": 5e-06
+              },
+              "gb_deflection": {
+                "value": 0.357437885,
+                "unit": "1",
+                "rel_tol": 5e-06
+              },
+              "gb_moment": {
+                "value": 10.1,
+                "unit": "kN*m",
+                "rel_tol": 5e-06
+              },
+              "en_utilization": {
+                "value": 0.357437885,
+                "unit": "1",
+                "rel_tol": 5e-06
+              },
+              "en_strength": {
+                "value": 0.197603327,
+                "unit": "1",
+                "rel_tol": 5e-06
+              },
+              "en_deflection": {
+                "value": 0.357437885,
+                "unit": "1",
+                "rel_tol": 5e-06
+              },
+              "en_moment": {
+                "value": 10.2,
+                "unit": "kN*m",
+                "rel_tol": 5e-06
+              },
+              "us_utilization": {
+                "value": 0.362893876,
+                "unit": "1",
+                "rel_tol": 5e-06
+              },
+              "us_strength": {
+                "value": 0.24829581,
+                "unit": "1",
+                "rel_tol": 5e-06
+              },
+              "us_deflection": {
+                "value": 0.362893876,
+                "unit": "1",
+                "rel_tol": 5e-06
+              },
+              "us_moment": {
+                "value": 7.0,
+                "unit": "kN*m",
+                "rel_tol": 5e-06
+              },
+              "is_utilization": {
+                "value": 0.363144441,
+                "unit": "1",
+                "rel_tol": 5e-06
+              },
+              "is_strength": {
+                "value": 0.265673931,
+                "unit": "1",
+                "rel_tol": 5e-06
+              },
+              "is_deflection": {
+                "value": 0.363144441,
+                "unit": "1",
+                "rel_tol": 5e-06
+              },
+              "is_moment": {
+                "value": 7.0,
+                "unit": "kN*m",
+                "rel_tol": 5e-06
+              }
+            }
+          }
+        }
+      ]
     }
   ]
 }

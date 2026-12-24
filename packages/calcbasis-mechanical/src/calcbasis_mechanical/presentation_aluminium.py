@@ -119,6 +119,43 @@ ALUMINIUM_GROUPS = {
 }
 
 ALUMINIUM = {
+    "mechanical/A-6111": {
+        "group": "aluminium-joints",
+        "slug": "a-6111-en-aluminium-end-plate",
+        "guidance": (
+            "Use this for a beam splice or a beam end with a welded end plate. The soft zone beside the weld "
+            "usually limits the beam, so a stronger plate stops helping early. A bolt row outside the flange "
+            "raises the moment more than thicker bolts. It is part of the hosted service."
+        ),
+    },
+    "mechanical/A-8105": {
+        "group": "aluminium-fire",
+        "slug": "a-8105-external-column-fire",
+        "guidance": (
+            "Use this for a column in front of a facade that is to stay without fire protection. Distance "
+            "from the wall and a place between the windows help most; a heat screen on the side facing the "
+            "wall helps when the flame is behind the column. It is part of the hosted service."
+        ),
+    },
+    "mechanical/A-9207": {
+        "group": "aluminium-shells",
+        "slug": "a-9207-stiffened-aluminium-cylinder",
+        "guidance": (
+            "Use this for silo and tank walls with stringers, rings or corrugated sheet. Stringers mainly "
+            "help against compression, rings and corrugations against wind and vacuum. Keep the stringers "
+            "closer than the largest spacing, or each one works as a column on its own. It is part of the "
+            "hosted service."
+        ),
+    },
+    "mechanical/A-9705": {
+        "group": "aluminium-beams",
+        "slug": "a-9705-aluminium-beam-code-comparison",
+        "guidance": (
+            "Use this when a project moves from one country to another, or to see why two offices get "
+            "different sizes. Deflection often governs and is nearly the same in all codes; the codes differ "
+            "most for beams without side support. It is part of the hosted service."
+        ),
+    },
     "mechanical/A-3209": {
         "group": "aluminium-beams",
         "slug": "a-3209-aa-aluminium-beam-check",
