@@ -219,18 +219,18 @@ automatic bleeder vents, the boil-off of cold tanks, and hopper pressures (EN 19
 </details>
 
 <details>
-<summary><b>🪝 Cranes</b> · 103 open, more being added</summary>
+<summary><b>🪝 Cranes</b> · 111 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Crane duty and loads](https://calcbasis.com/calculations/mechanical/crane-loads/) | 12 |
+| [Crane duty and loads](https://calcbasis.com/calculations/mechanical/crane-loads/) | 13 |
 | [Crane strength and buckling](https://calcbasis.com/calculations/mechanical/crane-members/) | 11 |
-| [Crane girders and wheel loads](https://calcbasis.com/calculations/mechanical/crane-girders/) | 23 |
-| [Booms, jibs and ropes of cranes](https://calcbasis.com/calculations/mechanical/crane-booms/) | 25 |
-| [Tower crane masts and ties](https://calcbasis.com/calculations/mechanical/crane-towers/) | 16 |
-| [Crane stability and supports](https://calcbasis.com/calculations/mechanical/crane-stability/) | 16 |
+| [Crane girders and wheel loads](https://calcbasis.com/calculations/mechanical/crane-girders/) | 24 |
+| [Booms, jibs and ropes of cranes](https://calcbasis.com/calculations/mechanical/crane-booms/) | 27 |
+| [Tower crane masts and ties](https://calcbasis.com/calculations/mechanical/crane-towers/) | 17 |
+| [Crane stability and supports](https://calcbasis.com/calculations/mechanical/crane-stability/) | 19 |
 
 Group of a crane from its loads and lifts (ISO 4301-1), side forces from skewing, buffers and end stops, wind in service on
 the crane, its hook load, girders, frames and lattice towers with shielding (ISO 4302), wheel loads of bridge cranes,
@@ -256,6 +256,8 @@ Lifting a load off the ground, temperature forces in frames, combined stress, tr
 jibs, jib cranes on walls and below ceilings, legs of quay cranes and towers of cable cranes, from statics and dynamics.
 Deflection of gantries with their legs, raising a boom, forces in double-lever jibs, tower cranes on cross bases and
 inside buildings, bridge launching girders, stacker crane masts and rails on the ground, from statics.
+Slewing inertia, decay of girder vibration, turning a jib by hand, luffing tower crane jibs, outrigger beams, driving with
+a load, slewing columns and roller turntables, from statics and dynamics.
 
 </details>
 
