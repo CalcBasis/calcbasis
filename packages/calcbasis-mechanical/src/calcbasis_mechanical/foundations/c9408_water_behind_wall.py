@@ -81,6 +81,8 @@ register(
         version="1.0.0",
         summary="Lateral thrust of soil and water on a retaining wall when the drains fail, with still water or with water that seeps below the wall, the uplift below the base, and the thrust with working drains for comparison.",
         keywords=(
+            "undrained backfill water pressure",
+            "retaining wall water pressure",
             "挡墙排水孔堵了",
             "drain is blocked behind the wall",
             "墙后水压力",

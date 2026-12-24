@@ -4101,7 +4101,7 @@ export const FIGURES: Record<string, FigureSpec> = {
   'mechanical/C-4309': {
     figure: 'pad-shear', title: 'Pad footing and its sections',
     labels: { N: 'N_1', B: 'B', L: 'L', c1: 'c_1', c2: 'c_2' },
-    caption: 'Each code draws the red perimeter around the column at its own distance. The blue line is the section for shear across the whole width.',
+    caption: 'Each code checks the shear around the column at its own distance. The dashed blue line is a section across the whole width.',
   },
   'mechanical/C-4401': {
     figure: 'combined-footing', title: 'Two columns on one footing',
