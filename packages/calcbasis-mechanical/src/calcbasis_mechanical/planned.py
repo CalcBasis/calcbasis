@@ -6648,7 +6648,7 @@ _PLANNED = (
             "Load that a two-span beam of aluminium box section carries when strain hardening and the shift of moments between support and span are used, with the strain that local buckling allows."
         ),
         methods=("Su, Young and Gardner 2016, continuous strength method",),
-        keywords=("continuous strength method aluminium continuous beam", "CSM aluminum two-span beam collapse load", "moment redistribution aluminium hollow section strain hardening", "铝合金 连续强度法 连续梁", "铝合金 两跨梁 弯矩重分布", "铝合金方管 连续梁 应变硬化 极限荷载",),
+        keywords=("continuous strength method aluminium continuous beam", "CSM aluminum two-span beam collapse load", "moment redistribution aluminium hollow section strain hardening", "铝合金 连续强度法 两跨梁", "铝合金方管 弯矩重分布", "铝合金方管 两跨梁 应变硬化 极限荷载",),
         related=("mechanical/G-7406", "mechanical/A-4502", "mechanical/G-7108",),
     ),
 )  # fmt: skip
