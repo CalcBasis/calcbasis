@@ -667,6 +667,7 @@ git clone https://github.com/CalcBasis/calcbasis.git
 cd calcbasis
 uv sync
 uv run pytest                                                                  # unit tests + all verification cases
+uv run pytest -n auto --dist worksteal                                         # the same tests on all processors, as in CI
 uv run python -m calcbasis.validation validation --pack calcbasis_mechanical   # verification report
 ```
 
