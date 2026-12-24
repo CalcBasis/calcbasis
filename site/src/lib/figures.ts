@@ -7617,7 +7617,7 @@ export const FIGURES: Record<string, FigureSpec> = {
   },
   'mechanical/Q-7110': {
     figure: 'aeration-tank', title: 'From the filter to the bubbles',
-    labels: { h: 'h_w', p2: 'p_2', pi: 'Δp_i', pl: 'Δp_l', pd: 'Δp_d' },
+    labels: { h: 'h_w', p2: 'p_2', pi: 'Δ p_i', pl: 'Δ p_l', pd: 'Δ p_d' },
     caption: 'The water over the diffusers makes most of the pressure. The losses of pipes and diffusers come on top.',
   },
   'mechanical/Q-8002': {
