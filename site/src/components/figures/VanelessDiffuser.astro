@@ -1,0 +1,16 @@
+---
+/** Ring between an impeller and the outlet of a vaneless diffuser with the spiral path of the gas. Slots: M2, a2 (inlet), M3, a3 (outlet), p2, p3 (pressures), R (radius ratio). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 300" role="img" aria-label="The gas leaves the impeller nearly along the circumference and slows down on a spiral path to a larger radius.">
+  <Defs />
+  <path d="M50 250 A180 180 0 0 1 410 250 H320 A90 90 0 0 0 140 250 Z" fill="#f1f6f8" /><path d="M50 250 A180 180 0 0 1 410 250 M140 250 A90 90 0 0 1 320 250" fill="none" stroke="#14232b" stroke-width="2" />
+  <path d="M160 250 A70 70 0 0 1 300 250" fill="#cfe3ee" stroke="none" /><g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M30 250 H430" /></g>
+  <path d="M172.1 181.1 L174.6 176.4 L177.3 171.8 L180.3 167.3 L183.6 162.8 L187.3 158.3 L191.2 154.0 L195.5 149.8 L200.1 145.7 L205.0 141.8 L210.3 138.1 L215.8 134.6 L221.7 131.2 L227.9 128.2 L234.4 125.3 L241.1 122.8 L248.2 120.6 L255.5 118.7 L263.1 117.1 L271.0 116.0 L279.1 115.2 L287.4 114.8 L295.9 114.9 L304.6 115.4 L313.5 116.4 L322.5 118.0 L331.6 120.0 L340.8 122.5" fill="none" stroke="#2f6f8f" stroke-width="2.5" /><g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="172.1" y1="181.1" x2="214" y2="140" marker-end="url(#ah)" /><line x1="344" y1="123" x2="388" y2="140" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="230" y1="250" x2="230" y2="250" /><line x1="230" y1="262" x2="319" y2="262" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="230" y1="278" x2="409" y2="278" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.M2} x={204} y={132} anchor="end" /><Sym s={l.a2} x={150} y={176} anchor="end" /><Sym s={l.M3} x={398} y={144} /><Sym s={l.a3} x={352} y={112} /><Sym s={l.p2} x={246} y={150} /><Sym s={l.p3} x={246} y={66} /><Sym s={l.R} x={420} y={284} /></g>
+  <g class="note"><text x="230" y="226" text-anchor="middle">impeller</text><text x="222" y="266" text-anchor="end">inlet radius</text><text x="222" y="282" text-anchor="end">outlet radius</text></g>
+</svg>

@@ -62,7 +62,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="API 650 rafter of a supported cone roof",
-        version="1.0.0",
+        version="1.1.0",
         summary="Bending moment, end reactions and strength of a rafter under the roof plates of a supported cone roof, with the side support rules of API 650, 5.10.4.3 and the bending strength of AISC 360.",
         keywords=(
             "tank roof rafter design",

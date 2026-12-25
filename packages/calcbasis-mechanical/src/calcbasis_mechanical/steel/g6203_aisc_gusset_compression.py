@@ -13,16 +13,17 @@ CALC_ID = "mechanical/G-6203"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC_J4_4 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, section J4.4 and commentary J4.1, J4.4",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, section J4.4 and commentary J4.1, J4.4",
     publisher="AISC",
     license_status="method_cited",
     section="J4.4, equation J4-6; commentary J4.1 and J4.4",
     note="Connecting elements in compression: for L_c/r ≤ 25, P_n = F_y·A_g (J4-6), φ = 0.90, Ω = 1.67; for "
-    "L_c/r > 25 chapter E applies, with L_c = K·L. The user note says K for connecting elements depends on the "
-    "end restraint and need not be unity. The commentary names the Whitmore section for the stress spread, "
-    "says L and K of a corner gusset are hard to establish (Dowswell 2006, not read) and that a compact gusset "
-    "need not be checked for buckling. Method cited; text not reproduced. Checked against the text of "
-    "ANSI/AISC 360-16 with commentary (printing of July 7, 2016) on 2026-12-20.",
+    "L_c/r > 25 chapter E applies, with L_c = K·L. The user note says K for connecting elements depends "
+    "on the end restraint and need not be unity. The commentary names the Whitmore section for the "
+    "stress spread, says L and K of a corner gusset are hard to establish (Dowswell 2006, not read) and "
+    "that L_c/r of a compact gusset can be taken as 25 or less. Method cited; text not reproduced. "
+    "Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on "
+    "2026-12-25.",
 )
 SPREAD = Source(
     title="GB 50017-2017, Standard for design of steel structures (钢结构设计标准), commentary to 12.2.2",
@@ -89,7 +90,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Gusset plate in compression on the Whitmore section (AISC 360 J4.4)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Compressive strength of a gusset or other connecting plate by AISC 360 section J4.4: the area is "
             "the Whitmore width (the connection width spread at 30° over the connection length, or entered) "
@@ -215,7 +216,8 @@ register(
             "The Whitmore section is taken as a rectangular plate strip of width l_w buckling about its weak axis.",
         ),
         limitations=(
-            "K and L for corner gussets (Dowswell 2006, AISC Design Guide 29) are left to the user; neither was read.",
+            "K and L for corner gussets (Dowswell 2006, AISC Design Guide 29) are left to the user; neither "
+            "was read; the 2022 Commentary points to appendix C of the guide.",
             "Net-section effects at bolt holes, block shear and the gusset edge buckling are separate checks.",
         ),
         sources=(AISC_J4_4, AISC_E3, SPREAD),

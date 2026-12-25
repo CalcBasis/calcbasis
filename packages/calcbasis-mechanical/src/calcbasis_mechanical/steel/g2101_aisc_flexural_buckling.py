@@ -10,14 +10,14 @@ CALC_ID = "mechanical/G-2101"
 PHI_C, OMEGA_C = 0.90, 1.67
 
 AISC_E3 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, chapter E, section E3 "
-    "(flexural buckling of members without slender elements)",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter E, section E3 (flexural "
+    "buckling of members without slender elements)",
     publisher="AISC",
     license_status="method_cited",
-    note="Critical stress F_cr from the elastic buckling stress F_e, with the inelastic branch 0.658^(F_y/F_e) "
-    "and the elastic branch 0.877·F_e; φ_c = 0.90, Ω_c = 1.67. Method cited; text not reproduced. "
-    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
-    "edition was not read.",
+    note="Critical stress F_cr from the elastic buckling stress F_e, with the inelastic branch "
+    "0.658^(F_y/F_e) and the elastic branch 0.877·F_e; φ_c = 0.90, Ω_c = 1.67. Method cited; text not "
+    "reproduced. The 2022 edition writes the nominal stress as F_n; F_cr is kept here. Checked against "
+    "the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.",
 )
 
 
@@ -63,7 +63,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Column flexural buckling strength (AISC 360 E3)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Compressive strength of a steel column for flexural buckling by AISC 360 section E3: the elastic "
             "buckling stress F_e from the slenderness L_c/r, the critical stress F_cr on the inelastic or the "

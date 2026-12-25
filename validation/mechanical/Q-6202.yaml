@@ -1,0 +1,282 @@
+calculation: mechanical/Q-6202
+cases:
+- id: Q-6202-V1
+  title: Fan of 800 mm
+  kind: hand_calculation
+  source: Reaction from the relative velocities, lift from the tangential force on the cascade, power integrated
+    over the radius.
+  inputs:
+    flow: 20000 m**3/h
+    total_pressure: 400 Pa
+    speed: 1450 rpm
+    tip_diameter: 800 mm
+    hub_diameter: 400 mm
+    hub_solidity: 1.0
+  expect:
+    no_warnings: true
+    results:
+      axial_velocity:
+        value: 14.7365688
+        unit: m/s
+        rel_tol: 1.0e-06
+      tip_speed:
+        value: 60.737458
+        unit: m/s
+        rel_tol: 1.0e-06
+      hub_inlet_angle:
+        value: 64.1148012
+        unit: deg
+        rel_tol: 1.0e-06
+      hub_outlet_angle:
+        value: 50.9611656
+        unit: deg
+        rel_tol: 1.0e-06
+      mean_inlet_angle:
+        value: 72.9386439
+        unit: deg
+        rel_tol: 1.0e-06
+      mean_outlet_angle:
+        value: 69.9157475
+        unit: deg
+        rel_tol: 1.0e-06
+      tip_inlet_angle:
+        value: 76.3620141
+        unit: deg
+        rel_tol: 1.0e-06
+      tip_outlet_angle:
+        value: 74.9061757
+        unit: deg
+        rel_tol: 1.0e-06
+      hub_swirl:
+        value: 12.1957811
+        unit: m/s
+        rel_tol: 1.0e-06
+      guide_angle:
+        value: 39.6106882
+        unit: deg
+        rel_tol: 1.0e-06
+      hub_deceleration:
+        value: 0.693135635
+        unit: '1'
+        rel_tol: 1.0e-06
+      hub_lift_solidity:
+        value: 0.859028216
+        unit: '1'
+        rel_tol: 1.0e-06
+      shaft_power:
+        value: 2.4691358
+        unit: kW
+        rel_tol: 1.0e-06
+      mean_reaction:
+        value: 0.919681979
+        unit: '1'
+        rel_tol: 1.0e-06
+      hub_diffusion_factor:
+        value: 0.487513768
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-6202-V2
+  title: Small hub turned past axial
+  kind: hand_calculation
+  source: Reaction from the relative velocities, lift from the tangential force on the cascade, power integrated
+    over the radius.
+  inputs:
+    flow: 20000 m**3/h
+    total_pressure: 400 Pa
+    speed: 1450 rpm
+    tip_diameter: 800 mm
+    hub_diameter: 240 mm
+  expect:
+    warnings:
+    - turned_past_axial
+    results:
+      axial_velocity:
+        value: 12.1455237
+        unit: m/s
+        rel_tol: 1.0e-06
+      tip_speed:
+        value: 60.737458
+        unit: m/s
+        rel_tol: 1.0e-06
+      hub_inlet_angle:
+        value: 56.3142166
+        unit: deg
+        rel_tol: 1.0e-06
+      hub_outlet_angle:
+        value: -9.83283253
+        unit: deg
+        rel_tol: 1.0e-06
+      mean_inlet_angle:
+        value: 74.8439588
+        unit: deg
+        rel_tol: 1.0e-06
+      mean_outlet_angle:
+        value: 71.6319426
+        unit: deg
+        rel_tol: 1.0e-06
+      tip_inlet_angle:
+        value: 78.6918525
+        unit: deg
+        rel_tol: 1.0e-06
+      tip_outlet_angle:
+        value: 77.4677972
+        unit: deg
+        rel_tol: 1.0e-06
+      hub_swirl:
+        value: 20.3263018
+        unit: m/s
+        rel_tol: 1.0e-06
+      guide_angle:
+        value: 59.1405228
+        unit: deg
+        rel_tol: 1.0e-06
+      hub_deceleration:
+        value: 0.562906972
+        unit: '1'
+        rel_tol: 1.0e-06
+      hub_lift_solidity:
+        value: 2.78909669
+        unit: '1'
+        rel_tol: 1.0e-06
+      shaft_power:
+        value: 2.4691358
+        unit: kW
+        rel_tol: 1.0e-06
+      mean_reaction:
+        value: 0.907892178
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-6202-V3
+  title: Too few blades at the hub
+  kind: hand_calculation
+  source: Reaction from the relative velocities, lift from the tangential force on the cascade, power integrated
+    over the radius.
+  inputs:
+    flow: 20000 m**3/h
+    total_pressure: 420 Pa
+    speed: 1450 rpm
+    tip_diameter: 800 mm
+    hub_diameter: 400 mm
+    hub_solidity: 0.4
+  expect:
+    warnings:
+    - hub_overloaded
+    results:
+      axial_velocity:
+        value: 14.7365688
+        unit: m/s
+        rel_tol: 1.0e-06
+      tip_speed:
+        value: 60.737458
+        unit: m/s
+        rel_tol: 1.0e-06
+      hub_inlet_angle:
+        value: 64.1148012
+        unit: deg
+        rel_tol: 1.0e-06
+      hub_outlet_angle:
+        value: 50.0012852
+        unit: deg
+        rel_tol: 1.0e-06
+      mean_inlet_angle:
+        value: 72.9386439
+        unit: deg
+        rel_tol: 1.0e-06
+      mean_outlet_angle:
+        value: 69.7374192
+        unit: deg
+        rel_tol: 1.0e-06
+      tip_inlet_angle:
+        value: 76.3620141
+        unit: deg
+        rel_tol: 1.0e-06
+      tip_outlet_angle:
+        value: 74.8253733
+        unit: deg
+        rel_tol: 1.0e-06
+      hub_swirl:
+        value: 12.8055701
+        unit: m/s
+        rel_tol: 1.0e-06
+      guide_angle:
+        value: 40.9895153
+        unit: deg
+        rel_tol: 1.0e-06
+      hub_deceleration:
+        value: 0.67919956
+        unit: '1'
+        rel_tol: 1.0e-06
+      hub_lift_solidity:
+        value: 0.910320707
+        unit: '1'
+        rel_tol: 1.0e-06
+      shaft_power:
+        value: 2.59259259
+        unit: kW
+        rel_tol: 1.0e-06
+      mean_reaction:
+        value: 0.915666078
+        unit: '1'
+        rel_tol: 1.0e-06
+      hub_diffusion_factor:
+        value: 0.795005123
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-6202-R1
+  title: Hub cannot give the pressure
+  kind: reject
+  source: 2000 Pa.
+  inputs:
+    flow: 20000 m**3/h
+    total_pressure: 2000 Pa
+    speed: 1450 rpm
+    tip_diameter: 800 mm
+    hub_diameter: 400 mm
+  expect_error: out_of_scope
+- id: Q-6202-R2
+  title: Hub larger than the rotor
+  kind: reject
+  source: 900 mm.
+  inputs:
+    flow: 20000 m**3/h
+    total_pressure: 400 Pa
+    speed: 1450 rpm
+    tip_diameter: 800 mm
+    hub_diameter: 900 mm
+  expect_error: invalid_value
+- id: Q-6202-R3
+  title: Tip speed near sound
+  kind: reject
+  source: 9000 rpm.
+  inputs:
+    flow: 20000 m**3/h
+    total_pressure: 400 Pa
+    speed: 9000 rpm
+    tip_diameter: 800 mm
+    hub_diameter: 400 mm
+  expect_error: out_of_scope
+- id: Q-6202-B1
+  title: Flow leaves the hub in the axial direction
+  kind: boundary
+  source: The swirl equals the blade speed at the hub.
+  inputs:
+    flow: 20000 m**3/h
+    total_pressure: 996.0404662 Pa
+    speed: 1450 rpm
+    tip_diameter: 800 mm
+    hub_diameter: 400 mm
+  expect:
+    no_warnings: true
+    results:
+      hub_outlet_angle:
+        value: 0.0
+        unit: deg
+        abs_tol: 1.0e-05
+      hub_swirl:
+        value: 30.368729
+        unit: m/s
+        rel_tol: 1.0e-06
+      hub_deceleration:
+        value: 0.436569391
+        unit: '1'
+        rel_tol: 1.0e-06

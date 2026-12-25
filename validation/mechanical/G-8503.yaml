@@ -3,7 +3,7 @@ cases:
 - id: G-8503-V1
   title: Tube brace with KL/r = 70 at 45°
   kind: hand_calculation
-  source: F_ye = 1.4·317 = 443.8 MPa; E3 of AISC 360 and statics by hand.
+  source: F_ye = 1.4·317 = 443.8 MPa; E3 of AISC 360 divided by 0.877, and statics by hand.
   inputs:
     area: 6000 mm^2
     yield_strength: 317 MPa
@@ -18,23 +18,35 @@ cases:
         unit: kN
         rel_tol: 1.0e-05
       expected_compression:
-        value: 1913.97
+        value: 1914.39
         unit: kN
         rel_tol: 1.0e-05
       post_buckling_strength:
-        value: 574.191
+        value: 574.317
         unit: kN
         rel_tol: 1.0e-05
       unbalanced_vertical_force:
-        value: 1476.87
+        value: 1476.78
+        unit: kN
+        rel_tol: 1.0e-05
+      unbalanced_force_beam:
+        value: 947.575
+        unit: kN
+        rel_tol: 1.0e-05
+      connection_tension:
+        value: 2662.8
+        unit: kN
+        rel_tol: 1.0e-05
+      connection_compression:
+        value: 1914.39
         unit: kN
         rel_tol: 1.0e-05
       storey_shear_before:
-        value: 3236.27
+        value: 3236.56
         unit: kN
         rel_tol: 1.0e-05
       storey_shear_after:
-        value: 2288.9
+        value: 2288.99
         unit: kN
         rel_tol: 1.0e-05
       expected_yield_stress:
@@ -52,26 +64,33 @@ cases:
 - id: G-8503-V2
   title: Slender brace, elastic buckling
   kind: hand_calculation
-  source: 'KL/r = 150: 1.14·0.877·F_e·A.'
+  source: 'L_c/r = 150: elastic range, so P_uc = F_e·A.'
   inputs:
     area: 5000 mm^2
     yield_strength: 345 MPa
     ry: 1.1
     slenderness: 150
   expect:
-    warnings:
-    - unusual_slenderness
+    no_warnings: true
     results:
       expected_tension:
         value: 1897.5
         unit: kN
         rel_tol: 1.0e-05
       expected_compression:
-        value: 438.438
+        value: 438.535
         unit: kN
         rel_tol: 1.0e-05
       post_buckling_strength:
-        value: 131.532
+        value: 131.56
+        unit: kN
+        rel_tol: 1.0e-05
+      connection_tension:
+        value: 1897.5
+        unit: kN
+        rel_tol: 1.0e-05
+      connection_compression:
+        value: 438.535
         unit: kN
         rel_tol: 1.0e-05
       expected_yield_stress:
@@ -89,15 +108,14 @@ cases:
 - id: G-8503-V3
   title: Stocky brace
   kind: boundary
-  source: 'KL/r = 20: 1.14·F_cre is above F_ye, so both strengths are equal.'
+  source: 'L_c/r = 20: F_ne/0.877 is above F_ye, so both strengths are equal.'
   inputs:
     area: 5000 mm^2
     yield_strength: 345 MPa
     ry: 1.1
     slenderness: 20
   expect:
-    warnings:
-    - unusual_slenderness
+    no_warnings: true
     results:
       expected_tension:
         value: 1897.5
@@ -109,6 +127,14 @@ cases:
         rel_tol: 1.0e-05
       post_buckling_strength:
         value: 569.25
+        unit: kN
+        rel_tol: 1.0e-05
+      connection_tension:
+        value: 1897.5
+        unit: kN
+        rel_tol: 1.0e-05
+      connection_compression:
+        value: 1897.5
         unit: kN
         rel_tol: 1.0e-05
       expected_yield_stress:
@@ -141,11 +167,19 @@ cases:
         unit: kN
         rel_tol: 1.0e-05
       expected_compression:
-        value: 203.82
+        value: 203.864
         unit: kN
         rel_tol: 1.0e-05
       post_buckling_strength:
-        value: 61.1459
+        value: 61.1593
+        unit: kN
+        rel_tol: 1.0e-05
+      connection_tension:
+        value: 1897.5
+        unit: kN
+        rel_tol: 1.0e-05
+      connection_compression:
+        value: 203.864
         unit: kN
         rel_tol: 1.0e-05
       expected_yield_stress:
@@ -170,3 +204,53 @@ cases:
     ry: 0.9
     slenderness: 70
   expect_error: out_of_scope
+- id: G-8503-V6
+  title: Connection that resists the moment, ASD
+  kind: hand_calculation
+  source: Connection strengths divided by 1.5; M_c = 1.1·443.8·400 cm³/1.5.
+  inputs:
+    area: 6000 mm^2
+    yield_strength: 317 MPa
+    ry: 1.4
+    slenderness: 70
+    plastic_modulus: 400000 mm^3
+    design_method: ASD
+  expect:
+    no_warnings: true
+    results:
+      expected_tension:
+        value: 2662.8
+        unit: kN
+        rel_tol: 1.0e-05
+      expected_compression:
+        value: 1914.39
+        unit: kN
+        rel_tol: 1.0e-05
+      post_buckling_strength:
+        value: 574.317
+        unit: kN
+        rel_tol: 1.0e-05
+      connection_tension:
+        value: 1775.2
+        unit: kN
+        rel_tol: 1.0e-05
+      connection_compression:
+        value: 1276.26
+        unit: kN
+        rel_tol: 1.0e-05
+      connection_moment:
+        value: 130.181
+        unit: kN*m
+        rel_tol: 1.0e-05
+      expected_yield_stress:
+        value: 443.8
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_buckling_stress:
+        value: 402.736
+        unit: MPa
+        rel_tol: 1.0e-05
+      expected_critical_stress:
+        value: 279.82
+        unit: MPa
+        rel_tol: 1.0e-05

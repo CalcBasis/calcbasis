@@ -1,0 +1,122 @@
+calculation: mechanical/Q-4006
+cases:
+- id: Q-4006-V1
+  title: Triplex pump of the source
+  kind: published
+  source: '63 mm bore, 60 mm stroke, 80 % precharge and 5 % pulsation: the article gives 187 mL per stroke and 0.668
+    L.'
+  inputs:
+    bore: 63 mm
+    stroke: 60 mm
+    pump_type: triplex
+    residual_pulsation: 0.05
+    precharge_ratio: 0.8
+  expect:
+    no_warnings: true
+    results:
+      stroke_volume:
+        value: 187.0
+        unit: mL
+        rel_tol: 0.001
+      gas_volume:
+        value: 0.668
+        unit: L
+        rel_tol: 0.001
+      pump_constant:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-4006-V2
+  title: Metering pump with changing temperature and pressure
+  kind: hand_calculation
+  source: One cylinder, 20 to 60 °C, 900 to 1100 kPa.
+  inputs:
+    bore: 63 mm
+    stroke: 60 mm
+    pump_type: simplex
+    residual_pulsation: 0.05
+    precharge_ratio: 0.8
+    least_pressure: 900 kPa
+    largest_pressure: 1100 kPa
+    lowest_temperature: 20 degC
+    highest_temperature: 60 degC
+  expect:
+    no_warnings: true
+    results:
+      base_volume:
+        value: 3.11724531
+        unit: L
+        rel_tol: 1.0e-06
+      correction:
+        value: 1.38899312
+        unit: '1'
+        rel_tol: 1.0e-06
+      gas_volume:
+        value: 4.32983229
+        unit: L
+        rel_tol: 1.0e-06
+      precharge_pressure:
+        value: 720.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: Q-4006-V3
+  title: Duplex pump over a wide pressure range
+  kind: hand_calculation
+  source: 200 to 1000 kPa.
+  inputs:
+    bore: 63 mm
+    stroke: 60 mm
+    pump_type: duplex
+    residual_pulsation: 0.05
+    precharge_ratio: 0.8
+    least_pressure: 200 kPa
+    largest_pressure: 1000 kPa
+  expect:
+    warnings:
+    - wide_range
+    results:
+      correction:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      gas_volume:
+        value: 11.6896699
+        unit: L
+        rel_tol: 1.0e-06
+- id: Q-4006-B1
+  title: Constant pressure and temperature
+  kind: boundary
+  source: Equal limits change nothing.
+  inputs:
+    bore: 63 mm
+    stroke: 60 mm
+    pump_type: triplex
+    residual_pulsation: 0.05
+    precharge_ratio: 0.8
+    least_pressure: 500 kPa
+    largest_pressure: 500 kPa
+    lowest_temperature: 20 degC
+    highest_temperature: 20 degC
+  expect:
+    no_warnings: true
+    results:
+      correction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      gas_volume:
+        value: 0.667981138
+        unit: L
+        rel_tol: 1.0e-06
+- id: Q-4006-R1
+  title: One pressure only
+  kind: reject
+  source: Largest pressure missing.
+  inputs:
+    bore: 63 mm
+    stroke: 60 mm
+    pump_type: triplex
+    residual_pulsation: 0.05
+    precharge_ratio: 0.8
+    least_pressure: 500 kPa
+  expect_error: missing_input

@@ -1,4 +1,4 @@
-"""mechanical/G-7721 — stainless steel I-shaped beam or channel, AISC 370-21 section F2."""
+"""mechanical/G-7721 — stainless steel I-shaped beam or channel, AISC 370-25 section F2."""
 
 from __future__ import annotations
 
@@ -15,6 +15,10 @@ _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 def _formula(v, ctx):
     modulus, fy = MODULUS[v["alloy_family"]], v["yield_strength"]
+    factor_b = v["moment_factor"]
+    if factor_b > 1.67:
+        factor_b = 1.67
+        ctx.warn("moment_factor_limited", "C_b was reduced to 1.67, the upper limit of AISC 370-25.")
     sx, zx = v["section_modulus"] * 1e3, v["plastic_modulus"] * 1e3
     if zx < sx:
         raise CalcError(
@@ -44,13 +48,13 @@ def _formula(v, ctx):
     if length <= first:
         moment = plastic
     elif length <= second:
-        moment = v["moment_factor"] * (plastic - (plastic - elastic) * (length - first) / (second - first))
+        moment = factor_b * (plastic - (plastic - elastic) * (length - first) / (second - first))
     elif length <= third:
         part = (length - second) / (third - second)
-        moment = v["moment_factor"] * (elastic - 0.70 * elastic * part ** (0.60 - 0.40 * part))
+        moment = factor_b * (elastic - 0.70 * elastic * part ** (0.60 - 0.40 * part))
     else:
         ratio = length / radius
-        stress = v["moment_factor"] * pi**2 * modulus / ratio**2 * sqrt(1.0 + 0.078 * torsion * ratio**2)
+        stress = factor_b * pi**2 * modulus / ratio**2 * sqrt(1.0 + 0.078 * torsion * ratio**2)
         moment = v["beta_lt"] * stress * sx
     moment = min(moment, plastic) / 1e6
     out = {
@@ -73,9 +77,9 @@ def _formula(v, ctx):
 register(
     Calculation(
         id=CALC_ID,
-        name="Stainless steel beam: yielding and lateral-torsional buckling (AISC 370)",
-        version="1.0.0",
-        summary="Flexural strength of a compact stainless steel I-shaped beam or channel bent about its major axis, with the limits of the unbraced length, ANSI/AISC 370-21 section F2.",
+        name="Stainless steel beam: yielding and lateral-torsional buckling (AISC 370-25)",
+        version="2.0.0",
+        summary="Flexural strength of a compact stainless steel I-shaped beam or channel bent about its major axis, with the limits of the unbraced length, ANSI/AISC 370-25 section F2.",
         keywords=(
             "AISC 370",
             "stainless steel member",
@@ -124,7 +128,7 @@ register(
             ),
             Param(
                 "moment_factor",
-                "Factor for a moment that changes along the unbraced length.",
+                "Factor for a moment that changes along the unbraced length. Values above 1.67 are reduced to 1.67.",
                 unit="1",
                 symbol="C_b",
                 default=1.0,
@@ -163,6 +167,7 @@ register(
             Output("torsion_radius", "Effective radius of gyration.", "mm", "r_ts", intermediate=True),
         ),
         formulas=(
+            "C_b ≤ 1.67",
             "r_ts² = √(I_y·C_w)/S_x",
             "X = J·c/(S_x·h_o), c = 1 for I-shapes, (h_o/2)·√(I_y/C_w) for channels",
             "L_p = β_p,LT·r_ts·√(E/F_y)",
@@ -186,12 +191,12 @@ register(
         ),
         sources=(
             Source(
-                title="ANSI/AISC 370-21, Specification for Structural Stainless Steel Buildings, June 11, 2021",
+                title="ANSI/AISC 370-25, Specification for Structural Stainless Steel Buildings, December 8, 2025",
                 publisher="American Institute of Steel Construction",
-                url="https://www.aisc.org/globalassets/aisc/publications/standards/a370-21w.pdf",
+                url="https://www.aisc.org/standards",
                 license_status="method_cited",
                 section="Section F2, equations F2-1 to F2-11; section F1",
-                note="Yielding, three ranges of lateral-torsional buckling and the limiting lengths. Method cited; text not reproduced. Read on 2026-12-23.",
+                note="Yielding, three ranges of lateral-torsional buckling and the limiting lengths. Method cited; text not reproduced. Read on 2026-12-25.",
             ),
         ),
         related=(

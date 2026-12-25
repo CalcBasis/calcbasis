@@ -239,6 +239,46 @@ cases:
         value: 0.481
         unit: '1'
         rel_tol: 0.002
+- id: G-3502-V9
+  title: Bending about both axes
+  kind: hand_calculation
+  source: 'M: 30/80 + 12/60 = 0.375 + 0.20 = 0.575. (0.125 + 0.40)² = 0.275625. Sum 0.850625.'
+  inputs:
+    required_torsion:
+      value: 10
+      unit: kN*m
+    available_torsion:
+      value: 25
+      unit: kN*m
+    required_shear:
+      value: 50
+      unit: kN
+    available_shear:
+      value: 400
+      unit: kN
+    required_moment:
+      value: 30
+      unit: kN*m
+    available_moment:
+      value: 80
+      unit: kN*m
+    required_moment_minor:
+      value: 12
+      unit: kN*m
+    available_moment_minor:
+      value: 60
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      moment_ratio:
+        value: 0.575
+        unit: '1'
+        rel_tol: 1.0e-09
+      utilization:
+        value: 0.850625
+        unit: '1'
+        rel_tol: 1.0e-09
 - id: G-3502-R1
   title: Axial force without its strength
   kind: reject

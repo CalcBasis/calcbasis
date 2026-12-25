@@ -12,16 +12,17 @@ CALC_ID = "mechanical/G-5203"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC_J10_3 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, chapter J, section J10.3 (web local crippling)",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter J, section J10.3 (web "
+    "local crippling)",
     publisher="AISC",
     license_status="method_cited",
     section="J10.3, equations J10-4, J10-5a and J10-5b",
-    note="Force at d/2 or more from the member end: R_n = 0.80·t_w²·[1 + 3(l_b/d)(t_w/t_f)^1.5]·"
-    "√(E·F_yw·t_f/t_w)·Q_f. Closer than d/2: the factor is 0.40, and for l_b/d > 0.2 the bracket becomes "
-    "[1 + (4l_b/d − 0.2)(t_w/t_f)^1.5]. φ = 0.75, Ω = 2.00. Q_f = 1.0 for wide-flange sections. "
-    "Method cited; text not reproduced. "
-    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 "
-    "edition was not read.",
+    note="Force at d/2 or more from the member end: R_n = 0.80·t_w²·[1 + "
+    "3(l_b/d)(t_w/t_f)^1.5]·√(E·F_yw·t_f/t_w)·Q_f. Closer than d/2: the factor is 0.40, and for l_b/d > "
+    "0.2 the bracket becomes [1 + (4l_b/d − 0.2)(t_w/t_f)^1.5]. φ = 0.75, Ω = 2.00. Q_f = 1.0 for "
+    "wide-flange sections, channels, box sections and HSS with the connecting surface in tension. "
+    "Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, "
+    "as revised in January 2025) on 2026-12-25.",
 )
 
 E_PARAM = Param(
@@ -36,7 +37,8 @@ E_PARAM = Param(
 
 QF_PARAM = Param(
     "chord_stress_factor",
-    "Q_f: 1.0 for wide-flange sections. For HSS it comes from AISC 360 Table K3.2, which is not built in.",
+    "Q_f: 1.0 for wide-flange sections, channels, box sections and HSS with the loaded face in tension. For "
+    "other HSS it comes from AISC 360 section K1.3, which is not built in.",
     symbol="Q_f",
     default=1.0,
     default_reason="the value AISC 360 gives for wide-flange sections",
@@ -81,7 +83,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Web local crippling under a compressive concentrated force (AISC 360 J10.3)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Strength of an unstiffened web against local crippling under a compressive concentrated force, by "
             "AISC 360 section J10.3. The strength depends on the web and flange thicknesses, the bearing "
@@ -158,7 +160,7 @@ register(
         limitations=(
             "Web local yielding (G-5202) must be checked for the same force, and web sidesway buckling "
             "(G-5204) or web compression buckling (G-5205) where they apply.",
-            "Q_f for HSS (Table K3.2) is an input and is not calculated.",
+            "Q_f for HSS in compression (section K1.3) is an input and is not calculated.",
             "The design of stiffeners or doubler plates is not covered.",
         ),
         sources=(AISC_J10_3,),

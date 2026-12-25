@@ -1,0 +1,277 @@
+calculation: mechanical/G-7724
+cases:
+- id: G-7724-V1
+  title: Interior joint that needs a doubler plate
+  kind: hand_calculation
+  source: Hand calculation. R_u = 2400/(0.69 − 0.02) − 450.
+  inputs:
+    face_moment_1: 1300.0 kN*m
+    face_moment_2: 1100.0 kN*m
+    column_shear: 450.0 kN
+    beam_depth: 690.0 mm
+    beam_flange_thickness: 20.0 mm
+    column_depth: 400.0 mm
+    column_flange_width: 400.0 mm
+    column_flange_thickness: 35.0 mm
+    column_web_thickness: 22.0 mm
+    column_yield_strength: 345.0 MPa
+    doubler_thickness: 0.0 mm
+    doubler_plates: 1
+    plug_welds: 'no'
+    panel_deformation: not_included
+  expect:
+    warnings:
+    - panel_zone_weak
+    results:
+      utilization:
+        value: 1.71942
+        unit: '1'
+        rel_tol: 1.0e-05
+      required_shear:
+        value: 3132.09
+        unit: kN
+        rel_tol: 1.0e-05
+      design_shear:
+        value: 1821.6
+        unit: kN
+        rel_tol: 1.0e-05
+      least_thickness:
+        value: 10.8889
+        unit: mm
+        rel_tol: 1.0e-05
+      needed_thickness:
+        value: 37.8272
+        unit: mm
+        rel_tol: 1.0e-05
+      needed_doubler:
+        value: 15.8272
+        unit: mm
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      axial_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7724-V2
+  title: The same joint with one plate and the column flanges counted
+  kind: hand_calculation
+  source: Equation J10-11 of AISC 360-22 with φ_v = 1.0.
+  inputs:
+    face_moment_1: 1300.0 kN*m
+    face_moment_2: 1100.0 kN*m
+    column_shear: 450.0 kN
+    beam_depth: 690.0 mm
+    beam_flange_thickness: 20.0 mm
+    column_depth: 400.0 mm
+    column_flange_width: 400.0 mm
+    column_flange_thickness: 35.0 mm
+    column_web_thickness: 22.0 mm
+    column_yield_strength: 345.0 MPa
+    doubler_thickness: 12.0 mm
+    doubler_plates: 1
+    plug_welds: 'no'
+    panel_deformation: included
+    axial_force: 7000.0 kN
+    column_area: 360.0 cm^2
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.961885
+        unit: '1'
+        rel_tol: 1.0e-05
+      required_shear:
+        value: 3132.09
+        unit: kN
+        rel_tol: 1.0e-05
+      design_shear:
+        value: 3256.2
+        unit: kN
+        rel_tol: 1.0e-05
+      least_thickness:
+        value: 10.8889
+        unit: mm
+        rel_tol: 1.0e-05
+      needed_thickness:
+        value: 32.5011
+        unit: mm
+        rel_tol: 1.0e-05
+      needed_doubler:
+        value: 10.5011
+        unit: mm
+        rel_tol: 1.0e-05
+      doubler_weld_force:
+        value: 2.484
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.563607
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7724-V3
+  title: Thin web with two plates and plug welds
+  kind: hand_calculation
+  source: Axial ratio 0.87, so k_a = 1.4 − η.
+  inputs:
+    face_moment_1: 900.0 kN*m
+    face_moment_2: 0.0 kN*m
+    column_shear: 0.0 kN
+    beam_depth: 610.0 mm
+    beam_flange_thickness: 17.0 mm
+    column_depth: 380.0 mm
+    column_flange_width: 395.0 mm
+    column_flange_thickness: 25.0 mm
+    column_web_thickness: 9.0 mm
+    column_yield_strength: 345.0 MPa
+    doubler_thickness: 7.0 mm
+    doubler_plates: 2
+    plug_welds: 'yes'
+    panel_deformation: not_included
+    axial_force: 9000.0 kN
+    column_area: 300.0 cm^2
+  expect:
+    warnings:
+    - panel_zone_weak
+    results:
+      utilization:
+        value: 1.58152
+        unit: '1'
+        rel_tol: 1.0e-05
+      required_shear:
+        value: 1517.71
+        unit: kN
+        rel_tol: 1.0e-05
+      design_shear:
+        value: 959.652
+        unit: kN
+        rel_tol: 1.0e-05
+      least_thickness:
+        value: 10.0667
+        unit: mm
+        rel_tol: 1.0e-05
+      needed_thickness:
+        value: 36.3749
+        unit: mm
+        rel_tol: 1.0e-05
+      needed_doubler:
+        value: 27.3749
+        unit: mm
+        rel_tol: 1.0e-05
+      plug_weld_grid:
+        value: 630.0
+        unit: mm
+        rel_tol: 1.0e-05
+      doubler_weld_force:
+        value: 1.449
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.869565
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_factor:
+        value: 0.530435
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7724-B1
+  title: Web just above the least thickness
+  kind: boundary
+  source: t_min = (570 + 320)/90 = 9.89 mm against a web of 10 mm.
+  inputs:
+    face_moment_1: 450.0 kN*m
+    face_moment_2: 0.0 kN*m
+    column_shear: 0.0 kN
+    beam_depth: 600.0 mm
+    beam_flange_thickness: 15.0 mm
+    column_depth: 380.0 mm
+    column_flange_width: 390.0 mm
+    column_flange_thickness: 30.0 mm
+    column_web_thickness: 10.0 mm
+    column_yield_strength: 345.0 MPa
+    doubler_thickness: 0.0 mm
+    doubler_plates: 1
+    plug_welds: 'no'
+    panel_deformation: not_included
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.977919
+        unit: '1'
+        rel_tol: 1.0e-05
+      required_shear:
+        value: 769.231
+        unit: kN
+        rel_tol: 1.0e-05
+      design_shear:
+        value: 786.6
+        unit: kN
+        rel_tol: 1.0e-05
+      least_thickness:
+        value: 9.88889
+        unit: mm
+        rel_tol: 1.0e-05
+      needed_thickness:
+        value: 9.77919
+        unit: mm
+        rel_tol: 1.0e-05
+      needed_doubler:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      axial_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      axial_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7724-R1
+  title: Axial force without the area
+  kind: reject
+  source: Area missing.
+  inputs:
+    face_moment_1: 1300.0 kN*m
+    face_moment_2: 1100.0 kN*m
+    column_shear: 450.0 kN
+    beam_depth: 690.0 mm
+    beam_flange_thickness: 20.0 mm
+    column_depth: 400.0 mm
+    column_flange_width: 400.0 mm
+    column_flange_thickness: 35.0 mm
+    column_web_thickness: 22.0 mm
+    column_yield_strength: 345.0 MPa
+    doubler_thickness: 0.0 mm
+    doubler_plates: 1
+    plug_welds: 'no'
+    panel_deformation: not_included
+    axial_force: 3000 kN
+  expect_error: missing_input
+- id: G-7724-R2
+  title: Flanges thicker than half the depth
+  kind: reject
+  source: No panel is left.
+  inputs:
+    face_moment_1: 1300.0 kN*m
+    face_moment_2: 1100.0 kN*m
+    column_shear: 450.0 kN
+    beam_depth: 690.0 mm
+    beam_flange_thickness: 20.0 mm
+    column_depth: 400.0 mm
+    column_flange_width: 400.0 mm
+    column_flange_thickness: 200 mm
+    column_web_thickness: 22.0 mm
+    column_yield_strength: 345.0 MPa
+    doubler_thickness: 0.0 mm
+    doubler_plates: 1
+    plug_welds: 'no'
+    panel_deformation: not_included
+  expect_error: invalid_value

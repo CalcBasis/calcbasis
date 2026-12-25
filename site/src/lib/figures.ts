@@ -34,12 +34,18 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'impeller-thrust' | 'canopy-hood' | 'stack-draft' | 'outgassing-decay'
   | 'balance-drum' | 'decoupler-loop' | 'building-zones' | 'priming-line' | 'machine-base'
   | 'jet-pump' | 'plant-room' | 'duct-bend-thrust' | 'choke-filter' | 'hand-pump'
+  | 'stage-thrust' | 'vertical-pump' | 'sealless-pump' | 'pipe-filling' | 'vaneless-diffuser' | 'valve-events'
+  | 'hydraulic-ram' | 'recycle-loop' | 'axial-stage' | 'vane-compressor' | 'fan-blade'
+  | 'impeller-side-load' | 'storm-storage' | 'air-ejector'
+  | 'trash-rack-intake' | 'roots-with-backing' | 'compressor-plenum' | 'disc-in-housing'
+  | 'air-lift-pump' | 'axial-blade-triangles' | 'impeller-eye-triangle' | 'volute-torus'
   | 'rotary-dryer' | 'rotary-flights' | 'drum-pair' | 'calandria' | 'sorption-curve' | 'cost-curves'
   | 'mixer-settler' | 'rotating-disc-column' | 'film-tubes' | 'submerged-burner' | 'desiccant-wheel' | 'solubility-cross' | 'log-line' | 'nucleus-barrier' | 'pool-surface' | 'board-shrink' | 'moisture-decay'
   | 'vapor-recompressor' | 'flash-stages' | 'through-bed' | 'tunnel-dryer' | 'fluid-bed-dryer' | 'flash-dryer' | 'gas-loop' | 'stage-steps' | 'solar-dryer'
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
+  | 'insulated-vessel' | 'insulated-wall' | 'support-ring' | 'bare-and-covered' | 'cold-insulation-wet' | 'hot-cold-service' | 'cold-support' | 'finger-contact' | 'touch-limits' | 'wet-cold-surface' | 'heated-water-tank' | 'open-basin' | 'borehole-test'
   | 'layered-stack' | 'heated-conductor' | 'moving-source' | 'ice-cover' | 'ground-frost' | 'freezing-index' | 'phase-change-store' | 'phase-change-plate' | 'water-properties' | 'annulus-factors' | 'small-surface' | 'tube-row-radiation' | 'cavity-hole' | 'gas-space' | 'tilted-sun'
   | 'heat-flow-meter' | 'tapered-fin' | 'plate-flow' | 'cross-flow-cylinder' | 'tube-entry' | 'duct-section' | 'rough-tube-wall' | 'duct-run' | 'insulated-air-duct' | 'inclined-plate' | 'cabinet-cooling' | 'air-properties'
   | 'lumped-body' | 'sensor-lag' | 'plate-cooling' | 'round-cooling' | 'short-bodies' | 'thick-body' | 'contact-pair' | 'ground-wave' | 'freezing-layer' | 'round-freezing' | 'freezing-food' | 'heat-store' | 'radiation-spectrum' | 'radiation-shields' | 'radiant-enclosure' | 'reradiating-walls' | 'surface-exchange' | 'view-factor-rectangles' | 'view-factor-discs' | 'crossed-strings' | 'night-sky'
@@ -7130,6 +7136,96 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { Gn: 'G_n', Gd: 'G_d', G3: 'G_3', be: 'β', th: 'θ', G: 'G' },
     caption: 'A wall sees half the sky and the ground in front of it.',
   },
+  'mechanical/H-3209': {
+    figure: 'wet-cold-surface', title: 'Water and heat from the air',
+    labels: { ts: 't_s', ta: 't_a', phi: 'φ', g: 'g', ql: 'q_l', qs: 'q_s', hc: 'h_c' },
+    caption: 'Vapour moves to the surface by the same mixing of the air as the heat, so one coefficient gives both.',
+  },
+  'mechanical/H-5101': {
+    figure: 'insulated-vessel', title: 'Shell, heads, supports and nozzle',
+    labels: { D: 'D', L: 'L', s: 's', tw: 't_w', ts: 't_s', ta: 't_a', Q1: 'Q_1', Q2: 'Q_2', Qb: 'Q_b', Qs: 'Q_s' },
+    caption: 'The better the insulation, the larger the share that supports and bare parts take.',
+  },
+  'mechanical/H-5102': {
+    figure: 'insulated-wall', title: 'Temperature through the insulation',
+    labels: { tw: 't_w', ti: 't_i', ts: 't_s', ta: 't_a', s: 's', k: 'k', h: 'h', q: 'q' },
+    caption: 'Twice the thickness gives little less than half the heat flux.',
+  },
+  'mechanical/H-5103': {
+    figure: 'support-ring', title: 'Ring and pins through the insulation',
+    labels: { tw: 't_w', ta: 't_a', s: 's', k: 'k', b: 'b', d: 'd', tb: 't_b', tp: 't_p', q: 'q_1' },
+    caption: 'Steel conducts a thousand times better than insulation, so a share of a thousandth can double the loss.',
+  },
+  'mechanical/H-5105': {
+    figure: 'insulated-wall', title: 'Two layers on a hot face',
+    labels: { add: 'Q', tw: 't_o', ts: 't_s', ta: 't_a', s0: 'd_1', x: 'd_2', k: 'k_i', h: 'F', q: 'Q' },
+    caption: 'The outer surface settles where convection and radiation give off what the layers let through.',
+  },
+  'mechanical/H-5107': {
+    figure: 'insulated-vessel', title: 'Insulation over shell and heads',
+    labels: { D: 'D', L: 'L', s: 's' },
+    caption: 'On a small vessel the outer area is much larger than the bare one, and so is the cladding.',
+  },
+  'mechanical/H-5109': {
+    figure: 'bare-and-covered', title: 'Bare flange and insulated pipe',
+    labels: { Qb: 'Q_b', Qi: 'Q_i', tw: 't_w', ta: 't_a', s: 's', D: 'D' },
+    caption: 'A square metre of bare metal often loses more in a year than its insulation costs.',
+  },
+  'mechanical/H-5111': {
+    figure: 'insulated-wall', title: 'A second layer over the first',
+    labels: { add: 'x', tw: 't_w', ta: 't_a', s0: 's_0', x: 'x', h: 'h', q: 'q' },
+    caption: 'Each further millimetre saves less than the one before, but costs the same.',
+  },
+  'mechanical/H-5113': {
+    figure: 'insulated-vessel', title: 'Vessel that stands still',
+    labels: { fill: 't', t: 't', s: 's', ta: 't_a', Q1: 'Q_0', Qs: 'G_b' },
+    caption: 'The temperature falls fast at first and then ever more slowly toward that of the air.',
+  },
+  'mechanical/H-5201': {
+    figure: 'cold-insulation-wet', title: 'Where the vapour condenses',
+    labels: { ta: 't_a', ts: 't_s', tc: 't_c', g: 'g', xc: 'x_c', s: 's', Rb: 'R_b' },
+    caption: 'The barrier on the warm side lowers the line, so it touches the curve later or only at the wall.',
+  },
+  'mechanical/H-5202': {
+    figure: 'cold-insulation-wet', title: 'Barrier on the warm side',
+    labels: { ta: 't_a', tc: 't_c', g: 'g_m', s: 's', Rb: 'R_b' },
+    caption: 'The barrier has to be on the warm side. On the cold side it would trap the water in the insulation.',
+  },
+  'mechanical/H-5203': {
+    figure: 'hot-cold-service', title: 'Two services, one thickness',
+    labels: { th: 't_h', tm: 't_m', t1: 't_1', tc: 't_c', td: 't_d', t2: 't_2', s: 's' },
+    caption: 'In damp air the dew point lies close below the air temperature, so the cold side often governs.',
+  },
+  'mechanical/H-5205': {
+    figure: 'cold-support', title: 'Block between vessel and leg',
+    labels: { tw: 't_w', l1: 'l_1', l2: 'l_2', t1: 't_1', te: 't_e', ta: 't_a', Q: 'Q_1', k: 'k_i' },
+    caption: 'The block has to reach far enough out for the steel to stay above the dew point.',
+  },
+  'mechanical/H-5301': {
+    figure: 'finger-contact', title: 'Finger on a hot body',
+    labels: { to: 't_o', th: 't_h', tx: 't_x', k: 'k', H: 'H' },
+    caption: 'A poor conductor cools at its surface as soon as it is touched. Metal brings new heat at once.',
+  },
+  'mechanical/H-5302': {
+    figure: 'touch-limits', title: 'Limits by material',
+    labels: { tmax: 't_max', tmin: 't_min', Y: 'Y' },
+    caption: 'The factor is small for metals and large for materials that insulate.',
+  },
+  'mechanical/H-6106': {
+    figure: 'heated-water-tank', title: 'Tank with heater and flow',
+    labels: { th: 't_h', ta: 't_a', s: 's', P: 'P', Q: 'Q', mi: 'm_i', xi: 'x_i' },
+    caption: 'Freezing takes as much heat as cooling the same water by 80 K, so the first ice comes long before the tank is solid.',
+  },
+  'mechanical/H-6107': {
+    figure: 'open-basin', title: 'Four ways of heat at the surface',
+    labels: { ts: 't_s', ta: 't_a', tk: 't_k', qe: 'q_e', qc: 'q_c', qr: 'q_r', qg: 'q_g', g: 'g' },
+    caption: 'Dry air and wind raise the evaporation, a clear sky the radiation.',
+  },
+  'mechanical/H-6204': {
+    figure: 'borehole-test', title: 'Straight line over the logarithm of time',
+    labels: { Q: 'Q', H: 'H', r: 'r', k: 'k', t0: 't_0', m: 'm', t1: 'τ_1' },
+    caption: 'The early readings show the borehole, the later ones the ground.',
+  },
   'mechanical/H-7001': {
     figure: 'layered-wall', title: 'Resistances in a row',
     labels: { h1: 'R_i', h2: 'R_e', R: 'R' },
@@ -8845,6 +8941,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { H: 'H', Hs: 'H_s', Q: 'Q', Qa: 'Q_a', Qb: 'Q_z' },
     caption: 'At each head the flows are added. Above the head that the small pump reaches at zero flow, only the large one delivers.',
   },
+  'mechanical/Q-3001': {
+    figure: 'impeller-eye-triangle', title: 'Impeller eye and velocity triangle at its tip',
+    labels: { D: 'D', dh: 'd_h', cm: 'c_m', u: 'u_1', w: 'w_1', b: 'β_f' },
+    caption: 'A larger eye lowers the axial velocity and raises the blade speed; in between lies the least relative velocity.',
+  },
   'mechanical/Q-3002': {
     figure: 'velocity-triangle', title: 'Velocities at the impeller outlet',
     labels: { u: 'u_2', cu: 'c_u2', cm: 'c_m2', c: 'c_2', w: 'w_2', b: 'β_f', a: 'α_2' },
@@ -8854,6 +8955,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'volute-sections', title: 'Volute around the base circle',
     labels: { r3: 'r_3', dphi: 'd_φ', dth: 'd_th', Rmax: 'R_max' },
     caption: 'The section grows with the flow it has collected, from the tongue to the throat.',
+  },
+  'mechanical/Q-3008': {
+    figure: 'disc-in-housing', title: 'Impeller as a disc in its casing',
+    labels: { D: 'D', s: 's', n: 'n', P: 'P_d' },
+    caption: 'The fluid at the disc is thrown outward and flows back along the wall. An open impeller has only one such face.',
   },
   'mechanical/Q-3009': {
     figure: 'wear-ring', title: 'Gap of a wear ring',
@@ -8869,6 +8975,31 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'balance-drum', title: 'Drum behind the last impeller',
     labels: { Fa: 'F_a', Fb: 'F_b', Dh: 'D_h', Db: 'D_b', L: 'L', s: 's', dp: 'Δ p_b', QL: 'Q_L' },
     caption: 'The ring between hub and drum counts for the force. The liquid that passes the gap goes back to the suction.',
+  },
+  'mechanical/Q-3104': {
+    figure: 'stage-thrust', title: 'Thrust of the impellers and the drum',
+    labels: { F1: 'F_1', Fd: 'F_d', Ds: 'D_s', Db: 'D_b', dh: 'd_h' },
+    caption: 'All stages push to the suction side unless some are turned round. The drum feels the pressure of the whole pump on one side and the suction pressure on the other.',
+  },
+  'mechanical/Q-3105': {
+    figure: 'impeller-side-load', title: 'Overhung impeller and shaft',
+    labels: { Fr: 'F_r', FA: 'F_A', FB: 'F_B', a: 'a', l: 'l', da: 'd_a', dl: 'd_l', D: 'D', B: 'B' },
+    caption: 'The bent axis is drawn far too large. The two bearings push in opposite directions.',
+  },
+  'mechanical/Q-3106': {
+    figure: 'vertical-pump', title: 'Axial forces on a vertical pump',
+    labels: { Fa: 'F_a', W: 'W', Fh: 'F_h', Fm: 'F_m', z: 'z' },
+    caption: 'At the start the pressure force is missing, so the inflow can lift a light rotor.',
+  },
+  'mechanical/Q-3207': {
+    figure: 'volute-torus', title: 'Largest section of a volute casing',
+    labels: { d: 'd', Rc: 'R_c', t: 't', p: 'p' },
+    caption: 'The stress is highest on the side that faces the shaft.',
+  },
+  'mechanical/Q-3304': {
+    figure: 'sealless-pump', title: 'Path of the cooling flow',
+    labels: { Q: 'Q', Qc: 'Q_c', t1: 't_1', t2: 't_2', Pe: 'P_e' },
+    caption: 'Eddy currents heat the containment shell, and the cooling flow carries this heat away.',
   },
   'mechanical/Q-4003': {
     figure: 'triplex-flow', title: 'Flow over one turn',
@@ -8890,6 +9021,16 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { p1: 'p_1', Q1: 'Q_1', p2: 'p_2', Q2: 'Q_2', dn: 'd_n', dt: 'd_t', pD: 'p_D' },
     caption: 'The jet drags the suction liquid along, and both mix in the throat. The area ratio is that of the nozzle to the throat.',
   },
+  'mechanical/Q-4204': {
+    figure: 'air-lift-pump', title: 'Air lift pump in a well',
+    labels: { H: 'H', S: 'S', D: 'D', Qa: 'Q_a', Qw: 'Q_w' },
+    caption: 'The mixture in the riser is lighter than the water around it, which pushes it up.',
+  },
+  'mechanical/Q-4205': {
+    figure: 'hydraulic-ram', title: 'Drive pipe, valves and tank',
+    labels: { H: 'H', h: 'h', L: 'L', D: 'D', Qw: 'Q_w', q: 'q' },
+    caption: 'Both heads count from the waste valve. The air vessel smooths the flow to the tank.',
+  },
   'mechanical/Q-4206': {
     figure: 'priming-line', title: 'Air in the suction pipe',
     labels: { Hs: 'H_s', D: 'D', V0: 'V_0', S: 'S', pa: 'p_a' },
@@ -8909,6 +9050,21 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'wet-well-levels', title: 'Switching levels',
     labels: { z0: 'z_0', zs2: 'z_s2', z1: 'z_1', z2: 'z_2', za: 'z_a', zf: 'z_f', A: 'A' },
     caption: 'Each pump has its own volume between start and stop. The second one starts above the first and stops before it.',
+  },
+  'mechanical/Q-5005': {
+    figure: 'storm-storage', title: 'Inflow, pumped flow and storage',
+    labels: { Qi: 'Q_p', Qo: 'Q_o', Vp: 'V_p', tp: 't_p' },
+    caption: 'Example with two pumps that start one after the other. The storage peaks where the inflow falls to the pumped flow.',
+  },
+  'mechanical/Q-5009': {
+    figure: 'trash-rack-intake', title: 'Trash rack from the side and from above',
+    labels: { H1: 'H_1', V1: 'V_1', dh: 'Δ h', beta: 'β', b: 'b', e: 'e' },
+    caption: 'The head loss is drawn larger than it is in most intakes.',
+  },
+  'mechanical/Q-5107': {
+    figure: 'pipe-filling', title: 'Water front in a rising pipeline',
+    labels: { z: 'z', L: 'L', D: 'D', Qa: 'Q_a', hv: 'h_v' },
+    caption: 'The valve behind the pump takes the head that the empty pipe does not need yet.',
   },
   'mechanical/Q-5201': {
     figure: 'heating-loop', title: 'Closed loop with expansion vessel',
@@ -8965,6 +9121,16 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { p: 'p', Q: 'Q', A: 'A', Fp: 'F_p', Fb: 'F_b', th: 'θ' },
     caption: 'The supports must take the force on the bend, and the mounts of the fan the force at the connector.',
   },
+  'mechanical/Q-6202': {
+    figure: 'axial-blade-triangles', title: 'Velocities before and behind the blades',
+    labels: { cm: 'c_m', cm2: 'c_m', b1: 'β_1h', b2: 'β_2h', cu: 'c_uh' },
+    caption: 'Drawn at the hub. The slanted arrows show the air as the moving blades meet it.',
+  },
+  'mechanical/Q-6203': {
+    figure: 'fan-blade', title: 'Blade between back plate and shroud',
+    labels: { r: 'r', b: 'b', t: 't', l: 'l', be: 'β', N: 'N', f: 'f' },
+    caption: 'Left: section through the axis with the bent blade in red. Right: blades that lean backward.',
+  },
   'mechanical/Q-6206': {
     figure: 'tunnel-jet-fans', title: 'Jet fans in a tunnel',
     labels: { L: 'L', vt: 'v_t', vj: 'v_j', pa: 'Δ p_a', At: 'A_t' },
@@ -8980,10 +9146,35 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { H: 'H', Q: 'Q', Qsg: 'Q_sg', Qr: 'Q_r' },
     caption: 'At the same head the machine surges at the flow on the red line. Left of the control line the recycle valve opens.',
   },
+  'mechanical/Q-7202': {
+    figure: 'recycle-loop', title: 'Recycle line with valve and cooler',
+    labels: { mn: 'm_n', mr: 'm_r', t1: 't_1', tr: 't_r', tm: 't_m', Qc: 'Q_c' },
+    caption: 'The machine moves the gas for the plant and the gas that goes back.',
+  },
+  'mechanical/Q-7205': {
+    figure: 'compressor-plenum', title: 'Compressor, duct, plenum and throttle',
+    labels: { u: 'u', A: 'A', L: 'L', V: 'V', a: 'a' },
+    caption: 'The gas in the duct is the mass and the gas in the plenum is the spring of the oscillation.',
+  },
+  'mechanical/Q-7303': {
+    figure: 'vaneless-diffuser', title: 'Spiral path in the diffuser',
+    labels: { M2: 'M_2', a2: 'α_2', M3: 'M_3', a3: 'α_3', p2: 'p_2', p3: 'p_3', R: 'R' },
+    caption: 'The angles are measured against the circumference. R is the outlet radius over the inlet radius.',
+  },
+  'mechanical/Q-7304': {
+    figure: 'axial-stage', title: 'Rotor and stator blades',
+    labels: { ca: 'c_a', u: 'u', b1: 'β_1', b2: 'β_2', a1: 'α_1', a2: 'α_2' },
+    caption: 'Angles count from the axis. β belongs to the velocity seen from the rotor, α to that seen from the casing.',
+  },
   'mechanical/Q-8002': {
     figure: 'indicator-diagram', title: 'Pressure in the cylinder',
     labels: { p1: 'p_1', p2: 'p_2', Vh: 'V_h', c: 'c', Q1: 'Q_1', Pi: 'P_i' },
     caption: 'The gas left in the clearance expands first, so new gas enters only over a part of the stroke. The area of the loop is the work.',
+  },
+  'mechanical/Q-8005': {
+    figure: 'valve-events', title: 'Pressure and volume over one turn',
+    labels: { pb: 'p_b', pa: 'p_a', v2: 'v_2', v4: 'v_4', W: 'W', Vh: 'V_h', e: 'ε' },
+    caption: 'The dots mark where the valves open. The area inside the lines is the indicated work.',
   },
   'mechanical/Q-8006': {
     figure: 'compressor-rod', title: 'Forces on the piston rod',
@@ -9005,10 +9196,25 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { Q1: 'Q_1', t1: 't_1', p1: 'p_1', p2: 'p_2', t2: 't_2', N: 'N', Vg: 'V_g' },
     caption: 'Nothing is compressed on the way. The gas on the discharge side flows back into each pocket and compresses it at once.',
   },
+  'mechanical/Q-8105': {
+    figure: 'vane-compressor', title: 'Rotor, vanes and cells',
+    labels: { D: 'D', d: 'd', Vc: 'V_c', ex: 'e_x', to: 'θ_o' },
+    caption: 'The dark cell has its largest volume. The outlet angle counts from the line of contact at the top.',
+  },
+  'mechanical/Q-8304': {
+    figure: 'roots-with-backing', title: 'Roots pump and backing pump',
+    labels: { pa: 'p_a', Seff: 'S_eff', Sth: 'S_th', pv: 'p_v', Sv: 'S_v' },
+    caption: 'The same gas flow passes both pumps, so the pumping speed falls as the pressure rises.',
+  },
   'mechanical/Q-8305': {
     figure: 'outgassing-decay', title: 'Outgassing over the time',
     labels: { qs: 'q_s', t: 't' },
     caption: 'Metal gives off less and less gas. Seals fall more slowly and decide the end pressure.',
+  },
+  'mechanical/Q-8404': {
+    figure: 'air-ejector', title: 'Nozzle, mixing tube and diffuser',
+    labels: { Q1: 'Q_1', Q2: 'Q_2', d1: 'd_1', d3: 'd_3', p1: 'p_1', c3: 'c_3', pb: 'p_b' },
+    caption: 'Pressures count from the space the gas is drawn from.',
   },
   'mechanical/Q-9106': {
     figure: 'converter-motor', title: 'Torque of motor and fan',

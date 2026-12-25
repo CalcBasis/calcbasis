@@ -10,16 +10,17 @@ CALC_ID = "mechanical/G-3002"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC_F3 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, chapter F, section F3 (doubly symmetric "
-    "I-shaped members with compact webs and noncompact or slender flanges bent about their major axis)",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter F, section F3 (doubly "
+    "symmetric I-shaped members with compact webs and noncompact or slender flanges bent about their "
+    "major axis)",
     publisher="AISC",
     license_status="method_cited",
     note="Compression flange local buckling: M_n = M_p − (M_p − 0.7·F_y·S_x)·(λ − λ_pf)/(λ_rf − λ_pf) for "
-    "noncompact flanges and M_n = 0.9·E·k_c·S_x/λ² for slender flanges, with k_c = 4/√(h/t_w) between 0.35 and "
-    "0.76, λ_pf = 0.38·√(E/F_y), and λ_rf = 1.0·√(E/F_y) for rolled shapes or 0.95·√(k_c·E/(0.7·F_y)) for "
-    "built-up shapes. φ_b = 0.90, Ω_b = 1.67. Method cited; text not reproduced. "
-    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
-    "edition was not read.",
+    "noncompact flanges and M_n = 0.9·E·k_c·S_x/λ² for slender flanges, with k_c = 4/√(h/t_w) between "
+    "0.35 and 0.76, λ_pf = 0.38·√(E/F_y), and λ_rf = 1.0·√(E/F_y) for rolled shapes or "
+    "0.95·√(k_c·E/(0.7·F_y)) for built-up shapes. φ_b = 0.90, Ω_b = 1.67. Method cited; text not "
+    "reproduced. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January "
+    "2025) on 2026-12-25.",
 )
 
 
@@ -62,7 +63,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Flange local buckling of I-shaped beams (AISC 360 F3)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Flexural strength of a doubly symmetric I-shaped member with a compact web for the limit state of "
             "compression flange local buckling, by AISC 360 section F3. Noncompact flanges give a linear "

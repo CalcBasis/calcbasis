@@ -9,15 +9,14 @@ from calcbasis import Calculation, Output, Param, Source, register
 CALC_ID = "mechanical/G-3401"
 
 AISC_G2 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, chapter G, section G2.1 "
-    "(shear strength of webs without tension field action)",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter G, section G2.1 (shear "
+    "strength of webs without tension field action)",
     publisher="AISC",
     license_status="method_cited",
-    note="V_n = 0.6·F_y·A_w·C_v1. Webs of rolled I shapes with h/t_w ≤ 2.24·√(E/F_y): C_v1 = 1.0 with φ_v = 1.00 "
-    "and Ω_v = 1.50. Other webs: C_v1 from h/t_w and the plate buckling coefficient k_v, with φ_v = 0.90 and "
-    "Ω_v = 1.67. Method cited; text not reproduced. "
-    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
-    "edition was not read.",
+    note="V_n = 0.6·F_y·A_w·C_v1. Webs of rolled I shapes with h/t_w ≤ 2.24·√(E/F_y): C_v1 = 1.0 with φ_v = "
+    "1.00 and Ω_v = 1.50. Other webs: C_v1 from h/t_w and the plate buckling coefficient k_v, with φ_v "
+    "= 0.90 and Ω_v = 1.67. Method cited; text not reproduced. Checked against the text of ANSI/AISC "
+    "360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.",
 )
 
 
@@ -58,7 +57,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Shear strength of I-shape webs (AISC 360 G2.1)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Shear strength of the web of an I-shaped member or channel by AISC 360 section G2.1, without "
             "tension field action: V_n = 0.6·F_y·A_w·C_v1 with A_w = d·t_w. For rolled I shapes with "

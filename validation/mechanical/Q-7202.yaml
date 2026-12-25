@@ -1,0 +1,148 @@
+calculation: mechanical/Q-7202
+cases:
+- id: Q-7202-V1
+  title: Half load
+  kind: hand_calculation
+  source: Volumes of both streams at the suction add up to 11,000 m³/h.
+  inputs:
+    surge_flow: 10000 m**3/h
+    net_mass_flow: 50000 kg/hour
+    suction_pressure: 1000 kPa
+    suction_temperature: 20 degC
+    recycle_temperature: 40 degC
+    molar_mass: 18 g/mol
+    compressibility: 0.97
+    work: 120 kJ/kg
+  expect:
+    no_warnings: true
+    results:
+      control_flow:
+        value: 11000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      recycle_mass_flow:
+        value: 31591.6956
+        unit: kg/hour
+        rel_tol: 1.0e-06
+      recycle_share:
+        value: 0.387192537
+        unit: '1'
+        rel_tol: 1.0e-06
+      suction_mass_flow:
+        value: 81591.6956
+        unit: kg/hour
+        rel_tol: 1.0e-06
+      mixed_temperature:
+        value: 27.7438507
+        unit: degC
+        rel_tol: 1.0e-06
+      net_flow:
+        value: 6567.39771
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      opening_flow:
+        value: 83747.0219
+        unit: kg/hour
+        rel_tol: 1.0e-06
+      lost_power:
+        value: 1053.05652
+        unit: kW
+        rel_tol: 1.0e-06
+      valve_flow:
+        value: 128288.189
+        unit: kg/hour
+        rel_tol: 1.0e-06
+- id: Q-7202-V2
+  title: Hot recycle with a small valve
+  kind: hand_calculation
+  source: Closed discharge, 90 °C.
+  inputs:
+    surge_flow: 10000 m**3/h
+    net_mass_flow: 0 kg/hour
+    suction_pressure: 1000 kPa
+    suction_temperature: 20 degC
+    recycle_temperature: 90 degC
+    molar_mass: 18 g/mol
+    compressibility: 0.97
+    control_margin: 0.2
+    valve_factor: 1
+  expect:
+    warnings:
+    - hot_recycle
+    - valve_too_small
+    results:
+      recycle_mass_flow:
+        value: 73749.959
+        unit: kg/hour
+        rel_tol: 1.0e-06
+      recycle_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mixed_temperature:
+        value: 90.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: Q-7202-V3
+  title: Full load
+  kind: hand_calculation
+  source: The plant takes 90 t/h.
+  inputs:
+    surge_flow: 10000 m**3/h
+    net_mass_flow: 90000 kg/hour
+    suction_pressure: 1000 kPa
+    suction_temperature: 20 degC
+    recycle_temperature: 40 degC
+    molar_mass: 18 g/mol
+    compressibility: 0.97
+  expect:
+    warnings:
+    - no_recycle
+    results:
+      recycle_mass_flow:
+        value: 0.0
+        unit: kg/hour
+        abs_tol: 1.0e-06
+      mixed_temperature:
+        value: 20.0
+        unit: degC
+        rel_tol: 1.0e-06
+      net_flow:
+        value: 11821.3159
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: Q-7202-B1
+  title: Just at the opening
+  kind: boundary
+  source: The net flow is that of the control line.
+  inputs:
+    surge_flow: 10000 m**3/h
+    net_mass_flow: 83747.02194575549 kg/hour
+    suction_pressure: 1000 kPa
+    suction_temperature: 20 degC
+    recycle_temperature: 40 degC
+    molar_mass: 18 g/mol
+    compressibility: 0.97
+  expect:
+    results:
+      recycle_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      net_flow:
+        value: 11000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: Q-7202-R1
+  title: No suction pressure
+  kind: reject
+  source: 0 kPa.
+  inputs:
+    surge_flow: 10000 m**3/h
+    net_mass_flow: 50000 kg/hour
+    suction_pressure: 0 kPa
+    suction_temperature: 20 degC
+    recycle_temperature: 40 degC
+    molar_mass: 18 g/mol
+    compressibility: 0.97
+  expect_error: out_of_scope

@@ -1,0 +1,267 @@
+calculation: mechanical/Q-7301
+cases:
+- id: Q-7301-V1
+  title: Backswept air wheel
+  kind: hand_calculation
+  source: Energy and entropy balance from inlet to outlet.
+  inputs:
+    mass_flow: 18000 kg/hour
+    diameter: 400 mm
+    speed: 15000 rpm
+    blade_angle: 50 deg
+    slip_factor: 0.88
+    flow_ratio: 0.28
+    inlet_pressure: 100 kPa
+    inlet_temperature: 20 degC
+    heat_capacity_ratio: 1.4
+    molar_mass: 28.9647 g/mol
+    efficiency: 0.88
+    inlet_velocity: 120 m/s
+    blockage: 0.95
+  expect:
+    no_warnings: true
+    results:
+      tip_speed:
+        value: 314.159265
+        unit: m/s
+        rel_tol: 1.0e-06
+      swirl_velocity:
+        value: 202.649095
+        unit: m/s
+        rel_tol: 1.0e-06
+      work:
+        value: 63.6640908
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      power:
+        value: 318.320454
+        unit: kW
+        rel_tol: 1.0e-06
+      outlet_total_temperature:
+        value: 83.3667373
+        unit: degC
+        rel_tol: 1.0e-06
+      total_pressure_ratio:
+        value: 1.83947632
+        unit: '1'
+        rel_tol: 1.0e-06
+      static_pressure:
+        value: 143.695631
+        unit: kPa
+        rel_tol: 1.0e-06
+      outlet_mach:
+        value: 0.604595022
+        unit: '1'
+        rel_tol: 1.0e-06
+      machine_mach:
+        value: 0.915289184
+        unit: '1'
+        rel_tol: 1.0e-06
+      reaction:
+        value: 0.729797245
+        unit: '1'
+        rel_tol: 1.0e-06
+      outlet_width:
+        value: 31.6000013
+        unit: mm
+        rel_tol: 1.0e-06
+      flow_angle:
+        value: 23.4643854
+        unit: deg
+        rel_tol: 1.0e-06
+- id: Q-7301-V2
+  title: Radial wheel for a heavy gas
+  kind: hand_calculation
+  source: The gas leaves faster than sound.
+  inputs:
+    mass_flow: 18000 kg/hour
+    diameter: 400 mm
+    speed: 19000 rpm
+    blade_angle: 90 deg
+    slip_factor: 0.88
+    flow_ratio: 0.25
+    inlet_pressure: 100 kPa
+    inlet_temperature: 20 degC
+    heat_capacity_ratio: 1.28
+    molar_mass: 44.01 g/mol
+    efficiency: 0.88
+  expect:
+    warnings:
+    - supersonic
+    results:
+      tip_speed:
+        value: 397.935069
+        unit: m/s
+        rel_tol: 1.0e-06
+      swirl_velocity:
+        value: 350.182861
+        unit: m/s
+        rel_tol: 1.0e-06
+      work:
+        value: 139.350041
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      power:
+        value: 696.750206
+        unit: kW
+        rel_tol: 1.0e-06
+      outlet_total_temperature:
+        value: 181.351255
+        unit: degC
+        rel_tol: 1.0e-06
+      total_pressure_ratio:
+        value: 6.08379674
+        unit: '1'
+        rel_tol: 1.0e-06
+      static_pressure:
+        value: 261.270518
+        unit: kPa
+        rel_tol: 1.0e-06
+      outlet_mach:
+        value: 1.20443927
+        unit: '1'
+        rel_tol: 1.0e-06
+      machine_mach:
+        value: 1.49458587
+        unit: '1'
+        rel_tol: 1.0e-06
+      reaction:
+        value: 0.524488636
+        unit: '1'
+        rel_tol: 1.0e-06
+      outlet_width:
+        value: 10.9253592
+        unit: mm
+        rel_tol: 1.0e-06
+      flow_angle:
+        value: 15.8593663
+        unit: deg
+        rel_tol: 1.0e-06
+- id: Q-7301-V3
+  title: Too much gas for the wheel
+  kind: hand_calculation
+  source: The outlet becomes wider than 80 mm.
+  inputs:
+    mass_flow: 80000 kg/hour
+    diameter: 400 mm
+    speed: 15000 rpm
+    blade_angle: 50 deg
+    slip_factor: 0.88
+    flow_ratio: 0.28
+    inlet_pressure: 100 kPa
+    inlet_temperature: 20 degC
+    heat_capacity_ratio: 1.4
+    molar_mass: 28.9647 g/mol
+    efficiency: 0.88
+  expect:
+    warnings:
+    - wide_impeller
+    results:
+      tip_speed:
+        value: 314.159265
+        unit: m/s
+        rel_tol: 1.0e-06
+      swirl_velocity:
+        value: 202.649095
+        unit: m/s
+        rel_tol: 1.0e-06
+      work:
+        value: 63.6640908
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      power:
+        value: 1414.75757
+        unit: kW
+        rel_tol: 1.0e-06
+      outlet_total_temperature:
+        value: 83.3667373
+        unit: degC
+        rel_tol: 1.0e-06
+      total_pressure_ratio:
+        value: 1.83947632
+        unit: '1'
+        rel_tol: 1.0e-06
+      static_pressure:
+        value: 143.695631
+        unit: kPa
+        rel_tol: 1.0e-06
+      outlet_mach:
+        value: 0.604595022
+        unit: '1'
+        rel_tol: 1.0e-06
+      machine_mach:
+        value: 0.915289184
+        unit: '1'
+        rel_tol: 1.0e-06
+      reaction:
+        value: 0.616703664
+        unit: '1'
+        rel_tol: 1.0e-06
+      outlet_width:
+        value: 133.422228
+        unit: mm
+        rel_tol: 1.0e-06
+      flow_angle:
+        value: 23.4643854
+        unit: deg
+        rel_tol: 1.0e-06
+- id: Q-7301-B1
+  title: Radial blades without slip
+  kind: boundary
+  source: Work is the square of the tip speed.
+  inputs:
+    mass_flow: 18000 kg/hour
+    diameter: 400 mm
+    speed: 15000 rpm
+    blade_angle: 90 deg
+    slip_factor: 1
+    flow_ratio: 0.28
+    inlet_pressure: 100 kPa
+    inlet_temperature: 20 degC
+    heat_capacity_ratio: 1.4
+    molar_mass: 28.9647 g/mol
+    efficiency: 0.88
+  expect:
+    results:
+      work:
+        value: 98.696044
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      swirl_velocity:
+        value: 314.159265
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: Q-7301-R1
+  title: No work left
+  kind: reject
+  source: Flat blades with much flow.
+  inputs:
+    mass_flow: 18000 kg/hour
+    diameter: 400 mm
+    speed: 15000 rpm
+    blade_angle: 15 deg
+    slip_factor: 0.88
+    flow_ratio: 0.28
+    inlet_pressure: 100 kPa
+    inlet_temperature: 20 degC
+    heat_capacity_ratio: 1.4
+    molar_mass: 28.9647 g/mol
+    efficiency: 0.88
+  expect_error: out_of_scope
+- id: Q-7301-R2
+  title: Tip speed beyond reason
+  kind: reject
+  source: 150000 rpm.
+  inputs:
+    mass_flow: 18000 kg/hour
+    diameter: 400 mm
+    speed: 150000 rpm
+    blade_angle: 50 deg
+    slip_factor: 0.88
+    flow_ratio: 0.28
+    inlet_pressure: 100 kPa
+    inlet_temperature: 20 degC
+    heat_capacity_ratio: 1.4
+    molar_mass: 28.9647 g/mol
+    efficiency: 0.88
+  expect_error: out_of_scope

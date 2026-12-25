@@ -1,0 +1,191 @@
+calculation: mechanical/Q-5009
+cases:
+- id: Q-5009-V1
+  title: Rack of flat bars at 75°
+  kind: hand_calculation
+  source: Open share multiplied up; clogging by root search.
+  inputs:
+    flow: 1800 m**3/h
+    channel_width: 1.2 m
+    water_depth: 0.8 m
+    bar_thickness: 10 mm
+    bar_spacing: 30 mm
+    rack_angle: 75 deg
+    clogging: 0.3
+    allowed_loss: 100 mm
+  expect:
+    no_warnings: true
+    results:
+      head_loss:
+        value: 30.3019141
+        unit: mm
+        rel_tol: 1.0e-06
+      clean_loss:
+        value: 6.13226854
+        unit: mm
+        rel_tol: 1.0e-06
+      loss_coefficient:
+        value: 2.19090321
+        unit: '1'
+        rel_tol: 1.0e-06
+      blocked_share:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_blocked:
+        value: 0.475
+        unit: '1'
+        rel_tol: 1.0e-06
+      approach_velocity:
+        value: 0.520833333
+        unit: m/s
+        rel_tol: 1.0e-06
+      gap_velocity:
+        value: 0.992063492
+        unit: m/s
+        rel_tol: 1.0e-06
+      allowed_clogging:
+        value: 0.541520459
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-5009-V2
+  title: Profiled bars with spacers
+  kind: hand_calculation
+  source: Shape 1.70, upright rack.
+  inputs:
+    flow: 1800 m**3/h
+    channel_width: 1.2 m
+    water_depth: 0.8 m
+    bar_thickness: 10 mm
+    bar_spacing: 30 mm
+    rack_angle: 90 deg
+    bar_shape: hydrodynamic
+    spacer_share: 0.08
+  expect:
+    no_warnings: true
+    results:
+      head_loss:
+        value: 6.53605891
+        unit: mm
+        rel_tol: 1.0e-06
+      clean_loss:
+        value: 6.53605891
+        unit: mm
+        rel_tol: 1.0e-06
+      loss_coefficient:
+        value: 0.472573197
+        unit: '1'
+        rel_tol: 1.0e-06
+      blocked_share:
+        value: 0.31
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_blocked:
+        value: 0.31
+        unit: '1'
+        rel_tol: 1.0e-06
+      approach_velocity:
+        value: 0.520833333
+        unit: m/s
+        rel_tol: 1.0e-06
+      gap_velocity:
+        value: 0.754830918
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: Q-5009-V3
+  title: Dirty rack
+  kind: hand_calculation
+  source: 60 % clogged against 50 mm.
+  inputs:
+    flow: 1800 m**3/h
+    channel_width: 1.2 m
+    water_depth: 0.8 m
+    bar_thickness: 10 mm
+    bar_spacing: 30 mm
+    rack_angle: 75 deg
+    clogging: 0.6
+    allowed_loss: 50 mm
+  expect:
+    warnings:
+    - outside_tests
+    - too_much_loss
+    results:
+      head_loss:
+        value: 137.967892
+        unit: mm
+        rel_tol: 1.0e-06
+      clean_loss:
+        value: 6.13226854
+        unit: mm
+        rel_tol: 1.0e-06
+      loss_coefficient:
+        value: 9.97541925
+        unit: '1'
+        rel_tol: 1.0e-06
+      blocked_share:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_blocked:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      approach_velocity:
+        value: 0.520833333
+        unit: m/s
+        rel_tol: 1.0e-06
+      gap_velocity:
+        value: 1.73611111
+        unit: m/s
+        rel_tol: 1.0e-06
+      allowed_clogging:
+        value: 0.404041103
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-5009-B1
+  title: Bars as wide as the gaps
+  kind: boundary
+  source: 'Upright rack: the coefficient is the shape factor.'
+  inputs:
+    flow: 1800 m**3/h
+    channel_width: 1.2 m
+    water_depth: 0.8 m
+    bar_thickness: 30 mm
+    bar_spacing: 30 mm
+    rack_angle: 90 deg
+  expect:
+    no_warnings: true
+    results:
+      loss_coefficient:
+        value: 2.89
+        unit: '1'
+        rel_tol: 1.0e-06
+      blocked_share:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-5009-R1
+  title: Bars without gaps
+  kind: reject
+  source: 1 mm gaps between bars of 10 mm.
+  inputs:
+    flow: 1800 m**3/h
+    channel_width: 1.2 m
+    water_depth: 0.8 m
+    bar_thickness: 10 mm
+    bar_spacing: 1 mm
+    rack_angle: 75 deg
+  expect_error: out_of_scope
+- id: Q-5009-R2
+  title: Channel dammed up
+  kind: reject
+  source: 20 000 m³/h.
+  inputs:
+    flow: 20000 m**3/h
+    channel_width: 1.2 m
+    water_depth: 0.8 m
+    bar_thickness: 10 mm
+    bar_spacing: 30 mm
+    rack_angle: 75 deg
+    clogging: 0.5
+  expect_error: out_of_scope

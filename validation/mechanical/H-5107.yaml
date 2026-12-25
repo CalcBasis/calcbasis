@@ -1,0 +1,127 @@
+calculation: mechanical/H-5107
+cases:
+- id: H-5107-V1
+  title: Vessel with ellipsoidal heads
+  kind: cross_check
+  source: Volume and area of the heads by numerical integration.
+  inputs:
+    diameter: 2000 mm
+    length: 5000 mm
+    head: ellipsoidal
+    insulation_thickness: 100 mm
+    insulation_density: 100 kg/m**3
+    cladding_thickness: 0.8 mm
+    cladding_density: 2700 kg/m**3
+    waste: 0.15
+  expect:
+    no_warnings: true
+    results:
+      insulation_volume:
+        value: 4.24533887
+        unit: m**3
+        rel_tol: 1.0e-06
+      cladding_area:
+        value: 45.4388805
+        unit: m**2
+        rel_tol: 1.0e-06
+      order_volume:
+        value: 4.8821397
+        unit: m**3
+        rel_tol: 1.0e-06
+      order_area:
+        value: 52.2547126
+        unit: m**2
+        rel_tol: 1.0e-06
+      insulation_mass:
+        value: 424.533887
+        unit: kg
+        rel_tol: 1.0e-06
+      cladding_mass:
+        value: 98.147982
+        unit: kg
+        rel_tol: 1.0e-06
+      added_mass:
+        value: 522.681869
+        unit: kg
+        rel_tol: 1.0e-06
+      surface_covered:
+        value: 40.0878092
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: H-5107-V2
+  title: Pipe
+  kind: hand_calculation
+  source: V = π/4·(0.2143² − 0.1143²)·10, A = π·0.2143·10.
+  inputs:
+    diameter: 114.3 mm
+    length: 10000 mm
+    head: none
+    insulation_thickness: 50 mm
+  expect:
+    no_warnings: true
+    results:
+      insulation_volume:
+        value: 0.258081836
+        unit: m**3
+        rel_tol: 1.0e-06
+      cladding_area:
+        value: 6.73243306
+        unit: m**2
+        rel_tol: 1.0e-06
+      surface_covered:
+        value: 3.5908404
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: H-5107-V3
+  title: Hemispherical and flat heads
+  kind: hand_calculation
+  source: 'Hollow sphere: V = 4/3·π·(1.1³ − 1³), A = 4·π·1.1².'
+  inputs:
+    diameter: 2000 mm
+    length: 5000 mm
+    head: hemispherical
+    insulation_thickness: 100 mm
+  expect:
+    no_warnings: true
+    results:
+      insulation_volume:
+        value: 4.68516184
+        unit: m**3
+        rel_tol: 1.0e-06
+      cladding_area:
+        value: 49.7628276
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: H-5107-B1
+  title: Flat heads
+  kind: boundary
+  source: The whole is a cylinder of 2.2 m × 5.2 m less one of 2 m × 5 m.
+  inputs:
+    diameter: 2000 mm
+    length: 5000 mm
+    head: flat
+    insulation_thickness: 100 mm
+  expect:
+    results:
+      insulation_volume:
+        value: 4.05893771
+        unit: m**3
+        rel_tol: 1.0e-06
+      cladding_area:
+        value: 43.5424742
+        unit: m**2
+        rel_tol: 1.0e-06
+      surface_covered:
+        value: 37.6991118
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: H-5107-R1
+  title: Negative length
+  kind: reject
+  source: The length has to be positive.
+  inputs:
+    diameter: 2000 mm
+    length: -1 mm
+    head: ellipsoidal
+    insulation_thickness: 100 mm
+  expect_error: out_of_scope

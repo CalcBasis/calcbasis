@@ -8,18 +8,18 @@ CALC_ID = "mechanical/G-4004"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC_H4 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, chapter H, section H4, with sections "
-    "D2(b) and F13.1",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter H, section H4, with "
+    "sections D2(b) and F13.1",
     publisher="AISC",
     license_status="method_cited",
     section="H4, equation H4-1; D2(b); F13.1, equation F13-1",
-    note="At bolt holes in a flange in tension under axial force and major-axis flexure, P_r/P_c + M_rx/M_cx ≤ 1.0, "
-    "each flange checked separately; P_r positive in tension, M_rx positive for tension in the flange checked. "
-    "P_c = φ_t·F_u·A_e (φ_t = 0.75) or F_u·A_e/Ω_t (Ω_t = 2.00), tensile rupture of the net section by D2(b). "
-    "M_cx from F13.1: if F_u·A_fn < Y_t·F_y·A_fg, M_n = F_u·A_fn/A_fg·S_x, otherwise the plastic moment M_p "
-    "without holes; Y_t = 1.0 for F_y/F_u ≤ 0.8, else 1.1; φ_b = 0.90, Ω_b = 1.67. Method cited; text not "
-    "reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the "
-    "2022 edition was not read.",
+    note="At bolt holes in a flange in tension under axial force and major-axis flexure, P_r/P_c + M_rx/M_cx "
+    "≤ 1.0, each flange checked separately; P_r positive in tension, M_rx positive for tension in the "
+    "flange checked. P_c = φ_t·F_u·A_e (φ_t = 0.75) or F_u·A_e/Ω_t (Ω_t = 2.00), tensile rupture of the "
+    "net section by D2(b). M_cx from F13.1: if F_u·A_fn < Y_t·F_y·A_fg, M_n = F_u·A_fn/A_fg·S_x, "
+    "otherwise the plastic moment M_p without holes; Y_t = 1.0 for F_y/F_u ≤ 0.8, else 1.1; φ_b = 0.90, "
+    "Ω_b = 1.67. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-22 "
+    "(August 1, 2022, as revised in January 2025) on 2026-12-25.",
 )
 
 
@@ -71,7 +71,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Rupture of flanges with holes under axial force and bending (AISC 360 H4)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Checks tensile rupture of a flange at bolt holes under combined axial force and major-axis bending "
             "by AISC 360 section H4: P_r/P_c + M_rx/M_cx ≤ 1.0. P_c is the net-section rupture strength of D2(b) "
@@ -161,7 +161,8 @@ register(
         limitations=(
             "Only the rupture limit state at the holes; the member still needs the checks of section H1.",
             "Minor-axis bending is not part of H4.",
-            "AISC 360-22 was not read; check the edition your project uses.",
+            "F13.1 covers standard and oversized bolt holes and slots parallel to the load; slots across the "
+            "load are outside it.",
         ),
         sources=(AISC_H4,),
         related=("mechanical/G-3012", "mechanical/G-4001"),

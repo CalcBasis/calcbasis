@@ -1,0 +1,184 @@
+calculation: mechanical/Q-4205
+cases:
+- id: Q-4205-V1
+  title: Steel drive pipe of 50 mm
+  kind: hand_calculation
+  source: Speeding up by quadrature, delivery wave by wave.
+  inputs:
+    drive_head: 3 m
+    delivery_head: 30 m
+    pipe_length: 12 m
+    pipe_diameter: 50 mm
+    steady_velocity: 2.5 m/s
+    closing_velocity: 1.5 m/s
+    delivery_loss: 2 m
+    other_time: 0.1 s
+  expect:
+    no_warnings: true
+    results:
+      delivered_flow:
+        value: 6.38492558
+        unit: L/min
+        rel_tol: 1.0e-06
+      daily_volume:
+        value: 9.19429283
+        unit: m**3
+        rel_tol: 1.0e-06
+      waste_flow:
+        value: 77.7280524
+        unit: L/min
+        rel_tol: 1.0e-06
+      supply_flow:
+        value: 84.112978
+        unit: L/min
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 0.759089231
+        unit: '1'
+        rel_tol: 1.0e-06
+      rankine_efficiency:
+        value: 0.739299756
+        unit: '1'
+        rel_tol: 1.0e-06
+      acceleration_efficiency:
+        value: 0.806655621
+        unit: '1'
+        rel_tol: 1.0e-06
+      acceleration_time:
+        value: 0.706813418
+        unit: s
+        rel_tol: 1.0e-06
+      delivery_time:
+        value: 0.0553846154
+        unit: s
+        rel_tol: 1.0e-06
+      beats:
+        value: 69.5895811
+        unit: 1/min
+        rel_tol: 1.0e-06
+      delivery_steps:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      joukowsky_velocity:
+        value: 0.218763731
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: Q-4205-V2
+  title: Plastic pipe
+  kind: hand_calculation
+  source: A slow pressure wave leaves one step only.
+  inputs:
+    drive_head: 3 m
+    delivery_head: 30 m
+    pipe_length: 12 m
+    pipe_diameter: 50 mm
+    steady_velocity: 2.5 m/s
+    closing_velocity: 1.5 m/s
+    wave_speed: 400 m/s
+  expect:
+    warnings:
+    - few_waves
+    results:
+      delivered_flow:
+        value: 7.7252617
+        unit: L/min
+        rel_tol: 1.0e-06
+      daily_volume:
+        value: 11.1243768
+        unit: m**3
+        rel_tol: 1.0e-06
+      waste_flow:
+        value: 87.3967153
+        unit: L/min
+        rel_tol: 1.0e-06
+      supply_flow:
+        value: 95.121977
+        unit: L/min
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 0.812142677
+        unit: '1'
+        rel_tol: 1.0e-06
+      rankine_efficiency:
+        value: 0.795537396
+        unit: '1'
+        rel_tol: 1.0e-06
+      acceleration_efficiency:
+        value: 0.806655621
+        unit: '1'
+        rel_tol: 1.0e-06
+      acceleration_time:
+        value: 0.706813418
+        unit: s
+        rel_tol: 1.0e-06
+      delivery_time:
+        value: 0.06
+        unit: s
+        rel_tol: 1.0e-06
+      beats:
+        value: 78.2458921
+        unit: 1/min
+        rel_tol: 1.0e-06
+      delivery_steps:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      joukowsky_velocity:
+        value: 0.661948875
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: Q-4205-B1
+  title: Closure at half the steady velocity
+  kind: boundary
+  source: Efficiency of the first phase is λ²/ln[1/(1 − λ²)], 0.25/ln(4/3).
+  inputs:
+    drive_head: 3 m
+    delivery_head: 30 m
+    pipe_length: 12 m
+    pipe_diameter: 50 mm
+    steady_velocity: 2.5 m/s
+    closing_velocity: 1.25 m/s
+  expect:
+    no_warnings: true
+    results:
+      acceleration_efficiency:
+        value: 0.869014874
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-4205-R1
+  title: Tank below the supply
+  kind: reject
+  source: 2 m.
+  inputs:
+    drive_head: 3 m
+    delivery_head: 2 m
+    pipe_length: 12 m
+    pipe_diameter: 50 mm
+    steady_velocity: 2.5 m/s
+    closing_velocity: 1.5 m/s
+  expect_error: out_of_scope
+- id: Q-4205-R2
+  title: Valve that never closes
+  kind: reject
+  source: Closing velocity above the steady one.
+  inputs:
+    drive_head: 3 m
+    delivery_head: 30 m
+    pipe_length: 12 m
+    pipe_diameter: 50 mm
+    steady_velocity: 2.5 m/s
+    closing_velocity: 2.6 m/s
+  expect_error: invalid_value
+- id: Q-4205-R3
+  title: Pressure wave too weak
+  kind: reject
+  source: 300 m of head.
+  inputs:
+    drive_head: 3 m
+    delivery_head: 300 m
+    pipe_length: 12 m
+    pipe_diameter: 50 mm
+    steady_velocity: 2.5 m/s
+    closing_velocity: 1.5 m/s
+  expect_error: out_of_scope

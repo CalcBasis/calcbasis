@@ -1,0 +1,167 @@
+calculation: mechanical/Q-7203
+cases:
+- id: Q-7203-V1
+  title: Station 8 of Botros, Grose and Hill
+  kind: published
+  source: 'Table 6: 117 kg·m², 6500 rpm, 244 kg/s, 52,625 J/kg, 288 ms: inertia number 14.7. Head and flow at the
+    trip are not in the table and are chosen here.'
+  inputs:
+    inertia: 117 kg*m**2
+    speed: 6500 rpm
+    mass_flow: 900000 kg/hour
+    head: 48 kJ/kg
+    efficiency: 0.8
+    surge_head: 52.625 kJ/kg
+    surge_mass_flow: 878400 kg/hour
+    valve_delay: 288 ms
+    path_length: 0 m
+    sound_speed: 420 m/s
+  expect:
+    warnings:
+    - surge
+    - short_recycle
+    results:
+      inertia_number:
+        value: 14.7
+        unit: '1'
+        rel_tol: 0.0035
+- id: Q-7203-V2
+  title: Short way to the valve
+  kind: hand_calculation
+  source: Coastdown integrated in time (scipy).
+  inputs:
+    inertia: 117 kg*m**2
+    speed: 6500 rpm
+    mass_flow: 900000 kg/hour
+    head: 48 kJ/kg
+    efficiency: 0.8
+    surge_head: 52.625 kJ/kg
+    surge_mass_flow: 878400 kg/hour
+    valve_delay: 50 ms
+    path_length: 15 m
+    sound_speed: 420 m/s
+  expect:
+    warnings:
+    - simulate
+    results:
+      time_to_surge:
+        value: 170.104774
+        unit: ms
+        rel_tol: 1.0e-06
+      response_time:
+        value: 85.7142857
+        unit: ms
+        rel_tol: 1.0e-06
+      time_reserve:
+        value: 84.390488
+        unit: ms
+        rel_tol: 1.0e-05
+      surge_speed_ratio:
+        value: 0.955046603
+        unit: '1'
+        rel_tol: 1.0e-06
+      power:
+        value: 15000.0
+        unit: kW
+        rel_tol: 1.0e-06
+      needed_inertia:
+        value: 58.9552616
+        unit: kg*m**2
+        rel_tol: 1.0e-06
+      longest_path:
+        value: 50.444005
+        unit: m
+        rel_tol: 1.0e-05
+      inertia_number:
+        value: 49.2532242
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-7203-V3
+  title: Heavy motor on the shaft
+  kind: hand_calculation
+  source: 1500 kg·m² keep the machine turning.
+  inputs:
+    inertia: 1500 kg*m**2
+    speed: 6500 rpm
+    mass_flow: 900000 kg/hour
+    head: 48 kJ/kg
+    efficiency: 0.8
+    surge_head: 52.625 kJ/kg
+    surge_mass_flow: 878400 kg/hour
+    valve_delay: 50 ms
+    path_length: 15 m
+    sound_speed: 420 m/s
+  expect:
+    no_warnings: true
+    results:
+      time_to_surge:
+        value: 2180.83043
+        unit: ms
+        rel_tol: 1.0e-06
+      inertia_number:
+        value: 631.451592
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-7203-B1
+  title: Relief just in time
+  kind: boundary
+  source: The delay equals the time to surge.
+  inputs:
+    inertia: 117 kg*m**2
+    speed: 6500 rpm
+    mass_flow: 900000 kg/hour
+    head: 48 kJ/kg
+    efficiency: 0.8
+    surge_head: 52.625 kJ/kg
+    surge_mass_flow: 878400 kg/hour
+    valve_delay: 170.1047737302551 ms
+    path_length: 0 m
+    sound_speed: 420 m/s
+  expect:
+    warnings:
+    - short_recycle
+    results:
+      time_reserve:
+        value: 0.0
+        unit: ms
+        abs_tol: 1.0e-08
+      needed_inertia:
+        value: 117.0
+        unit: kg*m**2
+        rel_tol: 1.0e-06
+      longest_path:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-08
+- id: Q-7203-R1
+  title: Already in surge
+  kind: reject
+  source: Head at the trip equals the surge head.
+  inputs:
+    inertia: 117 kg*m**2
+    speed: 6500 rpm
+    mass_flow: 900000 kg/hour
+    head: 52.625 kJ/kg
+    efficiency: 0.8
+    surge_head: 52.625 kJ/kg
+    surge_mass_flow: 878400 kg/hour
+    valve_delay: 288 ms
+    path_length: 0 m
+    sound_speed: 420 m/s
+  expect_error: out_of_scope
+- id: Q-7203-R2
+  title: No delay at all
+  kind: reject
+  source: Both the delay and the way are zero.
+  inputs:
+    inertia: 117 kg*m**2
+    speed: 6500 rpm
+    mass_flow: 900000 kg/hour
+    head: 48 kJ/kg
+    efficiency: 0.8
+    surge_head: 52.625 kJ/kg
+    surge_mass_flow: 878400 kg/hour
+    valve_delay: 0 ms
+    path_length: 0 m
+    sound_speed: 420 m/s
+  expect_error: invalid_value

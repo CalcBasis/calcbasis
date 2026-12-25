@@ -42,7 +42,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="API 650 column of a supported cone roof",
-        version="1.0.0",
+        version="1.1.0",
         summary="Buckling strength and slenderness limit of a column that carries the roof of a storage tank, with the area that spreads its load on the ground.",
         keywords=(
             "tank roof column design",

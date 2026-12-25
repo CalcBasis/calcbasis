@@ -7,15 +7,15 @@ from calcbasis import Calculation, Output, Param, Source, register
 CALC_ID = "mechanical/G-1006"
 
 AISC_B3 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, section B3.1 and B3.2, with Commentary "
-    "section B3",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, section B3.1 and B3.2, with "
+    "Commentary section B3",
     publisher="AISC",
     license_status="method_cited",
     section="Equations B3-1 and B3-2; Commentary equations C-B3-3 to C-B3-5",
     note="LRFD: R_u ≤ φ·R_n; ASD: R_a ≤ R_n/Ω. The Commentary relates the two factors by equating the "
     "nominal strength needed under 1.2D + 1.6L (LRFD) and D + L (ASD) at L = 3D, which gives Ω = 1.5/φ. "
-    "Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, "
-    "2016) on 2026-12-19; the 2022 edition was not read.",
+    "Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, "
+    "as revised in January 2025) on 2026-12-25.",
 )
 
 
@@ -67,7 +67,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="LRFD and ASD available strength and the φ–Ω relation (AISC 360 B3)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Converts a nominal strength R_n into the LRFD design strength φ·R_n and the ASD allowable strength "
             "R_n/Ω by AISC 360 section B3, gives the safety factor Ω = 1.5/φ that the Commentary derives by "

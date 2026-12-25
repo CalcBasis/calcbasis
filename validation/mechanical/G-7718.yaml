@@ -45,7 +45,7 @@ cases:
         unit: kN
         rel_tol: 1.0e-05
       connection_force:
-        value: 3235.53
+        value: 2941.39
         unit: kN
         rel_tol: 1.0e-05
       chevron_beam_force:
@@ -126,7 +126,7 @@ cases:
         unit: kN
         rel_tol: 1.0e-05
       connection_force:
-        value: 2683.67
+        value: 2439.7
         unit: kN
         rel_tol: 1.0e-05
       chevron_beam_force:
@@ -207,7 +207,7 @@ cases:
         unit: kN
         rel_tol: 1.0e-05
       connection_force:
-        value: 2838.18
+        value: 2580.16
         unit: kN
         rel_tol: 1.0e-05
       chevron_beam_force:
@@ -288,7 +288,7 @@ cases:
         unit: kN
         rel_tol: 1.0e-05
       connection_force:
-        value: 3494.37
+        value: 3176.7
         unit: kN
         rel_tol: 1.0e-05
       chevron_beam_force:
@@ -340,3 +340,86 @@ cases:
     stiffness_factor: 1.5
     elastic_modulus: 29000 ksi
   expect_error: invalid_value
+- id: G-7718-V6
+  title: ASD and a large compression factor
+  kind: hand_calculation
+  source: P_c = C/1.5. β = 1.35 asks for a balanced number of tension and compression braces.
+  inputs:
+    required_strength: 250 kip
+    angle: 38 deg
+    story_height: 14 ft
+    design_drift: 2.4 in
+    yield_length_ratio: 0.65
+    core_yield_min: 38 ksi
+    core_yield_max: 46 ksi
+    hardening_factor: 1.38
+    compression_factor: 1.35
+    stiffness_factor: 1.35
+    elastic_modulus: 29000 ksi
+    core_area: 8 in^2
+    tested_strain: 3.5
+    design_method: ASD
+  expect:
+    warnings:
+    - force_distribution
+    results:
+      needed_core_area:
+        value: 4716.08
+        unit: mm^2
+        rel_tol: 1.0e-05
+      use:
+        value: 0.913743
+        unit: '1'
+        rel_tol: 1.0e-05
+      expected_strain:
+        value: 2.13252
+        unit: '1'
+        rel_tol: 1.0e-05
+      strain_ductility:
+        value: 16.2745
+        unit: '1'
+        rel_tol: 1.0e-05
+      adjusted_tension:
+        value: 2258.98
+        unit: kN
+        rel_tol: 1.0e-05
+      adjusted_compression:
+        value: 3049.63
+        unit: kN
+        rel_tol: 1.0e-05
+      connection_force:
+        value: 2033.09
+        unit: kN
+        rel_tol: 1.0e-05
+      chevron_beam_force:
+        value: 486.769
+        unit: kN
+        rel_tol: 1.0e-05
+      story_shear:
+        value: 4183.25
+        unit: kN
+        rel_tol: 1.0e-05
+      axial_stiffness:
+        value: 201.005
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      lateral_stiffness:
+        value: 124.816
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      design_strength:
+        value: 1217.03
+        unit: kN
+        rel_tol: 1.0e-05
+      design_strain:
+        value: 1.06626
+        unit: '1'
+        rel_tol: 1.0e-05
+      brace_deformation:
+        value: 96.0743
+        unit: mm
+        rel_tol: 1.0e-05
+      brace_length:
+        value: 6.93108
+        unit: m
+        rel_tol: 1.0e-05

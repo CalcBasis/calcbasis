@@ -1,0 +1,16 @@
+---
+/** Pressure over volume for one turn of a piston compressor with clearance. Slots: pb, pa (cylinder pressures), v2 (discharge valve opens), v4 (suction valve opens), W (work), Vh (swept volume), e (clearance). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 302" role="img" aria-label="Compression rises to the left, discharge runs along the top, the clearance gas expands, and suction runs along the bottom.">
+  <Defs />
+  <path d="M370.0 193.0 L370.0 193.0 362.1 191.7 354.3 190.3 346.4 188.7 338.6 187.1 330.7 185.3 322.9 183.5 315.0 181.4 307.2 179.3 299.3 176.9 291.5 174.3 283.6 171.6 275.8 168.5 267.9 165.2 260.1 161.6 252.2 157.6 244.4 153.1 236.5 148.2 228.7 142.7 220.8 136.5 213.0 129.5 205.1 121.6 197.3 112.4 189.4 101.9 181.6 89.6 L97.3 89.6 L97.3 89.6 99.2 101.9 101.1 112.4 103.0 121.6 104.9 129.5 106.9 136.5 108.8 142.7 110.7 148.2 112.6 153.1 114.5 157.6 116.5 161.6 118.4 165.2 120.3 168.5 122.2 171.6 124.1 174.3 126.0 176.9 128.0 179.3 129.9 181.4 131.8 183.5 133.7 185.3 135.6 187.1 137.6 188.7 139.5 190.3 141.4 191.7 143.3 193.0 Z" fill="#cfe3ee" stroke="#14232b" stroke-width="2" />
+  <path d="M70 30 V230 H410" fill="none" stroke="#14232b" stroke-width="2" /><g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M70 193.0 H410 M70 89.6 H97.3 M181.6 89.6 V230 M143.3 193.0 V230 M97.3 89.6 V230" /></g>
+  <circle cx="181.6" cy="89.6" r="4" fill="#b93a0a" /><circle cx="143.3" cy="193.0" r="4" fill="#b93a0a" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="300" y1="154" x2="272" y2="140" marker-end="url(#ah)" /></g><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="97.27272727272727" y1="276" x2="370.0" y2="276" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="70" y1="276" x2="97.27272727272727" y2="276" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M97.3 232 V282 M370.0 193.0 V282 M70 232 V282" /></g>
+  <g class="sym"><Sym s={l.pb} x={62} y={94} anchor="end" /><Sym s={l.pa} x={62} y={197} anchor="end" /><Sym s={l.v2} x={182} y={248} anchor="middle" /><Sym s={l.v4} x={149} y={248} anchor="middle" /><Sym s={l.W} x={212} y={164} anchor="middle" /><Sym s={l.Vh} x={234} y={294} anchor="middle" /><Sym s={l.e} x={84} y={294} anchor="middle" /></g>
+  <g class="note"><text x="140" y="76" text-anchor="middle">discharge</text><text x="240" y="186" text-anchor="middle">suction</text><text x="306" y="136" text-anchor="start">compression</text><text x="420" y="248" text-anchor="middle">volume</text><text x="70" y="22" text-anchor="middle">pressure</text></g>
+</svg>

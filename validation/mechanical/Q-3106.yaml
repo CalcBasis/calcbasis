@@ -1,0 +1,148 @@
+calculation: mechanical/Q-3106
+cases:
+- id: Q-3106-V1
+  title: Three stage pump that starts empty
+  kind: hand_calculation
+  source: Weight 2.57 kN against the momentum of the inflow.
+  inputs:
+    stages: 3
+    stage_head: 25 m
+    seal_diameter: 200 mm
+    eye_diameter: 180 mm
+    shaft_diameter: 50 mm
+    flow: 400 m**3/h
+    rotor_mass: 300 kg
+    start_flow: 600 m**3/h
+    bearing_capacity: 30 kN
+  expect:
+    warnings:
+    - upthrust_at_start
+    results:
+      hydraulic_thrust:
+        value: 21.6189018
+        unit: kN
+        rel_tol: 1.0e-06
+      rotor_weight:
+        value: 2.56796812
+        unit: kN
+        rel_tol: 1.0e-06
+      inflow_force:
+        value: 1.57400355
+        unit: kN
+        rel_tol: 1.0e-06
+      down_thrust:
+        value: 22.6128664
+        unit: kN
+        rel_tol: 1.0e-06
+      start_thrust:
+        value: -0.973539867
+        unit: kN
+        rel_tol: 1.0e-06
+      upthrust_flow:
+        value: 510.91888
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      bearing_use:
+        value: 0.753762213
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-3106-V2
+  title: Light rotor jumps up
+  kind: hand_calculation
+  source: 60 kg, half of it in the water, a tenth of the head at the start.
+  inputs:
+    stages: 3
+    stage_head: 25 m
+    seal_diameter: 200 mm
+    eye_diameter: 180 mm
+    shaft_diameter: 50 mm
+    flow: 400 m**3/h
+    rotor_mass: 60 kg
+    submerged_share: 0.5
+    start_head_share: 0.02
+    start_flow: 700 m**3/h
+    side_share: 0.8
+    bearing_capacity: 10 kN
+  expect:
+    warnings:
+    - upthrust_at_start
+    - bearing_overload
+    results:
+      start_thrust:
+        value: -3.92348713
+        unit: kN
+        rel_tol: 1.0e-06
+      down_thrust:
+        value: 16.2721142
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Q-3106-V3
+  title: Propeller like pump with little head
+  kind: hand_calculation
+  source: 2 m of head and much flow.
+  inputs:
+    stages: 3
+    stage_head: 0.5 m
+    seal_diameter: 200 mm
+    eye_diameter: 180 mm
+    shaft_diameter: 50 mm
+    flow: 800 m**3/h
+    rotor_mass: 20 kg
+  expect:
+    warnings:
+    - upthrust_at_duty
+    results:
+      down_thrust:
+        value: -5.69243829
+        unit: kN
+        rel_tol: 1.0e-06
+- id: Q-3106-B1
+  title: Exactly at the flow of upthrust
+  kind: boundary
+  source: The bearing is free of load at the start.
+  inputs:
+    stages: 3
+    stage_head: 25 m
+    seal_diameter: 200 mm
+    eye_diameter: 180 mm
+    shaft_diameter: 50 mm
+    flow: 400 m**3/h
+    rotor_mass: 300 kg
+    start_flow: 510.918880066389 m**3/h
+  expect:
+    results:
+      start_thrust:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      upthrust_flow:
+        value: 510.91888
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: Q-3106-R1
+  title: Eye larger than the wear ring
+  kind: reject
+  source: 250 mm.
+  inputs:
+    stages: 3
+    stage_head: 25 m
+    seal_diameter: 200 mm
+    eye_diameter: 250 mm
+    shaft_diameter: 50 mm
+    flow: 400 m**3/h
+    rotor_mass: 300 kg
+  expect_error: invalid_value
+- id: Q-3106-R2
+  title: Rotor that floats
+  kind: reject
+  source: 900 kg/m³.
+  inputs:
+    stages: 3
+    stage_head: 25 m
+    seal_diameter: 200 mm
+    eye_diameter: 180 mm
+    shaft_diameter: 50 mm
+    flow: 400 m**3/h
+    rotor_mass: 300 kg
+    rotor_density: 900 kg/m**3
+  expect_error: out_of_scope

@@ -1,0 +1,192 @@
+calculation: mechanical/Q-7101
+cases:
+- id: Q-7101-V1
+  title: Natural gas
+  kind: cross_check
+  source: Path of the gas by integration of dw = Z·R·T·dp/p.
+  inputs:
+    suction_flow: 10000 m**3/h
+    polytropic_work: 100 kJ/kg
+    head_coefficient: 0.5
+    flow_coefficient: 0.08
+    largest_tip_speed: 300 m/s
+    suction_temperature: 25 degC
+    molar_mass: 18 g/mol
+    heat_capacity_ratio: 1.28
+    polytropic_efficiency: 0.8
+  expect:
+    no_warnings: true
+    results:
+      stages:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      speed:
+        value: 11917.197
+        unit: rpm
+        rel_tol: 1.0e-06
+      impeller_diameter:
+        value: 413.791562
+        unit: mm
+        rel_tol: 1.0e-06
+      tip_speed:
+        value: 258.19889
+        unit: m/s
+        rel_tol: 1.0e-06
+      mach_number:
+        value: 0.614966047
+        unit: '1'
+        rel_tol: 1.0e-06
+      last_flow_coefficient:
+        value: 0.0574964715
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_ratio:
+        value: 1.93933022
+        unit: '1'
+        rel_tol: 1.0e-06
+      discharge_temperature:
+        value: 84.1965497
+        unit: degC
+        rel_tol: 1.0e-06
+- id: Q-7101-V2
+  title: Heavy gas with fast tips
+  kind: cross_check
+  source: Propane, tips above the speed of sound.
+  inputs:
+    suction_flow: 10000 m**3/h
+    polytropic_work: 60 kJ/kg
+    head_coefficient: 0.5
+    flow_coefficient: 0.08
+    largest_tip_speed: 350 m/s
+    suction_temperature: 25 degC
+    molar_mass: 44.1 g/mol
+    heat_capacity_ratio: 1.13
+    polytropic_efficiency: 0.8
+    compressibility: 0.95
+  expect:
+    warnings:
+    - above_sound
+    results:
+      stages:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      speed:
+        value: 18519.4676
+        unit: rpm
+        rel_tol: 1.0e-06
+      impeller_diameter:
+        value: 357.242816
+        unit: mm
+        rel_tol: 1.0e-06
+      tip_speed:
+        value: 346.410162
+        unit: m/s
+        rel_tol: 1.0e-06
+      mach_number:
+        value: 1.41017949
+        unit: '1'
+        rel_tol: 1.0e-06
+      last_flow_coefficient:
+        value: 0.08
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_ratio:
+        value: 2.83352254
+        unit: '1'
+        rel_tol: 1.0e-06
+      discharge_temperature:
+        value: 73.1733636
+        unit: degC
+        rel_tol: 1.0e-06
+- id: Q-7101-V3
+  title: Air without cooling
+  kind: cross_check
+  source: 150 kJ/kg heat the air strongly.
+  inputs:
+    suction_flow: 50000 m**3/h
+    polytropic_work: 150 kJ/kg
+    head_coefficient: 0.5
+    flow_coefficient: 0.08
+    largest_tip_speed: 320 m/s
+    suction_temperature: 20 degC
+    molar_mass: 28.96 g/mol
+    heat_capacity_ratio: 1.4
+    polytropic_efficiency: 0.82
+  expect:
+    warnings:
+    - hot_discharge
+    results:
+      stages:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      speed:
+        value: 7223.66438
+        unit: rpm
+        rel_tol: 1.0e-06
+      impeller_diameter:
+        value: 836.072266
+        unit: mm
+        rel_tol: 1.0e-06
+      tip_speed:
+        value: 316.227766
+        unit: m/s
+        rel_tol: 1.0e-06
+      mach_number:
+        value: 0.921240917
+        unit: '1'
+        rel_tol: 1.0e-06
+      last_flow_coefficient:
+        value: 0.041855626
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_ratio:
+        value: 4.00008036
+        unit: '1'
+        rel_tol: 1.0e-06
+      discharge_temperature:
+        value: 202.042896
+        unit: degC
+        rel_tol: 1.0e-06
+- id: Q-7101-B1
+  title: Work that two stages just give
+  kind: boundary
+  source: 2 · 0.5 · 300² = 90 kJ/kg.
+  inputs:
+    suction_flow: 10000 m**3/h
+    polytropic_work: 90 kJ/kg
+    head_coefficient: 0.5
+    flow_coefficient: 0.08
+    largest_tip_speed: 300 m/s
+    suction_temperature: 25 degC
+    molar_mass: 18 g/mol
+    heat_capacity_ratio: 1.28
+    polytropic_efficiency: 0.8
+  expect:
+    no_warnings: true
+    results:
+      stages:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      tip_speed:
+        value: 300.0
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: Q-7101-R1
+  title: Hydrogen in one casing
+  kind: reject
+  source: 3000 kJ/kg.
+  inputs:
+    suction_flow: 10000 m**3/h
+    polytropic_work: 3000 kJ/kg
+    head_coefficient: 0.5
+    flow_coefficient: 0.08
+    largest_tip_speed: 300 m/s
+    suction_temperature: 25 degC
+    molar_mass: 18 g/mol
+    heat_capacity_ratio: 1.28
+    polytropic_efficiency: 0.8
+  expect_error: out_of_scope

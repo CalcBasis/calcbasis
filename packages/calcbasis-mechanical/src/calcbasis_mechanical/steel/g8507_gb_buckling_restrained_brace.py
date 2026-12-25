@@ -230,7 +230,7 @@ register(
         limitations=(
             "Only the clauses of appendix E.2 that have formulas; the general and detailing rules are not checked.",
             "M_u of the restraining unit is an input, from JGJ 138, GB 50010 or GB 50017 as the clause says.",
-            "The AISC 341 F4 provisions are not covered.",
+            "The AISC 341 F4 provisions are in mechanical/G-7718.",
         ),
         sources=(JGJ_99,),
         related=("mechanical/G-8505", "mechanical/G-8506"),
