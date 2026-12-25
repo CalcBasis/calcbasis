@@ -7443,6 +7443,90 @@ _PLANNED = (
         keywords=("pushover", "nonlinear static analysis", "plastic hinge", "capacity curve", "capacity spectrum", "target displacement", "N2 method", "concrete frame", "performance based design", "EN 1998-1", "推覆分析", "静力弹塑性分析", "能力谱法", "塑性铰", "目标位移", "性能化设计",),
         related=("mechanical/L-7114", "mechanical/R-9603", "mechanical/R-9605", "mechanical/R-9601", "mechanical/R-1414",),
     ),
+    PlannedCalculation(
+        id="mechanical/K-3010",
+        name="Crane box girder: distortion between diaphragms",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Stresses in a box girder that loses its shape when the crane rail stands over one web: warping stress along the girder, bending in the corners, and shear in the diaphragms."
+        ),
+        methods=("Statics of rigid bodies and elastic beams (own derivation)",),
+        keywords=("box girder distortion stress crane", "distortional warping stress eccentric rail", "beam on elastic foundation analogy box girder", "diaphragm spacing crane box girder", "cross section distortion torsion box", "箱形梁 畸变 应力", "横隔板 间距 畸变", "偏轨箱形梁 翘曲正应力", "弹性地基梁 比拟法 箱梁",),
+        related=("mechanical/K-3012", "mechanical/K-3101", "mechanical/K-3102", "mechanical/K-2309", "mechanical/K-2314",),
+    ),
+    PlannedCalculation(
+        id="mechanical/K-4014",
+        name="Boom with superlift mast and counterweight",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Forces in boom, boom ropes, superlift mast and back stay of a lattice boom crane, and the pull of the superlift counterweight that gives the wanted safety against tipping."
+        ),
+        methods=("Statics of rigid bodies and elastic beams (own derivation)",),
+        keywords=("superlift mast crane forces", "superlift counterweight calculation", "derrick mast crawler crane back stay", "heavy lift attachment boom force", "crane suspended counterweight", "超起装置 桅杆 受力", "超起配重 计算", "履带起重机 超起工况", "超起桅杆 变幅拉板 拉力",),
+        related=("mechanical/K-4013", "mechanical/K-4005", "mechanical/K-4010", "mechanical/K-7003", "mechanical/K-7008",),
+    ),
+    PlannedCalculation(
+        id="mechanical/K-6006",
+        name="Crane turntable: moments and stresses at the slewing ring",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Bending, shear and combined stress of the two main beams of a crane turntable in front of and behind the slewing ring, from the forces of boom, luffing gear, winches and counterweight."
+        ),
+        methods=("Statics of rigid bodies and elastic beams (own derivation)",),
+        keywords=("crane turntable frame strength", "slewing platform main beam crane", "superstructure frame of a mobile crane", "turntable bending at the slewing ring", "crane revolving deck stress", "转台 结构 强度", "起重机 转台 主梁", "回转平台 弯矩", "转台 回转支承 处 应力",),
+        related=("mechanical/K-6005", "mechanical/K-6002", "mechanical/K-8001", "mechanical/K-4001", "mechanical/K-6012",),
+    ),
+    PlannedCalculation(
+        id="mechanical/K-6101",
+        name="Portal of a harbour crane: crossed frames",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Moments and stresses in the two crossed frames that carry the slewing ring of a harbour portal crane, with the loads on the four corners, the pull in the ties and the tilt of the ring for all slewing angles."
+        ),
+        methods=("Statics of rigid bodies and elastic beams (own derivation)",),
+        keywords=("portal crane gantry frame strength", "harbour crane portal legs", "crossed frame portal of a level luffing crane", "portal crane corner load slewing angle", "tilt of the slewing ring portal", "门座起重机 门架 内力", "交叉门架 计算", "门座起重机 支腿 拉杆", "门架 刚度 回转支承 倾斜",),
+        related=("mechanical/K-6109", "mechanical/K-6001", "mechanical/K-3411", "mechanical/K-3305", "mechanical/K-3403",),
+    ),
+    PlannedCalculation(
+        id="mechanical/K-6107",
+        name="Quay crane portal: sway along the rail",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Moments and stresses in the portal frame of a ship-to-shore crane along the rail, with the loads on both legs, the sway stiffness and the period of the first sway."
+        ),
+        methods=("Statics of rigid bodies and elastic beams (own derivation)",),
+        keywords=("ship to shore crane portal frame", "quay crane sway stiffness gantry travel", "container crane portal beam moment", "sill beam portal frame crane", "natural period of a quay crane along the rail", "岸桥 门框 内力", "岸边集装箱起重机 大车方向 刚度", "门框 联系横梁 弯矩", "岸桥 自振周期",),
+        related=("mechanical/K-6105", "mechanical/K-6109", "mechanical/K-6110", "mechanical/K-3403", "mechanical/K-2505",),
+    ),
+    PlannedCalculation(
+        id="mechanical/K-6113",
+        name="Grab unloader or loading bridge: main girder",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Moments, stresses, stress ranges, leg loads and sinking of a girder on two legs with overhangs at both ends under a trolley that travels its whole length."
+        ),
+        methods=("Statics of rigid bodies and elastic beams (own derivation)",),
+        keywords=("grab ship unloader girder moment", "loading bridge main girder cantilever", "crane girder with two overhangs moving trolley", "stockyard bridge crane girder", "stress range of a cantilever crane girder", "桥式抓斗卸船机 主梁 内力", "装卸桥 主梁 悬臂 弯矩", "双悬臂 主梁 小车 移动载荷", "卸船机 前伸臂 挠度",),
+        related=("mechanical/K-6105", "mechanical/K-3403", "mechanical/K-2214", "mechanical/K-3012", "mechanical/K-2501",),
+    ),
+    PlannedCalculation(
+        id="mechanical/K-8007",
+        name="Slewing ring of a crane: raceway pressure of a four-point ball bearing",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Largest ball load and Hertz pressure in a slewing ring with one row of four-point balls under axial load, tilting moment and radial load, and the tilting moment that the raceway allows."
+        ),
+        methods=("Statics of rigid bodies and elastic beams (own derivation); Hertz contact",),
+        keywords=("slewing ring raceway contact pressure", "four point contact ball slewing bearing load", "slewing bearing limiting load curve", "static capacity slewing ring crane", "ball load distribution slewing bearing", "回转支承 滚道 接触应力", "四点接触球 回转支承 承载曲线", "回转支承 最大 滚球 载荷", "回转支承 静承载 能力 倾覆力矩",),
+        related=("mechanical/K-8001", "mechanical/K-8006", "mechanical/M-1403", "mechanical/M-1404", "mechanical/K-6006",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
