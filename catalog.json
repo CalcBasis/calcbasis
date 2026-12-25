@@ -991,10 +991,25 @@
       "name": "Electronics cooling",
       "name_zh": "电子设备散热",
       "description": "Heat sinks in still air and with a fan, the sink a semiconductor needs, liquid cold plates, ventilation and temperature of cabinets, and thermoelectric coolers."
+    },
+    "heat-pipes": {
+      "name": "Heat pipes",
+      "name_zh": "热管",
+      "description": "How much heat a heat pipe with a wick carries: capillary, sonic, entrainment and boiling limits, pore radius and permeability of screens, sintered powder, felt and grooves, and the temperature drop from end to end."
+    },
+    "temperature-measurement": {
+      "name": "Temperature measurement",
+      "name_zh": "温度测量误差",
+      "description": "Errors of thermocouples, resistance thermometers and thermowells: conduction along the stem and immersion, radiation in hot gas with and without a shield, recovery in fast gas, time constant and lag, and sensors on surfaces."
+    },
+    "windows-shading-gb": {
+      "name": "Windows and shading (GB)",
+      "name_zh": "门窗幕墙与遮阳（国标）",
+      "description": "Windows and curtain walls to the Chinese thermal design code GB 50176: heat transfer coefficient of glass, frame and edges, condensation on the inside, solar heat gain coefficient, and shading by overhangs and side fins."
     }
   },
   "counts": {
-    "available": 4213,
+    "available": 4228,
     "hosted": 633,
     "planned": 0
   },
@@ -659029,6 +659044,7 @@
         "辐射隔热",
         "multilayer reflective foil",
         "shield around a cold line",
+        "heat flow with several radiation shields",
         "遮热罩",
         "铝箔隔热",
         "多层反射屏",
@@ -670234,6 +670250,392 @@
       "featured_case": "H-7006-V1"
     },
     {
+      "id": "mechanical/H-7007",
+      "name": "Decrement factor and time lag of a wall or roof (GB 50176)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "How much a wall or roof damps the daily swing of the outdoor temperature and by how many hours it delays it, for any layers, with the swing and the highest temperature of its inner face.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "layers",
+          "description": "Layers from the room to the outside; for an air gap give its resistance.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "thickness",
+              "description": "Thickness of the layer.",
+              "kind": "quantity",
+              "required": false,
+              "symbol": "d_i",
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "mm"
+              },
+              "default": {
+                "value": 0.0,
+                "reason": "air gap, given by its resistance",
+                "unit": "mm"
+              },
+              "symbol_latex": "d_i"
+            },
+            {
+              "name": "conductivity",
+              "description": "Thermal conductivity of the layer.",
+              "kind": "quantity",
+              "required": false,
+              "symbol": "λ_i",
+              "unit": "W/(m*K)",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "W/(m*K)"
+              },
+              "default": {
+                "value": 0.0,
+                "reason": "air gap, given by its resistance",
+                "unit": "W/(m*K)"
+              },
+              "symbol_latex": "\\lambda_i"
+            },
+            {
+              "name": "density",
+              "description": "Density of the layer.",
+              "kind": "quantity",
+              "required": false,
+              "symbol": "ρ_i",
+              "unit": "kg/m**3",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "kg/m**3"
+              },
+              "default": {
+                "value": 0.0,
+                "reason": "air gap, given by its resistance",
+                "unit": "kg/m**3"
+              },
+              "symbol_latex": "\\rho_i"
+            },
+            {
+              "name": "specific_heat",
+              "description": "Specific heat of the layer.",
+              "kind": "quantity",
+              "required": false,
+              "symbol": "c_i",
+              "unit": "J/(kg*K)",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "J/(kg*K)"
+              },
+              "default": {
+                "value": 0.0,
+                "reason": "air gap, given by its resistance",
+                "unit": "J/(kg*K)"
+              },
+              "symbol_latex": "c_i"
+            },
+            {
+              "name": "resistance",
+              "description": "Resistance of an air gap or another layer without mass, in place of the rest.",
+              "kind": "quantity",
+              "required": false,
+              "symbol": "R_i",
+              "unit": "m**2*K/W",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "m**2*K/W"
+              },
+              "default": {
+                "value": 0.0,
+                "reason": "layer given by its material",
+                "unit": "m**2*K/W"
+              },
+              "symbol_latex": "R_i"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 12
+        },
+        {
+          "name": "inner_coefficient",
+          "description": "Surface coefficient inside.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α_i",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "default": {
+            "value": 8.7,
+            "reason": "GB 50176-2016 table B.4.1-1: walls, floors and flat ceilings",
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "\\alpha_i"
+        },
+        {
+          "name": "outer_coefficient",
+          "description": "Surface coefficient outside.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α_e",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "default": {
+            "value": 19.0,
+            "reason": "GB 50176-2016 table B.4.1-2: outer walls and roofs in summer",
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "\\alpha_e"
+        },
+        {
+          "name": "outdoor_amplitude",
+          "description": "Swing of the sol-air or air temperature outside, from mean to peak.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Θ_e",
+          "unit": "K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "K"
+          },
+          "symbol_latex": "\\Theta_e"
+        },
+        {
+          "name": "outdoor_mean",
+          "description": "Mean of the sol-air temperature over the day.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_m",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{m}"
+        },
+        {
+          "name": "indoor_temperature",
+          "description": "Indoor temperature, taken as constant.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_i",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 26.0,
+            "reason": "GB 50176-2016 clause 3.3.2: air conditioned rooms in summer",
+            "unit": "degC"
+          },
+          "symbol_latex": "t_i"
+        },
+        {
+          "name": "period",
+          "description": "Period of the swing.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "h"
+          },
+          "default": {
+            "value": 24.0,
+            "reason": "one day",
+            "unit": "h"
+          },
+          "symbol_latex": "P"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "decrement",
+          "description": "Decrement factor, outdoor swing over that of the inner face.",
+          "unit": "1",
+          "symbol": "ν",
+          "symbol_latex": "\\nu"
+        },
+        {
+          "name": "time_lag",
+          "description": "Delay of the peak of the inner face.",
+          "unit": "h",
+          "symbol": "ξ",
+          "symbol_latex": "\\xi"
+        },
+        {
+          "name": "transmittance",
+          "description": "Heat transfer coefficient K.",
+          "unit": "W/(m**2*K)",
+          "symbol": "K",
+          "symbol_latex": "K"
+        },
+        {
+          "name": "thermal_inertia",
+          "description": "Thermal inertia index D of all layers.",
+          "unit": "1",
+          "symbol": "D",
+          "symbol_latex": "D"
+        },
+        {
+          "name": "inner_amplitude",
+          "description": "Swing of the inner face.",
+          "unit": "K",
+          "symbol": "Θ_i",
+          "symbol_latex": "\\Theta_i"
+        },
+        {
+          "name": "inner_maximum",
+          "description": "Highest temperature of the inner face.",
+          "unit": "degC",
+          "symbol": "t_max",
+          "symbol_latex": "t_{max}"
+        },
+        {
+          "name": "heat_capacity",
+          "description": "Heat capacity per area.",
+          "unit": "J/(m**2*K)",
+          "symbol": "C",
+          "symbol_latex": "C"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "ν = Θ_e/Θ_i (3.4.12), ξ = ξ_i − ξ_e (3.4.13)",
+          "latex": "\\nu = \\frac{\\Theta_e}{\\Theta_i}, \\quad \\xi = \\xi_i - \\xi_e"
+        },
+        {
+          "text": "[θ, q] = Z·[θ, q] through each layer, Z_11 = Z_22 = cosh g, Z_12 = d_i·sinh g/(λ_i·g), Z_21 = λ_i·g·sinh g/d_i",
+          "latex": "Z_{11} = Z_{22} = \\cosh g, \\quad Z_{12} = \\frac{d_i \\sinh g}{\\lambda_i g}, \\quad Z_{21} = \\frac{\\lambda_i g \\sinh g}{d_i}"
+        },
+        {
+          "text": "g = d_i·(i·ω·ρ_i·c_i/λ_i)^0.5, ω = 2·π/P",
+          "latex": "g = d_i \\sqrt{\\frac{\\mathrm{i} \\omega \\rho_i c_i}{\\lambda_i}}, \\quad \\omega = \\frac{2 \\pi}{P}"
+        },
+        {
+          "text": "ν·e^(i·ω·ξ) = Z_11 + α_i·Z_12 + (Z_21 + α_i·Z_22)/α_e, Z = product of the layers",
+          "latex": "\\nu e^{\\mathrm{i} \\omega \\xi} = Z_{11} + \\alpha_i Z_{12} + \\frac{Z_{21} + \\alpha_i Z_{22}}{\\alpha_e}"
+        },
+        {
+          "text": "D = Σ R_i·S_i, S_i = (ω·λ_i·ρ_i·c_i)^0.5",
+          "latex": "D = \\sum R_i S_i, \\quad S_i = \\sqrt{\\omega \\lambda_i \\rho_i c_i}"
+        },
+        {
+          "text": "K = 1/(1/α_i + Σ R_i + 1/α_e)",
+          "latex": "K = \\frac{1}{1 / \\alpha_i + \\sum R_i + 1 / \\alpha_e}"
+        },
+        {
+          "text": "t_max = t_i + K/α_i·(t_m − t_i) + Θ_i",
+          "latex": "t_{max} = t_i + \\frac{K}{\\alpha_i} (t_m - t_i) + \\Theta_i"
+        }
+      ],
+      "assumptions": [
+        "Heat flows straight through even layers, and the outdoor temperature follows one sine wave over the day.",
+        "The indoor air stays at one temperature."
+      ],
+      "limitations": [
+        "The code asks for a program for periodic heat flow with hourly values; this is its exact solution for a sine wave, close to it when the hourly curve is near a sine. A west wall in the sun is not.",
+        "Thermal bridges and moving air in a ventilated gap are not included."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50176-2016 Code for thermal design of civil building (民用建筑热工设计规范)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the People's Republic of China",
+          "year": 2016,
+          "section": "Clauses 3.3.2, 3.4.12 and 3.4.13, tables B.4.1-1 and B.4.1-2",
+          "url": "https://zh.wikisource.org/wiki/GB_50176-2016_民用建筑热工设计规范",
+          "note": "Read for the decrement factor and the time lag, the surface coefficients and the indoor temperature."
+        },
+        {
+          "title": "Periodic heat flow through a layered wall",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived as the exact solution of the heat equation for a sine wave in each layer; the hours of delay beyond one period are counted by following the phase from slow to fast swings."
+        }
+      ],
+      "related": [
+        "mechanical/H-7001",
+        "mechanical/H-7005",
+        "mechanical/H-7006",
+        "mechanical/H-7101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/H-7007.yaml"
+      },
+      "name_zh": "围护结构衰减倍数与延迟时间（GB 50176）",
+      "keywords": [
+        "decrement factor",
+        "time lag of wall",
+        "thermal mass",
+        "periodic heat flow",
+        "thermal inertia summer",
+        "inner surface temperature amplitude",
+        "衰减倍数",
+        "延迟时间",
+        "围护结构隔热",
+        "周期传热",
+        "GB 50176 热惰性",
+        "内表面最高温度",
+        "thermal mass of a wall",
+        "periodic heat transfer through wall",
+        "衰减延迟",
+        "隔热设计内表面温度",
+        "围护结构周期传热",
+        "hours a wall delays the heat of the day",
+        "brick wall delay",
+        "屋顶晒热传到室内要几个小时",
+        "热量传到室内的时间"
+      ],
+      "group": "building-thermal-gb",
+      "slug": "h-7007-decrement-and-lag",
+      "guidance": "Use this to compare walls and roofs for summer: a large decrement factor and a delay of 8 to 12 hours keep the peak out of the working day. The sol-air temperature comes from mechanical/H-7006, the thermal inertia of one layer from mechanical/H-7005.",
+      "updated": "2026-12-25T11:33:55+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-7007-V1"
+    },
+    {
       "id": "mechanical/H-7101",
       "name": "Least thermal resistance of a wall or roof (GB 50176)",
       "version": "1.0.0",
@@ -670833,6 +671235,1697 @@
         }
       ],
       "featured_case": "H-7102-V1"
+    },
+    {
+      "id": "mechanical/H-7105",
+      "name": "Different insulation of south, north, east and west walls (GB 50176 non-balanced insulation)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Heat transfer coefficients of the north and the east and west walls that lose as much heat per area as the south wall in a sunny heating season, and the insulation this takes.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "given_wall",
+          "description": "Wall whose heat transfer coefficient is given.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "south",
+            "north",
+            "east_west"
+          ],
+          "default": {
+            "value": "south",
+            "reason": "the south wall as a start"
+          }
+        },
+        {
+          "name": "transmittance",
+          "description": "Heat transfer coefficient K of the given wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K_x",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "K_x"
+        },
+        {
+          "name": "indoor_temperature",
+          "description": "Indoor design temperature in winter.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_i",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 18.0,
+            "reason": "GB 50176-2016 clause 3.3.1: heated rooms",
+            "unit": "degC"
+          },
+          "symbol_latex": "t_i"
+        },
+        {
+          "name": "outdoor_temperature",
+          "description": "Mean outdoor temperature of the heating season, table A.0.1.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_e",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{e}"
+        },
+        {
+          "name": "south_irradiance",
+          "description": "Mean solar irradiance on the south wall over the heating season.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_s",
+          "unit": "W/m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 600.0,
+            "unit": "W/m**2"
+          },
+          "symbol_latex": "I_s"
+        },
+        {
+          "name": "north_irradiance",
+          "description": "Mean solar irradiance on the north wall over the heating season.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_n",
+          "unit": "W/m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 600.0,
+            "unit": "W/m**2"
+          },
+          "symbol_latex": "I_{n}"
+        },
+        {
+          "name": "east_irradiance",
+          "description": "Mean solar irradiance on the east wall over the heating season.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_e",
+          "unit": "W/m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 600.0,
+            "unit": "W/m**2"
+          },
+          "symbol_latex": "I_e"
+        },
+        {
+          "name": "west_irradiance",
+          "description": "Mean solar irradiance on the west wall over the heating season.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_w",
+          "unit": "W/m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 600.0,
+            "unit": "W/m**2"
+          },
+          "symbol_latex": "I_w"
+        },
+        {
+          "name": "absorptance",
+          "description": "Solar absorptance of the walls, table B.5.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\rho_s"
+        },
+        {
+          "name": "outer_coefficient",
+          "description": "Surface coefficient outside in winter.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α_e",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "default": {
+            "value": 23.0,
+            "reason": "GB 50176-2016 table B.4.1-2: outer walls and roofs in winter",
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "\\alpha_e"
+        },
+        {
+          "name": "largest_transmittance",
+          "description": "Largest K that the code allows for any of the walls, to compare.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_max",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "K_{\\max}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "south_transmittance",
+          "description": "Coefficient K of the south wall.",
+          "unit": "W/(m**2*K)",
+          "symbol": "K_s",
+          "symbol_latex": "K_s"
+        },
+        {
+          "name": "north_transmittance",
+          "description": "Coefficient K of the north wall.",
+          "unit": "W/(m**2*K)",
+          "symbol": "K_n",
+          "symbol_latex": "K_{n}"
+        },
+        {
+          "name": "east_west_transmittance",
+          "description": "Coefficient K of the east and west walls.",
+          "unit": "W/(m**2*K)",
+          "symbol": "K_ew",
+          "symbol_latex": "K_{\\mathrm{ew}}"
+        },
+        {
+          "name": "north_factor",
+          "description": "South over north.",
+          "unit": "1",
+          "symbol": "x",
+          "symbol_latex": "x"
+        },
+        {
+          "name": "east_west_factor",
+          "description": "South over east and west.",
+          "unit": "1",
+          "symbol": "y",
+          "symbol_latex": "y"
+        },
+        {
+          "name": "heat_loss",
+          "description": "Heat loss per area, the same for all walls.",
+          "unit": "W/m**2",
+          "symbol": "q",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "south_sol_air",
+          "description": "Mean sol-air temperature south.",
+          "unit": "degC",
+          "symbol": "t_ses",
+          "symbol_latex": "t_{\\mathrm{ses}}"
+        },
+        {
+          "name": "north_sol_air",
+          "description": "Mean sol-air temperature north.",
+          "unit": "degC",
+          "symbol": "t_sen",
+          "symbol_latex": "t_{\\mathrm{sen}}"
+        },
+        {
+          "name": "east_west_sol_air",
+          "description": "Mean sol-air temperature east and west.",
+          "unit": "degC",
+          "symbol": "t_sew",
+          "symbol_latex": "t_{\\mathrm{sew}}"
+        },
+        {
+          "name": "north_added_resistance",
+          "description": "Resistance the north wall needs beyond the south wall.",
+          "unit": "m**2*K/W",
+          "symbol": "ΔR_n",
+          "symbol_latex": "\\Delta R_n"
+        },
+        {
+          "name": "east_west_added_resistance",
+          "description": "Resistance the east and west walls need beyond the south wall.",
+          "unit": "m**2*K/W",
+          "symbol": "ΔR_ew",
+          "symbol_latex": "\\Delta R_{ew}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "t_se = t_e + ρ_s·I/α_e (C.4.2), t_sew = t_e + ρ_s·(I_e + I_w)/(2·α_e) (C.4.1-4)",
+          "latex": "\\begin{gathered} t_{se} = t_e + \\frac{\\rho_s I}{\\alpha_e} \\\\ t_{sew} = t_e + \\frac{\\rho_s (I_e + I_w)}{2 \\alpha_e} \\end{gathered}"
+        },
+        {
+          "text": "x = (t_i − t_sen)/(t_i − t_ses) (C.4.1-2)",
+          "latex": "x = \\frac{t_i - t_{sen}}{t_i - t_{ses}}"
+        },
+        {
+          "text": "y = (t_i − t_sew)/(t_i − t_ses) (C.4.1-3)",
+          "latex": "y = \\frac{t_i - t_{sew}}{t_i - t_{ses}}"
+        },
+        {
+          "text": "K_s = x·K_n = y·K_ew (C.4.1-1)",
+          "latex": "K_s = x K_n = y K_{ew}"
+        },
+        {
+          "text": "q = K_s·(t_i − t_ses)",
+          "latex": "q = K_s (t_i - t_{ses})"
+        },
+        {
+          "text": "ΔR_n = 1/K_n − 1/K_s, ΔR_ew = 1/K_ew − 1/K_s",
+          "latex": "\\Delta R_n = \\frac{1}{K_n} - \\frac{1}{K_s}, \\quad \\Delta R_{ew} = \\frac{1}{K_{ew}} - \\frac{1}{K_s}"
+        }
+      ],
+      "assumptions": [
+        "All walls have the same finish; the means are taken over the whole heating season."
+      ],
+      "limitations": [
+        "The code allows this method where the south gains much sun: in the south a ratio of solar radiation to temperature difference of 4 W/(m²·K) or more and at least 60 W/m² in January.",
+        "The coefficients must still meet the limits of clauses 4.2.7 and 4.2.11 of the code, now in GB 55016-2021, and of the energy codes.",
+        "A roof is treated the same way with the irradiance on a level surface; windows are not included."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50176-2016 Code for thermal design of civil building (民用建筑热工设计规范)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the People's Republic of China",
+          "year": 2016,
+          "section": "Section C.4, clauses 3.3.1 and 4.2.15, table B.4.1-2",
+          "url": "https://zh.wikisource.org/wiki/GB_50176-2016_民用建筑热工设计规范",
+          "note": "Read for the relation between the coefficients of the walls, the mean sol-air temperature and the surface coefficient in winter."
+        },
+        {
+          "title": "GB 55016-2021 General code for building environment (建筑环境通用规范)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the People's Republic of China",
+          "year": 2021,
+          "section": "Clauses 4.2.2 and 4.4.1 to 4.4.3",
+          "url": "https://www.yuanlin8.com/guifan/jianzhu/7e5edeb97b.html",
+          "note": "Read in summary: it takes the place of the mandatory clauses 4.2.11, 6.1.1, 6.2.1 and 7.1.2 of GB 50176-2016, keeps the limits used here, and sets 60 % relative humidity for the check of surface condensation."
+        }
+      ],
+      "related": [
+        "mechanical/H-7001",
+        "mechanical/H-7006",
+        "mechanical/H-7101",
+        "mechanical/H-7102"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/H-7105.yaml"
+      },
+      "name_zh": "非平衡保温：不同朝向的传热系数（GB 50176）",
+      "keywords": [
+        "non-balanced insulation",
+        "insulation by orientation",
+        "south wall insulation",
+        "solar gain heating season wall",
+        "GB 50176 C.4",
+        "insulation of north wall",
+        "非平衡保温",
+        "不同朝向保温",
+        "南向外墙传热系数",
+        "非平衡传热系数",
+        "北向保温加厚",
+        "辐射温差比",
+        "different insulation north and south walls",
+        "solar gains and wall insulation",
+        "非平衡保温设计",
+        "南北墙保温厚度",
+        "东西向外墙传热系数",
+        "北墙比南墙保温厚",
+        "北墙的保温"
+      ],
+      "group": "building-thermal-gb",
+      "slug": "h-7105-unbalanced-insulation",
+      "guidance": "Use this in sunny cold regions to move insulation from the south to the north side without more heat loss. Take the seasonal means of the irradiance on each wall from the climate data; the thickness follows from mechanical/H-7001.",
+      "updated": "2026-12-25T11:33:55+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-7105-V1"
+    },
+    {
+      "id": "mechanical/H-7201",
+      "name": "Heat transfer coefficient K of a window or curtain wall (GB 50176)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Heat transfer coefficient of a whole window, door or curtain wall unit from its glass, its frame, its opaque panels and the edges of the glass, and the share of each in the loss.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "glass",
+          "description": "Glass panes.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "area",
+              "description": "Area seen from the room.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "A_i",
+              "unit": "m**2",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "m**2"
+              },
+              "symbol_latex": "A_i"
+            },
+            {
+              "name": "transmittance",
+              "description": "Heat transfer coefficient of the middle of the pane.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "K_i",
+              "unit": "W/(m**2*K)",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "W/(m**2*K)"
+              },
+              "symbol_latex": "K_{i}"
+            },
+            {
+              "name": "edge_length",
+              "description": "Length of the edge of the pane.",
+              "kind": "quantity",
+              "required": false,
+              "symbol": "l_i",
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "m"
+              },
+              "default": {
+                "value": 0.0,
+                "reason": "no edge effect",
+                "unit": "m"
+              },
+              "symbol_latex": "l_{i}"
+            },
+            {
+              "name": "edge_transmittance",
+              "description": "Linear heat transfer coefficient of the edge.",
+              "kind": "quantity",
+              "required": false,
+              "symbol": "ψ_i",
+              "unit": "W/(m*K)",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "W/(m*K)"
+              },
+              "default": {
+                "value": 0.0,
+                "reason": "no edge effect",
+                "unit": "W/(m*K)"
+              },
+              "symbol_latex": "\\psi_i"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 12
+        },
+        {
+          "name": "frames",
+          "description": "Frame members.",
+          "kind": "table",
+          "required": false,
+          "row_fields": [
+            {
+              "name": "area",
+              "description": "Area seen from the room.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "A_i",
+              "unit": "m**2",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "m**2"
+              },
+              "symbol_latex": "A_i"
+            },
+            {
+              "name": "transmittance",
+              "description": "Heat transfer coefficient of the frame.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "K_i",
+              "unit": "W/(m**2*K)",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "W/(m**2*K)"
+              },
+              "symbol_latex": "K_{i}"
+            }
+          ],
+          "min_rows": 0,
+          "max_rows": 12
+        },
+        {
+          "name": "panels",
+          "description": "Opaque panels.",
+          "kind": "table",
+          "required": false,
+          "row_fields": [
+            {
+              "name": "area",
+              "description": "Area seen from the room.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "A_i",
+              "unit": "m**2",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "m**2"
+              },
+              "symbol_latex": "A_i"
+            },
+            {
+              "name": "transmittance",
+              "description": "Heat transfer coefficient of the middle of the panel.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "K_i",
+              "unit": "W/(m**2*K)",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "W/(m**2*K)"
+              },
+              "symbol_latex": "K_{i}"
+            },
+            {
+              "name": "edge_length",
+              "description": "Length of the edge of the panel.",
+              "kind": "quantity",
+              "required": false,
+              "symbol": "l_i",
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "m"
+              },
+              "default": {
+                "value": 0.0,
+                "reason": "no edge effect",
+                "unit": "m"
+              },
+              "symbol_latex": "l_{i}"
+            },
+            {
+              "name": "edge_transmittance",
+              "description": "Linear heat transfer coefficient of the edge.",
+              "kind": "quantity",
+              "required": false,
+              "symbol": "ψ_i",
+              "unit": "W/(m*K)",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "W/(m*K)"
+              },
+              "default": {
+                "value": 0.0,
+                "reason": "no edge effect",
+                "unit": "W/(m*K)"
+              },
+              "symbol_latex": "\\psi_i"
+            }
+          ],
+          "min_rows": 0,
+          "max_rows": 12
+        },
+        {
+          "name": "largest_transmittance",
+          "description": "Largest K that is allowed, to compare.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_max",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "K_{\\max}"
+        },
+        {
+          "name": "indoor_temperature",
+          "description": "Indoor temperature, for the heat loss.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_i",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_i"
+        },
+        {
+          "name": "outdoor_temperature",
+          "description": "Outdoor temperature, for the heat loss.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_e",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{e}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "transmittance",
+          "description": "Heat transfer coefficient of the whole window.",
+          "unit": "W/(m**2*K)",
+          "symbol": "K",
+          "symbol_latex": "K"
+        },
+        {
+          "name": "window_area",
+          "description": "Area of the window.",
+          "unit": "m**2",
+          "symbol": "A_w",
+          "symbol_latex": "A_w"
+        },
+        {
+          "name": "frame_share",
+          "description": "Share of the frame in the area.",
+          "unit": "1",
+          "symbol": "f",
+          "symbol_latex": "f"
+        },
+        {
+          "name": "glass_loss_share",
+          "description": "Share of the glass in the loss.",
+          "unit": "1",
+          "symbol": "x_g",
+          "symbol_latex": "x_{g}"
+        },
+        {
+          "name": "frame_loss_share",
+          "description": "Share of the frame in the loss.",
+          "unit": "1",
+          "symbol": "x_f",
+          "symbol_latex": "x_f"
+        },
+        {
+          "name": "panel_loss_share",
+          "description": "Share of the panels in the loss.",
+          "unit": "1",
+          "symbol": "x_p",
+          "symbol_latex": "x_p"
+        },
+        {
+          "name": "edge_loss_share",
+          "description": "Share of the edges in the loss.",
+          "unit": "1",
+          "symbol": "x_e",
+          "symbol_latex": "x_e"
+        },
+        {
+          "name": "heat_loss",
+          "description": "Heat loss.",
+          "unit": "W",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "K = (Σ K_i·A_i (glass, panels, frame) + Σ ψ_i·l_i)/A_w (C.5.1)",
+          "latex": "K = \\frac{\\sum K_i A_i + \\sum \\psi_i l_i}{A_w}"
+        },
+        {
+          "text": "A_w = Σ A_i, f = A_f/A_w",
+          "latex": "A_w = \\sum A_i, \\quad f = \\frac{A_f}{A_w}"
+        },
+        {
+          "text": "Q = K·A_w·(t_i − t_e)",
+          "latex": "Q = K A_w (t_i - t_e)"
+        }
+      ],
+      "assumptions": [
+        "The coefficients of glass and frame hold for the winter conditions of the place."
+      ],
+      "limitations": [
+        "The coefficients of glass, frame and edges have to come from a test or from JGJ/T 151; the edge matters most with metal spacers.",
+        "Leakage of air through the joints is not included."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50176-2016 Code for thermal design of civil building (民用建筑热工设计规范)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the People's Republic of China",
+          "year": 2016,
+          "section": "Clause C.5.1; table C.5.3-1 for the verification cases",
+          "url": "https://zh.wikisource.org/wiki/GB_50176-2016_民用建筑热工设计规范",
+          "note": "Read for the heat transfer coefficient of windows and curtain walls from the areas and edges of their parts."
+        }
+      ],
+      "related": [
+        "mechanical/H-7001",
+        "mechanical/H-7202",
+        "mechanical/H-7203",
+        "mechanical/H-7301"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/H-7201.yaml"
+      },
+      "name_zh": "整窗与幕墙传热系数（GB 50176）",
+      "keywords": [
+        "window U-value",
+        "window heat transfer coefficient",
+        "curtain wall U-value",
+        "frame U-value",
+        "linear thermal transmittance glass edge",
+        "whole window K",
+        "整窗传热系数",
+        "门窗传热系数",
+        "幕墙传热系数",
+        "窗框传热系数",
+        "玻璃边缘线传热系数",
+        "GB 50176 门窗",
+        "glazing and frame U value",
+        "psi value spacer",
+        "外窗K值",
+        "断桥铝窗传热系数",
+        "门窗K值计算"
+      ],
+      "group": "windows-shading-gb",
+      "slug": "h-7201-window-transmittance",
+      "guidance": "Use this for the K value of a whole window. The frame and the edge of the glass often lose more than the glass: compare the shares. Then check the frame and the edge for condensation with mechanical/H-7202.",
+      "updated": "2026-12-25T11:33:55+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-7201-V1"
+    },
+    {
+      "id": "mechanical/H-7202",
+      "name": "Window or curtain wall: check against condensation on the inside (GB 50176)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Inner surface temperature of glass, glass edge and frame against the dew point of the room, the largest indoor humidity without condensation and the heat transfer coefficient each part may have.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "parts",
+          "description": "Parts of the window: middle of the glass, edge of the glass, frame and others.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "transmittance",
+              "description": "Heat transfer coefficient of the part, inner and outer films included.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "K_i",
+              "unit": "W/(m**2*K)",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "W/(m**2*K)"
+              },
+              "symbol_latex": "K_{i}"
+            },
+            {
+              "name": "inner_coefficient",
+              "description": "Surface coefficient on the inside of the part, computed by JGJ/T 151.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "α_i",
+              "unit": "W/(m**2*K)",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "W/(m**2*K)"
+              },
+              "symbol_latex": "\\alpha_i"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 10
+        },
+        {
+          "name": "indoor_temperature",
+          "description": "Indoor design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_i",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_i"
+        },
+        {
+          "name": "outdoor_temperature",
+          "description": "Outdoor design temperature, clause 3.2.2.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_e",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{e}"
+        },
+        {
+          "name": "humidity",
+          "description": "Relative humidity of the room.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "φ_i",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_i"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "dew_point",
+          "description": "Dew point of the room.",
+          "unit": "degC",
+          "symbol": "t_d",
+          "symbol_latex": "t_{d}"
+        },
+        {
+          "name": "coldest_surface",
+          "description": "Lowest temperature of an inner surface.",
+          "unit": "degC",
+          "symbol": "θ_min",
+          "symbol_latex": "\\theta_{min}"
+        },
+        {
+          "name": "coldest_part",
+          "description": "Number of the coldest part.",
+          "unit": "1",
+          "symbol": "n",
+          "symbol_latex": "n"
+        },
+        {
+          "name": "margin",
+          "description": "Lowest surface temperature less the dew point.",
+          "unit": "K",
+          "symbol": "Δt",
+          "symbol_latex": "\\Delta t"
+        },
+        {
+          "name": "largest_humidity",
+          "description": "Largest relative humidity without condensation.",
+          "unit": "1",
+          "symbol": "φ_max",
+          "symbol_latex": "\\varphi_{max}"
+        },
+        {
+          "name": "largest_transmittance",
+          "description": "Largest K the coldest part may have.",
+          "unit": "W/(m**2*K)",
+          "symbol": "K_max",
+          "symbol_latex": "K_{\\max}"
+        },
+        {
+          "name": "condensing_parts",
+          "description": "Number of parts below the dew point.",
+          "unit": "1",
+          "symbol": "N_c",
+          "symbol_latex": "N_c"
+        },
+        {
+          "name": "acceptable",
+          "description": "1 = no part condenses, 0 = one or more do.",
+          "unit": "1",
+          "symbol": "k",
+          "symbol_latex": "k"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "θ = t_i − (t_i − t_e)·K_i/α_i, with R = 1/K_i (C.6.3)",
+          "latex": "\\theta = t_i - (t_i - t_e) \\frac{K_i}{\\alpha_i} \\quad \\left( R = \\frac{1}{K_i} \\right)"
+        },
+        {
+          "text": "θ_min ≥ t_d(t_i, φ_i)",
+          "latex": "\\theta_{min} \\ge t_d(t_i, \\varphi_i)"
+        },
+        {
+          "text": "φ_max = p_s(θ_min)/p_s(t_i)",
+          "latex": "\\varphi_{max} = \\frac{p_s(\\theta_{min})}{p_s(t_i)}"
+        },
+        {
+          "text": "K_max = α_i·(t_i − t_d)/(t_i − t_e)",
+          "latex": "K_{max} = \\frac{\\alpha_i (t_i - t_d)}{t_i - t_e}"
+        }
+      ],
+      "assumptions": [
+        "R in the code is the resistance from air to air, so that its inverse is the heat transfer coefficient of the part.",
+        "The room is warmer than the outdoors, and the air of the room reaches the window."
+      ],
+      "limitations": [
+        "The code asks for this over 90 % of the area of each part: corners and hardware may be wet.",
+        "Curtains, deep reveals and furniture cool the inner surface.",
+        "Surface coefficients have to be computed by JGJ/T 151; a lower one inside makes the surface colder."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50176-2016 Code for thermal design of civil building (民用建筑热工设计规范)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the People's Republic of China",
+          "year": 2016,
+          "section": "Section C.6, clause 3.2.2",
+          "url": "https://zh.wikisource.org/wiki/GB_50176-2016_民用建筑热工设计规范",
+          "note": "Read for the check of the inner surface of frame, glass and glass edge against the dew point."
+        }
+      ],
+      "related": [
+        "mechanical/H-7003",
+        "mechanical/H-7201",
+        "mechanical/H-5201",
+        "mechanical/H-3209"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/H-7202.yaml"
+      },
+      "name_zh": "门窗幕墙抗结露验算（GB 50176）",
+      "keywords": [
+        "window condensation",
+        "condensation on glass",
+        "frame condensation check",
+        "dew point window",
+        "inner surface temperature of glass",
+        "window sweating",
+        "门窗结露",
+        "抗结露验算",
+        "玻璃内表面温度",
+        "窗框结露",
+        "露点温度",
+        "幕墙结露",
+        "glass surface temperature condensation",
+        "curtain wall condensation",
+        "窗户结露",
+        "幕墙抗结露",
+        "玻璃结露温度"
+      ],
+      "group": "windows-shading-gb",
+      "slug": "h-7202-window-condensation",
+      "guidance": "Use this for windows, doors and curtain walls in winter. If only the edge of the glass fails, a warm spacer helps; if the frame fails, it needs a thermal break. The K of each part, not of the whole window, goes in.",
+      "updated": "2026-12-25T11:33:55+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-7202-V1"
+    },
+    {
+      "id": "mechanical/H-7203",
+      "name": "Solar heat gain coefficient SHGC of a window or curtain wall (GB 50176)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Share of the sunlight on a window that ends up as heat in the room, from the glass, the frame and the opaque panels, with a shading device outside, and the heat it brings.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "glass",
+          "description": "Glass panes.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "area",
+              "description": "Area seen from the room.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "A_i",
+              "unit": "m**2",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "m**2"
+              },
+              "symbol_latex": "A_i"
+            },
+            {
+              "name": "solar_transmittance",
+              "description": "Total solar transmittance g of the pane.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "g_i",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "hard_max": 1.0,
+                "unit": "1"
+              },
+              "symbol_latex": "g_{i}"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 12
+        },
+        {
+          "name": "frames",
+          "description": "Frame members and opaque panels.",
+          "kind": "table",
+          "required": false,
+          "row_fields": [
+            {
+              "name": "area",
+              "description": "Area seen from the room.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "A_i",
+              "unit": "m**2",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "m**2"
+              },
+              "symbol_latex": "A_i"
+            },
+            {
+              "name": "transmittance",
+              "description": "Heat transfer coefficient of the part.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "K_i",
+              "unit": "W/(m**2*K)",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "W/(m**2*K)"
+              },
+              "symbol_latex": "K_{i}"
+            },
+            {
+              "name": "absorptance",
+              "description": "Solar absorptance of the part.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "ρ_i",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "hard_max": 1.0,
+                "unit": "1"
+              },
+              "symbol_latex": "\\rho_i"
+            }
+          ],
+          "min_rows": 0,
+          "max_rows": 12
+        },
+        {
+          "name": "outer_coefficient",
+          "description": "Surface coefficient outside.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α_e",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "default": {
+            "value": 19.0,
+            "reason": "GB 50176-2016 table B.4.1-2: summer",
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "\\alpha_e"
+        },
+        {
+          "name": "shading_coefficient",
+          "description": "Shading coefficient of the device outside, from mechanical/H-7204.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "SC_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "no shading device",
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{SC}_{s}"
+        },
+        {
+          "name": "irradiance",
+          "description": "Solar irradiance on the window, for the heat gain.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I",
+          "unit": "W/m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1500.0,
+            "unit": "W/m**2"
+          },
+          "symbol_latex": "I"
+        },
+        {
+          "name": "largest_shgc",
+          "description": "Largest solar heat gain coefficient that is allowed, to compare.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_max",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "S_{max}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "shgc",
+          "description": "Solar heat gain coefficient of the window.",
+          "unit": "1",
+          "symbol": "S_w",
+          "symbol_latex": "S_w"
+        },
+        {
+          "name": "shaded_shgc",
+          "description": "Solar heat gain coefficient with the shading device.",
+          "unit": "1",
+          "symbol": "S",
+          "symbol_latex": "S"
+        },
+        {
+          "name": "window_area",
+          "description": "Area of the window.",
+          "unit": "m**2",
+          "symbol": "A_w",
+          "symbol_latex": "A_w"
+        },
+        {
+          "name": "frame_share",
+          "description": "Share of the frame in the area.",
+          "unit": "1",
+          "symbol": "f",
+          "symbol_latex": "f"
+        },
+        {
+          "name": "glass_part",
+          "description": "Part that comes through the glass.",
+          "unit": "1",
+          "symbol": "S_g",
+          "symbol_latex": "S_{g}"
+        },
+        {
+          "name": "frame_part",
+          "description": "Part that comes through the frame.",
+          "unit": "1",
+          "symbol": "S_f",
+          "symbol_latex": "S_{f}"
+        },
+        {
+          "name": "heat_gain",
+          "description": "Solar heat gain of the room.",
+          "unit": "W",
+          "symbol": "Q_s",
+          "symbol_latex": "Q_s"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "S_g = Σ g_i·A_i/A_w, S_f = Σ ρ_i·K_i/α_e·A_i/A_w",
+          "latex": "S_g = \\frac{\\sum g_i A_i}{A_w}, \\quad S_f = \\frac{\\sum \\rho_i \\frac{K_i}{\\alpha_e} A_i}{A_w}"
+        },
+        {
+          "text": "S_w = S_g + S_f (C.7), A_w = Σ A_i",
+          "latex": "S_w = S_g + S_f, \\quad A_w = \\sum A_i"
+        },
+        {
+          "text": "S = SC_s·S_w",
+          "latex": "S = SC_s S_w"
+        },
+        {
+          "text": "Q_s = S·A_w·I",
+          "latex": "Q_s = S A_w I"
+        }
+      ],
+      "assumptions": [
+        "The total solar transmittance of the glass is that for the sun square to the pane."
+      ],
+      "limitations": [
+        "Sun at a flat angle passes less than given here.",
+        "The heat from the difference of the air temperatures is a separate part: see mechanical/H-7201.",
+        "Blinds between the panes or inside are not included."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50176-2016 Code for thermal design of civil building (民用建筑热工设计规范)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the People's Republic of China",
+          "year": 2016,
+          "section": "Section C.7, table B.4.1-2",
+          "url": "https://zh.wikisource.org/wiki/GB_50176-2016_民用建筑热工设计规范",
+          "note": "Read for the solar heat gain coefficient of windows and curtain walls from their parts."
+        }
+      ],
+      "related": [
+        "mechanical/H-7201",
+        "mechanical/H-7204",
+        "mechanical/H-7006",
+        "mechanical/H-4302"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/H-7203.yaml"
+      },
+      "name_zh": "门窗幕墙太阳得热系数 SHGC（GB 50176）",
+      "keywords": [
+        "solar heat gain coefficient",
+        "SHGC",
+        "g-value window",
+        "solar gain through window",
+        "window shading coefficient",
+        "curtain wall solar gain",
+        "太阳得热系数",
+        "遮阳系数",
+        "整窗太阳得热",
+        "玻璃太阳能总透射比",
+        "窗户得热",
+        "GB 50176 遮阳",
+        "window g value",
+        "SHGC of a curtain wall",
+        "窗户太阳得热",
+        "SHGC 计算",
+        "透光围护结构太阳得热系数"
+      ],
+      "group": "windows-shading-gb",
+      "slug": "h-7203-solar-heat-gain-coefficient",
+      "guidance": "Use this for the solar gain of a window in summer or winter. Take g of the glass from its test report and the shading coefficient of overhangs and fins from mechanical/H-7204.",
+      "updated": "2026-12-25T11:33:55+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-7203-V1"
+    },
+    {
+      "id": "mechanical/H-7204",
+      "name": "Shading coefficient of a window with an overhang and side fins (GB 50176)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Share of the sun that reaches a window under an overhang, between side fins or both, for a given place of the sun, with the size of the shadow and the shading coefficient of the device.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "window_width",
+          "description": "Width of the window.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "window_height",
+          "description": "Height of the window.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "overhang",
+          "description": "Depth of the overhang at the top edge, as wide as the window.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no overhang",
+            "unit": "mm"
+          },
+          "symbol_latex": "L_h"
+        },
+        {
+          "name": "overhang_slope",
+          "description": "Angle by which the outer edge of the overhang hangs down; negative if it points up.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ",
+          "unit": "deg",
+          "range": {
+            "hard_min": -80.0,
+            "hard_min_exclusive": false,
+            "hard_max": 80.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "level overhang",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "fins",
+          "description": "Depth of the fins at both sides, as high as the window.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_v",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no fins",
+            "unit": "mm"
+          },
+          "symbol_latex": "L_v"
+        },
+        {
+          "name": "fin_turn",
+          "description": "Angle by which the fins turn from square to the wall, positive to the side on which solar_azimuth is positive.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_s",
+          "unit": "deg",
+          "range": {
+            "hard_min": -80.0,
+            "hard_min_exclusive": false,
+            "hard_max": 80.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "fins square to the wall",
+            "unit": "deg"
+          },
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "solar_altitude",
+          "description": "Height of the sun over the horizon.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_s",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 89.9,
+            "unit": "deg"
+          },
+          "symbol_latex": "h_s"
+        },
+        {
+          "name": "solar_azimuth",
+          "description": "Azimuth of the sun less that of the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ε",
+          "unit": "deg",
+          "range": {
+            "hard_min": -89.9,
+            "hard_min_exclusive": false,
+            "hard_max": 89.9,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\varepsilon"
+        },
+        {
+          "name": "direct_irradiance",
+          "description": "Direct solar irradiance on the plane of the window.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_D",
+          "unit": "W/m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1400.0,
+            "unit": "W/m**2"
+          },
+          "symbol_latex": "I_{D}"
+        },
+        {
+          "name": "diffuse_irradiance",
+          "description": "Diffuse solar irradiance on level ground.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_d",
+          "unit": "W/m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "W/m**2"
+          },
+          "symbol_latex": "I_d"
+        },
+        {
+          "name": "vertical_view",
+          "description": "Vertical view angle of the window past the overhang; left out, it is taken from the middle of the window.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "horizontal_view",
+          "description": "Horizontal view angle of the window between the fins; left out, it is taken from the middle of the window.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 180.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\beta"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "shading_coefficient",
+          "description": "Shading coefficient of overhang and fins together.",
+          "unit": "1",
+          "symbol": "SC_s",
+          "symbol_latex": "\\mathrm{SC}_{s}"
+        },
+        {
+          "name": "overhang_coefficient",
+          "description": "Shading coefficient of the overhang.",
+          "unit": "1",
+          "symbol": "SC_h",
+          "symbol_latex": "\\mathrm{SC}_{h}"
+        },
+        {
+          "name": "fin_coefficient",
+          "description": "Shading coefficient of the fins.",
+          "unit": "1",
+          "symbol": "SC_v",
+          "symbol_latex": "\\mathrm{SC}_{v}"
+        },
+        {
+          "name": "overhang_direct",
+          "description": "Direct sun that passes the overhang.",
+          "unit": "1",
+          "symbol": "X_Dh",
+          "symbol_latex": "X_{\\mathrm{Dh}}"
+        },
+        {
+          "name": "fin_direct",
+          "description": "Direct sun that passes the fins.",
+          "unit": "1",
+          "symbol": "X_Dv",
+          "symbol_latex": "X_{\\mathrm{Dv}}"
+        },
+        {
+          "name": "overhang_diffuse",
+          "description": "Diffuse light that passes the overhang.",
+          "unit": "1",
+          "symbol": "X_dh",
+          "symbol_latex": "X_{\\mathrm{dh}}"
+        },
+        {
+          "name": "fin_diffuse",
+          "description": "Diffuse light that passes the fins.",
+          "unit": "1",
+          "symbol": "X_dv",
+          "symbol_latex": "X_{\\mathrm{dv}}"
+        },
+        {
+          "name": "overhang_shadow",
+          "description": "Height of the shadow of the overhang.",
+          "unit": "mm",
+          "symbol": "s_h",
+          "symbol_latex": "s_{h}"
+        },
+        {
+          "name": "fin_shadow",
+          "description": "Width of the shadow of a fin.",
+          "unit": "mm",
+          "symbol": "s_v",
+          "symbol_latex": "s_{v}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "s_h = L_h·(cos δ·tan h_s/cos ε + sin δ), sideways L_h·cos δ·|tan ε| (C.8.1)",
+          "latex": "s_h = L_h \\left( \\cos \\delta \\, \\frac{\\tan h_s}{\\cos \\varepsilon} + \\sin \\delta \\right), \\quad \\text{sideways} \\ L_h \\cos \\delta \\, |\\tan \\varepsilon|"
+        },
+        {
+          "text": "s_v = L_v·|cos t_s·tan ε − sin t_s|, downwards L_v·cos t_s·tan h_s/cos ε (C.8.2)",
+          "latex": "s_v = L_v |\\cos t_s \\tan \\varepsilon - \\sin t_s|, \\quad \\text{downwards} \\ L_v \\cos t_s \\frac{\\tan h_s}{\\cos \\varepsilon}"
+        },
+        {
+          "text": "X_D = sunlit area over W·H by the three shapes of tables C.8.1 and C.8.2-1",
+          "latex": "X_D = \\frac{\\text{sunlit area}}{W H}"
+        },
+        {
+          "text": "X_dh = α/90°, X_dv = β/180° (C.9)",
+          "latex": "X_{dh} = \\frac{\\alpha}{90^\\circ}, \\quad X_{dv} = \\frac{\\beta}{180^\\circ}"
+        },
+        {
+          "text": "SC = (I_D·X_D + 0.5·I_d·X_d)/(I_D + 0.5·I_d) (9.1.1)",
+          "latex": "SC = \\frac{I_D X_D + 0.5 I_d X_d}{I_D + 0.5 I_d}"
+        },
+        {
+          "text": "SC_s = SC_h·SC_v (9.1.2)",
+          "latex": "SC_s = SC_h SC_v"
+        }
+      ],
+      "assumptions": [
+        "The overhang starts at the top edge of the glass and is as wide as the window; fins stand at both side edges.",
+        "The view angles are those from the middle of the window, which the code leaves open."
+      ],
+      "limitations": [
+        "The sign of the slope is defined here by the geometry, since the text and the formula of clause C.8.1 disagree about it.",
+        "Light that the ground and the shading itself reflect is not included.",
+        "For a season, take the irradiances of each hour: the ratio of the sums is the seasonal value."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50176-2016 Code for thermal design of civil building (民用建筑热工设计规范)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the People's Republic of China",
+          "year": 2016,
+          "section": "Clauses 9.1.1 and 9.1.2, sections C.8 and C.9",
+          "url": "https://zh.wikisource.org/wiki/GB_50176-2016_民用建筑热工设计规范",
+          "note": "Read for the shading coefficient, the shapes of the shadow of overhangs and fins and the diffuse light that passes them."
+        }
+      ],
+      "related": [
+        "mechanical/H-7203",
+        "mechanical/H-4302",
+        "mechanical/H-4303"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 5,
+          "reject": 1
+        },
+        "file": "validation/mechanical/H-7204.yaml"
+      },
+      "name_zh": "水平与垂直遮阳的遮阳系数（GB 50176）",
+      "keywords": [
+        "overhang shading",
+        "window overhang depth",
+        "side fin shading",
+        "shading coefficient of overhang",
+        "sunlit fraction of window",
+        "external shading device",
+        "水平遮阳",
+        "垂直遮阳",
+        "遮阳板挑出长度",
+        "建筑遮阳系数",
+        "外遮阳",
+        "组合遮阳",
+        "sun shade over window",
+        "brise soleil shadow",
+        "遮阳板设计",
+        "窗口阴影面积",
+        "外遮阳系数计算"
+      ],
+      "group": "windows-shading-gb",
+      "slug": "h-7204-overhang-and-fins",
+      "guidance": "Use this for one position of the sun at a time. Overhangs work on the south side, fins on the east and west sides when they turn away from the sun. The product with the window is in mechanical/H-7203.",
+      "updated": "2026-12-25T11:33:55+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-7204-V1"
     },
     {
       "id": "mechanical/H-7301",
@@ -682798,6 +684891,3240 @@
         }
       ],
       "featured_case": "H-9108-V1"
+    },
+    {
+      "id": "mechanical/H-9201",
+      "name": "Heat pipe: heat it carries before the wick runs dry (capillary limit)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Largest heat that a heat pipe with an even wick carries before the capillary head no longer brings the liquid back, level, tilted or without gravity, with the pressure losses of liquid and vapour.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "vapor_diameter",
+          "description": "Diameter of the vapour space.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_v",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{v}"
+        },
+        {
+          "name": "wick_thickness",
+          "description": "Thickness of the wick on the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "evaporator_length",
+          "description": "Length of the evaporator.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_e"
+        },
+        {
+          "name": "adiabatic_length",
+          "description": "Length of the part between evaporator and condenser.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "evaporator and condenser meet",
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{a}"
+        },
+        {
+          "name": "condenser_length",
+          "description": "Length of the condenser.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_c"
+        },
+        {
+          "name": "permeability",
+          "description": "Permeability of the wick, from mechanical/H-9203 or a test.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K",
+          "unit": "um**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "um**2"
+          },
+          "symbol_latex": "K"
+        },
+        {
+          "name": "pore_radius",
+          "description": "Effective pore radius of the wick.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r_e",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "um"
+          },
+          "symbol_latex": "r_{e}"
+        },
+        {
+          "name": "contact_angle",
+          "description": "Wetting angle, for wicks of grooves or separate holes.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 89.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "liquid that wets the wick, and wicks of joined pores",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "tilt",
+          "description": "Angle by which the evaporator lies above the condenser; negative if it lies below.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β",
+          "unit": "deg",
+          "range": {
+            "hard_min": -90.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "level pipe",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "gravity",
+          "description": "Acceleration of gravity; 0 in space.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "g",
+          "unit": "m/s**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "m/s**2"
+          },
+          "default": {
+            "value": 9.80665,
+            "reason": "standard gravity",
+            "unit": "m/s**2"
+          },
+          "symbol_latex": "g"
+        },
+        {
+          "name": "surface_tension",
+          "description": "Surface tension of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "σ",
+          "unit": "mN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mN/m"
+          },
+          "symbol_latex": "\\sigma"
+        },
+        {
+          "name": "latent_heat",
+          "description": "Latent heat of the working fluid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "λ",
+          "unit": "kJ/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/kg"
+          },
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "liquid_density",
+          "description": "Density of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_l",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_l"
+        },
+        {
+          "name": "liquid_viscosity",
+          "description": "Dynamic viscosity of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_l",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu_l"
+        },
+        {
+          "name": "vapor_density",
+          "description": "Density of the saturated vapour.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_v",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_v"
+        },
+        {
+          "name": "vapor_viscosity",
+          "description": "Dynamic viscosity of the vapour.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_v",
+          "unit": "uPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "uPa*s"
+          },
+          "symbol_latex": "\\mu_v"
+        },
+        {
+          "name": "heat",
+          "description": "Heat to carry, to compare.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q",
+          "unit": "W",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W"
+          },
+          "symbol_latex": "Q"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "heat_limit",
+          "description": "Largest heat the wick can feed.",
+          "unit": "W",
+          "symbol": "Q_c",
+          "symbol_latex": "Q_{c}"
+        },
+        {
+          "name": "capillary_head",
+          "description": "Largest capillary head.",
+          "unit": "Pa",
+          "symbol": "p_c",
+          "symbol_latex": "p_c"
+        },
+        {
+          "name": "body_head",
+          "description": "Head that gravity takes; negative if it helps.",
+          "unit": "Pa",
+          "symbol": "p_b",
+          "symbol_latex": "p_b"
+        },
+        {
+          "name": "liquid_loss",
+          "description": "Pressure loss of the liquid at the limit.",
+          "unit": "Pa",
+          "symbol": "p_l",
+          "symbol_latex": "p_{l}"
+        },
+        {
+          "name": "vapor_loss",
+          "description": "Pressure loss of the vapour at the limit.",
+          "unit": "Pa",
+          "symbol": "p_v",
+          "symbol_latex": "p_{v}"
+        },
+        {
+          "name": "effective_length",
+          "description": "Effective length of flow.",
+          "unit": "mm",
+          "symbol": "L_f",
+          "symbol_latex": "L_{f}"
+        },
+        {
+          "name": "heat_length",
+          "description": "Heat times effective length at the limit.",
+          "unit": "W*m",
+          "symbol": "W_c",
+          "symbol_latex": "W_{c}"
+        },
+        {
+          "name": "merit",
+          "description": "Merit number of the working fluid.",
+          "unit": "W/m**2",
+          "symbol": "M_l",
+          "symbol_latex": "M_l"
+        },
+        {
+          "name": "vapor_reynolds",
+          "description": "Reynolds number of the vapour at the limit.",
+          "unit": "1",
+          "symbol": "Re_v",
+          "symbol_latex": "\\mathrm{Re}_{v}"
+        },
+        {
+          "name": "steepest_tilt",
+          "description": "Tilt at which the wick carries nothing any more.",
+          "unit": "deg",
+          "symbol": "β_0",
+          "symbol_latex": "\\beta_0"
+        },
+        {
+          "name": "load_ratio",
+          "description": "Heat to carry over the limit.",
+          "unit": "1",
+          "symbol": "x",
+          "symbol_latex": "x"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "L_f = (L + L_a)/2, L = L_e + L_a + L_c",
+          "latex": "L_f = \\frac{L + L_a}{2}, \\quad L = L_e + L_a + L_c"
+        },
+        {
+          "text": "p_c = 2·σ·cos φ/r_e",
+          "latex": "p_c = \\frac{2 \\sigma \\cos \\varphi}{r_e}"
+        },
+        {
+          "text": "p_b = ρ_l·g·(D_w·cos β + L·sin β), D_w = D_v + 2·t_w",
+          "latex": "p_b = \\rho_l g (D_w \\cos \\beta + L \\sin \\beta), \\quad D_w = D_v + 2 t_w"
+        },
+        {
+          "text": "p_l = μ_l·L_f·Q/(K·A_w·ρ_l·λ), A_w = π·(D_w² − D_v²)/4",
+          "latex": "p_l = \\frac{\\mu_l L_f Q}{K A_w \\rho_l \\lambda}, \\quad A_w = \\frac{\\pi (D_w^2 - D_v^2)}{4}"
+        },
+        {
+          "text": "p_v = 128·μ_v·L_f·Q/(π·ρ_v·λ·D_v⁴)",
+          "latex": "p_v = \\frac{128 \\mu_v L_f Q}{\\pi \\rho_v \\lambda D_v^4}"
+        },
+        {
+          "text": "p_c = p_b + p_l + p_v at Q = Q_c, W_c = Q_c·L_f",
+          "latex": "p_c = p_b + p_l + p_v \\ \\text{at} \\ Q = Q_c, \\quad W_c = Q_c L_f"
+        },
+        {
+          "text": "M_l = σ·ρ_l·λ/μ_l, Re_v = 4·Q_c/(π·D_v·μ_v·λ)",
+          "latex": "M_l = \\frac{\\sigma \\rho_l \\lambda}{\\mu_l}, \\quad Re_v = \\frac{4 Q_c}{\\pi D_v \\mu_v \\lambda}"
+        }
+      ],
+      "assumptions": [
+        "One evaporator and one condenser at the ends, each with an even heat flux; the wick is the same all along and full of liquid.",
+        "Vapour flows laminar and slowly, so its momentum does not count.",
+        "The liquid also has to climb the diameter of the wick, except in a pipe that stands upright."
+      ],
+      "limitations": [
+        "A thermosyphon, whose liquid runs back by gravity without a wick, is a different case; below the level the result only holds while the wick is full and no puddle forms.",
+        "Sonic, entrainment and boiling limits can be lower: see mechanical/H-9202.",
+        "Wicks differ from one batch to the next: a test of permeability and pore radius is better than an equation."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Theory and design of variable conductance heat pipes: hydrodynamics and heat transfer (NASA contractor report)",
+          "license_status": "method_cited",
+          "publisher": "B. D. Marcus, TRW Systems Group, for NASA Ames Research Center",
+          "year": 1971,
+          "section": "Sections 3.1.1 to 3.1.6, equations 3-1 to 3-22",
+          "url": "https://ntrs.nasa.gov/api/citations/19720016303/downloads/19720016303.pdf",
+          "note": "Read for the pressure balance, the losses of liquid and vapour, the head of gravity along and across the pipe and the capillary limit."
+        }
+      ],
+      "related": [
+        "mechanical/H-9202",
+        "mechanical/H-9203",
+        "mechanical/H-9204"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/H-9201.yaml"
+      },
+      "name_zh": "热管毛细极限（最大传热量）",
+      "keywords": [
+        "heat pipe capillary limit",
+        "heat pipe maximum heat transport",
+        "wick dry out",
+        "heat pipe against gravity",
+        "capillary pumping limit",
+        "heat pipe tilt",
+        "热管毛细极限",
+        "热管最大传热量",
+        "吸液芯干涸",
+        "热管倾角",
+        "热管逆重力",
+        "热管传热能力",
+        "heat pipe capacity",
+        "heat pipe wick pumping",
+        "热管设计计算",
+        "热管传热极限",
+        "吸液芯毛细力"
+      ],
+      "group": "heat-pipes",
+      "slug": "h-9201-heat-pipe-capillary-limit",
+      "guidance": "Use this first for a heat pipe with a wick: if the wick fails with the tilt given, nothing else matters. A finer wick lifts higher but passes less liquid. Take the wick from mechanical/H-9203, then check the other limits with mechanical/H-9202.",
+      "updated": "2026-12-25T11:33:55+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-9201-V1"
+    },
+    {
+      "id": "mechanical/H-9202",
+      "name": "Heat pipe: sonic, entrainment and boiling limits",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Heat at which the vapour of a heat pipe chokes, tears liquid from the wick, or boils in the wick of the evaporator, and which of these comes first, next to the capillary limit.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "vapor_diameter",
+          "description": "Diameter of the vapour space.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_v",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{v}"
+        },
+        {
+          "name": "wick_thickness",
+          "description": "Thickness of the wick on the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "evaporator_length",
+          "description": "Length of the evaporator.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_e"
+        },
+        {
+          "name": "vapor_temperature",
+          "description": "Temperature of the vapour at the closed end of the evaporator.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_v",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{v}"
+        },
+        {
+          "name": "vapor_density",
+          "description": "Density of the saturated vapour.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_v",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_v"
+        },
+        {
+          "name": "latent_heat",
+          "description": "Latent heat of the working fluid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "λ",
+          "unit": "kJ/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/kg"
+          },
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "surface_tension",
+          "description": "Surface tension of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "σ",
+          "unit": "mN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mN/m"
+          },
+          "symbol_latex": "\\sigma"
+        },
+        {
+          "name": "molar_mass",
+          "description": "Molar mass of the working fluid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M",
+          "unit": "g/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "g/mol"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "heat_ratio",
+          "description": "Ratio of the specific heats of the vapour: 1.67 for metal vapours, about 1.33 for water and ammonia.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "γ",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.67,
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma"
+        },
+        {
+          "name": "entrainment_length",
+          "description": "Length that rules the tearing of liquid: the wire diameter of a screen, the width of a groove.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "z"
+        },
+        {
+          "name": "wick_conductivity",
+          "description": "Effective conductivity of the full wick, from mechanical/H-9203 or a test.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_e",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k_{e}"
+        },
+        {
+          "name": "nucleation_radius",
+          "description": "Radius of the largest hollow at the wall in which a bubble starts: 2.5 µm to 25 µm on smooth walls, at most the pore radius.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r_n",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "um"
+          },
+          "symbol_latex": "r_{n}"
+        },
+        {
+          "name": "capillary_head",
+          "description": "Capillary head in use at the evaporator, the sum of all losses.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_u",
+          "unit": "Pa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "Pa"
+          },
+          "symbol_latex": "p_u"
+        },
+        {
+          "name": "capillary_limit",
+          "description": "Capillary limit, from mechanical/H-9201, to compare.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_c",
+          "unit": "W",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W"
+          },
+          "symbol_latex": "Q_{c}"
+        },
+        {
+          "name": "heat",
+          "description": "Heat to carry, to compare.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q",
+          "unit": "W",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W"
+          },
+          "symbol_latex": "Q"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "governing",
+          "description": "Limit that is reached first: 1 = sonic, 2 = entrainment, 3 = boiling, 4 = capillary.",
+          "unit": "1",
+          "symbol": "n",
+          "symbol_latex": "n"
+        },
+        {
+          "name": "least_limit",
+          "description": "Heat at that limit.",
+          "unit": "W",
+          "symbol": "Q_m",
+          "symbol_latex": "Q_m"
+        },
+        {
+          "name": "sonic_limit",
+          "description": "Sonic limit.",
+          "unit": "W",
+          "symbol": "Q_s",
+          "symbol_latex": "Q_s"
+        },
+        {
+          "name": "entrainment_limit",
+          "description": "Entrainment limit.",
+          "unit": "W",
+          "symbol": "Q_t",
+          "symbol_latex": "Q_t"
+        },
+        {
+          "name": "boiling_limit",
+          "description": "Boiling limit.",
+          "unit": "W",
+          "symbol": "Q_b",
+          "symbol_latex": "Q_b"
+        },
+        {
+          "name": "sound_speed",
+          "description": "Speed of sound in the vapour.",
+          "unit": "m/s",
+          "symbol": "c_v",
+          "symbol_latex": "c_{v}"
+        },
+        {
+          "name": "critical_superheat",
+          "description": "Temperature drop over the wick at which it starts to boil.",
+          "unit": "K",
+          "symbol": "ΔT_b",
+          "symbol_latex": "\\Delta T_b"
+        },
+        {
+          "name": "boiling_flux",
+          "description": "Heat flux at the inner wall of the evaporator at the boiling limit.",
+          "unit": "W/m**2",
+          "symbol": "q_b",
+          "symbol_latex": "q_b"
+        },
+        {
+          "name": "load_ratio",
+          "description": "Heat to carry over the least limit.",
+          "unit": "1",
+          "symbol": "x",
+          "symbol_latex": "x"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "c_v = (γ·R·T_v/M)^0.5, A_v = π·D_v²/4",
+          "latex": "c_v = \\sqrt{\\frac{\\gamma R T_v}{M}}, \\quad A_v = \\frac{\\pi D_v^2}{4}"
+        },
+        {
+          "text": "Q_s = A_v·λ·ρ_v·c_v/(2·(γ + 1))^0.5",
+          "latex": "Q_s = \\frac{A_v \\lambda \\rho_v c_v}{\\sqrt{2 (\\gamma + 1)}}"
+        },
+        {
+          "text": "Q_t = A_v·λ·(ρ_v·σ/z)^0.5",
+          "latex": "Q_t = A_v \\lambda \\sqrt{\\frac{\\rho_v \\sigma}{z}}"
+        },
+        {
+          "text": "ΔT_b = T_v/(λ·ρ_v)·(2·σ/r_n − p_u)",
+          "latex": "\\Delta T_b = \\frac{T_v}{\\lambda \\rho_v} \\left( \\frac{2 \\sigma}{r_n} - p_u \\right)"
+        },
+        {
+          "text": "Q_b = 2·π·L_e·k_e·ΔT_b/ln(D_w/D_v), D_w = D_v + 2·t_w",
+          "latex": "Q_b = \\frac{2 \\pi L_e k_e \\Delta T_b}{\\ln (D_w / D_v)}, \\quad D_w = D_v + 2 t_w"
+        },
+        {
+          "text": "q_b = Q_b/(π·D_w·L_e)",
+          "latex": "q_b = \\frac{Q_b}{\\pi D_w L_e}"
+        }
+      ],
+      "assumptions": [
+        "The vapour density is that at the closed end of the evaporator, where the pressure is highest.",
+        "Liquid is torn off at a Weber number of 1 with the length z.",
+        "The wick passes its heat by conduction until bubbles start; gas in the hollows of the wall starts them early."
+      ],
+      "limitations": [
+        "The length that rules entrainment is disputed: some take the opening of the screen in place of its wire; grooves that lie open to the vapour are the most sensitive.",
+        "A clean pipe without gas stands far more superheat than given here: 4 K were measured in a pipe with ammonia where 0.2 K follow from a hollow of 2.5 µm.",
+        "Wicks that let bubbles escape, such as sintered metal, still work above the boiling limit."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Theory and design of variable conductance heat pipes: hydrodynamics and heat transfer (NASA contractor report)",
+          "license_status": "method_cited",
+          "publisher": "B. D. Marcus, TRW Systems Group, for NASA Ames Research Center",
+          "year": 1971,
+          "section": "Sections 3.1.7, 3.1.8 and 3.2.1, equations 3-23 to 3-29",
+          "url": "https://ntrs.nasa.gov/api/citations/19720016303/downloads/19720016303.pdf",
+          "note": "Read for the entrainment limit at a Weber number of 1, the sonic limit from the state at the start of the evaporator, the superheat that starts boiling and the size of the hollows."
+        }
+      ],
+      "related": [
+        "mechanical/H-9201",
+        "mechanical/H-9203",
+        "mechanical/H-9204"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/H-9202.yaml"
+      },
+      "name_zh": "热管声速、携带与沸腾极限",
+      "keywords": [
+        "heat pipe sonic limit",
+        "heat pipe entrainment limit",
+        "heat pipe boiling limit",
+        "heat pipe operating limits",
+        "wick boiling superheat",
+        "Weber number entrainment",
+        "热管声速极限",
+        "热管携带极限",
+        "热管沸腾极限",
+        "热管工作极限",
+        "吸液芯沸腾",
+        "热管传热极限",
+        "sonic limit sodium heat pipe",
+        "heat pipe burnout heat flux",
+        "热管携带限",
+        "热管沸腾限",
+        "液态金属热管启动",
+        "limits the power of a heat pipe",
+        "热管还有哪些传热极限"
+      ],
+      "group": "heat-pipes",
+      "slug": "h-9202-heat-pipe-other-limits",
+      "guidance": "Use this after the capillary limit of mechanical/H-9201. The sonic limit rules liquid metal pipes at start-up, entrainment open grooves, and boiling water pipes with a high heat flux. Try the radius of the hollows over its range: the boiling limit follows it closely.",
+      "updated": "2026-12-25T11:33:55+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-9202-V1"
+    },
+    {
+      "id": "mechanical/H-9203",
+      "name": "Wick of a heat pipe: pore radius, permeability and conductivity",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Effective pore radius, permeability, porosity and bounds of the thermal conductivity of a wick of screen, sintered powder, felt, grooves or parallel holes, from its dimensions.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "wick",
+          "description": "Kind of wick: one layer of screen, several layers of screen, sintered or packed spheres, fibre felt, open rectangular grooves, parallel round holes.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "single_screen",
+            "wrapped_screen",
+            "sintered_spheres",
+            "felt",
+            "grooves",
+            "round_holes"
+          ]
+        },
+        {
+          "name": "wire_diameter",
+          "description": "Diameter of the wire of the screen or of the fibre of the felt.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "mesh",
+          "description": "Wires per length of the screen.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "1/inch",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1/inch"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "sphere_diameter",
+          "description": "Diameter of the spheres.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_s"
+        },
+        {
+          "name": "porosity",
+          "description": "Share of the voids, for spheres, felt and holes; for screens and grooves it follows from the dimensions.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ε",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.05,
+            "hard_min_exclusive": false,
+            "hard_max": 0.99,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varepsilon"
+        },
+        {
+          "name": "measured_permeability",
+          "description": "Measured permeability, needed for felt.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_m",
+          "unit": "um**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "um**2"
+          },
+          "symbol_latex": "K_m"
+        },
+        {
+          "name": "groove_width",
+          "description": "Width of the grooves.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "groove_depth",
+          "description": "Depth of the grooves.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "land_width",
+          "description": "Width of the metal between the grooves.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "hole_diameter",
+          "description": "Diameter of the holes.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_h"
+        },
+        {
+          "name": "solid_conductivity",
+          "description": "Conductivity of the material of the wick.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_s",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k_{s}"
+        },
+        {
+          "name": "liquid_conductivity",
+          "description": "Conductivity of the liquid.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_l",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k_{l}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pore_radius",
+          "description": "Effective pore radius.",
+          "unit": "um",
+          "symbol": "r_e",
+          "symbol_latex": "r_{e}"
+        },
+        {
+          "name": "permeability",
+          "description": "Permeability.",
+          "unit": "um**2",
+          "symbol": "K",
+          "symbol_latex": "K"
+        },
+        {
+          "name": "wick_porosity",
+          "description": "Porosity.",
+          "unit": "1",
+          "symbol": "ε_w",
+          "symbol_latex": "\\varepsilon_w"
+        },
+        {
+          "name": "pumping",
+          "description": "Permeability over pore radius: the larger, the more heat the wick feeds in a level pipe.",
+          "unit": "um",
+          "symbol": "K_r",
+          "symbol_latex": "K_{r}"
+        },
+        {
+          "name": "opening",
+          "description": "Clear opening of the screen.",
+          "unit": "mm",
+          "symbol": "δ",
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "conductivity_low",
+          "description": "Conductivity of the full wick with solid and liquid in series.",
+          "unit": "W/(m*K)",
+          "symbol": "k_1",
+          "symbol_latex": "k_1"
+        },
+        {
+          "name": "conductivity_high",
+          "description": "Conductivity with solid and liquid side by side.",
+          "unit": "W/(m*K)",
+          "symbol": "k_2",
+          "symbol_latex": "k_{2}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "δ = 1/N − d, ε = 1 − 1.05·π·N·d/4, K = d²·ε³/(122·(1 − ε)²) (screens)",
+          "latex": "\\delta = \\frac{1}{N} - d, \\quad \\varepsilon = 1 - \\frac{1.05 \\pi N d}{4}, \\quad K = \\frac{d^2 \\varepsilon^3}{122 (1 - \\varepsilon)^2}"
+        },
+        {
+          "text": "r_e = (d + δ)/2 (one layer), r_e = δ/2 (several layers)",
+          "latex": "r_e = \\frac{d + \\delta}{2} \\ \\text{(one layer)}, \\quad r_e = \\frac{\\delta}{2} \\ \\text{(several layers)}"
+        },
+        {
+          "text": "r_e = 0.41·d_s/2, K = d_s²·ε³/(150·(1 − ε)²) (spheres)",
+          "latex": "r_e = 0.41 \\, \\frac{d_s}{2}, \\quad K = \\frac{d_s^2 \\varepsilon^3}{150 (1 - \\varepsilon)^2} \\quad \\text{(spheres)}"
+        },
+        {
+          "text": "r_e = (d + (32·K/ε)^0.5)/2 (felt)",
+          "latex": "r_e = \\frac{1}{2} \\left( d + \\sqrt{\\frac{32 K}{\\varepsilon}} \\right) \\quad \\text{(felt)}"
+        },
+        {
+          "text": "r_e = w, ε = w/(w + b), K = ε·w²/12·[1 − 96·w/(π⁵·a)·Σ tanh(n·π·a/w)/n⁵], n = 1, 3, 5, … (grooves)",
+          "latex": "\\begin{gathered} r_e = w, \\quad \\varepsilon = \\frac{w}{w + b} \\quad \\text{(grooves)} \\\\ K = \\frac{\\varepsilon w^2}{12} \\left[ 1 - \\frac{96 w}{\\pi^5 a} \\sum_{n = 1, 3, \\dots} \\frac{\\tanh (n \\pi a / w)}{n^5} \\right] \\end{gathered}"
+        },
+        {
+          "text": "r_e = d_h/2, K = ε·d_h²/32 (holes)",
+          "latex": "r_e = \\frac{d_h}{2}, \\quad K = \\frac{\\varepsilon d_h^2}{32} \\quad \\text{(holes)}"
+        },
+        {
+          "text": "k_1 = k_s·k_l/(ε·k_s + (1 − ε)·k_l), k_2 = (1 − ε)·k_s + ε·k_l",
+          "latex": "k_1 = \\frac{k_s k_l}{\\varepsilon k_s + (1 - \\varepsilon) k_l}, \\quad k_2 = (1 - \\varepsilon) k_s + \\varepsilon k_l"
+        }
+      ],
+      "assumptions": [
+        "The wick is full, and the liquid flows slowly.",
+        "Several layers of screen touch each other, and the end at the evaporator is closed, so that the gaps between the layers do not count.",
+        "Grooves are full to the top and at least half as deep as they are wide."
+      ],
+      "limitations": [
+        "Pore radii of wrapped screens were found between a quarter and half of the opening; half, the cautious value, is used.",
+        "The true conductivity lies between the two bounds, which are far apart for metals with water or ammonia: take the lower one if boiling in the wick would stop the pipe, or measure it.",
+        "Loose layers of screen pass more liquid than the equation for the wrapped screen gives."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Theory and design of variable conductance heat pipes: hydrodynamics and heat transfer (NASA contractor report)",
+          "license_status": "method_cited",
+          "publisher": "B. D. Marcus, TRW Systems Group, for NASA Ames Research Center",
+          "year": 1971,
+          "section": "Sections 3.2.1, 4.1.1 and 4.1.2, equations 3-30, 4-1, 4-2, 4-7 to 4-10, 4-12, 4-16, 4-20 and 4-21",
+          "url": "https://ntrs.nasa.gov/api/citations/19720016303/downloads/19720016303.pdf",
+          "note": "Read for the pore radius and the permeability of the kinds of wick, the porosity of a screen with a crimp of 1.05 and the bounds of the conductivity."
+        },
+        {
+          "title": "Laminar flow in a rectangular groove with a free surface",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "The groove is half of a closed channel of twice its depth, whose series solution is exact; it takes the place of the shape factor that the report leaves to the reader."
+        }
+      ],
+      "related": [
+        "mechanical/H-9201",
+        "mechanical/H-9202",
+        "mechanical/H-9204"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/H-9203.yaml"
+      },
+      "name_zh": "热管吸液芯的毛细半径、渗透率与导热系数",
+      "keywords": [
+        "wick permeability",
+        "effective pore radius",
+        "screen mesh wick",
+        "sintered wick",
+        "grooved wick",
+        "wick effective thermal conductivity",
+        "吸液芯渗透率",
+        "有效毛细半径",
+        "丝网吸液芯",
+        "烧结吸液芯",
+        "沟槽吸液芯",
+        "吸液芯导热系数",
+        "heat pipe screen mesh",
+        "sintered powder wick properties",
+        "丝网渗透率",
+        "吸液芯孔隙率",
+        "烧结芯有效导热系数"
+      ],
+      "group": "heat-pipes",
+      "slug": "h-9203-wick-properties",
+      "guidance": "Use this to compare wicks: pumping shows which feeds the most heat in a level pipe, pore_radius which lifts the highest. The results go into mechanical/H-9201, H-9202 and H-9204.",
+      "updated": "2026-12-25T11:33:55+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-9203-V1"
+    },
+    {
+      "id": "mechanical/H-9204",
+      "name": "Heat pipe: temperature drop, thermal resistance and equivalent conductivity",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Temperature drop from the outside of the evaporator to the outside of the condenser of a heat pipe, part by part, its thermal resistance and the conductivity a solid bar would need to do the same.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "heat",
+          "description": "Heat carried.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "W",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "outer_diameter",
+          "description": "Outer diameter of the pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Thickness of the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "wick_thickness",
+          "description": "Thickness of the wick on the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "evaporator_length",
+          "description": "Length of the evaporator.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_e"
+        },
+        {
+          "name": "adiabatic_length",
+          "description": "Length of the part between evaporator and condenser.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "evaporator and condenser meet",
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{a}"
+        },
+        {
+          "name": "condenser_length",
+          "description": "Length of the condenser.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_c"
+        },
+        {
+          "name": "wall_conductivity",
+          "description": "Conductivity of the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_w",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k_w"
+        },
+        {
+          "name": "wick_conductivity",
+          "description": "Effective conductivity of the full wick, from mechanical/H-9203 or a test.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_e",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k_{e}"
+        },
+        {
+          "name": "vapor_temperature",
+          "description": "Temperature of the vapour.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_v",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{v}"
+        },
+        {
+          "name": "latent_heat",
+          "description": "Latent heat of the working fluid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "λ",
+          "unit": "kJ/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/kg"
+          },
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "vapor_density",
+          "description": "Density of the saturated vapour.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_v",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_v"
+        },
+        {
+          "name": "vapor_viscosity",
+          "description": "Dynamic viscosity of the vapour.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_v",
+          "unit": "uPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "uPa*s"
+          },
+          "symbol_latex": "\\mu_v"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "total_drop",
+          "description": "Temperature drop from outside to outside.",
+          "unit": "K",
+          "symbol": "ΔT",
+          "symbol_latex": "\\Delta T"
+        },
+        {
+          "name": "resistance",
+          "description": "Thermal resistance of the heat pipe.",
+          "unit": "K/W",
+          "symbol": "R",
+          "symbol_latex": "R"
+        },
+        {
+          "name": "evaporator_wall_drop",
+          "description": "Drop over the wall of the evaporator.",
+          "unit": "K",
+          "symbol": "ΔT_1",
+          "symbol_latex": "\\Delta T_1"
+        },
+        {
+          "name": "evaporator_wick_drop",
+          "description": "Drop over the wick of the evaporator.",
+          "unit": "K",
+          "symbol": "ΔT_2",
+          "symbol_latex": "\\Delta T_2"
+        },
+        {
+          "name": "vapor_drop",
+          "description": "Drop of the vapour along the pipe.",
+          "unit": "K",
+          "symbol": "ΔT_3",
+          "symbol_latex": "\\Delta T_3"
+        },
+        {
+          "name": "condenser_wick_drop",
+          "description": "Drop over the wick of the condenser.",
+          "unit": "K",
+          "symbol": "ΔT_4",
+          "symbol_latex": "\\Delta T_4"
+        },
+        {
+          "name": "condenser_wall_drop",
+          "description": "Drop over the wall of the condenser.",
+          "unit": "K",
+          "symbol": "ΔT_5",
+          "symbol_latex": "\\Delta T_5"
+        },
+        {
+          "name": "evaporator_temperature",
+          "description": "Outside of the evaporator.",
+          "unit": "degC",
+          "symbol": "t_e",
+          "symbol_latex": "t_{e}"
+        },
+        {
+          "name": "condenser_temperature",
+          "description": "Outside of the condenser.",
+          "unit": "degC",
+          "symbol": "t_c",
+          "symbol_latex": "t_{c}"
+        },
+        {
+          "name": "equivalent_conductivity",
+          "description": "Conductivity of a solid bar of the same size and effective length.",
+          "unit": "W/(m*K)",
+          "symbol": "k_q",
+          "symbol_latex": "k_{q}"
+        },
+        {
+          "name": "evaporator_flux",
+          "description": "Heat flux on the outside of the evaporator.",
+          "unit": "W/m**2",
+          "symbol": "q_e",
+          "symbol_latex": "q_{e}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "D_w = D − 2·s, D_v = D_w − 2·t_w",
+          "latex": "D_w = D - 2 s, \\quad D_v = D_w - 2 t_w"
+        },
+        {
+          "text": "ΔT_1 = Q·ln(D/D_w)/(2·π·k_w·L_e), ΔT_2 = Q·ln(D_w/D_v)/(2·π·k_e·L_e)",
+          "latex": "\\Delta T_1 = \\frac{Q \\ln (D / D_w)}{2 \\pi k_w L_e}, \\quad \\Delta T_2 = \\frac{Q \\ln (D_w / D_v)}{2 \\pi k_e L_e}"
+        },
+        {
+          "text": "ΔT_3 = T_v·p_v/(ρ_v·λ), p_v = 128·μ_v·L_f·Q/(π·ρ_v·λ·D_v⁴), L_f = L_a + (L_e + L_c)/2",
+          "latex": "\\begin{gathered} \\Delta T_3 = \\frac{T_v p_v}{\\rho_v \\lambda}, \\quad p_v = \\frac{128 \\mu_v L_f Q}{\\pi \\rho_v \\lambda D_v^4} \\\\ L_f = L_a + \\frac{L_e + L_c}{2} \\end{gathered}"
+        },
+        {
+          "text": "ΔT_4 = ΔT_2·L_e/L_c, ΔT_5 = ΔT_1·L_e/L_c",
+          "latex": "\\Delta T_4 = \\Delta T_2 \\frac{L_e}{L_c}, \\quad \\Delta T_5 = \\Delta T_1 \\frac{L_e}{L_c}"
+        },
+        {
+          "text": "ΔT = ΔT_1 + ΔT_2 + ΔT_3 + ΔT_4 + ΔT_5, R = ΔT/Q",
+          "latex": "\\Delta T = \\sum_{j=1}^{5} \\Delta T_j, \\quad R = \\frac{\\Delta T}{Q}"
+        },
+        {
+          "text": "t_e = t_v + ΔT_1 + ΔT_2, t_c = t_v − ΔT_3 − ΔT_4 − ΔT_5",
+          "latex": "t_e = t_v + \\Delta T_1 + \\Delta T_2, \\quad t_c = t_v - \\Delta T_3 - \\Delta T_4 - \\Delta T_5"
+        },
+        {
+          "text": "k_q = 4·L_f/(π·D²·R)",
+          "latex": "k_q = \\frac{4 L_f}{\\pi D^2 R}"
+        }
+      ],
+      "assumptions": [
+        "Heat passes wall and full wick by conduction, with an even flux over evaporator and condenser.",
+        "The vapour is saturated: its temperature follows its pressure after Clausius and Clapeyron.",
+        "The pipe works below all its limits."
+      ],
+      "limitations": [
+        "The step of temperature where liquid turns to vapour and back is left out; it counts only at very high heat fluxes and in liquid metal pipes.",
+        "A puddle, gas in the condenser or a wick that boils changes the drops.",
+        "Heat along the wall itself is left out: it matters for short pipes of copper."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Theory and design of variable conductance heat pipes: hydrodynamics and heat transfer (NASA contractor report)",
+          "license_status": "method_cited",
+          "publisher": "B. D. Marcus, TRW Systems Group, for NASA Ames Research Center",
+          "year": 1971,
+          "section": "Sections 3.1.3 and 3.2, equations 3-19 and 3-29",
+          "url": "https://ntrs.nasa.gov/api/citations/19720016303/downloads/19720016303.pdf",
+          "note": "Read for conduction through wall and wick as the main drops, and for the pressure loss of the vapour."
+        },
+        {
+          "title": "Temperature of saturated vapour along its pressure loss",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from the equation of Clausius and Clapeyron with the volume of the liquid left out."
+        }
+      ],
+      "related": [
+        "mechanical/H-9201",
+        "mechanical/H-9202",
+        "mechanical/H-9203",
+        "mechanical/H-1003"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/H-9204.yaml"
+      },
+      "name_zh": "热管热阻与温降",
+      "keywords": [
+        "heat pipe thermal resistance",
+        "heat pipe temperature drop",
+        "heat pipe effective conductivity",
+        "heat pipe conductance",
+        "evaporator wick temperature drop",
+        "热管热阻",
+        "热管温差",
+        "热管当量导热系数",
+        "热管等效导热",
+        "蒸发段温降",
+        "冷凝段温降",
+        "effective conductivity of heat pipe",
+        "heat pipe delta T",
+        "热管等效导热系数",
+        "热管传热热阻",
+        "heat pipe compared with a copper rod",
+        "热管导热比铜棒"
+      ],
+      "group": "heat-pipes",
+      "slug": "h-9204-heat-pipe-resistance",
+      "guidance": "Use this once the heat lies below the limits of mechanical/H-9201 and H-9202. Nearly all of the drop is in the two wicks: a thinner or better conducting wick, or longer ends, lowers it. Outside films come on top.",
+      "updated": "2026-12-25T11:33:55+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-9204-V1"
+    },
+    {
+      "id": "mechanical/H-9301",
+      "name": "Thermowell or probe: error by conduction along the stem",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Error of a thermometer in a well or of a sheathed probe because heat runs along its stem to the warmer or colder pipe wall, the true temperature of the fluid, and the immersion that keeps the error small.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "reading",
+          "description": "What the given temperature is: that shown by the sensor, or the true one of the fluid.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "indicated",
+            "fluid"
+          ]
+        },
+        {
+          "name": "temperature",
+          "description": "Temperature shown by the sensor, or true temperature of the fluid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_x",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{x}"
+        },
+        {
+          "name": "root_temperature",
+          "description": "Temperature of the stem where it is held.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_r",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_r"
+        },
+        {
+          "name": "immersion",
+          "description": "Length of the stem in the stream.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "still_length",
+          "description": "Length of the stem between the stream and the place where it is held, without heat exchange.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "held where the stream begins",
+            "unit": "mm"
+          },
+          "symbol_latex": "L_s"
+        },
+        {
+          "name": "sensing_length",
+          "description": "Length of the sensing element from the tip; its far end is checked.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "sensing point at the tip",
+            "unit": "mm"
+          },
+          "symbol_latex": "L_1"
+        },
+        {
+          "name": "outer_diameter",
+          "description": "Outer diameter of the stem.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Thickness of the wall of the well; left out for a solid stem.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "conductivity",
+          "description": "Conductivity of the stem.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "coefficient",
+          "description": "Surface coefficient of the stream on the stem, from mechanical/H-3003.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "allowed_error",
+          "description": "Error to keep, for the immersion it needs.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δ_a",
+          "unit": "K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "K"
+          },
+          "symbol_latex": "\\Delta_{a}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "error",
+          "description": "Temperature shown less that of the fluid.",
+          "unit": "K",
+          "symbol": "Δt",
+          "symbol_latex": "\\Delta t"
+        },
+        {
+          "name": "fluid_temperature",
+          "description": "Temperature of the fluid.",
+          "unit": "degC",
+          "symbol": "t_f",
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "indicated_temperature",
+          "description": "Temperature shown by the sensor.",
+          "unit": "degC",
+          "symbol": "t_i",
+          "symbol_latex": "t_i"
+        },
+        {
+          "name": "error_ratio",
+          "description": "Error over the difference between root and fluid.",
+          "unit": "1",
+          "symbol": "ψ",
+          "symbol_latex": "\\psi"
+        },
+        {
+          "name": "fin_number",
+          "description": "Fin number of the immersed stem.",
+          "unit": "1",
+          "symbol": "m_L",
+          "symbol_latex": "m_{L}"
+        },
+        {
+          "name": "needed_immersion",
+          "description": "Immersion that keeps the error.",
+          "unit": "mm",
+          "symbol": "L_n",
+          "symbol_latex": "L_n"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "m = [h·π·D/(k·A)]^0.5, m_L = m·L",
+          "latex": "m = \\sqrt{\\frac{h \\pi D}{k A}}, \\quad m_L = m L"
+        },
+        {
+          "text": "A = π·(D² − d²)/4, d = D − 2·b (well), A = π·D²/4 (solid)",
+          "latex": "A = \\frac{\\pi (D^2 - d^2)}{4}, \\quad d = D - 2 b \\ \\text{(well)}, \\quad A = \\frac{\\pi D^2}{4} \\ \\text{(solid)}"
+        },
+        {
+          "text": "ψ = cosh(m·L_1)/[cosh(m·L) + m·L_s·sinh(m·L)]",
+          "latex": "\\psi = \\frac{\\cosh (m L_1)}{\\cosh (m L) + m L_s \\sinh (m L)}"
+        },
+        {
+          "text": "Δt = ψ·(t_r − t_f), t_i = t_f + Δt",
+          "latex": "\\Delta t = \\psi (t_r - t_f), \\quad t_i = t_f + \\Delta t"
+        },
+        {
+          "text": "t_f = (t_i − ψ·t_r)/(1 − ψ)",
+          "latex": "t_f = \\frac{t_i - \\psi t_r}{1 - \\psi}"
+        },
+        {
+          "text": "ψ·|t_r − t_f| = Δ_a at L = L_n",
+          "latex": "\\psi |t_r - t_f| = \\Delta_a \\ \\text{at} \\ L = L_n"
+        }
+      ],
+      "assumptions": [
+        "The stem is a fin with an insulated tip, at one temperature over its section.",
+        "The sensor takes the temperature of the stem around it; heat through the leads and the filling is left out."
+      ],
+      "limitations": [
+        "The coefficient over the tip and the turbulence of the stream change the error of short stems.",
+        "Radiation to a colder or hotter wall adds an error of its own: see mechanical/H-9302.",
+        "Strength and vibration of the well are not checked here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NASA TM X-68251: Heat conduction errors and time lag in cryogenic thermometer installations",
+          "license_status": "method_cited",
+          "publisher": "I. Warshawsky, NASA Lewis Research Center",
+          "year": 1973,
+          "section": "Equations 3 to 9 and 13",
+          "url": "https://ntrs.nasa.gov/api/citations/19730016750/downloads/19730016750.pdf",
+          "note": "Read for the bulb with a part in the stream and a part without heat exchange, and for the check at the far end of the sensing element. The section of the wall is taken exactly, not as a thin sheet."
+        },
+        {
+          "title": "A Heat Transfer Textbook, 6th edition",
+          "license_status": "method_cited",
+          "publisher": "J. H. Lienhard IV and J. H. Lienhard V, Phlogiston Press",
+          "year": 2024,
+          "section": "Section 4.5, equations 4.30 to 4.58, example 4.8",
+          "url": "https://ahtt.mit.edu/wp-content/uploads/2024/04/AHTTv600.pdf",
+          "note": "Read for the straight fin with an insulated, a convective and an infinitely distant tip, for its efficiency, effectiveness and resistance; the numbers of the example are used as verification cases."
+        }
+      ],
+      "related": [
+        "mechanical/H-1301",
+        "mechanical/H-3003",
+        "mechanical/H-9302",
+        "mechanical/H-9304"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/H-9301.yaml"
+      },
+      "name_zh": "测温套管与探头的导热误差、插入深度",
+      "keywords": [
+        "thermowell conduction error",
+        "stem conduction error",
+        "thermowell immersion length",
+        "probe immersion depth",
+        "thermometer pocket error",
+        "sheathed thermocouple error",
+        "热电偶套管误差",
+        "测温套管导热误差",
+        "插入深度",
+        "温度计套管",
+        "导热误差",
+        "热电阻插入长度",
+        "stem conduction thermometer",
+        "probe insertion depth error",
+        "测温插入深度",
+        "热电阻套管误差",
+        "温度计插入误差",
+        "how deep must a thermowell go into the pipe",
+        "thermowell depth in pipe"
+      ],
+      "group": "temperature-measurement",
+      "slug": "h-9301-thermowell-conduction",
+      "guidance": "Use this to choose the immersion of a thermowell or probe, or to correct a reading. If the pipe is too narrow, put the well in an elbow or insulate its root: a root as warm as the fluid leaves no error. Coefficient from mechanical/H-3003.",
+      "updated": "2026-12-25T11:33:55+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-9301-V1"
+    },
+    {
+      "id": "mechanical/H-9302",
+      "name": "Gas temperature sensor: radiation error, bare or with a shield",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Error of a thermocouple in hot or cold gas because it radiates to walls of another temperature, bare or behind a radiation shield, from a heat balance or from the tests of NASA on wedge probes.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "method",
+          "description": "Heat balance with given surface coefficients, or the equations fitted to tests of wedge probes of type K wire, bare or in a shield.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "balance",
+            "nasa_bare",
+            "nasa_shielded"
+          ],
+          "default": {
+            "value": "balance",
+            "reason": "any sensor"
+          }
+        },
+        {
+          "name": "reading",
+          "description": "What the given temperature is: that shown by the sensor, or the true one of the gas.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "indicated",
+            "gas"
+          ],
+          "default": {
+            "value": "indicated",
+            "reason": "correct a reading"
+          }
+        },
+        {
+          "name": "temperature",
+          "description": "Temperature shown by the sensor, or true temperature of the gas.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_x",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{x}"
+        },
+        {
+          "name": "wall_temperature",
+          "description": "Temperature of the walls that the sensor or its shield sees.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "coefficient",
+          "description": "Surface coefficient of the gas on the sensor, from mechanical/H-3003 (balance).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "sensor_emissivity",
+          "description": "Emissivity of the sensor (balance).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ε",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varepsilon"
+        },
+        {
+          "name": "shield_coefficient",
+          "description": "Surface coefficient of the gas on both sides of the shield; left out without a shield (balance).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_s",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "h_s"
+        },
+        {
+          "name": "shield_emissivity",
+          "description": "Emissivity of the outside of the shield (balance).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ε_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varepsilon_s"
+        },
+        {
+          "name": "mach",
+          "description": "Mach number of the stream.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "total_pressure",
+          "description": "Total pressure of the gas (tests).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p_t"
+        },
+        {
+          "name": "wire_diameter",
+          "description": "Diameter of the thermocouple wire (tests).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "error",
+          "description": "Temperature shown less that of the gas.",
+          "unit": "K",
+          "symbol": "Δt",
+          "symbol_latex": "\\Delta t"
+        },
+        {
+          "name": "gas_temperature",
+          "description": "Temperature of the gas.",
+          "unit": "degC",
+          "symbol": "t_g",
+          "symbol_latex": "t_g"
+        },
+        {
+          "name": "indicated_temperature",
+          "description": "Temperature shown by the sensor.",
+          "unit": "degC",
+          "symbol": "t_i",
+          "symbol_latex": "t_i"
+        },
+        {
+          "name": "shield_temperature",
+          "description": "Temperature of the shield.",
+          "unit": "degC",
+          "symbol": "t_s",
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "radiation_coefficient",
+          "description": "Radiation of the sensor as a surface coefficient.",
+          "unit": "W/(m**2*K)",
+          "symbol": "h_r",
+          "symbol_latex": "h_r"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "h·(T_g − T_i) = ε·σ·(T_i⁴ − T_o⁴), T_o = T_w (bare), T_o = T_s (shield)",
+          "latex": "h (T_g - T_i) = \\varepsilon \\sigma (T_i^4 - T_o^4), \\quad T_o = T_w \\ \\text{(bare)}, \\quad T_o = T_s \\ \\text{(shield)}"
+        },
+        {
+          "text": "2·h_s·(T_g − T_s) = ε_s·σ·(T_s⁴ − T_w⁴)",
+          "latex": "2 h_s (T_g - T_s) = \\varepsilon_s \\sigma (T_s^4 - T_w^4)"
+        },
+        {
+          "text": "h_r = ε·σ·(T_i² + T_o²)·(T_i + T_o)",
+          "latex": "h_r = \\varepsilon \\sigma (T_i^2 + T_o^2)(T_i + T_o)"
+        },
+        {
+          "text": "T_g − T_i = K_r/(M·p_t/p_0)^0.5·(T_i/555 K)^3.82·[1 − (T_w/T_i)⁴], p_0 = 0.1 MPa (tests)",
+          "latex": "T_g - T_i = \\frac{K_r}{\\sqrt{M p_t / p_0}} \\left( \\frac{T_i}{555 \\, \\text{K}} \\right)^{3.82} \\left[ 1 - \\left( \\frac{T_w}{T_i} \\right)^4 \\right]"
+        },
+        {
+          "text": "K_r = 2.5·d^0.45 (nasa_bare), K_r = 2.0·d^0.45 (nasa_shielded), d in mm, K_r in K",
+          "latex": "K_r = 2.5 \\, d^{0.45} \\ \\text{(nasa\\_bare)}, \\quad K_r = 2.0 \\, d^{0.45} \\ \\text{(nasa\\_shielded)}"
+        }
+      ],
+      "assumptions": [
+        "The gas lets heat rays through; walls and shield surround the sensor, which is small against them.",
+        "The shield is thin, passes no ray from sensor to wall, and the small heat from the sensor to it is left out.",
+        "No heat runs along the stem: see mechanical/H-9301."
+      ],
+      "limitations": [
+        "Flue gas with steam, carbon dioxide or soot radiates itself and makes the error smaller.",
+        "A shield slows the gas around the sensor: give the coefficient that remains inside.",
+        "The equations for the probes match their tests at 810 K to 1420 K; other shapes of probe differ."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Heat balance of a sensor that sees a wall of another temperature",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from convection and the exchange of a small grey body with its surroundings; no empirical constant."
+        },
+        {
+          "title": "NASA TP-1099: Recovery and radiation corrections and time constants of several sizes of shielded and unshielded thermocouple probes for measuring gas temperature",
+          "license_status": "method_cited",
+          "publisher": "G. E. Glawe, R. Holanda and L. N. Krause, NASA Lewis Research Center",
+          "year": 1978,
+          "section": "Equations 6 and 7, tables V and VI, conclusions",
+          "url": "https://ntrs.nasa.gov/api/citations/19780007520/downloads/19780007520.pdf",
+          "note": "Read for the radiation correction of wedge probes; the shielded ones had 0.8 of the correction of the bare ones with the same wire."
+        }
+      ],
+      "related": [
+        "mechanical/H-3003",
+        "mechanical/H-4003",
+        "mechanical/H-9301",
+        "mechanical/H-9303"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/H-9302.yaml"
+      },
+      "name_zh": "气体测温的辐射误差与遮热罩",
+      "keywords": [
+        "thermocouple radiation error",
+        "radiation correction gas temperature",
+        "radiation shield thermocouple",
+        "thermocouple reads low in hot gas",
+        "shielded thermocouple",
+        "suction pyrometer",
+        "热电偶辐射误差",
+        "烟气测温误差",
+        "遮热罩",
+        "气体温度测量",
+        "辐射修正",
+        "抽气热电偶",
+        "flue gas temperature correction",
+        "radiation shield for temperature sensor",
+        "热电偶辐射修正",
+        "烟气温度测量误差",
+        "热电偶遮热罩"
+      ],
+      "group": "temperature-measurement",
+      "slug": "h-9302-gas-temperature-radiation",
+      "guidance": "Use this for flue gas, furnaces and hot air ducts whose walls are colder than the gas. A shield, a faster stream past the sensor, a smaller wire or a shiny surface lowers the error. Conduction along the stem is in mechanical/H-9301.",
+      "updated": "2026-12-25T11:33:55+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-9302-V1"
+    },
+    {
+      "id": "mechanical/H-9303",
+      "name": "Temperature probe in fast gas: recovery correction",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Total and static temperature of a fast gas stream from the reading of a probe, which stands between the two, with a recovery factor of the probe or the values NASA measured on wedge probes.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "indicated_temperature",
+          "description": "Temperature shown by the probe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_i",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_i"
+        },
+        {
+          "name": "mach",
+          "description": "Mach number of the stream.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "velocity",
+          "description": "Speed of the gas, in place of the Mach number.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "probe",
+          "description": "Given recovery factor, or the wedge probes of the tests, bare or in a shield.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "given",
+            "nasa_bare",
+            "nasa_shielded"
+          ],
+          "default": {
+            "value": "given",
+            "reason": "factor of the probe in use"
+          }
+        },
+        {
+          "name": "recovery_factor",
+          "description": "Recovery factor of the probe.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "heat_ratio",
+          "description": "Ratio of the specific heats of the gas.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.67,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.4,
+            "reason": "air and other gases of two atoms, not too hot",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma"
+        },
+        {
+          "name": "molar_mass",
+          "description": "Molar mass of the gas.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_g",
+          "unit": "g/mol",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "g/mol"
+          },
+          "default": {
+            "value": 28.96,
+            "reason": "dry air",
+            "unit": "g/mol"
+          },
+          "symbol_latex": "M_{g}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "total_temperature",
+          "description": "Total temperature.",
+          "unit": "degC",
+          "symbol": "t_t",
+          "symbol_latex": "t_t"
+        },
+        {
+          "name": "static_temperature",
+          "description": "Static temperature.",
+          "unit": "degC",
+          "symbol": "t_s",
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "correction",
+          "description": "Total temperature less that shown.",
+          "unit": "K",
+          "symbol": "Δt",
+          "symbol_latex": "\\Delta t"
+        },
+        {
+          "name": "correction_factor",
+          "description": "Correction over the absolute total temperature.",
+          "unit": "1",
+          "symbol": "Δ",
+          "symbol_latex": "\\Delta"
+        },
+        {
+          "name": "used_recovery",
+          "description": "Recovery factor used.",
+          "unit": "1",
+          "symbol": "r_u",
+          "symbol_latex": "r_u"
+        },
+        {
+          "name": "mach_number",
+          "description": "Mach number.",
+          "unit": "1",
+          "symbol": "M_a",
+          "symbol_latex": "M_a"
+        },
+        {
+          "name": "gas_velocity",
+          "description": "Speed of the gas.",
+          "unit": "m/s",
+          "symbol": "V_g",
+          "symbol_latex": "V_g"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "T_t = T_s·(1 + a), a = (γ − 1)/2·M_a²",
+          "latex": "T_t = T_s (1 + a), \\quad a = \\frac{\\gamma - 1}{2} M_a^2"
+        },
+        {
+          "text": "T_i = T_s·(1 + r_u·a), Δt = T_t − T_i, Δ = Δt/T_t",
+          "latex": "T_i = T_s (1 + r_u a), \\quad \\Delta t = T_t - T_i, \\quad \\Delta = \\frac{\\Delta t}{T_t}"
+        },
+        {
+          "text": "V_g = M_a·(γ·R·T_s/M_g)^0.5",
+          "latex": "V_g = M_a \\sqrt{\\frac{\\gamma R T_s}{M_g}}"
+        },
+        {
+          "text": "Δ = 0.0030, 0.0116, 0.0230 at M_a = 0.3, 0.6, 0.9 (nasa_bare)",
+          "latex": "\\Delta = 0.0030, \\ 0.0116, \\ 0.0230 \\ \\text{at} \\ M_a = 0.3, \\ 0.6, \\ 0.9 \\quad \\text{(nasa\\_bare)}"
+        },
+        {
+          "text": "Δ = 0.0010, 0.0020, 0.0030 at M_a = 0.3, 0.6, 0.9 (nasa_shielded)",
+          "latex": "\\Delta = 0.0010, \\ 0.0020, \\ 0.0030 \\ \\text{at} \\ M_a = 0.3, \\ 0.6, \\ 0.9 \\quad \\text{(nasa\\_shielded)}"
+        },
+        {
+          "text": "r_u = 1 − Δ·(1 + a)/a, read between the Mach numbers",
+          "latex": "r_u = 1 - \\Delta \\, \\frac{1 + a}{a}"
+        }
+      ],
+      "assumptions": [
+        "The gas has constant specific heats, and the probe points into the stream.",
+        "No heat leaves the probe by radiation or along its stem."
+      ],
+      "limitations": [
+        "The measured values scatter by 10 % at Mach 0.5 and 25 % at Mach 0.9 for the bare probes, by 40 % for the shielded ones; they are for a total pressure near 0.1 MPa.",
+        "Junctions of other shapes have other recovery factors: take the value of the maker or of a calibration.",
+        "Yaw of more than 30° for a bare and 10° for a shielded probe changes the reading."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NASA TP-1099: Recovery and radiation corrections and time constants of several sizes of shielded and unshielded thermocouple probes for measuring gas temperature",
+          "license_status": "method_cited",
+          "publisher": "G. E. Glawe, R. Holanda and L. N. Krause, NASA Lewis Research Center",
+          "year": 1978,
+          "section": "Equations 1 and 2, tables III and IV",
+          "url": "https://ntrs.nasa.gov/api/citations/19780007520/downloads/19780007520.pdf",
+          "note": "Read for the correction of wedge probes at Mach 0.3, 0.6 and 0.9, here the mean of the sizes tested; between the Mach numbers the recovery factor is interpolated, which the report does not do."
+        },
+        {
+          "title": "Total, static and recovery temperature of an ideal gas",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from the balance of energy of a stream of ideal gas."
+        }
+      ],
+      "related": [
+        "mechanical/H-9301",
+        "mechanical/H-9302",
+        "mechanical/H-9304"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/H-9303.yaml"
+      },
+      "name_zh": "高速气流测温的恢复系数修正",
+      "keywords": [
+        "recovery factor thermocouple",
+        "total temperature probe",
+        "stagnation temperature measurement",
+        "static temperature from probe",
+        "recovery correction",
+        "high speed gas temperature",
+        "恢复系数",
+        "总温测量",
+        "静温",
+        "滞止温度",
+        "高速气流测温",
+        "总温探针",
+        "stagnation temperature probe",
+        "adiabatic recovery temperature",
+        "总温探针修正",
+        "气流静温计算",
+        "高速气体测温"
+      ],
+      "group": "temperature-measurement",
+      "slug": "h-9303-recovery-correction",
+      "guidance": "Use this above about Mach 0.2; below that the correction is a small part of a kelvin to a few kelvins. For hot gas correct the radiation first with mechanical/H-9302. The total temperature belongs in heat balances, the static one in properties of the gas.",
+      "updated": "2026-12-25T11:33:55+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-9303-V1"
+    },
+    {
+      "id": "mechanical/H-9304",
+      "name": "Temperature sensor: time constant and lag behind a step, a ramp or a cycle",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Time constant of a wire, a sheathed probe or a thermowell in a stream, with a second lag for the sensor inside, and what the sensor shows after a step, on a steady ramp or in a cycle.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "method",
+          "description": "Given time constant, solid wire or rod across the stream, thin wall of a well, or the wedge probes of NASA, bare or in a shield.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "given",
+            "wire",
+            "well",
+            "nasa_bare",
+            "nasa_shielded"
+          ]
+        },
+        {
+          "name": "time_constant",
+          "description": "Time constant (given).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "τ_g",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "s"
+          },
+          "symbol_latex": "\\tau_{g}"
+        },
+        {
+          "name": "diameter",
+          "description": "Diameter of the wire or rod; outer diameter of the well (wire, well, tests).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Thickness of the wall of the well.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "density",
+          "description": "Density of wire or wall.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "specific_heat",
+          "description": "Specific heat of wire or wall.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c",
+          "unit": "J/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "J/(kg*K)"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "coefficient",
+          "description": "Surface coefficient of the stream, from mechanical/H-3003 (wire, well).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "mach",
+          "description": "Mach number of the stream.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "total_pressure",
+          "description": "Total pressure of the gas (tests).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p_t"
+        },
+        {
+          "name": "indicated_temperature",
+          "description": "Temperature shown by the probe (tests).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_i",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_i"
+        },
+        {
+          "name": "inner_constant",
+          "description": "Time constant of the sensor inside its wall, from a test.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "τ_2",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "s"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "sensor in close contact with the wall",
+            "unit": "s"
+          },
+          "symbol_latex": "\\tau_2"
+        },
+        {
+          "name": "step",
+          "description": "Sudden change of the temperature of the stream.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ΔT",
+          "unit": "K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "K"
+          },
+          "symbol_latex": "\\Delta T"
+        },
+        {
+          "name": "allowed_error",
+          "description": "Error that may remain after the step.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δ_a",
+          "unit": "K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "K"
+          },
+          "symbol_latex": "\\Delta_{a}"
+        },
+        {
+          "name": "ramp_rate",
+          "description": "Steady rate at which the stream warms or cools.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w",
+          "unit": "K/min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "K/min"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "period",
+          "description": "Period of a cycle of the stream.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "s"
+          },
+          "symbol_latex": "P"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "outer_constant",
+          "description": "Time constant of wire, wall or probe.",
+          "unit": "s",
+          "symbol": "τ_1",
+          "symbol_latex": "\\tau_1"
+        },
+        {
+          "name": "time_63",
+          "description": "Time to 63.2 % of a step.",
+          "unit": "s",
+          "symbol": "t_63",
+          "symbol_latex": "t_{\\mathrm{63}}"
+        },
+        {
+          "name": "time_90",
+          "description": "Time to 90 % of a step.",
+          "unit": "s",
+          "symbol": "t_90",
+          "symbol_latex": "t_{\\mathrm{90}}"
+        },
+        {
+          "name": "time_99",
+          "description": "Time to 99 % of a step.",
+          "unit": "s",
+          "symbol": "t_99",
+          "symbol_latex": "t_{\\mathrm{99}}"
+        },
+        {
+          "name": "settling_time",
+          "description": "Time until only the allowed error remains.",
+          "unit": "s",
+          "symbol": "t_a",
+          "symbol_latex": "t_a"
+        },
+        {
+          "name": "ramp_error",
+          "description": "Lag of the reading on a steady ramp.",
+          "unit": "K",
+          "symbol": "Δ_w",
+          "symbol_latex": "\\Delta_{w}"
+        },
+        {
+          "name": "amplitude_ratio",
+          "description": "Swing shown over the true swing.",
+          "unit": "1",
+          "symbol": "A_r",
+          "symbol_latex": "A_r"
+        },
+        {
+          "name": "cycle_lag",
+          "description": "Time by which the reading runs behind the cycle.",
+          "unit": "s",
+          "symbol": "t_l",
+          "symbol_latex": "t_l"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "τ_1 = ρ·c·d/(4·h) (wire), τ_1 = ρ·c·(d² − (d − 2·b)²)/(4·d·h) (well)",
+          "latex": "\\begin{gathered} \\tau_1 = \\frac{\\rho c d}{4 h} \\quad \\text{(wire)} \\\\ \\tau_1 = \\frac{\\rho c [d^2 - (d - 2 b)^2]}{4 d h} \\quad \\text{(well)} \\end{gathered}"
+        },
+        {
+          "text": "τ_1 = τ_0/(M·p_t/p_0)^0.5·(T_i/555 K)^−0.18, p_0 = 0.1 MPa (tests)",
+          "latex": "\\tau_1 = \\frac{\\tau_0}{\\sqrt{M p_t / p_0}} \\left( \\frac{T_i}{555 \\, \\text{K}} \\right)^{-0.18}"
+        },
+        {
+          "text": "τ_0 = 0.52·d^1.15 (nasa_bare), τ_0 = 1.19·d^1.4 (nasa_shielded), d in mm, τ_0 in s",
+          "latex": "\\tau_0 = 0.52 \\, d^{1.15} \\ \\text{(nasa\\_bare)}, \\quad \\tau_0 = 1.19 \\, d^{1.4} \\ \\text{(nasa\\_shielded)}"
+        },
+        {
+          "text": "y(t) = 1 − [τ_1·e^(−t/τ_1) − τ_2·e^(−t/τ_2)]/(τ_1 − τ_2)",
+          "latex": "y(t) = 1 - \\frac{\\tau_1 e^{-t / \\tau_1} - \\tau_2 e^{-t / \\tau_2}}{\\tau_1 - \\tau_2}"
+        },
+        {
+          "text": "Δ_w = w·(τ_1 + τ_2), 1 − y(t_a) = Δ_a/ΔT",
+          "latex": "\\Delta_w = w (\\tau_1 + \\tau_2), \\quad 1 - y(t_a) = \\frac{\\Delta_a}{\\Delta T}"
+        },
+        {
+          "text": "A_r = 1/{[1 + (ω·τ_1)²]·[1 + (ω·τ_2)²]}^0.5, ω = 2·π/P",
+          "latex": "A_r = \\frac{1}{\\sqrt{[1 + (\\omega \\tau_1)^2][1 + (\\omega \\tau_2)^2]}}, \\quad \\omega = \\frac{2 \\pi}{P}"
+        },
+        {
+          "text": "t_l = [atan(ω·τ_1) + atan(ω·τ_2)]/ω",
+          "latex": "t_l = \\frac{\\arctan (\\omega \\tau_1) + \\arctan (\\omega \\tau_2)}{\\omega}"
+        }
+      ],
+      "assumptions": [
+        "Wire or wall has one temperature over its thickness, and the coefficient does not change.",
+        "The wall leads and the sensor inside follows it, without heating the wall in turn.",
+        "No heat runs along the stem."
+      ],
+      "limitations": [
+        "The two lags act apart only while the sensor inside is light against its wall; otherwise the inner constant counts up to double.",
+        "The equations for the probes match tests within 25 %; air gaps in a well often rule its lag: measure it."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NASA TP-1099: Recovery and radiation corrections and time constants of several sizes of shielded and unshielded thermocouple probes for measuring gas temperature",
+          "license_status": "method_cited",
+          "publisher": "G. E. Glawe, R. Holanda and L. N. Krause, NASA Lewis Research Center",
+          "year": 1978,
+          "section": "Equations 3 to 5, tables V and VI",
+          "url": "https://ntrs.nasa.gov/api/citations/19780007520/downloads/19780007520.pdf",
+          "note": "Read for the time constant of wedge probes against wire size, flow and temperature."
+        },
+        {
+          "title": "NASA TM X-68251: Heat conduction errors and time lag in cryogenic thermometer installations",
+          "license_status": "method_cited",
+          "publisher": "I. Warshawsky, NASA Lewis Research Center",
+          "year": 1973,
+          "section": "Equations 14 to 18",
+          "url": "https://ntrs.nasa.gov/api/citations/19730016750/downloads/19730016750.pdf",
+          "note": "Read for the outer time constant of the wall, the inner one of the sensor and their joint response, which reaches 63 % within 1.08 and 90 % within 2 times the sum of the two."
+        },
+        {
+          "title": "Balance of energy of a body of even temperature",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from the balance of energy of a body whose inside has one temperature; no empirical constant is used."
+        }
+      ],
+      "related": [
+        "mechanical/H-2001",
+        "mechanical/H-2003",
+        "mechanical/H-3003",
+        "mechanical/H-9301"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/H-9304.yaml"
+      },
+      "name_zh": "温度传感器的时间常数与动态误差",
+      "keywords": [
+        "thermocouple time constant",
+        "sensor response time",
+        "thermowell response time",
+        "63 percent response",
+        "temperature sensor lag",
+        "thermocouple step response",
+        "热电偶时间常数",
+        "传感器响应时间",
+        "测温滞后",
+        "套管响应时间",
+        "温度传感器动态误差",
+        "热电阻响应",
+        "temperature sensor response",
+        "63% response time thermocouple",
+        "热电偶响应速度",
+        "测温动态误差",
+        "套管热惯性"
+      ],
+      "group": "temperature-measurement",
+      "slug": "h-9304-sensor-time-constant",
+      "guidance": "Use this to see whether a sensor follows a control loop, a start-up or a cycle. In a well the wall and the gap around the sensor lead: thin the wall, fill the gap or raise the flow. For any body in place of a sensor take mechanical/H-2003.",
+      "updated": "2026-12-25T11:33:55+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-9304-V1"
+    },
+    {
+      "id": "mechanical/H-9305",
+      "name": "Sensor on a surface: error by the heat its leads draw off",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Error of a thermocouple or other contact sensor on a warm or cold surface, because its leads carry heat to the air and cool the spot they touch, and the true surface temperature.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "reading",
+          "description": "What the given temperature is: that shown by the sensor, or the true one of the surface.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "indicated",
+            "surface"
+          ]
+        },
+        {
+          "name": "temperature",
+          "description": "Temperature shown by the sensor, or true temperature of the surface.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_x",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{x}"
+        },
+        {
+          "name": "air_temperature",
+          "description": "Temperature of the air around the leads.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_a",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_a"
+        },
+        {
+          "name": "body_conductivity",
+          "description": "Conductivity of the body under the surface.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_b",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k_b"
+        },
+        {
+          "name": "contact_diameter",
+          "description": "Diameter of the spot that the sensor touches.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_c"
+        },
+        {
+          "name": "contact_resistance",
+          "description": "Resistance of the contact, times its area.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r_c",
+          "unit": "m**2*K/W",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m**2*K/W"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "sensor soldered or welded on",
+            "unit": "m**2*K/W"
+          },
+          "symbol_latex": "r_c"
+        },
+        {
+          "name": "leads",
+          "description": "Leads that leave the surface into the air, one row each.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "diameter",
+              "description": "Diameter of the wire.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "d_i",
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "mm"
+              },
+              "symbol_latex": "d_i"
+            },
+            {
+              "name": "conductivity",
+              "description": "Conductivity of the wire.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "k_i",
+              "unit": "W/(m*K)",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "W/(m*K)"
+              },
+              "symbol_latex": "k_i"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 4
+        },
+        {
+          "name": "lead_coefficient",
+          "description": "Surface coefficient of the air on the leads, radiation included.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "lead_length",
+          "description": "Length of the leads in the air; left out for long leads.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "error",
+          "description": "Temperature shown less that of the surface.",
+          "unit": "K",
+          "symbol": "Δt",
+          "symbol_latex": "\\Delta t"
+        },
+        {
+          "name": "surface_temperature",
+          "description": "True temperature of the surface.",
+          "unit": "degC",
+          "symbol": "t_s",
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "indicated_temperature",
+          "description": "Temperature shown by the sensor.",
+          "unit": "degC",
+          "symbol": "t_i",
+          "symbol_latex": "t_i"
+        },
+        {
+          "name": "error_ratio",
+          "description": "Error over the difference between air and surface.",
+          "unit": "1",
+          "symbol": "x",
+          "symbol_latex": "x"
+        },
+        {
+          "name": "lead_flow",
+          "description": "Heat that the leads carry off.",
+          "unit": "W",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "lead_conductance",
+          "description": "Heat flow of all leads per kelvin.",
+          "unit": "W/K",
+          "symbol": "G",
+          "symbol_latex": "G"
+        },
+        {
+          "name": "spot_resistance",
+          "description": "Resistance of the body around the spot.",
+          "unit": "K/W",
+          "symbol": "R_b",
+          "symbol_latex": "R_b"
+        },
+        {
+          "name": "joint_resistance",
+          "description": "Resistance of the contact.",
+          "unit": "K/W",
+          "symbol": "R_c",
+          "symbol_latex": "R_c"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "G = Σ (h·π·d_i·k_i·π·d_i²/4)^0.5·tanh(m_i·L), m_i = [4·h/(k_i·d_i)]^0.5",
+          "latex": "G = \\sum \\sqrt{h \\pi d_i k_i \\frac{\\pi d_i^2}{4}} \\, \\tanh (m_i L), \\quad m_i = \\sqrt{\\frac{4 h}{k_i d_i}}"
+        },
+        {
+          "text": "R_b = 16/(3·π²·k_b·d_c)",
+          "latex": "R_b = \\frac{16}{3 \\pi^2 k_b d_c}"
+        },
+        {
+          "text": "R_c = r_c/(π·d_c²/4)",
+          "latex": "R_c = \\frac{r_c}{\\pi d_c^2 / 4}"
+        },
+        {
+          "text": "x = (R_b + R_c)·G/[1 + (R_b + R_c)·G]",
+          "latex": "x = \\frac{(R_b + R_c) G}{1 + (R_b + R_c) G}"
+        },
+        {
+          "text": "t_i = t_s + x·(t_a − t_s), Q = G·(t_i − t_a)",
+          "latex": "t_i = t_s + x (t_a - t_s), \\quad Q = G (t_i - t_a)"
+        }
+      ],
+      "assumptions": [
+        "The body is thick against the spot, and heat enters the spot with an even flux.",
+        "The leads stand free in the air, side by side, and lose no heat at their far ends.",
+        "The sensor has the temperature of its side of the contact."
+      ],
+      "limitations": [
+        "Leads that run along the surface for some 20 diameters or more before they leave it make the error far smaller.",
+        "A thin sheet cools more than a thick body: this error is then too small.",
+        "The pad or tape over a sensor changes the heat flow from the surface as well, which is not included; insulated leads lose more heat than bare ones if their cover is thin."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Heat that a sensor draws from a thick body",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from conduction in a half space under a disc with an even heat flux, whose mean rise is 8/(3·π²·k·a) times the heat flow, in series with the contact and the leads."
+        },
+        {
+          "title": "A Heat Transfer Textbook, 6th edition",
+          "license_status": "method_cited",
+          "publisher": "J. H. Lienhard IV and J. H. Lienhard V, Phlogiston Press",
+          "year": 2024,
+          "section": "Section 4.5, equations 4.30 to 4.58, example 4.8",
+          "url": "https://ahtt.mit.edu/wp-content/uploads/2024/04/AHTTv600.pdf",
+          "note": "Read for the straight fin with an insulated, a convective and an infinitely distant tip, for its efficiency, effectiveness and resistance; the numbers of the example are used as verification cases."
+        }
+      ],
+      "related": [
+        "mechanical/H-1301",
+        "mechanical/H-1405",
+        "mechanical/H-9301",
+        "mechanical/H-5302"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/H-9305.yaml"
+      },
+      "name_zh": "表面测温的引线导热误差",
+      "keywords": [
+        "surface thermocouple error",
+        "contact thermometer error",
+        "surface temperature measurement",
+        "thermocouple attached to surface",
+        "lead wire conduction error",
+        "thermocouple installation error",
+        "表面测温误差",
+        "表面热电偶",
+        "贴片热电偶误差",
+        "引线导热误差",
+        "壁温测量",
+        "接触测温",
+        "contact temperature sensor error",
+        "skin thermocouple",
+        "壁面温度测量误差",
+        "贴片测温",
+        "表面温度传感器误差",
+        "thermocouple pressed on a wall",
+        "thermocouple on a hot wall"
+      ],
+      "group": "temperature-measurement",
+      "slug": "h-9305-surface-sensor-error",
+      "guidance": "Use this for thermocouples welded, glued or pressed on walls, pipes and bearings. Poor conductors such as stainless steel, plastic and brick need thin leads that first run along the surface. On copper only the contact counts.",
+      "updated": "2026-12-25T11:33:55+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-9305-V1"
     },
     {
       "id": "mechanical/K-1001",

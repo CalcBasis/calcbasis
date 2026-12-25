@@ -1,0 +1,89 @@
+calculation: mechanical/H-7203
+cases:
+- id: H-7203-V1
+  title: Window with a frame of 20 %
+  kind: hand_calculation
+  source: 0.42·0.8 + 0.6·5.8/19·0.2.
+  inputs:
+    glass:
+    - area: 1.6 m**2
+      solar_transmittance: 0.42
+    frames:
+    - area: 0.4 m**2
+      transmittance: 5.8 W/(m**2*K)
+      absorptance: 0.6
+    shading_coefficient: 0.7
+    irradiance: 500 W/m**2
+    largest_shgc: 0.25
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      shgc:
+        value: 0.372631579
+        unit: '1'
+        rel_tol: 1.0e-06
+      shaded_shgc:
+        value: 0.260842105
+        unit: '1'
+        rel_tol: 1.0e-06
+      glass_part:
+        value: 0.336
+        unit: '1'
+        rel_tol: 1.0e-06
+      frame_part:
+        value: 0.0366315789
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_gain:
+        value: 260.842105
+        unit: W
+        rel_tol: 1.0e-06
+- id: H-7203-V2
+  title: Two kinds of glass
+  kind: hand_calculation
+  source: Mean by area.
+  inputs:
+    glass:
+    - area: 1 m**2
+      solar_transmittance: 0.3
+    - area: 3 m**2
+      solar_transmittance: 0.6
+  expect:
+    no_warnings: true
+    results:
+      shgc:
+        value: 0.525
+        unit: '1'
+        rel_tol: 1.0e-06
+      window_area:
+        value: 4.0
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: H-7203-B1
+  title: Glass alone
+  kind: boundary
+  source: The g of the pane.
+  inputs:
+    glass:
+    - area: 1 m**2
+      solar_transmittance: 0.42
+  expect:
+    results:
+      shgc:
+        value: 0.42
+        unit: '1'
+        rel_tol: 1.0e-06
+      frame_part:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: H-7203-R1
+  title: Transmittance above one
+  kind: reject
+  source: Not possible.
+  inputs:
+    glass:
+    - area: 1 m**2
+      solar_transmittance: 1.2
+  expect_error: out_of_scope

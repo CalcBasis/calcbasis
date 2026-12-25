@@ -1,0 +1,98 @@
+calculation: mechanical/H-9303
+cases:
+- id: H-9303-V1
+  title: Bare NASA probe at Mach 0.9 in air
+  kind: published
+  source: 'Table III: the correction is 2.3 % of the total temperature.'
+  inputs:
+    indicated_temperature: 300 K
+    mach: 0.9
+    probe: nasa_bare
+  expect:
+    no_warnings: true
+    results:
+      correction_factor:
+        value: 0.023
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_temperature:
+        value: 33.912436
+        unit: degC
+        rel_tol: 1.0e-06
+      static_temperature:
+        value: -8.89661271
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-9303-V2
+  title: Speed of 200 m/s and a recovery factor of 0.7
+  kind: hand_calculation
+  source: T_s = T_i − r·V²/(2·c_p) with c_p = 1005 J/(kg·K).
+  inputs:
+    indicated_temperature: 350 K
+    velocity: 200 m/s
+    recovery_factor: 0.7
+  expect:
+    no_warnings: true
+    results:
+      static_temperature:
+        value: 62.9176504
+        unit: degC
+        rel_tol: 1.0e-06
+      total_temperature:
+        value: 82.821007
+        unit: degC
+        rel_tol: 1.0e-06
+      correction:
+        value: 5.97100698
+        unit: K
+        rel_tol: 1.0e-06
+      mach_number:
+        value: 0.544170268
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-9303-V3
+  title: Shielded NASA probe at Mach 0.6
+  kind: published
+  source: 'Table IV: 0.2 %.'
+  inputs:
+    indicated_temperature: 900 K
+    mach: 0.6
+    probe: nasa_shielded
+  expect:
+    no_warnings: true
+    results:
+      correction_factor:
+        value: 0.002
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_temperature:
+        value: 628.653607
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-9303-B1
+  title: Perfect recovery
+  kind: boundary
+  source: The probe shows the total temperature.
+  inputs:
+    indicated_temperature: 300 K
+    mach: 0.8
+    recovery_factor: 1
+  expect:
+    results:
+      correction:
+        value: 0.0
+        unit: K
+        abs_tol: 1.0e-09
+      total_temperature:
+        value: 26.85
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-9303-R1
+  title: NASA probe in slow gas
+  kind: reject
+  source: Measured from Mach 0.3.
+  inputs:
+    indicated_temperature: 300 K
+    mach: 0.1
+    probe: nasa_bare
+  expect_error: out_of_scope

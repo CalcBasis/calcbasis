@@ -80,8 +80,8 @@ Numbers from the catalog on 2026-12-23. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **4,846** in total: 4,213 open source, 633 closed source in the hosted service |
-| **Verification cases** | **29,539**: 2,050 from published literature, 11,664 hand calculations, 1,967 cross-checks, 6,180 boundary and 7,678 reject cases |
+| **Calculations** | **4,861** in total: 4,228 open source, 633 closed source in the hosted service |
+| **Verification cases** | **29,616**: 2,058 from published literature, 11,682 hand calculations, 1,987 cross-checks, 6,195 boundary and 7,694 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 21 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -634,7 +634,7 @@ diffusion out of particles, percolation, supercritical extraction and solubility
 </details>
 
 <details>
-<summary><b>🔥 Heat transfer and insulation</b> · 136 open, more being added</summary>
+<summary><b>🔥 Heat transfer and insulation</b> · 151 open, more being added</summary>
 
 <br>
 
@@ -650,7 +650,10 @@ diffusion out of particles, percolation, supercritical extraction and solubility
 | [Furnaces and linings](https://calcbasis.com/calculations/mechanical/furnaces/) | 14 |
 | [Cryogenic insulation](https://calcbasis.com/calculations/mechanical/cryogenic-insulation/) | 7 |
 | [Electronics cooling](https://calcbasis.com/calculations/mechanical/electronics-cooling/) | 7 |
-| [Building envelope (GB 50176)](https://calcbasis.com/calculations/mechanical/building-thermal-gb/) | 10 |
+| [Heat pipes](https://calcbasis.com/calculations/mechanical/heat-pipes/) | 4 |
+| [Temperature measurement](https://calcbasis.com/calculations/mechanical/temperature-measurement/) | 5 |
+| [Windows and shading (GB)](https://calcbasis.com/calculations/mechanical/windows-shading-gb/) | 4 |
+| [Building envelope (GB 50176)](https://calcbasis.com/calculations/mechanical/building-thermal-gb/) | 12 |
 
 Conduction: plane walls, cylinders and spheres of several layers with films and contacts, conductivity that changes
 with temperature, bounds for walls with parallel paths, tapered supports, fasteners through insulation, and the
@@ -674,9 +677,11 @@ shells of several layers, lining thickness, anchors, stored heat, dew point of t
 parts, flue gas loss, heat balance, preheated air, heating time of billets, heating elements. Cryogenics: multilayer
 insulation, residual gas in a vacuum, properties of solids down to 4 K, supports and necks, boil-off and hold time,
 cooldown of lines. Electronics: heat sinks in still air and with a fan, junction temperature, cold plates, cabinets,
-thermoelectric coolers. Buildings to GB 50176-2016: resistance and heat transfer coefficient, mixed walls, thermal
-bridges, thermal inertia, sol-air temperature, least resistance of walls, roofs, floors and basement walls, surface
-condensation, vapour pressure and condensation inside the wall.
+thermoelectric coolers. Heat pipes: capillary, sonic, entrainment and boiling limits, wicks, temperature drop.
+Temperature sensors: conduction, radiation and recovery errors, time constant. Windows to GB 50176: K, condensation,
+solar gain, overhangs and fins. Buildings to GB 50176-2016: resistance and heat transfer coefficient, mixed walls,
+thermal bridges, thermal inertia, sol-air temperature, least resistance of walls, roofs, floors and basement walls,
+surface condensation, vapour pressure and condensation inside the wall.
 
 </details>
 
@@ -864,7 +869,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 4,213 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 4,228 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

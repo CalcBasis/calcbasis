@@ -111,6 +111,33 @@ HEAT_GROUPS = {
             "ventilation and temperature of cabinets, and thermoelectric coolers."
         ),
     },
+    "heat-pipes": {
+        "name": "Heat pipes",
+        "name_zh": "热管",
+        "description": (
+            "How much heat a heat pipe with a wick carries: capillary, sonic, entrainment and boiling "
+            "limits, pore radius and permeability of screens, sintered powder, felt and grooves, and the "
+            "temperature drop from end to end."
+        ),
+    },
+    "temperature-measurement": {
+        "name": "Temperature measurement",
+        "name_zh": "温度测量误差",
+        "description": (
+            "Errors of thermocouples, resistance thermometers and thermowells: conduction along the stem "
+            "and immersion, radiation in hot gas with and without a shield, recovery in fast gas, time "
+            "constant and lag, and sensors on surfaces."
+        ),
+    },
+    "windows-shading-gb": {
+        "name": "Windows and shading (GB)",
+        "name_zh": "门窗幕墙与遮阳（国标）",
+        "description": (
+            "Windows and curtain walls to the Chinese thermal design code GB 50176: heat transfer "
+            "coefficient of glass, frame and edges, condensation on the inside, solar heat gain "
+            "coefficient, and shading by overhangs and side fins."
+        ),
+    },
 }
 
 HEAT_SYMBOLS = {
@@ -170,6 +197,14 @@ HEAT_SYMBOLS = {
     "Nu_s": r"Nu_s",
     "Nu_r": r"Nu_r",
     "ε_w": r"\varepsilon_w",
+    "Θ_e": r"\Theta_e",
+    "Θ_i": r"\Theta_i",
+    "ΔR_n": r"\Delta R_n",
+    "ΔR_ew": r"\Delta R_{ew}",
+    "ΔT_b": r"\Delta T_b",
+    "ΔT_3": r"\Delta T_3",
+    "ΔT_4": r"\Delta T_4",
+    "ΔT_5": r"\Delta T_5",
 }
 
 HEAT = {
@@ -2352,6 +2387,271 @@ HEAT = {
             r"\begin{gathered} \alpha = \frac{U_m}{T_m}, \quad R = \frac{U_m (T_m - \Delta T_m)}{T_m I_m} \\ K = \frac{U_m I_m (T_m - \Delta T_m)}{2 T_m \Delta T_m} \end{gathered}",
             r"\begin{gathered} I_x = \frac{\alpha T_c}{R}, \quad I_b = \frac{\alpha (T_h - T_c)}{R \left( \sqrt{1 + Z T_{mean}} - 1 \right)} \\ Z = \frac{\alpha^2}{R K} \end{gathered}",
             r"Q_h = Q + P, \quad R_n = \frac{t_h - t_a}{Q_h}",
+        ],
+    },
+    "mechanical/H-7007": {
+        "group": "building-thermal-gb",
+        "slug": "h-7007-decrement-and-lag",
+        "featured_case": "H-7007-V1",
+        "guidance": (
+            "Use this to compare walls and roofs for summer: a large decrement factor and a delay of 8 to "
+            "12 hours keep the peak out of the working day. The sol-air temperature comes from "
+            "mechanical/H-7006, the thermal inertia of one layer from mechanical/H-7005."
+        ),
+        "formulas_latex": [
+            r"\nu = \frac{\Theta_e}{\Theta_i}, \quad \xi = \xi_i - \xi_e",
+            r"Z_{11} = Z_{22} = \cosh g, \quad Z_{12} = \frac{d_i \sinh g}{\lambda_i g}, \quad Z_{21} = \frac{\lambda_i g \sinh g}{d_i}",
+            r"g = d_i \sqrt{\frac{\mathrm{i} \omega \rho_i c_i}{\lambda_i}}, \quad \omega = \frac{2 \pi}{P}",
+            r"\nu e^{\mathrm{i} \omega \xi} = Z_{11} + \alpha_i Z_{12} + \frac{Z_{21} + \alpha_i Z_{22}}{\alpha_e}",
+            r"D = \sum R_i S_i, \quad S_i = \sqrt{\omega \lambda_i \rho_i c_i}",
+            r"K = \frac{1}{1 / \alpha_i + \sum R_i + 1 / \alpha_e}",
+            r"t_{max} = t_i + \frac{K}{\alpha_i} (t_m - t_i) + \Theta_i",
+        ],
+    },
+    "mechanical/H-7105": {
+        "group": "building-thermal-gb",
+        "slug": "h-7105-unbalanced-insulation",
+        "featured_case": "H-7105-V1",
+        "guidance": (
+            "Use this in sunny cold regions to move insulation from the south to the north side without "
+            "more heat loss. Take the seasonal means of the irradiance on each wall from the climate "
+            "data; the thickness follows from mechanical/H-7001."
+        ),
+        "formulas_latex": [
+            r"\begin{gathered} t_{se} = t_e + \frac{\rho_s I}{\alpha_e} \\ t_{sew} = t_e + \frac{\rho_s (I_e + I_w)}{2 \alpha_e} \end{gathered}",
+            r"x = \frac{t_i - t_{sen}}{t_i - t_{ses}}",
+            r"y = \frac{t_i - t_{sew}}{t_i - t_{ses}}",
+            r"K_s = x K_n = y K_{ew}",
+            r"q = K_s (t_i - t_{ses})",
+            r"\Delta R_n = \frac{1}{K_n} - \frac{1}{K_s}, \quad \Delta R_{ew} = \frac{1}{K_{ew}} - \frac{1}{K_s}",
+        ],
+    },
+    "mechanical/H-7201": {
+        "group": "windows-shading-gb",
+        "slug": "h-7201-window-transmittance",
+        "featured_case": "H-7201-V1",
+        "guidance": (
+            "Use this for the K value of a whole window. The frame and the edge of the glass often lose "
+            "more than the glass: compare the shares. Then check the frame and the edge for condensation "
+            "with mechanical/H-7202."
+        ),
+        "formulas_latex": [
+            r"K = \frac{\sum K_i A_i + \sum \psi_i l_i}{A_w}",
+            r"A_w = \sum A_i, \quad f = \frac{A_f}{A_w}",
+            r"Q = K A_w (t_i - t_e)",
+        ],
+    },
+    "mechanical/H-7202": {
+        "group": "windows-shading-gb",
+        "slug": "h-7202-window-condensation",
+        "featured_case": "H-7202-V1",
+        "guidance": (
+            "Use this for windows, doors and curtain walls in winter. If only the edge of the glass "
+            "fails, a warm spacer helps; if the frame fails, it needs a thermal break. The K of each "
+            "part, not of the whole window, goes in."
+        ),
+        "formulas_latex": [
+            r"\theta = t_i - (t_i - t_e) \frac{K_i}{\alpha_i} \quad \left( R = \frac{1}{K_i} \right)",
+            r"\theta_{min} \ge t_d(t_i, \varphi_i)",
+            r"\varphi_{max} = \frac{p_s(\theta_{min})}{p_s(t_i)}",
+            r"K_{max} = \frac{\alpha_i (t_i - t_d)}{t_i - t_e}",
+        ],
+    },
+    "mechanical/H-7203": {
+        "group": "windows-shading-gb",
+        "slug": "h-7203-solar-heat-gain-coefficient",
+        "featured_case": "H-7203-V1",
+        "guidance": (
+            "Use this for the solar gain of a window in summer or winter. Take g of the glass from its "
+            "test report and the shading coefficient of overhangs and fins from mechanical/H-7204."
+        ),
+        "formulas_latex": [
+            r"S_g = \frac{\sum g_i A_i}{A_w}, \quad S_f = \frac{\sum \rho_i \frac{K_i}{\alpha_e} A_i}{A_w}",
+            r"S_w = S_g + S_f, \quad A_w = \sum A_i",
+            r"S = SC_s S_w",
+            r"Q_s = S A_w I",
+        ],
+    },
+    "mechanical/H-7204": {
+        "group": "windows-shading-gb",
+        "slug": "h-7204-overhang-and-fins",
+        "featured_case": "H-7204-V1",
+        "guidance": (
+            "Use this for one position of the sun at a time. Overhangs work on the south side, fins on "
+            "the east and west sides when they turn away from the sun. The product with the window is in "
+            "mechanical/H-7203."
+        ),
+        "formulas_latex": [
+            r"s_h = L_h \left( \cos \delta \, \frac{\tan h_s}{\cos \varepsilon} + \sin \delta \right), \quad \text{sideways} \ L_h \cos \delta \, |\tan \varepsilon|",
+            r"s_v = L_v |\cos t_s \tan \varepsilon - \sin t_s|, \quad \text{downwards} \ L_v \cos t_s \frac{\tan h_s}{\cos \varepsilon}",
+            r"X_D = \frac{\text{sunlit area}}{W H}",
+            r"X_{dh} = \frac{\alpha}{90^\circ}, \quad X_{dv} = \frac{\beta}{180^\circ}",
+            r"SC = \frac{I_D X_D + 0.5 I_d X_d}{I_D + 0.5 I_d}",
+            r"SC_s = SC_h SC_v",
+        ],
+    },
+    "mechanical/H-9201": {
+        "group": "heat-pipes",
+        "slug": "h-9201-heat-pipe-capillary-limit",
+        "featured_case": "H-9201-V1",
+        "guidance": (
+            "Use this first for a heat pipe with a wick: if the wick fails with the tilt given, nothing "
+            "else matters. A finer wick lifts higher but passes less liquid. Take the wick from "
+            "mechanical/H-9203, then check the other limits with mechanical/H-9202."
+        ),
+        "formulas_latex": [
+            r"L_f = \frac{L + L_a}{2}, \quad L = L_e + L_a + L_c",
+            r"p_c = \frac{2 \sigma \cos \varphi}{r_e}",
+            r"p_b = \rho_l g (D_w \cos \beta + L \sin \beta), \quad D_w = D_v + 2 t_w",
+            r"p_l = \frac{\mu_l L_f Q}{K A_w \rho_l \lambda}, \quad A_w = \frac{\pi (D_w^2 - D_v^2)}{4}",
+            r"p_v = \frac{128 \mu_v L_f Q}{\pi \rho_v \lambda D_v^4}",
+            r"p_c = p_b + p_l + p_v \ \text{at} \ Q = Q_c, \quad W_c = Q_c L_f",
+            r"M_l = \frac{\sigma \rho_l \lambda}{\mu_l}, \quad Re_v = \frac{4 Q_c}{\pi D_v \mu_v \lambda}",
+        ],
+    },
+    "mechanical/H-9202": {
+        "group": "heat-pipes",
+        "slug": "h-9202-heat-pipe-other-limits",
+        "featured_case": "H-9202-V1",
+        "guidance": (
+            "Use this after the capillary limit of mechanical/H-9201. The sonic limit rules liquid metal "
+            "pipes at start-up, entrainment open grooves, and boiling water pipes with a high heat flux. "
+            "Try the radius of the hollows over its range: the boiling limit follows it closely."
+        ),
+        "formulas_latex": [
+            r"c_v = \sqrt{\frac{\gamma R T_v}{M}}, \quad A_v = \frac{\pi D_v^2}{4}",
+            r"Q_s = \frac{A_v \lambda \rho_v c_v}{\sqrt{2 (\gamma + 1)}}",
+            r"Q_t = A_v \lambda \sqrt{\frac{\rho_v \sigma}{z}}",
+            r"\Delta T_b = \frac{T_v}{\lambda \rho_v} \left( \frac{2 \sigma}{r_n} - p_u \right)",
+            r"Q_b = \frac{2 \pi L_e k_e \Delta T_b}{\ln (D_w / D_v)}, \quad D_w = D_v + 2 t_w",
+            r"q_b = \frac{Q_b}{\pi D_w L_e}",
+        ],
+    },
+    "mechanical/H-9203": {
+        "group": "heat-pipes",
+        "slug": "h-9203-wick-properties",
+        "featured_case": "H-9203-V1",
+        "guidance": (
+            "Use this to compare wicks: pumping shows which feeds the most heat in a level pipe, "
+            "pore_radius which lifts the highest. The results go into mechanical/H-9201, H-9202 and "
+            "H-9204."
+        ),
+        "formulas_latex": [
+            r"\delta = \frac{1}{N} - d, \quad \varepsilon = 1 - \frac{1.05 \pi N d}{4}, \quad K = \frac{d^2 \varepsilon^3}{122 (1 - \varepsilon)^2}",
+            r"r_e = \frac{d + \delta}{2} \ \text{(one layer)}, \quad r_e = \frac{\delta}{2} \ \text{(several layers)}",
+            r"r_e = 0.41 \, \frac{d_s}{2}, \quad K = \frac{d_s^2 \varepsilon^3}{150 (1 - \varepsilon)^2} \quad \text{(spheres)}",
+            r"r_e = \frac{1}{2} \left( d + \sqrt{\frac{32 K}{\varepsilon}} \right) \quad \text{(felt)}",
+            r"\begin{gathered} r_e = w, \quad \varepsilon = \frac{w}{w + b} \quad \text{(grooves)} \\ K = \frac{\varepsilon w^2}{12} \left[ 1 - \frac{96 w}{\pi^5 a} \sum_{n = 1, 3, \dots} \frac{\tanh (n \pi a / w)}{n^5} \right] \end{gathered}",
+            r"r_e = \frac{d_h}{2}, \quad K = \frac{\varepsilon d_h^2}{32} \quad \text{(holes)}",
+            r"k_1 = \frac{k_s k_l}{\varepsilon k_s + (1 - \varepsilon) k_l}, \quad k_2 = (1 - \varepsilon) k_s + \varepsilon k_l",
+        ],
+    },
+    "mechanical/H-9204": {
+        "group": "heat-pipes",
+        "slug": "h-9204-heat-pipe-resistance",
+        "featured_case": "H-9204-V1",
+        "guidance": (
+            "Use this once the heat lies below the limits of mechanical/H-9201 and H-9202. Nearly all of "
+            "the drop is in the two wicks: a thinner or better conducting wick, or longer ends, lowers "
+            "it. Outside films come on top."
+        ),
+        "formulas_latex": [
+            r"D_w = D - 2 s, \quad D_v = D_w - 2 t_w",
+            r"\Delta T_1 = \frac{Q \ln (D / D_w)}{2 \pi k_w L_e}, \quad \Delta T_2 = \frac{Q \ln (D_w / D_v)}{2 \pi k_e L_e}",
+            r"\begin{gathered} \Delta T_3 = \frac{T_v p_v}{\rho_v \lambda}, \quad p_v = \frac{128 \mu_v L_f Q}{\pi \rho_v \lambda D_v^4} \\ L_f = L_a + \frac{L_e + L_c}{2} \end{gathered}",
+            r"\Delta T_4 = \Delta T_2 \frac{L_e}{L_c}, \quad \Delta T_5 = \Delta T_1 \frac{L_e}{L_c}",
+            r"\Delta T = \sum_{j=1}^{5} \Delta T_j, \quad R = \frac{\Delta T}{Q}",
+            r"t_e = t_v + \Delta T_1 + \Delta T_2, \quad t_c = t_v - \Delta T_3 - \Delta T_4 - \Delta T_5",
+            r"k_q = \frac{4 L_f}{\pi D^2 R}",
+        ],
+    },
+    "mechanical/H-9301": {
+        "group": "temperature-measurement",
+        "slug": "h-9301-thermowell-conduction",
+        "featured_case": "H-9301-V1",
+        "guidance": (
+            "Use this to choose the immersion of a thermowell or probe, or to correct a reading. If the "
+            "pipe is too narrow, put the well in an elbow or insulate its root: a root as warm as the "
+            "fluid leaves no error. Coefficient from mechanical/H-3003."
+        ),
+        "formulas_latex": [
+            r"m = \sqrt{\frac{h \pi D}{k A}}, \quad m_L = m L",
+            r"A = \frac{\pi (D^2 - d^2)}{4}, \quad d = D - 2 b \ \text{(well)}, \quad A = \frac{\pi D^2}{4} \ \text{(solid)}",
+            r"\psi = \frac{\cosh (m L_1)}{\cosh (m L) + m L_s \sinh (m L)}",
+            r"\Delta t = \psi (t_r - t_f), \quad t_i = t_f + \Delta t",
+            r"t_f = \frac{t_i - \psi t_r}{1 - \psi}",
+            r"\psi |t_r - t_f| = \Delta_a \ \text{at} \ L = L_n",
+        ],
+    },
+    "mechanical/H-9302": {
+        "group": "temperature-measurement",
+        "slug": "h-9302-gas-temperature-radiation",
+        "featured_case": "H-9302-V1",
+        "guidance": (
+            "Use this for flue gas, furnaces and hot air ducts whose walls are colder than the gas. A "
+            "shield, a faster stream past the sensor, a smaller wire or a shiny surface lowers the error. "
+            "Conduction along the stem is in mechanical/H-9301."
+        ),
+        "formulas_latex": [
+            r"h (T_g - T_i) = \varepsilon \sigma (T_i^4 - T_o^4), \quad T_o = T_w \ \text{(bare)}, \quad T_o = T_s \ \text{(shield)}",
+            r"2 h_s (T_g - T_s) = \varepsilon_s \sigma (T_s^4 - T_w^4)",
+            r"h_r = \varepsilon \sigma (T_i^2 + T_o^2)(T_i + T_o)",
+            r"T_g - T_i = \frac{K_r}{\sqrt{M p_t / p_0}} \left( \frac{T_i}{555 \, \text{K}} \right)^{3.82} \left[ 1 - \left( \frac{T_w}{T_i} \right)^4 \right]",
+            r"K_r = 2.5 \, d^{0.45} \ \text{(nasa\_bare)}, \quad K_r = 2.0 \, d^{0.45} \ \text{(nasa\_shielded)}",
+        ],
+    },
+    "mechanical/H-9303": {
+        "group": "temperature-measurement",
+        "slug": "h-9303-recovery-correction",
+        "featured_case": "H-9303-V1",
+        "guidance": (
+            "Use this above about Mach 0.2; below that the correction is a small part of a kelvin to a "
+            "few kelvins. For hot gas correct the radiation first with mechanical/H-9302. The total "
+            "temperature belongs in heat balances, the static one in properties of the gas."
+        ),
+        "formulas_latex": [
+            r"T_t = T_s (1 + a), \quad a = \frac{\gamma - 1}{2} M_a^2",
+            r"T_i = T_s (1 + r_u a), \quad \Delta t = T_t - T_i, \quad \Delta = \frac{\Delta t}{T_t}",
+            r"V_g = M_a \sqrt{\frac{\gamma R T_s}{M_g}}",
+            r"\Delta = 0.0030, \ 0.0116, \ 0.0230 \ \text{at} \ M_a = 0.3, \ 0.6, \ 0.9 \quad \text{(nasa\_bare)}",
+            r"\Delta = 0.0010, \ 0.0020, \ 0.0030 \ \text{at} \ M_a = 0.3, \ 0.6, \ 0.9 \quad \text{(nasa\_shielded)}",
+            r"r_u = 1 - \Delta \, \frac{1 + a}{a}",
+        ],
+    },
+    "mechanical/H-9304": {
+        "group": "temperature-measurement",
+        "slug": "h-9304-sensor-time-constant",
+        "featured_case": "H-9304-V1",
+        "guidance": (
+            "Use this to see whether a sensor follows a control loop, a start-up or a cycle. In a well "
+            "the wall and the gap around the sensor lead: thin the wall, fill the gap or raise the flow. "
+            "For any body in place of a sensor take mechanical/H-2003."
+        ),
+        "formulas_latex": [
+            r"\begin{gathered} \tau_1 = \frac{\rho c d}{4 h} \quad \text{(wire)} \\ \tau_1 = \frac{\rho c [d^2 - (d - 2 b)^2]}{4 d h} \quad \text{(well)} \end{gathered}",
+            r"\tau_1 = \frac{\tau_0}{\sqrt{M p_t / p_0}} \left( \frac{T_i}{555 \, \text{K}} \right)^{-0.18}",
+            r"\tau_0 = 0.52 \, d^{1.15} \ \text{(nasa\_bare)}, \quad \tau_0 = 1.19 \, d^{1.4} \ \text{(nasa\_shielded)}",
+            r"y(t) = 1 - \frac{\tau_1 e^{-t / \tau_1} - \tau_2 e^{-t / \tau_2}}{\tau_1 - \tau_2}",
+            r"\Delta_w = w (\tau_1 + \tau_2), \quad 1 - y(t_a) = \frac{\Delta_a}{\Delta T}",
+            r"A_r = \frac{1}{\sqrt{[1 + (\omega \tau_1)^2][1 + (\omega \tau_2)^2]}}, \quad \omega = \frac{2 \pi}{P}",
+            r"t_l = \frac{\arctan (\omega \tau_1) + \arctan (\omega \tau_2)}{\omega}",
+        ],
+    },
+    "mechanical/H-9305": {
+        "group": "temperature-measurement",
+        "slug": "h-9305-surface-sensor-error",
+        "featured_case": "H-9305-V1",
+        "guidance": (
+            "Use this for thermocouples welded, glued or pressed on walls, pipes and bearings. Poor "
+            "conductors such as stainless steel, plastic and brick need thin leads that first run along "
+            "the surface. On copper only the contact counts."
+        ),
+        "formulas_latex": [
+            r"G = \sum \sqrt{h \pi d_i k_i \frac{\pi d_i^2}{4}} \, \tanh (m_i L), \quad m_i = \sqrt{\frac{4 h}{k_i d_i}}",
+            r"R_b = \frac{16}{3 \pi^2 k_b d_c}",
+            r"R_c = \frac{r_c}{\pi d_c^2 / 4}",
+            r"x = \frac{(R_b + R_c) G}{1 + (R_b + R_c) G}",
+            r"t_i = t_s + x (t_a - t_s), \quad Q = G (t_i - t_a)",
         ],
     },
     "mechanical/H-7001": {
