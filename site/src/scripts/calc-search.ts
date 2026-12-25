@@ -1,5 +1,5 @@
 /**
- * Search box on /calculations/. Fuzzy and prefix matching over IDs, names, keywords (English and
+ * Search box on /calculations/. Fuzzy, prefix and synonym matching over IDs, names, keywords (English and
  * Chinese), outputs and symbols, standards and summaries. The documents come from /search-index.json;
  * the index is built and searched in a Web Worker (calc-search.worker.ts), so that the page never waits
  * for it. Without JavaScript the full list below stays usable.
@@ -94,15 +94,16 @@ function init(root: HTMLElement) {
     worker.postMessage({ q, area, openOnly: openOnly.checked } satisfies Query);
   }
 
-  function show({ query: { q }, total, counts, top, related }: Answer) {
+  function show({ query: { q }, total, counts, top, related, corrections }: Answer) {
     for (const b of chips.querySelectorAll<HTMLButtonElement>('[data-area]')) {
       b.querySelector('[data-count]')!.textContent = ` ${counts[b.dataset.area ?? ''] ?? 0}`;
     }
     if (catalog) catalog.hidden = true;
     list.hidden = false;
-    status.textContent = top.length
+    const read = corrections.map(([from, to]) => ` Read “${from}” as “${to}”.`).join('');
+    status.textContent = (top.length
       ? `${total} ${total === 1 ? 'calculation' : 'calculations'}${total > top.length ? `, best ${top.length} shown` : ''}`
-      : `No calculation matches “${q}”. Try fewer words, an ID such as B-02, or a standard such as B31.3.`;
+      : `No calculation matches “${q}”. Try fewer words, an ID such as B-02, or a standard such as B31.3.`) + (read && top.length ? `.${read}` : read);
     list.innerHTML = top.map((hit, i) => item(hit, i === 0 ? related : [])).join('');
   }
 

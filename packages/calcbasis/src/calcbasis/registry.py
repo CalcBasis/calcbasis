@@ -26,6 +26,7 @@ class Registry:
         self._synonyms: list[tuple[str, ...]] = []
         self._names_zh: dict[str, str] = {}
         self._query_hints: list[tuple[str, str]] = []
+        self._pinyin = ""
         self._index: SearchIndex | None = None
 
     def add_search_terms(
@@ -36,12 +37,14 @@ class Registry:
         synonyms: list[tuple[str, ...]] | tuple[tuple[str, ...], ...] | None = None,
         names_zh: dict[str, str] | None = None,
         query_hints: list[tuple[str, str]] | tuple[tuple[str, str], ...] | None = None,
+        pinyin: str | None = None,
     ) -> None:
         """Let a pack tell search about its groups, extra keywords per id and synonym groups.
 
         Ids may belong to calculations that another pack registers (closed-tier ones, for example).
         ``query_hints`` are (regular expression, word) pairs applied to the lower-cased query: a size or
         designation that implies a subject is replaced by it ("m16" -> "bolt").
+        ``pinyin`` is the table for correcting Chinese by sound: a syllable and its characters per line.
         """
         for key, info in (groups or {}).items():
             self._groups.setdefault(key, {}).update(info)
@@ -51,6 +54,7 @@ class Registry:
         self._synonyms.extend(tuple(group) for group in (synonyms or ()))
         self._names_zh.update(names_zh or {})
         self._query_hints.extend((str(p), str(w)) for p, w in (query_hints or ()))
+        self._pinyin = pinyin or self._pinyin
         self._index = None
 
     def name_zh(self, calc_id: str) -> str | None:
@@ -82,6 +86,7 @@ class Registry:
                 synonyms=self._synonyms,
                 names_zh=self._names_zh,
                 hints=self._query_hints,
+                pinyin=self._pinyin,
             )
         return self._index
 

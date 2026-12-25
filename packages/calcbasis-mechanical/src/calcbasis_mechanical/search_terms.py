@@ -52,6 +52,7 @@ SYNONYMS: tuple[tuple[str, ...], ...] = (
     ("property class", "strength grade", "性能等级", "强度等级"),
     ("gasket", "垫片"),
     ("flange", "法兰"),
+    ("concrete", "混凝土", "混泥土", "砼"),
     # Welds
     ("weld", "welding", "welded", "焊缝", "焊接"),
     ("fillet weld", "fillet", "角焊缝"),
