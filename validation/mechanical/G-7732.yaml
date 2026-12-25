@@ -1,0 +1,459 @@
+calculation: mechanical/G-7732
+cases:
+- id: G-7732-B2
+  title: Tension exactly at the design strength
+  kind: boundary
+  source: Use 1. No warning.
+  inputs:
+    yield_strength: 205.0 MPa
+    tensile_strength: 515.0 MPa
+    gross_area: 20.0 cm^2
+    connection: entered_factor
+    shear_lag_factor: 1.0
+    net_area: 18.0 cm^2
+    tension: 369.0 kN
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 369.0
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 245.509
+        unit: kN
+        rel_tol: 1.0e-05
+      use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_strength_force:
+        value: 410.0
+        unit: kN
+        rel_tol: 1.0e-05
+      rupture_strength_force:
+        value: 927.0
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_lag:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_net_area:
+        value: 18.0
+        unit: cm^2
+        rel_tol: 1.0e-05
+- id: G-7732-V1
+  title: Bolted angle of austenitic steel
+  kind: hand_calculation
+  source: U = 1 − 20.5/140 = 0.854. Yielding governs.
+  inputs:
+    yield_strength: 205.0 MPa
+    tensile_strength: 515.0 MPa
+    gross_area: 19.2 cm^2
+    connection: some_parts_connected
+    connection_length: 140.0 mm
+    eccentricity: 20.5 mm
+    net_area: 15.6 cm^2
+    tension: 300.0 kN
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 354.24
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 235.689
+        unit: kN
+        rel_tol: 1.0e-05
+      use:
+        value: 0.846883
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_strength_force:
+        value: 393.6
+        unit: kN
+        rel_tol: 1.0e-05
+      rupture_strength_force:
+        value: 685.759
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_lag:
+        value: 0.853571
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_net_area:
+        value: 13.3157
+        unit: cm^2
+        rel_tol: 1.0e-05
+      eccentricity_used:
+        value: 20.5
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7732-V2
+  title: Round tube with a slotted gusset
+  kind: hand_calculation
+  source: x̄ = 2·R/π − t_p/2 = 47.6 mm, case 5 of table D3.1.
+  inputs:
+    yield_strength: 205.0 MPa
+    tensile_strength: 515.0 MPa
+    gross_area: 15.4 cm^2
+    connection: slotted_round_tube
+    connection_length: 200.0 mm
+    outside_width: 168.3 mm
+    gusset_thickness: 12.0 mm
+    net_area: 14.2 cm^2
+    tension: 250.0 kN
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 284.13
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 189.042
+        unit: kN
+        rel_tol: 1.0e-05
+      use:
+        value: 0.879879
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_strength_force:
+        value: 315.7
+        unit: kN
+        rel_tol: 1.0e-05
+      rupture_strength_force:
+        value: 661.397
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_lag:
+        value: 0.904413
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_net_area:
+        value: 12.8427
+        unit: cm^2
+        rel_tol: 1.0e-05
+      eccentricity_used:
+        value: 47.5716
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7732-V3
+  title: Square duplex tube with a slotted gusset
+  kind: hand_calculation
+  source: Case 5 for rectangular tubes, b = 69 mm.
+  inputs:
+    yield_strength: 450.0 MPa
+    tensile_strength: 620.0 MPa
+    gross_area: 34.0 cm^2
+    connection: slotted_rectangular_tube
+    connection_length: 220.0 mm
+    outside_width: 150.0 mm
+    outside_height: 150.0 mm
+    wall_thickness: 6.0 mm
+    gusset_thickness: 12.0 mm
+    net_area: 32.4 cm^2
+  expect:
+    warnings:
+    - rupture_governs
+    results:
+      design_strength:
+        value: 1162.48
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 774.986
+        unit: kN
+        rel_tol: 1.0e-05
+      yield_strength_force:
+        value: 1530.0
+        unit: kN
+        rel_tol: 1.0e-05
+      rupture_strength_force:
+        value: 1549.97
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_lag:
+        value: 0.771591
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_net_area:
+        value: 24.9995
+        unit: cm^2
+        rel_tol: 1.0e-05
+      eccentricity_used:
+        value: 50.25
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7732-V4
+  title: Plate with longitudinal welds only
+  kind: hand_calculation
+  source: 'Case 4: U = 3·150²/(3·150² + 100²).'
+  inputs:
+    yield_strength: 205.0 MPa
+    tensile_strength: 515.0 MPa
+    gross_area: 10.0 cm^2
+    connection: longitudinal_welds
+    connection_length: 150.0 mm
+    part_width: 100.0 mm
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 184.5
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 122.754
+        unit: kN
+        rel_tol: 1.0e-05
+      yield_strength_force:
+        value: 205.0
+        unit: kN
+        rel_tol: 1.0e-05
+      rupture_strength_force:
+        value: 448.548
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_lag:
+        value: 0.870968
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_net_area:
+        value: 8.70968
+        unit: cm^2
+        rel_tol: 1.0e-05
+      eccentricity_used:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: G-7732-V5
+  title: Tube with two side plates
+  kind: hand_calculation
+  source: Case 6, weighted by B and H.
+  inputs:
+    yield_strength: 450.0 MPa
+    tensile_strength: 620.0 MPa
+    gross_area: 30.0 cm^2
+    connection: side_plates_rectangular_tube
+    connection_length: 180.0 mm
+    outside_width: 200.0 mm
+    outside_height: 100.0 mm
+    tension: 900.0 kN
+  expect:
+    warnings:
+    - rupture_governs
+    results:
+      design_strength:
+        value: 1080.49
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 720.324
+        unit: kN
+        rel_tol: 1.0e-05
+      use:
+        value: 0.832958
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_strength_force:
+        value: 1350.0
+        unit: kN
+        rel_tol: 1.0e-05
+      rupture_strength_force:
+        value: 1440.65
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_lag:
+        value: 0.774542
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_net_area:
+        value: 23.2363
+        unit: cm^2
+        rel_tol: 1.0e-05
+- id: G-7732-V6
+  title: Short connection of an angle with the least factor
+  kind: hand_calculation
+  source: 1 − 40/70 = 0.43 is below 9.6/19.2 = 0.50.
+  inputs:
+    yield_strength: 205.0 MPa
+    tensile_strength: 515.0 MPa
+    gross_area: 19.2 cm^2
+    connection: some_parts_connected
+    connected_area: 9.6 cm^2
+    connection_length: 70.0 mm
+    eccentricity: 40.0 mm
+    net_area: 15.6 cm^2
+  expect:
+    warnings:
+    - rupture_governs
+    results:
+      design_strength:
+        value: 301.275
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 200.85
+        unit: kN
+        rel_tol: 1.0e-05
+      yield_strength_force:
+        value: 393.6
+        unit: kN
+        rel_tol: 1.0e-05
+      rupture_strength_force:
+        value: 401.7
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_lag:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_net_area:
+        value: 7.8
+        unit: cm^2
+        rel_tol: 1.0e-05
+      eccentricity_used:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7732-V7
+  title: Entered shear lag factor
+  kind: hand_calculation
+  source: 'Case 7: 0.70.'
+  inputs:
+    yield_strength: 205.0 MPa
+    tensile_strength: 515.0 MPa
+    gross_area: 20.0 cm^2
+    connection: entered_factor
+    shear_lag_factor: 0.7
+    net_area: 18.0 cm^2
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 369.0
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 245.509
+        unit: kN
+        rel_tol: 1.0e-05
+      yield_strength_force:
+        value: 410.0
+        unit: kN
+        rel_tol: 1.0e-05
+      rupture_strength_force:
+        value: 648.9
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_lag:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_net_area:
+        value: 12.6
+        unit: cm^2
+        rel_tol: 1.0e-05
+- id: G-7732-V8
+  title: Unthreaded rod of precipitation hardening steel
+  kind: hand_calculation
+  source: 0.80·725·4.91 cm² and /1.88.
+  inputs:
+    steel: precipitation_hardening_rod
+    yield_strength: 725 MPa
+    gross_area: 4.91 cm^2
+    tension: 250 kN
+  expect:
+    warnings:
+    - threads_not_checked
+    results:
+      design_strength:
+        value: 284.78
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 189.348
+        unit: kN
+        rel_tol: 1.0e-05
+      use:
+        value: 0.877871
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_strength_force:
+        value: 355.975
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7732-B1
+  title: Connection just as long as its eccentricity
+  kind: reject
+  source: U = 0.
+  inputs:
+    yield_strength: 205.0 MPa
+    tensile_strength: 515.0 MPa
+    gross_area: 19.2 cm^2
+    connection: some_parts_connected
+    connection_length: 140.0 mm
+    eccentricity: 140 mm
+    net_area: 15.6 cm^2
+    tension: 300.0 kN
+  expect_error: out_of_scope
+- id: G-7732-R1
+  title: Net area above the gross area
+  kind: reject
+  source: Areas exchanged.
+  inputs:
+    yield_strength: 205.0 MPa
+    tensile_strength: 515.0 MPa
+    gross_area: 19.2 cm^2
+    connection: some_parts_connected
+    connection_length: 140.0 mm
+    eccentricity: 20.5 mm
+    net_area: 20 cm^2
+    tension: 300.0 kN
+  expect_error: invalid_value
+- id: G-7732-R2
+  title: Slotted tube without a gusset thickness
+  kind: reject
+  source: Data missing.
+  inputs:
+    yield_strength: 205.0 MPa
+    tensile_strength: 515.0 MPa
+    gross_area: 15.4 cm^2
+    connection: slotted_round_tube
+    connection_length: 200.0 mm
+    outside_width: 168.3 mm
+    net_area: 14.2 cm^2
+    tension: 250.0 kN
+  expect_error: missing_input
+- id: G-7732-R3
+  title: Connected area with a tube
+  kind: reject
+  source: Only for open sections.
+  inputs:
+    yield_strength: 205.0 MPa
+    tensile_strength: 515.0 MPa
+    gross_area: 15.4 cm^2
+    connection: slotted_round_tube
+    connection_length: 200.0 mm
+    outside_width: 168.3 mm
+    gusset_thickness: 12.0 mm
+    net_area: 14.2 cm^2
+    tension: 250.0 kN
+    connected_area: 8 cm^2
+  expect_error: invalid_value
+- id: G-7732-R4
+  title: Tensile strength missing
+  kind: reject
+  source: Rupture needs F_u.
+  inputs:
+    yield_strength: 205.0 MPa
+    gross_area: 19.2 cm^2
+    connection: some_parts_connected
+    connection_length: 140.0 mm
+    eccentricity: 20.5 mm
+    net_area: 15.6 cm^2
+    tension: 300.0 kN
+  expect_error: missing_input

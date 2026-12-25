@@ -1,0 +1,599 @@
+calculation: mechanical/G-7748
+cases:
+- id: G-7748-V1
+  title: Four-bolt joint without a stiffener
+  kind: hand_calculation
+  source: Table 6.2 of AISC 358; plate extension 0.6·F_yp·b_p·t_p.
+  inputs:
+    joint: 4E
+    face_moment: 500.0 kN*m
+    beam_depth: 460.0 mm
+    beam_flange_width: 190.0 mm
+    beam_flange_thickness: 14.5 mm
+    beam_web_thickness: 9.0 mm
+    plate_width: 200.0 mm
+    plate_thickness: 32.0 mm
+    gauge: 140.0 mm
+    inner_pitch: 50.0 mm
+    outer_pitch: 50.0 mm
+    end_distance: 45.0 mm
+    bolt_diameter: 30.0 mm
+    beam_yield_strength: 345.0 MPa
+    plate_yield_strength: 345.0 MPa
+    plate_tensile_strength: 450.0 MPa
+    bolt_tensile_stress: 780.0 MPa
+    bolt_shear_stress: 580.0 MPa
+    shear: 250.0 kN
+  expect:
+    no_warnings: true
+    results:
+      bolt_diameter_required:
+        value: 22.5589
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_thickness_required:
+        value: 23.4021
+        unit: mm
+        rel_tol: 1.0e-05
+      bolt_use:
+        value: 0.565448
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_use:
+        value: 0.534821
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_force:
+        value: 1122.33
+        unit: kN
+        rel_tol: 1.0e-05
+      extension_shear_use:
+        value: 0.538556
+        unit: '1'
+        rel_tol: 1.0e-05
+      hinge_distance:
+        value: 230.0
+        unit: mm
+        rel_tol: 1.0e-05
+      bolt_shear_use:
+        value: 0.169386
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_line_parameter:
+        value: 2937.42
+        unit: mm
+        rel_tol: 1.0e-05
+      lever_arm_sum:
+        value: 891.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7748-V2
+  title: Four-bolt joint with a stiffener, short plate end
+  kind: hand_calculation
+  source: 'Table 6.3, case 1: d_e = 45 mm is below s = 87 mm.'
+  inputs:
+    joint: 4ES
+    face_moment: 600.0 kN*m
+    beam_depth: 460.0 mm
+    beam_flange_width: 190.0 mm
+    beam_flange_thickness: 14.5 mm
+    beam_web_thickness: 9.0 mm
+    plate_width: 215.0 mm
+    plate_thickness: 25.0 mm
+    gauge: 140.0 mm
+    inner_pitch: 50.0 mm
+    outer_pitch: 50.0 mm
+    end_distance: 45.0 mm
+    bolt_diameter: 30.0 mm
+    beam_yield_strength: 345.0 MPa
+    plate_yield_strength: 345.0 MPa
+    plate_tensile_strength: 450.0 MPa
+    bolt_tensile_stress: 780.0 MPa
+    bolt_shear_stress: 580.0 MPa
+    shear: 250.0 kN
+  expect:
+    no_warnings: true
+    results:
+      bolt_diameter_required:
+        value: 24.712
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_thickness_required:
+        value: 20.856
+        unit: mm
+        rel_tol: 1.0e-05
+      bolt_use:
+        value: 0.678538
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_use:
+        value: 0.695958
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_force:
+        value: 1346.8
+        unit: kN
+        rel_tol: 1.0e-05
+      stiffener_thickness:
+        value: 9.0
+        unit: mm
+        rel_tol: 1.0e-05
+      stiffener_length:
+        value: 164.545
+        unit: mm
+        rel_tol: 1.0e-05
+      hinge_distance:
+        value: 189.545
+        unit: mm
+        rel_tol: 1.0e-05
+      bolt_shear_use:
+        value: 0.169386
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_line_parameter:
+        value: 4438.05
+        unit: mm
+        rel_tol: 1.0e-05
+      lever_arm_sum:
+        value: 891.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7748-V3
+  title: Four-bolt joint, long plate end and wide inner pitch
+  kind: hand_calculation
+  source: Table 6.3, case 2; p_fi counts only up to s; plate width limited to 215 mm; stiffener of 250 MPa steel.
+  inputs:
+    joint: 4ES
+    face_moment: 600.0 kN*m
+    beam_depth: 460.0 mm
+    beam_flange_width: 190.0 mm
+    beam_flange_thickness: 14.5 mm
+    beam_web_thickness: 9.0 mm
+    plate_width: 230.0 mm
+    plate_thickness: 20.0 mm
+    gauge: 100.0 mm
+    inner_pitch: 120.0 mm
+    outer_pitch: 50.0 mm
+    end_distance: 90.0 mm
+    bolt_diameter: 30.0 mm
+    beam_yield_strength: 345.0 MPa
+    plate_yield_strength: 345.0 MPa
+    plate_tensile_strength: 450.0 MPa
+    bolt_tensile_stress: 780.0 MPa
+    bolt_shear_stress: 580.0 MPa
+    stiffener_yield_strength: 250.0 MPa
+  expect:
+    no_warnings: true
+    results:
+      bolt_diameter_required:
+        value: 25.744
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_thickness_required:
+        value: 19.7989
+        unit: mm
+        rel_tol: 1.0e-05
+      bolt_use:
+        value: 0.736391
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_use:
+        value: 0.979996
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_force:
+        value: 1346.8
+        unit: kN
+        rel_tol: 1.0e-05
+      stiffener_thickness:
+        value: 12.42
+        unit: mm
+        rel_tol: 1.0e-05
+      stiffener_length:
+        value: 242.487
+        unit: mm
+        rel_tol: 1.0e-05
+      hinge_distance:
+        value: 262.487
+        unit: mm
+        rel_tol: 1.0e-05
+      yield_line_parameter:
+        value: 4924.6
+        unit: mm
+        rel_tol: 1.0e-05
+      lever_arm_sum:
+        value: 821.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7748-V4
+  title: Eight-bolt joint
+  kind: hand_calculation
+  source: Table 6.4, case 1.
+  inputs:
+    joint: 8ES
+    face_moment: 2200.0 kN*m
+    beam_depth: 760.0 mm
+    beam_flange_width: 265.0 mm
+    beam_flange_thickness: 24.0 mm
+    beam_web_thickness: 14.0 mm
+    plate_width: 290.0 mm
+    plate_thickness: 38.0 mm
+    gauge: 140.0 mm
+    inner_pitch: 50.0 mm
+    outer_pitch: 50.0 mm
+    row_spacing: 95.0 mm
+    end_distance: 50.0 mm
+    bolt_diameter: 33.0 mm
+    beam_yield_strength: 345.0 MPa
+    plate_yield_strength: 345.0 MPa
+    plate_tensile_strength: 450.0 MPa
+    bolt_tensile_stress: 780.0 MPa
+    bolt_shear_stress: 580.0 MPa
+    shear: 700.0 kN
+  expect:
+    warnings:
+    - pitch_too_small
+    results:
+      bolt_diameter_required:
+        value: 26.0324
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_thickness_required:
+        value: 25.2276
+        unit: mm
+        rel_tol: 1.0e-05
+      bolt_use:
+        value: 0.6223
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_use:
+        value: 0.440743
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_force:
+        value: 2989.13
+        unit: kN
+        rel_tol: 1.0e-05
+      stiffener_thickness:
+        value: 14.4624
+        unit: mm
+        rel_tol: 1.0e-05
+      stiffener_length:
+        value: 337.75
+        unit: mm
+        rel_tol: 1.0e-05
+      hinge_distance:
+        value: 375.75
+        unit: mm
+        rel_tol: 1.0e-05
+      bolt_shear_use:
+        value: 0.195984
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_line_parameter:
+        value: 11121.8
+        unit: mm
+        rel_tol: 1.0e-05
+      lever_arm_sum:
+        value: 2944.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7748-V5
+  title: Eight-bolt joint with a long plate end, plate and bolts too small
+  kind: hand_calculation
+  source: Table 6.4, case 2.
+  inputs:
+    joint: 8ES
+    face_moment: 2200.0 kN*m
+    beam_depth: 760.0 mm
+    beam_flange_width: 265.0 mm
+    beam_flange_thickness: 24.0 mm
+    beam_web_thickness: 14.0 mm
+    plate_width: 290.0 mm
+    plate_thickness: 32.0 mm
+    gauge: 140.0 mm
+    inner_pitch: 50.0 mm
+    outer_pitch: 50.0 mm
+    row_spacing: 95.0 mm
+    end_distance: 110.0 mm
+    bolt_diameter: 30.0 mm
+    beam_yield_strength: 345.0 MPa
+    plate_yield_strength: 345.0 MPa
+    plate_tensile_strength: 450.0 MPa
+    bolt_tensile_stress: 780.0 MPa
+    bolt_shear_stress: 580.0 MPa
+  expect:
+    no_warnings: true
+    results:
+      bolt_diameter_required:
+        value: 26.0324
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_thickness_required:
+        value: 24.6696
+        unit: mm
+        rel_tol: 1.0e-05
+      bolt_use:
+        value: 0.752983
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_use:
+        value: 0.594325
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_force:
+        value: 2989.13
+        unit: kN
+        rel_tol: 1.0e-05
+      stiffener_thickness:
+        value: 18.9124
+        unit: mm
+        rel_tol: 1.0e-05
+      stiffener_length:
+        value: 441.673
+        unit: mm
+        rel_tol: 1.0e-05
+      hinge_distance:
+        value: 473.673
+        unit: mm
+        rel_tol: 1.0e-05
+      yield_line_parameter:
+        value: 11630.6
+        unit: mm
+        rel_tol: 1.0e-05
+      lever_arm_sum:
+        value: 2944.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7748-V6
+  title: Bolts too close to the flange
+  kind: hand_calculation
+  source: 'Least pitch of a 30 mm bolt: 49 mm.'
+  inputs:
+    joint: 4E
+    face_moment: 300.0 kN*m
+    beam_depth: 460.0 mm
+    beam_flange_width: 190.0 mm
+    beam_flange_thickness: 14.5 mm
+    beam_web_thickness: 9.0 mm
+    plate_width: 200.0 mm
+    plate_thickness: 32.0 mm
+    gauge: 140.0 mm
+    inner_pitch: 45.0 mm
+    outer_pitch: 45.0 mm
+    end_distance: 45.0 mm
+    bolt_diameter: 30.0 mm
+    beam_yield_strength: 345.0 MPa
+    plate_yield_strength: 345.0 MPa
+    plate_tensile_strength: 450.0 MPa
+    bolt_tensile_stress: 780.0 MPa
+    bolt_shear_stress: 580.0 MPa
+  expect:
+    warnings:
+    - pitch_too_small
+    results:
+      bolt_diameter_required:
+        value: 17.474
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_thickness_required:
+        value: 17.5807
+        unit: mm
+        rel_tol: 1.0e-05
+      bolt_use:
+        value: 0.339269
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_use:
+        value: 0.301838
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_force:
+        value: 673.401
+        unit: kN
+        rel_tol: 1.0e-05
+      extension_shear_use:
+        value: 0.323134
+        unit: '1'
+        rel_tol: 1.0e-05
+      hinge_distance:
+        value: 230.0
+        unit: mm
+        rel_tol: 1.0e-05
+      yield_line_parameter:
+        value: 3122.85
+        unit: mm
+        rel_tol: 1.0e-05
+      lever_arm_sum:
+        value: 891.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7748-B1
+  title: Plate exactly as thick as needed
+  kind: boundary
+  source: The use is 1.
+  inputs:
+    joint: 4E
+    face_moment: 500.0 kN*m
+    beam_depth: 460.0 mm
+    beam_flange_width: 190.0 mm
+    beam_flange_thickness: 14.5 mm
+    beam_web_thickness: 9.0 mm
+    plate_width: 200.0 mm
+    plate_thickness: 23.402065101285512 mm
+    gauge: 140.0 mm
+    inner_pitch: 50.0 mm
+    outer_pitch: 50.0 mm
+    end_distance: 45.0 mm
+    bolt_diameter: 36.0 mm
+    beam_yield_strength: 345.0 MPa
+    plate_yield_strength: 345.0 MPa
+    plate_tensile_strength: 450.0 MPa
+    bolt_tensile_stress: 780.0 MPa
+    bolt_shear_stress: 580.0 MPa
+  expect:
+    warnings:
+    - pitch_too_small
+    results:
+      bolt_diameter_required:
+        value: 22.5589
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_thickness_required:
+        value: 23.4021
+        unit: mm
+        rel_tol: 1.0e-05
+      bolt_use:
+        value: 0.392672
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_force:
+        value: 1122.33
+        unit: kN
+        rel_tol: 1.0e-05
+      extension_shear_use:
+        value: 0.808857
+        unit: '1'
+        rel_tol: 1.0e-05
+      hinge_distance:
+        value: 230.0
+        unit: mm
+        rel_tol: 1.0e-05
+      yield_line_parameter:
+        value: 2937.42
+        unit: mm
+        rel_tol: 1.0e-05
+      lever_arm_sum:
+        value: 891.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7748-R1
+  title: Eight bolts without a row spacing
+  kind: reject
+  source: Data missing.
+  inputs:
+    joint: 8ES
+    face_moment: 2200.0 kN*m
+    beam_depth: 760.0 mm
+    beam_flange_width: 265.0 mm
+    beam_flange_thickness: 24.0 mm
+    beam_web_thickness: 14.0 mm
+    plate_width: 290.0 mm
+    plate_thickness: 38.0 mm
+    gauge: 140.0 mm
+    inner_pitch: 50.0 mm
+    outer_pitch: 50.0 mm
+    end_distance: 50.0 mm
+    bolt_diameter: 33.0 mm
+    beam_yield_strength: 345.0 MPa
+    plate_yield_strength: 345.0 MPa
+    plate_tensile_strength: 450.0 MPa
+    bolt_tensile_stress: 780.0 MPa
+    bolt_shear_stress: 580.0 MPa
+    shear: 700.0 kN
+  expect_error: missing_input
+- id: G-7748-R2
+  title: Row spacing in a four-bolt joint
+  kind: reject
+  source: Only for 8ES.
+  inputs:
+    joint: 4E
+    face_moment: 500.0 kN*m
+    beam_depth: 460.0 mm
+    beam_flange_width: 190.0 mm
+    beam_flange_thickness: 14.5 mm
+    beam_web_thickness: 9.0 mm
+    plate_width: 200.0 mm
+    plate_thickness: 32.0 mm
+    gauge: 140.0 mm
+    inner_pitch: 50.0 mm
+    outer_pitch: 50.0 mm
+    end_distance: 45.0 mm
+    bolt_diameter: 30.0 mm
+    beam_yield_strength: 345.0 MPa
+    plate_yield_strength: 345.0 MPa
+    plate_tensile_strength: 450.0 MPa
+    bolt_tensile_stress: 780.0 MPa
+    bolt_shear_stress: 580.0 MPa
+    shear: 250.0 kN
+    row_spacing: 90 mm
+  expect_error: invalid_value
+- id: G-7748-R3
+  title: Plate narrower than the flange
+  kind: reject
+  source: b_p below b_bf.
+  inputs:
+    joint: 4E
+    face_moment: 500.0 kN*m
+    beam_depth: 460.0 mm
+    beam_flange_width: 190.0 mm
+    beam_flange_thickness: 14.5 mm
+    beam_web_thickness: 9.0 mm
+    plate_width: 180 mm
+    plate_thickness: 32.0 mm
+    gauge: 140.0 mm
+    inner_pitch: 50.0 mm
+    outer_pitch: 50.0 mm
+    end_distance: 45.0 mm
+    bolt_diameter: 30.0 mm
+    beam_yield_strength: 345.0 MPa
+    plate_yield_strength: 345.0 MPa
+    plate_tensile_strength: 450.0 MPa
+    bolt_tensile_stress: 780.0 MPa
+    bolt_shear_stress: 580.0 MPa
+    shear: 250.0 kN
+  expect_error: out_of_scope
+- id: G-7748-R4
+  title: Gauge above the flange width
+  kind: reject
+  source: g above b_bf.
+  inputs:
+    joint: 4E
+    face_moment: 500.0 kN*m
+    beam_depth: 460.0 mm
+    beam_flange_width: 190.0 mm
+    beam_flange_thickness: 14.5 mm
+    beam_web_thickness: 9.0 mm
+    plate_width: 200.0 mm
+    plate_thickness: 32.0 mm
+    gauge: 195 mm
+    inner_pitch: 50.0 mm
+    outer_pitch: 50.0 mm
+    end_distance: 45.0 mm
+    bolt_diameter: 30.0 mm
+    beam_yield_strength: 345.0 MPa
+    plate_yield_strength: 345.0 MPa
+    plate_tensile_strength: 450.0 MPa
+    bolt_tensile_stress: 780.0 MPa
+    bolt_shear_stress: 580.0 MPa
+    shear: 250.0 kN
+  expect_error: out_of_scope
+- id: G-7748-R5
+  title: Beam too shallow for the rows
+  kind: reject
+  source: Wrong unit of the depth.
+  inputs:
+    joint: 4E
+    face_moment: 500.0 kN*m
+    beam_depth: 46 mm
+    beam_flange_width: 190.0 mm
+    beam_flange_thickness: 14.5 mm
+    beam_web_thickness: 9.0 mm
+    plate_width: 200.0 mm
+    plate_thickness: 32.0 mm
+    gauge: 140.0 mm
+    inner_pitch: 50.0 mm
+    outer_pitch: 50.0 mm
+    end_distance: 45.0 mm
+    bolt_diameter: 30.0 mm
+    beam_yield_strength: 345.0 MPa
+    plate_yield_strength: 345.0 MPa
+    plate_tensile_strength: 450.0 MPa
+    bolt_tensile_stress: 780.0 MPa
+    bolt_shear_stress: 580.0 MPa
+    shear: 250.0 kN
+  expect_error: invalid_value

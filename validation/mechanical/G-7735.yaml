@@ -1,0 +1,478 @@
+calculation: mechanical/G-7735
+cases:
+- id: G-7735-V1
+  title: Compact austenitic I-shape
+  kind: hand_calculation
+  source: λ = 7.0 against 0.33·√(E/F_y) = 10.1. There is no cap of 1.6·M_y.
+  inputs:
+    alloy_family: austenitic
+    yield_strength: 205.0 MPa
+    shape: i_shape
+    flange_width: 150.0 mm
+    flange_thickness: 10.7 mm
+    plastic_modulus: 125.0 cm^3
+    section_modulus: 80.5 cm^3
+    moment: 20.0 kN*m
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 23.0625
+        unit: kN*m
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 15.3443
+        unit: kN*m
+        rel_tol: 1.0e-05
+      use:
+        value: 0.867209
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 25.625
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 25.625
+        unit: kN*m
+        rel_tol: 1.0e-05
+      buckling_strength:
+        value: 25.625
+        unit: kN*m
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 7.00935
+        unit: '1'
+        rel_tol: 1.0e-05
+      compact_limit:
+        value: 10.1255
+        unit: '1'
+        rel_tol: 1.0e-05
+      slender_limit:
+        value: 12.5801
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7735-V2
+  title: Duplex I-shape with a noncompact flange
+  kind: hand_calculation
+  source: λ = 7.69 between 6.96 and 8.64.
+  inputs:
+    alloy_family: duplex
+    yield_strength: 450.0 MPa
+    shape: i_shape
+    flange_width: 200.0 mm
+    flange_thickness: 13.0 mm
+    plastic_modulus: 262.0 cm^3
+    section_modulus: 173.0 cm^3
+    moment: 70.0 kN*m
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 90.3952
+        unit: kN*m
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 60.1432
+        unit: kN*m
+        rel_tol: 1.0e-05
+      use:
+        value: 0.774377
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 100.439
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 117.9
+        unit: kN*m
+        rel_tol: 1.0e-05
+      buckling_strength:
+        value: 100.439
+        unit: kN*m
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 7.69231
+        unit: '1'
+        rel_tol: 1.0e-05
+      compact_limit:
+        value: 6.95701
+        unit: '1'
+        rel_tol: 1.0e-05
+      slender_limit:
+        value: 8.64356
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7735-V3
+  title: Duplex I-shape with a slender flange
+  kind: hand_calculation
+  source: λ = 10.7 above 8.64; S_ye entered.
+  inputs:
+    alloy_family: duplex
+    yield_strength: 450.0 MPa
+    shape: i_shape
+    flange_width: 300.0 mm
+    flange_thickness: 14.0 mm
+    plastic_modulus: 640.0 cm^3
+    section_modulus: 420.0 cm^3
+    effective_modulus: 370.0 cm^3
+    moment: 180.0 kN*m
+  expect:
+    warnings:
+    - strength_exceeded
+    results:
+      design_strength:
+        value: 149.85
+        unit: kN*m
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 99.7006
+        unit: kN*m
+        rel_tol: 1.0e-05
+      use:
+        value: 1.2012
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 166.5
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 288.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      buckling_strength:
+        value: 166.5
+        unit: kN*m
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 10.7143
+        unit: '1'
+        rel_tol: 1.0e-05
+      compact_limit:
+        value: 6.95701
+        unit: '1'
+        rel_tol: 1.0e-05
+      slender_limit:
+        value: 8.64356
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 123.996
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7735-V4
+  title: Channel with its tips in compression
+  kind: hand_calculation
+  source: λ = 9.4 uses the full flange width.
+  inputs:
+    alloy_family: austenitic
+    yield_strength: 205.0 MPa
+    shape: channel_tips_in_compression
+    flange_width: 75.0 mm
+    flange_thickness: 8.0 mm
+    plastic_modulus: 40.0 cm^3
+    section_modulus: 22.0 cm^3
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 7.38
+        unit: kN*m
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 4.91018
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 8.2
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 8.2
+        unit: kN*m
+        rel_tol: 1.0e-05
+      buckling_strength:
+        value: 8.2
+        unit: kN*m
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 9.375
+        unit: '1'
+        rel_tol: 1.0e-05
+      compact_limit:
+        value: 10.1255
+        unit: '1'
+        rel_tol: 1.0e-05
+      slender_limit:
+        value: 12.5801
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7735-V5
+  title: Channel with its web in compression
+  kind: hand_calculation
+  source: λ = 30 against 35.9.
+  inputs:
+    alloy_family: austenitic
+    yield_strength: 205.0 MPa
+    shape: channel_tips_in_tension
+    flange_width: 75.0 mm
+    flange_thickness: 8.0 mm
+    plastic_modulus: 40.0 cm^3
+    section_modulus: 22.0 cm^3
+    web_depth: 180.0 mm
+    web_thickness: 6.0 mm
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 7.38
+        unit: kN*m
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 4.91018
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 8.2
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 8.2
+        unit: kN*m
+        rel_tol: 1.0e-05
+      buckling_strength:
+        value: 8.2
+        unit: kN*m
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 30.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      compact_limit:
+        value: 35.8994
+        unit: '1'
+        rel_tol: 1.0e-05
+      slender_limit:
+        value: 38.0473
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7735-V6
+  title: Duplex channel with a noncompact web
+  kind: hand_calculation
+  source: λ = 25.6 between 24.7 and 26.1.
+  inputs:
+    alloy_family: duplex
+    yield_strength: 450.0 MPa
+    shape: channel_tips_in_tension
+    flange_width: 80.0 mm
+    flange_thickness: 8.0 mm
+    plastic_modulus: 45.0 cm^3
+    section_modulus: 25.0 cm^3
+    web_depth: 230.0 mm
+    web_thickness: 9.0 mm
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 13.3411
+        unit: kN*m
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 8.87632
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 14.8235
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 20.25
+        unit: kN*m
+        rel_tol: 1.0e-05
+      buckling_strength:
+        value: 14.8235
+        unit: kN*m
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 25.5556
+        unit: '1'
+        rel_tol: 1.0e-05
+      compact_limit:
+        value: 24.6658
+        unit: '1'
+        rel_tol: 1.0e-05
+      slender_limit:
+        value: 26.1415
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7735-V7
+  title: Duplex channel with a slender web
+  kind: hand_calculation
+  source: 'λ = 31.3 between 26.1 and 39.2: F_y·S_y.'
+  inputs:
+    alloy_family: duplex
+    yield_strength: 450.0 MPa
+    shape: channel_tips_in_tension
+    flange_width: 80.0 mm
+    flange_thickness: 8.0 mm
+    plastic_modulus: 45.0 cm^3
+    section_modulus: 25.0 cm^3
+    web_depth: 250.0 mm
+    web_thickness: 8.0 mm
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 10.125
+        unit: kN*m
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 6.73653
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 11.25
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 20.25
+        unit: kN*m
+        rel_tol: 1.0e-05
+      buckling_strength:
+        value: 11.25
+        unit: kN*m
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 31.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      compact_limit:
+        value: 24.6658
+        unit: '1'
+        rel_tol: 1.0e-05
+      slender_limit:
+        value: 26.1415
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7735-B1
+  title: Web just inside the end of the method
+  kind: boundary
+  source: h/t_w = 39.2 against 1.5·26.14 = 39.21.
+  inputs:
+    alloy_family: duplex
+    yield_strength: 450.0 MPa
+    shape: channel_tips_in_tension
+    flange_width: 80.0 mm
+    flange_thickness: 8.0 mm
+    plastic_modulus: 45.0 cm^3
+    section_modulus: 25.0 cm^3
+    web_depth: 313.6 mm
+    web_thickness: 8.0 mm
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 10.125
+        unit: kN*m
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 6.73653
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 11.25
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 20.25
+        unit: kN*m
+        rel_tol: 1.0e-05
+      buckling_strength:
+        value: 11.25
+        unit: kN*m
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 39.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      compact_limit:
+        value: 24.6658
+        unit: '1'
+        rel_tol: 1.0e-05
+      slender_limit:
+        value: 26.1415
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7735-R1
+  title: Web too slender
+  kind: reject
+  source: h/t_w above 1.5·λ_r.
+  inputs:
+    alloy_family: duplex
+    yield_strength: 450.0 MPa
+    shape: channel_tips_in_tension
+    flange_width: 80.0 mm
+    flange_thickness: 8.0 mm
+    plastic_modulus: 45.0 cm^3
+    section_modulus: 25.0 cm^3
+    web_depth: 330 mm
+    web_thickness: 8.0 mm
+  expect_error: out_of_scope
+- id: G-7735-R2
+  title: Slender flange without its modulus
+  kind: reject
+  source: S_ye missing.
+  inputs:
+    alloy_family: duplex
+    yield_strength: 450.0 MPa
+    shape: i_shape
+    flange_width: 300.0 mm
+    flange_thickness: 14.0 mm
+    plastic_modulus: 640.0 cm^3
+    section_modulus: 420.0 cm^3
+    moment: 180.0 kN*m
+  expect_error: missing_input
+- id: G-7735-R3
+  title: Web size missing
+  kind: reject
+  source: The web is in compression.
+  inputs:
+    alloy_family: austenitic
+    yield_strength: 205.0 MPa
+    shape: channel_tips_in_tension
+    flange_width: 75.0 mm
+    flange_thickness: 8.0 mm
+    plastic_modulus: 40.0 cm^3
+    section_modulus: 22.0 cm^3
+  expect_error: missing_input
+- id: G-7735-R4
+  title: Effective modulus above the full one
+  kind: reject
+  source: Values exchanged.
+  inputs:
+    alloy_family: duplex
+    yield_strength: 450.0 MPa
+    shape: i_shape
+    flange_width: 300.0 mm
+    flange_thickness: 14.0 mm
+    plastic_modulus: 640.0 cm^3
+    section_modulus: 420.0 cm^3
+    effective_modulus: 500 cm^3
+    moment: 180.0 kN*m
+  expect_error: invalid_value
+- id: G-7735-R5
+  title: Moduli exchanged
+  kind: reject
+  source: Z below S.
+  inputs:
+    alloy_family: austenitic
+    yield_strength: 205.0 MPa
+    shape: i_shape
+    flange_width: 150.0 mm
+    flange_thickness: 10.7 mm
+    plastic_modulus: 60 cm^3
+    section_modulus: 80.5 cm^3
+    moment: 20.0 kN*m
+  expect_error: invalid_value

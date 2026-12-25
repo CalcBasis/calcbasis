@@ -1,0 +1,275 @@
+calculation: mechanical/G-7764
+cases:
+- id: G-7764-V1
+  title: Wall of 3 m with 12 mm plates
+  kind: hand_calculation
+  source: A_sw = 72000 mm²; checked in kN and m with the inertia as a difference of rectangles.
+  inputs:
+    web_length: 3000.0 mm
+    plate_thickness: 12.0 mm
+    wall_thickness: 600.0 mm
+    end_thickness: 25.0 mm
+    yield_strength: 345.0 MPa
+    concrete_strength: 40.0 MPa
+    concrete_density: 2320.0 kg/m^3
+    buckling_length: 4.5 m
+    required_shear: 9000.0 kN
+    required_compression: 30000.0 kN
+  expect:
+    no_warnings: true
+    results:
+      design_shear:
+        value: 21534.8
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_use:
+        value: 0.417928
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_compression:
+        value: 81091.8
+        unit: kN
+        rel_tol: 1.0e-05
+      compression_use:
+        value: 0.369951
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_tension:
+        value: 31671.0
+        unit: kN
+        rel_tol: 1.0e-05
+      bending_stiffness:
+        value: 38311.1
+        unit: MN*m^2
+        rel_tol: 1.0e-05
+      axial_stiffness:
+        value: 44031.2
+        unit: MN
+        rel_tol: 1.0e-05
+      shear_stiffness:
+        value: 26564.0
+        unit: MN
+        rel_tol: 1.0e-05
+      concrete_modulus:
+        value: 30390.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      nominal_shear:
+        value: 23927.6
+        unit: kN
+        rel_tol: 1.0e-05
+      squash_load:
+        value: 93942.0
+        unit: kN
+        rel_tol: 1.0e-05
+      euler_load:
+        value: 942129.0
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7764-V2
+  title: Thin tall wall, elastic buckling and too much shear
+  kind: hand_calculation
+  source: P_no/P_e is above 2.25.
+  inputs:
+    web_length: 3000.0 mm
+    plate_thickness: 8.0 mm
+    wall_thickness: 250.0 mm
+    end_thickness: 8.0 mm
+    yield_strength: 345.0 MPa
+    concrete_strength: 40.0 MPa
+    concrete_density: 2320.0 kg/m^3
+    buckling_length: 14.0 m
+    required_shear: 15000.0 kN
+  expect:
+    warnings:
+    - strength_exceeded
+    results:
+      design_shear:
+        value: 13279.9
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_use:
+        value: 1.12953
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_compression:
+        value: 7108.15
+        unit: kN
+        rel_tol: 1.0e-05
+      design_tension:
+        value: 16146.0
+        unit: kN
+        rel_tol: 1.0e-05
+      bending_stiffness:
+        value: 14609.7
+        unit: MN*m^2
+        rel_tol: 1.0e-05
+      axial_stiffness:
+        value: 20000.2
+        unit: MN
+        rel_tol: 1.0e-05
+      shear_stiffness:
+        value: 12239.1
+        unit: MN
+        rel_tol: 1.0e-05
+      concrete_modulus:
+        value: 30390.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      nominal_shear:
+        value: 14755.4
+        unit: kN
+        rel_tol: 1.0e-05
+      squash_load:
+        value: 41808.0
+        unit: kN
+        rel_tol: 1.0e-05
+      euler_load:
+        value: 9005.64
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7764-V3
+  title: Lightweight concrete and heavy plates
+  kind: hand_calculation
+  source: Steel above 10 %.
+  inputs:
+    web_length: 1000.0 mm
+    plate_thickness: 30.0 mm
+    wall_thickness: 300.0 mm
+    end_thickness: 40.0 mm
+    yield_strength: 345.0 MPa
+    concrete_strength: 30.0 MPa
+    concrete_density: 1900.0 kg/m^3
+    buckling_length: 4.0 m
+  expect:
+    warnings:
+    - steel_ratio
+    results:
+      design_shear:
+        value: 12435.6
+        unit: kN
+        rel_tol: 1.0e-05
+      design_compression:
+        value: 28859.6
+        unit: kN
+        rel_tol: 1.0e-05
+      design_tension:
+        value: 26082.0
+        unit: kN
+        rel_tol: 1.0e-05
+      bending_stiffness:
+        value: 2435.1
+        unit: MN*m^2
+        rel_tol: 1.0e-05
+      axial_stiffness:
+        value: 18906.6
+        unit: MN
+        rel_tol: 1.0e-05
+      shear_stiffness:
+        value: 6504.54
+        unit: MN
+        rel_tol: 1.0e-05
+      concrete_modulus:
+        value: 19505.6
+        unit: MPa
+        rel_tol: 1.0e-05
+      nominal_shear:
+        value: 13817.4
+        unit: kN
+        rel_tol: 1.0e-05
+      squash_load:
+        value: 35100.0
+        unit: kN
+        rel_tol: 1.0e-05
+      euler_load:
+        value: 162518.0
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7764-B1
+  title: Buckling length at the change of the two formulas
+  kind: boundary
+  source: 'P_no/P_e = 2.25: 0.658^2.25·P_no = 0.390·P_no.'
+  inputs:
+    web_length: 3000.0 mm
+    plate_thickness: 12.0 mm
+    wall_thickness: 600.0 mm
+    end_thickness: 25.0 mm
+    yield_strength: 345.0 MPa
+    concrete_strength: 40.0 MPa
+    concrete_density: 2320.0 kg/m^3
+    buckling_length: 21.37613251273053 m
+  expect:
+    no_warnings: true
+    results:
+      design_shear:
+        value: 21534.8
+        unit: kN
+        rel_tol: 1.0e-05
+      design_compression:
+        value: 32969.4
+        unit: kN
+        rel_tol: 1.0e-05
+      design_tension:
+        value: 31671.0
+        unit: kN
+        rel_tol: 1.0e-05
+      bending_stiffness:
+        value: 38311.1
+        unit: MN*m^2
+        rel_tol: 1.0e-05
+      axial_stiffness:
+        value: 44031.2
+        unit: MN
+        rel_tol: 1.0e-05
+      shear_stiffness:
+        value: 26564.0
+        unit: MN
+        rel_tol: 1.0e-05
+      concrete_modulus:
+        value: 30390.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      nominal_shear:
+        value: 23927.6
+        unit: kN
+        rel_tol: 1.0e-05
+      squash_load:
+        value: 93942.0
+        unit: kN
+        rel_tol: 1.0e-05
+      euler_load:
+        value: 41752.0
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7764-R1
+  title: Plates thicker than the wall
+  kind: reject
+  source: Wrong unit.
+  inputs:
+    web_length: 3000.0 mm
+    plate_thickness: 12.0 mm
+    wall_thickness: 20 mm
+    end_thickness: 25.0 mm
+    yield_strength: 345.0 MPa
+    concrete_strength: 40.0 MPa
+    concrete_density: 2320.0 kg/m^3
+    buckling_length: 4.5 m
+    required_shear: 9000.0 kN
+    required_compression: 30000.0 kN
+  expect_error: invalid_value
+- id: G-7764-R2
+  title: Concrete density too low
+  kind: reject
+  source: Below 1500 kg/m³.
+  inputs:
+    web_length: 3000.0 mm
+    plate_thickness: 12.0 mm
+    wall_thickness: 600.0 mm
+    end_thickness: 25.0 mm
+    yield_strength: 345.0 MPa
+    concrete_strength: 40.0 MPa
+    concrete_density: 1000 kg/m^3
+    buckling_length: 4.5 m
+    required_shear: 9000.0 kN
+    required_compression: 30000.0 kN
+  expect_error: out_of_scope

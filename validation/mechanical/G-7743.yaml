@@ -1,0 +1,392 @@
+calculation: mechanical/G-7743
+cases:
+- id: G-7743-V1
+  title: Load on a beam far from its end
+  kind: hand_calculation
+  source: Yielding 205·10·(80 + 100) governs over crippling.
+  inputs:
+    alloy_family: austenitic
+    force_type: compression
+    flange_yield_strength: 205.0 MPa
+    depth: 400.0 mm
+    flange_width: 200.0 mm
+    flange_thickness: 16.0 mm
+    web_thickness: 10.0 mm
+    bearing_length: 100.0 mm
+    force: 250.0 kN
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 369.0
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 246.0
+        unit: kN
+        rel_tol: 1.0e-05
+      use:
+        value: 0.677507
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffener_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      web_yielding:
+        value: 369.0
+        unit: kN
+        rel_tol: 1.0e-05
+      web_crippling:
+        value: 654.291
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7743-V2
+  title: Short bearing near the end
+  kind: hand_calculation
+  source: 'l_b/d = 0.15: equation J11-5a, 2.5·k.'
+  inputs:
+    alloy_family: austenitic
+    force_type: compression
+    flange_yield_strength: 205.0 MPa
+    depth: 400.0 mm
+    flange_width: 200.0 mm
+    flange_thickness: 16.0 mm
+    web_thickness: 10.0 mm
+    bearing_length: 60.0 mm
+    end_distance: 100.0 mm
+    force: 250.0 kN
+  expect:
+    warnings:
+    - stiffener_needed
+    results:
+      design_strength:
+        value: 205.0
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 136.667
+        unit: kN
+        rel_tol: 1.0e-05
+      use:
+        value: 1.21951
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffener_force:
+        value: 45.0
+        unit: kN
+        rel_tol: 1.0e-05
+      web_yielding:
+        value: 205.0
+        unit: kN
+        rel_tol: 1.0e-05
+      web_crippling:
+        value: 291.764
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7743-V3
+  title: Duplex beam, long bearing near the end, sidesway with a restrained flange
+  kind: hand_calculation
+  source: 'l_b/d = 0.3: equation J11-5b; q_s = 0.94.'
+  inputs:
+    alloy_family: duplex
+    force_type: compression
+    flange_yield_strength: 450.0 MPa
+    depth: 400.0 mm
+    flange_width: 200.0 mm
+    flange_thickness: 16.0 mm
+    web_thickness: 8.0 mm
+    bearing_length: 120.0 mm
+    fillet_distance: 30.0 mm
+    end_distance: 150.0 mm
+    lateral_length: 9000.0 mm
+    flange_rotation: restrained
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 348.669
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 232.446
+        unit: kN
+        rel_tol: 1.0e-05
+      web_yielding:
+        value: 702.0
+        unit: kN
+        rel_tol: 1.0e-05
+      web_crippling:
+        value: 348.669
+        unit: kN
+        rel_tol: 1.0e-05
+      web_sidesway:
+        value: 531.516
+        unit: kN
+        rel_tol: 1.0e-05
+      sidesway_ratio:
+        value: 0.944444
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7743-V4
+  title: Sidesway of a yielded beam with a free flange
+  kind: hand_calculation
+  source: C_r = 3.3·10⁶ MPa, 0.4·q_s³.
+  inputs:
+    alloy_family: duplex
+    force_type: compression
+    flange_yield_strength: 450.0 MPa
+    depth: 400.0 mm
+    flange_width: 200.0 mm
+    flange_thickness: 16.0 mm
+    web_thickness: 8.0 mm
+    bearing_length: 120.0 mm
+    lateral_length: 9000.0 mm
+    yielded: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 72.4975
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 48.4609
+        unit: kN
+        rel_tol: 1.0e-05
+      web_yielding:
+        value: 720.0
+        unit: kN
+        rel_tol: 1.0e-05
+      web_crippling:
+        value: 679.123
+        unit: kN
+        rel_tol: 1.0e-05
+      web_sidesway:
+        value: 72.4975
+        unit: kN
+        rel_tol: 1.0e-05
+      sidesway_ratio:
+        value: 1.02222
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7743-V5
+  title: Column web between two beam flanges in compression
+  kind: hand_calculation
+  source: 24·t_w³·√(E·F_yw)/h, halved near the end.
+  inputs:
+    alloy_family: austenitic
+    force_type: compression_pair
+    flange_yield_strength: 205.0 MPa
+    depth: 500.0 mm
+    flange_width: 250.0 mm
+    flange_thickness: 20.0 mm
+    web_thickness: 10.0 mm
+    bearing_length: 20.0 mm
+    end_distance: 200.0 mm
+    force: 300.0 kN
+  expect:
+    warnings:
+    - stiffener_needed
+    results:
+      design_strength:
+        value: 143.5
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 95.6667
+        unit: kN
+        rel_tol: 1.0e-05
+      use:
+        value: 2.09059
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffener_force:
+        value: 156.5
+        unit: kN
+        rel_tol: 1.0e-05
+      web_yielding:
+        value: 143.5
+        unit: kN
+        rel_tol: 1.0e-05
+      web_crippling:
+        value: 278.187
+        unit: kN
+        rel_tol: 1.0e-05
+      web_buckling:
+        value: 147.68
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7743-V6
+  title: Tension flange of a beam at a column, near the end
+  kind: hand_calculation
+  source: 6.25·205·20², halved since 150 mm is below 10·t_f.
+  inputs:
+    alloy_family: austenitic
+    force_type: tension
+    flange_yield_strength: 205.0 MPa
+    depth: 500.0 mm
+    flange_width: 250.0 mm
+    flange_thickness: 20.0 mm
+    web_thickness: 10.0 mm
+    bearing_length: 20.0 mm
+    end_distance: 150.0 mm
+    force: 500.0 kN
+  expect:
+    warnings:
+    - stiffener_needed
+    results:
+      design_strength:
+        value: 143.5
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 95.6667
+        unit: kN
+        rel_tol: 1.0e-05
+      use:
+        value: 3.48432
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffener_force:
+        value: 356.5
+        unit: kN
+        rel_tol: 1.0e-05
+      flange_bending:
+        value: 230.625
+        unit: kN
+        rel_tol: 1.0e-05
+      web_yielding:
+        value: 143.5
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7743-V7
+  title: Narrow tension load
+  kind: hand_calculation
+  source: '30 mm is below 0.15·b_f: no flange bending.'
+  inputs:
+    alloy_family: austenitic
+    force_type: tension
+    flange_yield_strength: 205.0 MPa
+    depth: 500.0 mm
+    flange_width: 250.0 mm
+    flange_thickness: 20.0 mm
+    web_thickness: 10.0 mm
+    bearing_length: 20.0 mm
+    load_width: 30.0 mm
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 246.0
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 164.0
+        unit: kN
+        rel_tol: 1.0e-05
+      web_yielding:
+        value: 246.0
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7743-V8
+  title: Stocky web without sidesway buckling
+  kind: hand_calculation
+  source: q_s = 2.45 is above 1.7.
+  inputs:
+    alloy_family: austenitic
+    force_type: compression
+    flange_yield_strength: 205.0 MPa
+    depth: 400.0 mm
+    flange_width: 200.0 mm
+    flange_thickness: 16.0 mm
+    web_thickness: 10.0 mm
+    bearing_length: 100.0 mm
+    lateral_length: 3000.0 mm
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 369.0
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 246.0
+        unit: kN
+        rel_tol: 1.0e-05
+      web_yielding:
+        value: 369.0
+        unit: kN
+        rel_tol: 1.0e-05
+      web_crippling:
+        value: 654.291
+        unit: kN
+        rel_tol: 1.0e-05
+      sidesway_ratio:
+        value: 2.45333
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7743-B1
+  title: Force exactly one depth from the end
+  kind: boundary
+  source: x = d counts as near the end for yielding.
+  inputs:
+    alloy_family: austenitic
+    force_type: compression
+    flange_yield_strength: 205.0 MPa
+    depth: 400.0 mm
+    flange_width: 200.0 mm
+    flange_thickness: 16.0 mm
+    web_thickness: 10.0 mm
+    bearing_length: 100.0 mm
+    end_distance: 400.0 mm
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 287.0
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 191.333
+        unit: kN
+        rel_tol: 1.0e-05
+      web_yielding:
+        value: 287.0
+        unit: kN
+        rel_tol: 1.0e-05
+      web_crippling:
+        value: 654.291
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7743-R1
+  title: Flanges fill the depth
+  kind: reject
+  source: Wrong unit.
+  inputs:
+    alloy_family: austenitic
+    force_type: compression
+    flange_yield_strength: 205.0 MPa
+    depth: 400.0 mm
+    flange_width: 200.0 mm
+    flange_thickness: 200 mm
+    web_thickness: 10.0 mm
+    bearing_length: 100.0 mm
+    force: 250.0 kN
+  expect_error: invalid_value
+- id: G-7743-R2
+  title: k below the flange thickness
+  kind: reject
+  source: Wrong distance.
+  inputs:
+    alloy_family: austenitic
+    force_type: compression
+    flange_yield_strength: 205.0 MPa
+    depth: 400.0 mm
+    flange_width: 200.0 mm
+    flange_thickness: 16.0 mm
+    web_thickness: 10.0 mm
+    bearing_length: 100.0 mm
+    force: 250.0 kN
+    fillet_distance: 10 mm
+  expect_error: invalid_value

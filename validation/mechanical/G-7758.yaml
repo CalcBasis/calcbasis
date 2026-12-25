@@ -1,0 +1,213 @@
+calculation: mechanical/G-7758
+cases:
+- id: G-7758-V1
+  title: Column yields in bending
+  kind: hand_calculation
+  source: 1.1·1.1·345·1650/1500 = 459.2 kN; F_3 = 942.7 kN; F_1 = 1518 kN.
+  inputs:
+    chord_ry: 1.1
+    column_ry: 1.1
+    design_method: LRFD
+    chord_area: 40.0 cm^2
+    chord_yield_strength: 345.0 MPa
+    column_yield_strength: 345.0 MPa
+    truss_depth: 1.5 m
+    span: 24.0 m
+    column_plastic_modulus: 1650.0 cm^3
+    column_depth: 460.0 mm
+    column_web_thickness: 9.0 mm
+    gravity_shear: 120.0 kN
+  expect:
+    no_warnings: true
+    results:
+      chord_force:
+        value: 459.195
+        unit: kN
+        rel_tol: 1.0e-05
+      end_moment:
+        value: 688.793
+        unit: kN*m
+        rel_tol: 1.0e-05
+      joint_shear:
+        value: 177.399
+        unit: kN
+        rel_tol: 1.0e-05
+      seismic_shear:
+        value: 57.3994
+        unit: kN
+        rel_tol: 1.0e-05
+      from_chord:
+        value: 1518.0
+        unit: kN
+        rel_tol: 1.0e-05
+      from_column_bending:
+        value: 459.195
+        unit: kN
+        rel_tol: 1.0e-05
+      from_column_shear:
+        value: 942.678
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7758-V2
+  title: Light chord that yields first
+  kind: hand_calculation
+  source: 1.1·345·10/10 = 379.5 kN.
+  inputs:
+    chord_ry: 1.1
+    column_ry: 1.1
+    design_method: LRFD
+    chord_area: 10.0 cm^2
+    chord_yield_strength: 345.0 MPa
+    column_yield_strength: 345.0 MPa
+    truss_depth: 1.5 m
+    span: 24.0 m
+    column_plastic_modulus: 1650.0 cm^3
+    column_depth: 460.0 mm
+    column_web_thickness: 9.0 mm
+    gravity_shear: 0.0 kN
+  expect:
+    warnings:
+    - chord_yields_first
+    results:
+      chord_force:
+        value: 379.5
+        unit: kN
+        rel_tol: 1.0e-05
+      end_moment:
+        value: 569.25
+        unit: kN*m
+        rel_tol: 1.0e-05
+      joint_shear:
+        value: 47.4375
+        unit: kN
+        rel_tol: 1.0e-05
+      seismic_shear:
+        value: 47.4375
+        unit: kN
+        rel_tol: 1.0e-05
+      from_chord:
+        value: 379.5
+        unit: kN
+        rel_tol: 1.0e-05
+      from_column_bending:
+        value: 459.195
+        unit: kN
+        rel_tol: 1.0e-05
+      from_column_shear:
+        value: 942.678
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7758-V3
+  title: Shallow truss, column web governs, ASD
+  kind: hand_calculation
+  source: 0.6·1.1·345·460·6/1500 = 419.0 kN.
+  inputs:
+    chord_ry: 1.3
+    column_ry: 1.1
+    design_method: ASD
+    chord_area: 60.0 cm^2
+    chord_yield_strength: 250.0 MPa
+    column_yield_strength: 345.0 MPa
+    truss_depth: 0.6 m
+    span: 18.0 m
+    column_plastic_modulus: 1650.0 cm^3
+    column_depth: 460.0 mm
+    column_web_thickness: 6.0 mm
+    gravity_shear: 80.0 kN
+  expect:
+    no_warnings: true
+    results:
+      chord_force:
+        value: 418.968
+        unit: kN
+        rel_tol: 1.0e-05
+      end_moment:
+        value: 251.381
+        unit: kN*m
+        rel_tol: 1.0e-05
+      joint_shear:
+        value: 107.931
+        unit: kN
+        rel_tol: 1.0e-05
+      seismic_shear:
+        value: 27.9312
+        unit: kN
+        rel_tol: 1.0e-05
+      from_chord:
+        value: 1300.0
+        unit: kN
+        rel_tol: 1.0e-05
+      from_column_bending:
+        value: 765.325
+        unit: kN
+        rel_tol: 1.0e-05
+      from_column_shear:
+        value: 418.968
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7758-B1
+  title: Column bending and column shear give the same chord force
+  kind: boundary
+  source: h = 1.1·Z_c/(0.6·d_c·t_w).
+  inputs:
+    chord_ry: 1.1
+    column_ry: 1.1
+    design_method: LRFD
+    chord_area: 40.0 cm^2
+    chord_yield_strength: 345.0 MPa
+    column_yield_strength: 345.0 MPa
+    truss_depth: 0.7306763285024156 m
+    span: 24.0 m
+    column_plastic_modulus: 1650.0 cm^3
+    column_depth: 460.0 mm
+    column_web_thickness: 9.0 mm
+    gravity_shear: 0.0 kN
+  expect:
+    no_warnings: true
+    results:
+      chord_force:
+        value: 942.678
+        unit: kN
+        rel_tol: 1.0e-05
+      end_moment:
+        value: 688.793
+        unit: kN*m
+        rel_tol: 1.0e-05
+      joint_shear:
+        value: 57.3994
+        unit: kN
+        rel_tol: 1.0e-05
+      seismic_shear:
+        value: 57.3994
+        unit: kN
+        rel_tol: 1.0e-05
+      from_chord:
+        value: 1518.0
+        unit: kN
+        rel_tol: 1.0e-05
+      from_column_bending:
+        value: 942.678
+        unit: kN
+        rel_tol: 1.0e-05
+      from_column_shear:
+        value: 942.678
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7758-R1
+  title: Negative depth
+  kind: reject
+  source: Not possible.
+  inputs:
+    chord_ry: 1.1
+    column_ry: 1.1
+    design_method: LRFD
+    chord_area: 40.0 cm^2
+    chord_yield_strength: 345.0 MPa
+    column_yield_strength: 345.0 MPa
+    truss_depth: -1.5 m
+    span: 24.0 m
+    column_plastic_modulus: 1650.0 cm^3
+    column_depth: 460.0 mm
+    column_web_thickness: 9.0 mm
+    gravity_shear: 120.0 kN
+  expect_error: out_of_scope

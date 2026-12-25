@@ -1,0 +1,524 @@
+calculation: mechanical/G-7746
+cases:
+- id: G-7746-V1
+  title: Y-joint with a compressed chord
+  kind: hand_calculation
+  source: β = 0.522, γ = 13.7, Q_f = 0.775.
+  inputs:
+    alloy_family: austenitic
+    joint: T_or_Y
+    chord_yield_strength: 205.0 MPa
+    branch_yield_strength: 205.0 MPa
+    branch_angle: 45.0 deg
+    chord_diameter: 219.1 mm
+    chord_thickness: 8.0 mm
+    branch_diameter: 114.3 mm
+    branch_thickness: 6.0 mm
+    chord_stress_ratio: 0.5
+    force: 200.0 kN
+  expect:
+    warnings:
+    - strength_exceeded
+    results:
+      design_strength:
+        value: 160.443
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 106.749
+        unit: kN
+        rel_tol: 1.0e-05
+      use:
+        value: 1.24655
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_strength:
+        value: 178.27
+        unit: kN
+        rel_tol: 1.0e-05
+      punching_strength:
+        value: 603.187
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_factor:
+        value: 0.775
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.52168
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_slenderness:
+        value: 13.6937
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7746-V2
+  title: Duplex cross-joint near an open end
+  kind: hand_calculation
+  source: 5.7/(1 − 0.81·0.768); 100 mm is below D·(1.25 − β/2).
+  inputs:
+    alloy_family: duplex
+    joint: cross
+    chord_yield_strength: 450.0 MPa
+    branch_yield_strength: 450.0 MPa
+    branch_angle: 90.0 deg
+    chord_diameter: 219.1 mm
+    chord_thickness: 8.0 mm
+    branch_diameter: 168.3 mm
+    branch_thickness: 8.0 mm
+    chord_end_distance: 100.0 mm
+    chord_stress_ratio: 0.3
+  expect:
+    warnings:
+    - near_chord_end
+    results:
+      design_strength:
+        value: 172.653
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 114.872
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_strength:
+        value: 383.673
+        unit: kN
+        rel_tol: 1.0e-05
+      punching_strength:
+        value: 1142.06
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_factor:
+        value: 0.883
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.768142
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_slenderness:
+        value: 13.6937
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7746-V3
+  title: K-joint with a gap
+  kind: hand_calculation
+  source: Q_g for g = 40 mm; both branches.
+  inputs:
+    alloy_family: austenitic
+    joint: K_gap
+    chord_yield_strength: 205.0 MPa
+    branch_yield_strength: 205.0 MPa
+    branch_angle: 45.0 deg
+    chord_diameter: 219.1 mm
+    chord_thickness: 8.0 mm
+    branch_diameter: 114.3 mm
+    branch_thickness: 6.0 mm
+    gap: 40.0 mm
+    chord_stress_ratio: 0.6
+    tension_branch_diameter: 101.6 mm
+    tension_branch_thickness: 5.0 mm
+    tension_branch_angle: 50.0 deg
+    force: 250.0 kN
+  expect:
+    warnings:
+    - strength_exceeded
+    results:
+      design_strength:
+        value: 179.595
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 119.491
+        unit: kN
+        rel_tol: 1.0e-05
+      use:
+        value: 1.39202
+        unit: '1'
+        rel_tol: 1.0e-05
+      tension_design_strength:
+        value: 165.777
+        unit: kN
+        rel_tol: 1.0e-05
+      tension_allowable_strength:
+        value: 110.298
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_strength:
+        value: 199.55
+        unit: kN
+        rel_tol: 1.0e-05
+      punching_strength:
+        value: 603.187
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_factor:
+        value: 0.712
+        unit: '1'
+        rel_tol: 1.0e-05
+      gap_factor:
+        value: 1.90947
+        unit: '1'
+        rel_tol: 1.0e-05
+      eccentricity:
+        value: -7.79532
+        unit: mm
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.52168
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_slenderness:
+        value: 13.6937
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7746-V4
+  title: K-joint with an overlap
+  kind: hand_calculation
+  source: l_ov/l_p = 60/161.6 = 37 %.
+  inputs:
+    alloy_family: austenitic
+    joint: K_overlap
+    chord_yield_strength: 205.0 MPa
+    branch_yield_strength: 205.0 MPa
+    branch_angle: 45.0 deg
+    chord_diameter: 219.1 mm
+    chord_thickness: 8.0 mm
+    branch_diameter: 114.3 mm
+    branch_thickness: 5.0 mm
+    gap: -60.0 mm
+    chord_stress_ratio: 0.6
+    tension_branch_diameter: 114.3 mm
+    tension_branch_thickness: 6.0 mm
+    tension_branch_angle: 45.0 deg
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 246.245
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 163.836
+        unit: kN
+        rel_tol: 1.0e-05
+      tension_design_strength:
+        value: 246.245
+        unit: kN
+        rel_tol: 1.0e-05
+      tension_allowable_strength:
+        value: 163.836
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_strength:
+        value: 273.606
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_factor:
+        value: 0.712
+        unit: '1'
+        rel_tol: 1.0e-05
+      gap_factor:
+        value: 2.61809
+        unit: '1'
+        rel_tol: 1.0e-05
+      eccentricity:
+        value: -58.7277
+        unit: mm
+        rel_tol: 1.0e-05
+      overlap:
+        value: 37.1185
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.52168
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_slenderness:
+        value: 13.6937
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7746-V5
+  title: Overlap by the tension branch, chord in tension
+  kind: hand_calculation
+  source: Q_f = 1; the overlap counts for the thinner branch.
+  inputs:
+    alloy_family: austenitic
+    joint: K_overlap
+    chord_yield_strength: 205.0 MPa
+    branch_yield_strength: 205.0 MPa
+    branch_angle: 45.0 deg
+    chord_diameter: 219.1 mm
+    chord_thickness: 8.0 mm
+    branch_diameter: 114.3 mm
+    branch_thickness: 6.0 mm
+    gap: -50.0 mm
+    chord_stress_ratio: 0.4
+    chord_face: tension
+    tension_branch_diameter: 101.6 mm
+    tension_branch_thickness: 5.0 mm
+    tension_branch_angle: 50.0 deg
+    overlapping_branch: tension
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 345.194
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 229.67
+        unit: kN
+        rel_tol: 1.0e-05
+      tension_design_strength:
+        value: 318.635
+        unit: kN
+        rel_tol: 1.0e-05
+      tension_allowable_strength:
+        value: 212.0
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_strength:
+        value: 383.549
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      gap_factor:
+        value: 2.61313
+        unit: '1'
+        rel_tol: 1.0e-05
+      eccentricity:
+        value: -56.7323
+        unit: mm
+        rel_tol: 1.0e-05
+      overlap:
+        value: 37.699
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.52168
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_slenderness:
+        value: 13.6937
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7746-V6
+  title: T-joint with a small branch
+  kind: hand_calculation
+  source: Punching against plastification of the chord.
+  inputs:
+    alloy_family: austenitic
+    joint: T_or_Y
+    chord_yield_strength: 205.0 MPa
+    branch_yield_strength: 205.0 MPa
+    branch_angle: 90.0 deg
+    chord_diameter: 219.1 mm
+    chord_thickness: 10.0 mm
+    branch_diameter: 60.3 mm
+    branch_thickness: 4.0 mm
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 127.505
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 84.8334
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_strength:
+        value: 141.672
+        unit: kN
+        rel_tol: 1.0e-05
+      punching_strength:
+        value: 233.009
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.275217
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_slenderness:
+        value: 10.955
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7746-B1
+  title: Branch as wide as the chord
+  kind: boundary
+  source: 'β = 1: no punching.'
+  inputs:
+    alloy_family: austenitic
+    joint: cross
+    chord_yield_strength: 205.0 MPa
+    branch_yield_strength: 205.0 MPa
+    branch_angle: 90.0 deg
+    chord_diameter: 168.3 mm
+    chord_thickness: 8.0 mm
+    branch_diameter: 168.3 mm
+    branch_thickness: 8.0 mm
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 354.24
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 235.689
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_strength:
+        value: 393.6
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_slenderness:
+        value: 10.5188
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7746-R1
+  title: Thin chord
+  kind: reject
+  source: D/t above 50.
+  inputs:
+    alloy_family: austenitic
+    joint: T_or_Y
+    chord_yield_strength: 205.0 MPa
+    branch_yield_strength: 205.0 MPa
+    branch_angle: 45.0 deg
+    chord_diameter: 219.1 mm
+    chord_thickness: 4 mm
+    branch_diameter: 114.3 mm
+    branch_thickness: 6.0 mm
+    chord_stress_ratio: 0.5
+    force: 200.0 kN
+  expect_error: out_of_scope
+- id: G-7746-R2
+  title: K-joint without its second branch
+  kind: reject
+  source: Data missing.
+  inputs:
+    alloy_family: austenitic
+    joint: K_gap
+    chord_yield_strength: 205.0 MPa
+    branch_yield_strength: 205.0 MPa
+    branch_angle: 45.0 deg
+    chord_diameter: 219.1 mm
+    chord_thickness: 8.0 mm
+    branch_diameter: 114.3 mm
+    branch_thickness: 6.0 mm
+    chord_stress_ratio: 0.5
+    force: 200.0 kN
+  expect_error: missing_input
+- id: G-7746-R3
+  title: Gap too small
+  kind: reject
+  source: g below t_b1 + t_b2.
+  inputs:
+    alloy_family: austenitic
+    joint: K_gap
+    chord_yield_strength: 205.0 MPa
+    branch_yield_strength: 205.0 MPa
+    branch_angle: 45.0 deg
+    chord_diameter: 219.1 mm
+    chord_thickness: 8.0 mm
+    branch_diameter: 114.3 mm
+    branch_thickness: 6.0 mm
+    gap: 5 mm
+    chord_stress_ratio: 0.6
+    tension_branch_diameter: 101.6 mm
+    tension_branch_thickness: 5.0 mm
+    tension_branch_angle: 50.0 deg
+    force: 250.0 kN
+  expect_error: out_of_scope
+- id: G-7746-R4
+  title: Overlap too small
+  kind: reject
+  source: Below 25 %.
+  inputs:
+    alloy_family: austenitic
+    joint: K_overlap
+    chord_yield_strength: 205.0 MPa
+    branch_yield_strength: 205.0 MPa
+    branch_angle: 45.0 deg
+    chord_diameter: 219.1 mm
+    chord_thickness: 8.0 mm
+    branch_diameter: 114.3 mm
+    branch_thickness: 5.0 mm
+    gap: -20 mm
+    chord_stress_ratio: 0.6
+    tension_branch_diameter: 114.3 mm
+    tension_branch_thickness: 6.0 mm
+    tension_branch_angle: 45.0 deg
+  expect_error: out_of_scope
+- id: G-7746-R5
+  title: Chord used above 100 %
+  kind: reject
+  source: U above 1.
+  inputs:
+    alloy_family: austenitic
+    joint: T_or_Y
+    chord_yield_strength: 205.0 MPa
+    branch_yield_strength: 205.0 MPa
+    branch_angle: 45.0 deg
+    chord_diameter: 219.1 mm
+    chord_thickness: 8.0 mm
+    branch_diameter: 114.3 mm
+    branch_thickness: 6.0 mm
+    chord_stress_ratio: 1.2
+    force: 200.0 kN
+  expect_error: invalid_value
+- id: G-7746-R6
+  title: Slender compression branch
+  kind: reject
+  source: D_b/t_b above 0.05·E/F_yb = 47.
+  inputs:
+    alloy_family: austenitic
+    joint: T_or_Y
+    chord_yield_strength: 205.0 MPa
+    branch_yield_strength: 205.0 MPa
+    branch_angle: 45.0 deg
+    chord_diameter: 219.1 mm
+    chord_thickness: 8.0 mm
+    branch_diameter: 114.3 mm
+    branch_thickness: 2.35 mm
+    chord_stress_ratio: 0.5
+    force: 200.0 kN
+  expect_error: out_of_scope
+- id: G-7746-R7
+  title: Eccentricity too large
+  kind: reject
+  source: Gap of 200 mm.
+  inputs:
+    alloy_family: austenitic
+    joint: K_gap
+    chord_yield_strength: 205.0 MPa
+    branch_yield_strength: 205.0 MPa
+    branch_angle: 45.0 deg
+    chord_diameter: 219.1 mm
+    chord_thickness: 8.0 mm
+    branch_diameter: 114.3 mm
+    branch_thickness: 6.0 mm
+    gap: 200 mm
+    chord_stress_ratio: 0.6
+    tension_branch_diameter: 101.6 mm
+    tension_branch_thickness: 5.0 mm
+    tension_branch_angle: 50.0 deg
+    force: 250.0 kN
+  expect_error: out_of_scope

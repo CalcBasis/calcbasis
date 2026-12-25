@@ -1,0 +1,210 @@
+calculation: mechanical/G-7766
+cases:
+- id: G-7766-V1
+  title: Eighteen storeys, one wall in tension
+  kind: hand_calculation
+  source: γ_1 = 1.6; P_w = 18·2.4·2400/2.4 = 43200 kN.
+  inputs:
+    beams: 18
+    beam_expected_moment: 2400.0 kN*m
+    beam_design_moment: 1800.0 kN*m
+    overturning_moment: 300000.0 kN*m
+    beam_clear_span: 2.4 m
+    wall_distance: 6.5 m
+    base_shear: 6000.0 kN
+    gravity_force: 15000.0 kN
+    stiffness_compression_wall: 60000.0 MN*m^2
+    stiffness_tension_wall: 40000.0 MN*m^2
+  expect:
+    warnings:
+    - wall_in_tension
+    results:
+      moment_compression_wall:
+        value: 119520.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_tension_wall:
+        value: 79680.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      axial_compression_wall:
+        value: 58200.0
+        unit: kN
+        rel_tol: 1.0e-05
+      axial_tension_wall:
+        value: -28200.0
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_compression_wall:
+        value: 23040.0
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_tension_wall:
+        value: 15360.0
+        unit: kN
+        rel_tol: 1.0e-05
+      coupling_ratio:
+        value: 0.585
+        unit: '1'
+        rel_tol: 1.0e-05
+      coupling_axial_force:
+        value: 43200.0
+        unit: kN
+        rel_tol: 1.0e-05
+      amplification:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      amplified_moment:
+        value: 480000.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7766-V2
+  title: Eight storeys, both walls in compression
+  kind: hand_calculation
+  source: γ_1 = 1.2; P_w = 12000 kN.
+  inputs:
+    beams: 8
+    beam_expected_moment: 1500.0 kN*m
+    beam_design_moment: 1500.0 kN*m
+    overturning_moment: 60000.0 kN*m
+    beam_clear_span: 2.4 m
+    wall_distance: 5.0 m
+    base_shear: 2500.0 kN
+    gravity_force: 15000.0 kN
+    stiffness_compression_wall: 30000.0 MN*m^2
+    stiffness_tension_wall: 30000.0 MN*m^2
+  expect:
+    no_warnings: true
+    results:
+      moment_compression_wall:
+        value: 6000.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_tension_wall:
+        value: 6000.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      axial_compression_wall:
+        value: 27000.0
+        unit: kN
+        rel_tol: 1.0e-05
+      axial_tension_wall:
+        value: 3000.0
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_compression_wall:
+        value: 6000.0
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_tension_wall:
+        value: 6000.0
+        unit: kN
+        rel_tol: 1.0e-05
+      coupling_ratio:
+        value: 0.833333
+        unit: '1'
+        rel_tol: 1.0e-05
+      coupling_axial_force:
+        value: 12000.0
+        unit: kN
+        rel_tol: 1.0e-05
+      amplification:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      amplified_moment:
+        value: 72000.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7766-B1
+  title: Beams just strong enough
+  kind: boundary
+  source: γ_1 = 1.
+  inputs:
+    beams: 8
+    beam_expected_moment: 1500.0 kN*m
+    beam_design_moment: 1800.0 kN*m
+    overturning_moment: 90000.0 kN*m
+    beam_clear_span: 2.4 m
+    wall_distance: 5.0 m
+    base_shear: 2500.0 kN
+    gravity_force: 0.0 kN
+    stiffness_compression_wall: 30000.0 MN*m^2
+    stiffness_tension_wall: 30000.0 MN*m^2
+  expect:
+    warnings:
+    - wall_in_tension
+    results:
+      moment_compression_wall:
+        value: 15000.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_tension_wall:
+        value: 15000.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      axial_compression_wall:
+        value: 12000.0
+        unit: kN
+        rel_tol: 1.0e-05
+      axial_tension_wall:
+        value: -12000.0
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_compression_wall:
+        value: 5000.0
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_tension_wall:
+        value: 5000.0
+        unit: kN
+        rel_tol: 1.0e-05
+      coupling_ratio:
+        value: 0.666667
+        unit: '1'
+        rel_tol: 1.0e-05
+      coupling_axial_force:
+        value: 12000.0
+        unit: kN
+        rel_tol: 1.0e-05
+      amplification:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      amplified_moment:
+        value: 90000.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7766-R1
+  title: Beams weaker than their design moment
+  kind: reject
+  source: γ_1 below 1.
+  inputs:
+    beams: 8
+    beam_expected_moment: 1000.0 kN*m
+    beam_design_moment: 1800.0 kN*m
+    overturning_moment: 90000.0 kN*m
+    beam_clear_span: 2.4 m
+    wall_distance: 5.0 m
+    base_shear: 2500.0 kN
+    gravity_force: 0.0 kN
+    stiffness_compression_wall: 30000.0 MN*m^2
+    stiffness_tension_wall: 30000.0 MN*m^2
+  expect_error: invalid_value
+- id: G-7766-R2
+  title: Couple larger than the overturning moment
+  kind: reject
+  source: The wall distance is too large.
+  inputs:
+    beams: 18
+    beam_expected_moment: 2400.0 kN*m
+    beam_design_moment: 1800.0 kN*m
+    overturning_moment: 300000.0 kN*m
+    beam_clear_span: 2.4 m
+    wall_distance: 65.0 m
+    base_shear: 6000.0 kN
+    gravity_force: 0.0 kN
+    stiffness_compression_wall: 60000.0 MN*m^2
+    stiffness_tension_wall: 40000.0 MN*m^2
+  expect_error: out_of_scope

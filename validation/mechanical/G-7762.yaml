@@ -1,0 +1,242 @@
+calculation: mechanical/G-7762
+cases:
+- id: G-7762-V1
+  title: Wall with flange plates
+  kind: hand_calculation
+  source: b_max = 1.05·12·√(200000/379.5) = 289.3 mm; α = 4.33.
+  inputs:
+    wall: flange_plates
+    ry: 1.1
+    plate_thickness: 12.0 mm
+    wall_thickness: 600.0 mm
+    vertical_spacing: 250.0 mm
+    horizontal_spacing: 250.0 mm
+    tie_diameter: 25.0 mm
+    yield_strength: 345.0 MPa
+    tie_yield_strength: 345.0 MPa
+  expect:
+    no_warnings: true
+    results:
+      plate_use:
+        value: 0.864292
+        unit: '1'
+        rel_tol: 1.0e-05
+      greatest_plate_length:
+        value: 289.254
+        unit: mm
+        rel_tol: 1.0e-05
+      tie_spacing_use:
+        value: 0.416667
+        unit: '1'
+        rel_tol: 1.0e-05
+      greatest_tie_spacing:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-05
+      flexibility:
+        value: 4.33167
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7762-V2
+  title: Wall with round ends
+  kind: hand_calculation
+  source: T_1 = 2·(250/300)·100·345 = 57.5 kN.
+  inputs:
+    wall: round_ends
+    ry: 1.1
+    plate_thickness: 10.0 mm
+    wall_thickness: 400.0 mm
+    vertical_spacing: 300.0 mm
+    horizontal_spacing: 250.0 mm
+    tie_diameter: 20.0 mm
+    tube_diameter: 400.0 mm
+    tube_thickness: 16.0 mm
+    yield_strength: 345.0 MPa
+    tie_yield_strength: 345.0 MPa
+  expect:
+    no_warnings: true
+    results:
+      tie_spacing_use:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      greatest_tie_spacing:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-05
+      tube_use:
+        value: 0.980114
+        unit: '1'
+        rel_tol: 1.0e-05
+      tie_use:
+        value: 0.868569
+        unit: '1'
+        rel_tol: 1.0e-05
+      tie_force:
+        value: 94.1398
+        unit: kN
+        rel_tol: 1.0e-05
+      hinge_force:
+        value: 57.5
+        unit: kN
+        rel_tol: 1.0e-05
+      splitting_force:
+        value: 36.6398
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7762-V3
+  title: Coupled wall with studs between the ties, spacing too large
+  kind: hand_calculation
+  source: α = 1.7·62.3·(14/16)⁴ = 62.1; w_max = 212.7 mm; ties at 250 mm.
+  inputs:
+    wall: coupled
+    ry: 1.1
+    plate_thickness: 14.0 mm
+    wall_thickness: 900.0 mm
+    vertical_spacing: 250.0 mm
+    horizontal_spacing: 200.0 mm
+    tie_diameter: 16.0 mm
+    plate_length: 200.0 mm
+    yield_strength: 345.0 MPa
+    tie_yield_strength: 345.0 MPa
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      plate_use:
+        value: 0.592657
+        unit: '1'
+        rel_tol: 1.0e-05
+      greatest_plate_length:
+        value: 337.463
+        unit: mm
+        rel_tol: 1.0e-05
+      tie_spacing_use:
+        value: 1.17545
+        unit: '1'
+        rel_tol: 1.0e-05
+      greatest_tie_spacing:
+        value: 212.684
+        unit: mm
+        rel_tol: 1.0e-05
+      flexibility:
+        value: 62.0683
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7762-V4
+  title: 'Thin wall: the wall thickness limits the spacing'
+  kind: hand_calculation
+  source: w_max = 300 mm.
+  inputs:
+    wall: round_ends
+    ry: 1.1
+    plate_thickness: 16.0 mm
+    wall_thickness: 300.0 mm
+    vertical_spacing: 350.0 mm
+    horizontal_spacing: 350.0 mm
+    tie_diameter: 25.0 mm
+    tube_diameter: 300.0 mm
+    tube_thickness: 10.0 mm
+    yield_strength: 345.0 MPa
+    tie_yield_strength: 345.0 MPa
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      tie_spacing_use:
+        value: 1.16667
+        unit: '1'
+        rel_tol: 1.0e-05
+      greatest_tie_spacing:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-05
+      tube_use:
+        value: 1.17614
+        unit: '1'
+        rel_tol: 1.0e-05
+      tie_use:
+        value: 2.0742
+        unit: '1'
+        rel_tol: 1.0e-05
+      tie_force:
+        value: 351.268
+        unit: kN
+        rel_tol: 1.0e-05
+      hinge_force:
+        value: 176.64
+        unit: kN
+        rel_tol: 1.0e-05
+      splitting_force:
+        value: 174.628
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7762-B1
+  title: Ties at the largest spacing
+  kind: boundary
+  source: Ratio 1.
+  inputs:
+    wall: flange_plates
+    ry: 1.1
+    plate_thickness: 12.0 mm
+    wall_thickness: 600.0 mm
+    vertical_spacing: 600.0 mm
+    horizontal_spacing: 200.0 mm
+    tie_diameter: 25.0 mm
+    plate_length: 200.0 mm
+    yield_strength: 345.0 MPa
+    tie_yield_strength: 345.0 MPa
+  expect:
+    no_warnings: true
+    results:
+      plate_use:
+        value: 0.691433
+        unit: '1'
+        rel_tol: 1.0e-05
+      greatest_plate_length:
+        value: 289.254
+        unit: mm
+        rel_tol: 1.0e-05
+      tie_spacing_use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      greatest_tie_spacing:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-05
+      flexibility:
+        value: 4.33167
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7762-R1
+  title: Round ends without a tube
+  kind: reject
+  source: The tube size is missing.
+  inputs:
+    wall: round_ends
+    ry: 1.1
+    plate_thickness: 10.0 mm
+    wall_thickness: 400.0 mm
+    vertical_spacing: 300.0 mm
+    horizontal_spacing: 250.0 mm
+    tie_diameter: 20.0 mm
+    tube_thickness: 16.0 mm
+    yield_strength: 345.0 MPa
+    tie_yield_strength: 345.0 MPa
+  expect_error: missing_input
+- id: G-7762-R2
+  title: Wall thinner than its plates
+  kind: reject
+  source: Wrong unit.
+  inputs:
+    wall: flange_plates
+    ry: 1.1
+    plate_thickness: 12.0 mm
+    wall_thickness: 20 mm
+    vertical_spacing: 250.0 mm
+    horizontal_spacing: 250.0 mm
+    tie_diameter: 25.0 mm
+    yield_strength: 345.0 MPa
+    tie_yield_strength: 345.0 MPa
+  expect_error: invalid_value

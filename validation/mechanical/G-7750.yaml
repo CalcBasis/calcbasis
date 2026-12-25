@@ -1,0 +1,642 @@
+calculation: mechanical/G-7750
+cases:
+- id: G-7750-V1
+  title: Tee with eight tension bolts and the column flange
+  kind: hand_calculation
+  source: Force 550/(0.46 + 0.016); W_w = 90 + 2·300·tan 30°; Y_C from the yield lines.
+  inputs:
+    face_moment: 550.0 kN*m
+    shear_bolts: 10
+    tension_bolts: 8
+    beam_depth: 460.0 mm
+    beam_flange_thickness: 14.0 mm
+    tee_width: 330.0 mm
+    stem_thickness: 16.0 mm
+    tee_flange_thickness: 30.0 mm
+    tee_flange_width: 330.0 mm
+    fillet_distance: 26.0 mm
+    shear_bolt_diameter: 24.0 mm
+    shear_bolt_hole: 26.0 mm
+    shear_bolt_gauge: 90.0 mm
+    bolt_spacing: 75.0 mm
+    first_bolt_distance: 85.0 mm
+    tension_bolt_diameter: 24.0 mm
+    tension_bolt_hole: 26.0 mm
+    tension_bolt_gauge: 130.0 mm
+    beam_tensile_strength: 450.0 MPa
+    tee_yield_strength: 345.0 MPa
+    tee_tensile_strength: 450.0 MPa
+    bolt_tensile_stress: 780.0 MPa
+    bolt_shear_stress: 580.0 MPa
+    column_flange_width: 370.0 mm
+    column_flange_thickness: 25.0 mm
+    interior_gauge: 140.0 mm
+    continuity_plate_thickness: 16.0 mm
+    column_yield_strength: 345.0 MPa
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 1775.52
+        unit: kN
+        rel_tol: 1.0e-05
+      flange_force:
+        value: 1155.46
+        unit: kN
+        rel_tol: 1.0e-05
+      use:
+        value: 0.650774
+        unit: '1'
+        rel_tol: 1.0e-05
+      hinge_distance:
+        value: 385.0
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_bolt_strength:
+        value: 2361.47
+        unit: kN
+        rel_tol: 1.0e-05
+      stem_yield_strength:
+        value: 1821.6
+        unit: kN
+        rel_tol: 1.0e-05
+      stem_net_strength:
+        value: 1775.52
+        unit: kN
+        rel_tol: 1.0e-05
+      stem_compression_strength:
+        value: 1821.6
+        unit: kN
+        rel_tol: 1.0e-05
+      tee_flange_strength:
+        value: 2168.12
+        unit: kN
+        rel_tol: 1.0e-05
+      column_flange_required:
+        value: 15.9448
+        unit: mm
+        rel_tol: 1.0e-05
+      plastic_mode:
+        value: 299.719
+        unit: kN
+        rel_tol: 1.0e-05
+      mixed_mode:
+        value: 271.015
+        unit: kN
+        rel_tol: 1.0e-05
+      bolt_mode:
+        value: 317.577
+        unit: kN
+        rel_tol: 1.0e-05
+      whitmore_width:
+        value: 436.41
+        unit: mm
+        rel_tol: 1.0e-05
+      stem_slenderness:
+        value: 8.93089
+        unit: '1'
+        rel_tol: 1.0e-05
+      lever_arm:
+        value: 36.0
+        unit: mm
+        rel_tol: 1.0e-05
+      edge_arm:
+        value: 72.0
+        unit: mm
+        rel_tol: 1.0e-05
+      column_parameter:
+        value: 14.6225
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7750-V2
+  title: Thin tee flange
+  kind: hand_calculation
+  source: The plastic mechanism of the tee flange governs; slenderness 26.4 above 25.
+  inputs:
+    face_moment: 500.0 kN*m
+    shear_bolts: 8
+    tension_bolts: 8
+    beam_depth: 460.0 mm
+    beam_flange_thickness: 14.0 mm
+    tee_width: 250.0 mm
+    stem_thickness: 12.0 mm
+    tee_flange_thickness: 18.0 mm
+    tee_flange_width: 300.0 mm
+    fillet_distance: 24.0 mm
+    shear_bolt_diameter: 22.0 mm
+    shear_bolt_hole: 24.0 mm
+    shear_bolt_gauge: 90.0 mm
+    bolt_spacing: 70.0 mm
+    first_bolt_distance: 140.0 mm
+    tension_bolt_diameter: 24.0 mm
+    tension_bolt_hole: 26.0 mm
+    tension_bolt_gauge: 150.0 mm
+    beam_tensile_strength: 450.0 MPa
+    tee_yield_strength: 345.0 MPa
+    tee_tensile_strength: 450.0 MPa
+    bolt_tensile_stress: 780.0 MPa
+    bolt_shear_stress: 580.0 MPa
+  expect:
+    warnings:
+    - gauge_too_large
+    - strength_exceeded
+    results:
+      design_strength:
+        value: 461.092
+        unit: kN
+        rel_tol: 1.0e-05
+      flange_force:
+        value: 1059.32
+        unit: kN
+        rel_tol: 1.0e-05
+      use:
+        value: 2.29742
+        unit: '1'
+        rel_tol: 1.0e-05
+      hinge_distance:
+        value: 350.0
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_bolt_strength:
+        value: 1587.43
+        unit: kN
+        rel_tol: 1.0e-05
+      stem_yield_strength:
+        value: 1035.0
+        unit: kN
+        rel_tol: 1.0e-05
+      stem_net_strength:
+        value: 962.28
+        unit: kN
+        rel_tol: 1.0e-05
+      stem_compression_strength:
+        value: 885.15
+        unit: kN
+        rel_tol: 1.0e-05
+      tee_flange_strength:
+        value: 461.092
+        unit: kN
+        rel_tol: 1.0e-05
+      plastic_mode:
+        value: 57.6366
+        unit: kN
+        rel_tol: 1.0e-05
+      mixed_mode:
+        value: 217.598
+        unit: kN
+        rel_tol: 1.0e-05
+      bolt_mode:
+        value: 317.577
+        unit: kN
+        rel_tol: 1.0e-05
+      whitmore_width:
+        value: 332.487
+        unit: mm
+        rel_tol: 1.0e-05
+      stem_slenderness:
+        value: 26.4138
+        unit: '1'
+        rel_tol: 1.0e-05
+      lever_arm:
+        value: 48.0
+        unit: mm
+        rel_tol: 1.0e-05
+      edge_arm:
+        value: 87.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7750-V3
+  title: Thick tee flange with four bolts
+  kind: hand_calculation
+  source: Bolt rupture governs; the column flange is too thin.
+  inputs:
+    face_moment: 250.0 kN*m
+    shear_bolts: 6
+    tension_bolts: 4
+    beam_depth: 360.0 mm
+    beam_flange_thickness: 10.0 mm
+    tee_width: 260.0 mm
+    stem_thickness: 12.0 mm
+    tee_flange_thickness: 40.0 mm
+    tee_flange_width: 400.0 mm
+    fillet_distance: 40.0 mm
+    shear_bolt_diameter: 20.0 mm
+    shear_bolt_hole: 22.0 mm
+    shear_bolt_gauge: 90.0 mm
+    bolt_spacing: 65.0 mm
+    first_bolt_distance: 85.0 mm
+    tension_bolt_diameter: 30.0 mm
+    tension_bolt_hole: 33.0 mm
+    tension_bolt_gauge: 180.0 mm
+    beam_tensile_strength: 450.0 MPa
+    tee_yield_strength: 345.0 MPa
+    tee_tensile_strength: 450.0 MPa
+    bolt_tensile_stress: 780.0 MPa
+    bolt_shear_stress: 580.0 MPa
+    column_flange_width: 250.0 mm
+    column_flange_thickness: 16.0 mm
+    interior_gauge: 130.0 mm
+    continuity_plate_thickness: 12.0 mm
+    column_yield_strength: 345.0 MPa
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 933.66
+        unit: kN
+        rel_tol: 1.0e-05
+      flange_force:
+        value: 672.043
+        unit: kN
+        rel_tol: 1.0e-05
+      use:
+        value: 0.719794
+        unit: '1'
+        rel_tol: 1.0e-05
+      hinge_distance:
+        value: 215.0
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_bolt_strength:
+        value: 983.947
+        unit: kN
+        rel_tol: 1.0e-05
+      stem_yield_strength:
+        value: 994.06
+        unit: kN
+        rel_tol: 1.0e-05
+      stem_net_strength:
+        value: 933.66
+        unit: kN
+        rel_tol: 1.0e-05
+      stem_compression_strength:
+        value: 994.06
+        unit: kN
+        rel_tol: 1.0e-05
+      tee_flange_strength:
+        value: 1776.22
+        unit: kN
+        rel_tol: 1.0e-05
+      column_flange_required:
+        value: 13.952
+        unit: mm
+        rel_tol: 1.0e-05
+      plastic_mode:
+        value: 602.423
+        unit: kN
+        rel_tol: 1.0e-05
+      mixed_mode:
+        value: 444.054
+        unit: kN
+        rel_tol: 1.0e-05
+      bolt_mode:
+        value: 496.215
+        unit: kN
+        rel_tol: 1.0e-05
+      whitmore_width:
+        value: 240.111
+        unit: mm
+        rel_tol: 1.0e-05
+      stem_slenderness:
+        value: 9.74279
+        unit: '1'
+        rel_tol: 1.0e-05
+      lever_arm:
+        value: 52.0
+        unit: mm
+        rel_tol: 1.0e-05
+      edge_arm:
+        value: 98.75
+        unit: mm
+        rel_tol: 1.0e-05
+      column_parameter:
+        value: 11.1078
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7750-V4
+  title: Very slender stem
+  kind: hand_calculation
+  source: 'λ = 171: elastic buckling 0.877·F_e. A stem this thin is only a test value.'
+  inputs:
+    face_moment: 120.0 kN*m
+    shear_bolts: 6
+    tension_bolts: 4
+    beam_depth: 360.0 mm
+    beam_flange_thickness: 10.0 mm
+    tee_width: 220.0 mm
+    stem_thickness: 3.0 mm
+    tee_flange_thickness: 22.0 mm
+    tee_flange_width: 240.0 mm
+    fillet_distance: 22.0 mm
+    shear_bolt_diameter: 20.0 mm
+    shear_bolt_hole: 22.0 mm
+    shear_bolt_gauge: 90.0 mm
+    bolt_spacing: 65.0 mm
+    first_bolt_distance: 220.0 mm
+    tension_bolt_diameter: 27.0 mm
+    tension_bolt_hole: 30.0 mm
+    tension_bolt_gauge: 120.0 mm
+    beam_tensile_strength: 450.0 MPa
+    tee_yield_strength: 345.0 MPa
+    tee_tensile_strength: 450.0 MPa
+    bolt_tensile_stress: 780.0 MPa
+    bolt_shear_stress: 580.0 MPa
+  expect:
+    warnings:
+    - strength_exceeded
+    results:
+      design_strength:
+        value: 34.9723
+        unit: kN
+        rel_tol: 1.0e-05
+      flange_force:
+        value: 330.579
+        unit: kN
+        rel_tol: 1.0e-05
+      use:
+        value: 9.45258
+        unit: '1'
+        rel_tol: 1.0e-05
+      hinge_distance:
+        value: 350.0
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_bolt_strength:
+        value: 388.8
+        unit: kN
+        rel_tol: 1.0e-05
+      stem_yield_strength:
+        value: 227.7
+        unit: kN
+        rel_tol: 1.0e-05
+      stem_net_strength:
+        value: 208.98
+        unit: kN
+        rel_tol: 1.0e-05
+      stem_compression_strength:
+        value: 34.9723
+        unit: kN
+        rel_tol: 1.0e-05
+      tee_flange_strength:
+        value: 912.984
+        unit: kN
+        rel_tol: 1.0e-05
+      plastic_mode:
+        value: 228.246
+        unit: kN
+        rel_tol: 1.0e-05
+      mixed_mode:
+        value: 315.326
+        unit: kN
+        rel_tol: 1.0e-05
+      bolt_mode:
+        value: 401.934
+        unit: kN
+        rel_tol: 1.0e-05
+      whitmore_width:
+        value: 240.111
+        unit: mm
+        rel_tol: 1.0e-05
+      stem_slenderness:
+        value: 171.473
+        unit: '1'
+        rel_tol: 1.0e-05
+      lever_arm:
+        value: 34.75
+        unit: mm
+        rel_tol: 1.0e-05
+      edge_arm:
+        value: 73.5
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7750-B1
+  title: Stem at a slenderness of 25
+  kind: boundary
+  source: No reduction up to 25.
+  inputs:
+    face_moment: 300.0 kN*m
+    shear_bolts: 10
+    tension_bolts: 8
+    beam_depth: 460.0 mm
+    beam_flange_thickness: 14.0 mm
+    tee_width: 330.0 mm
+    stem_thickness: 5.196152422706632 mm
+    tee_flange_thickness: 30.0 mm
+    tee_flange_width: 330.0 mm
+    fillet_distance: 26.0 mm
+    shear_bolt_diameter: 24.0 mm
+    shear_bolt_hole: 26.0 mm
+    shear_bolt_gauge: 90.0 mm
+    bolt_spacing: 75.0 mm
+    first_bolt_distance: 79.9999 mm
+    tension_bolt_diameter: 24.0 mm
+    tension_bolt_hole: 26.0 mm
+    tension_bolt_gauge: 130.0 mm
+    beam_tensile_strength: 450.0 MPa
+    tee_yield_strength: 345.0 MPa
+    tee_tensile_strength: 450.0 MPa
+    bolt_tensile_stress: 780.0 MPa
+    bolt_shear_stress: 580.0 MPa
+  expect:
+    warnings:
+    - strength_exceeded
+    results:
+      design_strength:
+        value: 576.617
+        unit: kN
+        rel_tol: 1.0e-05
+      flange_force:
+        value: 644.889
+        unit: kN
+        rel_tol: 1.0e-05
+      use:
+        value: 1.1184
+        unit: '1'
+        rel_tol: 1.0e-05
+      hinge_distance:
+        value: 380.0
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_bolt_strength:
+        value: 1346.84
+        unit: kN
+        rel_tol: 1.0e-05
+      stem_yield_strength:
+        value: 591.582
+        unit: kN
+        rel_tol: 1.0e-05
+      stem_net_strength:
+        value: 576.617
+        unit: kN
+        rel_tol: 1.0e-05
+      stem_compression_strength:
+        value: 591.582
+        unit: kN
+        rel_tol: 1.0e-05
+      tee_flange_strength:
+        value: 2127.81
+        unit: kN
+        rel_tol: 1.0e-05
+      plastic_mode:
+        value: 278.801
+        unit: kN
+        rel_tol: 1.0e-05
+      mixed_mode:
+        value: 265.976
+        unit: kN
+        rel_tol: 1.0e-05
+      bolt_mode:
+        value: 317.577
+        unit: kN
+        rel_tol: 1.0e-05
+      whitmore_width:
+        value: 436.41
+        unit: mm
+        rel_tol: 1.0e-05
+      stem_slenderness:
+        value: 24.9999
+        unit: '1'
+        rel_tol: 1.0e-05
+      lever_arm:
+        value: 38.701
+        unit: mm
+        rel_tol: 1.0e-05
+      edge_arm:
+        value: 75.3762
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7750-R1
+  title: Odd number of shear bolts
+  kind: reject
+  source: Bolts sit in pairs.
+  inputs:
+    face_moment: 550.0 kN*m
+    shear_bolts: 9
+    tension_bolts: 8
+    beam_depth: 460.0 mm
+    beam_flange_thickness: 14.0 mm
+    tee_width: 330.0 mm
+    stem_thickness: 16.0 mm
+    tee_flange_thickness: 30.0 mm
+    tee_flange_width: 330.0 mm
+    fillet_distance: 26.0 mm
+    shear_bolt_diameter: 24.0 mm
+    shear_bolt_hole: 26.0 mm
+    shear_bolt_gauge: 90.0 mm
+    bolt_spacing: 75.0 mm
+    first_bolt_distance: 85.0 mm
+    tension_bolt_diameter: 24.0 mm
+    tension_bolt_hole: 26.0 mm
+    tension_bolt_gauge: 130.0 mm
+    beam_tensile_strength: 450.0 MPa
+    tee_yield_strength: 345.0 MPa
+    tee_tensile_strength: 450.0 MPa
+    bolt_tensile_stress: 780.0 MPa
+    bolt_shear_stress: 580.0 MPa
+    column_flange_width: 370.0 mm
+    column_flange_thickness: 25.0 mm
+    interior_gauge: 140.0 mm
+    continuity_plate_thickness: 16.0 mm
+    column_yield_strength: 345.0 MPa
+  expect_error: invalid_value
+- id: G-7750-R2
+  title: Column data incomplete
+  kind: reject
+  source: Four of five inputs.
+  inputs:
+    face_moment: 550.0 kN*m
+    shear_bolts: 10
+    tension_bolts: 8
+    beam_depth: 460.0 mm
+    beam_flange_thickness: 14.0 mm
+    tee_width: 330.0 mm
+    stem_thickness: 16.0 mm
+    tee_flange_thickness: 30.0 mm
+    tee_flange_width: 330.0 mm
+    fillet_distance: 26.0 mm
+    shear_bolt_diameter: 24.0 mm
+    shear_bolt_hole: 26.0 mm
+    shear_bolt_gauge: 90.0 mm
+    bolt_spacing: 75.0 mm
+    first_bolt_distance: 85.0 mm
+    tension_bolt_diameter: 24.0 mm
+    tension_bolt_hole: 26.0 mm
+    tension_bolt_gauge: 130.0 mm
+    beam_tensile_strength: 450.0 MPa
+    tee_yield_strength: 345.0 MPa
+    tee_tensile_strength: 450.0 MPa
+    bolt_tensile_stress: 780.0 MPa
+    bolt_shear_stress: 580.0 MPa
+    column_flange_width: 370.0 mm
+    column_flange_thickness: 25.0 mm
+    continuity_plate_thickness: 16.0 mm
+    column_yield_strength: 345.0 MPa
+  expect_error: missing_input
+- id: G-7750-R3
+  title: Tension bolts in the fillet
+  kind: reject
+  source: Gauge too small.
+  inputs:
+    face_moment: 550.0 kN*m
+    shear_bolts: 10
+    tension_bolts: 8
+    beam_depth: 460.0 mm
+    beam_flange_thickness: 14.0 mm
+    tee_width: 330.0 mm
+    stem_thickness: 16.0 mm
+    tee_flange_thickness: 30.0 mm
+    tee_flange_width: 330.0 mm
+    fillet_distance: 26.0 mm
+    shear_bolt_diameter: 24.0 mm
+    shear_bolt_hole: 26.0 mm
+    shear_bolt_gauge: 90.0 mm
+    bolt_spacing: 75.0 mm
+    first_bolt_distance: 85.0 mm
+    tension_bolt_diameter: 24.0 mm
+    tension_bolt_hole: 26.0 mm
+    tension_bolt_gauge: 50 mm
+    beam_tensile_strength: 450.0 MPa
+    tee_yield_strength: 345.0 MPa
+    tee_tensile_strength: 450.0 MPa
+    bolt_tensile_stress: 780.0 MPa
+    bolt_shear_stress: 580.0 MPa
+    column_flange_width: 370.0 mm
+    column_flange_thickness: 25.0 mm
+    interior_gauge: 140.0 mm
+    continuity_plate_thickness: 16.0 mm
+    column_yield_strength: 345.0 MPa
+  expect_error: invalid_value
+- id: G-7750-R4
+  title: First bolts inside the tee flange
+  kind: reject
+  source: S_1 below t_ft.
+  inputs:
+    face_moment: 550.0 kN*m
+    shear_bolts: 10
+    tension_bolts: 8
+    beam_depth: 460.0 mm
+    beam_flange_thickness: 14.0 mm
+    tee_width: 330.0 mm
+    stem_thickness: 16.0 mm
+    tee_flange_thickness: 30.0 mm
+    tee_flange_width: 330.0 mm
+    fillet_distance: 26.0 mm
+    shear_bolt_diameter: 24.0 mm
+    shear_bolt_hole: 26.0 mm
+    shear_bolt_gauge: 90.0 mm
+    bolt_spacing: 75.0 mm
+    first_bolt_distance: 25 mm
+    tension_bolt_diameter: 24.0 mm
+    tension_bolt_hole: 26.0 mm
+    tension_bolt_gauge: 130.0 mm
+    beam_tensile_strength: 450.0 MPa
+    tee_yield_strength: 345.0 MPa
+    tee_tensile_strength: 450.0 MPa
+    bolt_tensile_stress: 780.0 MPa
+    bolt_shear_stress: 580.0 MPa
+    column_flange_width: 370.0 mm
+    column_flange_thickness: 25.0 mm
+    interior_gauge: 140.0 mm
+    continuity_plate_thickness: 16.0 mm
+    column_yield_strength: 345.0 MPa
+  expect_error: invalid_value
