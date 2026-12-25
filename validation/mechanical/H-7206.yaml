@@ -1,0 +1,163 @@
+calculation: mechanical/H-7206
+cases:
+- id: H-7206-V1
+  title: Clear double glazing in winter
+  kind: published
+  source: 'Figure 5 of the source, program WINDOW 3.1, with the winter condition of the time (−17.8 and 21.1 °C, 6.7 m/s):
+    2.80 W/(m²·K), inner face 7.4 °C, 41.0 % relative humidity.'
+  inputs:
+    panes: &id001
+    - thickness: 2.5 mm
+      gap: 12.7 mm
+    - thickness: 2.5 mm
+  expect:
+    no_warnings: true
+    results:
+      transmittance:
+        value: 2.8
+        unit: W/(m**2*K)
+        rel_tol: 0.005
+      inner_face:
+        value: 7.4
+        unit: degC
+        rel_tol: 0.01
+      fog_humidity:
+        value: 0.41
+        unit: '1'
+        rel_tol: 0.005
+- id: H-7206-V2
+  title: Three panes, argon and one coating
+  kind: cross_check
+  source: The balance of the six faces solved as one system of equations.
+  inputs:
+    panes:
+    - thickness: 6 mm
+      gap: 12 mm
+      inner_emissivity: 0.05
+    - thickness: 6 mm
+      gap: 12 mm
+    - thickness: 6 mm
+    gas: argon
+    indoor_temperature: 20 degC
+    outdoor_temperature: -10 degC
+    wind: 4 m/s
+  expect:
+    no_warnings: true
+    results:
+      transmittance:
+        value: 0.998243794
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: 29.9473138
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      outer_face:
+        value: -8.64905182
+        unit: degC
+        rel_tol: 1.0e-06
+      inner_face:
+        value: 15.8547571
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-7206-V3
+  title: Two panes with air
+  kind: cross_check
+  source: The same with properties of air from CoolProp.
+  inputs:
+    panes:
+    - thickness: 4 mm
+      gap: 16 mm
+    - thickness: 4 mm
+    indoor_temperature: 20 degC
+    outdoor_temperature: 0 degC
+    wind: 5 m/s
+  expect:
+    no_warnings: true
+    results:
+      transmittance:
+        value: 2.69109819
+        unit: W/(m**2*K)
+        rel_tol: 0.01
+      inner_face:
+        value: 12.8445137
+        unit: degC
+        rel_tol: 0.01
+- id: H-7206-V4
+  title: Single pane with given convection
+  kind: hand_calculation
+  source: 'With the same temperature drop per film the rest is the glass: R_g = 6 mm/0.9.'
+  inputs:
+    panes:
+    - thickness: 6 mm
+    outside_convection: 20 W/(m**2*K)
+    inside_convection: 3 W/(m**2*K)
+  expect:
+    no_warnings: true
+    results:
+      glass_resistance:
+        value: 0.00666666667
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+- id: H-7206-B1
+  title: Narrow gap and coatings on both sides
+  kind: boundary
+  source: 'Nearly still gas and little radiation: h = k/s + σ·4·T³/(2/0.02 − 1).'
+  inputs:
+    panes:
+    - thickness: 4 mm
+      gap: 4 mm
+      inner_emissivity: 0.02
+    - thickness: 4 mm
+      outer_emissivity: 0.02
+    indoor_temperature: 12 degC
+    outdoor_temperature: 8 degC
+  expect:
+    results:
+      gap_coefficient:
+        value: 6.26700993
+        unit: W/(m**2*K)
+        rel_tol: 0.003
+      gap_nusselt:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-7206-P1
+  title: Wide gap with a large difference
+  kind: cross_check
+  source: Warning for the Rayleigh number; balance of the four faces solved as one system.
+  inputs:
+    panes:
+    - thickness: 4 mm
+      gap: 100 mm
+    - thickness: 4 mm
+    gas: argon
+    indoor_temperature: 20 degC
+    outdoor_temperature: -20 degC
+    wind: 4 m/s
+  expect:
+    warnings:
+    - rayleigh_range
+    results:
+      transmittance:
+        value: 2.70907395
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+- id: H-7206-R1
+  title: Gap left out
+  kind: reject
+  source: Two panes need one gap.
+  inputs:
+    panes:
+    - thickness: 4 mm
+    - thickness: 4 mm
+  expect_error: missing_input
+- id: H-7206-R2
+  title: Same temperatures
+  kind: reject
+  source: No heat flows.
+  inputs:
+    panes: *id001
+    indoor_temperature: 10 degC
+    outdoor_temperature: 10 degC
+  expect_error: out_of_scope

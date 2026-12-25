@@ -80,8 +80,8 @@ Numbers from the catalog on 2026-12-23. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **4,905** in total: 4,256 open source, 649 closed source in the hosted service |
-| **Verification cases** | **29,804**: 2,076 from published literature, 11,711 hand calculations, 2,019 cross-checks, 6,234 boundary and 7,764 reject cases |
+| **Calculations** | **4,966** in total: 4,292 open source, 674 closed source in the hosted service |
+| **Verification cases** | **30,087**: 2,102 from published literature, 11,806 hand calculations, 2,056 cross-checks, 6,282 boundary and 7,841 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 21 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -634,27 +634,29 @@ diffusion out of particles, percolation, supercritical extraction and solubility
 </details>
 
 <details>
-<summary><b>🔥 Heat transfer and insulation</b> · 176 open, more being added</summary>
+<summary><b>🔥 Heat transfer and insulation</b> · 199 open, 13 hosted, more being added</summary>
 
 <br>
 
-| Group | Open |
-| --- | ---: |
-| [Heat conduction](https://calcbasis.com/calculations/mechanical/heat-conduction/) | 22 |
-| [Fins](https://calcbasis.com/calculations/mechanical/fins/) | 7 |
-| [Transient heating and cooling](https://calcbasis.com/calculations/mechanical/transient-heating/) | 19 |
-| [Freezing, melting and heat storage](https://calcbasis.com/calculations/mechanical/freezing-heat-storage/) | 15 |
-| [Thermal radiation](https://calcbasis.com/calculations/mechanical/thermal-radiation/) | 21 |
-| [Convection](https://calcbasis.com/calculations/mechanical/convection/) | 18 |
-| [Insulation of equipment](https://calcbasis.com/calculations/mechanical/equipment-insulation/) | 14 |
-| [Furnaces and linings](https://calcbasis.com/calculations/mechanical/furnaces/) | 15 |
-| [Cryogenic insulation](https://calcbasis.com/calculations/mechanical/cryogenic-insulation/) | 8 |
-| [Electronics cooling](https://calcbasis.com/calculations/mechanical/electronics-cooling/) | 8 |
-| [Heat pipes](https://calcbasis.com/calculations/mechanical/heat-pipes/) | 4 |
-| [Temperature measurement](https://calcbasis.com/calculations/mechanical/temperature-measurement/) | 5 |
-| [Windows and shading (GB)](https://calcbasis.com/calculations/mechanical/windows-shading-gb/) | 4 |
-| [Heating loads, networks and ground loops](https://calcbasis.com/calculations/mechanical/heating-supply/) | 4 |
-| [Building envelope (GB 50176)](https://calcbasis.com/calculations/mechanical/building-thermal-gb/) | 12 |
+| Group | Open | Hosted |
+| --- | ---: | ---: |
+| [Heat conduction](https://calcbasis.com/calculations/mechanical/heat-conduction/) | 22 | 1 |
+| [Fins](https://calcbasis.com/calculations/mechanical/fins/) | 7 | – |
+| [Transient heating and cooling](https://calcbasis.com/calculations/mechanical/transient-heating/) | 19 | 1 |
+| [Freezing, melting and heat storage](https://calcbasis.com/calculations/mechanical/freezing-heat-storage/) | 18 | – |
+| [Thermal radiation](https://calcbasis.com/calculations/mechanical/thermal-radiation/) | 23 | 2 |
+| [Convection](https://calcbasis.com/calculations/mechanical/convection/) | 26 | – |
+| [Insulation of equipment](https://calcbasis.com/calculations/mechanical/equipment-insulation/) | 15 | – |
+| [Furnaces and linings](https://calcbasis.com/calculations/mechanical/furnaces/) | 15 | 2 |
+| [Cryogenic insulation](https://calcbasis.com/calculations/mechanical/cryogenic-insulation/) | 9 | 1 |
+| [Electronics cooling](https://calcbasis.com/calculations/mechanical/electronics-cooling/) | 8 | – |
+| [Heat pipes](https://calcbasis.com/calculations/mechanical/heat-pipes/) | 4 | 1 |
+| [Temperature measurement](https://calcbasis.com/calculations/mechanical/temperature-measurement/) | 5 | – |
+| [Windows and shading (GB)](https://calcbasis.com/calculations/mechanical/windows-shading-gb/) | 5 | – |
+| [Heating loads, networks and ground loops](https://calcbasis.com/calculations/mechanical/heating-supply/) | 7 | 1 |
+| [Building envelope (GB 50176)](https://calcbasis.com/calculations/mechanical/building-thermal-gb/) | 12 | 4 |
+| [Building insulation (IS 3792)](https://calcbasis.com/calculations/mechanical/building-thermal-india/) | 2 | – |
+| [Windows and walls: general methods](https://calcbasis.com/calculations/mechanical/building-thermal/) | 2 | – |
 
 Conduction: plane walls, cylinders and spheres of several layers with films and contacts, conductivity that changes
 with temperature, bounds for walls with parallel paths, tapered supports, fasteners through insulation, and the
@@ -668,32 +670,43 @@ surroundings, plates, cylinders, spheres and short bodies, thick walls and tubes
 heat source, time to a wanted temperature, heat exchanged, thick bodies, contact, temperature waves and ground
 temperature, moving heat sources, a heat flux that changes in steps, quenching with a cooling curve, thermal response
 tests of boreholes. Freezing and melting of flat and round layers, freezing time of food, ice on water, frost depth in
-uniform ground and under pavements, freezing index, freeze protection of tanks, open water surfaces, heat stores,
-stratified hot water tanks, phase change materials and their properties. Radiation: black body bands, view factors,
-enclosures of grey surfaces, reradiating walls, shields, mirror-like surfaces, emissivity by wavelength band, flat
-plate solar collectors, combined coefficient, sunlit surfaces, sun on tilted surfaces and the clear sky, concentric
-cylinders, small surfaces, tube rows, cavities, water vapour and carbon dioxide in furnaces. Convection: plates,
-cylinders and hot wires, laminar and turbulent tubes, rough tubes, rectangular channels, annuli, single air jets and
-arrays of jets, liquid metals, air ducts, inclined plates, spheres and other bodies in still fluids, closed cabinets,
-properties of air, water and steam, condensation on cold surfaces. Insulation of equipment: vessels with heads and
-supports, flat walls, support rings and pins, the Indian code IS 14164, quantities, payback of bare parts and added
-layers, cooling out of service, moisture and vapour barriers, equipment that runs hot and cold, cold supports, and
-safe touch temperatures. Furnaces: walls and kiln shells of several layers, lining thickness, anchors, stored heat,
-dew point of the shell, openings, air leaks, cooled parts, flue gas loss, heat balance, preheated air, heating time of
-billets, heating elements. Cryogenics: multilayer insulation, residual gas in a vacuum, properties of solids down to 4
-K, supports and necks, boil-off and hold time, cooldown of lines. Electronics: heat sinks in still air and with a fan,
-junction temperature, cold plates, cabinets, thermoelectric coolers, film heaters. Heat pipes: capillary, sonic,
-entrainment and boiling limits, wicks, temperature drop. Temperature sensors: conduction, radiation and recovery
-errors, time constant. Windows to GB 50176: K, condensation, solar gain, overhangs and fins. Heating: load of halls,
-loss of district heating networks, pipes in shallow trenches, horizontal ground loops. Buildings to GB 50176-2016:
-resistance and heat transfer coefficient, mixed walls, thermal bridges, thermal inertia, sol-air temperature, least
-resistance of walls, roofs, floors and basement walls, surface condensation, vapour pressure and condensation inside
-the wall.
+uniform ground and under pavements, freezing index, freeze protection of tanks and of pipes by circulation or by a
+board above them, thawed ground around pipes in permafrost, several pipes in one duct, open water surfaces, heat
+stores, stratified hot water tanks, phase change materials and their properties. Radiation: black body bands, view
+factors, enclosures of grey surfaces, reradiating walls, shields, mirror-like surfaces, emissivity by wavelength band,
+flat plate solar collectors, combined coefficient, sunlit surfaces, sun on tilted surfaces and the clear sky,
+concentric cylinders, small surfaces, tube rows, cavities, water vapour and carbon dioxide in furnaces. Convection:
+plates, cylinders and hot wires, laminar and turbulent tubes, rough tubes, rectangular channels, annuli, single air
+jets and arrays of jets, liquid metals, air ducts, inclined plates, spheres and other bodies in still fluids, spheres
+in a stream, tilted gas layers, walls in light wind, the gas gap between a pipe and its casing, beds of particles, the
+recovery temperature in fast gas, gas mixtures, closed cabinets, properties of air, water and steam, condensation on
+cold surfaces. Insulation of equipment: vessels with heads and supports, flat walls, support rings and pins, the
+Indian code IS 14164, quantities, payback of bare parts and added layers, cooling out of service, moisture and vapour
+barriers, equipment that runs hot and cold, cold supports, and safe touch temperatures. Furnaces: walls and kiln
+shells of several layers, lining thickness, anchors, stored heat, dew point of the shell, openings, air leaks, cooled
+parts, flue gas loss, heat balance, preheated air, heating time of billets, heating elements. Cryogenics: multilayer
+insulation, residual gas in a vacuum, properties of solids down to 4 K, supports and necks, boil-off and hold time,
+cooldown of lines. Electronics: heat sinks in still air and with a fan, junction temperature, cold plates, cabinets,
+thermoelectric coolers, film heaters. Heat pipes: capillary, sonic, entrainment and boiling limits, wicks, temperature
+drop. Temperature sensors: conduction, radiation and recovery errors, time constant. Windows to GB 50176: K,
+condensation, solar gain, overhangs, fins and louvres. Buildings in India to IS 3792: transmittance, time constant,
+performance index. Panes with gas and coatings, and walls under the daily swing of the temperature. Position of the
+sun, heat from pool fires, frost on cold plates, thermal conductivity of soil, boreholes with U-tubes and powders
+under vacuum. Heating: load of halls, loss of district heating networks, pipes in shallow trenches, horizontal ground
+loops. Buildings to GB 50176-2016: resistance and heat transfer coefficient, mixed walls, thermal bridges, thermal
+inertia, sol-air temperature, least resistance of walls, roofs, floors and basement walls, surface condensation,
+vapour pressure and condensation inside the wall.
+
+Hosted: heat flow through a thermal bridge section of any rectangles, unsteady conduction through layers, view factors
+of polygons in any position and with screens in between, the fired chamber as one well stirred gas, linings of
+intermittent furnaces, foam with multilayer insulation of variable density, heat pipes with control gas, and to GB
+50176 the tables of materials and air layers, planted roofs, and the highest inner surface temperature in summer; the
+length of a field of boreholes for a ground source heat pump.
 
 </details>
 
 <details>
-<summary><b>🌀 Pumps, fans and compressors</b> · 190 open, 16 hosted, more being added</summary>
+<summary><b>🌀 Pumps, fans and compressors</b> · 190 open, 19 hosted</summary>
 
 <br>
 
@@ -704,7 +717,7 @@ the wall.
 | [Positive displacement and metering pumps](https://calcbasis.com/calculations/mechanical/displacement-pumps/) | 18 | 1 |
 | [Pump stations](https://calcbasis.com/calculations/mechanical/pump-stations/) | 17 | 1 |
 | [Fans, ducts, hoods and stacks](https://calcbasis.com/calculations/mechanical/fans-ducts/) | 23 | 3 |
-| [Gas compression](https://calcbasis.com/calculations/mechanical/gas-compression/) | 25 | 3 |
+| [Gas compression](https://calcbasis.com/calculations/mechanical/gas-compression/) | 25 | 6 |
 | [Reciprocating and rotary compressors, blowers](https://calcbasis.com/calculations/mechanical/displacement-compressors/) | 19 | 3 |
 | [Vacuum systems](https://calcbasis.com/calculations/mechanical/vacuum-systems/) | 10 | 1 |
 | [Expanders, drives, upkeep, cooling and noise](https://calcbasis.com/calculations/mechanical/expanders-drives-noise/) | 21 | 2 |
@@ -747,7 +760,8 @@ Hosted: efficiency grades of fans, blowers, air compressors and motors to the Ch
 GB 19153 and GB 18613, pump efficiency to GB/T 13007, the best number of parallel pumps, balancing of duct branches,
 multistage piston compressors at their design point and away from it, losses of centrifugal compressors, steam ejector
 sets with condensers, deep well jet pumps, several pump stations on one pipe network, the first layout of multistage
-axial compressors, the matching of a compressor with its turbine, and the losses of radial inflow turbines.
+axial compressors, the matching of a compressor with its turbine, the losses of radial inflow turbines, real gas
+compression from test data or in small steps with an equation of state, and the recycle valve time that prevents surge.
 
 </details>
 
@@ -883,7 +897,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 4,256 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 4,292 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

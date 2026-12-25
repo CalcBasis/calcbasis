@@ -48,6 +48,9 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
+  | 'pipes-in-box' | 'thaw-zone' | 'board-above-pipe' | 'loop-against-frost'
+  | 'tilted-gap' | 'wall-in-wind' | 'pool-fire' | 'sun-path' | 'frost-layer' | 'borehole-tubes' | 'soil-grains' | 'glazing-panes' | 'powder-vacuum'
+  | 'sphere-in-flow' | 'recovery-skin' | 'annulus-gap' | 'bed-gas-solid' | 'bed-grains' | 'gas-blend' | 'louvre-rays' | 'wall-damping' | 'index-scale'
   | 'two-arcs' | 'radiating-fin' | 'gas-heated-wall' | 'uneven-slab' | 'melting-curve' | 'free-bodies' | 'mirror-surfaces' | 'band-emissivity' | 'plate-collector' | 'shallow-trench' | 'patch-heater'
   | 'buried-body' | 'two-cylinders' | 'rectangle-field' | 'flux-steps' | 'stratified-tank' | 'annulus-heated' | 'round-jet' | 'jet-array' | 'heat-network' | 'ground-loop-pipes' | 'hall-heat-load' | 'quench-cooling' | 'induction-bar' | 'soft-vacuum'
   | 'heat-pipe-run' | 'heat-pipe-tilt' | 'wick-kinds' | 'well-in-pipe' | 'probe-in-duct' | 'probe-fast-gas' | 'sensor-step-ramp' | 'surface-sensor' | 'wall-waves' | 'walls-by-sun' | 'window-front' | 'window-section' | 'overhang-fins'
@@ -7593,6 +7596,121 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'patch-heater', title: 'Trace, supply and duty',
     labels: { A: 'A', Pn: 'P_n', V: 'V_1', I: 'I', R: 'R', w: 'w', d: 'd_1', P: 'P_1' },
     caption: 'The guidance for the watt density depends on how the heater is mounted.',
+  },
+  'mechanical/H-3004': {
+    figure: 'sphere-in-flow', title: 'A ball in a stream',
+    labels: { v: 'v', tf: 't_f', tw: 't_w', D: 'D', h: 'h', Q: 'Q' },
+    caption: 'A small ball has a higher coefficient than a large one in the same stream.',
+  },
+  'mechanical/H-3006': {
+    figure: 'recovery-skin', title: 'Warmed by its own speed',
+    labels: { v: 'v', tf: 't_f', tr: 't_r', t0: 't_0', tw: 't_w', q: 'q' },
+    caption: 'Heat flows into the wall as long as it is colder than the recovery temperature.',
+  },
+  'mechanical/H-3205': {
+    figure: 'annulus-gap', title: 'Gas that turns in the gap',
+    labels: { Di: 'D_i', Do: 'D_o', ti: 't_i', to: 't_o', tm: 't_m', Qg: 'Q_g', Qr: 'Q_r' },
+    caption: 'In a narrow gap the gas stands still and only conducts.',
+  },
+  'mechanical/H-3304': {
+    figure: 'bed-gas-solid', title: 'Gas on its way through the bed',
+    labels: { v0: 'v_0', t1: 't_1', t2: 't_2', ts: 't_s', L1: 'L_1', L: 'L', dp: 'd_p', eps: 'ε' },
+    caption: 'Small grains have much surface, so the transfer length is short.',
+  },
+  'mechanical/H-3305': {
+    figure: 'bed-grains', title: 'From grain to grain',
+    labels: { hw: 'h_w', ke: 'k_e', tb: 't_b', dp: 'd_p', kp: 'k_p', kg: 'k_g', hr: 'f_r', eps: 'ε' },
+    caption: 'Radiation joins in when the bed is hot and the grains are large.',
+  },
+  'mechanical/H-3403': {
+    figure: 'gas-blend', title: 'More than an average',
+    labels: { mu1: 'μ_i', mu2: 'μ_i', mum: 'μ_m', mux: 'μ_x', p: 'p', T: 't', M: 'M_m', x: 'x_i' },
+    caption: 'The larger the difference in molar mass, the further the curve leaves the line.',
+  },
+  'mechanical/H-7205': {
+    figure: 'louvre-rays', title: 'Rays between the slats',
+    labels: { s: 's', w: 'w', phi: 'φ', psi: 'ψ', ID: 'I_D', tau: 'τ_Dd', rho: 'ρ_D', rf: 'ρ_f', rb: 'ρ_b' },
+    caption: 'Dark slats cut the light that is thrown on, but they get hot.',
+  },
+  'mechanical/H-7401': {
+    figure: 'wall-damping', title: 'A wall that evens out the day',
+    labels: { dTo: 'Δ T_o', dTi: 'Δ T_i', L: 'L_i', R: 'k_i', fo: 'f_o', fi: 'f_i', T: 'T', U: 'U' },
+    caption: 'The time constant grows with the mass on the inner side of the insulation.',
+  },
+  'mechanical/H-7402': {
+    figure: 'index-scale', title: 'The scale of the index',
+    labels: { tpi: 'TPI', tpic: 'TPI_c', tpim: 'TPI_m', C: 'C', tc: 't_c' },
+    caption: 'Each 12.5 points stand for 1 K more at the inside surface.',
+  },
+  'mechanical/H-3204': {
+    figure: 'tilted-gap', title: 'Gas between two tilted plates',
+    labels: { phi: 'φ', s: 's', t1: 't_1', t2: 't_2', q: 'q', hr: 'h_r' },
+    caption: 'With the warm plate above, the gas comes to rest and the layer insulates better.',
+  },
+  'mechanical/H-3207': {
+    figure: 'wall-in-wind', title: 'Wind along a warm wall',
+    labels: { v: 'v', tf: 't_f', ts: 't_s', hf: 'h_f', hn: 'h_n', L: 'L', H: 'H' },
+    caption: 'On a high warm wall natural convection stays strong even in some wind.',
+  },
+  'mechanical/H-4206': {
+    figure: 'pool-fire', title: 'Fire in a dike',
+    labels: { D: 'D_e', S: 'S', Hf: 'H_f', E: 'E', q: 'q', x: 'x', F: 'F' },
+    caption: 'A wall hides the bright lower part of the flame.',
+  },
+  'mechanical/H-4301': {
+    figure: 'sun-path', title: 'The sun over the horizon',
+    labels: { el: 'α_s', az: 'a_s', H: 'H', L: 'L', noon: 'τ_n', rise: 'τ_r', set: 'τ_u' },
+    caption: 'At solar noon the sun stands highest and the shadow is shortest.',
+  },
+  'mechanical/H-5204': {
+    figure: 'frost-layer', title: 'Frost on a cold plate',
+    labels: { v: 'v', tf: 't_f', RH: 'RH', ts: 't_s', tw: 't_w', x: 'x', L: 'L', kf: 'k_f', h: 'h', q: 'q' },
+    caption: 'The surface warms up as the frost grows, which slows the growth.',
+  },
+  'mechanical/H-6201': {
+    figure: 'borehole-tubes', title: 'Pipes in a borehole',
+    labels: { Db: 'D_b', do: 'd_o', cs: 'c_s', kb: 'k_b', ks: 'k_s', H: 'H', V: 'V', Rb: 'R_b' },
+    caption: 'Legs close to the wall of the borehole and far from each other work best.',
+  },
+  'mechanical/H-6205': {
+    figure: 'soil-grains', title: 'Water between the grains',
+    labels: { kd: 'k_d', kf: 'k_f', k: 'k', Sr: 'S_r', rd: 'ρ_d', n: 'n' },
+    caption: 'Quartz grains conduct several times better than other minerals.',
+  },
+  'mechanical/H-7206': {
+    figure: 'glazing-panes', title: 'Heat through a double pane',
+    labels: { te: 't_e', ti: 't_i', tso: 't_so', ts: 't_s', he: 'h_e', hi: 'h_i', v: 'v', q: 'q', d: 'd_i', s: 's_i', Nu: 'Nu', eps: 'ε_o' },
+    caption: 'The inner face decides whether the room feels cold and whether the pane fogs.',
+  },
+  'mechanical/H-7405': {
+    figure: 'wall-damping', title: 'A daily wave through the wall',
+    labels: { L: 'd_i', R: 'k_i', dTo: 'A_e', dTi: 'q_1', fo: 'R_se', fi: 'R_si', T: 'φ_12', U: 'Y_12' },
+    caption: 'The peak arrives inside hours later and much smaller.',
+  },
+  'mechanical/H-9004': {
+    figure: 'powder-vacuum', title: 'Powder in a double wall',
+    labels: { tc: 't_c', tw: 't_w', d: 'd', q: 'q', kv: 'k_v', ka: 'k_a', p: 'p', pg: 'p_g', km: 'k_m' },
+    caption: 'Below the good vacuum more pumping brings hardly anything.',
+  },
+  'mechanical/H-6102': {
+    figure: 'pipes-in-box', title: 'Pipes in one box',
+    labels: { to: 't_o', tb: 't_b', ti: 't_i', b: 'b', h: 'h', sw: 's_w', q: 'q', qp: 'q_p' },
+    caption: 'The heating pipes keep the water pipe warm, as long as they are on.',
+  },
+  'mechanical/H-6103': {
+    figure: 'thaw-zone', title: 'Thawed zone around a pipe',
+    labels: { tg: 't_g', tp: 't_p', H: 'H', r0: 'r_0', z0: 'z_0', x0: 'x_0', s: 's', kt: 'k_t', kf: 'k_f', q: 'q' },
+    caption: 'With a cold pipe in thawed ground the same circle is frozen instead.',
+  },
+  'mechanical/H-6104': {
+    figure: 'board-above-pipe', title: 'A board above the pipe',
+    labels: { Is: 'I_s', zp: 'z_p', zb: 'z_b', s: 's', B: 'B', u: 'u', X0: 'X_0', X: 'X', d: 'd' },
+    caption: 'The board spares the depth of digging, but it needs width.',
+  },
+  'mechanical/H-6105': {
+    figure: 'loop-against-frost', title: 'Water kept moving',
+    labels: { t1: 't_1', t2: 't_2', ta: 't_a', m: 'm_n', Q: 'Q', L: 'L' },
+    caption: 'When the pump stops, the coldest water at the end freezes first.',
   },
   'mechanical/H-7001': {
     figure: 'layered-wall', title: 'Resistances in a row',

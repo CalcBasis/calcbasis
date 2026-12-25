@@ -1,0 +1,515 @@
+calculation: mechanical/G-7784
+cases:
+- id: G-7784-V1
+  title: Wall 900 mm with close ties
+  kind: hand_calculation
+  source: T_n = 345·24 = 8280 kN/m; V_conc = 0.166·√35·876 = 860.3, V_s = 876/400·170/0.4 = 930.8 kN/m.
+  inputs:
+    faceplate_steel: carbon_or_duplex
+    wall_thickness: 900.0 mm
+    faceplate_thickness: 12.0 mm
+    yield_strength: 345.0 MPa
+    concrete_strength: 35.0 MPa
+    net_area_ratio: 1.0
+    tie_type: yielding
+    design_method: LRFD
+    tensile_strength: 450.0 MPa
+    concrete_density: 2320.0 kg/m^3
+    effective_length: 6.0 m
+    tie_strength: 170.0 kN
+    tie_spacing_along: 400.0 mm
+    tie_spacing_across: 400.0 mm
+  expect:
+    no_warnings: true
+    results:
+      tension_strength:
+        value: 7452.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      compression_strength:
+        value: 25055.4
+        unit: kN/m
+        rel_tol: 1.0e-05
+      bending_strength:
+        value: 3353.4
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      inplane_shear_strength:
+        value: 7452.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      cross_shear_strength:
+        value: 1611.94
+        unit: kN/m
+        rel_tol: 1.0e-05
+      tension_nominal:
+        value: 8280.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      compression_nominal:
+        value: 33407.2
+        unit: kN/m
+        rel_tol: 1.0e-05
+      squash_load:
+        value: 34341.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      bending_nominal:
+        value: 3726.0
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      inplane_shear_nominal:
+        value: 8280.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      cross_shear_nominal:
+        value: 1791.04
+        unit: kN/m
+        rel_tol: 1.0e-05
+      concrete_shear:
+        value: 860.293
+        unit: kN/m
+        rel_tol: 1.0e-05
+      tie_shear:
+        value: 930.75
+        unit: kN/m
+        rel_tol: 1.0e-05
+      euler_load:
+        value: 521368.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+- id: G-7784-V2
+  title: Austenitic wall, nonyielding ties, ASD
+  kind: hand_calculation
+  source: ξ = 0.5; the wall is slender.
+  inputs:
+    faceplate_steel: austenitic
+    wall_thickness: 400.0 mm
+    faceplate_thickness: 20.0 mm
+    yield_strength: 450.0 MPa
+    concrete_strength: 45.0 MPa
+    net_area_ratio: 0.95
+    tie_type: nonyielding
+    design_method: ASD
+    tensile_strength: 620.0 MPa
+    concrete_density: 2400.0 kg/m^3
+    effective_length: 12.0 m
+    tie_strength: 300.0 kN
+    tie_spacing_along: 200.0 mm
+    tie_spacing_across: 200.0 mm
+  expect:
+    no_warnings: true
+    results:
+      tension_strength:
+        value: 10778.4
+        unit: kN/m
+        rel_tol: 1.0e-05
+      compression_strength:
+        value: 9113.68
+        unit: kN/m
+        rel_tol: 1.0e-05
+      bending_strength:
+        value: 2155.69
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      inplane_shear_strength:
+        value: 9031.45
+        unit: kN/m
+        rel_tol: 1.0e-05
+      cross_shear_strength:
+        value: 875.441
+        unit: kN/m
+        rel_tol: 1.0e-05
+      tension_nominal:
+        value: 18000.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      compression_nominal:
+        value: 18227.4
+        unit: kN/m
+        rel_tol: 1.0e-05
+      squash_load:
+        value: 30870.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      bending_nominal:
+        value: 3600.0
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      inplane_shear_nominal:
+        value: 15082.5
+        unit: kN/m
+        rel_tol: 1.0e-05
+      cross_shear_nominal:
+        value: 1750.88
+        unit: kN/m
+        rel_tol: 1.0e-05
+      concrete_shear:
+        value: 400.882
+        unit: kN/m
+        rel_tol: 1.0e-05
+      tie_shear:
+        value: 1350.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      euler_load:
+        value: 24523.8
+        unit: kN/m
+        rel_tol: 1.0e-05
+- id: G-7784-V3
+  title: Ties far apart, the concrete governs
+  kind: hand_calculation
+  source: 170/0.8 = 212.5 kN/m is below 860 kN/m; φ = 0.75.
+  inputs:
+    faceplate_steel: carbon_or_duplex
+    wall_thickness: 900.0 mm
+    faceplate_thickness: 12.0 mm
+    yield_strength: 345.0 MPa
+    concrete_strength: 35.0 MPa
+    net_area_ratio: 1.0
+    tie_type: yielding
+    design_method: LRFD
+    tensile_strength: 450.0 MPa
+    concrete_density: 2320.0 kg/m^3
+    effective_length: 6.0 m
+    tie_strength: 170.0 kN
+    tie_spacing_along: 800.0 mm
+    tie_spacing_across: 800.0 mm
+  expect:
+    warnings:
+    - ties_far_apart
+    results:
+      tension_strength:
+        value: 7452.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      compression_strength:
+        value: 25055.4
+        unit: kN/m
+        rel_tol: 1.0e-05
+      bending_strength:
+        value: 3353.4
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      inplane_shear_strength:
+        value: 7452.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      cross_shear_strength:
+        value: 645.219
+        unit: kN/m
+        rel_tol: 1.0e-05
+      tension_nominal:
+        value: 8280.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      compression_nominal:
+        value: 33407.2
+        unit: kN/m
+        rel_tol: 1.0e-05
+      squash_load:
+        value: 34341.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      bending_nominal:
+        value: 3726.0
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      inplane_shear_nominal:
+        value: 8280.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      cross_shear_nominal:
+        value: 860.293
+        unit: kN/m
+        rel_tol: 1.0e-05
+      concrete_shear:
+        value: 860.293
+        unit: kN/m
+        rel_tol: 1.0e-05
+      tie_shear:
+        value: 212.5
+        unit: kN/m
+        rel_tol: 1.0e-05
+      euler_load:
+        value: 521368.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+- id: G-7784-V4
+  title: Ties far apart but strong, large holes
+  kind: hand_calculation
+  source: 600/0.5 = 1200 kN/m; 450·0.7 < 345 MPa.
+  inputs:
+    faceplate_steel: carbon_or_duplex
+    wall_thickness: 900.0 mm
+    faceplate_thickness: 12.0 mm
+    yield_strength: 345.0 MPa
+    concrete_strength: 35.0 MPa
+    net_area_ratio: 0.7
+    tie_type: yielding
+    design_method: LRFD
+    tensile_strength: 450.0 MPa
+    concrete_density: 2320.0 kg/m^3
+    effective_length: 6.0 m
+    tie_strength: 600.0 kN
+    tie_spacing_along: 600.0 mm
+    tie_spacing_across: 500.0 mm
+  expect:
+    warnings:
+    - rupture_before_yielding
+    - ties_far_apart
+    results:
+      tension_strength:
+        value: 5670.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      compression_strength:
+        value: 23289.5
+        unit: kN/m
+        rel_tol: 1.0e-05
+      bending_strength:
+        value: 3353.4
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      inplane_shear_strength:
+        value: 7452.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      cross_shear_strength:
+        value: 1080.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      tension_nominal:
+        value: 7560.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      compression_nominal:
+        value: 31052.6
+        unit: kN/m
+        rel_tol: 1.0e-05
+      squash_load:
+        value: 31857.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      bending_nominal:
+        value: 3726.0
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      inplane_shear_nominal:
+        value: 8280.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      cross_shear_nominal:
+        value: 1200.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      concrete_shear:
+        value: 860.293
+        unit: kN/m
+        rel_tol: 1.0e-05
+      tie_shear:
+        value: 1200.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      euler_load:
+        value: 521368.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+- id: G-7784-V5
+  title: Very slender wall, ties more than a wall thickness apart
+  kind: hand_calculation
+  source: Elastic buckling, 0.877·P_e.
+  inputs:
+    faceplate_steel: carbon_or_duplex
+    wall_thickness: 250.0 mm
+    faceplate_thickness: 6.0 mm
+    yield_strength: 345.0 MPa
+    concrete_strength: 28.0 MPa
+    net_area_ratio: 1.0
+    tie_type: yielding
+    design_method: LRFD
+    tensile_strength: 450.0 MPa
+    concrete_density: 2300.0 kg/m^3
+    effective_length: 30.0 m
+    tie_strength: 100.0 kN
+    tie_spacing_along: 1000.0 mm
+    tie_spacing_across: 100.0 mm
+  expect:
+    warnings:
+    - ties_far_apart
+    - ties_too_far
+    results:
+      tension_strength:
+        value: 3726.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      compression_strength:
+        value: 379.689
+        unit: kN/m
+        rel_tol: 1.0e-05
+      bending_strength:
+        value: 465.75
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      inplane_shear_strength:
+        value: 3384.79
+        unit: kN/m
+        rel_tol: 1.0e-05
+      cross_shear_strength:
+        value: 900.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      tension_nominal:
+        value: 4140.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      compression_nominal:
+        value: 506.252
+        unit: kN/m
+        rel_tol: 1.0e-05
+      squash_load:
+        value: 9804.4
+        unit: kN/m
+        rel_tol: 1.0e-05
+      bending_nominal:
+        value: 517.5
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      inplane_shear_nominal:
+        value: 3760.88
+        unit: kN/m
+        rel_tol: 1.0e-05
+      cross_shear_nominal:
+        value: 1000.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      concrete_shear:
+        value: 209.057
+        unit: kN/m
+        rel_tol: 1.0e-05
+      tie_shear:
+        value: 1000.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      euler_load:
+        value: 577.254
+        unit: kN/m
+        rel_tol: 1.0e-05
+- id: G-7784-B1
+  title: Ties exactly half a wall thickness apart
+  kind: boundary
+  source: Concrete and ties still add.
+  inputs:
+    faceplate_steel: carbon_or_duplex
+    wall_thickness: 900.0 mm
+    faceplate_thickness: 12.0 mm
+    yield_strength: 345.0 MPa
+    concrete_strength: 35.0 MPa
+    net_area_ratio: 1.0
+    tie_type: yielding
+    design_method: LRFD
+    tensile_strength: 450.0 MPa
+    concrete_density: 2320.0 kg/m^3
+    effective_length: 6.0 m
+    tie_strength: 170.0 kN
+    tie_spacing_along: 450.0 mm
+    tie_spacing_across: 450.0 mm
+  expect:
+    no_warnings: true
+    results:
+      tension_strength:
+        value: 7452.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      compression_strength:
+        value: 25055.4
+        unit: kN/m
+        rel_tol: 1.0e-05
+      bending_strength:
+        value: 3353.4
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      inplane_shear_strength:
+        value: 7452.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      cross_shear_strength:
+        value: 1436.13
+        unit: kN/m
+        rel_tol: 1.0e-05
+      tension_nominal:
+        value: 8280.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      compression_nominal:
+        value: 33407.2
+        unit: kN/m
+        rel_tol: 1.0e-05
+      squash_load:
+        value: 34341.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      bending_nominal:
+        value: 3726.0
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      inplane_shear_nominal:
+        value: 8280.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      cross_shear_nominal:
+        value: 1595.7
+        unit: kN/m
+        rel_tol: 1.0e-05
+      concrete_shear:
+        value: 860.293
+        unit: kN/m
+        rel_tol: 1.0e-05
+      tie_shear:
+        value: 735.407
+        unit: kN/m
+        rel_tol: 1.0e-05
+      euler_load:
+        value: 521368.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+- id: G-7784-R1
+  title: Faceplate above the thickness limit
+  kind: reject
+  source: 38 mm is the largest.
+  inputs:
+    faceplate_steel: carbon_or_duplex
+    wall_thickness: 900.0 mm
+    faceplate_thickness: 40 mm
+    yield_strength: 345.0 MPa
+    concrete_strength: 35.0 MPa
+    net_area_ratio: 1.0
+    tie_type: yielding
+    design_method: LRFD
+    tensile_strength: 450.0 MPa
+    concrete_density: 2320.0 kg/m^3
+    effective_length: 6.0 m
+    tie_strength: 170.0 kN
+    tie_spacing_along: 400.0 mm
+    tie_spacing_across: 400.0 mm
+  expect_error: out_of_scope
+- id: G-7784-R2
+  title: Steel ratio too high
+  kind: reject
+  source: 2·30/500 = 0.12.
+  inputs:
+    faceplate_steel: carbon_or_duplex
+    wall_thickness: 500 mm
+    faceplate_thickness: 30 mm
+    yield_strength: 345.0 MPa
+    concrete_strength: 35.0 MPa
+    net_area_ratio: 1.0
+    tie_type: yielding
+    design_method: LRFD
+    tensile_strength: 450.0 MPa
+    concrete_density: 2320.0 kg/m^3
+    effective_length: 6.0 m
+    tie_strength: 170.0 kN
+    tie_spacing_along: 400.0 mm
+    tie_spacing_across: 400.0 mm
+  expect_error: out_of_scope

@@ -4864,6 +4864,114 @@ _PLANNED = (
         related=('mechanical/G-9609', 'mechanical/G-9606',),
     ),
     PlannedCalculation(
+        id='mechanical/G-7767',
+        name='Default strengths of old structural steel, wrought iron, rivets, bolts and welds (AISC 342-22)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Lower-bound and expected yield stress and tensile strength of the steel, wrought iron, rivets, bolts or weld metal of an existing building, from the year and the standard in the construction documents, and the default notch toughness of old welds.'
+        ),
+        methods=('ANSI/AISC 342-22, section A5',),
+        keywords=('AISC 342', 'existing building seismic evaluation', '既有结构 抗震评估 AISC 342', 'default material properties existing steel building', 'ASTM A7 A9 A36 historical yield stress', 'expected strength old steel Rye', 'rivet tensile strength existing building', 'existing weld default strength', 'wrought iron default strength', 'weld CVN toughness default pre-Northridge', '旧钢材 默认强度', '历史钢材 A7 A9 A36 屈服强度', '铆钉 默认强度', '既有焊缝 默认强度', '熟铁 强度',),
+        related=('mechanical/G-7775', 'mechanical/G-7781', 'mechanical/G-8501',),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-7768',
+        name='Beam of an existing building: m-factors and permissible rotation in bending and shear (AISC 342-22)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Factors m of the linear procedure and the parameters a, b, c with the permissible plastic rotation of the nonlinear procedure, for a steel beam in bending and in shear, at immediate occupancy, life safety or collapse prevention.'
+        ),
+        methods=('ANSI/AISC 342-22, section C2',),
+        keywords=('AISC 342', 'existing building seismic evaluation', '既有结构 抗震评估 AISC 342', 'm-factor steel beam', 'permissible plastic rotation beam', 'modeling parameters a b c steel beam', 'ASCE 41 steel beam acceptance criteria', 'yield chord rotation theta_y beam', 'beam expected strength nonlinear hinge', '钢梁 m 系数 既有建筑', '钢梁 塑性转角 限值', '塑性铰参数 a b c 钢梁', 'ASCE 41 钢梁 性能目标',),
+        related=('mechanical/G-7769', 'mechanical/G-7771', 'mechanical/G-1407',),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-7769',
+        name='Column or brace of an existing building: m-factors and permissible rotation with axial force (AISC 342-22)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Factors m of the linear procedure and the parameters a, b, c with the permissible plastic rotation of the nonlinear procedure, for a steel column, brace or beam-column in bending and shear under compression or tension.'
+        ),
+        methods=('ANSI/AISC 342-22, section C3',),
+        keywords=('AISC 342', 'existing building seismic evaluation', '既有结构 抗震评估 AISC 342', 'm-factor steel column', 'permissible plastic rotation column', 'modeling parameters a b c steel column', 'column plastic hinge axial load ratio', 'deep column nonlinear hinge', 'HSS column plastic rotation', 'beam-column acceptance criteria ASCE 41', '钢柱 m 系数 轴压比', '钢柱 塑性转角 限值', '塑性铰参数 a b c 钢柱', '压弯构件 允许变形 既有建筑',),
+        related=('mechanical/G-7776', 'mechanical/G-7768', 'mechanical/G-1407',),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-7770',
+        name='Panel zone of an existing moment frame: strength, m-factor and permissible shear deformation (AISC 342-22)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Expected shear strength of the panel zone at a beam-to-column joint of an existing steel frame, its factor m for the linear procedure and the parameters and permissible plastic shear deformation for the nonlinear procedure.'
+        ),
+        methods=('ANSI/AISC 342-22, section C4',),
+        keywords=('AISC 342', 'existing building seismic evaluation', '既有结构 抗震评估 AISC 342', 'panel zone m-factor', 'panel zone permissible shear deformation', 'panel zone nonlinear spring existing building', 'gamma y panel zone', 'VPZ over Vye', 'column flange kink weld fracture', '节点域 m 系数 既有建筑', '节点域 剪切变形 限值', '节点域 非线性弹簧 参数', '梁柱节点域 评估',),
+        related=('mechanical/G-7771', 'mechanical/G-7769', 'mechanical/G-6108',),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-7771',
+        name='Rigid beam-to-column joint of an existing building: m-factor and permissible rotation (AISC 342-22)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Factor m and permissible plastic rotation of a fully restrained beam-to-column moment joint in an existing steel frame: welded joints from before 1995, haunches, cover plates, flange plates and joints to AISC 358, with all reductions for the column, panel zone, slenderness and span.'
+        ),
+        methods=('ANSI/AISC 342-22, section C5',),
+        keywords=('AISC 342', 'existing building seismic evaluation', '既有结构 抗震评估 AISC 342', 'pre-Northridge connection acceptance criteria', 'WUF-B connection m-factor', 'welded unreinforced flange plastic rotation', 'FR moment connection modeling parameters', 'haunch retrofit connection rotation', 'reduced beam section m-factor ASCE 41', 'moment frame joint permissible rotation existing building', '既有刚接节点 塑性转角', '北岭地震前 焊接节点 转角限值', '梁柱刚接节点 m 系数', '加腋加固节点 转角', '狗骨节点 性能目标',),
+        related=('mechanical/G-7770', 'mechanical/G-7768', 'mechanical/G-7772', 'mechanical/G-6108',),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-7772',
+        name='Semi-rigid beam-to-column joint of an existing building: m-factor and permissible rotation (AISC 342-22)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Factor m and permissible plastic rotation of a partially restrained joint in an existing steel frame, by the part that governs: flange angles, split tees, bolted flange plates, end plates, composite joints with a bottom angle, and shear connections with or without a slab.'
+        ),
+        methods=('ANSI/AISC 342-22, section C5',),
+        keywords=('AISC 342', 'existing building seismic evaluation', '既有结构 抗震评估 AISC 342', 'PR connection m-factor', 'riveted clip angle connection acceptance criteria', 'partially restrained connection plastic rotation', 'split tee connection modeling parameters', 'shear tab rotation capacity existing building', 'gravity connection backup rotation', 'bolted end plate m-factor', '半刚性节点 塑性转角', '铆接角钢节点 m 系数', 'T 形件节点 转角限值', '剪力板连接 转动能力', '端板节点 性能目标 AISC 342',),
+        related=('mechanical/G-7777', 'mechanical/G-7771', 'mechanical/G-7768',),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-7773',
+        name='Brace or column of an existing building: axial m-factors and permissible deformation (AISC 342-22)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Factor m and permissible axial deformation of buckling braces in compression and tension, buckling-restrained braces and columns in tension, with the ductility n from the slenderness of the brace and of its walls.'
+        ),
+        methods=('ANSI/AISC 342-22, sections C3 and E1 to E3',),
+        keywords=('AISC 342', 'existing building seismic evaluation', '既有结构 抗震评估 AISC 342', 'm-factor brace compression', 'buckling brace acceptance criteria', 'permissible axial deformation brace', 'buckling-restrained brace m-factor', 'BRB core strain limit', 'HSS brace fracture ductility', 'concentrically braced frame ASCE 41 brace', '支撑 m 系数 既有建筑', '支撑 允许轴向变形', '屈曲约束支撑 性能目标 AISC 342', '中心支撑 评估 延性', '柱 受拉 m 系数',),
+        related=('mechanical/G-7780', 'mechanical/G-7779', 'mechanical/G-7776',),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-7774',
+        name='Steel deck diaphragm of an existing building: strength, m-factor and permissible shear (AISC 342-22)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Expected and lower-bound shear strength of a bare steel deck or a deck with unreinforced concrete as a floor or roof diaphragm, with the factor m and the permissible shear deformation by type of connection.'
+        ),
+        methods=('ANSI/AISC 342-22, chapter G',),
+        keywords=('AISC 342', 'existing building seismic evaluation', '既有结构 抗震评估 AISC 342', 'steel deck diaphragm m-factor', 'bare metal deck diaphragm evaluation', 'roof deck diaphragm existing building', 'deck with unreinforced concrete topping diaphragm', 'AISI S310 nominal strength expected strength', 'button punch side-lap diaphragm', 'diaphragm shear acceptance criteria ASCE 41', '压型钢板 楼盖 水平刚度 抗震评估', '屋面压型钢板 隔板 m 系数', '组合楼板 隔板 剪切 限值', '既有楼盖 平面内抗剪',),
+        related=('mechanical/G-7162', 'mechanical/G-7167', 'mechanical/G-7770',),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-7786',
+        name='Impact and blast on steel in nuclear facilities: dynamic strength, compactness and ductility (AISC N690-24)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Dynamic increase factors of steel, reinforcement and concrete, the limiting width-to-thickness ratios and the permitted ductility ratio of steel members under impact and impulse loads, ANSI/AISC N690-24 appendix N10.'
+        ),
+        methods=('ANSI/AISC N690-24, appendix N10',),
+        keywords=('AISC N690', 'nuclear facility steel structure', '核设施 钢结构 AISC N690', 'dynamic increase factor steel', 'DIF impactive impulsive loads', 'permissible ductility ratio steel beam blast', 'missile impact ductility nuclear', 'strain rate yield strength increase', 'pipe rupture jet impact steel ductility', '动力提高系数 钢材', '冲击荷载 延性比 限值', '爆炸荷载 钢梁 延性比', '核电厂 飞射物 钢结构 延性',),
+        related=('mechanical/G-7787', 'mechanical/G-7788', 'mechanical/G-1407',),
+    ),
+    PlannedCalculation(
         id='mechanical/G-6110',
         name='Haunched moment joint: haunch flange, sharp end and welds (SCI P398)',
         tier="cloud",
@@ -7814,6 +7922,198 @@ _PLANNED = (
         methods=("NASA TN D-8164",),
         keywords=("radial inflow turbine losses", "turboexpander efficiency", "radial turbine design", "tip clearance loss", "disk friction", "windage", "exit kinetic energy", "nozzle loss", "向心透平损失", "透平膨胀机效率", "径流式涡轮", "轮盘摩擦", "间隙损失", "余速损失",),
         related=("mechanical/Q-9001", "mechanical/Q-9002", "mechanical/Q-7302",),
+    ),
+    PlannedCalculation(
+        id="mechanical/H-1206",
+        name="Thermal bridge: steady heat flow through a section of rectangles",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Two-dimensional steady heat conduction in a section made of rectangles of different materials with several surfaces at given temperatures and surface coefficients: heat flow per length, thermal coupling, linear thermal transmittance and the coldest inner surface."
+        ),
+        methods=("Finite volume method (own derivation)",),
+        keywords=("two-dimensional heat conduction", "thermal bridge", "linear thermal transmittance psi", "thermal coupling coefficient", "2D steady conduction finite volume", "multi material section heat flow", "temperature factor surface condensation", "二维稳态导热", "热桥计算", "线传热系数", "多材料截面导热", "节点结露温度", "温度场计算",),
+        related=("mechanical/H-1001", "mechanical/H-1005", "mechanical/H-1202", "mechanical/H-7002",),
+    ),
+    PlannedCalculation(
+        id="mechanical/H-2012",
+        name="Unsteady heat conduction through layers with variable conductivity",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Heating or cooling with time of a wall, pipe or sphere of several layers whose conductivities may depend on the temperature, with a different fluid or fixed temperature on each side: face and interface temperatures, heat flows and heat stored, and the time to reach a temperature at a depth."
+        ),
+        methods=("Finite volume method (own derivation)",),
+        keywords=("transient heat conduction multilayer wall", "unsteady conduction layered pipe", "variable thermal conductivity transient", "composite wall heating time", "implicit finite volume conduction", "insulation warm up time", "多层壁非稳态导热", "变导热系数瞬态导热", "复合壁升温时间", "圆筒壁瞬态传热", "隐式差分导热", "保温层冷却时间",),
+        related=("mechanical/H-2004", "mechanical/H-2005", "mechanical/H-2006", "mechanical/H-2008", "mechanical/H-8008",),
+    ),
+    PlannedCalculation(
+        id="mechanical/H-4107",
+        name="View factor between two flat polygons in any position",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "View factor of radiation between two flat surfaces with any number of corners at any place and angle in space, by the integral around both rims; parts that lie behind the other surface are cut off."
+        ),
+        methods=("Contour integral, NASA SP-164 volume II",),
+        keywords=("view factor polygons", "configuration factor arbitrary surfaces", "shape factor inclined plates", "contour integral view factor", "radiation exchange two plates any angle", "angle factor", "任意多边形角系数", "角系数计算", "倾斜平面辐射角系数", "围线积分法", "两平面辐射换热角系数", "视角系数",),
+        related=("mechanical/H-4101", "mechanical/H-4103", "mechanical/H-4105", "mechanical/H-4106", "mechanical/H-4108", "mechanical/H-4004",),
+    ),
+    PlannedCalculation(
+        id="mechanical/H-4108",
+        name="View factor between two surfaces with screens in between",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "View factor of radiation between two flat surfaces when up to four flat screens, pipes drawn as strips or other bodies stand partly in the way, with the share of the free view factor that they take."
+        ),
+        methods=("Area integration with blocked rays (own derivation)",),
+        keywords=("view factor with obstruction", "blocked view factor", "shadowing radiation exchange", "partially obstructed configuration factor", "radiation screen between plates", "blocking surface view factor", "遮挡角系数", "有遮挡的辐射换热", "遮蔽角系数", "障碍物辐射角系数", "部分遮挡角系数",),
+        related=("mechanical/H-4107", "mechanical/H-4003", "mechanical/H-4004", "mechanical/H-4101",),
+    ),
+    PlannedCalculation(
+        id="mechanical/H-4204",
+        name="Fired chamber as one well stirred gas: heat to the load and gas temperature",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Heat that a fired chamber gives to tubes or a load when the gas is well mixed: the gas temperature at which the heat of the fuel equals the heat to the load, through the walls and in the flue gas, with reradiation of the refractory."
+        ),
+        methods=("Well stirred zone with a radiation network (own derivation)",),
+        keywords=("well stirred furnace model", "one zone furnace radiation", "furnace heat balance gas temperature", "firebox radiant heat absorption", "bridgewall temperature", "refractory reradiation furnace", "全混炉膛模型", "零维炉膛传热", "炉膛出口温度", "炉膛辐射换热", "加热炉热平衡", "耐火墙重辐射",),
+        related=("mechanical/H-4201", "mechanical/H-4202", "mechanical/H-4203", "mechanical/H-8101", "mechanical/H-8103",),
+    ),
+    PlannedCalculation(
+        id="mechanical/H-7004",
+        name="Thermal resistance of a closed air layer (GB 50176)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Thermal resistance of a closed air layer in a wall, roof or floor from table B.3 of GB 50176-2016, for its thickness, position, direction of the heat flow, temperatures and the emissivities of its two faces, with straight steps between the values of the table."
+        ),
+        methods=("GB 50176-2016, table B.3",),
+        keywords=("air layer thermal resistance", "air gap R value", "cavity wall resistance GB 50176", "reflective air space", "aluminium foil air gap", "enclosed air space", "封闭空气间层热阻", "空气层热阻", "空气间层", "铝箔空气层", "热反射膜空气层", "GB 50176 表B.3",),
+        related=("mechanical/H-7001", "mechanical/H-7002", "mechanical/H-7008", "mechanical/H-7103",),
+    ),
+    PlannedCalculation(
+        id="mechanical/H-7008",
+        name="Thermal properties of building materials (GB 50176)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Density, thermal conductivity, heat storage coefficient, specific heat and vapour permeability of 121 building materials from table B.1 of GB 50176-2016, with the correction of insulation of table B.2 and the resistance and thermal inertia of a layer."
+        ),
+        methods=("GB 50176-2016, tables B.1 and B.2",),
+        keywords=("building material thermal conductivity table", "GB 50176 material properties", "heat storage coefficient table", "insulation correction factor", "design thermal conductivity China", "建筑材料热物理性能", "导热系数表", "蓄热系数表", "修正系数", "计算导热系数", "蒸汽渗透系数", "GB 50176 表B.1",),
+        related=("mechanical/H-7001", "mechanical/H-7005", "mechanical/H-7302", "mechanical/H-7103",),
+    ),
+    PlannedCalculation(
+        id="mechanical/H-7103",
+        name="Summer heat insulation: highest inner surface temperature of a wall or roof (GB 50176)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Highest inner surface temperature of an outer wall or roof on the hottest day, from the hourly outdoor temperature and solar radiation with one-dimensional unsteady conduction, and its check against the limits of GB 50176-2016 and GB 55016-2021 for rooms with natural ventilation or air conditioning."
+        ),
+        methods=("GB 50176-2016, clauses 6.1.1, 6.2.1 and C.3",),
+        keywords=("summer thermal design wall", "inner surface temperature limit GB 50176", "heat insulation of roof", "periodic heat transfer wall", "sol-air temperature inner surface", "隔热设计", "内表面最高温度", "外墙隔热验算", "屋面隔热验算", "夏季隔热", "周期传热", "非稳态传热计算",),
+        related=("mechanical/H-7004", "mechanical/H-7005", "mechanical/H-7006", "mechanical/H-7007", "mechanical/H-7008", "mechanical/H-7104",),
+    ),
+    PlannedCalculation(
+        id="mechanical/H-7104",
+        name="Planted roof: thermal resistance and inertia (GB 50176)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Thermal resistance, thermal inertia index and transmittance of a green roof with its plants, soil and drainage layer in summer or winter to clause 6.2.5 of GB 50176-2016, and the gain over the bare roof."
+        ),
+        methods=("GB 50176-2016, clause 6.2.5 and tables B.7",),
+        keywords=("green roof thermal resistance", "planted roof GB 50176", "vegetated roof insulation", "roof garden U value", "soil layer thermal resistance", "种植屋面热阻", "绿化屋面", "种植屋面热惰性指标", "屋顶绿化隔热", "植被层附加热阻", "覆土屋面传热系数",),
+        related=("mechanical/H-7001", "mechanical/H-7005", "mechanical/H-7008", "mechanical/H-7103",),
+    ),
+    PlannedCalculation(
+        id="mechanical/H-8008",
+        name="Lining of an intermittent furnace: heating, cooling and heat stored per cycle",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Temperatures in the layers of a furnace lining over repeated firing cycles, the heat that the hot face takes up and gives back in each cycle, the loss of the shell and its highest temperature."
+        ),
+        methods=("Finite volume method (own derivation)",),
+        keywords=("intermittent furnace lining", "batch furnace heat storage transient", "refractory heating up curve", "kiln cycle heat loss", "furnace wall unsteady conduction", "shell temperature cyclic firing", "间歇炉炉衬升温", "炉墙非稳态传热", "炉衬蓄热周期", "窑炉升温曲线", "炉壳最高温度", "间歇窑热损失",),
+        related=("mechanical/H-8001", "mechanical/H-8007", "mechanical/H-2012", "mechanical/H-8104",),
+    ),
+    PlannedCalculation(
+        id="mechanical/H-9002",
+        name="Foam with multilayer insulation of variable density in vacuum",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Heat flux through foam covered by blankets of shields with a different layer density in each blanket, the insulation of liquid hydrogen tanks, with one balance for every shield and with the Lockheed equation for each blanket, and the temperatures between the blankets."
+        ),
+        methods=("NASA/TM-2004-213175",),
+        keywords=("variable density MLI", "layer by layer MLI model", "foam and multilayer insulation", "liquid hydrogen tank insulation", "McIntosh MLI equation", "modified Lockheed equation segments", "变密度多层绝热", "泡沫加多层绝热", "液氢贮箱绝热", "逐层模型", "多层绝热漏热计算", "复合绝热",),
+        related=("mechanical/H-9001", "mechanical/H-9003", "mechanical/H-9006", "mechanical/H-9007",),
+    ),
+    PlannedCalculation(
+        id="mechanical/H-9205",
+        name="Heat pipe with control gas: vapour temperature against heat load",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Variable conductance heat pipe with a plug of inert gas and a reservoir: the amount of gas for a full load, and the vapour temperature and the open length of the condenser at another load or sink temperature, by the flat front theory."
+        ),
+        methods=("Flat front theory (Marcus and Fleischman)",),
+        keywords=("variable conductance heat pipe", "gas loaded heat pipe", "gas controlled heat pipe reservoir", "heat pipe temperature control", "flat front theory", "non-condensable gas heat pipe", "可变导热管", "充气热管", "气体储室热管", "热管控温", "平面界面模型", "不凝气体热管",),
+        related=("mechanical/H-9201", "mechanical/H-9202", "mechanical/H-9203", "mechanical/H-9204",),
+    ),
+    PlannedCalculation(
+        id="mechanical/Q-7005",
+        name="Polytropic work of a real gas from the end points and a middle point",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Polytropic work and efficiency of a compressor test with a real gas by the methods of Schultz, Sandberg and Colby, Mallen and Saville, and Huntington with three points, from gas properties of a reference equation of state, and how far the methods differ."
+        ),
+        methods=("Schultz, Sandberg-Colby, Mallen-Saville and Huntington as restated by Evans and Huble",),
+        keywords=("Huntington three point method", "Mallen Saville", "Sandberg Colby", "Schultz", "polytropic head", "compressor performance test", "real gas", "PTC 10", "多变压头", "三点法", "真实气体", "压缩机性能试验", "多变效率", "端点法",),
+        related=("mechanical/Q-7004", "mechanical/Q-7006", "mechanical/Q-7104",),
+    ),
+    PlannedCalculation(
+        id="mechanical/Q-7006",
+        name="Compression of a real gas in small steps",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Discharge temperature or polytropic efficiency, polytropic work and power of an uncooled compressor for a real gas or mixture, stepped along the path with constant efficiency and the equation of state of Peng-Robinson or Soave-Redlich-Kwong."
+        ),
+        methods=("Small stage method with Peng-Robinson or Soave-Redlich-Kwong",),
+        keywords=("small stage method", "Peng-Robinson", "Soave Redlich Kwong", "real gas compression", "equation of state", "numerical integration", "CO2 compressor", "discharge temperature", "真实气体压缩", "状态方程", "逐步积分", "小级法", "排气温度", "二氧化碳压缩",),
+        related=("mechanical/Q-7005", "mechanical/Q-7004", "mechanical/Q-7009",),
+    ),
+    PlannedCalculation(
+        id="mechanical/Q-7207",
+        name="Recycle valve time and pipe volume that keep a compressor out of surge at a trip",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Longest time a centrifugal compressor stays out of surge after its driver trips, by the impedance method, with the valve delay, the pipe length and the gas volume between recycle valve and compressor that this time allows."
+        ),
+        methods=("Impedance method of Botros, Hill and Grose",),
+        keywords=("impedance method", "emergency shutdown", "recycle valve pre-stroke delay", "anti-surge valve", "hot recycle", "fast stop", "surge control design", "compressor trip", "防喘振阀", "紧急停车", "热旁通", "阀门延迟", "循环管路容积", "喘振控制",),
+        related=("mechanical/Q-7203", "mechanical/Q-7202", "mechanical/Q-7201",),
+    ),
+    PlannedCalculation(
+        id="mechanical/H-6202",
+        name="Length of a field of vertical borehole heat exchangers",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Depth and total length of a rectangular field of boreholes for a ground source heat pump, so that the fluid stays within its limit at the end of the last year: three steps of load (year, month, peak), interaction of the boreholes, ends of the boreholes."
+        ),
+        methods=("Finite line sources in a field with steps of load (own derivation)",),
+        keywords=("borehole heat exchanger length", "ground source heat pump sizing", "borehole field sizing", "vertical ground loop length", "finite line source", "geothermal borehole depth", "thermal interference of boreholes", "g-function rectangular field", "地埋管长度", "地源热泵钻孔长度", "垂直地埋管换热器设计", "钻孔间距热干扰", "有限长线热源",),
+        related=("mechanical/H-6203",),
     ),
 )  # fmt: skip
 

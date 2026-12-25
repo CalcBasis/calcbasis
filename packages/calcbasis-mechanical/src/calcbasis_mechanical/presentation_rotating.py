@@ -188,6 +188,36 @@ ROTATING_SYMBOLS = {
 }
 
 ROTATING = {
+    "mechanical/Q-7005": {
+        "group": "gas-compression",
+        "slug": "q-7005-real-gas-end-points",
+        "guidance": (
+            "Read all properties from one reference equation of state. For the three point method begin with "
+            "the geometric mean of the absolute temperatures and repeat with next_middle_temperature until "
+            "it stays the same. When the methods differ by more than 1 %, prefer the three point result or "
+            "Q-7006. It is part of the hosted service."
+        ),
+    },
+    "mechanical/Q-7006": {
+        "group": "gas-compression",
+        "slug": "q-7006-real-gas-path",
+        "guidance": (
+            "Give the discharge temperature to find the efficiency of a test, or the efficiency to find the "
+            "discharge temperature of a design. Take critical data and heat capacities from a property "
+            "database and choose the two temperatures of the heat capacity near the ends of the path. For "
+            "acceptance tests use Q-7005 with reference properties. It is part of the hosted service."
+        ),
+    },
+    "mechanical/Q-7207": {
+        "group": "gas-compression",
+        "slug": "q-7207-recycle-valve-time",
+        "guidance": (
+            "Take the working point closest to the surge limit and the highest speed. A positive "
+            "time_reserve means that the first wave comes before surge. Then check the valve size and its "
+            "stroke with a simulation of the station. Q-7203 gives the time to surge from the coast down "
+            "alone. It is part of the hosted service."
+        ),
+    },
     "mechanical/Q-7306": {
         "group": "gas-compression",
         "slug": "q-7306-axial-compressor-layout",

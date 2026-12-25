@@ -1,0 +1,284 @@
+calculation: mechanical/H-4301
+cases:
+- id: H-4301-V1
+  title: Beijing, summer solstice, 14:30
+  kind: cross_check
+  source: Solar position algorithm of the U.S. renewable energy laboratory as programmed in pvlib, good to 0.0003°.
+  inputs:
+    year: 2026
+    month: 6
+    day: 21
+    clock_time: 14.5 h
+    time_zone: 8 h
+    latitude: 39.9 deg
+    longitude: 116.4 deg
+  expect:
+    no_warnings: true
+    results:
+      solar_noon:
+        value: 12.2691148
+        unit: h
+        rel_tol: 0.003
+      elevation:
+        value: 57.3897947
+        unit: deg
+        rel_tol: 0.006969880307310538
+      azimuth:
+        value: 249.825716
+        unit: deg
+        rel_tol: 0.002001395241780732
+      sunrise:
+        value: 4.76977241
+        unit: h
+        rel_tol: 0.006289608272594758
+      sunset:
+        value: 19.7721582
+        unit: h
+        rel_tol: 0.0015172850465462252
+      day_length:
+        value: 15.0023858
+        unit: h
+        rel_tol: 0.005
+- id: H-4301-V2
+  title: Golden, Colorado, October morning
+  kind: cross_check
+  source: Solar position algorithm of the U.S. renewable energy laboratory as programmed in pvlib, good to 0.0003°.
+  inputs:
+    year: 2003
+    month: 10
+    day: 17
+    clock_time: 9.0 h
+    time_zone: -7 h
+    latitude: 39.742476 deg
+    longitude: -105.1786 deg
+  expect:
+    no_warnings: true
+    results:
+      solar_noon:
+        value: 11.768045
+        unit: h
+        rel_tol: 0.003
+      elevation:
+        value: 27.7250904
+        unit: deg
+        rel_tol: 0.014427365023022708
+      azimuth:
+        value: 132.336086
+        unit: deg
+        rel_tol: 0.0037782589444338866
+      sunrise:
+        value: 6.2120728
+        unit: h
+        rel_tol: 0.004829305925939047
+      sunset:
+        value: 17.3386603
+        unit: h
+        rel_tol: 0.0017302374818634644
+      day_length:
+        value: 11.1265875
+        unit: h
+        rel_tol: 0.005
+- id: H-4301-V3
+  title: Sydney, December
+  kind: cross_check
+  source: Solar position algorithm of the U.S. renewable energy laboratory as programmed in pvlib, good to 0.0003°. Summer
+    time; the sun crosses the north.
+  inputs:
+    year: 2028
+    month: 12
+    day: 21
+    clock_time: 16.0 h
+    time_zone: 11 h
+    latitude: -33.87 deg
+    longitude: 151.21 deg
+  expect:
+    no_warnings: true
+    results:
+      solar_noon:
+        value: 12.8881396
+        unit: h
+        rel_tol: 0.003
+      elevation:
+        value: 48.1134066
+        unit: deg
+        rel_tol: 0.00831369110348751
+      azimuth:
+        value: 271.776845
+        unit: deg
+        rel_tol: 0.001839744665923831
+      sunrise:
+        value: 5.68984076
+        unit: h
+        rel_tol: 0.005272555286163478
+      sunset:
+        value: 20.0947771
+        unit: h
+        rel_tol: 0.0014929252414181537
+      day_length:
+        value: 14.4049364
+        unit: h
+        rel_tol: 0.005
+- id: H-4301-V4
+  title: Nairobi, equinox
+  kind: cross_check
+  source: Solar position algorithm of the U.S. renewable energy laboratory as programmed in pvlib, good to 0.0003°.
+  inputs:
+    year: 2027
+    month: 3
+    day: 20
+    clock_time: 10.0 h
+    time_zone: 3 h
+    latitude: -1.29 deg
+    longitude: 36.82 deg
+  expect:
+    no_warnings: true
+    results:
+      solar_noon:
+        value: 12.6712864
+        unit: h
+        rel_tol: 0.003
+      elevation:
+        value: 49.9108409
+        unit: deg
+        rel_tol: 0.00801429093156983
+      azimuth:
+        value: 88.8100727
+        unit: deg
+        rel_tol: 0.005629992013659755
+      sunrise:
+        value: 6.6165468
+        unit: h
+        rel_tol: 0.004534087178661981
+      sunset:
+        value: 18.7257228
+        unit: h
+        rel_tol: 0.0016020743418225945
+      day_length:
+        value: 12.109176
+        unit: h
+        rel_tol: 0.005
+- id: H-4301-P1
+  title: Tromsø, midsummer night
+  kind: cross_check
+  source: Solar position algorithm of the U.S. renewable energy laboratory as programmed in pvlib, good to 0.0003°. No sunset.
+  inputs:
+    year: 2026
+    month: 6
+    day: 21
+    clock_time: 23.5 h
+    time_zone: 2 h
+    latitude: 69.65 deg
+    longitude: 18.96 deg
+  expect:
+    warnings:
+    - no_sunrise
+    results:
+      solar_noon:
+        value: 12.7661
+        unit: h
+        rel_tol: 0.003
+      elevation:
+        value: 4.08412509
+        unit: deg
+        rel_tol: 0.0979401930745625
+      azimuth:
+        value: 342.559747
+        unit: deg
+        rel_tol: 0.0014595993982733596
+- id: H-4301-V5
+  title: Series by hand
+  kind: hand_calculation
+  source: 'On the equator at the zero meridian: sin α_s = cos δ·cos ω. Shadow of a mast of 10 m.'
+  inputs:
+    year: 2026
+    month: 3
+    day: 20
+    clock_time: 12.1 h
+    time_zone: 0 h
+    latitude: 0 deg
+    longitude: 0 deg
+    object_height: 10 m
+  expect:
+    no_warnings: true
+    results:
+      declination:
+        value: -0.459386423
+        unit: deg
+        rel_tol: 1.0e-06
+      equation_of_time:
+        value: -8.16282661
+        unit: min
+        rel_tol: 1.0e-06
+      hour_angle:
+        value: -0.540706652
+        unit: deg
+        rel_tol: 1.0e-06
+      solar_time:
+        value: 11.9639529
+        unit: h
+        rel_tol: 1.0e-06
+      elevation:
+        value: 89.2904978
+        unit: deg
+        rel_tol: 1.0e-06
+      shadow_length:
+        value: 0.123837816
+        unit: m
+        rel_tol: 1.0e-05
+- id: H-4301-P2
+  title: Night
+  kind: hand_calculation
+  source: The sun is below the horizon.
+  inputs:
+    year: 2026
+    month: 3
+    day: 20
+    clock_time: 1 h
+    time_zone: 0 h
+    latitude: 0 deg
+    longitude: 0 deg
+  expect:
+    warnings:
+    - sun_down
+    results:
+      elevation:
+        value: -77.0601334
+        unit: deg
+        rel_tol: 1.0e-06
+- id: H-4301-B1
+  title: North Pole in May
+  kind: boundary
+  source: The sun stays all day at the height of its declination.
+  inputs:
+    year: 2026
+    month: 5
+    day: 20
+    clock_time: 12 h
+    time_zone: 0 h
+    latitude: 90 deg
+    longitude: 0 deg
+  expect:
+    warnings:
+    - no_sunrise
+    results:
+      elevation:
+        value: 19.8100055
+        unit: deg
+        rel_tol: 1.0e-06
+      declination:
+        value: 19.8100055
+        unit: deg
+        rel_tol: 1.0e-06
+- id: H-4301-R1
+  title: 30 February
+  kind: reject
+  source: There is no such day.
+  inputs:
+    year: 2026
+    month: 2
+    day: 30
+    clock_time: 12.1 h
+    time_zone: 0 h
+    latitude: 0 deg
+    longitude: 0 deg
+  expect_error: out_of_scope

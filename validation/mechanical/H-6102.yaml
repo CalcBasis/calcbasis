@@ -1,0 +1,233 @@
+calculation: mechanical/H-6102
+cases:
+- id: H-6102-V1
+  title: Heating supply, return and cold water in a box in the open
+  kind: hand_calculation
+  source: Resistances in series for each pipe and for the walls; balance of the air by root finding.
+  inputs:
+    pipes: &id001
+    - diameter: 114.3 mm
+      temperature: 80 degC
+      insulation_thickness: 50 mm
+      insulation_conductivity: 0.035 W/(m*K)
+    - diameter: 88.9 mm
+      temperature: 60 degC
+      insulation_thickness: 40 mm
+      insulation_conductivity: 0.035 W/(m*K)
+    - diameter: 60.3 mm
+      temperature: 5 degC
+      insulation_thickness: 20 mm
+      insulation_conductivity: 0.04 W/(m*K)
+    outside_temperature: -15 degC
+    width: 900 mm
+    height: 600 mm
+    wall_thickness: 80 mm
+    wall_conductivity: 0.035 W/(m*K)
+  expect:
+    no_warnings: true
+    results:
+      air_temperature:
+        value: 11.3101878
+        unit: degC
+        rel_tol: 1.0e-06
+      heat_loss:
+        value: 35.3979924
+        unit: W/m
+        rel_tol: 1.0e-06
+      heat_given:
+        value: 38.0041276
+        unit: W/m
+        rel_tol: 1.0e-06
+      heat_taken:
+        value: 2.60613521
+        unit: W/m
+        rel_tol: 1.0e-06
+      box_resistance:
+        value: 0.743267795
+        unit: m*K/W
+        rel_tol: 1.0e-06
+      pipe_conductance:
+        value: 1.05859189
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+- id: H-6102-V2
+  title: Buried concrete channel
+  kind: hand_calculation
+  source: The channel as a cylinder of the same outer perimeter, 1.2 m deep in soil of 1.8 W/(m·K).
+  inputs:
+    pipes:
+    - diameter: 168.3 mm
+      temperature: 120 degC
+      insulation_thickness: 60 mm
+      insulation_conductivity: 0.04 W/(m*K)
+    - diameter: 114.3 mm
+      temperature: 70 degC
+      insulation_thickness: 40 mm
+      insulation_conductivity: 0.04 W/(m*K)
+    - diameter: 114.3 mm
+      temperature: 8 degC
+    outside_temperature: -5 degC
+    width: 1000 mm
+    height: 800 mm
+    wall_thickness: 120 mm
+    wall_conductivity: 1.5 W/(m*K)
+    soil_conductivity: 1.8 W/(m*K)
+    depth: 1200 mm
+    other_heat: 15 W/m
+  expect:
+    no_warnings: true
+    results:
+      air_temperature:
+        value: 8.44567842
+        unit: degC
+        rel_tol: 1.0e-06
+      heat_loss:
+        value: 89.2337283
+        unit: W/m
+        rel_tol: 1.0e-06
+      heat_given:
+        value: 75.5140163
+        unit: W/m
+        rel_tol: 1.0e-06
+      heat_taken:
+        value: 1.28028805
+        unit: W/m
+        rel_tol: 1.0e-06
+      box_resistance:
+        value: 0.15067933
+        unit: m*K/W
+        rel_tol: 1.0e-06
+      pipe_conductance:
+        value: 3.74313704
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+- id: H-6102-V3
+  title: 'Heating shut off: only the water pipe is left'
+  kind: hand_calculation
+  source: The box falls far below zero; the heater follows from the balance at 3 °C.
+  inputs:
+    pipes:
+    - diameter: 60.3 mm
+      temperature: 5 degC
+      insulation_thickness: 20 mm
+      insulation_conductivity: 0.04 W/(m*K)
+    outside_temperature: -15 degC
+    width: 900 mm
+    height: 600 mm
+    wall_thickness: 80 mm
+    wall_conductivity: 0.035 W/(m*K)
+    holding_temperature: 3 degC
+  expect:
+    warnings:
+    - below_zero
+    results:
+      air_temperature:
+        value: -10.3025366
+        unit: degC
+        rel_tol: 1.0e-06
+      heat_loss:
+        value: 6.32001472
+        unit: W/m
+        rel_tol: 1.0e-06
+      heat_given:
+        value: 6.32001472
+        unit: W/m
+        rel_tol: 1.0e-06
+      heat_taken:
+        value: 0.0
+        unit: W/m
+        abs_tol: 1.0e-09
+      box_resistance:
+        value: 0.743267795
+        unit: m*K/W
+        rel_tol: 1.0e-06
+      pipe_conductance:
+        value: 0.413004385
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      heater:
+        value: 23.3913731
+        unit: W/m
+        rel_tol: 1.0e-06
+- id: H-6102-B1
+  title: All at one temperature
+  kind: boundary
+  source: No heat flows anywhere.
+  inputs:
+    pipes:
+    - diameter: 100 mm
+      temperature: -15 degC
+    outside_temperature: -15 degC
+    width: 900 mm
+    height: 600 mm
+    wall_thickness: 80 mm
+    wall_conductivity: 0.035 W/(m*K)
+  expect:
+    warnings:
+    - below_zero
+    results:
+      air_temperature:
+        value: -15.0
+        unit: degC
+        rel_tol: 1.0e-06
+      heat_loss:
+        value: 0.0
+        unit: W/m
+        abs_tol: 1.0e-09
+      heat_given:
+        value: 0.0
+        unit: W/m
+        abs_tol: 1.0e-09
+      heat_taken:
+        value: 0.0
+        unit: W/m
+        abs_tol: 1.0e-09
+- id: H-6102-B2
+  title: Warm enough without a heater
+  kind: boundary
+  source: The heater is not negative.
+  inputs:
+    pipes: *id001
+    outside_temperature: -15 degC
+    width: 900 mm
+    height: 600 mm
+    wall_thickness: 80 mm
+    wall_conductivity: 0.035 W/(m*K)
+    holding_temperature: 1 degC
+  expect:
+    results:
+      heater:
+        value: 0.0
+        unit: W/m
+        abs_tol: 1.0e-09
+      heat_loss:
+        value: 35.3979924
+        unit: W/m
+        rel_tol: 1.0e-06
+- id: H-6102-R1
+  title: Pipe larger than the box
+  kind: reject
+  source: 1000 mm do not fit into 600 mm.
+  inputs:
+    pipes:
+    - diameter: 1000 mm
+      temperature: 80 degC
+    outside_temperature: -15 degC
+    width: 900 mm
+    height: 600 mm
+    wall_thickness: 80 mm
+    wall_conductivity: 0.035 W/(m*K)
+  expect_error: out_of_scope
+- id: H-6102-R2
+  title: Depth left out
+  kind: reject
+  source: A buried box needs soil and depth.
+  inputs:
+    pipes: *id001
+    outside_temperature: -15 degC
+    width: 900 mm
+    height: 600 mm
+    wall_thickness: 80 mm
+    wall_conductivity: 0.035 W/(m*K)
+    soil_conductivity: 1.8 W/(m*K)
+  expect_error: missing_input

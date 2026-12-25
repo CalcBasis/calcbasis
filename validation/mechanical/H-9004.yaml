@@ -1,0 +1,179 @@
+calculation: mechanical/H-9004
+cases:
+- id: H-9004-V1
+  title: Perlite in the wall of a tank for liquid nitrogen
+  kind: cross_check
+  source: Part of solid and radiation integrated by hand, that of the gas by adaptive quadrature.
+  inputs:
+    material: perlite
+    cold_temperature: -196 degC
+    warm_temperature: 20 degC
+    pressure: 1 Pa
+    thickness: 300 mm
+  expect:
+    no_warnings: true
+    results:
+      solid_part:
+        value: 1.14540694
+        unit: mW/(m*K)
+        rel_tol: 1.0e-06
+      gas_part:
+        value: 0.165791588
+        unit: mW/(m*K)
+        rel_tol: 1.0e-07
+      conductivity:
+        value: 1.31119853
+        unit: mW/(m*K)
+        rel_tol: 1.0e-07
+      atmospheric_conductivity:
+        value: 27.3473805
+        unit: mW/(m*K)
+        rel_tol: 1.0e-07
+      gain:
+        value: 20.8567809
+        unit: '1'
+        rel_tol: 1.0e-07
+      heat_flux:
+        value: 0.944062941
+        unit: W/m**2
+        rel_tol: 1.0e-07
+      good_vacuum:
+        value: 0.689311577
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: H-9004-V2
+  title: Perlite at 189 K and 1 kPa
+  kind: published
+  source: 'Figure 11 of the review: measured about 25 mW/(m·K).'
+  inputs:
+    material: perlite
+    cold_temperature: -85.15 degC
+    warm_temperature: -83.15 degC
+    pressure: 1 kPa
+    thickness: 300 mm
+  expect:
+    no_warnings: true
+    results:
+      conductivity:
+        value: 25.0
+        unit: mW/(m*K)
+        rel_tol: 0.06
+- id: H-9004-V3
+  title: Aerogel powder at 185 K
+  kind: published
+  source: 'Figure 15 of the review: measured about 8.7 mW/(m·K) at 1.3 kPa.'
+  inputs:
+    material: aerogel
+    cold_temperature: -89.15 degC
+    warm_temperature: -87.15 degC
+    pressure: 1300 Pa
+  expect:
+    no_warnings: true
+    results:
+      conductivity:
+        value: 8.7
+        unit: mW/(m*K)
+        rel_tol: 0.05
+      solid_part:
+        value: 1.82
+        unit: mW/(m*K)
+        rel_tol: 1.0e-06
+- id: H-9004-V4
+  title: Polyurethane foam
+  kind: cross_check
+  source: Adaptive quadrature.
+  inputs:
+    material: polyurethane_foam
+    cold_temperature: -190 degC
+    warm_temperature: -50 degC
+    pressure: 100 kPa
+  expect:
+    no_warnings: true
+    results:
+      conductivity:
+        value: 16.0093972
+        unit: mW/(m*K)
+        rel_tol: 1.0e-07
+- id: H-9004-V5
+  title: Glass bubbles with constants of their own
+  kind: cross_check
+  source: Adaptive quadrature.
+  inputs:
+    material: other
+    cold_temperature: -196 degC
+    warm_temperature: 20 degC
+    pressure: 10 Pa
+    thickness: 300 mm
+    solid_constant: 0.003 mW/(m*K**2)
+    radiation_constant: 6e-8 mW/(m*K**4)
+    gas_conductivity: 20 mW/(m*K)
+    transition_pressure: 100 Pa
+  expect:
+    no_warnings: true
+    results:
+      conductivity:
+        value: 2.93935634
+        unit: mW/(m*K)
+        rel_tol: 1.0e-07
+- id: H-9004-B1
+  title: Perfect vacuum
+  kind: boundary
+  source: The gas carries nothing.
+  inputs:
+    material: perlite
+    cold_temperature: -196 degC
+    warm_temperature: 20 degC
+    pressure: 0 Pa
+    thickness: 300 mm
+  expect:
+    results:
+      gas_part:
+        value: 0.0
+        unit: mW/(m*K)
+        abs_tol: 1.0e-09
+      conductivity:
+        value: 1.14540694
+        unit: mW/(m*K)
+        rel_tol: 1.0e-06
+- id: H-9004-P1
+  title: Aerogel at room temperature
+  kind: hand_calculation
+  source: 'Warning: the fit belongs to 185 K.'
+  inputs:
+    material: aerogel
+    cold_temperature: 10 degC
+    warm_temperature: 30 degC
+    pressure: 0 Pa
+  expect:
+    warnings:
+    - temperature_range
+    results:
+      conductivity:
+        value: 1.82
+        unit: mW/(m*K)
+        rel_tol: 1.0e-06
+- id: H-9004-R1
+  title: Constants left out
+  kind: reject
+  source: Another material needs four.
+  inputs:
+    material: other
+    cold_temperature: -196 degC
+    warm_temperature: 20 degC
+    pressure: 1 Pa
+    thickness: 300 mm
+    radiation_constant: 6e-8 mW/(m*K**4)
+    gas_conductivity: 20 mW/(m*K)
+    transition_pressure: 100 Pa
+  expect_error: missing_input
+- id: H-9004-R2
+  title: Sides exchanged
+  kind: reject
+  source: The warm side is colder.
+  inputs:
+    material: perlite
+    cold_temperature: -196 degC
+    warm_temperature: -200 degC
+    pressure: 1 Pa
+    thickness: 300 mm
+  expect_error: out_of_scope

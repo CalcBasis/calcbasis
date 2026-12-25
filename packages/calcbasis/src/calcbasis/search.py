@@ -8,6 +8,8 @@ How a query is matched:
   same, and ``EN 1993-1-8`` also matches ``1993-1-8``.
 * An English word that is not in the vocabulary of the catalog is corrected to a word one letter away
   (``torqe`` -> ``torque``).
+* Chinese characters that only sound right (``焊逢`` -> ``焊缝``) and pinyin (``luoshuan`` -> ``螺栓``) are led
+  back to terms the catalog knows, see ``spelling_zh``.
 * Synonym groups that a pack registers (``water hammer`` / ``surge`` / ``水锤``) let any member find the
   others.
 * A Chinese run matches a field that contains it; otherwise it scores by how many of its two-character
@@ -34,6 +36,8 @@ from bisect import bisect_left
 from collections.abc import Collection, Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any
+
+from .spelling_zh import Speller
 
 # Field weights. Standards and names count most; the summary least.
 W_ID = 8.0
@@ -321,6 +325,7 @@ class SearchIndex:
     groups: Mapping[str, Mapping[str, str]]
     synonyms: Sequence[Sequence[str]]
     hints: Sequence[tuple[str, str]] = ()  # (regular expression on the normalised query, word it implies)
+    pinyin: str = ""  # table of sounds: a syllable and its characters on each line
 
     def __post_init__(self) -> None:
         self._hints = [(re.compile(pattern), word) for pattern, word in self.hints]
@@ -376,6 +381,11 @@ class SearchIndex:
             for fld in doc.fields:
                 if fld.name in ("keyword", "group"):
                     self.cjk_vocabulary.update(fld.cjk.split())
+        self._speller = Speller(self.pinyin, self.cjk_vocabulary, self._cjk_frequency) if self.pinyin else None
+
+    def _cjk_frequency(self, text: str) -> int:
+        """In how many documents a Chinese string can be at most: those of its rarest two-character piece."""
+        return min((len(self._gram_docs.get(gram, ())) for gram in _bigrams(text)), default=0)
 
     # -- query parsing -------------------------------------------------------------------------------
 
@@ -450,9 +460,27 @@ class SearchIndex:
             return "uncited"
         return "code" if keys & self._code_docs.keys() else "value"
 
+    def _read_pinyin(self, toks: Tokens, corrections: list[dict[str, str]]) -> None:
+        """Turn pinyin among the words of the query into Chinese terms."""
+        if not self._speller:
+            return
+        words, raw = toks.words, toks.raw
+        written = [(w, w) for word, w in zip(words, raw, strict=True) if word not in self.vocabulary]
+        if written and len(raw) > 1 and self._speller.from_pinyin("".join(raw)):  # "luo shuan niu ju"
+            written = [(" ".join(raw), "".join(raw))]
+        for shown, text in written:
+            terms = self._speller.from_pinyin(text)
+            if terms:
+                corrections.append({"from": shown, "to": " ".join(terms)})
+                toks.cjk = " ".join([toks.cjk, *terms]).strip()
+                gone = set(shown.split())
+                kept = [(word, w) for word, w in zip(toks.words, toks.raw, strict=True) if w not in gone]
+                toks.words, toks.raw = [word for word, _ in kept], [w for _, w in kept]
+
     def parse(self, query: str) -> tuple[list[_Unit], list[dict[str, str]]]:
         toks = tokenize(strip_question(query, self._hints))
         corrections: list[dict[str, str]] = []
+        self._read_pinyin(toks, corrections)
         words: list[str] = []
         fixed: dict[int, str] = {}
         for word, written in zip(toks.words, toks.raw, strict=True):
@@ -486,6 +514,11 @@ class SearchIndex:
             units.append(_Unit(word, "word", [(word, (word,), "", Q_EXACT)], corrected_from=fixed.get(i)))
         for run in toks.cjk.split():
             pieces = [run] if run in self._cjk_synonyms else self._segment(run)
+            if self._speller:
+                run, changes = self._speller.correct(run, pieces, self.cjk_vocabulary)
+                if changes:
+                    corrections += [{"from": written, "to": better} for written, better in changes]
+                    pieces = [run] if run in self._cjk_synonyms else self._segment(run)
             for piece in pieces:
                 group = self._cjk_synonyms.get(piece)
                 if group is not None:
@@ -767,6 +800,7 @@ def build_index(
     synonyms: Sequence[Sequence[str]] = (),
     names_zh: Mapping[str, str] | None = None,
     hints: Sequence[tuple[str, str]] = (),
+    pinyin: str = "",
 ) -> SearchIndex:
     """Index calculations (or planned entries). ``calc_groups`` maps id to a key of ``groups``."""
     groups = groups or {}
@@ -801,4 +835,4 @@ def build_index(
         for i in range(2, len(parts) + 1):  # "b.02.long" is also found as "b.02"
             codes[".".join(parts[:i])] = W_ID
         documents.append(Document(calc_id, entry, group, tuple(getattr(entry, "related", ())), fields, codes, short_id))
-    return SearchIndex(documents, groups, synonyms, tuple(hints))
+    return SearchIndex(documents, groups, synonyms, tuple(hints), pinyin)

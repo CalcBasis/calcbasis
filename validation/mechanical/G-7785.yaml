@@ -1,0 +1,564 @@
+calculation: mechanical/G-7785
+cases:
+- id: G-7785-V1
+  title: All forces, nonyielding ties
+  kind: hand_calculation
+  source: 'First half: S''_x = −500 + 300/0.81, S''_y = 750 + 500/0.81, S''_xy = 1000 kN/m; V_cc = 645 kN/m.'
+  inputs:
+    tie_type: nonyielding
+    connector_type: yielding
+    ties_close: 'yes'
+    ties_govern: 'yes'
+    design_method: LRFD
+    wall_thickness: 900.0 mm
+    connector_spacing: 200.0 mm
+    force_x: -1000.0 kN/m
+    force_y: 1500.0 kN/m
+    inplane_shear: 2000.0 kN/m
+    tension_nominal: 8280.0 kN/m
+    compression_nominal: 34000.0 kN/m
+    inplane_shear_nominal: 7000.0 kN/m
+    cross_shear_x: 1100.0 kN/m
+    cross_shear_y: 1000.0 kN/m
+    moment_x: 300.0 kN*m/m
+    moment_y: 500.0 kN*m/m
+    twisting_moment: 0.0 kN*m/m
+    connector_strength: 90.0 kN
+    cross_strength_x: 3200.0 kN/m
+    cross_strength_y: 3200.0 kN/m
+    concrete_shear: 860.0 kN/m
+  expect:
+    no_warnings: true
+    results:
+      use:
+        value: 0.987754
+        unit: '1'
+        rel_tol: 1.0e-05
+      membrane_use:
+        value: 0.525137
+        unit: '1'
+        rel_tol: 1.0e-05
+      first_half_use:
+        value: 0.525137
+        unit: '1'
+        rel_tol: 1.0e-05
+      second_half_use:
+        value: 0.279772
+        unit: '1'
+        rel_tol: 1.0e-05
+      cross_shear_use:
+        value: 0.458333
+        unit: '1'
+        rel_tol: 1.0e-05
+      cross_interaction:
+        value: 0.987754
+        unit: '1'
+        rel_tol: 1.0e-05
+      first_half_high:
+        value: 1867.9
+        unit: kN/m
+        rel_tol: 1.0e-05
+      first_half_low:
+        value: -630.248
+        unit: kN/m
+        rel_tol: 1.0e-05
+      second_half_high:
+        value: 749.898
+        unit: kN/m
+        rel_tol: 1.0e-05
+      second_half_low:
+        value: -1487.55
+        unit: kN/m
+        rel_tol: 1.0e-05
+      tie_part:
+        value: 0.461538
+        unit: '1'
+        rel_tol: 1.0e-05
+      connector_part:
+        value: 0.815697
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7785-V2
+  title: High compression
+  kind: hand_calculation
+  source: S_rx = −22000 is below −0.6·34000 kN/m, so j_x = 0.67; both principal forces are compression.
+  inputs:
+    tie_type: nonyielding
+    connector_type: yielding
+    ties_close: 'yes'
+    ties_govern: 'yes'
+    design_method: LRFD
+    wall_thickness: 900.0 mm
+    force_x: -22000.0 kN/m
+    force_y: -3000.0 kN/m
+    inplane_shear: 500.0 kN/m
+    tension_nominal: 8280.0 kN/m
+    compression_nominal: 34000.0 kN/m
+    inplane_shear_nominal: 7000.0 kN/m
+    cross_shear_x: 500.0 kN/m
+    cross_shear_y: 900.0 kN/m
+    moment_x: 200.0 kN*m/m
+    moment_y: 0.0 kN*m/m
+    twisting_moment: 100.0 kN*m/m
+    cross_strength_x: 3200.0 kN/m
+    cross_strength_y: 1800.0 kN/m
+    concrete_shear: 860.0 kN/m
+  expect:
+    no_warnings: true
+    results:
+      use:
+        value: 0.833264
+        unit: '1'
+        rel_tol: 1.0e-05
+      membrane_use:
+        value: 0.833264
+        unit: '1'
+        rel_tol: 1.0e-05
+      first_half_use:
+        value: 0.78582
+        unit: '1'
+        rel_tol: 1.0e-05
+      second_half_use:
+        value: 0.833264
+        unit: '1'
+        rel_tol: 1.0e-05
+      cross_shear_use:
+        value: 0.666667
+        unit: '1'
+        rel_tol: 1.0e-05
+      first_half_high:
+        value: -1481.18
+        unit: kN/m
+        rel_tol: 1.0e-05
+      first_half_low:
+        value: -10687.1
+        unit: kN/m
+        rel_tol: 1.0e-05
+      second_half_high:
+        value: -1499.28
+        unit: kN/m
+        rel_tol: 1.0e-05
+      second_half_low:
+        value: -11332.4
+        unit: kN/m
+        rel_tol: 1.0e-05
+- id: G-7785-V3
+  title: Compression and shear, ASD
+  kind: hand_calculation
+  source: 'Second case: S_max > 0 and the sum below zero.'
+  inputs:
+    tie_type: nonyielding
+    connector_type: yielding
+    ties_close: 'yes'
+    ties_govern: 'yes'
+    design_method: ASD
+    wall_thickness: 900.0 mm
+    force_x: -1000.0 kN/m
+    force_y: 300.0 kN/m
+    inplane_shear: 2000.0 kN/m
+    tension_nominal: 8280.0 kN/m
+    compression_nominal: 34000.0 kN/m
+    inplane_shear_nominal: 7000.0 kN/m
+    cross_shear_x: 0.0 kN/m
+    cross_shear_y: 0.0 kN/m
+    moment_x: 0.0 kN*m/m
+    moment_y: 0.0 kN*m/m
+    twisting_moment: 0.0 kN*m/m
+  expect:
+    no_warnings: true
+    results:
+      use:
+        value: 0.434377
+        unit: '1'
+        rel_tol: 1.0e-05
+      membrane_use:
+        value: 0.434377
+        unit: '1'
+        rel_tol: 1.0e-05
+      first_half_use:
+        value: 0.434377
+        unit: '1'
+        rel_tol: 1.0e-05
+      second_half_use:
+        value: 0.434377
+        unit: '1'
+        rel_tol: 1.0e-05
+      first_half_high:
+        value: 876.487
+        unit: kN/m
+        rel_tol: 1.0e-05
+      first_half_low:
+        value: -1226.49
+        unit: kN/m
+        rel_tol: 1.0e-05
+      second_half_high:
+        value: 876.487
+        unit: kN/m
+        rel_tol: 1.0e-05
+      second_half_low:
+        value: -1226.49
+        unit: kN/m
+        rel_tol: 1.0e-05
+- id: G-7785-V4
+  title: Ties far apart govern, too much shear
+  kind: hand_calculation
+  source: V_cc = 0 and Ψ = 0.5.
+  inputs:
+    tie_type: yielding
+    connector_type: nonyielding
+    ties_close: 'no'
+    ties_govern: 'yes'
+    design_method: LRFD
+    wall_thickness: 900.0 mm
+    connector_spacing: 250.0 mm
+    force_x: 3000.0 kN/m
+    force_y: 3000.0 kN/m
+    inplane_shear: 2500.0 kN/m
+    tension_nominal: 8280.0 kN/m
+    compression_nominal: 34000.0 kN/m
+    inplane_shear_nominal: 7000.0 kN/m
+    cross_shear_x: -700.0 kN/m
+    cross_shear_y: 400.0 kN/m
+    moment_x: 900.0 kN*m/m
+    moment_y: 900.0 kN*m/m
+    twisting_moment: 0.0 kN*m/m
+    connector_strength: 90.0 kN
+    cross_strength_x: 1500.0 kN/m
+    cross_strength_y: 1300.0 kN/m
+    concrete_shear: 860.0 kN/m
+  expect:
+    warnings:
+    - strength_exceeded
+    results:
+      use:
+        value: 2.97709
+        unit: '1'
+        rel_tol: 1.0e-05
+      membrane_use:
+        value: 1.00664
+        unit: '1'
+        rel_tol: 1.0e-05
+      first_half_use:
+        value: 1.00664
+        unit: '1'
+        rel_tol: 1.0e-05
+      second_half_use:
+        value: 0.469874
+        unit: '1'
+        rel_tol: 1.0e-05
+      cross_shear_use:
+        value: 0.622222
+        unit: '1'
+        rel_tol: 1.0e-05
+      cross_interaction:
+        value: 2.97709
+        unit: '1'
+        rel_tol: 1.0e-05
+      first_half_high:
+        value: 3861.11
+        unit: kN/m
+        rel_tol: 1.0e-05
+      first_half_low:
+        value: 1361.11
+        unit: kN/m
+        rel_tol: 1.0e-05
+      second_half_high:
+        value: 1638.89
+        unit: kN/m
+        rel_tol: 1.0e-05
+      second_half_low:
+        value: -861.111
+        unit: kN/m
+        rel_tol: 1.0e-05
+      tie_part:
+        value: 1.03248
+        unit: '1'
+        rel_tol: 1.0e-05
+      connector_part:
+        value: 1.38242
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7785-V5
+  title: Ties far apart, the concrete governs
+  kind: hand_calculation
+  source: Each direction is checked alone.
+  inputs:
+    tie_type: nonyielding
+    connector_type: yielding
+    ties_close: 'no'
+    ties_govern: 'no'
+    design_method: LRFD
+    wall_thickness: 900.0 mm
+    connector_spacing: 250.0 mm
+    force_x: 500.0 kN/m
+    force_y: 500.0 kN/m
+    inplane_shear: 1000.0 kN/m
+    tension_nominal: 8280.0 kN/m
+    compression_nominal: 34000.0 kN/m
+    inplane_shear_nominal: 7000.0 kN/m
+    cross_shear_x: 700.0 kN/m
+    cross_shear_y: 700.0 kN/m
+    moment_x: 0.0 kN*m/m
+    moment_y: 0.0 kN*m/m
+    twisting_moment: 0.0 kN*m/m
+    connector_strength: 90.0 kN
+    cross_strength_x: 1500.0 kN/m
+    cross_strength_y: 1500.0 kN/m
+    concrete_shear: 860.0 kN/m
+  expect:
+    no_warnings: true
+    results:
+      use:
+        value: 0.622222
+        unit: '1'
+        rel_tol: 1.0e-05
+      membrane_use:
+        value: 0.210762
+        unit: '1'
+        rel_tol: 1.0e-05
+      first_half_use:
+        value: 0.210762
+        unit: '1'
+        rel_tol: 1.0e-05
+      second_half_use:
+        value: 0.210762
+        unit: '1'
+        rel_tol: 1.0e-05
+      cross_shear_use:
+        value: 0.622222
+        unit: '1'
+        rel_tol: 1.0e-05
+      first_half_high:
+        value: 750.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      first_half_low:
+        value: -250.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      second_half_high:
+        value: 750.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      second_half_low:
+        value: -250.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+- id: G-7785-V6
+  title: Yielding ties, ASD
+  kind: hand_calculation
+  source: n = 2, strengths over 2.00.
+  inputs:
+    tie_type: yielding
+    connector_type: yielding
+    ties_close: 'yes'
+    ties_govern: 'yes'
+    design_method: ASD
+    wall_thickness: 900.0 mm
+    connector_spacing: 200.0 mm
+    force_x: -1000.0 kN/m
+    force_y: 1500.0 kN/m
+    inplane_shear: 2000.0 kN/m
+    tension_nominal: 8280.0 kN/m
+    compression_nominal: 34000.0 kN/m
+    inplane_shear_nominal: 7000.0 kN/m
+    cross_shear_x: 1100.0 kN/m
+    cross_shear_y: 1000.0 kN/m
+    moment_x: 0.0 kN*m/m
+    moment_y: 0.0 kN*m/m
+    twisting_moment: 0.0 kN*m/m
+    connector_strength: 90.0 kN
+    cross_strength_x: 3200.0 kN/m
+    cross_strength_y: 3200.0 kN/m
+    concrete_shear: 860.0 kN/m
+  expect:
+    warnings:
+    - strength_exceeded
+    results:
+      use:
+        value: 1.7886
+        unit: '1'
+        rel_tol: 1.0e-05
+      membrane_use:
+        value: 0.577636
+        unit: '1'
+        rel_tol: 1.0e-05
+      first_half_use:
+        value: 0.577636
+        unit: '1'
+        rel_tol: 1.0e-05
+      second_half_use:
+        value: 0.577636
+        unit: '1'
+        rel_tol: 1.0e-05
+      cross_shear_use:
+        value: 0.6875
+        unit: '1'
+        rel_tol: 1.0e-05
+      cross_interaction:
+        value: 1.7886
+        unit: '1'
+        rel_tol: 1.0e-05
+      first_half_high:
+        value: 1304.25
+        unit: kN/m
+        rel_tol: 1.0e-05
+      first_half_low:
+        value: -1054.25
+        unit: kN/m
+        rel_tol: 1.0e-05
+      second_half_high:
+        value: 1304.25
+        unit: kN/m
+        rel_tol: 1.0e-05
+      second_half_low:
+        value: -1054.25
+        unit: kN/m
+        rel_tol: 1.0e-05
+      tie_part:
+        value: 1.05983
+        unit: '1'
+        rel_tol: 1.0e-05
+      connector_part:
+        value: 0.815697
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7785-B1
+  title: Pure in-plane shear
+  kind: boundary
+  source: 'S_max + S_min = 0: 1500/(0.475·7000) = 0.451.'
+  inputs:
+    tie_type: nonyielding
+    connector_type: yielding
+    ties_close: 'yes'
+    ties_govern: 'yes'
+    design_method: LRFD
+    wall_thickness: 900.0 mm
+    force_x: 0.0 kN/m
+    force_y: 0.0 kN/m
+    inplane_shear: 3000.0 kN/m
+    tension_nominal: 8280.0 kN/m
+    compression_nominal: 34000.0 kN/m
+    inplane_shear_nominal: 7000.0 kN/m
+    cross_shear_x: 0.0 kN/m
+    cross_shear_y: 0.0 kN/m
+    moment_x: 0.0 kN*m/m
+    moment_y: 0.0 kN*m/m
+    twisting_moment: 0.0 kN*m/m
+  expect:
+    no_warnings: true
+    results:
+      use:
+        value: 0.451128
+        unit: '1'
+        rel_tol: 1.0e-05
+      membrane_use:
+        value: 0.451128
+        unit: '1'
+        rel_tol: 1.0e-05
+      first_half_use:
+        value: 0.451128
+        unit: '1'
+        rel_tol: 1.0e-05
+      second_half_use:
+        value: 0.451128
+        unit: '1'
+        rel_tol: 1.0e-05
+      first_half_high:
+        value: 1500.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      first_half_low:
+        value: -1500.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      second_half_high:
+        value: 1500.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      second_half_low:
+        value: -1500.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+- id: G-7785-R1
+  title: Shear without its strength
+  kind: reject
+  source: Out-of-plane strengths are needed.
+  inputs:
+    tie_type: nonyielding
+    connector_type: yielding
+    ties_close: 'yes'
+    ties_govern: 'yes'
+    design_method: LRFD
+    wall_thickness: 900.0 mm
+    connector_spacing: 200.0 mm
+    force_x: -1000.0 kN/m
+    force_y: 1500.0 kN/m
+    inplane_shear: 2000.0 kN/m
+    tension_nominal: 8280.0 kN/m
+    compression_nominal: 34000.0 kN/m
+    inplane_shear_nominal: 7000.0 kN/m
+    cross_shear_x: 1100.0 kN/m
+    cross_shear_y: 1000.0 kN/m
+    moment_x: 300.0 kN*m/m
+    moment_y: 500.0 kN*m/m
+    twisting_moment: 0.0 kN*m/m
+    connector_strength: 90.0 kN
+    cross_strength_y: 3200.0 kN/m
+    concrete_shear: 860.0 kN/m
+  expect_error: missing_input
+- id: G-7785-R2
+  title: Shear in both directions without the studs
+  kind: reject
+  source: The interaction needs the connectors.
+  inputs:
+    tie_type: nonyielding
+    connector_type: yielding
+    ties_close: 'yes'
+    ties_govern: 'yes'
+    design_method: LRFD
+    wall_thickness: 900.0 mm
+    connector_spacing: 200.0 mm
+    force_x: -1000.0 kN/m
+    force_y: 1500.0 kN/m
+    inplane_shear: 2000.0 kN/m
+    tension_nominal: 8280.0 kN/m
+    compression_nominal: 34000.0 kN/m
+    inplane_shear_nominal: 7000.0 kN/m
+    cross_shear_x: 1100.0 kN/m
+    cross_shear_y: 1000.0 kN/m
+    moment_x: 300.0 kN*m/m
+    moment_y: 500.0 kN*m/m
+    twisting_moment: 0.0 kN*m/m
+    cross_strength_x: 3200.0 kN/m
+    cross_strength_y: 3200.0 kN/m
+    concrete_shear: 860.0 kN/m
+  expect_error: missing_input
+- id: G-7785-R3
+  title: Strength below the part of the concrete
+  kind: reject
+  source: The values do not fit.
+  inputs:
+    tie_type: nonyielding
+    connector_type: yielding
+    ties_close: 'yes'
+    ties_govern: 'yes'
+    design_method: LRFD
+    wall_thickness: 900.0 mm
+    connector_spacing: 200.0 mm
+    force_x: -1000.0 kN/m
+    force_y: 1500.0 kN/m
+    inplane_shear: 2000.0 kN/m
+    tension_nominal: 8280.0 kN/m
+    compression_nominal: 34000.0 kN/m
+    inplane_shear_nominal: 7000.0 kN/m
+    cross_shear_x: 1100.0 kN/m
+    cross_shear_y: 1000.0 kN/m
+    moment_x: 300.0 kN*m/m
+    moment_y: 500.0 kN*m/m
+    twisting_moment: 0.0 kN*m/m
+    connector_strength: 90.0 kN
+    cross_strength_x: 3200.0 kN/m
+    cross_strength_y: 800 kN/m
+    concrete_shear: 860.0 kN/m
+  expect_error: invalid_value
