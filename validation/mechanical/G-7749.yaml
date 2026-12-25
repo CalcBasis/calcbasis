@@ -1,0 +1,422 @@
+calculation: mechanical/G-7749
+cases:
+- id: G-7749-V1
+  title: Heavy column without continuity plates
+  kind: hand_calculation
+  source: Table 6.5; R_wy = (6·55 + 78.5)·345·25.
+  inputs:
+    face_moment: 500.0 kN*m
+    beam_depth: 460.0 mm
+    beam_flange_thickness: 14.5 mm
+    gauge: 140.0 mm
+    inner_pitch: 50.0 mm
+    outer_pitch: 50.0 mm
+    plate_thickness: 32.0 mm
+    column_depth: 375.0 mm
+    column_flange_width: 395.0 mm
+    column_flange_thickness: 40.0 mm
+    column_web_thickness: 25.0 mm
+    fillet_distance: 55.0 mm
+    column_yield_strength: 345.0 MPa
+  expect:
+    no_warnings: true
+    results:
+      flange_thickness_required:
+        value: 20.4711
+        unit: mm
+        rel_tol: 1.0e-05
+      flange_force:
+        value: 1122.33
+        unit: kN
+        rel_tol: 1.0e-05
+      flange_strength:
+        value: 4756.47
+        unit: kN
+        rel_tol: 1.0e-05
+      web_yielding:
+        value: 3523.31
+        unit: kN
+        rel_tol: 1.0e-05
+      web_crippling:
+        value: 5162.81
+        unit: kN
+        rel_tol: 1.0e-05
+      continuity_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      yield_line_parameter:
+        value: 3838.78
+        unit: mm
+        rel_tol: 1.0e-05
+      bearing_length:
+        value: 78.5
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7749-V2
+  title: Lighter column with continuity plates and fillet welds
+  kind: hand_calculation
+  source: Table 6.5, both patterns; l_b = 14.5 + 16 + 64 mm.
+  inputs:
+    face_moment: 500.0 kN*m
+    beam_depth: 460.0 mm
+    beam_flange_thickness: 14.5 mm
+    gauge: 140.0 mm
+    inner_pitch: 50.0 mm
+    outer_pitch: 50.0 mm
+    plate_thickness: 32.0 mm
+    column_depth: 365.0 mm
+    column_flange_width: 370.0 mm
+    column_flange_thickness: 22.0 mm
+    column_web_thickness: 14.0 mm
+    fillet_distance: 38.0 mm
+    continuity_plate_thickness: 16.0 mm
+    column_yield_strength: 345.0 MPa
+    weld_size: 8.0 mm
+  expect:
+    no_warnings: true
+    results:
+      flange_thickness_required:
+        value: 20.7327
+        unit: mm
+        rel_tol: 1.0e-05
+      stiffened_thickness_required:
+        value: 15.3015
+        unit: mm
+        rel_tol: 1.0e-05
+      flange_force:
+        value: 1122.33
+        unit: kN
+        rel_tol: 1.0e-05
+      flange_strength:
+        value: 1402.75
+        unit: kN
+        rel_tol: 1.0e-05
+      web_yielding:
+        value: 1557.67
+        unit: kN
+        rel_tol: 1.0e-05
+      web_crippling:
+        value: 1707.39
+        unit: kN
+        rel_tol: 1.0e-05
+      continuity_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      yield_line_parameter:
+        value: 3742.51
+        unit: mm
+        rel_tol: 1.0e-05
+      stiffened_parameter:
+        value: 6870.76
+        unit: mm
+        rel_tol: 1.0e-05
+      bearing_length:
+        value: 94.5
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7749-V3
+  title: Eight bolts, less than a column depth from the top
+  kind: hand_calculation
+  source: Table 6.6; C_t = 0.5, crippling as in the span.
+  inputs:
+    face_moment: 2200.0 kN*m
+    beam_depth: 760.0 mm
+    beam_flange_thickness: 24.0 mm
+    gauge: 140.0 mm
+    inner_pitch: 50.0 mm
+    outer_pitch: 50.0 mm
+    row_spacing: 95.0 mm
+    plate_thickness: 38.0 mm
+    column_depth: 420.0 mm
+    column_flange_width: 405.0 mm
+    column_flange_thickness: 48.0 mm
+    column_web_thickness: 30.0 mm
+    fillet_distance: 65.0 mm
+    continuity_plate_thickness: 25.0 mm
+    end_distance: 300.0 mm
+    column_yield_strength: 345.0 MPa
+  expect:
+    no_warnings: true
+    results:
+      flange_thickness_required:
+        value: 27.9985
+        unit: mm
+        rel_tol: 1.0e-05
+      stiffened_thickness_required:
+        value: 22.2699
+        unit: mm
+        rel_tol: 1.0e-05
+      flange_force:
+        value: 2989.13
+        unit: kN
+        rel_tol: 1.0e-05
+      flange_strength:
+        value: 9751.72
+        unit: kN
+        rel_tol: 1.0e-05
+      web_yielding:
+        value: 3053.25
+        unit: kN
+        rel_tol: 1.0e-05
+      web_crippling:
+        value: 7676.35
+        unit: kN
+        rel_tol: 1.0e-05
+      continuity_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      yield_line_parameter:
+        value: 9029.37
+        unit: mm
+        rel_tol: 1.0e-05
+      stiffened_parameter:
+        value: 14272.2
+        unit: mm
+        rel_tol: 1.0e-05
+      bearing_length:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7749-V4
+  title: Eight bolts near the top of a thin column
+  kind: hand_calculation
+  source: 'l_b/d_c = 0.26: equation 6.7-21; the flange is too thin even with plates.'
+  inputs:
+    face_moment: 2200.0 kN*m
+    beam_depth: 760.0 mm
+    beam_flange_thickness: 24.0 mm
+    gauge: 140.0 mm
+    inner_pitch: 50.0 mm
+    outer_pitch: 50.0 mm
+    row_spacing: 95.0 mm
+    plate_thickness: 38.0 mm
+    column_depth: 380.0 mm
+    column_flange_width: 395.0 mm
+    column_flange_thickness: 30.0 mm
+    column_web_thickness: 19.0 mm
+    fillet_distance: 45.0 mm
+    continuity_plate_thickness: 25.0 mm
+    end_distance: 150.0 mm
+    column_yield_strength: 345.0 MPa
+  expect:
+    warnings:
+    - continuity_plates_needed
+    results:
+      flange_thickness_required:
+        value: 28.0954
+        unit: mm
+        rel_tol: 1.0e-05
+      stiffened_thickness_required:
+        value: 22.4363
+        unit: mm
+        rel_tol: 1.0e-05
+      flange_force:
+        value: 2989.13
+        unit: kN
+        rel_tol: 1.0e-05
+      flange_strength:
+        value: 3783.02
+        unit: kN
+        rel_tol: 1.0e-05
+      web_yielding:
+        value: 1540.42
+        unit: kN
+        rel_tol: 1.0e-05
+      web_crippling:
+        value: 1616.2
+        unit: kN
+        rel_tol: 1.0e-05
+      continuity_force:
+        value: 1448.71
+        unit: kN
+        rel_tol: 1.0e-05
+      yield_line_parameter:
+        value: 8967.17
+        unit: mm
+        rel_tol: 1.0e-05
+      stiffened_parameter:
+        value: 14061.3
+        unit: mm
+        rel_tol: 1.0e-05
+      bearing_length:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7749-V5
+  title: Wide inner pitch near the top
+  kind: hand_calculation
+  source: 'p_si is limited to s = 99 mm; l_b/d_c = 0.12: equation 6.7-20.'
+  inputs:
+    face_moment: 400.0 kN*m
+    beam_depth: 460.0 mm
+    beam_flange_thickness: 14.5 mm
+    gauge: 100.0 mm
+    inner_pitch: 130.0 mm
+    outer_pitch: 60.0 mm
+    plate_thickness: 16.0 mm
+    column_depth: 375.0 mm
+    column_flange_width: 395.0 mm
+    column_flange_thickness: 27.0 mm
+    column_web_thickness: 17.0 mm
+    fillet_distance: 42.0 mm
+    continuity_plate_thickness: 16.0 mm
+    end_distance: 100.0 mm
+    column_yield_strength: 345.0 MPa
+  expect:
+    no_warnings: true
+    results:
+      flange_thickness_required:
+        value: 15.7297
+        unit: mm
+        rel_tol: 1.0e-05
+      stiffened_thickness_required:
+        value: 13.7516
+        unit: mm
+        rel_tol: 1.0e-05
+      flange_force:
+        value: 897.868
+        unit: kN
+        rel_tol: 1.0e-05
+      flange_strength:
+        value: 2936.46
+        unit: kN
+        rel_tol: 1.0e-05
+      web_yielding:
+        value: 1011.71
+        unit: kN
+        rel_tol: 1.0e-05
+      web_crippling:
+        value: 1076.3
+        unit: kN
+        rel_tol: 1.0e-05
+      continuity_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      yield_line_parameter:
+        value: 5201.46
+        unit: mm
+        rel_tol: 1.0e-05
+      stiffened_parameter:
+        value: 6805.46
+        unit: mm
+        rel_tol: 1.0e-05
+      bearing_length:
+        value: 46.5
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7749-B1
+  title: Flange force exactly half a column depth from the top
+  kind: boundary
+  source: Crippling as in the span, yielding with C_t = 0.5.
+  inputs:
+    face_moment: 500.0 kN*m
+    beam_depth: 460.0 mm
+    beam_flange_thickness: 14.5 mm
+    gauge: 140.0 mm
+    inner_pitch: 50.0 mm
+    outer_pitch: 50.0 mm
+    plate_thickness: 32.0 mm
+    column_depth: 375.0 mm
+    column_flange_width: 395.0 mm
+    column_flange_thickness: 40.0 mm
+    column_web_thickness: 25.0 mm
+    fillet_distance: 55.0 mm
+    end_distance: 187.5 mm
+    column_yield_strength: 345.0 MPa
+  expect:
+    no_warnings: true
+    results:
+      flange_thickness_required:
+        value: 20.4711
+        unit: mm
+        rel_tol: 1.0e-05
+      flange_force:
+        value: 1122.33
+        unit: kN
+        rel_tol: 1.0e-05
+      flange_strength:
+        value: 4756.47
+        unit: kN
+        rel_tol: 1.0e-05
+      web_yielding:
+        value: 2100.19
+        unit: kN
+        rel_tol: 1.0e-05
+      web_crippling:
+        value: 5162.81
+        unit: kN
+        rel_tol: 1.0e-05
+      continuity_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      yield_line_parameter:
+        value: 3838.78
+        unit: mm
+        rel_tol: 1.0e-05
+      bearing_length:
+        value: 78.5
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7749-R1
+  title: Gauge above the column flange
+  kind: reject
+  source: Wrong value.
+  inputs:
+    face_moment: 500.0 kN*m
+    beam_depth: 460.0 mm
+    beam_flange_thickness: 14.5 mm
+    gauge: 400 mm
+    inner_pitch: 50.0 mm
+    outer_pitch: 50.0 mm
+    plate_thickness: 32.0 mm
+    column_depth: 375.0 mm
+    column_flange_width: 395.0 mm
+    column_flange_thickness: 40.0 mm
+    column_web_thickness: 25.0 mm
+    fillet_distance: 55.0 mm
+    column_yield_strength: 345.0 MPa
+  expect_error: invalid_value
+- id: G-7749-R2
+  title: Rows do not fit into the beam
+  kind: reject
+  source: Wrong unit.
+  inputs:
+    face_moment: 500.0 kN*m
+    beam_depth: 46 mm
+    beam_flange_thickness: 14.5 mm
+    gauge: 140.0 mm
+    inner_pitch: 50.0 mm
+    outer_pitch: 50.0 mm
+    plate_thickness: 32.0 mm
+    column_depth: 375.0 mm
+    column_flange_width: 395.0 mm
+    column_flange_thickness: 40.0 mm
+    column_web_thickness: 25.0 mm
+    fillet_distance: 55.0 mm
+    column_yield_strength: 345.0 MPa
+  expect_error: invalid_value
+- id: G-7749-R3
+  title: Continuity plate covers the bolts
+  kind: reject
+  source: Wrong unit.
+  inputs:
+    face_moment: 500.0 kN*m
+    beam_depth: 460.0 mm
+    beam_flange_thickness: 14.5 mm
+    gauge: 140.0 mm
+    inner_pitch: 50.0 mm
+    outer_pitch: 50.0 mm
+    plate_thickness: 32.0 mm
+    column_depth: 375.0 mm
+    column_flange_width: 395.0 mm
+    column_flange_thickness: 40.0 mm
+    column_web_thickness: 25.0 mm
+    fillet_distance: 55.0 mm
+    column_yield_strength: 345.0 MPa
+    continuity_plate_thickness: 160 mm
+  expect_error: invalid_value

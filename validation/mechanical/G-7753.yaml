@@ -1,0 +1,432 @@
+calculation: mechanical/G-7753
+cases:
+- id: G-7753-V1
+  title: Welded bracket with four column bolts
+  kind: hand_calculation
+  source: 'Beam flange narrower than the bracket: l_w = 2·(450 − 64 − 125).'
+  inputs:
+    bracket: welded
+    column_bolts: '4'
+    face_moment: 900.0 kN*m
+    ry: 1.1
+    rt: 1.1
+    beam_depth: 530.0 mm
+    lever_arm: 750.0 mm
+    bracket_length: 450.0 mm
+    column_bolt_diameter: 38.0 mm
+    beam_flange_width: 210.0 mm
+    column_flange_width: 400.0 mm
+    column_flange_thickness: 35.0 mm
+    bracket_width: 240.0 mm
+    weld_size: 22.0 mm
+    bolt_tensile_stress: 780.0 MPa
+    column_yield_strength: 345.0 MPa
+    column_tensile_strength: 450.0 MPa
+    electrode_strength: 490.0 MPa
+  expect:
+    no_warnings: true
+    results:
+      bolt_tension:
+        value: 300.0
+        unit: kN
+        rel_tol: 1.0e-05
+      bolt_use:
+        value: 0.376814
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_width_required:
+        value: 351.429
+        unit: mm
+        rel_tol: 1.0e-05
+      flange_thickness_required:
+        value: 24.3717
+        unit: mm
+        rel_tol: 1.0e-05
+      flange_force:
+        value: 1698.11
+        unit: kN
+        rel_tol: 1.0e-05
+      weld_use:
+        value: 0.790431
+        unit: '1'
+        rel_tol: 1.0e-05
+      weld_size_required:
+        value: 17.3895
+        unit: mm
+        rel_tol: 1.0e-05
+      bolt_strength:
+        value: 796.149
+        unit: kN
+        rel_tol: 1.0e-05
+      weld_length:
+        value: 522.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7753-V2
+  title: Bolted bracket with six column bolts, column flange too small
+  kind: hand_calculation
+  source: Tearout at the ends, bolt shear inside.
+  inputs:
+    bracket: bolted
+    column_bolts: '6'
+    face_moment: 1500.0 kN*m
+    ry: 1.1
+    rt: 1.1
+    beam_depth: 760.0 mm
+    lever_arm: 1040.0 mm
+    bracket_length: 640.0 mm
+    column_bolt_diameter: 38.0 mm
+    beam_flange_width: 265.0 mm
+    column_flange_width: 300.0 mm
+    column_flange_thickness: 20.0 mm
+    beam_flange_thickness: 24.0 mm
+    end_clear_distance: 30.0 mm
+    inner_clear_distance: 60.0 mm
+    bolt_tensile_stress: 780.0 MPa
+    column_yield_strength: 345.0 MPa
+    column_tensile_strength: 450.0 MPa
+    beam_bolts: 12
+    bolt_shear_stress: 580.0 MPa
+    beam_tensile_strength: 450.0 MPa
+  expect:
+    warnings:
+    - column_flange_too_narrow
+    - column_flange_too_thin
+    results:
+      bolt_tension:
+        value: 240.385
+        unit: kN
+        rel_tol: 1.0e-05
+      bolt_use:
+        value: 0.301934
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_width_required:
+        value: 351.429
+        unit: mm
+        rel_tol: 1.0e-05
+      flange_thickness_required:
+        value: 24.8743
+        unit: mm
+        rel_tol: 1.0e-05
+      flange_force:
+        value: 1973.68
+        unit: kN
+        rel_tol: 1.0e-05
+      beam_bolt_use:
+        value: 0.511705
+        unit: '1'
+        rel_tol: 1.0e-05
+      beam_bolt_strength:
+        value: 3857.07
+        unit: kN
+        rel_tol: 1.0e-05
+      bolt_strength:
+        value: 796.149
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7753-V3
+  title: Welded bracket with two bolts, overloaded
+  kind: hand_calculation
+  source: 'Beam flange as wide as the bracket: no overlap.'
+  inputs:
+    bracket: welded
+    column_bolts: '2'
+    face_moment: 900.0 kN*m
+    ry: 1.1
+    rt: 1.1
+    beam_depth: 460.0 mm
+    lever_arm: 600.0 mm
+    bracket_length: 400.0 mm
+    column_bolt_diameter: 35.0 mm
+    beam_flange_width: 230.0 mm
+    bracket_width: 230.0 mm
+    weld_size: 13.0 mm
+    bolt_tensile_stress: 780.0 MPa
+    column_yield_strength: 345.0 MPa
+    column_tensile_strength: 450.0 MPa
+    electrode_strength: 490.0 MPa
+  expect:
+    warnings:
+    - strength_exceeded
+    results:
+      bolt_tension:
+        value: 750.0
+        unit: kN
+        rel_tol: 1.0e-05
+      bolt_use:
+        value: 1.11045
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_width_required:
+        value: 325.714
+        unit: mm
+        rel_tol: 1.0e-05
+      flange_thickness_required:
+        value: 28.6004
+        unit: mm
+        rel_tol: 1.0e-05
+      flange_force:
+        value: 1956.52
+        unit: kN
+        rel_tol: 1.0e-05
+      weld_use:
+        value: 1.19719
+        unit: '1'
+        rel_tol: 1.0e-05
+      weld_size_required:
+        value: 15.5635
+        unit: mm
+        rel_tol: 1.0e-05
+      bolt_strength:
+        value: 675.403
+        unit: kN
+        rel_tol: 1.0e-05
+      weld_length:
+        value: 672.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7753-V4
+  title: Bolted bracket on a thin flange
+  kind: hand_calculation
+  source: Bearing 2.4·450·28·12 = 363 kN is above bolt shear 357 kN; tearout 389 kN.
+  inputs:
+    bracket: bolted
+    column_bolts: '4'
+    face_moment: 900.0 kN*m
+    ry: 1.1
+    rt: 1.1
+    beam_depth: 610.0 mm
+    lever_arm: 830.0 mm
+    bracket_length: 450.0 mm
+    column_bolt_diameter: 38.0 mm
+    beam_flange_width: 255.0 mm
+    beam_flange_thickness: 12.0 mm
+    end_clear_distance: 60.0 mm
+    inner_clear_distance: 60.0 mm
+    bolt_tensile_stress: 780.0 MPa
+    column_yield_strength: 345.0 MPa
+    column_tensile_strength: 450.0 MPa
+    beam_bolts: 8
+    bolt_shear_stress: 580.0 MPa
+    beam_tensile_strength: 450.0 MPa
+  expect:
+    no_warnings: true
+    results:
+      bolt_tension:
+        value: 271.084
+        unit: kN
+        rel_tol: 1.0e-05
+      bolt_use:
+        value: 0.340495
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_width_required:
+        value: 351.429
+        unit: mm
+        rel_tol: 1.0e-05
+      flange_thickness_required:
+        value: 23.1674
+        unit: mm
+        rel_tol: 1.0e-05
+      flange_force:
+        value: 1475.41
+        unit: kN
+        rel_tol: 1.0e-05
+      beam_bolt_use:
+        value: 0.573781
+        unit: '1'
+        rel_tol: 1.0e-05
+      beam_bolt_strength:
+        value: 2571.38
+        unit: kN
+        rel_tol: 1.0e-05
+      bolt_strength:
+        value: 796.149
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7753-B1
+  title: Moment at the limit of the column bolts
+  kind: boundary
+  source: The use is 1.
+  inputs:
+    bracket: welded
+    column_bolts: '4'
+    face_moment: 2388.446080374097 kN*m
+    ry: 1.1
+    rt: 1.1
+    beam_depth: 530.0 mm
+    lever_arm: 750.0 mm
+    bracket_length: 450.0 mm
+    column_bolt_diameter: 38.0 mm
+    beam_flange_width: 210.0 mm
+    bracket_width: 240.0 mm
+    weld_size: 30.0 mm
+    bolt_tensile_stress: 780.0 MPa
+    column_yield_strength: 345.0 MPa
+    column_tensile_strength: 450.0 MPa
+    electrode_strength: 690.0 MPa
+  expect:
+    warnings:
+    - strength_exceeded
+    results:
+      bolt_tension:
+        value: 796.149
+        unit: kN
+        rel_tol: 1.0e-05
+      bolt_use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_width_required:
+        value: 351.429
+        unit: mm
+        rel_tol: 1.0e-05
+      flange_thickness_required:
+        value: 39.7029
+        unit: mm
+        rel_tol: 1.0e-05
+      flange_force:
+        value: 4506.5
+        unit: kN
+        rel_tol: 1.0e-05
+      weld_use:
+        value: 1.09241
+        unit: '1'
+        rel_tol: 1.0e-05
+      weld_size_required:
+        value: 32.7723
+        unit: mm
+        rel_tol: 1.0e-05
+      bolt_strength:
+        value: 796.149
+        unit: kN
+        rel_tol: 1.0e-05
+      weld_length:
+        value: 522.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7753-R1
+  title: Weld data missing
+  kind: reject
+  source: No electrode strength.
+  inputs:
+    bracket: welded
+    column_bolts: '4'
+    face_moment: 900.0 kN*m
+    ry: 1.1
+    rt: 1.1
+    beam_depth: 530.0 mm
+    lever_arm: 750.0 mm
+    bracket_length: 450.0 mm
+    column_bolt_diameter: 38.0 mm
+    beam_flange_width: 210.0 mm
+    column_flange_width: 400.0 mm
+    column_flange_thickness: 35.0 mm
+    bracket_width: 240.0 mm
+    weld_size: 22.0 mm
+    bolt_tensile_stress: 780.0 MPa
+    column_yield_strength: 345.0 MPa
+    column_tensile_strength: 450.0 MPa
+  expect_error: missing_input
+- id: G-7753-R2
+  title: Beam bolts missing
+  kind: reject
+  source: No bolt data.
+  inputs:
+    bracket: bolted
+    column_bolts: '6'
+    face_moment: 1500.0 kN*m
+    ry: 1.1
+    rt: 1.1
+    beam_depth: 760.0 mm
+    lever_arm: 1040.0 mm
+    bracket_length: 640.0 mm
+    column_bolt_diameter: 38.0 mm
+    beam_flange_width: 265.0 mm
+    column_flange_width: 300.0 mm
+    column_flange_thickness: 20.0 mm
+    beam_flange_thickness: 24.0 mm
+    end_clear_distance: 30.0 mm
+    inner_clear_distance: 60.0 mm
+    bolt_tensile_stress: 780.0 MPa
+    column_yield_strength: 345.0 MPa
+    column_tensile_strength: 450.0 MPa
+    bolt_shear_stress: 580.0 MPa
+    beam_tensile_strength: 450.0 MPa
+  expect_error: missing_input
+- id: G-7753-R3
+  title: Lever arm below the beam depth
+  kind: reject
+  source: Brackets sit outside the flanges.
+  inputs:
+    bracket: welded
+    column_bolts: '4'
+    face_moment: 900.0 kN*m
+    ry: 1.1
+    rt: 1.1
+    beam_depth: 530.0 mm
+    lever_arm: 500 mm
+    bracket_length: 450.0 mm
+    column_bolt_diameter: 38.0 mm
+    beam_flange_width: 210.0 mm
+    column_flange_width: 400.0 mm
+    column_flange_thickness: 35.0 mm
+    bracket_width: 240.0 mm
+    weld_size: 22.0 mm
+    bolt_tensile_stress: 780.0 MPa
+    column_yield_strength: 345.0 MPa
+    column_tensile_strength: 450.0 MPa
+    electrode_strength: 490.0 MPa
+  expect_error: invalid_value
+- id: G-7753-R4
+  title: Odd number of beam bolts
+  kind: reject
+  source: Two lines of bolts.
+  inputs:
+    bracket: bolted
+    column_bolts: '6'
+    face_moment: 1500.0 kN*m
+    ry: 1.1
+    rt: 1.1
+    beam_depth: 760.0 mm
+    lever_arm: 1040.0 mm
+    bracket_length: 640.0 mm
+    column_bolt_diameter: 38.0 mm
+    beam_flange_width: 265.0 mm
+    column_flange_width: 300.0 mm
+    column_flange_thickness: 20.0 mm
+    beam_flange_thickness: 24.0 mm
+    end_clear_distance: 30.0 mm
+    inner_clear_distance: 60.0 mm
+    bolt_tensile_stress: 780.0 MPa
+    column_yield_strength: 345.0 MPa
+    column_tensile_strength: 450.0 MPa
+    beam_bolts: 11
+    bolt_shear_stress: 580.0 MPa
+    beam_tensile_strength: 450.0 MPa
+  expect_error: invalid_value
+- id: G-7753-R5
+  title: No reserve between yield and rupture
+  kind: reject
+  source: R_y·F_y above R_t·F_u.
+  inputs:
+    bracket: welded
+    column_bolts: '4'
+    face_moment: 900.0 kN*m
+    ry: 1.5
+    rt: 1.1
+    beam_depth: 530.0 mm
+    lever_arm: 750.0 mm
+    bracket_length: 450.0 mm
+    column_bolt_diameter: 38.0 mm
+    beam_flange_width: 210.0 mm
+    column_flange_width: 400.0 mm
+    column_flange_thickness: 35.0 mm
+    bracket_width: 240.0 mm
+    weld_size: 22.0 mm
+    bolt_tensile_stress: 780.0 MPa
+    column_yield_strength: 345.0 MPa
+    column_tensile_strength: 450.0 MPa
+    electrode_strength: 490.0 MPa
+  expect_error: out_of_scope

@@ -1,0 +1,372 @@
+calculation: mechanical/A-7102
+cases:
+- id: A-7102-V1
+  title: Three load levels on category C
+  kind: hand_calculation
+  source: Life from the sum of n_i/N_i with the same line.
+  inputs:
+    category: C
+    spectrum:
+    - stress_range:
+        value: 60.0
+        unit: MPa
+      count:
+        value: 10000.0
+        unit: '1'
+    - stress_range:
+        value: 40.0
+        unit: MPa
+      count:
+        value: 200000.0
+        unit: '1'
+    - stress_range:
+        value: 20.0
+        unit: MPa
+      count:
+        value: 2000000.0
+        unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      total_cycles:
+        value: 2210000.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      equivalent_range:
+        value: 25.0820017
+        unit: MPa
+        rel_tol: 2.0e-06
+      largest_range:
+        value: 60.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      fatigue_limit:
+        value: 28.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      allowable_range:
+        value: 34.7005468
+        unit: MPa
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.722812867
+        unit: '1'
+        rel_tol: 2.0e-06
+      life:
+        value: 7203409.23
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-7102-V2
+  title: One rare large range
+  kind: hand_calculation
+  source: All small ranges count.
+  inputs:
+    category: B
+    spectrum:
+    - stress_range:
+        value: 80.0
+        unit: MPa
+      count:
+        value: 1000.0
+        unit: '1'
+    - stress_range:
+        value: 30.0
+        unit: MPa
+      count:
+        value: 5000000.0
+        unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      total_cycles:
+        value: 5001000.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      equivalent_range:
+        value: 30.1403533
+        unit: MPa
+        rel_tol: 2.0e-06
+      largest_range:
+        value: 80.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      fatigue_limit:
+        value: 37.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      allowable_range:
+        value: 37.1654892
+        unit: MPa
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.810976902
+        unit: '1'
+        rel_tol: 2.0e-06
+      life:
+        value: 13786556.0
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-7102-V3
+  title: Too much for category E
+  kind: hand_calculation
+  source: Utilization above 1.
+  inputs:
+    category: E
+    spectrum:
+    - stress_range:
+        value: 50.0
+        unit: MPa
+      count:
+        value: 200000.0
+        unit: '1'
+    - stress_range:
+        value: 25.0
+        unit: MPa
+      count:
+        value: 1000000.0
+        unit: '1'
+    - stress_range:
+        value: 10.0
+        unit: MPa
+      count:
+        value: 10000000.0
+        unit: '1'
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      total_cycles:
+        value: 11200000.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      equivalent_range:
+        value: 18.0050619
+        unit: MPa
+        rel_tol: 2.0e-06
+      largest_range:
+        value: 50.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      fatigue_limit:
+        value: 13.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      allowable_range:
+        value: 9.95728836
+        unit: MPa
+        rel_tol: 2.0e-06
+      utilization:
+        value: 1.80822943
+        unit: '1'
+        rel_tol: 2.0e-06
+      life:
+        value: 1451086.6
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-7102-V4
+  title: All ranges below the limit
+  kind: hand_calculation
+  source: No check needed.
+  inputs:
+    category: A
+    spectrum:
+    - stress_range:
+        value: 60.0
+        unit: MPa
+      count:
+        value: 1000000.0
+        unit: '1'
+    - stress_range:
+        value: 40.0
+        unit: MPa
+      count:
+        value: 10000000.0
+        unit: '1'
+  expect:
+    warnings:
+    - below_limit
+    results:
+      total_cycles:
+        value: 11000000.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      equivalent_range:
+        value: 45.3718628
+        unit: MPa
+        rel_tol: 2.0e-06
+      largest_range:
+        value: 60.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      fatigue_limit:
+        value: 70.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      allowable_range:
+        value: 62.3564105
+        unit: MPa
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.857142857
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-7102-V5
+  title: Weld metal, few cycles
+  kind: hand_calculation
+  source: The allowable range is that of 100 000 cycles.
+  inputs:
+    category: F
+    spectrum:
+    - stress_range:
+        value: 45.0
+        unit: MPa
+      count:
+        value: 20000.0
+        unit: '1'
+    - stress_range:
+        value: 30.0
+        unit: MPa
+      count:
+        value: 30000.0
+        unit: '1'
+  expect:
+    warnings:
+    - few_cycles
+    results:
+      total_cycles:
+        value: 50000.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      equivalent_range:
+        value: 37.7816959
+        unit: MPa
+        rel_tol: 2.0e-06
+      largest_range:
+        value: 45.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      fatigue_limit:
+        value: 13.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      allowable_range:
+        value: 41.4183641
+        unit: MPa
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.91219672
+        unit: '1'
+        rel_tol: 2.0e-06
+      life:
+        value: 136929.59
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-7102-B1
+  title: A single range
+  kind: boundary
+  source: The equivalent range is the range itself.
+  inputs:
+    category: D
+    spectrum:
+    - stress_range:
+        value: 30.0
+        unit: MPa
+      count:
+        value: 1000000.0
+        unit: '1'
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      total_cycles:
+        value: 1000000.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      equivalent_range:
+        value: 30.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      largest_range:
+        value: 30.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      fatigue_limit:
+        value: 17.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      allowable_range:
+        value: 26.5977357
+        unit: MPa
+        rel_tol: 2.0e-06
+      utilization:
+        value: 1.12791556
+        unit: '1'
+        rel_tol: 2.0e-06
+      life:
+        value: 638275.725
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-7102-B2
+  title: Largest range equal to the limit
+  kind: boundary
+  source: The check is needed.
+  inputs:
+    category: C
+    spectrum:
+    - stress_range:
+        value: 28.0
+        unit: MPa
+      count:
+        value: 1000000.0
+        unit: '1'
+    - stress_range:
+        value: 10.0
+        unit: MPa
+      count:
+        value: 1000000.0
+        unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      total_cycles:
+        value: 2000000.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      equivalent_range:
+        value: 23.2936173
+        unit: MPa
+        rel_tol: 2.0e-06
+      largest_range:
+        value: 28.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      fatigue_limit:
+        value: 28.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      allowable_range:
+        value: 35.6655587
+        unit: MPa
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.653112361
+        unit: '1'
+        rel_tol: 2.0e-06
+      life:
+        value: 9429182.18
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-7102-R1
+  title: Category that does not exist
+  kind: reject
+  source: A to F only.
+  inputs:
+    category: G
+    spectrum:
+    - stress_range:
+        value: 30.0
+        unit: MPa
+      count:
+        value: 1000000.0
+        unit: '1'
+  expect_error: invalid_value

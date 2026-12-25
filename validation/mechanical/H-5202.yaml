@@ -1,0 +1,106 @@
+calculation: mechanical/H-5202
+cases:
+- id: H-5202-V1
+  title: Cold room for 20 years
+  kind: cross_check
+  source: 'For a given flux the resistance is explicit: R_b = max of (p_a − p_sat(z))/g_m − z·R_v, tabulated in 100000 steps.'
+  inputs:
+    body: flat
+    insulation_thickness: 100 mm
+    conductivity: 0.035 W/(m*K)
+    coefficient: 8 W/(m**2*K)
+    cold_temperature: -20 degC
+    ambient_temperature: 30 degC
+    relative_humidity: 0.7
+    permeability: 2e-5 g/(m*h*Pa)
+    water_limit: 0.02
+    life: 20 year
+  expect:
+    no_warnings: true
+    results:
+      barrier_resistance:
+        value: 246493.103
+        unit: m**2*h*Pa/g
+        rel_tol: 1.0e-05
+      barrier_permeance:
+        value: 4.05690864e-06
+        unit: g/(m**2*h*Pa)
+        rel_tol: 1.0e-05
+      flux_limit:
+        value: 0.0114077116
+        unit: g/(m**2*h)
+        rel_tol: 1.0e-06
+      resistance_ratio:
+        value: 49.2986206
+        unit: '1'
+        rel_tol: 1.0e-05
+      flux_without:
+        value: 0.947842936
+        unit: g/(m**2*h)
+        rel_tol: 0.001
+- id: H-5202-V2
+  title: Chilled water pipe for 10 years
+  kind: cross_check
+  source: The same explicit relation in logarithmic depth.
+  inputs:
+    body: cylinder
+    insulation_thickness: 40 mm
+    conductivity: 0.035 W/(m*K)
+    coefficient: 8 W/(m**2*K)
+    cold_temperature: 5 degC
+    ambient_temperature: 30 degC
+    relative_humidity: 0.7
+    permeability: 2e-5 g/(m*h*Pa)
+    diameter: 60 mm
+    water_limit: 0.05
+    life: 10 year
+  expect:
+    no_warnings: true
+    results:
+      barrier_resistance:
+        value: 125878.367
+        unit: m**2*h*Pa/g
+        rel_tol: 1.0e-05
+      flux_limit:
+        value: 0.0380257054
+        unit: g/(m**2*h)
+        rel_tol: 1.0e-06
+- id: H-5202-B1
+  title: Insulation tight enough by itself
+  kind: boundary
+  source: Foam glass needs no barrier.
+  inputs:
+    body: flat
+    insulation_thickness: 100 mm
+    conductivity: 0.035 W/(m*K)
+    coefficient: 8 W/(m**2*K)
+    cold_temperature: -20 degC
+    ambient_temperature: 30 degC
+    relative_humidity: 0.7
+    permeability: 1e-9 g/(m*h*Pa)
+    water_limit: 0.02
+    life: 20 year
+  expect:
+    warnings:
+    - no_barrier
+    results:
+      barrier_resistance:
+        value: 0.0
+        unit: m**2*h*Pa/g
+        abs_tol: 1.0e-09
+- id: H-5202-R1
+  title: No life
+  kind: reject
+  source: The time has to be positive.
+  inputs:
+    body: flat
+    insulation_thickness: 100 mm
+    conductivity: 0.035 W/(m*K)
+    coefficient: 8 W/(m**2*K)
+    cold_temperature: -20 degC
+    ambient_temperature: 30 degC
+    relative_humidity: 0.7
+    permeability: 2e-5 g/(m*h*Pa)
+    water_limit: 0.02
+    life: 0 year
+  expect_error: out_of_scope

@@ -1,0 +1,210 @@
+calculation: mechanical/G-7760
+cases:
+- id: G-7760-V1
+  title: Chords with flat bar diagonals
+  kind: hand_calculation
+  source: P_b1 = 0.06·1.1·345·2000 = 45.54 kN; P_x = 0.25·312.5 = 78.1 kN.
+  inputs:
+    chord_ry: 1.1
+    design_method: LRFD
+    chord_yield_strength: 345.0 MPa
+    flange_area: 20.0 cm^2
+    chord_area: 60.0 cm^2
+    chord_compression_strength: 1500.0 kN
+    chord_axial: 300.0 kN
+    unbraced_length: 3.0 m
+    component_radius: 20.0 mm
+    bar_width: 50.0 mm
+    bar_thickness: 25.0 mm
+    bar_yield_strength: 250.0 MPa
+    bar_ry: 1.3
+  expect:
+    no_warnings: true
+    results:
+      flange_brace_force:
+        value: 45.54
+        unit: kN
+        rel_tol: 1.0e-05
+      column_brace_force:
+        value: 33.0
+        unit: kN
+        rel_tol: 1.0e-05
+      brace_stiffness:
+        value: 5.86667
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      chord_axial_use:
+        value: 0.354267
+        unit: '1'
+        rel_tol: 1.0e-05
+      stitch_spacing:
+        value: 463.768
+        unit: mm
+        rel_tol: 1.0e-05
+      bar_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      end_connection_force:
+        value: 406.25
+        unit: kN
+        rel_tol: 1.0e-05
+      crossing_force:
+        value: 78.125
+        unit: kN
+        rel_tol: 1.0e-05
+      gravity_limit:
+        value: 9.375
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7760-V2
+  title: Open panels, ASD, high chord force
+  kind: hand_calculation
+  source: 2.2·700·1.67/2070 = 1.24.
+  inputs:
+    chord_ry: 1.1
+    design_method: ASD
+    chord_yield_strength: 345.0 MPa
+    flange_area: 20.0 cm^2
+    chord_area: 60.0 cm^2
+    chord_compression_strength: 1500.0 kN
+    chord_axial: 700.0 kN
+    unbraced_length: 3.0 m
+  expect:
+    warnings:
+    - chord_axial_high
+    results:
+      flange_brace_force:
+        value: 30.36
+        unit: kN
+        rel_tol: 1.0e-05
+      column_brace_force:
+        value: 22.0
+        unit: kN
+        rel_tol: 1.0e-05
+      brace_stiffness:
+        value: 5.86667
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      chord_axial_use:
+        value: 1.24242
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7760-V3
+  title: Flat bar too slender, ASD
+  kind: hand_calculation
+  source: 75/20 = 3.75.
+  inputs:
+    chord_ry: 1.5
+    design_method: ASD
+    chord_yield_strength: 250.0 MPa
+    flange_area: 15.0 cm^2
+    chord_area: 45.0 cm^2
+    chord_compression_strength: 900.0 kN
+    unbraced_length: 4.0 m
+    component_radius: 15.0 mm
+    bar_width: 75.0 mm
+    bar_thickness: 20.0 mm
+    bar_yield_strength: 250.0 MPa
+    bar_ry: 1.3
+  expect:
+    warnings:
+    - bar_too_slender
+    results:
+      flange_brace_force:
+        value: 22.5
+        unit: kN
+        rel_tol: 1.0e-05
+      column_brace_force:
+        value: 18.0
+        unit: kN
+        rel_tol: 1.0e-05
+      brace_stiffness:
+        value: 3.6
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      stitch_spacing:
+        value: 480.0
+        unit: mm
+        rel_tol: 1.0e-05
+      bar_ratio:
+        value: 3.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      end_connection_force:
+        value: 325.0
+        unit: kN
+        rel_tol: 1.0e-05
+      crossing_force:
+        value: 93.75
+        unit: kN
+        rel_tol: 1.0e-05
+      gravity_limit:
+        value: 7.5
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7760-B1
+  title: Flat bar at the limit
+  kind: boundary
+  source: 62.5/25 = 2.5.
+  inputs:
+    chord_ry: 1.1
+    design_method: LRFD
+    chord_yield_strength: 345.0 MPa
+    flange_area: 20.0 cm^2
+    chord_area: 60.0 cm^2
+    chord_compression_strength: 1500.0 kN
+    unbraced_length: 3.0 m
+    bar_width: 62.5 mm
+    bar_thickness: 25.0 mm
+    bar_yield_strength: 250.0 MPa
+    bar_ry: 1.3
+  expect:
+    no_warnings: true
+    results:
+      flange_brace_force:
+        value: 45.54
+        unit: kN
+        rel_tol: 1.0e-05
+      column_brace_force:
+        value: 33.0
+        unit: kN
+        rel_tol: 1.0e-05
+      brace_stiffness:
+        value: 5.86667
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      bar_ratio:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      end_connection_force:
+        value: 507.812
+        unit: kN
+        rel_tol: 1.0e-05
+      crossing_force:
+        value: 97.6562
+        unit: kN
+        rel_tol: 1.0e-05
+      gravity_limit:
+        value: 11.7188
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7760-R1
+  title: Flat bar without its yield stress
+  kind: reject
+  source: All four values are needed.
+  inputs:
+    chord_ry: 1.1
+    design_method: LRFD
+    chord_yield_strength: 345.0 MPa
+    flange_area: 20.0 cm^2
+    chord_area: 60.0 cm^2
+    chord_compression_strength: 1500.0 kN
+    chord_axial: 300.0 kN
+    unbraced_length: 3.0 m
+    component_radius: 20.0 mm
+    bar_width: 50.0 mm
+    bar_thickness: 25.0 mm
+    bar_ry: 1.3
+  expect_error: missing_input

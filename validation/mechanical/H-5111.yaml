@@ -1,0 +1,147 @@
+calculation: mechanical/H-5111
+cases:
+- id: H-5111-V1
+  title: Second layer on a flat wall
+  kind: hand_calculation
+  source: 'One watt costs 8000·0.05/0.8/1000 = 0.5 a year: x = √(200·0.5·0.04/(0.15·300)) − 0.04·0.933.'
+  inputs:
+    body: flat
+    existing_thickness: 50 mm
+    existing_conductivity: 0.06 W/(m*K)
+    conductivity: 0.04 W/(m*K)
+    coefficient: 10 W/(m**2*K)
+    wall_temperature: 220 degC
+    ambient_temperature: 20 degC
+    operating_hours: 8000 h
+    energy_price: 0.05 1/(kW*h)
+    supply_efficiency: 0.8
+    insulation_price: 300 1/m**3
+    cladding_price: 20 1/m**2
+    annual_charge_rate: 0.15
+    fixed_price: 10 1/m**2
+  expect:
+    no_warnings: true
+    results:
+      added_thickness:
+        value: 260.809064
+        unit: mm
+        rel_tol: 1.0e-06
+      investment:
+        value: 108.242719
+        unit: 1/m**2
+        rel_tol: 1.0e-06
+      annual_cost:
+        value: 29.6528157
+        unit: 1/m**2
+        rel_tol: 1.0e-06
+      present_cost:
+        value: 107.142857
+        unit: 1/m**2
+        rel_tol: 1.0e-06
+      annual_saving:
+        value: 77.4900414
+        unit: 1/m**2
+        rel_tol: 1.0e-06
+      payback:
+        value: 1.15487912
+        unit: year
+        rel_tol: 1.0e-06
+      heat_flux_before:
+        value: 214.285714
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      heat_flux_after:
+        value: 26.8328157
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: H-5111-V2
+  title: Second layer on a pipe of 168.3 mm
+  kind: cross_check
+  source: Yearly cost tabulated in steps of 0.1 µm of the thickness.
+  inputs:
+    body: cylinder
+    existing_thickness: 50 mm
+    existing_conductivity: 0.06 W/(m*K)
+    conductivity: 0.04 W/(m*K)
+    coefficient: 10 W/(m**2*K)
+    wall_temperature: 220 degC
+    ambient_temperature: 20 degC
+    operating_hours: 8000 h
+    energy_price: 0.05 1/(kW*h)
+    supply_efficiency: 0.8
+    insulation_price: 300 1/m**3
+    cladding_price: 20 1/m**2
+    annual_charge_rate: 0.15
+    diameter: 168.3 mm
+  expect:
+    no_warnings: true
+    results:
+      added_thickness:
+        value: 129.6197
+        unit: mm
+        rel_tol: 0.0001
+      annual_cost:
+        value: 70.6249298
+        unit: 1/m**2
+        rel_tol: 1.0e-06
+      heat_flux_after:
+        value: 94.8608086
+        unit: W/m**2
+        rel_tol: 0.0001
+      investment:
+        value: 154.63017
+        unit: 1/m**2
+        rel_tol: 0.0001
+      annual_saving:
+        value: 68.884991
+        unit: 1/m**2
+        rel_tol: 1.0e-06
+- id: H-5111-B1
+  title: Insulation already thick enough
+  kind: boundary
+  source: With 500 mm in place no layer pays.
+  inputs:
+    body: flat
+    existing_thickness: 500 mm
+    existing_conductivity: 0.06 W/(m*K)
+    conductivity: 0.04 W/(m*K)
+    coefficient: 10 W/(m**2*K)
+    wall_temperature: 220 degC
+    ambient_temperature: 20 degC
+    operating_hours: 8000 h
+    energy_price: 0.05 1/(kW*h)
+    supply_efficiency: 0.8
+    insulation_price: 300 1/m**3
+    cladding_price: 20 1/m**2
+    annual_charge_rate: 0.15
+  expect:
+    warnings:
+    - no_layer
+    results:
+      added_thickness:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      annual_saving:
+        value: 0.0
+        unit: 1/m**2
+        abs_tol: 1.0e-09
+- id: H-5111-R1
+  title: No charge on the investment
+  kind: reject
+  source: The yearly share must be above 0.
+  inputs:
+    body: flat
+    existing_thickness: 50 mm
+    existing_conductivity: 0.06 W/(m*K)
+    conductivity: 0.04 W/(m*K)
+    coefficient: 10 W/(m**2*K)
+    wall_temperature: 220 degC
+    ambient_temperature: 20 degC
+    operating_hours: 8000 h
+    energy_price: 0.05 1/(kW*h)
+    supply_efficiency: 0.8
+    insulation_price: 300 1/m**3
+    cladding_price: 20 1/m**2
+    annual_charge_rate: 0
+  expect_error: out_of_scope
