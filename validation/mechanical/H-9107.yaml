@@ -1,0 +1,132 @@
+calculation: mechanical/H-9107
+cases:
+- id: H-9107-V1
+  title: Free-standing cabinet with 500 W
+  kind: cross_check
+  source: Balances of wall and roof written out again and solved by bisection. Air properties of Table A.6 of A Heat Transfer
+    Textbook.
+  inputs:
+    height: 2 m
+    width: 0.8 m
+    depth: 0.6 m
+    heat: 500 W
+    ambient_temperature: 30 degC
+    emissivity: 0.9
+    permitted_temperature: 40 degC
+  expect:
+    warnings:
+    - hot_inside
+    results:
+      inside:
+        value: 61.3863115
+        unit: degC
+        rel_tol: 0.01
+      inside_rise:
+        value: 31.3863115
+        unit: delta_degC
+        rel_tol: 0.01
+      area:
+        value: 6.08
+        unit: m**2
+        rel_tol: 1.0e-06
+      wall:
+        value: 39.2802359
+        unit: degC
+        rel_tol: 0.01
+      roof:
+        value: 39.1486122
+        unit: degC
+        rel_tol: 0.01
+      transmittance:
+        value: 2.62014994
+        unit: W/(m**2*K)
+        rel_tol: 0.01
+      roof_share:
+        value: 0.0784617126
+        unit: '1'
+        rel_tol: 0.02
+      wall_flow:
+        value: 122.1804
+        unit: W
+        rel_tol: 0.015
+      cooling_power:
+        value: 377.8196
+        unit: W
+        rel_tol: 0.01
+- id: H-9107-V2
+  title: Outdoors in the sun with a fan inside
+  kind: cross_check
+  source: The same with 6 W/(m²·K) inside; at 35 °C heat comes in.
+  inputs:
+    height: 2 m
+    width: 0.8 m
+    depth: 0.6 m
+    heat: 300 W
+    ambient_temperature: 40 degC
+    emissivity: 0.9
+    sun_heat: 600 W
+    inner_coefficient: 6 W/(m**2*K)
+    permitted_temperature: 35 degC
+  expect:
+    warnings:
+    - hot_inside
+    results:
+      inside:
+        value: 62.9893346
+        unit: degC
+        rel_tol: 0.01
+      wall:
+        value: 54.7677915
+        unit: degC
+        rel_tol: 0.01
+      wall_flow:
+        value: -352.391261
+        unit: W
+        rel_tol: 0.01
+      cooling_power:
+        value: 652.391261
+        unit: W
+        rel_tol: 0.01
+- id: H-9107-B1
+  title: In a row, back to the wall
+  kind: boundary
+  source: 'Only front and roof are left: 1.6 + 0.48 m².'
+  inputs:
+    height: 2 m
+    width: 0.8 m
+    depth: 0.6 m
+    heat: 100 W
+    ambient_temperature: 30 degC
+    emissivity: 0.9
+    back_free: 0
+    sides_free: 0
+  expect:
+    results:
+      area:
+        value: 2.08
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: H-9107-R1
+  title: Neither heat nor sun
+  kind: reject
+  source: Nothing to calculate.
+  inputs:
+    height: 2 m
+    width: 0.8 m
+    depth: 0.6 m
+    heat: 0 W
+    ambient_temperature: 30 degC
+    emissivity: 0.9
+  expect_error: out_of_scope
+- id: H-9107-R2
+  title: Far too much heat
+  kind: reject
+  source: 20 kW cannot leave through 6 m².
+  inputs:
+    height: 2 m
+    width: 0.8 m
+    depth: 0.6 m
+    heat: 20 kW
+    ambient_temperature: 30 degC
+    emissivity: 0.9
+  expect_error: out_of_scope

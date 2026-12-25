@@ -1,0 +1,233 @@
+calculation: mechanical/G-7751
+cases:
+- id: G-7751-V1
+  title: Joint of a 460 mm beam over 9 m
+  kind: hand_calculation
+  source: Springs of flange, stem and slip in series.
+  inputs:
+    tension_bolts: 8
+    shear_bolts: 10
+    shear_bolt_grade: A490
+    bolt_tensile_stress: 780.0 MPa
+    beam_second_moment: 45500.0 cm^4
+    beam_length: 9.0 m
+    beam_depth: 460.0 mm
+    beam_flange_width: 190.0 mm
+    tee_width: 330.0 mm
+    stem_thickness: 16.0 mm
+    stem_length: 430.0 mm
+    tee_flange_thickness: 30.0 mm
+    tee_flange_width: 330.0 mm
+    fillet_distance: 26.0 mm
+    tension_bolt_diameter: 24.0 mm
+    tension_bolt_gauge: 130.0 mm
+    shear_bolt_diameter: 24.0 mm
+  expect:
+    no_warnings: true
+    results:
+      joint_stiffness:
+        value: 187.427
+        unit: MN*m
+        rel_tol: 1.0e-05
+      required_stiffness:
+        value: 182.0
+        unit: MN*m
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 1.02982
+        unit: '1'
+        rel_tol: 1.0e-05
+      slip_force:
+        value: 652.092
+        unit: kN
+        rel_tol: 1.0e-05
+      tension_stiffness:
+        value: 1675.28
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      compression_stiffness:
+        value: 1879.49
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      flange_stiffness:
+        value: 15418.4
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      stem_stiffness:
+        value: 4154.74
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      slip_stiffness:
+        value: 3432.06
+        unit: kN/mm
+        rel_tol: 1.0e-05
+- id: G-7751-V2
+  title: Tee as wide as the beam flange, short beam
+  kind: hand_calculation
+  source: 'Limit of the stem formula: 2·t·E·W/L.'
+  inputs:
+    tension_bolts: 4
+    shear_bolts: 8
+    shear_bolt_grade: A325
+    bolt_tensile_stress: 620.0 MPa
+    beam_second_moment: 45500.0 cm^4
+    beam_length: 6.0 m
+    beam_depth: 460.0 mm
+    beam_flange_width: 190.0 mm
+    tee_width: 190.0 mm
+    stem_thickness: 12.0 mm
+    stem_length: 350.0 mm
+    tee_flange_thickness: 20.0 mm
+    tee_flange_width: 330.0 mm
+    fillet_distance: 26.0 mm
+    tension_bolt_diameter: 24.0 mm
+    tension_bolt_gauge: 160.0 mm
+    shear_bolt_diameter: 22.0 mm
+    slip_coefficient: 0.5
+  expect:
+    warnings:
+    - too_flexible
+    results:
+      joint_stiffness:
+        value: 107.2
+        unit: MN*m
+        rel_tol: 1.0e-05
+      required_stiffness:
+        value: 273.0
+        unit: MN*m
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 0.392674
+        unit: '1'
+        rel_tol: 1.0e-05
+      slip_force:
+        value: 659.91
+        unit: kN
+        rel_tol: 1.0e-05
+      tension_stiffness:
+        value: 767.936
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      compression_stiffness:
+        value: 1488.78
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      flange_stiffness:
+        value: 1586.04
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      stem_stiffness:
+        value: 2605.71
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      slip_stiffness:
+        value: 3473.21
+        unit: kN/mm
+        rel_tol: 1.0e-05
+- id: G-7751-B1
+  title: Beam length at which the joint just counts as rigid
+  kind: boundary
+  source: The ratio is 1.
+  inputs:
+    tension_bolts: 8
+    shear_bolts: 10
+    shear_bolt_grade: A490
+    bolt_tensile_stress: 780.0 MPa
+    beam_second_moment: 45500.0 cm^4
+    beam_length: 8.739417047246084 m
+    beam_depth: 460.0 mm
+    beam_flange_width: 190.0 mm
+    tee_width: 330.0 mm
+    stem_thickness: 16.0 mm
+    stem_length: 430.0 mm
+    tee_flange_thickness: 30.0 mm
+    tee_flange_width: 330.0 mm
+    fillet_distance: 26.0 mm
+    tension_bolt_diameter: 24.0 mm
+    tension_bolt_gauge: 130.0 mm
+    shear_bolt_diameter: 24.0 mm
+  expect:
+    no_warnings: true
+    results:
+      joint_stiffness:
+        value: 187.427
+        unit: MN*m
+        rel_tol: 1.0e-05
+      required_stiffness:
+        value: 187.427
+        unit: MN*m
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slip_force:
+        value: 652.092
+        unit: kN
+        rel_tol: 1.0e-05
+      tension_stiffness:
+        value: 1675.28
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      compression_stiffness:
+        value: 1879.49
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      flange_stiffness:
+        value: 15418.4
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      stem_stiffness:
+        value: 4154.74
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      slip_stiffness:
+        value: 3432.06
+        unit: kN/mm
+        rel_tol: 1.0e-05
+- id: G-7751-R1
+  title: Bolts in the fillet
+  kind: reject
+  source: Gauge too small.
+  inputs:
+    tension_bolts: 8
+    shear_bolts: 10
+    shear_bolt_grade: A490
+    bolt_tensile_stress: 780.0 MPa
+    beam_second_moment: 45500.0 cm^4
+    beam_length: 9.0 m
+    beam_depth: 460.0 mm
+    beam_flange_width: 190.0 mm
+    tee_width: 330.0 mm
+    stem_thickness: 16.0 mm
+    stem_length: 430.0 mm
+    tee_flange_thickness: 30.0 mm
+    tee_flange_width: 330.0 mm
+    fillet_distance: 26.0 mm
+    tension_bolt_diameter: 24.0 mm
+    tension_bolt_gauge: 50 mm
+    shear_bolt_diameter: 24.0 mm
+  expect_error: invalid_value
+- id: G-7751-R2
+  title: Tee flange narrower than the gauge
+  kind: reject
+  source: No edge distance.
+  inputs:
+    tension_bolts: 8
+    shear_bolts: 10
+    shear_bolt_grade: A490
+    bolt_tensile_stress: 780.0 MPa
+    beam_second_moment: 45500.0 cm^4
+    beam_length: 9.0 m
+    beam_depth: 460.0 mm
+    beam_flange_width: 190.0 mm
+    tee_width: 330.0 mm
+    stem_thickness: 16.0 mm
+    stem_length: 430.0 mm
+    tee_flange_thickness: 30.0 mm
+    tee_flange_width: 120 mm
+    fillet_distance: 26.0 mm
+    tension_bolt_diameter: 24.0 mm
+    tension_bolt_gauge: 130.0 mm
+    shear_bolt_diameter: 24.0 mm
+  expect_error: invalid_value

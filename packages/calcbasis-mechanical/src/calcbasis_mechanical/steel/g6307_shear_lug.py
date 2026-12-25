@@ -12,12 +12,13 @@ CALC_ID = "mechanical/G-6307"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 A360 = Source(
-    title="ANSI/AISC 360-16, Specification for Structural Steel Buildings",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings",
     publisher="American Institute of Steel Construction",
     license_status="method_cited",
-    section="F11.1 (F11-1); J4.2 (J4-3); J2.4 (J2-3), Table J2.5",
-    note="Read from the AISC free PDF on 2026-12-22. Method cited; text not reproduced. AISC Design Guide 1 and ACI 318 "
-    "were not read and are not used.",
+    section="F11.1 (F11-1); J4.2 (J4-3); J2.4 (J2-4) with k_ds = 1.0, Table J2.5",
+    note="Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on "
+    "2026-12-25. Method cited; text not reproduced. AISC Design Guide 1 and ACI 318 were not read and "
+    "are not used.",
 )
 STATICS = Source(
     title="Statics of a plate that cantilevers from the base plate into the concrete",
@@ -86,7 +87,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Shear lug under a column base plate",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Shear key plate welded under a base plate: bearing on the concrete, bending and shear of the plate and the "
             "fillet welds, with the depth and thickness needed, LRFD or ASD."

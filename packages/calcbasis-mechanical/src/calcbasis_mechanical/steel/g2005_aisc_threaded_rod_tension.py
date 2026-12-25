@@ -1,4 +1,4 @@
-"""mechanical/G-2005 — tensile strength of round rods and threaded tension rods, AISC 360 chapter D and section J3.6."""
+"""mechanical/G-2005 — tensile strength of round rods and threaded tension rods, AISC 360 chapter D and section J3.7."""
 
 from __future__ import annotations
 
@@ -10,15 +10,14 @@ CALC_ID = "mechanical/G-2005"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC_J3 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, section J3.6 and table J3.2 (tensile "
-    "strength of threaded parts) and section D2 (tensile yielding)",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, section J3.7 and table J3.2 "
+    "(tensile strength of threaded parts) and section D2 (tensile yielding)",
     publisher="AISC",
     license_status="method_cited",
     note="Threaded parts: R_n = F_nt·A_b with F_nt = 0.75·F_u on the nominal unthreaded body area, φ = 0.75, "
-    "Ω = 2.00. Tensile yielding of the body: P_n = F_y·A_g, φ_t = 0.90, Ω_t = 1.67. Method cited; text not "
-    "reproduced. "
-    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
-    "edition was not read.",
+    "Ω = 2.00. Tensile yielding of the body: P_n = F_y·A_g, φ_t = 0.90, Ω_t = 1.67. Method cited; text "
+    "not reproduced. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in "
+    "January 2025) on 2026-12-25.",
 )
 
 
@@ -49,8 +48,8 @@ def _formula(v, ctx):
 register(
     Calculation(
         id=CALC_ID,
-        name="Tensile strength of round and threaded rods (AISC 360 D2, J3.6)",
-        version="1.0.0",
+        name="Tensile strength of round and threaded rods (AISC 360 D2, J3.7)",
+        version="1.1.0",
         summary=(
             "Available tensile strength of a round steel rod used as a hanger, tie or bracing rod, by AISC 360. "
             "For a rod with cut or rolled threads the threaded part is checked with the nominal stress "

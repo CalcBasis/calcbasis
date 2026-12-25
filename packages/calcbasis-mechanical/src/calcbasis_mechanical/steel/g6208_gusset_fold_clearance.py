@@ -8,6 +8,15 @@ from calcbasis import CalcError, Calculation, Output, Param, Source, register
 
 CALC_ID = "mechanical/G-6208"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
+AISC_341 = Source(
+    title="ANSI/AISC 341-22, Seismic Provisions for Structural Steel Buildings, September 26, 2022",
+    publisher="American Institute of Steel Construction",
+    section="Commentary to section F2.6c",
+    note="The commentary gives the linear zone of two plate thicknesses and the elliptical zone of eight plate "
+    "thicknesses for corner gussets. Method cited; text not reproduced. Read on 2026-12-25.",
+    url="https://www.aisc.org/standards",
+    license_status="method_cited",
+)
 NIST = Source(
     title="NIST GCR 13-917-24, Seismic Design of Steel Special Concentrically Braced Frame Systems",
     publisher="National Institute of Standards and Technology",
@@ -105,7 +114,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Gusset plate fold clearance for seismic braces: 2t line and 8t ellipse",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "How far a brace may lap onto a corner gusset that must fold when the brace buckles out of plane, with a "
             "straight fold zone of two thicknesses and with an elliptical one of eight thicknesses."
@@ -178,7 +187,7 @@ register(
             "Strength and buckling of the gusset are in mechanical/G-6203, forces in mechanical/G-8503.",
             "Read your seismic code. This page gives the geometry, not the full set of rules.",
         ),
-        sources=(NIST, ROEDER, OWN),
+        sources=(AISC_341, NIST, ROEDER, OWN),
         related=("mechanical/G-6203", "mechanical/G-8503", "mechanical/G-6201"),
         formula=_formula,
     )

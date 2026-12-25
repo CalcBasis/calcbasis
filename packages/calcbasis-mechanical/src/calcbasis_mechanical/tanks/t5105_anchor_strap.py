@@ -20,12 +20,14 @@ STRESS = {
     "failure_pressure": "1.0",
 }
 A360 = Source(
-    title="ANSI/AISC 360-16, Specification for Structural Steel Buildings",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings",
     publisher="American Institute of Steel Construction",
     license_status="method_cited",
-    year=2016,
-    section="J2.4 (J2-3), Table J2.5",
-    note="Fillet weld strength 0.60·F_EXX on the throat, with Ω = 2.00 for the load and φ = 0.75 for the yield force.",
+    year=2022,
+    section="J2.4 (J2-4) with k_ds = 1.0, Table J2.5",
+    note="Fillet weld strength 0.60·F_EXX on the throat, with Ω = 2.00 for the load and φ = 0.75 for the "
+    "yield force. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January "
+    "2025) on 2026-12-25.",
 )
 
 
@@ -70,7 +72,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="API 650 anchor strap of a storage tank",
-        version="1.0.0",
+        version="1.1.0",
         summary="Tension in the anchor straps of a storage tank against the allowable stress of API 650, thickness with corrosion allowance, weld length to the shell and the force that the concrete must hold.",
         keywords=(
             "tank anchor strap",

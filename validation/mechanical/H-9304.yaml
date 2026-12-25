@@ -1,0 +1,146 @@
+calculation: mechanical/H-9304
+cases:
+- id: H-9304-V1
+  title: Wire of 1 mm in air
+  kind: hand_calculation
+  source: τ = 8000·460·0.001/(4·400) = 2.3 s.
+  inputs:
+    method: wire
+    diameter: 1 mm
+    density: 8000 kg/m**3
+    specific_heat: 460 J/(kg*K)
+    coefficient: 400 W/(m**2*K)
+    step: 100 K
+    allowed_error: 1 K
+    ramp_rate: 60 K/min
+    period: 20 s
+  expect:
+    no_warnings: true
+    results:
+      outer_constant:
+        value: 2.3
+        unit: s
+        rel_tol: 1.0e-06
+      time_63:
+        value: 2.3
+        unit: s
+        rel_tol: 1.0e-06
+      time_90:
+        value: 5.29594571
+        unit: s
+        rel_tol: 1.0e-06
+      settling_time:
+        value: 10.5918914
+        unit: s
+        rel_tol: 1.0e-06
+      ramp_error:
+        value: 2.3
+        unit: K
+        rel_tol: 1.0e-06
+      amplitude_ratio:
+        value: 0.810546829
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-9304-V2
+  title: Well with a sensor inside
+  kind: cross_check
+  source: The two equations 14 and 17 solved step by step in time.
+  inputs:
+    method: well
+    diameter: 16 mm
+    wall_thickness: 4 mm
+    density: 7900 kg/m**3
+    specific_heat: 500 J/(kg*K)
+    coefficient: 600 W/(m**2*K)
+    inner_constant: 6 s
+    period: 300 s
+  expect:
+    no_warnings: true
+    results:
+      outer_constant:
+        value: 19.75
+        unit: s
+        rel_tol: 1.0e-06
+      time_63:
+        value: 26.6267378
+        unit: s
+        rel_tol: 1.0e-05
+      time_90:
+        value: 52.6144263
+        unit: s
+        rel_tol: 1.0e-05
+      time_99:
+        value: 98.1038076
+        unit: s
+        rel_tol: 1.0e-05
+      amplitude_ratio:
+        value: 0.916854978
+        unit: '1'
+        rel_tol: 1.0e-06
+      cycle_lag:
+        value: 24.695457
+        unit: s
+        rel_tol: 1.0e-06
+- id: H-9304-V3
+  title: Bare NASA probe with a wire of 0.81 mm
+  kind: published
+  source: 'Table V: the test gave τ_0 = 0.408 s; at Mach 1·0.1 MPa and 555 K that is the time constant itself.'
+  inputs:
+    method: nasa_bare
+    diameter: 0.81 mm
+    mach: 1
+    total_pressure: 0.1 MPa
+    indicated_temperature: 555 K
+  expect:
+    warnings:
+    - outside_tests
+    results:
+      outer_constant:
+        value: 0.408
+        unit: s
+        rel_tol: 0.005
+- id: H-9304-V4
+  title: Shielded NASA probe with a wire of 0.32 mm
+  kind: published
+  source: 'Table VI: the test gave τ_0 = 0.241 s.'
+  inputs:
+    method: nasa_shielded
+    diameter: 0.32 mm
+    mach: 0.8
+    total_pressure: 0.125 MPa
+    indicated_temperature: 900 K
+  expect:
+    no_warnings: true
+    results:
+      outer_constant:
+        value: 0.220915469
+        unit: s
+        rel_tol: 0.005
+- id: H-9304-B1
+  title: Two equal lags
+  kind: boundary
+  source: 1 − (1 + x)·e^(−x) = 0.9 at x = 3.8897.
+  inputs:
+    method: given
+    time_constant: 10 s
+    inner_constant: 10 s
+  expect:
+    results:
+      time_90:
+        value: 38.8972017
+        unit: s
+        rel_tol: 1.0e-06
+      time_63:
+        value: 21.4619322
+        unit: s
+        rel_tol: 1.0e-06
+- id: H-9304-R1
+  title: Wire without a coefficient
+  kind: reject
+  source: Needed for the time constant.
+  inputs:
+    method: wire
+    diameter: 1 mm
+    density: 8000 kg/m**3
+    specific_heat: 460 J/(kg*K)
+  expect_error: missing_input

@@ -1,0 +1,14 @@
+---
+/** Plan of a house with thicker insulation on the sides that get less sun. Slots: Ks, Kn, Kew, Is, In, Ie, Iw, ti, te. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 300" role="img" aria-label="The south wall gains sun and gets by with less insulation. All sides then lose the same heat.">
+  <Defs />
+
+  <rect x="120" y="50" width="220" height="170" fill="#f6ecc9" stroke="#14232b" stroke-width="2" /><rect x="142" y="80" width="176" height="130" fill="#d7dee2" stroke="#14232b" stroke-width="2" /><rect x="152" y="90" width="156" height="110" fill="#fff" stroke="#14232b" stroke-width="2" /><circle cx="230" cy="284" r="13" fill="#f2b84b" stroke="#14232b" stroke-width="2" />
+  <g stroke="#d98a1f" stroke-width="2" fill="none"><line x1="200" y1="266" x2="200" y2="226" marker-end="url(#ah)" /><line x1="230" y1="266" x2="230" y2="226" marker-end="url(#ah)" /><line x1="260" y1="266" x2="260" y2="226" marker-end="url(#ah)" /><line x1="74" y1="170" x2="114" y2="160" marker-end="url(#ah)" /><line x1="386" y1="170" x2="346" y2="160" marker-end="url(#ah)" /></g><g stroke="#2f6f8f" stroke-width="2" fill="none"><line x1="400" y1="64" x2="400" y2="30" marker-end="url(#ah)" /></g><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="230" y1="86" x2="230" y2="30" marker-end="url(#af)" /></g>
+  <g class="sym"><Sym s={l.Kn} x={196} y={40} anchor="middle" /><Sym s={l.Ks} x={300} y={240} /><Sym s={l.Kew} x={100} y={120} anchor="end" /><Sym s={l.Kew2} x={360} y={120} /><Sym s={l.Is} x={190} y={256} anchor="end" /><Sym s={l.Ie} x={402} y={176} /><Sym s={l.Iw} x={60} y={176} anchor="end" /><Sym s={l.ti} x={230} y={150} anchor="middle" /><Sym s={l.te} x={50} y={50} anchor="middle" /></g><g class="note"><text x="400" y="24" text-anchor="middle">N</text><text x="282" y="290" text-anchor="middle">S</text></g>
+</svg>

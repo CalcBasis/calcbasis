@@ -423,3 +423,44 @@ cases:
       value: 500.0
       unit: mm
   expect_error: missing_input
+- id: R-8407-R4
+  title: Bars with no strength left
+  kind: reject
+  source: k_s = 0 at 1200 °C and above; before 1.0.1 this ended in an internal error.
+  inputs:
+    member: beam_or_slab
+    hot_sides: two
+    thickness:
+      value: 300.0
+      unit: mm
+    middle_temperature:
+      value: 170.0
+      unit: degC
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    zone_1:
+      value: 720.0
+      unit: degC
+    zone_2:
+      value: 420.0
+      unit: degC
+    zone_3:
+      value: 260.0
+      unit: degC
+    zone_4:
+      value: 190.0
+      unit: degC
+    steel_area:
+      value: 1473.0
+      unit: mm**2
+    effective_depth:
+      value: 550.0
+      unit: mm
+    bar_temperature:
+      value: 1440.0
+      unit: degC
+    moment:
+      value: 180.0
+      unit: kN*m
+  expect_error: out_of_scope

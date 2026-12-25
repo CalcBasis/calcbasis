@@ -94,7 +94,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Lifting beam and spreader beam: sling force, compression, bending and strength",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Forces in a lifting beam (one hook in the middle) or a spreader beam (two slings to the hook) with the load "
             "at the ends, and the check of compression and bending with a design factor on the strength."

@@ -1,0 +1,168 @@
+calculation: mechanical/H-1405
+cases:
+- id: H-1405-V1
+  title: Round source on a finned plate
+  kind: cross_check
+  source: Finite volumes in rings and layers, 320 × 200, refined towards the edge of the source.
+  inputs:
+    shape: circle
+    source_size: 20 mm
+    plate_size: 100 mm
+    thickness: 5 mm
+    conductivity: 200 W/(m*K)
+    coefficient: 1000 W/(m**2*K)
+    heat_flow: 50 W
+    coolant_temperature: 30 degC
+  expect:
+    no_warnings: true
+    results:
+      spreading_mean:
+        value: 0.1842653
+        unit: K/W
+        rel_tol: 0.0005
+      spreading_max:
+        value: 0.2234045
+        unit: K/W
+        rel_tol: 0.001
+      even_resistance:
+        value: 0.130507053
+        unit: K/W
+        rel_tol: 1.0e-06
+      total_mean:
+        value: 0.314772353
+        unit: K/W
+        rel_tol: 0.0005
+      total_max:
+        value: 0.353911553
+        unit: K/W
+        rel_tol: 0.001
+      spreading_share:
+        value: 0.631243874
+        unit: '1'
+        rel_tol: 0.001
+      radius_ratio:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      biot:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      source_mean:
+        value: 45.7386177
+        unit: degC
+        rel_tol: 0.0005
+      source_max:
+        value: 47.6955777
+        unit: degC
+        rel_tol: 0.001
+- id: H-1405-V2
+  title: Module of 20 × 30 mm on a plate of 100 × 120 mm
+  kind: cross_check
+  source: Finite volumes in rings and layers, 320 × 200, refined towards the edge of the source. Circles of the same area;
+    the short formulas lie within 10 %, as the paper says.
+  inputs:
+    shape: rectangle
+    source_size: 20 mm
+    source_width: 30 mm
+    plate_size: 100 mm
+    plate_width: 120 mm
+    thickness: 10 mm
+    conductivity: 160 W/(m*K)
+    coefficient: 2500 W/(m**2*K)
+  expect:
+    no_warnings: true
+    results:
+      spreading_mean:
+        value: 0.1101815
+        unit: K/W
+        rel_tol: 0.001
+      spreading_max:
+        value: 0.1362721
+        unit: K/W
+        rel_tol: 0.001
+      even_resistance:
+        value: 0.0385416667
+        unit: K/W
+        rel_tol: 1.0e-06
+      approximate_mean:
+        value: 0.1101815
+        unit: K/W
+        rel_tol: 0.1
+      approximate_max:
+        value: 0.1362721
+        unit: K/W
+        rel_tol: 0.1
+- id: H-1405-V3
+  title: Small source on a large block
+  kind: published
+  source: 'Half space with an even flux over a circle: R = 8/(3·π²·k·a) in the mean and 1/(π·k·a) in the middle, the limits
+    of the paper for ε → 0.'
+  inputs:
+    shape: circle
+    source_size: 2 mm
+    plate_size: 200 mm
+    thickness: 200 mm
+    conductivity: 200 W/(m*K)
+    coefficient: 1000 W/(m**2*K)
+  expect:
+    no_warnings: true
+    results:
+      spreading_mean:
+        value: 1.35094912
+        unit: K/W
+        rel_tol: 0.02
+      spreading_max:
+        value: 1.59154943
+        unit: K/W
+        rel_tol: 0.02
+- id: H-1405-B1
+  title: Source as large as the plate
+  kind: boundary
+  source: 'Nothing spreads: the resistance is that of plate and coolant.'
+  inputs:
+    shape: circle
+    source_size: 100 mm
+    plate_size: 100 mm
+    thickness: 5 mm
+    conductivity: 200 W/(m*K)
+    coefficient: 1000 W/(m**2*K)
+  expect:
+    results:
+      spreading_mean:
+        value: 0.0
+        unit: K/W
+        abs_tol: 1.0e-09
+      spreading_max:
+        value: 0.0
+        unit: K/W
+        abs_tol: 1.0e-09
+      spreading_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: H-1405-R1
+  title: Source larger than the plate
+  kind: reject
+  source: It would hang over.
+  inputs:
+    shape: circle
+    source_size: 120 mm
+    plate_size: 100 mm
+    thickness: 5 mm
+    conductivity: 200 W/(m*K)
+    coefficient: 1000 W/(m**2*K)
+  expect_error: out_of_scope
+- id: H-1405-R2
+  title: Heat flow without the coolant
+  kind: reject
+  source: Temperatures need both.
+  inputs:
+    shape: circle
+    source_size: 20 mm
+    plate_size: 100 mm
+    thickness: 5 mm
+    conductivity: 200 W/(m*K)
+    coefficient: 1000 W/(m**2*K)
+    heat_flow: 50 W
+  expect_error: missing_input

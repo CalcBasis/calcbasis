@@ -1,0 +1,14 @@
+---
+/** A heating plant, two buried pipes and the customers. Slots: Qf, Qd, Ql, ts, tr, tg, mw, L, dts. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 270" role="img" aria-label="Both pipes lose heat all year, also when the customers need little.">
+  <Defs />
+
+  <rect x="24" y="126" width="412" height="118" fill="#e4d6bd" /><path d="M24 126 H436" stroke="#14232b" stroke-width="2" /><path d="M34 126 V70 H64 V36 H78 V70 H104 V126 Z" fill="#d7dee2" stroke="#14232b" stroke-width="2" /><g fill="#d7dee2" stroke="#14232b" stroke-width="2"><path d="M340 126 V92 L362 72 L384 92 V126 Z" /><path d="M392 126 V92 L414 72 L436 92 V126 Z" /></g>
+  <path d="M60 126 V166 H414 V126" stroke="#b93a0a" stroke-width="6" fill="none" /><path d="M84 126 V206 H362 V126" stroke="#2f6f8f" stroke-width="6" fill="none" /><g stroke="#2f6f8f" stroke-width="2" fill="none"><line x1="150" y1="152" x2="200" y2="152" marker-end="url(#ah)" /><line x1="200" y1="220" x2="150" y2="220" marker-end="url(#ah)" /></g><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="262" y1="162" x2="262" y2="134" marker-end="url(#af)" /><line x1="290" y1="162" x2="290" y2="134" marker-end="url(#af)" /><line x1="318" y1="162" x2="318" y2="134" marker-end="url(#af)" /><line x1="262" y1="210" x2="262" y2="236" marker-end="url(#af)" /><line x1="290" y1="210" x2="290" y2="236" marker-end="url(#af)" /><line x1="318" y1="210" x2="318" y2="236" marker-end="url(#af)" /></g>
+  <g class="sym"><Sym s={l.Qf} x={112} y={90} /><Sym s={l.Qd} x={332} y={90} anchor="end" /><Sym s={l.ts} x={120} y={156} anchor="end" /><Sym s={l.tr} x={140} y={192} anchor="end" /><Sym s={l.tg} x={44} y={236} /><Sym s={l.Ql} x={328} y={150} /><Sym s={l.mw} x={206} y={156} /><Sym s={l.L} x={200} y={186} anchor="middle" /><Sym s={l.Pl} x={322} y={232} /></g>
+</svg>

@@ -1,0 +1,194 @@
+calculation: mechanical/H-7204
+cases:
+- id: H-7204-V1
+  title: Level overhang, shadow leaves a corner
+  kind: cross_check
+  source: Rays from 4 million points of the window to the sun; view angle from the middle by hand.
+  inputs:
+    window_width: 1500 mm
+    window_height: 1800 mm
+    overhang: 600 mm
+    overhang_slope: 0 deg
+    fins: 0 mm
+    fin_turn: 0 deg
+    solar_altitude: 50 deg
+    solar_azimuth: 30 deg
+    direct_irradiance: 400 W/m**2
+    diffuse_irradiance: 150 W/m**2
+  expect:
+    no_warnings: true
+    results:
+      overhang_direct:
+        value: 0.59441825
+        unit: '1'
+        rel_tol: 0.002
+      overhang_shadow:
+        value: 825.671109
+        unit: mm
+        rel_tol: 1.0e-06
+      overhang_diffuse:
+        value: 0.625665916
+        unit: '1'
+        rel_tol: 1.0e-06
+      overhang_coefficient:
+        value: 0.599352092
+        unit: '1'
+        rel_tol: 0.002
+      fin_coefficient:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-7204-V2
+  title: Sloped overhang and turned fins
+  kind: cross_check
+  source: The same rays, for plates tilted in space; the fins turn away from the sun, so their shadow grows.
+  inputs:
+    window_width: 1500 mm
+    window_height: 1800 mm
+    overhang: 900 mm
+    overhang_slope: 20 deg
+    fins: 500 mm
+    fin_turn: 25 deg
+    solar_altitude: 60 deg
+    solar_azimuth: -35 deg
+    direct_irradiance: 400 W/m**2
+    diffuse_irradiance: 150 W/m**2
+  expect:
+    no_warnings: true
+    results:
+      overhang_direct:
+        value: 0.16951375
+        unit: '1'
+        rel_tol: 0.003
+      fin_direct:
+        value: 0.74134525
+        unit: '1'
+        rel_tol: 0.003
+      overhang_diffuse:
+        value: 0.388888889
+        unit: '1'
+        rel_tol: 1.0e-06
+      fin_diffuse:
+        value: 0.63716762
+        unit: '1'
+        rel_tol: 1.0e-06
+      shading_coefficient:
+        value: 0.147988948
+        unit: '1'
+        rel_tol: 0.004
+- id: H-7204-V3
+  title: Narrow window, sun far to the side
+  kind: cross_check
+  source: The shadow is a triangle at the top.
+  inputs:
+    window_width: 600 mm
+    window_height: 2000 mm
+    overhang: 800 mm
+    overhang_slope: 0 deg
+    fins: 0 mm
+    fin_turn: 0 deg
+    solar_altitude: 35 deg
+    solar_azimuth: 60 deg
+    direct_irradiance: 400 W/m**2
+    diffuse_irradiance: 150 W/m**2
+  expect:
+    no_warnings: true
+    results:
+      overhang_direct:
+        value: 0.87872025
+        unit: '1'
+        rel_tol: 0.002
+- id: H-7204-V4
+  title: Low window under a deep overhang
+  kind: cross_check
+  source: Only a triangle at the side stays in the sun.
+  inputs:
+    window_width: 2000 mm
+    window_height: 1000 mm
+    overhang: 1500 mm
+    overhang_slope: 0 deg
+    fins: 0 mm
+    fin_turn: 0 deg
+    solar_altitude: 55 deg
+    solar_azimuth: 40 deg
+    direct_irradiance: 400 W/m**2
+    diffuse_irradiance: 150 W/m**2
+  expect:
+    no_warnings: true
+    results:
+      overhang_direct:
+        value: 0.11252125
+        unit: '1'
+        rel_tol: 0.003
+- id: H-7204-V5
+  title: Fins turned towards the sun
+  kind: cross_check
+  source: 'Azimuth −10°, fins at −20°: the shadow falls the other way and is small.'
+  inputs:
+    window_width: 2000 mm
+    window_height: 1000 mm
+    overhang: 0 mm
+    overhang_slope: 0 deg
+    fins: 900 mm
+    fin_turn: -20 deg
+    solar_altitude: 70 deg
+    solar_azimuth: -10 deg
+    direct_irradiance: 400 W/m**2
+    diffuse_irradiance: 150 W/m**2
+  expect:
+    no_warnings: true
+    results:
+      fin_direct:
+        value: 0.9831855
+        unit: '1'
+        rel_tol: 0.002
+      fin_shadow:
+        value: 158.694283
+        unit: mm
+        rel_tol: 1.0e-06
+- id: H-7204-B1
+  title: Overhang that points up to a low sun
+  kind: boundary
+  source: The sun shines in under it.
+  inputs:
+    window_width: 1500 mm
+    window_height: 1800 mm
+    overhang: 600 mm
+    overhang_slope: -45 deg
+    fins: 0 mm
+    fin_turn: 0 deg
+    solar_altitude: 20 deg
+    solar_azimuth: 0 deg
+    direct_irradiance: 400 W/m**2
+    diffuse_irradiance: 150 W/m**2
+    vertical_view: 70 deg
+  expect:
+    results:
+      overhang_direct:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      overhang_shadow:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      overhang_diffuse:
+        value: 0.777777778
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-7204-R1
+  title: No plate at all
+  kind: reject
+  source: Nothing to shade.
+  inputs:
+    window_width: 1500 mm
+    window_height: 1800 mm
+    overhang: 0 mm
+    overhang_slope: 0 deg
+    fins: 0 mm
+    fin_turn: 0 deg
+    solar_altitude: 45 deg
+    solar_azimuth: 0 deg
+    direct_irradiance: 400 W/m**2
+    diffuse_irradiance: 150 W/m**2
+  expect_error: missing_input

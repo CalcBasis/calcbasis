@@ -73,6 +73,12 @@ def _formula(v, ctx):
             )
         tip = wide * (area * out * (out / 2.0 + pivot) + edge * (out + pivot))
         hold = v["holding_weight"] * arm
+        if hold <= 0.0:
+            raise CalcError(
+                "invalid_value",
+                f"{CALC_ID}: holding_weight must be above zero.",
+                hint="Leave holding_weight and holding_distance out to skip the check against tipping over.",
+            )
         result.update({"tipping_moment": tip, "holding_moment": hold, "tipping_utilization": 100.0 * tip / hold})
         if tip > hold * (1.0 + 1e-9):
             ctx.warn(
@@ -85,7 +91,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Beam that carries a canopy (GB/T 50010)",
-        version="1.0.0",
+        version="1.0.1",
         summary="Bending moment, shear force and torsion of a beam in a wall that carries a cantilever canopy slab, the checks whether shear or torsion may be left out, and the safety against tipping over.",
         keywords=(
             "canopy",

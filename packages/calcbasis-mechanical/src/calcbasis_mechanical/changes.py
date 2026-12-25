@@ -6,6 +6,45 @@ kinds. The history is published in catalog.json and CHANGELOG.md.
 """
 
 CATALOG_CHANGES = {
+    "mechanical/A-6505": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/A-9408": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/A-9411": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/A-9505": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/K-4111": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/K-8212": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/K-3010": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/K-4014": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/K-6006": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/K-6101": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/K-6107": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/K-6113": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/K-8007": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
     "mechanical/K-2214": [
         {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
     ],
@@ -459,6 +498,243 @@ CATALOG_CHANGES = {
     "mechanical/H-4302": [
         {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
     ],
+    "mechanical/H-3209": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-5101": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-5102": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-5103": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-5105": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-5107": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-5109": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-5111": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-5113": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-5201": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-5202": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-5203": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-5205": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-5301": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-5302": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-6106": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-6107": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-6204": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-1401": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-1402": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-1405": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-1406": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-8001": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-8002": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-8003": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-8004": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-8005": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-8007": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-8101": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-8102": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-8103": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-8104": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-8105": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-8106": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-8201": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-8203": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-9001": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-9003": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-9006": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-9007": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-9008": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-9009": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-9010": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-9101": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-9102": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-9104": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-9105": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-9106": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-9107": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-9108": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-7007": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-7105": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-7201": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-7202": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-7203": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-7204": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-9201": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-9202": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-9203": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-9204": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-9301": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-9302": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-9303": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-9304": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-9305": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-1201": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-1202": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-1205": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-2106": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-2306": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-3102": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-3301": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-3302": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-6010": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-6203": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-7408": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-8202": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-8204": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-9005": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
     "mechanical/H-7001": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
     ],
@@ -719,6 +995,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/K-7106": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A level rope fixed at rail height is refused.",
+            "reason": "With rope_angle and rope_height both zero the rope has no lever arm against tipping and the call divided by zero (internal error).",
+            "effect_on_results": "No result changes. Such inputs returned an internal error and now return out_of_scope.",
+            "pr": 603,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/K-7107": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 556},
@@ -769,6 +1055,15 @@ CATALOG_CHANGES = {
     ],
     "mechanical/D-2205": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Equal feed and brine salinity gives the invalid_value message.",
+            "reason": "The check that the brine holds more salt than the seawater came after the first use of the difference, so equal values ended in an internal error.",
+            "effect_on_results": "No result changes. Equal salinities returned an internal error and now return invalid_value.",
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/D-2302": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
@@ -1127,6 +1422,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/A-3105": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 544},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "The rotation capacity is left out when the shape factor is outside the fitted range.",
+            "reason": "With a shape factor far above the usual range (for example a mistyped section modulus) the fitted formula for the rotation capacity took the logarithm of a negative number and the call ended in an internal error.",
+            "effect_on_results": "No result changes. Such inputs returned an internal error and now return the other results without rotation_capacity.",
+            "pr": 603,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/A-3106": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 544},
@@ -1190,6 +1495,9 @@ CATALOG_CHANGES = {
     ],
     "mechanical/A-3501": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 544},
+    ],
+    "mechanical/A-3502": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 600},
     ],
     "mechanical/A-3504": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 554},
@@ -1275,8 +1583,24 @@ CATALOG_CHANGES = {
     "mechanical/A-4405": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 544},
     ],
+    "mechanical/A-4406": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 600},
+    ],
     "mechanical/A-4407": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 575},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "brace_strength and brace_stiffness of zero are refused.",
+            "reason": "A value of zero was accepted and ended in a division by zero (internal error).",
+            "effect_on_results": "No result changes. Zero returned an internal error and is now refused with a message.",
+            "pr": 603,
+            "reported_by": "Found in our own review",
+        },
+    ],
+    "mechanical/A-4503": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 600},
     ],
     "mechanical/A-5001": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 544},
@@ -1409,6 +1733,9 @@ CATALOG_CHANGES = {
             "pr": 564,
         },
     ],
+    "mechanical/A-6204": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 600},
+    ],
     "mechanical/A-6205": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 575},
     ],
@@ -1516,6 +1843,12 @@ CATALOG_CHANGES = {
     ],
     "mechanical/A-7014": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 575},
+    ],
+    "mechanical/A-7101": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 600},
+    ],
+    "mechanical/A-7102": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 600},
     ],
     "mechanical/A-7103": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 554},
@@ -1651,6 +1984,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/A-9202": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 554},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A cylinder that is too short for the buckling formula is refused.",
+            "reason": "For a very short cylinder the short-cylinder factor turns negative and the call ended in an internal error.",
+            "effect_on_results": "No result changes. Such inputs returned an internal error and now return out_of_scope.",
+            "pr": 603,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/A-9203": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 554},
@@ -1709,6 +2052,9 @@ CATALOG_CHANGES = {
     "mechanical/A-9503": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 554},
     ],
+    "mechanical/A-9506": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 600},
+    ],
     "mechanical/A-9507": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 554},
     ],
@@ -1726,9 +2072,25 @@ CATALOG_CHANGES = {
     ],
     "mechanical/A-9604": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 554},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A ladder with neither load nor weight is refused.",
+            "reason": "With load and weight both zero the friction ratio divided by zero (internal error).",
+            "effect_on_results": "No result changes. Such inputs returned an internal error and are now refused with a message.",
+            "pr": 603,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/A-9605": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 554},
+    ],
+    "mechanical/A-9607": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 600},
+    ],
+    "mechanical/A-9609": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 600},
     ],
     "mechanical/A-9610": [
         {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 592},
@@ -1925,6 +2287,15 @@ CATALOG_CHANGES = {
     ],
     "mechanical/M-6111": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A call without ribs gives the missing_input message.",
+            "reason": "ribs is needed in every call but was not checked, so leaving it out ended in an internal error.",
+            "effect_on_results": "No result changes. Calls without ribs returned an internal error and now return missing_input.",
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/M-6112": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
@@ -2773,6 +3144,9 @@ CATALOG_CHANGES = {
     "mechanical/Q-1001": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 570},
     ],
+    "mechanical/Q-1002": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
     "mechanical/Q-1005": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 570},
     ],
@@ -2839,6 +3213,9 @@ CATALOG_CHANGES = {
     "mechanical/Q-2102": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 570},
     ],
+    "mechanical/Q-2104": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
     "mechanical/Q-2105": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 590},
     ],
@@ -2866,6 +3243,9 @@ CATALOG_CHANGES = {
     "mechanical/Q-2303": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 588},
     ],
+    "mechanical/Q-2304": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
     "mechanical/Q-2306": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 590},
     ],
@@ -2878,8 +3258,14 @@ CATALOG_CHANGES = {
     "mechanical/Q-3003": [
         {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
     ],
+    "mechanical/Q-3004": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
     "mechanical/Q-3005": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 588},
+    ],
+    "mechanical/Q-3006": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
     ],
     "mechanical/Q-3008": [
         {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
@@ -2909,6 +3295,9 @@ CATALOG_CHANGES = {
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 570},
     ],
     "mechanical/Q-3207": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/Q-3208": [
         {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
     ],
     "mechanical/Q-3302": [
@@ -3085,6 +3474,9 @@ CATALOG_CHANGES = {
     "mechanical/Q-6302": [
         {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 590},
     ],
+    "mechanical/Q-6303": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
     "mechanical/Q-7001": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 570},
     ],
@@ -3102,6 +3494,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/Q-7009": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 570},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A heat_capacity_ratio practically equal to 1 is refused.",
+            "reason": "With a ratio within 1e-6 of 1 the stage pressure ratios overflowed and the call ended in an internal error.",
+            "effect_on_results": "No result changes. Such inputs returned an internal error and now return out_of_scope.",
+            "pr": 603,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/Q-7010": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 579},
@@ -3156,6 +3558,9 @@ CATALOG_CHANGES = {
     ],
     "mechanical/Q-7304": [
         {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 595},
+    ],
+    "mechanical/Q-7307": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
     ],
     "mechanical/Q-8002": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 570},
@@ -3241,6 +3646,9 @@ CATALOG_CHANGES = {
     "mechanical/Q-8310": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 588},
     ],
+    "mechanical/Q-8401": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
     "mechanical/Q-8404": [
         {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 595},
     ],
@@ -3291,6 +3699,12 @@ CATALOG_CHANGES = {
     ],
     "mechanical/Q-9205": [
         {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 590},
+    ],
+    "mechanical/Q-9206": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/Q-9207": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
     ],
     "mechanical/Q-9303": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 584},
@@ -3417,6 +3831,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/R-2904": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 577},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A holding_weight of zero is refused.",
+            "reason": "Zero was accepted and the tipping utilization divided by zero (internal error).",
+            "effect_on_results": "No result changes. Zero returned an internal error and is now refused with a message.",
+            "pr": 603,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/R-2905": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 577},
@@ -3762,6 +4186,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/R-5009": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 577},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Bars too thin for the wall are refused.",
+            "reason": "When the bars would need a spacing below 10 mm, the spacing was rounded down to zero and the call divided by zero (internal error).",
+            "effect_on_results": "No result changes. Such inputs returned an internal error and now return out_of_scope.",
+            "pr": 603,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/R-5101": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 577},
@@ -4020,6 +4454,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/R-7008": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 577},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "turn_per_length may be left out for a post-tensioned tendon; it then counts as zero (straight tendon).",
+            "reason": "The input is optional, but leaving it out ended in an internal error.",
+            "effect_on_results": "No result changes. Calls without turn_per_length returned an internal error and now return results for a straight tendon.",
+            "pr": 603,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/R-7009": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 577},
@@ -4077,6 +4521,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/R-7204": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 577},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "bar_count without bar_diameter gives the missing_input message.",
+            "reason": "The check for the missing diameter came after its first use, so the call ended in an internal error.",
+            "effect_on_results": "No result changes. Such calls returned an internal error and now return missing_input.",
+            "pr": 603,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/R-7205": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 577},
@@ -4221,12 +4675,42 @@ CATALOG_CHANGES = {
     ],
     "mechanical/R-8407": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 577},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Bars at a temperature where steel has no strength left are refused.",
+            "reason": "At 1200 °C or more the strength factor of the bars is zero and the utilization divided by zero (internal error).",
+            "effect_on_results": "No result changes. Such inputs returned an internal error and now return out_of_scope.",
+            "pr": 603,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/R-8409": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 577},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Bars at a temperature where steel has no strength left are refused.",
+            "reason": "At 1200 °C or more the strength of the bars is zero and the utilization divided by zero (internal error).",
+            "effect_on_results": "No result changes. Such inputs returned an internal error and now return out_of_scope.",
+            "pr": 603,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/R-8410": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 577},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A section with no shear strength left is refused.",
+            "reason": "With links at 1200 °C or more the shear strength is zero and the utilization divided by zero (internal error).",
+            "effect_on_results": "No result changes. Such inputs returned an internal error and now return out_of_scope.",
+            "pr": 603,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/R-8413": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 577},
@@ -4368,6 +4852,17 @@ CATALOG_CHANGES = {
     ],
     "mechanical/R-9306": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 577},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "correction",
+            "summary": "The first moment of area, and with it tension, bars, shear_flow and shear_stress, is now correct when the centre of the section lies in the edge beams.",
+            "reason": "When deep or wide edge beams pull the centre of the section below the springing line (centre_height below zero), the first moment of the part above the centre line was integrated over an arc longer than the shell and left out the top of the edge beams.",
+            "effect_on_results": "Only for centre_height < 0: tension, bars, shear_flow and shear_stress were too low, by about 1 % for edge beams of 2.0 m x 0.4 m on a shell 9 m wide with a rise of 2 m, and by more for deeper beams. Stresses, sag and utilization were correct. A depth so large that the old formula left the range of the arc cosine ended in an internal error.",
+            "erratum": "E-0022",
+            "pr": 603,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/R-9307": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 577},
@@ -4740,6 +5235,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/R-2101": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 566},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A shear force of zero no longer fails.",
+            "reason": "With shear = 0 the search for the least width divided by zero (internal error).",
+            "effect_on_results": "No result changes. shear = 0 returned an internal error and now returns a utilization and a least width of zero.",
+            "pr": 603,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/R-2102": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release.", "pr": 566},
@@ -5724,6 +6229,7 @@ CATALOG_CHANGES = {
             "effect_on_results": "No numerical result changes; one warning is added.",
             "reported_by": "A test of the hosted service by an AI agent",
         },
+        {"version": "1.2.0", "date": "2026-12-25", "kind": "change", "summary": "Follows sections J3.4 to J3.6 and tables J3.4 and J3.5 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The limits are the same; the sections moved from J3.3, J3.4 and J3.5 to J3.4, J3.5 and J3.6.", "pr": 596},
     ],
     "mechanical/B-600": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 115},
@@ -5918,6 +6424,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/C-1414": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 557},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Loads that leave the bars without tension are refused.",
+            "reason": "A moment of zero ended in a division by zero (internal error). In eccentric compression with a deep section the formula gave a negative steel stress, and with it a negative crack width and utilization.",
+            "effect_on_results": "A moment of zero returned an internal error; a negative steel stress returned a negative crack width. Both are now refused with out_of_scope. No other result changes.",
+            "pr": 603,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/C-1415": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 557},
@@ -5984,6 +6500,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/C-2206": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 557},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A sand slope steeper than every curve of the chart is refused with a message.",
+            "reason": "For sand with a slope_angle above the steepest curve that the chart has for the friction angle (for example 48° with 40°), the call ended in an internal error.",
+            "effect_on_results": "No result changes. Such inputs returned an internal error and now return out_of_scope.",
+            "pr": 603,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/C-2208": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 557},
@@ -6239,6 +6765,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/C-4309": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 557},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A footing so small that the punching cone reaches its edge now gets the GB 50007 result (shear at the column face, 8.2.9).",
+            "reason": "When column side + 2·h_0 was not smaller than the footing side, the GB 50007 branch ended in an internal error, so the whole call failed.",
+            "effect_on_results": "No result changes. Such inputs returned an internal error and now return results.",
+            "pr": 603,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/C-4401": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 547},
@@ -7016,6 +7552,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/C-9313": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 557},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A porosity or a lye purity of zero is refused.",
+            "reason": "Zero was accepted and ended in a division by zero (internal error).",
+            "effect_on_results": "No result changes. Zero returned an internal error and is now refused with a message.",
+            "pr": 603,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/C-9314": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 557},
@@ -7208,12 +7754,15 @@ CATALOG_CHANGES = {
     ],
     "mechanical/T-4102": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 509},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section F2 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/T-4103": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 509},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section F2 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/T-4104": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 509},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section E3 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The column curve is the same in both editions.", "pr": 596},
     ],
     "mechanical/T-4201": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 502},
@@ -7226,6 +7775,7 @@ CATALOG_CHANGES = {
     ],
     "mechanical/T-4207": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 502},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section E3 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The column curve is the same in both editions.", "pr": 596},
     ],
     "mechanical/T-4208": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 524},
@@ -7262,6 +7812,7 @@ CATALOG_CHANGES = {
     ],
     "mechanical/T-5105": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 520},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section J2.4 and Table J2.5 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The new factor k_ds is 1.0 here, so the weld strength stays 0.60·F_EXX.", "pr": 596},
     ],
     "mechanical/T-5201": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 492},
@@ -7722,6 +8273,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/V-6603": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 218},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A mass of zero is refused.",
+            "reason": "Zero was accepted and ended in a division by zero (internal error).",
+            "effect_on_results": "No result changes. Zero returned an internal error and is now refused.",
+            "pr": 603,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/V-6604": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 223},
@@ -8081,6 +8642,16 @@ CATALOG_CHANGES = {
             "reason": "A root gap of five times the plate thickness was accepted without comment.",
             "effect_on_results": "No numerical result changes; one warning is added.",
             "reported_by": "A test of the hosted service by an AI agent",
+        },
+        {
+            "version": "1.1.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A bevel angle of 90° or more is refused for bevel, K, U and J preparations.",
+            "reason": "groove_angle is allowed up to 120° because for V preparations it is the included angle. For the other preparations it is the angle of one face, and values from 90° to 120° went into the tangent and gave negative or absurd groove areas.",
+            "effect_on_results": "For single_bevel, double_bevel, single_u and single_j with groove_angle of 90° or more, the calculation returned a negative or absurd area and now returns out_of_scope. No other result changes.",
+            "pr": 603,
+            "reported_by": "Found in our own review",
         },
     ],
     "mechanical/W-200": [
@@ -8704,15 +9275,47 @@ CATALOG_CHANGES = {
     ],
     'mechanical/G-6402': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {
+            "version": "2.0.0",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Follows sections K1 and K3 of ANSI/AISC 360-22. A joint closer to an open chord end than l_end keeps half of its strength (K1.4), for round and rectangular chords. Q_f of gapped rectangular K-joints is at least 0.4 (K1-5). For rectangular chords the chord force is now taken on the side with the higher compression stress.",
+            "reason": "ANSI/AISC 360-22 replaces the 2016 edition.",
+            "effect_on_results": "Round joints near a chord end give half the strength instead of a refusal, and rectangular joints are halved below B·√(1 − β). A heavily loaded rectangular chord with a small β_eff gets a higher strength from the limit of 0.4. For rectangular chords enter the chord force of the side with the higher compression stress; the same inputs otherwise give the same results. Round joints with a width ratio of exactly 0.2, or 0.4 with a gap, are now accepted.",
+        },
     ],
     'mechanical/G-6403': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {
+            "version": "2.0.0",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Follows sections K1 and K4 of ANSI/AISC 360-22. Rectangular joints get chord sidewall yielding out of plane (K4-6) and in plane (K4-8), and chord distortional failure has φ = 0.95 and Ω = 1.58 instead of 1.00 and 1.50. Rectangular cross-connections have choices of their own. A joint close to an open chord end keeps half of its strength (K1.4).",
+            "reason": "ANSI/AISC 360-22 replaces the 2016 edition.",
+            "effect_on_results": "Rectangular joints: the out-of-plane strength falls by 5 % where distortion governs, and further where sidewall yielding governs. For crosses with unbalanced moments choose rect_x_unbalanced instead of rect_t. Round joints change only when end_distance is given and is short; without it there is a new warning.",
+        },
     ],
     'mechanical/G-7603': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Follows sections I1, I2.2, I3.4b, I5 and H1.1 and Commentary I5 of ANSI/AISC 360-22 instead of the 2016 edition.",
+            "reason": "ANSI/AISC 360-22 replaces the 2016 edition.",
+            "effect_on_results": "None. The section limits, equations and factors are the same.",
+        },
     ],
     'mechanical/G-4005': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {
+            "version": "2.0.0",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Follows table B4.1 and chapters E, F and H of ANSI/AISC 360-22. In minor-axis bending slender flanges use F_cr = 0.70·E/(b/t_f)² (F6-4) instead of 0.69·E/(b/t_f)².",
+            "reason": "ANSI/AISC 360-22 replaces the 2016 edition.",
+            "effect_on_results": "Only sections with slender flanges change: M_cy is 1.4 % higher, and the interaction ratio falls where there is a minor-axis moment. All other results are the same.",
+        },
     ],
     'mechanical/G-4209': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
@@ -8722,9 +9325,25 @@ CATALOG_CHANGES = {
     ],
     'mechanical/G-5402': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {
+            "version": "2.0.0",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Follows chapters F, G and J of ANSI/AISC 360-22. The web slenderness up to which no transverse stiffeners are needed is 2.54·√(E/F_y) instead of 2.46·√(E/F_y). The stiffener rules are now in section G2.4.",
+            "reason": "ANSI/AISC 360-22 replaces the 2016 edition.",
+            "effect_on_results": "Webs with h/t_w between 2.46 and 2.54·√(E/F_y) no longer need stiffeners. The strengths are the same.",
+        },
     ],
     'mechanical/G-7517': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Follows chapter I with its commentary, chapter F and section G2.1 of ANSI/AISC 360-22 instead of the 2016 edition.",
+            "reason": "ANSI/AISC 360-22 replaces the 2016 edition.",
+            "effect_on_results": "None. The equations and limits are the same. The shear rule for composite beams moved from section I4.2 to I4.3.",
+        },
     ],
     'mechanical/G-2407': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
@@ -8774,6 +9393,14 @@ CATALOG_CHANGES = {
     ],
     'mechanical/G-9206': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Follows sections D1, D2, E3, F2 and G2.1 of ANSI/AISC 360-22 instead of the 2016 edition.",
+            "reason": "ANSI/AISC 360-22 replaces the 2016 edition.",
+            "effect_on_results": "None. The equations are the same. The load combinations still follow ASCE 7-02.",
+        },
     ],
     'mechanical/G-9604': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
@@ -8789,18 +9416,50 @@ CATALOG_CHANGES = {
     ],
     'mechanical/G-1101': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Follows section D2 of ANSI/AISC 360-22 instead of the 2016 edition.",
+            "reason": "ANSI/AISC 360-22 replaces the 2016 edition.",
+            "effect_on_results": "None. The equations and coefficients are the same in both editions.",
+        },
     ],
     'mechanical/G-6102': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Follows chapter J, sections F13.1 and B4.3b of ANSI/AISC 360-22 instead of the 2016 edition.",
+            "reason": "ANSI/AISC 360-22 replaces the 2016 edition.",
+            "effect_on_results": "None. The equations and coefficients are the same. The sections for bolts moved from J3.6 and J3.10 to J3.7 and J3.11.",
+        },
     ],
     'mechanical/G-6103': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Follows chapter J of ANSI/AISC 360-22 instead of the 2016 edition.",
+            "reason": "ANSI/AISC 360-22 replaces the 2016 edition.",
+            "effect_on_results": "None. The equations and coefficients are the same in both editions.",
+        },
     ],
     'mechanical/G-8107': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
     ],
     'mechanical/G-1301': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Follows section G2.1 for the shear area of ANSI/AISC 360-22 instead of the 2016 edition.",
+            "reason": "ANSI/AISC 360-22 replaces the 2016 edition.",
+            "effect_on_results": "None. The web area of a rolled shape, overall depth times web thickness, is the same in both editions.",
+        },
     ],
     'mechanical/G-1307': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
@@ -8825,9 +9484,25 @@ CATALOG_CHANGES = {
     ],
     'mechanical/G-2107': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Follows table B4.1a and sections E2, E3, E4 and E7 of ANSI/AISC 360-22 instead of the 2016 edition.",
+            "reason": "ANSI/AISC 360-22 replaces the 2016 edition.",
+            "effect_on_results": "None. The equations and coefficients are the same in both editions.",
+        },
     ],
     'mechanical/G-3015': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Follows table B4.1b and sections F2 to F5 and G2.1 of ANSI/AISC 360-22 instead of the 2016 edition.",
+            "reason": "ANSI/AISC 360-22 replaces the 2016 edition.",
+            "effect_on_results": "None. The equations and coefficients are the same in both editions.",
+        },
     ],
     'mechanical/G-1108': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
@@ -8843,15 +9518,39 @@ CATALOG_CHANGES = {
     ],
     'mechanical/G-1302': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Follows section G2.1 for the shear area of ANSI/AISC 360-22 instead of the 2016 edition.",
+            "reason": "ANSI/AISC 360-22 replaces the 2016 edition.",
+            "effect_on_results": "None. The web area of a rolled shape, overall depth times web thickness, is the same in both editions.",
+        },
     ],
     'mechanical/G-1303': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Follows section G2.1 for the shear area of ANSI/AISC 360-22 instead of the 2016 edition.",
+            "reason": "ANSI/AISC 360-22 replaces the 2016 edition.",
+            "effect_on_results": "None. The web area of a rolled shape, overall depth times web thickness, is the same in both editions.",
+        },
     ],
     'mechanical/G-1304': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
     ],
     'mechanical/G-1305': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Follows section E4 of ANSI/AISC 360-22 instead of the 2016 edition.",
+            "reason": "ANSI/AISC 360-22 replaces the 2016 edition.",
+            "effect_on_results": "None. The polar radius of gyration and the constant H are the same in both editions.",
+        },
     ],
     'mechanical/G-1313': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
@@ -8867,6 +9566,7 @@ CATALOG_CHANGES = {
     ],
     'mechanical/G-8501': [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
+        {"version": "2.0.0", "date": "2026-12-25", "kind": "change", "summary": "The 2022 values are read in AISC 341-22. New for 2022: plates, A588, A709, A913 grade 70, A1011, A1043 and reinforcement.", "reason": "The text of the standard is now available.", "effect_on_results": "None for the grades that were there before. Plates and A588 now give a result for 2022."},
     ],
     'mechanical/G-7116': [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
@@ -8891,6 +9591,14 @@ CATALOG_CHANGES = {
     ],
     'mechanical/G-6108': [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
+        {"version": "2.0.0", "date": "2026-12-25", "kind": "change", "summary": "Moved from FEMA-350 to AISC 358-22 and 341-22. New: bolted flange plate joint, intermediate moment frames, local checks of the column.", "reason": "AISC 358 replaced FEMA-350, and its text is now available.", "effect_on_results": "The peak factor follows from F_y and F_u, with 1.4 for WUF-W instead of 1.2, and the WUF-W hinge is at the column face. Panel zone and continuity plate thickness change. Inputs and outputs change."},
+    ],
+    'mechanical/G-7730': [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    'mechanical/G-7731': [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Also covers structural stainless steel to AISC 313-25, which has the same limits.", "reason": "The text of the new stainless steel code is now available.", "effect_on_results": "None."},
     ],
     'mechanical/G-6110': [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
@@ -8900,6 +9608,14 @@ CATALOG_CHANGES = {
     ],
     'mechanical/G-6209': [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Follows sections J2.4, J4, J10.2, J10.3 and E3 of ANSI/AISC 360-22 instead of the 2016 edition.",
+            "reason": "ANSI/AISC 360-22 replaces the 2016 edition.",
+            "effect_on_results": "None. The equations and coefficients are the same in both editions.",
+        },
     ],
     'mechanical/G-8214': [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
@@ -9567,6 +10283,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/F-8205": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "pr": 481, "summary": "First release."},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "An exponent just above 1 no longer fails when ignition_temperature is given.",
+            "reason": "For nearly isothermal compression the pressure at which the ignition temperature is reached is beyond any number, and the call ended in an internal error.",
+            "effect_on_results": "No result changes. Such inputs returned an internal error and now return the results without ignition_pressure.",
+            "pr": 603,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/F-8301": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 466},
@@ -9755,6 +10481,7 @@ CATALOG_CHANGES = {
         {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 194},
         {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "E, G and Poisson's ratio of the AISC row were checked against the text of ANSI/AISC 360-16, and E, G, Poisson's ratio and the thermal expansion of the Eurocode row against EN 1993-1-1:2005 (BS EN copy with the corrigenda), clause 3.2.6. No difference was found. The GB 50017 row, the densities and the US thermal expansion are still to be checked.", "pr": 303},
         {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "The GB 50017 row (E, G, thermal expansion, density) was checked against table 4.4.8 of a public online copy of the text of GB 50017-2017. No difference was found. The Eurocode density was compared with table A.4 of EN 1991-1-1:2002: 7850 kg/m³ is 77.0 kN/m³, the lower end of the range 77.0 to 78.5 kN/m³, not the upper end as the description said; the description is corrected and no value changes.", "pr": 313},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows the Specification (E and G) of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. E and G have the same values.", "pr": 596},
     ],
     "mechanical/G-1201": [
         {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 194},
@@ -9768,6 +10495,7 @@ CATALOG_CHANGES = {
     "mechanical/G-1401": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 196},
         {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory.", "pr": 301},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows table B4.1a of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The limits are the same.", "pr": 596},
     ],
     "mechanical/G-1403": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 196},
@@ -9783,6 +10511,7 @@ CATALOG_CHANGES = {
     "mechanical/G-2101": [
         {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 194},
         {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory.", "pr": 301},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section E3 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-2201": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 196},
@@ -9803,14 +10532,17 @@ CATALOG_CHANGES = {
     "mechanical/G-3001": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 196},
         {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory.", "pr": 301},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section F2 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-3013": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 196},
         {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory.", "pr": 301},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section F1 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-1402": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 200},
         {"version": "1.1.0", "date": "2026-12-18", "kind": "correction", "summary": "New element type cover_plate for flange cover plates and diaphragm plates between lines of fasteners or welds (λ_r = 1.40·√(E/F_y)). The type box_flange (λ_r = 1.49·√(E/F_y)) now covers flanges of box sections only. All other coefficients were checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016), table B4.1b, and agree.", "reason": "The description of box_flange also named cover plates between lines of fasteners or welds. Table B4.1b gives those the limit of case 18, 1.40·√(E/F_y), not the 1.49·√(E/F_y) of box flanges (case 21).", "effect_on_results": "No result changes for the existing element types. A cover plate entered as box_flange got a λ_r that was 6 % too high, so a plate with b/t between 1.40·√(E/F_y) and 1.49·√(E/F_y) was called noncompact instead of slender; use cover_plate for it.", "erratum": "E-0013", "pr": 301},
+        {"version": "1.2.0", "date": "2026-12-25", "kind": "change", "summary": "Follows table B4.1b of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The limits are the same. Diaphragm plates are no longer named beside cover plates in the table.", "pr": 596},
     ],
     "mechanical/G-1405": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 200},
@@ -9859,6 +10591,7 @@ CATALOG_CHANGES = {
     "mechanical/G-3401": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 213},
         {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory.", "pr": 301},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section G2.1 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-3406": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 213},
@@ -9867,6 +10600,7 @@ CATALOG_CHANGES = {
     "mechanical/G-4001": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 213},
         {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory.", "pr": 301},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows sections H1.1 and H1.2 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-4111": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 213},
@@ -9883,10 +10617,12 @@ CATALOG_CHANGES = {
     "mechanical/G-3005": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 265},
         {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory.", "pr": 301},
+        {"version": "2.0.0", "date": "2026-12-25", "kind": "change", "summary": "Slender flanges use F_cr = 0.70·E/(b/t_f)² from ANSI/AISC 360-22, equation F6-4, instead of 0.69·E/(b/t_f)² from the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "For slender flanges the strength is 1.4 % higher. Compact and noncompact flanges give the same result.", "pr": 596},
     ],
     "mechanical/G-3007": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 265},
         {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory.", "pr": 301},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section F8 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-3204": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 265},
@@ -9898,6 +10634,7 @@ CATALOG_CHANGES = {
     "mechanical/G-3404": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 265},
         {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory.", "pr": 301},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows sections G4 and G5 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-4101": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 265},
@@ -9934,21 +10671,27 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-1006": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 376},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section B3 and its Commentary of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-2001": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 376},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section D1 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The suggested limit of 300 is the same; the 2022 User Note applies it to the member as fabricated.", "pr": 596},
     ],
     "mechanical/G-3310": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 376},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section F2 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-1111": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 377},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows chapters D to J of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The factors are the same. Three section numbers changed: bolts J3.7, slip J3.9 and bearing J3.11.", "pr": 596},
     ],
     "mechanical/G-1409": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 377},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows tables B4.1a and B4.1b and section F8 (the AISC part) of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The limits are the same.", "pr": 596},
     ],
     "mechanical/G-5210": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 377},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows sections J8 and F11 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-7001": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 378},
@@ -10000,30 +10743,35 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-3011": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 382},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows sections F1 and F12 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-5404": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 382},
     ],
     "mechanical/G-6007": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 382},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows sections J10.6, J10.9 and G2.1 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-6107": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 383},
     ],
     "mechanical/G-6203": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 383},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section J4.4 and its Commentary of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations are the same. The Commentary now also points to appendix C of AISC Design Guide 29 for the effective length of gussets.", "pr": 596},
     ],
     "mechanical/G-6313": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 383},
     ],
     "mechanical/G-7508": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 384},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows Commentary I3.2 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. Equations C-I3-1 to C-I3-4 and the lower limit of 0.25 are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-8001": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 384},
     ],
     "mechanical/G-8302": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 384},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows Appendix 3.1 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-1408": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 385},
@@ -10042,6 +10790,7 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-9610": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 386},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows Appendix 5.4.2 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The rating rule is the same. The load test rules moved from Appendix 5.4.1 to 5.4.2.", "pr": 596},
     ],
     "mechanical/G-8208": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 387},
@@ -10084,12 +10833,14 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-7519": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 389},
+        {"version": "2.0.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section I4 of ANSI/AISC 360-22. Filled members now have their own rule, equation I4-1, with new inputs for the tube and the fill. The choice filled_or_encased is split into encased and filled.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition and gives filled members a new equation that adds the steel tube and the concrete fill.", "effect_on_results": "Encased members and composite beams with deck give the same results. Filled members get a new strength with φv = 0.90 on the tube and the fill together, normally higher than before.", "pr": 596},
     ],
     "mechanical/G-7509": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 390},
     ],
     "mechanical/G-7510": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 470},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section I3.1b of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-7515": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 390},
@@ -10099,6 +10850,7 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-2106": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 391},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows sections B4.1, E1, E3, E4 and E6 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-7514": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 391},
@@ -10132,6 +10884,7 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-1009": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 394},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "States that ANSI/AISC 360-22 removed Appendix 2. Section B3.10 now asks for a structural analysis of ponding, and gives no simplified method that could replace this check.", "reason": "The text of the 2022 edition was read.", "effect_on_results": "None. The calculation still follows Appendix 2 of the 2016 edition and stays marked as an old edition.", "pr": 596},
     ],
     "mechanical/G-7310": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 394},
@@ -10255,9 +11008,11 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-1410": [
         {"version": "1.0.0", "date": "2026-12-21", "kind": "added", "summary": "First release.", "pr": 410},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows tables B4.1a and B4.1b (the AISC part) of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The limits are the same.", "pr": 596},
     ],
     "mechanical/G-4610": [
         {"version": "1.0.0", "date": "2026-12-21", "kind": "added", "summary": "First release.", "pr": 410},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section E3 (the AISC part) of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-6306": [
         {"version": "1.0.0", "date": "2026-12-21", "kind": "added", "summary": "First release.", "pr": 411},
@@ -10360,6 +11115,7 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-8301": [
         {"version": "1.0.0", "date": "2026-12-21", "kind": "added", "summary": "First release.", "pr": 422},
+        {"version": "2.0.0", "date": "2026-12-25", "kind": "change", "summary": "Follows Appendix 3 and Table A-3.1 of ANSI/AISC 360-22. The threshold of stress category A in MPa is 170 instead of 165.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "Only the detail aisc_base_metal changes, when the threshold governs (more than about 1.7 million cycles): the allowable stress range is 170 MPa instead of 165 MPa. The other AISC details and EN 1993-1-9 are unchanged.", "pr": 596},
     ],
     "mechanical/G-8404": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 374},
@@ -10387,6 +11143,7 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-8412": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 372},
+        {"version": "2.0.0", "date": "2026-12-25", "kind": "change", "summary": "Follows the simple method of Appendix 4.2.4d of ANSI/AISC 360-22. Steels above 450 MPa are refused, as Appendix 4.2.3b covers only up to 450 MPa.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "The equations and factors are the same (now numbered A-4-9 and A-4-13 to A-4-19), so results up to 450 MPa do not change. Above 450 MPa no result is returned.", "pr": 596},
     ],
     "mechanical/G-8413": [
         {"version": "1.0.0", "date": "2026-12-21", "kind": "added", "summary": "First release.", "pr": 433},
@@ -10405,6 +11162,7 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-8405": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 371},
+        {"version": "2.0.0", "date": "2026-12-25", "kind": "change", "summary": "Follows Table A-4.2.1 of ANSI/AISC 360-22. The choice aisc_360_16 is now aisc_360_22, and AISC steels above 450 MPa are refused, as Appendix 4.2.3b covers only up to 450 MPa.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "The factors are the same in both editions. Calls with aisc_360_16 must use aisc_360_22. With AISC and F_y above 450 MPa no result is returned.", "pr": 596},
     ],
     "mechanical/G-8407": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 371},
@@ -10414,12 +11172,15 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-2505": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 370},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows the Commentary to appendix 7 and section C2.3 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and adjustments are the same.", "pr": 596},
     ],
     "mechanical/G-2506": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 370},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows the Commentary to appendix 7 and appendix 8 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations are the same.", "pr": 596},
     ],
     "mechanical/G-6315": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 370},
+        {"version": "2.0.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section J4.5 of ANSI/AISC 360-22 and its Commentary. That Commentary no longer prints equations for Z_net, so Z_net is now the exact net plastic modulus of the bolt line, worked out here.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "Z_net for an odd number of bolt rows is multiplied by (n²s + d_h′)/(n²s − d_h′), about +7% for three rows of 24 mm holes at 75 mm and almost double for a single bolt. Even numbers of rows are unchanged.", "pr": 596},
     ],
     "mechanical/G-6502": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 369},
@@ -10429,6 +11190,7 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-6505": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 369},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows the Commentary to section B3.4 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The limits are the same; the stiffness equation is now C-B3-7.", "pr": 596},
     ],
     "mechanical/G-5211": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 368},
@@ -10453,6 +11215,7 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-1215": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 364},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows chapter G (the AISC part) of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The web areas are the same.", "pr": 596},
     ],
     "mechanical/G-4406": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 364},
@@ -10474,21 +11237,27 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-5209": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 361},
+        {"version": "2.0.0", "date": "2026-12-25", "kind": "change", "summary": "Follows sections J10.2 and J10.3 of ANSI/AISC 360-22. That edition no longer says that the bearing length of an end reaction is at least k.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "Only bearings shorter than k change: web yielding now uses the entered l_b instead of k, which gives a lower yielding strength. The equations are the same.", "pr": 596},
     ],
     "mechanical/G-6301": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 361},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section J1.4 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-4404": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 360},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows appendix 6.4 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-4503": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 360},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows appendix 1.3.2 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations are the same. Diaphragm plates are no longer named beside cover plates.", "pr": 596},
     ],
     "mechanical/G-6207": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 359},
+        {"version": "2.0.0", "date": "2026-12-25", "kind": "change", "summary": "Follows Table D3.1 of ANSI/AISC 360-22. HSS with one concentric slotted gusset, round and rectangular, are now case 5, and case 6 is a rectangular HSS with two side gussets. The case names changed to case_5_round, case_5_rectangular and case_6, and the gusset and wall thicknesses are new inputs.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "HSS cases change. Round HSS: U = [1 + (x̄/l)^3.2]^(−10) with x̄ from the gusset face, instead of 1.0 or 1 − x̄/l. Rectangular HSS with one gusset: x̄ from the gusset face, which gives a larger U. Rectangular HSS with two side gussets: a new equation from l, B and H. HSS shorter than D or H are no longer refused. Cases 1 to 4, 7 and 8 are the same.", "pr": 596},
     ],
     "mechanical/G-6401": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 359},
+        {"version": "2.0.0", "date": "2026-12-25", "kind": "change", "summary": "Follows sections K1 and K2 of ANSI/AISC 360-22. The end distance rule moved to K1.4: a connection closer to an open end is no longer outside the limits but keeps half of its strength. The effective width for punching shear B_ep (K1-2) is a new output for rectangular HSS.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "A plate closer to the end than l_end now gets 50% of the strength instead of a refusal. A required strength above the HSS's own strength (U > 1.0) is now refused. The other results are the same.", "pr": 596},
     ],
     "mechanical/G-6404": [
         {"version": "1.0.0", "date": "2026-12-21", "kind": "added", "summary": "First release.", "pr": 428},
@@ -10552,72 +11321,94 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-7505": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 358},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section I8.2a of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-7606": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 358},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section I6 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and factors are the same. For a filled member loaded through the concrete, enter P_no for its own wall class (I2-9a, I2-9c or I2-9e), as the 2022 edition now states.", "pr": 596},
     ],
     "mechanical/G-7601": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 357},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows sections I1.3, I1.4, I2.2 and Table I1.1a of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The limits, equations and factors are the same. The 2022 edition writes F_n for the critical stress F_cr of slender walls.", "pr": 596},
     ],
     "mechanical/G-7602": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 357},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows sections I1.3 and I2.1 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and factors are the same. The 2022 edition adds an upper limit for the longitudinal bars, by ACI 318, which is stated as not checked.", "pr": 596},
     ],
     "mechanical/G-7605": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 495},
     ],
     "mechanical/G-2007": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 356},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section D4 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The limits are the same. Connector spacing of elements in continuous contact moved to section J3.6.", "pr": 596},
     ],
     "mechanical/G-6006": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 356},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows sections J10.8, J4.1 and J4.4 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-6009": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 356},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section J10 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-2105": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 355},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows sections E3 and E7 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-5010": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 355},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section E7.1 and table E7.1 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-3008": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 354},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows sections F9, F10 and table B4.1b of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-4004": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 354},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section H4, with D2(b) and F13.1 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-3003": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 353},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section F4 and table B4.1b of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-3004": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 353},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section F5 and table B4.1b of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-5301": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 352},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows sections J10.8, J4.4 and J7 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-5304": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 352},
+        {"version": "2.0.0", "date": "2026-12-25", "kind": "change", "summary": "The web slenderness up to which no transverse stiffeners are needed is 2.54·√(E/F_y) instead of 2.46·√(E/F_y). The rules are now in section G2.4 (equations G2-16 to G2-19).", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "Webs with h/t_w between 2.46 and 2.54·√(E/F_y) no longer need stiffeners. The stiffener inertia and width limits are the same.", "pr": 596},
     ],
     "mechanical/G-6001": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 352},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section J10.6 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-6314": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 352},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section J7 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations are the same. Equation J7-1 now also names bolts or rods that pass completely through an unstiffened box or HSS.", "pr": 596},
     ],
     "mechanical/G-5201": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 351},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section J10.1 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-5202": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 351},
+        {"version": "2.0.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section J10.2 of ANSI/AISC 360-22. That edition no longer says that the bearing length of a beam end reaction is at least k, so the input end_reaction is gone.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "Only end reactions with a bearing length shorter than k change: the entered l_b is used instead of k, which gives a lower strength. The equations are the same.", "pr": 596},
     ],
     "mechanical/G-5203": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 351},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section J10.3 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations are the same. Q_f = 1.0 is now also stated for channels and box sections, and the HSS values moved to section K1.3.", "pr": 596},
     ],
     "mechanical/G-5204": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 351},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section J10.4 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-5205": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 351},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section J10.5 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equation is the same. Q_f = 1.0 is now also stated for channels and box sections, and the HSS values moved to section K1.3.", "pr": 596},
     ],
     "mechanical/G-1109": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 350},
@@ -10856,6 +11647,132 @@ CATALOG_CHANGES = {
     "mechanical/G-9405": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 314},
     ],
+    "mechanical/G-7748": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 604},
+    ],
+    "mechanical/G-7749": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 604},
+    ],
+    "mechanical/G-7750": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 604},
+    ],
+    "mechanical/G-7751": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 604},
+    ],
+    "mechanical/G-7752": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 604},
+    ],
+    "mechanical/G-7753": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 604},
+    ],
+    "mechanical/G-7754": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 604},
+    ],
+    "mechanical/G-7755": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 604},
+    ],
+    "mechanical/G-7756": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 604},
+    ],
+    "mechanical/G-7757": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 604},
+    ],
+    "mechanical/G-7758": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 604},
+    ],
+    "mechanical/G-7759": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 604},
+    ],
+    "mechanical/G-7760": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 604},
+    ],
+    "mechanical/G-7761": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 604},
+    ],
+    "mechanical/G-7762": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 604},
+    ],
+    "mechanical/G-7763": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 604},
+    ],
+    "mechanical/G-7764": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 604},
+    ],
+    "mechanical/G-7765": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 604},
+    ],
+    "mechanical/G-7766": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 604},
+    ],
+    "mechanical/G-7732": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 604},
+    ],
+    "mechanical/G-7733": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 604},
+    ],
+    "mechanical/G-7734": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 604},
+    ],
+    "mechanical/G-7735": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 604},
+    ],
+    "mechanical/G-7736": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 604},
+    ],
+    "mechanical/G-7737": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 604},
+    ],
+    "mechanical/G-7738": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 604},
+    ],
+    "mechanical/G-7739": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 604},
+    ],
+    "mechanical/G-7740": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 604},
+    ],
+    "mechanical/G-7741": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 604},
+    ],
+    "mechanical/G-7742": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 604},
+    ],
+    "mechanical/G-7743": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 604},
+    ],
+    "mechanical/G-7744": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 604},
+    ],
+    "mechanical/G-7745": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 604},
+    ],
+    "mechanical/G-7746": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 604},
+    ],
+    "mechanical/G-7747": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 604},
+    ],
+    "mechanical/G-7723": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 597},
+    ],
+    "mechanical/G-7724": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 597},
+    ],
+    "mechanical/G-7725": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 597},
+    ],
+    "mechanical/G-7726": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 597},
+    ],
+    "mechanical/G-7727": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 597},
+    ],
+    "mechanical/G-7728": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 597},
+    ],
+    "mechanical/G-7729": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 597},
+    ],
     "mechanical/G-8213": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 543},
     ],
@@ -10885,15 +11802,19 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-7405": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 540},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Checked against AISC 370-25.", "reason": "AISC 370-25 replaced the 2021 edition.", "effect_on_results": "None. The formulas are the same in both editions.", "pr": 597},
     ],
     "mechanical/G-7720": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 540},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Checked against AISC 370-25.", "reason": "AISC 370-25 replaced the 2021 edition.", "effect_on_results": "None. The formulas are the same in both editions.", "pr": 597},
     ],
     "mechanical/G-7721": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 540},
+        {"version": "2.0.0", "date": "2026-12-25", "kind": "change", "summary": "Updated to AISC 370-25: the moment factor C_b is at most 1.67.", "reason": "The 2025 edition of the standard has this new limit.", "effect_on_results": "Strengths with C_b above 1.67 are smaller. All other results do not change.", "pr": 597},
     ],
     "mechanical/G-7722": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 540},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Checked against AISC 370-25.", "reason": "AISC 370-25 replaced the 2021 edition.", "effect_on_results": "None. The formulas are the same in both editions.", "pr": 597},
     ],
     "mechanical/G-8105": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 540},
@@ -10933,9 +11854,11 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-7717": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 538},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows sections E3 and H1.1 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-7718": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 538},
+        {"version": "2.0.0", "date": "2026-12-25", "kind": "change", "summary": "Updated to AISC 341-22. The connection force no longer has the factor 1.1. New: ASD.", "reason": "The factor 1.1 on the brace connection was in the 2010 edition. AISC 341-22 uses the adjusted brace strength itself.", "effect_on_results": "The connection force is 9 % smaller. A new warning appears when the compression factor is above 1.3.", "pr": 597},
     ],
     "mechanical/G-7715": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 535},
@@ -11533,6 +12456,7 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-1407": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 508},
+        {"version": "2.0.0", "date": "2026-12-25", "kind": "change", "summary": "Checked against the text of AISC 341-22. New elements, and a corrected choice for the webs of hollow and box columns.", "reason": "The 2022 standard was read in full. The web of a hollow or box column has its own limit with the axial force; the old choice for column walls used the flange limit for all walls.", "effect_on_results": "hss_wall_column is replaced by hss_flange_column and hss_web_column. The web limit is now less strict. Other limits do not change.", "pr": 597},
     ],
     "mechanical/G-4603": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 508},
@@ -11542,9 +12466,11 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-1306": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 508},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows sections B4.1b, B4.2, G4 and the Commentary to H3.1 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The design wall thickness and the equations are the same.", "pr": 596},
     ],
     "mechanical/G-6208": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 508},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Checked against the commentary of AISC 341-22; the standard is added as a source.", "reason": "The text of the 2022 edition is now available.", "effect_on_results": "None.", "pr": 597},
     ],
     "mechanical/G-6408": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 508},
@@ -11554,6 +12480,7 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-9301": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 508},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section E3 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The column curve is the same in both editions.", "pr": 596},
     ],
     "mechanical/G-9606": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 508},
@@ -11563,6 +12490,7 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-8508": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 508},
+        {"version": "2.0.0", "date": "2026-12-25", "kind": "change", "summary": "Default changed to AISC 341-22. New: moderately ductile beams, ASD and the brace moment at hinges.", "reason": "AISC 341-22 changed the largest spacing of braces from 0.095 to 0.086 r_y E/(R_y F_y).", "effect_on_results": "With the new default the largest spacing is 9.5 % smaller than by AISC 341-16. The old editions can still be chosen.", "pr": 597},
     ],
     "mechanical/G-7113": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 508},
@@ -11578,6 +12506,7 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-8503": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 508},
+        {"version": "2.0.0", "date": "2026-12-25", "kind": "change", "summary": "Updated to AISC 341-22 and 360-22. New: beam force with the exception for yielding, and connection strengths.", "reason": "The standard divides the nominal strength by 0.877. The old version used the rounded factor 1.14 from a design guide.", "effect_on_results": "The expected compression strength rises by up to 0.03 %. The warning for low slenderness is gone.", "pr": 597},
     ],
     "mechanical/G-9609": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 508},
@@ -11590,6 +12519,7 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-3014": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 508},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section F2 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-1311": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 508},
@@ -11599,9 +12529,11 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-6304": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 508},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows sections J10.2, J10.3, F11.1, J4.2, J4.4 and J2.4 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations are the same. The 2022 edition no longer sets k as the least bearing length of an end reaction; this calculation keeps it as a practical minimum.", "pr": 596},
     ],
     "mechanical/G-6307": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 508},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows sections F11.1, J4.2 and J2.4 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-4313": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 508},
@@ -11812,6 +12744,7 @@ CATALOG_CHANGES = {
     "mechanical/G-3009": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 280},
         {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory.", "pr": 301},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section F10 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-3605": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 280},
@@ -11825,30 +12758,37 @@ CATALOG_CHANGES = {
     "mechanical/G-3403": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 279},
         {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory.", "pr": 301},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows sections G2.2 and G3 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-3503": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 279},
         {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory.", "pr": 301},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section H3.3 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The stresses and factors are the same. The 2022 edition no longer has the sentence that permitted some constrained local yielding.", "pr": 596},
     ],
     "mechanical/G-4002": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 279},
         {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory.", "pr": 301},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section H1.3 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-4003": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 279},
         {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory.", "pr": 301},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section H2 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-4304": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 279},
         {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory.", "pr": 301},
+        {"version": "2.0.0", "date": "2026-12-25", "kind": "change", "summary": "The first-order analysis method also needs α·P_r ≤ 0.08·P_e in nominally horizontal moment-frame members (ANSI/AISC 360-22, equation A-7-1). New optional inputs beam_axial and beam_euler_load.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "Results do not change for the same inputs, but a warning says that the beam limit was not checked. With the beam inputs, the first-order method is refused above the limit.", "pr": 596},
     ],
     "mechanical/G-4403": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 279},
         {"version": "1.1.0", "date": "2026-12-18", "kind": "correction", "summary": "The required system stiffness β_T uses the coefficient 2.4 of equations A-6-11a and A-6-11b as printed in ANSI/AISC 360-16 (printing of July 7, 2016). Every result now carries a note that later printings and the 2022 edition were not read.", "reason": "The calculation was written from memory with a coefficient of 3.6 and labelled as the 2016 edition. The text of the 2016 edition that could be read gives 2.4.", "effect_on_results": "system_stiffness is one third lower. brace_stiffness is lower by one third or more, depending on the web stiffness. brace_moment and web_stiffness are unchanged. The earlier results were on the safe side.", "erratum": "E-0014", "pr": 301},
+        {"version": "2.0.0", "date": "2026-12-25", "kind": "change", "summary": "Follows appendix 6.3.2a of ANSI/AISC 360-22. β_T uses the coefficient 3.6 instead of 2.4, and the brace moment comes from equation A-6-9 with 0.02·M_r as a lower limit. flange_centroid_distance is now required; brace_spacing is a new optional input.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "The required system stiffness β_T is 50 % higher, and the brace stiffness rises by more when the web distorts. The brace moment is higher when braces are far apart or the beam is slender sideways. Requests without flange_centroid_distance are refused.", "pr": 596},
     ],
     "mechanical/G-2502": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 277},
         {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "The two chart equations were checked against equations C-A-7-1 and C-A-7-2 of the commentary to ANSI/AISC 360-16 (printing of July 7, 2016), and the closed-form approximations against Dumonteil (1992), which is now cited. No difference was found.", "pr": 301},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows the Commentary to appendix 7 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The chart equations are the same.", "pr": 596},
     ],
     "mechanical/G-2504": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 277},
@@ -11865,14 +12805,17 @@ CATALOG_CHANGES = {
     "mechanical/G-4301": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 276},
         {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory.", "pr": 301},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows appendix 8 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations are the same; the section number changed from 8.2.1 to 8.1.2.", "pr": 596},
     ],
     "mechanical/G-4302": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 276},
         {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory.", "pr": 301},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows appendix 8 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations are the same; the section number changed from 8.2.2 to 8.1.3.", "pr": 596},
     ],
     "mechanical/G-4303": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 276},
         {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory.", "pr": 301},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows sections C2.2b and C2.3 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-4305": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 276},
@@ -11893,10 +12836,12 @@ CATALOG_CHANGES = {
     "mechanical/G-4401": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 276},
         {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory.", "pr": 301},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows appendix 6.2 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-4402": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 276},
         {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory.", "pr": 301},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows appendix 6.3.1 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-4405": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 276},
@@ -11936,10 +12881,12 @@ CATALOG_CHANGES = {
     "mechanical/G-2005": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 272},
         {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory.", "pr": 301},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows sections D2 and J3.7 and table J3.2 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The strengths are the same.", "pr": 596},
     ],
     "mechanical/G-2104": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 272},
         {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory.", "pr": 301},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section E6 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-2205": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 272},
@@ -11947,10 +12894,12 @@ CATALOG_CHANGES = {
     "mechanical/G-3010": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 272},
         {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory.", "pr": 301},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section F11 of ANSI/AISC 360-22, which caps the plastic moment of rectangular bars at 1.5·F_y·S_x instead of 1.6·F_y·S_x.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The plastic moment of a solid rectangle is 1.5 times its yield moment, so neither cap lowers it. Rounds keep the 1.6 cap.", "pr": 596},
     ],
     "mechanical/G-3012": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 272},
         {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory.", "pr": 301},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section F13.1 of ANSI/AISC 360-22, which applies to standard and oversized bolt holes and to slots parallel to the load.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations are the same.", "pr": 596},
     ],
     "mechanical/G-3109": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 272},
@@ -11959,6 +12908,7 @@ CATALOG_CHANGES = {
     "mechanical/G-3502": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 272},
         {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory.", "pr": 301},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows equation H3-6 of ANSI/AISC 360-22, which adds the bending ratios of both axes and takes the larger shear ratio. New optional inputs for the minor-axis moment.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None for bending about one axis. Bending about both axes can now be checked.", "pr": 596},
     ],
     "mechanical/G-3506": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 272},
@@ -11969,10 +12919,12 @@ CATALOG_CHANGES = {
     "mechanical/G-2108": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 269},
         {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory.", "pr": 301},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section E3 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-3405": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 269},
         {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory.", "pr": 301},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section G6 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-3407": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 269},
@@ -11983,6 +12935,7 @@ CATALOG_CHANGES = {
         {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "The AISC limits were checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016), section G2.1. No difference was found. The Eurocode and GB 50017 limits are still to be checked.", "pr": 301},
         {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "The Eurocode limit 72·ε/η was checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda), clause 6.2.6(6). No difference was found. The GB 50017 limit is still to be checked.", "pr": 303},
         {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "The GB 50017 limit 80·ε_k was checked against a public online copy of the text of GB 50017-2017, clauses 6.3.1 and 6.3.2. No difference was found.", "pr": 313},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section G2.1 (the AISC part) of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-3409": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 269},
@@ -11990,6 +12943,7 @@ CATALOG_CHANGES = {
     "mechanical/G-3501": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 269},
         {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory.", "pr": 301},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section H3.1 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-3509": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 269},
@@ -12004,18 +12958,22 @@ CATALOG_CHANGES = {
     "mechanical/G-2102": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 267},
         {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory.", "pr": 301},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section E4 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations used here are the same. The 2022 edition adds equations for members braced away from the shear centre (E4-10 to E4-12), which are not covered.", "pr": 596},
     ],
     "mechanical/G-2103": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 267},
         {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory.", "pr": 301},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section E5 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-3002": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 267},
         {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory.", "pr": 301},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section F3 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-3006": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 267},
         {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory.", "pr": 301},
+        {"version": "2.0.0", "date": "2026-12-25", "kind": "change", "summary": "Noncompact flanges and webs use the linear interpolation of ANSI/AISC 360-22 (equations F7-2 and F7-6) instead of the rounded coefficients of the 2016 edition. New input section_type: a welded box has the flange limit λ_rf = 1.49·√(E/F_y) of table B4.1b case 21.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "Results for rectangular HSS change by less than 0.1 %. With section_type box, noncompact flanges give a higher strength and flanges up to 1.49·√(E/F_y) are accepted. Compact sections do not change.", "pr": 596},
     ],
     "mechanical/G-3102": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 267},
@@ -12031,6 +12989,7 @@ CATALOG_CHANGES = {
     "mechanical/G-3402": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 267},
         {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory.", "pr": 301},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section G2.2 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations are the same. The new equations of section G2.3 for tension field action in end panels are not covered.", "pr": 596},
     ],
     "mechanical/G-4102": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 267},
@@ -13381,6 +14340,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/M-3306": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 505},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Inputs whose heat balance has no solution with a real oil are refused with a message.",
+            "reason": "When the working point needed a viscosity outside 0.5 to 100000 mm²/s (for example at an extreme speed), or when a viscosity of 0.3 mm²/s or less was given, the call ended in an internal error.",
+            "effect_on_results": "No result changes. Such inputs returned an internal error and now return out_of_scope.",
+            "pr": 603,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/M-3307": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 505},
@@ -14619,6 +15588,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/P-342": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 68},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A system curve that a single pump cannot overcome no longer fails.",
+            "reason": "When the static head equals the shut-off head of one pump its flow is zero, and the flow gain divided by zero (internal error).",
+            "effect_on_results": "No result changes. Such inputs returned an internal error and now return the results without flow_gain.",
+            "pr": 603,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/P-228": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 69},
@@ -15226,6 +16205,16 @@ CATALOG_CHANGES = {
     ],
     "mechanical/S-4001": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 498},
+        {
+            "version": "1.0.1",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "A downcomer_share of 1 is refused.",
+            "reason": "A share of exactly 1 was accepted and ended in a division by zero (internal error).",
+            "effect_on_results": "No result changes. A share of 1 returned an internal error and is now refused.",
+            "pr": 603,
+            "reported_by": "Found in our own review",
+        },
     ],
     "mechanical/S-4003": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 498},

@@ -1,0 +1,287 @@
+calculation: mechanical/G-7759
+cases:
+- id: G-7759-V1
+  title: Two open panels
+  kind: hand_calculation
+  source: V_1 = 3.6·1.1·90/3 = 118.8 kN; V_2 = 0.036·5000·12/27 = 80 kN.
+  inputs:
+    segment: vierendeel
+    chord_ry: 1.1
+    panels: 2
+    span: 12.0 m
+    segment_length: 3.0 m
+    truss_depth: 1.5 m
+    panel_height: 1.4 m
+    chord_inertia: 2500.0 cm^4
+    chord_moment_strength: 90.0 kN*m
+    required_shear: 100.0 kN
+  expect:
+    no_warnings: true
+    results:
+      expected_shear:
+        value: 198.8
+        unit: kN
+        rel_tol: 1.0e-05
+      end_moment:
+        value: 1192.8
+        unit: kN*m
+        rel_tol: 1.0e-05
+      design_shear:
+        value: 108.0
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_use:
+        value: 0.925926
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_share:
+        value: 1.08
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_shear:
+        value: 108.0
+        unit: kN
+        rel_tol: 1.0e-05
+      hinge_part:
+        value: 118.8
+        unit: kN
+        rel_tol: 1.0e-05
+      hardening_part:
+        value: 80.0
+        unit: kN
+        rel_tol: 1.0e-05
+      diagonal_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      panel_ratio:
+        value: 1.07143
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7759-V2
+  title: Three X-braced panels
+  kind: hand_calculation
+  source: tan α = 1.5/1.2; V_3 = 1.3·218·sin α.
+  inputs:
+    segment: x_braced
+    chord_ry: 1.1
+    panels: 3
+    diagonal_ry: 1.3
+    span: 18.0 m
+    segment_length: 3.6 m
+    truss_depth: 1.7 m
+    panel_height: 1.5 m
+    chord_inertia: 2500.0 cm^4
+    chord_moment_strength: 90.0 kN*m
+    diagonal_tension: 200.0 kN
+    diagonal_compression: 60.0 kN
+    required_shear: 200.0 kN
+  expect:
+    no_warnings: true
+    results:
+      expected_shear:
+        value: 389.743
+        unit: kN
+        rel_tol: 1.0e-05
+      end_moment:
+        value: 3507.68
+        unit: kN*m
+        rel_tol: 1.0e-05
+      design_shear:
+        value: 243.206
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_use:
+        value: 0.822347
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_share:
+        value: 0.45
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_shear:
+        value: 90.0
+        unit: kN
+        rel_tol: 1.0e-05
+      hinge_part:
+        value: 99.0
+        unit: kN
+        rel_tol: 1.0e-05
+      hardening_part:
+        value: 69.4444
+        unit: kN
+        rel_tol: 1.0e-05
+      diagonal_part:
+        value: 221.298
+        unit: kN
+        rel_tol: 1.0e-05
+      panel_ratio:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7759-V3
+  title: Truss outside several limits
+  kind: hand_calculation
+  source: Span 21 m, depth 1.9 m, segment 0.086 of the span, weak chords.
+  inputs:
+    segment: x_braced
+    chord_ry: 1.1
+    panels: 2
+    diagonal_ry: 1.3
+    span: 21.0 m
+    segment_length: 1.8 m
+    truss_depth: 1.9 m
+    panel_height: 1.7 m
+    chord_inertia: 900.0 cm^4
+    chord_moment_strength: 25.0 kN*m
+    diagonal_tension: 300.0 kN
+    diagonal_compression: 90.0 kN
+    required_shear: 450.0 kN
+  expect:
+    warnings:
+    - chords_too_weak
+    - panel_shape
+    - segment_length
+    - strength_exceeded
+    - truss_too_large
+    results:
+      expected_shear:
+        value: 664.032
+        unit: kN
+        rel_tol: 1.0e-05
+      end_moment:
+        value: 6972.33
+        unit: kN*m
+        rel_tol: 1.0e-05
+      design_shear:
+        value: 310.099
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_use:
+        value: 1.45115
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_share:
+        value: 0.111111
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_shear:
+        value: 50.0
+        unit: kN
+        rel_tol: 1.0e-05
+      hinge_part:
+        value: 55.0
+        unit: kN
+        rel_tol: 1.0e-05
+      hardening_part:
+        value: 233.333
+        unit: kN
+        rel_tol: 1.0e-05
+      diagonal_part:
+        value: 375.698
+        unit: kN
+        rel_tol: 1.0e-05
+      panel_ratio:
+        value: 0.529412
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7759-B1
+  title: Shape limits met exactly
+  kind: boundary
+  source: L_s/L = 0.5, panel ratio 1.5.
+  inputs:
+    segment: vierendeel
+    chord_ry: 1.1
+    panels: 2
+    span: 12.0 m
+    segment_length: 6.0 m
+    truss_depth: 1.8 m
+    panel_height: 2.0 m
+    chord_inertia: 2500.0 cm^4
+    chord_moment_strength: 90.0 kN*m
+  expect:
+    no_warnings: true
+    results:
+      expected_shear:
+        value: 69.4
+        unit: kN
+        rel_tol: 1.0e-05
+      end_moment:
+        value: 416.4
+        unit: kN*m
+        rel_tol: 1.0e-05
+      design_shear:
+        value: 54.0
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_shear:
+        value: 54.0
+        unit: kN
+        rel_tol: 1.0e-05
+      hinge_part:
+        value: 59.4
+        unit: kN
+        rel_tol: 1.0e-05
+      hardening_part:
+        value: 10.0
+        unit: kN
+        rel_tol: 1.0e-05
+      diagonal_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      panel_ratio:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7759-R1
+  title: X-braced panels without diagonals
+  kind: reject
+  source: The strengths are missing.
+  inputs:
+    segment: x_braced
+    chord_ry: 1.1
+    panels: 3
+    diagonal_ry: 1.3
+    span: 18.0 m
+    segment_length: 3.6 m
+    truss_depth: 1.7 m
+    panel_height: 1.5 m
+    chord_inertia: 2500.0 cm^4
+    chord_moment_strength: 90.0 kN*m
+    diagonal_compression: 60.0 kN
+    required_shear: 200.0 kN
+  expect_error: missing_input
+- id: G-7759-R2
+  title: Open panels with diagonals
+  kind: reject
+  source: They exclude each other.
+  inputs:
+    segment: vierendeel
+    chord_ry: 1.1
+    panels: 2
+    span: 12.0 m
+    segment_length: 3.0 m
+    truss_depth: 1.5 m
+    panel_height: 1.4 m
+    chord_inertia: 2500.0 cm^4
+    chord_moment_strength: 90.0 kN*m
+    required_shear: 100.0 kN
+    diagonal_tension: 200 kN
+  expect_error: invalid_value
+- id: G-7759-R3
+  title: Segment as long as the truss
+  kind: reject
+  source: Lengths exchanged.
+  inputs:
+    segment: vierendeel
+    chord_ry: 1.1
+    panels: 2
+    span: 12.0 m
+    segment_length: 12 m
+    truss_depth: 1.5 m
+    panel_height: 1.4 m
+    chord_inertia: 2500.0 cm^4
+    chord_moment_strength: 90.0 kN*m
+    required_shear: 100.0 kN
+  expect_error: invalid_value

@@ -10,16 +10,17 @@ CALC_ID = "mechanical/G-2506"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC = Source(
-    title="ANSI/AISC 360-16, Specification for Structural Steel Buildings, Commentary",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, Commentary",
     publisher="AISC",
     license_status="method_cited",
     section="Commentary appendix 7.2 (C-A-7-5) to (C-A-7-11); appendix 8 (A-8-8)",
-    note="Story stiffness: K_2 = √[(P_story/(R_M·P_r))(π²EI/L²)(Δ_H/(HL))] ≥ √[(π²EI/L²)(Δ_H/(1.7H_col·L))], R_M = 1 − "
-    "0.15P_mf/P_story; P_e2 = (HL/Δ_H)(P_r/P_story)R_M ≤ 1.7H_col·L/Δ_H. Story buckling: K_2 = √[(π²EI/L²)/P_r · "
-    "P_story/Σπ²EI/(K_n2·L)²] ≥ √(5/8)K_n2; P_e2 = (P_r/P_story)Σπ²EI/(K_n2·L)² ≤ 1.6π²EI/(K_n2·L)². LeMessurier: "
-    "K_2 = [1 + (1 − M_1/M_2)⁴]√[1 + (5/6)(P_story − P_mf)/P_mf], error under 3% when (ΣP_ymf/(HL/Δ_H))(P_story/P_mf) "
-    "≤ 0.45. P_story includes leaning columns. Method cited; text not reproduced. Checked against the AISC 360-16 "
-    "text (2016-07-07 printing) on 2026-12-19.",
+    note="Story stiffness: K_2 = √[(P_story/(R_M·P_r))(π²EI/L²)(Δ_H/(HL))] ≥ √[(π²EI/L²)(Δ_H/(1.7H_col·L))], "
+    "R_M = 1 − 0.15P_mf/P_story; P_e2 = (HL/Δ_H)(P_r/P_story)R_M ≤ 1.7H_col·L/Δ_H. Story buckling: K_2 "
+    "= √[(π²EI/L²)/P_r · P_story/Σπ²EI/(K_n2·L)²] ≥ √(5/8)K_n2; P_e2 = (P_r/P_story)Σπ²EI/(K_n2·L)² ≤ "
+    "1.6π²EI/(K_n2·L)². LeMessurier: K_2 = [1 + (1 − M_1/M_2)⁴]√[1 + (5/6)(P_story − P_mf)/P_mf], error "
+    "under 3% when (ΣP_ymf/(HL/Δ_H))(P_story/P_mf) ≤ 0.45. P_story includes leaning columns. Method "
+    "cited; text not reproduced. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as "
+    "revised in January 2025) on 2026-12-25.",
 )
 
 
@@ -106,11 +107,12 @@ register(
     Calculation(
         id=CALC_ID,
         name="Story effective length factor K2 with leaning columns: story stiffness, story buckling, LeMessurier (AISC 360 appendix 7)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
-            "Effective length factor K_2 of a moment-frame column that also stabilises leaning columns, by the three "
-            "approaches of the AISC 360-16 Commentary to appendix 7.2: story stiffness (C-A-7-5) with its lower "
-            "limit, story buckling (C-A-7-8) and LeMessurier (C-A-7-10), with the buckling load P_e2 and its cap."
+            "Effective length factor K_2 of a moment-frame column that also stabilises leaning columns, by "
+            "the three approaches of the AISC 360-22 Commentary to appendix 7.2: story stiffness (C-A-7-5) "
+            "with its lower limit, story buckling (C-A-7-8) and LeMessurier (C-A-7-10), with the buckling "
+            "load P_e2 and its cap."
         ),
         keywords=(
             "AISC 360 appendix 7 commentary",

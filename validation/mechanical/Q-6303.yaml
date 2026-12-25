@@ -1,0 +1,296 @@
+calculation: mechanical/Q-6303
+cases:
+- id: Q-6303-V1
+  title: Ducted supply fan
+  kind: hand_calculation
+  source: Equations typed again; polynomial in nested form.
+  inputs:
+    flow: 17000 m**3/h
+    pressure: 750 Pa
+    input_power: 6.5 kW
+  expect:
+    no_warnings: true
+    results:
+      reference_shaft_power:
+        value: 6.23361953
+        unit: kW
+        rel_tol: 1.0e-06
+      reference_belt_efficiency:
+        value: 0.948854292
+        unit: '1'
+        rel_tol: 1.0e-06
+      reference_motor_efficiency:
+        value: 0.916828464
+        unit: '1'
+        rel_tol: 1.0e-06
+      reference_power:
+        value: 7.16560191
+        unit: kW
+        rel_tol: 1.0e-06
+      largest_power:
+        value: 7.16560191
+        unit: kW
+        rel_tol: 1.0e-06
+      electric_power:
+        value: 6.5
+        unit: kW
+        rel_tol: 1.0e-06
+      index:
+        value: 1.10240029
+        unit: '1'
+        rel_tol: 1.0e-06
+      saving:
+        value: 0.0928884862
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-6303-V2
+  title: Roof fan without a duct
+  kind: hand_calculation
+  source: Equations typed again; polynomial in nested form.
+  inputs:
+    flow: 5000 m**3/h
+    pressure: 250 Pa
+    pressure_basis: static
+    shaft_power: 0.7 kW
+    drive_efficiency: 0.75
+    wanted_index: 1.1
+  expect:
+    no_warnings: true
+    results:
+      reference_shaft_power:
+        value: 0.879018519
+        unit: kW
+        rel_tol: 1.0e-06
+      reference_belt_efficiency:
+        value: 0.910771781
+        unit: '1'
+        rel_tol: 1.0e-06
+      reference_motor_efficiency:
+        value: 0.848321609
+        unit: '1'
+        rel_tol: 1.0e-06
+      reference_power:
+        value: 1.13770045
+        unit: kW
+        rel_tol: 1.0e-06
+      largest_power:
+        value: 1.03427313
+        unit: kW
+        rel_tol: 1.0e-06
+      electric_power:
+        value: 0.933333333
+        unit: kW
+        rel_tol: 1.0e-06
+      index:
+        value: 1.21896476
+        unit: '1'
+        rel_tol: 1.0e-06
+      saving:
+        value: 0.179631742
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-6303-V3
+  title: Thin air at a high site
+  kind: hand_calculation
+  source: Equations typed again; polynomial in nested form.
+  inputs:
+    flow: 60000 m**3/h
+    pressure: 1200 Pa
+    density: 0.95 kg/m**3
+    input_power: 28 kW
+  expect:
+    no_warnings: true
+    results:
+      reference_shaft_power:
+        value: 32.5325672
+        unit: kW
+        rel_tol: 1.0e-06
+      reference_belt_efficiency:
+        value: 0.957642186
+        unit: '1'
+        rel_tol: 1.0e-06
+      reference_motor_efficiency:
+        value: 0.944154946
+        unit: '1'
+        rel_tol: 1.0e-06
+      reference_power:
+        value: 35.9808811
+        unit: kW
+        rel_tol: 1.0e-06
+      largest_power:
+        value: 35.9808811
+        unit: kW
+        rel_tol: 1.0e-06
+      electric_power:
+        value: 28.0
+        unit: kW
+        rel_tol: 1.0e-06
+      index:
+        value: 1.28503147
+        unit: '1'
+        rel_tol: 1.0e-06
+      saving:
+        value: 0.221808939
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-6303-V4
+  title: Large fan with the fixed motor efficiency
+  kind: hand_calculation
+  source: Equations typed again; polynomial in nested form.
+  inputs:
+    flow: 400000 m**3/h
+    pressure: 3000 Pa
+    input_power: 430 kW
+  expect:
+    no_warnings: true
+    results:
+      reference_shaft_power:
+        value: 522.439764
+        unit: kW
+        rel_tol: 1.0e-06
+      reference_belt_efficiency:
+        value: 0.95984957
+        unit: '1'
+        rel_tol: 1.0e-06
+      reference_motor_efficiency:
+        value: 0.962
+        unit: '1'
+        rel_tol: 1.0e-06
+      reference_power:
+        value: 565.793532
+        unit: kW
+        rel_tol: 1.0e-06
+      largest_power:
+        value: 565.793532
+        unit: kW
+        rel_tol: 1.0e-06
+      electric_power:
+        value: 430.0
+        unit: kW
+        rel_tol: 1.0e-06
+      index:
+        value: 1.31579891
+        unit: '1'
+        rel_tol: 1.0e-06
+      saving:
+        value: 0.240005451
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-6303-V5
+  title: Poor fan
+  kind: hand_calculation
+  source: Equations typed again; polynomial in nested form.
+  inputs:
+    flow: 17000 m**3/h
+    pressure: 750 Pa
+    input_power: 9 kW
+  expect:
+    warnings:
+    - below_index
+    results:
+      reference_shaft_power:
+        value: 6.23361953
+        unit: kW
+        rel_tol: 1.0e-06
+      reference_belt_efficiency:
+        value: 0.948854292
+        unit: '1'
+        rel_tol: 1.0e-06
+      reference_motor_efficiency:
+        value: 0.916828464
+        unit: '1'
+        rel_tol: 1.0e-06
+      reference_power:
+        value: 7.16560191
+        unit: kW
+        rel_tol: 1.0e-06
+      largest_power:
+        value: 7.16560191
+        unit: kW
+        rel_tol: 1.0e-06
+      electric_power:
+        value: 9.0
+        unit: kW
+        rel_tol: 1.0e-06
+      index:
+        value: 0.79617799
+        unit: '1'
+        rel_tol: 1.0e-06
+      saving:
+        value: -0.256000558
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-6303-X1
+  title: 10 000 cfm at 3 in. of water in US units
+  kind: cross_check
+  source: 'The US form of the equations: 250 cfm, 0.4 in., 6343, 2.2 hp. The two forms use rounded constants.'
+  inputs:
+    flow: 10000 ft**3/min
+    pressure: 747.26673 Pa
+  expect:
+    no_warnings: true
+    results:
+      reference_shaft_power:
+        value: 6.20766509
+        unit: kW
+        rel_tol: 0.004
+      reference_belt_efficiency:
+        value: 0.94880973
+        unit: '1'
+        rel_tol: 0.001
+      reference_motor_efficiency:
+        value: 0.916738163
+        unit: '1'
+        rel_tol: 0.001
+      reference_power:
+        value: 7.13680512
+        unit: kW
+        rel_tol: 0.004
+- id: Q-6303-B1
+  title: Fan that equals the reference fan
+  kind: boundary
+  source: The index is 1 and nothing is saved.
+  inputs:
+    flow: 17000 m**3/h
+    pressure: 750 Pa
+    input_power: 7.16560191434037 kW
+  expect:
+    no_warnings: true
+    results:
+      index:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      saving:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: Q-6303-R1
+  title: Two powers
+  kind: reject
+  source: Electric and shaft power.
+  inputs:
+    flow: 17000 m**3/h
+    pressure: 750 Pa
+    input_power: 6 kW
+    shaft_power: 5 kW
+    drive_efficiency: 0.9
+  expect_error: invalid_value
+- id: Q-6303-R2
+  title: Efficiency above one
+  kind: reject
+  source: The air takes up 3.5 kW.
+  inputs:
+    flow: 17000 m**3/h
+    pressure: 750 Pa
+    input_power: 3 kW
+  expect_error: out_of_scope
+- id: Q-6303-R3
+  title: Shaft power without the drive
+  kind: reject
+  source: drive_efficiency left out.
+  inputs:
+    flow: 17000 m**3/h
+    pressure: 750 Pa
+    shaft_power: 5 kW
+  expect_error: missing_input

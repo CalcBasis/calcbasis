@@ -39,12 +39,19 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'impeller-side-load' | 'storm-storage' | 'air-ejector'
   | 'trash-rack-intake' | 'roots-with-backing' | 'compressor-plenum' | 'disc-in-housing'
   | 'air-lift-pump' | 'axial-blade-triangles' | 'impeller-eye-triangle' | 'volute-torus'
+  | 'supersonic-ejector' | 'vaned-diffuser' | 'duct-sound-path' | 'rotating-stall'
+  | 'impeller-disc-stress' | 'reference-fan'
   | 'rotary-dryer' | 'rotary-flights' | 'drum-pair' | 'calandria' | 'sorption-curve' | 'cost-curves'
   | 'mixer-settler' | 'rotating-disc-column' | 'film-tubes' | 'submerged-burner' | 'desiccant-wheel' | 'solubility-cross' | 'log-line' | 'nucleus-barrier' | 'pool-surface' | 'board-shrink' | 'moisture-decay'
   | 'vapor-recompressor' | 'flash-stages' | 'through-bed' | 'tunnel-dryer' | 'fluid-bed-dryer' | 'flash-dryer' | 'gas-loop' | 'stage-steps' | 'solar-dryer'
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
+  | 'buried-body' | 'two-cylinders' | 'rectangle-field' | 'flux-steps' | 'stratified-tank' | 'annulus-heated' | 'round-jet' | 'jet-array' | 'heat-network' | 'ground-loop-pipes' | 'hall-heat-load' | 'quench-cooling' | 'induction-bar' | 'soft-vacuum'
+  | 'heat-pipe-run' | 'heat-pipe-tilt' | 'wick-kinds' | 'well-in-pipe' | 'probe-in-duct' | 'probe-fast-gas' | 'sensor-step-ramp' | 'surface-sensor' | 'wall-waves' | 'walls-by-sun' | 'window-front' | 'window-section' | 'overhang-fins'
+  | 'mli-blanket' | 'vacuum-gap' | 'property-integral' | 'cold-neck' | 'cryo-vessel' | 'cryo-line' | 'plate-fin-sink' | 'junction-chain' | 'cold-plate-channels' | 'cabinet-air' | 'peltier-module'
+  | 'furnace-lining' | 'kiln-shell' | 'lining-anchor' | 'furnace-opening' | 'furnace-leak' | 'furnace-balance' | 'cooled-pipe' | 'billet-heating' | 'heating-element' | 'pressed-faces' | 'filled-joint' | 'spreading-plate'
+  | 'insulated-vessel' | 'insulated-wall' | 'support-ring' | 'bare-and-covered' | 'cold-insulation-wet' | 'hot-cold-service' | 'cold-support' | 'finger-contact' | 'touch-limits' | 'wet-cold-surface' | 'heated-water-tank' | 'open-basin' | 'borehole-test'
   | 'layered-stack' | 'heated-conductor' | 'moving-source' | 'ice-cover' | 'ground-frost' | 'freezing-index' | 'phase-change-store' | 'phase-change-plate' | 'water-properties' | 'annulus-factors' | 'small-surface' | 'tube-row-radiation' | 'cavity-hole' | 'gas-space' | 'tilted-sun'
   | 'heat-flow-meter' | 'tapered-fin' | 'plate-flow' | 'cross-flow-cylinder' | 'tube-entry' | 'duct-section' | 'rough-tube-wall' | 'duct-run' | 'insulated-air-duct' | 'inclined-plate' | 'cabinet-cooling' | 'air-properties'
   | 'lumped-body' | 'sensor-lag' | 'plate-cooling' | 'round-cooling' | 'short-bodies' | 'thick-body' | 'contact-pair' | 'ground-wave' | 'freezing-layer' | 'round-freezing' | 'freezing-food' | 'heat-store' | 'radiation-spectrum' | 'radiation-shields' | 'radiant-enclosure' | 'reradiating-walls' | 'surface-exchange' | 'view-factor-rectangles' | 'view-factor-discs' | 'crossed-strings' | 'night-sky'
@@ -649,6 +656,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'alu-mullion', title: 'Mullion between two floors',
     labels: { l: 'L', q: 'w' },
     caption: 'The wind bends the mullion. The glass and its seals can only follow a small movement.',
+  },
+  'mechanical/A-3502': {
+    figure: 'alu-web-load', title: 'Web under a point load',
+    labels: { F: 'F', ss: 'N', hw: 'h', tw: 't' },
+    caption: 'The load presses on a short length of the web. A thin web folds there.',
   },
   'mechanical/A-6203': {
     figure: 'alu-hollow-rivet', title: 'Rivet with a hollow end',
@@ -7130,6 +7142,401 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { Gn: 'G_n', Gd: 'G_d', G3: 'G_3', be: 'β', th: 'θ', G: 'G' },
     caption: 'A wall sees half the sky and the ground in front of it.',
   },
+  'mechanical/H-3209': {
+    figure: 'wet-cold-surface', title: 'Water and heat from the air',
+    labels: { ts: 't_s', ta: 't_a', phi: 'φ', g: 'g', ql: 'q_l', qs: 'q_s', hc: 'h_c' },
+    caption: 'Vapour moves to the surface by the same mixing of the air as the heat, so one coefficient gives both.',
+  },
+  'mechanical/H-5101': {
+    figure: 'insulated-vessel', title: 'Shell, heads, supports and nozzle',
+    labels: { D: 'D', L: 'L', s: 's', tw: 't_w', ts: 't_s', ta: 't_a', Q1: 'Q_1', Q2: 'Q_2', Qb: 'Q_b', Qs: 'Q_s' },
+    caption: 'The better the insulation, the larger the share that supports and bare parts take.',
+  },
+  'mechanical/H-5102': {
+    figure: 'insulated-wall', title: 'Temperature through the insulation',
+    labels: { tw: 't_w', ti: 't_i', ts: 't_s', ta: 't_a', s: 's', k: 'k', h: 'h', q: 'q' },
+    caption: 'Twice the thickness gives little less than half the heat flux.',
+  },
+  'mechanical/H-5103': {
+    figure: 'support-ring', title: 'Ring and pins through the insulation',
+    labels: { tw: 't_w', ta: 't_a', s: 's', k: 'k', b: 'b', d: 'd', tb: 't_b', tp: 't_p', q: 'q_1' },
+    caption: 'Steel conducts a thousand times better than insulation, so a share of a thousandth can double the loss.',
+  },
+  'mechanical/H-5105': {
+    figure: 'insulated-wall', title: 'Two layers on a hot face',
+    labels: { add: 'Q', tw: 't_o', ts: 't_s', ta: 't_a', s0: 'd_1', x: 'd_2', k: 'k_i', h: 'F', q: 'Q' },
+    caption: 'The outer surface settles where convection and radiation give off what the layers let through.',
+  },
+  'mechanical/H-5107': {
+    figure: 'insulated-vessel', title: 'Insulation over shell and heads',
+    labels: { D: 'D', L: 'L', s: 's' },
+    caption: 'On a small vessel the outer area is much larger than the bare one, and so is the cladding.',
+  },
+  'mechanical/H-5109': {
+    figure: 'bare-and-covered', title: 'Bare flange and insulated pipe',
+    labels: { Qb: 'Q_b', Qi: 'Q_i', tw: 't_w', ta: 't_a', s: 's', D: 'D' },
+    caption: 'A square metre of bare metal often loses more in a year than its insulation costs.',
+  },
+  'mechanical/H-5111': {
+    figure: 'insulated-wall', title: 'A second layer over the first',
+    labels: { add: 'x', tw: 't_w', ta: 't_a', s0: 's_0', x: 'x', h: 'h', q: 'q' },
+    caption: 'Each further millimetre saves less than the one before, but costs the same.',
+  },
+  'mechanical/H-5113': {
+    figure: 'insulated-vessel', title: 'Vessel that stands still',
+    labels: { fill: 't', t: 't', s: 's', ta: 't_a', Q1: 'Q_0', Qs: 'G_b' },
+    caption: 'The temperature falls fast at first and then ever more slowly toward that of the air.',
+  },
+  'mechanical/H-5201': {
+    figure: 'cold-insulation-wet', title: 'Where the vapour condenses',
+    labels: { ta: 't_a', ts: 't_s', tc: 't_c', g: 'g', xc: 'x_c', s: 's', Rb: 'R_b' },
+    caption: 'The barrier on the warm side lowers the line, so it touches the curve later or only at the wall.',
+  },
+  'mechanical/H-5202': {
+    figure: 'cold-insulation-wet', title: 'Barrier on the warm side',
+    labels: { ta: 't_a', tc: 't_c', g: 'g_m', s: 's', Rb: 'R_b' },
+    caption: 'The barrier has to be on the warm side. On the cold side it would trap the water in the insulation.',
+  },
+  'mechanical/H-5203': {
+    figure: 'hot-cold-service', title: 'Two services, one thickness',
+    labels: { th: 't_h', tm: 't_m', t1: 't_1', tc: 't_c', td: 't_d', t2: 't_2', s: 's' },
+    caption: 'In damp air the dew point lies close below the air temperature, so the cold side often governs.',
+  },
+  'mechanical/H-5205': {
+    figure: 'cold-support', title: 'Block between vessel and leg',
+    labels: { tw: 't_w', l1: 'l_1', l2: 'l_2', t1: 't_1', te: 't_e', ta: 't_a', Q: 'Q_1', k: 'k_i' },
+    caption: 'The block has to reach far enough out for the steel to stay above the dew point.',
+  },
+  'mechanical/H-5301': {
+    figure: 'finger-contact', title: 'Finger on a hot body',
+    labels: { to: 't_o', th: 't_h', tx: 't_x', k: 'k', H: 'H' },
+    caption: 'A poor conductor cools at its surface as soon as it is touched. Metal brings new heat at once.',
+  },
+  'mechanical/H-5302': {
+    figure: 'touch-limits', title: 'Limits by material',
+    labels: { tmax: 't_max', tmin: 't_min', Y: 'Y' },
+    caption: 'The factor is small for metals and large for materials that insulate.',
+  },
+  'mechanical/H-6106': {
+    figure: 'heated-water-tank', title: 'Tank with heater and flow',
+    labels: { th: 't_h', ta: 't_a', s: 's', P: 'P', Q: 'Q', mi: 'm_i', xi: 'x_i' },
+    caption: 'Freezing takes as much heat as cooling the same water by 80 K, so the first ice comes long before the tank is solid.',
+  },
+  'mechanical/H-6107': {
+    figure: 'open-basin', title: 'Four ways of heat at the surface',
+    labels: { ts: 't_s', ta: 't_a', tk: 't_k', qe: 'q_e', qc: 'q_c', qr: 'q_r', qg: 'q_g', g: 'g' },
+    caption: 'Dry air and wind raise the evaporation, a clear sky the radiation.',
+  },
+  'mechanical/H-6204': {
+    figure: 'borehole-test', title: 'Straight line over the logarithm of time',
+    labels: { Q: 'Q', H: 'H', r: 'r', k: 'k', t0: 't_0', m: 'm', t1: 'τ_1' },
+    caption: 'The early readings show the borehole, the later ones the ground.',
+  },
+  'mechanical/H-1401': {
+    figure: 'pressed-faces', title: 'Joint of two rough faces, enlarged',
+    labels: { p: 'p', k1: 'k_1', k2: 'k_2', i: 'i', kg: 'k_g', dt: 'Δ t', Q: 'Q' },
+    caption: 'Twice the pressure nearly doubles the conductance of the spots. The gas in the gap helps at any pressure.',
+  },
+  'mechanical/H-1402': {
+    figure: 'filled-joint', title: 'Filler between two faces',
+    labels: { s: 's', k: 'k', kv: 'k_v', rf: 'r_f', Q: 'Q', dt: 'Δ t', A: 'A' },
+    caption: 'The drop grows with the thickness, so press the joint until the filler flows out.',
+  },
+  'mechanical/H-1405': {
+    figure: 'spreading-plate', title: 'Source in the middle of a plate',
+    labels: { a1: 'a_1', a2: 'a_2', t: 't', k: 'k', h: 'h', tk: 't_k', tx: 't_x' },
+    caption: 'A plate that is too thin wastes its outer area, one that is too thick adds resistance of its own.',
+  },
+  'mechanical/H-1406': {
+    figure: 'spreading-plate', title: 'Two sources on one plate',
+    labels: { two: 'Q', a2: 'a', t: 't', k: 'k', h: 'h', tk: 't_k', t1: 't_c1', t2: 't_c2', Q1: 'Q_1', Q2: 'Q_2' },
+    caption: 'Each source also warms its neighbours, the more so the closer they stand.',
+  },
+  'mechanical/H-8001': {
+    figure: 'furnace-lining', title: 'Temperature through the wall',
+    labels: { th: 't_h', t1: 't_1', t2: 't_2', ts: 't_s', ta: 't_a', d1: 'd_1', d2: 'd_2', k: 'k_1', q: 'q' },
+    caption: 'Insulation behind the brick saves heat but makes the brick hotter, up to its limit.',
+  },
+  'mechanical/H-8002': {
+    figure: 'kiln-shell', title: 'Lining and shell of a round furnace',
+    labels: { D: 'D', Do: 'D_o', th: 't_h', ts: 't_s', q: 'q_s', ta: 't_a' },
+    caption: 'A hot spot on the shell shows where the lining has worn thin.',
+  },
+  'mechanical/H-8003': {
+    figure: 'furnace-lining', title: 'The layer to be sized',
+    labels: { th: 't_h', t1: 't_1', t2: 't_2', ts: 't_s', ta: 't_a', d1: 'd_1', d2: 'd_n', q: 'q' },
+    caption: 'The permitted shell temperature sets the heat flux, and that sets the thickness.',
+  },
+  'mechanical/H-8004': {
+    figure: 'lining-anchor', title: 'Anchor from shell to tip',
+    labels: { th: 't_h', ts: 't_s', d: 'd', l: 'l', Da: 'D_a', tt: 't_t', tx: 't_x', c: 'c', k: 'k' },
+    caption: 'The dashed line is the lining away from the anchor, the red one the anchor itself.',
+  },
+  'mechanical/H-8005': {
+    figure: 'furnace-lining', title: 'Lined shell with insulation outside',
+    labels: { out: 's', th: 't_h', ts: 't_s1', ta: 't_1', d1: 'd_1', d2: 'd_2', q: 'q_1' },
+    caption: 'Insulation inside cools the shell, insulation outside warms it.',
+  },
+  'mechanical/H-8007': {
+    figure: 'furnace-lining', title: 'Brick that stores heat',
+    labels: { th: 't_h', ts: 't_s', ta: 't_a', d1: 'd_1', d2: 'd_2', q: 'Q' },
+    caption: 'The hot, heavy brick inside holds most of the stored heat.',
+  },
+  'mechanical/H-8101': {
+    figure: 'furnace-opening', title: 'Rays through the opening',
+    labels: { tf: 't_f', ta: 't_a', b: 'b', d: 'd', Q: 'Q' },
+    caption: 'A deep, narrow opening lets out much less than its area suggests.',
+  },
+  'mechanical/H-8102': {
+    figure: 'furnace-leak', title: 'Air in below, gas out above',
+    labels: { tf: 't_f', ta: 't_a', h: 'h', z0: 'z_0', ma: 'm_a', mg: 'm_g', dp: 'Δ p' },
+    caption: 'A little more pressure in the furnace moves the level of zero pressure down and stops the cold air.',
+  },
+  'mechanical/H-8103': {
+    figure: 'furnace-balance', title: 'Heat into and out of a furnace',
+    labels: { P: 'P', ma: 'm_a', Qu: 'Q_u', Qw: 'Q_w', Qo: 'Q_o', Qc: 'Q_c', Qg: 'Q_g', tg: 't_g' },
+    caption: 'Each kilowatt lost through walls or openings costs more than a kilowatt of fuel, for the flue takes its share.',
+  },
+  'mechanical/H-8104': {
+    figure: 'furnace-balance', title: 'Flue gas of a furnace',
+    labels: { P: 'P', ma: 'e', Qg: 'Q_g', tg: 't_g' },
+    caption: 'Each molecule of air too many leaves as hot as the flue gas.',
+  },
+  'mechanical/H-8105': {
+    figure: 'furnace-balance', title: 'Air heated by the flue gas',
+    labels: { rec: 'Q', P: 'P_1', t0: 't_0', tc: 't_c', tg: 't_g', t2: 't_2', Qr: 'Q' },
+    caption: 'A kilowatt brought back with the air saves more than a kilowatt of fuel.',
+  },
+  'mechanical/H-8106': {
+    figure: 'cooled-pipe', title: 'Bare and covered pipe',
+    labels: { tf: 't_f', D: 'D', s: 's', t1: 't_1', t2: 't_2', q0: 'q_0', q1: 'q_1', ts: 't_s', k: 'k' },
+    caption: 'The hot surface of the cover radiates back into the furnace what the cold pipe would swallow.',
+  },
+  'mechanical/H-8201': {
+    figure: 'billet-heating', title: 'Temperature across a slab',
+    labels: { tf: 't_f', ts: 't_s', tc: 't_c', d: 'd', q: 'q_1', dt: 'Δ t' },
+    caption: 'Blue is early, red the moment when the surface reaches its target.',
+  },
+  'mechanical/H-8203': {
+    figure: 'heating-element', title: 'Wire in the furnace',
+    labels: { U: 'U', I: 'I', d: 'd', L: 'L', tf: 't_f', te: 't_e', p: 'p' },
+    caption: 'A thicker wire has to be longer for the same power, and both lower its surface load.',
+  },
+  'mechanical/H-9001': {
+    figure: 'mli-blanket', title: 'Shields and spacers in vacuum',
+    labels: { Th: 'T_h', Tc: 'T_c', s: 's', N: 'N', q: 'q', p: 'p' },
+    caption: 'A blanket squeezed to half its thickness can leak more than one with fewer shields.',
+  },
+  'mechanical/H-9003': {
+    figure: 'vacuum-gap', title: 'Gas in a vacuum space',
+    labels: { T1: 'T_1', T2: 'T_2', s: 's', p: 'p', q: 'q_g', a1: 'a_1', a2: 'a_2' },
+    caption: 'Above the transition pressure the molecules hinder each other, and pumping brings little.',
+  },
+  'mechanical/H-9006': {
+    figure: 'property-integral', title: 'Integral of the conductivity',
+    labels: { Tc: 'T_c', Th: 'T_h', kc: 'k_c', kh: 'k_h', km: 'k_m', I: 'I' },
+    caption: 'Most of the area lies at the warm end, so a support leaks least when its warm part is long.',
+  },
+  'mechanical/H-9007': {
+    figure: 'cold-neck', title: 'Support with a shield tied to it',
+    labels: { Th: 'T_h', Tc: 'T_c', Ti: 'T_i', L: 'L', x: 'x', Qc: 'Q_c', Qi: 'Q_i' },
+    caption: 'The shield takes the larger part of the heat at a temperature where cooling is cheap.',
+  },
+  'mechanical/H-9008': {
+    figure: 'cryo-vessel', title: 'Heat into a cold vessel',
+    labels: { V: 'V', q: 'q', Qs: 'Q_s', mv: 'm_v', x1: 'x_1', rl: 'ρ_l', rv: 'ρ_v' },
+    caption: 'Supports and pipes often leak as much as the whole insulation.',
+  },
+  'mechanical/H-9009': {
+    figure: 'cold-neck', title: 'Neck with rising vapour',
+    labels: { Th: 'T_h', Tc: 'T_c', L: 'L', Qc: 'Q_c', Qh: 'Q_h', m: 'm_v', A: 'A' },
+    caption: 'The vapour warms up beside the neck and takes the heat out with it.',
+  },
+  'mechanical/H-9010': {
+    figure: 'cryo-line', title: 'Line while it cools down',
+    labels: { D: 'D', s: 's', L: 'L', Th: 'T_h', Tc: 'T_c', q: 'q', m: 'm', mv: 'm_v' },
+    caption: 'Slow cooling lets the vapour do more of the work and saves liquid.',
+  },
+  'mechanical/H-9101': {
+    figure: 'plate-fin-sink', title: 'Heat sink in still air',
+    labels: { B: 'B', L: 'L', H: 'H', t: 't', s: 's', ts: 't_s', ta: 't_a', Q: 'Q' },
+    caption: 'The air rises between the fins, so they have to stand upright.',
+  },
+  'mechanical/H-9102': {
+    figure: 'plate-fin-sink', title: 'Heat sink with a fan',
+    labels: { B: 'B', Lf: 'L', H: 'H', t: 't', s: 's', ts: 't_s', ta: 't_a', Q: 'P', V: 'V' },
+    caption: 'A shroud over the fins keeps the air from going round them.',
+  },
+  'mechanical/H-9104': {
+    figure: 'junction-chain', title: 'From the junction to the air',
+    labels: { tj: 't_j', tc: 't_c', ts: 't_s', ta: 't_a', Rc: 'R_c', Ri: 'R_i', Rs: 'R_s', P: 'P' },
+    caption: 'Several parts on one sink add their heat in the last resistance only.',
+  },
+  'mechanical/H-9105': {
+    figure: 'cold-plate-channels', title: 'Section through the plate',
+    labels: { B: 'B', d: 'd', w: 'w', H: 'H', ts: 't_s', Q: 'P', v: 'v', t1: 't_1' },
+    caption: 'More, finer channels cool better and need more pressure.',
+  },
+  'mechanical/H-9106': {
+    figure: 'cabinet-air', title: 'Vents low and high',
+    labels: { open: 'V', P: 'P', ta: 't_a', t2: 't_o', H: 'H', V: 'V', A: 'A' },
+    caption: 'The higher the upper vent stands above the lower one, the stronger the draught.',
+  },
+  'mechanical/H-9107': {
+    figure: 'cabinet-air', title: 'Heat through the walls',
+    labels: { P: 'P', ta: 't_a', ti: 't_i', H: 'H', B: 'B', Qs: 'Q_s', tw: 't_w' },
+    caption: 'Each square metre of wall carries only a few watts per degree.',
+  },
+  'mechanical/H-9108': {
+    figure: 'peltier-module', title: 'Module between two plates',
+    labels: { Q: 'Q', Qh: 'Q_h', tc: 't_c', th: 't_h', I: 'I', U: 'U', Rn: 'R_n', ta: 't_a' },
+    caption: 'If the hot side gets warmer, the module pumps less and needs more power.',
+  },
+  'mechanical/H-7007': {
+    figure: 'wall-waves', title: 'Daily wave through a wall',
+    labels: { Te: 'Θ_e', Ti: 'Θ_i', xi: 'ξ', ae: 'α_e', ai: 'α_i', tin: 't_i', tm: 't_m' },
+    caption: 'Insulation outside and mass inside damp the wave the most.',
+  },
+  'mechanical/H-7105': {
+    figure: 'walls-by-sun', title: 'Insulation by orientation',
+    labels: { Ks: 'K_s', Kn: 'K_n', Kew: 'K_ew', Kew2: 'K_ew', Is: 'I_s', Ie: 'I_e', Iw: 'I_w', ti: 't_i', te: 't_e' },
+    caption: 'What the south wall saves goes into the north wall.',
+  },
+  'mechanical/H-7201': {
+    figure: 'window-front', title: 'Parts of the window',
+    labels: { Kg: 'K_i', Ag: 'A_i', Kf: 'K_i', lg: 'l_i', psi: 'ψ_i', Kp: 'K_i' },
+    caption: 'A small window has a large share of frame and edge, and a higher K.',
+  },
+  'mechanical/H-7202': {
+    figure: 'window-section', title: 'Where the window gets wet',
+    labels: { te: 't_e', ti: 't_i', tm: 'θ_min', td: 't_d', Ki: 'K_i', ai: 'α_i' },
+    caption: 'Water shows first at the edge of the glass, above the spacer.',
+  },
+  'mechanical/H-7203': {
+    figure: 'window-section', title: 'Sun through glass and frame',
+    labels: { I: 'I', Sg: 'S_g', Sf: 'S_f' },
+    caption: 'A dark metal frame without a thermal break adds noticeably to the gain.',
+  },
+  'mechanical/H-7204': {
+    figure: 'overhang-fins', title: 'Overhang and fins',
+    labels: { Lh: 'L_h', H: 'H', sh: 's_h', hs: 'h_s', W: 'W', sv: 's_v', Lv: 'L_v', eps: 'ε' },
+    caption: 'The higher the sun, the longer the shadow of the overhang.',
+  },
+  'mechanical/H-9201': {
+    figure: 'heat-pipe-tilt', title: 'Wick against gravity',
+    labels: { pc: 'p_c', re: 'r_e', pb: 'p_b', beta: 'β', Q: 'Q_c', Le: 'L_e', La: 'L_a', Lc: 'L_c' },
+    caption: 'Each degree of tilt takes a part of the head that would move liquid.',
+  },
+  'mechanical/H-9202': {
+    figure: 'heat-pipe-run', title: 'Limits inside the pipe',
+    labels: { bub: 'Q_b', Le: 'L_e', tw: 't_w', tv: 't_v', Qb: 'Q_b', Qt: 'Q_t', Qs: 'Q_s' },
+    caption: 'Bubbles in the wick, torn drops or vapour at the speed of sound end the transport.',
+  },
+  'mechanical/H-9203': {
+    figure: 'wick-kinds', title: 'Four kinds of wick',
+    labels: { d: 'd', dl: 'δ', ds: 'd_s', b: 'b', w: 'w', a: 'a', dh: 'd_h' },
+    caption: 'Fine wicks under a coarse layer join the good sides of both.',
+  },
+  'mechanical/H-9204': {
+    figure: 'heat-pipe-run', title: 'Temperatures along the pipe',
+    labels: { Le: 'L_e', La: 'L_a', Lc: 'L_c', D: 'D', s: 's', tw: 't_w', tv: 't_v', te: 't_e', tc: 't_c', Q: 'Q', Q2: 'Q' },
+    caption: 'The vapour is nearly at one temperature. The wicks at both ends take most of the drop.',
+  },
+  'mechanical/H-9301': {
+    figure: 'well-in-pipe', title: 'Heat along the well',
+    labels: { tr: 't_r', tf: 't_f', ti: 't_i', L: 'L', Ls: 'L_s', D: 'D', h: 'h' },
+    caption: 'Insulating the flange and the neck helps as much as more length.',
+  },
+  'mechanical/H-9302': {
+    figure: 'probe-in-duct', title: 'Sensor in a shield',
+    labels: { tg: 't_g', tw: 't_w', ti: 't_i', ts: 't_s', h: 'h' },
+    caption: 'The hotter the gas, the faster the error grows.',
+  },
+  'mechanical/H-9303': {
+    figure: 'probe-fast-gas', title: 'Three temperatures of the gas',
+    labels: { V: 'V_g', Ma: 'M_a', ts: 't_s', ti: 't_i', tt: 't_t', dt: 'Δ t', r: 'r_u' },
+    caption: 'At half the speed of sound air warms by about 5 % of its absolute temperature when it stops.',
+  },
+  'mechanical/H-9304': {
+    figure: 'sensor-step-ramp', title: 'Step and ramp',
+    labels: { t63: 't_63', t90: 't_90', dT: 'Δ T', Dw: 'Δ_w' },
+    caption: 'A second lag inside a well makes the curve start flat.',
+  },
+  'mechanical/H-9305': {
+    figure: 'surface-sensor', title: 'Leads that cool the spot',
+    labels: { ts: 't_s', ti: 't_i', ta: 't_a', dc: 'd_c', di: 'd_i', kb: 'k_b', Q: 'Q', h: 'h' },
+    caption: 'Leads laid along the wall first cool a place beside the sensor instead.',
+  },
+  'mechanical/H-1201': {
+    figure: 'buried-body', title: 'Paths of the heat to the surface',
+    labels: { t1: 't_1', t2: 't_2', D: 'D', h: 'h', k: 'k', Q: 'Q' },
+    caption: 'A body that lies deeper loses less, but below a few diameters the depth hardly matters.',
+  },
+  'mechanical/H-1202': {
+    figure: 'two-cylinders', title: 'Off centre and side by side',
+    labels: { s: 's', D1: 'D_1', D2: 'D_2', t1: 't_1', t2: 't_2', sb: 's', g: 'g' },
+    caption: 'A small shift costs little. The loss grows fast once the gap is nearly closed.',
+  },
+  'mechanical/H-1205': {
+    figure: 'rectangle-field', title: 'Four sides, one field',
+    labels: { tl: 't_l', tr: 't_r', to: 't_o', tu: 't_u', a: 'a', b: 'b', x: 'x', y: 'y', tP: 't_P', tc: 't_c' },
+    caption: 'In a flat section the two long sides decide about the middle.',
+  },
+  'mechanical/H-2106': {
+    figure: 'flux-steps', title: 'Flux in steps',
+    labels: { t0: 't_0', tm: 't_m', ts: 't_s', tx: 't_x', x: 'x' },
+    caption: 'The peak falls at the end of a heating step, not always of the last one.',
+  },
+  'mechanical/H-2306': {
+    figure: 'stratified-tank', title: 'Hot over cold',
+    labels: { th: 't_h', tc: 't_c', tu: 't_u', ta: 't_a', H: 'H', D: 'D', Vu: 'V_u', delta: 'δ' },
+    caption: 'Tall and narrow tanks lose less of their useful water to the boundary.',
+  },
+  'mechanical/H-3102': {
+    figure: 'annulus-heated', title: 'Two walls, one stream',
+    labels: { Di: 'D_i', Do: 'D_o', v: 'v', qi: 'q_i', qo: 'q_o', twi: 't_wi', two: 't_wo', t1: 't_1', t2: 't_2', L: 'L' },
+    caption: 'Heat from one wall also warms the other wall.',
+  },
+  'mechanical/H-3301': {
+    figure: 'round-jet', title: 'One nozzle on a plate',
+    labels: { D: 'D', z: 'z', U: 'U', tj: 't_j', tw: 't_w', h0: 'h_0', hm: 'h_m', d: 'd', Ua: 'U_a' },
+    caption: 'Beyond seven diameters the centre cools less and less.',
+  },
+  'mechanical/H-3302': {
+    figure: 'jet-array', title: 'Nozzles over a web',
+    labels: { B: 'B', xn: 'x_n', z: 'z', U: 'U', tj: 't_j', tw: 't_w', hm: 'h_m', G: 'G', Ua: 'U_a' },
+    caption: 'Wide spacing saves air, close spacing dries faster.',
+  },
+  'mechanical/H-6010': {
+    figure: 'heat-network', title: 'From the plant to the customers',
+    labels: { Qf: 'Q_f', Qd: 'Q_d', Ql: 'Q_l', ts: 't_s', tr: 't_r', tg: 't_g', mw: 'm_w' },
+    caption: 'The return loses less than the supply because it is colder.',
+  },
+  'mechanical/H-6203': {
+    figure: 'ground-loop-pipes', title: 'Pipes in a trench',
+    labels: { s: 's', h: 'h', D: 'D', tf: 't_f', tg: 't_g', k: 'k', qL: 'q_L', n: 'n' },
+    caption: 'The surface renews the heat of the ground from above.',
+  },
+  'mechanical/H-7408': {
+    figure: 'hall-heat-load', title: 'Losses and gains of a hall',
+    labels: { ti: 't_i', te: 't_e', Qt: 'Q_t', Qv: 'Q_v', Qg: 'Q_g', Q: 'Q', n: 'n' },
+    caption: 'In a well insulated hall the air change is the largest loss.',
+  },
+  'mechanical/H-8202': {
+    figure: 'quench-cooling', title: 'Three stages in a bath',
+    labels: { t0: 't_0', tb: 't_b', tau: 'τ', tm: 't_m', vm: 'v_m' },
+    caption: 'The curve on the right turns the coefficient into a cooling rate at each temperature.',
+  },
+  'mechanical/H-8204': {
+    figure: 'induction-bar', title: 'Coil and skin',
+    labels: { D: 'D', L: 'L', delta: 'δ', H: 'H', f: 'f', m: 'm', P: 'P' },
+    caption: 'The core is heated only by conduction from the skin.',
+  },
+  'mechanical/H-9005': {
+    figure: 'soft-vacuum', title: 'Conductivity over pressure',
+    labels: { tc: 't_c', th: 't_h', s: 's', p: 'p', ka: 'k_a', q: 'q' },
+    caption: 'Multilayer insulation is best in a good vacuum and loses the most when it gets worse.',
+  },
   'mechanical/H-7001': {
     figure: 'layered-wall', title: 'Resistances in a row',
     labels: { h1: 'R_i', h2: 'R_e', R: 'R' },
@@ -8860,6 +9267,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { r3: 'r_3', dphi: 'd_φ', dth: 'd_th', Rmax: 'R_max' },
     caption: 'The section grows with the flow it has collected, from the tongue to the throat.',
   },
+  'mechanical/Q-3006': {
+    figure: 'vaned-diffuser', title: 'Impeller and vaned diffuser',
+    labels: { D2: 'D_2', D3: 'D_3', c2: 'c_2' },
+    caption: 'The throat between two vanes sets the flow at which diffuser and impeller fit together.',
+  },
   'mechanical/Q-3008': {
     figure: 'disc-in-housing', title: 'Impeller as a disc in its casing',
     labels: { D: 'D', s: 's', n: 'n', P: 'P_d' },
@@ -8899,6 +9311,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'volute-torus', title: 'Largest section of a volute casing',
     labels: { d: 'd', Rc: 'R_c', t: 't', p: 'p' },
     caption: 'The stress is highest on the side that faces the shaft.',
+  },
+  'mechanical/Q-3208': {
+    figure: 'impeller-disc-stress', title: 'Impeller disc with the pull of its blades',
+    labels: { D2: 'D_2', d: 'd', t: 't', Db: 'D_b', pb: 'p_b', sb: 'σ_t' },
+    caption: 'The blades are counted as a pull at the outer edge of the disc.',
   },
   'mechanical/Q-3304': {
     figure: 'sealless-pump', title: 'Path of the cooling flow',
@@ -9040,6 +9457,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { L: 'L', vt: 'v_t', vj: 'v_j', pa: 'Δ p_a', At: 'A_t' },
     caption: 'The thrust of the jets makes up for the friction, the portals and a pressure against the flow.',
   },
+  'mechanical/Q-6303': {
+    figure: 'reference-fan', title: 'Reference fan and real fan at the same duty',
+    labels: { P0: 'P_0', Pr: 'P_r', Pa: 'P_a', Q: 'Q', p: 'p_f' },
+    caption: 'FEI is P_0 over P_a.',
+  },
   'mechanical/Q-7110': {
     figure: 'aeration-tank', title: 'From the filter to the bubbles',
     labels: { h: 'h_w', p2: 'p_2', pi: 'Δ p_i', pl: 'Δ p_l', pd: 'Δ p_d' },
@@ -9069,6 +9491,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'axial-stage', title: 'Rotor and stator blades',
     labels: { ca: 'c_a', u: 'u', b1: 'β_1', b2: 'β_2', a1: 'α_1', a2: 'α_2' },
     caption: 'Angles count from the axis. β belongs to the velocity seen from the rotor, α to that seen from the casing.',
+  },
+  'mechanical/Q-7307': {
+    figure: 'rotating-stall', title: 'Stall zones in the annulus of a compressor',
+    labels: { n: 'n', ns: 'n_s' },
+    caption: 'A rotor blade overtakes the zones; a stator blade is overtaken by them.',
   },
   'mechanical/Q-8002': {
     figure: 'indicator-diagram', title: 'Pressure in the cylinder',
@@ -9115,6 +9542,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { qs: 'q_s', t: 't' },
     caption: 'Metal gives off less and less gas. Seals fall more slowly and decide the end pressure.',
   },
+  'mechanical/Q-8401': {
+    figure: 'supersonic-ejector', title: 'Ejector with a supersonic nozzle',
+    labels: { m1: 'm_1', m2: 'm_2', po: 'p_o', d3: 'd_3', dt: 'd_t' },
+    caption: 'The shock turns the mixture subsonic before the diffuser.',
+  },
   'mechanical/Q-8404': {
     figure: 'air-ejector', title: 'Nozzle, mixing tube and diffuser',
     labels: { Q1: 'Q_1', Q2: 'Q_2', d1: 'd_1', d3: 'd_3', p1: 'p_1', c3: 'c_3', pb: 'p_b' },
@@ -9134,6 +9566,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'plant-room', title: 'Direct and reverberant sound',
     labels: { LW: 'L_W', r: 'r', Lp: 'L_p', a: 'α_m' },
     caption: 'Absorbing surfaces weaken only the sound that is thrown back, not the direct sound.',
+  },
+  'mechanical/Q-9206': {
+    figure: 'duct-sound-path', title: 'Path of the sound from the fan to the outlet',
+    labels: { L1: 'L_250', L2: 'L_o250', D: 'D', B: 'Δ L_B' },
+    caption: 'Shown for the octave band of 250 Hz.',
   },
   'mechanical/Q-9304': {
     figure: 'machine-base', title: 'Loads on the base',

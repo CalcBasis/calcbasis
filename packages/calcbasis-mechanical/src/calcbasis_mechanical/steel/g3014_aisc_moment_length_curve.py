@@ -13,12 +13,13 @@ _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 E = 199947.96  # 29,000 ksi
 
 A360 = Source(
-    title="ANSI/AISC 360-16, Specification for Structural Steel Buildings",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings",
     publisher="American Institute of Steel Construction",
     license_status="method_cited",
     section="F1; F2 (F2-1 to F2-8c)",
-    note="Read from the AISC free PDF. The inverse, the greatest unbraced length for a moment, is solved from F2-2 and "
-    "F2-4 by CalcBasis. Method cited; text not reproduced.",
+    note="Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on "
+    "2026-12-25. The inverse, the greatest unbraced length for a moment, is solved from F2-2 and F2-4 "
+    "by CalcBasis. Method cited; text not reproduced.",
 )
 
 
@@ -91,7 +92,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Beam strength against unbraced length, and greatest brace spacing (AISC 360 F2)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "The curve of available moment against unbraced length for a compact I shape by AISC 360 section F2: the two "
             "limits, the strength at four lengths, and the greatest distance between braces for a given moment."

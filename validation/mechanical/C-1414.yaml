@@ -506,3 +506,67 @@ cases:
       unit: mm
     concrete_grade: C30
   expect_error: invalid_value
+- id: C-1414-R5
+  title: No moment, so no tension in the bars
+  kind: reject
+  source: Before 1.0.1 this ended in an internal error.
+  inputs:
+    member: bending
+    moment:
+      value: 0.0
+      unit: kN*m
+    width:
+      value: 1000.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 545.0
+      unit: mm
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    bar_count:
+      value: 10.0
+      unit: '1'
+    cover:
+      value: 45.0
+      unit: mm
+    concrete_grade: C30
+  expect_error: out_of_scope
+- id: C-1414-R6
+  title: Eccentric compression with the whole section in compression
+  kind: reject
+  source: The steel stress formula turns negative; before 1.0.1 a negative crack width was returned.
+  inputs:
+    member: eccentric_compression
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 1800.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    bar_diameter:
+      value: 25.0
+      unit: mm
+    bar_count:
+      value: 5.0
+      unit: '1'
+    cover:
+      value: 28.0
+      unit: mm
+    concrete_grade: C30
+    axial_force:
+      value: 300.0
+      unit: kN
+    moment:
+      value: 150.0
+      unit: kN*m
+    effective_length:
+      value: 3000.0
+      unit: mm
+  expect_error: out_of_scope

@@ -235,3 +235,31 @@ cases:
       unit: mm
     concrete: C30
   expect_error: invalid_value
+- id: R-2101-B4
+  title: No shear force
+  kind: boundary
+  source: 'V = 0: utilization and least width are zero; before 1.0.1 this ended in an internal error.'
+  inputs:
+    width:
+      value: 250.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    shear:
+      value: 0.0
+      unit: kN
+    concrete: C30
+  expect:
+    results:
+      utilization:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      least_width:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09

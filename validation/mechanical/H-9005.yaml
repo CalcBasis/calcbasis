@@ -1,0 +1,100 @@
+calculation: mechanical/H-9005
+cases:
+- id: H-9005-V1
+  title: Test C108 at 0.1 torr
+  kind: published
+  source: 'Table 1: 2.68 mW/(m·K) between 90 K and 256 K at 22.3 mm.'
+  inputs:
+    system: multilayer
+    pressure: 13.332237 Pa
+    thickness: 22.3 mm
+    warm_temperature: -17.15 degC
+    cold_temperature: -183.15 degC
+  expect:
+    no_warnings: true
+    results:
+      conductivity:
+        value: 2.68
+        unit: mW/(m*K)
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: 19.9497758
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      vacuum_ratio:
+        value: 33.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-9005-V2
+  title: Test C107 at 1 torr, with boil-off
+  kind: published
+  source: 'Table 1: 2.40 mW/(m·K); nitrogen with 199 kJ/kg.'
+  inputs:
+    system: paper_composite
+    pressure: 133.322368 Pa
+    thickness: 24.8 mm
+    warm_temperature: 269 K
+    cold_temperature: 90 K
+    area: 5 m**2
+    latent_heat: 199 kJ/kg
+  expect:
+    no_warnings: true
+    results:
+      conductivity:
+        value: 2.4
+        unit: mW/(m*K)
+        rel_tol: 1.0e-06
+      heat_flow:
+        value: 86.6129032
+        unit: W
+        rel_tol: 1.0e-06
+      boil_off:
+        value: 37.6047982
+        unit: kg/d
+        rel_tol: 1.0e-06
+- id: H-9005-V3
+  title: Aerogel blanket between two tests
+  kind: hand_calculation
+  source: 'Halfway in the logarithm between 1 torr and 10 torr: (3.31·5.80)^0.5.'
+  inputs:
+    system: aerogel_blanket
+    pressure: 421.602346 Pa
+    thickness: 22.3 mm
+    warm_temperature: -17.15 degC
+    cold_temperature: -183.15 degC
+  expect:
+    no_warnings: true
+    results:
+      conductivity:
+        value: 4.38155224
+        unit: mW/(m*K)
+        rel_tol: 1.0e-06
+- id: H-9005-B1
+  title: Better vacuum than tested
+  kind: boundary
+  source: The lowest measured value stays.
+  inputs:
+    system: multilayer
+    pressure: 0.001 Pa
+    thickness: 22.3 mm
+    warm_temperature: -17.15 degC
+    cold_temperature: -183.15 degC
+  expect:
+    warnings:
+    - better_vacuum
+    results:
+      conductivity:
+        value: 0.08
+        unit: mW/(m*K)
+        rel_tol: 1.0e-06
+- id: H-9005-R1
+  title: Vacuum lost
+  kind: reject
+  source: Above 10 torr.
+  inputs:
+    system: multilayer
+    pressure: 10 kPa
+    thickness: 22.3 mm
+    warm_temperature: -17.15 degC
+    cold_temperature: -183.15 degC
+  expect_error: out_of_scope

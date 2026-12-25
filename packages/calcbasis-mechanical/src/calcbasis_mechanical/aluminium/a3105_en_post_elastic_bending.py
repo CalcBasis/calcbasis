@@ -31,7 +31,7 @@ def _formula(v, ctx):
         ten = shape ** (0.21 * log10(1000.0 * exponent)) * 10.0 ** (0.0796 - 0.0809 * log10(exponent / 10.0))
         factor = ten if strain >= 8.0 * (1.0 - EPS) else five
         out |= {"factor_5": five, "factor_10": ten}
-        if 1.0 < five < ten:
+        if 1.0 < five < ten < 10.0:
             bend = log((10.0 - ten) / (5.0 - five)) / log(ten / five)
             share = (5.0 - five) / five**bend
             out["rotation_capacity"] = factor * (1.0 + 2.0 * share * factor ** (bend - 1.0) / (bend + 1.0)) - 1.0
@@ -57,7 +57,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Aluminium bending resistance beyond the elastic limit (EN 1999-1-1)",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Moment that an aluminium section carries when its hardening is used, with a correction factor "
             "for classes 1 to 4 and the rotation capacity, by annexes F and G of Eurocode 9."

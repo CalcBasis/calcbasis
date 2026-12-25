@@ -1,0 +1,546 @@
+calculation: mechanical/G-7741
+cases:
+- id: G-7741-V1
+  title: Two longitudinal fillet welds
+  kind: hand_calculation
+  source: 0.60·520·2·(6/√2)·150.
+  inputs:
+    weld: fillet
+    electrode_strength: 520 MPa
+    weld_size: 6 mm
+    segment_length: 150 mm
+    segments: 2
+    force: 250 kN
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 297.833
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 198.556
+        unit: kN
+        rel_tol: 1.0e-05
+      use:
+        value: 0.839396
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 397.111
+        unit: kN
+        rel_tol: 1.0e-05
+      direction_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_length:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-05
+      throat_used:
+        value: 4.24264
+        unit: mm
+        rel_tol: 1.0e-05
+      weld_area:
+        value: 1272.79
+        unit: mm^2
+        rel_tol: 1.0e-05
+- id: G-7741-V2
+  title: Transverse fillet weld with the directional increase
+  kind: hand_calculation
+  source: k_ds = 1.5.
+  inputs:
+    weld: fillet
+    electrode_strength: 520 MPa
+    weld_size: 8 mm
+    segment_length: 200 mm
+    angle: 90 deg
+    directional_increase: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 397.111
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 264.741
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 529.482
+        unit: kN
+        rel_tol: 1.0e-05
+      direction_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_length:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-05
+      throat_used:
+        value: 5.65685
+        unit: mm
+        rel_tol: 1.0e-05
+      weld_area:
+        value: 1131.37
+        unit: mm^2
+        rel_tol: 1.0e-05
+- id: G-7741-V3
+  title: Weld at 45 degrees
+  kind: hand_calculation
+  source: k_ds = 1 + 0.5·sin^1.5 45° = 1.297.
+  inputs:
+    weld: fillet
+    electrode_strength: 520 MPa
+    weld_size: 8 mm
+    segment_length: 200 mm
+    angle: 45 deg
+    directional_increase: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 343.449
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 228.966
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 457.932
+        unit: kN
+        rel_tol: 1.0e-05
+      direction_factor:
+        value: 1.2973
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_length:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-05
+      throat_used:
+        value: 5.65685
+        unit: mm
+        rel_tol: 1.0e-05
+      weld_area:
+        value: 1131.37
+        unit: mm^2
+        rel_tol: 1.0e-05
+- id: G-7741-V4
+  title: Long end-loaded weld
+  kind: hand_calculation
+  source: 'l/w = 200: factor 0.8.'
+  inputs:
+    weld: fillet
+    electrode_strength: 520 MPa
+    weld_size: 6 mm
+    segment_length: 1200 mm
+    end_loaded: 'yes'
+  expect:
+    warnings:
+    - long_weld
+    results:
+      design_strength:
+        value: 953.067
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 635.378
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 1270.76
+        unit: kN
+        rel_tol: 1.0e-05
+      direction_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_length:
+        value: 960.0
+        unit: mm
+        rel_tol: 1.0e-05
+      throat_used:
+        value: 4.24264
+        unit: mm
+        rel_tol: 1.0e-05
+      weld_area:
+        value: 4072.94
+        unit: mm^2
+        rel_tol: 1.0e-05
+- id: G-7741-V5
+  title: Very long end-loaded weld
+  kind: hand_calculation
+  source: 'l/w = 333: 180·w.'
+  inputs:
+    weld: fillet
+    electrode_strength: 520 MPa
+    weld_size: 6 mm
+    segment_length: 2000 mm
+    end_loaded: 'yes'
+  expect:
+    warnings:
+    - long_weld
+    results:
+      design_strength:
+        value: 1072.2
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 714.8
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 1429.6
+        unit: kN
+        rel_tol: 1.0e-05
+      direction_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_length:
+        value: 1080.0
+        unit: mm
+        rel_tol: 1.0e-05
+      throat_used:
+        value: 4.24264
+        unit: mm
+        rel_tol: 1.0e-05
+      weld_area:
+        value: 4582.05
+        unit: mm^2
+        rel_tol: 1.0e-05
+- id: G-7741-V6
+  title: Longitudinal and transverse welds
+  kind: hand_calculation
+  source: 0.85·400 + 1.5·150 = 565 is above 400 + 150 = 550.
+  inputs:
+    weld: fillet_group
+    electrode_strength: 520 MPa
+    weld_size: 8 mm
+    segment_length: 200 mm
+    segments: 2
+    transverse_length: 150 mm
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 747.893
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 498.595
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 997.19
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_length:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-05
+      throat_used:
+        value: 5.65685
+        unit: mm
+        rel_tol: 1.0e-05
+      weld_area:
+        value: 3111.27
+        unit: mm^2
+        rel_tol: 1.0e-05
+- id: G-7741-V7
+  title: Group with a short transverse weld
+  kind: hand_calculation
+  source: The plain sum 400 + 80 = 480 governs over 460.
+  inputs:
+    weld: fillet_group
+    electrode_strength: 520 MPa
+    weld_size: 8 mm
+    segment_length: 200 mm
+    segments: 2
+    transverse_length: 80 mm
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 635.378
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 423.585
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 847.17
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_length:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-05
+      throat_used:
+        value: 5.65685
+        unit: mm
+        rel_tol: 1.0e-05
+      weld_area:
+        value: 2715.29
+        unit: mm^2
+        rel_tol: 1.0e-05
+- id: G-7741-V8
+  title: Partial-joint-penetration weld in tension
+  kind: hand_calculation
+  source: 0.80·0.60·690·6·250.
+  inputs:
+    weld: pjp_tension
+    electrode_strength: 690 MPa
+    throat: 6 mm
+    segment_length: 250 mm
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 496.8
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 330.319
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 621.0
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_length:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-05
+      throat_used:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-05
+      weld_area:
+        value: 1500.0
+        unit: mm^2
+        rel_tol: 1.0e-05
+- id: G-7741-V9
+  title: The same weld in compression
+  kind: hand_calculation
+  source: 0.90·F_EXX.
+  inputs:
+    weld: pjp_compression
+    electrode_strength: 690 MPa
+    throat: 6 mm
+    segment_length: 250 mm
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 745.2
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 495.479
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 931.5
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_length:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-05
+      throat_used:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-05
+      weld_area:
+        value: 1500.0
+        unit: mm^2
+        rel_tol: 1.0e-05
+- id: G-7741-V10
+  title: Full-penetration weld in tension
+  kind: hand_calculation
+  source: F_EXX·t·l.
+  inputs:
+    weld: cjp_tension
+    electrode_strength: 550 MPa
+    throat: 12 mm
+    segment_length: 200 mm
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 990.0
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 660.0
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 1320.0
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_length:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-05
+      throat_used:
+        value: 12.0
+        unit: mm
+        rel_tol: 1.0e-05
+      weld_area:
+        value: 2400.0
+        unit: mm^2
+        rel_tol: 1.0e-05
+- id: G-7741-V11
+  title: Groove weld in shear
+  kind: hand_calculation
+  source: 0.60·F_EXX·t·l.
+  inputs:
+    weld: groove_shear
+    electrode_strength: 550 MPa
+    throat: 12 mm
+    segment_length: 200 mm
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 594.0
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 396.0
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 792.0
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_length:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-05
+      throat_used:
+        value: 12.0
+        unit: mm
+        rel_tol: 1.0e-05
+      weld_area:
+        value: 2400.0
+        unit: mm^2
+        rel_tol: 1.0e-05
+- id: G-7741-V12
+  title: Weld shorter than four times its size
+  kind: hand_calculation
+  source: The size counts as 20/4 = 5 mm.
+  inputs:
+    weld: fillet
+    electrode_strength: 520 MPa
+    weld_size: 8 mm
+    segment_length: 20 mm
+  expect:
+    warnings:
+    - short_weld
+    results:
+      design_strength:
+        value: 16.5463
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 11.0309
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 22.0617
+        unit: kN
+        rel_tol: 1.0e-05
+      direction_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_length:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-05
+      throat_used:
+        value: 3.53553
+        unit: mm
+        rel_tol: 1.0e-05
+      weld_area:
+        value: 70.7107
+        unit: mm^2
+        rel_tol: 1.0e-05
+- id: G-7741-B1
+  title: End-loaded weld of 100 times its size
+  kind: boundary
+  source: The factor is 1.0.
+  inputs:
+    weld: fillet
+    electrode_strength: 520 MPa
+    weld_size: 6 mm
+    segment_length: 600 mm
+    end_loaded: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 595.667
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 397.111
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 794.222
+        unit: kN
+        rel_tol: 1.0e-05
+      direction_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_length:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-05
+      throat_used:
+        value: 4.24264
+        unit: mm
+        rel_tol: 1.0e-05
+      weld_area:
+        value: 2545.58
+        unit: mm^2
+        rel_tol: 1.0e-05
+- id: G-7741-R1
+  title: Fillet weld without a size
+  kind: reject
+  source: Data missing.
+  inputs:
+    weld: fillet
+    electrode_strength: 520 MPa
+    segment_length: 200 mm
+  expect_error: missing_input
+- id: G-7741-R2
+  title: Groove weld without a throat
+  kind: reject
+  source: Data missing.
+  inputs:
+    weld: cjp_tension
+    electrode_strength: 550 MPa
+    segment_length: 200 mm
+  expect_error: missing_input
+- id: G-7741-R3
+  title: Group without the transverse weld
+  kind: reject
+  source: Data missing.
+  inputs:
+    weld: fillet_group
+    electrode_strength: 520 MPa
+    weld_size: 8 mm
+    segment_length: 200 mm
+  expect_error: missing_input

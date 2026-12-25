@@ -1,0 +1,14 @@
+---
+/** A furnace wall with firebrick, insulation and steel shell and the temperature across it. Slots: th, t1, t2, ts, ta, d1, d2, q, k, out (draws outer insulation), hot (draws the heat stored). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="The dense brick stays hot through and through. The temperature falls in the insulation behind it.">
+  <Defs />
+
+  <rect x="20" y="24" width="70" height="196" fill="#f6e3c8" /><rect x="90" y="24" width="130" height="196" fill="#e2b79a" stroke="#14232b" stroke-width="2" /><rect x="220" y="24" width="90" height="196" fill="#f6ecc9" stroke="#14232b" stroke-width="2" /><rect x="310" y="24" width="10" height="196" fill="#6b7c85" stroke="#14232b" stroke-width="2" />{l.out && <rect x="320" y="24" width="34" height="196" fill="#f6ecc9" stroke="#14232b" stroke-width="2" />}
+  <path d="M40 210 q-9 -14 0 -30 q9 16 0 30 z" fill="#e8743b" /><path d="M62 204 q-9 -14 0 -30 q9 16 0 30 z" fill="#e8743b" /><path d="M24 50 H90 L220 84 L310 176 L320 177 Q340 194 366 196 H440" stroke="#b93a0a" stroke-width="2.5" fill="none" /><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="372" y1="110" x2="410" y2="110" marker-end="url(#af)" /></g><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="90" y1="224" x2="90" y2="250"  /><line x1="220" y1="224" x2="220" y2="250"  /><line x1="310" y1="224" x2="310" y2="250"  /><line x1="92" y1="242" x2="218" y2="242" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="222" y1="242" x2="308" y2="242" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.th} x={56} y={42} anchor="middle" /><Sym s={l.t1} x={226} y={78} /><Sym s={l.t2} x={302} y={198} anchor="end" /><Sym s={l.ts} x={326} y={170} /><Sym s={l.ta} x={420} y={188} anchor="middle" /><Sym s={l.d1} x={155} y={260} anchor="middle" /><Sym s={l.d2} x={265} y={260} anchor="middle" /><Sym s={l.k} x={155} y={206} anchor="middle" /><Sym s={l.q} x={391} y={100} anchor="middle" /></g>
+</svg>

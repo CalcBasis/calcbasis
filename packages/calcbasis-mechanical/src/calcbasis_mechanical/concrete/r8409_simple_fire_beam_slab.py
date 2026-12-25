@@ -49,6 +49,12 @@ def _formula(v, ctx):
         ends = [x * _hot(v["top_bar_temperature"]) for x in ends]
     whole = load * span**2 / 8.0
     carried = 2.0 / span**2 * (math.sqrt(inner + ends[0]) + math.sqrt(inner + ends[1])) ** 2
+    if carried <= 0.0:
+        raise CalcError(
+            "out_of_scope",
+            f"{CALC_ID}: at these temperatures the bars have no strength left.",
+            hint="Check the bar temperatures; the strength of steel ends at 1200 °C.",
+        )
     result = {
         "utilization": 100.0 * load / carried,
         "fire_moment": whole,
@@ -77,7 +83,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Beam or slab in a fire, simple method (EN 1992-1-2)",
-        version="1.0.0",
+        version="1.0.1",
         summary="Bending strength in a fire of beams and slabs with mostly even loads from their strength when cold and the temperature of the bars, for single and continuous spans, by Annex E of EN 1992-1-2.",
         keywords=(
             "fire",

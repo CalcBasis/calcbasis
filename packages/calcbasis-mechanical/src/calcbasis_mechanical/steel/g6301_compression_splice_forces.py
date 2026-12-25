@@ -8,18 +8,18 @@ CALC_ID = "mechanical/G-6301"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC_J1_4 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, section J1.4 (Compression members with "
-    "bearing joints)",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, section J1.4 (Compression members "
+    "with bearing joints)",
     publisher="AISC",
     license_status="method_cited",
     section="J1.4(a), (b)(1), (b)(2)",
-    note="Columns bearing on plates or finished to bear at splices: enough connectors to hold all parts in place "
-    "(no force given). Other compression members finished to bear: splice material and connectors hold all parts "
-    "in line, with a required strength equal to the lesser of (1) an axial tension of 50 % of the required "
-    "compressive strength, or (2) the moment and shear from a transverse load of 2 % of the required compressive "
-    "strength applied at the splice, the member taken as pinned and no other loads acting. Method cited; text not "
-    "reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 "
-    "edition was not read.",
+    note="Columns bearing on plates or finished to bear at splices: enough connectors to hold all parts in "
+    "place (no force given). Other compression members finished to bear: splice material and connectors "
+    "hold all parts in line, with a required strength equal to the lesser of (1) an axial tension of 50 "
+    "% of the required compressive strength, or (2) the moment and shear from a transverse load of 2 % "
+    "of the required compressive strength applied at the splice, the member taken as pinned and no "
+    "other loads acting. Method cited; text not reproduced. Checked against the text of ANSI/AISC "
+    "360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.",
 )
 EN_SPLICE = Source(
     title="EN 1993-1-8:2005 with corrigendum, Eurocode 3: Design of steel structures, part 1-8: Design of joints, "
@@ -109,7 +109,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Compression member and column splices: minimum design forces (AISC 360 J1.4, EN 1993-1-8 6.2.7.1)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Minimum forces for the splice of a compression member. AISC 360 J1.4(b), for members finished to "
             "bear other than columns: the lesser of 50 % of P_u as tension, or the shear and moment from 2 % of "
@@ -135,7 +135,7 @@ register(
             "端面刨平顶紧",
         ),
         inputs=(
-            Param("code", "AISC (360-16 J1.4) or EN (1993-1-8).", kind="choice", choices=("AISC", "EN")),
+            Param("code", "AISC (360-22 J1.4) or EN (1993-1-8).", kind="choice", choices=("AISC", "EN")),
             Param(
                 "contact_bearing",
                 "Are the ends finished (prepared) for full contact in bearing?",
@@ -232,7 +232,7 @@ register(
         limitations=(
             "The bolts, welds and splice plates are not designed here; any tension from the load combinations "
             "must also be carried (J1.4 user note).",
-            "AISC: this follows the 2016 edition; AISC 360-22 was not read.",
+            "AISC J1.4(b) is for members other than columns that are finished to bear; J1.4(a) gives columns no force.",
         ),
         sources=(AISC_J1_4, EN_SPLICE),
         related=("mechanical/G-6314", "mechanical/G-4401"),

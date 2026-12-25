@@ -22,30 +22,238 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/A-2408` 1.0.0 · added · First release. ([#592](https://github.com/CalcBasis/calcbasis/pull/592))
 - `mechanical/A-2409` 1.0.0 · added · First release. ([#592](https://github.com/CalcBasis/calcbasis/pull/592))
 - `mechanical/A-2505` 1.0.0 · added · First release. ([#592](https://github.com/CalcBasis/calcbasis/pull/592))
+- `mechanical/A-3105` 1.0.1 · change · The rotation capacity is left out when the shape factor is outside the fitted range. Reason: With a shape factor far above the usual range (for example a mistyped section modulus) the fitted formula for the rotation capacity took the logarithm of a negative number and the call ended in an internal error. Effect on results: No result changes. Such inputs returned an internal error and now return the other results without rotation_capacity. Reported by Found in our own review. ([#603](https://github.com/CalcBasis/calcbasis/pull/603))
 - `mechanical/A-3303` 1.0.0 · added · First release. ([#592](https://github.com/CalcBasis/calcbasis/pull/592))
+- `mechanical/A-3502` 1.0.0 · added · First release. ([#600](https://github.com/CalcBasis/calcbasis/pull/600))
 - `mechanical/A-4304` 1.0.0 · added · First release.
+- `mechanical/A-4406` 1.0.0 · added · First release. ([#600](https://github.com/CalcBasis/calcbasis/pull/600))
+- `mechanical/A-4407` 1.0.1 · change · brace_strength and brace_stiffness of zero are refused. Reason: A value of zero was accepted and ended in a division by zero (internal error). Effect on results: No result changes. Zero returned an internal error and is now refused with a message. Reported by Found in our own review. ([#603](https://github.com/CalcBasis/calcbasis/pull/603))
+- `mechanical/A-4503` 1.0.0 · added · First release. ([#600](https://github.com/CalcBasis/calcbasis/pull/600))
 - `mechanical/A-5305` 1.0.0 · added · First release. ([#592](https://github.com/CalcBasis/calcbasis/pull/592))
+- `mechanical/A-6204` 1.0.0 · added · First release. ([#600](https://github.com/CalcBasis/calcbasis/pull/600))
 - `mechanical/A-6207` 1.0.0 · added · First release. ([#592](https://github.com/CalcBasis/calcbasis/pull/592))
 - `mechanical/A-6303` 1.0.0 · added · First release. ([#592](https://github.com/CalcBasis/calcbasis/pull/592))
 - `mechanical/A-6411` 1.0.0 · added · First release. ([#592](https://github.com/CalcBasis/calcbasis/pull/592))
 - `mechanical/A-6415` 1.0.0 · added · First release. ([#592](https://github.com/CalcBasis/calcbasis/pull/592))
+- `mechanical/A-6505` 1.0.0 · added · First release.
+- `mechanical/A-7101` 1.0.0 · added · First release. ([#600](https://github.com/CalcBasis/calcbasis/pull/600))
+- `mechanical/A-7102` 1.0.0 · added · First release. ([#600](https://github.com/CalcBasis/calcbasis/pull/600))
 - `mechanical/A-7109` 1.0.0 · added · First release. ([#592](https://github.com/CalcBasis/calcbasis/pull/592))
 - `mechanical/A-8305` 1.0.0 · added · First release. ([#592](https://github.com/CalcBasis/calcbasis/pull/592))
 - `mechanical/A-8306` 1.0.0 · added · First release. ([#592](https://github.com/CalcBasis/calcbasis/pull/592))
 - `mechanical/A-9108` 1.0.0 · added · First release. ([#592](https://github.com/CalcBasis/calcbasis/pull/592))
+- `mechanical/A-9202` 1.0.1 · change · A cylinder that is too short for the buckling formula is refused. Reason: For a very short cylinder the short-cylinder factor turns negative and the call ended in an internal error. Effect on results: No result changes. Such inputs returned an internal error and now return out_of_scope. Reported by Found in our own review. ([#603](https://github.com/CalcBasis/calcbasis/pull/603))
 - `mechanical/A-9301` 1.0.0 · added · First release.
+- `mechanical/A-9408` 1.0.0 · added · First release.
 - `mechanical/A-9409` 1.0.0 · added · First release. ([#592](https://github.com/CalcBasis/calcbasis/pull/592))
+- `mechanical/A-9411` 1.0.0 · added · First release.
+- `mechanical/A-9505` 1.0.0 · added · First release.
+- `mechanical/A-9506` 1.0.0 · added · First release. ([#600](https://github.com/CalcBasis/calcbasis/pull/600))
+- `mechanical/A-9604` 1.0.1 · change · A ladder with neither load nor weight is refused. Reason: With load and weight both zero the friction ratio divided by zero (internal error). Effect on results: No result changes. Such inputs returned an internal error and are now refused with a message. Reported by Found in our own review. ([#603](https://github.com/CalcBasis/calcbasis/pull/603))
+- `mechanical/A-9607` 1.0.0 · added · First release. ([#600](https://github.com/CalcBasis/calcbasis/pull/600))
 - `mechanical/A-9608` 1.0.0 · added · First release.
+- `mechanical/A-9609` 1.0.0 · added · First release. ([#600](https://github.com/CalcBasis/calcbasis/pull/600))
 - `mechanical/A-9610` 1.0.0 · added · First release. ([#592](https://github.com/CalcBasis/calcbasis/pull/592))
+- `mechanical/B-500` 1.2.0 · change · Follows sections J3.4 to J3.6 and tables J3.4 and J3.5 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The limits are the same; the sections moved from J3.3, J3.4 and J3.5 to J3.4, J3.5 and J3.6. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/C-1414` 1.0.1 · change · Loads that leave the bars without tension are refused. Reason: A moment of zero ended in a division by zero (internal error). In eccentric compression with a deep section the formula gave a negative steel stress, and with it a negative crack width and utilization. Effect on results: A moment of zero returned an internal error; a negative steel stress returned a negative crack width. Both are now refused with out_of_scope. No other result changes. Reported by Found in our own review. ([#603](https://github.com/CalcBasis/calcbasis/pull/603))
+- `mechanical/C-2206` 1.0.1 · change · A sand slope steeper than every curve of the chart is refused with a message. Reason: For sand with a slope_angle above the steepest curve that the chart has for the friction angle (for example 48° with 40°), the call ended in an internal error. Effect on results: No result changes. Such inputs returned an internal error and now return out_of_scope. Reported by Found in our own review. ([#603](https://github.com/CalcBasis/calcbasis/pull/603))
+- `mechanical/C-4309` 1.0.1 · change · A footing so small that the punching cone reaches its edge now gets the GB 50007 result (shear at the column face, 8.2.9). Reason: When column side + 2·h_0 was not smaller than the footing side, the GB 50007 branch ended in an internal error, so the whole call failed. Effect on results: No result changes. Such inputs returned an internal error and now return results. Reported by Found in our own review. ([#603](https://github.com/CalcBasis/calcbasis/pull/603))
+- `mechanical/C-9313` 1.0.1 · change · A porosity or a lye purity of zero is refused. Reason: Zero was accepted and ended in a division by zero (internal error). Effect on results: No result changes. Zero returned an internal error and is now refused with a message. Reported by Found in our own review. ([#603](https://github.com/CalcBasis/calcbasis/pull/603))
+- `mechanical/D-2205` 1.0.1 · change · Equal feed and brine salinity gives the invalid_value message. Reason: The check that the brine holds more salt than the seawater came after the first use of the difference, so equal values ended in an internal error. Effect on results: No result changes. Equal salinities returned an internal error and now return invalid_value. Reported by Found in our own review.
+- `mechanical/F-8205` 1.0.1 · change · An exponent just above 1 no longer fails when ignition_temperature is given. Reason: For nearly isothermal compression the pressure at which the ignition temperature is reached is beyond any number, and the call ended in an internal error. Effect on results: No result changes. Such inputs returned an internal error and now return the results without ignition_pressure. Reported by Found in our own review. ([#603](https://github.com/CalcBasis/calcbasis/pull/603))
+- `mechanical/G-1006` 1.1.0 · change · Follows section B3 and its Commentary of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-1009` 1.1.0 · change · States that ANSI/AISC 360-22 removed Appendix 2. Section B3.10 now asks for a structural analysis of ponding, and gives no simplified method that could replace this check. Reason: The text of the 2022 edition was read. Effect on results: None. The calculation still follows Appendix 2 of the 2016 edition and stays marked as an old edition. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-1101` 1.1.0 · change · Follows section D2 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions.
+- `mechanical/G-1107` 1.1.0 · change · Follows the Specification (E and G) of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. E and G have the same values. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-1111` 1.1.0 · change · Follows chapters D to J of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The factors are the same. Three section numbers changed: bolts J3.7, slip J3.9 and bearing J3.11. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-1215` 1.1.0 · change · Follows chapter G (the AISC part) of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The web areas are the same. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-1301` 1.1.0 · change · Follows section G2.1 for the shear area of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The web area of a rolled shape, overall depth times web thickness, is the same in both editions.
+- `mechanical/G-1302` 1.1.0 · change · Follows section G2.1 for the shear area of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The web area of a rolled shape, overall depth times web thickness, is the same in both editions.
+- `mechanical/G-1303` 1.1.0 · change · Follows section G2.1 for the shear area of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The web area of a rolled shape, overall depth times web thickness, is the same in both editions.
+- `mechanical/G-1305` 1.1.0 · change · Follows section E4 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The polar radius of gyration and the constant H are the same in both editions.
+- `mechanical/G-1306` 1.1.0 · change · Follows sections B4.1b, B4.2, G4 and the Commentary to H3.1 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The design wall thickness and the equations are the same. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-1401` 1.1.0 · change · Follows table B4.1a of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The limits are the same. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-1402` 1.2.0 · change · Follows table B4.1b of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The limits are the same. Diaphragm plates are no longer named beside cover plates in the table. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-1407` 2.0.0 · change · Checked against the text of AISC 341-22. New elements, and a corrected choice for the webs of hollow and box columns. Reason: The 2022 standard was read in full. The web of a hollow or box column has its own limit with the axial force; the old choice for column walls used the flange limit for all walls. Effect on results: hss_wall_column is replaced by hss_flange_column and hss_web_column. The web limit is now less strict. Other limits do not change. ([#597](https://github.com/CalcBasis/calcbasis/pull/597))
+- `mechanical/G-1409` 1.1.0 · change · Follows tables B4.1a and B4.1b and section F8 (the AISC part) of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The limits are the same. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-1410` 1.1.0 · change · Follows tables B4.1a and B4.1b (the AISC part) of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The limits are the same. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-2001` 1.1.0 · change · Follows section D1 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The suggested limit of 300 is the same; the 2022 User Note applies it to the member as fabricated. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-2005` 1.1.0 · change · Follows sections D2 and J3.7 and table J3.2 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The strengths are the same. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-2007` 1.1.0 · change · Follows section D4 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The limits are the same. Connector spacing of elements in continuous contact moved to section J3.6. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-2101` 1.1.0 · change · Follows section E3 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-2102` 1.1.0 · change · Follows section E4 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations used here are the same. The 2022 edition adds equations for members braced away from the shear centre (E4-10 to E4-12), which are not covered. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-2103` 1.1.0 · change · Follows section E5 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-2104` 1.1.0 · change · Follows section E6 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-2105` 1.1.0 · change · Follows sections E3 and E7 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-2106` 1.1.0 · change · Follows sections B4.1, E1, E3, E4 and E6 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-2107` 1.1.0 · change · Follows table B4.1a and sections E2, E3, E4 and E7 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions.
+- `mechanical/G-2108` 1.1.0 · change · Follows section E3 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-2502` 1.1.0 · change · Follows the Commentary to appendix 7 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The chart equations are the same. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-2505` 1.1.0 · change · Follows the Commentary to appendix 7 and section C2.3 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and adjustments are the same. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-2506` 1.1.0 · change · Follows the Commentary to appendix 7 and appendix 8 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations are the same. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-3001` 1.1.0 · change · Follows section F2 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-3002` 1.1.0 · change · Follows section F3 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-3003` 1.1.0 · change · Follows section F4 and table B4.1b of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-3004` 1.1.0 · change · Follows section F5 and table B4.1b of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-3005` 2.0.0 · change · Slender flanges use F_cr = 0.70·E/(b/t_f)² from ANSI/AISC 360-22, equation F6-4, instead of 0.69·E/(b/t_f)² from the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: For slender flanges the strength is 1.4 % higher. Compact and noncompact flanges give the same result. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-3006` 2.0.0 · change · Noncompact flanges and webs use the linear interpolation of ANSI/AISC 360-22 (equations F7-2 and F7-6) instead of the rounded coefficients of the 2016 edition. New input section_type: a welded box has the flange limit λ_rf = 1.49·√(E/F_y) of table B4.1b case 21. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: Results for rectangular HSS change by less than 0.1 %. With section_type box, noncompact flanges give a higher strength and flanges up to 1.49·√(E/F_y) are accepted. Compact sections do not change. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-3007` 1.1.0 · change · Follows section F8 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-3008` 1.1.0 · change · Follows sections F9, F10 and table B4.1b of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-3009` 1.1.0 · change · Follows section F10 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-3010` 1.1.0 · change · Follows section F11 of ANSI/AISC 360-22, which caps the plastic moment of rectangular bars at 1.5·F_y·S_x instead of 1.6·F_y·S_x. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The plastic moment of a solid rectangle is 1.5 times its yield moment, so neither cap lowers it. Rounds keep the 1.6 cap. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-3011` 1.1.0 · change · Follows sections F1 and F12 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-3012` 1.1.0 · change · Follows section F13.1 of ANSI/AISC 360-22, which applies to standard and oversized bolt holes and to slots parallel to the load. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations are the same. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-3013` 1.1.0 · change · Follows section F1 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-3014` 1.1.0 · change · Follows section F2 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-3015` 1.1.0 · change · Follows table B4.1b and sections F2 to F5 and G2.1 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions.
+- `mechanical/G-3310` 1.1.0 · change · Follows section F2 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-3401` 1.1.0 · change · Follows section G2.1 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-3402` 1.1.0 · change · Follows section G2.2 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations are the same. The new equations of section G2.3 for tension field action in end panels are not covered. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-3403` 1.1.0 · change · Follows sections G2.2 and G3 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-3404` 1.1.0 · change · Follows sections G4 and G5 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-3405` 1.1.0 · change · Follows section G6 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-3408` 1.1.0 · change · Follows section G2.1 (the AISC part) of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-3501` 1.1.0 · change · Follows section H3.1 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-3502` 1.1.0 · change · Follows equation H3-6 of ANSI/AISC 360-22, which adds the bending ratios of both axes and takes the larger shear ratio. New optional inputs for the minor-axis moment. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None for bending about one axis. Bending about both axes can now be checked. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-3503` 1.1.0 · change · Follows section H3.3 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The stresses and factors are the same. The 2022 edition no longer has the sentence that permitted some constrained local yielding. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-4001` 1.1.0 · change · Follows sections H1.1 and H1.2 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-4002` 1.1.0 · change · Follows section H1.3 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-4003` 1.1.0 · change · Follows section H2 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-4004` 1.1.0 · change · Follows section H4, with D2(b) and F13.1 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-4005` 2.0.0 · change · Follows table B4.1 and chapters E, F and H of ANSI/AISC 360-22. In minor-axis bending slender flanges use F_cr = 0.70·E/(b/t_f)² (F6-4) instead of 0.69·E/(b/t_f)². Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: Only sections with slender flanges change: M_cy is 1.4 % higher, and the interaction ratio falls where there is a minor-axis moment. All other results are the same.
+- `mechanical/G-4301` 1.1.0 · change · Follows appendix 8 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations are the same; the section number changed from 8.2.1 to 8.1.2. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-4302` 1.1.0 · change · Follows appendix 8 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations are the same; the section number changed from 8.2.2 to 8.1.3. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-4303` 1.1.0 · change · Follows sections C2.2b and C2.3 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-4304` 2.0.0 · change · The first-order analysis method also needs α·P_r ≤ 0.08·P_e in nominally horizontal moment-frame members (ANSI/AISC 360-22, equation A-7-1). New optional inputs beam_axial and beam_euler_load. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: Results do not change for the same inputs, but a warning says that the beam limit was not checked. With the beam inputs, the first-order method is refused above the limit. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-4401` 1.1.0 · change · Follows appendix 6.2 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-4402` 1.1.0 · change · Follows appendix 6.3.1 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-4403` 2.0.0 · change · Follows appendix 6.3.2a of ANSI/AISC 360-22. β_T uses the coefficient 3.6 instead of 2.4, and the brace moment comes from equation A-6-9 with 0.02·M_r as a lower limit. flange_centroid_distance is now required; brace_spacing is a new optional input. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: The required system stiffness β_T is 50 % higher, and the brace stiffness rises by more when the web distorts. The brace moment is higher when braces are far apart or the beam is slender sideways. Requests without flange_centroid_distance are refused. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-4404` 1.1.0 · change · Follows appendix 6.4 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-4503` 1.1.0 · change · Follows appendix 1.3.2 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations are the same. Diaphragm plates are no longer named beside cover plates. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-4610` 1.1.0 · change · Follows section E3 (the AISC part) of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-5010` 1.1.0 · change · Follows section E7.1 and table E7.1 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-5201` 1.1.0 · change · Follows section J10.1 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-5202` 2.0.0 · change · Follows section J10.2 of ANSI/AISC 360-22. That edition no longer says that the bearing length of a beam end reaction is at least k, so the input end_reaction is gone. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: Only end reactions with a bearing length shorter than k change: the entered l_b is used instead of k, which gives a lower strength. The equations are the same. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-5203` 1.1.0 · change · Follows section J10.3 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations are the same. Q_f = 1.0 is now also stated for channels and box sections, and the HSS values moved to section K1.3. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-5204` 1.1.0 · change · Follows section J10.4 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-5205` 1.1.0 · change · Follows section J10.5 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equation is the same. Q_f = 1.0 is now also stated for channels and box sections, and the HSS values moved to section K1.3. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-5209` 2.0.0 · change · Follows sections J10.2 and J10.3 of ANSI/AISC 360-22. That edition no longer says that the bearing length of an end reaction is at least k. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: Only bearings shorter than k change: web yielding now uses the entered l_b instead of k, which gives a lower yielding strength. The equations are the same. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-5210` 1.1.0 · change · Follows sections J8 and F11 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-5301` 1.1.0 · change · Follows sections J10.8, J4.4 and J7 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-5304` 2.0.0 · change · The web slenderness up to which no transverse stiffeners are needed is 2.54·√(E/F_y) instead of 2.46·√(E/F_y). The rules are now in section G2.4 (equations G2-16 to G2-19). Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: Webs with h/t_w between 2.46 and 2.54·√(E/F_y) no longer need stiffeners. The stiffener inertia and width limits are the same. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-5402` 2.0.0 · change · Follows chapters F, G and J of ANSI/AISC 360-22. The web slenderness up to which no transverse stiffeners are needed is 2.54·√(E/F_y) instead of 2.46·√(E/F_y). The stiffener rules are now in section G2.4. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: Webs with h/t_w between 2.46 and 2.54·√(E/F_y) no longer need stiffeners. The strengths are the same.
+- `mechanical/G-6001` 1.1.0 · change · Follows section J10.6 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-6006` 1.1.0 · change · Follows sections J10.8, J4.1 and J4.4 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-6007` 1.1.0 · change · Follows sections J10.6, J10.9 and G2.1 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-6009` 1.1.0 · change · Follows section J10 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-6102` 1.1.0 · change · Follows chapter J, sections F13.1 and B4.3b of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same. The sections for bolts moved from J3.6 and J3.10 to J3.7 and J3.11.
+- `mechanical/G-6103` 1.1.0 · change · Follows chapter J of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions.
+- `mechanical/G-6108` 2.0.0 · change · Moved from FEMA-350 to AISC 358-22 and 341-22. New: bolted flange plate joint, intermediate moment frames, local checks of the column. Reason: AISC 358 replaced FEMA-350, and its text is now available. Effect on results: The peak factor follows from F_y and F_u, with 1.4 for WUF-W instead of 1.2, and the WUF-W hinge is at the column face. Panel zone and continuity plate thickness change. Inputs and outputs change.
+- `mechanical/G-6203` 1.1.0 · change · Follows section J4.4 and its Commentary of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations are the same. The Commentary now also points to appendix C of AISC Design Guide 29 for the effective length of gussets. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-6207` 2.0.0 · change · Follows Table D3.1 of ANSI/AISC 360-22. HSS with one concentric slotted gusset, round and rectangular, are now case 5, and case 6 is a rectangular HSS with two side gussets. The case names changed to case_5_round, case_5_rectangular and case_6, and the gusset and wall thicknesses are new inputs. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: HSS cases change. Round HSS: U = [1 + (x̄/l)^3.2]^(−10) with x̄ from the gusset face, instead of 1.0 or 1 − x̄/l. Rectangular HSS with one gusset: x̄ from the gusset face, which gives a larger U. Rectangular HSS with two side gussets: a new equation from l, B and H. HSS shorter than D or H are no longer refused. Cases 1 to 4, 7 and 8 are the same. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-6208` 1.1.0 · change · Checked against the commentary of AISC 341-22; the standard is added as a source. Reason: The text of the 2022 edition is now available. Effect on results: None. ([#597](https://github.com/CalcBasis/calcbasis/pull/597))
+- `mechanical/G-6209` 1.1.0 · change · Follows sections J2.4, J4, J10.2, J10.3 and E3 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions.
+- `mechanical/G-6301` 1.1.0 · change · Follows section J1.4 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-6304` 1.1.0 · change · Follows sections J10.2, J10.3, F11.1, J4.2, J4.4 and J2.4 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations are the same. The 2022 edition no longer sets k as the least bearing length of an end reaction; this calculation keeps it as a practical minimum. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-6307` 1.1.0 · change · Follows sections F11.1, J4.2 and J2.4 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-6314` 1.1.0 · change · Follows section J7 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations are the same. Equation J7-1 now also names bolts or rods that pass completely through an unstiffened box or HSS. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-6315` 2.0.0 · change · Follows section J4.5 of ANSI/AISC 360-22 and its Commentary. That Commentary no longer prints equations for Z_net, so Z_net is now the exact net plastic modulus of the bolt line, worked out here. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: Z_net for an odd number of bolt rows is multiplied by (n²s + d_h′)/(n²s − d_h′), about +7% for three rows of 24 mm holes at 75 mm and almost double for a single bolt. Even numbers of rows are unchanged. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-6401` 2.0.0 · change · Follows sections K1 and K2 of ANSI/AISC 360-22. The end distance rule moved to K1.4: a connection closer to an open end is no longer outside the limits but keeps half of its strength. The effective width for punching shear B_ep (K1-2) is a new output for rectangular HSS. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: A plate closer to the end than l_end now gets 50% of the strength instead of a refusal. A required strength above the HSS's own strength (U > 1.0) is now refused. The other results are the same. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-6402` 2.0.0 · change · Follows sections K1 and K3 of ANSI/AISC 360-22. A joint closer to an open chord end than l_end keeps half of its strength (K1.4), for round and rectangular chords. Q_f of gapped rectangular K-joints is at least 0.4 (K1-5). For rectangular chords the chord force is now taken on the side with the higher compression stress. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: Round joints near a chord end give half the strength instead of a refusal, and rectangular joints are halved below B·√(1 − β). A heavily loaded rectangular chord with a small β_eff gets a higher strength from the limit of 0.4. For rectangular chords enter the chord force of the side with the higher compression stress; the same inputs otherwise give the same results. Round joints with a width ratio of exactly 0.2, or 0.4 with a gap, are now accepted.
+- `mechanical/G-6403` 2.0.0 · change · Follows sections K1 and K4 of ANSI/AISC 360-22. Rectangular joints get chord sidewall yielding out of plane (K4-6) and in plane (K4-8), and chord distortional failure has φ = 0.95 and Ω = 1.58 instead of 1.00 and 1.50. Rectangular cross-connections have choices of their own. A joint close to an open chord end keeps half of its strength (K1.4). Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: Rectangular joints: the out-of-plane strength falls by 5 % where distortion governs, and further where sidewall yielding governs. For crosses with unbalanced moments choose rect_x_unbalanced instead of rect_t. Round joints change only when end_distance is given and is short; without it there is a new warning.
+- `mechanical/G-6505` 1.1.0 · change · Follows the Commentary to section B3.4 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The limits are the same; the stiffness equation is now C-B3-7. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-7405` 1.1.0 · change · Checked against AISC 370-25. Reason: AISC 370-25 replaced the 2021 edition. Effect on results: None. The formulas are the same in both editions. ([#597](https://github.com/CalcBasis/calcbasis/pull/597))
+- `mechanical/G-7505` 1.1.0 · change · Follows section I8.2a of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-7508` 1.1.0 · change · Follows Commentary I3.2 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. Equations C-I3-1 to C-I3-4 and the lower limit of 0.25 are the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-7510` 1.1.0 · change · Follows section I3.1b of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-7517` 1.1.0 · change · Follows chapter I with its commentary, chapter F and section G2.1 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and limits are the same. The shear rule for composite beams moved from section I4.2 to I4.3.
+- `mechanical/G-7519` 2.0.0 · change · Follows section I4 of ANSI/AISC 360-22. Filled members now have their own rule, equation I4-1, with new inputs for the tube and the fill. The choice filled_or_encased is split into encased and filled. Reason: ANSI/AISC 360-22 replaces the 2016 edition and gives filled members a new equation that adds the steel tube and the concrete fill. Effect on results: Encased members and composite beams with deck give the same results. Filled members get a new strength with φv = 0.90 on the tube and the fill together, normally higher than before. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-7601` 1.1.0 · change · Follows sections I1.3, I1.4, I2.2 and Table I1.1a of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The limits, equations and factors are the same. The 2022 edition writes F_n for the critical stress F_cr of slender walls. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-7602` 1.1.0 · change · Follows sections I1.3 and I2.1 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and factors are the same. The 2022 edition adds an upper limit for the longitudinal bars, by ACI 318, which is stated as not checked. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-7603` 1.1.0 · change · Follows sections I1, I2.2, I3.4b, I5 and H1.1 and Commentary I5 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The section limits, equations and factors are the same.
+- `mechanical/G-7606` 1.1.0 · change · Follows section I6 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and factors are the same. For a filled member loaded through the concrete, enter P_no for its own wall class (I2-9a, I2-9c or I2-9e), as the 2022 edition now states. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-7717` 1.1.0 · change · Follows sections E3 and H1.1 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-7718` 2.0.0 · change · Updated to AISC 341-22. The connection force no longer has the factor 1.1. New: ASD. Reason: The factor 1.1 on the brace connection was in the 2010 edition. AISC 341-22 uses the adjusted brace strength itself. Effect on results: The connection force is 9 % smaller. A new warning appears when the compression factor is above 1.3. ([#597](https://github.com/CalcBasis/calcbasis/pull/597))
+- `mechanical/G-7720` 1.1.0 · change · Checked against AISC 370-25. Reason: AISC 370-25 replaced the 2021 edition. Effect on results: None. The formulas are the same in both editions. ([#597](https://github.com/CalcBasis/calcbasis/pull/597))
+- `mechanical/G-7721` 2.0.0 · change · Updated to AISC 370-25: the moment factor C_b is at most 1.67. Reason: The 2025 edition of the standard has this new limit. Effect on results: Strengths with C_b above 1.67 are smaller. All other results do not change. ([#597](https://github.com/CalcBasis/calcbasis/pull/597))
+- `mechanical/G-7722` 1.1.0 · change · Checked against AISC 370-25. Reason: AISC 370-25 replaced the 2021 edition. Effect on results: None. The formulas are the same in both editions. ([#597](https://github.com/CalcBasis/calcbasis/pull/597))
+- `mechanical/G-7723` 1.0.0 · added · First release. ([#597](https://github.com/CalcBasis/calcbasis/pull/597))
+- `mechanical/G-7724` 1.0.0 · added · First release. ([#597](https://github.com/CalcBasis/calcbasis/pull/597))
+- `mechanical/G-7725` 1.0.0 · added · First release. ([#597](https://github.com/CalcBasis/calcbasis/pull/597))
+- `mechanical/G-7726` 1.0.0 · added · First release. ([#597](https://github.com/CalcBasis/calcbasis/pull/597))
+- `mechanical/G-7727` 1.0.0 · added · First release. ([#597](https://github.com/CalcBasis/calcbasis/pull/597))
+- `mechanical/G-7728` 1.0.0 · added · First release. ([#597](https://github.com/CalcBasis/calcbasis/pull/597))
+- `mechanical/G-7729` 1.0.0 · added · First release. ([#597](https://github.com/CalcBasis/calcbasis/pull/597))
+- `mechanical/G-7730` 1.0.0 · added · First release.
+- `mechanical/G-7731` 1.0.0 · added · First release.
+- `mechanical/G-7731` 1.1.0 · change · Also covers structural stainless steel to AISC 313-25, which has the same limits. Reason: The text of the new stainless steel code is now available. Effect on results: None.
+- `mechanical/G-7732` 1.0.0 · added · First release. ([#604](https://github.com/CalcBasis/calcbasis/pull/604))
+- `mechanical/G-7733` 1.0.0 · added · First release. ([#604](https://github.com/CalcBasis/calcbasis/pull/604))
+- `mechanical/G-7734` 1.0.0 · added · First release. ([#604](https://github.com/CalcBasis/calcbasis/pull/604))
+- `mechanical/G-7735` 1.0.0 · added · First release. ([#604](https://github.com/CalcBasis/calcbasis/pull/604))
+- `mechanical/G-7736` 1.0.0 · added · First release. ([#604](https://github.com/CalcBasis/calcbasis/pull/604))
+- `mechanical/G-7737` 1.0.0 · added · First release. ([#604](https://github.com/CalcBasis/calcbasis/pull/604))
+- `mechanical/G-7738` 1.0.0 · added · First release. ([#604](https://github.com/CalcBasis/calcbasis/pull/604))
+- `mechanical/G-7739` 1.0.0 · added · First release. ([#604](https://github.com/CalcBasis/calcbasis/pull/604))
+- `mechanical/G-7740` 1.0.0 · added · First release. ([#604](https://github.com/CalcBasis/calcbasis/pull/604))
+- `mechanical/G-7741` 1.0.0 · added · First release. ([#604](https://github.com/CalcBasis/calcbasis/pull/604))
+- `mechanical/G-7742` 1.0.0 · added · First release. ([#604](https://github.com/CalcBasis/calcbasis/pull/604))
+- `mechanical/G-7743` 1.0.0 · added · First release. ([#604](https://github.com/CalcBasis/calcbasis/pull/604))
+- `mechanical/G-7744` 1.0.0 · added · First release. ([#604](https://github.com/CalcBasis/calcbasis/pull/604))
+- `mechanical/G-7745` 1.0.0 · added · First release. ([#604](https://github.com/CalcBasis/calcbasis/pull/604))
+- `mechanical/G-7746` 1.0.0 · added · First release. ([#604](https://github.com/CalcBasis/calcbasis/pull/604))
+- `mechanical/G-7747` 1.0.0 · added · First release. ([#604](https://github.com/CalcBasis/calcbasis/pull/604))
+- `mechanical/G-7748` 1.0.0 · added · First release. ([#604](https://github.com/CalcBasis/calcbasis/pull/604))
+- `mechanical/G-7749` 1.0.0 · added · First release. ([#604](https://github.com/CalcBasis/calcbasis/pull/604))
+- `mechanical/G-7750` 1.0.0 · added · First release. ([#604](https://github.com/CalcBasis/calcbasis/pull/604))
+- `mechanical/G-7751` 1.0.0 · added · First release. ([#604](https://github.com/CalcBasis/calcbasis/pull/604))
+- `mechanical/G-7752` 1.0.0 · added · First release. ([#604](https://github.com/CalcBasis/calcbasis/pull/604))
+- `mechanical/G-7753` 1.0.0 · added · First release. ([#604](https://github.com/CalcBasis/calcbasis/pull/604))
+- `mechanical/G-7754` 1.0.0 · added · First release. ([#604](https://github.com/CalcBasis/calcbasis/pull/604))
+- `mechanical/G-7755` 1.0.0 · added · First release. ([#604](https://github.com/CalcBasis/calcbasis/pull/604))
+- `mechanical/G-7756` 1.0.0 · added · First release. ([#604](https://github.com/CalcBasis/calcbasis/pull/604))
+- `mechanical/G-7757` 1.0.0 · added · First release. ([#604](https://github.com/CalcBasis/calcbasis/pull/604))
+- `mechanical/G-7758` 1.0.0 · added · First release. ([#604](https://github.com/CalcBasis/calcbasis/pull/604))
+- `mechanical/G-7759` 1.0.0 · added · First release. ([#604](https://github.com/CalcBasis/calcbasis/pull/604))
+- `mechanical/G-7760` 1.0.0 · added · First release. ([#604](https://github.com/CalcBasis/calcbasis/pull/604))
+- `mechanical/G-7761` 1.0.0 · added · First release. ([#604](https://github.com/CalcBasis/calcbasis/pull/604))
+- `mechanical/G-7762` 1.0.0 · added · First release. ([#604](https://github.com/CalcBasis/calcbasis/pull/604))
+- `mechanical/G-7763` 1.0.0 · added · First release. ([#604](https://github.com/CalcBasis/calcbasis/pull/604))
+- `mechanical/G-7764` 1.0.0 · added · First release. ([#604](https://github.com/CalcBasis/calcbasis/pull/604))
+- `mechanical/G-7765` 1.0.0 · added · First release. ([#604](https://github.com/CalcBasis/calcbasis/pull/604))
+- `mechanical/G-7766` 1.0.0 · added · First release. ([#604](https://github.com/CalcBasis/calcbasis/pull/604))
+- `mechanical/G-8301` 2.0.0 · change · Follows Appendix 3 and Table A-3.1 of ANSI/AISC 360-22. The threshold of stress category A in MPa is 170 instead of 165. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: Only the detail aisc_base_metal changes, when the threshold governs (more than about 1.7 million cycles): the allowable stress range is 170 MPa instead of 165 MPa. The other AISC details and EN 1993-1-9 are unchanged. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-8302` 1.1.0 · change · Follows Appendix 3.1 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-8405` 2.0.0 · change · Follows Table A-4.2.1 of ANSI/AISC 360-22. The choice aisc_360_16 is now aisc_360_22, and AISC steels above 450 MPa are refused, as Appendix 4.2.3b covers only up to 450 MPa. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: The factors are the same in both editions. Calls with aisc_360_16 must use aisc_360_22. With AISC and F_y above 450 MPa no result is returned. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-8412` 2.0.0 · change · Follows the simple method of Appendix 4.2.4d of ANSI/AISC 360-22. Steels above 450 MPa are refused, as Appendix 4.2.3b covers only up to 450 MPa. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: The equations and factors are the same (now numbered A-4-9 and A-4-13 to A-4-19), so results up to 450 MPa do not change. Above 450 MPa no result is returned. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-8501` 2.0.0 · change · The 2022 values are read in AISC 341-22. New for 2022: plates, A588, A709, A913 grade 70, A1011, A1043 and reinforcement. Reason: The text of the standard is now available. Effect on results: None for the grades that were there before. Plates and A588 now give a result for 2022.
+- `mechanical/G-8503` 2.0.0 · change · Updated to AISC 341-22 and 360-22. New: beam force with the exception for yielding, and connection strengths. Reason: The standard divides the nominal strength by 0.877. The old version used the rounded factor 1.14 from a design guide. Effect on results: The expected compression strength rises by up to 0.03 %. The warning for low slenderness is gone. ([#597](https://github.com/CalcBasis/calcbasis/pull/597))
+- `mechanical/G-8508` 2.0.0 · change · Default changed to AISC 341-22. New: moderately ductile beams, ASD and the brace moment at hinges. Reason: AISC 341-22 changed the largest spacing of braces from 0.095 to 0.086 r_y E/(R_y F_y). Effect on results: With the new default the largest spacing is 9.5 % smaller than by AISC 341-16. The old editions can still be chosen. ([#597](https://github.com/CalcBasis/calcbasis/pull/597))
+- `mechanical/G-9206` 1.1.0 · change · Follows sections D1, D2, E3, F2 and G2.1 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations are the same. The load combinations still follow ASCE 7-02.
+- `mechanical/G-9301` 1.1.0 · change · Follows section E3 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The column curve is the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/G-9610` 1.1.0 · change · Follows Appendix 5.4.2 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The rating rule is the same. The load test rules moved from Appendix 5.4.1 to 5.4.2. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
 - `mechanical/H-1008` 1.0.0 · added · First release.
 - `mechanical/H-1104` 1.0.0 · added · First release.
+- `mechanical/H-1201` 1.0.0 · added · First release.
+- `mechanical/H-1202` 1.0.0 · added · First release.
+- `mechanical/H-1205` 1.0.0 · added · First release.
+- `mechanical/H-1401` 1.0.0 · added · First release.
+- `mechanical/H-1402` 1.0.0 · added · First release.
+- `mechanical/H-1405` 1.0.0 · added · First release.
+- `mechanical/H-1406` 1.0.0 · added · First release.
 - `mechanical/H-2105` 1.0.0 · added · First release.
+- `mechanical/H-2106` 1.0.0 · added · First release.
 - `mechanical/H-2203` 1.0.0 · added · First release.
 - `mechanical/H-2204` 1.0.0 · added · First release.
 - `mechanical/H-2205` 1.0.0 · added · First release.
 - `mechanical/H-2206` 1.0.0 · added · First release.
 - `mechanical/H-2301` 1.0.0 · added · First release.
 - `mechanical/H-2303` 1.0.0 · added · First release.
+- `mechanical/H-2306` 1.0.0 · added · First release.
+- `mechanical/H-3102` 1.0.0 · added · First release.
+- `mechanical/H-3209` 1.0.0 · added · First release.
+- `mechanical/H-3301` 1.0.0 · added · First release.
+- `mechanical/H-3302` 1.0.0 · added · First release.
 - `mechanical/H-3401` 1.0.0 · added · First release.
 - `mechanical/H-4103` 1.0.0 · added · First release.
 - `mechanical/H-4105` 1.0.0 · added · First release.
@@ -55,10 +263,77 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/H-4202` 1.0.0 · added · First release.
 - `mechanical/H-4203` 1.0.0 · added · First release.
 - `mechanical/H-4302` 1.0.0 · added · First release.
+- `mechanical/H-5101` 1.0.0 · added · First release.
+- `mechanical/H-5102` 1.0.0 · added · First release.
+- `mechanical/H-5103` 1.0.0 · added · First release.
+- `mechanical/H-5105` 1.0.0 · added · First release.
+- `mechanical/H-5107` 1.0.0 · added · First release.
+- `mechanical/H-5109` 1.0.0 · added · First release.
+- `mechanical/H-5111` 1.0.0 · added · First release.
+- `mechanical/H-5113` 1.0.0 · added · First release.
+- `mechanical/H-5201` 1.0.0 · added · First release.
+- `mechanical/H-5202` 1.0.0 · added · First release.
+- `mechanical/H-5203` 1.0.0 · added · First release.
+- `mechanical/H-5205` 1.0.0 · added · First release.
+- `mechanical/H-5301` 1.0.0 · added · First release.
+- `mechanical/H-5302` 1.0.0 · added · First release.
+- `mechanical/H-6010` 1.0.0 · added · First release.
+- `mechanical/H-6106` 1.0.0 · added · First release.
+- `mechanical/H-6107` 1.0.0 · added · First release.
+- `mechanical/H-6203` 1.0.0 · added · First release.
+- `mechanical/H-6204` 1.0.0 · added · First release.
+- `mechanical/H-7007` 1.0.0 · added · First release.
+- `mechanical/H-7105` 1.0.0 · added · First release.
+- `mechanical/H-7201` 1.0.0 · added · First release.
+- `mechanical/H-7202` 1.0.0 · added · First release.
+- `mechanical/H-7203` 1.0.0 · added · First release.
+- `mechanical/H-7204` 1.0.0 · added · First release.
+- `mechanical/H-7408` 1.0.0 · added · First release.
+- `mechanical/H-8001` 1.0.0 · added · First release.
+- `mechanical/H-8002` 1.0.0 · added · First release.
+- `mechanical/H-8003` 1.0.0 · added · First release.
+- `mechanical/H-8004` 1.0.0 · added · First release.
+- `mechanical/H-8005` 1.0.0 · added · First release.
+- `mechanical/H-8007` 1.0.0 · added · First release.
+- `mechanical/H-8101` 1.0.0 · added · First release.
+- `mechanical/H-8102` 1.0.0 · added · First release.
+- `mechanical/H-8103` 1.0.0 · added · First release.
+- `mechanical/H-8104` 1.0.0 · added · First release.
+- `mechanical/H-8105` 1.0.0 · added · First release.
+- `mechanical/H-8106` 1.0.0 · added · First release.
+- `mechanical/H-8201` 1.0.0 · added · First release.
+- `mechanical/H-8202` 1.0.0 · added · First release.
+- `mechanical/H-8203` 1.0.0 · added · First release.
+- `mechanical/H-8204` 1.0.0 · added · First release.
+- `mechanical/H-9001` 1.0.0 · added · First release.
+- `mechanical/H-9003` 1.0.0 · added · First release.
+- `mechanical/H-9005` 1.0.0 · added · First release.
+- `mechanical/H-9006` 1.0.0 · added · First release.
+- `mechanical/H-9007` 1.0.0 · added · First release.
+- `mechanical/H-9008` 1.0.0 · added · First release.
+- `mechanical/H-9009` 1.0.0 · added · First release.
+- `mechanical/H-9010` 1.0.0 · added · First release.
+- `mechanical/H-9101` 1.0.0 · added · First release.
+- `mechanical/H-9102` 1.0.0 · added · First release.
+- `mechanical/H-9104` 1.0.0 · added · First release.
+- `mechanical/H-9105` 1.0.0 · added · First release.
+- `mechanical/H-9106` 1.0.0 · added · First release.
+- `mechanical/H-9107` 1.0.0 · added · First release.
+- `mechanical/H-9108` 1.0.0 · added · First release.
+- `mechanical/H-9201` 1.0.0 · added · First release.
+- `mechanical/H-9202` 1.0.0 · added · First release.
+- `mechanical/H-9203` 1.0.0 · added · First release.
+- `mechanical/H-9204` 1.0.0 · added · First release.
+- `mechanical/H-9301` 1.0.0 · added · First release.
+- `mechanical/H-9302` 1.0.0 · added · First release.
+- `mechanical/H-9303` 1.0.0 · added · First release.
+- `mechanical/H-9304` 1.0.0 · added · First release.
+- `mechanical/H-9305` 1.0.0 · added · First release.
 - `mechanical/K-1111` 1.0.0 · added · First release. ([#589](https://github.com/CalcBasis/calcbasis/pull/589))
 - `mechanical/K-2214` 1.0.0 · added · First release.
 - `mechanical/K-2314` 1.0.0 · added · First release.
 - `mechanical/K-2503` 1.0.0 · added · First release. ([#589](https://github.com/CalcBasis/calcbasis/pull/589))
+- `mechanical/K-3010` 1.0.0 · added · First release.
 - `mechanical/K-3012` 1.0.0 · added · First release.
 - `mechanical/K-3015` 1.0.0 · added · First release.
 - `mechanical/K-3110` 1.0.0 · added · First release. ([#589](https://github.com/CalcBasis/calcbasis/pull/589))
@@ -73,7 +348,9 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/K-4010` 1.0.0 · added · First release.
 - `mechanical/K-4012` 1.0.0 · added · First release. ([#589](https://github.com/CalcBasis/calcbasis/pull/589))
 - `mechanical/K-4013` 1.0.0 · added · First release.
+- `mechanical/K-4014` 1.0.0 · added · First release.
 - `mechanical/K-4110` 1.0.0 · added · First release.
+- `mechanical/K-4111` 1.0.0 · added · First release.
 - `mechanical/K-4205` 1.0.0 · added · First release. ([#594](https://github.com/CalcBasis/calcbasis/pull/594))
 - `mechanical/K-4209` 1.0.0 · added · First release. ([#589](https://github.com/CalcBasis/calcbasis/pull/589))
 - `mechanical/K-5002` 1.0.0 · added · First release.
@@ -84,9 +361,13 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/K-5211` 1.0.0 · added · First release.
 - `mechanical/K-6002` 1.0.0 · added · First release.
 - `mechanical/K-6005` 1.0.0 · added · First release.
+- `mechanical/K-6006` 1.0.0 · added · First release.
 - `mechanical/K-6009` 1.0.0 · added · First release. ([#589](https://github.com/CalcBasis/calcbasis/pull/589))
+- `mechanical/K-6101` 1.0.0 · added · First release.
 - `mechanical/K-6105` 1.0.0 · added · First release.
+- `mechanical/K-6107` 1.0.0 · added · First release.
 - `mechanical/K-6110` 1.0.0 · added · First release. ([#594](https://github.com/CalcBasis/calcbasis/pull/594))
+- `mechanical/K-6113` 1.0.0 · added · First release.
 - `mechanical/K-6302` 1.0.0 · added · First release.
 - `mechanical/K-6308` 1.0.0 · added · First release.
 - `mechanical/K-6311` 1.0.0 · added · First release. ([#594](https://github.com/CalcBasis/calcbasis/pull/594))
@@ -94,21 +375,32 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/K-6315` 1.0.0 · added · First release. ([#594](https://github.com/CalcBasis/calcbasis/pull/594))
 - `mechanical/K-6316` 1.0.0 · added · First release. ([#594](https://github.com/CalcBasis/calcbasis/pull/594))
 - `mechanical/K-6317` 1.0.0 · added · First release. ([#589](https://github.com/CalcBasis/calcbasis/pull/589))
+- `mechanical/K-7106` 1.0.1 · change · A level rope fixed at rail height is refused. Reason: With rope_angle and rope_height both zero the rope has no lever arm against tipping and the call divided by zero (internal error). Effect on results: No result changes. Such inputs returned an internal error and now return out_of_scope. Reported by Found in our own review. ([#603](https://github.com/CalcBasis/calcbasis/pull/603))
+- `mechanical/K-8007` 1.0.0 · added · First release.
 - `mechanical/K-8104` 1.0.0 · added · First release. ([#589](https://github.com/CalcBasis/calcbasis/pull/589))
 - `mechanical/K-8109` 1.0.0 · added · First release. ([#589](https://github.com/CalcBasis/calcbasis/pull/589))
 - `mechanical/K-8207` 1.0.0 · added · First release.
 - `mechanical/K-8208` 1.0.0 · added · First release. ([#594](https://github.com/CalcBasis/calcbasis/pull/594))
 - `mechanical/K-8211` 1.0.0 · added · First release.
+- `mechanical/K-8212` 1.0.0 · added · First release.
+- `mechanical/M-3306` 1.0.1 · change · Inputs whose heat balance has no solution with a real oil are refused with a message. Reason: When the working point needed a viscosity outside 0.5 to 100000 mm²/s (for example at an extreme speed), or when a viscosity of 0.3 mm²/s or less was given, the call ended in an internal error. Effect on results: No result changes. Such inputs returned an internal error and now return out_of_scope. Reported by Found in our own review. ([#603](https://github.com/CalcBasis/calcbasis/pull/603))
+- `mechanical/M-6111` 1.0.1 · change · A call without ribs gives the missing_input message. Reason: ribs is needed in every call but was not checked, so leaving it out ended in an internal error. Effect on results: No result changes. Calls without ribs returned an internal error and now return missing_input. Reported by Found in our own review.
+- `mechanical/P-342` 1.0.1 · change · A system curve that a single pump cannot overcome no longer fails. Reason: When the static head equals the shut-off head of one pump its flow is zero, and the flow gain divided by zero (internal error). Effect on results: No result changes. Such inputs returned an internal error and now return the results without flow_gain. Reported by Found in our own review. ([#603](https://github.com/CalcBasis/calcbasis/pull/603))
+- `mechanical/Q-1002` 1.0.0 · added · First release.
 - `mechanical/Q-1008` 1.0.0 · added · First release.
 - `mechanical/Q-1103` 1.0.0 · added · First release. ([#590](https://github.com/CalcBasis/calcbasis/pull/590))
 - `mechanical/Q-2001` 1.0.0 · added · First release.
+- `mechanical/Q-2104` 1.0.0 · added · First release.
 - `mechanical/Q-2107` 1.0.0 · added · First release. ([#590](https://github.com/CalcBasis/calcbasis/pull/590))
 - `mechanical/Q-2108` 1.0.0 · added · First release.
 - `mechanical/Q-2109` 1.0.0 · added · First release.
 - `mechanical/Q-2205` 1.0.0 · added · First release. ([#595](https://github.com/CalcBasis/calcbasis/pull/595))
 - `mechanical/Q-2206` 1.0.0 · added · First release. ([#595](https://github.com/CalcBasis/calcbasis/pull/595))
+- `mechanical/Q-2304` 1.0.0 · added · First release.
 - `mechanical/Q-3001` 1.0.0 · added · First release.
 - `mechanical/Q-3003` 1.0.0 · added · First release.
+- `mechanical/Q-3004` 1.0.0 · added · First release.
+- `mechanical/Q-3006` 1.0.0 · added · First release.
 - `mechanical/Q-3008` 1.0.0 · added · First release.
 - `mechanical/Q-3103` 1.0.0 · added · First release. ([#590](https://github.com/CalcBasis/calcbasis/pull/590))
 - `mechanical/Q-3104` 1.0.0 · added · First release. ([#595](https://github.com/CalcBasis/calcbasis/pull/595))
@@ -116,6 +408,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/Q-3106` 1.0.0 · added · First release. ([#595](https://github.com/CalcBasis/calcbasis/pull/595))
 - `mechanical/Q-3203` 1.0.0 · added · First release. ([#595](https://github.com/CalcBasis/calcbasis/pull/595))
 - `mechanical/Q-3207` 1.0.0 · added · First release.
+- `mechanical/Q-3208` 1.0.0 · added · First release.
 - `mechanical/Q-3302` 1.0.0 · added · First release. ([#590](https://github.com/CalcBasis/calcbasis/pull/590))
 - `mechanical/Q-3304` 1.0.0 · added · First release. ([#595](https://github.com/CalcBasis/calcbasis/pull/595))
 - `mechanical/Q-3306` 1.0.0 · added · First release. ([#595](https://github.com/CalcBasis/calcbasis/pull/595))
@@ -144,7 +437,9 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/Q-6203` 1.0.0 · added · First release. ([#595](https://github.com/CalcBasis/calcbasis/pull/595))
 - `mechanical/Q-6205` 1.0.0 · added · First release. ([#590](https://github.com/CalcBasis/calcbasis/pull/590))
 - `mechanical/Q-6302` 1.0.0 · added · First release. ([#590](https://github.com/CalcBasis/calcbasis/pull/590))
+- `mechanical/Q-6303` 1.0.0 · added · First release.
 - `mechanical/Q-7004` 1.0.0 · added · First release. ([#595](https://github.com/CalcBasis/calcbasis/pull/595))
+- `mechanical/Q-7009` 1.0.1 · change · A heat_capacity_ratio practically equal to 1 is refused. Reason: With a ratio within 1e-6 of 1 the stage pressure ratios overflowed and the call ended in an internal error. Effect on results: No result changes. Such inputs returned an internal error and now return out_of_scope. Reported by Found in our own review. ([#603](https://github.com/CalcBasis/calcbasis/pull/603))
 - `mechanical/Q-7101` 1.0.0 · added · First release. ([#595](https://github.com/CalcBasis/calcbasis/pull/595))
 - `mechanical/Q-7106` 1.0.0 · added · First release. ([#595](https://github.com/CalcBasis/calcbasis/pull/595))
 - `mechanical/Q-7107` 1.0.0 · added · First release. ([#595](https://github.com/CalcBasis/calcbasis/pull/595))
@@ -156,6 +451,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/Q-7301` 1.0.0 · added · First release. ([#595](https://github.com/CalcBasis/calcbasis/pull/595))
 - `mechanical/Q-7303` 1.0.0 · added · First release. ([#595](https://github.com/CalcBasis/calcbasis/pull/595))
 - `mechanical/Q-7304` 1.0.0 · added · First release. ([#595](https://github.com/CalcBasis/calcbasis/pull/595))
+- `mechanical/Q-7307` 1.0.0 · added · First release.
 - `mechanical/Q-8005` 1.0.0 · added · First release. ([#595](https://github.com/CalcBasis/calcbasis/pull/595))
 - `mechanical/Q-8008` 1.0.0 · added · First release. ([#595](https://github.com/CalcBasis/calcbasis/pull/595))
 - `mechanical/Q-8012` 1.0.0 · added · First release. ([#590](https://github.com/CalcBasis/calcbasis/pull/590))
@@ -163,6 +459,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/Q-8105` 1.0.0 · added · First release. ([#595](https://github.com/CalcBasis/calcbasis/pull/595))
 - `mechanical/Q-8106` 1.0.0 · added · First release. ([#590](https://github.com/CalcBasis/calcbasis/pull/590))
 - `mechanical/Q-8304` 1.0.0 · added · First release.
+- `mechanical/Q-8401` 1.0.0 · added · First release.
 - `mechanical/Q-8404` 1.0.0 · added · First release. ([#595](https://github.com/CalcBasis/calcbasis/pull/595))
 - `mechanical/Q-9002` 1.0.0 · added · First release.
 - `mechanical/Q-9005` 1.0.0 · added · First release. ([#590](https://github.com/CalcBasis/calcbasis/pull/590))
@@ -174,9 +471,13 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/Q-9202` 1.0.0 · added · First release. ([#590](https://github.com/CalcBasis/calcbasis/pull/590))
 - `mechanical/Q-9203` 1.0.0 · added · First release. ([#590](https://github.com/CalcBasis/calcbasis/pull/590))
 - `mechanical/Q-9205` 1.0.0 · added · First release. ([#590](https://github.com/CalcBasis/calcbasis/pull/590))
+- `mechanical/Q-9206` 1.0.0 · added · First release.
+- `mechanical/Q-9207` 1.0.0 · added · First release.
 - `mechanical/Q-9304` 1.0.0 · added · First release. ([#590](https://github.com/CalcBasis/calcbasis/pull/590))
 - `mechanical/R-1414` 1.0.0 · added · First release.
+- `mechanical/R-2101` 1.0.1 · change · A shear force of zero no longer fails. Reason: With shear = 0 the search for the least width divided by zero (internal error). Effect on results: No result changes. shear = 0 returned an internal error and now returns a utilization and a least width of zero. Reported by Found in our own review. ([#603](https://github.com/CalcBasis/calcbasis/pull/603))
 - `mechanical/R-2404` 1.0.0 · added · First release.
+- `mechanical/R-2904` 1.0.1 · change · A holding_weight of zero is refused. Reason: Zero was accepted and the tipping utilization divided by zero (internal error). Effect on results: No result changes. Zero returned an internal error and is now refused with a message. Reported by Found in our own review. ([#603](https://github.com/CalcBasis/calcbasis/pull/603))
 - `mechanical/R-2908` 1.0.0 · added · First release.
 - `mechanical/R-2909` 1.0.0 · added · First release.
 - `mechanical/R-2910` 1.0.0 · added · First release.
@@ -187,16 +488,31 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/R-3312` 1.0.0 · added · First release.
 - `mechanical/R-4310` 1.0.0 · added · First release.
 - `mechanical/R-4510` 1.0.0 · added · First release.
+- `mechanical/R-5009` 1.0.1 · change · Bars too thin for the wall are refused. Reason: When the bars would need a spacing below 10 mm, the spacing was rounded down to zero and the call divided by zero (internal error). Effect on results: No result changes. Such inputs returned an internal error and now return out_of_scope. Reported by Found in our own review. ([#603](https://github.com/CalcBasis/calcbasis/pull/603))
 - `mechanical/R-5109` 1.0.0 · added · First release.
 - `mechanical/R-6304` 1.0.0 · added · First release.
+- `mechanical/R-7008` 1.0.1 · change · turn_per_length may be left out for a post-tensioned tendon; it then counts as zero (straight tendon). Reason: The input is optional, but leaving it out ended in an internal error. Effect on results: No result changes. Calls without turn_per_length returned an internal error and now return results for a straight tendon. Reported by Found in our own review. ([#603](https://github.com/CalcBasis/calcbasis/pull/603))
+- `mechanical/R-7204` 1.0.1 · change · bar_count without bar_diameter gives the missing_input message. Reason: The check for the missing diameter came after its first use, so the call ended in an internal error. Effect on results: No result changes. Such calls returned an internal error and now return missing_input. Reported by Found in our own review. ([#603](https://github.com/CalcBasis/calcbasis/pull/603))
 - `mechanical/R-7209` 1.0.0 · added · First release.
+- `mechanical/R-8407` 1.0.1 · change · Bars at a temperature where steel has no strength left are refused. Reason: At 1200 °C or more the strength factor of the bars is zero and the utilization divided by zero (internal error). Effect on results: No result changes. Such inputs returned an internal error and now return out_of_scope. Reported by Found in our own review. ([#603](https://github.com/CalcBasis/calcbasis/pull/603))
 - `mechanical/R-8408` 1.0.0 · added · First release.
+- `mechanical/R-8409` 1.0.1 · change · Bars at a temperature where steel has no strength left are refused. Reason: At 1200 °C or more the strength of the bars is zero and the utilization divided by zero (internal error). Effect on results: No result changes. Such inputs returned an internal error and now return out_of_scope. Reported by Found in our own review. ([#603](https://github.com/CalcBasis/calcbasis/pull/603))
+- `mechanical/R-8410` 1.0.1 · change · A section with no shear strength left is refused. Reason: With links at 1200 °C or more the shear strength is zero and the utilization divided by zero (internal error). Effect on results: No result changes. Such inputs returned an internal error and now return out_of_scope. Reported by Found in our own review. ([#603](https://github.com/CalcBasis/calcbasis/pull/603))
 - `mechanical/R-8411` 1.0.0 · added · First release.
 - `mechanical/R-8611` 1.0.0 · added · First release.
 - `mechanical/R-9108` 1.0.0 · added · First release.
 - `mechanical/R-9109` 1.0.0 · added · First release.
+- `mechanical/R-9306` 1.0.1 · correction · The first moment of area, and with it tension, bars, shear_flow and shear_stress, is now correct when the centre of the section lies in the edge beams. Reason: When deep or wide edge beams pull the centre of the section below the springing line (centre_height below zero), the first moment of the part above the centre line was integrated over an arc longer than the shell and left out the top of the edge beams. Effect on results: Only for centre_height < 0: tension, bars, shear_flow and shear_stress were too low, by about 1 % for edge beams of 2.0 m x 0.4 m on a shell 9 m wide with a rise of 2 m, and by more for deeper beams. Stresses, sag and utilization were correct. A depth so large that the old formula left the range of the arc cosine ended in an internal error. Erratum E-0022. Reported by Found in our own review. ([#603](https://github.com/CalcBasis/calcbasis/pull/603))
 - `mechanical/R-9509` 1.0.0 · added · First release.
 - `mechanical/R-9604` 1.0.0 · added · First release.
+- `mechanical/S-4001` 1.0.1 · change · A downcomer_share of 1 is refused. Reason: A share of exactly 1 was accepted and ended in a division by zero (internal error). Effect on results: No result changes. A share of 1 returned an internal error and is now refused. Reported by Found in our own review. ([#603](https://github.com/CalcBasis/calcbasis/pull/603))
+- `mechanical/T-4102` 1.1.0 · change · Follows section F2 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/T-4103` 1.1.0 · change · Follows section F2 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/T-4104` 1.1.0 · change · Follows section E3 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The column curve is the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/T-4207` 1.1.0 · change · Follows section E3 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The column curve is the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/T-5105` 1.1.0 · change · Follows section J2.4 and Table J2.5 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The new factor k_ds is 1.0 here, so the weld strength stays 0.60·F_EXX. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
+- `mechanical/V-6603` 1.0.1 · change · A mass of zero is refused. Reason: Zero was accepted and ended in a division by zero (internal error). Effect on results: No result changes. Zero returned an internal error and is now refused. Reported by Found in our own review. ([#603](https://github.com/CalcBasis/calcbasis/pull/603))
+- `mechanical/W-101` 1.1.1 · change · A bevel angle of 90° or more is refused for bevel, K, U and J preparations. Reason: groove_angle is allowed up to 120° because for V preparations it is the included angle. For the other preparations it is the angle of one face, and values from 90° to 120° went into the tangent and gave negative or absurd groove areas. Effect on results: For single_bevel, double_bevel, single_u and single_j with groove_angle of 90° or more, the calculation returned a negative or absurd area and now returns out_of_scope. No other result changes. Reported by Found in our own review. ([#603](https://github.com/CalcBasis/calcbasis/pull/603))
 
 ## 2026-12-24
 

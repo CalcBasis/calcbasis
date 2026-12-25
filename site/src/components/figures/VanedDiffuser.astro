@@ -1,0 +1,18 @@
+---
+/** Upper half of an impeller with the vanes of a diffuser around it. Slots: D2 (impeller), D3 (leading edges), c2 (velocity). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 318" role="img" aria-label="The liquid leaves the impeller at a flat angle and is slowed in the widening channels between the vanes.">
+  <Defs />
+  <path d="M14 250 A196 196 0 0 1 406 250 Z" fill="#e4eff5" /><path d="M14 250 A196 196 0 0 1 406 250" fill="none" stroke="#9fb0b8" stroke-width="1" />
+  <path d="M104 250 A106 106 0 0 1 316 250 Z" fill="#cfe3ee" stroke="#14232b" stroke-width="2" /><path d="M88 250 A122 122 0 0 1 332 250" fill="none" stroke="#60727b" stroke-width="1" stroke-dasharray="5 4" />
+  <g fill="#dfe7ea" stroke="#14232b" stroke-width="2"><path d="M88.1 245.7 Q92.2 182.0 96.0 93.1 L82.7 103.6 Q78.8 186.0 88.1 245.7 Z" /><path d="M108.9 181.8 Q146.2 129.9 196.5 56.5 L179.7 58.4 Q132.6 126.2 108.9 181.8 Z" /><path d="M160.4 138.5 Q219.5 114.3 301.1 78.7 L285.8 71.4 Q210.0 104.0 160.4 138.5 Z" /><path d="M227.0 129.2 Q289.9 140.0 378.0 153.0 L368.9 138.7 Q287.4 126.2 227.0 129.2 Z" /><path d="M281.7 151.3 Q332.2 190.4 403.9 243.2 L402.6 226.4 Q336.4 177.0 281.7 151.3 Z" /></g>
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="212" y1="144" x2="262" y2="136" marker-end="url(#ah)" /></g>
+  <path d="M14 250 H406" stroke="#60727b" stroke-width="1" stroke-dasharray="10 4 2 4" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="105" y1="268" x2="315" y2="268" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="89" y1="292" x2="331" y2="292" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M104 250 V274 M316 250 V274 M88 250 V298 M332 250 V298" /></g>
+  <g class="sym"><Sym s={l.D2} x={210} y={263} anchor="middle" /><Sym s={l.D3} x={210} y={310} anchor="middle" /><Sym s={l.c2} x={222} y={164} /></g>
+  <g class="note"><text x="210" y="220" text-anchor="middle">impeller</text></g>
+</svg>

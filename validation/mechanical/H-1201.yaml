@@ -1,0 +1,207 @@
+calculation: mechanical/H-1201
+cases:
+- id: H-1201-V1
+  title: Example 5.11 of the textbook
+  kind: published
+  source: 'A Heat Transfer Textbook, example 5.11: 14 W, sphere of 6 cm with its centre 30 cm deep, 35 °C and 21 °C; the
+    equation of the book gives 14/14·0.95/(4·π·0.03) = 2.52 W/(m·K), where the book prints 2.55.'
+  inputs:
+    body: sphere_below_surface
+    diameter: 60 mm
+    depth: 300 mm
+    body_temperature: 35 degC
+    other_temperature: 21 degC
+    conductivity: 2.52 W/(m*K)
+  expect:
+    no_warnings: true
+    results:
+      heat_flow:
+        value: 14.0
+        unit: W
+        rel_tol: 0.002
+- id: H-1201-V2
+  title: Sphere 1 m wide, 0.8 m deep
+  kind: cross_check
+  source: Repeated reflection in plane and sphere, summed term by term.
+  inputs:
+    diameter: 1 m
+    body_temperature: 60 degC
+    other_temperature: 10 degC
+    conductivity: 1.5 W/(m*K)
+    body: sphere_below_surface
+    depth: 800 mm
+  expect:
+    no_warnings: true
+    results:
+      shape_factor:
+        value: 9.29381436
+        unit: m
+        rel_tol: 1.0e-06
+      heat_flow:
+        value: 697.036077
+        unit: W
+        rel_tol: 1.0e-06
+      resistance:
+        value: 0.0717322986
+        unit: K/W
+        rel_tol: 1.0e-06
+      flux:
+        value: 221.873474
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: H-1201-V3
+  title: The same below an insulated surface
+  kind: cross_check
+  source: The same reflection with the other sign.
+  inputs:
+    diameter: 1 m
+    body_temperature: 60 degC
+    other_temperature: 10 degC
+    conductivity: 1.5 W/(m*K)
+    body: sphere_below_insulation
+    depth: 800 mm
+  expect:
+    no_warnings: true
+    results:
+      shape_factor:
+        value: 4.82329719
+        unit: m
+        rel_tol: 1.0e-06
+      heat_flow:
+        value: 361.747289
+        unit: W
+        rel_tol: 1.0e-06
+- id: H-1201-V4
+  title: Long ellipsoid 1 m by 3 m
+  kind: cross_check
+  source: Integral for the potential of an ellipsoid and its surface by Simpson's rule.
+  inputs:
+    diameter: 1 m
+    body_temperature: 60 degC
+    other_temperature: 10 degC
+    conductivity: 1.5 W/(m*K)
+    body: ellipsoid
+    length: 3 m
+  expect:
+    no_warnings: true
+    results:
+      shape_factor:
+        value: 10.0817247
+        unit: m
+        rel_tol: 1.0e-05
+      flux:
+        value: 97.9007069
+        unit: W/m**2
+        rel_tol: 1.0e-05
+- id: H-1201-V5
+  title: Flat ellipsoid 1 m by 0.2 m
+  kind: cross_check
+  source: The same integrals.
+  inputs:
+    diameter: 1 m
+    body_temperature: 60 degC
+    other_temperature: 10 degC
+    conductivity: 1.5 W/(m*K)
+    body: ellipsoid
+    length: 200 mm
+  expect:
+    no_warnings: true
+    results:
+      shape_factor:
+        value: 4.49544803
+        unit: m
+        rel_tol: 1.0e-05
+      flux:
+        value: 196.273009
+        unit: W/m**2
+        rel_tol: 1.0e-05
+- id: H-1201-V6
+  title: Buried cylinder of 30 m
+  kind: hand_calculation
+  source: 2·π·30/arcosh 2.4.
+  inputs:
+    diameter: 1 m
+    body_temperature: 60 degC
+    other_temperature: 10 degC
+    conductivity: 1.5 W/(m*K)
+    body: cylinder_below_surface
+    depth: 1200 mm
+    length: 30 m
+  expect:
+    no_warnings: true
+    results:
+      shape_factor:
+        value: 123.840821
+        unit: m
+        rel_tol: 1.0e-06
+      heat_flow:
+        value: 9288.06161
+        unit: W
+        rel_tol: 1.0e-06
+- id: H-1201-B1
+  title: Disc on the ground
+  kind: boundary
+  source: S = 2·D, one face.
+  inputs:
+    diameter: 1 m
+    body_temperature: 60 degC
+    other_temperature: 10 degC
+    conductivity: 1.5 W/(m*K)
+    body: disc_on_surface
+  expect:
+    results:
+      shape_factor:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+      heat_flow:
+        value: 150.0
+        unit: W
+        rel_tol: 1.0e-06
+      flux:
+        value: 190.985932
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: H-1201-B2
+  title: Sphere far from everything
+  kind: boundary
+  source: S = 2·π·D.
+  inputs:
+    diameter: 1 m
+    body_temperature: 60 degC
+    other_temperature: 10 degC
+    conductivity: 1.5 W/(m*K)
+    body: sphere
+  expect:
+    results:
+      shape_factor:
+        value: 6.28318531
+        unit: m
+        rel_tol: 1.0e-06
+      flux:
+        value: 150.0
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: H-1201-R1
+  title: Sphere that reaches the surface
+  kind: reject
+  source: Centre at half the diameter.
+  inputs:
+    diameter: 1 m
+    body_temperature: 60 degC
+    other_temperature: 10 degC
+    conductivity: 1.5 W/(m*K)
+    body: sphere_below_surface
+    depth: 500 mm
+  expect_error: out_of_scope
+- id: H-1201-R2
+  title: Depth left out
+  kind: reject
+  source: A buried sphere needs it.
+  inputs:
+    diameter: 1 m
+    body_temperature: 60 degC
+    other_temperature: 10 degC
+    conductivity: 1.5 W/(m*K)
+    body: sphere_below_surface
+  expect_error: missing_input

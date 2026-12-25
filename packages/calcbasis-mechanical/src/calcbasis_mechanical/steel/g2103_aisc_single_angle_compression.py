@@ -10,16 +10,17 @@ CALC_ID = "mechanical/G-2103"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC_E5 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, chapter E, section E5 (single-angle "
-    "compression members)",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter E, section E5 "
+    "(single-angle compression members)",
     publisher="AISC",
     license_status="method_cited",
-    note="Effective slenderness L_c/r of single angles loaded through one leg. Planar trusses: 72 + 0.75·L/r_a "
-    "for L/r_a ≤ 80, otherwise 32 + 1.25·L/r_a. Box and space trusses: 60 + 0.8·L/r_a for L/r_a ≤ 75, otherwise "
-    "45 + L/r_a. Unequal-leg angles connected through the shorter leg add 4·[(b_l/b_s)² − 1] or 6·[(b_l/b_s)² − 1] "
-    "and are not taken below 0.95·L/r_z or 0.82·L/r_z. Method cited; text not reproduced. "
-    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
-    "edition was not read.",
+    note="Effective slenderness L_c/r of single angles loaded through one leg. Planar trusses: 72 + "
+    "0.75·L/r_a for L/r_a ≤ 80, otherwise 32 + 1.25·L/r_a. Box and space trusses: 60 + 0.8·L/r_a for "
+    "L/r_a ≤ 75, otherwise 45 + L/r_a. Unequal-leg angles connected through the shorter leg add "
+    "4·[(b_l/b_s)² − 1] or 6·[(b_l/b_s)² − 1] and are not taken below 0.95·L/r_z or 0.82·L/r_z. Method "
+    "cited; text not reproduced. The 2022 edition writes the nominal stress as F_n; F_cr is kept here. "
+    "Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on "
+    "2026-12-25.",
 )
 
 
@@ -69,7 +70,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Single-angle compression members (AISC 360 E5)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Compressive strength of a single angle loaded through one leg, as a web member of a truss, by the "
             "effective slenderness method of AISC 360 section E5. The eccentricity of the connection is covered "

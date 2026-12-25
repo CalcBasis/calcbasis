@@ -44,6 +44,11 @@ def _formula(v, ctx):
                 hint="Give the included angle for V preparations, the bevel angle of one face otherwise.",
                 details={"missing": ["groove_angle"]},
             )
+        if prep not in ("single_v", "double_v") and angle >= 90.0:
+            raise _reject(
+                "a bevel angle of 90° or more is not a groove",
+                "For this preparation groove_angle is the angle of one face from the plate normal, usually 10° to 50°.",
+            )
     if prep in ("single_u", "single_j"):
         if radius is None:
             raise CalcError(
@@ -117,7 +122,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Groove weld cross-section from the joint preparation (V, X, bevel, K, U, J)",
-        version="1.1.0",
+        version="1.1.1",
         summary=(
             "Cross-section area of a full-penetration groove weld between two plates of equal thickness, from "
             "the joint preparation: square, single-V, double-V (X), single-bevel, double-bevel (K), single-U and "

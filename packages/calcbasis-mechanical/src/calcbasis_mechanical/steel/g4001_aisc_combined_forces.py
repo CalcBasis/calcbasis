@@ -7,14 +7,13 @@ from calcbasis import CalcError, Calculation, Output, Param, Source, register
 CALC_ID = "mechanical/G-4001"
 
 AISC_H1 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, chapter H, sections H1.1 and H1.2 "
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter H, sections H1.1 and H1.2 "
     "(doubly and singly symmetric members subject to flexure and axial force)",
     publisher="AISC",
     license_status="method_cited",
-    note="Equation H1-1a for P_r/P_c ≥ 0.2 and H1-1b for P_r/P_c < 0.2, with required and available strengths "
-    "on the same basis (LRFD or ASD). Method cited; text not reproduced. "
-    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
-    "edition was not read.",
+    note="Equation H1-1a for P_r/P_c ≥ 0.2 and H1-1b for P_r/P_c < 0.2, with required and available "
+    "strengths on the same basis (LRFD or ASD). Method cited; text not reproduced. Checked against the "
+    "text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.",
 )
 
 
@@ -47,7 +46,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Combined axial force and flexure, equations H1-1a and H1-1b (AISC 360)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Interaction check of a doubly or singly symmetric steel member under axial force and bending by "
             "AISC 360 section H1.1: P_r/P_c + (8/9)·(M_rx/M_cx + M_ry/M_cy) ≤ 1.0 when P_r/P_c ≥ 0.2, and "

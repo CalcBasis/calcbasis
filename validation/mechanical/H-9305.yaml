@@ -1,0 +1,110 @@
+calculation: mechanical/H-9305
+cases:
+- id: H-9305-V1
+  title: Welded thermocouple on stainless steel
+  kind: cross_check
+  source: The spot from the integral of Bessel functions for a disc with an even flux, the leads as endless fins.
+  inputs:
+    reading: indicated
+    temperature: 200 degC
+    air_temperature: 20 degC
+    body_conductivity: 16.3 W/(m*K)
+    contact_diameter: 1 mm
+    leads: &id002
+    - diameter: 0.5 mm
+      conductivity: 17 W/(m*K)
+    - diameter: 0.5 mm
+      conductivity: 30 W/(m*K)
+    lead_coefficient: 30 W/(m**2*K)
+  expect:
+    no_warnings: true
+    results:
+      surface_temperature:
+        value: 205.510685
+        unit: degC
+        rel_tol: 1.0e-05
+      spot_resistance:
+        value: 33.1521247
+        unit: K/W
+        rel_tol: 0.0001
+      lead_conductance:
+        value: 0.000923467736
+        unit: W/K
+        rel_tol: 1.0e-06
+      error:
+        value: -5.51068516
+        unit: K
+        rel_tol: 0.0001
+      lead_flow:
+        value: 0.166224193
+        unit: W
+        rel_tol: 1.0e-06
+- id: H-9305-V2
+  title: Thin wires of 30 mm pressed on aluminium
+  kind: hand_calculation
+  source: 'The contact leads: 64 K/W against 1.4 K/W of the body.'
+  inputs:
+    reading: surface
+    temperature: 80 degC
+    air_temperature: 25 degC
+    body_conductivity: 200 W/(m*K)
+    contact_diameter: 2 mm
+    contact_resistance: 2e-4 m**2*K/W
+    leads:
+    - &id001
+      diameter: 0.2 mm
+      conductivity: 17 W/(m*K)
+    - *id001
+    lead_coefficient: 40 W/(m**2*K)
+    lead_length: 30 mm
+  expect:
+    no_warnings: true
+    results:
+      joint_resistance:
+        value: 63.6619772
+        unit: K/W
+        rel_tol: 1.0e-06
+      error:
+        value: -0.816236982
+        unit: K
+        rel_tol: 1.0e-06
+      error_ratio:
+        value: 0.0148406724
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-9305-B1
+  title: Air as warm as the surface
+  kind: boundary
+  source: No heat flows, no error.
+  inputs:
+    reading: indicated
+    temperature: 200 degC
+    air_temperature: 200 degC
+    body_conductivity: 16.3 W/(m*K)
+    contact_diameter: 1 mm
+    leads: *id002
+    lead_coefficient: 30 W/(m**2*K)
+  expect:
+    results:
+      error:
+        value: 0.0
+        unit: K
+        abs_tol: 1.0e-09
+      lead_flow:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+- id: H-9305-R1
+  title: Sensor cut off from the surface
+  kind: reject
+  source: 'A contact of 1 m²·K/W: the sensor shows the air.'
+  inputs:
+    reading: indicated
+    temperature: 200 degC
+    air_temperature: 20 degC
+    body_conductivity: 16.3 W/(m*K)
+    contact_diameter: 1 mm
+    leads: *id002
+    lead_coefficient: 30 W/(m**2*K)
+    contact_resistance: 1 m**2*K/W
+  expect_error: out_of_scope

@@ -1,0 +1,246 @@
+calculation: mechanical/G-7756
+cases:
+- id: G-7756-V1
+  title: Fixed base of a special moment frame
+  kind: hand_calculation
+  source: V = 2·1.1·345·3000/4000 = 569.25 kN; M = 1.1·1.1·345·3 = 1252.35 kN·m.
+  inputs:
+    column: general
+    base: fixed
+    ductile_base: 'no'
+    ry: 1.1
+    design_method: LRFD
+    plastic_modulus: 3000.0 cm^3
+    yield_strength: 345.0 MPa
+    story_height: 4.0 m
+    brace_shear: 0.0 kN
+    brace_moment: 0.0 kN*m
+  expect:
+    no_warnings: true
+    results:
+      base_shear:
+        value: 569.25
+        unit: kN
+        rel_tol: 1.0e-05
+      base_moment:
+        value: 1252.35
+        unit: kN*m
+        rel_tol: 1.0e-05
+      column_shear:
+        value: 569.25
+        unit: kN
+        rel_tol: 1.0e-05
+      least_shear:
+        value: 181.125
+        unit: kN
+        rel_tol: 1.0e-05
+      hinge_shear:
+        value: 569.25
+        unit: kN
+        rel_tol: 1.0e-05
+      hinge_moment:
+        value: 1252.35
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7756-V2
+  title: Fixed base with a brace, smaller moment allowed
+  kind: hand_calculation
+  source: 350 + 500 kN; 900 + 50 kN·m.
+  inputs:
+    column: general
+    base: fixed
+    ductile_base: 'yes'
+    ry: 1.1
+    design_method: LRFD
+    plastic_modulus: 3000.0 cm^3
+    yield_strength: 345.0 MPa
+    story_height: 4.0 m
+    overstrength_shear: 350.0 kN
+    brace_shear: 500.0 kN
+    overstrength_moment: 900.0 kN*m
+    brace_moment: 50.0 kN*m
+  expect:
+    no_warnings: true
+    results:
+      base_shear:
+        value: 850.0
+        unit: kN
+        rel_tol: 1.0e-05
+      base_moment:
+        value: 950.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      column_shear:
+        value: 350.0
+        unit: kN
+        rel_tol: 1.0e-05
+      least_shear:
+        value: 181.125
+        unit: kN
+        rel_tol: 1.0e-05
+      hinge_shear:
+        value: 569.25
+        unit: kN
+        rel_tol: 1.0e-05
+      hinge_moment:
+        value: 1252.35
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7756-V3
+  title: Gravity column, the least shear governs
+  kind: hand_calculation
+  source: 0.7·345·3000/4000 = 181.1 kN.
+  inputs:
+    column: general
+    base: pinned
+    ductile_base: 'no'
+    ry: 1.1
+    design_method: LRFD
+    plastic_modulus: 3000.0 cm^3
+    yield_strength: 345.0 MPa
+    story_height: 4.0 m
+    overstrength_shear: 60.0 kN
+    brace_shear: 0.0 kN
+    brace_moment: 0.0 kN*m
+  expect:
+    warnings:
+    - least_shear_governs
+    results:
+      base_shear:
+        value: 181.125
+        unit: kN
+        rel_tol: 1.0e-05
+      column_shear:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-05
+      least_shear:
+        value: 181.125
+        unit: kN
+        rel_tol: 1.0e-05
+      hinge_shear:
+        value: 569.25
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7756-V4
+  title: Ordinary system, ASD, moment not reduced
+  kind: hand_calculation
+  source: 1252.35/1.5 = 834.9 kN·m.
+  inputs:
+    column: ordinary_system
+    base: fixed
+    ductile_base: 'no'
+    ry: 1.1
+    design_method: ASD
+    plastic_modulus: 3000.0 cm^3
+    yield_strength: 345.0 MPa
+    story_height: 4.0 m
+    overstrength_shear: 60.0 kN
+    brace_shear: 0.0 kN
+    overstrength_moment: 700.0 kN*m
+    brace_moment: 0.0 kN*m
+  expect:
+    warnings:
+    - moment_not_reduced
+    results:
+      base_shear:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-05
+      base_moment:
+        value: 834.9
+        unit: kN*m
+        rel_tol: 1.0e-05
+      column_shear:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-05
+      least_shear:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      hinge_shear:
+        value: 379.5
+        unit: kN
+        rel_tol: 1.0e-05
+      hinge_moment:
+        value: 834.9
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7756-V5
+  title: Single-storey column with simple joints
+  kind: hand_calculation
+  source: 10 + 200 kN.
+  inputs:
+    column: single_storey_simple
+    base: pinned
+    ductile_base: 'no'
+    ry: 1.1
+    design_method: LRFD
+    plastic_modulus: 1000.0 cm^3
+    yield_strength: 345.0 MPa
+    story_height: 5.0 m
+    overstrength_shear: 10.0 kN
+    brace_shear: 200.0 kN
+    brace_moment: 0.0 kN*m
+  expect:
+    no_warnings: true
+    results:
+      base_shear:
+        value: 210.0
+        unit: kN
+        rel_tol: 1.0e-05
+      column_shear:
+        value: 10.0
+        unit: kN
+        rel_tol: 1.0e-05
+      least_shear:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+- id: G-7756-B1
+  title: No brace, no analysis shear, simple single-storey column
+  kind: boundary
+  source: Nothing is required by these rules.
+  inputs:
+    column: single_storey_simple
+    base: pinned
+    ductile_base: 'no'
+    ry: 1.1
+    design_method: LRFD
+    plastic_modulus: 1000.0 cm^3
+    yield_strength: 345.0 MPa
+    story_height: 5.0 m
+    brace_shear: 0.0 kN
+    brace_moment: 0.0 kN*m
+  expect:
+    no_warnings: true
+    results:
+      base_shear:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      column_shear:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      least_shear:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+- id: G-7756-R1
+  title: R_y below 1
+  kind: reject
+  source: Not possible.
+  inputs:
+    column: general
+    base: fixed
+    ductile_base: 'no'
+    ry: 0.9
+    design_method: LRFD
+    plastic_modulus: 3000.0 cm^3
+    yield_strength: 345.0 MPa
+    story_height: 4.0 m
+    brace_shear: 0.0 kN
+    brace_moment: 0.0 kN*m
+  expect_error: out_of_scope

@@ -248,6 +248,7 @@ cases:
     moment: 300 kN*m
   expect:
     warnings:
+    - moment_factor_limited
     - strength_exceeded
     results:
       design_strength:
@@ -360,3 +361,58 @@ cases:
     beta_p: 0.9
     beta_y: 0.4
   expect_error: invalid_value
+- id: G-7721-V8
+  title: Moment factor above the limit of the 2025 edition
+  kind: boundary
+  source: C_b = 2.27 is reduced to 1.67; curve between the yield length and the elastic length.
+  inputs:
+    alloy_family: austenitic
+    yield_strength: 207 MPa
+    shape: i_shape
+    plastic_modulus: 1307 cm^3
+    section_modulus: 1156 cm^3
+    weak_inertia: 1318 cm^4
+    warping_constant: 490000 cm^6
+    torsion_constant: 51 cm^4
+    flange_distance: 386 mm
+    unbraced_length: 9000 mm
+    moment_factor: 2.27
+    beta_lt: 0.82
+    beta_p: 0.9
+    beta_y: 0.4
+  expect:
+    warnings:
+    - moment_factor_limited
+    results:
+      design_strength:
+        value: 135.221
+        unit: kN*m
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 89.9674
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 150.245
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 270.549
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_length:
+        value: 1.2885
+        unit: m
+        rel_tol: 1.0e-05
+      yield_length:
+        value: 1.9231
+        unit: m
+        rel_tol: 1.0e-05
+      elastic_length:
+        value: 12.051
+        unit: m
+        rel_tol: 1.0e-05
+      torsion_radius:
+        value: 46.8866
+        unit: mm
+        rel_tol: 1.0e-05

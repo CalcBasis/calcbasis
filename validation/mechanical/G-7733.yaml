@@ -1,0 +1,713 @@
+calculation: mechanical/G-7733
+cases:
+- id: G-7733-V1
+  title: Compact austenitic tube
+  kind: hand_calculation
+  source: Flat widths 85 and 185 mm; both walls compact. M_n = F_y·Z.
+  inputs:
+    alloy_family: austenitic
+    yield_strength: 205 MPa
+    height: 200 mm
+    width: 100 mm
+    web_thickness: 5 mm
+    area: 28.7 cm^2
+    section_modulus: 144 cm^3
+    plastic_modulus: 179 cm^3
+    moment: 30 kN*m
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 33.0255
+        unit: kN*m
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 21.9731
+        unit: kN*m
+        rel_tol: 1.0e-05
+      use:
+        value: 0.908389
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 36.695
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 36.695
+        unit: kN*m
+        rel_tol: 1.0e-05
+      flange_strength:
+        value: 36.695
+        unit: kN*m
+        rel_tol: 1.0e-05
+      web_strength:
+        value: 36.695
+        unit: kN*m
+        rel_tol: 1.0e-05
+      flange_slenderness:
+        value: 17.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_plastic_limit:
+        value: 35.8994
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_limit:
+        value: 38.0473
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 37.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_plastic_limit:
+        value: 77.9355
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_limit:
+        value: 92.3567
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 85.0
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_modulus:
+        value: 144.0
+        unit: cm^3
+        rel_tol: 1.0e-05
+      web_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7733-V2
+  title: Duplex box with a flange just inside the compact limit
+  kind: hand_calculation
+  source: λ_f = 184/7.5 = 24.5 against 24.7.
+  inputs:
+    alloy_family: duplex
+    yield_strength: 450.0 MPa
+    shape: welded_box
+    height: 300.0 mm
+    width: 200.0 mm
+    web_thickness: 8.0 mm
+    area: 75.6 cm^2
+    section_modulus: 633.645 cm^3
+    plastic_modulus: 763.65 cm^3
+    flange_thickness: 7.5 mm
+    moment: 200.0 kN*m
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 309.278
+        unit: kN*m
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 205.774
+        unit: kN*m
+        rel_tol: 1.0e-05
+      use:
+        value: 0.646667
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 343.642
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 343.642
+        unit: kN*m
+        rel_tol: 1.0e-05
+      flange_strength:
+        value: 343.642
+        unit: kN*m
+        rel_tol: 1.0e-05
+      web_strength:
+        value: 343.642
+        unit: kN*m
+        rel_tol: 1.0e-05
+      flange_slenderness:
+        value: 24.5333
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_plastic_limit:
+        value: 24.6658
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_limit:
+        value: 26.1415
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 35.625
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_plastic_limit:
+        value: 53.5479
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_limit:
+        value: 63.4564
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 184.0
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_modulus:
+        value: 633.645
+        unit: cm^3
+        rel_tol: 1.0e-05
+      web_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7733-V3
+  title: Duplex box with a slender flange
+  kind: hand_calculation
+  source: λ_f = 47.3 against 26.1; effective width by equation F3-3.
+  inputs:
+    alloy_family: duplex
+    yield_strength: 450.0 MPa
+    shape: welded_box
+    height: 300.0 mm
+    width: 300.0 mm
+    web_thickness: 8.0 mm
+    area: 82.08 cm^2
+    section_modulus: 731.02464 cm^3
+    plastic_modulus: 860.976 cm^3
+    flange_thickness: 6.0 mm
+    moment: 200.0 kN*m
+  expect:
+    warnings:
+    - slender_flange
+    results:
+      design_strength:
+        value: 231.843
+        unit: kN*m
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 154.253
+        unit: kN*m
+        rel_tol: 1.0e-05
+      use:
+        value: 0.862655
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 257.603
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 387.439
+        unit: kN*m
+        rel_tol: 1.0e-05
+      flange_strength:
+        value: 257.603
+        unit: kN*m
+        rel_tol: 1.0e-05
+      web_strength:
+        value: 387.439
+        unit: kN*m
+        rel_tol: 1.0e-05
+      flange_slenderness:
+        value: 47.3333
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_plastic_limit:
+        value: 24.6658
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_limit:
+        value: 26.1415
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 36.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_plastic_limit:
+        value: 53.5479
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_limit:
+        value: 63.4564
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 169.948
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_modulus:
+        value: 572.451
+        unit: cm^3
+        rel_tol: 1.0e-05
+      web_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7733-V4
+  title: Deep duplex box with slender webs
+  kind: hand_calculation
+  source: λ_w = 97 against 63.5; factor R_pg.
+  inputs:
+    alloy_family: duplex
+    yield_strength: 450.0 MPa
+    shape: welded_box
+    height: 700.0 mm
+    width: 300.0 mm
+    web_thickness: 7.0 mm
+    area: 155.2 cm^2
+    section_modulus: 3088.678095238095 cm^3
+    plastic_modulus: 3688.4 cm^3
+    flange_thickness: 10.0 mm
+    moment: 900.0 kN*m
+  expect:
+    warnings:
+    - slender_flange
+    - slender_web
+    results:
+      design_strength:
+        value: 1146.06
+        unit: kN*m
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 762.512
+        unit: kN*m
+        rel_tol: 1.0e-05
+      use:
+        value: 0.785302
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 1273.4
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 1659.78
+        unit: kN*m
+        rel_tol: 1.0e-05
+      flange_strength:
+        value: 1341.83
+        unit: kN*m
+        rel_tol: 1.0e-05
+      web_strength:
+        value: 1273.4
+        unit: kN*m
+        rel_tol: 1.0e-05
+      flange_slenderness:
+        value: 28.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_plastic_limit:
+        value: 24.6658
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_limit:
+        value: 26.1415
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 97.1429
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_plastic_limit:
+        value: 53.5479
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_limit:
+        value: 63.4564
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 266.081
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_modulus:
+        value: 2981.85
+        unit: cm^3
+        rel_tol: 1.0e-05
+      web_factor:
+        value: 0.948999
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7733-V5
+  title: Austenitic box with noncompact webs
+  kind: hand_calculation
+  source: λ_w = 87.6 between 77.9 and 92.4.
+  inputs:
+    alloy_family: austenitic
+    yield_strength: 205.0 MPa
+    shape: welded_box
+    height: 900.0 mm
+    width: 340.0 mm
+    web_thickness: 10.0 mm
+    area: 256.8 cm^2
+    section_modulus: 6064.6592 cm^3
+    plastic_modulus: 7459.92 cm^3
+    flange_thickness: 12.0 mm
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 1203.84
+        unit: kN*m
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 800.957
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 1337.6
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 1529.28
+        unit: kN*m
+        rel_tol: 1.0e-05
+      flange_strength:
+        value: 1529.28
+        unit: kN*m
+        rel_tol: 1.0e-05
+      web_strength:
+        value: 1337.6
+        unit: kN*m
+        rel_tol: 1.0e-05
+      flange_slenderness:
+        value: 26.6667
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_plastic_limit:
+        value: 35.8994
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_limit:
+        value: 38.0473
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 87.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_plastic_limit:
+        value: 77.9355
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_limit:
+        value: 92.3567
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 320.0
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_modulus:
+        value: 6064.66
+        unit: cm^3
+        rel_tol: 1.0e-05
+      web_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7733-V6
+  title: Slender flange with an entered buckling stress
+  kind: hand_calculation
+  source: √(420/450) = 0.966 in equation F3-3.
+  inputs:
+    alloy_family: duplex
+    yield_strength: 450.0 MPa
+    shape: welded_box
+    height: 300.0 mm
+    width: 300.0 mm
+    web_thickness: 8.0 mm
+    area: 82.08 cm^2
+    section_modulus: 731.02464 cm^3
+    plastic_modulus: 860.976 cm^3
+    flange_thickness: 6.0 mm
+    buckling_stress: 420.0 MPa
+  expect:
+    warnings:
+    - slender_flange
+    results:
+      design_strength:
+        value: 243.911
+        unit: kN*m
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 162.282
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 271.012
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 387.439
+        unit: kN*m
+        rel_tol: 1.0e-05
+      flange_strength:
+        value: 271.012
+        unit: kN*m
+        rel_tol: 1.0e-05
+      web_strength:
+        value: 387.439
+        unit: kN*m
+        rel_tol: 1.0e-05
+      flange_slenderness:
+        value: 47.3333
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_plastic_limit:
+        value: 24.6658
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_limit:
+        value: 26.1415
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 36.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_plastic_limit:
+        value: 53.5479
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_limit:
+        value: 63.4564
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 191.351
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_modulus:
+        value: 602.248
+        unit: cm^3
+        rel_tol: 1.0e-05
+      web_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7733-V7
+  title: Duplex box with a noncompact flange
+  kind: hand_calculation
+  source: λ_f = 204/8 = 25.5 between 24.7 and 26.1.
+  inputs:
+    alloy_family: duplex
+    yield_strength: 450.0 MPa
+    shape: welded_box
+    height: 300.0 mm
+    width: 220.0 mm
+    web_thickness: 8.0 mm
+    area: 80.64 cm^2
+    section_modulus: 703.9522133333334 cm^3
+    plastic_modulus: 836.544 cm^3
+    moment: 200.0 kN*m
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 308.444
+        unit: kN*m
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 205.219
+        unit: kN*m
+        rel_tol: 1.0e-05
+      use:
+        value: 0.648416
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 342.715
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 376.445
+        unit: kN*m
+        rel_tol: 1.0e-05
+      flange_strength:
+        value: 342.715
+        unit: kN*m
+        rel_tol: 1.0e-05
+      web_strength:
+        value: 376.445
+        unit: kN*m
+        rel_tol: 1.0e-05
+      flange_slenderness:
+        value: 25.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_plastic_limit:
+        value: 24.6658
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_limit:
+        value: 26.1415
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 35.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_plastic_limit:
+        value: 53.5479
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_limit:
+        value: 63.4564
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 204.0
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_modulus:
+        value: 703.952
+        unit: cm^3
+        rel_tol: 1.0e-05
+      web_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7733-B1
+  title: Section at the limit h/b = 3
+  kind: boundary
+  source: Flat widths 90 and 270 mm.
+  inputs:
+    alloy_family: austenitic
+    yield_strength: 205 MPa
+    height: 290 mm
+    width: 110 mm
+    web_thickness: 10 mm
+    shape: welded_box
+    area: 76 cm^2
+    section_modulus: 500 cm^3
+    plastic_modulus: 650 cm^3
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 119.925
+        unit: kN*m
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 79.7904
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 133.25
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 133.25
+        unit: kN*m
+        rel_tol: 1.0e-05
+      flange_strength:
+        value: 133.25
+        unit: kN*m
+        rel_tol: 1.0e-05
+      web_strength:
+        value: 133.25
+        unit: kN*m
+        rel_tol: 1.0e-05
+      flange_slenderness:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_plastic_limit:
+        value: 35.8994
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_limit:
+        value: 38.0473
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 27.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_plastic_limit:
+        value: 77.9355
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_limit:
+        value: 92.3567
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 90.0
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_modulus:
+        value: 500.0
+        unit: cm^3
+        rel_tol: 1.0e-05
+      web_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7733-R1
+  title: Narrow, deep tube
+  kind: reject
+  source: h/b above 3.
+  inputs:
+    alloy_family: austenitic
+    yield_strength: 205 MPa
+    height: 400 mm
+    width: 100 mm
+    web_thickness: 5 mm
+    area: 28.7 cm^2
+    section_modulus: 144 cm^3
+    plastic_modulus: 179 cm^3
+    moment: 30 kN*m
+  expect_error: out_of_scope
+- id: G-7733-R2
+  title: Moduli exchanged
+  kind: reject
+  source: Z below S.
+  inputs:
+    alloy_family: austenitic
+    yield_strength: 205 MPa
+    height: 200 mm
+    width: 100 mm
+    web_thickness: 5 mm
+    area: 28.7 cm^2
+    section_modulus: 144 cm^3
+    plastic_modulus: 100 cm^3
+    moment: 30 kN*m
+  expect_error: invalid_value
+- id: G-7733-R3
+  title: Walls fill the section
+  kind: reject
+  source: Wall too thick.
+  inputs:
+    alloy_family: austenitic
+    yield_strength: 205 MPa
+    height: 200 mm
+    width: 100 mm
+    web_thickness: 40 mm
+    area: 28.7 cm^2
+    section_modulus: 144 cm^3
+    plastic_modulus: 179 cm^3
+    moment: 30 kN*m
+  expect_error: invalid_value
+- id: G-7733-R4
+  title: Cold-formed tube with two thicknesses
+  kind: reject
+  source: Only one wall thickness.
+  inputs:
+    alloy_family: austenitic
+    yield_strength: 205 MPa
+    height: 200 mm
+    width: 100 mm
+    web_thickness: 5 mm
+    area: 28.7 cm^2
+    section_modulus: 144 cm^3
+    plastic_modulus: 179 cm^3
+    moment: 30 kN*m
+    flange_thickness: 8 mm
+  expect_error: invalid_value

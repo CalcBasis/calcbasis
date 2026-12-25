@@ -5,7 +5,7 @@ cases:
   kind: hand_calculation
   source: (a) 0.9·500 = 450; (b) 0.75·400 = 300; (c) 0.75·650 = 487.5.
   inputs:
-    member_type: filled_or_encased
+    member_type: encased
     design_basis: LRFD
     steel_shear: 500 kN
     steel_web_case: other
@@ -44,7 +44,7 @@ cases:
   kind: hand_calculation
   source: (a) 500/1.50 = 333.3; (b) 600/2.00 = 300.
   inputs:
-    member_type: filled_or_encased
+    member_type: encased
     design_basis: ASD
     steel_shear: 500 kN
     steel_web_case: rolled_i_g2_1a
@@ -75,7 +75,7 @@ cases:
 - id: G-7519-V3
   title: 'Composite beam with deck: concrete ignored'
   kind: hand_calculation
-  source: 'I4.2: steel section alone.'
+  source: 'I4.3: steel section alone.'
   inputs:
     member_type: composite_beam_with_deck
     design_basis: LRFD
@@ -111,7 +111,7 @@ cases:
   kind: hand_calculation
   source: 1.0·500 = 500 < 520.
   inputs:
-    member_type: filled_or_encased
+    member_type: encased
     design_basis: LRFD
     steel_shear: 500 kN
     steel_web_case: rolled_i_g2_1a
@@ -149,7 +149,7 @@ cases:
   kind: hand_calculation
   source: 0.75·550 = 412.5 < 450.
   inputs:
-    member_type: filled_or_encased
+    member_type: encased
     design_basis: LRFD
     steel_shear: 500 kN
     steel_web_case: other
@@ -183,7 +183,7 @@ cases:
   kind: hand_calculation
   source: 0.75·1000 = 750 > 450.
   inputs:
-    member_type: filled_or_encased
+    member_type: encased
     design_basis: LRFD
     steel_shear: 500 kN
     steel_web_case: other
@@ -216,7 +216,7 @@ cases:
   kind: boundary
   source: Utilization exactly 1, no warning.
   inputs:
-    member_type: filled_or_encased
+    member_type: encased
     design_basis: LRFD
     steel_shear: 500 kN
     steel_web_case: other
@@ -253,7 +253,7 @@ cases:
   kind: boundary
   source: (c) = 0.75·V_n,s.
   inputs:
-    member_type: filled_or_encased
+    member_type: encased
     design_basis: ASD
     steel_shear: 500 kN
     steel_web_case: other
@@ -282,12 +282,204 @@ cases:
         value: 250
         unit: kN
         rel_tol: 1.0e-09
+- id: G-7519-V7
+  title: "Filled rectangular tube, slender beam, LRFD"
+  kind: hand_calculation
+  source: "0.6·6000·345 = 1242 kN. In US units A_c = 124.0 in², f'c = 5.076 ksi: 0.06·124.0·√5.076 = 16.76 kip = 74.56 kN. 0.90·(1242 + 74.56) = 1184.9 kN."
+  inputs:
+    member_type: filled
+    shape: rectangular
+    yield_strength: 345 MPa
+    steel_shear_area: 6000 mm**2
+    concrete_area: 80000 mm**2
+    concrete_strength: 35 MPa
+    design_basis: LRFD
+    wall_class: compact
+    shear_span_ratio: '3.0'
+    required_shear: 900 kN
+  expect:
+    no_warnings: true
+    results:
+      steel_contribution:
+        value: 1242.0
+        unit: kN
+        rel_tol: 1.0e-6
+      concrete_contribution:
+        value: 74.564953
+        unit: kN
+        rel_tol: 1.0e-6
+      shear_span_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-9
+      nominal_shear:
+        value: 1316.564953
+        unit: kN
+        rel_tol: 1.0e-6
+      available_shear:
+        value: 1184.908458
+        unit: kN
+        rel_tol: 1.0e-6
+      utilization:
+        value: 0.75955235
+        unit: '1'
+        rel_tol: 1.0e-6
+- id: G-7519-V8
+  title: "Filled round tube, short shear span, ASD"
+  kind: hand_calculation
+  source: "A_v = 2·9000/π = 5729.578 mm²; K_c = 9 below 0.5; Ωv = 1.67."
+  inputs:
+    member_type: filled
+    shape: round
+    yield_strength: 345 MPa
+    steel_shear_area: 5729.57795 mm**2
+    concrete_area: 80000 mm**2
+    concrete_strength: 35 MPa
+    design_basis: ASD
+    wall_class: compact
+    shear_span_ratio: '0.4'
+  expect:
+    no_warnings: true
+    results:
+      steel_contribution:
+        value: 1186.022636
+        unit: kN
+        rel_tol: 1.0e-6
+      concrete_contribution:
+        value: 671.084581
+        unit: kN
+        rel_tol: 1.0e-6
+      shear_span_factor:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-9
+      nominal_shear:
+        value: 1857.107217
+        unit: kN
+        rel_tol: 1.0e-6
+      available_shear:
+        value: 1112.04025
+        unit: kN
+        rel_tol: 1.0e-6
+- id: G-7519-V9
+  title: "Filled rectangular tube, K_c between 0.5 and 0.7"
+  kind: hand_calculation
+  source: "Halfway between 0.5 and 0.7: K_c = (10 + 1)/2 = 5.5."
+  inputs:
+    member_type: filled
+    shape: rectangular
+    yield_strength: 345 MPa
+    steel_shear_area: 6000 mm**2
+    concrete_area: 80000 mm**2
+    concrete_strength: 35 MPa
+    design_basis: LRFD
+    wall_class: compact
+    shear_span_ratio: '0.6'
+  expect:
+    no_warnings: true
+    results:
+      steel_contribution:
+        value: 1242.0
+        unit: kN
+        rel_tol: 1.0e-6
+      concrete_contribution:
+        value: 410.107244
+        unit: kN
+        rel_tol: 1.0e-6
+      shear_span_factor:
+        value: 5.5
+        unit: '1'
+        rel_tol: 1.0e-9
+      nominal_shear:
+        value: 1652.107244
+        unit: kN
+        rel_tol: 1.0e-6
+      available_shear:
+        value: 1486.89652
+        unit: kN
+        rel_tol: 1.0e-6
+- id: G-7519-V10
+  title: "Filled tube that is not compact, encased inputs given as well"
+  kind: hand_calculation
+  source: "K_c = 1 for any shear span; steel_shear is not used."
+  inputs:
+    member_type: filled
+    shape: rectangular
+    yield_strength: 345 MPa
+    steel_shear_area: 6000 mm**2
+    concrete_area: 80000 mm**2
+    concrete_strength: 35 MPa
+    design_basis: LRFD
+    wall_class: other
+    shear_span_ratio: '0.3'
+    steel_shear: 500 kN
+  expect:
+    warnings:
+    - inputs_ignored
+    results:
+      steel_contribution:
+        value: 1242.0
+        unit: kN
+        rel_tol: 1.0e-6
+      concrete_contribution:
+        value: 74.564953
+        unit: kN
+        rel_tol: 1.0e-6
+      shear_span_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-9
+      nominal_shear:
+        value: 1316.564953
+        unit: kN
+        rel_tol: 1.0e-6
+      available_shear:
+        value: 1184.908458
+        unit: kN
+        rel_tol: 1.0e-6
+- id: G-7519-B3
+  title: "Boundary: shear span ratio 0.7"
+  kind: boundary
+  source: "K_c = 1 from 0.7 on."
+  inputs:
+    member_type: filled
+    shape: rectangular
+    yield_strength: 345 MPa
+    steel_shear_area: 6000 mm**2
+    concrete_area: 80000 mm**2
+    concrete_strength: 35 MPa
+    design_basis: LRFD
+    wall_class: compact
+    shear_span_ratio: '0.7'
+  expect:
+    no_warnings: true
+    results:
+      steel_contribution:
+        value: 1242.0
+        unit: kN
+        rel_tol: 1.0e-6
+      concrete_contribution:
+        value: 74.564953
+        unit: kN
+        rel_tol: 1.0e-6
+      shear_span_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-9
+      nominal_shear:
+        value: 1316.564953
+        unit: kN
+        rel_tol: 1.0e-6
+      available_shear:
+        value: 1184.908458
+        unit: kN
+        rel_tol: 1.0e-6
 - id: G-7519-R1
   title: 'Reject: reinforcement above the whole reinforced concrete'
   kind: reject
   source: Inconsistent inputs.
   inputs:
-    member_type: filled_or_encased
+    member_type: encased
     design_basis: LRFD
     steel_shear: 500 kN
     steel_web_case: other
@@ -299,7 +491,29 @@ cases:
   kind: reject
   source: Option (a) needs V_n,s.
   inputs:
-    member_type: filled_or_encased
+    member_type: encased
     design_basis: LRFD
     steel_web_case: other
   expect_error: missing_input
+- id: G-7519-R3
+  title: "Reject: filled member without the fill"
+  kind: reject
+  inputs:
+    member_type: filled
+    design_basis: LRFD
+    shape: round
+    yield_strength: 345 MPa
+    steel_shear_area: 5000 mm**2
+  expect_error: missing_input
+- id: G-7519-R4
+  title: "Reject: tube steel above 525 MPa"
+  kind: reject
+  inputs:
+    member_type: filled
+    shape: rectangular
+    yield_strength: 600 MPa
+    steel_shear_area: 6000 mm**2
+    concrete_area: 80000 mm**2
+    concrete_strength: 35 MPa
+    design_basis: LRFD
+  expect_error: out_of_scope

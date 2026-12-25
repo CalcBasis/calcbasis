@@ -1,0 +1,247 @@
+calculation: mechanical/G-7755
+cases:
+- id: G-7755-V1
+  title: Bolted splice in a special moment frame
+  kind: hand_calculation
+  source: V_x = 345·3000/4000 = 258.75 kN; web 345·6600/3400 = 669.7 kN.
+  inputs:
+    frame: moment_frame
+    splice: bolted
+    design_method: LRFD
+    ry: 1.1
+    plastic_modulus: 3000.0 cm^3
+    plastic_modulus_2: 3600.0 cm^3
+    plastic_modulus_minor: 1400.0 cm^3
+    yield_strength: 345.0 MPa
+    flange_width: 300.0 mm
+    flange_thickness: 25.0 mm
+    column_depth: 360.0 mm
+    story_height: 4.0 m
+    clear_height: 3.4 m
+    splice_distance: 1.2 m
+  expect:
+    no_warnings: true
+    results:
+      shear_major:
+        value: 258.75
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_minor:
+        value: 120.75
+        unit: kN
+        rel_tol: 1.0e-05
+      splice_moment:
+        value: 1138.5
+        unit: kN*m
+        rel_tol: 1.0e-05
+      web_shear:
+        value: 669.706
+        unit: kN
+        rel_tol: 1.0e-05
+      least_distance:
+        value: 1.2
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-7755-V2
+  title: Partial-penetration welds in a braced frame
+  kind: hand_calculation
+  source: 2·900 kN is above 0.5·1.1·345·300·25; the shear of the analysis governs.
+  inputs:
+    frame: other
+    splice: pjp_welded
+    design_method: LRFD
+    ry: 1.1
+    plastic_modulus: 3000.0 cm^3
+    plastic_modulus_minor: 1400.0 cm^3
+    yield_strength: 345.0 MPa
+    flange_width: 300.0 mm
+    flange_thickness: 25.0 mm
+    column_depth: 360.0 mm
+    story_height: 4.0 m
+    clear_height: 3.4 m
+    flange_tension: 900.0 kN
+    overstrength_shear: 300.0 kN
+  expect:
+    no_warnings: true
+    results:
+      shear_major:
+        value: 300.0
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_minor:
+        value: 120.75
+        unit: kN
+        rel_tol: 1.0e-05
+      flange_strength:
+        value: 1800.0
+        unit: kN
+        rel_tol: 1.0e-05
+      least_distance:
+        value: 1.2
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-7755-V3
+  title: Full-penetration welds, ASD, tension above the taper limit
+  kind: hand_calculation
+  source: All values of the plastic strength over 1.5; splice at 0.30 m is below d_c = 0.36 m.
+  inputs:
+    frame: moment_frame
+    splice: cjp_welded
+    design_method: ASD
+    ry: 1.1
+    plastic_modulus: 3000.0 cm^3
+    plastic_modulus_minor: 1400.0 cm^3
+    yield_strength: 345.0 MPa
+    flange_width: 300.0 mm
+    flange_thickness: 25.0 mm
+    column_depth: 360.0 mm
+    story_height: 4.0 m
+    clear_height: 3.4 m
+    splice_distance: 0.3 m
+    flange_tension: 1000.0 kN
+  expect:
+    warnings:
+    - splice_too_close
+    - taper_needed
+    results:
+      shear_major:
+        value: 172.5
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_minor:
+        value: 80.5
+        unit: kN
+        rel_tol: 1.0e-05
+      flange_strength:
+        value: 1000.0
+        unit: kN
+        rel_tol: 1.0e-05
+      least_distance:
+        value: 0.36
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-7755-V4
+  title: Short column of high-strength steel
+  kind: hand_calculation
+  source: 'Clear height 2.2 m: splice at 1.1 m.'
+  inputs:
+    frame: moment_frame
+    splice: pjp_welded
+    design_method: LRFD
+    ry: 1.1
+    plastic_modulus: 3000.0 cm^3
+    plastic_modulus_minor: 1400.0 cm^3
+    yield_strength: 450.0 MPa
+    flange_width: 300.0 mm
+    flange_thickness: 25.0 mm
+    column_depth: 360.0 mm
+    story_height: 2.8 m
+    clear_height: 2.2 m
+    flange_tension: 100.0 kN
+  expect:
+    warnings:
+    - pjp_not_allowed
+    - splice_at_middle
+    results:
+      shear_major:
+        value: 482.143
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_minor:
+        value: 225.0
+        unit: kN
+        rel_tol: 1.0e-05
+      flange_strength:
+        value: 1856.25
+        unit: kN
+        rel_tol: 1.0e-05
+      least_throat:
+        value: 21.25
+        unit: mm
+        rel_tol: 1.0e-05
+      least_distance:
+        value: 1.1
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-7755-V5
+  title: Gravity column
+  kind: hand_calculation
+  source: Only the shear and the location count.
+  inputs:
+    frame: other
+    splice: bolted
+    design_method: LRFD
+    ry: 1.1
+    plastic_modulus: 3000.0 cm^3
+    plastic_modulus_minor: 1400.0 cm^3
+    yield_strength: 345.0 MPa
+    flange_width: 300.0 mm
+    flange_thickness: 25.0 mm
+    column_depth: 360.0 mm
+    story_height: 4.0 m
+    clear_height: 3.4 m
+  expect:
+    no_warnings: true
+    results:
+      shear_major:
+        value: 258.75
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_minor:
+        value: 120.75
+        unit: kN
+        rel_tol: 1.0e-05
+      least_distance:
+        value: 1.2
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-7755-B1
+  title: Clear height exactly 2.4 m
+  kind: boundary
+  source: 1.2 m by both rules.
+  inputs:
+    frame: other
+    splice: bolted
+    design_method: LRFD
+    ry: 1.1
+    plastic_modulus: 3000.0 cm^3
+    plastic_modulus_minor: 1400.0 cm^3
+    yield_strength: 345.0 MPa
+    flange_width: 300.0 mm
+    flange_thickness: 25.0 mm
+    column_depth: 360.0 mm
+    story_height: 3.0 m
+    clear_height: 2.4 m
+  expect:
+    no_warnings: true
+    results:
+      shear_major:
+        value: 345.0
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_minor:
+        value: 161.0
+        unit: kN
+        rel_tol: 1.0e-05
+      least_distance:
+        value: 1.2
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-7755-R1
+  title: Clear height above the storey height
+  kind: reject
+  source: The two heights were exchanged.
+  inputs:
+    frame: other
+    splice: bolted
+    design_method: LRFD
+    ry: 1.1
+    plastic_modulus: 3000.0 cm^3
+    plastic_modulus_minor: 1400.0 cm^3
+    yield_strength: 345.0 MPa
+    flange_width: 300.0 mm
+    flange_thickness: 25.0 mm
+    column_depth: 360.0 mm
+    story_height: 3.4 m
+    clear_height: 4.0 m
+  expect_error: invalid_value

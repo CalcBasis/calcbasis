@@ -83,7 +83,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Axial compression member resistance compared across AISC 360, EN 1993-1-1 and GB 50017",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Puts the flexural buckling resistance of one axially loaded steel column under three codes side by "
             "side: AISC 360 E3 (φ_c·F_cr·A_g, or F_cr·A_g/Ω_c), EN 1993-1-1 6.3.1 (χ·A·f_y/γ_M1 on the chosen "

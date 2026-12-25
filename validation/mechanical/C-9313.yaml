@@ -208,3 +208,25 @@ cases:
       value: 0.5
       unit: m
   expect_error: missing_input
+- id: C-9313-R3
+  title: Porosity of zero
+  kind: reject
+  source: Before 1.0.1 this ended in an internal error.
+  inputs:
+    method: lye
+    porosity:
+      value: 0.0
+      unit: percent
+    hole_length:
+      value: 3.0
+      unit: m
+    radius:
+      value: 0.5
+      unit: m
+    lye_concentration:
+      value: 100.0
+      unit: kg/m**3
+    lye_purity:
+      value: 95.0
+      unit: percent
+  expect_error: invalid_value

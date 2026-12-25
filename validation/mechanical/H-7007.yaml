@@ -1,0 +1,131 @@
+calculation: mechanical/H-7007
+cases:
+- id: H-7007-V1
+  title: Brick wall with insulation outside
+  kind: cross_check
+  source: The wall cut into 6000 slices of resistance and capacity, the phase followed from slice to slice.
+  inputs:
+    layers:
+    - thickness: 20 mm
+      conductivity: 0.93 W/(m*K)
+      density: 1800 kg/m**3
+      specific_heat: 1050 J/(kg*K)
+    - thickness: 240 mm
+      conductivity: 0.81 W/(m*K)
+      density: 1800 kg/m**3
+      specific_heat: 1050 J/(kg*K)
+    - thickness: 50 mm
+      conductivity: 0.03 W/(m*K)
+      density: 30 kg/m**3
+      specific_heat: 1380 J/(kg*K)
+    - thickness: 10 mm
+      conductivity: 0.93 W/(m*K)
+      density: 1800 kg/m**3
+      specific_heat: 1050 J/(kg*K)
+    outdoor_amplitude: 15 K
+    outdoor_mean: 33 degC
+  expect:
+    no_warnings: true
+    results:
+      decrement:
+        value: 174.805827
+        unit: '1'
+        rel_tol: 0.0001
+      time_lag:
+        value: 11.1086307
+        unit: h
+        rel_tol: 0.0001
+      transmittance:
+        value: 0.462364643
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      thermal_inertia:
+        value: 3.99191172
+        unit: '1'
+        rel_tol: 1.0e-06
+      inner_amplitude:
+        value: 0.0858094965
+        unit: K
+        rel_tol: 0.0001
+      inner_maximum:
+        value: 26.457827
+        unit: degC
+        rel_tol: 1.0e-05
+      heat_capacity:
+        value: 512370.0
+        unit: J/(m**2*K)
+        rel_tol: 1.0e-06
+- id: H-7007-V2
+  title: 'Concrete of 1.2 m: more than a day of delay'
+  kind: cross_check
+  source: The same way with 20 000 slices.
+  inputs:
+    layers:
+    - thickness: 1200 mm
+      conductivity: 1.74 W/(m*K)
+      density: 2500 kg/m**3
+      specific_heat: 920 J/(kg*K)
+  expect:
+    no_warnings: true
+    results:
+      decrement:
+        value: 5063.79953
+        unit: '1'
+        rel_tol: 0.0001
+      time_lag:
+        value: 32.2027981
+        unit: h
+        rel_tol: 0.0001
+- id: H-7007-V3
+  title: Concrete with an air gap and a board
+  kind: cross_check
+  source: The gap holds no heat.
+  inputs:
+    layers:
+    - thickness: 10 mm
+      conductivity: 0.16 W/(m*K)
+      density: 900 kg/m**3
+      specific_heat: 1050 J/(kg*K)
+    - resistance: 0.18 m**2*K/W
+    - thickness: 200 mm
+      conductivity: 1.74 W/(m*K)
+      density: 2500 kg/m**3
+      specific_heat: 920 J/(kg*K)
+  expect:
+    no_warnings: true
+    results:
+      decrement:
+        value: 12.1388274
+        unit: '1'
+        rel_tol: 0.0001
+      time_lag:
+        value: 6.61548922
+        unit: h
+        rel_tol: 0.0001
+- id: H-7007-B1
+  title: Layer without mass
+  kind: boundary
+  source: 'No delay; the swing falls as the resistances share it: (1/8.7 + 1 + 1/19)·8.7.'
+  inputs:
+    layers:
+    - resistance: 1 m**2*K/W
+  expect:
+    results:
+      decrement:
+        value: 10.1578947
+        unit: '1'
+        rel_tol: 1.0e-06
+      time_lag:
+        value: 0.0
+        unit: h
+        abs_tol: 1.0e-09
+- id: H-7007-R1
+  title: Layer without its density
+  kind: reject
+  source: Needed for the heat it stores.
+  inputs:
+    layers:
+    - thickness: 240 mm
+      conductivity: 0.81 W/(m*K)
+      specific_heat: 1050 J/(kg*K)
+  expect_error: missing_input

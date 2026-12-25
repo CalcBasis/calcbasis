@@ -1,0 +1,144 @@
+calculation: mechanical/H-5109
+cases:
+- id: H-5109-V1
+  title: Uninsulated valve and flanges
+  kind: hand_calculation
+  source: Q_b = 15·2·150 = 4.5 kW, Q_i = 2·150/(1 + 0.1) = 0.273 kW, E = 4.227·8000/0.8.
+  inputs:
+    body: flat
+    area: 2 m**2
+    surface_temperature: 170 degC
+    ambient_temperature: 20 degC
+    bare_coefficient: 15 W/(m**2*K)
+    insulation_thickness: 50 mm
+    conductivity: 0.05 W/(m*K)
+    coefficient: 10 W/(m**2*K)
+    operating_hours: 8000 h
+    energy_price: 0.05 1/(kW*h)
+    supply_efficiency: 0.8
+    investment: '900'
+    emission_factor: 0.2 kg/(kW*h)
+  expect:
+    no_warnings: true
+    results:
+      bare_loss:
+        value: 4.5
+        unit: kW
+        rel_tol: 1.0e-06
+      insulated_loss:
+        value: 0.272727273
+        unit: kW
+        rel_tol: 1.0e-06
+      reduction:
+        value: 0.939393939
+        unit: '1'
+        rel_tol: 1.0e-06
+      energy_saved:
+        value: 42272.7273
+        unit: kW*h
+        rel_tol: 1.0e-06
+      money_saved:
+        value: 2113.63636
+        unit: '1'
+        rel_tol: 1.0e-06
+      bare_cost:
+        value: 2250.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      payback:
+        value: 0.425806452
+        unit: year
+        rel_tol: 1.0e-06
+      emission_saved:
+        value: 8454.54545
+        unit: kg
+        rel_tol: 1.0e-06
+- id: H-5109-V2
+  title: Stripped pipe
+  kind: hand_calculation
+  source: R = D/(2·k)·ln(214.3/114.3), outside area 1.875 times the bare one.
+  inputs:
+    body: cylinder
+    area: 2 m**2
+    surface_temperature: 170 degC
+    ambient_temperature: 20 degC
+    bare_coefficient: 15 W/(m**2*K)
+    insulation_thickness: 50 mm
+    conductivity: 0.05 W/(m*K)
+    coefficient: 10 W/(m**2*K)
+    operating_hours: 8000 h
+    energy_price: 0.05 1/(kW*h)
+    supply_efficiency: 0.8
+    diameter: 114.3 mm
+  expect:
+    no_warnings: true
+    results:
+      insulated_loss:
+        value: 0.388717111
+        unit: kW
+        rel_tol: 1.0e-06
+      energy_saved:
+        value: 41112.8289
+        unit: kW*h
+        rel_tol: 1.0e-06
+- id: H-5109-B1
+  title: Perfect insulation
+  kind: boundary
+  source: With almost no conductivity the whole loss is saved.
+  inputs:
+    body: flat
+    area: 2 m**2
+    surface_temperature: 170 degC
+    ambient_temperature: 20 degC
+    bare_coefficient: 15 W/(m**2*K)
+    insulation_thickness: 50 mm
+    conductivity: 1e-9 W/(m*K)
+    coefficient: 10 W/(m**2*K)
+    operating_hours: 8000 h
+    energy_price: 0.05 1/(kW*h)
+    supply_efficiency: 0.8
+  expect:
+    results:
+      reduction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      energy_saved:
+        value: 45000.0
+        unit: kW*h
+        rel_tol: 1.0e-06
+- id: H-5109-R1
+  title: Insulation that does not help
+  kind: reject
+  source: A small wire loses more with a thin poor cover.
+  inputs:
+    body: cylinder
+    area: 2 m**2
+    surface_temperature: 170 degC
+    ambient_temperature: 20 degC
+    bare_coefficient: 15 W/(m**2*K)
+    insulation_thickness: 5 mm
+    conductivity: 1 W/(m*K)
+    coefficient: 10 W/(m**2*K)
+    operating_hours: 8000 h
+    energy_price: 0.05 1/(kW*h)
+    supply_efficiency: 0.8
+    diameter: 5 mm
+  expect_error: out_of_scope
+- id: H-5109-R2
+  title: Cylinder without diameter
+  kind: reject
+  source: The diameter is needed.
+  inputs:
+    body: cylinder
+    area: 2 m**2
+    surface_temperature: 170 degC
+    ambient_temperature: 20 degC
+    bare_coefficient: 15 W/(m**2*K)
+    insulation_thickness: 50 mm
+    conductivity: 0.05 W/(m*K)
+    coefficient: 10 W/(m**2*K)
+    operating_hours: 8000 h
+    energy_price: 0.05 1/(kW*h)
+    supply_efficiency: 0.8
+  expect_error: missing_input

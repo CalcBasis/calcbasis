@@ -8,18 +8,20 @@ from calcbasis import CalcError, Calculation, Output, Param, Source, register
 
 CALC_ID = "mechanical/G-3006"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
+# λ_rf/√(E/F_y), table B4.1b cases 17 and 21
+FLANGE_LIMIT = {"hss": 1.40, "box": 1.49}
 
 AISC_F7 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, chapter F, section F7 (square and "
-    "rectangular HSS and box sections)",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter F, section F7 (square and "
+    "rectangular HSS and box sections), and table B4.1b",
     publisher="AISC",
     license_status="method_cited",
-    note="Yielding M_p = F_y·Z; flange local buckling of noncompact flanges, M_n = M_p − (M_p − F_y·S)·"
-    "(3.57·(b/t_f)·√(F_y/E) − 4.0) ≤ M_p; web local buckling of noncompact webs, M_n = M_p − (M_p − F_y·S)·"
-    "(0.305·(h/t_w)·√(F_y/E) − 0.738) ≤ M_p. Limits: flanges 1.12 and 1.40 times √(E/F_y), webs 2.42 and 5.70 "
-    "times √(E/F_y). φ_b = 0.90, Ω_b = 1.67. Method cited; text not reproduced. "
-    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
-    "edition was not read.",
+    note="Yielding M_p = F_y·Z; flange local buckling of noncompact flanges, M_n = M_p − (M_p − F_y·S)·(λ − "
+    "λ_pf)/(λ_rf − λ_pf) ≤ M_p (F7-2); web local buckling of noncompact webs, M_n = M_p − (M_p − "
+    "F_y·S)·(λ − λ_pw)/(λ_rw − λ_pw) ≤ M_p (F7-6). Limits of table B4.1b times √(E/F_y): flanges 1.12 "
+    "and 1.40 (rectangular HSS, case 17) or 1.49 (box sections, case 21), webs 2.42 and 5.70 (case 19). "
+    "φ_b = 0.90, Ω_b = 1.67. Method cited; text not reproduced. Checked against the text of ANSI/AISC "
+    "360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.",
 )
 
 
@@ -27,30 +29,32 @@ def _formula(v, ctx):
     fy, e = v["yield_strength"], v["elastic_modulus"]
     root = math.sqrt(e / fy)
     flange, web = v["flange_slenderness"], v["web_slenderness"]
-    if flange > 1.40 * root:
+    limit_pf, limit_pw, limit_rw = 1.12 * root, 2.42 * root, 5.70 * root
+    limit_rf = FLANGE_LIMIT[v["section_type"]] * root
+    if flange > limit_rf:
         raise CalcError(
             "out_of_scope",
-            f"{CALC_ID} does not apply to these inputs: b/t_f = {flange:g} is above 1.40·√(E/F_y) = "
-            f"{1.40 * root:.1f}, so the flange is slender and needs an effective section modulus. No result is "
+            f"{CALC_ID} does not apply to these inputs: b/t_f = {flange:g} is above λ_rf = "
+            f"{limit_rf:.1f}, so the flange is slender and needs an effective section modulus. No result is "
             "returned.",
             hint="Slender flanges are not covered; use a thicker wall.",
         )
-    if web > 5.70 * root:
+    if web > limit_rw:
         raise CalcError(
             "out_of_scope",
             f"{CALC_ID} does not apply to these inputs: h/t_w = {web:g} is above 5.70·√(E/F_y) = "
-            f"{5.70 * root:.1f}, so the web is slender. No result is returned.",
+            f"{limit_rw:.1f}, so the web is slender. No result is returned.",
             hint="Slender webs are not covered; use a thicker wall.",
         )
     plastic = fy * v["plastic_modulus"] / 1.0e6
     yield_moment = fy * v["section_modulus"] / 1.0e6
     flange_moment = web_moment = plastic
-    if flange > 1.12 * root:
-        flange_moment = min(plastic, plastic - (plastic - yield_moment) * (3.57 * flange / root - 4.0))
-        ctx.warn("noncompact_flange", f"b/t_f = {flange:g} is above 1.12·√(E/F_y) = {1.12 * root:.1f}.")
-    if web > 2.42 * root:
-        web_moment = min(plastic, plastic - (plastic - yield_moment) * (0.305 * web / root - 0.738))
-        ctx.warn("noncompact_web", f"h/t_w = {web:g} is above 2.42·√(E/F_y) = {2.42 * root:.1f}.")
+    if flange > limit_pf:
+        flange_moment = min(plastic, plastic - (plastic - yield_moment) * (flange - limit_pf) / (limit_rf - limit_pf))
+        ctx.warn("noncompact_flange", f"b/t_f = {flange:g} is above 1.12·√(E/F_y) = {limit_pf:.1f}.")
+    if web > limit_pw:
+        web_moment = min(plastic, plastic - (plastic - yield_moment) * (web - limit_pw) / (limit_rw - limit_pw))
+        ctx.warn("noncompact_web", f"h/t_w = {web:g} is above 2.42·√(E/F_y) = {limit_pw:.1f}.")
     nominal = min(plastic, flange_moment, web_moment)
     available = 0.90 * nominal if v["design_basis"] == "LRFD" else nominal / 1.67
     out = {
@@ -74,7 +78,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Flexural strength of rectangular HSS and box sections (AISC 360 F7)",
-        version="1.0.0",
+        version="2.0.0",
         summary=(
             "Flexural strength of a square or rectangular HSS or doubly symmetric box section by AISC 360 "
             "section F7, for compact and noncompact walls. The strength is the smallest of yielding (M_p = F_y·Z), "
@@ -138,6 +142,14 @@ register(
                 **_POS,
             ),
             Param(
+                "section_type",
+                "hss: square or rectangular HSS (λ_rf = 1.40·√(E/F_y)). box: welded box section (λ_rf = 1.49·√(E/F_y)).",
+                kind="choice",
+                choices=("hss", "box"),
+                default="hss",
+                default_reason="the lower limit for a noncompact flange, which gives the lower strength",
+            ),
+            Param(
                 "design_basis",
                 "LRFD: φ_b·M_n, to compare with factored loads. ASD: M_n/Ω_b, to compare with service loads. No "
                 "default: it must match the loads.",
@@ -172,17 +184,17 @@ register(
         ),
         formulas=(
             "M_p = F_y·Z;   M_n is the smallest of the values below",
-            "b/t_f ≤ 1.12·√(E/F_y): flange compact, M_n = M_p",
-            "1.12·√(E/F_y) < b/t_f ≤ 1.40·√(E/F_y): M_n = M_p − (M_p − F_y·S)·(3.57·(b/t_f)·√(F_y/E) − 4.0) ≤ M_p",
-            "h/t_w ≤ 2.42·√(E/F_y): web compact, M_n = M_p",
-            "2.42·√(E/F_y) < h/t_w ≤ 5.70·√(E/F_y): M_n = M_p − (M_p − F_y·S)·(0.305·(h/t_w)·√(F_y/E) − 0.738) ≤ M_p",
+            "λ_pf = 1.12·√(E/F_y),   λ_rf = 1.40·√(E/F_y) (HSS) or 1.49·√(E/F_y) (box);   λ_pw = "
+            "2.42·√(E/F_y),   λ_rw = 5.70·√(E/F_y)",
+            "λ_pf < b/t_f ≤ λ_rf: M_n = M_p − (M_p − F_y·S)·(b/t_f − λ_pf)/(λ_rf − λ_pf) ≤ M_p",
+            "b/t_f ≤ λ_pf and h/t_w ≤ λ_pw: compact, M_n = M_p",
+            "λ_pw < h/t_w ≤ λ_rw: M_n = M_p − (M_p − F_y·S)·(h/t_w − λ_pw)/(λ_rw − λ_pw) ≤ M_p",
             "φ_b = 0.90 (LRFD),   Ω_b = 1.67 (ASD)",
         ),
         assumptions=("Doubly symmetric closed section bent about one principal axis.",),
         limitations=(
             "Slender flanges (effective width) and slender webs are refused.",
-            "Lateral-torsional buckling, which the 2016 edition added for very long rectangular members bent "
-            "about the major axis, is not checked; it rarely governs before deflection does.",
+            "Lateral-torsional buckling of long members bent about the major axis (section F7.4) is not checked.",
         ),
         sources=(AISC_F7,),
         related=("mechanical/G-1202", "mechanical/G-3404", "mechanical/G-3007", "mechanical/G-4001"),

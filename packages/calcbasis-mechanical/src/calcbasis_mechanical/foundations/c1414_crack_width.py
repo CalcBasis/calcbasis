@@ -64,6 +64,12 @@ def _formula(v, ctx):
                 e = growth * offset + h / 2.0 - (h - h0)
                 z = min(0.87 - 0.12 * (h0 / e) ** 2, 0.87) * h0
                 stress = 1e3 * force * (e - z) / (steel * z)
+    if stress <= 0.0:
+        raise CalcError(
+            "out_of_scope",
+            f"{CALC_ID}: the bars are not in tension under these loads, so there is no crack width to check.",
+            hint="Check the moment and the axial force.",
+        )
     bond = {"ribbed": 1.0, "plain": 0.7, "epoxy": 0.8}[v["bar_surface"]]
     modulus = 2.1e5 if v["bar_surface"] == "plain" else 2.0e5
     ratio = steel / (b * h if member == "tension" else 0.5 * b * h)
@@ -101,7 +107,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Crack width of reinforced concrete (GB/T 50010)",
-        version="1.0.0",
+        version="1.0.1",
         summary="Largest crack width of a rectangular reinforced concrete section in bending, tension or eccentric compression under the quasi-permanent load, from GB/T 50010, 7.1.2 and 7.1.4.",
         keywords=(
             "底板裂缝",

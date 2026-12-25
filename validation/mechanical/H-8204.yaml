@@ -1,0 +1,98 @@
+calculation: mechanical/H-8204
+cases:
+- id: H-8204-V1
+  title: Hot steel bar in a field of 100 kA/m
+  kind: cross_check
+  source: Bessel functions of a complex argument from a library.
+  inputs:
+    diameter: 60 mm
+    resistivity: 1.15 uohm*m
+    frequency: 1000 Hz
+    heated_length: 1.2 m
+    field_strength: 100 kA/m
+  expect:
+    no_warnings: true
+    results:
+      penetration_depth:
+        value: 17.0674662
+        unit: mm
+        rel_tol: 1.0e-06
+      depth_ratio:
+        value: 3.51546031
+        unit: '1'
+        rel_tol: 1.0e-06
+      power_factor:
+        value: 0.663307153
+        unit: '1'
+        rel_tol: 1.0e-06
+      surface_power:
+        value: 446.934077
+        unit: kW/m**2
+        rel_tol: 1.0e-06
+      power:
+        value: 101.094107
+        unit: kW
+        rel_tol: 1.0e-06
+      ampere_turns:
+        value: 120.0
+        unit: kA
+        rel_tol: 1.0e-06
+- id: H-8204-V2
+  title: Aluminium bar at 50 Hz by throughput
+  kind: cross_check
+  source: Field and heat in the bar by finite differences.
+  inputs:
+    diameter: 20 mm
+    resistivity: 0.05 uohm*m
+    frequency: 50 Hz
+    heated_length: 1 m
+    throughput: 100 kg/h
+    specific_heat: 900 J/(kg*K)
+    temperature_rise: 400 K
+    supply_efficiency: 0.4
+  expect:
+    warnings:
+    - low_frequency
+    results:
+      power:
+        value: 10.0
+        unit: kW
+        rel_tol: 1.0e-06
+      supply_power:
+        value: 25.0
+        unit: kW
+        rel_tol: 1.0e-06
+      power_factor:
+        value: 0.0609253552
+        unit: '1'
+        rel_tol: 0.0001
+      needed_field:
+        value: 911.876649
+        unit: kA/m
+        rel_tol: 0.0001
+- id: H-8204-B1
+  title: Very high frequency
+  kind: boundary
+  source: The factor tends to 1 − δ/D.
+  inputs:
+    diameter: 60 mm
+    resistivity: 1.15 uohm*m
+    frequency: 10 MHz
+    heated_length: 1.2 m
+    field_strength: 1 kA/m
+  expect:
+    results:
+      power_factor:
+        value: 0.997155422
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: H-8204-R1
+  title: Neither field nor throughput
+  kind: reject
+  source: One of the two is needed.
+  inputs:
+    diameter: 60 mm
+    resistivity: 1.15 uohm*m
+    frequency: 1000 Hz
+    heated_length: 1.2 m
+  expect_error: missing_input

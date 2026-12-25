@@ -1,0 +1,335 @@
+calculation: mechanical/G-7761
+cases:
+- id: G-7761-V1
+  title: Special system, I-section, brace at the top
+  kind: hand_calculation
+  source: L_bc = 0.12·65·200000/(1.1·345) = 4.11 m.
+  inputs:
+    system: special
+    section: i_shape
+    bending_axis: major
+    ry: 1.1
+    spaces: 1
+    top_moment_ratio: 0.0
+    design_method: LRFD
+    area: 180.0 cm^2
+    yield_strength: 345.0 MPa
+    radius_of_gyration_y: 65.0 mm
+    column_depth: 310.0 mm
+    axial_force: 400.0 kN
+    height: 4.0 m
+  expect:
+    no_warnings: true
+    results:
+      axial_use:
+        value: 0.429415
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_limit:
+        value: 931.5
+        unit: kN
+        rel_tol: 1.0e-05
+      spacing_use:
+        value: 0.973077
+        unit: '1'
+        rel_tol: 1.0e-05
+      greatest_spacing:
+        value: 4.11067
+        unit: m
+        rel_tol: 1.0e-05
+      spacing:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-05
+      height_without_bracing:
+        value: 2.05534
+        unit: m
+        rel_tol: 1.0e-05
+      protected_length:
+        value: 620.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7761-V2
+  title: Three spaces
+  kind: hand_calculation
+  source: 'Lowest space: μ = 2/3, L_bc = 2.377 m; second: μ = 1/2.'
+  inputs:
+    system: special
+    section: i_shape
+    bending_axis: major
+    ry: 1.1
+    spaces: 3
+    top_moment_ratio: 0.0
+    design_method: LRFD
+    area: 180.0 cm^2
+    yield_strength: 345.0 MPa
+    radius_of_gyration_y: 65.0 mm
+    axial_force: 400.0 kN
+    height: 6.0 m
+  expect:
+    no_warnings: true
+    results:
+      axial_use:
+        value: 0.429415
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_limit:
+        value: 931.5
+        unit: kN
+        rel_tol: 1.0e-05
+      spacing_use:
+        value: 0.842086
+        unit: '1'
+        rel_tol: 1.0e-05
+      greatest_spacing:
+        value: 2.37505
+        unit: m
+        rel_tol: 1.0e-05
+      spacing:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-05
+      height_without_bracing:
+        value: 2.05534
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-7761-V3
+  title: Box column of an inverted pendulum, ASD
+  kind: hand_calculation
+  source: Top moment 0.5 of the base; P_max = 776.25/1.5 kN.
+  inputs:
+    system: special
+    section: box
+    bending_axis: major
+    ry: 1.1
+    spaces: 2
+    top_moment_ratio: 0.5
+    design_method: ASD
+    area: 150.0 cm^2
+    yield_strength: 345.0 MPa
+    radius_of_gyration_y: 70.0 mm
+    axial_force: 900.0 kN
+    height: 7.0 m
+  expect:
+    warnings:
+    - axial_too_high
+    results:
+      axial_use:
+        value: 1.73913
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_limit:
+        value: 517.5
+        unit: kN
+        rel_tol: 1.0e-05
+      spacing_use:
+        value: 0.94875
+        unit: '1'
+        rel_tol: 1.0e-05
+      greatest_spacing:
+        value: 3.68906
+        unit: m
+        rel_tol: 1.0e-05
+      spacing:
+        value: 3.5
+        unit: m
+        rel_tol: 1.0e-05
+      height_without_bracing:
+        value: 2.21344
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-7761-V4
+  title: Ordinary system
+  kind: hand_calculation
+  source: 0.15·345·18000 = 931.5 kN.
+  inputs:
+    system: ordinary
+    section: i_shape
+    bending_axis: major
+    ry: 1.1
+    spaces: 1
+    top_moment_ratio: 0.0
+    design_method: LRFD
+    area: 180.0 cm^2
+    yield_strength: 345.0 MPa
+    axial_force: 400.0 kN
+    height: 4.0 m
+  expect:
+    no_warnings: true
+    results:
+      axial_use:
+        value: 0.429415
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_limit:
+        value: 931.5
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7761-V5
+  title: Square tube
+  kind: hand_calculation
+  source: Needs no bracing.
+  inputs:
+    system: special
+    section: square_or_round
+    bending_axis: major
+    ry: 1.1
+    spaces: 1
+    top_moment_ratio: 0.0
+    design_method: LRFD
+    area: 150.0 cm^2
+    yield_strength: 345.0 MPa
+    column_depth: 300.0 mm
+    axial_force: 500.0 kN
+    height: 5.0 m
+  expect:
+    warnings:
+    - no_bracing_needed
+    results:
+      axial_use:
+        value: 0.644122
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_limit:
+        value: 776.25
+        unit: kN
+        rel_tol: 1.0e-05
+      protected_length:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7761-V6
+  title: Short column
+  kind: hand_calculation
+  source: 2 m is below half of 4.11 m.
+  inputs:
+    system: special
+    section: i_shape
+    bending_axis: major
+    ry: 1.1
+    spaces: 1
+    top_moment_ratio: 0.0
+    design_method: LRFD
+    area: 180.0 cm^2
+    yield_strength: 345.0 MPa
+    radius_of_gyration_y: 65.0 mm
+    axial_force: 400.0 kN
+    height: 2.0 m
+  expect:
+    warnings:
+    - no_bracing_needed
+    results:
+      axial_use:
+        value: 0.429415
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_limit:
+        value: 931.5
+        unit: kN
+        rel_tol: 1.0e-05
+      spacing_use:
+        value: 0.486538
+        unit: '1'
+        rel_tol: 1.0e-05
+      greatest_spacing:
+        value: 4.11067
+        unit: m
+        rel_tol: 1.0e-05
+      spacing:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-05
+      height_without_bracing:
+        value: 2.05534
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-7761-B1
+  title: Axial force exactly at the limit
+  kind: boundary
+  source: Ratio 1.
+  inputs:
+    system: ordinary
+    section: i_shape
+    bending_axis: major
+    ry: 1.1
+    spaces: 1
+    top_moment_ratio: 0.0
+    design_method: LRFD
+    area: 180.0 cm^2
+    yield_strength: 345.0 MPa
+    axial_force: 931.5 kN
+    height: 4.0 m
+  expect:
+    no_warnings: true
+    results:
+      axial_use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_limit:
+        value: 931.5
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7761-V7
+  title: Braces too far apart
+  kind: hand_calculation
+  source: One space of 6 m.
+  inputs:
+    system: special
+    section: i_shape
+    bending_axis: major
+    ry: 1.1
+    spaces: 1
+    top_moment_ratio: 0.0
+    design_method: LRFD
+    area: 180.0 cm^2
+    yield_strength: 345.0 MPa
+    radius_of_gyration_y: 65.0 mm
+    axial_force: 400.0 kN
+    height: 6.0 m
+  expect:
+    warnings:
+    - braces_too_far_apart
+    results:
+      axial_use:
+        value: 0.429415
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_limit:
+        value: 931.5
+        unit: kN
+        rel_tol: 1.0e-05
+      spacing_use:
+        value: 1.45962
+        unit: '1'
+        rel_tol: 1.0e-05
+      greatest_spacing:
+        value: 4.11067
+        unit: m
+        rel_tol: 1.0e-05
+      spacing:
+        value: 6.0
+        unit: m
+        rel_tol: 1.0e-05
+      height_without_bracing:
+        value: 2.05534
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-7761-R1
+  title: No radius of gyration
+  kind: reject
+  source: The spacing needs it.
+  inputs:
+    system: special
+    section: i_shape
+    bending_axis: major
+    ry: 1.1
+    spaces: 1
+    top_moment_ratio: 0.0
+    design_method: LRFD
+    area: 180.0 cm^2
+    yield_strength: 345.0 MPa
+    column_depth: 310.0 mm
+    axial_force: 400.0 kN
+    height: 4.0 m
+  expect_error: missing_input

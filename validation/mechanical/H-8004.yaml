@@ -1,0 +1,135 @@
+calculation: mechanical/H-8004
+cases:
+- id: H-8004-V1
+  title: Steel anchor in dense castable
+  kind: cross_check
+  source: Finite volumes in a round cell with 88 rings and 320 layers.
+  inputs:
+    hot_face: 1100 degC
+    shell_temperature: 100 degC
+    lining_thickness: 200 mm
+    anchor_length: 150 mm
+    anchor_diameter: 8 mm
+    anchor_density: 30 1/m**2
+    anchor_conductivity: 22 W/(m*K)
+    lining_conductivity: 1 W/(m*K)
+  expect:
+    no_warnings: true
+    results:
+      tip_temperature:
+        value: 775.861
+        unit: degC
+        rel_tol: 0.005
+      added_flux:
+        value: 107.191
+        unit: W/m**2
+        rel_tol: 0.005
+      plain_flux:
+        value: 5000.0
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      lining_at_tip:
+        value: 850.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-8004-V2
+  title: Tip kept at 700 °C
+  kind: hand_calculation
+  source: 'The added heat follows from the tip: Q_a = (22 − 1)·π·0.004²·600/0.2 with 700 °C at the tip.'
+  inputs:
+    hot_face: 1100 degC
+    shell_temperature: 100 degC
+    lining_thickness: 200 mm
+    anchor_length: 134.376141 mm
+    anchor_diameter: 8 mm
+    anchor_density: 30 1/m**2
+    anchor_conductivity: 22 W/(m*K)
+    lining_conductivity: 1 W/(m*K)
+  expect:
+    no_warnings: true
+    results:
+      tip_temperature:
+        value: 700.0
+        unit: degC
+        rel_tol: 1.0e-05
+      heat_per_anchor:
+        value: 3.16672539
+        unit: W
+        rel_tol: 2.0e-05
+      added_share:
+        value: 0.0190003524
+        unit: '1'
+        rel_tol: 2.0e-05
+- id: H-8004-B1
+  title: Anchor that conducts hardly better than the lining
+  kind: boundary
+  source: The anchor takes the temperature of the lining.
+  inputs:
+    hot_face: 1100 degC
+    shell_temperature: 100 degC
+    lining_thickness: 200 mm
+    anchor_length: 150 mm
+    anchor_diameter: 8 mm
+    anchor_density: 30 1/m**2
+    anchor_conductivity: 1.0001 W/(m*K)
+    lining_conductivity: 1 W/(m*K)
+  expect:
+    results:
+      tip_temperature:
+        value: 850.0
+        unit: degC
+        rel_tol: 0.0001
+- id: H-8004-B2
+  title: Tip above the limit of the alloy
+  kind: boundary
+  source: The tip is at 779 °C; the length for 700 °C gives 700 °C in the case above.
+  inputs:
+    hot_face: 1100 degC
+    shell_temperature: 100 degC
+    lining_thickness: 200 mm
+    anchor_length: 150 mm
+    anchor_diameter: 8 mm
+    anchor_density: 30 1/m**2
+    anchor_conductivity: 22 W/(m*K)
+    lining_conductivity: 1 W/(m*K)
+    tip_limit: 700 degC
+  expect:
+    warnings:
+    - tip_too_hot
+    results:
+      longest_anchor:
+        value: 134.376
+        unit: mm
+        rel_tol: 0.0001
+      cover_needed:
+        value: 65.624
+        unit: mm
+        rel_tol: 0.0002
+- id: H-8004-R1
+  title: Anchor up to the hot face
+  kind: reject
+  source: The tip has to be covered.
+  inputs:
+    hot_face: 1100 degC
+    shell_temperature: 100 degC
+    lining_thickness: 200 mm
+    anchor_length: 200 mm
+    anchor_diameter: 8 mm
+    anchor_density: 30 1/m**2
+    anchor_conductivity: 22 W/(m*K)
+    lining_conductivity: 1 W/(m*K)
+  expect_error: out_of_scope
+- id: H-8004-R2
+  title: Anchors too dense
+  kind: reject
+  source: More than 4 % of the area.
+  inputs:
+    hot_face: 1100 degC
+    shell_temperature: 100 degC
+    lining_thickness: 200 mm
+    anchor_length: 150 mm
+    anchor_diameter: 8 mm
+    anchor_density: 1500 1/m**2
+    anchor_conductivity: 22 W/(m*K)
+    lining_conductivity: 1 W/(m*K)
+  expect_error: out_of_scope

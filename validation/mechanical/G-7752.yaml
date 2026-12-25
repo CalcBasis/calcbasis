@@ -1,0 +1,374 @@
+calculation: mechanical/G-7752
+cases:
+- id: G-7752-V1
+  title: Beam of 762 mm over 8 m
+  kind: hand_calculation
+  source: 0.60·26·√(200000/379.5) = 358 mm governs the slot.
+  inputs:
+    ry: 1.1
+    plastic_modulus: 6200.0 cm^3
+    clear_span: 8.0 m
+    yield_strength: 345.0 MPa
+    tensile_strength: 450.0 MPa
+    beam_depth: 762.0 mm
+    beam_flange_width: 267.0 mm
+    beam_flange_thickness: 26.0 mm
+    beam_web_thickness: 15.0 mm
+    flat_web_depth: 660.0 mm
+    shear_plate_width: 130.0 mm
+    shear_plate_height: 610.0 mm
+    shear_plate_thickness: 12.0 mm
+    gravity_shear: 120.0 kN
+  expect:
+    no_warnings: true
+    results:
+      slot_length:
+        value: 358.124
+        unit: mm
+        rel_tol: 1.0e-05
+      slot_length_least:
+        value: 322.312
+        unit: mm
+        rel_tol: 1.0e-05
+      slot_length_most:
+        value: 393.937
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_thickness_required:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_width_least:
+        value: 119.375
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_width_most:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-05
+      weld_moment:
+        value: 271.168
+        unit: kN*m
+        rel_tol: 1.0e-05
+      weld_shear:
+        value: 364.668
+        unit: kN
+        rel_tol: 1.0e-05
+      weld_eccentricity:
+        value: 743.601
+        unit: mm
+        rel_tol: 1.0e-05
+      face_moment:
+        value: 2817.62
+        unit: kN*m
+        rel_tol: 1.0e-05
+      hinge_moment:
+        value: 2710.95
+        unit: kN*m
+        rel_tol: 1.0e-05
+      hinge_shear:
+        value: 820.504
+        unit: kN
+        rel_tol: 1.0e-05
+      peak_factor:
+        value: 1.15217
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_share:
+        value: 0.444444
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7752-V2
+  title: Short beam with thick flanges, plate too thin and too high
+  kind: hand_calculation
+  source: d/2 = 305 mm; 0.9·110 + 180 = 279 mm governs.
+  inputs:
+    ry: 1.1
+    plastic_modulus: 5000.0 cm^3
+    clear_span: 3.6 m
+    yield_strength: 345.0 MPa
+    tensile_strength: 450.0 MPa
+    beam_depth: 610.0 mm
+    beam_flange_width: 230.0 mm
+    beam_flange_thickness: 40.0 mm
+    beam_web_thickness: 18.0 mm
+    flat_web_depth: 510.0 mm
+    shear_plate_width: 110.0 mm
+    shear_plate_height: 505.0 mm
+    shear_plate_thickness: 10.0 mm
+  expect:
+    warnings:
+    - shear_plate_height
+    - shear_plate_too_thin
+    - short_span
+    results:
+      slot_length:
+        value: 279.0
+        unit: mm
+        rel_tol: 1.0e-05
+      slot_length_least:
+        value: 251.1
+        unit: mm
+        rel_tol: 1.0e-05
+      slot_length_most:
+        value: 306.9
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_thickness_required:
+        value: 12.0
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_width_least:
+        value: 93.0
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_width_most:
+        value: 139.5
+        unit: mm
+        rel_tol: 1.0e-05
+      weld_moment:
+        value: 179.212
+        unit: kN*m
+        rel_tol: 1.0e-05
+      weld_shear:
+        value: 462.014
+        unit: kN
+        rel_tol: 1.0e-05
+      weld_eccentricity:
+        value: 387.893
+        unit: mm
+        rel_tol: 1.0e-05
+      face_moment:
+        value: 2328.55
+        unit: kN*m
+        rel_tol: 1.0e-05
+      hinge_moment:
+        value: 2186.25
+        unit: kN*m
+        rel_tol: 1.0e-05
+      hinge_shear:
+        value: 1293.64
+        unit: kN
+        rel_tol: 1.0e-05
+      peak_factor:
+        value: 1.15217
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_share:
+        value: 0.357143
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7752-V3
+  title: Beam of 250 MPa steel
+  kind: hand_calculation
+  source: C_pr is limited to 1.2; least plate 10 mm.
+  inputs:
+    ry: 1.5
+    plastic_modulus: 1650.0 cm^3
+    clear_span: 6.0 m
+    yield_strength: 250.0 MPa
+    tensile_strength: 400.0 MPa
+    beam_depth: 460.0 mm
+    beam_flange_width: 190.0 mm
+    beam_flange_thickness: 16.0 mm
+    beam_web_thickness: 9.0 mm
+    flat_web_depth: 390.0 mm
+    shear_plate_width: 100.0 mm
+    shear_plate_height: 340.0 mm
+    shear_plate_thickness: 10.0 mm
+  expect:
+    no_warnings: true
+    results:
+      slot_length:
+        value: 221.703
+        unit: mm
+        rel_tol: 1.0e-05
+      slot_length_least:
+        value: 199.532
+        unit: mm
+        rel_tol: 1.0e-05
+      slot_length_most:
+        value: 243.873
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_thickness_required:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_width_least:
+        value: 73.9008
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_width_most:
+        value: 110.851
+        unit: mm
+        rel_tol: 1.0e-05
+      weld_moment:
+        value: 61.6026
+        unit: kN*m
+        rel_tol: 1.0e-05
+      weld_shear:
+        value: 134.755
+        unit: kN
+        rel_tol: 1.0e-05
+      weld_eccentricity:
+        value: 457.145
+        unit: mm
+        rel_tol: 1.0e-05
+      face_moment:
+        value: 768.103
+        unit: kN*m
+        rel_tol: 1.0e-05
+      hinge_moment:
+        value: 742.5
+        unit: kN*m
+        rel_tol: 1.0e-05
+      hinge_shear:
+        value: 256.034
+        unit: kN
+        rel_tol: 1.0e-05
+      peak_factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_share:
+        value: 0.526316
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7752-B1
+  title: Plate width at half the slot length
+  kind: boundary
+  source: l_p = l_s/2 is still allowed.
+  inputs:
+    ry: 1.5
+    plastic_modulus: 1650.0 cm^3
+    clear_span: 6.0 m
+    yield_strength: 250.0 MPa
+    tensile_strength: 400.0 MPa
+    beam_depth: 460.0 mm
+    beam_flange_width: 190.0 mm
+    beam_flange_thickness: 16.0 mm
+    beam_web_thickness: 9.0 mm
+    flat_web_depth: 390.0 mm
+    shear_plate_width: 110.85125168440815 mm
+    shear_plate_height: 340.0 mm
+    shear_plate_thickness: 10.0 mm
+  expect:
+    no_warnings: true
+    results:
+      slot_length:
+        value: 221.703
+        unit: mm
+        rel_tol: 1.0e-05
+      slot_length_least:
+        value: 199.532
+        unit: mm
+        rel_tol: 1.0e-05
+      slot_length_most:
+        value: 243.873
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_thickness_required:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_width_least:
+        value: 73.9008
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_width_most:
+        value: 110.851
+        unit: mm
+        rel_tol: 1.0e-05
+      weld_moment:
+        value: 61.6026
+        unit: kN*m
+        rel_tol: 1.0e-05
+      weld_shear:
+        value: 135.261
+        unit: kN
+        rel_tol: 1.0e-05
+      weld_eccentricity:
+        value: 455.435
+        unit: mm
+        rel_tol: 1.0e-05
+      face_moment:
+        value: 770.988
+        unit: kN*m
+        rel_tol: 1.0e-05
+      hinge_moment:
+        value: 742.5
+        unit: kN*m
+        rel_tol: 1.0e-05
+      hinge_shear:
+        value: 256.996
+        unit: kN
+        rel_tol: 1.0e-05
+      peak_factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_share:
+        value: 0.526316
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7752-R1
+  title: Shear plate higher than the flat web
+  kind: reject
+  source: It does not fit.
+  inputs:
+    ry: 1.1
+    plastic_modulus: 6200.0 cm^3
+    clear_span: 8.0 m
+    yield_strength: 345.0 MPa
+    tensile_strength: 450.0 MPa
+    beam_depth: 762.0 mm
+    beam_flange_width: 267.0 mm
+    beam_flange_thickness: 26.0 mm
+    beam_web_thickness: 15.0 mm
+    flat_web_depth: 660.0 mm
+    shear_plate_width: 130.0 mm
+    shear_plate_height: 680 mm
+    shear_plate_thickness: 12.0 mm
+    gravity_shear: 120.0 kN
+  expect_error: invalid_value
+- id: G-7752-R2
+  title: Span in millimetres
+  kind: reject
+  source: Wrong value.
+  inputs:
+    ry: 1.1
+    plastic_modulus: 6200.0 cm^3
+    clear_span: 0.2 m
+    yield_strength: 345.0 MPa
+    tensile_strength: 450.0 MPa
+    beam_depth: 762.0 mm
+    beam_flange_width: 267.0 mm
+    beam_flange_thickness: 26.0 mm
+    beam_web_thickness: 15.0 mm
+    flat_web_depth: 660.0 mm
+    shear_plate_width: 130.0 mm
+    shear_plate_height: 610.0 mm
+    shear_plate_thickness: 12.0 mm
+    gravity_shear: 120.0 kN
+  expect_error: invalid_value
+- id: G-7752-R3
+  title: Strengths exchanged
+  kind: reject
+  source: F_u below F_y.
+  inputs:
+    ry: 1.1
+    plastic_modulus: 6200.0 cm^3
+    clear_span: 8.0 m
+    yield_strength: 450 MPa
+    tensile_strength: 345 MPa
+    beam_depth: 762.0 mm
+    beam_flange_width: 267.0 mm
+    beam_flange_thickness: 26.0 mm
+    beam_web_thickness: 15.0 mm
+    flat_web_depth: 660.0 mm
+    shear_plate_width: 130.0 mm
+    shear_plate_height: 610.0 mm
+    shear_plate_thickness: 12.0 mm
+    gravity_shear: 120.0 kN
+  expect_error: invalid_value

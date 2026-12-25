@@ -318,3 +318,19 @@ cases:
     thickness: *id001
     bar_diameter: *id002
   expect_error: out_of_scope
+- id: R-5009-R4
+  title: Bars far too thin for the wall
+  kind: reject
+  source: The spacing would be below 10 mm; before 1.0.1 this ended in an internal error.
+  inputs:
+    storeys: 3
+    building_height:
+      value: 9.6
+      unit: m
+    thickness:
+      value: 14000.0
+      unit: mm
+    bar_diameter:
+      value: 8.0
+      unit: mm
+  expect_error: out_of_scope

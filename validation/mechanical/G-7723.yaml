@@ -1,0 +1,278 @@
+calculation: mechanical/G-7723
+cases:
+- id: G-7723-V1
+  title: Interior joint with two equal beams
+  kind: hand_calculation
+  source: Sums of equations E3-2 and E3-3 by hand.
+  inputs:
+    column_yield_strength: 345.0 MPa
+    column_depth: 380.0 mm
+    beam_sides: two
+    hinge_distance: 350.0 mm
+    yield_strength: 345.0 MPa
+    tensile_strength: 450.0 MPa
+    ry: 1.1
+    plastic_modulus_1: 6000.0 cm^3
+    column_area_1: 420.0 cm^2
+    axial_force_1: 2500.0 kN
+    plastic_modulus_2: 6000.0 cm^3
+    column_area_2: 420.0 cm^2
+    axial_force_2: 2000.0 kN
+    beam_plastic_modulus: 2600.0 cm^3
+    hinge_spacing: 8.0 m
+    gravity_shear: 90.0 kN
+    beam_plastic_modulus_2: 2600.0 cm^3
+    hinge_spacing_2: 8.0 m
+    gravity_shear_2: -90.0 kN
+  expect:
+    no_warnings: true
+    results:
+      moment_ratio:
+        value: 1.35514
+        unit: '1'
+        rel_tol: 1.0e-05
+      column_moment:
+        value: 3497.14
+        unit: kN*m
+        rel_tol: 1.0e-05
+      beam_moment:
+        value: 2580.65
+        unit: kN*m
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.172533
+        unit: '1'
+        rel_tol: 1.0e-05
+      ratio_for_bracing:
+        value: 0.67757
+        unit: '1'
+        rel_tol: 1.0e-05
+      hinge_moment:
+        value: 1136.85
+        unit: kN*m
+        rel_tol: 1.0e-05
+      hinge_shear:
+        value: 374.213
+        unit: kN
+        rel_tol: 1.0e-05
+      peak_factor_used:
+        value: 1.15217
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7723-V2
+  title: Top storey joint with a WUF-W beam, too weak
+  kind: hand_calculation
+  source: C_pr = 1.4 and hinge at the column face. The low axial force points to the exception.
+  inputs:
+    column_yield_strength: 345.0 MPa
+    column_depth: 360.0 mm
+    beam_sides: one
+    hinge_distance: 0.0 mm
+    yield_strength: 345.0 MPa
+    tensile_strength: 450.0 MPa
+    ry: 1.1
+    plastic_modulus_1: 3000.0 cm^3
+    column_area_1: 250.0 cm^2
+    axial_force_1: 700.0 kN
+    beam_plastic_modulus: 3200.0 cm^3
+    hinge_spacing: 7.0 m
+    gravity_shear: 60.0 kN
+    peak_factor: 1.4
+  expect:
+    warnings:
+    - exception_possible
+    - weak_column
+    results:
+      moment_ratio:
+        value: 0.528804
+        unit: '1'
+        rel_tol: 1.0e-05
+      column_moment:
+        value: 951.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      beam_moment:
+        value: 1798.4
+        unit: kN*m
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.0811594
+        unit: '1'
+        rel_tol: 1.0e-05
+      ratio_for_bracing:
+        value: 0.264402
+        unit: '1'
+        rel_tol: 1.0e-05
+      hinge_moment:
+        value: 1700.16
+        unit: kN*m
+        rel_tol: 1.0e-05
+      hinge_shear:
+        value: 545.76
+        unit: kN
+        rel_tol: 1.0e-05
+      peak_factor_used:
+        value: 1.4
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7723-V3
+  title: Edge column in ASD
+  kind: hand_calculation
+  source: Axial force and gravity shear times 1.5. C_pr is limited to 1.2.
+  inputs:
+    column_yield_strength: 345.0 MPa
+    column_depth: 370.0 mm
+    beam_sides: one
+    hinge_distance: 320.0 mm
+    yield_strength: 248.0 MPa
+    tensile_strength: 400.0 MPa
+    ry: 1.5
+    plastic_modulus_1: 5000.0 cm^3
+    column_area_1: 380.0 cm^2
+    axial_force_1: 1200.0 kN
+    plastic_modulus_2: 4500.0 cm^3
+    column_area_2: 330.0 cm^2
+    axial_force_2: 900.0 kN
+    beam_plastic_modulus: 2000.0 cm^3
+    hinge_spacing: 7.5 m
+    gravity_shear: 40.0 kN
+    design_method: ASD
+  expect:
+    no_warnings: true
+    results:
+      moment_ratio:
+        value: 2.73793
+        unit: '1'
+        rel_tol: 1.0e-05
+      column_moment:
+        value: 2856.57
+        unit: kN*m
+        rel_tol: 1.0e-05
+      beam_moment:
+        value: 1043.33
+        unit: kN*m
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.1373
+        unit: '1'
+        rel_tol: 1.0e-05
+      ratio_for_bracing:
+        value: 1.36897
+        unit: '1'
+        rel_tol: 1.0e-05
+      hinge_moment:
+        value: 892.8
+        unit: kN*m
+        rel_tol: 1.0e-05
+      hinge_shear:
+        value: 298.08
+        unit: kN
+        rel_tol: 1.0e-05
+      peak_factor_used:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7723-B1
+  title: Same modulus and steel, very long beam
+  kind: boundary
+  source: With no axial force, C_pr = R_y = 1 and almost no shear the ratio is just below 1.
+  inputs:
+    column_yield_strength: 345.0 MPa
+    column_depth: 400.0 mm
+    beam_sides: one
+    hinge_distance: 0.0 mm
+    yield_strength: 345.0 MPa
+    tensile_strength: 345.0 MPa
+    ry: 1.0
+    plastic_modulus_1: 3000.0 cm^3
+    column_area_1: 250.0 cm^2
+    axial_force_1: 0.0 kN
+    beam_plastic_modulus: 3000.0 cm^3
+    hinge_spacing: 1000.0 m
+    gravity_shear: 0.0 kN
+  expect:
+    warnings:
+    - exception_possible
+    - weak_column
+    results:
+      moment_ratio:
+        value: 0.9996
+        unit: '1'
+        rel_tol: 1.0e-05
+      column_moment:
+        value: 1035.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      beam_moment:
+        value: 1035.41
+        unit: kN*m
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      ratio_for_bracing:
+        value: 0.4998
+        unit: '1'
+        rel_tol: 1.0e-05
+      hinge_moment:
+        value: 1035.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      hinge_shear:
+        value: 2.07
+        unit: kN
+        rel_tol: 1.0e-05
+      peak_factor_used:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7723-R1
+  title: Axial force yields the column
+  kind: reject
+  source: P/A above F_yc.
+  inputs:
+    column_yield_strength: 345.0 MPa
+    column_depth: 380.0 mm
+    beam_sides: two
+    hinge_distance: 350.0 mm
+    yield_strength: 345.0 MPa
+    tensile_strength: 450.0 MPa
+    ry: 1.1
+    plastic_modulus_1: 6000.0 cm^3
+    column_area_1: 420.0 cm^2
+    axial_force_1: 15000 kN
+    plastic_modulus_2: 6000.0 cm^3
+    column_area_2: 420.0 cm^2
+    axial_force_2: 2000.0 kN
+    beam_plastic_modulus: 2600.0 cm^3
+    hinge_spacing: 8.0 m
+    gravity_shear: 90.0 kN
+    beam_plastic_modulus_2: 2600.0 cm^3
+    hinge_spacing_2: 8.0 m
+    gravity_shear_2: -90.0 kN
+  expect_error: out_of_scope
+- id: G-7723-R2
+  title: Second column without its area
+  kind: reject
+  source: Area missing.
+  inputs:
+    column_yield_strength: 345.0 MPa
+    column_depth: 380.0 mm
+    beam_sides: two
+    hinge_distance: 350.0 mm
+    yield_strength: 345.0 MPa
+    tensile_strength: 450.0 MPa
+    ry: 1.1
+    plastic_modulus_1: 6000.0 cm^3
+    column_area_1: 420.0 cm^2
+    axial_force_1: 2500.0 kN
+    plastic_modulus_2: 6000.0 cm^3
+    axial_force_2: 2000.0 kN
+    beam_plastic_modulus: 2600.0 cm^3
+    hinge_spacing: 8.0 m
+    gravity_shear: 90.0 kN
+    beam_plastic_modulus_2: 2600.0 cm^3
+    hinge_spacing_2: 8.0 m
+    gravity_shear_2: -90.0 kN
+  expect_error: missing_input

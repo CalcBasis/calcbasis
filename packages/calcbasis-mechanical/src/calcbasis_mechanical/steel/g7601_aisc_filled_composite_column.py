@@ -22,20 +22,21 @@ _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 CLASSES = {1: "compact", 2: "noncompact", 3: "slender"}
 
 AISC_I2_2 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, chapter I, sections I1.3, I1.4 and I2.2",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter I, sections I1.3, I1.4 and I2.2",
     publisher="AISC",
     license_status="method_cited",
     section="I1.3; I1.4 and Table I1.1a; I2.2a, I2.2b, equations I2-9a to I2-13; I2.2c, equation I2-14",
     note="Table I1.1a (axial compression): walls of rectangular HSS and box sections b/t with λ_p = "
     "2.26√(E/F_y), λ_r = 3.00√(E/F_y), maximum 5.00√(E/F_y); round HSS D/t with λ_p = 0.15E/F_y, λ_r = "
-    "0.19E/F_y, maximum 0.31E/F_y. Compact: P_no = P_p = F_y·A_s + C2·f'c·(A_c + A_sr·E_s/E_c), C2 = 0.85 "
-    "rectangular, 0.95 round. Noncompact: P_no = P_p − (P_p − P_y)/(λ_r − λ_p)²·(λ − λ_p)², P_y = F_y·A_s + "
-    "0.7·f'c·(A_c + A_sr·E_s/E_c). Slender: P_no = F_cr·A_s + 0.7·f'c·(A_c + A_sr·E_s/E_c), F_cr = "
-    "9E_s/(b/t)² rectangular, 0.72F_y/((D/t)·F_y/E_s)^0.2 round. EI_eff = E_s·I_s + E_s·I_sr + C3·E_c·I_c, "
-    "C3 = 0.45 + 3(A_s + A_sr)/A_g ≤ 0.9. Column curve, φ_c, Ω_c and E_c as in I2.1b; steel at least 1 % "
-    "of the gross area; the bare steel strength may be used when larger. Tension: P_n = A_s·F_y + "
-    "A_sr·F_ysr, φ_t = 0.90, Ω_t = 1.67. Method cited; text not reproduced. Checked against the text of "
-    "ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 edition was not read.",
+    "0.19E/F_y, maximum 0.31E/F_y. Compact: P_no = P_p = F_y·A_s + C2·f'c·(A_c + A_sr·E_s/E_c), C2 = "
+    "0.85 rectangular, 0.95 round. Noncompact: P_no = P_p − (P_p − P_y)/(λ_r − λ_p)²·(λ − λ_p)², P_y = "
+    "F_y·A_s + 0.7·f'c·(A_c + A_sr·E_s/E_c). Slender: P_no = F_cr·A_s + 0.7·f'c·(A_c + A_sr·E_s/E_c), "
+    "F_cr = 9E_s/(b/t)² rectangular, 0.72F_y/((D/t)·F_y/E_s)^0.2 round (F_n in the 2022 edition). "
+    "EI_eff = E_s·I_s + E_s·I_sr + C3·E_c·I_c, C3 = 0.45 + 3(A_s + A_sr)/A_g ≤ 0.9. Column curve, φ_c, "
+    "Ω_c and E_c as in I2.1b; steel at least 1 % of the gross area; the bare steel strength may be used "
+    "when larger. Tension: P_n = A_s·F_y + A_sr·F_ysr, φ_t = 0.90, Ω_t = 1.67. Method cited; text not "
+    "reproduced. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January "
+    "2025) on 2026-12-25.",
 )
 
 
@@ -143,7 +144,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Filled composite column (concrete-filled HSS), axial strength (AISC 360 I2.2)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Axial compressive and tensile strength of a concrete-filled rectangular or round HSS or box "
             "section by AISC 360 section I2.2: local buckling class by Table I1.1a, P_no for compact, noncompact "
@@ -257,7 +258,7 @@ register(
             "Load transfer (I6), combined axial force and flexure (I5) and shear (I4) are not covered.",
             "The bare steel strength by chapter E (E7 for slender walls) is not computed here; give it if you "
             "want it considered.",
-            "AISC 360-22 was not read; check the edition your project uses.",
+            "Stronger materials than I1.3 allows (Appendix 2 of the 2022 edition) are not covered.",
         ),
         sources=(AISC_I2_2,),
         related=("mechanical/G-7602", "mechanical/G-2105"),

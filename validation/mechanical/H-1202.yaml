@@ -1,0 +1,100 @@
+calculation: mechanical/H-1202
+cases:
+- id: H-1202-V1
+  title: Pipe 30 mm off the centre of its casing
+  kind: cross_check
+  source: Two line sources placed so that both circles become isotherms.
+  inputs:
+    arrangement: inside
+    first_diameter: 100 mm
+    second_diameter: 200 mm
+    first_temperature: 150 degC
+    second_temperature: 40 degC
+    conductivity: 0.05 W/(m*K)
+    axis_distance: 30 mm
+  expect:
+    warnings:
+    - off_centre
+    results:
+      shape_factor:
+        value: 11.252078
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_per_length:
+        value: 61.8864291
+        unit: W/m
+        rel_tol: 1.0e-06
+      resistance:
+        value: 1.77744946
+        unit: m*K/W
+        rel_tol: 1.0e-06
+      gap:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      offset_ratio:
+        value: 1.24130449
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-1202-V2
+  title: Two pipes side by side
+  kind: cross_check
+  source: The same with a line source in each pipe.
+  inputs:
+    arrangement: side_by_side
+    first_diameter: 100 mm
+    second_diameter: 150 mm
+    axis_distance: 250 mm
+    first_temperature: 90 degC
+    second_temperature: 50 degC
+    conductivity: 1.6 W/(m*K)
+  expect:
+    no_warnings: true
+    results:
+      shape_factor:
+        value: 2.3538188
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_per_length:
+        value: 150.644403
+        unit: W/m
+        rel_tol: 1.0e-06
+      gap:
+        value: 125.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: H-1202-B1
+  title: Centred
+  kind: boundary
+  source: 2·π/ln 2; the offset ratio is 1.
+  inputs:
+    arrangement: inside
+    first_diameter: 100 mm
+    second_diameter: 200 mm
+    first_temperature: 150 degC
+    second_temperature: 40 degC
+    conductivity: 0.05 W/(m*K)
+    axis_distance: 0 mm
+  expect:
+    results:
+      shape_factor:
+        value: 9.06472028
+        unit: '1'
+        rel_tol: 1.0e-06
+      offset_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-1202-R1
+  title: Pipe on the casing
+  kind: reject
+  source: No gap is left.
+  inputs:
+    arrangement: inside
+    first_diameter: 100 mm
+    second_diameter: 200 mm
+    first_temperature: 150 degC
+    second_temperature: 40 degC
+    conductivity: 0.05 W/(m*K)
+    axis_distance: 50 mm
+  expect_error: out_of_scope

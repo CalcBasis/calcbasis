@@ -10,14 +10,13 @@ CALC_ID = "mechanical/G-3001"
 PHI_B, OMEGA_B = 0.90, 1.67
 
 AISC_F2 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, chapter F, section F2 "
-    "(doubly symmetric compact I-shaped members bent about their major axis)",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter F, section F2 (doubly "
+    "symmetric compact I-shaped members bent about their major axis)",
     publisher="AISC",
     license_status="method_cited",
-    note="Yielding (M_p = F_y·Z_x) and lateral-torsional buckling with the limiting lengths L_p and L_r; "
-    "φ_b = 0.90, Ω_b = 1.67. Method cited; text not reproduced. "
-    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
-    "edition was not read.",
+    note="Yielding (M_p = F_y·Z_x) and lateral-torsional buckling with the limiting lengths L_p and L_r; φ_b "
+    "= 0.90, Ω_b = 1.67. Method cited; text not reproduced. Checked against the text of ANSI/AISC "
+    "360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.",
 )
 
 
@@ -67,7 +66,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Flexural strength of compact I shapes, major axis (AISC 360 F2)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Flexural strength of a doubly symmetric I-shaped beam with compact web and flanges, bent about "
             "its major axis, by AISC 360 section F2: the plastic moment M_p, the limiting unbraced lengths L_p "
