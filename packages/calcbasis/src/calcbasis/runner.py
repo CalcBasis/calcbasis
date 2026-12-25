@@ -312,6 +312,17 @@ _NUMERIC_FAILURES = {
 }
 
 
+def _is_domain_error(exc: ValueError) -> bool:
+    """Whether the math module raised this for an argument outside the domain of a function.
+
+    Up to Python 3.13 the text is "math domain error". From 3.14 on, sqrt, log, acos and others say
+    "expected a nonnegative input, got -1.0", "expected a positive input",
+    "expected a number in range from -1 up to 1, got 2.0" or "expected argument value not less than 1, got 0.0".
+    """
+    text = str(exc)
+    return text == "math domain error" or text.startswith(("expected a ", "expected argument "))
+
+
 def _numeric_failure(calc_id: str, exc: BaseException | None, kind: str | None = None) -> CalcError:
     """The refusal for a formula that broke down arithmetically.
 
@@ -373,7 +384,7 @@ def run(
     except (ZeroDivisionError, OverflowError) as exc:
         raise _numeric_failure(calc.id, exc) from None
     except ValueError as exc:
-        if str(exc) != "math domain error":
+        if not _is_domain_error(exc):
             raise
         raise _numeric_failure(calc.id, exc) from None
     except TypeError as exc:
