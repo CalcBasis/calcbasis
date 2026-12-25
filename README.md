@@ -80,7 +80,7 @@ Numbers from the catalog on 2026-12-23. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **4,917** in total: 4,265 open source, 652 closed source in the hosted service |
+| **Calculations** | **4,926** in total: 4,265 open source, 661 closed source in the hosted service |
 | **Verification cases** | **29,867**: 2,085 from published literature, 11,723 hand calculations, 2,029 cross-checks, 6,247 boundary and 7,783 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
@@ -634,28 +634,28 @@ diffusion out of particles, percolation, supercritical extraction and solubility
 </details>
 
 <details>
-<summary><b>🔥 Heat transfer and insulation</b> · 185 open, more being added</summary>
+<summary><b>🔥 Heat transfer and insulation</b> · 185 open, 12 hosted, more being added</summary>
 
 <br>
 
-| Group | Open |
-| --- | ---: |
-| [Heat conduction](https://calcbasis.com/calculations/mechanical/heat-conduction/) | 22 |
-| [Fins](https://calcbasis.com/calculations/mechanical/fins/) | 7 |
-| [Transient heating and cooling](https://calcbasis.com/calculations/mechanical/transient-heating/) | 19 |
-| [Freezing, melting and heat storage](https://calcbasis.com/calculations/mechanical/freezing-heat-storage/) | 15 |
-| [Thermal radiation](https://calcbasis.com/calculations/mechanical/thermal-radiation/) | 21 |
-| [Convection](https://calcbasis.com/calculations/mechanical/convection/) | 24 |
-| [Insulation of equipment](https://calcbasis.com/calculations/mechanical/equipment-insulation/) | 14 |
-| [Furnaces and linings](https://calcbasis.com/calculations/mechanical/furnaces/) | 15 |
-| [Cryogenic insulation](https://calcbasis.com/calculations/mechanical/cryogenic-insulation/) | 8 |
-| [Electronics cooling](https://calcbasis.com/calculations/mechanical/electronics-cooling/) | 8 |
-| [Heat pipes](https://calcbasis.com/calculations/mechanical/heat-pipes/) | 4 |
-| [Temperature measurement](https://calcbasis.com/calculations/mechanical/temperature-measurement/) | 5 |
-| [Windows and shading (GB)](https://calcbasis.com/calculations/mechanical/windows-shading-gb/) | 5 |
-| [Heating loads, networks and ground loops](https://calcbasis.com/calculations/mechanical/heating-supply/) | 4 |
-| [Building envelope (GB 50176)](https://calcbasis.com/calculations/mechanical/building-thermal-gb/) | 12 |
-| [Building insulation (IS 3792)](https://calcbasis.com/calculations/mechanical/building-thermal-india/) | 2 |
+| Group | Open | Hosted |
+| --- | ---: | ---: |
+| [Heat conduction](https://calcbasis.com/calculations/mechanical/heat-conduction/) | 22 | 1 |
+| [Fins](https://calcbasis.com/calculations/mechanical/fins/) | 7 | – |
+| [Transient heating and cooling](https://calcbasis.com/calculations/mechanical/transient-heating/) | 19 | 1 |
+| [Freezing, melting and heat storage](https://calcbasis.com/calculations/mechanical/freezing-heat-storage/) | 15 | – |
+| [Thermal radiation](https://calcbasis.com/calculations/mechanical/thermal-radiation/) | 21 | 2 |
+| [Convection](https://calcbasis.com/calculations/mechanical/convection/) | 24 | – |
+| [Insulation of equipment](https://calcbasis.com/calculations/mechanical/equipment-insulation/) | 14 | – |
+| [Furnaces and linings](https://calcbasis.com/calculations/mechanical/furnaces/) | 15 | 2 |
+| [Cryogenic insulation](https://calcbasis.com/calculations/mechanical/cryogenic-insulation/) | 8 | 1 |
+| [Electronics cooling](https://calcbasis.com/calculations/mechanical/electronics-cooling/) | 8 | – |
+| [Heat pipes](https://calcbasis.com/calculations/mechanical/heat-pipes/) | 4 | 1 |
+| [Temperature measurement](https://calcbasis.com/calculations/mechanical/temperature-measurement/) | 5 | – |
+| [Windows and shading (GB)](https://calcbasis.com/calculations/mechanical/windows-shading-gb/) | 5 | – |
+| [Heating loads, networks and ground loops](https://calcbasis.com/calculations/mechanical/heating-supply/) | 4 | – |
+| [Building envelope (GB 50176)](https://calcbasis.com/calculations/mechanical/building-thermal-gb/) | 12 | 4 |
+| [Building insulation (IS 3792)](https://calcbasis.com/calculations/mechanical/building-thermal-india/) | 2 | – |
 
 Conduction: plane walls, cylinders and spheres of several layers with films and contacts, conductivity that changes
 with temperature, bounds for walls with parallel paths, tapered supports, fasteners through insulation, and the
@@ -692,6 +692,11 @@ halls, loss of district heating networks, pipes in shallow trenches, horizontal 
 50176-2016: resistance and heat transfer coefficient, mixed walls, thermal bridges, thermal inertia, sol-air
 temperature, least resistance of walls, roofs, floors and basement walls, surface condensation, vapour pressure and
 condensation inside the wall.
+
+Hosted: heat flow through a thermal bridge section of any rectangles, unsteady conduction through layers, view factors
+of polygons in any position and with screens in between, the fired chamber as one well stirred gas, linings of
+intermittent furnaces, foam with multilayer insulation of variable density, heat pipes with control gas, and to GB
+50176 the tables of materials and air layers, planted roofs, and the highest inner surface temperature in summer.
 
 </details>
 
