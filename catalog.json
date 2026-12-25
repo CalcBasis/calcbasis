@@ -974,7 +974,7 @@
     }
   },
   "counts": {
-    "available": 4010,
+    "available": 4017,
     "hosted": 568,
     "planned": 0
   },
@@ -390990,36 +390990,48 @@
     {
       "id": "mechanical/G-1407",
       "name": "Seismic width-to-thickness limits: highly and moderately ductile members (AISC 341-16, 341-22)",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "tier": "open",
       "availability": "available",
-      "summary": "Limits λ_hd and λ_md of AISC 341 for flanges, webs, HSS walls and round HSS of members in seismic frames, for the 2016 or the 2022 edition, with a check of a given ratio.",
+      "summary": "Limits λ_hd and λ_md of AISC 341 for flanges, webs, HSS walls and round HSS of members in seismic frames, for the 2022 edition in force or the older 2016 edition, with a check of a given ratio.",
       "review_status": "community_verification",
       "inputs": [
         {
           "name": "edition",
-          "description": "Edition of AISC 341.",
+          "description": "Edition of AISC 341. The 2022 edition is in force; 2016 is for reference only.",
           "kind": "choice",
-          "required": true,
+          "required": false,
           "choices": [
             "2016",
             "2022"
-          ]
+          ],
+          "default": {
+            "value": "2022",
+            "reason": "The edition in force."
+          }
         },
         {
           "name": "element",
-          "description": "Element. flange: flanges of I-shapes, channels and tees, tee stems, angle legs (b/t). web_moment_frame, web_other_frame: webs of I-shaped beams and columns (h/t_w). brace_web: webs of I-shaped braces. hss_wall_…: walls of rectangular HSS (b/t, h/t). round_hss_…: D/t.",
+          "description": "Element. flange: flanges of I-shapes, channels and tees, tee stems, angle legs (b/t). web_moment_frame, web_other_frame: webs of I-shaped beams and columns (h/t_w). brace_web: webs of I-shaped braces. hss_wall_brace: walls of rectangular HSS and boxes in braces. hss_flange_column, hss_web_column: flange or web of rectangular HSS, boxes and boxed I-shapes in beams and columns. round_hss_…: D/t. double_angle_leg: horizontal legs of double angles. h_pile_…: H-piles. box_link_…: box links of eccentric braces. filled_…: HSS or box filled with concrete.",
           "kind": "choice",
           "required": true,
           "choices": [
             "flange",
             "web_moment_frame",
             "web_other_frame",
+            "hss_web_column",
             "brace_web",
             "hss_wall_brace",
-            "hss_wall_column",
+            "hss_flange_column",
             "round_hss_brace",
-            "round_hss_column"
+            "round_hss_column",
+            "double_angle_leg",
+            "h_pile_flange",
+            "h_pile_web",
+            "box_link_flange",
+            "box_link_web",
+            "filled_rectangular",
+            "filled_round"
           ]
         },
         {
@@ -391142,7 +391154,7 @@
           "latex": "c_{hd} = 2.5 (1 - C_a)^{2.3}, \\quad c_{md} = 5.4 (1 - C_a)^{2.3}"
         },
         {
-          "text": "2022 other webs, C_a ≤ 0.113: c_hd = 2.45·(1 − 1.04·C_a), c_md = 3.76·(1 − 3.05·C_a)",
+          "text": "2022 webs of other frames, HSS and boxes, C_a ≤ 0.113: c_hd = 2.45·(1 − 1.04·C_a), c_md = 3.76·(1 − 3.05·C_a)",
           "latex": "c_{hd} = 2.45 (1 - 1.04 C_a), \\quad c_{md} = 3.76 (1 - 3.05 C_a)"
         },
         {
@@ -391156,23 +391168,25 @@
       ],
       "limitations": [
         "Which members must be highly or moderately ductile follows from the chapter on the seismic system and is not decided here.",
-        "H-piles, built-up boxes, boxed I-shapes and link beams are not included. Their limits differ.",
-        "The table of the standard was not read. Check the limit against your copy of AISC 341."
+        "The table of the 2016 edition was not read. Its limits come from publications that quote it.",
+        "Use the design wall thickness of hollow sections, not the nominal one."
       ],
       "applicability_checks": [],
       "sources": [
         {
-          "title": "ANSI/AISC 341-16 and 341-22, Seismic Provisions for Structural Steel Buildings, Table D1.1",
+          "title": "ANSI/AISC 341-22, Seismic Provisions for Structural Steel Buildings, September 26, 2022",
           "license_status": "method_cited",
           "publisher": "American Institute of Steel Construction",
-          "note": "Limits λ_hd and λ_md. The table itself was not read. The limits come from the publications listed below, which quote them."
+          "section": "Section D1.1b, tables D1.1a and D1.1b",
+          "url": "https://www.aisc.org/standards",
+          "note": "All limits of the 2022 edition, compared line by line with the tables. Method cited; text not reproduced. Read on 2026-12-25."
         },
         {
           "title": "Common seismic requirements (Seismic: AISC 341), Tekla Structural Designer 2025 product guide",
           "license_status": "method_cited",
           "publisher": "Trimble",
           "url": "https://help.trimble.com/doc/tekla-structural-designer/2025/ref_common_seismic_requirements_aisc_341",
-          "note": "Read on 2026-12-22 for all coefficients of both editions. For λ_md of 2016 it leaves R_y out of C_a."
+          "note": "Read on 2026-12-22. The limits of the 2016 edition come from here. For λ_md it leaves R_y out of C_a."
         },
         {
           "title": "Highly Ductile Limits for Deep Steel Columns",
@@ -391203,19 +391217,19 @@
         "mechanical/G-8508"
       ],
       "available_versions": [
-        "1.0.0"
+        "2.0.0"
       ],
       "verification": {
-        "cases": 12,
+        "cases": 19,
         "by_kind": {
-          "boundary": 2,
-          "hand_calculation": 4,
+          "boundary": 3,
+          "hand_calculation": 8,
           "published": 4,
-          "reject": 2
+          "reject": 4
         },
         "file": "validation/mechanical/G-1407.yaml"
       },
-      "name_zh": "美标抗震用板件宽厚比限值 λhd、λmd（AISC 341-16、341-22）",
+      "name_zh": "美标抗震用板件宽厚比限值 λhd、λmd：梁柱、支撑、H 型钢桩、箱形消能梁段、钢管混凝土（AISC 341-16、341-22）",
       "keywords": [
         "AISC 341 Table D1.1",
         "seismically compact section",
@@ -391231,8 +391245,23 @@
       "group": "steel-sections",
       "slug": "g-1407-aisc-seismic-slenderness",
       "guidance": "Use this to see whether a flange, a web or an HSS wall meets the highly ductile or moderately ductile limit of AISC 341. Choose the edition of your building code, the element, F_y and R_y. Webs of beams and columns also need the axial force ratio C_a. For the ordinary limits of AISC 360 use mechanical/G-1401 and mechanical/G-1402.",
-      "updated": "2026-12-23T00:49:33+00:00",
+      "updated": "2026-12-25T03:32:27+00:00",
       "changes": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "Checked against the text of AISC 341-22. New elements, and a corrected choice for the webs of hollow and box columns.",
+          "reason": "The 2022 standard was read in full. The web of a hollow or box column has its own limit with the axial force; the old choice for column walls used the flange limit for all walls.",
+          "effect_on_results": "hss_wall_column is replaced by hss_flange_column and hss_web_column. The web limit is now less strict. Other limits do not change.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 597,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/597"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-22",
@@ -460899,7 +460928,7 @@
       ],
       "limitations": [
         "The strong column weak beam checks (17.2.5-3, 17.2.5-4) are separate.",
-        "AISC 358 chapter 5 and JGJ 99 were not read; only GB 50017 17.3.8 is followed."
+        "Only GB 50017 17.3.8 is followed; JGJ 99 was not read. For AISC 358 use mechanical/G-7725."
       ],
       "applicability_checks": [],
       "sources": [
@@ -460915,7 +460944,7 @@
           "license_status": "own_derivation",
           "publisher": "CalcBasis",
           "section": "Derivation used here",
-          "note": "r = (4c² + b²)/(8c) is the radius of an arc of chord b and sagitta c, so c is read as the cut depth at each flange edge and the narrowest flange width is b_f − 2c. The plastic modulus of the reduced section is W_p − 2c·t_f·(h_b − t_f) (both flanges cut on both edges, web unchanged), and the plastic hinge is placed at the middle of the cut, a + b/2 from the column face. AISC 358 chapter 5 was not read."
+          "note": "r = (4c² + b²)/(8c) is the radius of an arc of chord b and sagitta c, so c is read as the cut depth at each flange edge and the narrowest flange width is b_f − 2c. The plastic modulus of the reduced section is W_p − 2c·t_f·(h_b − t_f) (both flanges cut on both edges, web unchanged), and the plastic hinge is placed at the middle of the cut, a + b/2 from the column face."
         }
       ],
       "related": [
@@ -460952,7 +460981,7 @@
       "group": "steel-joints",
       "slug": "g-6107-gb-reduced-beam-section",
       "guidance": "Use this to check the cut geometry of a dog-bone (reduced beam section) beam-to-column joint against GB 50017 17.3.8 and get the arc radius, the plastic hinge position, the reduced plastic modulus and the 0.80 moment factor for the reduced-section check.",
-      "updated": "2026-12-20T03:25:52+00:00",
+      "updated": "2026-12-25T03:32:27+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -463562,7 +463591,7 @@
     {
       "id": "mechanical/G-6208",
       "name": "Gusset plate fold clearance for seismic braces: 2t line and 8t ellipse",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
       "summary": "How far a brace may lap onto a corner gusset that must fold when the brace buckles out of plane, with a straight fold zone of two thicknesses and with an elliptical one of eight thicknesses.",
@@ -463778,6 +463807,14 @@
       "applicability_checks": [],
       "sources": [
         {
+          "title": "ANSI/AISC 341-22, Seismic Provisions for Structural Steel Buildings, September 26, 2022",
+          "license_status": "method_cited",
+          "publisher": "American Institute of Steel Construction",
+          "section": "Commentary to section F2.6c",
+          "url": "https://www.aisc.org/standards",
+          "note": "The commentary gives the linear zone of two plate thicknesses and the elliptical zone of eight plate thicknesses for corner gussets. Method cited; text not reproduced. Read on 2026-12-25."
+        },
+        {
           "title": "NIST GCR 13-917-24, Seismic Design of Steel Special Concentrically Braced Frame Systems",
           "license_status": "method_cited",
           "publisher": "National Institute of Standards and Technology",
@@ -463806,7 +463843,7 @@
         "mechanical/G-6201"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
         "cases": 6,
@@ -463833,8 +463870,23 @@
       "group": "steel-joints",
       "slug": "g-6208-gusset-fold-clearance",
       "guidance": "Use this to place the end of a brace on a corner gusset in a frame that must absorb earthquake energy. The strength of the gusset itself is in mechanical/G-6203.",
-      "updated": "2026-12-23T00:49:33+00:00",
+      "updated": "2026-12-25T03:32:27+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "Checked against the commentary of AISC 341-22; the standard is added as a source.",
+          "reason": "The text of the 2022 edition is now available.",
+          "effect_on_results": "None.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 597,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/597"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-22",
@@ -522035,11 +522087,11 @@
     },
     {
       "id": "mechanical/G-7405",
-      "name": "Stainless steel compression member (AISC 370)",
-      "version": "1.0.0",
+      "name": "Stainless steel compression member (AISC 370-25)",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
-      "summary": "Critical stress and available compressive strength of an austenitic or duplex stainless steel column, ANSI/AISC 370-21 section E3.",
+      "summary": "Critical stress and available compressive strength of an austenitic or duplex stainless steel column, ANSI/AISC 370-25 section E3.",
       "review_status": "community_verification",
       "inputs": [
         {
@@ -522288,12 +522340,12 @@
       "applicability_checks": [],
       "sources": [
         {
-          "title": "ANSI/AISC 370-21, Specification for Structural Stainless Steel Buildings, June 11, 2021",
+          "title": "ANSI/AISC 370-25, Specification for Structural Stainless Steel Buildings, December 8, 2025",
           "license_status": "method_cited",
           "publisher": "American Institute of Steel Construction",
           "section": "Section E3, equations E3-1 to E3-5; section E1",
-          "url": "https://www.aisc.org/globalassets/aisc/publications/standards/a370-21w.pdf",
-          "note": "Critical stress, elastic buckling stress and resistance factor. Method cited; text not reproduced. Read on 2026-12-23."
+          "url": "https://www.aisc.org/standards",
+          "note": "Critical stress, elastic buckling stress and resistance factor. Method cited; text not reproduced. Read on 2026-12-25."
         }
       ],
       "related": [
@@ -522302,7 +522354,7 @@
         "mechanical/G-7403"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
         "cases": 6,
@@ -522330,8 +522382,23 @@
       "group": "steel-stainless",
       "slug": "g-7405-aisc-stainless-column",
       "guidance": "Take the four coefficients from Table E3.1 of AISC 370 for your type of member. A section with slender parts also needs the effective area from G-7720.",
-      "updated": "2026-12-23T16:58:17+00:00",
+      "updated": "2026-12-25T03:32:27+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "Checked against AISC 370-25.",
+          "reason": "AISC 370-25 replaced the 2021 edition.",
+          "effect_on_results": "None. The formulas are the same in both editions.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 597,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/597"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-23",
@@ -573147,8 +573214,8 @@
     },
     {
       "id": "mechanical/G-7718",
-      "name": "Buckling-restrained brace: core area, core strain and adjusted strengths for the frame, NIST GCR 15-917-34",
-      "version": "1.0.0",
+      "name": "Buckling-restrained brace: core area, core strain and adjusted strengths for the frame (AISC 341-22)",
+      "version": "2.0.0",
       "tier": "open",
       "availability": "available",
       "summary": "Core of a buckling-restrained brace in a braced frame, its strain at the design and the expected story drift, and the largest forces that it gives to connections, beams and columns.",
@@ -573252,7 +573319,7 @@
         },
         {
           "name": "core_yield_max",
-          "description": "Largest yield stress allowed for the core.",
+          "description": "Largest yield stress allowed for the core: the upper end of the coupon range, or R_y·F_ysc when no coupon test is made.",
           "kind": "quantity",
           "required": false,
           "symbol": "F_2",
@@ -573358,10 +573425,24 @@
           },
           "default": {
             "value": 0.9,
-            "reason": "AISC 360-16, yielding in tension.",
+            "reason": "AISC 341-22, section F4.5b.",
             "unit": "1"
           },
           "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "design_method",
+          "description": "LRFD or ASD. It sets the force level factor α_s of the connection force, 1.0 or 1.5.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "LRFD",
+            "ASD"
+          ],
+          "default": {
+            "value": "LRFD",
+            "reason": "Strength design."
+          }
         },
         {
           "name": "tested_strain",
@@ -573524,8 +573605,8 @@
           "latex": "D_b = \\theta_e h \\cos \\alpha, \\quad L_w = \\frac{h}{\\sin \\alpha}, \\quad \\mu = \\frac{\\varepsilon_e E}{F_1}"
         },
         {
-          "text": "T = ω·F_2·A_c; C = β·T; P_c = 1.1·C",
-          "latex": "T = \\omega F_2 A_c, \\quad C = \\beta T, \\quad P_c = 1.1 C"
+          "text": "T = ω·F_2·A_c; C = β·T; P_c = C/α_s, α_s = 1.0 (LRFD), 1.5 (ASD)",
+          "latex": "T = \\omega F_2 A_c, \\quad C = \\beta T, \\quad P_c = \\frac{C}{\\alpha_s}, \\quad \\alpha_s = 1.0 \\text{ (LRFD)}, \\ 1.5 \\text{ (ASD)}"
         },
         {
           "text": "V_b = (C − T)·sin α; V_s = (C + T)·cos α",
@@ -573541,7 +573622,7 @@
         "All deformation sits in the yielding core."
       ],
       "limitations": [
-        "The brief rests on AISC 341-10. The edition that your code calls for may set other rules for the expected drift.",
+        "Combined buckling of the brace with its gussets and casing needs a separate check.",
         "Use the factors of the tests at the expected strain. The defaults are only the upper ends of the usual ranges.",
         "The gussets, the beam and the columns need their own checks with these forces. The gravity load of the beam is not taken off.",
         "The maker of the brace proves its strain capacity and the factors by tests. This page uses the factors that you enter."
@@ -573549,18 +573630,20 @@
       "applicability_checks": [],
       "sources": [
         {
+          "title": "ANSI/AISC 341-22, Seismic Provisions for Structural Steel Buildings, September 26, 2022",
+          "license_status": "method_cited",
+          "publisher": "American Institute of Steel Construction",
+          "section": "Sections F4.2, F4.2a, F4.2b, F4.3, F4.4a, F4.4c, F4.5b and F4.6c",
+          "url": "https://www.aisc.org/standards",
+          "note": "Expected drift, adjusted strengths, resistance factor and required strength of connections. Method cited; text not reproduced. Read on 2026-12-25."
+        },
+        {
           "title": "NIST GCR 15-917-34, Seismic Design of Steel Buckling-Restrained Braced Frames, NEHRP Seismic Design Technical Brief No. 11",
           "license_status": "method_cited",
           "publisher": "National Institute of Standards and Technology, 2015",
           "section": "Sections 3 to 5, equation 1, pages 8 to 21",
           "url": "https://nvlpubs.nist.gov/nistpubs/gcr/2015/NIST.GCR.15-917-34.pdf",
-          "note": "The forces on the beam and the story shear follow from statics."
-        },
-        {
-          "title": "ANSI/AISC 360-16, Specification for Structural Steel Buildings",
-          "license_status": "method_cited",
-          "publisher": "American Institute of Steel Construction",
-          "section": "Section D2(a), resistance factor"
+          "note": "Core strain, usual ranges of the factors and the stiffness factor. The forces on the beam and the story shear follow from statics. The brief itself rests on the 2010 edition of AISC 341."
         }
       ],
       "related": [
@@ -573568,13 +573651,13 @@
         "mechanical/G-7133"
       ],
       "available_versions": [
-        "1.0.0"
+        "2.0.0"
       ],
       "verification": {
-        "cases": 5,
+        "cases": 6,
         "by_kind": {
           "boundary": 2,
-          "hand_calculation": 1,
+          "hand_calculation": 2,
           "published": 1,
           "reject": 1
         },
@@ -573593,9 +573676,24 @@
       ],
       "group": "steel-systems",
       "slug": "g-7718-brb-adjusted-strength",
-      "guidance": "Use the smallest core yield stress to size the core and the largest one for the forces on the rest of the frame.",
-      "updated": "2026-12-23T14:29:47+00:00",
+      "guidance": "Use the smallest core yield stress to size the core and the largest one for the forces on the rest of the frame. For the beam of a V-braced frame go on with mechanical/G-7727.",
+      "updated": "2026-12-25T03:32:27+00:00",
       "changes": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "Updated to AISC 341-22. The connection force no longer has the factor 1.1. New: ASD.",
+          "reason": "The factor 1.1 on the brace connection was in the 2010 edition. AISC 341-22 uses the adjusted brace strength itself.",
+          "effect_on_results": "The connection force is 9 % smaller. A new warning appears when the compression factor is above 1.3.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 597,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/597"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-23",
@@ -574068,11 +574166,11 @@
     },
     {
       "id": "mechanical/G-7720",
-      "name": "Effective width of a slender part in a stainless column (AISC 370)",
-      "version": "1.0.0",
+      "name": "Effective width of a slender part in a stainless column (AISC 370-25)",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
-      "summary": "Effective width of slender flanges, webs and tube walls of a stainless steel compression member, and the effective area, ANSI/AISC 370-21 section E7.1.",
+      "summary": "Effective width of slender flanges, webs and tube walls of a stainless steel compression member, and the effective area, ANSI/AISC 370-25 section E7.1.",
       "review_status": "community_verification",
       "inputs": [
         {
@@ -574313,19 +574411,19 @@
       "applicability_checks": [],
       "sources": [
         {
-          "title": "ANSI/AISC 370-21, Specification for Structural Stainless Steel Buildings, June 11, 2021",
+          "title": "ANSI/AISC 370-25, Specification for Structural Stainless Steel Buildings, December 8, 2025",
           "license_status": "method_cited",
           "publisher": "American Institute of Steel Construction",
           "section": "Section E7.1, equations E7-1 to E7-6",
-          "url": "https://www.aisc.org/globalassets/aisc/publications/standards/a370-21w.pdf",
-          "note": "Effective width of slender parts. Method cited; text not reproduced. Read on 2026-12-23."
+          "url": "https://www.aisc.org/standards",
+          "note": "Effective width of slender parts. Method cited; text not reproduced. Read on 2026-12-25."
         }
       ],
       "related": [
         "mechanical/G-7405"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
         "cases": 6,
@@ -574353,8 +574451,23 @@
       "group": "steel-stainless",
       "slug": "g-7720-aisc-stainless-width",
       "guidance": "First find the critical stress of the member on its gross area with G-7405. Then come here for each slender part, and put the effective area back into G-7405.",
-      "updated": "2026-12-23T16:58:17+00:00",
+      "updated": "2026-12-25T03:32:27+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "Checked against AISC 370-25.",
+          "reason": "AISC 370-25 replaced the 2021 edition.",
+          "effect_on_results": "None. The formulas are the same in both editions.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 597,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/597"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-23",
@@ -574373,11 +574486,11 @@
     },
     {
       "id": "mechanical/G-7721",
-      "name": "Stainless steel beam: yielding and lateral-torsional buckling (AISC 370)",
-      "version": "1.0.0",
+      "name": "Stainless steel beam: yielding and lateral-torsional buckling (AISC 370-25)",
+      "version": "2.0.0",
       "tier": "open",
       "availability": "available",
-      "summary": "Flexural strength of a compact stainless steel I-shaped beam or channel bent about its major axis, with the limits of the unbraced length, ANSI/AISC 370-21 section F2.",
+      "summary": "Flexural strength of a compact stainless steel I-shaped beam or channel bent about its major axis, with the limits of the unbraced length, ANSI/AISC 370-25 section F2.",
       "review_status": "community_verification",
       "inputs": [
         {
@@ -574518,7 +574631,7 @@
         },
         {
           "name": "moment_factor",
-          "description": "Factor for a moment that changes along the unbraced length.",
+          "description": "Factor for a moment that changes along the unbraced length. Values above 1.67 are reduced to 1.67.",
           "kind": "quantity",
           "required": false,
           "symbol": "C_b",
@@ -574665,6 +574778,10 @@
       ],
       "formulas": [
         {
+          "text": "C_b ≤ 1.67",
+          "latex": "C_b \\le 1.67"
+        },
+        {
           "text": "r_ts² = √(I_y·C_w)/S_x",
           "latex": "r_{ts}^2 = \\frac{\\sqrt{I_y C_w}}{S_x}"
         },
@@ -574721,12 +574838,12 @@
       "applicability_checks": [],
       "sources": [
         {
-          "title": "ANSI/AISC 370-21, Specification for Structural Stainless Steel Buildings, June 11, 2021",
+          "title": "ANSI/AISC 370-25, Specification for Structural Stainless Steel Buildings, December 8, 2025",
           "license_status": "method_cited",
           "publisher": "American Institute of Steel Construction",
           "section": "Section F2, equations F2-1 to F2-11; section F1",
-          "url": "https://www.aisc.org/globalassets/aisc/publications/standards/a370-21w.pdf",
-          "note": "Yielding, three ranges of lateral-torsional buckling and the limiting lengths. Method cited; text not reproduced. Read on 2026-12-23."
+          "url": "https://www.aisc.org/standards",
+          "note": "Yielding, three ranges of lateral-torsional buckling and the limiting lengths. Method cited; text not reproduced. Read on 2026-12-25."
         }
       ],
       "related": [
@@ -574735,12 +574852,12 @@
         "mechanical/G-7404"
       ],
       "available_versions": [
-        "1.0.0"
+        "2.0.0"
       ],
       "verification": {
-        "cases": 7,
+        "cases": 8,
         "by_kind": {
-          "boundary": 1,
+          "boundary": 2,
           "hand_calculation": 5,
           "reject": 1
         },
@@ -574763,8 +574880,23 @@
       "group": "steel-stainless",
       "slug": "g-7721-aisc-stainless-beam",
       "guidance": "Take the three coefficients from Table F2.1 of AISC 370 for austenitic or duplex steel. If the unbraced length sets the strength, a brace at midspan helps most.",
-      "updated": "2026-12-23T16:58:17+00:00",
+      "updated": "2026-12-25T03:32:27+00:00",
       "changes": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "Updated to AISC 370-25: the moment factor C_b is at most 1.67.",
+          "reason": "The 2025 edition of the standard has this new limit.",
+          "effect_on_results": "Strengths with C_b above 1.67 are smaller. All other results do not change.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 597,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/597"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-23",
@@ -574783,11 +574915,11 @@
     },
     {
       "id": "mechanical/G-7722",
-      "name": "Shear strength of a stainless steel web (AISC 370)",
-      "version": "1.0.0",
+      "name": "Shear strength of a stainless steel web (AISC 370-25)",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
-      "summary": "Shear strength of the web of a stainless steel I-shaped member or channel, with or without transverse stiffeners and without tension field action, ANSI/AISC 370-21 section G2.1.",
+      "summary": "Shear strength of the web of a stainless steel I-shaped member or channel, with or without transverse stiffeners and without tension field action, ANSI/AISC 370-25 section G2.1.",
       "review_status": "community_verification",
       "inputs": [
         {
@@ -574982,12 +575114,12 @@
       "applicability_checks": [],
       "sources": [
         {
-          "title": "ANSI/AISC 370-21, Specification for Structural Stainless Steel Buildings, June 11, 2021",
+          "title": "ANSI/AISC 370-25, Specification for Structural Stainless Steel Buildings, December 8, 2025",
           "license_status": "method_cited",
           "publisher": "American Institute of Steel Construction",
           "section": "Section G2.1, equations G2-1 to G2-4; section G1",
-          "url": "https://www.aisc.org/globalassets/aisc/publications/standards/a370-21w.pdf",
-          "note": "Shear coefficient and plate buckling coefficient. Method cited; text not reproduced. Read on 2026-12-23."
+          "url": "https://www.aisc.org/standards",
+          "note": "Shear coefficient and plate buckling coefficient. Method cited; text not reproduced. Read on 2026-12-25."
         }
       ],
       "related": [
@@ -574995,7 +575127,7 @@
         "mechanical/G-7405"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
         "cases": 5,
@@ -575021,8 +575153,23 @@
       "group": "steel-stainless",
       "slug": "g-7722-aisc-stainless-shear",
       "guidance": "Try the web without stiffeners first. Stiffeners closer than the web depth raise the strength of a slender web most.",
-      "updated": "2026-12-23T16:58:17+00:00",
+      "updated": "2026-12-25T03:32:27+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "Checked against AISC 370-25.",
+          "reason": "AISC 370-25 replaced the 2021 edition.",
+          "effect_on_results": "None. The formulas are the same in both editions.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 597,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/597"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-23",
@@ -575038,6 +575185,2903 @@
         }
       ],
       "featured_case": "G-7722-V1"
+    },
+    {
+      "id": "mechanical/G-7723",
+      "name": "Strong column, weak beam: moment ratio of a special moment frame joint (AISC 341-22)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Sum of the column strengths over the sum of the expected beam moments at a joint of a special moment frame, with the axial force of the columns and the plastic hinge away from the column face.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "plastic_modulus_1",
+          "description": "Plastic modulus of the column below the joint, in the plane of the frame.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Z_c1",
+          "unit": "cm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm^3"
+          },
+          "symbol_latex": "Z_{\\mathrm{c1}}"
+        },
+        {
+          "name": "column_area_1",
+          "description": "Gross area of this column.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_g1",
+          "unit": "cm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm^2"
+          },
+          "symbol_latex": "A_{\\mathrm{g1}}"
+        },
+        {
+          "name": "axial_force_1",
+          "description": "Required compression of this column, with the overstrength seismic load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_r1",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{\\mathrm{r1}}"
+        },
+        {
+          "name": "plastic_modulus_2",
+          "description": "Plastic modulus of the column above the joint. Leave out at the top of a column.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z_c2",
+          "unit": "cm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm^3"
+          },
+          "symbol_latex": "Z_{\\mathrm{c2}}"
+        },
+        {
+          "name": "column_area_2",
+          "description": "Gross area of the column above.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_g2",
+          "unit": "cm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm^2"
+          },
+          "symbol_latex": "A_{\\mathrm{g2}}"
+        },
+        {
+          "name": "axial_force_2",
+          "description": "Required compression of the column above.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_r2",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{\\mathrm{r2}}"
+        },
+        {
+          "name": "column_yield_strength",
+          "description": "Specified minimum yield stress of the columns.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_yc",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{yc}"
+        },
+        {
+          "name": "column_depth",
+          "description": "Depth of the column.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_c"
+        },
+        {
+          "name": "beam_sides",
+          "description": "one or two beams with moment joints at the column, in the plane of the frame.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "one",
+            "two"
+          ]
+        },
+        {
+          "name": "beam_plastic_modulus",
+          "description": "Plastic modulus of the beam at the plastic hinge. For a reduced beam section the reduced value.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Z_e",
+          "unit": "cm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm^3"
+          },
+          "symbol_latex": "Z_{e}"
+        },
+        {
+          "name": "hinge_spacing",
+          "description": "Distance between the plastic hinges of the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_h"
+        },
+        {
+          "name": "gravity_shear",
+          "description": "Shear at the hinge from the gravity load. Positive where it adds to the shear of the hinge moments.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_g",
+          "unit": "kN",
+          "default": {
+            "value": 0.0,
+            "reason": "No gravity load.",
+            "unit": "kN"
+          },
+          "symbol_latex": "V_g"
+        },
+        {
+          "name": "beam_plastic_modulus_2",
+          "description": "The same for the beam on the other side, if it is different.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z_e2",
+          "unit": "cm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm^3"
+          },
+          "symbol_latex": "Z_{\\mathrm{e2}}"
+        },
+        {
+          "name": "hinge_spacing_2",
+          "description": "Distance between the hinges of the other beam, if it is different.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_h2",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_{\\mathrm{h2}}"
+        },
+        {
+          "name": "gravity_shear_2",
+          "description": "Gravity shear of the other beam, if it is different. It is often negative.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_g2",
+          "unit": "kN",
+          "symbol_latex": "V_{\\mathrm{g2}}"
+        },
+        {
+          "name": "hinge_distance",
+          "description": "Distance from the column face to the plastic hinge, from AISC 358 for the type of joint.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "S_h"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Specified minimum yield stress of the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "tensile_strength",
+          "description": "Specified minimum tensile strength of the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_u",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_u"
+        },
+        {
+          "name": "ry",
+          "description": "Expected over specified minimum yield stress of the beam, from table A3.2 of AISC 341.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_y",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "symbol_latex": "R_{y}"
+        },
+        {
+          "name": "peak_factor",
+          "description": "Factor for the peak strength of the joint. Leave out for the general rule of AISC 358; 1.4 for WUF-W joints.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_pr",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.6,
+            "unit": "1"
+          },
+          "symbol_latex": "C_{\\mathrm{pr}}"
+        },
+        {
+          "name": "design_method",
+          "description": "LRFD or ASD. It sets the force level factor α_s, 1.0 or 1.5.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "LRFD",
+            "ASD"
+          ],
+          "default": {
+            "value": "LRFD",
+            "reason": "Strength design."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "moment_ratio",
+          "description": "Column strength over beam moment. It must be above 1.",
+          "unit": "1",
+          "symbol": "R",
+          "symbol_latex": "R"
+        },
+        {
+          "name": "column_moment",
+          "description": "Sum of the column strengths at the beam centre line.",
+          "unit": "kN*m",
+          "symbol": "ΣM_pc",
+          "symbol_latex": "\\mathrm{ΣM}_{\\mathrm{pc}}"
+        },
+        {
+          "name": "beam_moment",
+          "description": "Sum of the expected beam moments at the column centre line.",
+          "unit": "kN*m",
+          "symbol": "ΣM_be",
+          "symbol_latex": "\\mathrm{ΣM}_{\\mathrm{be}}"
+        },
+        {
+          "name": "axial_ratio",
+          "description": "Largest axial stress of a column over its yield stress.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "ratio_for_bracing",
+          "description": "Moment ratio over 2. Above 1 the column stays elastic, and braces at the top flange level are enough.",
+          "unit": "1",
+          "symbol": "R/2",
+          "symbol_latex": "\\mathrm{R/2}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "hinge_moment",
+          "description": "Largest probable moment at a plastic hinge.",
+          "unit": "kN*m",
+          "symbol": "M_pr",
+          "symbol_latex": "M_{pr}"
+        },
+        {
+          "name": "hinge_shear",
+          "description": "Largest shear at a plastic hinge.",
+          "unit": "kN",
+          "symbol": "V_h",
+          "symbol_latex": "V_{h}"
+        },
+        {
+          "name": "peak_factor_used",
+          "description": "Factor for the peak strength.",
+          "unit": "1",
+          "symbol": "C_pr",
+          "symbol_latex": "C_{\\mathrm{pr}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "C_pr = (F_y + F_u)/(2·F_y) ≤ 1.2",
+          "latex": "C_{pr} = \\frac{F_y + F_u}{2 F_y} \\le 1.2"
+        },
+        {
+          "text": "M_pr = C_pr·R_y·F_y·Z_e",
+          "latex": "M_{pr} = C_{pr} R_y F_y Z_e"
+        },
+        {
+          "text": "V_h = 2·M_pr/L_h + α_s·V_g",
+          "latex": "V_h = \\frac{2 M_{pr}}{L_h} + \\alpha_s V_g"
+        },
+        {
+          "text": "ΣM_be = Σ(M_pr + V_h·(S_h + d_c/2))",
+          "latex": "\\Sigma M_{be} = \\sum \\left[ M_{pr} + V_h \\left( S_h + \\frac{d_c}{2} \\right) \\right]"
+        },
+        {
+          "text": "ΣM_pc = Σ Z_c·(F_yc − α_s·P_r/A_g)",
+          "latex": "\\Sigma M_{pc} = \\sum Z_c \\left( F_{yc} - \\frac{\\alpha_s P_r}{A_g} \\right)"
+        },
+        {
+          "text": "R = ΣM_pc/ΣM_be > 1.0",
+          "latex": "R = \\frac{\\Sigma M_{pc}}{\\Sigma M_{be}} > 1.0"
+        },
+        {
+          "text": "η = max(α_s·P_r/(A_g·F_yc))",
+          "latex": "\\eta = \\max \\frac{\\alpha_s P_r}{A_g F_{yc}}"
+        }
+      ],
+      "assumptions": [
+        "The column strength is taken at the beam centre line without the increase for the beam depth, as the standard permits.",
+        "Both columns have the same yield stress, and both beams the same steel, hinge distance and peak factor."
+      ],
+      "limitations": [
+        "The exceptions of the standard need the shear strength of all columns of the storey. They are only pointed out.",
+        "A ratio above 1 does not prove that no column yields.",
+        "Columns bent about both axes need the check in each direction.",
+        "Early design aid. The complete member and its connections still need a check by the designer."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 341-22, Seismic Provisions for Structural Steel Buildings, September 26, 2022",
+          "license_status": "method_cited",
+          "publisher": "American Institute of Steel Construction",
+          "section": "Section E3.4a, equations E3-1 to E3-3; section E3.4c",
+          "url": "https://www.aisc.org/standards",
+          "note": "Moment ratio, permitted sums and the limit of 2.0 for the bracing of columns. Method cited; text not reproduced. Read on 2026-12-25."
+        },
+        {
+          "title": "ANSI/AISC 358-22, Prequalified Connections for Special and Intermediate Steel Moment Frames for Seismic Applications, August 18, 2022",
+          "license_status": "method_cited",
+          "publisher": "American Institute of Steel Construction",
+          "section": "Sections 2.4.3 and 2.4.4, equations 2.4-1 to 2.4-3",
+          "url": "https://www.aisc.org/standards",
+          "note": "Probable moment and shear at the plastic hinge. Method cited; text not reproduced. Read on 2026-12-25."
+        }
+      ],
+      "related": [
+        "mechanical/G-8502",
+        "mechanical/G-7729",
+        "mechanical/G-7725",
+        "mechanical/G-7724"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7723.yaml"
+      },
+      "name_zh": "特殊抗弯框架强柱弱梁：柱梁弯矩比（AISC 341-22）",
+      "keywords": [
+        "strong column weak beam AISC",
+        "column-beam moment ratio",
+        "SCWB ratio",
+        "special moment frame joint",
+        "AISC 341 E3.4a",
+        "Mpc over Mbe",
+        "capacity design column",
+        "强柱弱梁 美标",
+        "AISC 341 强柱弱梁",
+        "特殊抗弯框架 柱梁弯矩比"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7723-aisc-strong-column",
+      "guidance": "Use this at each joint of a special moment frame. Take the hinge distance from mechanical/G-7725 for a reduced beam section. If the ratio is too low, a heavier column or a deeper cut in the beam flange helps.",
+      "updated": "2026-12-25T03:32:27+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 597,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/597"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7723-V1"
+    },
+    {
+      "id": "mechanical/G-7724",
+      "name": "Panel zone of a special moment frame joint: shear, thickness and doubler plates (AISC 341-22)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Shear of the column panel zone from the probable beam moments, its strength with the seismic resistance factor of 1.0, the least thickness against buckling and the doubler plates that are needed.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "face_moment_1",
+          "description": "Probable maximum moment of the beam at the column face, from G-7729 or G-7725.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_f1",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{\\mathrm{f1}}"
+        },
+        {
+          "name": "face_moment_2",
+          "description": "The same for the beam on the other side.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_f2",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "One beam.",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{\\mathrm{f2}}"
+        },
+        {
+          "name": "column_shear",
+          "description": "Shear of the column at the same time. It relieves the panel zone.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_c",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Not counted, on the safe side.",
+            "unit": "kN"
+          },
+          "symbol_latex": "V_c"
+        },
+        {
+          "name": "beam_depth",
+          "description": "Depth of the deeper beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_b"
+        },
+        {
+          "name": "beam_flange_thickness",
+          "description": "Thickness of its flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_bf",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{\\mathrm{bf}}"
+        },
+        {
+          "name": "column_depth",
+          "description": "Depth of the column.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_c"
+        },
+        {
+          "name": "column_flange_width",
+          "description": "Width of the column flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_cf",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{\\mathrm{cf}}"
+        },
+        {
+          "name": "column_flange_thickness",
+          "description": "Thickness of the column flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_cf",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{\\mathrm{cf}}"
+        },
+        {
+          "name": "column_web_thickness",
+          "description": "Thickness of the column web without doubler plates.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_cw",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{\\mathrm{cw}}"
+        },
+        {
+          "name": "doubler_thickness",
+          "description": "Thickness of one doubler plate. 0 without plates.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No doubler plate.",
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{d}"
+        },
+        {
+          "name": "doubler_plates",
+          "description": "Number of doubler plates.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1.0,
+            "reason": "One plate.",
+            "unit": "1"
+          },
+          "symbol_latex": "n_{d}"
+        },
+        {
+          "name": "plug_welds",
+          "description": "yes: plug welds join the doubler plates to the web, so that they buckle together.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "No plug welds."
+          }
+        },
+        {
+          "name": "column_yield_strength",
+          "description": "Specified minimum yield stress of the column web and of the doubler plates.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_yc",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{yc}"
+        },
+        {
+          "name": "axial_force",
+          "description": "Required compression of the column.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_r",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_r"
+        },
+        {
+          "name": "column_area",
+          "description": "Gross area of the column. Needed with the axial force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_g",
+          "unit": "cm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm^2"
+          },
+          "symbol_latex": "A_g"
+        },
+        {
+          "name": "panel_deformation",
+          "description": "included: the frame analysis counts the inelastic deformation of the panel zone, so the column flanges add strength. not_included: they do not.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "not_included",
+            "included"
+          ],
+          "default": {
+            "value": "not_included",
+            "reason": "The safe choice."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Required over design shear strength.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "required_shear",
+          "description": "Shear of the panel zone.",
+          "unit": "kN",
+          "symbol": "R_u",
+          "symbol_latex": "R_u"
+        },
+        {
+          "name": "design_shear",
+          "description": "Design shear strength.",
+          "unit": "kN",
+          "symbol": "φ_v·R_n",
+          "symbol_latex": "\\varphi_{\\mathrm{v·R_n}}"
+        },
+        {
+          "name": "least_thickness",
+          "description": "Least thickness of the web and of each doubler plate.",
+          "unit": "mm",
+          "symbol": "t_min",
+          "symbol_latex": "t_{min}"
+        },
+        {
+          "name": "needed_thickness",
+          "description": "Total thickness that the shear needs.",
+          "unit": "mm",
+          "symbol": "t_req",
+          "symbol_latex": "t_{\\mathrm{req}}"
+        },
+        {
+          "name": "needed_doubler",
+          "description": "Total thickness of doubler plates that the shear needs.",
+          "unit": "mm",
+          "symbol": "t_d,req",
+          "symbol_latex": "t_{d,\\mathrm{req}}"
+        },
+        {
+          "name": "plug_weld_grid",
+          "description": "Largest sum of the two distances between plug welds.",
+          "unit": "mm",
+          "symbol": "s_1 + s_2",
+          "symbol_latex": "s_{\\mathrm{1 + s_2}}"
+        },
+        {
+          "name": "doubler_weld_force",
+          "description": "Shear yield strength of one doubler plate per length, for its welds.",
+          "unit": "kN/mm",
+          "symbol": "q_d",
+          "symbol_latex": "q_{d}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "axial_ratio",
+          "description": "Axial force over the yield force of the column.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "axial_factor",
+          "description": "Reduction for the axial force.",
+          "unit": "1",
+          "symbol": "k_a",
+          "symbol_latex": "k_{a}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "R_u = (M_f1 + M_f2)/(d_b − t_bf) − V_c",
+          "latex": "R_u = \\frac{M_{f1} + M_{f2}}{d_b - t_{bf}} - V_c"
+        },
+        {
+          "text": "t_min = (d_z + w_z)/90, d_z = d_b − 2·t_bf, w_z = d_c − 2·t_cf",
+          "latex": "t_{min} = \\frac{d_z + w_z}{90}, \\quad d_z = d_b - 2 t_{bf}, \\quad w_z = d_c - 2 t_{cf}"
+        },
+        {
+          "text": "not included: R_n = 0.6·F_yc·d_c·t·k_a, k_a = 1.4 − η ≤ 1",
+          "latex": "\\text{not included: } R_n = 0.6 F_{yc} d_c t k_a, \\quad k_a = 1.4 - \\eta \\le 1"
+        },
+        {
+          "text": "included: R_n = 0.6·F_yc·(d_c·t + 3·b_cf·t_cf²/d_b)·k_a, k_a = 1.9 − 1.2·η ≤ 1",
+          "latex": "\\text{included: } R_n = 0.6 F_{yc} \\left( d_c t + \\frac{3 b_{cf} t_{cf}^2}{d_b} \\right) k_a, \\quad k_a = 1.9 - 1.2 \\eta \\le 1"
+        },
+        {
+          "text": "t = t_cw + n_d·t_d, φ_v = 1.0",
+          "latex": "t = t_{cw} + n_d t_d, \\quad \\phi_v = 1.0"
+        },
+        {
+          "text": "t_req: thickness t with R_n = R_u, t_d,req = t_req − t_cw ≥ 0",
+          "latex": "R_n(t_{req}) = R_u, \\quad t_{d,req} = t_{req} - t_{cw} \\ge 0"
+        },
+        {
+          "text": "s_1 + s_2 = 90·min(t_cw; t_d)",
+          "latex": "s_1 + s_2 = 90 \\min(t_{cw}, t_d)"
+        },
+        {
+          "text": "q_d = 0.6·F_yc·t_d",
+          "latex": "q_d = 0.6 F_{yc} t_d"
+        },
+        {
+          "text": "η = P_r/(A_g·F_yc)",
+          "latex": "\\eta = \\frac{P_r}{A_g F_{yc}}"
+        }
+      ],
+      "assumptions": [
+        "The beam moment acts as a couple of forces at the flange centres.",
+        "Column web and doubler plates have the same yield stress."
+      ],
+      "limitations": [
+        "The page works at the LRFD level. ASD with Ω_v = 1.50 gives the same utilization when the moments are divided by 1.5.",
+        "At least four plug welds are needed when they are used.",
+        "Doubler plates must reach at least 150 mm above and below the deeper beam unless they end at continuity plates. Their welds are not checked.",
+        "Intermediate and ordinary moment frames use the resistance factor of 0.90 and the moments of the analysis. See G-6001.",
+        "Early design aid. The complete member and its connections still need a check by the designer."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 341-22, Seismic Provisions for Structural Steel Buildings, September 26, 2022",
+          "license_status": "method_cited",
+          "publisher": "American Institute of Steel Construction",
+          "section": "Section E3.6e, equation E3-6",
+          "url": "https://www.aisc.org/standards",
+          "note": "Required shear, resistance factor, least thickness, plug welds and doubler plates. Method cited; text not reproduced. Read on 2026-12-25."
+        },
+        {
+          "title": "ANSI/AISC 360-22, Specification for Structural Steel Buildings (August 1, 2022, as revised in January 2025)",
+          "license_status": "method_cited",
+          "publisher": "American Institute of Steel Construction",
+          "section": "Section J10.6, equations J10-9 to J10-12",
+          "url": "https://www.aisc.org/standards",
+          "note": "Nominal shear strength of the panel zone. Method cited; text not reproduced. Read on 2026-12-25."
+        }
+      ],
+      "related": [
+        "mechanical/G-6001",
+        "mechanical/G-6007",
+        "mechanical/G-7725",
+        "mechanical/G-7729",
+        "mechanical/G-6004"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7724.yaml"
+      },
+      "name_zh": "特殊抗弯框架节点域：剪力、最小厚度与补强板（AISC 341-22）",
+      "keywords": [
+        "seismic panel zone AISC 341",
+        "panel zone thickness (dz + wz)/90",
+        "special moment frame doubler plate",
+        "AISC 341 E3.6e",
+        "SMF panel zone shear",
+        "plug welds doubler",
+        "抗震节点域 美标",
+        "节点域 厚度 (dz+wz)/90",
+        "特殊抗弯框架 节点域 补强板",
+        "AISC 341 节点域"
+      ],
+      "group": "steel-joints",
+      "slug": "g-7724-aisc-smf-panel-zone",
+      "guidance": "Take the moments at the column face from mechanical/G-7729 or G-7725. Without seismic detailing use mechanical/G-6001 instead.",
+      "updated": "2026-12-25T03:32:27+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 597,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/597"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7724-V1"
+    },
+    {
+      "id": "mechanical/G-7725",
+      "name": "Reduced beam section (RBS, dog bone) moment joint: cut, hinge moment and column face moment (AISC 358-22)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Checks the cut of a reduced beam section joint and gives the probable moment and shear at the plastic hinge and at the column face, for special and intermediate moment frames.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "frame",
+          "description": "SMF: special moment frame. IMF: intermediate moment frame.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "SMF",
+            "IMF"
+          ],
+          "default": {
+            "value": "SMF",
+            "reason": "Special moment frame."
+          }
+        },
+        {
+          "name": "beam_depth",
+          "description": "Depth of the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "flange_width",
+          "description": "Width of the beam flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_f"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Thickness of the beam flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "plastic_modulus",
+          "description": "Plastic modulus of the full beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Z_x",
+          "unit": "cm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm^3"
+          },
+          "symbol_latex": "Z_x"
+        },
+        {
+          "name": "cut_start",
+          "description": "Distance from the column face to the start of the cut.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "cut_length",
+          "description": "Length of the cut.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "cut_depth",
+          "description": "Depth of the cut at its middle, on each side of the flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "clear_span",
+          "description": "Clear span between the column faces.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_cl",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_{\\mathrm{cl}}"
+        },
+        {
+          "name": "gravity_load",
+          "description": "Uniform load of the combination 1.2D + f_1L + 0.15S.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No gravity load.",
+            "unit": "kN/m"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Specified minimum yield stress of the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "tensile_strength",
+          "description": "Specified minimum tensile strength of the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_u",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_u"
+        },
+        {
+          "name": "ry",
+          "description": "Expected over specified minimum yield stress of the beam, from table A3.2 of AISC 341.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_y",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "symbol_latex": "R_{y}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "face_moment_ratio",
+          "description": "Moment at the column face over the expected plastic moment of the beam. At most 1.",
+          "unit": "1",
+          "symbol": "M_f/M_pe",
+          "symbol_latex": "M_{\\mathrm{f/M_pe}}"
+        },
+        {
+          "name": "hinge_moment",
+          "description": "Probable maximum moment at the plastic hinge.",
+          "unit": "kN*m",
+          "symbol": "M_pr",
+          "symbol_latex": "M_{pr}"
+        },
+        {
+          "name": "hinge_distance",
+          "description": "Distance from the column face to the plastic hinge.",
+          "unit": "mm",
+          "symbol": "S_h",
+          "symbol_latex": "S_h"
+        },
+        {
+          "name": "hinge_shear",
+          "description": "Shear at the plastic hinge.",
+          "unit": "kN",
+          "symbol": "V_h",
+          "symbol_latex": "V_{h}"
+        },
+        {
+          "name": "face_moment",
+          "description": "Probable maximum moment at the column face.",
+          "unit": "kN*m",
+          "symbol": "M_f",
+          "symbol_latex": "M_f"
+        },
+        {
+          "name": "face_shear",
+          "description": "Shear at the column face, for the beam and the web joint.",
+          "unit": "kN",
+          "symbol": "V_u",
+          "symbol_latex": "V_u"
+        },
+        {
+          "name": "reduced_modulus",
+          "description": "Plastic modulus at the middle of the cut.",
+          "unit": "cm^3",
+          "symbol": "Z_RBS",
+          "symbol_latex": "Z_{\\mathrm{RBS}}"
+        },
+        {
+          "name": "cut_radius",
+          "description": "Radius of the cut.",
+          "unit": "mm",
+          "symbol": "R",
+          "symbol_latex": "R"
+        },
+        {
+          "name": "drift_factor",
+          "description": "Factor on the elastic drift of the frame without cuts.",
+          "unit": "1",
+          "symbol": "k_d",
+          "symbol_latex": "k_{d}"
+        },
+        {
+          "name": "protected_length",
+          "description": "Protected zone, from the column face.",
+          "unit": "mm",
+          "symbol": "L_pz",
+          "symbol_latex": "L_{\\mathrm{pz}}"
+        },
+        {
+          "name": "brace_limit",
+          "description": "Farthest place of the brace next to the cut, from the column face.",
+          "unit": "mm",
+          "symbol": "L_br",
+          "symbol_latex": "L_{\\mathrm{br}}"
+        },
+        {
+          "name": "flange_ratio",
+          "description": "Flange ratio at the ends of the middle two thirds of the cut.",
+          "unit": "1",
+          "symbol": "b/2t",
+          "symbol_latex": "\\mathrm{b/2t}"
+        },
+        {
+          "name": "flange_limit",
+          "description": "Limit of this ratio.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "\\lambda"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "expected_moment",
+          "description": "Expected plastic moment of the full beam.",
+          "unit": "kN*m",
+          "symbol": "M_pe",
+          "symbol_latex": "M_{\\mathrm{pe}}"
+        },
+        {
+          "name": "peak_factor",
+          "description": "Factor for the peak strength.",
+          "unit": "1",
+          "symbol": "C_pr",
+          "symbol_latex": "C_{\\mathrm{pr}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "0.5·b_f ≤ a ≤ 0.75·b_f, 0.65·d ≤ b ≤ 0.85·d, 0.1·b_f ≤ c ≤ 0.25·b_f",
+          "latex": "0.5 b_f \\le a \\le 0.75 b_f, \\quad 0.65 d \\le b \\le 0.85 d, \\quad 0.1 b_f \\le c \\le 0.25 b_f"
+        },
+        {
+          "text": "Z_RBS = Z_x − 2·c·t_f·(d − t_f)",
+          "latex": "Z_{RBS} = Z_x - 2 c t_f (d - t_f)"
+        },
+        {
+          "text": "C_pr = (F_y + F_u)/(2·F_y) ≤ 1.2, M_pr = C_pr·R_y·F_y·Z_RBS",
+          "latex": "C_{pr} = \\frac{F_y + F_u}{2 F_y} \\le 1.2, \\quad M_{pr} = C_{pr} R_y F_y Z_{RBS}"
+        },
+        {
+          "text": "S_h = a + b/2, L_h = L_cl − 2·S_h",
+          "latex": "S_h = a + \\frac{b}{2}, \\quad L_h = L_{cl} - 2 S_h"
+        },
+        {
+          "text": "V_h = 2·M_pr/L_h + w·L_h/2, V_u = V_h + w·S_h",
+          "latex": "V_h = \\frac{2 M_{pr}}{L_h} + \\frac{w L_h}{2}, \\quad V_u = V_h + w S_h"
+        },
+        {
+          "text": "M_f = M_pr + V_h·S_h",
+          "latex": "M_f = M_{pr} + V_h S_h"
+        },
+        {
+          "text": "M_pe = R_y·F_y·Z_x, M_f/M_pe ≤ 1",
+          "latex": "M_{pe} = R_y F_y Z_x, \\quad \\frac{M_f}{M_{pe}} \\le 1"
+        },
+        {
+          "text": "R = (4·c² + b²)/(8·c)",
+          "latex": "R = \\frac{4 c^2 + b^2}{8 c}"
+        },
+        {
+          "text": "b_e = b_f − 2·(c − R + √(R² − (b/3)²)), b/2t = b_e/(2·t_f)",
+          "latex": "b_e = b_f - 2 \\left( c - R + \\sqrt{R^2 - (b/3)^2} \\right), \\quad \\frac{b}{2t} = \\frac{b_e}{2 t_f}"
+        },
+        {
+          "text": "λ = 0.30·√(E/(R_y·F_y)) (SMF), 0.38·√(E/(R_y·F_y)) (IMF)",
+          "latex": "\\lambda = 0.30 \\sqrt{\\frac{E}{R_y F_y}} \\text{ (SMF)}, \\quad 0.38 \\sqrt{\\frac{E}{R_y F_y}} \\text{ (IMF)}"
+        },
+        {
+          "text": "k_d = 1 + 0.4·c/b_f",
+          "latex": "k_d = 1 + \\frac{0.4 c}{b_f}"
+        },
+        {
+          "text": "L_pz = a + b, L_br = a + b + d/2",
+          "latex": "L_{pz} = a + b, \\quad L_{br} = a + b + \\frac{d}{2}"
+        }
+      ],
+      "assumptions": [
+        "Both ends of the beam have the same joint, and the gravity load is uniform.",
+        "The cut is one arc of a circle.",
+        "E is 200 000 MPa (29 000 ksi)."
+      ],
+      "limitations": [
+        "The beam must not be deeper than a W44 (W1100) or heavier than 610 kg/m (408 lb/ft), and rolled columns not deeper than a W40 (W1000).",
+        "Welds, the web joint, continuity plates, panel zone and column strength need their own checks: G-7724 and G-7723.",
+        "A heavy gravity load can move the hinge away from the cut.",
+        "With 0.7S instead of 0.15S for roofs that hold their snow, enter the larger load.",
+        "Early design aid. The complete member and its connections still need a check by the designer."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 358-22, Prequalified Connections for Special and Intermediate Steel Moment Frames for Seismic Applications, August 18, 2022",
+          "license_status": "method_cited",
+          "publisher": "American Institute of Steel Construction",
+          "section": "Sections 2.4, 5.3 and 5.7, equations 2.4-1 to 2.4-4 and 5.7-1 to 5.7-7",
+          "url": "https://www.aisc.org/standards",
+          "note": "Limits of the cut, probable moment, shear, column face moment and the limits of the beam. Method cited; text not reproduced. Read on 2026-12-25."
+        },
+        {
+          "title": "ANSI/AISC 341-22, Seismic Provisions for Structural Steel Buildings, September 26, 2022",
+          "license_status": "method_cited",
+          "publisher": "American Institute of Steel Construction",
+          "section": "Tables D1.1b",
+          "url": "https://www.aisc.org/standards",
+          "note": "Limits of the flange ratio. Method cited; text not reproduced. Read on 2026-12-25."
+        },
+        {
+          "title": "Statics and plane geometry of this calculation",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "section": "Derived for this calculation",
+          "note": "Radius of the cut, flange width inside the cut and the shear of the uniform load."
+        }
+      ],
+      "related": [
+        "mechanical/G-6107",
+        "mechanical/G-7724",
+        "mechanical/G-7723",
+        "mechanical/G-8508",
+        "mechanical/G-7729"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7725.yaml"
+      },
+      "name_zh": "削弱式梁截面（RBS、狗骨式）节点：切口、塑性铰与柱面弯矩（AISC 358-22）",
+      "keywords": [
+        "reduced beam section AISC 358",
+        "RBS connection design",
+        "dogbone connection",
+        "AISC 358 chapter 5",
+        "plastic hinge location RBS",
+        "Zrbs",
+        "prequalified moment connection",
+        "削弱式梁 美标",
+        "狗骨式 AISC 358",
+        "RBS 节点 塑性铰 弯矩",
+        "梁翼缘削弱"
+      ],
+      "group": "steel-joints",
+      "slug": "g-7725-aisc-reduced-beam-section",
+      "guidance": "Start in the middle of the permitted ranges for a, b and c. If the moment at the column face is too high, cut deeper up to 0.25 b_f. The results go into the column check G-7723 and the panel zone check G-7724.",
+      "updated": "2026-12-25T03:32:27+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 597,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/597"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7725-V1"
+    },
+    {
+      "id": "mechanical/G-7726",
+      "name": "Seismic brace: slenderness, wall ratio, net section and connector spacing (AISC 341-22, SCBF and OCBF)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Checks the member rules for diagonal braces of special and ordinary concentrically braced frames: slenderness, width-to-thickness ratio, effective net area and the spacing of connectors in built-up braces.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "system",
+          "description": "SCBF: special concentrically braced frame. OCBF_V: ordinary frame with V or inverted V braces. OCBF: other ordinary frames.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "SCBF",
+            "OCBF_V",
+            "OCBF"
+          ]
+        },
+        {
+          "name": "section",
+          "description": "i_shape: also channels, tees and angles, with their legs or stems as flanges. rectangular_hss: also boxes. round_hss: round hollow section.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "rectangular_hss",
+            "round_hss",
+            "i_shape"
+          ]
+        },
+        {
+          "name": "effective_length",
+          "description": "Effective length of the brace.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_c",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_c"
+        },
+        {
+          "name": "radius_of_gyration",
+          "description": "Radius of gyration for the same axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "flange_ratio",
+          "description": "b/t of the flange or wall. D/t for a round hollow section. Use the design wall thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b/t",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "b/t"
+        },
+        {
+          "name": "web_ratio",
+          "description": "h/t of the web or the other wall.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h/t",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "h/t"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Specified minimum yield stress of the brace.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "ry",
+          "description": "Expected over specified minimum yield stress of the brace, from table A3.2 of AISC 341.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_y",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "symbol_latex": "R_{y}"
+        },
+        {
+          "name": "gross_area",
+          "description": "Gross area of the brace.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_g",
+          "unit": "cm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm^2"
+          },
+          "symbol_latex": "A_g"
+        },
+        {
+          "name": "effective_net_area",
+          "description": "Effective net area at the slot or the holes, with its reinforcement.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_e",
+          "unit": "cm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm^2"
+          },
+          "symbol_latex": "A_e"
+        },
+        {
+          "name": "component_radius",
+          "description": "Least radius of gyration of one part of a built-up brace.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r_{i}"
+        },
+        {
+          "name": "connector_spacing",
+          "description": "Distance between the connectors of a built-up brace.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "slenderness",
+          "description": "Slenderness ratio of the brace.",
+          "unit": "1",
+          "symbol": "L_c/r",
+          "symbol_latex": "L_c/r"
+        },
+        {
+          "name": "slenderness_limit",
+          "description": "Limit of the slenderness ratio.",
+          "unit": "1",
+          "symbol": "λ_max",
+          "symbol_latex": "\\lambda_{\\max}"
+        },
+        {
+          "name": "slenderness_use",
+          "description": "Slenderness ratio over its limit.",
+          "unit": "1",
+          "symbol": "U_1",
+          "symbol_latex": "U_1"
+        },
+        {
+          "name": "flange_limit",
+          "description": "Limit of the flange or wall ratio.",
+          "unit": "1",
+          "symbol": "λ_f",
+          "symbol_latex": "\\lambda_f"
+        },
+        {
+          "name": "flange_use",
+          "description": "Flange or wall ratio over its limit.",
+          "unit": "1",
+          "symbol": "U_2",
+          "symbol_latex": "U_2"
+        },
+        {
+          "name": "web_limit",
+          "description": "Limit of the web ratio.",
+          "unit": "1",
+          "symbol": "λ_w",
+          "symbol_latex": "\\lambda_w"
+        },
+        {
+          "name": "web_use",
+          "description": "Web ratio over its limit.",
+          "unit": "1",
+          "symbol": "U_3",
+          "symbol_latex": "U_3"
+        },
+        {
+          "name": "area_ratio",
+          "description": "Effective net area over gross area. At least 1 in a special frame.",
+          "unit": "1",
+          "symbol": "A_e/A_g",
+          "symbol_latex": "A_e/A_g"
+        },
+        {
+          "name": "missing_area",
+          "description": "Effective area that the reinforcement must still add.",
+          "unit": "cm^2",
+          "symbol": "ΔA",
+          "symbol_latex": "\\Delta A"
+        },
+        {
+          "name": "connector_spacing_limit",
+          "description": "Greatest distance between connectors.",
+          "unit": "mm",
+          "symbol": "a_max",
+          "symbol_latex": "a_{max}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "SCBF: L_c/r ≤ 200",
+          "latex": "\\text{SCBF: } \\frac{L_c}{r} \\le 200"
+        },
+        {
+          "text": "OCBF_V: L_c/r ≤ 4·√(E/F_y)",
+          "latex": "\\text{OCBF with V: } \\frac{L_c}{r} \\le 4 \\sqrt{\\frac{E}{F_y}}"
+        },
+        {
+          "text": "rectangular HSS: λ_f = λ_w = c·√(E/(R_y·F_y)), c = 0.65 (SCBF), 0.76 (OCBF)",
+          "latex": "\\text{rectangular HSS: } \\lambda_f = \\lambda_w = c \\sqrt{\\frac{E}{R_y F_y}}, \\quad c = 0.65 \\text{ (SCBF)}, \\ 0.76 \\text{ (OCBF)}"
+        },
+        {
+          "text": "round HSS: λ_f = c·E/(R_y·F_y), c = 0.053 (SCBF), 0.062 (OCBF)",
+          "latex": "\\text{round HSS: } \\lambda_f = \\frac{c E}{R_y F_y}, \\quad c = 0.053 \\text{ (SCBF)}, \\ 0.062 \\text{ (OCBF)}"
+        },
+        {
+          "text": "I-shape: λ_f = c·√(E/(R_y·F_y)), c = 0.30 (SCBF), 0.38 (OCBF)",
+          "latex": "\\text{I-shape: } \\lambda_f = c \\sqrt{\\frac{E}{R_y F_y}}, \\quad c = 0.30 \\text{ (SCBF)}, \\ 0.38 \\text{ (OCBF)}"
+        },
+        {
+          "text": "I-shape: λ_w = 1.49·√(E/(R_y·F_y))",
+          "latex": "\\text{I-shape: } \\lambda_w = 1.49 \\sqrt{\\frac{E}{R_y F_y}}"
+        },
+        {
+          "text": "ΔA = A_g − A_e ≥ 0",
+          "latex": "\\Delta A = A_g - A_e \\ge 0"
+        },
+        {
+          "text": "a_max = 0.4·(L_c/r)·r_i",
+          "latex": "a_{max} = 0.4 \\frac{L_c}{r} r_i"
+        }
+      ],
+      "assumptions": [
+        "E is 200 000 MPa (29 000 ksi).",
+        "The governing slenderness ratio is the larger one of the two axes."
+      ],
+      "limitations": [
+        "A built-up brace needs at least two connectors with equal spacing, and none in the middle quarter of the length. The connector rule is written for special frames.",
+        "Reinforcement needs at least the yield strength of the brace and joints that develop it on each side of the weak section.",
+        "Braces of tension-only ordinary frames with a slenderness above 200 need not meet the width-to-thickness limits.",
+        "K-braces and tension-only braces are not allowed in special frames.",
+        "Early design aid. The complete member and its connections still need a check by the designer."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 341-22, Seismic Provisions for Structural Steel Buildings, September 26, 2022",
+          "license_status": "method_cited",
+          "publisher": "American Institute of Steel Construction",
+          "section": "Sections F1.5a, F1.5b, F2.5a and F2.5b, table D1.1a",
+          "url": "https://www.aisc.org/standards",
+          "note": "Slenderness, width-to-thickness limits, net area and connectors of braces. Method cited; text not reproduced. Read on 2026-12-25."
+        }
+      ],
+      "related": [
+        "mechanical/G-8503",
+        "mechanical/G-1407",
+        "mechanical/G-7727",
+        "mechanical/G-8504"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7726.yaml"
+      },
+      "name_zh": "抗震支撑构造：长细比、宽厚比、净截面与连接件间距（AISC 341-22）",
+      "keywords": [
+        "seismic brace slenderness AISC 341",
+        "SCBF brace width-to-thickness",
+        "OCBF V brace 4 sqrt(E/Fy)",
+        "HSS brace seismic requirements",
+        "brace net section reinforcement",
+        "built-up brace connector spacing",
+        "AISC 341 F2.5",
+        "支撑 长细比 美标",
+        "支撑 宽厚比 AISC 341",
+        "中心支撑 净截面 加强"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7726-aisc-seismic-brace-requirements",
+      "guidance": "Choose the brace with this page and its strength with mechanical/G-2101, then take the forces for beams, columns and joints from mechanical/G-8503.",
+      "updated": "2026-12-25T03:32:27+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 597,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/597"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7726-V1"
+    },
+    {
+      "id": "mechanical/G-7727",
+      "name": "Beam of a V- or inverted V-braced frame: unbalanced brace force and required strength (AISC 341-22)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Moment, shear and axial force of the beam where two braces meet at its middle, from gravity without the help of the braces and from the braces in tension and after buckling, for special, ordinary and buckling-restrained braced frames.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "system",
+          "description": "SCBF: special concentrically braced frame. SCBF_beam_yielding: the same with the exception that lets the beam yield a little. OCBF: ordinary frame. BRBF: buckling-restrained braces.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "SCBF",
+            "SCBF_beam_yielding",
+            "OCBF",
+            "BRBF"
+          ]
+        },
+        {
+          "name": "arrangement",
+          "description": "inverted_v: the braces come from below, and the buckled pair pulls the beam down. v: the braces come from above.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "inverted_v",
+            "v"
+          ]
+        },
+        {
+          "name": "brace_tension",
+          "description": "Tension of one brace. SCBF: expected strength from G-8503. OCBF: force with the overstrength seismic load. BRBF: adjusted strength from G-7718.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "brace_compression",
+          "description": "Compression of the other brace. SCBF: expected strength from G-8503. OCBF: nominal strength P_n. BRBF: adjusted strength from G-7718.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "C"
+        },
+        {
+          "name": "brace_angle",
+          "description": "Angle of the braces to the horizontal.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "θ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 80.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "span",
+          "description": "Span of the beam between the columns.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "gravity_load",
+          "description": "Uniform gravity load of the seismic combination.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No gravity load.",
+            "unit": "kN/m"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "gravity_point_load",
+          "description": "Gravity load at the middle of the beam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No point load.",
+            "unit": "kN"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield stress of the beam, for a first size.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "required_moment",
+          "description": "Largest moment at the middle of the beam.",
+          "unit": "kN*m",
+          "symbol": "M_r",
+          "symbol_latex": "M_r"
+        },
+        {
+          "name": "midspan_moment",
+          "description": "The same with its sign. Positive when it sags.",
+          "unit": "kN*m",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "brace_force",
+          "description": "Vertical force of the braces in this case. Positive when it acts downwards.",
+          "unit": "kN",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "required_shear",
+          "description": "Largest shear of the beam.",
+          "unit": "kN",
+          "symbol": "V_r",
+          "symbol_latex": "V_r"
+        },
+        {
+          "name": "axial_force",
+          "description": "Axial force in each half of the beam in this case.",
+          "unit": "kN",
+          "symbol": "N",
+          "symbol_latex": "N"
+        },
+        {
+          "name": "largest_axial_force",
+          "description": "Largest axial force of all cases.",
+          "unit": "kN",
+          "symbol": "N_max",
+          "symbol_latex": "N_{max}"
+        },
+        {
+          "name": "needed_modulus",
+          "description": "Plastic modulus for the moment alone.",
+          "unit": "cm^3",
+          "symbol": "Z_req",
+          "symbol_latex": "Z_{req}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "gravity_moment",
+          "description": "Moment from the gravity load.",
+          "unit": "kN*m",
+          "symbol": "M_g",
+          "symbol_latex": "M_{g}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "SCBF: cases (T, C) and (T, 0.3·C)",
+          "latex": "\\text{SCBF: } (T, C) \\text{ and } (T, 0.3 C)"
+        },
+        {
+          "text": "SCBF_beam_yielding: the same with T ≤ C",
+          "latex": "\\text{beam yielding: the same with } T \\le C"
+        },
+        {
+          "text": "OCBF: case (T, 0.3·C), BRBF: case (T, C)",
+          "latex": "\\text{OCBF: } (T, 0.3 C), \\quad \\text{BRBF: } (T, C)"
+        },
+        {
+          "text": "Q = ±(T − C)·sin θ, + for the inverted V",
+          "latex": "Q = \\pm (T - C) \\sin\\theta"
+        },
+        {
+          "text": "M_g = w·L²/8 + P·L/4",
+          "latex": "M_g = \\frac{w L^2}{8} + \\frac{P L}{4}"
+        },
+        {
+          "text": "M = M_g + Q·L/4, M_r = max |M|",
+          "latex": "M = M_g + \\frac{Q L}{4}, \\quad M_r = \\max |M|"
+        },
+        {
+          "text": "V_r = |Q + P|/2 + w·L/2",
+          "latex": "V_r = \\frac{|Q + P|}{2} + \\frac{w L}{2}"
+        },
+        {
+          "text": "N = (T + C)·cos θ/2",
+          "latex": "N = \\frac{(T + C) \\cos\\theta}{2}"
+        },
+        {
+          "text": "Z_req = M_r/(0.9·F_y)",
+          "latex": "Z_{req} = \\frac{M_r}{0.9 F_y}"
+        }
+      ],
+      "assumptions": [
+        "The beam is simply supported between the columns and carries the gravity load without the braces.",
+        "The braces meet at the middle of the beam, and their horizontal force goes to both halves in equal parts.",
+        "The forces are at the LRFD level."
+      ],
+      "limitations": [
+        "The beam must be checked for moment and axial force together, and it must run through between the columns.",
+        "Beams with moment joints at the columns have smaller midspan moments. Use a frame analysis for them.",
+        "At least one set of lateral braces is needed where the braces meet. See G-8508 for moderately ductile beams.",
+        "Two-storey X-braced frames and eccentric work points are not covered.",
+        "Early design aid. The complete member and its connections still need a check by the designer."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 341-22, Seismic Provisions for Structural Steel Buildings, September 26, 2022",
+          "license_status": "method_cited",
+          "publisher": "American Institute of Steel Construction",
+          "section": "Sections F1.4a, F2.3, F2.4b and F4.4a",
+          "url": "https://www.aisc.org/standards",
+          "note": "Brace forces for the beam in each system and the exception for beams that may yield. Method cited; text not reproduced. Read on 2026-12-25."
+        },
+        {
+          "title": "Statics and plane geometry of this calculation",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "section": "Derived for this calculation",
+          "note": "Moment, shear and axial force of a simply supported beam with the brace forces at its middle."
+        }
+      ],
+      "related": [
+        "mechanical/G-8503",
+        "mechanical/G-7718",
+        "mechanical/G-8505",
+        "mechanical/G-8508"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7727.yaml"
+      },
+      "name_zh": "V 形、人字形支撑框架的横梁：不平衡力与所需强度（AISC 341-22）",
+      "keywords": [
+        "chevron braced frame beam AISC 341",
+        "V-braced beam unbalanced force",
+        "inverted V bracing beam design",
+        "SCBF beam post-buckling",
+        "OCBF chevron beam 0.3Pn",
+        "BRBF chevron beam",
+        "人字形支撑 横梁 美标",
+        "V形支撑 梁 不平衡力 AISC 341",
+        "支撑屈曲后 梁 弯矩"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7727-aisc-v-braced-beam",
+      "guidance": "Take the brace forces from mechanical/G-8503 for special frames and from mechanical/G-7718 for buckling-restrained braces. A two-storey X arrangement avoids the large moment in the beam.",
+      "updated": "2026-12-25T03:32:27+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 597,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/597"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7727-V1"
+    },
+    {
+      "id": "mechanical/G-7728",
+      "name": "Link of an eccentrically braced frame: strength, length class, rotation limit and stiffeners (AISC 341-22)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Shear strength of an I-shaped or box link, whether it yields in shear or in bending, its largest rotation, the spacing of its web stiffeners and the shear for which braces, beams and columns are designed.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shape",
+          "description": "i_shape: rolled or built-up I-section. box: built-up box section with two webs.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "i_shape",
+            "box"
+          ],
+          "default": {
+            "value": "i_shape",
+            "reason": "The common link."
+          }
+        },
+        {
+          "name": "depth",
+          "description": "Overall depth of the link.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "flange_width",
+          "description": "Width of the flange. For a box its outer width.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_f"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Thickness of the flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Thickness of one web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "plastic_modulus",
+          "description": "Plastic modulus of the link.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Z",
+          "unit": "cm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm^3"
+          },
+          "symbol_latex": "Z"
+        },
+        {
+          "name": "area",
+          "description": "Gross area of the link.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_g",
+          "unit": "cm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm^2"
+          },
+          "symbol_latex": "A_g"
+        },
+        {
+          "name": "link_length",
+          "description": "Clear length of the link.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "e"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Specified minimum yield stress.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "ry",
+          "description": "Expected over specified minimum yield stress, from table A3.2 of AISC 341.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_y",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "symbol_latex": "R_{y}"
+        },
+        {
+          "name": "axial_force",
+          "description": "Required axial force of the link.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_r",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No axial force.",
+            "unit": "kN"
+          },
+          "symbol_latex": "P_r"
+        },
+        {
+          "name": "shear",
+          "description": "Required shear of the link, from the analysis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_r",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "V_r"
+        },
+        {
+          "name": "link_rotation",
+          "description": "Inelastic link rotation at the design earthquake displacement, in radians.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_p",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.3,
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_p"
+        },
+        {
+          "name": "design_method",
+          "description": "LRFD or ASD. It sets the force level factor α_s, 1.0 or 1.5.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "LRFD",
+            "ASD"
+          ],
+          "default": {
+            "value": "LRFD",
+            "reason": "Strength design."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "nominal_shear",
+          "description": "Nominal shear strength of the link.",
+          "unit": "kN",
+          "symbol": "V_n",
+          "symbol_latex": "V_{n}"
+        },
+        {
+          "name": "available_shear",
+          "description": "Design strength (LRFD) or allowable strength (ASD).",
+          "unit": "kN",
+          "symbol": "V_c",
+          "symbol_latex": "V_c"
+        },
+        {
+          "name": "shear_use",
+          "description": "Required over available shear.",
+          "unit": "1",
+          "symbol": "U_V",
+          "symbol_latex": "U_{V}"
+        },
+        {
+          "name": "length_ratio",
+          "description": "Link length over M_p/V_p. Up to 1.6 the link yields in shear, from 2.6 in bending.",
+          "unit": "1",
+          "symbol": "ρ",
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "rotation_limit",
+          "description": "Largest link rotation in radians.",
+          "unit": "1",
+          "symbol": "γ_max",
+          "symbol_latex": "\\gamma_{max}"
+        },
+        {
+          "name": "rotation_use",
+          "description": "Link rotation over its limit.",
+          "unit": "1",
+          "symbol": "U_γ",
+          "symbol_latex": "U_{\\gamma}"
+        },
+        {
+          "name": "stiffener_spacing",
+          "description": "Greatest distance between intermediate stiffeners.",
+          "unit": "mm",
+          "symbol": "s",
+          "symbol_latex": "s"
+        },
+        {
+          "name": "end_distance",
+          "description": "Distance of a stiffener from each end of the link.",
+          "unit": "mm",
+          "symbol": "s_e",
+          "symbol_latex": "s_{e}"
+        },
+        {
+          "name": "length_limit",
+          "description": "Greatest link length with a high axial force.",
+          "unit": "mm",
+          "symbol": "e_max",
+          "symbol_latex": "e_{max}"
+        },
+        {
+          "name": "adjusted_shear",
+          "description": "Link shear for the design of braces, columns and joints.",
+          "unit": "kN",
+          "symbol": "V_a",
+          "symbol_latex": "V_a"
+        },
+        {
+          "name": "adjusted_moment",
+          "description": "Link end moment with this shear.",
+          "unit": "kN*m",
+          "symbol": "M_a",
+          "symbol_latex": "M_a"
+        },
+        {
+          "name": "beam_shear_demand",
+          "description": "Link shear for the design of the beam outside the link.",
+          "unit": "kN",
+          "symbol": "V_b",
+          "symbol_latex": "V_b"
+        },
+        {
+          "name": "end_stiffener_thickness",
+          "description": "Least thickness of the stiffeners at the ends.",
+          "unit": "mm",
+          "symbol": "t_es",
+          "symbol_latex": "t_{\\mathrm{es}}"
+        },
+        {
+          "name": "end_stiffener_width",
+          "description": "Least width of each of these stiffeners.",
+          "unit": "mm",
+          "symbol": "b_es",
+          "symbol_latex": "b_{\\mathrm{es}}"
+        },
+        {
+          "name": "stiffener_thickness",
+          "description": "Least thickness of intermediate stiffeners on one side.",
+          "unit": "mm",
+          "symbol": "t_is",
+          "symbol_latex": "t_{\\mathrm{is}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "plastic_shear",
+          "description": "Plastic shear strength.",
+          "unit": "kN",
+          "symbol": "V_p",
+          "symbol_latex": "V_p"
+        },
+        {
+          "name": "plastic_moment",
+          "description": "Plastic moment.",
+          "unit": "kN*m",
+          "symbol": "M_p",
+          "symbol_latex": "M_p"
+        },
+        {
+          "name": "shear_link_length",
+          "description": "Longest shear link.",
+          "unit": "mm",
+          "symbol": "e_s",
+          "symbol_latex": "e_{s}"
+        },
+        {
+          "name": "axial_ratio",
+          "description": "Axial force over the yield force, with α_s.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "A_lw = (d − 2·t_f)·t_w (I-shape), 2·(d − 2·t_f)·t_w (box)",
+          "latex": "A_{lw} = (d - 2 t_f) t_w \\text{ (I-shape)}, \\quad 2 (d - 2 t_f) t_w \\text{ (box)}"
+        },
+        {
+          "text": "η = α_s·P_r/(F_y·A_g)",
+          "latex": "\\eta = \\frac{\\alpha_s P_r}{F_y A_g}"
+        },
+        {
+          "text": "V_p = 0.6·F_y·A_lw·√(1 − η²), M_p = F_y·Z·(1 − η)/0.85; η ≤ 0.15: without η",
+          "latex": "\\eta > 0.15: \\ V_p = 0.6 F_y A_{lw} \\sqrt{1 - \\eta^2}, \\quad M_p = \\frac{F_y Z (1 - \\eta)}{0.85}"
+        },
+        {
+          "text": "V_n = min(V_p; 2·M_p/e), V_c = 0.90·V_n or V_n/1.67",
+          "latex": "V_n = \\min\\left(V_p, \\frac{2 M_p}{e}\\right), \\quad V_c = 0.90 V_n \\text{ or } \\frac{V_n}{1.67}"
+        },
+        {
+          "text": "ρ = e/(M_p/V_p), e_s = 1.6·M_p/V_p",
+          "latex": "\\rho = \\frac{e}{M_p / V_p}, \\quad e_s = \\frac{1.6 M_p}{V_p}"
+        },
+        {
+          "text": "γ_max = 0.08 (ρ ≤ 1.6), 0.02 (ρ ≥ 2.6), straight line between",
+          "latex": "\\gamma_{max} = 0.08 \\ (\\rho \\le 1.6), \\quad 0.02 \\ (\\rho \\ge 2.6)"
+        },
+        {
+          "text": "V_a = 1.25·R_y·V_n (I-shape), 1.4·R_y·V_n (box)",
+          "latex": "V_a = 1.25 R_y V_n \\text{ (I-shape)}, \\quad 1.4 R_y V_n \\text{ (box)}"
+        },
+        {
+          "text": "M_a = V_a·e/2, V_b = 0.88·V_a",
+          "latex": "M_a = \\frac{V_a e}{2}, \\quad V_b = 0.88 V_a"
+        },
+        {
+          "text": "I-shape, ρ < 2.6: s = (52 − 22·(γ_p − 0.02)/0.06)·t_w − d/5",
+          "latex": "s = \\left(52 - 22 \\frac{\\gamma_p - 0.02}{0.06}\\right) t_w - \\frac{d}{5}, \\quad \\rho < 2.6"
+        },
+        {
+          "text": "I-shape, 1.6 < ρ ≤ 5: s_e = 1.5·b_f",
+          "latex": "s_e = 1.5 b_f, \\quad 1.6 < \\rho \\le 5"
+        },
+        {
+          "text": "box, ρ ≤ 1.6: s = 20·t_w − (d − 2·t_f)/8",
+          "latex": "\\text{box, } \\rho \\le 1.6: \\ s = 20 t_w - \\frac{d - 2 t_f}{8}"
+        },
+        {
+          "text": "η > 0.15: e_max = e_s·(1.15 − 0.3·ρ′) ≤ e_s, ρ′ = (P_r/P_y)/(V_r/V_y)",
+          "latex": "\\eta > 0.15: \\ e_{max} = e_s (1.15 - 0.3 \\rho') \\le e_s, \\quad \\rho' = \\frac{P_r / P_y}{V_r / V_y}"
+        },
+        {
+          "text": "t_es = max(0.75·t_w; 10 mm), box 13 mm; b_es = (b_f − 2·t_w)/2; t_is = max(t_w; 10 mm)",
+          "latex": "t_{es} = \\max(0.75 t_w, 10 \\text{ or } 13), \\quad b_{es} = \\frac{b_f - 2 t_w}{2}, \\quad t_{is} = \\max(t_w, 10)"
+        }
+      ],
+      "assumptions": [
+        "Without a link rotation the stiffener spacing uses the rotation limit, which is safe.",
+        "Both ends of the link reach the same moment."
+      ],
+      "limitations": [
+        "Hollow sections may not be used as links, and the web may have no doubler plates or holes.",
+        "Width-to-thickness ratios are in G-1407. Both flanges need braces at the ends of the link.",
+        "Short links at a column get a larger moment at the column. Joints of links to columns need tests or a reinforced end.",
+        "Box links need no intermediate stiffeners when the web ratio is below 0.67·√(E/(R_y·F_y)) or the link is longer than e_s.",
+        "Welds of the stiffeners must carry their yield force to the web.",
+        "Early design aid. The complete member and its connections still need a check by the designer."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 341-22, Seismic Provisions for Structural Steel Buildings, September 26, 2022",
+          "license_status": "method_cited",
+          "publisher": "American Institute of Steel Construction",
+          "section": "Sections F3.3, F3.4a and F3.5b, equations F3-1 to F3-13; commentary equations C-F3-1 to C-F3-4",
+          "url": "https://www.aisc.org/standards",
+          "note": "Strength, rotation, length and stiffeners of links and the adjusted link shear. Method cited; text not reproduced. Read on 2026-12-25."
+        },
+        {
+          "title": "Statics and plane geometry of this calculation",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "section": "Derived for this calculation",
+          "note": "Moments of inertia of the box section."
+        }
+      ],
+      "related": [
+        "mechanical/G-8506",
+        "mechanical/G-1407",
+        "mechanical/G-8508"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 6,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7728.yaml"
+      },
+      "name_zh": "偏心支撑框架消能梁段：受剪承载力、转角限值与加劲肋（AISC 341-22）",
+      "keywords": [
+        "eccentrically braced frame link AISC 341",
+        "EBF link shear strength",
+        "link rotation angle 0.08 rad",
+        "link length 1.6Mp/Vp",
+        "link stiffener spacing 30tw",
+        "adjusted link shear 1.25RyVn",
+        "AISC 341 F3",
+        "偏心支撑 消能梁段 美标",
+        "消能梁段 AISC 341 转角 加劲肋",
+        "EBF 耗能梁段"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7728-aisc-ebf-link",
+      "guidance": "Short links that yield in shear are stiffer and may rotate four times as much as long ones. Aim for a length ratio below 1.6. Use the adjusted shear for the braces, columns and the beam outside the link.",
+      "updated": "2026-12-25T03:32:27+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 597,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/597"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7728-V1"
+    },
+    {
+      "id": "mechanical/G-7729",
+      "name": "Beam shear with plastic hinges at the ends: special, intermediate and ordinary moment frames (AISC 341-22)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Shear of a moment frame beam when plastic hinges form at its ends, with the gravity load, and the moment and shear at the column face for the joint, the panel zone and the column.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "frame",
+          "description": "SMF, IMF or OMF: special, intermediate or ordinary moment frame.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "SMF",
+            "IMF",
+            "OMF"
+          ]
+        },
+        {
+          "name": "plastic_modulus",
+          "description": "Plastic modulus of the beam at the hinge. For a reduced beam section the reduced value.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Z_e",
+          "unit": "cm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm^3"
+          },
+          "symbol_latex": "Z_{e}"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Specified minimum yield stress of the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "tensile_strength",
+          "description": "Specified minimum tensile strength of the beam. For special frames.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_u",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_u"
+        },
+        {
+          "name": "ry",
+          "description": "Expected over specified minimum yield stress of the beam, from table A3.2 of AISC 341.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_y",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "symbol_latex": "R_{y}"
+        },
+        {
+          "name": "peak_factor",
+          "description": "Factor for the peak strength of the joint. Leave out for the general rule of AISC 358; 1.4 for WUF-W joints.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_pr",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.6,
+            "unit": "1"
+          },
+          "symbol_latex": "C_{\\mathrm{pr}}"
+        },
+        {
+          "name": "clear_span",
+          "description": "Clear span between the column faces.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_cl",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_{\\mathrm{cl}}"
+        },
+        {
+          "name": "hinge_distance",
+          "description": "Distance from the column face to the plastic hinge, from AISC 358 for the type of joint. 0 for ordinary frames and WUF-W joints.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Hinge at the column face.",
+            "unit": "mm"
+          },
+          "symbol_latex": "S_h"
+        },
+        {
+          "name": "moment_ends",
+          "description": "both: moment joints at both ends. one: the other end is pinned.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "both",
+            "one"
+          ],
+          "default": {
+            "value": "both",
+            "reason": "The common beam."
+          }
+        },
+        {
+          "name": "gravity_load",
+          "description": "Uniform load of the combination 1.2D + f_1L + 0.15S.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No gravity load.",
+            "unit": "kN/m"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "point_load",
+          "description": "Point load of the same combination.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No point load.",
+            "unit": "kN"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "point_load_position",
+          "description": "Distance of the point load from the column face at the end that is checked. Leave out for the middle of the span.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_P",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "x_{P}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "hinge_shear",
+          "description": "Shear at the plastic hinge.",
+          "unit": "kN",
+          "symbol": "V_h",
+          "symbol_latex": "V_{h}"
+        },
+        {
+          "name": "face_shear",
+          "description": "Shear at the column face, for the beam and its joint.",
+          "unit": "kN",
+          "symbol": "V_u",
+          "symbol_latex": "V_u"
+        },
+        {
+          "name": "face_moment",
+          "description": "Moment at the column face.",
+          "unit": "kN*m",
+          "symbol": "M_f",
+          "symbol_latex": "M_f"
+        },
+        {
+          "name": "hinge_moment",
+          "description": "Moment at the plastic hinge.",
+          "unit": "kN*m",
+          "symbol": "M_pr",
+          "symbol_latex": "M_{pr}"
+        },
+        {
+          "name": "seismic_shear",
+          "description": "Part of the shear from the hinge moments.",
+          "unit": "kN",
+          "symbol": "E_cl",
+          "symbol_latex": "E_{\\mathrm{cl}}"
+        },
+        {
+          "name": "gravity_shear",
+          "description": "Part of the shear from the gravity load.",
+          "unit": "kN",
+          "symbol": "V_g",
+          "symbol_latex": "V_g"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "hinge_spacing",
+          "description": "Distance between the hinges, or from the hinge to the pinned end.",
+          "unit": "m",
+          "symbol": "L_h",
+          "symbol_latex": "L_h"
+        },
+        {
+          "name": "peak_factor_used",
+          "description": "Factor on the expected plastic moment.",
+          "unit": "1",
+          "symbol": "k",
+          "symbol_latex": "k"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "SMF: k = C_pr = (F_y + F_u)/(2·F_y) ≤ 1.2; IMF, OMF: k = 1.1",
+          "latex": "\\text{SMF: } k = \\frac{F_y + F_u}{2 F_y} \\le 1.2, \\quad \\text{IMF, OMF: } k = 1.1"
+        },
+        {
+          "text": "M_pr = k·R_y·F_y·Z_e",
+          "latex": "M_{pr} = k R_y F_y Z_e"
+        },
+        {
+          "text": "both ends: L_h = L_cl − 2·S_h, E_cl = 2·M_pr/L_h",
+          "latex": "\\text{both ends: } L_h = L_{cl} - 2 S_h, \\quad E_{cl} = \\frac{2 M_{pr}}{L_h}"
+        },
+        {
+          "text": "one end: L_h = L_cl − S_h, E_cl = M_pr/L_h",
+          "latex": "\\text{one end: } L_h = L_{cl} - S_h, \\quad E_{cl} = \\frac{M_{pr}}{L_h}"
+        },
+        {
+          "text": "V_g = w·L_h/2 + P·(L_h + S_h − x_P)/L_h",
+          "latex": "V_g = \\frac{w L_h}{2} + \\frac{P (L_h + S_h - x_P)}{L_h}"
+        },
+        {
+          "text": "V_h = E_cl + V_g, V_u = V_h + w·S_h",
+          "latex": "V_h = E_{cl} + V_g, \\quad V_u = V_h + w S_h"
+        },
+        {
+          "text": "M_f = M_pr + V_h·S_h",
+          "latex": "M_f = M_{pr} + V_h S_h"
+        }
+      ],
+      "assumptions": [
+        "The gravity shear and the shear of the hinge moments add at the end that is checked.",
+        "The forces are at the LRFD level. Divide the seismic part by 1.5 for ASD."
+      ],
+      "limitations": [
+        "Joints from AISC 358 can have their own factor and hinge place, for example 1.4 for WUF-W. AISC 358 values are also permitted for intermediate frames.",
+        "In ordinary frames the joint may also be designed for the largest moment that the frame can bring to it.",
+        "The shear strength of the beam is not checked.",
+        "Early design aid. The complete member and its connections still need a check by the designer."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 341-22, Seismic Provisions for Structural Steel Buildings, September 26, 2022",
+          "license_status": "method_cited",
+          "publisher": "American Institute of Steel Construction",
+          "section": "Sections E1.6b, E2.6d and E3.6d, equations E1-1, E2-1 and E3-5",
+          "url": "https://www.aisc.org/standards",
+          "note": "Seismic shear of the beam in the three kinds of frame. Method cited; text not reproduced. Read on 2026-12-25."
+        },
+        {
+          "title": "ANSI/AISC 358-22, Prequalified Connections for Special and Intermediate Steel Moment Frames for Seismic Applications, August 18, 2022",
+          "license_status": "method_cited",
+          "publisher": "American Institute of Steel Construction",
+          "section": "Section 2.4, equations 2.4-1 to 2.4-4",
+          "url": "https://www.aisc.org/standards",
+          "note": "Probable moment, shear and column face moment. Method cited; text not reproduced. Read on 2026-12-25."
+        },
+        {
+          "title": "Statics and plane geometry of this calculation",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "section": "Derived for this calculation",
+          "note": "Shear from a point load and from a beam with one moment joint."
+        }
+      ],
+      "related": [
+        "mechanical/G-7725",
+        "mechanical/G-7724",
+        "mechanical/G-7723",
+        "mechanical/G-8509"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7729.yaml"
+      },
+      "name_zh": "抗弯框架梁端出现塑性铰时的剪力与柱面弯矩（AISC 341-22、358-22）",
+      "keywords": [
+        "beam shear capacity design AISC 341",
+        "Ecl 2Mpr/Lh",
+        "1.1RyMp beam shear",
+        "probable maximum moment at plastic hinge",
+        "Vh AISC 358",
+        "moment at column face Mf",
+        "OMF connection shear",
+        "梁端剪力 塑性铰 美标",
+        "1.1RyMp 梁端剪力",
+        "抗弯框架 梁 强剪弱弯 AISC"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7729-aisc-beam-hinge-shear",
+      "guidance": "Use this for the shear of the beam and of its web joint, and for the moment at the column face. The moment goes into mechanical/G-7724. For a reduced beam section mechanical/G-7725 does the same with the cut.",
+      "updated": "2026-12-25T03:32:27+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 597,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/597"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7729-V1"
     },
     {
       "id": "mechanical/G-8001",
@@ -589910,8 +592954,8 @@
     },
     {
       "id": "mechanical/G-8503",
-      "name": "Expected brace strength in tension, compression and after buckling (AISC 341, SCBF)",
-      "version": "1.0.0",
+      "name": "Expected brace strength in tension, compression and after buckling (AISC 341-22, SCBF)",
+      "version": "2.0.0",
       "tier": "open",
       "availability": "available",
       "summary": "Expected tension, compression and post-buckling strength of a brace in a special concentrically braced frame, with the unbalanced force on a V-braced beam and the storey shear of a brace pair, for the capacity design of beams, columns and connections.",
@@ -589963,10 +593007,10 @@
         },
         {
           "name": "slenderness",
-          "description": "Larger slenderness ratio KL/r of the brace.",
+          "description": "Larger slenderness ratio of the brace, with the length from brace end to brace end.",
           "kind": "quantity",
           "required": true,
-          "symbol": "KL/r",
+          "symbol": "L_c/r",
           "unit": "1",
           "range": {
             "hard_min": 0.0,
@@ -589974,7 +593018,7 @@
             "hard_max": 300.0,
             "unit": "1"
           },
-          "symbol_latex": "KL/r"
+          "symbol_latex": "L_c/r"
         },
         {
           "name": "elastic_modulus",
@@ -589991,7 +593035,7 @@
           },
           "default": {
             "value": 199947.96,
-            "reason": "29,000 ksi, the value of AISC 360.",
+            "reason": "29,000 ksi, the value of AISC.",
             "unit": "MPa"
           },
           "symbol_latex": "E"
@@ -590010,6 +593054,34 @@
             "unit": "deg"
           },
           "symbol_latex": "\\theta"
+        },
+        {
+          "name": "plastic_modulus",
+          "description": "Plastic modulus of the brace about its critical buckling axis, for connections that resist the moment.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z",
+          "unit": "mm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^3"
+          },
+          "symbol_latex": "Z"
+        },
+        {
+          "name": "design_method",
+          "description": "LRFD or ASD. It sets the force level factor α_s of the connection strengths, 1.0 or 1.5.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "LRFD",
+            "ASD"
+          ],
+          "default": {
+            "value": "LRFD",
+            "reason": "Strength design."
+          }
         }
       ],
       "outputs": [
@@ -590040,6 +593112,34 @@
           "unit": "kN",
           "symbol": "Q_v",
           "symbol_latex": "Q_v"
+        },
+        {
+          "name": "unbalanced_force_beam",
+          "description": "The same force for the beam alone, with the tension limited to the expected compression strength.",
+          "unit": "kN",
+          "symbol": "Q_b",
+          "symbol_latex": "Q_b"
+        },
+        {
+          "name": "connection_tension",
+          "description": "Required strength of the brace connection in tension.",
+          "unit": "kN",
+          "symbol": "P_ct",
+          "symbol_latex": "P_{\\mathrm{ct}}"
+        },
+        {
+          "name": "connection_compression",
+          "description": "Required strength of the connection in compression.",
+          "unit": "kN",
+          "symbol": "P_cc",
+          "symbol_latex": "P_{\\mathrm{cc}}"
+        },
+        {
+          "name": "connection_moment",
+          "description": "Required moment of a connection that does not fold.",
+          "unit": "kN*m",
+          "symbol": "M_c",
+          "symbol_latex": "M_c"
         },
         {
           "name": "storey_shear_before",
@@ -590073,10 +593173,10 @@
         },
         {
           "name": "expected_critical_stress",
-          "description": "Critical stress with the expected yield stress.",
+          "description": "Nominal stress with the expected yield stress.",
           "unit": "MPa",
-          "symbol": "F_cre",
-          "symbol_latex": "F_{\\mathrm{cre}}"
+          "symbol": "F_ne",
+          "symbol_latex": "F_{\\mathrm{ne}}"
         }
       ],
       "formulas": [
@@ -590085,32 +593185,36 @@
           "latex": "F_{ye} = R_y F_y"
         },
         {
-          "text": "F_e = π²·E/(KL/r)²",
-          "latex": "F_e = \\frac{\\pi^2 E}{(KL/r)^2}"
+          "text": "F_e = π²·E/(L_c/r)²",
+          "latex": "F_e = \\frac{\\pi^2 E}{(L_c/r)^2}"
         },
         {
-          "text": "F_ye/F_e ≤ 2.25: F_cre = 0.658^(F_ye/F_e)·F_ye; otherwise F_cre = 0.877·F_e",
-          "latex": "F_{cre} = \\begin{cases} 0.658^{F_{ye}/F_e} F_{ye} & F_{ye}/F_e \\le 2.25 \\\\ 0.877 F_e & F_{ye}/F_e > 2.25 \\end{cases}"
+          "text": "F_ye/F_e ≤ 2.25: F_ne = 0.658^(F_ye/F_e)·F_ye; otherwise F_ne = 0.877·F_e",
+          "latex": "F_{ne} = \\begin{cases} 0.658^{F_{ye}/F_e} F_{ye} & F_{ye}/F_e \\le 2.25 \\\\ 0.877 F_e & F_{ye}/F_e > 2.25 \\end{cases}"
         },
         {
           "text": "P_ut = F_ye·A_g",
           "latex": "P_{ut} = F_{ye} A_g"
         },
         {
-          "text": "P_uc = min(F_ye·A_g, 1.14·F_cre·A_g)",
-          "latex": "P_{uc} = \\min(F_{ye} A_g, 1.14 F_{cre} A_g)"
+          "text": "P_uc = min(F_ye·A_g, F_ne·A_g/0.877)",
+          "latex": "P_{uc} = \\min\\left(F_{ye} A_g, \\frac{F_{ne} A_g}{0.877}\\right)"
         },
         {
           "text": "P_pb = 0.3·P_uc",
           "latex": "P_{pb} = 0.3 P_{uc}"
         },
         {
-          "text": "Q_v = (P_ut − P_pb)·sin θ",
-          "latex": "Q_v = (P_{ut} - P_{pb}) \\sin\\theta"
+          "text": "Q_v = (P_ut − P_pb)·sin θ, Q_b = (P_uc − P_pb)·sin θ",
+          "latex": "Q_v = (P_{ut} - P_{pb}) \\sin\\theta, \\quad Q_b = (P_{uc} - P_{pb}) \\sin\\theta"
         },
         {
           "text": "V_1 = (P_ut + P_uc)·cos θ, V_2 = (P_ut + P_pb)·cos θ",
           "latex": "V_1 = (P_{ut} + P_{uc}) \\cos\\theta, \\quad V_2 = (P_{ut} + P_{pb}) \\cos\\theta"
+        },
+        {
+          "text": "P_ct = P_ut/α_s, P_cc = P_uc/α_s, M_c = 1.1·R_y·F_y·Z/α_s",
+          "latex": "P_{ct} = \\frac{P_{ut}}{\\alpha_s}, \\quad P_{cc} = \\frac{P_{uc}}{\\alpha_s}, \\quad M_c = \\frac{1.1 R_y F_y Z}{\\alpha_s}"
         }
       ],
       "assumptions": [
@@ -590121,24 +593225,25 @@
       "limitations": [
         "Width-to-thickness limits, net section and gusset detailing are not checked.",
         "For the strength of the brace under the design earthquake use mechanical/G-2101.",
-        "Based on the 2010 edition as explained by NIST. AISC 341 was not read."
+        "Q_b may be used only for the beam. Columns and connections need the full tension strength. A beam sized for Q_b has a protected zone next to the gusset."
       ],
       "applicability_checks": [],
       "sources": [
         {
-          "title": "NIST GCR 13-917-24, Seismic Design of Steel Special Concentrically Braced Frame Systems (NEHRP Seismic Design Technical Brief No. 8)",
+          "title": "ANSI/AISC 341-22, Seismic Provisions for Structural Steel Buildings, September 26, 2022",
           "license_status": "method_cited",
-          "publisher": "National Institute of Standards and Technology",
-          "year": 2013,
-          "section": "3.3, 4.4 and 5.1; notation in section 9",
-          "url": "https://www.nehrp.gov/pdf/nistgcr13-917-24.pdf",
-          "note": "Read as extracted text on 2026-12-22. It explains the rules of AISC 341-10. AISC 341 itself was not read, so the ratio R_y is an input. Method cited; text not reproduced."
+          "publisher": "American Institute of Steel Construction",
+          "section": "Sections F2.3, F2.5b and F2.6c",
+          "url": "https://www.aisc.org/standards",
+          "note": "Expected strengths, the exception for beams of V-braced frames and the required strength of connections. Method cited; text not reproduced. Read on 2026-12-25."
         },
         {
-          "title": "ANSI/AISC 360, Specification for Structural Steel Buildings, chapter E, section E3 (flexural buckling of members without slender elements)",
+          "title": "ANSI/AISC 360-22, Specification for Structural Steel Buildings (August 1, 2022, as revised in January 2025)",
           "license_status": "method_cited",
-          "publisher": "AISC",
-          "note": "Critical stress F_cr from the elastic buckling stress F_e, with the inelastic branch 0.658^(F_y/F_e) and the elastic branch 0.877·F_e; φ_c = 0.90, Ω_c = 1.67. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 edition was not read."
+          "publisher": "American Institute of Steel Construction",
+          "section": "Section E3, equations E3-2 to E3-4",
+          "url": "https://www.aisc.org/standards",
+          "note": "Nominal stress of a brace without slender elements, used here with the expected yield stress. Method cited; text not reproduced. Read on 2026-12-25."
         },
         {
           "title": "Forces of a brace pair on a beam and on a storey, statics",
@@ -590153,13 +593258,13 @@
         "mechanical/G-8512"
       ],
       "available_versions": [
-        "1.0.0"
+        "2.0.0"
       ],
       "verification": {
-        "cases": 5,
+        "cases": 6,
         "by_kind": {
           "boundary": 1,
-          "hand_calculation": 3,
+          "hand_calculation": 4,
           "reject": 1
         },
         "file": "validation/mechanical/G-8503.yaml"
@@ -590169,7 +593274,7 @@
         "expected brace strength",
         "special concentrically braced frame",
         "SCBF capacity design",
-        "RyFyAg 1.14FcreAg",
+        "RyFyAg Fne/0.877",
         "post-buckling brace strength 0.3",
         "chevron beam unbalanced force AISC 341",
         "美标 中心支撑 预期强度",
@@ -590178,9 +593283,24 @@
       ],
       "group": "steel-systems",
       "slug": "g-8503-expected-brace-strength",
-      "guidance": "Use this for the forces that a yielding and buckling brace puts on beams, columns and connections. Take R_y from AISC 341 for the brace material. The result is a demand, not the design strength of the brace; that is in mechanical/G-2101.",
-      "updated": "2026-12-23T00:49:33+00:00",
+      "guidance": "Use this for the forces that a yielding and buckling brace puts on beams, columns and connections. Take R_y from AISC 341 for the brace material. The result is a demand, not the design strength of the brace; that is in mechanical/G-2101. For the beam of a V-braced frame go on with mechanical/G-7727.",
+      "updated": "2026-12-25T03:32:27+00:00",
       "changes": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "Updated to AISC 341-22 and 360-22. New: beam force with the exception for yielding, and connection strengths.",
+          "reason": "The standard divides the nominal strength by 0.877. The old version used the rounded factor 1.14 from a design guide.",
+          "effect_on_results": "The expected compression strength rises by up to 0.03 %. The warning for low slenderness is gone.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 597,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/597"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-22",
@@ -591597,7 +594717,7 @@
       "limitations": [
         "Only the clauses of appendix E.2 that have formulas; the general and detailing rules are not checked.",
         "M_u of the restraining unit is an input, from JGJ 138, GB 50010 or GB 50017 as the clause says.",
-        "The AISC 341 F4 provisions are not covered."
+        "The AISC 341 F4 provisions are in mechanical/G-7718."
       ],
       "applicability_checks": [],
       "sources": [
@@ -591639,7 +594759,7 @@
       "group": "steel-systems",
       "slug": "g-8507-buckling-restrained-brace",
       "guidance": "Use this to design a buckling restrained brace to JGJ 99 appendix E: give the core steel and area, and optionally the brace force, the connection capacity and the restraining unit, and it returns the yield and ultimate capacities, the connection demand, the restraint ratio and the bending moment in the restraining unit.",
-      "updated": "2026-12-21T12:11:08+00:00",
+      "updated": "2026-12-25T03:32:27+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -591659,22 +594779,55 @@
     },
     {
       "id": "mechanical/G-8508",
-      "name": "Lateral bracing of special moment frame beams: spacing and brace force (AISC 341)",
-      "version": "1.0.0",
+      "name": "Lateral bracing of ductile beams in moment frames: spacing and brace force (AISC 341-22)",
+      "version": "2.0.0",
       "tier": "open",
       "availability": "available",
-      "summary": "Greatest distance between lateral braces of a beam in a special moment frame by AISC 341-16 or 341-05, the number of spaces in the beam, and the force of a brace next to a plastic hinge.",
+      "summary": "Greatest distance between lateral braces of a highly or moderately ductile beam by AISC 341-22, the number of spaces in the beam, and the strength of a lateral or torsional brace next to a plastic hinge. The rules of 341-16 and 341-05 are kept for reference.",
       "review_status": "community_verification",
       "inputs": [
         {
           "name": "edition",
-          "description": "Edition of AISC 341 that your building code names.",
+          "description": "Edition of AISC 341. The 2022 edition is in force; the others are for reference only.",
           "kind": "choice",
-          "required": true,
+          "required": false,
           "choices": [
+            "AISC_341_22",
             "AISC_341_16",
             "AISC_341_05"
-          ]
+          ],
+          "default": {
+            "value": "AISC_341_22",
+            "reason": "The edition in force."
+          }
+        },
+        {
+          "name": "ductility",
+          "description": "highly_ductile: beams of special moment frames. moderately_ductile: beams of intermediate moment frames and of V-braced special concentrically braced frames.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "highly_ductile",
+            "moderately_ductile"
+          ],
+          "default": {
+            "value": "highly_ductile",
+            "reason": "Special moment frame."
+          }
+        },
+        {
+          "name": "design_method",
+          "description": "LRFD or ASD. It sets the force level factor α_s, 1.0 or 1.5.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "LRFD",
+            "ASD"
+          ],
+          "default": {
+            "value": "LRFD",
+            "reason": "Strength design."
+          }
         },
         {
           "name": "radius_of_gyration_y",
@@ -591770,7 +594923,7 @@
         },
         {
           "name": "plastic_modulus",
-          "description": "Plastic modulus, for the brace force. Enter it with flange_centre_distance.",
+          "description": "Plastic modulus, for the strength of the braces.",
           "kind": "quantity",
           "required": false,
           "symbol": "Z_x",
@@ -591784,7 +594937,7 @@
         },
         {
           "name": "flange_centre_distance",
-          "description": "Distance between the flange centroids.",
+          "description": "Distance between the flange centroids, for lateral braces.",
           "kind": "quantity",
           "required": false,
           "symbol": "h_o",
@@ -591827,6 +594980,20 @@
           "symbol_latex": "P_{\\mathrm{rb}}"
         },
         {
+          "name": "hinge_brace_moment",
+          "description": "Strength of a torsional brace next to a plastic hinge.",
+          "unit": "kN*m",
+          "symbol": "M_rb",
+          "symbol_latex": "M_{rb}"
+        },
+        {
+          "name": "beam_moment_for_bracing",
+          "description": "Beam moment for the brace rules of AISC 360, Appendix 6.",
+          "unit": "kN*m",
+          "symbol": "M_r",
+          "symbol_latex": "M_r"
+        },
+        {
           "name": "utilization",
           "description": "Unbraced length over the greatest spacing.",
           "unit": "1",
@@ -591845,6 +595012,14 @@
       ],
       "formulas": [
         {
+          "text": "341-22, highly ductile: L_b,max = 0.086·r_y·E/(R_y·F_y)",
+          "latex": "L_{b,max} = \\frac{0.086 r_y E}{R_y F_y} \\text{ (341-22, highly ductile)}"
+        },
+        {
+          "text": "341-22, moderately ductile: L_b,max = 0.17·r_y·E/(R_y·F_y)",
+          "latex": "L_{b,max} = \\frac{0.17 r_y E}{R_y F_y} \\text{ (341-22, moderately ductile)}"
+        },
+        {
           "text": "341-16: L_b,max = 0.095·r_y·E/(R_y·F_y)",
           "latex": "L_{b,max} = \\frac{0.095 r_y E}{R_y F_y} \\text{ (341-16)}"
         },
@@ -591857,25 +595032,36 @@
           "latex": "N = \\left\\lceil \\frac{L}{L_{b,max}} \\right\\rceil, \\quad s = \\frac{L}{N}"
         },
         {
-          "text": "P_f = R_y·F_y·Z_x/h_o",
-          "latex": "P_f = \\frac{R_y F_y Z_x}{h_o}"
+          "text": "M_r = R_y·F_y·Z_x/α_s, α_s = 1.0 (LRFD), 1.5 (ASD)",
+          "latex": "M_r = \\frac{R_y F_y Z_x}{\\alpha_s}, \\quad \\alpha_s = 1.0 \\text{ (LRFD)}, \\ 1.5 \\text{ (ASD)}"
         },
         {
-          "text": "P_rb = 0.06·P_f",
-          "latex": "P_{rb} = 0.06 P_f"
+          "text": "P_f = M_r/h_o",
+          "latex": "P_f = \\frac{M_r}{h_o}"
+        },
+        {
+          "text": "P_rb = 0.06·P_f, M_rb = 0.06·M_r",
+          "latex": "P_{rb} = 0.06 P_f, \\quad M_{rb} = 0.06 M_r"
         }
       ],
       "assumptions": [
-        "The expected flange force is taken as the expected plastic moment over the flange distance. That is not less than the yield force of the flange alone.",
         "Braces hold both flanges, or a brace restrains twist."
       ],
       "limitations": [
         "Extra braces are needed at concentrated loads, changes of section and plastic hinges.",
-        "Brace stiffness and the force of the other braces are in mechanical/G-4402 and G-4403.",
-        "The limit for moderately ductile beams was not in the sources and is not given."
+        "Brace stiffness and the force of the other braces are in mechanical/G-4402 and G-4403. Use C_d = 1.0 there.",
+        "A concrete slab with shear connectors can replace some braces of prequalified joints. See AISC 358."
       ],
       "applicability_checks": [],
       "sources": [
+        {
+          "title": "ANSI/AISC 341-22, Seismic Provisions for Structural Steel Buildings, September 26, 2022",
+          "license_status": "method_cited",
+          "publisher": "American Institute of Steel Construction",
+          "section": "Sections D1.2a to D1.2c, equations D1-1 to D1-6",
+          "url": "https://www.aisc.org/standards",
+          "note": "Brace spacing of moderately and highly ductile beams and strength of braces at plastic hinges. Method cited; text not reproduced. Read on 2026-12-25."
+        },
         {
           "title": "NIST GCR 16-917-41, Seismic Design of Steel Special Moment Frames: A Guide for Practicing Engineers, second edition (NEHRP Seismic Design Technical Brief No. 2)",
           "license_status": "method_cited",
@@ -591902,23 +595088,24 @@
         "mechanical/G-3014"
       ],
       "available_versions": [
-        "1.0.0"
+        "2.0.0"
       ],
       "verification": {
-        "cases": 5,
+        "cases": 8,
         "by_kind": {
           "boundary": 1,
-          "hand_calculation": 3,
-          "reject": 1
+          "hand_calculation": 5,
+          "reject": 2
         },
         "file": "validation/mechanical/G-8508.yaml"
       },
-      "name_zh": "特殊抗弯框架梁的侧向支撑间距与支撑力（AISC 341）",
+      "name_zh": "抗震框架梁的侧向支撑间距与支撑力：高延性、中等延性（AISC 341）",
       "keywords": [
         "special moment frame beam bracing",
         "maximum lateral brace spacing seismic",
+        "0.086 ry E / Ry Fy",
+        "0.17 ry E / Ry Fy",
         "0.095 ry E / Ry Fy",
-        "0.086 ry E / Fy",
         "SMF highly ductile beam bracing",
         "AISC 341 stability bracing of beams",
         "美标 抗弯框架 梁 侧向支撑 间距",
@@ -591926,9 +595113,24 @@
       ],
       "group": "steel-systems",
       "slug": "g-8508-smf-beam-bracing",
-      "guidance": "Use this for beams of special moment frames in the United States. Take R_y from AISC 341 for the beam material. For beams without seismic detailing use mechanical/G-3014 for the spacing and G-4402 for the brace.",
-      "updated": "2026-12-23T00:49:33+00:00",
+      "guidance": "Use this for beams of special moment frames (highly ductile) and of intermediate moment frames or braced frames (moderately ductile) in the United States. Take R_y from AISC 341 for the beam material. For beams without seismic detailing use mechanical/G-3014 for the spacing and G-4402 for the brace.",
+      "updated": "2026-12-25T03:32:27+00:00",
       "changes": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "Default changed to AISC 341-22. New: moderately ductile beams, ASD and the brace moment at hinges.",
+          "reason": "AISC 341-22 changed the largest spacing of braces from 0.095 to 0.086 r_y E/(R_y F_y).",
+          "effect_on_results": "With the new default the largest spacing is 9.5 % smaller than by AISC 341-16. The old editions can still be chosen.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 597,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/597"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-22",

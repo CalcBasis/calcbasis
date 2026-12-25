@@ -16,6 +16,22 @@ A calculation's version changes whenever a result or the accepted input range ca
 
 ## 2026-12-25
 
+- `mechanical/G-1407` 2.0.0 · change · Checked against the text of AISC 341-22. New elements, and a corrected choice for the webs of hollow and box columns. Reason: The 2022 standard was read in full. The web of a hollow or box column has its own limit with the axial force; the old choice for column walls used the flange limit for all walls. Effect on results: hss_wall_column is replaced by hss_flange_column and hss_web_column. The web limit is now less strict. Other limits do not change. ([#597](https://github.com/CalcBasis/calcbasis/pull/597))
+- `mechanical/G-6208` 1.1.0 · change · Checked against the commentary of AISC 341-22; the standard is added as a source. Reason: The text of the 2022 edition is now available. Effect on results: None. ([#597](https://github.com/CalcBasis/calcbasis/pull/597))
+- `mechanical/G-7405` 1.1.0 · change · Checked against AISC 370-25. Reason: AISC 370-25 replaced the 2021 edition. Effect on results: None. The formulas are the same in both editions. ([#597](https://github.com/CalcBasis/calcbasis/pull/597))
+- `mechanical/G-7718` 2.0.0 · change · Updated to AISC 341-22. The connection force no longer has the factor 1.1. New: ASD. Reason: The factor 1.1 on the brace connection was in the 2010 edition. AISC 341-22 uses the adjusted brace strength itself. Effect on results: The connection force is 9 % smaller. A new warning appears when the compression factor is above 1.3. ([#597](https://github.com/CalcBasis/calcbasis/pull/597))
+- `mechanical/G-7720` 1.1.0 · change · Checked against AISC 370-25. Reason: AISC 370-25 replaced the 2021 edition. Effect on results: None. The formulas are the same in both editions. ([#597](https://github.com/CalcBasis/calcbasis/pull/597))
+- `mechanical/G-7721` 2.0.0 · change · Updated to AISC 370-25: the moment factor C_b is at most 1.67. Reason: The 2025 edition of the standard has this new limit. Effect on results: Strengths with C_b above 1.67 are smaller. All other results do not change. ([#597](https://github.com/CalcBasis/calcbasis/pull/597))
+- `mechanical/G-7722` 1.1.0 · change · Checked against AISC 370-25. Reason: AISC 370-25 replaced the 2021 edition. Effect on results: None. The formulas are the same in both editions. ([#597](https://github.com/CalcBasis/calcbasis/pull/597))
+- `mechanical/G-7723` 1.0.0 · added · First release. ([#597](https://github.com/CalcBasis/calcbasis/pull/597))
+- `mechanical/G-7724` 1.0.0 · added · First release. ([#597](https://github.com/CalcBasis/calcbasis/pull/597))
+- `mechanical/G-7725` 1.0.0 · added · First release. ([#597](https://github.com/CalcBasis/calcbasis/pull/597))
+- `mechanical/G-7726` 1.0.0 · added · First release. ([#597](https://github.com/CalcBasis/calcbasis/pull/597))
+- `mechanical/G-7727` 1.0.0 · added · First release. ([#597](https://github.com/CalcBasis/calcbasis/pull/597))
+- `mechanical/G-7728` 1.0.0 · added · First release. ([#597](https://github.com/CalcBasis/calcbasis/pull/597))
+- `mechanical/G-7729` 1.0.0 · added · First release. ([#597](https://github.com/CalcBasis/calcbasis/pull/597))
+- `mechanical/G-8503` 2.0.0 · change · Updated to AISC 341-22 and 360-22. New: beam force with the exception for yielding, and connection strengths. Reason: The standard divides the nominal strength by 0.877. The old version used the rounded factor 1.14 from a design guide. Effect on results: The expected compression strength rises by up to 0.03 %. The warning for low slenderness is gone. ([#597](https://github.com/CalcBasis/calcbasis/pull/597))
+- `mechanical/G-8508` 2.0.0 · change · Default changed to AISC 341-22. New: moderately ductile beams, ASD and the brace moment at hinges. Reason: AISC 341-22 changed the largest spacing of braces from 0.095 to 0.086 r_y E/(R_y F_y). Effect on results: With the new default the largest spacing is 9.5 % smaller than by AISC 341-16. The old editions can still be chosen. ([#597](https://github.com/CalcBasis/calcbasis/pull/597))
 - `mechanical/K-1111` 1.0.0 · added · First release. ([#589](https://github.com/CalcBasis/calcbasis/pull/589))
 - `mechanical/K-2503` 1.0.0 · added · First release. ([#589](https://github.com/CalcBasis/calcbasis/pull/589))
 - `mechanical/K-3110` 1.0.0 · added · First release. ([#589](https://github.com/CalcBasis/calcbasis/pull/589))

@@ -10436,6 +10436,27 @@ CATALOG_CHANGES = {
     "mechanical/G-9405": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 314},
     ],
+    "mechanical/G-7723": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 597},
+    ],
+    "mechanical/G-7724": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 597},
+    ],
+    "mechanical/G-7725": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 597},
+    ],
+    "mechanical/G-7726": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 597},
+    ],
+    "mechanical/G-7727": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 597},
+    ],
+    "mechanical/G-7728": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 597},
+    ],
+    "mechanical/G-7729": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release.", "pr": 597},
+    ],
     "mechanical/G-8213": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 543},
     ],
@@ -10465,15 +10486,19 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-7405": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 540},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Checked against AISC 370-25.", "reason": "AISC 370-25 replaced the 2021 edition.", "effect_on_results": "None. The formulas are the same in both editions.", "pr": 597},
     ],
     "mechanical/G-7720": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 540},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Checked against AISC 370-25.", "reason": "AISC 370-25 replaced the 2021 edition.", "effect_on_results": "None. The formulas are the same in both editions.", "pr": 597},
     ],
     "mechanical/G-7721": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 540},
+        {"version": "2.0.0", "date": "2026-12-25", "kind": "change", "summary": "Updated to AISC 370-25: the moment factor C_b is at most 1.67.", "reason": "The 2025 edition of the standard has this new limit.", "effect_on_results": "Strengths with C_b above 1.67 are smaller. All other results do not change.", "pr": 597},
     ],
     "mechanical/G-7722": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 540},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Checked against AISC 370-25.", "reason": "AISC 370-25 replaced the 2021 edition.", "effect_on_results": "None. The formulas are the same in both editions.", "pr": 597},
     ],
     "mechanical/G-8105": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 540},
@@ -10516,6 +10541,7 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-7718": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 538},
+        {"version": "2.0.0", "date": "2026-12-25", "kind": "change", "summary": "Updated to AISC 341-22. The connection force no longer has the factor 1.1. New: ASD.", "reason": "The factor 1.1 on the brace connection was in the 2010 edition. AISC 341-22 uses the adjusted brace strength itself.", "effect_on_results": "The connection force is 9 % smaller. A new warning appears when the compression factor is above 1.3.", "pr": 597},
     ],
     "mechanical/G-7715": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 535},
@@ -11113,6 +11139,7 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-1407": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 508},
+        {"version": "2.0.0", "date": "2026-12-25", "kind": "change", "summary": "Checked against the text of AISC 341-22. New elements, and a corrected choice for the webs of hollow and box columns.", "reason": "The 2022 standard was read in full. The web of a hollow or box column has its own limit with the axial force; the old choice for column walls used the flange limit for all walls.", "effect_on_results": "hss_wall_column is replaced by hss_flange_column and hss_web_column. The web limit is now less strict. Other limits do not change.", "pr": 597},
     ],
     "mechanical/G-4603": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 508},
@@ -11125,6 +11152,7 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-6208": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 508},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Checked against the commentary of AISC 341-22; the standard is added as a source.", "reason": "The text of the 2022 edition is now available.", "effect_on_results": "None.", "pr": 597},
     ],
     "mechanical/G-6408": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 508},
@@ -11143,6 +11171,7 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-8508": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 508},
+        {"version": "2.0.0", "date": "2026-12-25", "kind": "change", "summary": "Default changed to AISC 341-22. New: moderately ductile beams, ASD and the brace moment at hinges.", "reason": "AISC 341-22 changed the largest spacing of braces from 0.095 to 0.086 r_y E/(R_y F_y).", "effect_on_results": "With the new default the largest spacing is 9.5 % smaller than by AISC 341-16. The old editions can still be chosen.", "pr": 597},
     ],
     "mechanical/G-7113": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 508},
@@ -11158,6 +11187,7 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-8503": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 508},
+        {"version": "2.0.0", "date": "2026-12-25", "kind": "change", "summary": "Updated to AISC 341-22 and 360-22. New: beam force with the exception for yielding, and connection strengths.", "reason": "The standard divides the nominal strength by 0.877. The old version used the rounded factor 1.14 from a design guide.", "effect_on_results": "The expected compression strength rises by up to 0.03 %. The warning for low slenderness is gone.", "pr": 597},
     ],
     "mechanical/G-9609": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 508},

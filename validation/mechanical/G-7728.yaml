@@ -1,0 +1,642 @@
+calculation: mechanical/G-7728
+cases:
+- id: G-7728-V1
+  title: Short I-shaped link
+  kind: hand_calculation
+  source: V_p = 0.6·345·410·14 = 1188 kN; stiffeners between the values for 0.08 and 0.02 rad.
+  inputs:
+    shape: i_shape
+    depth: 460.0 mm
+    flange_width: 280.0 mm
+    flange_thickness: 25.0 mm
+    web_thickness: 14.0 mm
+    plastic_modulus: 3700.0 cm^3
+    area: 190.0 cm^2
+    link_length: 1000.0 mm
+    yield_strength: 345.0 MPa
+    ry: 1.1
+    axial_force: 0.0 kN
+    design_method: LRFD
+    shear: 950.0 kN
+    link_rotation: 0.06
+  expect:
+    no_warnings: true
+    results:
+      nominal_shear:
+        value: 1188.18
+        unit: kN
+        rel_tol: 1.0e-05
+      available_shear:
+        value: 1069.36
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_use:
+        value: 0.88838
+        unit: '1'
+        rel_tol: 1.0e-05
+      length_ratio:
+        value: 0.930811
+        unit: '1'
+        rel_tol: 1.0e-05
+      rotation_limit:
+        value: 0.08
+        unit: '1'
+        rel_tol: 1.0e-05
+      rotation_use:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffener_spacing:
+        value: 430.667
+        unit: mm
+        rel_tol: 1.0e-05
+      adjusted_shear:
+        value: 1633.75
+        unit: kN
+        rel_tol: 1.0e-05
+      adjusted_moment:
+        value: 816.874
+        unit: kN*m
+        rel_tol: 1.0e-05
+      beam_shear_demand:
+        value: 1437.7
+        unit: kN
+        rel_tol: 1.0e-05
+      end_stiffener_thickness:
+        value: 10.5
+        unit: mm
+        rel_tol: 1.0e-05
+      end_stiffener_width:
+        value: 126.0
+        unit: mm
+        rel_tol: 1.0e-05
+      stiffener_thickness:
+        value: 14.0
+        unit: mm
+        rel_tol: 1.0e-05
+      plastic_shear:
+        value: 1188.18
+        unit: kN
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 1276.5
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_link_length:
+        value: 1718.93
+        unit: mm
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: G-7728-V2
+  title: Link between shear and bending, ASD
+  kind: hand_calculation
+  source: Straight line for the rotation limit; V_n/1.67.
+  inputs:
+    shape: i_shape
+    depth: 650.0 mm
+    flange_width: 300.0 mm
+    flange_thickness: 22.0 mm
+    web_thickness: 13.0 mm
+    plastic_modulus: 5200.0 cm^3
+    area: 215.0 cm^2
+    link_length: 2600.0 mm
+    yield_strength: 345.0 MPa
+    ry: 1.1
+    axial_force: 0.0 kN
+    design_method: ASD
+    shear: 700.0 kN
+  expect:
+    warnings:
+    - stiffeners_both_sides
+    results:
+      nominal_shear:
+        value: 1380.0
+        unit: kN
+        rel_tol: 1.0e-05
+      available_shear:
+        value: 826.347
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_use:
+        value: 0.847101
+        unit: '1'
+        rel_tol: 1.0e-05
+      length_ratio:
+        value: 2.3634
+        unit: '1'
+        rel_tol: 1.0e-05
+      rotation_limit:
+        value: 0.034196
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffener_spacing:
+        value: 478.332
+        unit: mm
+        rel_tol: 1.0e-05
+      end_distance:
+        value: 450.0
+        unit: mm
+        rel_tol: 1.0e-05
+      adjusted_shear:
+        value: 1897.5
+        unit: kN
+        rel_tol: 1.0e-05
+      adjusted_moment:
+        value: 2466.75
+        unit: kN*m
+        rel_tol: 1.0e-05
+      beam_shear_demand:
+        value: 1669.8
+        unit: kN
+        rel_tol: 1.0e-05
+      end_stiffener_thickness:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-05
+      end_stiffener_width:
+        value: 137.0
+        unit: mm
+        rel_tol: 1.0e-05
+      stiffener_thickness:
+        value: 13.0
+        unit: mm
+        rel_tol: 1.0e-05
+      plastic_shear:
+        value: 1630.75
+        unit: kN
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 1794.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_link_length:
+        value: 1760.18
+        unit: mm
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: G-7728-V3
+  title: Link with a high axial force
+  kind: hand_calculation
+  source: η = 0.227 reduces V_p and M_p and limits the length.
+  inputs:
+    shape: i_shape
+    depth: 400.0 mm
+    flange_width: 300.0 mm
+    flange_thickness: 25.0 mm
+    web_thickness: 14.0 mm
+    plastic_modulus: 3500.0 cm^3
+    area: 230.0 cm^2
+    link_length: 800.0 mm
+    yield_strength: 345.0 MPa
+    ry: 1.1
+    axial_force: 1800.0 kN
+    design_method: LRFD
+    shear: 900.0 kN
+  expect:
+    warnings:
+    - link_too_weak
+    results:
+      nominal_shear:
+        value: 987.859
+        unit: kN
+        rel_tol: 1.0e-05
+      available_shear:
+        value: 889.073
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_use:
+        value: 1.01229
+        unit: '1'
+        rel_tol: 1.0e-05
+      length_ratio:
+        value: 0.71953
+        unit: '1'
+        rel_tol: 1.0e-05
+      rotation_limit:
+        value: 0.08
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffener_spacing:
+        value: 340.0
+        unit: mm
+        rel_tol: 1.0e-05
+      length_limit:
+        value: 1778.94
+        unit: mm
+        rel_tol: 1.0e-05
+      adjusted_shear:
+        value: 1358.31
+        unit: kN
+        rel_tol: 1.0e-05
+      adjusted_moment:
+        value: 543.322
+        unit: kN*m
+        rel_tol: 1.0e-05
+      beam_shear_demand:
+        value: 1195.31
+        unit: kN
+        rel_tol: 1.0e-05
+      end_stiffener_thickness:
+        value: 10.5
+        unit: mm
+        rel_tol: 1.0e-05
+      end_stiffener_width:
+        value: 136.0
+        unit: mm
+        rel_tol: 1.0e-05
+      stiffener_thickness:
+        value: 14.0
+        unit: mm
+        rel_tol: 1.0e-05
+      plastic_shear:
+        value: 987.859
+        unit: kN
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 1098.34
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_link_length:
+        value: 1778.94
+        unit: mm
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.226843
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7728-V4
+  title: Box link
+  kind: hand_calculation
+  source: Two webs, factor 1.4 for the adjusted shear.
+  inputs:
+    shape: box
+    depth: 500.0 mm
+    flange_width: 400.0 mm
+    flange_thickness: 20.0 mm
+    web_thickness: 12.0 mm
+    plastic_modulus: 5300.0 cm^3
+    area: 270.0 cm^2
+    link_length: 900.0 mm
+    yield_strength: 345.0 MPa
+    ry: 1.1
+    axial_force: 0.0 kN
+    design_method: LRFD
+    shear: 2000.0 kN
+  expect:
+    warnings:
+    - box_too_narrow
+    results:
+      nominal_shear:
+        value: 2285.28
+        unit: kN
+        rel_tol: 1.0e-05
+      available_shear:
+        value: 2056.75
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_use:
+        value: 0.972407
+        unit: '1'
+        rel_tol: 1.0e-05
+      length_ratio:
+        value: 1.12483
+        unit: '1'
+        rel_tol: 1.0e-05
+      rotation_limit:
+        value: 0.08
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffener_spacing:
+        value: 182.5
+        unit: mm
+        rel_tol: 1.0e-05
+      adjusted_shear:
+        value: 3519.33
+        unit: kN
+        rel_tol: 1.0e-05
+      adjusted_moment:
+        value: 1583.7
+        unit: kN*m
+        rel_tol: 1.0e-05
+      beam_shear_demand:
+        value: 3097.01
+        unit: kN
+        rel_tol: 1.0e-05
+      end_stiffener_thickness:
+        value: 13.0
+        unit: mm
+        rel_tol: 1.0e-05
+      end_stiffener_width:
+        value: 188.0
+        unit: mm
+        rel_tol: 1.0e-05
+      plastic_shear:
+        value: 2285.28
+        unit: kN
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 1828.5
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_link_length:
+        value: 1280.19
+        unit: mm
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: G-7728-V5
+  title: Long link that yields in bending
+  kind: hand_calculation
+  source: V_n = 2·M_p/e.
+  inputs:
+    shape: i_shape
+    depth: 300.0 mm
+    flange_width: 150.0 mm
+    flange_thickness: 10.0 mm
+    web_thickness: 8.0 mm
+    plastic_modulus: 600.0 cm^3
+    area: 60.0 cm^2
+    link_length: 1500.0 mm
+    yield_strength: 345.0 MPa
+    ry: 1.1
+    axial_force: 0.0 kN
+    design_method: LRFD
+  expect:
+    no_warnings: true
+    results:
+      nominal_shear:
+        value: 276.0
+        unit: kN
+        rel_tol: 1.0e-05
+      available_shear:
+        value: 248.4
+        unit: kN
+        rel_tol: 1.0e-05
+      length_ratio:
+        value: 3.36
+        unit: '1'
+        rel_tol: 1.0e-05
+      rotation_limit:
+        value: 0.02
+        unit: '1'
+        rel_tol: 1.0e-05
+      end_distance:
+        value: 225.0
+        unit: mm
+        rel_tol: 1.0e-05
+      adjusted_shear:
+        value: 379.5
+        unit: kN
+        rel_tol: 1.0e-05
+      adjusted_moment:
+        value: 284.625
+        unit: kN*m
+        rel_tol: 1.0e-05
+      beam_shear_demand:
+        value: 333.96
+        unit: kN
+        rel_tol: 1.0e-05
+      end_stiffener_thickness:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-05
+      end_stiffener_width:
+        value: 67.0
+        unit: mm
+        rel_tol: 1.0e-05
+      stiffener_thickness:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-05
+      plastic_shear:
+        value: 463.68
+        unit: kN
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 207.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_link_length:
+        value: 714.286
+        unit: mm
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: G-7728-V6
+  title: High axial force and small shear
+  kind: hand_calculation
+  source: ρ′ is above 0.5, so the length limit is lower.
+  inputs:
+    shape: i_shape
+    depth: 600.0 mm
+    flange_width: 200.0 mm
+    flange_thickness: 16.0 mm
+    web_thickness: 10.0 mm
+    plastic_modulus: 2600.0 cm^3
+    area: 120.0 cm^2
+    link_length: 700.0 mm
+    yield_strength: 345.0 MPa
+    ry: 1.1
+    axial_force: 1700.0 kN
+    design_method: LRFD
+    shear: 250.0 kN
+  expect:
+    warnings:
+    - link_too_long
+    results:
+      nominal_shear:
+        value: 1072.06
+        unit: kN
+        rel_tol: 1.0e-05
+      available_shear:
+        value: 964.855
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_use:
+        value: 0.259106
+        unit: '1'
+        rel_tol: 1.0e-05
+      length_ratio:
+        value: 1.20658
+        unit: '1'
+        rel_tol: 1.0e-05
+      rotation_limit:
+        value: 0.08
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffener_spacing:
+        value: 180.0
+        unit: mm
+        rel_tol: 1.0e-05
+      length_limit:
+        value: 529.695
+        unit: mm
+        rel_tol: 1.0e-05
+      adjusted_shear:
+        value: 1474.08
+        unit: kN
+        rel_tol: 1.0e-05
+      adjusted_moment:
+        value: 515.93
+        unit: kN*m
+        rel_tol: 1.0e-05
+      beam_shear_demand:
+        value: 1297.19
+        unit: kN
+        rel_tol: 1.0e-05
+      end_stiffener_thickness:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-05
+      end_stiffener_width:
+        value: 90.0
+        unit: mm
+        rel_tol: 1.0e-05
+      stiffener_thickness:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-05
+      plastic_shear:
+        value: 1072.06
+        unit: kN
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 621.961
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_link_length:
+        value: 928.246
+        unit: mm
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.410628
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7728-B1
+  title: Link exactly at the shear limit length
+  kind: boundary
+  source: 'e = 1.6·M_p/V_p: 0.08 rad.'
+  inputs:
+    shape: i_shape
+    depth: 460.0 mm
+    flange_width: 280.0 mm
+    flange_thickness: 25.0 mm
+    web_thickness: 14.0 mm
+    plastic_modulus: 3700.0 cm^3
+    area: 190.0 cm^2
+    link_length: 1718.931475 mm
+    yield_strength: 345.0 MPa
+    ry: 1.1
+    axial_force: 0.0 kN
+    design_method: LRFD
+  expect:
+    no_warnings: true
+    results:
+      nominal_shear:
+        value: 1188.18
+        unit: kN
+        rel_tol: 1.0e-05
+      available_shear:
+        value: 1069.36
+        unit: kN
+        rel_tol: 1.0e-05
+      length_ratio:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      rotation_limit:
+        value: 0.08
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffener_spacing:
+        value: 328.0
+        unit: mm
+        rel_tol: 1.0e-05
+      adjusted_shear:
+        value: 1633.75
+        unit: kN
+        rel_tol: 1.0e-05
+      adjusted_moment:
+        value: 1404.15
+        unit: kN*m
+        rel_tol: 1.0e-05
+      beam_shear_demand:
+        value: 1437.7
+        unit: kN
+        rel_tol: 1.0e-05
+      end_stiffener_thickness:
+        value: 10.5
+        unit: mm
+        rel_tol: 1.0e-05
+      end_stiffener_width:
+        value: 126.0
+        unit: mm
+        rel_tol: 1.0e-05
+      stiffener_thickness:
+        value: 14.0
+        unit: mm
+        rel_tol: 1.0e-05
+      plastic_shear:
+        value: 1188.18
+        unit: kN
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 1276.5
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_link_length:
+        value: 1718.93
+        unit: mm
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: G-7728-R1
+  title: High axial force without the shear
+  kind: reject
+  source: The length limit needs the shear.
+  inputs:
+    shape: i_shape
+    depth: 400.0 mm
+    flange_width: 300.0 mm
+    flange_thickness: 25.0 mm
+    web_thickness: 14.0 mm
+    plastic_modulus: 3500.0 cm^3
+    area: 230.0 cm^2
+    link_length: 800.0 mm
+    yield_strength: 345.0 MPa
+    ry: 1.1
+    axial_force: 1800.0 kN
+    design_method: LRFD
+  expect_error: missing_input
+- id: G-7728-R2
+  title: Axial force above the yield force
+  kind: reject
+  source: No strength left.
+  inputs:
+    shape: i_shape
+    depth: 460.0 mm
+    flange_width: 280.0 mm
+    flange_thickness: 25.0 mm
+    web_thickness: 14.0 mm
+    plastic_modulus: 3700.0 cm^3
+    area: 190.0 cm^2
+    link_length: 1000.0 mm
+    yield_strength: 345.0 MPa
+    ry: 1.1
+    axial_force: 7000 kN
+    design_method: LRFD
+    shear: 950.0 kN
+    link_rotation: 0.06
+  expect_error: out_of_scope

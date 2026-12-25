@@ -1,40 +1,5 @@
 calculation: mechanical/G-8508
 cases:
-- id: G-8508-V1
-  title: Beam in Grade 50, 341-16
-  kind: hand_calculation
-  source: 0.095·50·E/(1.1·345) = 2503 mm; 8 m needs 4 spaces.
-  inputs:
-    edition: AISC_341_16
-    radius_of_gyration_y: 50 mm
-    yield_strength: 345 MPa
-    ry: 1.1
-    beam_length: 8000 mm
-    plastic_modulus: 4000000.0 mm^3
-    flange_centre_distance: 580 mm
-  expect:
-    no_warnings: true
-    results:
-      greatest_spacing:
-        value: 2502.64
-        unit: mm
-        rel_tol: 1.0e-05
-      spaces:
-        value: 4.0
-        unit: '1'
-        rel_tol: 1.0e-05
-      spacing:
-        value: 2000.0
-        unit: mm
-        rel_tol: 1.0e-05
-      hinge_brace_force:
-        value: 157.034
-        unit: kN
-        rel_tol: 1.0e-05
-      expected_flange_force:
-        value: 2617.24
-        unit: kN
-        rel_tol: 1.0e-05
 - id: G-8508-V2
   title: The same beam, 341-05
   kind: hand_calculation
@@ -112,4 +77,114 @@ cases:
     radius_of_gyration_y: 50 mm
     yield_strength: 345 MPa
     ry: 0.9
+  expect_error: out_of_scope
+- id: G-8508-V1
+  title: Highly ductile beam in Grade 50, 341-22
+  kind: hand_calculation
+  source: 0.086·50·E/(1.1·345) = 2266 mm; 8 m needs 4 spaces. M_r = 1.1·345·4·10⁶.
+  inputs:
+    radius_of_gyration_y: 50 mm
+    yield_strength: 345 MPa
+    ry: 1.1
+    edition: AISC_341_22
+    beam_length: 8000 mm
+    plastic_modulus: 4000000 mm^3
+    flange_centre_distance: 580 mm
+  expect:
+    no_warnings: true
+    results:
+      greatest_spacing:
+        value: 2265.55
+        unit: mm
+        rel_tol: 1.0e-05
+      spaces:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      spacing:
+        value: 2000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      hinge_brace_force:
+        value: 157.034
+        unit: kN
+        rel_tol: 1.0e-05
+      hinge_brace_moment:
+        value: 91.08
+        unit: kN*m
+        rel_tol: 1.0e-05
+      beam_moment_for_bracing:
+        value: 1518.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      expected_flange_force:
+        value: 2617.24
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-8508-V6
+  title: Moderately ductile beam, ASD
+  kind: hand_calculation
+  source: 0.17·50·E/379.5 = 4478 mm. Forces divided by 1.5.
+  inputs:
+    radius_of_gyration_y: 50 mm
+    yield_strength: 345 MPa
+    ry: 1.1
+    ductility: moderately_ductile
+    design_method: ASD
+    plastic_modulus: 4000000 mm^3
+    unbraced_length: 4000 mm
+  expect:
+    no_warnings: true
+    results:
+      greatest_spacing:
+        value: 4478.41
+        unit: mm
+        rel_tol: 1.0e-05
+      hinge_brace_moment:
+        value: 60.72
+        unit: kN*m
+        rel_tol: 1.0e-05
+      beam_moment_for_bracing:
+        value: 1012.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.893174
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-8508-V7
+  title: The same beam by 341-16
+  kind: hand_calculation
+  source: 0.095·50·E/(1.1·345) = 2503 mm; 8 m needs 4 spaces.
+  inputs:
+    radius_of_gyration_y: 50 mm
+    yield_strength: 345 MPa
+    ry: 1.1
+    edition: AISC_341_16
+    beam_length: 8000 mm
+  expect:
+    no_warnings: true
+    results:
+      greatest_spacing:
+        value: 2502.64
+        unit: mm
+        rel_tol: 1.0e-05
+      spaces:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      spacing:
+        value: 2000.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-8508-V8
+  title: Moderately ductile beam by an old edition
+  kind: reject
+  source: Only given for 341-22.
+  inputs:
+    radius_of_gyration_y: 50 mm
+    yield_strength: 345 MPa
+    ry: 1.1
+    edition: AISC_341_16
+    ductility: moderately_ductile
   expect_error: out_of_scope

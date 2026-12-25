@@ -1,0 +1,191 @@
+calculation: mechanical/G-7726
+cases:
+- id: G-7726-V1
+  title: Slotted square HSS brace of a special frame
+  kind: hand_calculation
+  source: Limits of table D1.1a; A_e/A_g = 0.85 needs reinforcement.
+  inputs:
+    system: SCBF
+    section: rectangular_hss
+    effective_length: 5.0 m
+    radius_of_gyration: 58.0 mm
+    flange_ratio: 11.0
+    yield_strength: 345.0 MPa
+    ry: 1.3
+    web_ratio: 11.0
+    gross_area: 60.0 cm^2
+    effective_net_area: 51.0 cm^2
+  expect:
+    warnings:
+    - reinforce_net_section
+    results:
+      slenderness:
+        value: 86.2069
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_limit:
+        value: 200.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_use:
+        value: 0.431034
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_limit:
+        value: 13.7261
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_use:
+        value: 0.801393
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_limit:
+        value: 13.7261
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_use:
+        value: 0.801393
+        unit: '1'
+        rel_tol: 1.0e-05
+      area_ratio:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-05
+      missing_area:
+        value: 9.0
+        unit: cm^2
+        rel_tol: 1.0e-05
+- id: G-7726-V2
+  title: Long W-shape brace in a V of an ordinary frame
+  kind: hand_calculation
+  source: 4·√(200000/345) = 96.3 against 150.
+  inputs:
+    system: OCBF_V
+    section: i_shape
+    effective_length: 9.0 m
+    radius_of_gyration: 60.0 mm
+    flange_ratio: 7.0
+    yield_strength: 345.0 MPa
+    ry: 1.1
+    web_ratio: 25.0
+  expect:
+    warnings:
+    - brace_too_slender
+    results:
+      slenderness:
+        value: 150.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_limit:
+        value: 96.3087
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_use:
+        value: 1.55749
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_limit:
+        value: 8.72354
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_use:
+        value: 0.802427
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_limit:
+        value: 34.2055
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_use:
+        value: 0.730878
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7726-V3
+  title: Double angle brace with connectors too far apart
+  kind: hand_calculation
+  source: a ≤ 0.4·133.3·22 = 1173 mm.
+  inputs:
+    system: SCBF
+    section: i_shape
+    effective_length: 6.0 m
+    radius_of_gyration: 45.0 mm
+    flange_ratio: 7.0
+    yield_strength: 250.0 MPa
+    ry: 1.5
+    component_radius: 22.0 mm
+    connector_spacing: 1300.0 mm
+  expect:
+    warnings:
+    - connectors_too_far
+    - wall_too_slender
+    results:
+      slenderness:
+        value: 133.333
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_limit:
+        value: 200.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_use:
+        value: 0.666667
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_limit:
+        value: 6.9282
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_use:
+        value: 1.01036
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_limit:
+        value: 34.4101
+        unit: '1'
+        rel_tol: 1.0e-05
+      connector_spacing_limit:
+        value: 1173.33
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7726-B1
+  title: Round HSS exactly at its limit
+  kind: boundary
+  source: D/t = 0.062·E/(R_y·F_y). An ordinary X-braced frame has no slenderness limit.
+  inputs:
+    system: OCBF
+    section: round_hss
+    effective_length: 4.0 m
+    radius_of_gyration: 50.0 mm
+    flange_ratio: 30.0897840330017
+    yield_strength: 317.0 MPa
+    ry: 1.3
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 80.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_limit:
+        value: 30.0898
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7726-R1
+  title: Net area without gross area
+  kind: reject
+  source: Gross area missing.
+  inputs:
+    system: SCBF
+    section: rectangular_hss
+    effective_length: 5.0 m
+    radius_of_gyration: 58.0 mm
+    flange_ratio: 11.0
+    yield_strength: 345.0 MPa
+    ry: 1.3
+    web_ratio: 11.0
+    effective_net_area: 51.0 cm^2
+  expect_error: missing_input
