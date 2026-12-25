@@ -47,6 +47,8 @@ export interface LimitsEnv {
 	TESTER_KEY?: string;
 	/** Last UTC day (YYYY-MM-DD) on which TESTER_KEY is honoured. Without a valid date the key is ignored. */
 	TESTER_KEY_EXPIRES?: string;
+	/** Marks the project's own traffic in the statistics (see `team`). Optional. Grants nothing. */
+	TEAM_KEY?: string;
 }
 
 /** Limits that apply when a deployment does not set its own. */
@@ -323,5 +325,38 @@ export async function admit(
 	} catch (error) {
 		console.error(`limits: not enforced for this call: ${error instanceof Error ? error.message : String(error)}`);
 		return null;
+	}
+}
+
+/** Header that marks a request as the project's own; the query parameter `team` on the MCP URL works too. */
+export const TEAM_HEADER = "x-calcbasis-team";
+
+/**
+ * True for a request from the project's own people and agents: it carries TEAM_KEY, as the `team`
+ * query parameter of the endpoint URL (for clients such as the claude.ai connector, which cannot add
+ * headers) or as the x-calcbasis-team header. It only labels the request in the usage statistics, so
+ * that the project's own checks can be told from outside use; it skips no limit.
+ */
+export function team(env: LimitsEnv, request: Request): boolean {
+	let fromUrl: string | null = null;
+	try {
+		fromUrl = new URL(request.url).searchParams.get("team");
+	} catch {
+		fromUrl = null;
+	}
+	return sameSecret(env.TEAM_KEY, request.headers.get(TEAM_HEADER)) || sameSecret(env.TEAM_KEY, fromUrl);
+}
+
+/**
+ * Where a caller found the service, from the `ref` query parameter of the endpoint URL
+ * (https://mcp.calcbasis.com/mcp?ref=glama). Directory listings carry their own value. Lower-case
+ * letters, digits, ".", "_" and "-" only, at most 40 characters; anything else is "".
+ */
+export function referral(request: Request): string {
+	try {
+		const ref = (new URL(request.url).searchParams.get("ref") ?? "").trim().toLowerCase();
+		return /^[a-z0-9][a-z0-9._-]{0,39}$/.test(ref) ? ref : "";
+	} catch {
+		return "";
 	}
 }

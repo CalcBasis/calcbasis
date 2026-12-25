@@ -6,7 +6,7 @@
  * What is NOT recorded: input values, results, report text, network addresses. A caller is told apart
  * from others by a visitor id that only holds for one day (see `visitorOf`).
  */
-import { type LimitsEnv, callerKey, selfTest, tester } from "./limits";
+import { type LimitsEnv, callerKey, referral, selfTest, team, tester } from "./limits";
 import { type Asked, type CallResult, dataPoint, requestsSeen } from "./usage-fields";
 
 interface AnalyticsDataset {
@@ -61,6 +61,15 @@ async function visitorOf(env: UsageEnv, request: Request): Promise<string> {
 	}
 }
 
+/** Column "source": our own traffic first, then the directory or page the caller came from. */
+function sourceOf(env: UsageEnv, request: Request): string {
+	if (selfTest(env, request)) return "";
+	if (team(env, request)) return "team";
+	if (tester(env, request)) return "tester";
+	const ref = referral(request);
+	return ref ? `ref:${ref}` : "";
+}
+
 /** Record one tool call. Resolves when the data point is written; never rejects. Run it with waitUntil. */
 export async function recordCall(
 	env: UsageEnv,
@@ -83,7 +92,7 @@ export async function recordCall(
 				limited,
 				durationMs,
 				client: clientOf(env, request),
-				ownTester: !selfTest(env, request) && tester(env, request),
+				source: sourceOf(env, request),
 				userAgent: request.headers.get("user-agent") ?? "",
 				visitor: await visitorOf(env, request),
 				protocol: request.headers.get("mcp-protocol-version") ?? "",

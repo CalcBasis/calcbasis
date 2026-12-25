@@ -33,7 +33,8 @@
  *   blob18  client version
  *   blob19  visitor id: the caller's address hashed with a random value that is replaced every UTC day,
  *           so it tells callers apart within one day and means nothing afterwards
- *   blob20  "tester" for a call with the owner's test key, else ""
+ *   blob20  source: "team" for the project's own traffic (TEAM_KEY), "tester" for the owner's test agent
+ *           (TESTER_KEY), "ref:<name>" when the endpoint URL carried ?ref=<name>, else ""
  *   double1 duration in ms       double2 number of search results returned
  *   double3 strong matches of a search        double4 all matches of a search
  *   double5 offset of a search (0 = first page)
@@ -63,8 +64,8 @@ export interface CallFacts {
 	durationMs: number;
 	/** Product name of the caller, already reduced by usage.ts ("claude-code", "selftest", "unknown"). */
 	client: string;
-	/** The call carried the owner's test key (limits.ts), so it is our own testing, not a visitor. */
-	ownTester?: boolean;
+	/** "team", "tester", "ref:<name>" or "" (usage.ts decides; checked again here). */
+	source?: string;
 	userAgent: string;
 	/** Visitor id of the day (usage.ts), or "" when it could not be made. */
 	visitor?: string;
@@ -89,6 +90,7 @@ const ERROR_CODE = /^[a-z][a-z0-9_]{0,40}$/;
 const NAME = /^[A-Za-z][A-Za-z0-9_.-]{0,60}$/;
 const UNIT = /^[\p{L}\p{N} .*\/^%°·()+-]{1,40}$/u;
 const VISITOR = /^[0-9a-f]{16}$/;
+const SOURCE = /^(team|tester|ref:[a-z0-9][a-z0-9._-]{0,39})$/;
 const PROTOCOL = /^\d{4}-\d{2}-\d{2}$/;
 const CLIENT_VERSION = /^[A-Za-z][A-Za-z0-9_.-]{0,30}\/([0-9][0-9A-Za-z.+-]{0,19})/;
 
@@ -221,7 +223,7 @@ export function dataPoint(facts: CallFacts): DataPoint {
 			PROTOCOL.test(facts.protocol) ? facts.protocol : "",
 			facts.client === "selftest" ? "" : (facts.userAgent.match(CLIENT_VERSION)?.[1] ?? ""),
 			typeof facts.visitor === "string" && VISITOR.test(facts.visitor) ? facts.visitor : "",
-			facts.ownTester ? "tester" : "",
+			typeof facts.source === "string" && SOURCE.test(facts.source) ? facts.source : "",
 		],
 		doubles: [
 			facts.durationMs,

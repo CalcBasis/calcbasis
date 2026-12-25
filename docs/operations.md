@@ -33,6 +33,12 @@ The beta has no sign-in, so callers are told apart by network address (`workers/
   works up to and including the day in `TESTER_KEY_EXPIRES` in `workers/gateway/wrangler.jsonc`
   (2027-01-16); to extend it, change the date and merge. Calls with the key still count towards the
   total and the limits per minute. To stop it early, set `TESTER_KEY_EXPIRES` to a past date and merge.
+- The project's own traffic is labelled `team` in the statistics. Add a repository secret `TEAM_KEY`
+  (32 characters or more); the next deployment copies it to the gateway. Our own clients then use
+  `https://mcp.calcbasis.com/mcp?team=<key>` as the endpoint (the claude.ai connector cannot send
+  headers) or send `x-calcbasis-team: <key>`. The key only labels; it skips no limit.
+- Directory listings use `https://mcp.calcbasis.com/mcp?ref=<directory>` (for example `?ref=glama`), so
+  that the statistics show where callers came from (`blob20` = `ref:glama`).
 - To change a limit, edit the value in `wrangler.jsonc` and merge; merging deploys. `GET /` and the `ping` tool state the limits in force.
 
 What the ceiling means for cost: 50 000 calls a day is about 1.5 million a month, each one invocation of
@@ -68,7 +74,7 @@ One data point per tool call goes to Workers Analytics Engine (`workers/gateway/
 | `blob17` | MCP protocol revision of the request |
 | `blob18` | version of the caller's program, from the User-Agent |
 | `blob19` | visitor id of the day (see below) |
-| `blob20` | `tester` for a call that carried the owner's test key (`TESTER_KEY`), otherwise empty |
+| `blob20` | source: `team` (project's own traffic, `TEAM_KEY`), `tester` (owner's test agent, `TESTER_KEY`), `ref:<name>` (endpoint URL had `?ref=<name>`), otherwise empty |
 | `double1` | duration in ms |
 | `double2` | number of results returned, for `search_calculations`; otherwise -1 |
 | `double3`, `double4` | `strong_matches` and `total_matches` of a search |
@@ -123,14 +129,14 @@ FROM calcbasis_usage WHERE blob1 NOT LIKE 'mcp:%' GROUP BY day ORDER BY day
 SELECT blob8 AS search, blob10 AS standard, blob11 AS first_results,
        SUM(_sample_interval) AS times, MIN(double3) AS strong_matches
 FROM calcbasis_usage
-WHERE blob1 = 'search_calculations' AND blob8 != '' AND blob5 != 'selftest' AND blob20 = ''
+WHERE blob1 = 'search_calculations' AND blob8 != '' AND blob5 != 'selftest' AND blob20 NOT IN ('team', 'tester')
   AND timestamp > NOW() - INTERVAL '7' DAY
 GROUP BY search, standard, first_results ORDER BY times DESC LIMIT 200
 
 -- Searches without a strong match: a missing calculation, keyword or synonym
 SELECT blob8 AS search, blob12 AS standards_not_found, SUM(_sample_interval) AS times
 FROM calcbasis_usage
-WHERE blob1 = 'search_calculations' AND blob5 != 'selftest' AND blob20 = '' AND blob3 = 'ok'
+WHERE blob1 = 'search_calculations' AND blob5 != 'selftest' AND blob20 NOT IN ('team', 'tester') AND blob3 = 'ok'
   AND (double3 = 0 OR blob12 != '') AND timestamp > NOW() - INTERVAL '30' DAY
 GROUP BY search, standards_not_found ORDER BY times DESC LIMIT 200
 
@@ -160,7 +166,7 @@ SELECT toStartOfInterval(timestamp, INTERVAL '1' DAY) AS day,
        COUNT(DISTINCT blob19) AS visitors,
        COUNT(DISTINCT IF(blob1 = 'run_calculation', blob19, NULL)) AS visitors_who_ran
 FROM calcbasis_usage
-WHERE blob19 != '' AND blob5 != 'selftest' AND blob20 = '' AND timestamp > NOW() - INTERVAL '30' DAY
+WHERE blob19 != '' AND blob5 != 'selftest' AND blob20 NOT IN ('team', 'tester') AND timestamp > NOW() - INTERVAL '30' DAY
 GROUP BY day ORDER BY day
 
 -- One row per visitor and day: connected, listed, searched, described, ran (connected without a call = looked and left)
@@ -170,7 +176,7 @@ SELECT toStartOfInterval(timestamp, INTERVAL '1' DAY) AS day, blob19 AS visitor,
        SUM(IF(blob1 = 'describe_calculation', _sample_interval, 0)) AS describes,
        SUM(IF(blob1 = 'run_calculation', _sample_interval, 0)) AS runs
 FROM calcbasis_usage
-WHERE blob19 != '' AND blob5 != 'selftest' AND blob20 = '' AND timestamp > NOW() - INTERVAL '7' DAY
+WHERE blob19 != '' AND blob5 != 'selftest' AND blob20 NOT IN ('team', 'tester') AND timestamp > NOW() - INTERVAL '7' DAY
 GROUP BY day, visitor, client, country ORDER BY day DESC, runs DESC LIMIT 500
 
 -- What clients call themselves when they connect

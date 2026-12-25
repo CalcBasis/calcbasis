@@ -123,6 +123,7 @@ jobs:
           ISSUE_REPORTS_APP_PRIVATE_KEY: ${{ secrets.ISSUE_REPORTS_APP_PRIVATE_KEY }}
           ISSUE_REPORTS_GITHUB_TOKEN: ${{ secrets.ISSUE_REPORTS_GITHUB_TOKEN }}
           TESTER_KEY: ${{ secrets.TESTER_KEY }}
+          TEAM_KEY: ${{ secrets.TEAM_KEY }}
         run: |
           # Preferred: a GitHub App (issues appear under its bot name). Fallback: a personal access token.
           # With neither, report_issue still works: it returns a link for the user to submit.
@@ -145,6 +146,15 @@ jobs:
             fi
             printf '%s' "$TESTER_KEY" | npx wrangler secret put TESTER_KEY
             echo "tester key: set" | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+          # Optional: marks the project's own traffic in the usage statistics (?team=<key> on the endpoint
+          # URL, or the x-calcbasis-team header). It skips no limit.
+          if [ -n "$TEAM_KEY" ]; then
+            if [ "${#TEAM_KEY}" -lt 32 ]; then
+              echo "::warning::TEAM_KEY is shorter than 32 characters and will be ignored by the gateway."
+            fi
+            printf '%s' "$TEAM_KEY" | npx wrangler secret put TEAM_KEY
+            echo "team key: set" | tee -a "$GITHUB_STEP_SUMMARY"
           fi
           # A fresh secret for this deployment's own checks below, so that they do not use up the daily
           # allowance of the address this runner happens to have (workers/gateway/src/limits.ts).

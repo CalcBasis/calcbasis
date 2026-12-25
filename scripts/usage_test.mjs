@@ -131,8 +131,12 @@ const D = { ms: 0, results: 1, strong: 2, total: 3, offset: 4, defaults: 5 };
 	const report = dataPoint({ ...base, tool: "report_issue", requestedId: "mechanical/B-01", asked: { category: "wrong_result" }, result: { status: "ok" } });
 	check(report.blobs[B.units] === "wrong_result", "report category is kept");
 	const self = dataPoint({ ...base, client: "selftest", userAgent: "node/22", protocol: "junk", country: "xx", tool: "ping", result: { status: "ok" } });
-	const own = dataPoint({ ...base, ownTester: true, tool: "ping", result: { status: "ok" } });
+	const own = dataPoint({ ...base, source: "tester", tool: "ping", result: { status: "ok" } });
 	check(own.blobs[B.tester] === "tester" && self.blobs[B.tester] === "", "calls with the owner's test key are marked");
+	const ours = dataPoint({ ...base, source: "team", tool: "ping", result: { status: "ok" } });
+	const listed = dataPoint({ ...base, source: "ref:glama", tool: "ping", result: { status: "ok" } });
+	const malformed = dataPoint({ ...base, source: "ref:Hello World!", tool: "ping", result: { status: "ok" } });
+	check(ours.blobs[B.tester] === "team" && listed.blobs[B.tester] === "ref:glama" && malformed.blobs[B.tester] === "", "source column: team, ref, and malformed values dropped");
 	check(self.blobs[B.version] === "" && self.blobs[B.protocol] === "" && self.blobs[B.country] === "", "malformed protocol and country are dropped");
 }
 
