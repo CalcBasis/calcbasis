@@ -1,0 +1,163 @@
+calculation: mechanical/H-3101
+cases:
+- id: H-3101-P1
+  title: Air heated by a resistance heater
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, example 7.2: Gz = 43.56, Nu = 5.06, 376 W/m² bring the air from 27 to 40 °C and
+    the wall to 67.9 °C.'
+  inputs:
+    heating: flux
+    diameter: 10 mm
+    velocity: 2 m/s
+    length: 0.2 m
+    inlet_temperature: 27 degC
+    heat_flux: 376 W/m**2
+    density: 1.15 kg/m**3
+    dynamic_viscosity: 0.018745 mPa*s
+    specific_heat: 1007 J/(kg*K)
+    conductivity: 0.0265862183099 W/(m*K)
+  expect:
+    no_warnings: true
+    results:
+      graetz:
+        value: 43.56
+        unit: '1'
+        rel_tol: 0.001
+      end_coefficient:
+        value: 13.4526265
+        unit: W/(m**2*K)
+        rel_tol: 0.001
+      outlet_temperature:
+        value: 40.0
+        unit: degC
+        rel_tol: 0.001
+      end_wall_temperature:
+        value: 67.9
+        unit: degC
+        rel_tol: 0.003
+- id: H-3101-P2
+  title: Air in a warm pipe
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, example 7.6: Gz = 11.8, Nu = 4.27, h = 11.5 W/(m²·K), 50.6 °C. The book rounds on
+    the way.'
+  inputs:
+    heating: temperature
+    diameter: 10 mm
+    velocity: 0.7 m/s
+    length: 0.25 m
+    inlet_temperature: 20 degC
+    wall_temperature: 60 degC
+    density: 1.13 kg/m**3
+    dynamic_viscosity: 0.019097 mPa*s
+    specific_heat: 1007 J/(kg*K)
+    conductivity: 0.027 W/(m*K)
+  expect:
+    no_warnings: true
+    results:
+      graetz:
+        value: 11.8
+        unit: '1'
+        rel_tol: 0.01
+      mean_coefficient:
+        value: 11.5
+        unit: W/(m**2*K)
+        rel_tol: 0.005
+      outlet_temperature:
+        value: 50.6
+        unit: degC
+        rel_tol: 0.002
+- id: H-3101-V1
+  title: Oil cooler tube
+  kind: cross_check
+  source: Finite-volume solution of the energy equation with the parabolic velocity profile; the equation for the mean coefficient
+    lies within about 1 % of it.
+  inputs:
+    heating: temperature
+    diameter: 20 mm
+    velocity: 0.5 m/s
+    length: 5 m
+    inlet_temperature: 80 degC
+    wall_temperature: 30 degC
+    density: 870 kg/m**3
+    dynamic_viscosity: 80 mPa*s
+    specific_heat: 2000 J/(kg*K)
+    conductivity: 0.14 W/(m*K)
+  expect:
+    no_warnings: true
+    results:
+      reynolds:
+        value: 108.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      graetz:
+        value: 497.142857
+        unit: '1'
+        rel_tol: 1.0e-06
+      entry_length:
+        value: 84.5142857
+        unit: m
+        rel_tol: 1.0e-06
+      outlet_temperature:
+        value: 75.351342
+        unit: degC
+        rel_tol: 0.002
+      mean_coefficient:
+        value: 84.8974157
+        unit: W/(m**2*K)
+        rel_tol: 0.015
+- id: H-3101-B1
+  title: Very long tube
+  kind: boundary
+  source: The Nusselt number falls to 3.657 and the oil reaches the wall temperature.
+  inputs:
+    heating: temperature
+    diameter: 2 mm
+    velocity: 0.01 m/s
+    length: 20 m
+    inlet_temperature: 80 degC
+    wall_temperature: 30 degC
+    density: 870 kg/m**3
+    dynamic_viscosity: 80 mPa*s
+    specific_heat: 2000 J/(kg*K)
+    conductivity: 0.14 W/(m*K)
+  expect:
+    results:
+      end_coefficient:
+        value: 255.99
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      outlet_temperature:
+        value: 30.0
+        unit: degC
+        rel_tol: 0.0001
+- id: H-3101-R1
+  title: Turbulent flow
+  kind: reject
+  source: Re = 9980.
+  inputs:
+    heating: temperature
+    diameter: 20 mm
+    velocity: 0.5 m/s
+    length: 5 m
+    inlet_temperature: 80 degC
+    wall_temperature: 30 degC
+    density: 998 kg/m**3
+    dynamic_viscosity: 1 mPa*s
+    specific_heat: 4180 J/(kg*K)
+    conductivity: 0.6 W/(m*K)
+  expect_error: out_of_scope
+- id: H-3101-R2
+  title: No flux
+  kind: reject
+  source: It is needed for an even flux.
+  inputs:
+    heating: flux
+    diameter: 20 mm
+    velocity: 0.5 m/s
+    length: 5 m
+    inlet_temperature: 80 degC
+    density: 870 kg/m**3
+    dynamic_viscosity: 80 mPa*s
+    specific_heat: 2000 J/(kg*K)
+    conductivity: 0.14 W/(m*K)
+  expect_error: missing_input

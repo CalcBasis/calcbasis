@@ -1,0 +1,14 @@
+---
+/** Section through an air duct with insulation and warm room air. Slots: a, b, s, t1, t2, to, ts, ho, hi, tp (dew point), v. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 270" role="img" aria-label="Heat from the room passes the insulation into the cool air.">
+  <Defs />
+
+  <rect x="60" y="40" width="280" height="160" fill="#f6ecc9" stroke="#14232b" stroke-width="2" /><rect x="86" y="66" width="228" height="108" fill="#cfe3ee" stroke="#14232b" stroke-width="2" /><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="20" y1="120" x2="56" y2="120" marker-end="url(#af)" /><line x1="200" y1="16" x2="200" y2="38" marker-end="url(#af)" /><line x1="200" y1="224" x2="200" y2="204" marker-end="url(#af)" /><line x1="380" y1="120" x2="344" y2="120" marker-end="url(#af)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="88" y1="156" x2="312" y2="156" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="292" y1="68" x2="292" y2="172" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="110" y1="42" x2="110" y2="64" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="340" y1="40" x2="372" y2="30"  /></g>
+  <g class="sym"><Sym s={l.t1} x={190} y={116} anchor="middle" /><Sym s={l.v} x={130} y={116} anchor="middle" /><Sym s={l.hi} x={236} y={86} anchor="middle" /><Sym s={l.a} x={190} y={150} anchor="middle" /><Sym s={l.b} x={286} y={112} anchor="end" /><Sym s={l.s} x={116} y={57} /><Sym s={l.to} x={412} y={124} anchor="middle" /><Sym s={l.ts} x={376} y={34} /><Sym s={l.ho} x={208} y={24} /><Sym s={l.tp} x={30} y={146} anchor="middle" /></g>
+</svg>
