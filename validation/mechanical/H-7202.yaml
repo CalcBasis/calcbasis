@@ -1,0 +1,104 @@
+calculation: mechanical/H-7202
+cases:
+- id: H-7202-V1
+  title: Double glazing at −10 °C
+  kind: cross_check
+  source: 'Dew point by another equation (Magnus): 7.4 °C; the glass edge is at 6.8 °C.'
+  inputs:
+    parts: &id001
+    - transmittance: 1.8 W/(m**2*K)
+      inner_coefficient: 7.5 W/(m**2*K)
+    - transmittance: 2.6 W/(m**2*K)
+      inner_coefficient: 6.5 W/(m**2*K)
+    - transmittance: 2.4 W/(m**2*K)
+      inner_coefficient: 8 W/(m**2*K)
+    indoor_temperature: 18 degC
+    outdoor_temperature: -10 degC
+    humidity: 0.5
+  expect:
+    warnings:
+    - condensation
+    results:
+      dew_point:
+        value: 7.42050608
+        unit: degC
+        rel_tol: 0.005
+      coldest_surface:
+        value: 6.8
+        unit: degC
+        rel_tol: 1.0e-06
+      coldest_part:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_humidity:
+        value: 0.479206355
+        unit: '1'
+        rel_tol: 0.005
+      largest_transmittance:
+        value: 2.45595395
+        unit: W/(m**2*K)
+        rel_tol: 0.005
+      acceptable:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      condensing_parts:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-7202-V2
+  title: The same window in a drier room
+  kind: cross_check
+  source: '30 % humidity: no part condenses.'
+  inputs:
+    parts: *id001
+    indoor_temperature: 18 degC
+    outdoor_temperature: -10 degC
+    humidity: 0.3
+  expect:
+    no_warnings: true
+    results:
+      acceptable:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      condensing_parts:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      coldest_surface:
+        value: 6.8
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-7202-B1
+  title: Air at the point of saturation
+  kind: boundary
+  source: The dew point is the room temperature.
+  inputs:
+    parts: *id001
+    indoor_temperature: 18 degC
+    outdoor_temperature: -10 degC
+    humidity: 1
+  expect:
+    warnings:
+    - condensation
+    results:
+      dew_point:
+        value: 18.0
+        unit: degC
+        rel_tol: 1.0e-06
+      condensing_parts:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-7202-R1
+  title: Warmer outdoors
+  kind: reject
+  source: No condensation inside to check.
+  inputs:
+    parts: *id001
+    indoor_temperature: 18 degC
+    outdoor_temperature: 25 degC
+    humidity: 0.5
+  expect_error: out_of_scope

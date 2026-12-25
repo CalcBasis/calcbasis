@@ -47,6 +47,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
+  | 'heat-pipe-run' | 'heat-pipe-tilt' | 'wick-kinds' | 'well-in-pipe' | 'probe-in-duct' | 'probe-fast-gas' | 'sensor-step-ramp' | 'surface-sensor' | 'wall-waves' | 'walls-by-sun' | 'window-front' | 'window-section' | 'overhang-fins'
   | 'mli-blanket' | 'vacuum-gap' | 'property-integral' | 'cold-neck' | 'cryo-vessel' | 'cryo-line' | 'plate-fin-sink' | 'junction-chain' | 'cold-plate-channels' | 'cabinet-air' | 'peltier-module'
   | 'furnace-lining' | 'kiln-shell' | 'lining-anchor' | 'furnace-opening' | 'furnace-leak' | 'furnace-balance' | 'cooled-pipe' | 'billet-heating' | 'heating-element' | 'pressed-faces' | 'filled-joint' | 'spreading-plate'
   | 'insulated-vessel' | 'insulated-wall' | 'support-ring' | 'bare-and-covered' | 'cold-insulation-wet' | 'hot-cold-service' | 'cold-support' | 'finger-contact' | 'touch-limits' | 'wet-cold-surface' | 'heated-water-tank' | 'open-basin' | 'borehole-test'
@@ -7389,6 +7390,81 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'peltier-module', title: 'Module between two plates',
     labels: { Q: 'Q', Qh: 'Q_h', tc: 't_c', th: 't_h', I: 'I', U: 'U', Rn: 'R_n', ta: 't_a' },
     caption: 'If the hot side gets warmer, the module pumps less and needs more power.',
+  },
+  'mechanical/H-7007': {
+    figure: 'wall-waves', title: 'Daily wave through a wall',
+    labels: { Te: 'Θ_e', Ti: 'Θ_i', xi: 'ξ', ae: 'α_e', ai: 'α_i', tin: 't_i', tm: 't_m' },
+    caption: 'Insulation outside and mass inside damp the wave the most.',
+  },
+  'mechanical/H-7105': {
+    figure: 'walls-by-sun', title: 'Insulation by orientation',
+    labels: { Ks: 'K_s', Kn: 'K_n', Kew: 'K_ew', Kew2: 'K_ew', Is: 'I_s', Ie: 'I_e', Iw: 'I_w', ti: 't_i', te: 't_e' },
+    caption: 'What the south wall saves goes into the north wall.',
+  },
+  'mechanical/H-7201': {
+    figure: 'window-front', title: 'Parts of the window',
+    labels: { Kg: 'K_i', Ag: 'A_i', Kf: 'K_i', lg: 'l_i', psi: 'ψ_i', Kp: 'K_i' },
+    caption: 'A small window has a large share of frame and edge, and a higher K.',
+  },
+  'mechanical/H-7202': {
+    figure: 'window-section', title: 'Where the window gets wet',
+    labels: { te: 't_e', ti: 't_i', tm: 'θ_min', td: 't_d', Ki: 'K_i', ai: 'α_i' },
+    caption: 'Water shows first at the edge of the glass, above the spacer.',
+  },
+  'mechanical/H-7203': {
+    figure: 'window-section', title: 'Sun through glass and frame',
+    labels: { I: 'I', Sg: 'S_g', Sf: 'S_f' },
+    caption: 'A dark metal frame without a thermal break adds noticeably to the gain.',
+  },
+  'mechanical/H-7204': {
+    figure: 'overhang-fins', title: 'Overhang and fins',
+    labels: { Lh: 'L_h', H: 'H', sh: 's_h', hs: 'h_s', W: 'W', sv: 's_v', Lv: 'L_v', eps: 'ε' },
+    caption: 'The higher the sun, the longer the shadow of the overhang.',
+  },
+  'mechanical/H-9201': {
+    figure: 'heat-pipe-tilt', title: 'Wick against gravity',
+    labels: { pc: 'p_c', re: 'r_e', pb: 'p_b', beta: 'β', Q: 'Q_c', Le: 'L_e', La: 'L_a', Lc: 'L_c' },
+    caption: 'Each degree of tilt takes a part of the head that would move liquid.',
+  },
+  'mechanical/H-9202': {
+    figure: 'heat-pipe-run', title: 'Limits inside the pipe',
+    labels: { bub: 'Q_b', Le: 'L_e', tw: 't_w', tv: 't_v', Qb: 'Q_b', Qt: 'Q_t', Qs: 'Q_s' },
+    caption: 'Bubbles in the wick, torn drops or vapour at the speed of sound end the transport.',
+  },
+  'mechanical/H-9203': {
+    figure: 'wick-kinds', title: 'Four kinds of wick',
+    labels: { d: 'd', dl: 'δ', ds: 'd_s', b: 'b', w: 'w', a: 'a', dh: 'd_h' },
+    caption: 'Fine wicks under a coarse layer join the good sides of both.',
+  },
+  'mechanical/H-9204': {
+    figure: 'heat-pipe-run', title: 'Temperatures along the pipe',
+    labels: { Le: 'L_e', La: 'L_a', Lc: 'L_c', D: 'D', s: 's', tw: 't_w', tv: 't_v', te: 't_e', tc: 't_c', Q: 'Q', Q2: 'Q' },
+    caption: 'The vapour is nearly at one temperature. The wicks at both ends take most of the drop.',
+  },
+  'mechanical/H-9301': {
+    figure: 'well-in-pipe', title: 'Heat along the well',
+    labels: { tr: 't_r', tf: 't_f', ti: 't_i', L: 'L', Ls: 'L_s', D: 'D', h: 'h' },
+    caption: 'Insulating the flange and the neck helps as much as more length.',
+  },
+  'mechanical/H-9302': {
+    figure: 'probe-in-duct', title: 'Sensor in a shield',
+    labels: { tg: 't_g', tw: 't_w', ti: 't_i', ts: 't_s', h: 'h' },
+    caption: 'The hotter the gas, the faster the error grows.',
+  },
+  'mechanical/H-9303': {
+    figure: 'probe-fast-gas', title: 'Three temperatures of the gas',
+    labels: { V: 'V_g', Ma: 'M_a', ts: 't_s', ti: 't_i', tt: 't_t', dt: 'Δ t', r: 'r_u' },
+    caption: 'At half the speed of sound air warms by about 5 % of its absolute temperature when it stops.',
+  },
+  'mechanical/H-9304': {
+    figure: 'sensor-step-ramp', title: 'Step and ramp',
+    labels: { t63: 't_63', t90: 't_90', dT: 'Δ T', Dw: 'Δ_w' },
+    caption: 'A second lag inside a well makes the curve start flat.',
+  },
+  'mechanical/H-9305': {
+    figure: 'surface-sensor', title: 'Leads that cool the spot',
+    labels: { ts: 't_s', ti: 't_i', ta: 't_a', dc: 'd_c', di: 'd_i', kb: 'k_b', Q: 'Q', h: 'h' },
+    caption: 'Leads laid along the wall first cool a place beside the sensor instead.',
   },
   'mechanical/H-7001': {
     figure: 'layered-wall', title: 'Resistances in a row',

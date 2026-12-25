@@ -1,0 +1,137 @@
+calculation: mechanical/H-9204
+cases:
+- id: H-9204-V1
+  title: Copper and water
+  kind: hand_calculation
+  source: Cylinder walls by hand, the vapour by slices of the pipe and the equation of Clausius and Clapeyron.
+  inputs:
+    heat: 100 W
+    outer_diameter: 20 mm
+    wall_thickness: 1 mm
+    wick_thickness: 1 mm
+    evaporator_length: 150 mm
+    adiabatic_length: 200 mm
+    condenser_length: 150 mm
+    wall_conductivity: 390 W/(m*K)
+    wick_conductivity: 1.5 W/(m*K)
+    vapor_temperature: 100 degC
+    latent_heat: 2257 kJ/kg
+    vapor_density: 0.598 kg/m**3
+    vapor_viscosity: 12.1 uPa*s
+  expect:
+    no_warnings: true
+    results:
+      total_drop:
+        value: 16.7202736
+        unit: K
+        rel_tol: 1.0e-06
+      evaporator_wall_drop:
+        value: 0.0286643536
+        unit: K
+        rel_tol: 1.0e-06
+      evaporator_wick_drop:
+        value: 8.33144548
+        unit: K
+        rel_tol: 1.0e-06
+      vapor_drop:
+        value: 5.39326228e-05
+        unit: K
+        rel_tol: 1.0e-06
+      resistance:
+        value: 0.167202736
+        unit: K/W
+        rel_tol: 1.0e-06
+      evaporator_temperature:
+        value: 108.36011
+        unit: degC
+        rel_tol: 1.0e-06
+      condenser_temperature:
+        value: 91.6398362
+        unit: degC
+        rel_tol: 1.0e-06
+      equivalent_conductivity:
+        value: 6663.07638
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      evaporator_flux:
+        value: 10610.3295
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: H-9204-V2
+  title: Condenser twice as long
+  kind: hand_calculation
+  source: Half the drop there.
+  inputs:
+    heat: 100 W
+    outer_diameter: 20 mm
+    wall_thickness: 1 mm
+    wick_thickness: 1 mm
+    evaporator_length: 150 mm
+    adiabatic_length: 200 mm
+    condenser_length: 300 mm
+    wall_conductivity: 390 W/(m*K)
+    wick_conductivity: 1.5 W/(m*K)
+    vapor_temperature: 100 degC
+    latent_heat: 2257 kJ/kg
+    vapor_density: 0.598 kg/m**3
+    vapor_viscosity: 12.1 uPa*s
+  expect:
+    no_warnings: true
+    results:
+      condenser_wick_drop:
+        value: 4.16572274
+        unit: K
+        rel_tol: 1.0e-06
+      condenser_wall_drop:
+        value: 0.0143321768
+        unit: K
+        rel_tol: 1.0e-06
+      total_drop:
+        value: 12.5402302
+        unit: K
+        rel_tol: 1.0e-06
+- id: H-9204-B1
+  title: Much heat in a thin pipe
+  kind: boundary
+  source: Re = 4·600/(π·0.016·12.1e-6·2.257e6) = 1748; at 1000 W it is 2914 and the vapour is turbulent.
+  inputs:
+    heat: 1000 W
+    outer_diameter: 20 mm
+    wall_thickness: 1 mm
+    wick_thickness: 1 mm
+    evaporator_length: 150 mm
+    adiabatic_length: 200 mm
+    condenser_length: 150 mm
+    wall_conductivity: 390 W/(m*K)
+    wick_conductivity: 1.5 W/(m*K)
+    vapor_temperature: 100 degC
+    latent_heat: 2257 kJ/kg
+    vapor_density: 0.598 kg/m**3
+    vapor_viscosity: 12.1 uPa*s
+  expect:
+    warnings:
+    - turbulent_vapor
+    results:
+      evaporator_wick_drop:
+        value: 83.3144548
+        unit: K
+        rel_tol: 1.0e-06
+- id: H-9204-R1
+  title: No room for vapour
+  kind: reject
+  source: Wall and wick fill the pipe.
+  inputs:
+    heat: 100 W
+    outer_diameter: 20 mm
+    wall_thickness: 1 mm
+    wick_thickness: 9 mm
+    evaporator_length: 150 mm
+    adiabatic_length: 200 mm
+    condenser_length: 150 mm
+    wall_conductivity: 390 W/(m*K)
+    wick_conductivity: 1.5 W/(m*K)
+    vapor_temperature: 100 degC
+    latent_heat: 2257 kJ/kg
+    vapor_density: 0.598 kg/m**3
+    vapor_viscosity: 12.1 uPa*s
+  expect_error: out_of_scope

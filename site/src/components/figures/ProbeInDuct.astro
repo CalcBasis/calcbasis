@@ -1,0 +1,15 @@
+---
+/** A thermocouple in hot gas inside a colder duct, bare or in a shield. Slots: tg, tw, ti, ts (draws the shield), h, eps. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 270" role="img" aria-label="The sensor loses heat by rays to the cold walls. A shield puts a warm wall in between.">
+  <Defs />
+
+  <rect x="30" y="30" width="400" height="20" fill="#cfe3ee" stroke="#14232b" stroke-width="2" /><rect x="30" y="210" width="400" height="20" fill="#cfe3ee" stroke="#14232b" stroke-width="2" /><rect x="31" y="50" width="398" height="160" fill="#f3d9cf" /><g stroke="#b93a0a" stroke-width="2" fill="none"><line x1="48" y1="90" x2="118" y2="90" marker-end="url(#ah)" /><line x1="48" y1="130" x2="118" y2="130" marker-end="url(#ah)" /><line x1="48" y1="170" x2="118" y2="170" marker-end="url(#ah)" /></g>
+  <path d="M225 135 H400 V20 M225 125 H386 V20" stroke="#14232b" stroke-width="2.5" fill="none" /><circle cx="224" cy="130" r="9" fill="#e8743b" stroke="#14232b" stroke-width="2" />
+  {l.ts ? <><rect x="180" y="96" width="120" height="7" fill="#6b7c85" /><rect x="180" y="157" width="120" height="7" fill="#6b7c85" /><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="210" y1="90" x2="210" y2="56" marker-end="url(#af)" /><line x1="262" y1="90" x2="262" y2="56" marker-end="url(#af)" /><line x1="210" y1="170" x2="210" y2="204" marker-end="url(#af)" /><line x1="262" y1="170" x2="262" y2="204" marker-end="url(#af)" /></g></> : <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="224" y1="116" x2="224" y2="56" marker-end="url(#af)" /><line x1="212" y1="122" x2="170" y2="58" marker-end="url(#af)" /><line x1="236" y1="122" x2="278" y2="58" marker-end="url(#af)" /><line x1="224" y1="144" x2="224" y2="204" marker-end="url(#af)" /><line x1="212" y1="140" x2="170" y2="202" marker-end="url(#af)" /><line x1="236" y1="142" x2="278" y2="202" marker-end="url(#af)" /></g>}
+  <g class="sym"><Sym s={l.tg} x={84} y={74} anchor="middle" /><Sym s={l.tw} x={120} y={22} anchor="middle" /><Sym s={l.ti} x={240} y={115} /><Sym s={l.ts} x={308} y={104} /><Sym s={l.h} x={150} y={134} anchor="middle" /><Sym s={l.eps} x={290} y={186} /></g>
+</svg>

@@ -1,0 +1,138 @@
+calculation: mechanical/H-9202
+cases:
+- id: H-9202-V1
+  title: Water pipe at 100 °C
+  kind: hand_calculation
+  source: Equations 3-24, 3-26, 3-27 and 3-29 of the report by hand.
+  inputs:
+    vapor_diameter: 16 mm
+    wick_thickness: 1 mm
+    evaporator_length: 150 mm
+    vapor_temperature: 100 degC
+    surface_tension: 58.9 mN/m
+    latent_heat: 2257 kJ/kg
+    vapor_density: 0.598 kg/m**3
+    molar_mass: 18.015 g/mol
+    heat_ratio: 1.33
+    entrainment_length: 0.05 mm
+    wick_conductivity: 1.5 W/(m*K)
+    nucleation_radius: 25 um
+    capillary_head: 800 Pa
+  expect:
+    no_warnings: true
+    results:
+      governing:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_limit:
+        value: 12.981629
+        unit: W
+        rel_tol: 1.0e-06
+      sonic_limit:
+        value: 60164.0598
+        unit: W
+        rel_tol: 1.0e-06
+      entrainment_limit:
+        value: 12044.3854
+        unit: W
+        rel_tol: 1.0e-06
+      boiling_limit:
+        value: 12.981629
+        unit: W
+        rel_tol: 1.0e-06
+      critical_superheat:
+        value: 1.08155734
+        unit: K
+        rel_tol: 1.0e-06
+      sound_speed:
+        value: 478.594279
+        unit: m/s
+        rel_tol: 1.0e-06
+      boiling_flux:
+        value: 1530.43735
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: H-9202-V2
+  title: Sodium vapour at start-up
+  kind: cross_check
+  source: 'Choking worked out from the balance of momentum and energy of a gas that enters at rest along the evaporator:
+    the flow at Mach 1 is the same.'
+  inputs:
+    vapor_diameter: 20 mm
+    wick_thickness: 1.5 mm
+    evaporator_length: 200 mm
+    vapor_temperature: 1000 K
+    vapor_density: 0.005530122885 kg/m**3
+    latent_heat: 4000 kJ/kg
+    surface_tension: 130 mN/m
+    molar_mass: 22.99 g/mol
+    heat_ratio: 1.67
+    entrainment_length: 0.1 mm
+    wick_conductivity: 40 W/(m*K)
+    nucleation_radius: 10 um
+    capillary_head: 0 Pa
+    heat: 1 kW
+  expect:
+    no_warnings: true
+    results:
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      sonic_limit:
+        value: 2337.1138
+        unit: W
+        rel_tol: 1.0e-06
+      load_ratio:
+        value: 0.42787818
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-9202-B1
+  title: Capillary limit leads
+  kind: boundary
+  source: The smallest of the four counts.
+  inputs:
+    vapor_diameter: 16 mm
+    wick_thickness: 1 mm
+    evaporator_length: 150 mm
+    vapor_temperature: 100 degC
+    surface_tension: 58.9 mN/m
+    latent_heat: 2257 kJ/kg
+    vapor_density: 0.598 kg/m**3
+    molar_mass: 18.015 g/mol
+    heat_ratio: 1.33
+    entrainment_length: 0.05 mm
+    wick_conductivity: 1.5 W/(m*K)
+    nucleation_radius: 5 um
+    capillary_head: 800 Pa
+    capillary_limit: 50 W
+  expect:
+    results:
+      governing:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_limit:
+        value: 50.0
+        unit: W
+        rel_tol: 1.0e-06
+- id: H-9202-R1
+  title: Hollow larger than the pores can hold
+  kind: reject
+  source: 2·0.0589/150e-6 = 785 Pa are below the 800 Pa in use.
+  inputs:
+    vapor_diameter: 16 mm
+    wick_thickness: 1 mm
+    evaporator_length: 150 mm
+    vapor_temperature: 100 degC
+    surface_tension: 58.9 mN/m
+    latent_heat: 2257 kJ/kg
+    vapor_density: 0.598 kg/m**3
+    molar_mass: 18.015 g/mol
+    heat_ratio: 1.33
+    entrainment_length: 0.05 mm
+    wick_conductivity: 1.5 W/(m*K)
+    nucleation_radius: 150 um
+    capillary_head: 800 Pa
+  expect_error: out_of_scope
