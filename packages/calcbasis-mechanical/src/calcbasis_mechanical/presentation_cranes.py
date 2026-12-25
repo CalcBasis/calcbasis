@@ -38,14 +38,15 @@ CRANE_GROUPS = {
             "Wheel loads of bridge cranes, trolleys on and beside the girder, equalizer beams, wheel base, "
             "end carriages and their bolted joint to the girder, the bridge frame under skewing forces, "
             "frames, lower cross beams, overhangs, corner loads and braking of gantry cranes, semi-gantry "
-            "cranes with one leg, cranes on tyres, corner loads on uneven rails, largest girder moments, "
-            "section properties, proportions and stresses of box girders, torsion from an offset rail and "
-            "from side loads, air pressure and water in a closed box, wheel load below the rail, diaphragms, "
-            "hangers of underslung runways, walkways and hand rails, festoon cables, plates that strengthen "
-            "an old girder, girders with a lower end, corroded girders, deflection and camber, camber from "
-            "cutting to full load, four girders of ladle cranes, deflection of gantries with their legs, "
-            "launching girders for bridges, turning a ship block with two trolleys, sideways movement of "
-            "gantries, the natural frequency, and the time until a vibration dies down."
+            "cranes with one leg, cranes on tyres, light gantries pushed by hand, corner loads on uneven "
+            "rails, largest girder moments, section properties, proportions and stresses of box girders, "
+            "torsion from an offset rail and from side loads, air pressure and water in a closed box, wheel "
+            "load below the rail, diaphragms, hangers of underslung runways, light rails on hangers, walkways "
+            "and hand rails, festoon cables, plates that strengthen an old girder, girders with a lower end, "
+            "corroded girders, lifting a sagging girder with heat, deflection and camber, camber from cutting "
+            "to full load, four girders of ladle cranes, deflection of gantries with their legs, launching "
+            "girders for bridges, turning a ship block with two trolleys, sideways movement of gantries, the "
+            "natural frequency, and the time until a vibration dies down."
         ),
     },
     "crane-booms": {
@@ -55,14 +56,14 @@ CRANE_GROUPS = {
             "Forces in lattice and telescopic booms, sections, stresses and buckling of telescopic booms, "
             "section, slenderness and foot section of lattice booms, counterweights of luffing booms, "
             "buckling of booms on ropes, sideways and in the luffing plane, sag from the own weight, luffing "
-            "cylinders, A-frames, lifting a boom off the ground, level-luffing jibs and their forces, guide "
-            "pulleys for level luffing, wall, pillar, floor-to-ceiling, articulated and wall travelling jib "
-            "cranes, rollers of a pillar jib, turning a jib by hand, slewing columns and jib stresses of "
-            "harbor cranes, anchor bolts of a column base, folding booms with two cylinders, stays of quay "
-            "cranes, support loads of bridge girder erecting machines, guyed and stiff-leg derricks, two ship "
-            "derricks on one hook, gin poles, overall buckling of lattice masts, jibs and poles, track ropes "
-            "and towers of cable cranes, guyed lifting towers with jacks, the reach of a boom, and its "
-            "clearance to a wide load."
+            "cylinders, A-frames, lifting a boom off the ground, stops against falling over backward, "
+            "level-luffing jibs and their forces, guide pulleys for level luffing, wall, pillar, "
+            "floor-to-ceiling, articulated and wall travelling jib cranes, rollers of a pillar jib, turning a "
+            "jib by hand, slewing columns and jib stresses of harbor cranes, anchor bolts of a column base, "
+            "folding booms with two cylinders, stays of quay cranes, support loads of bridge girder erecting "
+            "machines, guyed and stiff-leg derricks, two ship derricks on one hook, gin poles, overall "
+            "buckling of lattice masts, jibs and poles, track ropes and towers of cable cranes, guyed lifting "
+            "towers with jacks, the reach of a boom, and its clearance to a wide load."
         ),
     },
     "crane-towers": {
@@ -70,12 +71,12 @@ CRANE_GROUPS = {
         "name_zh": "塔式起重机塔身与附着",
         "description": (
             "Loads at the mast foot, cross bases with ballast, travelling bases on rails, cast-in anchor "
-            "legs, cranes that climb inside a building and their support beams, load curve, forces in the "
-            "chords and diagonals of a mast and a jib, jibs on one or two ties, luffing jibs, flat-top jibs, "
-            "the tower head, bending of a chord under the trolley, balance during climbing, the "
-            "counterweight, turning with the wind out of service, the sway of the mast, reactions of its ties "
-            "to a building, and forces in three or four tie rods, buckling of these rods and of mast chords, "
-            "and the bolts of the ties at the building."
+            "legs, cranes that climb inside a building and their support beams, masts and ties of "
+            "construction hoists, load curve, forces in the chords and diagonals of a mast and a jib, jibs on "
+            "one or two ties, luffing jibs, flat-top jibs, the tower head, bending of a chord under the "
+            "trolley, balance during climbing, the counterweight, turning with the wind out of service, the "
+            "sway of the mast, reactions of its ties to a building, and forces in three or four tie rods, "
+            "buckling of these rods and of mast chords, and the bolts of the ties at the building."
         ),
     },
     "crane-stability": {
@@ -89,13 +90,239 @@ CRANE_GROUPS = {
             "leg loads of quay cranes, outrigger loads, beams and pads, driving with a load, the heel of "
             "floating cranes, ground pressure below crawler tracks and mats, track frames and cross beams of "
             "crawler cranes, support loads from a table of load cases, rails on the ground, wheel loads per "
-            "metre of quay, lifts with two cranes, and brakes, rail clamps, rail skates, anchor pins and "
-            "storm ropes against the wind."
+            "metre of quay, lifts with two cranes, and brakes, rail clamps, rail skates, anchor pins, storm "
+            "ropes and storm ties against the wind, and legs of hydraulic gantries."
         ),
     },
 }
 
 CRANES = {
+    "mechanical/K-2214": {
+        "group": "crane-members",
+        "slug": "k-2214-girder-fatigue-life",
+        "guidance": (
+            "Use this for a crane whose lifts are known, for example a process crane or an old crane with a "
+            "log of its loads. One row for each kind of lift is enough. The worst row shows which lifts use "
+            "up the life, and often a lower load or another path of the trolley there helps most. It is part "
+            "of the hosted service."
+        ),
+    },
+    "mechanical/K-2314": {
+        "group": "crane-girders",
+        "slug": "k-2314-web-panels-span",
+        "guidance": (
+            "Use this to place cross stiffeners and long stiffeners on the webs of a crane box girder. If "
+            "the panels at midspan fail, a long stiffener near the top helps more than closer diaphragms. If "
+            "the end panels fail, use closer stiffeners or a thicker web there. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/K-3012": {
+        "group": "crane-girders",
+        "slug": "k-3012-box-girder-sections",
+        "guidance": (
+            "Use this for the strength check of a welded box girder. Enter one row for midspan, one for each "
+            "place where a plate gets thinner and one near the support, where shear is largest. Rows with a "
+            "large reserve show where thinner plates are enough. It is part of the hosted service."
+        ),
+    },
+    "mechanical/K-3015": {
+        "group": "crane-girders",
+        "slug": "k-3015-lightest-box-girder",
+        "guidance": (
+            "Use this for the first size of a box girder. Look at the limit that governs: if it is "
+            "deflection, a higher strength of steel saves nothing, and more depth does. Then refine the "
+            "plates along the span with K-3012 and the stiffeners with K-2314. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/K-3208": {
+        "group": "crane-girders",
+        "slug": "k-3208-four-truss-bridge",
+        "guidance": (
+            "Use this for old and light bridge cranes with a walkway beside the rail. The rail chord usually "
+            "governs, because it bends between the nodes as well. Shorter panels or extra posts below the "
+            "rail lower this bending more than a larger area does. It is part of the hosted service."
+        ),
+    },
+    "mechanical/K-4013": {
+        "group": "crane-booms",
+        "slug": "k-4013-boom-strength-load",
+        "guidance": (
+            "Use this to see which part of a load chart comes from the strength of the boom, and how much "
+            "side load, wind and lean take away. If the axial part is small, bending to the side governs, "
+            "and a wider boom helps more than stronger chords. It is part of the hosted service."
+        ),
+    },
+    "mechanical/K-5211": {
+        "group": "crane-towers",
+        "slug": "k-5211-climbing-cage-strength",
+        "guidance": (
+            "Use this before a tower crane climbs, or to check a repaired crossbeam or step. First bring the "
+            "offset of the lifted parts close to the balance offset with K-5210. Then look at the step and "
+            "its weld, because one step carries half of the crane top. It is part of the hosted service."
+        ),
+    },
+    "mechanical/K-6005": {
+        "group": "crane-stability",
+        "slug": "k-6005-mobile-crane-chassis",
+        "guidance": (
+            "Use this for the box frame of a truck crane or all-terrain crane on its jacks. Look at the "
+            "angle and the place that govern. A frame that is stiff in torsion spreads the side moment over "
+            "both axles, and a soft one leaves it with the nearer and stiffer axle. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/K-6105": {
+        "group": "crane-girders",
+        "slug": "k-6105-quay-crane-girder",
+        "guidance": (
+            "Use this for the first sizes of girder, boom and stays of a ship-to-shore crane. Move the "
+            "anchors of the stays until the sagging and hogging moments of the boom are alike. Take the "
+            "loads on the legs into the wheel loads and the uplift check. It is part of the hosted service."
+        ),
+    },
+    "mechanical/K-8207": {
+        "group": "crane-stability",
+        "slug": "k-8207-crane-uprating-check",
+        "guidance": (
+            "Use this when a plant wants a higher rated load on an old crane, or to find the load to which a "
+            "weak crane must be derated. Copy one row for each check from the old calculation. The limiting "
+            "row shows which part to strengthen first. It is part of the hosted service."
+        ),
+    },
+    "mechanical/K-8211": {
+        "group": "crane-girders",
+        "slug": "k-8211-bridge-girder-report",
+        "guidance": (
+            "Use this as the last step of a girder design or for a quick review of a girder that exists. It "
+            "runs all checks with one set of inputs and names those that fail. Open the single pages for the "
+            "panel, section or lift that governs. It is part of the hosted service."
+        ),
+    },
+    "mechanical/K-3210": {
+        "group": "crane-girders",
+        "slug": "k-3210-vierendeel-crane-girder",
+        "guidance": (
+            "Use this for a girder without diagonals, for example with a walkway or drives inside. If it "
+            "bends too much, first compare the deflection with the one for panels that do not rack: shorter "
+            "panels or stiffer posts then help more than larger chords. It is part of the hosted service."
+        ),
+    },
+    "mechanical/K-3309": {
+        "group": "crane-girders",
+        "slug": "k-3309-trolley-frame-grid",
+        "guidance": (
+            "Use this for a trolley frame with several cross beams. Put the drum bearings, the sheaves and "
+            "the gearbox in as loads on their cross beams. Leave the torsion constant of the side beams out "
+            "for open sections, and give it for box sections. It is part of the hosted service."
+        ),
+    },
+    "mechanical/K-3311": {
+        "group": "crane-girders",
+        "slug": "k-3311-double-girder-bridge-grid",
+        "guidance": (
+            "Use this when the two girders of a bridge carry different trolley loads or when the joint at "
+            "the end carriage must be designed. Girders with the same load do not help each other. Take the "
+            "moment at the girder end into the check of the bolted or welded joint. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/K-3403": {
+        "group": "crane-girders",
+        "slug": "k-3403-gantry-leg-plane",
+        "guidance": (
+            "Use this to compare leg shapes of a gantry crane or to size one leg and its sill beam. L and C "
+            "legs give room for the load to pass, but their foot carries the full moment. A and U legs share "
+            "it. Run braking in both directions, because the load beside the middle adds to one of them. It "
+            "is part of the hosted service."
+        ),
+    },
+    "mechanical/K-4005": {
+        "group": "crane-booms",
+        "slug": "k-4005-boom-second-order",
+        "guidance": (
+            "Use this for a long crawler or truck crane boom with side load. Start with a lean of 1 to 2 mm "
+            "for each metre and the rope share from K-4004. If the moment grows by more than about a half, a "
+            "stiffer boom helps more than a stronger steel. It is part of the hosted service."
+        ),
+    },
+    "mechanical/K-4010": {
+        "group": "crane-booms",
+        "slug": "k-4010-boom-jib-forces",
+        "guidance": (
+            "Use this for a fixed or luffing jib on a lattice boom. Take the push and the cross force at the "
+            "boom head into the check of the boom. A longer strut lowers the pull of the stays and the push "
+            "in the jib. It is part of the hosted service."
+        ),
+    },
+    "mechanical/K-4110": {
+        "group": "crane-booms",
+        "slug": "k-4110-telescopic-boom-deflection",
+        "guidance": (
+            "Use this for the shift of the head of a telescopic boom under load, once in the luffing plane "
+            "and once to the side. If the part from play is large, longer overlaps help more than thicker "
+            "plates. Take the largest moment into the check of the section. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/K-5002": {
+        "group": "crane-towers",
+        "slug": "k-5002-tower-second-order",
+        "guidance": (
+            "Use this for a tower crane that stands free, before the first wall tie. Run the case at work "
+            "and the storm case. Give the stiffness of the base if the crane stands on soil or on a cross "
+            "base, because a base that turns adds a lot to the shift of the top. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/K-5202": {
+        "group": "crane-towers",
+        "slug": "k-5202-mast-elastic-ties",
+        "guidance": (
+            "Use this for a tower crane that is tied to a building. Compare the top tie with the value for "
+            "stiff ties: soft ties move load down to the next tie. Take the stiffness from the tie bars and "
+            "the wall together, and repeat the run for every climbing stage. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/K-5206": {
+        "group": "crane-towers",
+        "slug": "k-5206-tower-crane-tie-spacing",
+        "guidance": (
+            "Use this at the start of a high-rise project to see how many wall ties a tower crane needs. Run "
+            "the case at work and the storm case and take the smaller height. Then check the chosen ties "
+            "with K-5202, because real ties and walls give way. It is part of the hosted service."
+        ),
+    },
+    "mechanical/K-6002": {
+        "group": "crane-stability",
+        "slug": "k-6002-outriggers-flexible-chassis",
+        "guidance": (
+            "Use this for the largest outrigger load of a truck crane whose chassis twists. Leave the "
+            "slewing angle out to search all angles. If you do not know the torsional stiffness, run a low "
+            "and a high value and size the pads for the larger load. It is part of the hosted service."
+        ),
+    },
+    "mechanical/K-6302": {
+        "group": "crane-booms",
+        "slug": "k-6302-guy-pretension",
+        "guidance": (
+            "Use this to choose the pretension of the guys of a derrick or lifting mast. A guy with too "
+            "little pretension hangs through and holds the mast only after a large movement. If the modulus "
+            "with sag is far below the modulus of the rope, raise the pretension. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/K-6308": {
+        "group": "crane-booms",
+        "slug": "k-6308-track-rope-tension-state",
+        "guidance": (
+            "Use this for the track rope of a cable crane that is fixed at both ends. Run the coldest day "
+            "for the largest pull and the warmest day for the largest sag. If the safety is too low, more "
+            "sag lowers the pull more cheaply than a thicker rope. It is part of the hosted service."
+        ),
+    },
     "mechanical/K-1001": {
         "group": "crane-loads",
         "slug": "k-1001-crane-classification",
@@ -1457,6 +1684,26 @@ CRANES = {
             r"\eta = \frac{F}{F_a}",
         ],
     },
+    "mechanical/K-3416": {
+        "group": "crane-girders",
+        "slug": "k-3416-light-mobile-gantry",
+        "featured_case": "K-3416-V1",
+        "guidance": (
+            "Use this before you push a small gantry with a load on it. A high load and a short wheel base "
+            "tip easily when a castor meets a sill. Compare the push force with what the people can hold on "
+            "the slope, also on the way down. If the safety against tipping is low, lower the load close to "
+            "the floor, move slowly, or set the load down and move it in another way."
+        ),
+        "formulas_latex": [
+            r"\begin{aligned} \alpha &= \arctan \frac{i}{100}, \quad G = (m_Q + m_g) g \\ L &= (m_Q h + m_g h_g) g \end{aligned}",
+            r"F = G (f \cos \alpha + \sin \alpha)",
+            r"M_h = \frac{G \cos \alpha B}{2}, \quad M_t = L \left( \sin \alpha + \frac{a}{g} \right), \quad \nu = \frac{M_h}{M_t}",
+            r"\begin{aligned} m_1 &= m_Q \left( 1 - \frac{x}{S} \right) \\ R &= \frac{(m_1 + m_g / 2) g \cos \alpha}{2} + \frac{(m_1 h + m_g h_g / 2) g}{B} \left( \sin \alpha + \frac{a}{g} \right) \end{aligned}",
+            r"a_t = g \left( \frac{M_h}{L} - \sin \alpha \right), \quad i_t = \frac{100 G B}{2 L}, \quad H_t = \frac{M_h - M_t}{h}",
+            r"M = \frac{(1 + \psi) m_Q g S}{4} + \frac{q g S^2}{8}, \quad \sigma = \frac{M}{W}",
+            r"\delta = \frac{m_Q g S^3}{48 E I} + \frac{5 q g S^4}{384 E I}",
+        ],
+    },
     "mechanical/K-4001": {
         "group": "crane-booms",
         "slug": "k-4001-lattice-boom-forces",
@@ -1751,6 +1998,25 @@ CRANES = {
             r"D = \frac{l_f \left( V (x_t - x_r) + H h \right)}{h (x_f - x_r)}",
             r"Z = \frac{l_r \left( V (x_t - x_f) + H h \right)}{h (x_f - x_r)}",
             r"V_f = \frac{D h}{l_f}, \quad V_r = \frac{Z h}{l_r}",
+        ],
+    },
+    "mechanical/K-4205": {
+        "group": "crane-booms",
+        "slug": "k-4205-boom-stops-recoil",
+        "featured_case": "K-4205-V1",
+        "guidance": (
+            "Use this for the struts or cylinders that stop a boom from falling over backward. When a sling "
+            "breaks, the stretched luffing ropes throw the boom back. The steepest boom position is the "
+            "worst, because there the weight of the boom slows it down the least. Repeat the calculation with "
+            "the largest load at that position. A softer stop needs more travel but gives a smaller force."
+        ),
+        "formulas_latex": [
+            r"K = c r_s^2, \quad M_h = M_b - M_w, \quad \varphi_s = \frac{M_Q + M_h}{K}",
+            r"\varphi \le \varphi_s: \quad E = M_Q \varphi - \frac{K \varphi^2}{2}",
+            r"\varphi > \varphi_s: \quad E = M_Q \varphi_s - \frac{K \varphi_s^2}{2} - M_h (\varphi - \varphi_s)",
+            r"E(\varphi_f) = 0, \quad \omega = \sqrt{\frac{2 E_g}{J}}, \quad E_g = E(\varphi_g)",
+            r"E(\varphi) = F_0 y + \frac{k y^2}{2}, \quad y = r (\varphi - \varphi_g)",
+            r"F = F_0 + k y, \quad \eta = \frac{F}{F_a}",
         ],
     },
     "mechanical/K-4206": {
@@ -2679,6 +2945,24 @@ CRANES = {
             r"P_{max} = \frac{R_{max}}{n}, \quad U = \max(0, -R_{min})",
         ],
     },
+    "mechanical/K-6110": {
+        "group": "crane-stability",
+        "slug": "k-6110-storm-ties-corner",
+        "featured_case": "K-6110-V1",
+        "guidance": (
+            "Use this for cranes at the quay that are tied down before a storm. Ties are short and stiff, so "
+            "a few millimetres of slack in one of them put much more pull on the others. Compare the result "
+            "with the even share to see how much that costs. Tighten all ties by the same amount, or join two "
+            "ties with a link plate that can turn."
+        ),
+        "formulas_latex": [
+            r"U = \frac{\gamma_w M s}{B} - \gamma_g R_g, \quad T_m = \frac{U}{n}",
+            r"c = \frac{E A}{L}, \quad g_i = g \frac{i - 1}{n - 1}",
+            r"u = \frac{1}{m} \left( \frac{U}{c} + \sum_{g_i < u} g_i \right)",
+            r"T_i = c (u - g_i), \quad T = c u, \quad T_n = c (u - g) \ge 0",
+            r"\kappa = \frac{T}{T_m}, \quad \eta = \frac{T}{T_a}",
+        ],
+    },
     "mechanical/K-6201": {
         "group": "crane-loads",
         "slug": "k-6201-ship-crane-factors",
@@ -2886,6 +3170,26 @@ CRANES = {
             r"\nu = \frac{(G + \sum P_i) B}{2 (e \sum P_i + F_w h)}",
         ],
     },
+    "mechanical/K-6311": {
+        "group": "crane-towers",
+        "slug": "k-6311-construction-hoist-mast",
+        "featured_case": "K-6311-V1",
+        "guidance": (
+            "Use this for hoists that carry people or goods along a building under construction. The cage "
+            "hangs beside the mast and bends it. The top tie takes most of that moment, and the tie below "
+            "often pushes instead of pulls. Compare the tie forces with the anchors in the wall. A shorter "
+            "free end above the top tie helps little against the weight of the cage, but much against wind."
+        ),
+        "formulas_latex": [
+            r"\begin{aligned} G &= \psi (m_c + m_Q) g \\ M &= G e + W z + \frac{w h^2}{2}, \quad M_s = G s \end{aligned}",
+            r"X_{i-1} + 4 X_i + X_{i+1} = -\frac{w L^2}{2}, \quad X_0 = 0, \quad X_n = -M",
+            r"\begin{aligned} A &= W + w h + \frac{w L}{2} + \frac{X_{n-1} + M}{L} \\ A_2 &= w L + \frac{X_{n-2} - 2 X_{n-1} - M}{L} \end{aligned}",
+            r"A_s = A(w = 0, \; W = 0, \; M = M_s)",
+            r"F, F_m = \frac{G + q g h}{4} \pm \frac{M + M_s}{2 b}",
+            r"V = G + q g (n L + h), \quad F_b = \frac{V}{4}",
+            r"R = \frac{G |e - e_r|}{a}",
+        ],
+    },
     "mechanical/K-6312": {
         "group": "crane-girders",
         "slug": "k-6312-four-girder-trolley",
@@ -2924,6 +3228,45 @@ CRANES = {
             r"x \tan x = \frac{k_\theta h}{E I}, \quad \text{rigid foot: } x = \frac{\pi}{2}, \quad N_{cr} = \frac{x^2 E I}{h^2}",
             r"k = \frac{1}{1 - N / N_{cr}}, \quad N = (m_t + m_m + m_Q) g, \quad u_2 = k u, \quad M_2 = k M",
             r"\sigma = \frac{M_2}{W} + \frac{N}{A}",
+        ],
+    },
+    "mechanical/K-6315": {
+        "group": "crane-girders",
+        "slug": "k-6315-light-crane-rail",
+        "featured_case": "K-6315-V1",
+        "guidance": (
+            "Use this for workshop cranes and hoists that run in light rails below the ceiling. Take the data "
+            "of the rail from its maker. The shorter of the two distances counts: long rails with small loads "
+            "are limited by deflection, short ones with large loads by stress. If the ceiling beams are "
+            "farther apart, take a larger rail or add a beam. Then check the ceiling with the hanger load."
+        ),
+        "formulas_latex": [
+            r"M = \frac{P}{a} \left( \frac{a}{2} - \frac{e}{4} \right)^2 + \frac{q g a^2}{8}, \quad e \le 0.586 a",
+            r"M = \frac{P a}{8} + \frac{q g a^2}{8}, \quad e > 0.586 a",
+            r"\begin{aligned} f &= \max \left[ \frac{P b (3 a^2 - 4 b^2)}{48 E I}, \frac{P a^3}{96 E I} \right] + \frac{5 q g a^4}{384 E I} \\ b &= \frac{a - e}{2} \end{aligned}",
+            r"\sigma = \frac{M}{W}, \quad a_1: \; M(a_1) = \sigma_a W, \quad a_2: \; f(a_2) = \frac{a_2}{\lambda}",
+            r"a_m = \min(a_1, a_2), \quad P_m: \; M = \sigma_a W \text{ or } f = \frac{a}{\lambda}",
+            r"R = \frac{P}{2} \left( 2 - \frac{e}{a} \right) + q g a, \quad e < a",
+            r"M_c = \frac{P (2 c - e)}{2} + \frac{q g c^2}{2}, \quad e < c",
+        ],
+    },
+    "mechanical/K-6316": {
+        "group": "crane-stability",
+        "slug": "k-6316-hydraulic-gantry-leg",
+        "featured_case": "K-6316-V1",
+        "guidance": (
+            "Use this for lifts with a hydraulic gantry, where each leg stands free on its own base. A small "
+            "lean of the track matters, because the load then stands beside the middle of the base. Measure "
+            "the track with a level and test how far it sinks. Look at the growth of the moment: if it is far "
+            "above one, the leg is too high or the ground too soft for this load."
+        ),
+        "formulas_latex": [
+            r"u \tan u = \frac{c h}{E I}, \quad u < \frac{\pi}{2}, \quad P_k = \frac{E I u^2}{h^2}, \quad \nu = \frac{P_k}{P}",
+            r"t = \sqrt{\frac{E I}{P}} \tan \left( h \sqrt{\frac{P}{E I}} \right)",
+            r"e = \frac{(\psi + H / P) t}{1 - P t / c}",
+            r"M = P e, \quad M_0 = (P \psi + H) h, \quad \kappa = \frac{M}{M_0}",
+            r"\delta = e - \frac{H h}{P}",
+            r"\eta = \frac{2 e}{b}, \quad \sigma = \frac{P}{A} + \frac{M}{W}",
         ],
     },
     "mechanical/K-6317": {
@@ -3590,6 +3933,25 @@ CRANES = {
             r"D_r = \max(D - S, 0), \quad Y = \frac{D_r}{F_a K_a t_a}",
         ],
     },
+    "mechanical/K-8208": {
+        "group": "crane-girders",
+        "slug": "k-8208-heat-straightening-girder",
+        "featured_case": "K-8208-V1",
+        "guidance": (
+            "Use this to plan the repair of an old bridge crane whose girder hangs through. Measure the sag "
+            "without load and without the trolley. Heat one strip near midspan first and measure how much the "
+            "girder lifts. This gives the real shortening, and the page then tells you how many strips you "
+            "need. Strips near midspan lift more than strips near the ends."
+        ),
+        "formulas_latex": [
+            r"\Delta = s + c_w, \quad \zeta = \frac{s}{l}",
+            r"\varphi = \frac{w}{h}, \quad x_i = \frac{l}{2} + \left( i - \frac{n + 1}{2} \right) p",
+            r"u_x = \varphi \sum \frac{\min(x_i, x) [l - \max(x_i, x)]}{l}",
+            r"u = u_x(l / 2), \quad c = u - s",
+            r"w_n = \frac{2 \Delta h}{\sum \min(x_i, l - x_i)}",
+            r"n_n: \; \text{smallest } n \text{ with } u(n) \ge \Delta",
+        ],
+    },
     "mechanical/K-8209": {
         "group": "crane-girders",
         "slug": "k-8209-crane-girder-strengthening",
@@ -3820,8 +4182,10 @@ CRANE_SYMBOLS = {
     "γ": r"\gamma",
     "γ_0": r"\gamma_0",
     "γ_1": r"\gamma_1",
+    "γ_g": r"\gamma_g",
     "γ_i": r"\gamma_i",
     "γ_k": r"\gamma_k",
+    "γ_w": r"\gamma_w",
     "δ": r"\delta",
     "δ_0": r"\delta_0",
     "δ_1": r"\delta_1",
@@ -4017,9 +4381,12 @@ CRANE_SYMBOLS = {
     "φ_5": r"\varphi_5",
     "φ_6": r"\varphi_6",
     "φ_7": r"\varphi_7",
+    "φ_f": r"\varphi_f",
+    "φ_g": r"\varphi_g",
     "φ_i": r"\varphi_i",
     "φ_k": r"\varphi_k",
     "φ_m": r"\varphi_m",
+    "φ_s": r"\varphi_s",
     "φ_w": r"\varphi_w",
     "ψ": r"\psi",
     "ψ_0": r"\psi_0",
