@@ -669,3 +669,75 @@ RADIAL_TURBINE = _own(
     "Euler's equation without swirl at the outlet, ideal gas, and the definitions of velocity ratio and specific speed. "
     "NASA TN D-8164 uses the same quantities.",
 )
+RATED_POINT = _own(
+    "Rated point and operating point of a pump",
+    "System curve as static head plus a square law, pump curve as a parabola through the shut-off head and one point.",
+)
+INDUCER = Source(
+    title="NASA SP-8052: Liquid rocket engine turbopump inducers",
+    publisher="NASA",
+    year=1971,
+    section="Equations (2) to (8) and (62) to (67)",
+    license_status="citation_only",
+    url="https://ntrs.nasa.gov/citations/19710025474",
+    note="Brumfield's criterion for the inlet diameter with the best suction performance. The largest suction specific speed "
+    "that it prints for a cavitation number is a verification case.",
+)
+THERMAL_CAVITATION = _own(
+    "Heat balance of a cavity",
+    "The liquid at the cavity gives the heat of evaporation, cools and lowers the vapour pressure after Clausius and "
+    "Clapeyron. NASA SP-8052, equation (14), has the same group of fluid properties.",
+)
+IMPELLER_EYE = _own(
+    "Impeller eye with the least relative velocity",
+    "Axial velocity from continuity and blade speed at the tip of the eye; the diameter follows from the minimum of "
+    "λ_c·c² + λ_w·w².",
+)
+TORUS_SHELL = _own(
+    "Membrane stress in a cylinder and a torus",
+    "Equilibrium of a thin shell under internal pressure; the highest hoop stress of a torus is on its inner side.",
+)
+AIR_LIFT = _own(
+    "Momentum balance of an air lift",
+    "Pressure at the foot against the weight of the mixture, wall friction and acceleration of the water by the air.",
+)
+SLUG_DRIFT = Source(
+    title="Hydro-pneumatic conveying of liquid by means of an airlift pump",
+    publisher="University of Cape Town, MSc thesis of R. R. Berg",
+    year=1988,
+    section="Equation 2.33",
+    license_status="citation_only",
+    url="https://open.uct.ac.za/items/95fb8d5b-206f-4860-b734-f18c46303755",
+    note="Drift of gas slugs in a pipe with the coefficients 1.2 and 0.35, after Clark, Zuber and Findlay.",
+)
+FREE_VORTEX = _own(
+    "Axial fan rotor with a free vortex",
+    "Euler's equation with equal work at every radius, axial inflow and constant axial velocity; blade lift without drag.",
+)
+SCREW_ROTORS = _own(
+    "Displacement of twin rotors",
+    "Area of one lobe space of both rotors times length, lobes and speed.",
+)
+VOLTAGE_UNBALANCE = Source(
+    title="Eliminate voltage unbalance",
+    publisher="US Department of Energy, Office of Industrial Technologies",
+    year=2000,
+    section="Motor Tip Sheet #2",
+    license_status="public_domain",
+    url="https://nrel.gov/docs/fy00osti/27832.pdf",
+    note="NEMA's definition with an example of 462, 463 and 455 V, extra temperature rise of twice the square of the "
+    "unbalance in per cent, and half the insulation life for each 10 °C.",
+)
+STARTING_HEAT = _own(
+    "Heat of a motor start",
+    "The slip loss in the rotor equals the kinetic energy gained times motor torque over accelerating torque.",
+)
+UNBALANCE_LIMIT = Source(
+    title="Three-Phase Voltage Imbalances",
+    publisher="ABB",
+    year=2022,
+    section="LVD-EOTKN113U-EN Rev. A",
+    license_status="citation_only",
+    url="https://library.e.abb.com/public/772bbffb5d6f41ffb88fc5d9da927dfd/LVD-EOTKN113U-EN_Three_Phase_Voltage_Imbalance_A.pdf",
+    note="Refers to NEMA MG 1, 14.36, for the limit of 5 %.",
+)

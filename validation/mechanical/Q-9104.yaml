@@ -1,0 +1,174 @@
+calculation: mechanical/Q-9104
+cases:
+- id: Q-9104-P1
+  title: Example of the source
+  kind: published
+  source: '462, 463 and 455 V: mean of 460 V and 1.1 % unbalance.'
+  inputs:
+    voltage_ab: 462 V
+    voltage_bc: 463 V
+    voltage_ca: 455 V
+  expect:
+    warnings:
+    - derate
+    results:
+      mean_voltage:
+        value: 460.0
+        unit: V
+        rel_tol: 1.0e-06
+      largest_deviation:
+        value: 5.0
+        unit: V
+        rel_tol: 1.0e-06
+      unbalance:
+        value: 1.1
+        unit: '1'
+        rel_tol: 0.02
+- id: Q-9104-P2
+  title: Two per cent at a rise of 100 °C
+  kind: published
+  source: The source gives 8 °C more.
+  inputs:
+    voltage_ab: 408 V
+    voltage_bc: 400 V
+    voltage_ca: 392 V
+    balanced_rise: 100 delta_degC
+  expect:
+    warnings:
+    - derate
+    results:
+      unbalance:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      extra_rise:
+        value: 8.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      total_rise:
+        value: 108.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: Q-9104-V1
+  title: Motor of 400 V
+  kind: hand_calculation
+  source: Life as an exponential.
+  inputs:
+    voltage_ab: 398 V
+    voltage_bc: 404 V
+    voltage_ca: 390 V
+    balanced_rise: 80 delta_degC
+  expect:
+    warnings:
+    - derate
+    results:
+      unbalance:
+        value: 1.84563758
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_voltage:
+        value: 397.333333
+        unit: V
+        rel_tol: 1.0e-06
+      largest_deviation:
+        value: 7.33333333
+        unit: V
+        rel_tol: 1.0e-06
+      extra_rise_share:
+        value: 6.81275618
+        unit: '1'
+        rel_tol: 1.0e-06
+      extra_rise:
+        value: 5.45020495
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      total_rise:
+        value: 85.4502049
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      winding_temperature:
+        value: 125.450205
+        unit: degC
+        rel_tol: 1.0e-06
+      life_share:
+        value: 0.685381666
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-9104-V2
+  title: More than 5 %
+  kind: hand_calculation
+  source: One line voltage far too low.
+  inputs:
+    voltage_ab: 400 V
+    voltage_bc: 402 V
+    voltage_ca: 370 V
+    balanced_rise: 80 delta_degC
+  expect:
+    warnings:
+    - do_not_run
+    results:
+      unbalance:
+        value: 5.29010239
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_voltage:
+        value: 390.666667
+        unit: V
+        rel_tol: 1.0e-06
+      largest_deviation:
+        value: 20.6666667
+        unit: V
+        rel_tol: 1.0e-06
+      extra_rise_share:
+        value: 55.9703666
+        unit: '1'
+        rel_tol: 1.0e-06
+      extra_rise:
+        value: 44.7762933
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      total_rise:
+        value: 124.776293
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      winding_temperature:
+        value: 164.776293
+        unit: degC
+        rel_tol: 1.0e-06
+      life_share:
+        value: 0.0448847968
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-9104-B1
+  title: Even voltages
+  kind: boundary
+  source: No extra heat.
+  inputs:
+    voltage_ab: 400 V
+    voltage_bc: 400 V
+    voltage_ca: 400 V
+    balanced_rise: 80 delta_degC
+  expect:
+    no_warnings: true
+    results:
+      unbalance:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      extra_rise:
+        value: 0.0
+        unit: delta_degC
+        abs_tol: 1.0e-06
+      life_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-9104-R1
+  title: A phase is lost
+  kind: reject
+  source: 400, 400 and 230 V.
+  inputs:
+    voltage_ab: 400 V
+    voltage_bc: 400 V
+    voltage_ca: 230 V
+  expect_error: out_of_scope

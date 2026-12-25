@@ -1,0 +1,208 @@
+calculation: mechanical/Q-4204
+cases:
+- id: Q-4204-V1
+  title: Water lifted by 3 m
+  kind: hand_calculation
+  source: Pressures at the foot of the riser balanced with a root search, power from the integral of isothermal
+    compression.
+  inputs:
+    water_flow: 20 m**3/h
+    diameter: 100 mm
+    lift: 3 m
+    submergence: 6 m
+    compressor_efficiency: 0.6
+  expect:
+    no_warnings: true
+    results:
+      air_flow:
+        value: 26.7260839
+        unit: m**3/h
+        rel_tol: 2.0e-06
+      air_water_ratio:
+        value: 1.33630419
+        unit: '1'
+        rel_tol: 2.0e-06
+      mean_air_flow:
+        value: 20.7122374
+        unit: m**3/h
+        rel_tol: 2.0e-06
+      void_fraction:
+        value: 0.353122343
+        unit: '1'
+        rel_tol: 2.0e-06
+      submergence_ratio:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 2.0e-06
+      water_velocity:
+        value: 0.707355303
+        unit: m/s
+        rel_tol: 2.0e-06
+      air_pressure:
+        value: 58.8399
+        unit: kPa
+        rel_tol: 2.0e-06
+      efficiency:
+        value: 0.474544669
+        unit: '1'
+        rel_tol: 2.0e-06
+      compressor_power:
+        value: 0.574038573
+        unit: kW
+        rel_tol: 2.0e-06
+- id: Q-4204-V2
+  title: Return sludge with little lift
+  kind: hand_calculation
+  source: Pressures at the foot of the riser balanced with a root search, power from the integral of isothermal
+    compression.
+  inputs:
+    water_flow: 60 m**3/h
+    diameter: 200 mm
+    lift: 0.8 m
+    submergence: 4 m
+  expect:
+    no_warnings: true
+    results:
+      air_flow:
+        value: 33.5641357
+        unit: m**3/h
+        rel_tol: 2.0e-06
+      air_water_ratio:
+        value: 0.559402262
+        unit: '1'
+        rel_tol: 2.0e-06
+      mean_air_flow:
+        value: 28.1208356
+        unit: m**3/h
+        rel_tol: 2.0e-06
+      void_fraction:
+        value: 0.174466897
+        unit: '1'
+        rel_tol: 2.0e-06
+      submergence_ratio:
+        value: 0.833333333
+        unit: '1'
+        rel_tol: 2.0e-06
+      water_velocity:
+        value: 0.530516477
+        unit: m/s
+        rel_tol: 2.0e-06
+      air_pressure:
+        value: 39.2266
+        unit: kPa
+        rel_tol: 2.0e-06
+      efficiency:
+        value: 0.422962092
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: Q-4204-V3
+  title: Deep well
+  kind: hand_calculation
+  source: Pressures at the foot of the riser balanced with a root search, power from the integral of isothermal
+    compression.
+  inputs:
+    water_flow: 15 m**3/h
+    diameter: 100 mm
+    lift: 15 m
+    submergence: 30 m
+  expect:
+    warnings:
+    - deep_riser
+    results:
+      air_flow:
+        value: 39.3340266
+        unit: m**3/h
+        rel_tol: 2.0e-06
+      air_water_ratio:
+        value: 2.62226844
+        unit: '1'
+        rel_tol: 2.0e-06
+      mean_air_flow:
+        value: 16.043169
+        unit: m**3/h
+        rel_tol: 2.0e-06
+      void_fraction:
+        value: 0.340969079
+        unit: '1'
+        rel_tol: 2.0e-06
+      submergence_ratio:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 2.0e-06
+      water_velocity:
+        value: 0.530516477
+        unit: m/s
+        rel_tol: 2.0e-06
+      air_pressure:
+        value: 294.1995
+        unit: kPa
+        rel_tol: 2.0e-06
+      efficiency:
+        value: 0.406517711
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: Q-4204-R1
+  title: Too much water for the pipe
+  kind: reject
+  source: 200 m³/h through 100 mm.
+  inputs:
+    water_flow: 200 m**3/h
+    diameter: 100 mm
+    lift: 3 m
+    submergence: 6 m
+  expect_error: out_of_scope
+- id: Q-4204-R2
+  title: Too little submergence
+  kind: reject
+  source: 0.3 m for a lift of 10 m.
+  inputs:
+    water_flow: 20 m**3/h
+    diameter: 100 mm
+    lift: 10 m
+    submergence: 0.3 m
+  expect_error: out_of_scope
+- id: Q-4204-B1
+  title: Close to the most water of the pipe
+  kind: boundary
+  source: Half a per cent below the largest flow, found by trying flows.
+  inputs:
+    water_flow: 52.58 m**3/h
+    diameter: 100 mm
+    lift: 3 m
+    submergence: 6 m
+  expect:
+    warnings:
+    - near_limit
+    results:
+      air_flow:
+        value: 147.48442
+        unit: m**3/h
+        rel_tol: 2.0e-06
+      air_water_ratio:
+        value: 2.80495284
+        unit: '1'
+        rel_tol: 2.0e-06
+      mean_air_flow:
+        value: 114.29779
+        unit: m**3/h
+        rel_tol: 2.0e-06
+      void_fraction:
+        value: 0.54413727
+        unit: '1'
+        rel_tol: 2.0e-06
+      submergence_ratio:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 2.0e-06
+      water_velocity:
+        value: 1.85963709
+        unit: m/s
+        rel_tol: 2.0e-06
+      air_pressure:
+        value: 58.8399
+        unit: kPa
+        rel_tol: 2.0e-06
+      efficiency:
+        value: 0.226077252
+        unit: '1'
+        rel_tol: 2.0e-06

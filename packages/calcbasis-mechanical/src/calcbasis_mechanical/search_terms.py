@@ -3120,6 +3120,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "pump curve too flat for running pumps in parallel",
         "flat pump curve parallel hunting",
     ),
+    "mechanical/Q-2001": ("pump sizing with safety margin", "oversized pump throttling loss", "水泵 选型 计算"),
     "mechanical/Q-2003": ("pump turndown with VFD", "pump speed for half flow", "变频水泵不出水"),
     "mechanical/Q-2004": (
         "impeller cut-down",
@@ -3155,6 +3156,12 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "sigma value of a pump turbine",
         "托马系数 怎么算",
     ),
+    "mechanical/Q-2108": ("inducer suction performance", "optimum flow coefficient inducer", "诱导轮 汽蚀 计算"),
+    "mechanical/Q-2109": (
+        "npsh correction hydrocarbons hot water",
+        "thermodynamic suppression head",
+        "汽蚀 热力学修正",
+    ),
     "mechanical/Q-2110": ("gas coming out of solution at pump suction", "溶解了气体 泵", "含溶解气"),
     "mechanical/Q-2205": ("slurry pump selection", "slurry density from solids concentration", "浆体泵 选型"),
     "mechanical/Q-2206": ("slurry pump train pressure", "浆体泵 串联 压力"),
@@ -3177,6 +3184,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "水泵 出口欧盟 能效",
         "欧盟 水泵 效率 要求",
     ),
+    "mechanical/Q-3001": ("optimum impeller inlet diameter", "inlet blade angle pump impeller", "叶轮 进口 安放角"),
     "mechanical/Q-3002": ("Euler pump equation", "outlet triangle centrifugal pump", "欧拉扬程"),
     "mechanical/Q-3003": ("wiesner slip factor formula", "滑移系数 计算"),
     "mechanical/Q-3005": ("spiral case of a fan size", "离心泵蜗壳", "蜗壳各断面"),
@@ -3193,6 +3201,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/Q-3106": ("line shaft pump down thrust", "立式长轴泵 推力"),
     "mechanical/Q-3203": ("rotor resonance margin variable speed", "转子 临界转速 裕度 变频"),
     "mechanical/Q-3206": ("vane passing frequency", "fan tone frequency", "叶频"),
+    "mechanical/Q-3207": ("volute casing stress", "barrel pump casing thickness", "泵壳体 强度 计算"),
     "mechanical/Q-3302": (
         "mechanical seal flush flow",
         "机封 冲洗 流量",
@@ -3236,6 +3245,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     ),
     "mechanical/Q-4105": ("peristaltic pump flow", "tube pump rpm to flow", "蠕动泵 转速 流量"),
     "mechanical/Q-4201": ("eductor sizing", "water jet pump efficiency", "喷射泵 流量比 扬程比"),
+    "mechanical/Q-4204": ("airlift pump sizing", "submergence ratio air lift", "气力提升 污泥 计算"),
     "mechanical/Q-4205": (
         "ram pump delivery",
         "水锤泵 计算",
@@ -3386,6 +3396,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "fan flexible connection thrust restraint",
         "风管 弯头 推力",
     ),
+    "mechanical/Q-6202": ("axial fan blade design", "degree of reaction axial fan", "轴流风机 叶片 设计"),
     "mechanical/Q-6203": ("fan wheel maximum safe speed blade", "风机 叶轮 强度 超速"),
     "mechanical/Q-6205": ("axial fan blade force", "轴流风机 叶片 受力"),
     "mechanical/Q-6206": ("jet fans road tunnel", "公路隧道 射流风机"),
@@ -3523,6 +3534,13 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "共振管长 计算",
     ),
     "mechanical/Q-8101": ("rotary lobe blower", "PD blower", "罗茨风机排气温度"),
+    "mechanical/Q-8102": (
+        "air delivered by screw compressor rotor size",
+        "rotor size screw compressor delivers",
+        "twin screw rotor displacement",
+        "specific power screw compressor",
+        "双螺杆 排气量 计算",
+    ),
     "mechanical/Q-8103": ("Vi screw compressor", "internal volume ratio", "volume index screw", "欠压缩损失"),
     "mechanical/Q-8104": (
         "oil flooded screw compressor",
@@ -3597,6 +3615,14 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "电机 实测电流 轴功率",
     ),
     "mechanical/Q-9102": ("electric motor part load losses", "电机 负载率 效率"),
+    "mechanical/Q-9104": (
+        "uneven voltages motor hotter",
+        "motor runs hotter with uneven voltage",
+        "three phase voltage imbalance percent",
+        "NEMA voltage unbalance",
+        "三相电压 不平衡度",
+    ),
+    "mechanical/Q-9105": ("allowed number of motor starts", "rotor heat during start", "电机 频繁起动 发热"),
     "mechanical/Q-9106": (
         "run motor above rated frequency fan",
         "50 Hz motor at 60 Hz",

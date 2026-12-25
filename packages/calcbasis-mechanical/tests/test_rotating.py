@@ -626,3 +626,57 @@ def test_surge_disturbance_changes_sign_at_the_dynamic_limit():
     limit = _run("Q-7205", compressor_slope=0.1, **base)["dynamic_limit"]
     assert _run("Q-7205", compressor_slope=0.99 * limit, **base)["growth_rate"] < 0.0
     assert _run("Q-7205", compressor_slope=1.01 * limit, **base)["growth_rate"] > 0.0
+
+
+def test_pump_runs_where_the_curves_cross():
+    base = {"duty_flow": "80 m**3/h", "static_head": "12 m", "friction_head": "9 m", "flow_margin": 1.15}
+    r = _run("Q-2001", pump_head="27 m", shutoff_head="33 m", **base)
+    system = 12.0 + 9.0 * (r["running_flow"] / 80.0) ** 2
+    pump = 33.0 - 6.0 * (r["running_flow"] / r["rated_flow"]) ** 2
+    assert r["running_head"] == pytest.approx(system, rel=1e-12) == pytest.approx(pump, rel=1e-12)
+
+
+def test_inducer_diameter_is_the_best_one():
+    r = _run("Q-2108", flow="120 m**3/h", speed="3550 rpm", npsh="2 m", hub_ratio=0.25)
+    back = _run(
+        "Q-2108",
+        flow="120 m**3/h",
+        speed="3550 rpm",
+        npsh="2 m",
+        hub_ratio=0.25,
+        known_cavitation_number=r["cavitation_number"],
+    )
+    assert back["least_npsh"] == pytest.approx(2.0, rel=1e-9)
+    assert back["least_diameter"] == pytest.approx(r["tip_diameter"], rel=1e-9)
+
+
+def test_impeller_eye_is_at_the_least_npsh():
+    base = {"flow": "150 m**3/h", "speed": "1480 rpm", "hub_diameter": "40 mm", "velocity_coefficient": 1.2}
+    best = _run("Q-3001", blade_coefficient=0.25, **base)
+    for factor in (0.97, 1.03):
+        other = _run("Q-3001", blade_coefficient=0.25, eye_diameter=f"{factor * best['best_diameter']} mm", **base)
+        assert other["npsh"] > best["npsh"]
+
+
+def test_air_lift_needs_less_air_with_more_submergence():
+    base = {"water_flow": "20 m**3/h", "diameter": "100 mm", "lift": "3 m"}
+    air = [_run("Q-4204", submergence=f"{s} m", **base)["air_flow"] for s in (4, 6, 8, 10)]
+    assert air == sorted(air, reverse=True)
+
+
+def test_repeated_motor_starts_settle_at_the_limit():
+    r = _run(
+        "Q-9105",
+        inertia="2 kg*m**2",
+        speed="1480 rpm",
+        motor_torque="500 N*m",
+        load_torque="100 N*m",
+        rotor_heat_capacity="8 kJ/K",
+        allowed_rise="70 delta_degC",
+        cooling_time="25 min",
+    )
+    rise = 0.0
+    for _ in range(500):
+        peak = rise + r["rotor_rise"]
+        rise = peak * math.exp(-r["time_between_starts"] / 25.0)
+    assert peak == pytest.approx(70.0, rel=1e-9)

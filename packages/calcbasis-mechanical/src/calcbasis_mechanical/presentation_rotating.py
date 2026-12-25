@@ -23,11 +23,12 @@ ROTATING_GROUPS = {
             "Speed control and impeller trimming against a system curve, unequal pumps in parallel, "
             "bypass lines for the least flow, the share of a control valve, liquids of other density or "
             "with dissolved gas, height above the water, Thoma number, the largest speed for a suction "
-            "head, head from gauge readings and the uncertainty of a test, the least efficiency of the "
-            "European Union, theoretical head from the velocity triangles, slip factors, disc friction, "
-            "volute sections, leakage of wear rings, slurry pumps, axial and radial thrust, balance "
-            "drums, the temperature of bearing housings, seal flush, motor overload over the curve, and "
-            "the blade pass frequency."
+            "head, margins of the rated point, inducers, less NPSH with hot liquids, the impeller eye, "
+            "the wall of the casing, head from gauge readings and the uncertainty of a test, the least "
+            "efficiency of the European Union, theoretical head from the velocity triangles, slip "
+            "factors, disc friction, volute sections, leakage of wear rings, slurry pumps, axial and "
+            "radial thrust, balance drums, the temperature of bearing housings, seal flush, motor "
+            "overload over the curve, and the blade pass frequency."
         ),
     },
     "displacement-pumps": {
@@ -38,7 +39,7 @@ ROTATING_GROUPS = {
             "pressure, valves, rod load and crank torque, the acceleration head in the suction line, slip "
             "of gear, lobe and screw pumps, peristaltic and air operated diaphragm pumps, the time to "
             "prime a suction line, pulsation dampeners, the setting of chemical metering pumps, liquid "
-            "jet pumps, hand pumps, and turbines that recover power from a liquid."
+            "jet pumps, air lift pumps, hand pumps, and turbines that recover power from a liquid."
         ),
     },
     "pump-stations": {
@@ -57,11 +58,12 @@ ROTATING_GROUPS = {
         "name_zh": "风机与风道",
         "description": (
             "Total and static pressure of fans, their efficiencies, the least efficiency of the European "
-            "Union and the operating point, fan laws for speed, size and density, the thrust of axial "
-            "fans and on bends and flexible connectors, the correction for altitude, temperature and "
-            "compressibility, the heat that a fan gives the air, pressure loss of a duct run, duct sizes "
-            "by equal friction and static regain, equivalent diameters, leakage classes, exhaust hoods, "
-            "ducts that carry dust, stacks with their draft, air ejectors, and jet fans in tunnels."
+            "Union and the operating point, fan laws for speed, size and density, blade angles of axial "
+            "fans, the thrust of axial fans and on bends and flexible connectors, the correction for "
+            "altitude, temperature and compressibility, the heat that a fan gives the air, pressure loss "
+            "of a duct run, duct sizes by equal friction and static regain, equivalent diameters, leakage "
+            "classes, exhaust hoods, ducts that carry dust, stacks with their draft, air ejectors, and "
+            "jet fans in tunnels."
         ),
     },
     "gas-compression": {
@@ -81,10 +83,10 @@ ROTATING_GROUPS = {
         "name_zh": "往复与回转压缩机、鼓风机",
         "description": (
             "Capacity, cylinder size, clearance pockets, valve losses, indicated and shaft power, rod "
-            "load and its reversal in reciprocating compressors, volume ratio and oil injection of screw "
-            "compressors, lobe blowers, several air compressors in sequence, acoustic resonance of the "
-            "pipes, the least efficiency in the United States, savings from a lower pressure, and the "
-            "ventilation of compressor rooms."
+            "load and its reversal in reciprocating compressors, displacement, volume ratio and oil "
+            "injection of screw compressors, lobe blowers, several air compressors in sequence, acoustic "
+            "resonance of the pipes, the least efficiency in the United States, savings from a lower "
+            "pressure, and the ventilation of compressor rooms."
         ),
     },
     "vacuum-systems": {
@@ -103,11 +105,11 @@ ROTATING_GROUPS = {
         "description": (
             "Power and outlet temperature of gas expanders, first sizing of radial inflow turbines, power "
             "from the pressure drop at gas stations, steam turbines as drives, pumps that run as "
-            "turbines, the load of motors from measurements and their efficiency at part load, motors on "
-            "frequency converters, fluid couplings for speed control, the best time to overhaul a worn "
-            "machine, loads on the base of a machine set, cooling with expanded air, the noise of pumps, "
-            "fans, motors and air compressors, and the sound level of several machines outdoors or in a "
-            "plant room."
+            "turbines, the load of motors from measurements and their efficiency at part load, voltage "
+            "unbalance, the heat of motor starts, motors on frequency converters, fluid couplings for "
+            "speed control, the best time to overhaul a worn machine, loads on the base of a machine set, "
+            "cooling with expanded air, the noise of pumps, fans, motors and air compressors, and the "
+            "sound level of several machines outdoors or in a plant room."
         ),
     },
 }
@@ -135,6 +137,8 @@ ROTATING_SYMBOLS = {
     "Q_15": r"Q_{15}",
     "Q_20": r"Q_{20}",
     "Q_60": r"Q_{60}",
+    "w_2/w_1": r"w_2/w_1",
+    "c_L·σ": r"c_L \sigma",
     "n_q,min": r"n_{q,min}",
     "Δp_max": r"\Delta p_{max}",
     "Δh_max": r"\Delta h_{max}",
@@ -379,6 +383,22 @@ ROTATING = {
             r"e = -\frac{dH}{dQ} \cdot \frac{Q_r}{H_r}",
         ],
     },
+    "mechanical/Q-2001": {
+        "group": "centrifugal-pumps",
+        "slug": "q-2001-pump-rated-point-margins",
+        "featured_case": "Q-2001-V1",
+        "guidance": (
+            "Give one margin only once: a margin on the flow already raises the friction head by its "
+            "square. Compare the flow without throttling with the best flow of the pump; a pump that runs "
+            "far to the right needs more NPSH and power. Then check the real curve of the maker."
+        ),
+        "formulas_latex": [
+            r"Q_r = k_Q Q, \quad H_r = k_H \left(H_s + H_f k_Q^2\right)",
+            r"H(q) = H_0 - (H_0 - H_p) \left(\frac{q}{Q_r}\right)^2",
+            r"Q_o = \sqrt{\frac{H_0 - H_s}{H_f / Q^2 + (H_0 - H_p) / Q_r^2}}",
+            r"H_v = H(Q) - H_s - H_f, \quad x = \frac{H_v}{H(Q)}",
+        ],
+    },
     "mechanical/Q-2003": {
         "group": "centrifugal-pumps",
         "slug": "q-2003-variable-speed-pump",
@@ -537,6 +557,39 @@ ROTATING = {
             r"H_z = \frac{p_a - p_v}{\rho g} - h_f - k_\sigma \sigma_c H",
         ],
     },
+    "mechanical/Q-2108": {
+        "group": "centrifugal-pumps",
+        "slug": "q-2108-inducer-inlet-diameter-brumfield",
+        "featured_case": "Q-2108-V1",
+        "guidance": (
+            "The source reports cavitation numbers of 0.01 to 0.006 from tests, only for very thin blades "
+            "with small blade and wedge angles. Set the blade angle a little above the flow angle. If the "
+            "number found is lower than what your blades reach, the speed is too high for the NPSH."
+        ),
+        "formulas_latex": [
+            r"\frac{2 g\, NPSH}{u^2} = \varphi^2 + K (1 + \varphi^2)",
+            r"\varphi = \sqrt{\frac{K}{2 (1 + K)}}, \quad NPSH = \frac{0.75\, K u^2}{g}",
+            r"D = \sqrt{\frac{4 Q}{\pi (1 - \nu^2) \varphi u}}, \quad u = \pi D n",
+            r"S = \frac{n \sqrt{Q}}{NPSH^{0.75}}, \quad \beta = \arctan \varphi",
+        ],
+    },
+    "mechanical/Q-2109": {
+        "group": "centrifugal-pumps",
+        "slug": "q-2109-npsh-thermodynamic-effect",
+        "featured_case": "Q-2109-V1",
+        "guidance": (
+            "The head for a volume ratio of one shows how strongly a liquid reacts: it is nearly nothing "
+            "for cold water and large for hot water, propane or liquid hydrogen. Use it to compare "
+            "liquids and to carry a test over from one to another. For a new pump leave the reduction as "
+            "a reserve."
+        ),
+        "formulas_latex": [
+            r"\Delta t = B \frac{\rho_v}{\rho_l} \frac{h_v}{c}",
+            r"p' = \frac{h_v}{T (1/\rho_v - 1/\rho_l)}, \quad \Delta p_v = p' \Delta t",
+            r"\Delta H = \frac{\Delta p_v}{\rho_l g} = B \alpha",
+            r"NPSH_h = NPSH_c - \Delta H",
+        ],
+    },
     "mechanical/Q-2110": {
         "group": "centrifugal-pumps",
         "slug": "q-2110-npsh-with-dissolved-gas",
@@ -630,6 +683,22 @@ ROTATING = {
             r"n_s = n \frac{\sqrt{Q}}{(H/i)^{0.75}}",
             r"\eta_B = 88.59 x + 13.46 y - 11.48 x^2 - 0.85 y^2 - 0.38 x y - C, \quad x = \ln n_s, \ y = \ln Q",
             r"\eta_P = 0.947\, \eta_B, \quad \eta_O = 0.985\, \eta_B",
+        ],
+    },
+    "mechanical/Q-3001": {
+        "group": "centrifugal-pumps",
+        "slug": "q-3001-impeller-eye-diameter",
+        "featured_case": "Q-3001-V1",
+        "guidance": (
+            "Without the coefficients the best eye gives the least relative velocity and thus the best "
+            "efficiency; with them it gives the least NPSH and is larger. Take a first stage for low NPSH "
+            "from the second and the other stages from the first."
+        ),
+        "formulas_latex": [
+            r"c_m = \frac{4 Q}{\pi (D^2 - d_h^2)}, \quad u_1 = \pi D n, \quad w_1 = \sqrt{c_m^2 + u_1^2}",
+            r"NPSH = \frac{\lambda_c c_m^2 + \lambda_w w_1^2}{2 g}",
+            r"D_o^2 = d_h^2 + \left[2\, \frac{\lambda_c + \lambda_w}{\lambda_w} \left(\frac{4 Q}{\pi^2 n}\right)^2\right]^{1/3}",
+            r"\beta_f = \arctan \frac{c_m}{u_1}, \quad \beta_1 = \beta_f + i",
         ],
     },
     "mechanical/Q-3002": {
@@ -828,6 +897,23 @@ ROTATING = {
             r"f_B = \frac{z N}{60}, \quad f_{2B} = 2 f_B, \quad f_{3B} = 3 f_B",
             r"s_f = \frac{|f_n - f_x|}{f_x}",
             r"N_r = \frac{60 f_n}{z}",
+        ],
+    },
+    "mechanical/Q-3207": {
+        "group": "centrifugal-pumps",
+        "slug": "q-3207-pump-casing-wall-thickness",
+        "featured_case": "Q-3207-V1",
+        "guidance": (
+            "Use the highest pressure the casing can see: suction pressure plus the head at zero flow "
+            "with the densest liquid. A volute of large section close to the shaft has a much higher "
+            "stress on its inner side than a cylinder. Double volutes carry part of the load in the rib "
+            "and are stiffer."
+        ),
+        "formulas_latex": [
+            r"t_o = \frac{f p d}{2 \sigma_z E - f p}, \quad t_n = t_o + c",
+            r"\text{cylinder: } f = 1; \quad \text{volute: } f = \frac{2 R_c - r}{2 (R_c - r)}, \quad r = \frac{d}{2}",
+            r"\sigma = \frac{f p (d + s)}{2 s}, \quad s = t - c",
+            r"p_t = k p, \quad u = \frac{\sigma}{\sigma_z E}",
         ],
     },
     "mechanical/Q-3302": {
@@ -1084,6 +1170,22 @@ ROTATING = {
             r"\eta = M N, \quad p_D = \frac{N p_1 + p_2}{1 + N}",
             r"c_n = \sqrt{\frac{2 (p_1 - p_2)/\rho}{(1 + K_p) - (1 + K_s) m^2}}",
             r"p_{2r} = p_v + \sigma_L \frac{\rho}{2} (m c_n)^2",
+        ],
+    },
+    "mechanical/Q-4204": {
+        "group": "displacement-pumps",
+        "slug": "q-4204-air-lift-pump",
+        "featured_case": "Q-4204-V1",
+        "guidance": (
+            "More submergence saves air: compare a few depths. Use the water level while pumping, not at "
+            "rest. Size the compressor for the pressure at rest, which is higher when the level falls "
+            "during pumping, and add the loss of the air pipe."
+        ),
+        "formulas_latex": [
+            r"\frac{S}{L} - (1 - \alpha) = \frac{v_w^2}{2 g L} \left[(K + 1) + (K + 2) \frac{Q_m}{Q_w}\right], \quad L = S + H, \quad K = \frac{f L}{D}",
+            r"\alpha = \frac{j_a}{1.2 (j_a + v_w) + 0.35 \sqrt{g D}}, \quad j_a = \frac{4 Q_m}{\pi D^2}",
+            r"Q_a = Q_m \frac{p_a + p_g / 2}{p_a}, \quad p_g = \rho g S",
+            r"\eta = \frac{\rho g H Q_w}{p_a Q_a \ln(1 + p_g / p_a)}",
         ],
     },
     "mechanical/Q-4205": {
@@ -1664,6 +1766,23 @@ ROTATING = {
             r"F_p = k p A",
             r"F_s = k p A + \rho Q c",
             r"F_b = 2 F_s \sin\frac{\theta}{2}, \quad F_x = F_s (1 - \cos\theta), \quad F_y = F_s \sin\theta",
+        ],
+    },
+    "mechanical/Q-6202": {
+        "group": "fans-ducts",
+        "slug": "q-6202-axial-fan-blade-angles",
+        "featured_case": "Q-6202-V1",
+        "guidance": (
+            "Look at the hub first: it has the lowest blade speed and so the largest turning. If its "
+            "diffusion factor is high or the flow turns past the axial direction, use a larger hub or a "
+            "higher speed. The swirl behind the rotor is lost unless guide vanes turn it back."
+        ),
+        "formulas_latex": [
+            r"c_m = \frac{4 Q}{\pi (D^2 - d^2)}, \quad c_u = \frac{\Delta p_t}{\rho \eta_h u}",
+            r"\tan \beta_1 = \frac{u}{c_m}, \quad \tan \beta_2 = \frac{u - c_u}{c_m}, \quad \tan \alpha = \frac{c_u}{c_m}",
+            r"R = 1 - \frac{c_u}{2 u}",
+            r"c_L \sigma = \frac{2 c_u}{\sqrt{c_m^2 + (u - c_u / 2)^2}}",
+            r"D_F = 1 - \frac{w_2}{w_1} + \frac{c_u}{2 \sigma_h w_1}",
         ],
     },
     "mechanical/Q-6203": {
@@ -2305,6 +2424,21 @@ ROTATING = {
             r"Q_n = Q_1 \frac{p_1}{101.325} \cdot \frac{273.15}{T_1}",
         ],
     },
+    "mechanical/Q-8102": {
+        "group": "displacement-compressors",
+        "slug": "q-8102-screw-compressor-capacity-power",
+        "featured_case": "Q-8102-V1",
+        "guidance": (
+            "Take the lobe areas from the rotor drawing or from the displacement per turn in the data "
+            "sheet. Leakage hardly changes with speed, so the volumetric efficiency falls at low speed. "
+            "Compare machines by the specific power at the same pressures."
+        ),
+        "formulas_latex": [
+            r"q = C_\varphi z_1 F L, \quad V_t = q n, \quad V = \eta_v V_t",
+            r"P_a = \frac{k}{k - 1} p_1 V \left[\left(\frac{p_2}{p_1}\right)^{(k-1)/k} - 1\right]",
+            r"P = \frac{P_a}{\eta_a}, \quad P_s = \frac{P}{V}, \quad T = \frac{P}{2 \pi n}",
+        ],
+    },
     "mechanical/Q-8103": {
         "group": "displacement-compressors",
         "slug": "q-8103-screw-volume-ratio",
@@ -2690,6 +2824,37 @@ ROTATING = {
             r"P_0 + P_L = P_N \left(\frac{1}{\eta_N} - 1\right), \quad P_0 + P_L x_T^2 = x_T P_N \left(\frac{1}{\eta_T} - 1\right)",
             r"\eta = \frac{P}{P + P_v}",
             r"x_b = \sqrt{\frac{P_0}{P_L}}",
+        ],
+    },
+    "mechanical/Q-9104": {
+        "group": "expanders-drives-noise",
+        "slug": "q-9104-motor-voltage-unbalance",
+        "featured_case": "Q-9104-V1",
+        "guidance": (
+            "Measure all three voltages between the lines at the motor. Common causes are single phase "
+            "loads on one transformer, a bad contact, or a blown capacitor fuse. The currents differ much "
+            "more than the voltages, so uneven currents alone do not prove a bad motor."
+        ),
+        "formulas_latex": [
+            r"U_m = \frac{U_1 + U_2 + U_3}{3}, \quad u = 100\, \frac{\max |U_i - U_m|}{U_m}",
+            r"x = 2 u^2, \quad \Delta t_x = \frac{x}{100} \Delta t_b",
+            r"L_r = 0.5^{\Delta t_x / s}",
+        ],
+    },
+    "mechanical/Q-9105": {
+        "group": "expanders-drives-noise",
+        "slug": "q-9105-motor-starts-per-hour-heating",
+        "featured_case": "Q-9105-V1",
+        "guidance": (
+            "The heat in the rotor does not depend on how fast an unloaded start is: it equals the "
+            "kinetic energy. A load during the start adds to it, so start pumps and fans with little "
+            "load. Compare the result with the starts per hour of the wet well or the pressure tank."
+        ),
+        "formulas_latex": [
+            r"t_s = \frac{J \omega}{T_m - T_l}, \quad E_k = \frac{J \omega^2}{2}",
+            r"E_r = E_k \frac{T_m}{T_m - T_l}, \quad E_s = r_s E_r",
+            r"\Delta t_r = \frac{E_r}{C_r}, \quad N = \left\lfloor \frac{\Delta t_z}{\Delta t_r} \right\rfloor",
+            r"t_o = -\tau \ln\left(1 - \frac{\Delta t_r}{\Delta t_z}\right), \quad z = \frac{1}{t_o}",
         ],
     },
     "mechanical/Q-9106": {

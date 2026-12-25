@@ -38,6 +38,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'hydraulic-ram' | 'recycle-loop' | 'axial-stage' | 'vane-compressor' | 'fan-blade'
   | 'impeller-side-load' | 'storm-storage' | 'air-ejector'
   | 'trash-rack-intake' | 'roots-with-backing' | 'compressor-plenum' | 'disc-in-housing'
+  | 'air-lift-pump' | 'axial-blade-triangles' | 'impeller-eye-triangle' | 'volute-torus'
   | 'rotary-dryer' | 'rotary-flights' | 'drum-pair' | 'calandria' | 'sorption-curve' | 'cost-curves'
   | 'mixer-settler' | 'rotating-disc-column' | 'film-tubes' | 'submerged-burner' | 'desiccant-wheel' | 'solubility-cross' | 'log-line' | 'nucleus-barrier' | 'pool-surface' | 'board-shrink' | 'moisture-decay'
   | 'vapor-recompressor' | 'flash-stages' | 'through-bed' | 'tunnel-dryer' | 'fluid-bed-dryer' | 'flash-dryer' | 'gas-loop' | 'stage-steps' | 'solar-dryer'
@@ -8769,6 +8770,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { H: 'H', Hs: 'H_s', Q: 'Q', Qa: 'Q_a', Qb: 'Q_z' },
     caption: 'At each head the flows are added. Above the head that the small pump reaches at zero flow, only the large one delivers.',
   },
+  'mechanical/Q-3001': {
+    figure: 'impeller-eye-triangle', title: 'Impeller eye and velocity triangle at its tip',
+    labels: { D: 'D', dh: 'd_h', cm: 'c_m', u: 'u_1', w: 'w_1', b: 'β_f' },
+    caption: 'A larger eye lowers the axial velocity and raises the blade speed; in between lies the least relative velocity.',
+  },
   'mechanical/Q-3002': {
     figure: 'velocity-triangle', title: 'Velocities at the impeller outlet',
     labels: { u: 'u_2', cu: 'c_u2', cm: 'c_m2', c: 'c_2', w: 'w_2', b: 'β_f', a: 'α_2' },
@@ -8814,6 +8820,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { Fa: 'F_a', W: 'W', Fh: 'F_h', Fm: 'F_m', z: 'z' },
     caption: 'At the start the pressure force is missing, so the inflow can lift a light rotor.',
   },
+  'mechanical/Q-3207': {
+    figure: 'volute-torus', title: 'Largest section of a volute casing',
+    labels: { d: 'd', Rc: 'R_c', t: 't', p: 'p' },
+    caption: 'The stress is highest on the side that faces the shaft.',
+  },
   'mechanical/Q-3304': {
     figure: 'sealless-pump', title: 'Path of the cooling flow',
     labels: { Q: 'Q', Qc: 'Q_c', t1: 't_1', t2: 't_2', Pe: 'P_e' },
@@ -8838,6 +8849,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'jet-pump', title: 'Liquid jet pump',
     labels: { p1: 'p_1', Q1: 'Q_1', p2: 'p_2', Q2: 'Q_2', dn: 'd_n', dt: 'd_t', pD: 'p_D' },
     caption: 'The jet drags the suction liquid along, and both mix in the throat. The area ratio is that of the nozzle to the throat.',
+  },
+  'mechanical/Q-4204': {
+    figure: 'air-lift-pump', title: 'Air lift pump in a well',
+    labels: { H: 'H', S: 'S', D: 'D', Qa: 'Q_a', Qw: 'Q_w' },
+    caption: 'The mixture in the riser is lighter than the water around it, which pushes it up.',
   },
   'mechanical/Q-4205': {
     figure: 'hydraulic-ram', title: 'Drive pipe, valves and tank',
@@ -8933,6 +8949,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'duct-bend-thrust', title: 'Forces at a bend and a flexible connector',
     labels: { p: 'p', Q: 'Q', A: 'A', Fp: 'F_p', Fb: 'F_b', th: 'θ' },
     caption: 'The supports must take the force on the bend, and the mounts of the fan the force at the connector.',
+  },
+  'mechanical/Q-6202': {
+    figure: 'axial-blade-triangles', title: 'Velocities before and behind the blades',
+    labels: { cm: 'c_m', cm2: 'c_m', b1: 'β_1h', b2: 'β_2h', cu: 'c_uh' },
+    caption: 'Drawn at the hub. The slanted arrows show the air as the moving blades meet it.',
   },
   'mechanical/Q-6203': {
     figure: 'fan-blade', title: 'Blade between back plate and shroud',
