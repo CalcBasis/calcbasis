@@ -220,7 +220,7 @@ floating roof tanks, true vapour pressure and tank temperatures to AP-42 (June 2
 </details>
 
 <details>
-<summary><b>🪝 Cranes</b> · 196 open, more being added</summary>
+<summary><b>🪝 Cranes</b> · 198 open, more being added</summary>
 
 <br>
 
@@ -228,9 +228,9 @@ floating roof tanks, true vapour pressure and tank temperatures to AP-42 (June 2
 | --- | ---: |
 | [Crane duty and loads](https://calcbasis.com/calculations/mechanical/crane-loads/) | 29 |
 | [Crane strength and buckling](https://calcbasis.com/calculations/mechanical/crane-members/) | 22 |
-| [Crane girders and wheel loads](https://calcbasis.com/calculations/mechanical/crane-girders/) | 43 |
+| [Crane girders and wheel loads](https://calcbasis.com/calculations/mechanical/crane-girders/) | 44 |
 | [Booms, jibs and ropes of cranes](https://calcbasis.com/calculations/mechanical/crane-booms/) | 41 |
-| [Tower crane masts and ties](https://calcbasis.com/calculations/mechanical/crane-towers/) | 25 |
+| [Tower crane masts and ties](https://calcbasis.com/calculations/mechanical/crane-towers/) | 26 |
 | [Crane stability and supports](https://calcbasis.com/calculations/mechanical/crane-stability/) | 36 |
 
 Group of a crane from its loads and lifts (ISO 4301-1), side forces from skewing, buffers and end stops, wind in service on
@@ -283,6 +283,7 @@ Torsion from a walkway beside the girder, gantry cranes on tyres, boom sag, towe
 cranes, festoon cables, and air pressure and water in closed box girders.
 Boom stops when the load is lost, storm ties that share the uplift unevenly, light rails on hangers, legs of hydraulic
 gantries, and heat straightening of girders that sag.
+Light gantries that are pushed by hand, and masts and wall ties of construction hoists.
 
 </details>
 

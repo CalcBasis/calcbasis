@@ -38,15 +38,15 @@ CRANE_GROUPS = {
             "Wheel loads of bridge cranes, trolleys on and beside the girder, equalizer beams, wheel base, "
             "end carriages and their bolted joint to the girder, the bridge frame under skewing forces, "
             "frames, lower cross beams, overhangs, corner loads and braking of gantry cranes, semi-gantry "
-            "cranes with one leg, cranes on tyres, corner loads on uneven rails, largest girder moments, "
-            "section properties, proportions and stresses of box girders, torsion from an offset rail and "
-            "from side loads, air pressure and water in a closed box, wheel load below the rail, diaphragms, "
-            "hangers of underslung runways, light rails on hangers, walkways and hand rails, festoon cables, "
-            "plates that strengthen an old girder, girders with a lower end, corroded girders, lifting a "
-            "sagging girder with heat, deflection and camber, camber from cutting to full load, four girders "
-            "of ladle cranes, deflection of gantries with their legs, launching girders for bridges, turning "
-            "a ship block with two trolleys, sideways movement of gantries, the natural frequency, and the "
-            "time until a vibration dies down."
+            "cranes with one leg, cranes on tyres, light gantries pushed by hand, corner loads on uneven "
+            "rails, largest girder moments, section properties, proportions and stresses of box girders, "
+            "torsion from an offset rail and from side loads, air pressure and water in a closed box, wheel "
+            "load below the rail, diaphragms, hangers of underslung runways, light rails on hangers, walkways "
+            "and hand rails, festoon cables, plates that strengthen an old girder, girders with a lower end, "
+            "corroded girders, lifting a sagging girder with heat, deflection and camber, camber from cutting "
+            "to full load, four girders of ladle cranes, deflection of gantries with their legs, launching "
+            "girders for bridges, turning a ship block with two trolleys, sideways movement of gantries, the "
+            "natural frequency, and the time until a vibration dies down."
         ),
     },
     "crane-booms": {
@@ -71,12 +71,12 @@ CRANE_GROUPS = {
         "name_zh": "塔式起重机塔身与附着",
         "description": (
             "Loads at the mast foot, cross bases with ballast, travelling bases on rails, cast-in anchor "
-            "legs, cranes that climb inside a building and their support beams, load curve, forces in the "
-            "chords and diagonals of a mast and a jib, jibs on one or two ties, luffing jibs, flat-top jibs, "
-            "the tower head, bending of a chord under the trolley, balance during climbing, the "
-            "counterweight, turning with the wind out of service, the sway of the mast, reactions of its ties "
-            "to a building, and forces in three or four tie rods, buckling of these rods and of mast chords, "
-            "and the bolts of the ties at the building."
+            "legs, cranes that climb inside a building and their support beams, masts and ties of "
+            "construction hoists, load curve, forces in the chords and diagonals of a mast and a jib, jibs on "
+            "one or two ties, luffing jibs, flat-top jibs, the tower head, bending of a chord under the "
+            "trolley, balance during climbing, the counterweight, turning with the wind out of service, the "
+            "sway of the mast, reactions of its ties to a building, and forces in three or four tie rods, "
+            "buckling of these rods and of mast chords, and the bolts of the ties at the building."
         ),
     },
     "crane-stability": {
@@ -1456,6 +1456,26 @@ CRANES = {
             r"\begin{aligned} d &= \sqrt{s^2 + b^2} \\ r_m &= \frac{1}{6} \left[ d + \frac{s^2}{2 b} \ln \frac{b + d}{s} + \frac{b^2}{2 s} \ln \frac{s + d}{b} \right] \end{aligned}",
             r"T_1 = \mu F r_m, \quad T = n (T_1 + f F c), \quad F_z = \frac{T}{r}",
             r"\eta = \frac{F}{F_a}",
+        ],
+    },
+    "mechanical/K-3416": {
+        "group": "crane-girders",
+        "slug": "k-3416-light-mobile-gantry",
+        "featured_case": "K-3416-V1",
+        "guidance": (
+            "Use this before you push a small gantry with a load on it. A high load and a short wheel base "
+            "tip easily when a castor meets a sill. Compare the push force with what the people can hold on "
+            "the slope, also on the way down. If the safety against tipping is low, lower the load close to "
+            "the floor, move slowly, or set the load down and move it in another way."
+        ),
+        "formulas_latex": [
+            r"\begin{aligned} \alpha &= \arctan \frac{i}{100}, \quad G = (m_Q + m_g) g \\ L &= (m_Q h + m_g h_g) g \end{aligned}",
+            r"F = G (f \cos \alpha + \sin \alpha)",
+            r"M_h = \frac{G \cos \alpha B}{2}, \quad M_t = L \left( \sin \alpha + \frac{a}{g} \right), \quad \nu = \frac{M_h}{M_t}",
+            r"\begin{aligned} m_1 &= m_Q \left( 1 - \frac{x}{S} \right) \\ R &= \frac{(m_1 + m_g / 2) g \cos \alpha}{2} + \frac{(m_1 h + m_g h_g / 2) g}{B} \left( \sin \alpha + \frac{a}{g} \right) \end{aligned}",
+            r"a_t = g \left( \frac{M_h}{L} - \sin \alpha \right), \quad i_t = \frac{100 G B}{2 L}, \quad H_t = \frac{M_h - M_t}{h}",
+            r"M = \frac{(1 + \psi) m_Q g S}{4} + \frac{q g S^2}{8}, \quad \sigma = \frac{M}{W}",
+            r"\delta = \frac{m_Q g S^3}{48 E I} + \frac{5 q g S^4}{384 E I}",
         ],
     },
     "mechanical/K-4001": {
@@ -2922,6 +2942,26 @@ CRANES = {
             r"T_f = \frac{e \sum P_i x_i / L + F_w h / 2}{B}, \quad T_r = \frac{e \sum P_i (L - x_i) / L + F_w h / 2}{B}",
             r"R_{1,2} = \frac{R_f}{2} \pm T_f, \quad R_{3,4} = \frac{R_r}{2} \pm T_r",
             r"\nu = \frac{(G + \sum P_i) B}{2 (e \sum P_i + F_w h)}",
+        ],
+    },
+    "mechanical/K-6311": {
+        "group": "crane-towers",
+        "slug": "k-6311-construction-hoist-mast",
+        "featured_case": "K-6311-V1",
+        "guidance": (
+            "Use this for hoists that carry people or goods along a building under construction. The cage "
+            "hangs beside the mast and bends it. The top tie takes most of that moment, and the tie below "
+            "often pushes instead of pulls. Compare the tie forces with the anchors in the wall. A shorter "
+            "free end above the top tie helps little against the weight of the cage, but much against wind."
+        ),
+        "formulas_latex": [
+            r"\begin{aligned} G &= \psi (m_c + m_Q) g \\ M &= G e + W z + \frac{w h^2}{2}, \quad M_s = G s \end{aligned}",
+            r"X_{i-1} + 4 X_i + X_{i+1} = -\frac{w L^2}{2}, \quad X_0 = 0, \quad X_n = -M",
+            r"\begin{aligned} A &= W + w h + \frac{w L}{2} + \frac{X_{n-1} + M}{L} \\ A_2 &= w L + \frac{X_{n-2} - 2 X_{n-1} - M}{L} \end{aligned}",
+            r"A_s = A(w = 0, \; W = 0, \; M = M_s)",
+            r"F, F_m = \frac{G + q g h}{4} \pm \frac{M + M_s}{2 b}",
+            r"V = G + q g (n L + h), \quad F_b = \frac{V}{4}",
+            r"R = \frac{G |e - e_r|}{a}",
         ],
     },
     "mechanical/K-6312": {
