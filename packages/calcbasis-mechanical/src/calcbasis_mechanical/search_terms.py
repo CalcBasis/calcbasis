@@ -2130,6 +2130,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/H-4003": (
         "multilayer reflective foil",
         "shield around a cold line",
+        "heat flow with several radiation shields",
         "遮热罩",
         "铝箔隔热",
         "多层反射屏",
