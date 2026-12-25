@@ -3021,7 +3021,21 @@ PIPING = {
         "group": "steel-joints",
         "slug": "g-6108-prequalified-seismic-joint",
         "guidance": (
-            "Use this for the beam-to-column joints of a steel moment frame in a seismic area. Start with a cut of 0.6 b_f, 0.75 d and 0.20 b_f. If the moment at the column face is too high, cut deeper. The result gives the forces for the web joint, the panel zone and the column. Check the strong column rule with mechanical/G-8303. It is part of the hosted service."
+            "Use this for the beam-to-column joints of a steel moment frame in a seismic area in the United States. Start in the middle of the permitted ranges of the cut, or with bolts for 1.25 M_pr. The result gives the forces for the web joint, the panel zone and the column. Check the strong column rule with mechanical/G-7723. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-7730": {
+        "group": "steel-systems",
+        "slug": "g-7730-aisc-plate-shear-wall",
+        "guidance": (
+            "Use this for the first size of the web of a special plate shear wall. Take the web for the storey shear, then give the loads of the yielding web to the beams and columns in a frame model. A web much thicker than needed makes the columns heavy; holes in the web can help. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-7731": {
+        "group": "steel-systems",
+        "slug": "g-7731-aisc-steel-tolerances",
+        "guidance": (
+            "Use this to judge a survey of erected steel or a delivered member, or to choose slotted holes and gaps for a façade. Choose the item first; the text says which length to enter. It is part of the hosted service."
         ),
     },
     "mechanical/G-6110": {
