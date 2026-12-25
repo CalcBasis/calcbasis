@@ -241,7 +241,7 @@ register(
             "2016 webs, C_a ≤ 0.114: c_hd = 2.57·(1 − 1.04·C_a), c_md = 3.96·(1 − 3.04·C_a)",
             "2016, C_a > 0.114: c_hd = 0.88·(2.68 − C_a), c_md = 1.29·(2.12 − C_a), ≥ 1.57",
             "2022 moment frame webs: c_hd = 2.5·(1 − C_a)^2.3, c_md = 5.4·(1 − C_a)^2.3",
-            "2022 webs of other frames, HSS and boxes, C_a ≤ 0.113: c_hd = 2.45·(1 − 1.04·C_a), c_md = 3.76·(1 − 3.05·C_a)",
+            "2022 other webs, C_a ≤ 0.113: c_hd = 2.45·(1 − 1.04·C_a), c_md = 3.76·(1 − 3.05·C_a)",
             "2022, C_a > 0.113: c_hd = 2.26·(1 − 0.38·C_a), c_md = 2.61·(1 − 0.49·C_a), ≥ 1.56",
         ),
         assumptions=(
