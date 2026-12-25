@@ -3325,7 +3325,13 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "每天抽水要多大光伏板",
     ),
     "mechanical/Q-4208": ("borehole hand pump effort", "手动 抽水 力"),
-    "mechanical/Q-4301": ("pump as turbine", "reverse running pump turbine", "泵作水轮机 计算"),
+    "mechanical/Q-4301": (
+        "pump as turbine selection",
+        "head factor and flow factor of a pump as turbine",
+        "pump as turbine",
+        "reverse running pump turbine",
+        "泵作水轮机 计算",
+    ),
     "mechanical/Q-4303": ("HPRT pump train saving", "富液 透平 回收 功率"),
     "mechanical/Q-5001": (
         "lift station wet well",
