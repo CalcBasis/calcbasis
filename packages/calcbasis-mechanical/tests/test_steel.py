@@ -3065,10 +3065,29 @@ def test_aisc_stud_reduction_factors_and_load_transfer_split():
 
 
 def test_aisc_shear_lag_cases_and_plate_to_round_hss_trends():
-    common = dict(net_area="4000 mm**2", width="150 mm", height="200 mm", connection_length="250 mm")
-    single = _run("G-6207", case="case_6_single", **common)
-    double = _run("G-6207", case="case_6_double", **common)
-    assert double["shear_lag_factor"] > single["shear_lag_factor"]
+    # Case 5: a slotted HSS tends to U = 1 as the gusset gets longer, and a thicker gusset is nearer the centroid.
+    slotted = dict(net_area="4000 mm**2", diameter="168 mm", case="case_5_round")
+    short, long_ = (
+        _run("G-6207", connection_length=f"{length} mm", gusset_thickness="12 mm", **slotted)["shear_lag_factor"]
+        for length in (150, 1500)
+    )
+    assert short < long_ < 1.0
+    assert long_ == pytest.approx(1.0, abs=1e-3)
+    thick = _run("G-6207", connection_length="150 mm", gusset_thickness="25 mm", **slotted)
+    assert thick["shear_lag_factor"] > short
+    # The table's x̄ of a rectangular HSS is the centroid of the U-shaped half, measured from the gusset face.
+    box = _run(
+        "G-6207",
+        case="case_5_rectangular",
+        net_area="4000 mm**2",
+        width="150 mm",
+        height="200 mm",
+        wall_thickness="8 mm",
+        gusset_thickness="10 mm",
+        connection_length="250 mm",
+    )
+    flange, legs = 200.0 * 8.0, 2.0 * 62.0 * 8.0
+    assert box["eccentricity_used"] == pytest.approx((flange * 66.0 + legs * 31.0) / (flange + legs))
     # Case 4 tends to case 2 as the plate gets narrow.
     narrow = _run(
         "G-6207",
@@ -3371,7 +3390,7 @@ def test_joint_classes_follow_the_moment_and_stiffness_limits():
     assert types == [3, 2, 2, 1]
 
 
-def test_tau_b_is_continuous_and_net_modulus_matches_exact_even_rows():
+def test_tau_b_is_continuous_and_net_modulus_is_exact():
     from calcbasis_mechanical.steel.g2505_aisc_alignment_chart_adjusted import tau_b
     from calcbasis_mechanical.steel.g6315_aisc_connecting_element_flexure import net_plastic_modulus
 
@@ -3396,11 +3415,8 @@ def test_tau_b_is_continuous_and_net_modulus_matches_exact_even_rows():
                 z += t * (yb * yb + ya * ya) / 2
         return z
 
-    for n in (2, 4, 6):
+    for n in range(1, 7):
         assert net_plastic_modulus(10, 75, 24, n) == pytest.approx(exact(10, 75, 24, n), rel=1e-12)
-    for n in (1, 3, 5):
-        gap = exact(10, 75, 24, n) - net_plastic_modulus(10, 75, 24, n)
-        assert gap == pytest.approx(10 * 24 * (75 - 24) / 2, rel=1e-9)
 
 
 def test_story_buckling_k2_returns_alignment_chart_k_for_a_uniform_story():

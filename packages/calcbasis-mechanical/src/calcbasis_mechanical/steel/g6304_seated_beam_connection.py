@@ -1,4 +1,4 @@
-"""mechanical/G-6304 — seated beam connection, welded: angle seat or stiffened seat, AISC 360-16 and statics."""
+"""mechanical/G-6304 — seated beam connection, welded: angle seat or stiffened seat, AISC 360-22 and statics."""
 
 from __future__ import annotations
 
@@ -14,13 +14,14 @@ E = 200000.0
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 A360 = Source(
-    title="ANSI/AISC 360-16, Specification for Structural Steel Buildings",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings",
     publisher="American Institute of Steel Construction",
     license_status="method_cited",
-    section="J10.2 (J10-3); J10.3 (J10-5a, J10-5b); F11.1 (F11-1); J4.2 (J4-3); J4.4 (J4-6); J2.4 (J2-3), Table J2.5; "
-    "Table B4.1a case 1",
-    note="Read from the AISC free PDF on 2026-12-22. The bearing length on the seat uses the functions of G-5209. Method "
-    "cited; text not reproduced. The seat tables of the AISC manual were not read and are not used.",
+    section="J10.2 (J10-3); J10.3 (J10-5a, J10-5b); F11.1 (F11-1); J4.2 (J4-3); J4.4 (J4-6); J2.4 (J2-4) "
+    "with k_ds = 1.0, Table J2.5; Table B4.1a case 1",
+    note="Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on "
+    "2026-12-25. The bearing length on the seat uses the functions of G-5209. Method cited; text not "
+    "reproduced. The seat tables of the AISC manual were not read and are not used.",
 )
 STATICS = Source(
     title="Statics of a seat: reaction in the middle of the needed bearing length, elastic stress in the weld group",
@@ -134,8 +135,8 @@ def _mm(name, text, symbol, **extra):
 register(
     Calculation(
         id=CALC_ID,
-        name="Seated beam connection: angle seat and stiffened seat (AISC 360-16)",
-        version="1.0.0",
+        name="Seated beam connection: angle seat and stiffened seat (AISC 360-22)",
+        version="1.1.0",
         summary=(
             "Welded seat under the end of a beam, plain angle or stiffened bracket: bearing length that the beam web needs, "
             "bending and shear of the seat, stiffener stress and weld size, LRFD or ASD."
@@ -225,8 +226,9 @@ register(
             "q = √((R/L_w)² + (R·e·y/I_w)²)",
         ),
         assumptions=(
-            "The reaction sits in the middle of the needed bearing length: next to the gap on an angle, at the tip on a "
-            "stiffened seat.",
+            "The reaction sits in the middle of the needed bearing length: next to the gap on an angle, at "
+            "the tip on a stiffened seat. The bearing length is taken as at least k, a practical minimum "
+            "that the 2022 edition no longer states.",
             "The weld group is elastic, and contact between seat and support is not counted.",
             "The support is stiff and strong enough. Check a column web or girder web apart.",
         ),

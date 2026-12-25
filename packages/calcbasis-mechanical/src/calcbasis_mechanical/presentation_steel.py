@@ -5653,9 +5653,9 @@ STEEL = {
             r"\text{case 1, case 3: } U = 1.0",
             r"\text{case 2: } U = 1 - \frac{\bar{x}}{l}",
             r"\text{case 4: } U = \frac{3l^2}{3l^2 + w^2}\left(1 - \frac{\bar{x}}{l}\right), \ l = \frac{l_1 + l_2}{2}",
-            r"\text{case 5: } U = 1.0 \ (l \ge 1.3D); \ U = 1 - \frac{\bar{x}}{l}, \ \bar{x} = \frac{D}{\pi} \ (D \le l < 1.3D)",
-            r"\text{case 6, single gusset: } U = 1 - \frac{\bar{x}}{l}, \ \bar{x} = \frac{B^2 + 2BH}{4(B + H)}",
-            r"\text{case 6, two side gussets: } U = 1 - \frac{\bar{x}}{l}, \ \bar{x} = \frac{B^2}{4(B + H)}",
+            r"\text{case 5, round: } U = \left[1 + \left(\frac{\bar{x}}{l}\right)^{3.2}\right]^{-10}, \ \bar{x} = \frac{D \sin\theta}{2\theta} - \frac{t_p}{2}, \ \cos\theta = \frac{t_p}{D}",
+            r"\text{case 5, rectangular: } U = 1 - \frac{\bar{x}}{l}, \ \bar{x} = b - \frac{2b^2 + tH - 2t^2}{2H + 4b - 4t}, \ b = \frac{B - t_p}{2}",
+            r"\text{case 6: } U = \frac{B U_B + H U_H}{B + H}, \ U_B = \frac{3l^2}{3l^2 + B^2}, \ U_H = \frac{3l^2}{3l^2 + H^2}",
             r"\text{case 7 flange, } n \ge 3: \ U = 0.90 \ (b_f \ge 2d/3), \ 0.85 \text{ otherwise}",
             r"\text{case 7 web, } n \ge 4: \ U = 0.70",
             r"\text{case 8: } U = 0.80 \ (n \ge 4), \ 0.60 \ (n = 3)",
@@ -5678,10 +5678,10 @@ STEEL = {
             r"\text{longitudinal plate, in-plane bending: } M_n = 0.8 l_b R_n",
             r"\phi = 0.90, \quad \Omega = 1.67",
             r"Q_f = 1 \ \text{(HSS face in tension)}; \ Q_f = 1.0 - 0.3U(1 + U) \ \text{(compression)}",
-            r"U = \left|\frac{P_{ro}}{F_c A_g} + \frac{M_{ro}}{F_c S}\right|, \ F_c = F_y \ \text{(LRFD)}, \ 0.60 F_y \ \text{(ASD)}",
+            r"U = \left|\frac{P_{ro}}{F_c A_g} + \frac{M_{ro}}{F_c S}\right| \le 1.0, \ F_c = F_y \ \text{(LRFD)}, \ 0.60 F_y \ \text{(ASD)}",
             r"D/t \le 50 \ (T), \ 40 \ (\text{cross}); \ 0.2 < B_b/D \le 1.0; \ F_y \le 360\ \text{MPa}; \ F_y/F_u \le 0.8",
-            r"l_{\mathrm{end}} \ge D\left(1.25 - \frac{B_b/D}{2}\right)",
-            r"\text{rectangular HSS: } B_e = \frac{10}{B/t} \cdot \frac{F_y t}{F_{yb} t_b} B_b \le B_b",
+            r"l_{\mathrm{end}} < D\left(1.25 - \frac{B_b/D}{2}\right): \ R_c, M_c \text{ halved}",
+            r"\text{rectangular HSS: } B_e = \frac{10}{B/t} \cdot \frac{F_y t}{F_{yb} t_b} B_b \le B_b; \ B_{ep} = \frac{10}{B/t} B_b \le B_b",
         ],
     },
     "mechanical/G-4404": {
@@ -5723,7 +5723,7 @@ STEEL = {
             "Use this when a beam sits on a wall, a bracket or a bearing plate at its end and you would rather not add bearing stiffeners. Give the web and flange thicknesses, the depth, k from the section table and the bearing length. It returns the lower of the web yielding and web crippling strengths and, for a given reaction, the shortest bearing length that works without stiffeners."
         ),
         "formulas_latex": [
-            r"R_{n,y} = F_{yw} t_w (2.5k + l_b), \quad l_b \ge k; \quad \phi = 1.00,\ \Omega = 1.50",
+            r"R_{n,y} = F_{yw} t_w (2.5k + l_b); \quad \phi = 1.00,\ \Omega = 1.50",
             r"\frac{l_b}{d} \le 0.2: \ R_{n,c} = 0.40\,t_w^2\left[1 + 3\frac{l_b}{d}\left(\frac{t_w}{t_f}\right)^{1.5}\right]\sqrt{\frac{E F_{yw} t_f}{t_w}}",
             r"\frac{l_b}{d} > 0.2: \ R_{n,c} = 0.40\,t_w^2\left[1 + \left(\frac{4 l_b}{d} - 0.2\right)\left(\frac{t_w}{t_f}\right)^{1.5}\right]\sqrt{\frac{E F_{yw} t_f}{t_w}}",
             r"R_c = \min(\phi_y R_{n,y},\ \phi_c R_{n,c}); \quad \phi_c = 0.75,\ \Omega_c = 2.00",
@@ -5991,7 +5991,7 @@ STEEL = {
         "slug": "g-6505-aisc-connection-classification",
         "featured_case": "G-6505-V1",
         "guidance": (
-            "Use this to classify a beam-to-column connection as fully restrained, partially restrained or simple to the AISC 360-16 commentary on B3.4. Give the moment and rotation of the connection at service loads, and the beam length and second moment of area. Optionally give the connection strength and the beam's plastic moment, and the rotation capacity."
+            "Use this to classify a beam-to-column connection as fully restrained, partially restrained or simple to the AISC 360-22 commentary on B3.4. Give the moment and rotation of the connection at service loads, and the beam length and second moment of area. Optionally give the connection strength and the beam's plastic moment, and the rotation capacity."
         ),
         "formulas_latex": [
             r"K_s = M_s/\theta_s",
@@ -6038,13 +6038,13 @@ STEEL = {
         "slug": "g-6315-aisc-connecting-element-flexure",
         "featured_case": "G-6315-V1",
         "guidance": (
-            "Use this to find the in-plane flexural strength of a connecting plate with one line of bolt holes, such as a shear tab or splice plate, to AISC 360-16 section J4.5. Give the plate thickness and depth, F_y and F_u, the number of bolts, their pitch and the hole width. It returns the lower of gross-section yielding and net-section rupture, with Z_net from the commentary, and the elastic check for deflection."
+            "Use this to find the in-plane flexural strength of a connecting plate with one line of bolt holes, such as a shear tab or splice plate, to AISC 360-22 section J4.5. Give the plate thickness and depth, F_y and F_u, the number of bolts, their pitch and the hole width. It returns the lower of gross-section yielding and net-section rupture, with the exact Z_net, and the elastic check for deflection."
         ),
         "formulas_latex": [
             r"\text{LRFD: } M_c = \min(0.9 F_y Z_{\mathrm{gross}},\ 0.75 F_u Z_{\mathrm{net}})",
             r"\text{ASD: } M_c = \min(F_y Z_{\mathrm{gross}}/1.67,\ F_u Z_{\mathrm{net}}/2.00)",
             r"Z_{\mathrm{gross}} = td^2/4, \quad S_{\mathrm{gross}} = td^2/6",
-            r"n \text{ odd: } Z_{\mathrm{net}} = \tfrac{1}{4} t (s - d'_h)(n^2 s - d'_h)",
+            r"n \text{ odd: } Z_{\mathrm{net}} = \tfrac{1}{4} t (s - d'_h)(n^2 s + d'_h)",
             r"n \text{ even: } Z_{\mathrm{net}} = \tfrac{1}{4} t (s - d'_h) n^2 s",
         ],
     },

@@ -5304,6 +5304,7 @@ CATALOG_CHANGES = {
             "effect_on_results": "No numerical result changes; one warning is added.",
             "reported_by": "A test of the hosted service by an AI agent",
         },
+        {"version": "1.2.0", "date": "2026-12-25", "kind": "change", "summary": "Follows sections J3.4 to J3.6 and tables J3.4 and J3.5 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The limits are the same; the sections moved from J3.3, J3.4 and J3.5 to J3.4, J3.5 and J3.6.", "pr": 596},
     ],
     "mechanical/B-600": [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release.", "pr": 115},
@@ -9545,6 +9546,7 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-5210": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 377},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows sections J8 and F11 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-7001": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 378},
@@ -9603,12 +9605,14 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-6007": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 382},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows sections J10.6, J10.9 and G2.1 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-6107": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 383},
     ],
     "mechanical/G-6203": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 383},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section J4.4 and its Commentary of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations are the same. The Commentary now also points to appendix C of AISC Design Guide 29 for the effective length of gussets.", "pr": 596},
     ],
     "mechanical/G-6313": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 383},
@@ -10023,6 +10027,7 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-6315": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 370},
+        {"version": "2.0.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section J4.5 of ANSI/AISC 360-22 and its Commentary. That Commentary no longer prints equations for Z_net, so Z_net is now the exact net plastic modulus of the bolt line, worked out here.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "Z_net for an odd number of bolt rows is multiplied by (n²s + d_h′)/(n²s − d_h′), about +7% for three rows of 24 mm holes at 75 mm and almost double for a single bolt. Even numbers of rows are unchanged.", "pr": 596},
     ],
     "mechanical/G-6502": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 369},
@@ -10032,6 +10037,7 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-6505": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 369},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows the Commentary to section B3.4 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The limits are the same; the stiffness equation is now C-B3-7.", "pr": 596},
     ],
     "mechanical/G-5211": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 368},
@@ -10078,9 +10084,11 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-5209": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 361},
+        {"version": "2.0.0", "date": "2026-12-25", "kind": "change", "summary": "Follows sections J10.2 and J10.3 of ANSI/AISC 360-22. That edition no longer says that the bearing length of an end reaction is at least k.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "Only bearings shorter than k change: web yielding now uses the entered l_b instead of k, which gives a lower yielding strength. The equations are the same.", "pr": 596},
     ],
     "mechanical/G-6301": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 361},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section J1.4 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-4404": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 360},
@@ -10092,9 +10100,11 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-6207": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 359},
+        {"version": "2.0.0", "date": "2026-12-25", "kind": "change", "summary": "Follows Table D3.1 of ANSI/AISC 360-22. HSS with one concentric slotted gusset, round and rectangular, are now case 5, and case 6 is a rectangular HSS with two side gussets. The case names changed to case_5_round, case_5_rectangular and case_6, and the gusset and wall thicknesses are new inputs.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "HSS cases change. Round HSS: U = [1 + (x̄/l)^3.2]^(−10) with x̄ from the gusset face, instead of 1.0 or 1 − x̄/l. Rectangular HSS with one gusset: x̄ from the gusset face, which gives a larger U. Rectangular HSS with two side gussets: a new equation from l, B and H. HSS shorter than D or H are no longer refused. Cases 1 to 4, 7 and 8 are the same.", "pr": 596},
     ],
     "mechanical/G-6401": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 359},
+        {"version": "2.0.0", "date": "2026-12-25", "kind": "change", "summary": "Follows sections K1 and K2 of ANSI/AISC 360-22. The end distance rule moved to K1.4: a connection closer to an open end is no longer outside the limits but keeps half of its strength. The effective width for punching shear B_ep (K1-2) is a new output for rectangular HSS.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "A plate closer to the end than l_end now gets 50% of the strength instead of a refusal. A required strength above the HSS's own strength (U > 1.0) is now refused. The other results are the same.", "pr": 596},
     ],
     "mechanical/G-6404": [
         {"version": "1.0.0", "date": "2026-12-21", "kind": "added", "summary": "First release.", "pr": 428},
@@ -10177,9 +10187,11 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-6006": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 356},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows sections J10.8, J4.1 and J4.4 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-6009": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 356},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section J10 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-2105": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 355},
@@ -10187,6 +10199,7 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-5010": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 355},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section E7.1 and table E7.1 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-3008": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 354},
@@ -10206,6 +10219,7 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-5301": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 352},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows sections J10.8, J4.4 and J7 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-5304": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 352},
@@ -10213,24 +10227,31 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-6001": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 352},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section J10.6 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-6314": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 352},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section J7 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations are the same. Equation J7-1 now also names bolts or rods that pass completely through an unstiffened box or HSS.", "pr": 596},
     ],
     "mechanical/G-5201": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 351},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section J10.1 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-5202": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 351},
+        {"version": "2.0.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section J10.2 of ANSI/AISC 360-22. That edition no longer says that the bearing length of a beam end reaction is at least k, so the input end_reaction is gone.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "Only end reactions with a bearing length shorter than k change: the entered l_b is used instead of k, which gives a lower strength. The equations are the same.", "pr": 596},
     ],
     "mechanical/G-5203": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 351},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section J10.3 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations are the same. Q_f = 1.0 is now also stated for channels and box sections, and the HSS values moved to section K1.3.", "pr": 596},
     ],
     "mechanical/G-5204": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 351},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section J10.4 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-5205": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 351},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows section J10.5 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equation is the same. Q_f = 1.0 is now also stated for channels and box sections, and the HSS values moved to section K1.3.", "pr": 596},
     ],
     "mechanical/G-1109": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 350},
@@ -11214,9 +11235,11 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-6304": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 508},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows sections J10.2, J10.3, F11.1, J4.2, J4.4 and J2.4 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations are the same. The 2022 edition no longer sets k as the least bearing length of an end reaction; this calculation keeps it as a practical minimum.", "pr": 596},
     ],
     "mechanical/G-6307": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 508},
+        {"version": "1.1.0", "date": "2026-12-25", "kind": "change", "summary": "Follows sections F11.1, J4.2 and J2.4 of ANSI/AISC 360-22 instead of the 2016 edition.", "reason": "ANSI/AISC 360-22 replaces the 2016 edition.", "effect_on_results": "None. The equations and coefficients are the same in both editions.", "pr": 596},
     ],
     "mechanical/G-4313": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 508},

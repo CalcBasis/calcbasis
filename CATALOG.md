@@ -386,7 +386,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/B-403`](#mechanicalb-403) | Bolt spacing and edge distance limits (EN 1993-1-8) | `open` | available | 1.2.0 | 5 |
 | [`mechanical/B-404`](#mechanicalb-404) | Net area with staggered holes (EN 1993-1-1, s²/4p) | `open` | available | 1.1.0 | 4 |
 | [`mechanical/B-50`](#mechanicalb-50) | Preload from bolt elongation | `open` | available | 1.0.0 | 5 |
-| [`mechanical/B-500`](#mechanicalb-500) | Bolt spacing and edge distance limits (AISC 360) | `open` | available | 1.1.0 | 4 |
+| [`mechanical/B-500`](#mechanicalb-500) | Bolt spacing and edge distance limits (AISC 360) | `open` | available | 1.2.0 | 4 |
 | [`mechanical/B-51`](#mechanicalb-51) | Friction coefficients from a torque/clamp-force test | `open` | available | 1.1.0 | 6 |
 | [`mechanical/B-52`](#mechanicalb-52) | Preload range from a torque specification (NASA-STD-5020) | `open` | available | 1.1.0 | 6 |
 | [`mechanical/B-53`](#mechanicalb-53) | Bolt margins of safety (NASA-STD-5020) | `open` | available | 1.1.0 | 6 |
@@ -1602,7 +1602,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/G-5007`](#mechanicalg-5007) | Plate and column type buckling of a compressed plate panel (EN 1993-1-5 4.5) | `cloud` | hosted | — | — |
 | [`mechanical/G-5008`](#mechanicalg-5008) | EN 1993-1-5 effective width of a wide flange for shear lag | `open` | available | 1.0.0 | 11 |
 | [`mechanical/G-5009`](#mechanicalg-5009) | Reduced stress method for stiffened and unstiffened plates (EN 1993-1-5 section 10) | `cloud` | hosted | — | — |
-| [`mechanical/G-5010`](#mechanicalg-5010) | Effective width of a slender compression element (AISC 360 E7.1) | `open` | available | 1.0.0 | 8 |
+| [`mechanical/G-5010`](#mechanicalg-5010) | Effective width of a slender compression element (AISC 360 E7.1) | `open` | available | 1.1.0 | 8 |
 | [`mechanical/G-5011`](#mechanicalg-5011) | Critical stresses of a beam web panel (GB 50017) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/G-5012`](#mechanicalg-5012) | Web panel with transverse stiffeners only (GB 50017) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/G-5013`](#mechanicalg-5013) | Web panels with a longitudinal stiffener (GB 50017) | `open` | available | 1.0.0 | 6 |
@@ -1615,18 +1615,18 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/G-5105`](#mechanicalg-5105) | Shear resistance of a beam web with post-buckling strength (GB 50017) | `open` | available | 1.0.0 | 9 |
 | [`mechanical/G-5106`](#mechanicalg-5106) | Bending resistance with post-buckling web and moment-shear interaction (GB 50017) | `open` | available | 1.0.0 | 9 |
 | [`mechanical/G-5107`](#mechanicalg-5107) | Tension field models compared: Basler, Höglund and GB 50017 | `open` | available | 1.0.0 | 8 |
-| [`mechanical/G-5201`](#mechanicalg-5201) | Flange local bending under a tensile concentrated force (AISC 360 J10.1) | `open` | available | 1.0.0 | 9 |
-| [`mechanical/G-5202`](#mechanicalg-5202) | Web local yielding under a concentrated force (AISC 360 J10.2) | `open` | available | 1.0.0 | 8 |
-| [`mechanical/G-5203`](#mechanicalg-5203) | Web local crippling under a compressive concentrated force (AISC 360 J10.3) | `open` | available | 1.0.0 | 9 |
-| [`mechanical/G-5204`](#mechanicalg-5204) | Web sidesway buckling under a compressive concentrated force (AISC 360 J10.4) | `open` | available | 1.0.0 | 9 |
-| [`mechanical/G-5205`](#mechanicalg-5205) | Web compression buckling under opposed concentrated forces (AISC 360 J10.5) | `open` | available | 1.0.0 | 8 |
+| [`mechanical/G-5201`](#mechanicalg-5201) | Flange local bending under a tensile concentrated force (AISC 360 J10.1) | `open` | available | 1.1.0 | 9 |
+| [`mechanical/G-5202`](#mechanicalg-5202) | Web local yielding under a concentrated force (AISC 360 J10.2) | `open` | available | 2.0.0 | 7 |
+| [`mechanical/G-5203`](#mechanicalg-5203) | Web local crippling under a compressive concentrated force (AISC 360 J10.3) | `open` | available | 1.1.0 | 9 |
+| [`mechanical/G-5204`](#mechanicalg-5204) | Web sidesway buckling under a compressive concentrated force (AISC 360 J10.4) | `open` | available | 1.1.0 | 9 |
+| [`mechanical/G-5205`](#mechanicalg-5205) | Web compression buckling under opposed concentrated forces (AISC 360 J10.5) | `open` | available | 1.1.0 | 8 |
 | [`mechanical/G-5206`](#mechanicalg-5206) | EN 1993-1-5 web resistance to a transverse force (patch loading) | `open` | available | 1.0.0 | 10 |
 | [`mechanical/G-5207`](#mechanicalg-5207) | EN 1993-1-5 interaction of transverse force with bending and axial force | `open` | available | 1.0.0 | 8 |
 | [`mechanical/G-5208`](#mechanicalg-5208) | Local compressive stress in a beam web under a concentrated load (GB 50017) | `open` | available | 1.0.0 | 8 |
-| [`mechanical/G-5209`](#mechanicalg-5209) | Beam web at an end support without stiffeners: yielding and crippling (AISC 360 J10.2, J10.3) | `open` | available | 1.0.0 | 10 |
-| [`mechanical/G-5210`](#mechanicalg-5210) | Bearing plate under a beam end on concrete (AISC 360 J8) | `open` | available | 1.0.0 | 8 |
+| [`mechanical/G-5209`](#mechanicalg-5209) | Beam web at an end support without stiffeners: yielding and crippling (AISC 360 J10.2, J10.3) | `open` | available | 2.0.0 | 10 |
+| [`mechanical/G-5210`](#mechanicalg-5210) | Bearing plate under a beam end on concrete (AISC 360 J8) | `open` | available | 1.1.0 | 8 |
 | [`mechanical/G-5211`](#mechanicalg-5211) | Effective width of an unstiffened flange loaded by a welded transverse plate (EN 1993-1-8 4.10) | `open` | available | 1.0.0 | 8 |
-| [`mechanical/G-5301`](#mechanicalg-5301) | Bearing stiffener pair at a support or concentrated load (AISC 360 J10.8, J7) | `open` | available | 1.0.0 | 8 |
+| [`mechanical/G-5301`](#mechanicalg-5301) | Bearing stiffener pair at a support or concentrated load (AISC 360 J10.8, J7) | `open` | available | 1.1.0 | 8 |
 | [`mechanical/G-5302`](#mechanicalg-5302) | EN 1993-1-5 rigid end post of a plate girder | `open` | available | 1.0.0 | 8 |
 | [`mechanical/G-5303`](#mechanicalg-5303) | Bearing stiffener of a beam (GB 50017) | `open` | available | 1.0.0 | 8 |
 | [`mechanical/G-5304`](#mechanicalg-5304) | Intermediate transverse stiffeners, AISC 360 G2.4 | `open` | available | 2.0.0 | 9 |
@@ -1644,15 +1644,15 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/G-5407`](#mechanicalg-5407) | Web opening detailing limits (GB 50017) | `open` | available | 1.0.0 | 10 |
 | [`mechanical/G-5408`](#mechanicalg-5408) | Cellular beam: Vierendeel and web-post stresses at circular openings | `cloud` | hosted | — | — |
 | [`mechanical/G-5410`](#mechanicalg-5410) | EN 1993-1-5 girder with a trapezoidally corrugated web | `open` | available | 1.0.0 | 8 |
-| [`mechanical/G-6001`](#mechanicalg-6001) | Column web panel-zone shear (AISC 360 J10.6) | `open` | available | 1.0.0 | 9 |
+| [`mechanical/G-6001`](#mechanicalg-6001) | Column web panel-zone shear (AISC 360 J10.6) | `open` | available | 1.1.0 | 9 |
 | [`mechanical/G-6002`](#mechanicalg-6002) | Column web panel in shear V_wp,Rd with stiffeners and supplementary web plates (EN 1993-1-8 6.2.6.1) | `open` | available | 1.0.0 | 11 |
 | [`mechanical/G-6003`](#mechanicalg-6003) | Column web in transverse compression and tension with the shear reduction ω (EN 1993-1-8 6.2.6.2, 6.2.6.3) | `open` | available | 1.0.0 | 14 |
 | [`mechanical/G-6004`](#mechanicalg-6004) | Panel zone shear at rigid beam-to-column joints (GB 50017) | `open` | available | 1.0.0 | 12 |
 | [`mechanical/G-6005`](#mechanicalg-6005) | Column without stiffeners at beam flanges (GB 50017) | `open` | available | 1.0.0 | 7 |
-| [`mechanical/G-6006`](#mechanicalg-6006) | Column transverse stiffeners at concentrated forces (AISC 360 J10.8) | `open` | available | 1.0.0 | 9 |
-| [`mechanical/G-6007`](#mechanicalg-6007) | Column web doubler plate for panel-zone shear (AISC 360 J10.6, J10.9) | `open` | available | 1.0.0 | 9 |
+| [`mechanical/G-6006`](#mechanicalg-6006) | Column transverse stiffeners at concentrated forces (AISC 360 J10.8) | `open` | available | 1.1.0 | 9 |
+| [`mechanical/G-6007`](#mechanicalg-6007) | Column web doubler plate for panel-zone shear (AISC 360 J10.6, J10.9) | `open` | available | 1.1.0 | 9 |
 | [`mechanical/G-6008`](#mechanicalg-6008) | Seismic panel zone of a steel frame joint: yield, thickness and strength (GB 50011, GB 50017) | `open` | available | 1.1.0 | 18 |
-| [`mechanical/G-6009`](#mechanicalg-6009) | Column stiffener check at beam flange forces (AISC 360 J10) | `open` | available | 1.0.0 | 9 |
+| [`mechanical/G-6009`](#mechanicalg-6009) | Column stiffener check at beam flange forces (AISC 360 J10) | `open` | available | 1.1.0 | 9 |
 | [`mechanical/G-6101`](#mechanicalg-6101) | Moment connection flange forces from moment and axial force | `open` | available | 1.0.0 | 7 |
 | [`mechanical/G-6102`](#mechanicalg-6102) | Bolted flange plate moment connection to a column (AISC 360-16) | `cloud` | hosted | — | — |
 | [`mechanical/G-6103`](#mechanicalg-6103) | Welded flange moment connection to a column (AISC 360-16) | `cloud` | hosted | — | — |
@@ -1665,29 +1665,29 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/G-6110`](#mechanicalg-6110) | Haunched moment joint: haunch flange, sharp end and welds (SCI P398) | `cloud` | hosted | — | — |
 | [`mechanical/G-6201`](#mechanicalg-6201) | Bracing gusset interface forces by the uniform force method | `open` | available | 1.0.0 | 7 |
 | [`mechanical/G-6202`](#mechanicalg-6202) | Bracing gusset with a moved work point or shifted beam shear | `cloud` | hosted | — | — |
-| [`mechanical/G-6203`](#mechanicalg-6203) | Gusset plate in compression on the Whitmore section (AISC 360 J4.4) | `open` | available | 1.0.0 | 8 |
+| [`mechanical/G-6203`](#mechanicalg-6203) | Gusset plate in compression on the Whitmore section (AISC 360 J4.4) | `open` | available | 1.1.0 | 8 |
 | [`mechanical/G-6204`](#mechanicalg-6204) | Truss gusset plate slenderness and free edge limits (GB 50017) | `open` | available | 1.0.0 | 10 |
 | [`mechanical/G-6205`](#mechanicalg-6205) | Gusset plate strength: tear-out and effective width (GB 50017) | `open` | available | 1.0.0 | 10 |
 | [`mechanical/G-6206`](#mechanicalg-6206) | Truss gusset plate stability under a compression diagonal (GB 50017) | `open` | available | 1.0.0 | 10 |
-| [`mechanical/G-6207`](#mechanicalg-6207) | Shear lag factor and effective net area (AISC 360 D3, Table D3.1) | `open` | available | 1.0.0 | 15 |
+| [`mechanical/G-6207`](#mechanicalg-6207) | Shear lag factor and effective net area (AISC 360 D3, Table D3.1) | `open` | available | 2.0.0 | 16 |
 | [`mechanical/G-6208`](#mechanicalg-6208) | Gusset plate fold clearance for seismic braces: 2t line and 8t ellipse | `open` | available | 1.0.0 | 6 |
 | [`mechanical/G-6209`](#mechanicalg-6209) | Vertical bracing gusset: complete check (uniform force method, AISC 360) | `cloud` | hosted | — | — |
-| [`mechanical/G-6301`](#mechanicalg-6301) | Compression member and column splices: minimum design forces (AISC 360 J1.4, EN 1993-1-8 6.2.7.1) | `open` | available | 1.0.0 | 9 |
+| [`mechanical/G-6301`](#mechanicalg-6301) | Compression member and column splices: minimum design forces (AISC 360 J1.4, EN 1993-1-8 6.2.7.1) | `open` | available | 1.1.0 | 9 |
 | [`mechanical/G-6302`](#mechanicalg-6302) | Beam splice forces: flange plates and web plates | `open` | available | 1.0.0 | 7 |
 | [`mechanical/G-6303`](#mechanicalg-6303) | Beam splice design forces: full-strength ultimate check and flange/web moment split (JGJ 99) | `open` | available | 1.0.0 | 8 |
-| [`mechanical/G-6304`](#mechanicalg-6304) | Seated beam connection: angle seat and stiffened seat (AISC 360-16) | `open` | available | 1.0.0 | 7 |
+| [`mechanical/G-6304`](#mechanicalg-6304) | Seated beam connection: angle seat and stiffened seat (AISC 360-22) | `open` | available | 1.1.0 | 7 |
 | [`mechanical/G-6306`](#mechanicalg-6306) | Column base shear: base plate friction and anchor bolts (GB 50017, EN 1993-1-8, Hong Kong code) | `open` | available | 1.1.0 | 12 |
-| [`mechanical/G-6307`](#mechanicalg-6307) | Shear lug under a column base plate | `open` | available | 1.0.0 | 6 |
+| [`mechanical/G-6307`](#mechanicalg-6307) | Shear lug under a column base plate | `open` | available | 1.1.0 | 6 |
 | [`mechanical/G-6308`](#mechanicalg-6308) | Rotational stiffness of an exposed column base plate (EN 1993-1-8 6.3.4) | `open` | available | 1.1.0 | 10 |
 | [`mechanical/G-6309`](#mechanicalg-6309) | Embedment depth of an embedded column base (GB 50017) | `open` | available | 1.0.0 | 8 |
 | [`mechanical/G-6310`](#mechanicalg-6310) | Insertion depth of a socket column base (GB 50017) | `open` | available | 1.0.0 | 11 |
 | [`mechanical/G-6311`](#mechanicalg-6311) | Curved, roller and pin bearings: contact strength (GB 50017) | `open` | available | 1.0.0 | 9 |
 | [`mechanical/G-6312`](#mechanicalg-6312) | Roller and rocker bearings: contact resistance (EN 1337-4 and EN 1337-6) | `open` | available | 1.0.0 | 8 |
 | [`mechanical/G-6313`](#mechanicalg-6313) | GB 50017 cast steel joint stress check (12.4.2) | `open` | available | 1.0.0 | 8 |
-| [`mechanical/G-6314`](#mechanicalg-6314) | Bearing strength of finished surfaces, pins, rollers and rockers (AISC 360 J7) | `open` | available | 1.0.0 | 8 |
-| [`mechanical/G-6315`](#mechanicalg-6315) | Connecting plate in-plane flexure: gross yielding and Z_net flexural rupture (AISC 360 J4.5) | `open` | available | 1.0.0 | 6 |
+| [`mechanical/G-6314`](#mechanicalg-6314) | Bearing strength of finished surfaces, pins, rollers and rockers (AISC 360 J7) | `open` | available | 1.1.0 | 8 |
+| [`mechanical/G-6315`](#mechanicalg-6315) | Connecting plate in-plane flexure: gross yielding and Z_net flexural rupture (AISC 360 J4.5) | `open` | available | 2.0.0 | 6 |
 | [`mechanical/G-6316`](#mechanicalg-6316) | Rigid bolted tube flange to GB 50135 | `open` | available | 1.0.0 | 11 |
-| [`mechanical/G-6401`](#mechanicalg-6401) | Plate-to-HSS connections: round HSS wall strength and rectangular HSS effective width (AISC 360 K1, K2) | `open` | available | 1.0.0 | 13 |
+| [`mechanical/G-6401`](#mechanicalg-6401) | Plate-to-HSS connections: round HSS wall strength and rectangular HSS effective width (AISC 360 K1, K2) | `open` | available | 2.0.0 | 15 |
 | [`mechanical/G-6402`](#mechanicalg-6402) | Welded HSS truss connections: T, Y, cross and K, gapped or overlapped (AISC 360 K3) | `cloud` | hosted | — | — |
 | [`mechanical/G-6403`](#mechanicalg-6403) | Welded HSS moment connections: T, Y and cross, bending with axial force (AISC 360 K4) | `cloud` | hosted | — | — |
 | [`mechanical/G-6404`](#mechanicalg-6404) | Circular hollow section joints: branch capacity, X, T, Y and K joints with branch moments (GB 50017) | `open` | available | 1.3.0 | 43 |
@@ -1699,7 +1699,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/G-6502`](#mechanicalg-6502) | Classification of beam-to-column joints by strength: full-strength, partial-strength, nominally pinned (EN 1993-1-8 5.2.3) | `open` | available | 1.0.0 | 8 |
 | [`mechanical/G-6503`](#mechanicalg-6503) | Initial rotational stiffness of a beam-to-column joint by the component method (EN 1993-1-8 6.3) | `cloud` | hosted | — | — |
 | [`mechanical/G-6504`](#mechanicalg-6504) | Rotation capacity of beam-to-column joints for plastic global analysis (EN 1993-1-8 6.4) | `open` | available | 1.0.0 | 11 |
-| [`mechanical/G-6505`](#mechanicalg-6505) | Moment connection classification FR, PR or simple from the secant stiffness (AISC 360 Commentary B3.4) | `open` | available | 1.0.0 | 8 |
+| [`mechanical/G-6505`](#mechanicalg-6505) | Moment connection classification FR, PR or simple from the secant stiffness (AISC 360 Commentary B3.4) | `open` | available | 1.1.0 | 8 |
 | [`mechanical/G-6506`](#mechanicalg-6506) | Beam-line method with a non-linear connection curve | `open` | available | 1.0.0 | 8 |
 | [`mechanical/G-7001`](#mechanicalg-7001) | Rounded corner allowance for cold-formed sections (EN 1993-1-3 5.1) | `open` | available | 1.0.0 | 8 |
 | [`mechanical/G-7002`](#mechanicalg-7002) | Average yield strength of cold-formed sections (EN 1993-1-3 3.2.2) | `open` | available | 1.0.0 | 8 |
@@ -27097,9 +27097,9 @@ Related: `mechanical/B-01`, `mechanical/B-20`, `mechanical/B-02-long`, `mechanic
 
 **Bolt spacing and edge distance limits (AISC 360)**
 
-Tier `open` · version 1.1.0 · verified by test cases, open to community checking
+Tier `open` · version 1.2.0 · verified by test cases, open to community checking
 
-Gives the AISC 360-16 limits for a bolt layout: minimum spacing 2-2/3 d (3 d preferred), minimum edge distance from table J3.4 plus the increment C2 of table J3.5 for oversized and slotted holes, maximum edge distance 12 t up to 6 in, and maximum spacing 24 t up to 12 in for painted or protected members or 14 t up to 7 in for unpainted weathering steel. Inch bolts.
+Gives the AISC 360-22 limits for a bolt layout: minimum spacing 2-2/3 d (3 d preferred), minimum edge distance from table J3.4 plus the increment C2 of table J3.5 for oversized and slotted holes, maximum edge distance 12 t up to 6 in, and maximum spacing 24 t up to 12 in for painted or protected members or 14 t up to 7 in for unpainted weathering steel. Inch bolts.
 
 When to use: Use this to lay out inch bolt holes to AISC 360: least spacing, least edge distance for standard, oversized and slotted holes, and the largest edge distance and spacing.
 
@@ -27135,13 +27135,13 @@ When to use: Use this to lay out inch bolt holes to AISC 360: least spacing, lea
 
 **Limitations**
 
-- Smaller edge distances are allowed where the bearing and tearout checks are met (J3.10), but not less than one bolt diameter without approval; check bearing and tearout with mechanical/B-23.
+- Smaller edge distances are allowed where the bearing and tearout checks are met (J3.11), but not less than one bolt diameter without approval; check bearing and tearout with mechanical/B-23.
 - Inch bolts only; the metric table J3.4M is not included.
-- Compared with reproductions of the tables, not with the specification itself.
+- The clear distance between holes or slots must also be at least d (J3.4). With 2-2/3 d between centres this holds for standard and oversized holes; check it for slots that lie along the bolt line.
 
 **Methods and sources**
 
-- ANSI/AISC 360-16 Specification for Structural Steel Buildings, J3.3 minimum spacing, J3.4 minimum edge distance (table J3.4), J3.5 maximum spacing and edge distance (with table J3.5 edge distance increments) (AISC, 2016). Status: method_cited. Rules restated in our own words and the edge distances entered as data. Tables J3.4 and J3.5 were compared with their reproduction from the AISC Steel Construction Manual, 15th edition, on Engineering Express; J3.3 and J3.5 with the equivalent clauses 510.3.3 and 510.3.5 of the Philippine structural code NSCP 2015 (based on AISC 360). Not compared with the specification itself.
+- ANSI/AISC 360-22 Specification for Structural Steel Buildings, J3.4 minimum spacing, J3.5 minimum edge distance (tables J3.4 and J3.5), J3.6 maximum spacing and edge distance (AISC, 2022). Status: method_cited. Rules restated in our own words and the edge distances entered as data. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.
 
 **Verification**: 4 cases (1 boundary, 2 published, 1 reject), in [`validation/mechanical/B-500.yaml`](validation/mechanical/B-500.yaml).
 
@@ -27149,6 +27149,7 @@ Related: `mechanical/B-23`, `mechanical/B-22`, `mechanical/B-403`, `mechanical/B
 
 **History**
 
+- 2026-12-25 · 1.2.0 · change · Follows sections J3.4 to J3.6 and tables J3.4 and J3.5 of ANSI/AISC 360-22 instead of the 2016 edition. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
 - 2026-12-16 · 1.1.0 · change · New warning limits_incompatible when the maximum spacing or edge distance is smaller than the minimum.
 - 2026-12-15 · 1.0.0 · added · First release. ([#118](https://github.com/CalcBasis/calcbasis/pull/118))
 
@@ -105446,7 +105447,7 @@ Related: `mechanical/G-5004`, `mechanical/G-5005`, `mechanical/G-5101`, `mechani
 
 **Effective width of a slender compression element (AISC 360 E7.1)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 Effective width b_e of one plate element of a compression member by AISC 360 section E7.1, from its width-to-thickness ratio, the limit λ_r of table B4.1a and the member's critical stress F_cr. The imperfection factors c_1 and c_2 follow table E7.1 for the element type. The area lost, (b − b_e)·t, is subtracted from the gross area to get A_e for P_n = F_cr·A_e.
 
@@ -105496,11 +105497,11 @@ When to use: Use this to find how much of one thin plate of a column counts when
 
 - Round HSS use E7.2 instead; see G-2105.
 - F_cr is an input; G-2105 finds it from section E3 and sums the whole section.
-- AISC 360-22 was not read; check the edition your project uses.
+- The 2022 edition writes the member's nominal stress as F_n; F_cr is kept here.
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter E, section E7.1 and table E7.1, with table B4.1a (AISC). Status: method_cited. b_e = b when λ ≤ λ_r·√(F_y/F_cr); otherwise b_e = b·(1 − c_1·√(F_el/F_cr))·√(F_el/F_cr) with F_el = (c_2·λ_r/λ)²·F_y and c_2 = (1 − √(1 − 4c_1))/(2c_1). c_1 = 0.18 for stiffened elements other than walls of rectangular HSS, 0.20 for walls of square and rectangular HSS, 0.22 for all other elements. λ_r from table B4.1a. The member strength is P_n = F_cr·A_e with A_e = A_g − Σ(b − b_e)·t. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 edition was not read.
+- ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter E, section E7.1 and table E7.1, with table B4.1a (AISC). Status: method_cited. b_e = b when λ ≤ λ_r·√(F_y/F_cr); otherwise b_e = b·(1 − c_1·√(F_el/F_cr))·√(F_el/F_cr) with F_el = (c_2·λ_r/λ)²·F_y and c_2 = (1 − √(1 − 4c_1))/(2c_1). c_1 = 0.18 for stiffened elements other than walls of rectangular HSS, 0.20 for walls of square and rectangular HSS, 0.22 for all other elements. λ_r from table B4.1a. The member strength is P_n = F_cr·A_e (E7-1, where the 2022 edition writes F_n) with A_e = A_g − Σ(b − b_e)·t. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.
 
 **Verification**: 8 cases (1 boundary, 4 hand_calculation, 3 reject), in [`validation/mechanical/G-5010.yaml`](validation/mechanical/G-5010.yaml).
 
@@ -105508,6 +105509,7 @@ Related: `mechanical/G-1401`, `mechanical/G-2105`, `mechanical/G-2101`, `mechani
 
 **History**
 
+- 2026-12-25 · 1.1.0 · change · Follows section E7.1 and table E7.1 of ANSI/AISC 360-22 instead of the 2016 edition. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
 - 2026-12-19 · 1.0.0 · added · First release. ([#355](https://github.com/CalcBasis/calcbasis/pull/355))
 
 ## mechanical/G-5011
@@ -106370,7 +106372,7 @@ Related: `mechanical/G-3402`, `mechanical/G-5101`, `mechanical/G-5105`, `mechani
 
 **Flange local bending under a tensile concentrated force (AISC 360 J10.1)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 Strength of an unstiffened flange of a wide-flange or similar built-up section against a tensile concentrated force applied across it, by AISC 360 section J10.1: R_n = 6.25·F_yf·t_f², halved when the force is within 10·t_f of the member end. φ = 0.90 and Ω = 1.67.
 
@@ -106419,7 +106421,7 @@ When to use: Use this where something pulls on the face of a flange, such as the
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter J, section J10.1 (flange local bending) (AISC). Status: method_cited. R_n = 6.25·F_yf·t_f² for a tensile concentrated force on the flange; φ = 0.90, Ω = 1.67. The check need not be made when the loading length across the flange is less than 0.15·b_f. R_n is halved when the force is closer to the member end than 10·t_f. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 edition was not read.
+- ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter J, section J10.1 (flange local bending) (AISC). Status: method_cited. R_n = 6.25·F_yf·t_f² for a tensile concentrated force on the flange; φ = 0.90, Ω = 1.67. The check need not be made when the loading length across the flange is less than 0.15·b_f. R_n is halved when the force is closer to the member end than 10·t_f. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.
 
 **Verification**: 9 cases (2 boundary, 4 hand_calculation, 3 reject), in [`validation/mechanical/G-5201.yaml`](validation/mechanical/G-5201.yaml).
 
@@ -106427,13 +106429,14 @@ Related: `mechanical/G-5202`, `mechanical/G-5203`
 
 **History**
 
+- 2026-12-25 · 1.1.0 · change · Follows section J10.1 of ANSI/AISC 360-22 instead of the 2016 edition. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
 - 2026-12-19 · 1.0.0 · added · First release. ([#351](https://github.com/CalcBasis/calcbasis/pull/351))
 
 ## mechanical/G-5202
 
 **Web local yielding under a concentrated force (AISC 360 J10.2)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 2.0.0 · verified by test cases, open to community checking
 
 Strength of an unstiffened web against yielding under a concentrated force applied through the flange, by AISC 360 section J10.2: R_n = F_yw·t_w·(5k + l_b) away from the member end and F_yw·t_w·(2.5k + l_b) within one member depth of it. φ = 1.00 and Ω = 1.50.
 
@@ -106450,7 +106453,6 @@ When to use: Use this where a concentrated force enters a beam or column through
 | `end_distance` | mm | yes | ≥ 0 | Distance from the member end to the concentrated force. |
 | `depth` | mm | yes | > 0 | Full nominal depth of the member. |
 | `design_basis` | — | yes | one of: `LRFD`, `ASD` | LRFD: φ·R_n, to compare with factored loads. ASD: R_n/Ω, to compare with service loads. No default: it must match the loads. |
-| `end_reaction` | — | no | one of: `no`, `yes` | yes when the force is the end reaction of a beam: the bearing length is then not taken less than k. |
 | `required_strength` | kN | no | > 0 | Concentrated force to resist, on the same basis (LRFD or ASD). Optional. |
 
 **Outputs**
@@ -106461,7 +106463,6 @@ When to use: Use this where a concentrated force enters a beam or column through
 | `nominal_strength` | kN | Nominal strength. |
 | `utilization` | — | R_r/R_c, when the required strength is given. |
 | `yield_length` | mm | Length of web taken to yield, 5k + l_b or 2.5k + l_b. |
-| `effective_bearing_length` | mm | Bearing length used. |
 
 **Formulas**
 
@@ -106480,21 +106481,22 @@ When to use: Use this where a concentrated force enters a beam or column through
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter J, section J10.2 (web local yielding) (AISC). Status: method_cited. R_n = F_yw·t_w·(5k + l_b) when the force is farther from the member end than the member depth d, and R_n = F_yw·t_w·(2.5k + l_b) when it is at d or closer; φ = 1.00, Ω = 1.50. k is the distance from the outer face of the flange to the web toe of the fillet; l_b is not taken less than k for end beam reactions. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 edition was not read.
+- ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter J, section J10.2 (web local yielding) (AISC). Status: method_cited. R_n = F_yw·t_w·(5k + l_b) when the force is farther from the member end than the member depth d, and R_n = F_yw·t_w·(2.5k + l_b) when it is at d or closer; φ = 1.00, Ω = 1.50. k is the distance from the outer face of the flange to the web toe of the fillet. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.
 
-**Verification**: 8 cases (1 boundary, 4 hand_calculation, 3 reject), in [`validation/mechanical/G-5202.yaml`](validation/mechanical/G-5202.yaml).
+**Verification**: 7 cases (1 boundary, 4 hand_calculation, 2 reject), in [`validation/mechanical/G-5202.yaml`](validation/mechanical/G-5202.yaml).
 
 Related: `mechanical/G-5201`, `mechanical/G-5203`, `mechanical/G-5208`
 
 **History**
 
+- 2026-12-25 · 2.0.0 · change · Follows section J10.2 of ANSI/AISC 360-22. That edition no longer says that the bearing length of a beam end reaction is at least k, so the input end_reaction is gone. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
 - 2026-12-19 · 1.0.0 · added · First release. ([#351](https://github.com/CalcBasis/calcbasis/pull/351))
 
 ## mechanical/G-5203
 
 **Web local crippling under a compressive concentrated force (AISC 360 J10.3)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 Strength of an unstiffened web against local crippling under a compressive concentrated force, by AISC 360 section J10.3. The strength depends on the web and flange thicknesses, the bearing length relative to the member depth, and whether the force is within half the depth of the member end. φ = 0.75 and Ω = 2.00.
 
@@ -106512,7 +106514,7 @@ When to use: Use this together with the web yielding check where a compressive c
 | `end_distance` | mm | yes | ≥ 0 | Distance from the member end to the concentrated force. |
 | `design_basis` | — | yes | one of: `LRFD`, `ASD` | LRFD: φ·R_n, to compare with factored loads. ASD: R_n/Ω, to compare with service loads. No default: it must match the loads. |
 | `elastic_modulus` | MPa | no | > 0; default 199948 | Modulus of elasticity of steel. |
-| `chord_stress_factor` | — | no | > 0, ≤ 1; default 1 | Q_f: 1.0 for wide-flange sections. For HSS it comes from AISC 360 Table K3.2, which is not built in. |
+| `chord_stress_factor` | — | no | > 0, ≤ 1; default 1 | Q_f: 1.0 for wide-flange sections, channels, box sections and HSS with the loaded face in tension. For other HSS it comes from AISC 360 section K1.3, which is not built in. |
 | `required_strength` | kN | no | > 0 | Concentrated force to resist, on the same basis (LRFD or ASD). Optional. |
 
 **Outputs**
@@ -106541,12 +106543,12 @@ When to use: Use this together with the web yielding check where a compressive c
 **Limitations**
 
 - Web local yielding (G-5202) must be checked for the same force, and web sidesway buckling (G-5204) or web compression buckling (G-5205) where they apply.
-- Q_f for HSS (Table K3.2) is an input and is not calculated.
+- Q_f for HSS in compression (section K1.3) is an input and is not calculated.
 - The design of stiffeners or doubler plates is not covered.
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter J, section J10.3 (web local crippling) (AISC). Status: method_cited. Force at d/2 or more from the member end: R_n = 0.80·t_w²·[1 + 3(l_b/d)(t_w/t_f)^1.5]·√(E·F_yw·t_f/t_w)·Q_f. Closer than d/2: the factor is 0.40, and for l_b/d > 0.2 the bracket becomes [1 + (4l_b/d − 0.2)(t_w/t_f)^1.5]. φ = 0.75, Ω = 2.00. Q_f = 1.0 for wide-flange sections. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 edition was not read.
+- ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter J, section J10.3 (web local crippling) (AISC). Status: method_cited. Force at d/2 or more from the member end: R_n = 0.80·t_w²·[1 + 3(l_b/d)(t_w/t_f)^1.5]·√(E·F_yw·t_f/t_w)·Q_f. Closer than d/2: the factor is 0.40, and for l_b/d > 0.2 the bracket becomes [1 + (4l_b/d − 0.2)(t_w/t_f)^1.5]. φ = 0.75, Ω = 2.00. Q_f = 1.0 for wide-flange sections, channels, box sections and HSS with the connecting surface in tension. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.
 
 **Verification**: 9 cases (2 boundary, 4 hand_calculation, 3 reject), in [`validation/mechanical/G-5203.yaml`](validation/mechanical/G-5203.yaml).
 
@@ -106554,13 +106556,14 @@ Related: `mechanical/G-5202`, `mechanical/G-5204`, `mechanical/G-5206`
 
 **History**
 
+- 2026-12-25 · 1.1.0 · change · Follows section J10.3 of ANSI/AISC 360-22 instead of the 2016 edition. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
 - 2026-12-19 · 1.0.0 · added · First release. ([#351](https://github.com/CalcBasis/calcbasis/pull/351))
 
 ## mechanical/G-5204
 
 **Web sidesway buckling under a compressive concentrated force (AISC 360 J10.4)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 Strength of a web against sidesway buckling by AISC 360 section J10.4, for a compressive concentrated force where the loaded compression flange and the tension flange are not held against moving sideways relative to each other at the force. The result depends on (h/t_w)/(L_b/b_f) and on whether the compression flange is restrained against rotation; above 2.3 (restrained) or 1.7 (not restrained) the limit state does not apply. φ = 0.85 and Ω = 1.76.
 
@@ -106611,7 +106614,7 @@ When to use: Use this for a beam that carries a concentrated load on its compres
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter J, section J10.4 (web sidesway buckling) (AISC). Status: method_cited. With ρ = (h/t_w)/(L_b/b_f). Compression flange restrained against rotation and ρ ≤ 2.3: R_n = C_r·t_w³·t_f/h²·(1 + 0.4ρ³). Not restrained and ρ ≤ 1.7: R_n = C_r·t_w³·t_f/h²·(0.4ρ³). Above those values of ρ the limit state does not apply. C_r = 6.6×10⁶ MPa (960,000 ksi) when the required moment at the force is below the yield moment (M_u < M_y, or 1.5·M_a < M_y), and 3.3×10⁶ MPa (480,000 ksi) otherwise. φ = 0.85, Ω = 1.76. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 edition was not read.
+- ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter J, section J10.4 (web sidesway buckling) (AISC). Status: method_cited. With ρ = (h/t_w)/(L_b/b_f). Compression flange restrained against rotation and ρ ≤ 2.3: R_n = C_r·t_w³·t_f/h²·(1 + 0.4ρ³). Not restrained and ρ ≤ 1.7: R_n = C_r·t_w³·t_f/h²·(0.4ρ³). Above those values of ρ the limit state does not apply. C_r = 6.6×10⁶ MPa (960,000 ksi) when the required moment at the force is below the yield moment (M_u < M_y, or 1.5·M_a < M_y), and 3.3×10⁶ MPa (480,000 ksi) otherwise. φ = 0.85, Ω = 1.76. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.
 
 **Verification**: 9 cases (1 boundary, 5 hand_calculation, 3 reject), in [`validation/mechanical/G-5204.yaml`](validation/mechanical/G-5204.yaml).
 
@@ -106619,13 +106622,14 @@ Related: `mechanical/G-5202`, `mechanical/G-5203`, `mechanical/G-5205`
 
 **History**
 
+- 2026-12-25 · 1.1.0 · change · Follows section J10.4 of ANSI/AISC 360-22 instead of the 2016 edition. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
 - 2026-12-19 · 1.0.0 · added · First release. ([#351](https://github.com/CalcBasis/calcbasis/pull/351))
 
 ## mechanical/G-5205
 
 **Web compression buckling under opposed concentrated forces (AISC 360 J10.5)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 Strength of an unstiffened web squeezed between a pair of compressive concentrated forces applied at both flanges at the same location, by AISC 360 section J10.5: R_n = 24·t_w³·√(E·F_yw)/h·Q_f, halved within d/2 of the member end. φ = 0.90 and Ω = 1.67.
 
@@ -106642,7 +106646,7 @@ When to use: Use this where a web is squeezed from both sides at the same place,
 | `depth` | mm | yes | > 0 | Full nominal depth of the member. |
 | `design_basis` | — | yes | one of: `LRFD`, `ASD` | LRFD: φ·R_n, to compare with factored loads. ASD: R_n/Ω, to compare with service loads. No default: it must match the loads. |
 | `elastic_modulus` | MPa | no | > 0; default 199948 | Modulus of elasticity of steel. |
-| `chord_stress_factor` | — | no | > 0, ≤ 1; default 1 | Q_f: 1.0 for wide-flange sections. For HSS it comes from AISC 360 Table K3.2, which is not built in. |
+| `chord_stress_factor` | — | no | > 0, ≤ 1; default 1 | Q_f: 1.0 for wide-flange sections, channels, box sections and HSS with the loaded face in tension. For other HSS it comes from AISC 360 section K1.3, which is not built in. |
 | `required_strength` | kN | no | > 0 | Concentrated force to resist, on the same basis (LRFD or ASD). Optional. |
 
 **Outputs**
@@ -106668,12 +106672,12 @@ When to use: Use this where a web is squeezed from both sides at the same place,
 **Limitations**
 
 - Web local yielding (G-5202) and web local crippling (G-5203) must be checked as well.
-- Q_f for HSS (Table K3.2) is an input and is not calculated.
+- Q_f for HSS in compression (section K1.3) is an input and is not calculated.
 - The design of stiffeners or doubler plates is not covered.
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter J, section J10.5 (web compression buckling) (AISC). Status: method_cited. R_n = 24·t_w³·√(E·F_yw)/h·Q_f for a pair of compressive concentrated forces applied at both flanges at the same location; φ = 0.90, Ω = 1.67. R_n is halved when the pair is closer to the member end than d/2. Q_f = 1.0 for wide-flange sections. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 edition was not read.
+- ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter J, section J10.5 (web compression buckling) (AISC). Status: method_cited. R_n = 24·t_w³·√(E·F_yw)/h·Q_f for a pair of compressive concentrated forces applied at both flanges at the same location; φ = 0.90, Ω = 1.67. R_n is halved when the pair is closer to the member end than d/2. Q_f = 1.0 for wide-flange sections, channels, box sections and HSS with the connecting surface in tension. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.
 
 **Verification**: 8 cases (1 boundary, 4 hand_calculation, 3 reject), in [`validation/mechanical/G-5205.yaml`](validation/mechanical/G-5205.yaml).
 
@@ -106681,6 +106685,7 @@ Related: `mechanical/G-5202`, `mechanical/G-5203`, `mechanical/G-5204`
 
 **History**
 
+- 2026-12-25 · 1.1.0 · change · Follows section J10.5 of ANSI/AISC 360-22 instead of the 2016 edition. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
 - 2026-12-19 · 1.0.0 · added · First release. ([#351](https://github.com/CalcBasis/calcbasis/pull/351))
 
 ## mechanical/G-5206
@@ -106882,7 +106887,7 @@ Related: `mechanical/G-3203`, `mechanical/G-3202`, `mechanical/G-5206`
 
 **Beam web at an end support without stiffeners: yielding and crippling (AISC 360 J10.2, J10.3)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 2.0.0 · verified by test cases, open to community checking
 
 Checks the web of a beam that sits on a support or bearing plate at its end, without bearing stiffeners, by AISC 360 J10.2 (web local yielding, 2.5k + l_b) and J10.3 (web local crippling with the 0.40 factor for a force within d/2 of the end). Returns the governing available reaction and, for a given reaction, the shortest bearing length that works.
 
@@ -106920,7 +106925,7 @@ When to use: Use this when a beam sits on a wall, a bracket or a bearing plate a
 
 **Formulas**
 
-- `R_n,y = F_yw·t_w·(2.5k + l_b),   l_b ≥ k;   φ = 1.00, Ω = 1.50`
+- `R_n,y = F_yw·t_w·(2.5k + l_b);   φ = 1.00, Ω = 1.50`
 - `l_b/d ≤ 0.2: R_n,c = 0.40·t_w²·[1 + 3(l_b/d)(t_w/t_f)^1.5]·√(E·F_yw·t_f/t_w)`
 - `l_b/d > 0.2: R_n,c = 0.40·t_w²·[1 + (4l_b/d − 0.2)(t_w/t_f)^1.5]·√(E·F_yw·t_f/t_w)`
 - `R_c = min(φ_y·R_n,y, φ_c·R_n,c);   φ_c = 0.75, Ω_c = 2.00`
@@ -106934,11 +106939,11 @@ When to use: Use this when a beam sits on a wall, a bracket or a bearing plate a
 
 - Bearing on the support material, the bearing plate itself and web sidesway buckling (G-5204) are not checked; bearing stiffeners are not designed.
 - The EN 1993-1-5 check of the same detail is G-5206 (load type c).
-- This follows the 2016 edition; AISC 360-22 was not read, so check the edition your project uses.
+- A bearing shorter than k is accepted, as the 2022 edition sets no minimum; the 2016 edition took l_b not less than k for end reactions.
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter J, sections J10.2 (web local yielding) and J10.3 (web local crippling) (AISC). Status: method_cited. Beam end reaction, force within d of the member end: R_n = F_yw·t_w·(2.5k + l_b), with l_b not less than k for end beam reactions; φ = 1.00, Ω = 1.50. Force within d/2 of the end: R_n = 0.40·t_w²·[1 + 3(l_b/d)(t_w/t_f)^1.5]·√(E·F_yw·t_f/t_w)·Q_f for l_b/d ≤ 0.2, and the bracket [1 + (4l_b/d − 0.2)(t_w/t_f)^1.5] for l_b/d > 0.2; φ = 0.75, Ω = 2.00; Q_f = 1.0 for wide-flange sections. Where the required strength exceeds the available strength, stiffeners or a doubler are required. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 edition was not read.
+- ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter J, sections J10.2 (web local yielding) and J10.3 (web local crippling) (AISC). Status: method_cited. Beam end reaction, force within d of the member end: R_n = F_yw·t_w·(2.5k + l_b); φ = 1.00, Ω = 1.50. Force within d/2 of the end: R_n = 0.40·t_w²·[1 + 3(l_b/d)(t_w/t_f)^1.5]·√(E·F_yw·t_f/t_w)·Q_f for l_b/d ≤ 0.2, and the bracket [1 + (4l_b/d − 0.2)(t_w/t_f)^1.5] for l_b/d > 0.2; φ = 0.75, Ω = 2.00; Q_f = 1.0 for wide-flange sections, channels and box sections. Where the required strength exceeds the available strength, stiffeners or a doubler are required. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.
 
 **Verification**: 10 cases (2 boundary, 5 hand_calculation, 3 reject), in [`validation/mechanical/G-5209.yaml`](validation/mechanical/G-5209.yaml).
 
@@ -106946,13 +106951,14 @@ Related: `mechanical/G-5202`, `mechanical/G-5203`, `mechanical/G-5206`, `mechani
 
 **History**
 
+- 2026-12-25 · 2.0.0 · change · Follows sections J10.2 and J10.3 of ANSI/AISC 360-22. That edition no longer says that the bearing length of an end reaction is at least k. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
 - 2026-12-19 · 1.0.0 · added · First release. ([#361](https://github.com/CalcBasis/calcbasis/pull/361))
 
 ## mechanical/G-5210
 
 **Bearing plate under a beam end on concrete (AISC 360 J8)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 Sizes a steel bearing plate under the end of a beam resting on a concrete wall or pier: the concrete bearing strength by AISC 360 section J8 (0.85·f'c·A_1, raised by √(A_2/A_1) up to twice when the support is larger than the plate; φ_c = 0.65, Ω_c = 2.31) and the plate thickness from the cantilever of length B/2 − k under the bearing pressure, using the plastic moment of a rectangular bar (F11). The beam web checks at the support are in G-5209.
 
@@ -107004,7 +107010,7 @@ When to use: Use this to size a steel bearing plate under a beam end on a concre
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, section J8 (column bases and bearing on concrete) and section F11 (rectangular bars) (AISC). Status: method_cited. Concrete crushing, in the absence of code regulations: P_p = 0.85·f'c·A_1 on the full area, P_p = 0.85·f'c·A_1·√(A_2/A_1) ≤ 1.7·f'c·A_1 on less than the full area; φ_c = 0.65, Ω_c = 2.31. A rectangular bar bent about its minor axis reaches M_n = M_p = F_y·Z ≤ 1.6·F_y·S; φ_b = 0.90, Ω_b = 1.67. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-20; the 2022 edition was not read.
+- ANSI/AISC 360-22, Specification for Structural Steel Buildings, section J8 (column bases and bearing on concrete) and section F11 (rectangular bars) (AISC). Status: method_cited. Concrete crushing, in the absence of code regulations: P_p = 0.85·f'c·A_1 on the full area, P_p = 0.85·f'c·A_1·√(A_2/A_1) ≤ 1.7·f'c·A_1 on less than the full area; φ_c = 0.65, Ω_c = 2.31. A rectangular bar bent about its minor axis reaches M_n = M_p = F_y·Z ≤ 1.6·F_y·S; φ_b = 0.90, Ω_b = 1.67. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.
 - Bearing plate thickness from a cantilever strip under uniform bearing pressure. Status: own_derivation. The plate is taken as two cantilevers of length n = B/2 − k on either side of the beam web, loaded by the uniform pressure f_p = R/(B·N). Per unit width M = f_p·n²/2 and M_p = F_y·t²/4 (Z/S = 1.5 ≤ 1.6, so F11-1 gives M_p), hence t = n·√(2·f_p/(φ_b·F_y)) for LRFD and n·√(2·f_p·Ω_b/F_y) for ASD. Derived for this calculation; the cantilever length uses the beam's k distance as the edge of the stiff zone.
 
 **Verification**: 8 cases (1 boundary, 5 hand_calculation, 2 reject), in [`validation/mechanical/G-5210.yaml`](validation/mechanical/G-5210.yaml).
@@ -107013,6 +107019,7 @@ Related: `mechanical/G-5209`, `mechanical/G-6314`
 
 **History**
 
+- 2026-12-25 · 1.1.0 · change · Follows sections J8 and F11 of ANSI/AISC 360-22 instead of the 2016 edition. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
 - 2026-12-19 · 1.0.0 · added · First release. ([#377](https://github.com/CalcBasis/calcbasis/pull/377))
 
 ## mechanical/G-5211
@@ -107085,7 +107092,7 @@ Related: `mechanical/G-6003`, `mechanical/G-6002`, `mechanical/G-5206`, `mechani
 
 **Bearing stiffener pair at a support or concentrated load (AISC 360 J10.8, J7)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 Strength of a pair of full-depth bearing stiffeners by AISC 360: as a column of the two stiffeners plus a web strip (25·t_w interior, 12·t_w at the member end) with effective length 0.75h (J10.8, J4.4), and in bearing of the fitted ends after the corner clips, R_n = 1.8·F_y·A_pb (J7). The smaller governs.
 
@@ -107141,7 +107148,7 @@ When to use: Use this to size the pair of plates welded to a girder web over a s
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter J, sections J10.8, J4.4 and J7 (AISC). Status: method_cited. Full-depth bearing stiffeners are designed as columns with an effective length of 0.75h and a cross section of the two stiffeners and a web strip 25·t_w wide at interior stiffeners or 12·t_w at member ends. J4.4: for L_c/r ≤ 25, P_n = F_y·A_g with φ = 0.90, Ω = 1.67; above 25 chapter E applies (here section E3 flexural buckling, as in G-2101). (b) the stiffener thickness is not less than the width divided by 16. J7: fitted ends bear with R_n = 1.8·F_y·A_pb, φ = 0.75, Ω = 2.00. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 edition was not read.
+- ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter J, sections J10.8, J4.4 and J7 (AISC). Status: method_cited. Full-depth bearing stiffeners are designed as columns with an effective length of 0.75h and a cross section of the two stiffeners and a web strip 25·t_w wide at interior stiffeners or 12·t_w at member ends. J4.4: for L_c/r ≤ 25, P_n = F_y·A_g with φ = 0.90, Ω = 1.67; above 25 chapter E applies (here section E3 flexural buckling, as in G-2101). (b) the stiffener thickness is not less than the width divided by 16. J7: fitted ends bear with R_n = 1.8·F_y·A_pb, φ = 0.75, Ω = 2.00. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.
 - Area and moment of inertia of the cruciform stiffener section (CalcBasis). Status: public_domain. A = 2·b_s·t_s + L_w·t_w and I = t_s·(2b_s + t_w)³/12 + (L_w − t_s)·t_w³/12 about the web plane, with L_w the web strip length: elementary section properties, derived here.
 
 **Verification**: 8 cases (1 boundary, 4 hand_calculation, 3 reject), in [`validation/mechanical/G-5301.yaml`](validation/mechanical/G-5301.yaml).
@@ -107150,6 +107157,7 @@ Related: `mechanical/G-5202`, `mechanical/G-5203`, `mechanical/G-5304`, `mechani
 
 **History**
 
+- 2026-12-25 · 1.1.0 · change · Follows sections J10.8, J4.4 and J7 of ANSI/AISC 360-22 instead of the 2016 edition. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
 - 2026-12-19 · 1.0.0 · added · First release. ([#352](https://github.com/CalcBasis/calcbasis/pull/352))
 
 ## mechanical/G-5302
@@ -108177,7 +108185,7 @@ Related: `mechanical/G-5101`, `mechanical/G-5005`
 
 **Column web panel-zone shear (AISC 360 J10.6)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 Shear strength of the column web panel zone at a moment connection by AISC 360 section J10.6, with the reduction for high axial force, in the two forms: panel-zone deformation not considered in the frame analysis (J10-9, J10-10), or considered (J10-11, J10-12, with the column flange contribution). φ = 0.90 and Ω = 1.67.
 
@@ -108231,7 +108239,7 @@ When to use: Use this at a beam-to-column moment connection to check the part of
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter J, section J10.6 (web panel-zone shear) (AISC). Status: method_cited. φ = 0.90, Ω = 1.67. Panel-zone deformation not accounted for in the analysis: R_n = 0.60·F_y·d_c·t_w for αP_r ≤ 0.4P_y, and 0.60·F_y·d_c·t_w·(1.4 − αP_r/P_y) above. Accounted for: R_n = 0.60·F_y·d_c·t_w·(1 + 3b_cf·t_cf²/(d_b·d_c·t_w)) for αP_r ≤ 0.75P_y, times (1.9 − 1.2αP_r/P_y) above. P_y = F_y·A_g; α = 1.0 (LRFD), 1.6 (ASD). Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 edition was not read.
+- ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter J, section J10.6 (web panel-zone shear) (AISC). Status: method_cited. φ = 0.90, Ω = 1.67. Panel-zone deformation not accounted for in the analysis: R_n = 0.60·F_y·d_c·t_w for αP_r ≤ 0.4P_y, and 0.60·F_y·d_c·t_w·(1.4 − αP_r/P_y) above. Accounted for: R_n = 0.60·F_y·d_c·t_w·(1 + 3b_cf·t_cf²/(d_b·d_c·t_w)) for αP_r ≤ 0.75P_y, times (1.9 − 1.2αP_r/P_y) above. P_y = F_y·A_g; α = 1.0 (LRFD), 1.6 (ASD). Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.
 
 **Verification**: 9 cases (1 boundary, 5 hand_calculation, 3 reject), in [`validation/mechanical/G-6001.yaml`](validation/mechanical/G-6001.yaml).
 
@@ -108239,6 +108247,7 @@ Related: `mechanical/G-5202`, `mechanical/G-5205`
 
 **History**
 
+- 2026-12-25 · 1.1.0 · change · Follows section J10.6 of ANSI/AISC 360-22 instead of the 2016 edition. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
 - 2026-12-19 · 1.0.0 · added · First release. ([#352](https://github.com/CalcBasis/calcbasis/pull/352))
 
 ## mechanical/G-6002
@@ -108545,7 +108554,7 @@ Related: `mechanical/G-6004`, `mechanical/G-5208`, `mechanical/G-6506`
 
 **Column transverse stiffeners at concentrated forces (AISC 360 J10.8)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 Checks a pair of transverse stiffeners (continuity plates) on a column web opposite a beam flange force, by AISC 360 section J10.8: the strength of the pair by J4.1 for tension or J4.4 for compression, and the J10.8 limits on width, thickness and length. The stiffener force usually comes from G-6009.
 
@@ -108593,7 +108602,7 @@ When to use: Use this after G-6009 says a column needs stiffeners at a moment co
 - `φ = 0.90, Ω = 1.67`
 - `b_s + t_w/2 ≥ b_p/3`
 - `t_s ≥ t_p/2 and t_s ≥ b_s/16`
-- `length ≥ d/2 (full depth where J10.3, J10.5 or J10.7 require it)`
+- `length ≥ d/2 (3d/4 of the web where J10.3 governs, full depth where J10.5 or J10.7 require it)`
 
 **Assumptions**
 
@@ -108605,11 +108614,11 @@ When to use: Use this after G-6009 says a column needs stiffeners at a moment co
 - Welds of the stiffeners to the flange and web are not designed here.
 - Full-depth bearing stiffeners of beams and girders (J10.8 with a web strip) are in G-5301.
 - Diagonal stiffeners and doubler plates (J10.9) are not covered.
-- AISC 360-22 was not read; check the edition your project uses.
+- The length rule of J10.3 (at least three-quarters of the web depth) is not checked; choose the length yourself where web crippling governs.
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter J, sections J10.8, J4.1 and J4.4 (AISC). Status: method_cited. Stiffeners for tensile forces by J4.1: R_n = F_y·A_g, φ = 0.90, Ω = 1.67. Stiffeners for compressive forces by J4.4: P_n = F_y·A_g when L_c/r ≤ 25 (φ = 0.90, Ω = 1.67), otherwise chapter E. Size limits: width of each stiffener plus half the column web thickness not less than one-third of the width of the flange or plate delivering the force; thickness not less than half that flange or plate thickness, nor less than the width divided by 16; stiffeners extend at least half the member depth except where J10.3, J10.5 or J10.7 require full depth. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 edition was not read.
+- ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter J, sections J10.8, J4.1 and J4.4 (AISC). Status: method_cited. Stiffeners for tensile forces by J4.1: R_n = F_y·A_g, φ = 0.90, Ω = 1.67. Stiffeners for compressive forces by J4.4: P_n = F_y·A_g when L_c/r ≤ 25 (φ = 0.90, Ω = 1.67), otherwise chapter E. Size limits: width of each stiffener plus half the column web thickness not less than one-third of the width of the flange or plate delivering the force; thickness not less than half that flange or plate thickness, nor less than the width divided by 16; stiffeners extend at least half the member depth except where J10.3 asks for three-quarters of the web depth and J10.5 or J10.7 for the full depth. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.
 - Section properties of the stiffener pair: area 2·b_s·t_s, moment of inertia about the web plane t_s·((2b_s + t_w)³ − t_w³)/12 (own arithmetic) (CalcBasis). Status: public_domain. Plate arithmetic; the web between the stiffeners is not counted.
 
 **Verification**: 9 cases (1 boundary, 5 hand_calculation, 3 reject), in [`validation/mechanical/G-6006.yaml`](validation/mechanical/G-6006.yaml).
@@ -108618,13 +108627,14 @@ Related: `mechanical/G-6009`, `mechanical/G-5301`, `mechanical/G-6001`
 
 **History**
 
+- 2026-12-25 · 1.1.0 · change · Follows sections J10.8, J4.1 and J4.4 of ANSI/AISC 360-22 instead of the 2016 edition. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
 - 2026-12-19 · 1.0.0 · added · First release. ([#356](https://github.com/CalcBasis/calcbasis/pull/356))
 
 ## mechanical/G-6007
 
 **Column web doubler plate for panel-zone shear (AISC 360 J10.6, J10.9)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 Thickness of the doubler plate(s) needed when the column web panel zone of a moment connection is too weak in shear by AISC 360 section J10.6, and the check of a chosen doubler: added strength, available panel-zone strength, the share of the shear the doubler takes and the shear flow its edge welds must develop (J10.9), and the web-slenderness limit of G2.1 for C_v1 = 1. φ = 0.90, Ω = 1.67.
 
@@ -108688,8 +108698,8 @@ When to use: Use this to size a doubler plate for a column web panel zone that i
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter J, section J10.6 (web panel-zone shear) (AISC). Status: method_cited. φ = 0.90, Ω = 1.67. Panel-zone deformation not accounted for in the analysis: R_n = 0.60·F_y·d_c·t_w for αP_r ≤ 0.4P_y, and 0.60·F_y·d_c·t_w·(1.4 − αP_r/P_y) above. Accounted for: R_n = 0.60·F_y·d_c·t_w·(1 + 3b_cf·t_cf²/(d_b·d_c·t_w)) for αP_r ≤ 0.75P_y, times (1.9 − 1.2αP_r/P_y) above. P_y = F_y·A_g; α = 1.0 (LRFD), 1.6 (ASD). Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 edition was not read.
-- ANSI/AISC 360, Specification for Structural Steel Buildings, sections J10.9 and G2.1 (AISC). Status: method_cited. J10.9: doubler plates required for shear strength are designed to chapter G; their thickness and extent provide the additional material needed, and they are welded to develop the proportion of the total force they carry. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-20.
+- ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter J, section J10.6 (web panel-zone shear) (AISC). Status: method_cited. φ = 0.90, Ω = 1.67. Panel-zone deformation not accounted for in the analysis: R_n = 0.60·F_y·d_c·t_w for αP_r ≤ 0.4P_y, and 0.60·F_y·d_c·t_w·(1.4 − αP_r/P_y) above. Accounted for: R_n = 0.60·F_y·d_c·t_w·(1 + 3b_cf·t_cf²/(d_b·d_c·t_w)) for αP_r ≤ 0.75P_y, times (1.9 − 1.2αP_r/P_y) above. P_y = F_y·A_g; α = 1.0 (LRFD), 1.6 (ASD). Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.
+- ANSI/AISC 360-22, Specification for Structural Steel Buildings, sections J10.9 and G2.1 (AISC). Status: method_cited. J10.9: doubler plates required for shear strength are designed to chapter G; their thickness and extent provide the additional material needed, and they are welded to develop the proportion of the total force they carry. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.
 - Doubler thickness and edge shear flow from the J10.6 strength deficit (CalcBasis). Status: own_derivation. Each doubler is taken to add 0.60·F_y,dp·d_c·t_dp to R_n, the same yield term as J10-9, without the axial-force factor and without the column flange term of J10-11, since the plate does not carry the column axial force and the flanges are already counted for the column. Required added strength ΔR_n = R_r/φ − R_n,col (LRFD) or Ω·R_r − R_n,col (ASD); total doubler thickness ΔR_n/(0.60·F_y,dp·d_c), split equally between the plates. The share of R_r carried by the doublers is R_n,dp/(R_n,col + R_n,dp); its shear flow along each vertical edge of one plate is that share divided by the number of plates and by d_c. Not taken from AISC Design Guide 13, which was not read.
 
 **Verification**: 9 cases (1 boundary, 7 hand_calculation, 1 reject), in [`validation/mechanical/G-6007.yaml`](validation/mechanical/G-6007.yaml).
@@ -108698,6 +108708,7 @@ Related: `mechanical/G-6001`, `mechanical/G-6006`, `mechanical/G-6009`
 
 **History**
 
+- 2026-12-25 · 1.1.0 · change · Follows sections J10.6, J10.9 and G2.1 of ANSI/AISC 360-22 instead of the 2016 edition. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
 - 2026-12-20 · 1.0.0 · added · First release. ([#382](https://github.com/CalcBasis/calcbasis/pull/382))
 
 ## mechanical/G-6008
@@ -108788,7 +108799,7 @@ Related: `mechanical/G-6004`, `mechanical/G-8502`, `mechanical/G-8510`
 
 **Column stiffener check at beam flange forces (AISC 360 J10)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 Checks a wide-flange column where a beam flange (or moment plate) delivers a concentrated force, by AISC 360 section J10: flange local bending and web local yielding for a tensile force, web local yielding, web local crippling and, for forces on both flanges, web compression buckling for a compressive force. Reports the governing strength and the force that stiffeners must carry.
 
@@ -108851,11 +108862,11 @@ When to use: Use this at a beam-to-column moment connection to see whether the c
 - Web sidesway buckling (J10.4) concerns beams, not columns at moment connections; see G-5204.
 - Panel-zone shear (J10.6) is a separate check; see G-6001.
 - Stiffener sizing is in G-6006.
-- AISC 360-22 was not read; check the edition your project uses.
+- HSS and other sections than wide-flange columns are not covered.
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter J, sections J10.1, J10.2, J10.3, J10.5 and J10.7 (AISC). Status: method_cited. Tensile force: flange local bending R_n = 6.25·F_yf·t_f² (halved within 10t_f of the member end; φ = 0.90, Ω = 1.67) and web local yielding. Compressive force: web local yielding R_n = F_yw·t_w·(5k + l_b), or (2.5k + l_b) within d of the end (φ = 1.00, Ω = 1.50); web local crippling R_n = 0.80·t_w²·[1 + 3(l_b/d)(t_w/t_f)^1.5]·√(E·F_yw·t_f/t_w) at d/2 or more from the end, 0.40·t_w²·[...] closer, with (4l_b/d − 0.2) when l_b/d > 0.2 (φ = 0.75, Ω = 2.00); web compression buckling for a pair of forces R_n = 24·t_w³·√(E·F_yw)/h, halved within d/2 of the end (φ = 0.90, Ω = 1.67). Where the required strength exceeds the available strength, stiffeners or doublers are provided for the difference (J10.7, J10.8). Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 edition was not read.
+- ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter J, sections J10.1, J10.2, J10.3, J10.5 and J10.7 (AISC). Status: method_cited. Tensile force: flange local bending R_n = 6.25·F_yf·t_f² (halved within 10t_f of the member end; φ = 0.90, Ω = 1.67) and web local yielding. Compressive force: web local yielding R_n = F_yw·t_w·(5k + l_b), or (2.5k + l_b) within d of the end (φ = 1.00, Ω = 1.50); web local crippling R_n = 0.80·t_w²·[1 + 3(l_b/d)(t_w/t_f)^1.5]·√(E·F_yw·t_f/t_w) at d/2 or more from the end, 0.40·t_w²·[...] closer, with (4l_b/d − 0.2) when l_b/d > 0.2 (φ = 0.75, Ω = 2.00); web compression buckling for a pair of forces R_n = 24·t_w³·√(E·F_yw)/h, halved within d/2 of the end (φ = 0.90, Ω = 1.67). Where the required strength exceeds the available strength, stiffeners or doublers are provided for the difference (J10.7, J10.8). Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.
 
 **Verification**: 9 cases (2 boundary, 4 hand_calculation, 3 reject), in [`validation/mechanical/G-6009.yaml`](validation/mechanical/G-6009.yaml).
 
@@ -108863,6 +108874,7 @@ Related: `mechanical/G-6006`, `mechanical/G-5201`, `mechanical/G-5202`, `mechani
 
 **History**
 
+- 2026-12-25 · 1.1.0 · change · Follows section J10 of ANSI/AISC 360-22 instead of the 2016 edition. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
 - 2026-12-19 · 1.0.0 · added · First release. ([#356](https://github.com/CalcBasis/calcbasis/pull/356))
 
 ## mechanical/G-6101
@@ -109268,7 +109280,7 @@ Related: `mechanical/G-6201`, `mechanical/G-6209`, `mechanical/G-6208`
 
 **Gusset plate in compression on the Whitmore section (AISC 360 J4.4)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 Compressive strength of a gusset or other connecting plate by AISC 360 section J4.4: the area is the Whitmore width (the connection width spread at 30° over the connection length, or entered) times the thickness, r = t/√12 and L_c = K·L. P_n = F_y·A_g when L_c/r ≤ 25, otherwise chapter E (E3). φ = 0.90, Ω = 1.67. K and L come from the user, since the code leaves them to judgement.
 
@@ -109318,12 +109330,12 @@ When to use: Use this for the compressive strength of a gusset or other connecti
 
 **Limitations**
 
-- K and L for corner gussets (Dowswell 2006, AISC Design Guide 29) are left to the user; neither was read.
+- K and L for corner gussets (Dowswell 2006, AISC Design Guide 29) are left to the user; neither was read; the 2022 Commentary points to appendix C of the guide.
 - Net-section effects at bolt holes, block shear and the gusset edge buckling are separate checks.
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, section J4.4 and commentary J4.1, J4.4 (AISC). Status: method_cited. Connecting elements in compression: for L_c/r ≤ 25, P_n = F_y·A_g (J4-6), φ = 0.90, Ω = 1.67; for L_c/r > 25 chapter E applies, with L_c = K·L. The user note says K for connecting elements depends on the end restraint and need not be unity. The commentary names the Whitmore section for the stress spread, says L and K of a corner gusset are hard to establish (Dowswell 2006, not read) and that a compact gusset need not be checked for buckling. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 with commentary (printing of July 7, 2016) on 2026-12-20.
+- ANSI/AISC 360-22, Specification for Structural Steel Buildings, section J4.4 and commentary J4.1, J4.4 (AISC). Status: method_cited. Connecting elements in compression: for L_c/r ≤ 25, P_n = F_y·A_g (J4-6), φ = 0.90, Ω = 1.67; for L_c/r > 25 chapter E applies, with L_c = K·L. The user note says K for connecting elements depends on the end restraint and need not be unity. The commentary names the Whitmore section for the stress spread, says L and K of a corner gusset are hard to establish (Dowswell 2006, not read) and that L_c/r of a compact gusset can be taken as 25 or less. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.
 - ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter E, section E3 (flexural buckling of members without slender elements) (AISC). Status: method_cited. Critical stress F_cr from the elastic buckling stress F_e, with the inelastic branch 0.658^(F_y/F_e) and the elastic branch 0.877·F_e; φ_c = 0.90, Ω_c = 1.67. Method cited; text not reproduced. The 2022 edition writes the nominal stress as F_n; F_cr is kept here. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.
 - GB 50017-2017, Standard for design of steel structures (钢结构设计标准), commentary to 12.2.2 (Ministry of Housing and Urban-Rural Development of the PRC). Status: method_cited. The effective width spreads the member force at an angle θ from the connection; θ = 27° fitted tests best and θ = 30° (ratio 106.8 %) is adopted because most other countries use 30°. Used here for the Whitmore width l_w = w + 2·L_conn·tan 30°. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-20.
 
@@ -109333,6 +109345,7 @@ Related: `mechanical/G-2101`, `mechanical/G-6205`, `mechanical/G-6206`
 
 **History**
 
+- 2026-12-25 · 1.1.0 · change · Follows section J4.4 and its Commentary of ANSI/AISC 360-22 instead of the 2016 edition. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
 - 2026-12-20 · 1.0.0 · added · First release. ([#383](https://github.com/CalcBasis/calcbasis/pull/383))
 
 ## mechanical/G-6204
@@ -109546,9 +109559,9 @@ Related: `mechanical/G-6204`, `mechanical/G-6205`, `mechanical/G-2302`
 
 **Shear lag factor and effective net area (AISC 360 D3, Table D3.1)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 2.0.0 · verified by test cases, open to community checking
 
-Shear lag factor U and effective net area A_e = A_n·U of a tension member end connection by AISC 360 section D3 and Table D3.1, cases 1 to 8: partial connections, plates welded along the edges, slotted round HSS, rectangular HSS with gussets, bolted W and tee flanges or webs, and bolted angles. Optionally the tensile rupture strength by D2(b).
+Shear lag factor U and effective net area A_e = A_n·U of a tension member end connection by AISC 360 section D3 and Table D3.1, cases 1 to 8: partial connections, plates welded along the edges, slotted round HSS, rectangular HSS with one or two gussets, bolted W and tee flanges or webs, and bolted angles. Optionally the tensile rupture strength by D2(b).
 
 When to use: Use this for the end connection of a tension member, when only part of the section is bolted or welded. Pick the Table D3.1 case that matches the connection and give the dimensions it needs; it returns the shear lag factor U, the effective net area and, if you give F_u, the net-section rupture strength.
 
@@ -109556,7 +109569,7 @@ When to use: Use this for the end connection of a tension member, when only part
 
 | Name | Unit | Required | Limits | Description |
 | --- | --- | --- | --- | --- |
-| `case` | — | yes | one of: `case_1`, `case_2`, `case_3`, `case_4`, `case_5`, `case_6_single`, `case_6_double`, `case_7_flange`, `case_7_web`, `case_8` | Table D3.1 case: case_1 load to every element; case_2 some elements, U = 1 − x̄/l; case_3 transverse welds to some elements; case_4 plate or element with longitudinal welds only; case_5 round HSS with one slotted gusset; case_6_single, case_6_double rectangular HSS with one central or two side gussets; case_7_flange, case_7_web bolted W, M, S, HP or tee; case_8 bolted angles. |
+| `case` | — | yes | one of: `case_1`, `case_2`, `case_3`, `case_4`, `case_5_round`, `case_5_rectangular`, `case_6`, `case_7_flange`, `case_7_web`, `case_8` | Table D3.1 case: case_1 load to every element; case_2 some elements, U = 1 − x̄/l; case_3 transverse welds to some elements; case_4 plate or element with longitudinal welds only; case_5_round, case_5_rectangular HSS with one concentric gusset through slots; case_6 rectangular HSS with two side gussets; case_7_flange, case_7_web bolted W, M, S, HP or tee; case_8 bolted angles. |
 | `net_area` | mm**2 | yes | > 0 | Net area A_n (case 3: area of the directly connected elements). |
 | `eccentricity` | mm | no | > 0 | Connection eccentricity x̄ (cases 2 and 4; optional for 7 and 8). |
 | `connection_length` | mm | no | > 0 | Length of the connection l (cases 2, 5, 6; optional for 7 and 8). |
@@ -109564,9 +109577,11 @@ When to use: Use this for the end connection of a tension member, when only part
 | `weld_length_2` | mm | no | > 0 | Length l_2 of the other longitudinal weld (case 4). |
 | `plate_width` | mm | no | > 0 | Width w of the plate or connected element (case 4). |
 | `weld_size` | mm | no | > 0 | Fillet weld size, to check l_1, l_2 ≥ 4 × size (case 4). Optional. |
-| `diameter` | mm | no | > 0 | Outside diameter D of the round HSS (case 5). |
-| `width` | mm | no | > 0 | Width B of the rectangular HSS, measured 90° to the plane of the connection (case 6). |
-| `height` | mm | no | > 0 | Height H of the rectangular HSS, in the plane of the connection (case 6). |
+| `diameter` | mm | no | > 0 | Outside diameter D of the round HSS (case 5, round). |
+| `width` | mm | no | > 0 | Width B of the rectangular HSS, measured 90° to the plane of the connection (case 5 rectangular, case 6). |
+| `height` | mm | no | > 0 | Height H of the rectangular HSS, in the plane of the connection (case 5 rectangular, case 6). |
+| `wall_thickness` | mm | no | > 0 | Design wall thickness t of the rectangular HSS (case 5, rectangular). |
+| `gusset_thickness` | mm | no | > 0 | Thickness t_p of the gusset through the slots (case 5). |
 | `flange_width` | mm | no | > 0 | Flange width b_f (case 7, flange). |
 | `depth` | mm | no | > 0 | Section depth d; for tees, the depth of the section the tee was cut from (case 7, flange). |
 | `fasteners_per_line` | — | no | ≥ 1, whole number | Fasteners per line in the direction of loading (cases 7 and 8). |
@@ -109584,7 +109599,7 @@ When to use: Use this for the end connection of a tension member, when only part
 | `available_rupture_strength` | kN | φ_t·F_u·A_e (LRFD) or F_u·A_e/Ω_t (ASD). |
 | `rupture_strength` | kN | Nominal tensile rupture strength F_u·A_e. |
 | `table_value` | — | U from the case chosen, before the open-section lower bound. |
-| `eccentricity_used` | mm | x̄ of cases 5 and 6. |
+| `eccentricity_used` | mm | x̄ of case 5, from the face of the gusset. |
 | `connection_length_used` | mm | l = (l_1 + l_2)/2 of case 4. |
 | `case_2_value` | — | 1 − x̄/l when given for cases 7 and 8. |
 | `area_ratio` | — | A_conn/A_g. |
@@ -109595,9 +109610,9 @@ When to use: Use this for the end connection of a tension member, when only part
 - `case 1, case 3: U = 1.0`
 - `case 2: U = 1 − x̄/l`
 - `case 4: U = 3l²/(3l² + w²)·(1 − x̄/l), l = (l_1 + l_2)/2`
-- `case 5: U = 1.0 (l ≥ 1.3D); U = 1 − x̄/l, x̄ = D/π (D ≤ l < 1.3D)`
-- `case 6, single gusset: U = 1 − x̄/l, x̄ = (B² + 2BH)/(4(B + H))`
-- `case 6, two side gussets: U = 1 − x̄/l, x̄ = B²/(4(B + H))`
+- `case 5, round: U = [1 + (x̄/l)^3.2]^(−10), x̄ = (D/2)·sinθ/θ − t_p/2, cosθ = t_p/D`
+- `case 5, rectangular: U = 1 − x̄/l, x̄ = b − (2b² + tH − 2t²)/(2H + 4b − 4t), b = (B − t_p)/2`
+- `case 6: U = (B·U_B + H·U_H)/(B + H), U_B = 3l²/(3l² + B²), U_H = 3l²/(3l² + H²)`
 - `case 7 flange, n ≥ 3: U = 0.90 (b_f ≥ 2d/3), 0.85 otherwise`
 - `case 7 web, n ≥ 4: U = 0.70`
 - `case 8: U = 0.80 (n ≥ 4), 0.60 (n = 3)`
@@ -109612,20 +109627,21 @@ When to use: Use this for the end connection of a tension member, when only part
 
 **Limitations**
 
-- Round HSS with l < D and rectangular HSS with l < H are outside Table D3.1 and are refused.
+- The net area of a slotted HSS must leave out the slot where the weld does not go around the end of the gusset (B4.3); A_n is an input.
 - Block shear (J4.3) and gross section yielding (D2(a)) are not computed here.
-- AISC 360-22 was not read; check the edition your project uses.
+- An HSS welded all around its end has no shear lag; use case_1 for it.
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter D, sections D2(b) and D3, Table D3.1 (AISC). Status: method_cited. A_e = A_n·U. Case 1: U = 1.0. Case 2: U = 1 − x̄/l. Case 3: U = 1.0 with A_n the area of the directly connected elements. Case 4: U = 3l²/(3l² + w²)·(1 − x̄/l), l = (l_1 + l_2)/2, l_1 and l_2 not less than 4 times the weld size. Case 5 (round HSS, single concentric slotted gusset): l ≥ 1.3D, U = 1.0; D ≤ l < 1.3D, U = 1 − x̄/l with x̄ = D/π. Case 6 (rectangular HSS, l ≥ H): U = 1 − x̄/l, x̄ = (B² + 2BH)/(4(B + H)) for a single concentric gusset, B²/(4(B + H)) for two side gussets. Case 7 (W, M, S, HP and tees cut from them): flange with three or more fasteners per line, U = 0.90 if b_f ≥ 2d/3, otherwise 0.85; web with four or more fasteners per line, U = 0.70. Case 8 (single and double angles): four or more fasteners per line U = 0.80, three U = 0.60, fewer use case 2. For cases 7 and 8 the larger case 2 value may be used. For open sections U need not be less than the connected gross area over the member gross area. Tensile rupture P_n = F_u·A_e, φ_t = 0.75, Ω_t = 2.00. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 edition was not read.
+- ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter D, sections D2(b) and D3, Table D3.1 (AISC). Status: method_cited. A_e = A_n·U. Case 1: U = 1.0. Case 2: U = 1 − x̄/l. Case 3: U = 1.0 with A_n the area of the directly connected elements. Case 4: U = 3l²/(3l² + w²)·(1 − x̄/l), l = (l_1 + l_2)/2, l_1 and l_2 not less than 4 times the weld size. Case 5 (HSS with a single concentric gusset through slots): round, U = [1 + (x̄/l)^3.2]^(−10), x̄ = R·sinθ/θ − t_p/2, with R the outside radius and 2θ the angle of the wall on one side of the gusset (figure), so cosθ = t_p/(2R); rectangular, U = 1 − x̄/l, x̄ = b − (2b² + tH − 2t²)/(2H + 4b − 4t), with b the wall height on one side of the gusset (figure), b = (B − t_p)/2. Case 6 (rectangular HSS with two side gussets): U = (B·U_B + H·U_H)/(H + B), U_B = 3l²/(3l² + B²), U_H = 3l²/(3l² + H²). Case 7 (W, M, S, HP and tees cut from them): flange with three or more fasteners per line, U = 0.90 if b_f ≥ 2d/3, otherwise 0.85; web with four or more fasteners per line, U = 0.70. Case 8 (single and double angles): four or more fasteners per line U = 0.80, three U = 0.60, fewer use case 2. For cases 7 and 8 the larger case 2 value may be used. For open sections U need not be less than the connected gross area over the member gross area. Tensile rupture P_n = F_u·A_e, φ_t = 0.75, Ω_t = 2.00. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.
 
-**Verification**: 15 cases (3 boundary, 8 hand_calculation, 4 reject), in [`validation/mechanical/G-6207.yaml`](validation/mechanical/G-6207.yaml).
+**Verification**: 16 cases (3 boundary, 8 hand_calculation, 5 reject), in [`validation/mechanical/G-6207.yaml`](validation/mechanical/G-6207.yaml).
 
 Related: `mechanical/G-4004`, `mechanical/G-2007`
 
 **History**
 
+- 2026-12-25 · 2.0.0 · change · Follows Table D3.1 of ANSI/AISC 360-22. HSS with one concentric slotted gusset, round and rectangular, are now case 5, and case 6 is a rectangular HSS with two side gussets. The case names changed to case_5_round, case_5_rectangular and case_6, and the gusset and wall thicknesses are new inputs. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
 - 2026-12-19 · 1.0.0 · added · First release. ([#359](https://github.com/CalcBasis/calcbasis/pull/359))
 
 ## mechanical/G-6208
@@ -109720,7 +109736,7 @@ Related: `mechanical/G-6201`, `mechanical/G-6202`, `mechanical/G-6203`
 
 **Compression member and column splices: minimum design forces (AISC 360 J1.4, EN 1993-1-8 6.2.7.1)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 Minimum forces for the splice of a compression member. AISC 360 J1.4(b), for members finished to bear other than columns: the lesser of 50 % of P_u as tension, or the shear and moment from 2 % of P_u applied laterally at the splice of a pinned member. EN 1993-1-8 6.2.7.1: 25 % of the maximum compression with full contact bearing, otherwise at least 25 % of the weaker section's moment capacity about both axes and 2.5 % of its axial capacity as shear.
 
@@ -109730,7 +109746,7 @@ When to use: Use this for the least force a compression splice must be designed 
 
 | Name | Unit | Required | Limits | Description |
 | --- | --- | --- | --- | --- |
-| `code` | — | yes | one of: `AISC`, `EN` | AISC (360-16 J1.4) or EN (1993-1-8). |
+| `code` | — | yes | one of: `AISC`, `EN` | AISC (360-22 J1.4) or EN (1993-1-8). |
 | `contact_bearing` | — | no | one of: `yes`, `no` | Are the ends finished (prepared) for full contact in bearing? |
 | `member` | — | no | one of: `other`, `column` | AISC only: column, or other compression member (truss chord, strut). |
 | `required_compression` | kN | no | > 0 | AISC: required compressive strength of the member (LRFD or ASD). |
@@ -109769,11 +109785,11 @@ When to use: Use this for the least force a compression splice must be designed 
 **Limitations**
 
 - The bolts, welds and splice plates are not designed here; any tension from the load combinations must also be carried (J1.4 user note).
-- AISC: this follows the 2016 edition; AISC 360-22 was not read.
+- AISC J1.4(b) is for members other than columns that are finished to bear; J1.4(a) gives columns no force.
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, section J1.4 (Compression members with bearing joints) (AISC). Status: method_cited. Columns bearing on plates or finished to bear at splices: enough connectors to hold all parts in place (no force given). Other compression members finished to bear: splice material and connectors hold all parts in line, with a required strength equal to the lesser of (1) an axial tension of 50 % of the required compressive strength, or (2) the moment and shear from a transverse load of 2 % of the required compressive strength applied at the splice, the member taken as pinned and no other loads acting. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 edition was not read.
+- ANSI/AISC 360-22, Specification for Structural Steel Buildings, section J1.4 (Compression members with bearing joints) (AISC). Status: method_cited. Columns bearing on plates or finished to bear at splices: enough connectors to hold all parts in place (no force given). Other compression members finished to bear: splice material and connectors hold all parts in line, with a required strength equal to the lesser of (1) an axial tension of 50 % of the required compressive strength, or (2) the moment and shear from a transverse load of 2 % of the required compressive strength applied at the splice, the member taken as pinned and no other loads acting. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.
 - EN 1993-1-8:2005 with corrigendum, Eurocode 3: Design of steel structures, part 1-8: Design of joints, 6.2.7.1 (13) to (15) (CEN). Status: method_cited. Not prepared for full contact in bearing: splice material transmits the internal forces and moments at the splice, taken as not less than 25 % of the moment capacity of the weaker section about both axes and a shear of 2.5 % of the normal force capacity of the weaker section in both directions. Prepared for full contact in bearing: splice material transmits at least 25 % of the maximum compressive force in the column (AC2). Alignment of the abutting ends is maintained by cover plates or other means. Method cited; text not reproduced. Checked against the text of EN 1993-1-8:2005 (BS EN edition with AC2 markings) on 2026-12-19.
 
 **Verification**: 9 cases (1 boundary, 4 hand_calculation, 4 reject), in [`validation/mechanical/G-6301.yaml`](validation/mechanical/G-6301.yaml).
@@ -109782,6 +109798,7 @@ Related: `mechanical/G-6314`, `mechanical/G-4401`
 
 **History**
 
+- 2026-12-25 · 1.1.0 · change · Follows section J1.4 of ANSI/AISC 360-22 instead of the 2016 edition. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
 - 2026-12-19 · 1.0.0 · added · First release. ([#361](https://github.com/CalcBasis/calcbasis/pull/361))
 
 ## mechanical/G-6302
@@ -109924,9 +109941,9 @@ Related: `mechanical/G-6302`, `mechanical/G-8502`
 
 ## mechanical/G-6304
 
-**Seated beam connection: angle seat and stiffened seat (AISC 360-16)**
+**Seated beam connection: angle seat and stiffened seat (AISC 360-22)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 Welded seat under the end of a beam, plain angle or stiffened bracket: bearing length that the beam web needs, bending and shear of the seat, stiffener stress and weld size, LRFD or ASD.
 
@@ -109985,7 +110002,7 @@ When to use: Use this for a beam end that rests on a welded angle or on a bracke
 
 **Assumptions**
 
-- The reaction sits in the middle of the needed bearing length: next to the gap on an angle, at the tip on a stiffened seat.
+- The reaction sits in the middle of the needed bearing length: next to the gap on an angle, at the tip on a stiffened seat. The bearing length is taken as at least k, a practical minimum that the 2022 edition no longer states.
 - The weld group is elastic, and contact between seat and support is not counted.
 - The support is stiff and strong enough. Check a column web or girder web apart.
 
@@ -109997,7 +110014,7 @@ When to use: Use this for a beam end that rests on a welded angle or on a bracke
 
 **Methods and sources**
 
-- ANSI/AISC 360-16, Specification for Structural Steel Buildings (American Institute of Steel Construction). Status: method_cited. Read from the AISC free PDF on 2026-12-22. The bearing length on the seat uses the functions of G-5209. Method cited; text not reproduced. The seat tables of the AISC manual were not read and are not used.
+- ANSI/AISC 360-22, Specification for Structural Steel Buildings (American Institute of Steel Construction). Status: method_cited. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25. The bearing length on the seat uses the functions of G-5209. Method cited; text not reproduced. The seat tables of the AISC manual were not read and are not used.
 - Statics of a seat: reaction in the middle of the needed bearing length, elastic stress in the weld group (CalcBasis). Status: own_derivation. Weld group as lines: q = √((R/L_w)² + (R·e·y/I_w)²) with y from the centroid of the lines to the far end.
 
 **Verification**: 7 cases (1 boundary, 3 cross_check, 1 hand_calculation, 2 reject), in [`validation/mechanical/G-6304.yaml`](validation/mechanical/G-6304.yaml).
@@ -110006,6 +110023,7 @@ Related: `mechanical/G-5209`, `mechanical/G-5202`, `mechanical/G-6314`, `mechani
 
 **History**
 
+- 2026-12-25 · 1.1.0 · change · Follows sections J10.2, J10.3, F11.1, J4.2, J4.4 and J2.4 of ANSI/AISC 360-22 instead of the 2016 edition. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
 - 2026-12-22 · 1.0.0 · added · First release. ([#508](https://github.com/CalcBasis/calcbasis/pull/508))
 
 ## mechanical/G-6306
@@ -110090,7 +110108,7 @@ Related: `mechanical/G-6308`, `mechanical/G-1110`
 
 **Shear lug under a column base plate**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 Shear key plate welded under a base plate: bearing on the concrete, bending and shear of the plate and the fillet welds, with the depth and thickness needed, LRFD or ASD.
 
@@ -110151,7 +110169,7 @@ When to use: Use this for a plate welded under a base plate to carry the shear t
 
 **Methods and sources**
 
-- ANSI/AISC 360-16, Specification for Structural Steel Buildings (American Institute of Steel Construction). Status: method_cited. Read from the AISC free PDF on 2026-12-22. Method cited; text not reproduced. AISC Design Guide 1 and ACI 318 were not read and are not used.
+- ANSI/AISC 360-22, Specification for Structural Steel Buildings (American Institute of Steel Construction). Status: method_cited. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25. Method cited; text not reproduced. AISC Design Guide 1 and ACI 318 were not read and are not used.
 - Statics of a plate that cantilevers from the base plate into the concrete (CalcBasis). Status: own_derivation. Uniform bearing on the depth below the grout. M = V·(g + h/2). The two fillet welds take the shear and a couple M/(t + w).
 
 **Verification**: 6 cases (1 boundary, 3 hand_calculation, 2 reject), in [`validation/mechanical/G-6307.yaml`](validation/mechanical/G-6307.yaml).
@@ -110160,6 +110178,7 @@ Related: `mechanical/G-6306`, `mechanical/G-6308`, `mechanical/G-6314`
 
 **History**
 
+- 2026-12-25 · 1.1.0 · change · Follows sections F11.1, J4.2 and J2.4 of ANSI/AISC 360-22 instead of the 2016 edition. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
 - 2026-12-22 · 1.0.0 · added · First release. ([#508](https://github.com/CalcBasis/calcbasis/pull/508))
 
 ## mechanical/G-6308
@@ -110562,7 +110581,7 @@ Related: `mechanical/G-6205`
 
 **Bearing strength of finished surfaces, pins, rollers and rockers (AISC 360 J7)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 Bearing (local compressive yielding) strength of steel surfaces in contact by AISC 360 section J7: R_n = 1.8·F_y·A_pb for finished surfaces, pins in reamed, drilled or bored holes and fitted bearing stiffeners, and the roller and rocker equations for expansion bearings. φ = 0.75 and Ω = 2.00.
 
@@ -110602,11 +110621,11 @@ When to use: Use this for steel parts that press directly on each other: milled 
 
 **Limitations**
 
-- Bearing at bolt holes is in section J3.10 and on concrete in J8; neither is covered here.
+- Bearing at bolt holes is in section J3.11 and on concrete in J8; neither is covered here.
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter J, section J7 (bearing strength) (AISC). Status: method_cited. φ = 0.75, Ω = 2.00. Finished surfaces, pins in reamed, drilled or bored holes, and ends of fitted bearing stiffeners: R_n = 1.8·F_y·A_pb. Expansion rollers and rockers (SI form, F_y in MPa, l_b and d in mm, R_n in N): d ≤ 630 mm, R_n = 1.2·(F_y − 90)·l_b·d/20; d > 630 mm, R_n = 30.2·(F_y − 90)·l_b·√d/20. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 edition was not read.
+- ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter J, section J7 (bearing strength) (AISC). Status: method_cited. φ = 0.75, Ω = 2.00. Finished surfaces, pins in reamed, drilled or bored holes, bolts or rods that pass completely through an unstiffened box or HSS member, and ends of fitted bearing stiffeners: R_n = 1.8·F_y·A_pb. Expansion rollers and rockers (SI form, F_y in MPa, l_b and d in mm, R_n in N): d ≤ 630 mm, R_n = 1.2·(F_y − 90)·l_b·d/20; d > 630 mm, R_n = 30.2·(F_y − 90)·l_b·√d/20. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.
 
 **Verification**: 8 cases (1 boundary, 4 hand_calculation, 3 reject), in [`validation/mechanical/G-6314.yaml`](validation/mechanical/G-6314.yaml).
 
@@ -110614,17 +110633,18 @@ Related: `mechanical/G-5301`
 
 **History**
 
+- 2026-12-25 · 1.1.0 · change · Follows section J7 of ANSI/AISC 360-22 instead of the 2016 edition. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
 - 2026-12-19 · 1.0.0 · added · First release. ([#352](https://github.com/CalcBasis/calcbasis/pull/352))
 
 ## mechanical/G-6315
 
 **Connecting plate in-plane flexure: gross yielding and Z_net flexural rupture (AISC 360 J4.5)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 2.0.0 · verified by test cases, open to community checking
 
-Available flexural strength of a connecting plate (gusset, shear tab, splice plate) bent in its plane, to AISC 360-16 J4.5 and its Commentary: flexural yielding on the gross plastic modulus and flexural rupture on the plastic modulus Z_net left by one line of fasteners (C-J4-1, C-J4-2), with the elastic check 0.9F_yS_gross when deflection matters.
+Available flexural strength of a connecting plate (gusset, shear tab, splice plate) bent in its plane, to AISC 360-22 J4.5 and its Commentary: flexural yielding on the gross plastic modulus and flexural rupture on the plastic modulus Z_net left by one line of fasteners, with the elastic check 0.9F_yS_gross when deflection matters.
 
-When to use: Use this to find the in-plane flexural strength of a connecting plate with one line of bolt holes, such as a shear tab or splice plate, to AISC 360-16 section J4.5. Give the plate thickness and depth, F_y and F_u, the number of bolts, their pitch and the hole width. It returns the lower of gross-section yielding and net-section rupture, with Z_net from the commentary, and the elastic check for deflection.
+When to use: Use this to find the in-plane flexural strength of a connecting plate with one line of bolt holes, such as a shear tab or splice plate, to AISC 360-22 section J4.5. Give the plate thickness and depth, F_y and F_u, the number of bolts, their pitch and the hole width. It returns the lower of gross-section yielding and net-section rupture, with the exact Z_net, and the elastic check for deflection.
 
 **Inputs**
 
@@ -110650,20 +110670,20 @@ When to use: Use this to find the in-plane flexural strength of a connecting pla
 | `elastic_strength_moment` | kN*m | 0.9F_yS_gross or F_yS_gross/1.67, for deflection. |
 | `utilization` | — | M_r/M_c. |
 | `gross_plastic_modulus` | mm**3 | Z_gross = td²/4. |
-| `net_plastic_modulus` | mm**3 | Z_net (C-J4-1 or C-J4-2). |
+| `net_plastic_modulus` | mm**3 | Net plastic modulus Z_net. |
 
 **Formulas**
 
 - `LRFD: M_c = min(0.9F_y·Z_gross, 0.75F_u·Z_net)`
 - `ASD: M_c = min(F_y·Z_gross/1.67, F_u·Z_net/2.00)`
 - `Z_gross = td²/4,   S_gross = td²/6`
-- `n odd: Z_net = (1/4)t(s − d_h′)(n²s − d_h′)`
+- `n odd: Z_net = (1/4)t(s − d_h′)(n²s + d_h′)`
 - `n even: Z_net = (1/4)t(s − d_h′)n²s`
 
 **Assumptions**
 
 - Rectangular plate bent in its own plane, with one line of n bolts at pitch s and edge distances of s/2.
-- Z_net is taken as the Commentary gives it; for an odd n it is a little below the exact net plastic modulus.
+- Z_net is the exact plastic modulus of the net section. The 2016 Commentary printed (n²s − d_h′) for an odd n, a little on the low side; the 2022 Commentary prints no equation.
 
 **Limitations**
 
@@ -110672,7 +110692,8 @@ When to use: Use this to find the in-plane flexural strength of a connecting pla
 
 **Methods and sources**
 
-- ANSI/AISC 360-16, Specification for Structural Steel Buildings, with Commentary (AISC). Status: method_cited. Available flexural strength of connecting elements: LRFD min(0.9F_yZ_gross, 0.75F_uZ_net), ASD min(F_yZ_gross/1.67, F_uZ_net/2.00); if deflection is a concern also check the factored loads against 0.9F_yS_gross. Z_net = (1/4)t(s − d_h′)(n²s − d_h′) for an odd number of bolt rows, (1/4)t(s − d_h′)n²s for an even number. Local buckling and lateral-torsional buckling of long thin plates go to section F11. Method cited; text not reproduced. Checked against the AISC 360-16 text (2016-07-07 printing) on 2026-12-19.
+- ANSI/AISC 360-22, Specification for Structural Steel Buildings, with Commentary (AISC). Status: method_cited. Available flexural strength of connecting elements: LRFD min(0.9F_yZ_gross, 0.75F_uZ_net), ASD min(F_yZ_gross/1.67, F_uZ_net/2.00); if deflection is a concern also check the factored loads against 0.9F_yS_gross. Local buckling and lateral-torsional buckling of long thin plates go to section F11. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.
+- Net plastic modulus of a plate with one line of holes (CalcBasis). Status: own_derivation. Z_gross less the plastic modulus of the holes about mid-depth. Hole centres lie at ± s/2, ± 3s/2 … for an even n, and at 0, ± s, ± 2s … for an odd n; the hole at mid-depth removes t·d_h′²/4.
 
 **Verification**: 6 cases (1 boundary, 4 hand_calculation, 1 reject), in [`validation/mechanical/G-6315.yaml`](validation/mechanical/G-6315.yaml).
 
@@ -110680,6 +110701,7 @@ Related: `mechanical/G-3010`, `mechanical/G-6314`, `mechanical/G-6207`
 
 **History**
 
+- 2026-12-25 · 2.0.0 · change · Follows section J4.5 of ANSI/AISC 360-22 and its Commentary. That Commentary no longer prints equations for Z_net, so Z_net is now the exact net plastic modulus of the bolt line, worked out here. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
 - 2026-12-19 · 1.0.0 · added · First release. ([#370](https://github.com/CalcBasis/calcbasis/pull/370))
 
 ## mechanical/G-6316
@@ -110772,9 +110794,9 @@ Related: `mechanical/G-9009`, `mechanical/G-6301`
 
 **Plate-to-HSS connections: round HSS wall strength and rectangular HSS effective width (AISC 360 K1, K2)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 2.0.0 · verified by test cases, open to community checking
 
-Strength of a round HSS wall loaded by a welded plate, by AISC 360 Table K2.1: transverse plates (HSS local yielding, with out-of-plane bending) and longitudinal plates (HSS plastification, with in-plane bending), with the chord stress factor Q_f and the Table K2.1A limits. For rectangular HSS it gives the effective width B_e of a plate or branch by K1.2a.
+Strength of a round HSS wall loaded by a welded plate, by AISC 360 Table K2.1: transverse plates (HSS local yielding, with out-of-plane bending) and longitudinal plates (HSS plastification, with in-plane bending), with the chord stress factor Q_f the end distance rule of K1.4 and the Table K2.1A limits. For rectangular HSS it gives the effective widths B_e and B_ep of a plate or branch by K1.2a.
 
 When to use: Use this when a plate is welded to the wall of a round HSS, across it (a transverse plate, such as a beam flange) or along it (a longitudinal plate, such as a shear tab). It gives the force and the bending the HSS wall can take, reduced when the HSS is in compression. For a rectangular HSS it gives the effective width of a plate or branch on its face.
 
@@ -110798,7 +110820,7 @@ When to use: Use this when a plate is welded to the wall of a round HSS, across 
 | `chord_area` | mm**2 | no | > 0 | Gross area A_g of the HSS. |
 | `chord_modulus` | mm**3 | no | > 0 | Elastic section modulus S of the HSS. |
 | `tensile_strength` | MPa | no | > 0 | F_u of the HSS, to check F_y/F_u ≤ 0.8. Optional. |
-| `end_distance` | mm | no | > 0 | Distance l_end from the near side of the plate to the HSS end. Optional. |
+| `end_distance` | mm | no | > 0 | Distance l_end from the near side of the plate to an open HSS end; a short distance halves the strength (K1.4). Optional. |
 | `required_force` | kN | no | > 0 | Required plate axial force, on the design basis chosen. Optional. |
 | `required_moment` | kN*m | no | > 0 | Required plate bending moment, on the design basis chosen. Optional. |
 | `width` | mm | no | > 0 | Width B of the rectangular HSS, measured 90° to the plane of the connection. |
@@ -110813,7 +110835,9 @@ When to use: Use this when a plate is welded to the wall of a round HSS, across 
 | `utilization` | — | P_r/R_c. |
 | `available_moment` | kN*m | φ·M_n or M_n/Ω for plate bending (round HSS). |
 | `moment_utilization` | — | M_r/M_c. |
-| `effective_width` | mm | Effective width B_e (rectangular HSS). |
+| `effective_width` | mm | Effective width B_e for local yielding of the plate or branch (rectangular HSS). |
+| `punching_width` | mm | Effective width B_ep for punching shear (rectangular HSS). |
+| `minimum_end_distance` | mm | D·(1.25 − (B_b/D)/2), the end distance for the full strength. |
 | `nominal_strength` | kN | R_n. |
 | `nominal_moment` | kN*m | M_n (transverse: out-of-plane; longitudinal: in-plane). |
 | `chord_factor` | — | Q_f. |
@@ -110830,10 +110854,10 @@ When to use: Use this when a plate is welded to the wall of a round HSS, across 
 - `longitudinal plate, in-plane bending: M_n = 0.8·l_b·R_n`
 - `φ = 0.90, Ω = 1.67`
 - `Q_f = 1 (HSS face in tension); Q_f = 1.0 − 0.3U(1 + U) (compression)`
-- `U = |P_ro/(F_c·A_g) + M_ro/(F_c·S)|, F_c = F_y (LRFD), 0.60F_y (ASD)`
+- `U = |P_ro/(F_c·A_g) + M_ro/(F_c·S)| ≤ 1.0, F_c = F_y (LRFD), 0.60F_y (ASD)`
 - `D/t ≤ 50 (T), 40 (cross); 0.2 < B_b/D ≤ 1.0; F_y ≤ 360 MPa; F_y/F_u ≤ 0.8`
-- `l_end ≥ D·(1.25 − (B_b/D)/2)`
-- `rectangular HSS: B_e = (10/(B/t))·(F_y·t/(F_yb·t_b))·B_b ≤ B_b`
+- `l_end < D·(1.25 − (B_b/D)/2): R_c and M_c are halved`
+- `rectangular HSS: B_e = (10/(B/t))·(F_y·t/(F_yb·t_b))·B_b ≤ B_b; punching B_ep = (10/(B/t))·B_b ≤ B_b`
 
 **Assumptions**
 
@@ -110843,21 +110867,22 @@ When to use: Use this when a plate is welded to the wall of a round HSS, across 
 
 **Limitations**
 
-- Branch plate shear and cap plates (also named in Table K2.1A) have no equations in Table K2.1 and are not covered.
-- Rectangular HSS: only B_e is computed; the chapter J limit states (J10) must be checked separately.
+- Cap plates have no equations in Table K2.1 and are not covered.
+- Rectangular HSS: only B_e and B_ep are computed; the chapter J limit states (J10) must be checked separately.
 - The weld of the plate to the HSS is not designed here.
-- AISC 360-22 was not read; check the edition your project uses.
+- An end that is capped or stiffened does not need the end distance; leave end_distance out for it.
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter K, sections K1 and K2, Tables K2.1 and K2.1A (AISC). Status: method_cited. Effective width of a plate or branch on a rectangular HSS face: B_e = (10/(B/t))·(F_y·t/(F_yb·t_b))·B_b ≤ B_b. Round HSS, transverse plate T- and cross-connections, HSS local yielding: R_n·sinθ = F_y·t²·(5.5/(1 − 0.81·B_b/D))·Q_f; out-of-plane bending M_n = 0.5·B_b·R_n. Longitudinal plate T-, Y- and cross-connections, HSS plastification: R_n·sinθ = 5.5·F_y·t²·(1 + 0.25·l_b/D)·Q_f; in-plane bending M_n = 0.8·l_b·R_n. φ = 0.90, Ω = 1.67. Q_f = 1 for the HSS connecting surface in tension, 1.0 − 0.3U(1 + U) in compression, U = |P_ro/(F_c·A_g) + M_ro/(F_c·S)|, F_c = F_y (LRFD) or 0.60F_y (ASD). Limits (Table K2.1A): D/t ≤ 50 (T) or 40 (cross); 0.2 < B_b/D ≤ 1.0 for transverse plates; F_y ≤ 360 MPa; F_y/F_u ≤ 0.8; l_end ≥ D·(1.25 − (B_b/D)/2) for plates under axial load. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 edition was not read.
+- ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter K, sections K1 and K2, Tables K2.1 and K2.1A (AISC). Status: method_cited. Effective width of a plate or branch on a rectangular HSS face: B_e = (10/(B/t))·(F_y·t/(F_yb·t_b))·B_b ≤ B_b for local yielding of the plate, B_ep = (10/(B/t))·B_b ≤ B_b for punching shear. Round HSS, transverse plate T- and cross-connections, HSS local yielding: R_n·sinθ = F_y·t²·(5.5/(1 − 0.81·B_b/D))·Q_f; out-of-plane bending M_n = 0.5·B_b·R_n. Longitudinal plate T-, Y- and cross-connections, HSS plastification: R_n·sinθ = 5.5·F_y·t²·(1 + 0.25·l_b/D)·Q_f; in-plane bending M_n = 0.8·l_b·R_n. φ = 0.90, Ω = 1.67. Q_f = 1 for the HSS connecting surface in tension, 1.0 − 0.3U(1 + U) in compression, U = |P_ro/(F_c·A_g) + M_ro/(F_c·S)| ≤ 1.0, F_c = F_y (LRFD) or 0.60F_y (ASD). End distance of at least D·(1.25 − (B_b/D)/2) on both sides, otherwise the available strength is halved. Limits (Table K2.1A): D/t ≤ 50 (T) or 40 (cross); 0.2 < B_b/D ≤ 1.0 for transverse plates; F_y ≤ 360 MPa; F_y/F_u ≤ 0.8. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.
 
-**Verification**: 13 cases (3 boundary, 5 hand_calculation, 5 reject), in [`validation/mechanical/G-6401.yaml`](validation/mechanical/G-6401.yaml).
+**Verification**: 15 cases (3 boundary, 6 hand_calculation, 6 reject), in [`validation/mechanical/G-6401.yaml`](validation/mechanical/G-6401.yaml).
 
 Related: `mechanical/G-6406`, `mechanical/G-3404`
 
 **History**
 
+- 2026-12-25 · 2.0.0 · change · Follows sections K1 and K2 of ANSI/AISC 360-22. The end distance rule moved to K1.4: a connection closer to an open end is no longer outside the limits but keeps half of its strength. The effective width for punching shear B_ep (K1-2) is a new output for rectangular HSS. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
 - 2026-12-19 · 1.0.0 · added · First release. ([#359](https://github.com/CalcBasis/calcbasis/pull/359))
 
 ## mechanical/G-6402
@@ -111656,11 +111681,11 @@ Related: `mechanical/G-6502`, `mechanical/G-6002`, `mechanical/G-6505`
 
 **Moment connection classification FR, PR or simple from the secant stiffness (AISC 360 Commentary B3.4)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
-Classifies a beam-to-column connection as fully restrained, partially restrained or simple from its secant stiffness at service loads, K_s = M_s/θ_s, against K_sL/EI = 20 and 2 (AISC 360-16 Commentary B3.4), with the 20% of M_p strength floor and the 0.03 rad rotation capacity.
+Classifies a beam-to-column connection as fully restrained, partially restrained or simple from its secant stiffness at service loads, K_s = M_s/θ_s, against K_sL/EI = 20 and 2 (AISC 360-22 Commentary B3.4), with the 20% of M_p strength floor and the 0.03 rad rotation capacity.
 
-When to use: Use this to classify a beam-to-column connection as fully restrained, partially restrained or simple to the AISC 360-16 commentary on B3.4. Give the moment and rotation of the connection at service loads, and the beam length and second moment of area. Optionally give the connection strength and the beam's plastic moment, and the rotation capacity.
+When to use: Use this to classify a beam-to-column connection as fully restrained, partially restrained or simple to the AISC 360-22 commentary on B3.4. Give the moment and rotation of the connection at service loads, and the beam length and second moment of area. Optionally give the connection strength and the beam's plastic moment, and the rotation capacity.
 
 **Inputs**
 
@@ -111704,7 +111729,7 @@ When to use: Use this to classify a beam-to-column connection as fully restraine
 
 **Methods and sources**
 
-- ANSI/AISC 360-16, Specification for Structural Steel Buildings, Commentary (AISC). Status: method_cited. Secant stiffness at service loads K_s = M_s/θ_s. K_sL/EI ≥ 20: fully restrained; K_sL/EI ≤ 2: simple; between: partially restrained. Connections transmitting less than 20% of the beam's fully plastic moment at 0.02 rad may be taken as having no flexural strength; without a peak the strength is the moment at 0.02 rad. In the absence of an accurate analysis a rotation capacity θ_u of 0.03 rad is considered adequate. L and EI are those of the beam. Method cited; text not reproduced. Checked against the AISC 360-16 commentary text (2016-07-07 printing) on 2026-12-19.
+- ANSI/AISC 360-22, Specification for Structural Steel Buildings, Commentary (AISC). Status: method_cited. Secant stiffness at service loads K_s = M_s/θ_s. K_sL/EI ≥ 20: fully restrained; K_sL/EI ≤ 2: simple; between: partially restrained. Connections transmitting less than 20% of the beam's fully plastic moment at 0.02 rad may be taken as having no flexural strength; without a peak the strength is the moment at 0.02 rad. In the absence of an accurate analysis a rotation capacity θ_u of 0.03 rad is considered adequate. L and EI are those of the beam. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.
 
 **Verification**: 8 cases (1 boundary, 5 hand_calculation, 2 reject), in [`validation/mechanical/G-6505.yaml`](validation/mechanical/G-6505.yaml).
 
@@ -111712,6 +111737,7 @@ Related: `mechanical/G-6502`, `mechanical/G-6504`, `mechanical/G-6506`
 
 **History**
 
+- 2026-12-25 · 1.1.0 · change · Follows the Commentary to section B3.4 of ANSI/AISC 360-22 instead of the 2016 edition. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
 - 2026-12-19 · 1.0.0 · added · First release. ([#369](https://github.com/CalcBasis/calcbasis/pull/369))
 
 ## mechanical/G-6506
