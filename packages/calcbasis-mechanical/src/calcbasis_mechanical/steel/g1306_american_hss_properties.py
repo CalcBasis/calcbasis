@@ -13,12 +13,14 @@ _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 DENSITY = 7850.0
 
 AISC = Source(
-    title="ANSI/AISC 360-16, Specification for Structural Steel Buildings",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings",
     publisher="American Institute of Steel Construction",
     license_status="method_cited",
     section="B4.1b, B4.2, G4 and commentary H3.1 (C-H3-1, C-H3-3)",
-    note="Design wall thickness: 0.93 times the nominal wall, or the nominal wall for ASTM A1085 and A1065. Clear side "
-    "length and shear area, and the torsion constant C of the commentary, which assumes 2·t for the corners. Method cited; text not reproduced.",
+    note="Design wall thickness: 0.93 times the nominal wall, or the nominal wall for ASTM A1085 and A1065. "
+    "Clear side length and shear area, and the torsion constant C of the commentary, which assumes 2·t "
+    "for the corners. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-22 "
+    "(August 1, 2022, as revised in January 2025) on 2026-12-25.",
 )
 ATLAS = Source(
     title="ASTM A1085 properties chart and HSS section properties, A500 squares",
@@ -107,7 +109,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="American HSS and pipe: section properties with the design wall thickness (A500, A1085)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Section properties of a square, rectangular or round HSS or a steel pipe from its outside size and nominal wall, "
             "with the design wall thickness of AISC 360."

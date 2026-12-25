@@ -25,9 +25,9 @@ GAMMA_MF = {
     "safe_life_low": 1.15,
     "safe_life_high": 1.35,
 }
-# AISC 360-16 Table A-3.1 section 1: stress category, C_f, F_TH (MPa).
+# AISC 360-22 Table A-3.1 section 1: stress category, C_f, F_TH (MPa).
 AISC_DETAILS = {
-    "aisc_base_metal": ("A", 25.0, 165.0),
+    "aisc_base_metal": ("A", 25.0, 170.0),
     "aisc_weathering_base_metal": ("B", 12.0, 110.0),
     "aisc_reentrant_corner_r25": ("C", 4.4, 69.0),
     "aisc_reentrant_corner_r10": ("E′", 0.39, 18.0),
@@ -56,19 +56,21 @@ EN_19 = Source(
 )
 
 AISC_360 = Source(
-    title="ANSI/AISC 360-16, Specification for Structural Steel Buildings, Appendix 3",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, Appendix 3",
     publisher="American Institute of Steel Construction",
     license_status="method_cited",
     section="Appendix 3.1, 3.3(a), equation (A-3-1M), Table A-3.1 section 1",
-    note="Table A-3.1 section 1, plain material away from any welding: 1.1 base metal (not noncoated weathering "
-    "steel), as-rolled or cleaned, flame-cut edges with roughness ≤ 25 μm, no reentrant corners: A, C_f = 25, "
-    "F_TH = 165 MPa; 1.2 the same in noncoated weathering steel: B, 12, 110 MPa; 1.3 reentrant corners at copes, "
-    "cuts or block-outs and 1.4 weld access holes: R ≥ 25 mm formed by drilling and reaming or thermally cut and "
-    "ground bright, C, 4.4, 69 MPa; R ≥ 10 mm not ground, E′, 0.39, 18 MPa; 1.5 drilled or reamed holes: with "
-    "pretensioned bolts C, open holes D, 2.2, 48 MPa. F_SR = 6900·(C_f/n_SR)^0.333 ≥ F_TH (MPa). Fatigue is "
-    "evaluated when live load cycles exceed 20 000; no further evaluation below F_TH; peak cyclic stress ≤ "
-    "0.66F_y; with reversal the range is the numerical sum of tension and compression. Method cited; categories "
-    "reproduced as numbers. Checked against a public copy of AISC 360-16 on 2026-12-21.",
+    note="Table A-3.1 section 1, plain material away from any welding: 1.1 base metal (not noncoated "
+    "weathering steel), as-rolled or cleaned, flame-cut edges with roughness ≤ 25 μm, no reentrant "
+    "corners: A, C_f = 25, F_TH = 170 MPa; 1.2 the same in noncoated weathering steel: B, 12, 110 MPa; "
+    "1.3 reentrant corners at copes, cuts or block-outs and 1.4 weld access holes: R ≥ 25 mm formed by "
+    "drilling, or subpunching and reaming, or thermally cut and ground bright (at copes also by "
+    "water-jet cutting), C, 4.4, 69 MPa; R ≥ 10 mm not ground, E′, 0.39, 18 MPa; 1.5 drilled or reamed "
+    "holes: with pretensioned bolts C, open holes D, 2.2, 48 MPa. F_SR = 6900·(C_f/n_SR)^0.333 ≥ F_TH "
+    "(MPa). Fatigue is evaluated when live load cycles exceed 20 000; no further evaluation below F_TH; "
+    "peak cyclic stress ≤ 0.66F_y; with reversal the range is the numerical sum of tension and "
+    "compression. Method cited; categories reproduced as numbers. Checked against the text of ANSI/AISC "
+    "360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.",
 )
 
 
@@ -176,7 +178,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Fatigue of plain material: rolled products, cut edges, copes and holes (EN 1993-1-9, AISC 360)",
-        version="1.0.0",
+        version="2.0.0",
         summary=(
             "Fatigue check of plain steel base metal: rolled plates and sections, seamless hollow "
             "sections, cut edges, copes, weld access holes and holes. EN 1993-1-9 Table 8.1 details 1 to 7 give the "

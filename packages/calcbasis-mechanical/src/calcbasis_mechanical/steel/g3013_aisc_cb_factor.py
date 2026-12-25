@@ -7,14 +7,13 @@ from calcbasis import CalcError, Calculation, Output, Param, Source, register
 CALC_ID = "mechanical/G-3013"
 
 AISC_F1 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, chapter F, section F1 "
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter F, section F1 "
     "(lateral-torsional buckling modification factor)",
     publisher="AISC",
     license_status="method_cited",
     note="C_b from the absolute moments at the quarter, centre and three-quarter points of the unbraced "
-    "segment and the largest moment in it. Method cited; text not reproduced. "
-    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
-    "edition was not read.",
+    "segment and the largest moment in it. Method cited; text not reproduced. Checked against the text "
+    "of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.",
 )
 
 
@@ -51,7 +50,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Lateral-torsional buckling modification factor Cb (AISC 360 F1)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Lateral-torsional buckling modification factor C_b of AISC 360 section F1 for a beam segment "
             "between brace points, from the largest moment in the segment and the moments at its quarter, "

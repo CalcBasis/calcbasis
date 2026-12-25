@@ -13,17 +13,18 @@ CALC_ID = "mechanical/G-2105"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC_E7 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, chapter E, sections E3 and E7, table E7.1",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter E, sections E3 and E7, table E7.1",
     publisher="AISC",
     license_status="method_cited",
     section="E3, equations E3-2 to E3-4; E7, equations E7-1 to E7-7; table E7.1",
     note="P_n = F_cr·A_e. F_cr from E3 (F_e = π²E/(L_c/r)², F_cr = 0.658^(F_y/F_e)·F_y when F_y/F_e ≤ 2.25, "
     "otherwise 0.877F_e) or given from E4. Plate elements: b_e = b when λ ≤ λ_r·√(F_y/F_cr), otherwise "
-    "b·(1 − c_1·√(F_el/F_cr))·√(F_el/F_cr), F_el = (c_2·λ_r/λ)²·F_y, c_2 = (1 − √(1 − 4c_1))/(2c_1), c_1 = "
-    "0.18, 0.20 or 0.22 by table E7.1; A_e = A_g − Σ(b − b_e)·t. Round HSS: A_e = A_g for D/t ≤ 0.11E/F_y, "
-    "[0.038E/(F_y·D/t) + 2/3]·A_g below 0.45E/F_y (kept at most A_g). φ_c = 0.90, Ω_c = 1.67. Method cited; text not reproduced. "
-    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 edition "
-    "was not read.",
+    "b·(1 − c_1·√(F_el/F_cr))·√(F_el/F_cr), F_el = (c_2·λ_r/λ)²·F_y, c_2 = (1 − √(1 − 4c_1))/(2c_1), "
+    "c_1 = 0.18, 0.20 or 0.22 by table E7.1; A_e = A_g − Σ(b − b_e)·t. Round HSS: A_e = A_g for D/t ≤ "
+    "0.11E/F_y, [0.038E/(F_y·D/t) + 2/3]·A_g below 0.45E/F_y (kept at most A_g). φ_c = 0.90, Ω_c = "
+    "1.67. Method cited; text not reproduced. The 2022 edition writes the nominal stress as F_n; F_cr "
+    "is kept here. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, as revised in January "
+    "2025) on 2026-12-25.",
 )
 
 
@@ -113,7 +114,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Compression members with slender elements (AISC 360 E7)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Compressive strength P_n = F_cr·A_e of a member whose plates are slender, by AISC 360 section E7. "
             "F_cr comes from flexural buckling by E3 (from L_c/r) or is given from E4. Each plate element listed "
@@ -276,7 +277,8 @@ register(
             "Torsional and flexural-torsional buckling (E4) are not computed here: give F_cr from G-2102 when "
             "they govern. For single angles E7 uses F_cr from E3 only.",
             "Built-up members (E6) need the modified slenderness of E6 first.",
-            "AISC 360-22 was not read; check the edition your project uses.",
+            "The member is loaded through the centroid of the gross section; the shift of the centroid of "
+            "the effective section is not included.",
         ),
         sources=(AISC_E7,),
         related=("mechanical/G-5010", "mechanical/G-1401", "mechanical/G-2101", "mechanical/G-2102"),

@@ -9,14 +9,16 @@ from calcbasis import CalcError, Calculation, Output, Param, Source, register
 CALC_ID = "mechanical/G-2502"
 
 AISC_COMM = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, commentary to appendix 7 (alignment "
-    "charts for effective length of columns in sidesway-inhibited and sidesway-uninhibited frames)",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, commentary to appendix 7 "
+    "(alignment charts for effective length of columns in sidesway-inhibited and sidesway-uninhibited "
+    "frames)",
     publisher="AISC",
     license_status="method_cited",
     note="The alignment charts plot the solutions of two transcendental equations in π/K with the joint "
-    "stiffness ratios G_A and G_B = Σ(EI/L)_columns/Σ(EI/L)_girders. The commentary recommends G = 10 for a "
-    "pinned base and G = 1.0 for a fixed base. Equations cited. Checked against "
-    "equations C-A-7-1 and C-A-7-2 of the commentary to ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18.",
+    "stiffness ratios G_A and G_B = Σ(EI/L)_columns/Σ(EI/L)_girders. The commentary recommends G = 10 "
+    "for a pinned base and G = 1.0 for a fixed base. Equations cited. Checked against the text of "
+    "ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025), equations C-A-7-1 and C-A-7-2, on "
+    "2026-12-25.",
 )
 
 DUMONTEIL = Source(
@@ -89,7 +91,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Effective length factor K from the alignment chart equations",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Effective length factor of a column in a frame from the joint stiffness ratios at its two ends, "
             "by solving the equations behind the AISC alignment charts (nomographs) for frames with sidesway "

@@ -10,16 +10,16 @@ CALC_ID = "mechanical/G-3010"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC_F11 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, chapter F, section F11 (rectangular bars "
-    "and rounds)",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter F, section F11 "
+    "(rectangular bars and rounds)",
     publisher="AISC",
     license_status="method_cited",
-    note="Yielding: M_n = M_p = F_y·Z ≤ 1.6·F_y·S_x. Lateral-torsional buckling of rectangular bars bent about "
-    "the major axis: none for L_b·d/t² ≤ 0.08·E/F_y; M_n = C_b·[1.52 − 0.274·(L_b·d/t²)·F_y/E]·M_y ≤ M_p up to "
-    "1.9·E/F_y; beyond that M_n = F_cr·S_x ≤ M_p with F_cr = 1.9·E·C_b/(L_b·d/t²). Rounds and bars bent about the "
-    "minor axis do not buckle laterally. φ_b = 0.90, Ω_b = 1.67. Method cited; text not reproduced. "
-    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
-    "edition was not read.",
+    note="Yielding: M_n = M_p = F_y·Z ≤ 1.5·F_y·S_x for rectangular bars and ≤ 1.6·F_y·S_x for rounds. "
+    "Lateral-torsional buckling of rectangular bars bent about the major axis: none for L_b·d/t² ≤ "
+    "0.08·E/F_y; M_n = C_b·[1.52 − 0.274·(L_b·d/t²)·F_y/E]·M_y ≤ M_p up to 1.9·E/F_y; beyond that M_n = "
+    "F_cr·S_x ≤ M_p with F_cr = 1.9·E·C_b/(L_b·d/t²). Rounds and bars bent about the minor axis do not "
+    "buckle laterally. φ_b = 0.90, Ω_b = 1.67. Method cited; text not reproduced. Checked against the "
+    "text of ANSI/AISC 360-22 (August 1, 2022, as revised in January 2025) on 2026-12-25.",
 )
 
 
@@ -53,7 +53,7 @@ def _formula(v, ctx):
                     hint="Give the distance between points braced against lateral movement of the bar.",
                 )
             parameter = v["unbraced_length"] * d / t**2
-    my, mp = fy * s, min(fy * z, 1.6 * fy * s)
+    my, mp = fy * s, min(fy * z, (1.6 if shape == "round" else 1.5) * fy * s)
     nominal = mp
     state = 0.0
     if parameter > 1.9 * e / fy:
@@ -88,12 +88,13 @@ register(
     Calculation(
         id=CALC_ID,
         name="Flexural strength of rectangular bars and rounds (AISC 360 F11)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
-            "Flexural strength of a solid rectangular bar or a solid round by AISC 360 section F11. Rounds and "
-            "bars bent flatwise reach the plastic moment, capped at 1.6 times the yield moment. A deep bar bent "
-            "about its major axis can buckle sideways, which is governed by L_b·d/t². Typical uses are plates "
-            "loaded on edge, such as lifting lugs, hangers and connection plates."
+            "Flexural strength of a solid rectangular bar or a solid round by AISC 360 section F11. Rounds "
+            "and bars bent flatwise reach the plastic moment, capped at 1.6 times the yield moment for "
+            "rounds and 1.5 times for bars. A deep bar bent about its major axis can buckle sideways, which "
+            "is governed by L_b·d/t². Typical uses are plates loaded on edge, such as lifting lugs, hangers "
+            "and connection plates."
         ),
         keywords=(
             "AISC 360",
@@ -190,7 +191,13 @@ register(
             Output("available_strength", "φ_b·M_n (LRFD) or M_n/Ω_b (ASD).", "kN*m", "M_c"),
             Output("nominal_strength", "Nominal flexural strength.", "kN*m", "M_n"),
             Output("utilization", "required_strength / available strength (when the moment is given).", "1"),
-            Output("plastic_moment", "F_y·Z, not more than 1.6·F_y·S_x.", "kN*m", "M_p", intermediate=True),
+            Output(
+                "plastic_moment",
+                "F_y·Z, not more than 1.5·F_y·S_x (rectangular) or 1.6·F_y·S_x (round).",
+                "kN*m",
+                "M_p",
+                intermediate=True,
+            ),
             Output("yield_moment", "F_y·S_x.", "kN*m", "M_y", intermediate=True),
             Output(
                 "slenderness_parameter",
@@ -206,7 +213,7 @@ register(
             ),
         ),
         formulas=(
-            "M_p = F_y·Z ≤ 1.6·F_y·S_x,   M_y = F_y·S_x",
+            "M_p = F_y·Z ≤ 1.5·F_y·S_x (rectangular) or 1.6·F_y·S_x (round),   M_y = F_y·S_x",
             "rectangular: S_x = t·d²/6, Z = t·d²/4;   round: S = π·d³/32, Z = d³/6",
             "L_b·d/t² ≤ 0.08·E/F_y: M_n = M_p",
             "0.08·E/F_y < L_b·d/t² ≤ 1.9·E/F_y: M_n = C_b·[1.52 − 0.274·(L_b·d/t²)·F_y/E]·M_y ≤ M_p",

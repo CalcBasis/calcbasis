@@ -12,21 +12,24 @@ CALC_ID = "mechanical/G-6401"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC_K = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, chapter K, sections K1 and K2, Tables "
-    "K2.1 and K2.1A",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter K, sections K1 and K2, "
+    "Tables K2.1 and K2.1A",
     publisher="AISC",
     license_status="method_cited",
-    section="K1.1; K1.2a, equation K1-1; K2.2, Table K2.1 (equations K2-1a to K2-4) and Table K2.1A",
-    note="Effective width of a plate or branch on a rectangular HSS face: B_e = (10/(B/t))·(F_y·t/(F_yb·t_b))·B_b "
-    "≤ B_b. Round HSS, transverse plate T- and cross-connections, HSS local yielding: R_n·sinθ = F_y·t²·(5.5/(1 "
-    "− 0.81·B_b/D))·Q_f; out-of-plane bending M_n = 0.5·B_b·R_n. Longitudinal plate T-, Y- and "
-    "cross-connections, HSS plastification: R_n·sinθ = 5.5·F_y·t²·(1 + 0.25·l_b/D)·Q_f; in-plane bending "
-    "M_n = 0.8·l_b·R_n. φ = 0.90, Ω = 1.67. Q_f = 1 for the HSS connecting surface in tension, 1.0 − 0.3U(1 + "
-    "U) in compression, U = |P_ro/(F_c·A_g) + M_ro/(F_c·S)|, F_c = F_y (LRFD) or 0.60F_y (ASD). Limits (Table "
-    "K2.1A): D/t ≤ 50 (T) or 40 (cross); 0.2 < B_b/D ≤ 1.0 for transverse plates; F_y ≤ 360 MPa; F_y/F_u ≤ "
-    "0.8; l_end ≥ D·(1.25 − (B_b/D)/2) for plates under axial load. Method cited; text not reproduced. Checked "
-    "against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 edition was not "
-    "read.",
+    section="K1.1; K1.2a, equations K1-1 and K1-2; K1.3, equations K1-3 and K1-6; K1.4, equation K1-8; K2.2, "
+    "Table K2.1 (equations K2-1a to K2-2b) and Table K2.1A",
+    note="Effective width of a plate or branch on a rectangular HSS face: B_e = "
+    "(10/(B/t))·(F_y·t/(F_yb·t_b))·B_b ≤ B_b for local yielding of the plate, B_ep = (10/(B/t))·B_b ≤ "
+    "B_b for punching shear. Round HSS, transverse plate T- and cross-connections, HSS local yielding: "
+    "R_n·sinθ = F_y·t²·(5.5/(1 − 0.81·B_b/D))·Q_f; out-of-plane bending M_n = 0.5·B_b·R_n. Longitudinal "
+    "plate T-, Y- and cross-connections, HSS plastification: R_n·sinθ = 5.5·F_y·t²·(1 + "
+    "0.25·l_b/D)·Q_f; in-plane bending M_n = 0.8·l_b·R_n. φ = 0.90, Ω = 1.67. Q_f = 1 for the HSS "
+    "connecting surface in tension, 1.0 − 0.3U(1 + U) in compression, U = |P_ro/(F_c·A_g) + "
+    "M_ro/(F_c·S)| ≤ 1.0, F_c = F_y (LRFD) or 0.60F_y (ASD). End distance of at least D·(1.25 − "
+    "(B_b/D)/2) on both sides, otherwise the available strength is halved. Limits (Table K2.1A): D/t ≤ "
+    "50 (T) or 40 (cross); 0.2 < B_b/D ≤ 1.0 for transverse plates; F_y ≤ 360 MPa; F_y/F_u ≤ 0.8. "
+    "Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-22 (August 1, 2022, "
+    "as revised in January 2025) on 2026-12-25.",
 )
 
 
@@ -36,7 +39,7 @@ def effective_width(b: float, t: float, fy: float, bb: float, tb: float, fyb: fl
 
 
 def chord_factor(v, basis: str) -> tuple[float, float]:
-    """(Q_f, U) of equations K2-3 and K2-4."""
+    """(Q_f, U) of equations K1-3 and K1-6."""
     if v["chord_face"] == "tension":
         return 1.0, 0.0
     names = ("chord_axial_force", "chord_area")
@@ -58,6 +61,12 @@ def chord_factor(v, basis: str) -> tuple[float, float]:
             )
         u += v["chord_moment"] * 1e6 / (fc * v["chord_modulus"])
     u = abs(u)
+    if u > 1.0 + 1e-9:
+        raise CalcError(
+            "out_of_scope",
+            f"{CALC_ID}: U = {u:.3f} is above 1.0, the limit of equation K1-6. No result is returned.",
+            hint="The HSS is loaded beyond its own strength; use a larger section.",
+        )
     return 1.0 - 0.3 * u * (1.0 + u), u
 
 
@@ -111,15 +120,19 @@ def _round(v, ctx, out):
         end_min = d * 1.25
         if v["plate_width"] is not None:
             end_min = d * (1.25 - v["plate_width"] / d / 2.0)
+    share = 1.0
     if v["end_distance"] is not None and v["end_distance"] < end_min - 1e-9:
-        _refuse(
-            f"l_end = {v['end_distance']:g} mm is less than D·(1.25 − (B_b/D)/2) = {end_min:.1f} mm (Table K2.1A).",
-            "Move the plate away from the chord end, or cap the end.",
+        share = 0.5
+        ctx.warn(
+            "short_end_distance",
+            f"l_end = {v['end_distance']:g} mm is less than D·(1.25 − (B_b/D)/2) = {end_min:.1f} mm: the available "
+            "strength is halved (K1.4). It applies to an unreinforced end.",
         )
+    out["minimum_end_distance"] = end_min
     out["nominal_strength"] = rn
-    out["available_strength"] = available(rn, basis, 0.90, 1.67)
+    out["available_strength"] = share * available(rn, basis, 0.90, 1.67)
     out["nominal_moment"] = mn
-    out["available_moment"] = available(mn, basis, 0.90, 1.67)
+    out["available_moment"] = share * available(mn, basis, 0.90, 1.67)
     ratios = []
     if v["required_force"] is not None:
         out["utilization"] = v["required_force"] / out["available_strength"]
@@ -152,10 +165,11 @@ def _formula(v, ctx):
         )
         out["effective_width"] = be
         out["effective_ratio"] = be / v["plate_width"]
+        out["punching_width"] = min(10.0 / (v["width"] / v["wall_thickness"]), 1.0) * v["plate_width"]
         ctx.warn(
             "chapter_j_limit_states",
             "For rectangular HSS, K2.3 sends concentrated loads to the limit states of "
-            "chapter J; only B_e is computed here.",
+            "chapter J; only the effective widths are computed here.",
         )
         return out
     names = ("diameter", "wall_thickness", "plate_orientation", "design_basis")
@@ -178,12 +192,13 @@ register(
     Calculation(
         id=CALC_ID,
         name="Plate-to-HSS connections: round HSS wall strength and rectangular HSS effective width (AISC 360 K1, K2)",
-        version="1.0.0",
+        version="2.0.0",
         summary=(
-            "Strength of a round HSS wall loaded by a welded plate, by AISC 360 Table K2.1: transverse plates (HSS "
-            "local yielding, with out-of-plane bending) and longitudinal plates (HSS plastification, with "
-            "in-plane bending), with the chord stress factor Q_f and the Table K2.1A limits. For rectangular HSS it "
-            "gives the effective width B_e of a plate or branch by K1.2a."
+            "Strength of a round HSS wall loaded by a welded plate, by AISC 360 Table K2.1: transverse "
+            "plates (HSS local yielding, with out-of-plane bending) and longitudinal plates (HSS "
+            "plastification, with in-plane bending), with the chord stress factor Q_f the end distance rule "
+            "of K1.4 and the Table K2.1A limits. For rectangular HSS it gives the effective widths B_e and "
+            "B_ep of a plate or branch by K1.2a."
         ),
         keywords=(
             "AISC 360",
@@ -271,7 +286,8 @@ register(
             _p("tensile_strength", "F_u of the HSS, to check F_y/F_u ≤ 0.8. Optional.", "MPa", "F_u", required=False),
             _p(
                 "end_distance",
-                "Distance l_end from the near side of the plate to the HSS end. Optional.",
+                "Distance l_end from the near side of the plate to an open HSS end; a short distance halves "
+                "the strength (K1.4). Optional.",
                 "mm",
                 "l_end",
                 required=False,
@@ -312,7 +328,20 @@ register(
             Output("utilization", "P_r/R_c.", "1"),
             Output("available_moment", "φ·M_n or M_n/Ω for plate bending (round HSS).", "kN*m", "M_c"),
             Output("moment_utilization", "M_r/M_c.", "1"),
-            Output("effective_width", "Effective width B_e (rectangular HSS).", "mm", "B_e"),
+            Output(
+                "effective_width",
+                "Effective width B_e for local yielding of the plate or branch (rectangular HSS).",
+                "mm",
+                "B_e",
+            ),
+            Output("punching_width", "Effective width B_ep for punching shear (rectangular HSS).", "mm", "B_ep"),
+            Output(
+                "minimum_end_distance",
+                "D·(1.25 − (B_b/D)/2), the end distance for the full strength.",
+                "mm",
+                "l_end,min",
+                intermediate=True,
+            ),
             Output("nominal_strength", "R_n.", "kN", "R_n", intermediate=True),
             Output(
                 "nominal_moment",
@@ -334,10 +363,10 @@ register(
             "longitudinal plate, in-plane bending: M_n = 0.8·l_b·R_n",
             "φ = 0.90, Ω = 1.67",
             "Q_f = 1 (HSS face in tension); Q_f = 1.0 − 0.3U(1 + U) (compression)",
-            "U = |P_ro/(F_c·A_g) + M_ro/(F_c·S)|, F_c = F_y (LRFD), 0.60F_y (ASD)",
+            "U = |P_ro/(F_c·A_g) + M_ro/(F_c·S)| ≤ 1.0, F_c = F_y (LRFD), 0.60F_y (ASD)",
             "D/t ≤ 50 (T), 40 (cross); 0.2 < B_b/D ≤ 1.0; F_y ≤ 360 MPa; F_y/F_u ≤ 0.8",
-            "l_end ≥ D·(1.25 − (B_b/D)/2)",
-            "rectangular HSS: B_e = (10/(B/t))·(F_y·t/(F_yb·t_b))·B_b ≤ B_b",
+            "l_end < D·(1.25 − (B_b/D)/2): R_c and M_c are halved",
+            "rectangular HSS: B_e = (10/(B/t))·(F_y·t/(F_yb·t_b))·B_b ≤ B_b; punching B_ep = (10/(B/t))·B_b ≤ B_b",
         ),
         assumptions=(
             "Plate and HSS centerlines lie in one plane (K1).",
@@ -347,11 +376,11 @@ register(
             "Outside the Table K2.1A limits the Specification asks for rational analysis; such cases are refused.",
         ),
         limitations=(
-            "Branch plate shear and cap plates (also named in Table K2.1A) have no equations in Table K2.1 and are "
-            "not covered.",
-            "Rectangular HSS: only B_e is computed; the chapter J limit states (J10) must be checked separately.",
+            "Cap plates have no equations in Table K2.1 and are not covered.",
+            "Rectangular HSS: only B_e and B_ep are computed; the chapter J limit states (J10) must be "
+            "checked separately.",
             "The weld of the plate to the HSS is not designed here.",
-            "AISC 360-22 was not read; check the edition your project uses.",
+            "An end that is capped or stiffened does not need the end distance; leave end_distance out for it.",
         ),
         sources=(AISC_K,),
         related=("mechanical/G-6406", "mechanical/G-3404"),

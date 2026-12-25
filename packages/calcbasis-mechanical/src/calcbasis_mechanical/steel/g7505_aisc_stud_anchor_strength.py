@@ -12,22 +12,22 @@ CALC_ID = "mechanical/G-7505"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC_I8 = Source(
-    title="ANSI/AISC 360, Specification for Structural Steel Buildings, chapter I, sections I1.3, I3.2c, I8.1, "
-    "I8.2 and I8.2a",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, chapter I, sections I1.3, I3.2c, "
+    "I8.1, I8.2 and I8.2a",
     publisher="AISC",
     license_status="method_cited",
     section="I8.2a, equation I8-1 and the definitions of R_g and R_p; I8.1; I8.2; I3.2c.1; I1.3",
-    note="Q_n = 0.5·A_sa·√(f'c·E_c) ≤ R_g·R_p·A_sa·F_u, E_c = 0.043·w_c^1.5·√f'c (MPa). R_g = 1.0 for one stud "
-    "per rib with the deck perpendicular, any number in a row welded directly to the steel shape, or any number "
-    "in a row through deck parallel to the beam with w_r/h_r ≥ 1.5; 0.85 for two studs per rib with the deck "
-    "perpendicular, or one stud through parallel deck with w_r/h_r < 1.5; 0.7 for three or more per rib with "
-    "the deck perpendicular. R_p = 0.75 for studs welded directly to the steel shape, through deck parallel to "
-    "the beam, or with the deck perpendicular and e_mid-ht ≥ 50 mm; 0.6 with the deck perpendicular and "
-    "e_mid-ht < 50 mm. I8.1: d_sa ≤ 19 mm, except 22 and 25 mm for shear transfer in solid slabs; d_sa ≤ "
-    "2.5·t of the base metal unless welded over the web. I8.2: installed length ≥ 4·d_sa. I3.2c.1: rib "
-    "height ≤ 75 mm, w_r ≥ 50 mm, studs at least 38 mm above the deck. Method cited; text not reproduced. "
-    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 edition "
-    "was not read.",
+    note="Q_n = 0.5·A_sa·√(f'c·E_c) ≤ R_g·R_p·A_sa·F_u, E_c = 0.043·w_c^1.5·√f'c (MPa). R_g = 1.0 for one "
+    "stud per rib with the deck perpendicular, any number in a row welded directly to the steel shape, "
+    "or any number in a row through deck parallel to the beam with w_r/h_r ≥ 1.5; 0.85 for two studs "
+    "per rib with the deck perpendicular, or one stud through parallel deck with w_r/h_r < 1.5; 0.7 for "
+    "three or more per rib with the deck perpendicular. R_p = 0.75 for studs welded directly to the "
+    "steel shape, through deck parallel to the beam, or with the deck perpendicular and e_mid-ht ≥ 50 "
+    "mm; 0.6 with the deck perpendicular and e_mid-ht < 50 mm. I8.1: d_sa ≤ 19 mm, except 22 and 25 mm "
+    "for shear transfer in solid slabs; d_sa ≤ 2.5·t of the base metal unless welded over the web. "
+    "I8.2: installed length ≥ 4·d_sa. I3.2c.1: rib height ≤ 75 mm, w_r ≥ 50 mm, studs at least 38 mm "
+    "above the deck. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-22 "
+    "(August 1, 2022, as revised in January 2025) on 2026-12-25.",
 )
 
 
@@ -127,7 +127,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Headed stud anchor shear strength in a composite beam (AISC 360 I8.2a)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Nominal shear strength Q_n of one steel headed stud anchor in a solid slab or a slab on formed steel "
             "deck, by AISC 360 section I8.2a: the concrete limit 0.5·A_sa·√(f'c·E_c) and the stud limit "
@@ -270,7 +270,7 @@ register(
             "Channel anchors (I8.2b) are not covered.",
             "Spacing, edge distance and cover (I8.2d) are checked in G-7506, not here.",
             "With parallel deck and w_r/h_r < 1.5, I8.2a gives R_g only for one stud; more studs are refused.",
-            "AISC 360-22 was not read; check the edition your project uses.",
+            "The performance-based alternative of I8.4 for other anchors and configurations is not covered.",
         ),
         sources=(AISC_I8,),
         related=("mechanical/G-7506", "mechanical/G-7507"),

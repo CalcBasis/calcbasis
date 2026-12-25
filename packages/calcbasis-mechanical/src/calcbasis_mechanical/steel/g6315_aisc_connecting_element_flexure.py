@@ -8,22 +8,29 @@ CALC_ID = "mechanical/G-6315"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 AISC = Source(
-    title="ANSI/AISC 360-16, Specification for Structural Steel Buildings, with Commentary",
+    title="ANSI/AISC 360-22, Specification for Structural Steel Buildings, with Commentary",
     publisher="AISC",
     license_status="method_cited",
-    section="J4.5; Commentary J4.5 (C-J4-1), (C-J4-2)",
+    section="J4.5 and Commentary J4.5",
     note="Available flexural strength of connecting elements: LRFD min(0.9F_yZ_gross, 0.75F_uZ_net), ASD "
-    "min(F_yZ_gross/1.67, F_uZ_net/2.00); if deflection is a concern also check the factored loads against "
-    "0.9F_yS_gross. Z_net = (1/4)t(s − d_h′)(n²s − d_h′) for an odd number of bolt rows, (1/4)t(s − d_h′)n²s for an "
-    "even number. Local buckling and lateral-torsional buckling of long thin plates go to section F11. Method "
-    "cited; text not reproduced. Checked against the AISC 360-16 text (2016-07-07 printing) on 2026-12-19.",
+    "min(F_yZ_gross/1.67, F_uZ_net/2.00); if deflection is a concern also check the factored loads "
+    "against 0.9F_yS_gross. Local buckling and lateral-torsional buckling of long thin plates go to "
+    "section F11. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-22 "
+    "(August 1, 2022, as revised in January 2025) on 2026-12-25.",
+)
+STATICS = Source(
+    title="Net plastic modulus of a plate with one line of holes",
+    publisher="CalcBasis",
+    license_status="own_derivation",
+    note="Z_gross less the plastic modulus of the holes about mid-depth. Hole centres lie at ± s/2, ± 3s/2 … for an even n, "
+    "and at 0, ± s, ± 2s … for an odd n; the hole at mid-depth removes t·d_h′²/4.",
 )
 
 
 def net_plastic_modulus(t, s, dh, n):
-    """Z_net of (C-J4-1) or (C-J4-2) for n bolt rows at pitch s."""
+    """Exact net plastic modulus for n bolt rows at pitch s and edge distances of s/2."""
     if n % 2:
-        return 0.25 * t * (s - dh) * (n * n * s - dh)
+        return 0.25 * t * (s - dh) * (n * n * s + dh)
     return 0.25 * t * (s - dh) * n * n * s
 
 
@@ -39,7 +46,7 @@ def _formula(v, ctx):
     if abs(d - n * s) > 1e-6 * d:
         ctx.warn(
             "edge_distance",
-            f"d = {d:g} mm differs from n·s = {n * s:g} mm; Z_net of (C-J4-1)/(C-J4-2) assumes edge distances of s/2.",
+            f"d = {d:g} mm differs from n·s = {n * s:g} mm; Z_net assumes edge distances of s/2.",
         )
     zg = t * d * d / 4.0
     sg = t * d * d / 6.0
@@ -67,12 +74,12 @@ register(
     Calculation(
         id=CALC_ID,
         name="Connecting plate in-plane flexure: gross yielding and Z_net flexural rupture (AISC 360 J4.5)",
-        version="1.0.0",
+        version="2.0.0",
         summary=(
-            "Available flexural strength of a connecting plate (gusset, shear tab, splice plate) bent in its plane, "
-            "to AISC 360-16 J4.5 and its Commentary: flexural yielding on the gross plastic modulus and flexural "
-            "rupture on the plastic modulus Z_net left by one line of fasteners (C-J4-1, C-J4-2), with the elastic check "
-            "0.9F_yS_gross when deflection matters."
+            "Available flexural strength of a connecting plate (gusset, shear tab, splice plate) bent in its "
+            "plane, to AISC 360-22 J4.5 and its Commentary: flexural yielding on the gross plastic modulus "
+            "and flexural rupture on the plastic modulus Z_net left by one line of fasteners, with the "
+            "elastic check 0.9F_yS_gross when deflection matters."
         ),
         keywords=(
             "AISC 360 J4.5",
@@ -111,24 +118,25 @@ register(
             Output("elastic_strength_moment", "0.9F_yS_gross or F_yS_gross/1.67, for deflection.", "kN*m", "M_c,e"),
             Output("utilization", "M_r/M_c.", "1"),
             Output("gross_plastic_modulus", "Z_gross = td²/4.", "mm**3", "Z_gross", intermediate=True),
-            Output("net_plastic_modulus", "Z_net (C-J4-1 or C-J4-2).", "mm**3", "Z_net", intermediate=True),
+            Output("net_plastic_modulus", "Net plastic modulus Z_net.", "mm**3", "Z_net", intermediate=True),
         ),
         formulas=(
             "LRFD: M_c = min(0.9F_y·Z_gross, 0.75F_u·Z_net)",
             "ASD: M_c = min(F_y·Z_gross/1.67, F_u·Z_net/2.00)",
             "Z_gross = td²/4,   S_gross = td²/6",
-            "n odd: Z_net = (1/4)t(s − d_h′)(n²s − d_h′)",
+            "n odd: Z_net = (1/4)t(s − d_h′)(n²s + d_h′)",
             "n even: Z_net = (1/4)t(s − d_h′)n²s",
         ),
         assumptions=(
             "Rectangular plate bent in its own plane, with one line of n bolts at pitch s and edge distances of s/2.",
-            "Z_net is taken as the Commentary gives it; for an odd n it is a little below the exact net plastic modulus.",
+            "Z_net is the exact plastic modulus of the net section. The 2016 Commentary printed (n²s − d_h′) "
+            "for an odd n, a little on the low side; the 2022 Commentary prints no equation.",
         ),
         limitations=(
             "Lateral-torsional and local buckling of long thin plates are not checked here; see G-3010 (section F11).",
             "Coped beams, prying and extended single-plate connections follow AISC Manual parts 9 and 10, not covered.",
         ),
-        sources=(AISC,),
+        sources=(AISC, STATICS),
         related=("mechanical/G-3010", "mechanical/G-6314", "mechanical/G-6207"),
         formula=_formula,
     )
