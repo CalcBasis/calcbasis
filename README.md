@@ -80,7 +80,7 @@ Numbers from the catalog on 2026-12-23. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **4,746** in total: 4,126 open source, 620 closed source in the hosted service |
+| **Calculations** | **4,755** in total: 4,126 open source, 629 closed source in the hosted service |
 | **Verification cases** | **28,875**: 2,029 from published literature, 11,372 hand calculations, 1,920 cross-checks, 6,086 boundary and 7,468 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
@@ -220,7 +220,7 @@ floating roof tanks, true vapour pressure and tank temperatures to AP-42 (June 2
 </details>
 
 <details>
-<summary><b>🪝 Cranes</b> · 198 open, 24 hosted, more being added</summary>
+<summary><b>🪝 Cranes</b> · 198 open, 33 hosted, more being added</summary>
 
 <br>
 
@@ -288,7 +288,8 @@ In the hosted service: lattice booms, tower crane masts, elastic wall ties and t
 shape, outriggers on a soft frame, guyed masts, track ropes, jibs on booms, trolley frames, and bridge cranes, gantry legs
 and Vierendeel girders as frames and grids. Box girders of bridge cranes in full: strength, web panels, lightest section, fatigue
 life and a report with all checks. Four-truss bridges, quay crane girders, boom strength, climbing cages, mobile crane chassis,
-and uprating of old cranes.
+and uprating of old cranes. Distortion of box girders, superlift masts, turntables, portals of harbour and quay cranes,
+unloader girders and the raceway of slewing rings.
 
 </details>
 

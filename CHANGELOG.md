@@ -222,6 +222,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/K-2214` 1.0.0 · added · First release.
 - `mechanical/K-2314` 1.0.0 · added · First release.
 - `mechanical/K-2503` 1.0.0 · added · First release. ([#589](https://github.com/CalcBasis/calcbasis/pull/589))
+- `mechanical/K-3010` 1.0.0 · added · First release.
 - `mechanical/K-3012` 1.0.0 · added · First release.
 - `mechanical/K-3015` 1.0.0 · added · First release.
 - `mechanical/K-3110` 1.0.0 · added · First release. ([#589](https://github.com/CalcBasis/calcbasis/pull/589))
@@ -236,7 +237,9 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/K-4010` 1.0.0 · added · First release.
 - `mechanical/K-4012` 1.0.0 · added · First release. ([#589](https://github.com/CalcBasis/calcbasis/pull/589))
 - `mechanical/K-4013` 1.0.0 · added · First release.
+- `mechanical/K-4014` 1.0.0 · added · First release.
 - `mechanical/K-4110` 1.0.0 · added · First release.
+- `mechanical/K-4111` 1.0.0 · added · First release.
 - `mechanical/K-4205` 1.0.0 · added · First release. ([#594](https://github.com/CalcBasis/calcbasis/pull/594))
 - `mechanical/K-4209` 1.0.0 · added · First release. ([#589](https://github.com/CalcBasis/calcbasis/pull/589))
 - `mechanical/K-5002` 1.0.0 · added · First release.
@@ -247,9 +250,13 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/K-5211` 1.0.0 · added · First release.
 - `mechanical/K-6002` 1.0.0 · added · First release.
 - `mechanical/K-6005` 1.0.0 · added · First release.
+- `mechanical/K-6006` 1.0.0 · added · First release.
 - `mechanical/K-6009` 1.0.0 · added · First release. ([#589](https://github.com/CalcBasis/calcbasis/pull/589))
+- `mechanical/K-6101` 1.0.0 · added · First release.
 - `mechanical/K-6105` 1.0.0 · added · First release.
+- `mechanical/K-6107` 1.0.0 · added · First release.
 - `mechanical/K-6110` 1.0.0 · added · First release. ([#594](https://github.com/CalcBasis/calcbasis/pull/594))
+- `mechanical/K-6113` 1.0.0 · added · First release.
 - `mechanical/K-6302` 1.0.0 · added · First release.
 - `mechanical/K-6308` 1.0.0 · added · First release.
 - `mechanical/K-6311` 1.0.0 · added · First release. ([#594](https://github.com/CalcBasis/calcbasis/pull/594))
@@ -258,11 +265,13 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/K-6316` 1.0.0 · added · First release. ([#594](https://github.com/CalcBasis/calcbasis/pull/594))
 - `mechanical/K-6317` 1.0.0 · added · First release. ([#589](https://github.com/CalcBasis/calcbasis/pull/589))
 - `mechanical/K-7106` 1.0.1 · change · A level rope fixed at rail height is refused. Reason: With rope_angle and rope_height both zero the rope has no lever arm against tipping and the call divided by zero (internal error). Effect on results: No result changes. Such inputs returned an internal error and now return out_of_scope. Reported by Found in our own review. ([#603](https://github.com/CalcBasis/calcbasis/pull/603))
+- `mechanical/K-8007` 1.0.0 · added · First release.
 - `mechanical/K-8104` 1.0.0 · added · First release. ([#589](https://github.com/CalcBasis/calcbasis/pull/589))
 - `mechanical/K-8109` 1.0.0 · added · First release. ([#589](https://github.com/CalcBasis/calcbasis/pull/589))
 - `mechanical/K-8207` 1.0.0 · added · First release.
 - `mechanical/K-8208` 1.0.0 · added · First release. ([#594](https://github.com/CalcBasis/calcbasis/pull/594))
 - `mechanical/K-8211` 1.0.0 · added · First release.
+- `mechanical/K-8212` 1.0.0 · added · First release.
 - `mechanical/M-3306` 1.0.1 · change · Inputs whose heat balance has no solution with a real oil are refused with a message. Reason: When the working point needed a viscosity outside 0.5 to 100000 mm²/s (for example at an extreme speed), or when a viscosity of 0.3 mm²/s or less was given, the call ended in an internal error. Effect on results: No result changes. Such inputs returned an internal error and now return out_of_scope. Reported by Found in our own review. ([#603](https://github.com/CalcBasis/calcbasis/pull/603))
 - `mechanical/P-342` 1.0.1 · change · A system curve that a single pump cannot overcome no longer fails. Reason: When the static head equals the shut-off head of one pump its flow is zero, and the flow gain divided by zero (internal error). Effect on results: No result changes. Such inputs returned an internal error and now return the results without flow_gain. Reported by Found in our own review. ([#603](https://github.com/CalcBasis/calcbasis/pull/603))
 - `mechanical/Q-1008` 1.0.0 · added · First release.
