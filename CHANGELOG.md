@@ -231,6 +231,28 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/G-7764` 1.0.0 · added · First release. ([#604](https://github.com/CalcBasis/calcbasis/pull/604))
 - `mechanical/G-7765` 1.0.0 · added · First release. ([#604](https://github.com/CalcBasis/calcbasis/pull/604))
 - `mechanical/G-7766` 1.0.0 · added · First release. ([#604](https://github.com/CalcBasis/calcbasis/pull/604))
+- `mechanical/G-7767` 1.0.0 · added · First release.
+- `mechanical/G-7768` 1.0.0 · added · First release.
+- `mechanical/G-7769` 1.0.0 · added · First release.
+- `mechanical/G-7770` 1.0.0 · added · First release.
+- `mechanical/G-7771` 1.0.0 · added · First release.
+- `mechanical/G-7772` 1.0.0 · added · First release.
+- `mechanical/G-7773` 1.0.0 · added · First release.
+- `mechanical/G-7774` 1.0.0 · added · First release.
+- `mechanical/G-7775` 1.0.0 · added · First release. ([#621](https://github.com/CalcBasis/calcbasis/pull/621))
+- `mechanical/G-7776` 1.0.0 · added · First release. ([#621](https://github.com/CalcBasis/calcbasis/pull/621))
+- `mechanical/G-7777` 1.0.0 · added · First release. ([#621](https://github.com/CalcBasis/calcbasis/pull/621))
+- `mechanical/G-7778` 1.0.0 · added · First release. ([#621](https://github.com/CalcBasis/calcbasis/pull/621))
+- `mechanical/G-7779` 1.0.0 · added · First release. ([#621](https://github.com/CalcBasis/calcbasis/pull/621))
+- `mechanical/G-7780` 1.0.0 · added · First release. ([#621](https://github.com/CalcBasis/calcbasis/pull/621))
+- `mechanical/G-7781` 1.0.0 · added · First release. ([#621](https://github.com/CalcBasis/calcbasis/pull/621))
+- `mechanical/G-7782` 1.0.0 · added · First release. ([#621](https://github.com/CalcBasis/calcbasis/pull/621))
+- `mechanical/G-7783` 1.0.0 · added · First release. ([#621](https://github.com/CalcBasis/calcbasis/pull/621))
+- `mechanical/G-7784` 1.0.0 · added · First release. ([#621](https://github.com/CalcBasis/calcbasis/pull/621))
+- `mechanical/G-7785` 1.0.0 · added · First release. ([#621](https://github.com/CalcBasis/calcbasis/pull/621))
+- `mechanical/G-7786` 1.0.0 · added · First release.
+- `mechanical/G-7787` 1.0.0 · added · First release. ([#621](https://github.com/CalcBasis/calcbasis/pull/621))
+- `mechanical/G-7788` 1.0.0 · added · First release. ([#621](https://github.com/CalcBasis/calcbasis/pull/621))
 - `mechanical/G-8301` 2.0.0 · change · Follows Appendix 3 and Table A-3.1 of ANSI/AISC 360-22. The threshold of stress category A in MPa is 170 instead of 165. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: Only the detail aisc_base_metal changes, when the threshold governs (more than about 1.7 million cycles): the allowable stress range is 170 MPa instead of 165 MPa. The other AISC details and EN 1993-1-9 are unchanged. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
 - `mechanical/G-8302` 1.1.0 · change · Follows Appendix 3.1 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The equations and coefficients are the same in both editions. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
 - `mechanical/G-8405` 2.0.0 · change · Follows Table A-4.2.1 of ANSI/AISC 360-22. The choice aisc_360_16 is now aisc_360_22, and AISC steels above 450 MPa are refused, as Appendix 4.2.3b covers only up to 450 MPa. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: The factors are the same in both editions. Calls with aisc_360_16 must use aisc_360_22. With AISC and F_y above 450 MPa no result is returned. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))

@@ -109,9 +109,6 @@ STEEL_SYMBOLS = {
     "E_s·I_s": r"E_s I_s",
     "ΔT_avg": r"\Delta T_{avg}",
     "ΔT_g": r"\Delta T_g",
-    "GA_eff": r"GA_{eff}",
-    "GA_un": r"GA_{un}",
-    "GA_cr": r"GA_{cr}",
     "φ·V_c": r"\phi V_c",
     "h_w/L_w": r"h_w/L_w",
     "L_cb/d": r"L_{cb}/d",
@@ -13730,7 +13727,7 @@ STEEL = {
     },
     "mechanical/G-7775": {
         "group": "steel-sections",
-        "slug": "g-7775-aisc-existing-steel-test-strength",
+        "slug": "g-7775-aisc-existing-steel-tests",
         "featured_case": "G-7775-V1",
         "guidance": (
             "Use one set of results for one kind of steel, and separate yield from tensile strength. With few coupons the factor k is large, so a few more tests often raise the strength that you may use. Without tests, start from the default values of mechanical/G-7767."
@@ -13815,7 +13812,7 @@ STEEL = {
     },
     "mechanical/G-7780": {
         "group": "steel-systems",
-        "slug": "g-7780-aisc-existing-braced-frame-forces",
+        "slug": "g-7780-aisc-existing-braced-frame",
         "featured_case": "G-7780-V1",
         "guidance": (
             "Take the expected strengths of the brace first. In old V-braced frames the beam is often too weak for the unbalanced force; a column under the joint or a stronger beam solves this. Check the braces themselves with mechanical/G-7773."
