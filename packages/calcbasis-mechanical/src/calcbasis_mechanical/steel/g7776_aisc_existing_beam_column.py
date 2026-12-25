@@ -100,7 +100,7 @@ def _formula(v, ctx):
 register(
     Calculation(
         id=CALC_ID,
-        name="Beam-column of an existing building: linear seismic check with m-factors (AISC 342-22)",
+        name="Column with axial force and bending in an existing building: linear seismic check with m-factors (AISC 342-22)",
         version="1.0.0",
         summary="Checks a steel column, brace or beam with axial force and bending against the linear procedure for existing buildings: strength of the section, strength of the member and axial limits, with m-factors as inputs.",
         keywords=(

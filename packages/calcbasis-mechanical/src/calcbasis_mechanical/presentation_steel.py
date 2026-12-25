@@ -13728,7 +13728,7 @@ STEEL = {
     "mechanical/G-7775": {
         "group": "steel-sections",
         "slug": "g-7775-aisc-existing-steel-tests",
-        "featured_case": "G-7775-V1",
+        "featured_case": "G-7775-P1",
         "guidance": (
             "Use one set of results for one kind of steel, and separate yield from tensile strength. With few coupons the factor k is large, so a few more tests often raise the strength that you may use. Without tests, start from the default values of mechanical/G-7767."
         ),
