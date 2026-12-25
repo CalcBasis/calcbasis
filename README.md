@@ -634,7 +634,7 @@ diffusion out of particles, percolation, supercritical extraction and solubility
 </details>
 
 <details>
-<summary><b>🔥 Heat transfer and insulation</b> · 86 open, more being added</summary>
+<summary><b>🔥 Heat transfer and insulation</b> · 104 open, more being added</summary>
 
 <br>
 
@@ -642,10 +642,11 @@ diffusion out of particles, percolation, supercritical extraction and solubility
 | --- | ---: |
 | [Heat conduction](https://calcbasis.com/calculations/mechanical/heat-conduction/) | 14 |
 | [Fins](https://calcbasis.com/calculations/mechanical/fins/) | 6 |
-| [Transient heating and cooling](https://calcbasis.com/calculations/mechanical/transient-heating/) | 14 |
-| [Freezing, melting and heat storage](https://calcbasis.com/calculations/mechanical/freezing-heat-storage/) | 11 |
+| [Transient heating and cooling](https://calcbasis.com/calculations/mechanical/transient-heating/) | 15 |
+| [Freezing, melting and heat storage](https://calcbasis.com/calculations/mechanical/freezing-heat-storage/) | 13 |
 | [Thermal radiation](https://calcbasis.com/calculations/mechanical/thermal-radiation/) | 18 |
-| [Convection](https://calcbasis.com/calculations/mechanical/convection/) | 13 |
+| [Convection](https://calcbasis.com/calculations/mechanical/convection/) | 14 |
+| [Insulation of equipment](https://calcbasis.com/calculations/mechanical/equipment-insulation/) | 14 |
 | [Building envelope (GB 50176)](https://calcbasis.com/calculations/mechanical/building-thermal-gb/) | 10 |
 
 Conduction: plane walls, cylinders and spheres of several layers with films and contacts, conductivity that changes
@@ -655,15 +656,19 @@ temperature rise of conductors and busbars; resistance from readings of a heat f
 flow, effectiveness and useful length, finned surfaces, rods between two temperatures, tapered fins, the best size.
 Heating and cooling over time: bodies with a heater, radiation or changing surroundings, plates, cylinders, spheres
 and short bodies, time to a wanted temperature, heat exchanged, thick bodies, contact, temperature waves and ground
-temperature, moving heat sources. Freezing and melting of flat and round layers, freezing time of food, ice on water,
-frost depth in uniform ground and under pavements, freezing index, heat stores and phase change materials. Radiation:
-black body bands, view factors, enclosures of grey surfaces, reradiating walls, shields, combined coefficient, sunlit
-surfaces, sun on tilted surfaces and the clear sky, concentric cylinders, small surfaces, tube rows, cavities, water
-vapour and carbon dioxide in furnaces. Convection: plates, cylinders and hot wires, laminar and turbulent tubes, rough
-tubes, rectangular channels, liquid metals, air ducts, inclined plates, closed cabinets, properties of air, water and
-steam. Buildings to GB 50176-2016: resistance and heat transfer coefficient, mixed walls, thermal bridges, thermal
-inertia, sol-air temperature, least resistance of walls, roofs, floors and basement walls, surface condensation,
-vapour pressure and condensation inside the wall.
+temperature, moving heat sources, thermal response tests of boreholes. Freezing and melting of flat and round layers,
+freezing time of food, ice on water, frost depth in uniform ground and under pavements, freezing index, freeze
+protection of tanks, open water surfaces, heat stores and phase change materials. Radiation: black body bands, view
+factors, enclosures of grey surfaces, reradiating walls, shields, combined coefficient, sunlit surfaces, sun on tilted
+surfaces and the clear sky, concentric cylinders, small surfaces, tube rows, cavities, water vapour and carbon dioxide
+in furnaces. Convection: plates, cylinders and hot wires, laminar and turbulent tubes, rough tubes, rectangular
+channels, liquid metals, air ducts, inclined plates, closed cabinets, properties of air, water and steam, condensation
+on cold surfaces. Insulation of equipment: vessels with heads and supports, flat walls, support rings and pins, the
+Indian code IS 14164, quantities, payback of bare parts and added layers, cooling out of service, moisture and vapour
+barriers, equipment that runs hot and cold, cold supports, and safe touch temperatures. Buildings to GB 50176-2016:
+resistance and heat transfer coefficient, mixed walls, thermal bridges, thermal inertia, sol-air temperature, least
+resistance of walls, roofs, floors and basement walls, surface condensation, vapour pressure and condensation inside
+the wall.
 
 </details>
 

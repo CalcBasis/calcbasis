@@ -1,0 +1,14 @@
+---
+/** A cold vessel on a leg with an insulating block between vessel and steel. Slots: tw, l1 (block), l2 (steel), t1, te, ta, Q, k. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 300" role="img" aria-label="The block takes most of the difference in temperature, so the steel below it stays warm and dry.">
+  <Defs />
+
+  <path d="M60 20 A170 130 0 0 0 400 20 Z" fill="#f6ecc9" stroke="#14232b" stroke-width="2" /><path d="M84 20 A146 104 0 0 0 376 20 Z" fill="#cfe3ee" stroke="#14232b" stroke-width="2" /><rect x="200" y="116" width="60" height="24" fill="#d7dee2" stroke="#14232b" stroke-width="2" /><rect x="196" y="140" width="68" height="50" fill="#d9b98a" stroke="#14232b" stroke-width="2" /><rect x="212" y="190" width="36" height="66" fill="#d7dee2" stroke="#14232b" stroke-width="2" /><rect x="180" y="256" width="100" height="12" fill="#d7dee2" stroke="#14232b" stroke-width="2" /><line x1="80" y1="268" x2="380" y2="268" stroke="#14232b" stroke-width="2" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="230" y1="250" x2="230" y2="150" marker-end="url(#af)" /></g><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="268" y1="140" x2="300" y2="140"  /><line x1="268" y1="190" x2="300" y2="190"  /><line x1="284" y1="256" x2="300" y2="256"  /><line x1="292" y1="142" x2="292" y2="188" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="292" y1="192" x2="292" y2="254" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.tw} x={230} y={60} anchor="middle" /><Sym s={l.l1} x={300} y={170} /><Sym s={l.l2} x={300} y={228} /><Sym s={l.k} x={186} y={170} anchor="end" /><Sym s={l.te} x={186} y={226} anchor="end" /><Sym s={l.ta} x={110} y={200} anchor="middle" /><Sym s={l.Q} x={254} y={226} /></g>
+</svg>
