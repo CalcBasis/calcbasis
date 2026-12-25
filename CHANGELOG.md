@@ -224,6 +224,10 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/G-9610` 1.1.0 · change · Follows Appendix 5.4.2 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The rating rule is the same. The load test rules moved from Appendix 5.4.1 to 5.4.2. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
 - `mechanical/H-1008` 1.0.0 · added · First release.
 - `mechanical/H-1104` 1.0.0 · added · First release.
+- `mechanical/H-1401` 1.0.0 · added · First release.
+- `mechanical/H-1402` 1.0.0 · added · First release.
+- `mechanical/H-1405` 1.0.0 · added · First release.
+- `mechanical/H-1406` 1.0.0 · added · First release.
 - `mechanical/H-2105` 1.0.0 · added · First release.
 - `mechanical/H-2203` 1.0.0 · added · First release.
 - `mechanical/H-2204` 1.0.0 · added · First release.
@@ -258,6 +262,20 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/H-6106` 1.0.0 · added · First release.
 - `mechanical/H-6107` 1.0.0 · added · First release.
 - `mechanical/H-6204` 1.0.0 · added · First release.
+- `mechanical/H-8001` 1.0.0 · added · First release.
+- `mechanical/H-8002` 1.0.0 · added · First release.
+- `mechanical/H-8003` 1.0.0 · added · First release.
+- `mechanical/H-8004` 1.0.0 · added · First release.
+- `mechanical/H-8005` 1.0.0 · added · First release.
+- `mechanical/H-8007` 1.0.0 · added · First release.
+- `mechanical/H-8101` 1.0.0 · added · First release.
+- `mechanical/H-8102` 1.0.0 · added · First release.
+- `mechanical/H-8103` 1.0.0 · added · First release.
+- `mechanical/H-8104` 1.0.0 · added · First release.
+- `mechanical/H-8105` 1.0.0 · added · First release.
+- `mechanical/H-8106` 1.0.0 · added · First release.
+- `mechanical/H-8201` 1.0.0 · added · First release.
+- `mechanical/H-8203` 1.0.0 · added · First release.
 - `mechanical/K-1111` 1.0.0 · added · First release. ([#589](https://github.com/CalcBasis/calcbasis/pull/589))
 - `mechanical/K-2214` 1.0.0 · added · First release.
 - `mechanical/K-2314` 1.0.0 · added · First release.

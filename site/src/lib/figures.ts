@@ -47,6 +47,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
+  | 'furnace-lining' | 'kiln-shell' | 'lining-anchor' | 'furnace-opening' | 'furnace-leak' | 'furnace-balance' | 'cooled-pipe' | 'billet-heating' | 'heating-element' | 'pressed-faces' | 'filled-joint' | 'spreading-plate'
   | 'insulated-vessel' | 'insulated-wall' | 'support-ring' | 'bare-and-covered' | 'cold-insulation-wet' | 'hot-cold-service' | 'cold-support' | 'finger-contact' | 'touch-limits' | 'wet-cold-surface' | 'heated-water-tank' | 'open-basin' | 'borehole-test'
   | 'layered-stack' | 'heated-conductor' | 'moving-source' | 'ice-cover' | 'ground-frost' | 'freezing-index' | 'phase-change-store' | 'phase-change-plate' | 'water-properties' | 'annulus-factors' | 'small-surface' | 'tube-row-radiation' | 'cavity-hole' | 'gas-space' | 'tilted-sun'
   | 'heat-flow-meter' | 'tapered-fin' | 'plate-flow' | 'cross-flow-cylinder' | 'tube-entry' | 'duct-section' | 'rough-tube-wall' | 'duct-run' | 'insulated-air-duct' | 'inclined-plate' | 'cabinet-cooling' | 'air-properties'
@@ -7227,6 +7228,96 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'borehole-test', title: 'Straight line over the logarithm of time',
     labels: { Q: 'Q', H: 'H', r: 'r', k: 'k', t0: 't_0', m: 'm', t1: 'τ_1' },
     caption: 'The early readings show the borehole, the later ones the ground.',
+  },
+  'mechanical/H-1401': {
+    figure: 'pressed-faces', title: 'Joint of two rough faces, enlarged',
+    labels: { p: 'p', k1: 'k_1', k2: 'k_2', i: 'i', kg: 'k_g', dt: 'Δ t', Q: 'Q' },
+    caption: 'Twice the pressure nearly doubles the conductance of the spots. The gas in the gap helps at any pressure.',
+  },
+  'mechanical/H-1402': {
+    figure: 'filled-joint', title: 'Filler between two faces',
+    labels: { s: 's', k: 'k', kv: 'k_v', rf: 'r_f', Q: 'Q', dt: 'Δ t', A: 'A' },
+    caption: 'The drop grows with the thickness, so press the joint until the filler flows out.',
+  },
+  'mechanical/H-1405': {
+    figure: 'spreading-plate', title: 'Source in the middle of a plate',
+    labels: { a1: 'a_1', a2: 'a_2', t: 't', k: 'k', h: 'h', tk: 't_k', tx: 't_x' },
+    caption: 'A plate that is too thin wastes its outer area, one that is too thick adds resistance of its own.',
+  },
+  'mechanical/H-1406': {
+    figure: 'spreading-plate', title: 'Two sources on one plate',
+    labels: { two: 'Q', a2: 'a', t: 't', k: 'k', h: 'h', tk: 't_k', t1: 't_c1', t2: 't_c2', Q1: 'Q_1', Q2: 'Q_2' },
+    caption: 'Each source also warms its neighbours, the more so the closer they stand.',
+  },
+  'mechanical/H-8001': {
+    figure: 'furnace-lining', title: 'Temperature through the wall',
+    labels: { th: 't_h', t1: 't_1', t2: 't_2', ts: 't_s', ta: 't_a', d1: 'd_1', d2: 'd_2', k: 'k_1', q: 'q' },
+    caption: 'Insulation behind the brick saves heat but makes the brick hotter, up to its limit.',
+  },
+  'mechanical/H-8002': {
+    figure: 'kiln-shell', title: 'Lining and shell of a round furnace',
+    labels: { D: 'D', Do: 'D_o', th: 't_h', ts: 't_s', q: 'q_s', ta: 't_a' },
+    caption: 'A hot spot on the shell shows where the lining has worn thin.',
+  },
+  'mechanical/H-8003': {
+    figure: 'furnace-lining', title: 'The layer to be sized',
+    labels: { th: 't_h', t1: 't_1', t2: 't_2', ts: 't_s', ta: 't_a', d1: 'd_1', d2: 'd_n', q: 'q' },
+    caption: 'The permitted shell temperature sets the heat flux, and that sets the thickness.',
+  },
+  'mechanical/H-8004': {
+    figure: 'lining-anchor', title: 'Anchor from shell to tip',
+    labels: { th: 't_h', ts: 't_s', d: 'd', l: 'l', Da: 'D_a', tt: 't_t', tx: 't_x', c: 'c', k: 'k' },
+    caption: 'The dashed line is the lining away from the anchor, the red one the anchor itself.',
+  },
+  'mechanical/H-8005': {
+    figure: 'furnace-lining', title: 'Lined shell with insulation outside',
+    labels: { out: 's', th: 't_h', ts: 't_s1', ta: 't_1', d1: 'd_1', d2: 'd_2', q: 'q_1' },
+    caption: 'Insulation inside cools the shell, insulation outside warms it.',
+  },
+  'mechanical/H-8007': {
+    figure: 'furnace-lining', title: 'Brick that stores heat',
+    labels: { th: 't_h', ts: 't_s', ta: 't_a', d1: 'd_1', d2: 'd_2', q: 'Q' },
+    caption: 'The hot, heavy brick inside holds most of the stored heat.',
+  },
+  'mechanical/H-8101': {
+    figure: 'furnace-opening', title: 'Rays through the opening',
+    labels: { tf: 't_f', ta: 't_a', b: 'b', d: 'd', Q: 'Q' },
+    caption: 'A deep, narrow opening lets out much less than its area suggests.',
+  },
+  'mechanical/H-8102': {
+    figure: 'furnace-leak', title: 'Air in below, gas out above',
+    labels: { tf: 't_f', ta: 't_a', h: 'h', z0: 'z_0', ma: 'm_a', mg: 'm_g', dp: 'Δ p' },
+    caption: 'A little more pressure in the furnace moves the level of zero pressure down and stops the cold air.',
+  },
+  'mechanical/H-8103': {
+    figure: 'furnace-balance', title: 'Heat into and out of a furnace',
+    labels: { P: 'P', ma: 'm_a', Qu: 'Q_u', Qw: 'Q_w', Qo: 'Q_o', Qc: 'Q_c', Qg: 'Q_g', tg: 't_g' },
+    caption: 'Each kilowatt lost through walls or openings costs more than a kilowatt of fuel, for the flue takes its share.',
+  },
+  'mechanical/H-8104': {
+    figure: 'furnace-balance', title: 'Flue gas of a furnace',
+    labels: { P: 'P', ma: 'e', Qg: 'Q_g', tg: 't_g' },
+    caption: 'Each molecule of air too many leaves as hot as the flue gas.',
+  },
+  'mechanical/H-8105': {
+    figure: 'furnace-balance', title: 'Air heated by the flue gas',
+    labels: { rec: 'Q', P: 'P_1', t0: 't_0', tc: 't_c', tg: 't_g', t2: 't_2', Qr: 'Q' },
+    caption: 'A kilowatt brought back with the air saves more than a kilowatt of fuel.',
+  },
+  'mechanical/H-8106': {
+    figure: 'cooled-pipe', title: 'Bare and covered pipe',
+    labels: { tf: 't_f', D: 'D', s: 's', t1: 't_1', t2: 't_2', q0: 'q_0', q1: 'q_1', ts: 't_s', k: 'k' },
+    caption: 'The hot surface of the cover radiates back into the furnace what the cold pipe would swallow.',
+  },
+  'mechanical/H-8201': {
+    figure: 'billet-heating', title: 'Temperature across a slab',
+    labels: { tf: 't_f', ts: 't_s', tc: 't_c', d: 'd', q: 'q_1', dt: 'Δ t' },
+    caption: 'Blue is early, red the moment when the surface reaches its target.',
+  },
+  'mechanical/H-8203': {
+    figure: 'heating-element', title: 'Wire in the furnace',
+    labels: { U: 'U', I: 'I', d: 'd', L: 'L', tf: 't_f', te: 't_e', p: 'p' },
+    caption: 'A thicker wire has to be longer for the same power, and both lower its surface load.',
   },
   'mechanical/H-7001': {
     figure: 'layered-wall', title: 'Resistances in a row',

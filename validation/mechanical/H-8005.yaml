@@ -1,0 +1,139 @@
+calculation: mechanical/H-8005
+cases:
+- id: H-8005-V1
+  title: Reactor shell in winter storm and summer calm
+  kind: cross_check
+  source: Walls stepped by Runge-Kutta; insulation searched by bisection.
+  inputs:
+    layers: &id001
+    - thickness: 115 mm
+      conductivity: 0.25 W/(m*K)
+      conductivity_slope: 0.0002 W/(m*K**2)
+      service_limit: 1000 degC
+    - thickness: 10 mm
+      conductivity: 50 W/(m*K)
+      service_limit: 400 degC
+    hot_face: 900 degC
+    dew_point: 140 degC
+    cold_ambient: -20 degC
+    cold_convection: 25 W/(m**2*K)
+    hot_ambient: 40 degC
+    hot_convection: 6 W/(m**2*K)
+    emissivity: 0.85
+    steel_limit: 350 degC
+    outer_conductivity: 0.05 W/(m*K)
+  expect:
+    warnings:
+    - below_dew_point
+    results:
+      shell_cold:
+        value: 63.7751996
+        unit: degC
+        rel_tol: 1.0e-06
+      shell_hot:
+        value: 173.525931
+        unit: degC
+        rel_tol: 1.0e-06
+      margin_dew:
+        value: -76.2248004
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      margin_steel:
+        value: 176.474069
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      flux_cold:
+        value: 2517.54042
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      flux_hot:
+        value: 2256.33821
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      insulation_needed:
+        value: 1.74890587
+        unit: mm
+        rel_tol: 1.0e-05
+      shell_hot_insulated:
+        value: 239.304457
+        unit: degC
+        rel_tol: 1.0e-05
+- id: H-8005-V2
+  title: Shell with insulation in place
+  kind: cross_check
+  source: The same with 5 mm of insulation as a third layer.
+  inputs:
+    layers: *id001
+    hot_face: 900 degC
+    dew_point: 140 degC
+    cold_ambient: -20 degC
+    cold_convection: 25 W/(m**2*K)
+    hot_ambient: 40 degC
+    hot_convection: 6 W/(m**2*K)
+    emissivity: 0.85
+    outer_insulation: 5 mm
+    outer_conductivity: 0.05 W/(m*K)
+  expect:
+    no_warnings: true
+    results:
+      shell_cold:
+        value: 254.239672
+        unit: degC
+        rel_tol: 1.0e-06
+      shell_hot:
+        value: 337.009299
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-8005-B1
+  title: Dew point below the bare shell
+  kind: boundary
+  source: 'The bare shell of 64 °C is above a dew point of 60 °C: no insulation is needed.'
+  inputs:
+    layers: *id001
+    hot_face: 900 degC
+    dew_point: 60 degC
+    cold_ambient: -20 degC
+    cold_convection: 25 W/(m**2*K)
+    hot_ambient: 40 degC
+    hot_convection: 6 W/(m**2*K)
+    emissivity: 0.85
+    outer_conductivity: 0.05 W/(m*K)
+  expect:
+    results:
+      insulation_needed:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      shell_hot_insulated:
+        value: 173.525931
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-8005-R1
+  title: Insulation without a conductivity
+  kind: reject
+  source: Both belong together.
+  inputs:
+    layers: *id001
+    hot_face: 900 degC
+    dew_point: 140 degC
+    cold_ambient: -20 degC
+    cold_convection: 25 W/(m**2*K)
+    hot_ambient: 40 degC
+    hot_convection: 6 W/(m**2*K)
+    emissivity: 0.85
+    outer_insulation: 5 mm
+  expect_error: missing_input
+- id: H-8005-R2
+  title: Winter warmer than summer
+  kind: reject
+  source: The two temperatures are exchanged.
+  inputs:
+    layers: *id001
+    hot_face: 900 degC
+    dew_point: 140 degC
+    cold_ambient: 45 degC
+    cold_convection: 25 W/(m**2*K)
+    hot_ambient: 40 degC
+    hot_convection: 6 W/(m**2*K)
+    emissivity: 0.85
+  expect_error: out_of_scope

@@ -1,0 +1,167 @@
+calculation: mechanical/H-8201
+cases:
+- id: H-8201-V1
+  title: Slab of 200 mm heated from both sides
+  kind: cross_check
+  source: Explicit finite volumes with 60 layers.
+  inputs:
+    shape: slab_both_sides
+    size: 200 mm
+    start_temperature: 20 degC
+    furnace_temperature: 1250 degC
+    surface_target: 1200 degC
+    exchange_factor: 0.7
+    convection_coefficient: 15 W/(m**2*K)
+    conductivity: 35 W/(m*K)
+    density: 7800 kg/m**3
+    specific_heat: 680 J/(kg*K)
+    even_limit: 20 delta_degC
+  expect:
+    no_warnings: true
+    results:
+      heating_time:
+        value: 82.98796
+        unit: minute
+        rel_tol: 0.0002
+      core_temperature:
+        value: 1157.2837
+        unit: degC
+        rel_tol: 0.0001
+      mean_temperature:
+        value: 1171.997
+        unit: degC
+        rel_tol: 0.0001
+      largest_difference:
+        value: 304.1564
+        unit: delta_degC
+        rel_tol: 0.0005
+      soaking_time:
+        value: 7.97284
+        unit: minute
+        rel_tol: 0.001
+      total_time:
+        value: 90.9608
+        unit: minute
+        rel_tol: 0.0002
+      heat_per_mass:
+        value: 783.35796
+        unit: kJ/kg
+        rel_tol: 0.0001
+      flux_start:
+        value: 231.795834
+        unit: kW/m**2
+        rel_tol: 1.0e-06
+      flux_end:
+        value: 27.4509422
+        unit: kW/m**2
+        rel_tol: 1.0e-06
+- id: H-8201-V2
+  title: Round bar of 200 mm
+  kind: cross_check
+  source: Explicit finite volumes with 60 layers.
+  inputs:
+    shape: round
+    size: 200 mm
+    start_temperature: 20 degC
+    furnace_temperature: 1250 degC
+    surface_target: 1200 degC
+    exchange_factor: 0.7
+    convection_coefficient: 15 W/(m**2*K)
+    conductivity: 35 W/(m*K)
+    density: 7800 kg/m**3
+    specific_heat: 680 J/(kg*K)
+    even_limit: 20 delta_degC
+  expect:
+    no_warnings: true
+    results:
+      heating_time:
+        value: 40.32022
+        unit: minute
+        rel_tol: 0.0003
+      core_temperature:
+        value: 1154.7955
+        unit: degC
+        rel_tol: 0.0001
+      largest_difference:
+        value: 301.9604
+        unit: delta_degC
+        rel_tol: 0.001
+      total_time:
+        value: 44.17895
+        unit: minute
+        rel_tol: 0.0003
+- id: H-8201-V3
+  title: Convection alone against the exact series
+  kind: cross_check
+  source: 'Series of 60 terms for Bi = 700·0.1/35 = 2: surface at 1000 − 0.3·980.'
+  inputs:
+    shape: slab_both_sides
+    size: 200 mm
+    start_temperature: 20 degC
+    furnace_temperature: 1000 degC
+    surface_target: 706 degC
+    exchange_factor: 1.0e-09
+    convection_coefficient: 700 W/(m**2*K)
+    conductivity: 35 W/(m*K)
+    density: 7800 kg/m**3
+    specific_heat: 680 J/(kg*K)
+  expect:
+    no_warnings: true
+    results:
+      heating_time:
+        value: 13.5549354
+        unit: minute
+        rel_tol: 0.0003
+      core_temperature:
+        value: 380.387499
+        unit: degC
+        rel_tol: 0.0003
+      mean_temperature:
+        value: 493.211411
+        unit: degC
+        rel_tol: 0.0003
+- id: H-8201-B1
+  title: Thin sheet
+  kind: boundary
+  source: 'A sheet of 10 mm that conducts very well keeps an even temperature: τ_0 = ρ·c·X·∫dt/q.'
+  inputs:
+    shape: slab_both_sides
+    size: 10 mm
+    start_temperature: 20 degC
+    furnace_temperature: 1250 degC
+    surface_target: 1200 degC
+    exchange_factor: 0.7
+    convection_coefficient: 15 W/(m**2*K)
+    conductivity: 4000 W/(m*K)
+    density: 7800 kg/m**3
+    specific_heat: 680 J/(kg*K)
+  expect:
+    results:
+      thin_time:
+        value: 3.66249126
+        unit: minute
+        rel_tol: 1.0e-06
+      heating_time:
+        value: 3.66249126
+        unit: minute
+        rel_tol: 0.0005
+      core_temperature:
+        value: 1200.0
+        unit: degC
+        rel_tol: 0.0001
+- id: H-8201-R1
+  title: Target above the furnace
+  kind: reject
+  source: The surface cannot pass the furnace temperature.
+  inputs:
+    shape: slab_both_sides
+    size: 200 mm
+    start_temperature: 20 degC
+    furnace_temperature: 1250 degC
+    surface_target: 1300 degC
+    exchange_factor: 0.7
+    convection_coefficient: 15 W/(m**2*K)
+    conductivity: 35 W/(m*K)
+    density: 7800 kg/m**3
+    specific_heat: 680 J/(kg*K)
+  expect_error: out_of_scope

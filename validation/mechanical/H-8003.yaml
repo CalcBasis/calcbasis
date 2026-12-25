@@ -1,0 +1,154 @@
+calculation: mechanical/H-8003
+cases:
+- id: H-8003-V1
+  title: Insulating brick for a shell of 80 °C
+  kind: hand_calculation
+  source: q = 6·55 + 0.85·σ·(353.15⁴ − 298.15⁴) = 703 W/m²; conductivity integrated between the two interfaces.
+  inputs:
+    layers: &id001
+    - thickness: 230 mm
+      conductivity: 1.2 W/(m*K)
+      conductivity_slope: 0.0004 W/(m*K**2)
+      service_limit: 1400 degC
+    - thickness: 115 mm
+      conductivity: 0.25 W/(m*K)
+      conductivity_slope: 0.0002 W/(m*K**2)
+      service_limit: 1000 degC
+    - thickness: 10 mm
+      conductivity: 50 W/(m*K)
+      service_limit: 400 degC
+    sized_layer: 2
+    hot_face: 1200 degC
+    ambient_temperature: 25 degC
+    emissivity: 0.85
+    convection_coefficient: 6 W/(m**2*K)
+    shell_limit: 80 degC
+  expect:
+    warnings:
+    - too_hot
+    results:
+      thickness:
+        value: 539.259297
+        unit: mm
+        rel_tol: 1.0e-06
+      thickness_change:
+        value: 424.259297
+        unit: mm
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: 698.801472
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      shell_temperature:
+        value: 80.0
+        unit: degC
+        rel_tol: 1.0e-06
+      hot_side:
+        value: 1103.21561
+        unit: degC
+        rel_tol: 1.0e-06
+      cold_side:
+        value: 80.1397603
+        unit: degC
+        rel_tol: 1.0e-06
+      mean_conductivity:
+        value: 0.368335537
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      total_thickness:
+        value: 779.259297
+        unit: mm
+        rel_tol: 1.0e-06
+- id: H-8003-V2
+  title: Back from the flux of the wall in H-8001
+  kind: cross_check
+  source: The flux that a layer of 115 mm gives has to bring back 115 mm.
+  inputs:
+    layers: *id001
+    sized_layer: 2
+    hot_face: 1200 degC
+    ambient_temperature: 25 degC
+    emissivity: 0.85
+    convection_coefficient: 6 W/(m**2*K)
+    heat_flux_limit: 2220.154635 W/m**2
+  expect:
+    no_warnings: true
+    results:
+      thickness:
+        value: 115.0
+        unit: mm
+        rel_tol: 1.0e-05
+      shell_temperature:
+        value: 164.309942
+        unit: degC
+        rel_tol: 1.0e-05
+      hot_side:
+        value: 884.175868
+        unit: degC
+        rel_tol: 1.0e-05
+- id: H-8003-B1
+  title: Limit that the other layers keep
+  kind: boundary
+  source: 'Without the layer the flux is below the limit of 9000 W/m²: thickness 0.'
+  inputs:
+    layers: *id001
+    sized_layer: 2
+    hot_face: 1200 degC
+    ambient_temperature: 25 degC
+    emissivity: 0.85
+    convection_coefficient: 6 W/(m**2*K)
+    heat_flux_limit: 9000 W/m**2
+  expect:
+    warnings:
+    - not_needed
+    results:
+      thickness:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      heat_flux:
+        value: 5937.11582
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      shell_temperature:
+        value: 287.021331
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-8003-R1
+  title: No limit given
+  kind: reject
+  source: One of the two limits is needed.
+  inputs:
+    layers: *id001
+    sized_layer: 2
+    hot_face: 1200 degC
+    ambient_temperature: 25 degC
+    emissivity: 0.85
+    convection_coefficient: 6 W/(m**2*K)
+  expect_error: missing_input
+- id: H-8003-R2
+  title: Shell below the air
+  kind: reject
+  source: No thickness reaches it.
+  inputs:
+    layers: *id001
+    sized_layer: 2
+    hot_face: 1200 degC
+    ambient_temperature: 25 degC
+    emissivity: 0.85
+    convection_coefficient: 6 W/(m**2*K)
+    shell_limit: 20 degC
+  expect_error: out_of_scope
+- id: H-8003-R3
+  title: Layer that is not there
+  kind: reject
+  source: There are three layers.
+  inputs:
+    layers: *id001
+    sized_layer: 4
+    hot_face: 1200 degC
+    ambient_temperature: 25 degC
+    emissivity: 0.85
+    convection_coefficient: 6 W/(m**2*K)
+    shell_limit: 80 degC
+  expect_error: out_of_scope

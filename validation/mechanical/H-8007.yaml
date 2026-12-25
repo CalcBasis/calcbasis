@@ -1,0 +1,131 @@
+calculation: mechanical/H-8007
+cases:
+- id: H-8007-V1
+  title: Batch furnace of 20 m² started 250 times a year
+  kind: cross_check
+  source: Mean temperature of each layer by summing 20,000 slices.
+  inputs:
+    layers: &id001
+    - thickness: 230 mm
+      conductivity: 1.2 W/(m*K)
+      conductivity_slope: 0.0004 W/(m*K**2)
+      density: 2100 kg/m**3
+      specific_heat: 1050 J/(kg*K)
+    - thickness: 115 mm
+      conductivity: 0.25 W/(m*K)
+      conductivity_slope: 0.0002 W/(m*K**2)
+      density: 800 kg/m**3
+      specific_heat: 1000 J/(kg*K)
+    - thickness: 10 mm
+      conductivity: 50 W/(m*K)
+      conductivity_slope: 0 W/(m*K**2)
+      density: 7850 kg/m**3
+      specific_heat: 500 J/(kg*K)
+    hot_face: 1200 degC
+    ambient_temperature: 25 degC
+    emissivity: 0.85
+    convection_coefficient: 6 W/(m**2*K)
+    area: 20 m**2
+    starts: 250
+    hours: 4000 hour
+  expect:
+    no_warnings: true
+    results:
+      stored_per_area:
+        value: 570.52262
+        unit: MJ/m**2
+        rel_tol: 1.0e-06
+      stored_heat:
+        value: 11410.4524
+        unit: MJ
+        rel_tol: 1.0e-06
+      lining_mass:
+        value: 13070.0
+        unit: kg
+        rel_tol: 1.0e-06
+      mean_temperature:
+        value: 918.675783
+        unit: degC
+        rel_tol: 1.0e-06
+      steady_loss:
+        value: 44.4030927
+        unit: kW
+        rel_tol: 1.0e-06
+      equal_hours:
+        value: 71.3817421
+        unit: hour
+        rel_tol: 1.0e-06
+      largest_layer:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      yearly_wall_loss:
+        value: 639.404535
+        unit: GJ
+        rel_tol: 1.0e-06
+- id: H-8007-V2
+  title: Fibre with a constant conductivity
+  kind: hand_calculation
+  source: 'The mean temperature is halfway: 0.2·130·1000·((t_s + 1000)/2 − 25).'
+  inputs:
+    layers:
+    - thickness: 200 mm
+      conductivity: 0.2 W/(m*K)
+      density: 130 kg/m**3
+      specific_heat: 1000 J/(kg*K)
+    hot_face: 1000 degC
+    ambient_temperature: 25 degC
+    emissivity: 0.9
+    convection_coefficient: 6 W/(m**2*K)
+    area: 1 m**2
+  expect:
+    no_warnings: true
+    results:
+      shell_temperature:
+        value: 92.1175478
+        unit: degC
+        rel_tol: 1.0e-06
+      mean_temperature:
+        value: 546.058774
+        unit: degC
+        rel_tol: 1.0e-06
+      stored_heat:
+        value: 13.5475281
+        unit: MJ
+        rel_tol: 1.0e-06
+- id: H-8007-B1
+  title: Furnace that is never stopped
+  kind: boundary
+  source: 'No starts: nothing is lost by storage.'
+  inputs:
+    layers: *id001
+    hot_face: 1200 degC
+    ambient_temperature: 25 degC
+    emissivity: 0.85
+    convection_coefficient: 6 W/(m**2*K)
+    area: 20 m**2
+    starts: 0
+    hours: 8760 hour
+  expect:
+    results:
+      yearly_storage_loss:
+        value: 0.0
+        unit: GJ
+        abs_tol: 1.0e-09
+      storage_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: H-8007-R1
+  title: Start hotter than the run
+  kind: reject
+  source: The lining gives off heat.
+  inputs:
+    layers: *id001
+    hot_face: 1200 degC
+    ambient_temperature: 25 degC
+    emissivity: 0.85
+    convection_coefficient: 6 W/(m**2*K)
+    area: 20 m**2
+    start_temperature: 1300 degC
+  expect_error: out_of_scope

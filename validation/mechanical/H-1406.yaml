@@ -1,0 +1,179 @@
+calculation: mechanical/H-1406
+cases:
+- id: H-1406-V1
+  title: Three modules on a cooled plate
+  kind: cross_check
+  source: Finite volumes with 240 × 200 × 16 cells.
+  inputs:
+    plate_length: 120 mm
+    plate_width: 100 mm
+    thickness: 8 mm
+    conductivity: 200 W/(m*K)
+    coefficient: 800 W/(m**2*K)
+    coolant_temperature: 30 degC
+    sources:
+    - &id001
+      x: 30 mm
+      y: 40 mm
+      length: 20 mm
+      width: 20 mm
+      heat_flow: 60 W
+    - &id002
+      x: 80 mm
+      y: 40 mm
+      length: 20 mm
+      width: 20 mm
+      heat_flow: 40 W
+    - x: 80 mm
+      y: 75 mm
+      length: 20 mm
+      width: 20 mm
+      heat_flow: 10 W
+  expect:
+    no_warnings: true
+    results:
+      mean_1:
+        value: 50.0337
+        unit: degC
+        rel_tol: 0.001
+      mean_2:
+        value: 45.9855
+        unit: degC
+        rel_tol: 0.001
+      mean_3:
+        value: 41.0121
+        unit: degC
+        rel_tol: 0.001
+      middle_1:
+        value: 51.7106
+        unit: degC
+        rel_tol: 0.002
+      middle_2:
+        value: 47.093
+        unit: degC
+        rel_tol: 0.002
+      middle_3:
+        value: 41.2572
+        unit: degC
+        rel_tol: 0.002
+      hottest:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      highest_temperature:
+        value: 51.7106
+        unit: degC
+        rel_tol: 0.002
+      plate_mean:
+        value: 41.4583333
+        unit: degC
+        rel_tol: 1.0e-06
+      total_heat:
+        value: 110.0
+        unit: W
+        rel_tol: 1.0e-06
+- id: H-1406-V2
+  title: Two sources by adding two plates
+  kind: cross_check
+  source: The part of the neighbour is the temperature with both sources less that with source 1 alone.
+  inputs:
+    plate_length: 120 mm
+    plate_width: 100 mm
+    thickness: 8 mm
+    conductivity: 200 W/(m*K)
+    coefficient: 800 W/(m**2*K)
+    coolant_temperature: 30 degC
+    sources:
+    - *id001
+    - *id002
+  expect:
+    no_warnings: true
+    results:
+      neighbour_rise:
+        value: 3.00555815
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      highest_temperature:
+        value: 51.0663755
+        unit: degC
+        rel_tol: 1.0e-06
+      plate_mean:
+        value: 40.4166667
+        unit: degC
+        rel_tol: 1.0e-06
+      total_heat:
+        value: 100.0
+        unit: W
+        rel_tol: 1.0e-06
+- id: H-1406-B1
+  title: Source over the whole plate
+  kind: boundary
+  source: 'Heat flows straight through: 30 + 100·(t/k + 1/h)/A.'
+  inputs:
+    plate_length: 120 mm
+    plate_width: 100 mm
+    thickness: 8 mm
+    conductivity: 200 W/(m*K)
+    coefficient: 800 W/(m**2*K)
+    coolant_temperature: 30 degC
+    sources:
+    - x: 60 mm
+      y: 50 mm
+      length: 120 mm
+      width: 100 mm
+      heat_flow: 100 W
+  expect:
+    results:
+      mean_1:
+        value: 40.75
+        unit: degC
+        rel_tol: 1.0e-06
+      middle_1:
+        value: 40.75
+        unit: degC
+        rel_tol: 1.0e-06
+      neighbour_rise:
+        value: 0.0
+        unit: delta_degC
+        abs_tol: 1.0e-09
+- id: H-1406-R1
+  title: Sources that overlap
+  kind: reject
+  source: Two sources cannot share a place.
+  inputs:
+    plate_length: 120 mm
+    plate_width: 100 mm
+    thickness: 8 mm
+    conductivity: 200 W/(m*K)
+    coefficient: 800 W/(m**2*K)
+    coolant_temperature: 30 degC
+    sources:
+    - x: 30 mm
+      y: 40 mm
+      length: 20 mm
+      width: 20 mm
+      heat_flow: 60 W
+    - x: 40 mm
+      y: 40 mm
+      length: 20 mm
+      width: 20 mm
+      heat_flow: 40 W
+  expect_error: out_of_scope
+- id: H-1406-R2
+  title: Source over the edge
+  kind: reject
+  source: It has to lie on the plate.
+  inputs:
+    plate_length: 120 mm
+    plate_width: 100 mm
+    thickness: 8 mm
+    conductivity: 200 W/(m*K)
+    coefficient: 800 W/(m**2*K)
+    coolant_temperature: 30 degC
+    sources:
+    - x: 5 mm
+      y: 40 mm
+      length: 20 mm
+      width: 20 mm
+      heat_flow: 60 W
+  expect_error: out_of_scope

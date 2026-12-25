@@ -83,6 +83,16 @@ HEAT_GROUPS = {
             "can touch."
         ),
     },
+    "furnaces": {
+        "name": "Furnaces and linings",
+        "name_zh": "炉窑与炉衬",
+        "description": (
+            "Heat loss and shell temperature of furnace walls and kilns with several layers, thickness of "
+            "linings, anchors, heat stored in the brickwork and the dew point of the shell, losses "
+            "through openings, leaks, cooling water and flue gas with the fuel they cost, the saving by "
+            "preheated air, and the time to heat billets and the size of heating elements."
+        ),
+    },
 }
 
 HEAT_SYMBOLS = {
@@ -1764,6 +1774,326 @@ HEAT = {
             r"k = \frac{Q}{4 \pi H m}, \quad a = \frac{k}{C}, \quad \tau_1 = \frac{5 r^2}{a}",
             r"R_b = \frac{H}{Q} (n_0 - t_0) - \frac{1}{4 \pi k} \left( \ln \frac{4 a}{r^2} - 0.5772 \right)",
             r"\begin{gathered} s_t = \sqrt{\frac{\sum (t_j - m \ln \tau_j - n_0)^2}{n - 2}} \\ s_m = \frac{s_t}{\sqrt{\sum (\ln \tau_j - \overline{\ln \tau})^2}}, \quad s_k = \frac{k s_m}{m} \end{gathered}",
+        ],
+    },
+    "mechanical/H-1401": {
+        "group": "heat-conduction",
+        "slug": "h-1401-contact-conductance",
+        "featured_case": "H-1401-V1",
+        "guidance": (
+            "Use this for bolted plates, clamped fins and dry joints. Compare the range of the "
+            "correlations with the resistance of the parts: if it matters, fill the gap and go on with "
+            "mechanical/H-1402."
+        ),
+        "formulas_latex": [
+            r"k_s = \frac{2 k_1 k_2}{k_1 + k_2}, \quad x_p = \frac{p}{Y}, \quad H = 3 Y",
+            r"h_H = \frac{2}{3 \pi} \frac{k_s}{30\ \mathrm{\mu m}} x_p",
+            r"\begin{gathered} S = \frac{15\ \mathrm{\mu m}}{i} \ (i \le 10\ \mathrm{\mu m}), \quad \left( \frac{30\ \mathrm{\mu m}}{i} \right)^{1/3} \ (i \le 30\ \mathrm{\mu m}), \quad \text{else} \ 1 \\ z = \frac{S x_p}{3} \end{gathered}",
+            r"\begin{gathered} h_M = 0.118 \frac{k_s}{40\ \mathrm{\mu m}} z^{0.66} \quad (z \le 0.01) \\ h_M = 0.32 \frac{k_s}{40\ \mathrm{\mu m}} \left( \frac{x_p}{3} \right)^{0.86} \quad (z > 0.01) \end{gathered}",
+            r"h_B = 1.06 \frac{k_s}{30\ \mathrm{\mu m}} \frac{p}{H}",
+            r"h_g = \frac{k_g}{\frac{2}{3} i}",
+            r"\begin{gathered} h_1 = \min(h_H, h_M, h_B) + h_g, \quad h_2 = \max(h_H, h_M, h_B) + h_g \\ h = (h_H h_M h_B)^{1/3} + h_g \end{gathered}",
+            r"r = \frac{1}{h}, \quad l_e = \frac{k_s}{h}, \quad R = \frac{r}{A}, \quad \Delta t = Q R",
+        ],
+    },
+    "mechanical/H-1402": {
+        "group": "heat-conduction",
+        "slug": "h-1402-interface-filler",
+        "featured_case": "H-1402-V1",
+        "guidance": (
+            "Use this for grease, pads, foils, adhesive and gap fillers. The largest lever is the "
+            "thickness, then the wetted share; a better conductivity comes last. Dry joints are in "
+            "mechanical/H-1401."
+        ),
+        "formulas_latex": [
+            r"r_1 = \frac{s}{k} + 2 r_f",
+            r"r = \frac{1}{\frac{x}{r_1} + \frac{(1 - x) k_v}{s}}, \quad x_v = \frac{r}{r_1}, \quad x_b = \frac{s / k}{r_1}",
+            r"R = \frac{r}{A}, \quad h = \frac{1}{r}, \quad q = \frac{Q}{A}, \quad \Delta t = q r",
+            r"s_m: \quad \Delta t(s_m) = \Delta t_m",
+        ],
+    },
+    "mechanical/H-1405": {
+        "group": "heat-conduction",
+        "slug": "h-1405-spreading-resistance",
+        "featured_case": "H-1405-V1",
+        "guidance": (
+            "Use this for a chip, module or stud in the middle of a heat sink base. A thicker base "
+            "spreads better but adds its own resistance: vary the thickness and look for the least total. "
+            "Off centre or with several sources use mechanical/H-1406."
+        ),
+        "formulas_latex": [
+            r"\begin{gathered} a = \frac{a_1}{2} \ \text{or} \ \sqrt{\frac{a_1 b_1}{\pi}}, \quad b = \frac{a_2}{2} \ \text{or} \ \sqrt{\frac{a_2 b_2}{\pi}} \\ \varepsilon = \frac{a}{b}, \quad \tau = \frac{t}{b}, \quad Bi = \frac{h b}{k} \end{gathered}",
+            r"R_1 = \frac{t / k + 1 / h}{\pi b^2}",
+            r"R_s = \frac{4}{\pi k a \varepsilon} \sum_n \frac{J_1^2(\delta_n \varepsilon)}{\delta_n^3 J_0^2(\delta_n)} \varphi_n, \quad J_1(\delta_n) = 0",
+            r"\varphi_n = \frac{\delta_n + Bi \tanh(\delta_n \tau)}{\delta_n \tanh(\delta_n \tau) + Bi}",
+            r"R_x = \frac{2}{\pi k a} \sum_n \frac{J_1(\delta_n \varepsilon)}{\delta_n^2 J_0^2(\delta_n)} \varphi_n",
+            r"\begin{gathered} R_a = \frac{(1 - \varepsilon)^{1.5} \varphi_c}{2 \sqrt{\pi} k a}, \quad R_b = \frac{(1 - \varepsilon) \varphi_c}{\pi k a} \\ \varphi_c = \varphi_n \ \text{with} \ \delta_c = \pi + \frac{1}{\sqrt{\pi} \varepsilon} \end{gathered}",
+            r"\begin{gathered} R_m = R_1 + R_s, \quad R_t = R_1 + R_x, \quad x_s = \frac{R_x}{R_t} \\ t_m = t_k + Q R_m, \quad t_x = t_k + Q R_t \end{gathered}",
+        ],
+    },
+    "mechanical/H-1406": {
+        "group": "heat-conduction",
+        "slug": "h-1406-several-heat-sources",
+        "featured_case": "H-1406-V1",
+        "guidance": (
+            "Use this to place power modules on a cold plate or heat sink: move the hottest source away "
+            "from its neighbours or toward the middle and compare. One source in the middle is quicker in "
+            "mechanical/H-1405."
+        ),
+        "formulas_latex": [
+            r"t(x, y) = t_k + \frac{Q}{a b} \left( \frac{t}{k} + \frac{1}{h} \right) + \sum_{m, n} A_{mn} \cos \frac{m \pi x}{a} \cos \frac{n \pi y}{b}",
+            r"A_{mn} = \sum_i \frac{Q_i}{l_i w_i} c_m(i) c_n(i) \frac{\varphi(\beta)}{k \beta}, \quad \beta = \pi \sqrt{\left( \frac{m}{a} \right)^2 + \left( \frac{n}{b} \right)^2}",
+            r"c_m(i) = \frac{4}{m \pi} \cos \frac{m \pi x_i}{a} \sin \frac{m \pi l_i}{2 a}, \quad c_0(i) = \frac{l_i}{a}, \quad c_n(i) \ \text{likewise}",
+            r"\varphi(\beta) = \frac{k \beta + h \tanh(\beta t)}{k \beta \tanh(\beta t) + h}",
+            r"\text{mean:} \quad \cos \frac{m \pi x_i}{a} \frac{\sin u}{u}, \quad u = \frac{m \pi l_i}{2 a}",
+            r"t_p = t_k + \frac{Q}{a b h}, \quad \Delta t_n: \ \text{the same sum without the source itself}",
+        ],
+    },
+    "mechanical/H-8001": {
+        "group": "furnaces",
+        "slug": "h-8001-furnace-wall-layers",
+        "featured_case": "H-8001-V1",
+        "guidance": (
+            "Use this for flat walls, roofs and doors. Check that each brick stays below its limit: "
+            "insulation behind a hot brick makes the brick hotter. The thickness for a given shell "
+            "temperature is in mechanical/H-8003."
+        ),
+        "formulas_latex": [
+            r"k(t) = k_i + b_i t, \quad K(t) = k_i t + \frac{b_i t^2}{2}",
+            r"K(t_{i-1}) - K(t_i) = q d_i, \quad t_0 = t_h",
+            r"q_o(t) = h_c (t - t_a) + \varepsilon \sigma (T^4 - T_a^4)",
+            r"q = q_o(t_s), \quad t_s: \ \text{behind the last layer}",
+            r"h_u = h_c, \ \text{or natural convection on a vertical wall of height} \ H",
+            r"\begin{gathered} Q = q A, \quad h = \frac{q}{t_s - t_a}, \quad R = \frac{t_h - t_s}{q} \\ x_r = \frac{\varepsilon \sigma (T_s^4 - T_a^4)}{q} \end{gathered}",
+        ],
+    },
+    "mechanical/H-8002": {
+        "group": "furnaces",
+        "slug": "h-8002-kiln-shell-loss",
+        "featured_case": "H-8002-V1",
+        "guidance": (
+            "Use this for rotary kilns, converters, lined pipes and round furnaces. A worn brick shows as "
+            "a hot shell: vary the thickness until the measured temperature comes out. For wind give the "
+            "coefficient of convection."
+        ),
+        "formulas_latex": [
+            r"k(t) = k_i + b_i t, \quad K(t) = k_i t + \frac{b_i t^2}{2}",
+            r"K(t_{i-1}) - K(t_i) = \frac{q_L}{2 \pi} \ln \frac{D_i}{D_{i-1}}, \quad t_0 = t_h",
+            r"D_i = D_{i-1} + 2 d_i, \quad D_0 = D, \quad D_o: \ \text{after the last layer}",
+            r"q_o(t) = h_c (t - t_a) + \varepsilon \sigma (T^4 - T_a^4)",
+            r"q_L = \pi D_o q_o(t_s), \quad q_s = q_o(t_s), \quad q_h = \frac{q_L}{\pi D}, \quad Q = q_L L",
+            r"h_u = h_c, \ \text{or natural convection on a horizontal cylinder}",
+        ],
+    },
+    "mechanical/H-8003": {
+        "group": "furnaces",
+        "slug": "h-8003-lining-thickness",
+        "featured_case": "H-8003-V1",
+        "guidance": (
+            "Use this to size one layer of a lining, most often the insulating one. The result is a "
+            "thickness to round up to bricks or boards on sale. Then check the whole wall with "
+            "mechanical/H-8001."
+        ),
+        "formulas_latex": [
+            r"k(t) = k_i + b_i t, \quad K(t) = k_i t + \frac{b_i t^2}{2}",
+            r"q_o(t) = h_c (t - t_a) + \varepsilon \sigma (T^4 - T_a^4)",
+            r"q = q_o(t_m), \ \text{or} \ q_m \ \text{with} \ q_o(t_s) = q_m; \ \text{the smaller of the two}",
+            r"K(t_{i-1}) - K(t_i) = q d_i \quad (i < n), \ \text{ending at} \ t_1",
+            r"K(t_{i-1}) = K(t_i) + q d_i \quad (i > n), \ \text{ending at} \ t_2",
+            r"d_n = \frac{K_n(t_1) - K_n(t_2)}{q}, \quad k_m = \frac{q d_n}{t_1 - t_2}, \quad \Delta d = d_n - d_{n,given}",
+        ],
+    },
+    "mechanical/H-8004": {
+        "group": "furnaces",
+        "slug": "h-8004-refractory-anchor-tip",
+        "featured_case": "H-8004-V1",
+        "guidance": (
+            "Use this to choose the length and the alloy of anchors. The shell temperature comes from "
+            "mechanical/H-8001. A long anchor holds better but its tip runs hotter: keep the cover found "
+            "here."
+        ),
+        "formulas_latex": [
+            r"\nabla^2 T = 0, \quad T(0) = t_s, \quad T(d) = t_h, \quad \left. \frac{\partial T}{\partial r} \right|_{r_c} = 0, \quad r_c = \frac{1}{\sqrt{\pi n}}",
+            r"\begin{gathered} t = t_s + G z + \sum_j a_j \sin(\lambda_j z) \frac{F_j(r)}{F_j(r_a)}, \quad \lambda_j = \frac{j \pi}{d}, \quad r_a = \frac{D_a}{2} \\ F_j = K_0(\lambda_j r) + I_0(\lambda_j r) \frac{K_1(\lambda_j r_c)}{I_1(\lambda_j r_c)} \end{gathered}",
+            r"(k_x \pi r_a^2 t')' = 2 \pi r_a k \sum_j a_j \lambda_j \sin(\lambda_j z) \frac{-F_j'}{F_j}, \quad k_x = k_a \ (z \le l), \ \text{else} \ k",
+            r"G = \frac{t_h - t_s}{d}, \quad t_x = t_s + G l, \quad t_t = t(l)",
+            r"Q_a = \frac{(k_a - k) \pi r_a^2 (t_t - t_s)}{d}",
+            r"q_0 = k G, \quad q_a = n Q_a, \quad x_a = \frac{q_a}{q_0}",
+            r"l_m: \ t_t(l_m) = t_l, \quad c = d - l_m",
+        ],
+    },
+    "mechanical/H-8005": {
+        "group": "furnaces",
+        "slug": "h-8005-shell-dew-point",
+        "featured_case": "H-8005-V1",
+        "guidance": (
+            "Use this for lined flues, sulfur furnaces and incinerators. The shell must be warm in a "
+            "winter storm and still not too hot on a calm summer day. If both cannot be met, change the "
+            "lining inside."
+        ),
+        "formulas_latex": [
+            r"k(t) = k_i + b_i t, \quad K(t) = k_i t + \frac{b_i t^2}{2}",
+            r"K(t_{i-1}) - K(t_i) = q d_i, \quad t_s: \ \text{behind the last layer}",
+            r"t_o = t_s - \frac{q s}{k_o}, \quad q = h_c (t_o - t_a) + \varepsilon \sigma (T_o^4 - T_a^4)",
+            r"\text{cold:} \ t_a = t_1, \ h_c = h_1; \quad \text{hot:} \ t_a = t_2, \ h_c = h_2",
+            r"\Delta t_1 = t_{s1} - t_d, \quad \Delta t_2 = t_m - t_{s2}",
+            r"s_n: \ t_{s1}(s_n) = t_d + \Delta t_d, \ \text{zero where the bare shell is warm enough}",
+        ],
+    },
+    "mechanical/H-8007": {
+        "group": "furnaces",
+        "slug": "h-8007-lining-heat-storage",
+        "featured_case": "H-8007-V1",
+        "guidance": (
+            "Use this to choose between heavy brick and light fibre for a furnace that starts and stops. "
+            "Where equal_hours is longer than a run, the stored heat costs more than the wall loses."
+        ),
+        "formulas_latex": [
+            r"k(t) = k_i + b_i t, \quad K(t) = k_i t + \frac{b_i t^2}{2}",
+            r"q, \ t_i: \ \text{steady state as in mechanical/H-8001}",
+            r"t_{mi} = \frac{\int t \, k(t) \, dt}{\int k(t) \, dt} \quad \text{over the layer}",
+            r"e = \sum \rho_i c_i d_i (t_{mi} - t_0), \quad E = e A, \quad m = A \sum \rho_i d_i",
+            r"t_m = t_0 + \frac{e}{\sum \rho_i c_i d_i}, \quad Q = q A, \quad \tau_e = \frac{E}{Q}",
+            r"E_z = z x_l E, \quad E_w = Q \tau, \quad x_z = \frac{E_z}{E_z + E_w}",
+        ],
+    },
+    "mechanical/H-8101": {
+        "group": "furnaces",
+        "slug": "h-8101-furnace-opening-radiation",
+        "featured_case": "H-8101-V1",
+        "guidance": (
+            "Use this for doors, slots, peepholes and charging openings. The deeper the opening, the less "
+            "gets out. Air that is drawn in through the same opening is in mechanical/H-8102."
+        ),
+        "formulas_latex": [
+            r"q_b = \sigma (T_f^4 - T_a^4), \quad Q_o = n \varphi A q_b, \quad A_e = \varphi A",
+            r"\begin{gathered} F(x): \ \text{view factor between the two ends} \\ \text{of an opening of depth} \ x, \quad F_d = F(d) \end{gathered}",
+            r"\begin{gathered} F_{ei} = F(x_i) - F(x_i + \delta), \quad P: \ \text{perimeter} \\ F_{ij} = \frac{A}{P \delta} \left[ F(g) - 2 F(g + \delta) + F(g + 2 \delta) \right] \end{gathered}",
+            r"\begin{gathered} J_i = F_{ie} + \sum_j F_{ij} J_j, \quad F_{ie} = \frac{A}{P \delta} F_{ei} \\ \text{(furnace side 1, room side 0)} \end{gathered}",
+            r"\varphi = F_d + \sum_i J_i F_{ei} \ \text{(room side)}",
+            r"Q = Q_o x_t (1 - x_s), \quad E = Q \tau",
+        ],
+    },
+    "mechanical/H-8102": {
+        "group": "furnaces",
+        "slug": "h-8102-furnace-air-leak",
+        "featured_case": "H-8102-V1",
+        "guidance": (
+            "Use this to see what a leak costs and at which draught it stops. Raise the furnace pressure "
+            "until the level of zero pressure lies at the sill. Radiation through the same opening is in "
+            "mechanical/H-8101."
+        ),
+        "formulas_latex": [
+            r"\rho_a = \frac{p}{R T_a}, \quad \rho_f = \frac{p}{R T_f}, \quad R = 287.05\ \mathrm{J/(kg\,K)}",
+            r"\Delta p(z) = (\rho_a - \rho_f) g (z_u - z), \quad z_u = z_0 \ \text{or} \ \frac{\Delta p}{(\rho_a - \rho_f) g}",
+            r"\begin{gathered} m_a = C b \int \sqrt{2 \rho_a \Delta p} \, dz \quad (\Delta p > 0) \\ m_g = C b \int \sqrt{-2 \rho_f \Delta p} \, dz \quad (\Delta p < 0) \end{gathered}",
+            r"\int \sqrt{z_u - z} \, dz = \frac{2}{3} (z_u - z)^{3/2} \quad \text{between the edges}",
+            r"Q_a = x_t m_a [i(t_g) - i(t_a)], \quad Q_g = x_t m_g [i(t_f) - i(t_a)], \quad i: \ \text{enthalpy of air}",
+            r"P = \frac{Q_a}{\eta_a}, \quad E = P \tau, \quad V_a = \frac{m_a}{\rho_a}",
+        ],
+    },
+    "mechanical/H-8103": {
+        "group": "furnaces",
+        "slug": "h-8103-furnace-heat-balance",
+        "featured_case": "H-8103-V1",
+        "guidance": (
+            "Use this to bring the losses of a furnace together. The losses come from mechanical/H-8001 "
+            "(walls), H-8101 and H-8102 (openings) and H-8106 (cooling water). The flue gas is most often "
+            "the largest: see H-8104 and H-8105."
+        ),
+        "formulas_latex": [
+            r"H_a = H_u + n_a i_a(t_c) - \sum n_j i_j(t_g), \quad i: \ \text{enthalpy above 25 °C}",
+            r"n_j, \ H_u: \ \text{as in mechanical/H-8104}",
+            r"\begin{gathered} Q_l = Q_w + Q_o + Q_c + Q_r \\ P = (Q_u + Q_l) \frac{H_u}{H_a}, \quad \eta_a = \frac{H_a}{H_u} \end{gathered}",
+            r"\eta_u = \frac{Q_u}{P}, \quad \eta_o = \eta_u \frac{H_u}{H_o}, \quad m_f = \frac{P}{H_u}",
+            r"Q_g = P (1 - \eta_a), \quad e_f = \frac{P}{m_u}",
+        ],
+    },
+    "mechanical/H-8104": {
+        "group": "furnaces",
+        "slug": "h-8104-flue-gas-loss",
+        "featured_case": "H-8104-V1",
+        "guidance": (
+            "Use this for furnaces, boilers, ovens and engines whose fuel is known. Give the oxygen "
+            "measured in the dry flue gas or the excess air. What preheated air saves is in "
+            "mechanical/H-8105."
+        ),
+        "formulas_latex": [
+            r"n_{O2} = n_C + \frac{n_H}{4} + n_S - \frac{n_O}{2}, \quad n_a = \frac{(1 + e) n_{O2}}{0.209476}",
+            r"\begin{gathered} \mathrm{CO_2}: n_C, \quad \mathrm{H_2O}: \frac{n_H}{2} + n_W, \quad \mathrm{SO_2}: n_S \\ \mathrm{O_2}: e \, n_{O2}, \quad \mathrm{N_2, Ar}: \ \text{of the air and fuel} \end{gathered}",
+            r"\begin{gathered} H_u = \Delta H_f - n_C \Delta H_f(\mathrm{CO_2}) - \frac{n_H}{2} \Delta H_f(\mathrm{H_2O}) \\ H_o = H_u + 44.004\ \mathrm{kJ/mol} \cdot n_{H2O} \end{gathered}",
+            r"\begin{gathered} i_j(t) = R T \left( -\frac{a_1}{T^2} + \frac{a_2 \ln T}{T} + a_3 + \frac{a_4 T}{2} + \frac{a_5 T^2}{3} \right. \\ \left. + \frac{a_6 T^3}{4} + \frac{a_7 T^4}{5} + \frac{b_1}{T} \right) - i_j(25\ \mathrm{°C}) \end{gathered}",
+            r"Q_g = \frac{P}{H_u} \sum n_j i_j(t_g), \quad Q_r = \frac{P}{H_u} \sum n_j [i_j(t_g) - i_j(t_r)]",
+            r"\eta_a = \frac{H_u + n_a i_a(t_c) - \sum n_j i_j(t_g)}{H_u}, \quad \eta_h = \eta_a \frac{H_u}{H_o}",
+            r"x_s = 1 - \frac{\eta_a(e)}{\eta_a(e_2)}, \quad x_d = \frac{e \, n_{O2}}{\sum n_{j,dry}}",
+        ],
+    },
+    "mechanical/H-8105": {
+        "group": "furnaces",
+        "slug": "h-8105-air-preheat-saving",
+        "featured_case": "H-8105-V1",
+        "guidance": (
+            "Use this for recuperators and regenerative burners. The hotter the flue gas, the more "
+            "preheated air saves. Lower the excess air first with mechanical/H-8104: it costs nothing."
+        ),
+        "formulas_latex": [
+            r"\eta(t) = \frac{H_u + n_a i_a(t) - \sum n_j i_j(t_g)}{H_u}, \quad \text{as in mechanical/H-8104}",
+            r"t_u = t_c \ \text{or} \ t_0 + \varepsilon_a (t_g - t_0)",
+            r"x_s = 1 - \frac{\eta(t_0)}{\eta(t_u)}, \quad P_1 = P_0 (1 - x_s)",
+            r"Q = \frac{P_1}{H_u} n_a [i_a(t_u) - i_a(t_0)]",
+            r"\sum n_j i_j(t_2) = \sum n_j i_j(t_g) - n_a [i_a(t_u) - i_a(t_0)]",
+            r"E = P_0 x_s \tau, \quad S = c_f E, \quad T_p = \frac{C}{S}",
+        ],
+    },
+    "mechanical/H-8106": {
+        "group": "furnaces",
+        "slug": "h-8106-water-cooled-member",
+        "featured_case": "H-8106-V1",
+        "guidance": (
+            "Use this for skid pipes, beams, door frames, rolls and lances. Bare pipes in a hot furnace "
+            "are among the largest losses, so repair broken covers first. Hand the heat on to the balance "
+            "in mechanical/H-8103."
+        ),
+        "formulas_latex": [
+            r"q(t) = \varepsilon \sigma (T_f^4 - T^4) + h_c (t_f - t), \quad t_w = \frac{t_1 + t_2}{2}",
+            r"q_0 = q(t_w), \quad Q_0 = \pi D L q_0",
+            r"q_1 = \frac{t_s - t_w}{\frac{D}{2 k} \ln \left( 1 + \frac{2 s}{D} \right)} = q(t_s) \left( 1 + \frac{2 s}{D} \right)",
+            r"Q = \pi D L [(1 - x_c) q_0 + x_c q_1], \quad x_s = 1 - \frac{Q}{Q_0}",
+            r"\begin{gathered} V = \frac{Q}{\rho c (t_2 - t_1)}, \quad \rho c = 4.15\ \mathrm{MJ/(m^3\,K)} \\ w = \frac{V}{\pi D_i^2 / 4}, \quad P = \frac{Q}{\eta_a} \end{gathered}",
+        ],
+    },
+    "mechanical/H-8201": {
+        "group": "furnaces",
+        "slug": "h-8201-billet-heating-time",
+        "featured_case": "H-8201-V1",
+        "guidance": (
+            "Use this for slabs, billets, ingots and bars in a furnace where radiation counts. With "
+            "convection alone, in air or a bath, the series in mechanical/H-2004 and H-2005 are exact."
+        ),
+        "formulas_latex": [
+            r"\rho c \frac{\partial t}{\partial \tau} = \frac{1}{r^n} \frac{\partial}{\partial r} \left( r^n k \frac{\partial t}{\partial r} \right), \quad n = 0 \ \text{(slab)}, \ 1 \ \text{(round)}",
+            r"q(t) = \varepsilon \sigma (T_f^4 - T^4) + h_c (t_f - t), \quad k \frac{\partial t}{\partial r} = q \ \text{at the surface, 0 at the core}",
+            r"X = \frac{d}{2} \ \text{(both sides, round)}, \quad X = d \ \text{(one side)}",
+            r"\text{40 layers, implicit steps in time}",
+            r"\tau_1: \ t_{surface} = t_s; \quad \tau_2: \ t_s - t_{core} = \Delta t_m \ \text{with the surface held at} \ t_s",
+            r"e = c (t_m - t_0), \quad \tau_0 = \frac{\rho c X}{n + 1} \int_{t_0}^{t_s} \frac{dt}{q(t)}",
+        ],
+    },
+    "mechanical/H-8203": {
+        "group": "furnaces",
+        "slug": "h-8203-heating-element-size",
+        "featured_case": "H-8203-V1",
+        "guidance": (
+            "Use this for wire and strip elements of resistance furnaces that heat by radiation. The "
+            "resistivity and the permitted surface load come from the maker of the alloy. For heaters in "
+            "liquids or air streams other limits hold."
+        ),
+        "formulas_latex": [
+            r"R = \frac{U^2}{P}, \quad I = \frac{P}{U}, \quad L = \frac{R S}{\rho_e}, \quad S = \frac{\pi d^2}{4} \ \text{or} \ a b",
+            r"A = L C, \quad C = \pi d \ \text{or} \ 2 (a + b), \quad p = \frac{P}{A}, \quad j = \frac{I}{S}",
+            r"\varepsilon \sigma (T_e^4 - T_f^4) = p",
+            r"p \sim \frac{1}{size^3}: \quad d_m = d \left( \frac{p}{p_m} \right)^{1/3}, \quad L_m = L \left( \frac{d_m}{d} \right)^2",
+            r"p_t = \varepsilon \sigma (T_m^4 - T_f^4)",
         ],
     },
     "mechanical/H-7001": {

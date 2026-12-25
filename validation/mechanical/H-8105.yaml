@@ -1,0 +1,123 @@
+calculation: mechanical/H-8105
+cases:
+- id: H-8105-V1
+  title: Flue gas of 1600 °F and air of 800 °F
+  kind: published
+  source: 'U.S. Department of Energy, Improving Process Heating System Performance, table of fuel savings from preheated
+    air: 22 % (natural gas, 10 % excess air).'
+  inputs:
+    fuel: methane
+    fuel_power: 1000 kW
+    flue_temperature: 1600 degF
+    excess_air: 0.1
+    preheated_to: 800 degF
+  expect:
+    no_warnings: true
+    results:
+      fuel_saving:
+        value: 0.22
+        unit: '1'
+        rel_tol: 0.06
+      air_temperature_used:
+        value: 800.0
+        unit: degF
+        rel_tol: 1.0e-06
+- id: H-8105-V2
+  title: Oven with air heated to 175 °C
+  kind: cross_check
+  source: Specific heats of Table A.6 of A Heat Transfer Textbook integrated from 25 °C; stoichiometry by hand.
+  inputs:
+    fuel: methane
+    fuel_power: 1000 kW
+    flue_temperature: 300 degC
+    excess_air: 0.2
+    preheated_to: 175 degC
+    hours: 5000 hour
+    fuel_price: 10 1/GJ
+    cost: 50000
+  expect:
+    no_warnings: true
+    results:
+      fuel_saving:
+        value: 0.0676347864
+        unit: '1'
+        rel_tol: 0.005
+      fuel_power_after:
+        value: 932.365214
+        unit: kW
+        rel_tol: 0.002
+      effectiveness_used:
+        value: 0.545454545
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_exchanged:
+        value: 58.5267177
+        unit: kW
+        rel_tol: 0.005
+      flue_after:
+        value: 173.319182
+        unit: degC
+        rel_tol: 0.01
+      available_before:
+        value: 0.865334553
+        unit: '1'
+        rel_tol: 0.002
+      yearly_saving:
+        value: 1217.42615
+        unit: GJ
+        rel_tol: 0.005
+      money_saved:
+        value: 12174.2615
+        unit: '1'
+        rel_tol: 0.005
+      payback:
+        value: 4.10702529
+        unit: year
+        rel_tol: 0.005
+- id: H-8105-B1
+  title: Air that is not heated
+  kind: boundary
+  source: Preheating to the inlet temperature saves nothing.
+  inputs:
+    fuel: methane
+    fuel_power: 1000 kW
+    flue_temperature: 1600 degF
+    excess_air: 0.1
+    preheated_to: 25 degC
+  expect:
+    results:
+      fuel_saving:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      heat_exchanged:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+      flue_after:
+        value: 1600.0
+        unit: degF
+        rel_tol: 1.0e-06
+- id: H-8105-R1
+  title: Air hotter than the flue gas
+  kind: reject
+  source: The exchanger cannot do this.
+  inputs:
+    fuel: methane
+    fuel_power: 1000 kW
+    flue_temperature: 1600 degF
+    excess_air: 0.1
+    preheated_to: 1800 degF
+  expect_error: out_of_scope
+- id: H-8105-R2
+  title: Temperature and effectiveness together
+  kind: reject
+  source: Only one of them.
+  inputs:
+    fuel: methane
+    fuel_power: 1000 kW
+    flue_temperature: 1600 degF
+    excess_air: 0.1
+    preheated_to: 800 degF
+    effectiveness: 0.5
+  expect_error: missing_input
