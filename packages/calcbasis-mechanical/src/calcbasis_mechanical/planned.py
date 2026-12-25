@@ -4864,6 +4864,114 @@ _PLANNED = (
         related=('mechanical/G-9609', 'mechanical/G-9606',),
     ),
     PlannedCalculation(
+        id='mechanical/G-7767',
+        name='Default strengths of old structural steel, wrought iron, rivets, bolts and welds (AISC 342-22)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Lower-bound and expected yield stress and tensile strength of the steel, wrought iron, rivets, bolts or weld metal of an existing building, from the year and the standard in the construction documents, and the default notch toughness of old welds.'
+        ),
+        methods=('ANSI/AISC 342-22, section A5',),
+        keywords=('AISC 342', 'existing building seismic evaluation', '既有结构 抗震评估 AISC 342', 'default material properties existing steel building', 'ASTM A7 A9 A36 historical yield stress', 'expected strength old steel Rye', 'rivet tensile strength existing building', 'existing weld default strength', 'wrought iron default strength', 'weld CVN toughness default pre-Northridge', '旧钢材 默认强度', '历史钢材 A7 A9 A36 屈服强度', '铆钉 默认强度', '既有焊缝 默认强度', '熟铁 强度',),
+        related=('mechanical/G-7775', 'mechanical/G-7781', 'mechanical/G-8501',),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-7768',
+        name='Beam of an existing building: m-factors and permissible rotation in bending and shear (AISC 342-22)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Factors m of the linear procedure and the parameters a, b, c with the permissible plastic rotation of the nonlinear procedure, for a steel beam in bending and in shear, at immediate occupancy, life safety or collapse prevention.'
+        ),
+        methods=('ANSI/AISC 342-22, section C2',),
+        keywords=('AISC 342', 'existing building seismic evaluation', '既有结构 抗震评估 AISC 342', 'm-factor steel beam', 'permissible plastic rotation beam', 'modeling parameters a b c steel beam', 'ASCE 41 steel beam acceptance criteria', 'yield chord rotation theta_y beam', 'beam expected strength nonlinear hinge', '钢梁 m 系数 既有建筑', '钢梁 塑性转角 限值', '塑性铰参数 a b c 钢梁', 'ASCE 41 钢梁 性能目标',),
+        related=('mechanical/G-7769', 'mechanical/G-7771', 'mechanical/G-1407',),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-7769',
+        name='Column or brace of an existing building: m-factors and permissible rotation with axial force (AISC 342-22)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Factors m of the linear procedure and the parameters a, b, c with the permissible plastic rotation of the nonlinear procedure, for a steel column, brace or beam-column in bending and shear under compression or tension.'
+        ),
+        methods=('ANSI/AISC 342-22, section C3',),
+        keywords=('AISC 342', 'existing building seismic evaluation', '既有结构 抗震评估 AISC 342', 'm-factor steel column', 'permissible plastic rotation column', 'modeling parameters a b c steel column', 'column plastic hinge axial load ratio', 'deep column nonlinear hinge', 'HSS column plastic rotation', 'beam-column acceptance criteria ASCE 41', '钢柱 m 系数 轴压比', '钢柱 塑性转角 限值', '塑性铰参数 a b c 钢柱', '压弯构件 允许变形 既有建筑',),
+        related=('mechanical/G-7776', 'mechanical/G-7768', 'mechanical/G-1407',),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-7770',
+        name='Panel zone of an existing moment frame: strength, m-factor and permissible shear deformation (AISC 342-22)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Expected shear strength of the panel zone at a beam-to-column joint of an existing steel frame, its factor m for the linear procedure and the parameters and permissible plastic shear deformation for the nonlinear procedure.'
+        ),
+        methods=('ANSI/AISC 342-22, section C4',),
+        keywords=('AISC 342', 'existing building seismic evaluation', '既有结构 抗震评估 AISC 342', 'panel zone m-factor', 'panel zone permissible shear deformation', 'panel zone nonlinear spring existing building', 'gamma y panel zone', 'VPZ over Vye', 'column flange kink weld fracture', '节点域 m 系数 既有建筑', '节点域 剪切变形 限值', '节点域 非线性弹簧 参数', '梁柱节点域 评估',),
+        related=('mechanical/G-7771', 'mechanical/G-7769', 'mechanical/G-6108',),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-7771',
+        name='Rigid beam-to-column joint of an existing building: m-factor and permissible rotation (AISC 342-22)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Factor m and permissible plastic rotation of a fully restrained beam-to-column moment joint in an existing steel frame: welded joints from before 1995, haunches, cover plates, flange plates and joints to AISC 358, with all reductions for the column, panel zone, slenderness and span.'
+        ),
+        methods=('ANSI/AISC 342-22, section C5',),
+        keywords=('AISC 342', 'existing building seismic evaluation', '既有结构 抗震评估 AISC 342', 'pre-Northridge connection acceptance criteria', 'WUF-B connection m-factor', 'welded unreinforced flange plastic rotation', 'FR moment connection modeling parameters', 'haunch retrofit connection rotation', 'reduced beam section m-factor ASCE 41', 'moment frame joint permissible rotation existing building', '既有刚接节点 塑性转角', '北岭地震前 焊接节点 转角限值', '梁柱刚接节点 m 系数', '加腋加固节点 转角', '狗骨节点 性能目标',),
+        related=('mechanical/G-7770', 'mechanical/G-7768', 'mechanical/G-7772', 'mechanical/G-6108',),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-7772',
+        name='Semi-rigid beam-to-column joint of an existing building: m-factor and permissible rotation (AISC 342-22)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Factor m and permissible plastic rotation of a partially restrained joint in an existing steel frame, by the part that governs: flange angles, split tees, bolted flange plates, end plates, composite joints with a bottom angle, and shear connections with or without a slab.'
+        ),
+        methods=('ANSI/AISC 342-22, section C5',),
+        keywords=('AISC 342', 'existing building seismic evaluation', '既有结构 抗震评估 AISC 342', 'PR connection m-factor', 'riveted clip angle connection acceptance criteria', 'partially restrained connection plastic rotation', 'split tee connection modeling parameters', 'shear tab rotation capacity existing building', 'gravity connection backup rotation', 'bolted end plate m-factor', '半刚性节点 塑性转角', '铆接角钢节点 m 系数', 'T 形件节点 转角限值', '剪力板连接 转动能力', '端板节点 性能目标 AISC 342',),
+        related=('mechanical/G-7777', 'mechanical/G-7771', 'mechanical/G-7768',),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-7773',
+        name='Brace or column of an existing building: axial m-factors and permissible deformation (AISC 342-22)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Factor m and permissible axial deformation of buckling braces in compression and tension, buckling-restrained braces and columns in tension, with the ductility n from the slenderness of the brace and of its walls.'
+        ),
+        methods=('ANSI/AISC 342-22, sections C3 and E1 to E3',),
+        keywords=('AISC 342', 'existing building seismic evaluation', '既有结构 抗震评估 AISC 342', 'm-factor brace compression', 'buckling brace acceptance criteria', 'permissible axial deformation brace', 'buckling-restrained brace m-factor', 'BRB core strain limit', 'HSS brace fracture ductility', 'concentrically braced frame ASCE 41 brace', '支撑 m 系数 既有建筑', '支撑 允许轴向变形', '屈曲约束支撑 性能目标 AISC 342', '中心支撑 评估 延性', '柱 受拉 m 系数',),
+        related=('mechanical/G-7780', 'mechanical/G-7779', 'mechanical/G-7776',),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-7774',
+        name='Steel deck diaphragm of an existing building: strength, m-factor and permissible shear (AISC 342-22)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Expected and lower-bound shear strength of a bare steel deck or a deck with unreinforced concrete as a floor or roof diaphragm, with the factor m and the permissible shear deformation by type of connection.'
+        ),
+        methods=('ANSI/AISC 342-22, chapter G',),
+        keywords=('AISC 342', 'existing building seismic evaluation', '既有结构 抗震评估 AISC 342', 'steel deck diaphragm m-factor', 'bare metal deck diaphragm evaluation', 'roof deck diaphragm existing building', 'deck with unreinforced concrete topping diaphragm', 'AISI S310 nominal strength expected strength', 'button punch side-lap diaphragm', 'diaphragm shear acceptance criteria ASCE 41', '压型钢板 楼盖 水平刚度 抗震评估', '屋面压型钢板 隔板 m 系数', '组合楼板 隔板 剪切 限值', '既有楼盖 平面内抗剪',),
+        related=('mechanical/G-7162', 'mechanical/G-7167', 'mechanical/G-7770',),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-7786',
+        name='Impact and blast on steel in nuclear facilities: dynamic strength, compactness and ductility (AISC N690-24)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Dynamic increase factors of steel, reinforcement and concrete, the limiting width-to-thickness ratios and the permitted ductility ratio of steel members under impact and impulse loads, ANSI/AISC N690-24 appendix N10.'
+        ),
+        methods=('ANSI/AISC N690-24, appendix N10',),
+        keywords=('AISC N690', 'nuclear facility steel structure', '核设施 钢结构 AISC N690', 'dynamic increase factor steel', 'DIF impactive impulsive loads', 'permissible ductility ratio steel beam blast', 'missile impact ductility nuclear', 'strain rate yield strength increase', 'pipe rupture jet impact steel ductility', '动力提高系数 钢材', '冲击荷载 延性比 限值', '爆炸荷载 钢梁 延性比', '核电厂 飞射物 钢结构 延性',),
+        related=('mechanical/G-7787', 'mechanical/G-7788', 'mechanical/G-1407',),
+    ),
+    PlannedCalculation(
         id='mechanical/G-6110',
         name='Haunched moment joint: haunch flange, sharp end and welds (SCI P398)',
         tier="cloud",

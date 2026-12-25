@@ -3038,6 +3038,69 @@ PIPING = {
             "Use this to judge a survey of erected steel or a delivered member, or to choose slotted holes and gaps for a façade. Choose the item first; the text says which length to enter. It is part of the hosted service."
         ),
     },
+    "mechanical/G-7767": {
+        "group": "steel-sections",
+        "slug": "g-7767-aisc-old-steel-strength",
+        "guidance": (
+            "Use this when the drawings name a standard and a year, but there are no test results. Start with the year of construction; if the standard is not known, take the weakest one of that time. Tests of a few samples often give more strength, see mechanical/G-7775. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-7768": {
+        "group": "steel-beams",
+        "slug": "g-7768-aisc-existing-steel-beam",
+        "guidance": (
+            "Use this to judge a beam of an old steel frame in an earthquake. Take the slenderness limits from mechanical/G-1407 with the expected yield stress. If lateral-torsional buckling lowers the factor m, extra bracing is usually the cheapest repair. The joints at the ends have their own limits, see mechanical/G-7771. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-7769": {
+        "group": "steel-combined",
+        "slug": "g-7769-aisc-existing-steel-column",
+        "guidance": (
+            "Use this for the limits of a column in an old steel frame. The axial force matters most: above about half of the yield load little ductility is left. Give the factors m to mechanical/G-7776 for the check with axial force and bending. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-7770": {
+        "group": "steel-joints",
+        "slug": "g-7770-aisc-existing-panel-zone",
+        "guidance": (
+            "Use this for the web of the column between the beam flanges. A panel zone much weaker than the beams kinks the column, and this can break old welds at the beam flanges. A doubler plate makes the panel zone stronger. The ratio of this page also goes into mechanical/G-7771. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-7771": {
+        "group": "steel-joints",
+        "slug": "g-7771-aisc-existing-rigid-joint",
+        "guidance": (
+            "Use this for welded moment joints, first of all for those built before the Northridge earthquake of 1994. Those joints crack early in deep beams, so the limits are low. A haunch, a cover plate or a joint of AISC 358 gives much more rotation. Find the panel zone ratio with mechanical/G-7770. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-7772": {
+        "group": "steel-joints",
+        "slug": "g-7772-aisc-semi-rigid-joint",
+        "guidance": (
+            "Use this for old joints with angles, tees or plates, and for simple shear connections. Find the part that fails first with mechanical/G-7777 and choose it here. Bending of an angle or a flange is ductile; broken rivets, bolts or welds are not. Shear connections also carry some moment and can help against collapse. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-7773": {
+        "group": "steel-systems",
+        "slug": "g-7773-aisc-existing-brace",
+        "guidance": (
+            "Use this for the braces of an old braced frame. Very slender braces and braces with thick walls stay ductile longest; thin tube walls crack early after buckling. Check the gusset plates with mechanical/G-7779, because a gusset that cannot rotate limits the brace. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-7774": {
+        "group": "steel-systems",
+        "slug": "g-7774-aisc-existing-deck-diaphragm",
+        "guidance": (
+            "Use this for a floor or roof of steel deck that carries earthquake forces to the frames. Find out how the deck is fastened, because the type of fastener sets the ductility. More fasteners raise the strength up to the point where the panels buckle. Check the chords and collectors separately. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-7786": {
+        "group": "steel-systems",
+        "slug": "g-7786-aisc-nuclear-impact-blast",
+        "guidance": (
+            "Use this for steel members that must survive a missile, a pipe whip or a blast. First find the largest displacement with a dynamic analysis, then compare it with the permitted ductility here. Walls and connections must not fail before the member yields. It is part of the hosted service."
+        ),
+    },
     "mechanical/G-6110": {
         "group": "steel-joints",
         "slug": "g-6110-haunched-joint",
