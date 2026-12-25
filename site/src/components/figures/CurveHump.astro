@@ -1,0 +1,16 @@
+---
+/** Head curve with a hump. Slots: H0 (head at zero flow), Hmax (largest head), Hr, Qr (rated point), Qst (flow above which the head falls). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 270" role="img" aria-label="The head first rises with the flow and only falls behind the top of the hump.">
+  <Defs />
+  <rect x="60" y="30" width="94.6" height="206" fill="#fbeee8" />
+  <path d="M60 20 V236 H440" fill="none" stroke="#3a4a52" stroke-width="1.5" /><path d="M60.0 88.8 L68.1 84.5 L76.2 80.6 L84.3 77.1 L92.4 74.0 L100.5 71.3 L108.6 68.9 L116.7 66.9 L124.8 65.3 L132.9 64.1 L141.0 63.3 L149.1 62.8 L157.2 62.8 L165.3 63.1 L173.4 63.8 L181.5 64.9 L189.6 66.3 L197.7 68.2 L205.8 70.4 L213.9 73.0 L222.0 76.0 L230.1 79.4 L238.2 83.1 L246.3 87.3 L254.4 91.8 L262.5 96.7 L270.6 102.0 L278.7 107.6 L286.8 113.7 L294.9 120.1 L303.0 126.9 L311.1 134.1 L319.2 141.7 L327.3 149.7 L335.4 158.0 L343.5 166.7 L351.6 175.8 L359.7 185.3 L367.8 195.2 L375.9 205.5 L384.0 216.1" fill="none" stroke="#14232b" stroke-width="2" />
+  <g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M154.6 236 V62.7 H60" /><path d="M283.2 236 V110.9 H60" /></g>
+  <circle cx="283.2" cy="110.9" r="4" fill="#b93a0a" />
+  <g class="sym"><Sym s={l.H0} x={52} y={96.79999999999998} anchor="end" /><Sym s={l.Hmax} x={52} y={62.73898305084742} anchor="end" /><Sym s={l.Hr} x={52} y={115.94144} anchor="end" /><Sym s={l.Qst} x={154.5762711864407} y={256} anchor="middle" /><Sym s={l.Qr} x={283.20000000000005} y={256} anchor="middle" /></g>
+  <g class="note"><text x="107.28813559322035" y="220" text-anchor="middle">unstable</text></g>
+</svg>

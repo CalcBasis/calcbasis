@@ -80,8 +80,8 @@ Numbers from the catalog on 2026-12-23. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **4,493** in total: 3,941 open source, 552 closed source in the hosted service |
-| **Verification cases** | **27,683**: 1,985 from published literature, 10,959 hand calculations, 1,749 cross-checks, 5,883 boundary and 7,107 reject cases |
+| **Calculations** | **4,507** in total: 3,955 open source, 552 closed source in the hosted service |
+| **Verification cases** | **27,768**: 1,985 from published literature, 10,973 hand calculations, 1,770 cross-checks, 5,899 boundary and 7,141 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 21 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -655,21 +655,21 @@ vapour pressure and condensation inside the wall.
 </details>
 
 <details>
-<summary><b>🌀 Pumps, fans and compressors</b> · 71 open, more being added</summary>
+<summary><b>🌀 Pumps, fans and compressors</b> · 85 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Selection, power and test data of pumps and fans](https://calcbasis.com/calculations/mechanical/machine-selection/) | 9 |
-| [Centrifugal pumps](https://calcbasis.com/calculations/mechanical/centrifugal-pumps/) | 12 |
-| [Positive displacement and metering pumps](https://calcbasis.com/calculations/mechanical/displacement-pumps/) | 5 |
-| [Pump stations](https://calcbasis.com/calculations/mechanical/pump-stations/) | 10 |
+| [Selection, power and test data of pumps and fans](https://calcbasis.com/calculations/mechanical/machine-selection/) | 11 |
+| [Centrifugal pumps](https://calcbasis.com/calculations/mechanical/centrifugal-pumps/) | 15 |
+| [Positive displacement and metering pumps](https://calcbasis.com/calculations/mechanical/displacement-pumps/) | 7 |
+| [Pump stations](https://calcbasis.com/calculations/mechanical/pump-stations/) | 11 |
 | [Fans and ducts](https://calcbasis.com/calculations/mechanical/fans-ducts/) | 9 |
-| [Gas compression](https://calcbasis.com/calculations/mechanical/gas-compression/) | 9 |
-| [Reciprocating and rotary compressors, blowers](https://calcbasis.com/calculations/mechanical/displacement-compressors/) | 9 |
-| [Vacuum systems](https://calcbasis.com/calculations/mechanical/vacuum-systems/) | 3 |
-| [Expanders, drives, upkeep and noise](https://calcbasis.com/calculations/mechanical/expanders-drives-noise/) | 5 |
+| [Gas compression](https://calcbasis.com/calculations/mechanical/gas-compression/) | 10 |
+| [Reciprocating and rotary compressors, blowers](https://calcbasis.com/calculations/mechanical/displacement-compressors/) | 12 |
+| [Vacuum systems](https://calcbasis.com/calculations/mechanical/vacuum-systems/) | 4 |
+| [Expanders, drives, upkeep and noise](https://calcbasis.com/calculations/mechanical/expanders-drives-noise/) | 6 |
 
 Specific speed in five systems, coefficients and test curves, efficiency of a pump set from site readings. Centrifugal
 pumps: speed control and impeller trimming against a system curve, height above the water at altitude, head from
@@ -683,7 +683,9 @@ Life cycle cost, payback and the best time for an overhaul, unequal pumps in par
 closed loops with their expansion vessel, solar pumps, jet fans in tunnels, surge margin, clearance pockets, vacuum
 pump-down time and leak rate, fluid couplings, acceleration head in the suction line of plunger pumps, slip of rotary
 pumps, bypass orifices, dissolved gas, irrigation pumps, duct runs and static regain, blowers at site conditions,
-indicated power and motors on frequency converters.
+indicated power, motors on frequency converters, tip speed and Mach number, stability of a head curve, test
+uncertainty, volutes, wear rings, high pressure plunger pumps, boiler feed pumps, choke flow, rod load reversal, valve
+losses, compressor sequencing, condensers before vacuum pumps and power from gas letdown.
 
 </details>
 

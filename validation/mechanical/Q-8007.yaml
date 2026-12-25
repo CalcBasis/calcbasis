@@ -1,0 +1,188 @@
+calculation: mechanical/Q-8007
+cases:
+- id: Q-8007-V1
+  title: Double acting cylinder
+  kind: cross_check
+  source: Pressures and acceleration on 720 000 angles, acceleration by numerical differences (numpy).
+  inputs:
+    bore: 300 mm
+    rod_diameter: 70 mm
+    stroke: 250 mm
+    connecting_rod_length: 625 mm
+    speed: 600 rpm
+    moving_mass: 180 kg
+    suction_pressure: 500 kPa
+    discharge_pressure: 1500 kPa
+    head_clearance: 0.15
+    crank_clearance: 0.18
+    exponent: 1.3
+    required_angle: 15 deg
+    required_force_share: 0.03
+  expect:
+    no_warnings: true
+    results:
+      largest_compression:
+        value: 64.109329
+        unit: kN
+        rel_tol: 0.0002
+      largest_tension:
+        value: 65.5405855
+        unit: kN
+        rel_tol: 0.0002
+      reversal_angle:
+        value: 179.089
+        unit: deg
+        rel_tol: 0.001
+      reversal_force_share:
+        value: 0.978162287
+        unit: '1'
+        rel_tol: 0.0003
+      gas_compression:
+        value: 72.2201159
+        unit: kN
+        rel_tol: 0.0002
+      gas_tension:
+        value: 65.3031025
+        unit: kN
+        rel_tol: 0.0002
+      inertia_peak:
+        value: 106.592131
+        unit: kN
+        rel_tol: 0.0002
+- id: Q-8007-V2
+  title: Small piston with a thick rod
+  kind: cross_check
+  source: The pressure on the head end wins all the way round.
+  inputs:
+    bore: 150 mm
+    rod_diameter: 100 mm
+    stroke: 250 mm
+    connecting_rod_length: 625 mm
+    speed: 300 rpm
+    moving_mass: 60 kg
+    suction_pressure: 2000 kPa
+    discharge_pressure: 4000 kPa
+    head_clearance: 0.15
+    crank_clearance: 0.18
+    exponent: 1.3
+  expect:
+    no_warnings: true
+    results:
+      largest_compression:
+        value: 51.3783089
+        unit: kN
+        rel_tol: 0.0002
+      largest_tension:
+        value: 4.17859315
+        unit: kN
+        rel_tol: 0.0002
+      reversal_angle:
+        value: 51.6055
+        unit: deg
+        rel_tol: 0.001
+      reversal_force_share:
+        value: 0.0813299083
+        unit: '1'
+        rel_tol: 0.0003
+      gas_compression:
+        value: 50.2550759
+        unit: kN
+        rel_tol: 0.0002
+      gas_tension:
+        value: 4.72279551
+        unit: kN
+        rel_tol: 0.0002
+      inertia_peak:
+        value: 8.88267757
+        unit: kN
+        rel_tol: 0.0002
+- id: Q-8007-V3
+  title: Reversal too weak
+  kind: cross_check
+  source: The same as the first with a stricter demand.
+  inputs:
+    bore: 300 mm
+    rod_diameter: 70 mm
+    stroke: 250 mm
+    connecting_rod_length: 625 mm
+    speed: 600 rpm
+    moving_mass: 180 kg
+    suction_pressure: 500 kPa
+    discharge_pressure: 1500 kPa
+    head_clearance: 0.15
+    crank_clearance: 0.18
+    exponent: 1.3
+    required_force_share: 0.999
+  expect:
+    warnings:
+    - weak_reversal
+    results:
+      reversal_angle:
+        value: 179.089
+        unit: deg
+        rel_tol: 0.001
+- id: Q-8007-B1
+  title: No clearance and no mass
+  kind: boundary
+  source: 'The gas loads change at once: 1500 on one side, 500 on the other.'
+  inputs:
+    bore: 300 mm
+    rod_diameter: 70 mm
+    stroke: 250 mm
+    connecting_rod_length: 625 mm
+    speed: 600 rpm
+    moving_mass: 0 kg
+    suction_pressure: 500 kPa
+    discharge_pressure: 1500 kPa
+    head_clearance: 0
+    crank_clearance: 0
+    exponent: 1.3
+  expect:
+    no_warnings: true
+    results:
+      gas_compression:
+        value: 72.2201159
+        unit: kN
+        rel_tol: 1.0e-06
+      gas_tension:
+        value: 65.3031025
+        unit: kN
+        rel_tol: 1.0e-06
+      inertia_peak:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-06
+- id: Q-8007-R1
+  title: Rod thicker than the piston
+  kind: reject
+  source: 400 mm.
+  inputs:
+    bore: 300 mm
+    rod_diameter: 400 mm
+    stroke: 250 mm
+    connecting_rod_length: 625 mm
+    speed: 600 rpm
+    moving_mass: 180 kg
+    suction_pressure: 500 kPa
+    discharge_pressure: 1500 kPa
+    head_clearance: 0.15
+    crank_clearance: 0.18
+    exponent: 1.3
+  expect_error: invalid_value
+- id: Q-8007-R2
+  title: Connecting rod too short
+  kind: reject
+  source: 200 mm for a stroke of 250 mm.
+  inputs:
+    bore: 300 mm
+    rod_diameter: 70 mm
+    stroke: 250 mm
+    connecting_rod_length: 200 mm
+    speed: 600 rpm
+    moving_mass: 180 kg
+    suction_pressure: 500 kPa
+    discharge_pressure: 1500 kPa
+    head_clearance: 0.15
+    crank_clearance: 0.18
+    exponent: 1.3
+  expect_error: out_of_scope
