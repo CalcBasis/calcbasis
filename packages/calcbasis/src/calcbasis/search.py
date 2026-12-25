@@ -16,6 +16,9 @@ How a query is matched:
   summary, each with its own weight) times how rare it is in the catalog. A result that matches every
   part of the query ranks above one that matches only some.
 
+How it stays fast: an inverted index lists, for every word, two-character piece and designation, the
+calculations that contain it. Only calculations that can match a part of the query are scored.
+
 Every result says why it matched, its group, and up to three related calculations that are not
 already in the results.
 """
@@ -26,7 +29,9 @@ import math
 import re
 import sys
 import unicodedata
-from collections.abc import Iterable, Mapping, Sequence
+from array import array
+from bisect import bisect_left
+from collections.abc import Collection, Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -207,6 +212,23 @@ def _bigrams(text: str) -> set[str]:
     return grams
 
 
+def _add(postings: dict[str, array[int]], keys: Iterable[str], position: int, typecode: str) -> None:
+    for key in keys:
+        held = postings.get(key)
+        if held is None:
+            postings[key] = array(typecode, (position,))
+        else:
+            held.append(position)
+
+
+def _starting_with(ordered: Sequence[str], prefix: str) -> Iterator[str]:
+    """The entries of a sorted sequence that start with ``prefix``."""
+    for i in range(bisect_left(ordered, prefix), len(ordered)):
+        if not ordered[i].startswith(prefix):
+            return
+        yield ordered[i]
+
+
 def within_one_edit(a: str, b: str) -> bool:
     """True if ``a`` and ``b`` differ by one insertion, deletion, substitution or swap of neighbours."""
     if a == b:
@@ -302,22 +324,35 @@ class SearchIndex:
 
     def __post_init__(self) -> None:
         self._hints = [(re.compile(pattern), word) for pattern, word in self.hints]
-        self._known_codes: set[str] = set()
         self._strong_codes: set[str] = set()
-        for doc in self.documents:
-            self._known_codes |= doc.codes.keys()
+        # Which documents contain a word, a two-character piece or a designation, as positions in
+        # ``documents``. Arrays, not lists or sets: the index has to fit into the snapshot of the Worker.
+        self._word_docs: dict[str, array[int]] = {}
+        self._gram_docs: dict[str, array[int]] = {}
+        self._code_docs: dict[str, array[int]] = {}
+        typecode = "H" if len(self.documents) < 65536 else "L"
+        for position, doc in enumerate(self.documents):
             self._strong_codes |= {key for key, weight in doc.codes.items() if weight >= W_CODE}
-        self.vocabulary: dict[str, int] = {}
-        for doc in self.documents:
-            seen: set[str] = set()
+            words: set[str] = set()
+            grams: set[str] = set()
             for fld in doc.fields:
-                seen.update(fld.words.split())
-            for word in seen:
-                self.vocabulary[word] = self.vocabulary.get(word, 0) + 1
+                words.update(fld.words.split())
+                grams |= _bigrams(fld.cjk)
+            _add(self._word_docs, words, position, typecode)
+            _add(self._gram_docs, grams, position, typecode)
+            _add(self._code_docs, doc.codes, position, typecode)
+        self._sorted_words = sorted(self._word_docs)
+        self._sorted_codes = sorted(self._code_docs)
+        n = max(1, len(self.documents))
+        self._gram_idf = {gram: math.log(1.0 + n / len(found)) for gram, found in self._gram_docs.items()}
+        self.vocabulary: dict[str, int] = {word: len(found) for word, found in self._word_docs.items()}
         for group in self.synonyms:
             for phrase in group:
                 for word in tokenize(phrase).words:
                     self.vocabulary.setdefault(word, 0)
+        self._words_by_length: dict[int, list[str]] = {}
+        for word in self.vocabulary:
+            self._words_by_length.setdefault(len(word), []).append(word)
         self._by_id = {doc.id: doc for doc in self.documents}
         self._syn = [[(phrase, tokenize(phrase)) for phrase in group] for group in self.synonyms]
         self._latin_phrases = sorted(
@@ -386,13 +421,12 @@ class SearchIndex:
             return None
         forms = (word, word + "s")
         best: tuple[int, int, str] | None = None
-        for candidate, count in self.vocabulary.items():
-            if len(candidate) < 4 or abs(len(candidate) - len(word)) > 2:
-                continue
-            if any(within_one_edit(form, candidate) for form in forms):
-                key = (int(candidate[0] == word[0]), count, candidate)
-                if best is None or key > best:
-                    best = key
+        for length in range(max(4, len(word) - 2), len(word) + 3):
+            for candidate in self._words_by_length.get(length, ()):
+                if any(within_one_edit(form, candidate) for form in forms):
+                    key = (int(candidate[0] == word[0]), self.vocabulary[candidate], candidate)
+                    if best is None or key > best:
+                        best = key
         return best[2] if best else None
 
     def _code_role(self, written: str, keys: set[str]) -> str:
@@ -414,7 +448,7 @@ class SearchIndex:
         )
         if designation:
             return "uncited"
-        return "code" if keys & self._known_codes else "value"
+        return "code" if keys & self._code_docs.keys() else "value"
 
     def parse(self, query: str) -> tuple[list[_Unit], list[dict[str, str]]]:
         toks = tokenize(strip_question(query, self._hints))
@@ -465,9 +499,8 @@ class SearchIndex:
                     # Text no known term covers ("弯曲后外侧减薄"): its two-character pieces that occur in the
                     # catalog are searched one by one, each counting half, so that "减薄" still finds its
                     # calculation. Pieces that occur nowhere are dropped.
-                    known = self._bigram_idf()
                     for gram in dict.fromkeys(piece[i : i + 2] for i in range(len(piece) - 1)):
-                        if gram in known:
+                        if gram in self._gram_docs:
                             units.append(_Unit(gram, "gram", [(gram, (), gram, Q_EXACT)]))
             if len(pieces) > 1:
                 units.append(_Unit(run, "bonus", [(run, (), run, Q_EXACT)]))
@@ -495,20 +528,19 @@ class SearchIndex:
             return Q_PREFIX
         return 0.0
 
-    def _cjk_hit(self, run: str, fld: _Field, idf: Mapping[str, float]) -> float:
+    def _cjk_hit(self, run: str, grams: Sequence[tuple[str, float]], fld: _Field) -> float:
         if not fld.cjk:
             return 0.0
         if run in fld.cjk:
             return Q_EXACT
-        grams = _bigrams(run)
-        total = sum(idf.get(g, 1.0) for g in grams)
-        hit = sum(idf.get(g, 1.0) for g in grams if g in fld.cjk)
+        total = sum(idf for _, idf in grams)
+        hit = sum(idf for gram, idf in grams if gram in fld.cjk)
         share = hit / total if total else 0.0
         return 0.8 * share if share >= 0.5 else 0.0
 
-    def _alt_hit(self, words: tuple[str, ...], cjk: str, fld: _Field, idf: Mapping[str, float]) -> float:
+    def _alt_hit(self, words: tuple[str, ...], cjk: str, grams: Sequence[tuple[str, float]], fld: _Field) -> float:
         if cjk:
-            return self._cjk_hit(cjk, fld, idf)
+            return self._cjk_hit(cjk, grams, fld)
         if not words:
             return 0.0
         if len(words) == 1:
@@ -520,23 +552,70 @@ class SearchIndex:
             return Q_EXACT
         return Q_SCATTERED
 
-    def _unit_hit(self, unit: _Unit, doc: Document, idf: Mapping[str, float]) -> tuple[float, str]:
-        """Best weighted hit of a query part in a document, and a short reason."""
-        best, reason = 0.0, ""
+    def _weighted_grams(self, cjk: str) -> list[tuple[str, float]]:
+        """The two-character pieces of a Chinese term with their rarity, always in the same order."""
+        return [(gram, self._gram_idf.get(gram, 1.0)) for gram in sorted(_bigrams(cjk))]
+
+    def _candidates(self, unit: _Unit) -> Collection[int]:
+        """Positions of the documents that can match a query part: all that do, and some that do not."""
+        found: set[int] = set()
         if unit.kind == "code":
             for key in unit.codes:
+                found.update(self._code_docs.get(key, ()))
+                for longer in _starting_with(self._sorted_codes, key + "."):
+                    found.update(self._code_docs[longer])
+            return found
+        for _, words, cjk, _ in unit.alternatives:
+            if cjk:
+                grams = _bigrams(cjk)
+                if any(len(gram) == 1 for gram in grams):  # a single character can be inside any piece
+                    return range(len(self.documents))
+                for gram in grams:
+                    found.update(self._gram_docs.get(gram, ()))
+            elif len(words) == 1:
+                found.update(self._word_docs.get(words[0], ()))
+                if len(words[0]) >= 4:
+                    for longer in _starting_with(self._sorted_words, words[0]):
+                        found.update(self._word_docs[longer])
+            elif words:
+                found.update(set.intersection(*(set(self._word_docs.get(w, ())) for w in words)))
+        return found
+
+    def _unit_hits(self, unit: _Unit, allowed: Collection[int]) -> dict[int, tuple[float, str]]:
+        """Best weighted hit of a query part, and a short reason, for each allowed document it matches."""
+        weighted = [(*alt, self._weighted_grams(alt[2])) for alt in unit.alternatives]
+        hits = {}
+        for position in self._candidates(unit):
+            if position in allowed:
+                hit = self._unit_hit(unit, weighted, self.documents[position])
+                if hit[0] > 0:
+                    hits[position] = hit
+        return hits
+
+    def _unit_hit(
+        self,
+        unit: _Unit,
+        alternatives: Sequence[tuple[str, tuple[str, ...], str, float, Sequence[tuple[str, float]]]],
+        doc: Document,
+    ) -> tuple[float, str]:
+        best, reason = 0.0, ""
+        if unit.kind == "code":
+            keys = sorted(unit.codes)
+            for key in keys:
                 weight = doc.codes.get(key, 0.0)
                 if weight > best:
                     best, reason = weight, "id" if weight == W_ID else f"standard {unit.label}"
             if best == 0.0:  # "B31" also finds "B31.3", at a lower score
-                for key in unit.codes:
+                for key in keys:
                     for have, weight in doc.codes.items():
                         if have.startswith(key + ".") and weight * Q_PREFIX > best:
                             best, reason = weight * Q_PREFIX, f"standard {have.upper()} (from {unit.label})"
             return best, reason
         for fld in doc.fields:
-            for label, words, cjk, quality in unit.alternatives:
-                score = fld.weight * quality * self._alt_hit(words, cjk, fld, idf)
+            for label, words, cjk, quality, grams in alternatives:
+                if fld.weight * quality <= best:  # even an exact hit would not be better
+                    continue
+                score = fld.weight * quality * self._alt_hit(words, cjk, grams, fld)
                 if score > best:
                     via = f" (synonym of {unit.label})" if label != unit.label else ""
                     spelled = f" (spelling: {unit.corrected_from} -> {label})" if unit.corrected_from else ""
@@ -552,39 +631,37 @@ class SearchIndex:
         standard: str | None = None,
         offset: int = 0,
     ) -> dict[str, Any]:
-        docs = [d for d in self.documents if not pack or d.id.split("/", 1)[0] == pack]
+        allowed = {i for i, d in enumerate(self.documents) if not pack or d.id.split("/", 1)[0] == pack}
         if group:
             key = self.group_key(group)
-            docs = [d for d in docs if d.group == key]
+            allowed = {i for i in allowed if self.documents[i].group == key}
         if standard:
             wanted, _ = self.parse(standard)
-            idf0 = self._bigram_idf()
-            docs = [d for d in docs if wanted and all(self._unit_hit(u, d, idf0)[0] > 0 for u in wanted)]
+            for unit in wanted:
+                allowed = allowed & self._unit_hits(unit, allowed).keys()
+            if not wanted:
+                allowed = set()
         exact = self._exact_id(query)
         units, corrections = self.parse(query or "")
         if not units and not exact:
-            ranked = [(0.0, d, []) for d in sorted(docs, key=lambda d: d.id)]
-            return self._result(ranked, limit, corrections, units, offset)
-        idf_bigram = self._bigram_idf()
+            listed = sorted((self.documents[i] for i in allowed), key=lambda d: d.id)
+            return self._result([(0.0, d, []) for d in listed], limit, corrections, units, offset)
         n = max(1, len(self.documents))
         scored: list[tuple[float, Document, list[str]]] = []
         strong = 0  # matches of every query term in the id, the standard, the name or a keyword
-        hits_per_unit: list[dict[str, tuple[float, str]]] = []
-        for unit in units:
-            hits = {}
-            for doc in docs:
-                score, reason = self._unit_hit(unit, doc, idf_bigram)
-                if score > 0:
-                    hits[doc.id] = (score, reason)
-            hits_per_unit.append(hits)
+        hits_per_unit = [self._unit_hits(unit, allowed) for unit in units]
         counted = sum(u.weight for u in units if u.kind != "bonus")
-        for doc in docs:
+        found = set().union(*hits_per_unit)
+        if exact:
+            found |= {i for i in allowed if self.documents[i].id == exact}
+        for position in found:
+            doc = self.documents[position]
             total, reasons, matched = 0.0, [], 0.0
             for unit, hits in zip(units, hits_per_unit, strict=True):
-                if doc.id in hits:
+                if position in hits:
                     df = len(hits)
                     rarity = math.log(1.0 + n / df)
-                    score, reason = hits[doc.id]
+                    score, reason = hits[position]
                     if unit.kind == "bonus":  # the whole Chinese run, on top of its pieces
                         total += Q_BONUS * score * rarity
                         continue
@@ -606,21 +683,6 @@ class SearchIndex:
             scored.append((total, doc, reasons))
         scored.sort(key=lambda item: (-round(item[0], 9), item[1].id))
         return self._result(scored, limit, corrections, units, offset, strong)
-
-    def _bigram_idf(self) -> dict[str, float]:
-        cached = getattr(self, "_idf_cache", None)
-        if cached is not None:
-            return cached
-        df: dict[str, int] = {}
-        for doc in self.documents:
-            grams: set[str] = set()
-            for fld in doc.fields:
-                grams |= _bigrams(fld.cjk)
-            for g in grams:
-                df[g] = df.get(g, 0) + 1
-        n = max(1, len(self.documents))
-        self._idf_cache = {g: math.log(1.0 + n / c) for g, c in df.items()}
-        return self._idf_cache
 
     def _exact_id(self, query: str) -> str | None:
         text = (query or "").strip()
