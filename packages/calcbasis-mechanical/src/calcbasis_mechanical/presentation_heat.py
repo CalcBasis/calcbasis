@@ -245,6 +245,16 @@ HEAT_SYMBOLS = {
 }
 
 HEAT = {
+    "mechanical/H-4009": {
+        "group": "thermal-radiation",
+        "slug": "h-4009-solar-absorptance-table",
+        "guidance": (
+            "Use this to find the absorptance that mechanical/H-7006 and mechanical/H-7103 ask for. Take the "
+            "highest value for heat in summer and the lowest when you count on the sun in winter. Light "
+            "surfaces grow darker with dirt, so do not plan a cool roof with the value of a new one. It is "
+            "part of the hosted service."
+        ),
+    },
     "mechanical/H-6202": {
         "group": "heating-supply",
         "slug": "h-6202-borehole-field-length",

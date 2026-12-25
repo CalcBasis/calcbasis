@@ -369129,6 +369129,282 @@
           }
         }
       ]
+    },
+    {
+      "id": "mechanical/H-4009",
+      "name": "Solar absorptance of outer surfaces of buildings (GB 50176)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Solar absorptance of 27 finishes of walls and roofs from table B.5 of GB 50176-2016, and with the irradiance the heat absorbed and the rise of the sol-air temperature above the air.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "surface",
+          "description": "Finish of the surface, a row of table B.5; the name holds the colour and state where the table gives them.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "lime_plaster_white",
+            "polished_aluminium_reflector",
+            "roughcast_cement_beige_old",
+            "white_cement_plaster",
+            "granitic_plaster_light_old",
+            "cement_plaster_light_grey",
+            "sand_and_gravel_render_dark",
+            "light_facing_tile",
+            "red_brick_wall_old",
+            "silicate_brick_yellow_grey",
+            "silicate_brick_grey_white",
+            "concrete_block_grey",
+            "concrete_wall_dark_grey",
+            "red_brown_clay_tile_roof_old",
+            "grey_tile_roof_old",
+            "cement_roof_old",
+            "cement_tile_roof_dark_grey",
+            "asbestos_cement_tile_roof_light_grey",
+            "pea_gravel_roof",
+            "white_pebble_roof",
+            "light_bitumen_felt_roof_new",
+            "black_bitumen_felt_roof_new",
+            "green_lawn",
+            "open_water",
+            "brown_or_green_glossy_paint",
+            "red_paint",
+            "light_paint_yellow_or_red"
+          ]
+        },
+        {
+          "name": "irradiance",
+          "description": "Solar irradiance on the surface, for the absorbed heat.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I",
+          "unit": "W/m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1500.0,
+            "unit": "W/m**2"
+          },
+          "symbol_latex": "I"
+        },
+        {
+          "name": "outer_coefficient",
+          "description": "Surface coefficient outside.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α_e",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "default": {
+            "value": 19.0,
+            "reason": "GB 50176-2016 table B.4.1-2: outer walls and roofs in summer",
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "\\alpha_e"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "absorptance",
+          "description": "Solar absorptance; the highest value where the table gives a range, on the safe side in summer.",
+          "unit": "1",
+          "symbol": "ρ_s",
+          "symbol_latex": "\\rho_{s}"
+        },
+        {
+          "name": "lowest_absorptance",
+          "description": "Lowest value of the range, the same where there is none.",
+          "unit": "1",
+          "symbol": "ρ_min",
+          "symbol_latex": "\\rho_{\\min}"
+        },
+        {
+          "name": "reflectance",
+          "description": "Solar reflectance of the opaque surface at the highest absorptance.",
+          "unit": "1",
+          "symbol": "r_s",
+          "symbol_latex": "r_s"
+        },
+        {
+          "name": "absorbed",
+          "description": "Solar heat absorbed by the surface.",
+          "unit": "W/m**2",
+          "symbol": "q_s",
+          "symbol_latex": "q_s"
+        },
+        {
+          "name": "solar_rise",
+          "description": "Rise of the sol-air temperature above the air.",
+          "unit": "delta_degC",
+          "symbol": "Δt_s",
+          "symbol_latex": "\\Delta t_s"
+        },
+        {
+          "name": "lowest_rise",
+          "description": "Rise with the lowest absorptance.",
+          "unit": "delta_degC",
+          "symbol": "Δt_min",
+          "symbol_latex": "\\Delta t_{min}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "lowest_absorbed",
+          "description": "The same with the lowest absorptance.",
+          "unit": "W/m**2",
+          "symbol": "q_min",
+          "symbol_latex": "q_{\\min}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "r_s = 1 − ρ_s",
+          "latex": "r_s = 1 - \\rho_s"
+        },
+        {
+          "text": "q_s = ρ_s·I",
+          "latex": "q_s = \\rho_s I"
+        },
+        {
+          "text": "Δt_s = q_s/α_e (3.4.11)",
+          "latex": "\\Delta t_s = \\frac{q_s}{\\alpha_e}"
+        },
+        {
+          "text": "q_min = ρ_min·I, Δt_min = q_min/α_e",
+          "latex": "q_{min} = \\rho_{min} I, \\quad \\Delta t_{min} = \\frac{q_{min}}{\\alpha_e}"
+        }
+      ],
+      "assumptions": [
+        "The surface lets no radiation through, so what it does not absorb it reflects."
+      ],
+      "limitations": [
+        "The table has single values for typical finishes; dirt and ageing raise the absorptance of light surfaces, so measure it where a cool roof or wall counts on it.",
+        "The values hold for sunlight only. They are not the emissivity for heat radiation of the surface itself, which the table does not give."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50176-2016 Code for thermal design of civil building (民用建筑热工设计规范)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the People's Republic of China",
+          "year": 2016,
+          "section": "Table B.5 and clause 3.4.11",
+          "url": "https://zh.wikisource.org/wiki/GB_50176-2016_民用建筑热工设计规范",
+          "note": "Read in the copy on Wikisource for all 27 rows of the table and the sol-air temperature."
+        }
+      ],
+      "related": [
+        "mechanical/H-7006",
+        "mechanical/H-7005",
+        "mechanical/H-7103"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "published": 4,
+          "reject": 1
+        }
+      },
+      "keywords": [
+        "solar absorptance table",
+        "solar absorptance of building materials",
+        "absorptance of roof finish",
+        "absorptivity of wall paint",
+        "GB 50176 table B.5",
+        "solar reflectance opaque surface",
+        "太阳辐射吸收系数表",
+        "太阳辐射吸收系数",
+        "常用围护结构表面吸收系数",
+        "外墙涂料吸收系数",
+        "屋面太阳吸收率"
+      ],
+      "group": "thermal-radiation",
+      "slug": "h-4009-solar-absorptance-table",
+      "guidance": "Use this to find the absorptance that mechanical/H-7006 and mechanical/H-7103 ask for. Take the highest value for heat in summer and the lowest when you count on the sun in winter. Light surfaces grow darker with dirt, so do not plan a cool roof with the value of a new one. It is part of the hosted service.",
+      "updated": "2026-12-25T20:33:51+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "71c8c50cba1ed5ee",
+      "featured_case": "H-4009-1",
+      "featured_cases": [
+        {
+          "id": "H-4009-1",
+          "title": "Red brick wall, a row with a range",
+          "kind": "published",
+          "source": "GB 50176-2016, table B.5",
+          "inputs": {
+            "surface": "red_brick_wall_old"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "absorptance": {
+                "value": 0.78,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "lowest_absorptance": {
+                "value": 0.7,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "reflectance": {
+                "value": 0.22,
+                "unit": "1",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        },
+        {
+          "id": "H-4009-5",
+          "title": "Roof of red brown clay tiles in full sun",
+          "kind": "hand_calculation",
+          "source": "Worked by hand from the formulas: 0.74·950/19 = 37 K and 0.65·950/19 = 32.5 K",
+          "inputs": {
+            "surface": "red_brown_clay_tile_roof_old",
+            "irradiance": "950 W/m**2"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "absorbed": {
+                "value": 703.0,
+                "unit": "W/m**2",
+                "rel_tol": 1e-06
+              },
+              "solar_rise": {
+                "value": 37.0,
+                "unit": "delta_degC",
+                "rel_tol": 1e-06
+              },
+              "lowest_rise": {
+                "value": 32.5,
+                "unit": "delta_degC",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
     }
   ]
 }

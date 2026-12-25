@@ -320,6 +320,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/H-3403` 1.0.0 · added · First release.
 - `mechanical/H-4006` 1.0.0 · added · First release.
 - `mechanical/H-4007` 1.0.0 · added · First release.
+- `mechanical/H-4009` 1.0.0 · added · First release.
 - `mechanical/H-4103` 1.0.0 · added · First release.
 - `mechanical/H-4105` 1.0.0 · added · First release.
 - `mechanical/H-4106` 1.0.0 · added · First release.
