@@ -1,0 +1,128 @@
+calculation: mechanical/H-3004
+cases:
+- id: H-3004-V1
+  title: Ball in a stream of air
+  kind: hand_calculation
+  source: Re = 11 280; equation of Will, Kruyt and Venner by hand.
+  inputs:
+    diameter: 10 mm
+    velocity: 20 m/s
+    density: 1.1 kg/m**3
+    dynamic_viscosity: 0.0195 mPa*s
+    specific_heat: 1007 J/(kg*K)
+    conductivity: 0.028 W/(m*K)
+    surface_temperature: 80 degC
+    fluid_temperature: 20 degC
+  expect:
+    no_warnings: true
+    results:
+      reynolds:
+        value: 11282.0513
+        unit: '1'
+        rel_tol: 1.0e-06
+      prandtl:
+        value: 0.701303571
+        unit: '1'
+        rel_tol: 1.0e-06
+      nusselt:
+        value: 66.5096844
+        unit: '1'
+        rel_tol: 1.0e-06
+      coefficient:
+        value: 186.227116
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      heat_flow:
+        value: 3.51029844
+        unit: W
+        rel_tol: 1.0e-06
+      still_share:
+        value: 0.0300708088
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-3004-V2
+  title: Small ball in slow water
+  kind: hand_calculation
+  source: Re = 199.6, Pr = 6.97; equation of Ranz and Marshall by hand.
+  inputs:
+    diameter: 2 mm
+    velocity: 0.1 m/s
+    density: 998 kg/m**3
+    dynamic_viscosity: 1.0 mPa*s
+    specific_heat: 4182 J/(kg*K)
+    conductivity: 0.6 W/(m*K)
+    surface_temperature: 80 degC
+    fluid_temperature: 20 degC
+  expect:
+    no_warnings: true
+    results:
+      reynolds:
+        value: 199.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      nusselt:
+        value: 18.1923213
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_flow:
+        value: 4.11500612
+        unit: W
+        rel_tol: 1.0e-06
+- id: H-3004-B1
+  title: Hardly any flow
+  kind: boundary
+  source: 'Conduction through shells around the sphere out to a great distance: Nu = 2.'
+  inputs:
+    diameter: 0.2 mm
+    velocity: 1e-9 m/s
+    density: 1.1 kg/m**3
+    dynamic_viscosity: 0.0195 mPa*s
+    specific_heat: 1007 J/(kg*K)
+    conductivity: 0.028 W/(m*K)
+    surface_temperature: 80 degC
+    fluid_temperature: 20 degC
+  expect:
+    results:
+      heat_flow:
+        value: 0.00211115047
+        unit: W
+        rel_tol: 0.001
+      nusselt:
+        value: 2.0
+        unit: '1'
+        rel_tol: 0.001
+- id: H-3004-P1
+  title: Faster water
+  kind: hand_calculation
+  source: Above Re = 1000 a warning says that the factor for the Prandtl number is an approximation.
+  inputs:
+    diameter: 20 mm
+    velocity: 0.5 m/s
+    density: 998 kg/m**3
+    dynamic_viscosity: 1.0 mPa*s
+    specific_heat: 4182 J/(kg*K)
+    conductivity: 0.6 W/(m*K)
+    surface_temperature: 80 degC
+    fluid_temperature: 20 degC
+  expect:
+    warnings:
+    - other_fluid
+    results:
+      nusselt:
+        value: 130.961909
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-3004-R1
+  title: Too fast
+  kind: reject
+  source: Re = 5.6e5.
+  inputs:
+    diameter: 100 mm
+    velocity: 100 m/s
+    density: 1.1 kg/m**3
+    dynamic_viscosity: 0.0195 mPa*s
+    specific_heat: 1007 J/(kg*K)
+    conductivity: 0.028 W/(m*K)
+    surface_temperature: 80 degC
+    fluid_temperature: 20 degC
+  expect_error: out_of_scope

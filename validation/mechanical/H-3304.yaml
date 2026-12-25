@@ -1,0 +1,165 @@
+calculation: mechanical/H-3304
+cases:
+- id: H-3304-V1
+  title: Pebble bed store
+  kind: cross_check
+  source: Three equations by hand at Re = 500; outlet temperature by marching the gas through the bed.
+  inputs:
+    particle_diameter: 20 mm
+    void_fraction: 0.4
+    superficial_velocity: 0.5 m/s
+    density: 1.0 kg/m**3
+    dynamic_viscosity: 0.02 mPa*s
+    specific_heat: 1000 J/(kg*K)
+    conductivity: 0.028 W/(m*K)
+    bed_length: 300 mm
+    gas_inlet: 120 degC
+    solid_temperature: 20 degC
+  expect:
+    no_warnings: true
+    results:
+      reynolds:
+        value: 500.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      gamson:
+        value: 51.8939654
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      mcconnachie:
+        value: 52.3814692
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      gupta:
+        value: 62.4353828
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      coefficient:
+        value: 51.8939654
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      j_factor:
+        value: 0.0829331504
+        unit: '1'
+        rel_tol: 1.0e-06
+      nusselt:
+        value: 37.0671182
+        unit: '1'
+        rel_tol: 1.0e-06
+      surface:
+        value: 180.0
+        unit: m**2/m**3
+        rel_tol: 1.0e-06
+      volumetric:
+        value: 9.34091378
+        unit: kW/(m**3*K)
+        rel_tol: 1.0e-06
+      transfer_length:
+        value: 53.5279537
+        unit: mm
+        rel_tol: 1.0e-06
+      gas_outlet:
+        value: 20.3681083
+        unit: degC
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: 49.8159458
+        unit: kW/m**2
+        rel_tol: 1.0e-05
+- id: H-3304-V2
+  title: Slower flow, another equation
+  kind: hand_calculation
+  source: 'Re = 50: j_H = (2.786/50 + 0.3023/50^0.35)/0.4.'
+  inputs:
+    particle_diameter: 20 mm
+    void_fraction: 0.4
+    superficial_velocity: 0.05 m/s
+    density: 1.0 kg/m**3
+    dynamic_viscosity: 0.02 mPa*s
+    specific_heat: 1000 J/(kg*K)
+    conductivity: 0.028 W/(m*K)
+    equation: gupta
+  expect:
+    no_warnings: true
+    results:
+      coefficient:
+        value: 20.7426237
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      gamson:
+        value: 16.5939052
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+- id: H-3304-B1
+  title: Long bed
+  kind: boundary
+  source: The gas leaves with the temperature of the solid.
+  inputs:
+    particle_diameter: 20 mm
+    void_fraction: 0.4
+    superficial_velocity: 0.5 m/s
+    density: 1.0 kg/m**3
+    dynamic_viscosity: 0.02 mPa*s
+    specific_heat: 1000 J/(kg*K)
+    conductivity: 0.028 W/(m*K)
+    bed_length: 5 m
+    gas_inlet: 120 degC
+    solid_temperature: 20 degC
+  expect:
+    results:
+      gas_outlet:
+        value: 20.0
+        unit: degC
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: 50.0
+        unit: kW/m**2
+        rel_tol: 1.0e-06
+- id: H-3304-P1
+  title: Very slow gas
+  kind: hand_calculation
+  source: 'Re = 5: only the default equation, with a warning.'
+  inputs:
+    particle_diameter: 20 mm
+    void_fraction: 0.4
+    superficial_velocity: 0.005 m/s
+    density: 1.0 kg/m**3
+    dynamic_viscosity: 0.02 mPa*s
+    specific_heat: 1000 J/(kg*K)
+    conductivity: 0.028 W/(m*K)
+  expect:
+    warnings:
+    - slow_flow
+    results:
+      coefficient:
+        value: 5.36968246
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+- id: H-3304-R1
+  title: Equation outside its range
+  kind: reject
+  source: Re/(1 − ε) = 8.3 is below 70.
+  inputs:
+    particle_diameter: 20 mm
+    void_fraction: 0.4
+    superficial_velocity: 0.005 m/s
+    density: 1.0 kg/m**3
+    dynamic_viscosity: 0.02 mPa*s
+    specific_heat: 1000 J/(kg*K)
+    conductivity: 0.028 W/(m*K)
+    equation: mcconnachie
+  expect_error: out_of_scope
+- id: H-3304-R2
+  title: Bed without a temperature
+  kind: reject
+  source: The outlet needs all three.
+  inputs:
+    particle_diameter: 20 mm
+    void_fraction: 0.4
+    superficial_velocity: 0.5 m/s
+    density: 1.0 kg/m**3
+    dynamic_viscosity: 0.02 mPa*s
+    specific_heat: 1000 J/(kg*K)
+    conductivity: 0.028 W/(m*K)
+    bed_length: 300 mm
+  expect_error: missing_input

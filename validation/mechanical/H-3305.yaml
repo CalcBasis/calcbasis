@@ -1,0 +1,137 @@
+calculation: mechanical/H-3305
+cases:
+- id: H-3305-V1
+  title: Steel balls in air
+  kind: cross_check
+  source: Yagi and Wakao measured 13 times the conductivity of the gas in a bed of metal spheres; the material of the test
+    is not given, steel and a void fraction of 0.4 are assumed here. The other values by hand.
+  inputs:
+    particle_diameter: 5 mm
+    void_fraction: 0.4
+    solid_conductivity: 45 W/(m*K)
+    gas_conductivity: 0.0263 W/(m*K)
+    bed_temperature: 27 degC
+    emissivity: 0.05
+  expect:
+    no_warnings: true
+    results:
+      conductivity_ratio:
+        value: 13.0
+        unit: '1'
+        rel_tol: 0.04
+      still_conductivity:
+        value: 0.340343505
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      bed_conductivity:
+        value: 0.340343505
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      film_share:
+        value: 0.0499061357
+        unit: '1'
+        rel_tol: 1.0e-06
+      radiation_share:
+        value: 0.00444279158
+        unit: '1'
+        rel_tol: 0.0001
+- id: H-3305-V2
+  title: Tube of 150 mm with hot gas through 10 mm particles
+  kind: cross_check
+  source: Conductivities by hand; the coefficient of the tube from the integral of the temperature with an even heat source.
+  inputs:
+    particle_diameter: 10 mm
+    void_fraction: 0.42
+    solid_conductivity: 1.5 W/(m*K)
+    gas_conductivity: 0.045 W/(m*K)
+    bed_temperature: 500 degC
+    emissivity: 0.9
+    reynolds: 300
+    mixing_factor: 0.09
+    tube_diameter: 150 mm
+  expect:
+    no_warnings: true
+    results:
+      still_conductivity:
+        value: 0.878929535
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      bed_conductivity:
+        value: 1.72942953
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      wall_coefficient:
+        value: 77.6572528
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      overall:
+        value: 42.1606087
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      radiation_share:
+        value: 0.636532725
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-3305-V3
+  title: Particles with flattened contacts
+  kind: hand_calculation
+  source: One thousandth of the area adds 0.001·20 W/(m·K), less the share taken from the film.
+  inputs:
+    particle_diameter: 5 mm
+    void_fraction: 0.4
+    solid_conductivity: 20 W/(m*K)
+    gas_conductivity: 0.026 W/(m*K)
+    bed_temperature: 27 degC
+    emissivity: 1.0e-09
+    contact_share: 0.001
+  expect:
+    no_warnings: true
+    results:
+      still_conductivity:
+        value: 0.339878502
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+- id: H-3305-B1
+  title: Solid that conducts like the gas
+  kind: boundary
+  source: Without radiation the bed conducts like the gas.
+  inputs:
+    particle_diameter: 5 mm
+    void_fraction: 0.4
+    solid_conductivity: 0.0263 W/(m*K)
+    gas_conductivity: 0.0263 W/(m*K)
+    bed_temperature: 27 degC
+    emissivity: 1.0e-09
+  expect:
+    results:
+      conductivity_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-3305-R1
+  title: Tube with too few particles
+  kind: reject
+  source: 15 mm for particles of 5 mm.
+  inputs:
+    particle_diameter: 5 mm
+    void_fraction: 0.4
+    solid_conductivity: 45 W/(m*K)
+    gas_conductivity: 0.0263 W/(m*K)
+    bed_temperature: 27 degC
+    emissivity: 0.05
+    reynolds: 100
+    tube_diameter: 15 mm
+  expect_error: out_of_scope
+- id: H-3305-R2
+  title: Coefficient at the wall for gas at rest
+  kind: reject
+  source: It holds from Re = 20 on.
+  inputs:
+    particle_diameter: 5 mm
+    void_fraction: 0.4
+    solid_conductivity: 45 W/(m*K)
+    gas_conductivity: 0.0263 W/(m*K)
+    bed_temperature: 27 degC
+    emissivity: 0.05
+    tube_diameter: 150 mm
+  expect_error: out_of_scope
