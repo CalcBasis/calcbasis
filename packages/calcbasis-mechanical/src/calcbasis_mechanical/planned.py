@@ -8103,6 +8103,18 @@ _PLANNED = (
         keywords=("impedance method", "emergency shutdown", "recycle valve pre-stroke delay", "anti-surge valve", "hot recycle", "fast stop", "surge control design", "compressor trip", "防喘振阀", "紧急停车", "热旁通", "阀门延迟", "循环管路容积", "喘振控制",),
         related=("mechanical/Q-7203", "mechanical/Q-7202", "mechanical/Q-7201",),
     ),
+    PlannedCalculation(
+        id="mechanical/H-6202",
+        name="Length of a field of vertical borehole heat exchangers",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Depth and total length of a rectangular field of boreholes for a ground source heat pump, so that the fluid stays within its limit at the end of the last year: three steps of load (year, month, peak), interaction of the boreholes, ends of the boreholes."
+        ),
+        methods=("Finite line sources in a field with steps of load (own derivation)",),
+        keywords=("borehole heat exchanger length", "ground source heat pump sizing", "borehole field sizing", "vertical ground loop length", "finite line source", "geothermal borehole depth", "thermal interference of boreholes", "g-function rectangular field", "地埋管长度", "地源热泵钻孔长度", "垂直地埋管换热器设计", "钻孔间距热干扰", "有限长线热源",),
+        related=("mechanical/H-6203",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

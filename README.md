@@ -80,7 +80,7 @@ Numbers from the catalog on 2026-12-23. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **4,961** in total: 4,288 open source, 673 closed source in the hosted service |
+| **Calculations** | **4,962** in total: 4,288 open source, 674 closed source in the hosted service |
 | **Verification cases** | **30,059**: 2,102 from published literature, 11,800 hand calculations, 2,049 cross-checks, 6,275 boundary and 7,833 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
@@ -634,7 +634,7 @@ diffusion out of particles, percolation, supercritical extraction and solubility
 </details>
 
 <details>
-<summary><b>🔥 Heat transfer and insulation</b> · 195 open, 12 hosted, more being added</summary>
+<summary><b>🔥 Heat transfer and insulation</b> · 195 open, 13 hosted, more being added</summary>
 
 <br>
 
@@ -653,7 +653,7 @@ diffusion out of particles, percolation, supercritical extraction and solubility
 | [Heat pipes](https://calcbasis.com/calculations/mechanical/heat-pipes/) | 4 | 1 |
 | [Temperature measurement](https://calcbasis.com/calculations/mechanical/temperature-measurement/) | 5 | – |
 | [Windows and shading (GB)](https://calcbasis.com/calculations/mechanical/windows-shading-gb/) | 5 | – |
-| [Heating loads, networks and ground loops](https://calcbasis.com/calculations/mechanical/heating-supply/) | 6 | – |
+| [Heating loads, networks and ground loops](https://calcbasis.com/calculations/mechanical/heating-supply/) | 6 | 1 |
 | [Building envelope (GB 50176)](https://calcbasis.com/calculations/mechanical/building-thermal-gb/) | 12 | 4 |
 | [Building insulation (IS 3792)](https://calcbasis.com/calculations/mechanical/building-thermal-india/) | 2 | – |
 | [Windows and walls: general methods](https://calcbasis.com/calculations/mechanical/building-thermal/) | 2 | – |
@@ -699,7 +699,8 @@ vapour pressure and condensation inside the wall.
 Hosted: heat flow through a thermal bridge section of any rectangles, unsteady conduction through layers, view factors
 of polygons in any position and with screens in between, the fired chamber as one well stirred gas, linings of
 intermittent furnaces, foam with multilayer insulation of variable density, heat pipes with control gas, and to GB
-50176 the tables of materials and air layers, planted roofs, and the highest inner surface temperature in summer.
+50176 the tables of materials and air layers, planted roofs, and the highest inner surface temperature in summer; the
+length of a field of boreholes for a ground source heat pump.
 
 </details>
 

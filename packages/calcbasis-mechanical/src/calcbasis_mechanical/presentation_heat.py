@@ -245,6 +245,16 @@ HEAT_SYMBOLS = {
 }
 
 HEAT = {
+    "mechanical/H-6202": {
+        "group": "heating-supply",
+        "slug": "h-6202-borehole-field-length",
+        "guidance": (
+            "Use this once the loads on the ground are known for heating and cooling, and run it for both. "
+            "Take the resistance of the borehole from mechanical/H-6201 and the conductivity of the ground "
+            "from a thermal response test. If interference is large, move the boreholes apart before you "
+            "drill deeper. It is part of the hosted service."
+        ),
+    },
     "mechanical/H-1206": {
         "group": "heat-conduction",
         "slug": "h-1206-thermal-bridge-section",

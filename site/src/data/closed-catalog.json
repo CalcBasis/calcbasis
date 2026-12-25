@@ -894,6 +894,11 @@
       "name": "Heat pipes",
       "name_zh": "热管",
       "description": "How much heat a heat pipe with a wick carries: capillary, sonic, entrainment and boiling limits, pore radius and permeability of screens, sintered powder, felt and grooves, and the temperature drop from end to end."
+    },
+    "heating-supply": {
+      "name": "Heating loads, networks and ground loops",
+      "name_zh": "供热负荷、热网与地埋管",
+      "description": "How much heat a hall or room needs in winter by its walls and air change, what a district heating network loses in a year and how far its supply cools, and the pipe that a heat pump needs in the ground."
     }
   },
   "calculations": [
@@ -368593,6 +368598,532 @@
                 "value": 18.0549693,
                 "unit": "%",
                 "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/H-6202",
+      "name": "Length of a field of vertical borehole heat exchangers",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Depth and total length of a rectangular field of boreholes for a ground source heat pump, so that the fluid stays within its limit at the end of the last year: three steps of load (year, month, peak), interaction of the boreholes, ends of the boreholes.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "mode",
+          "description": "heating: heat is taken from the ground. cooling: heat is put into it.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "heating",
+            "cooling"
+          ]
+        },
+        {
+          "name": "peak_load",
+          "description": "Peak load on the ground of the whole field, without the power of the heat pump in heating and with it in cooling.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_h",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "Q_{h}"
+        },
+        {
+          "name": "monthly_load",
+          "description": "Mean load on the ground in the month of the peak.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_m",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kW"
+          },
+          "symbol_latex": "Q_{m}"
+        },
+        {
+          "name": "annual_load",
+          "description": "Net mean load on the ground over a year; negative if the other season prevails.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_y",
+          "unit": "kW",
+          "symbol_latex": "Q_{y}"
+        },
+        {
+          "name": "peak_duration",
+          "description": "Duration of the peak.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "τ_h",
+          "unit": "h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "h"
+          },
+          "default": {
+            "value": 6.0,
+            "reason": "usual block of peak load",
+            "unit": "h"
+          },
+          "symbol_latex": "\\tau_{h}"
+        },
+        {
+          "name": "month_duration",
+          "description": "Duration of the monthly load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "τ_m",
+          "unit": "h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "h"
+          },
+          "default": {
+            "value": 730.0,
+            "reason": "one month",
+            "unit": "h"
+          },
+          "symbol_latex": "\\tau_m"
+        },
+        {
+          "name": "years",
+          "description": "Years of operation to design for.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_y",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 10.0,
+            "reason": "common design period",
+            "unit": "1"
+          },
+          "symbol_latex": "n_{y}"
+        },
+        {
+          "name": "rows",
+          "description": "Rows of boreholes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 40.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n_1"
+        },
+        {
+          "name": "columns",
+          "description": "Boreholes in each row.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 40.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n_{2}"
+        },
+        {
+          "name": "spacing",
+          "description": "Distance between neighbours in both directions.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "B",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "default": {
+            "value": 6.0,
+            "reason": "common spacing",
+            "unit": "m"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "borehole_diameter",
+          "description": "Diameter of the boreholes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{b}"
+        },
+        {
+          "name": "cover",
+          "description": "Depth of the upper end of the active length below ground.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "default": {
+            "value": 1.5,
+            "reason": "depth of the header trench",
+            "unit": "m"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "borehole_resistance",
+          "description": "Effective thermal resistance from the fluid to the wall of the borehole, from mechanical/H-6201.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_b",
+          "unit": "m*K/W",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m*K/W"
+          },
+          "symbol_latex": "R_b"
+        },
+        {
+          "name": "ground_conductivity",
+          "description": "Thermal conductivity of the ground.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "ground_heat_capacity",
+          "description": "Heat capacity of the ground per volume.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_v",
+          "unit": "MJ/(m**3*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MJ/(m**3*K)"
+          },
+          "default": {
+            "value": 2.2,
+            "reason": "middle of the usual 2.0 to 2.5 for soil and rock",
+            "unit": "MJ/(m**3*K)"
+          },
+          "symbol_latex": "C_{v}"
+        },
+        {
+          "name": "ground_temperature",
+          "description": "Undisturbed mean temperature of the ground over the depth.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_g",
+          "unit": "degC",
+          "range": {
+            "hard_min": -50.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{g}"
+        },
+        {
+          "name": "fluid_limit",
+          "description": "Lowest (heating) or highest (cooling) mean of the inlet and outlet temperature of the fluid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "degC",
+          "range": {
+            "hard_min": -50.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "given_depth",
+          "description": "Depth for which the fluid temperature is wanted as well.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H_o",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000.0,
+            "unit": "m"
+          },
+          "symbol_latex": "H_{o}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "depth",
+          "description": "Active length of each borehole.",
+          "unit": "m",
+          "symbol": "H",
+          "symbol_latex": "H"
+        },
+        {
+          "name": "total_length",
+          "description": "Total length of all boreholes.",
+          "unit": "m",
+          "symbol": "L_t",
+          "symbol_latex": "L_{t}"
+        },
+        {
+          "name": "specific_load",
+          "description": "Peak load per length.",
+          "unit": "W/m",
+          "symbol": "q_h",
+          "symbol_latex": "q_h"
+        },
+        {
+          "name": "wall_temperature",
+          "description": "Mean temperature of the borehole walls at the end of the last peak.",
+          "unit": "degC",
+          "symbol": "t_b",
+          "symbol_latex": "t_b"
+        },
+        {
+          "name": "annual_part",
+          "description": "Temperature change by the yearly mean load.",
+          "unit": "delta_degC",
+          "symbol": "Δt_y",
+          "symbol_latex": "\\Delta t_y"
+        },
+        {
+          "name": "monthly_part",
+          "description": "Further change by the month.",
+          "unit": "delta_degC",
+          "symbol": "Δt_m",
+          "symbol_latex": "\\Delta t_m"
+        },
+        {
+          "name": "peak_part",
+          "description": "Further change by the peak.",
+          "unit": "delta_degC",
+          "symbol": "Δt_h",
+          "symbol_latex": "\\Delta t_h"
+        },
+        {
+          "name": "single_depth",
+          "description": "Depth if the boreholes did not feel each other.",
+          "unit": "m",
+          "symbol": "H_1",
+          "symbol_latex": "H_1"
+        },
+        {
+          "name": "interference",
+          "description": "Extra length caused by the neighbours; negative if they help to store heat.",
+          "unit": "1",
+          "symbol": "x_n",
+          "symbol_latex": "x_{n}"
+        },
+        {
+          "name": "fluid_temperature",
+          "description": "Mean fluid temperature at the end of the last peak with the given depth.",
+          "unit": "degC",
+          "symbol": "t_fo",
+          "symbol_latex": "t_{\\mathrm{fo}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "resistance_part",
+          "description": "Difference between fluid and borehole wall.",
+          "unit": "delta_degC",
+          "symbol": "Δt_b",
+          "symbol_latex": "\\Delta t_b"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "G(τ) = 1/2·∫ F(s)·I(s)/(H·s²) ds from 1/(4·a·τ)^(1/2) to ∞, a = k/C_v",
+          "latex": "G(\\tau) = \\frac{1}{2} \\int_{1 / \\sqrt{4 a \\tau}}^{\\infty} F(s) \\frac{I(s)}{H s^2} ds, \\quad a = \\frac{k}{C_v}"
+        },
+        {
+          "text": "F(s) = e^(−r_b²·s²) + X_1·X_2 − 1, X_i = 1 + 2·Σ (1 − j/n_i)·e^(−j²·B²·s²)",
+          "latex": "F(s) = e^{-r_b^2 s^2} + X_1 X_2 - 1, \\quad X_i = 1 + 2 \\sum_{j=1}^{n_i - 1} \\left( 1 - \\frac{j}{n_i} \\right) e^{-j^2 B^2 s^2}"
+        },
+        {
+          "text": "I(s) = 2·e(H·s) + 2·e(H·s + 2·D·s) − e(2·H·s + 2·D·s) − e(2·D·s), e(x) = x·erf(x) − (1 − e^(−x²))/π^(1/2)",
+          "latex": "I(s) = 2 e(H s) + 2 e(H s + 2 D s) - e(2 H s + 2 D s) - e(2 D s), \\quad e(x) = x \\, \\text{erf}(x) - \\frac{1 - e^{-x^2}}{\\sqrt{\\pi}}"
+        },
+        {
+          "text": "Δt = [Q_y·G(τ_1) + (Q_m − Q_y)·G(τ_m + τ_h) + (Q_h − Q_m)·G(τ_h)]/(2·π·k·n_1·n_2·H), τ_1 = n_y·8760 + τ_m + τ_h",
+          "latex": "\\Delta t = \\frac{Q_y G(\\tau_1) + (Q_m - Q_y) G(\\tau_m + \\tau_h) + (Q_h - Q_m) G(\\tau_h)}{2 \\pi k n_1 n_2 H}, \\quad \\tau_1 = 8760 n_y + \\tau_m + \\tau_h"
+        },
+        {
+          "text": "|t_g − t_f| = Δt + Q_h·R_b/(n_1·n_2·H)",
+          "latex": "\\left| t_g - t_f \\right| = \\Delta t + \\frac{Q_h R_b}{n_1 n_2 H}"
+        },
+        {
+          "text": "q_h = Q_h/(n_1·n_2·H), t_b = t_g ∓ Δt",
+          "latex": "q_h = \\frac{Q_h}{n_1 n_2 H}, \\quad t_b = t_g \\mp \\Delta t"
+        }
+      ],
+      "assumptions": [
+        "The ground is even, without flowing groundwater, and its surface keeps the mean temperature.",
+        "Every borehole gives the same heat along its whole length and all boreholes give the same.",
+        "The month and the peak come at the end of the last year."
+      ],
+      "limitations": [
+        "With flowing groundwater the field needs less length; this is not included.",
+        "The even heat rate gives somewhat more length than a field in which all boreholes share one inlet temperature; the difference grows with dense fields and long times.",
+        "Check heating and cooling both, and take the longer of the two.",
+        "A thermal response test should back the conductivity, the ground temperature and the resistance of larger fields.",
+        "Permits, distances to the border of the plot and freezing of the ground around the pipes are not checked."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Finite line sources in a field of boreholes with steps of load",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from the point source in an infinite body, its mirror image above the ground surface, integration along the source and along the borehole wall, and superposition in space and time."
+        },
+        {
+          "title": "A fast and accurate semi-analytical method to determine the thermal response of bore fields",
+          "license_status": "method_cited",
+          "publisher": "E. Zanchini and F. Zanchini, arXiv 2412.07557",
+          "year": 2024,
+          "section": "Introduction",
+          "url": "https://arxiv.org/abs/2412.07557",
+          "note": "Read for how the assumption of an even heat rate compares with other conditions at the borehole wall."
+        }
+      ],
+      "related": [
+        "mechanical/H-6203"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 6,
+          "hand_calculation": 1,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "borehole heat exchanger length",
+        "ground source heat pump sizing",
+        "borehole field sizing",
+        "vertical ground loop length",
+        "finite line source",
+        "geothermal borehole depth",
+        "thermal interference of boreholes",
+        "g-function rectangular field",
+        "地埋管长度",
+        "地源热泵钻孔长度",
+        "垂直地埋管换热器设计",
+        "钻孔间距热干扰",
+        "有限长线热源"
+      ],
+      "group": "heating-supply",
+      "slug": "h-6202-borehole-field-length",
+      "guidance": "Use this once the loads on the ground are known for heating and cooling, and run it for both. Take the resistance of the borehole from mechanical/H-6201 and the conductivity of the ground from a thermal response test. If interference is large, move the boreholes apart before you drill deeper. It is part of the hosted service.",
+      "updated": "2026-12-25T19:11:14+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "01b69647be8004da",
+      "featured_case": "H-6202-5",
+      "featured_cases": [
+        {
+          "id": "H-6202-5",
+          "title": "One borehole and one block of load",
+          "kind": "hand_calculation",
+          "source": "By hand: infinite line source: Q·[E_1(r²/4aτ)/(4πk) + R_b]/Δt; the ends of the borehole matter by less than 1 %",
+          "inputs": {
+            "mode": "heating",
+            "peak_load": "6 kW",
+            "monthly_load": "0 kW",
+            "annual_load": "0 kW",
+            "peak_duration": "48 h",
+            "month_duration": "730 h",
+            "years": 10,
+            "rows": 1,
+            "columns": 1,
+            "spacing": "6 m",
+            "borehole_diameter": "150 mm",
+            "cover": "1.5 m",
+            "borehole_resistance": "0.1 m*K/W",
+            "ground_conductivity": "2.0 W/(m*K)",
+            "ground_heat_capacity": "2.2 MJ/(m^3*K)",
+            "ground_temperature": "11 degC",
+            "fluid_limit": "1 degC"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "depth": {
+                "value": 159.016997,
+                "unit": "m",
+                "rel_tol": 0.01
+              },
+              "peak_part": {
+                "value": 6.22681843,
+                "unit": "delta_degC",
+                "rel_tol": 0.01
+              },
+              "interference": {
+                "value": 0.0,
+                "unit": "1",
+                "abs_tol": 1e-09
+              },
+              "annual_part": {
+                "value": 0.0,
+                "unit": "delta_degC",
+                "abs_tol": 1e-09
               }
             }
           }
