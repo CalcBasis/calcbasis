@@ -1,0 +1,97 @@
+calculation: mechanical/H-2203
+cases:
+- id: H-2203-V1
+  title: Reservoir in a winter of 1000 K·day
+  kind: hand_calculation
+  source: x = √(2·2.215·1000·86 400/(917·333 300)).
+  inputs:
+    freezing_index: 1000 K*day
+    field_ratio: 0.8
+    wanted_thickness: 600 mm
+  expect:
+    no_warnings: true
+    results:
+      thickness:
+        value: 1119.06783
+        unit: mm
+        rel_tol: 1.0e-06
+      bare_thickness:
+        value: 1119.06783
+        unit: mm
+        rel_tol: 1.0e-06
+      expected_thickness:
+        value: 895.254261
+        unit: mm
+        rel_tol: 1.0e-06
+      required_index:
+        value: 287.468115
+        unit: K*day
+        rel_tol: 1.0e-06
+      snow_effect:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-2203-V2
+  title: The same water under 200 mm of snow
+  kind: cross_check
+  source: Growth of the ice followed in small steps of time at −10 °C.
+  inputs:
+    freezing_index: 1000 K*day
+    snow_thickness: 200 mm
+    snow_conductivity: 0.25 W/(m*K)
+    coefficient: 20 W/(m**2*K)
+  expect:
+    no_warnings: true
+    results:
+      thickness:
+        value: 307.469251
+        unit: mm
+        rel_tol: 1.0e-05
+      top_resistance:
+        value: 0.85
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+- id: H-2203-P1
+  title: Example with 3000 °F·day and 8 in of snow
+  kind: published
+  source: 'UFC 3-130-05 of 2025, appendix C (since moved to a supplement), example with k = 1.28 Btu/(ft·h·°F) for ice,
+    0.4 for snow and 8986 Btu/ft³: 3.5 ft of ice and snow together, so 2.83 ft of ice.'
+  inputs:
+    freezing_index: 1666.6666666666665 K*day
+    snow_thickness: 203.2 mm
+    snow_conductivity: 0.692294 W/(m*K)
+    ice_conductivity: 2.2153408 W/(m*K)
+    ice_density: 1000.0 kg/m**3
+    latent_heat: 334.8 kJ/kg
+  expect:
+    no_warnings: true
+    results:
+      thickness:
+        value: 863.6
+        unit: mm
+        rel_tol: 0.02
+      bare_thickness:
+        value: 1380.744
+        unit: mm
+        rel_tol: 0.01
+- id: H-2203-B1
+  title: Hardly any frost under a poor surface
+  kind: boundary
+  source: While the ice is thin it grows with I/(ρ·r·R_s).
+  inputs:
+    freezing_index: 0.1 K*day
+    coefficient: 5 W/(m**2*K)
+  expect:
+    results:
+      thickness:
+        value: 0.14134456
+        unit: mm
+        rel_tol: 0.001
+- id: H-2203-R1
+  title: Snow without conductivity
+  kind: reject
+  source: It has to be given.
+  inputs:
+    freezing_index: 100 K*day
+    snow_thickness: 100 mm
+  expect_error: missing_input

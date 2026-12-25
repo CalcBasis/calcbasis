@@ -1,0 +1,96 @@
+calculation: mechanical/H-4103
+cases:
+- id: H-4103-V1
+  title: Rod of 100 mm in a shell of 200 mm, 200 mm long
+  kind: cross_check
+  source: Inner to outer by numerical integration over both surfaces; outer to the end from factor C-93 of the catalog,
+    which the calculation does not use.
+  inputs:
+    inner_diameter: 100 mm
+    outer_diameter: 200 mm
+    length: 200 mm
+  expect:
+    no_warnings: true
+    results:
+      inner_to_outer:
+        value: 0.82525582
+        unit: '1'
+        rel_tol: 1.0e-06
+      outer_to_inner:
+        value: 0.41262791
+        unit: '1'
+        rel_tol: 1.0e-06
+      outer_to_end:
+        value: 0.129386919
+        unit: '1'
+        rel_tol: 1.0e-06
+      outer_to_outer:
+        value: 0.328598251
+        unit: '1'
+        rel_tol: 1.0e-06
+      inner_to_end:
+        value: 0.0873720898
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_to_outer:
+        value: 0.69006357
+        unit: '1'
+        rel_tol: 1.0e-06
+      end_to_inner:
+        value: 0.232992239
+        unit: '1'
+        rel_tol: 1.0e-06
+      area_inner:
+        value: 0.0628318531
+        unit: m**2
+        rel_tol: 1.0e-06
+      area_end:
+        value: 0.0235619449
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: H-4103-V2
+  title: Short ring gap
+  kind: cross_check
+  source: The same two checks for a gap of 20 mm that is 60 mm long.
+  inputs:
+    inner_diameter: 160 mm
+    outer_diameter: 200 mm
+    length: 60 mm
+  expect:
+    no_warnings: true
+    results:
+      inner_to_outer:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      outer_to_end:
+        value: 0.157041327
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-4103-B1
+  title: Very long gap
+  kind: boundary
+  source: All that leaves the rod reaches the shell; the shell sees itself with 1 − D_1/D_2.
+  inputs:
+    inner_diameter: 100 mm
+    outer_diameter: 200 mm
+    length: 50 m
+  expect:
+    results:
+      inner_to_outer:
+        value: 1.0
+        unit: '1'
+        rel_tol: 0.002
+      outer_to_outer:
+        value: 0.5
+        unit: '1'
+        rel_tol: 0.003
+- id: H-4103-R1
+  title: Rod thicker than the shell
+  kind: reject
+  source: It does not fit.
+  inputs:
+    inner_diameter: 200 mm
+    outer_diameter: 100 mm
+    length: 1 m
+  expect_error: out_of_scope

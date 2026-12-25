@@ -255,6 +255,60 @@ CATALOG_CHANGES = {
     "mechanical/H-3402": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
     ],
+    "mechanical/H-1008": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-1104": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-2105": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-2203": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-2204": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-2205": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-2206": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-2301": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-2303": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-3401": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-4103": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-4105": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-4106": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-4109": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-4201": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-4202": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-4203": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/H-4302": [
+        {"version": "1.0.0", "date": "2026-12-25", "kind": "added", "summary": "First release."},
+    ],
     "mechanical/H-7001": [
         {"version": "1.0.0", "date": "2026-12-24", "kind": "added", "summary": "First release."},
     ],
@@ -8290,15 +8344,47 @@ CATALOG_CHANGES = {
     ],
     'mechanical/G-6402': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {
+            "version": "2.0.0",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Follows sections K1 and K3 of ANSI/AISC 360-22. A joint closer to an open chord end than l_end keeps half of its strength (K1.4), for round and rectangular chords. Q_f of gapped rectangular K-joints is at least 0.4 (K1-5). For rectangular chords the chord force is now taken on the side with the higher compression stress.",
+            "reason": "ANSI/AISC 360-22 replaces the 2016 edition.",
+            "effect_on_results": "Round joints near a chord end give half the strength instead of a refusal, and rectangular joints are halved below B·√(1 − β). A heavily loaded rectangular chord with a small β_eff gets a higher strength from the limit of 0.4. For rectangular chords enter the chord force of the side with the higher compression stress; the same inputs otherwise give the same results. Round joints with a width ratio of exactly 0.2, or 0.4 with a gap, are now accepted.",
+        },
     ],
     'mechanical/G-6403': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {
+            "version": "2.0.0",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Follows sections K1 and K4 of ANSI/AISC 360-22. Rectangular joints get chord sidewall yielding out of plane (K4-6) and in plane (K4-8), and chord distortional failure has φ = 0.95 and Ω = 1.58 instead of 1.00 and 1.50. Rectangular cross-connections have choices of their own. A joint close to an open chord end keeps half of its strength (K1.4).",
+            "reason": "ANSI/AISC 360-22 replaces the 2016 edition.",
+            "effect_on_results": "Rectangular joints: the out-of-plane strength falls by 5 % where distortion governs, and further where sidewall yielding governs. For crosses with unbalanced moments choose rect_x_unbalanced instead of rect_t. Round joints change only when end_distance is given and is short; without it there is a new warning.",
+        },
     ],
     'mechanical/G-7603': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Follows sections I1, I2.2, I3.4b, I5 and H1.1 and Commentary I5 of ANSI/AISC 360-22 instead of the 2016 edition.",
+            "reason": "ANSI/AISC 360-22 replaces the 2016 edition.",
+            "effect_on_results": "None. The section limits, equations and factors are the same.",
+        },
     ],
     'mechanical/G-4005': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {
+            "version": "2.0.0",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Follows table B4.1 and chapters E, F and H of ANSI/AISC 360-22. In minor-axis bending slender flanges use F_cr = 0.70·E/(b/t_f)² (F6-4) instead of 0.69·E/(b/t_f)².",
+            "reason": "ANSI/AISC 360-22 replaces the 2016 edition.",
+            "effect_on_results": "Only sections with slender flanges change: M_cy is 1.4 % higher, and the interaction ratio falls where there is a minor-axis moment. All other results are the same.",
+        },
     ],
     'mechanical/G-4209': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
@@ -8308,9 +8394,25 @@ CATALOG_CHANGES = {
     ],
     'mechanical/G-5402': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {
+            "version": "2.0.0",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Follows chapters F, G and J of ANSI/AISC 360-22. The web slenderness up to which no transverse stiffeners are needed is 2.54·√(E/F_y) instead of 2.46·√(E/F_y). The stiffener rules are now in section G2.4.",
+            "reason": "ANSI/AISC 360-22 replaces the 2016 edition.",
+            "effect_on_results": "Webs with h/t_w between 2.46 and 2.54·√(E/F_y) no longer need stiffeners. The strengths are the same.",
+        },
     ],
     'mechanical/G-7517': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Follows chapter I with its commentary, chapter F and section G2.1 of ANSI/AISC 360-22 instead of the 2016 edition.",
+            "reason": "ANSI/AISC 360-22 replaces the 2016 edition.",
+            "effect_on_results": "None. The equations and limits are the same. The shear rule for composite beams moved from section I4.2 to I4.3.",
+        },
     ],
     'mechanical/G-2407': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
@@ -8360,6 +8462,14 @@ CATALOG_CHANGES = {
     ],
     'mechanical/G-9206': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Follows sections D1, D2, E3, F2 and G2.1 of ANSI/AISC 360-22 instead of the 2016 edition.",
+            "reason": "ANSI/AISC 360-22 replaces the 2016 edition.",
+            "effect_on_results": "None. The equations are the same. The load combinations still follow ASCE 7-02.",
+        },
     ],
     'mechanical/G-9604': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
@@ -8375,18 +8485,50 @@ CATALOG_CHANGES = {
     ],
     'mechanical/G-1101': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Follows section D2 of ANSI/AISC 360-22 instead of the 2016 edition.",
+            "reason": "ANSI/AISC 360-22 replaces the 2016 edition.",
+            "effect_on_results": "None. The equations and coefficients are the same in both editions.",
+        },
     ],
     'mechanical/G-6102': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Follows chapter J, sections F13.1 and B4.3b of ANSI/AISC 360-22 instead of the 2016 edition.",
+            "reason": "ANSI/AISC 360-22 replaces the 2016 edition.",
+            "effect_on_results": "None. The equations and coefficients are the same. The sections for bolts moved from J3.6 and J3.10 to J3.7 and J3.11.",
+        },
     ],
     'mechanical/G-6103': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Follows chapter J of ANSI/AISC 360-22 instead of the 2016 edition.",
+            "reason": "ANSI/AISC 360-22 replaces the 2016 edition.",
+            "effect_on_results": "None. The equations and coefficients are the same in both editions.",
+        },
     ],
     'mechanical/G-8107': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
     ],
     'mechanical/G-1301': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Follows section G2.1 for the shear area of ANSI/AISC 360-22 instead of the 2016 edition.",
+            "reason": "ANSI/AISC 360-22 replaces the 2016 edition.",
+            "effect_on_results": "None. The web area of a rolled shape, overall depth times web thickness, is the same in both editions.",
+        },
     ],
     'mechanical/G-1307': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
@@ -8411,9 +8553,25 @@ CATALOG_CHANGES = {
     ],
     'mechanical/G-2107': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Follows table B4.1a and sections E2, E3, E4 and E7 of ANSI/AISC 360-22 instead of the 2016 edition.",
+            "reason": "ANSI/AISC 360-22 replaces the 2016 edition.",
+            "effect_on_results": "None. The equations and coefficients are the same in both editions.",
+        },
     ],
     'mechanical/G-3015': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Follows table B4.1b and sections F2 to F5 and G2.1 of ANSI/AISC 360-22 instead of the 2016 edition.",
+            "reason": "ANSI/AISC 360-22 replaces the 2016 edition.",
+            "effect_on_results": "None. The equations and coefficients are the same in both editions.",
+        },
     ],
     'mechanical/G-1108': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
@@ -8429,15 +8587,39 @@ CATALOG_CHANGES = {
     ],
     'mechanical/G-1302': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Follows section G2.1 for the shear area of ANSI/AISC 360-22 instead of the 2016 edition.",
+            "reason": "ANSI/AISC 360-22 replaces the 2016 edition.",
+            "effect_on_results": "None. The web area of a rolled shape, overall depth times web thickness, is the same in both editions.",
+        },
     ],
     'mechanical/G-1303': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Follows section G2.1 for the shear area of ANSI/AISC 360-22 instead of the 2016 edition.",
+            "reason": "ANSI/AISC 360-22 replaces the 2016 edition.",
+            "effect_on_results": "None. The web area of a rolled shape, overall depth times web thickness, is the same in both editions.",
+        },
     ],
     'mechanical/G-1304': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
     ],
     'mechanical/G-1305': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Follows section E4 of ANSI/AISC 360-22 instead of the 2016 edition.",
+            "reason": "ANSI/AISC 360-22 replaces the 2016 edition.",
+            "effect_on_results": "None. The polar radius of gyration and the constant H are the same in both editions.",
+        },
     ],
     'mechanical/G-1313': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
@@ -8486,6 +8668,14 @@ CATALOG_CHANGES = {
     ],
     'mechanical/G-6209': [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-25",
+            "kind": "change",
+            "summary": "Follows sections J2.4, J4, J10.2, J10.3 and E3 of ANSI/AISC 360-22 instead of the 2016 edition.",
+            "reason": "ANSI/AISC 360-22 replaces the 2016 edition.",
+            "effect_on_results": "None. The equations and coefficients are the same in both editions.",
+        },
     ],
     'mechanical/G-8214': [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},

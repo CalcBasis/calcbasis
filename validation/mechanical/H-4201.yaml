@@ -1,0 +1,136 @@
+calculation: mechanical/H-4201
+cases:
+- id: H-4201-P1
+  title: Cube
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, table 10.4: 2·l/3.'
+  inputs:
+    shape: box
+    length: 3 m
+    width: 3 m
+    height: 3 m
+  expect:
+    no_warnings: true
+    results:
+      geometric_length:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+      mean_beam_length:
+        value: 1.8
+        unit: m
+        rel_tol: 1.0e-06
+      gas_volume:
+        value: 27.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      wall_surface:
+        value: 54.0
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: H-4201-P2
+  title: Sphere
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, table 10.4: 2·D/3.'
+  inputs:
+    shape: sphere
+    diameter: 3 m
+  expect:
+    no_warnings: true
+    results:
+      geometric_length:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: H-4201-P3
+  title: Very long cylinder
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, table 10.4: D; the correction left out.'
+  inputs:
+    shape: long_cylinder
+    diameter: 0.4 m
+    correction: 1
+  expect:
+    no_warnings: true
+    results:
+      mean_beam_length:
+        value: 0.4
+        unit: m
+        rel_tol: 1.0e-06
+- id: H-4201-P4
+  title: Cylinder as long as wide
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, table 10.4: 2·D/3.'
+  inputs:
+    shape: cylinder
+    diameter: 1.5 m
+    length: 1.5 m
+  expect:
+    no_warnings: true
+    results:
+      geometric_length:
+        value: 1.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: H-4201-V1
+  title: Gas between boiler tubes
+  kind: hand_calculation
+  source: 'Per tube: V = 0.1·0.08 − π·0.05²/4, A = π·0.05.'
+  inputs:
+    shape: tube_bank
+    diameter: 0.05 m
+    pitch_across: 0.1 m
+    pitch_along: 0.08 m
+  expect:
+    no_warnings: true
+    results:
+      geometric_length:
+        value: 0.153718327
+        unit: m
+        rel_tol: 1.0e-06
+- id: H-4201-V2
+  title: Furnace chamber of odd shape
+  kind: hand_calculation
+  source: 4·120/160 = 3 m, less 10 %.
+  inputs:
+    shape: other
+    volume: 120 m**3
+    surface: 160 m**2
+  expect:
+    no_warnings: true
+    results:
+      mean_beam_length:
+        value: 2.7
+        unit: m
+        rel_tol: 1.0e-06
+- id: H-4201-B1
+  title: Gap between two plates
+  kind: boundary
+  source: Twice the width of the gap.
+  inputs:
+    shape: slab
+    width: 0.3 m
+  expect:
+    results:
+      geometric_length:
+        value: 0.6
+        unit: m
+        rel_tol: 1.0e-06
+- id: H-4201-R1
+  title: Surface too small
+  kind: reject
+  source: No body has 100 m³ within 50 m².
+  inputs:
+    shape: other
+    volume: 100 m**3
+    surface: 50 m**2
+  expect_error: out_of_scope
+- id: H-4201-R2
+  title: Box without height
+  kind: reject
+  source: Three sides are needed.
+  inputs:
+    shape: box
+    length: 3 m
+    width: 3 m
+  expect_error: missing_input

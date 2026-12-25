@@ -1,0 +1,14 @@
+---
+/** Temperature of a material over the heat it takes up: solid, melting, liquid. Slots: t1, tm, t2, Qs, Qr, Ql. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 470 260" role="img" aria-label="While the material melts it takes up much heat at one temperature.">
+  <Defs />
+
+  <path d="M70 24 V200 H430" stroke="#14232b" stroke-width="1.5" fill="none" /><path d="M70 180 L130 120" stroke="#b93a0a" stroke-width="2.5" fill="none" /><path d="M130 120 H330" stroke="#b93a0a" stroke-width="4" /><path d="M330 120 L400 50" stroke="#b93a0a" stroke-width="2.5" fill="none" /><g stroke="#3a4a52" stroke-width="1.2" stroke-dasharray="5 4" ><line x1="130" y1="120" x2="130" y2="236"  /><line x1="330" y1="120" x2="330" y2="236"  /><line x1="400" y1="50" x2="400" y2="236"  /><line x1="70" y1="50" x2="400" y2="50"  /><line x1="70" y1="120" x2="130" y2="120"  /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="72" y1="226" x2="128" y2="226" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="132" y1="226" x2="328" y2="226" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="332" y1="226" x2="398" y2="226" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.t1} x={62} y={184} anchor="end" /><Sym s={l.tm} x={62} y={124} anchor="end" /><Sym s={l.t2} x={62} y={54} anchor="end" /><Sym s={l.Qs} x={100} y={248} anchor="middle" /><Sym s={l.Qr} x={230} y={248} anchor="middle" /><Sym s={l.Ql} x={365} y={248} anchor="middle" /></g><g class="note"><text x="138" y="170">solid</text><text x="230" y="108" text-anchor="middle">melting</text><text x="406" y="90">liquid</text></g>
+</svg>
