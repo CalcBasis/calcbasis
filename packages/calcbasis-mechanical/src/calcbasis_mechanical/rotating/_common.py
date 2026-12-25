@@ -46,6 +46,7 @@ KINEMATICS = _own(
     "Kinematics of the crank drive",
     "Piston travel, swept volume and inertia force of a crank with a connecting rod, the latter to the second order.",
 )
+ROTATION = _own("Rotation", "Speed at a radius and events per turn follow from the turns per second.")
 EULER = _own(
     "Euler equation of turbomachinery",
     "Derived from the moment of momentum of the flow through the impeller and the velocity triangle at its outlet.",
