@@ -1,0 +1,123 @@
+calculation: mechanical/H-5205
+cases:
+- id: H-5205-V1
+  title: Saddle with a wooden block
+  kind: hand_calculation
+  source: R = 0.0625 + 22.06 + 2 + 0.25 = 24.37 K/W.
+  inputs:
+    sections:
+    - length: 10 mm
+      section_area: 100 cm**2
+      section_conductivity: 16 W/(m*K)
+    - length: 150 mm
+      section_area: 400 cm**2
+      section_conductivity: 0.17 W/(m*K)
+    - length: 300 mm
+      section_area: 30 cm**2
+      section_conductivity: 50 W/(m*K)
+    equipment_temperature: -40 degC
+    ambient_temperature: 25 degC
+    end_conductance: 4 W/K
+    count: 4
+    relative_humidity: 0.7
+  expect:
+    no_warnings: true
+    results:
+      heat_flow:
+        value: 2.66706894
+        unit: W
+        rel_tol: 1.0e-06
+      total_heat_flow:
+        value: 10.6682758
+        unit: W
+        rel_tol: 1.0e-06
+      conductance:
+        value: 0.164127319
+        unit: W/K
+        rel_tol: 1.0e-06
+      temperature_1:
+        value: -39.8333082
+        unit: degC
+        rel_tol: 1.0e-06
+      temperature_2:
+        value: 18.9990949
+        unit: degC
+        rel_tol: 1.0e-06
+      end_temperature:
+        value: 24.3332328
+        unit: degC
+        rel_tol: 1.0e-06
+      dew_point:
+        value: 19.1499338
+        unit: degC
+        rel_tol: 1.0e-05
+      main_section:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      main_share:
+        value: 0.905113893
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-5205-V2
+  title: Hot vessel on steel legs
+  kind: hand_calculation
+  source: R = 1/(50·0.006) = 3.333 K/W; the foot has the temperature of the air.
+  inputs:
+    sections:
+    - length: 1000 mm
+      section_area: 60 cm**2
+      section_conductivity: 50 W/(m*K)
+    equipment_temperature: 120 degC
+    ambient_temperature: 20 degC
+  expect:
+    no_warnings: true
+    results:
+      heat_flow:
+        value: -30.0
+        unit: W
+        rel_tol: 1.0e-06
+      end_temperature:
+        value: 20.0
+        unit: degC
+        rel_tol: 1.0e-06
+      main_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-5205-B1
+  title: Section of great length
+  kind: boundary
+  source: No heat flows and the end has the temperature of the air.
+  inputs:
+    sections:
+    - length: 1e9 mm
+      section_area: 1 cm**2
+      section_conductivity: 0.1 W/(m*K)
+    equipment_temperature: -40 degC
+    ambient_temperature: 25 degC
+    end_conductance: 4 W/K
+  expect:
+    results:
+      heat_flow:
+        value: 6.5e-10
+        unit: W
+        rel_tol: 1.0e-06
+      end_temperature:
+        value: 25.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-5205-R1
+  title: No area
+  kind: reject
+  source: Every part needs a section.
+  inputs:
+    sections:
+    - length: 10 mm
+      section_area: 0 cm**2
+      section_conductivity: 16 W/(m*K)
+    equipment_temperature: -40 degC
+    ambient_temperature: 25 degC
+    end_conductance: 4 W/K
+    count: 4
+  expect_error: out_of_scope
