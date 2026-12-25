@@ -95,3 +95,14 @@ cases:
     hydromechanical_efficiency: 1.2
     volumetric_efficiency: 0.94
   expect_error: out_of_scope
+- id: F-2204-R2
+  title: 'Reject: no pressure difference'
+  kind: reject
+  source: At this value the calculation used to stop with an internal error (division by zero).
+  inputs:
+    load_torque: 77.5 N*m
+    load_speed: 400 rpm
+    pressure_difference: 0 bar
+    hydromechanical_efficiency: 0.9
+    volumetric_efficiency: 0.92
+  expect_error: out_of_scope

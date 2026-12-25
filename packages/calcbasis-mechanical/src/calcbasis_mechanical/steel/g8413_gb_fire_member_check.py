@@ -110,6 +110,12 @@ def _formula(v, ctx):
         return _critical(v, ctx)
     ts = v["steel_temperature"]
     eta, chi = reduction_factors(ts, v["steel_type"])
+    if eta <= 0.0:
+        raise CalcError(
+            "out_of_scope",
+            f"At {ts:.0f} °C the code leaves the steel no strength (η_sT = 0), so no member check is possible.",
+            hint="The member fails at this temperature; protect it so that the steel stays cooler.",
+        )
     f_t = eta * v["design_strength"]
     e_t = chi * v["elastic_modulus"]
     out = {"strength_factor": eta, "modulus_factor": chi, "fire_strength": f_t, "fire_modulus": e_t}
@@ -297,7 +303,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Fire resistance of steel members by the load-bearing capacity method (GB 51249)",
-        version="1.1.0",
+        version="1.1.1",
         summary=(
             "Checks a steel member at a given steel temperature by GB 51249-2017 7.1: the strength f_T = η_sT·f "
             "and modulus E_sT = χ_sT·E_s of structural or fire-resistant steel (5.1.2 to 5.1.5), then the axial "

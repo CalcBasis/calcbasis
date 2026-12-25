@@ -62,7 +62,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Hydrostatic drive range: base speed, constant torque and constant power",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Torque, speed and power range of a variable pump with a fixed or a variable motor: full torque up to "
             "the base speed, constant power above it, with the limit set by the drive motor."
@@ -93,7 +93,12 @@ register(
                 "V_Mmin",
                 required=False,
             ),
-            pressure("maximum_pressure", "Largest pressure difference between the two lines.", "Δp"),
+            pressure(
+                "maximum_pressure",
+                "Largest pressure difference between the two lines.",
+                "Δp",
+                hard_min_exclusive=True,
+            ),
             positive(
                 "drive_power",
                 "Power the engine or electric motor can give to the pump, after the friction of the pump.",

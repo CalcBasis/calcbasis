@@ -56990,7 +56990,7 @@
       "group": "aluminium-joints",
       "slug": "a-6110-en-t-stub",
       "guidance": "Use this for bolted end plates in tension. A thin plate bends and its edges press on the support, which adds force to the bolts. A weld at the web softens the plate where it bends most.",
-      "updated": "2026-12-25T16:17:18+00:00",
+      "updated": "2026-12-25T16:37:41+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -71980,7 +71980,7 @@
     {
       "id": "mechanical/A-8101",
       "name": "Temperature of bare aluminium members in fire (EN 1999-1-2)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "How hot an unprotected aluminium member gets in a fire, step by step by Eurocode 9 part 1-2, and the time at which it reaches a critical temperature.",
@@ -72230,14 +72230,14 @@
         "mechanical/G-8403"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 5,
+        "cases": 6,
         "by_kind": {
           "boundary": 1,
           "cross_check": 3,
-          "reject": 1
+          "reject": 2
         },
         "file": "validation/mechanical/A-8101.yaml"
       },
@@ -72254,8 +72254,24 @@
       "group": "aluminium-fire",
       "slug": "a-8101-en-bare-member-heating",
       "guidance": "Use this first when a structure has no fire protection. Most bare aluminium members reach their critical temperature within a few minutes. Stocky parts heat more slowly than thin ones.",
-      "updated": "2026-12-23T21:44:32+00:00",
+      "updated": "2026-12-25T20:16:37+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "A time step that would need more than 100000 steps is refused.",
+          "reason": "A very small time step kept the calculation running for minutes, and on the hosted service until it was cut off, without changing the result.",
+          "effect_on_results": "Only for time steps below a hundred-thousandth of the duration: such runs now return invalid_value with the smallest usable step. No result changes.",
+          "reported_by": "Found in our own review",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 9999,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/9999"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-23",
@@ -72275,7 +72291,7 @@
     {
       "id": "mechanical/A-8102",
       "name": "Temperature of insulated aluminium members in fire (EN 1999-1-2)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "How hot an aluminium member behind fire protection gets in a fire, step by step by Eurocode 9 part 1-2, and the time at which it reaches a critical temperature.",
@@ -72521,14 +72537,14 @@
         "mechanical/G-8404"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 4,
+        "cases": 5,
         "by_kind": {
           "boundary": 1,
           "cross_check": 2,
-          "reject": 1
+          "reject": 2
         },
         "file": "validation/mechanical/A-8102.yaml"
       },
@@ -72545,8 +72561,24 @@
       "group": "aluminium-fire",
       "slug": "a-8102-en-insulated-member-heating",
       "guidance": "Use this to choose the thickness of the fire protection. Aluminium must stay much cooler than steel, so it needs far more insulation. Check with the maker that the boards stay fixed: the metal below grows twice as much as steel.",
-      "updated": "2026-12-23T21:44:32+00:00",
+      "updated": "2026-12-25T20:16:37+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "A time step that would need more than 100000 steps is refused.",
+          "reason": "A very small time step kept the calculation running for minutes, and on the hosted service until it was cut off, without changing the result.",
+          "effect_on_results": "Only for time steps below a hundred-thousandth of the duration: such runs now return invalid_value with the smallest usable step. No result changes.",
+          "reported_by": "Found in our own review",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 9999,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/9999"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-23",
@@ -72804,7 +72836,7 @@
     {
       "id": "mechanical/A-8104",
       "name": "Aluminium members behind a ceiling or heat screen in fire (EN 1999-1-2)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Temperature of an aluminium member in the void behind a heat screen, step by step from the measured temperature in the void, by Eurocode 9 part 1-2.",
@@ -73068,14 +73100,14 @@
         "mechanical/A-8103"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 6,
+        "cases": 7,
         "by_kind": {
           "boundary": 1,
           "hand_calculation": 3,
-          "reject": 2
+          "reject": 3
         },
         "file": "validation/mechanical/A-8104.yaml"
       },
@@ -73092,8 +73124,24 @@
       "group": "aluminium-fire",
       "slug": "a-8104-en-fire-void",
       "guidance": "Use this for beams and hangers above a ceiling that was tested for fire. Enter the temperature measured in the void, not the fire curve below the ceiling.",
-      "updated": "2026-12-24T03:06:44+00:00",
+      "updated": "2026-12-25T20:16:37+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "A time step that would need more than 100000 steps is refused.",
+          "reason": "A very small time step kept the calculation running for minutes, and on the hosted service until it was cut off, without changing the result.",
+          "effect_on_results": "Only for time steps below a hundred-thousandth of the duration: such runs now return invalid_value with the smallest usable step. No result changes.",
+          "reported_by": "Found in our own review",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 9999,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/9999"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-24",
@@ -89586,7 +89634,7 @@
       "group": "aluminium-decks",
       "slug": "a-9506-stage-truss-coupling",
       "guidance": "Use this for stage and exhibition trusses joined with spigots and pins. Holes in trusses that are used often wear out first. Enter the elastic limit from tests, so that the pins do not become loose.",
-      "updated": "2026-12-25T16:17:18+00:00",
+      "updated": "2026-12-25T16:37:41+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -129320,7 +129368,7 @@
     {
       "id": "mechanical/C-2203",
       "name": "Ultimate bearing capacity with inclined load, base or ground (Brinch Hansen)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Ultimate and allowable bearing capacity with the factors of Brinch Hansen (1970) for shape, depth, a horizontal force along either side, an inclined base and sloping ground.",
@@ -129789,12 +129837,12 @@
         "mechanical/C-2401"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 12,
+        "cases": 13,
         "by_kind": {
-          "boundary": 3,
+          "boundary": 4,
           "hand_calculation": 4,
           "published": 2,
           "reject": 3
@@ -129823,8 +129871,24 @@
       "group": "foundation-bearing",
       "slug": "c-2203-hansen-bearing-capacity",
       "guidance": "Use this when a footing carries a real horizontal force, has a tilted base, or stands on sloping ground. A horizontal force lowers the capacity quickly: a tenth of the vertical load already costs a fifth or more. The calculation tries both directions of the footing and keeps the weaker one.",
-      "updated": "2026-12-23T23:27:28+00:00",
+      "updated": "2026-12-25T20:16:37+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "With a vertical load of zero the safety is left out.",
+          "reason": "The safety is the capacity over the pressure of the vertical load. A load of zero is allowed, and dividing by it stopped the calculation with an internal error.",
+          "effect_on_results": "Only for vertical_load = 0: an internal error before, now the capacities without safety. No other result changes.",
+          "reported_by": "Found in our own review",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 9999,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/9999"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-23",
@@ -283730,7 +283794,7 @@
     {
       "id": "mechanical/D-3101",
       "name": "Primary nucleation rate and critical nucleus size",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Size of the critical nucleus, the energy barrier and the nucleation rate after the classical theory, with the supersaturation at which nucleation becomes noticeable.",
@@ -283978,12 +284042,12 @@
         "mechanical/D-3201"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 5,
+        "cases": 6,
         "by_kind": {
-          "boundary": 1,
+          "boundary": 2,
           "cross_check": 1,
           "published": 1,
           "reject": 2
@@ -284010,8 +284074,24 @@
       "group": "crystallization",
       "slug": "d-3101-nucleation-rate",
       "guidance": "Use this to compare supersaturations or to turn a measured interfacial energy into a nucleation rate. The supersaturation itself is in mechanical/D-3006. For plants with crystals in the slurry use mechanical/D-3201 and mechanical/D-3202.",
-      "updated": "2026-12-23T21:44:32+00:00",
+      "updated": "2026-12-25T20:16:37+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "Where the supersaturation ratio for the noticeable rate would be above 10^300, metastable_ratio is left out and the warning no_metastable_limit is given.",
+          "reason": "With a very high barrier, for example at the largest interfacial energy the inputs allow, the ratio was too large for a number and the calculation stopped with an internal error.",
+          "effect_on_results": "Only for such barriers: an internal error before, now all other results with a warning. No other result changes.",
+          "reported_by": "Found in our own review",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 9999,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/9999"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-23",
@@ -327331,7 +327411,7 @@
     {
       "id": "mechanical/F-2204",
       "name": "Hydraulic motor size for a load torque and speed",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Displacement V_g = 2π·T/(Δp·η_hm) a hydraulic motor needs for a load torque at the pressure available, with or without a gearbox, and the flow for the wanted speed. With the displacement of a catalogue motor it returns the pressure the load really needs.",
@@ -327374,7 +327454,7 @@
           "unit": "bar",
           "range": {
             "hard_min": 0.0,
-            "hard_min_exclusive": false,
+            "hard_min_exclusive": true,
             "soft_max": 700.0,
             "unit": "bar",
             "reason": "common hydraulic systems work below about 700 bar; check the unit of the pressure"
@@ -327562,15 +327642,15 @@
         "mechanical/F-2301"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 4,
+        "cases": 5,
         "by_kind": {
           "boundary": 1,
           "hand_calculation": 1,
           "published": 1,
-          "reject": 1
+          "reject": 2
         },
         "file": "validation/mechanical/F-2204.yaml"
       },
@@ -327596,8 +327676,24 @@
       "group": "hydraulic-pumps-motors",
       "slug": "f-2204-hydraulic-motor-size",
       "guidance": "Use this for a winch, a conveyor or a mixer: give torque and speed at the load and the gearbox if there is one. Use the pressure that is left after valves and lines. Then enter the next larger motor of the catalogue to get its working pressure and its flow. Check the starting torque separately when it starts under load.",
-      "updated": "2026-12-23T21:44:32+00:00",
+      "updated": "2026-12-25T20:16:37+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "A pressure of zero is refused: pressure_difference must be above 0.",
+          "reason": "With a pressure of zero the calculation divided by zero and stopped with an internal error.",
+          "effect_on_results": "Only for a pressure of exactly zero: an internal error before, now out_of_scope. No other result changes.",
+          "reported_by": "Found in our own review",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 9999,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/9999"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-22",
@@ -330149,7 +330245,7 @@
     {
       "id": "mechanical/F-2305",
       "name": "Hydrostatic drive range: base speed, constant torque and constant power",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Torque, speed and power range of a variable pump with a fixed or a variable motor: full torque up to the base speed, constant power above it, with the limit set by the drive motor.",
@@ -330220,7 +330316,7 @@
           "unit": "bar",
           "range": {
             "hard_min": 0.0,
-            "hard_min_exclusive": false,
+            "hard_min_exclusive": true,
             "soft_max": 700.0,
             "unit": "bar",
             "reason": "common hydraulic systems work below about 700 bar; check the unit of the pressure"
@@ -330415,14 +330511,14 @@
         "mechanical/F-2208"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 5,
+        "cases": 6,
         "by_kind": {
           "boundary": 1,
           "hand_calculation": 2,
-          "reject": 2
+          "reject": 3
         },
         "file": "validation/mechanical/F-2305.yaml"
       },
@@ -330448,8 +330544,24 @@
       "group": "hydraulic-pumps-motors",
       "slug": "f-2305-hydrostatic-drive-range",
       "guidance": "Use this to choose pump, motor and engine of a drive that needs both pull and speed. Below the base speed the pump sets the speed and the full torque is there; above it the motor goes to a smaller displacement and the torque falls. A smaller engine only cuts the corner between the two.",
-      "updated": "2026-12-23T21:44:32+00:00",
+      "updated": "2026-12-25T20:16:37+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "A pressure of zero is refused: maximum_pressure must be above 0.",
+          "reason": "With a pressure of zero the calculation divided by zero and stopped with an internal error.",
+          "effect_on_results": "Only for a pressure of exactly zero: an internal error before, now out_of_scope. No other result changes.",
+          "reported_by": "Found in our own review",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 9999,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/9999"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-22",
@@ -356695,7 +356807,7 @@
     {
       "id": "mechanical/F-6004",
       "name": "Accumulator precharge pressure by task and allowable pressure ratio",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Nitrogen precharge of a hydraulic accumulator for storing energy, for taking up shocks or for damping pump pulsation, and whether the highest pressure stays within the ratio that a bladder or a diaphragm stands.",
@@ -356721,7 +356833,7 @@
           "unit": "bar",
           "range": {
             "hard_min": 0.0,
-            "hard_min_exclusive": false,
+            "hard_min_exclusive": true,
             "soft_max": 700.0,
             "unit": "bar",
             "reason": "common hydraulic systems work below about 700 bar; check the unit of the pressure"
@@ -356782,7 +356894,7 @@
           "unit": "bar",
           "range": {
             "hard_min": 0.0,
-            "hard_min_exclusive": false,
+            "hard_min_exclusive": true,
             "soft_max": 700.0,
             "unit": "bar",
             "reason": "common hydraulic systems work below about 700 bar; check the unit of the pressure"
@@ -356884,15 +356996,15 @@
         "mechanical/F-6102"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 6,
+        "cases": 8,
         "by_kind": {
           "boundary": 2,
           "hand_calculation": 1,
           "published": 2,
-          "reject": 1
+          "reject": 3
         },
         "file": "validation/mechanical/F-6004.yaml"
       },
@@ -356918,8 +357030,24 @@
       "group": "hydraulic-accumulators",
       "slug": "f-6004-accumulator-precharge",
       "guidance": "Use this as the first step when you choose an accumulator. The precharge holds at the working temperature; mechanical/F-6005 gives the pressure to fill at another temperature. Then work out the size with mechanical/F-6101 or mechanical/F-6102. If the pressure ratio is too large for a bladder, take a piston accumulator.",
-      "updated": "2026-12-23T21:44:32+00:00",
+      "updated": "2026-12-25T20:16:37+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "A working pressure or a chosen precharge of zero is refused: both must be above 0.",
+          "reason": "With either of them at zero the calculation divided by zero and stopped with an internal error.",
+          "effect_on_results": "Only for a value of exactly zero: an internal error before, now out_of_scope. No other result changes.",
+          "reported_by": "Found in our own review",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 9999,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/9999"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-22",
@@ -362668,7 +362796,7 @@
     {
       "id": "mechanical/F-7101",
       "name": "Heat generated in a hydraulic system",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Average heat of a hydraulic system: losses of the pump, oil that runs over the relief valve, pressure losses in valves and lines, and losses of the actuators. It is the heat that the tank and the cooler have to take away, and it gives the efficiency of the whole system.",
@@ -362683,7 +362811,7 @@
           "unit": "bar",
           "range": {
             "hard_min": 0.0,
-            "hard_min_exclusive": false,
+            "hard_min_exclusive": true,
             "soft_max": 700.0,
             "unit": "bar",
             "reason": "common hydraulic systems work below about 700 bar; check the unit of the pressure"
@@ -362893,15 +363021,15 @@
         "mechanical/F-1003"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 5,
+        "cases": 6,
         "by_kind": {
           "boundary": 1,
           "hand_calculation": 1,
           "published": 2,
-          "reject": 1
+          "reject": 2
         },
         "file": "validation/mechanical/F-7101.yaml"
       },
@@ -362927,8 +363055,24 @@
       "group": "hydraulic-heat-balance",
       "slug": "f-7101-hydraulic-system-heat",
       "guidance": "Use this for the heat load of a power pack before choosing a cooler. Give averages over the working cycle: the share of the oil that runs over the relief valve counts most. Leave a share out when it does not apply. Take the result to mechanical/F-7105 for the oil temperature and the cooler.",
-      "updated": "2026-12-23T21:44:32+00:00",
+      "updated": "2026-12-25T20:16:37+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "A pressure of zero is refused: pressure must be above 0.",
+          "reason": "With a pressure of zero the calculation divided by zero and stopped with an internal error.",
+          "effect_on_results": "Only for a pressure of exactly zero: an internal error before, now out_of_scope. No other result changes.",
+          "reported_by": "Found in our own review",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 9999,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/9999"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-22",
@@ -468690,7 +468834,7 @@
     {
       "id": "mechanical/G-6004",
       "name": "Panel zone shear at rigid beam-to-column joints (GB 50017)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Shear check of the column panel zone of a rigid beam-to-column joint with transverse stiffeners per GB 50017 clause 12.3.3: panel volume for H, box and circular tube columns, shear strength from the normalised slenderness, and the correction for high axial force.",
@@ -468938,14 +469082,14 @@
         "mechanical/G-6506"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 12,
+        "cases": 13,
         "by_kind": {
           "boundary": 3,
           "hand_calculation": 6,
-          "reject": 3
+          "reject": 4
         },
         "file": "validation/mechanical/G-6004.yaml"
       },
@@ -468963,8 +469107,24 @@
       "group": "steel-joints",
       "slug": "g-6004-gb-panel-zone-shear",
       "guidance": "Use this for a rigid beam-to-column joint. The beam moments enter the column as a pair of flange forces, and the piece of column web between them, the panel zone, carries those forces in shear. A stocky panel can take more than the ordinary shear strength because the column flanges help. A slender panel can take less because it may buckle. A column that is heavily loaded in compression has less to spare for shear.",
-      "updated": "2026-12-23T21:44:32+00:00",
+      "updated": "2026-12-25T20:16:37+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "An axial force ratio of 1 is refused.",
+          "reason": "At n = 1 the correction √(1 − n²) is zero, so the panel zone strength was zero and dividing by it stopped the calculation with an internal error.",
+          "effect_on_results": "Only for axial_ratio = 1: an internal error before, now out_of_scope. No other result changes.",
+          "reported_by": "Found in our own review",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 9999,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/9999"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-19",
@@ -613366,7 +613526,7 @@
       "group": "steel-fire",
       "slug": "g-8401-en-fire-curves",
       "guidance": "Use this to find the gas temperature of a fire at a given time to EN 1991-1-2: the standard (ISO 834), external or hydrocarbon nominal curve, or the annex A parametric curve of a compartment from the opening factor O, the thermal inertia b of the boundary and the fire load density q_t,d. Give the member surface temperature as well to get the net convective and radiative heat flux to it.",
-      "updated": "2026-12-23T21:44:32+00:00",
+      "updated": "2026-12-25T20:16:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -613666,7 +613826,7 @@
     {
       "id": "mechanical/G-8403",
       "name": "Unprotected steel member temperature in fire, step method (EN 1993-1-2 4.2.5.1)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Uniform temperature of an unprotected steel member after a given time on the standard, external or hydrocarbon fire curve, by the step-by-step method of EN 1993-1-2 4.2.5.1 with the section factor A_m/V, the shadow factor k_sh, the temperature-dependent specific heat and the EN 1991-1-2 net heat flux, and the time at which a critical temperature is reached.",
@@ -613915,15 +614075,15 @@
       ],
       "related": [],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 8,
+        "cases": 9,
         "by_kind": {
           "boundary": 2,
           "cross_check": 3,
           "hand_calculation": 1,
-          "reject": 2
+          "reject": 3
         },
         "file": "validation/mechanical/G-8403.yaml"
       },
@@ -613944,8 +614104,24 @@
       "group": "steel-fire",
       "slug": "g-8403-en-unprotected-steel-heating",
       "guidance": "Use this to find the temperature of an unprotected steel member after a given time in a standard, external or hydrocarbon fire, by the step-by-step method of EN 1993-1-2 clause 4.2.5.1. Give the section factor A_m/V (and k_sh for I-sections) and the exposure time; add a critical temperature to get the time at which it is reached.",
-      "updated": "2026-12-23T21:44:32+00:00",
+      "updated": "2026-12-25T20:16:37+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "A time step that would need more than 100000 steps is refused.",
+          "reason": "A very small time step kept the calculation running for minutes, and on the hosted service until it was cut off, without changing the result.",
+          "effect_on_results": "Only for time steps below a hundred-thousandth of the duration: such runs now return invalid_value with the smallest usable step. No result changes.",
+          "reported_by": "Found in our own review",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 9999,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/9999"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-19",
@@ -613965,7 +614141,7 @@
     {
       "id": "mechanical/G-8404",
       "name": "Fire-protected (insulated) steel member temperature, step method (EN 1993-1-2 4.2.5.2)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Uniform temperature of a steel member insulated by a fire protection material after a given time on the standard, external or hydrocarbon fire curve, by the step-by-step equation (4.27) of EN 1993-1-2 4.2.5.2 with the section factor A_p/V, the thickness, conductivity, specific heat and density of the protection and the temperature-dependent specific heat of steel, and the time at which a critical temperature is reached.",
@@ -614216,15 +614392,15 @@
       ],
       "related": [],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 7,
+        "cases": 8,
         "by_kind": {
           "boundary": 1,
           "cross_check": 3,
           "hand_calculation": 1,
-          "reject": 2
+          "reject": 3
         },
         "file": "validation/mechanical/G-8404.yaml"
       },
@@ -614245,8 +614421,24 @@
       "group": "steel-fire",
       "slug": "g-8404-en-protected-steel-heating",
       "guidance": "Use this to find the temperature of a steel member insulated by a fire protection material (board or spray) after a given time in a standard, external or hydrocarbon fire, by equation (4.27) of EN 1993-1-2 clause 4.2.5.2. Give A_p/V, the protection thickness and its λ_p, c_p and ρ_p from the product assessment; add a critical temperature for the time it is reached.",
-      "updated": "2026-12-23T21:44:32+00:00",
+      "updated": "2026-12-25T20:16:37+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "A time step that would need more than 100000 steps is refused.",
+          "reason": "A very small time step kept the calculation running for minutes, and on the hosted service until it was cut off, without changing the result.",
+          "effect_on_results": "Only for time steps below a hundred-thousandth of the duration: such runs now return invalid_value with the smallest usable step. No result changes.",
+          "reported_by": "Found in our own review",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 9999,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/9999"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-19",
@@ -615650,7 +615842,7 @@
     {
       "id": "mechanical/G-8411",
       "name": "Required fire protection thickness for a fire resistance time and critical temperature (EN 1993-1-2 4.2.5.2)",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "tier": "open",
       "availability": "available",
       "summary": "Thickness of a fire protection material that keeps an insulated steel member at or below its critical temperature for the required fire resistance time on the standard, external or hydrocarbon curve, found by bisection on the step-by-step equation (4.27) of EN 1993-1-2 4.2.5.2.",
@@ -615838,14 +616030,14 @@
       ],
       "related": [],
       "available_versions": [
-        "1.0.0"
+        "1.0.1"
       ],
       "verification": {
-        "cases": 6,
+        "cases": 7,
         "by_kind": {
           "boundary": 1,
           "cross_check": 3,
-          "reject": 2
+          "reject": 3
         },
         "file": "validation/mechanical/G-8411.yaml"
       },
@@ -615865,8 +616057,24 @@
       "group": "steel-fire",
       "slug": "g-8411-en-protection-thickness",
       "guidance": "Use this to find the thickness of a fire protection material needed to keep an insulated steel member at or below its critical temperature for a required fire resistance time (for example R60, R90), by solving equation (4.27) of EN 1993-1-2 clause 4.2.5.2 for d_p. Give A_p/V, the time, the critical temperature and λ_p, c_p and ρ_p of the product.",
-      "updated": "2026-12-23T21:44:32+00:00",
+      "updated": "2026-12-25T20:16:37+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "A time step that would need more than 100000 steps is refused.",
+          "reason": "A very small time step kept the calculation running for minutes, and on the hosted service until it was cut off, without changing the result.",
+          "effect_on_results": "Only for time steps below a hundred-thousandth of the duration: such runs now return invalid_value with the smallest usable step. No result changes.",
+          "reported_by": "Found in our own review",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 9999,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/9999"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-19",
@@ -616369,7 +616577,7 @@
     {
       "id": "mechanical/G-8413",
       "name": "Fire resistance of steel members by the load-bearing capacity method (GB 51249)",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "tier": "open",
       "availability": "available",
       "summary": "Checks a steel member at a given steel temperature by GB 51249-2017 7.1: the strength f_T = η_sT·f and modulus E_sT = χ_sT·E_s of structural or fire-resistant steel (5.1.2 to 5.1.5), then the axial strength and stability, bending strength and stability, combined strength, beam-column stability about both axes, frame beams restrained by the slab, and frame columns. The stability parameters α_c and α_b of tables 7.1.2 and 7.1.4 and the ambient stability factors φ and φ_b are entered by the user. The critical temperature method of 7.2 gives the load ratios R and R', the strength critical temperature from R by inverting η_sT, and compares the steel temperature with the lowest critical temperature; stability critical temperatures from tables 7.2.2, 7.2.3 and 7.2.5 are entered.",
@@ -617145,15 +617353,15 @@
         "mechanical/G-2302"
       ],
       "available_versions": [
-        "1.1.0"
+        "1.1.1"
       ],
       "verification": {
-        "cases": 27,
+        "cases": 28,
         "by_kind": {
           "boundary": 4,
           "hand_calculation": 14,
           "published": 5,
-          "reject": 4
+          "reject": 5
         },
         "file": "validation/mechanical/G-8413.yaml"
       },
@@ -617171,8 +617379,24 @@
       "group": "steel-fire",
       "slug": "g-8413-gb-fire-member-check",
       "guidance": "Use this to check a steel member in fire to GB 51249-2017 by the load-bearing capacity method of 7.1 or the critical temperature method of 7.2: give the steel temperature, structural or fire-resistant steel, the ambient design strength, the design forces in fire and the section data, with α_c or α_b from tables 7.1.2 and 7.1.4 for the stability checks, and it returns f_T and E_sT at that temperature and the utilization of the chosen check; with method critical_temperature it returns the load ratios R and R', the strength critical temperature T'_d and the critical temperature T_d (enter T''_d from tables 7.2.2, 7.2.3 or 7.2.5 for the stability checks).",
-      "updated": "2026-12-23T21:44:32+00:00",
+      "updated": "2026-12-25T20:16:37+00:00",
       "changes": [
+        {
+          "version": "1.1.1",
+          "date": "2026-12-25",
+          "kind": "change",
+          "summary": "A steel temperature of 1000 °C is refused in the load-bearing method.",
+          "reason": "At 1000 °C the strength factor of the code is zero, and dividing the stress by a strength of zero stopped the calculation with an internal error.",
+          "effect_on_results": "Only at exactly 1000 °C with method load_bearing: an internal error before, now out_of_scope. No other result changes.",
+          "reported_by": "Found in our own review",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 9999,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/9999"
+            }
+          ]
+        },
         {
           "version": "1.1.0",
           "date": "2026-12-21",
@@ -923474,7 +923698,7 @@
       "group": "springs",
       "slug": "m-5405-disc-spring-flats",
       "guidance": "Use this for thick disc springs with ground faces at the edges. The faces keep the discs from digging into each other, but they shorten the lever, and the disc would be too stiff. So it is made a little thinner until it gives the same force as the plain disc at three quarters of its travel. Discs with and without faces must not be mixed.",
-      "updated": "2026-12-25T16:17:18+00:00",
+      "updated": "2026-12-25T16:37:41+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -950929,7 +951153,7 @@
       "group": "clutches-brakes",
       "slug": "m-7113-gearbox-synchroniser",
       "guidance": "Use this for manual gearboxes and tractor gearboxes. The cone brings the gear to the speed of the shaft, and the pointed teeth must not let the sleeve pass before that is done. If the teeth are too sharp the gears crash, if they are too blunt the shift feels stiff. Cold thick oil adds drag, which helps in one direction and hinders in the other.",
-      "updated": "2026-12-25T16:17:18+00:00",
+      "updated": "2026-12-25T16:37:41+00:00",
       "changes": [
         {
           "version": "1.0.1",
@@ -1218361,7 +1218585,7 @@
       "group": "concrete-prestress",
       "slug": "r-7603-eurocode-prestress-service",
       "guidance": "Use this to check a prestressed beam under everyday loads. First see if the bottom cracks at all. In dry rooms fine cracks are allowed, but in wet or salty places the concrete around the tendons must stay pressed.",
-      "updated": "2026-12-25T16:17:18+00:00",
+      "updated": "2026-12-25T16:37:41+00:00",
       "changes": [
         {
           "version": "1.0.1",

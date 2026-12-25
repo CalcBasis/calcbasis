@@ -37,6 +37,19 @@ T_LIM_H = {"slow": 25.0 / 60.0, "medium": 20.0 / 60.0, "fast": 15.0 / 60.0}
 _B_REF = 0.04 / 1160.0
 
 
+MAX_STEPS = 100_000
+
+
+def check_steps(total_s: float, step_s: float) -> None:
+    """Refuse a time step so small that the fire would take more than MAX_STEPS steps."""
+    if total_s / step_s > MAX_STEPS:
+        raise CalcError(
+            "invalid_value",
+            f"time_step = {step_s:g} s gives more than {MAX_STEPS} steps over {total_s / 60.0:g} min.",
+            hint=f"Use a time step of at least {total_s / MAX_STEPS:.3g} s.",
+        )
+
+
 def nominal(curve, t_min):
     """Gas temperature in °C of a nominal curve (standard, external or hydrocarbon) at t minutes."""
     if curve == "standard":

@@ -6,7 +6,7 @@ import math
 
 from calcbasis import Calculation, Output, Param, Source, register
 
-from .g8401_en_fire_temperature_curves import nominal
+from .g8401_en_fire_temperature_curves import check_steps, nominal
 from .g8406_en_steel_thermal_properties import DENSITY, specific_heat
 
 CALC_ID = "mechanical/G-8404"
@@ -33,6 +33,7 @@ EN91 = Source(
 def heat_up(curve, section_factor, thickness_m, lam_p, c_p, rho_p, duration_min, step_s, initial_c, critical_c=None):
     """Steel temperature of an insulated member by (4.27). Returns (θ_a end, θ_g end, θ_a max, t_cr min or None, φ0)."""
     total = duration_min * 60.0
+    check_steps(total, step_s)
     t = 0.0
     theta_a = initial_c
     theta_max = theta_a
@@ -96,7 +97,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Fire-protected (insulated) steel member temperature, step method (EN 1993-1-2 4.2.5.2)",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Uniform temperature of a steel member insulated by a fire protection material after a given time on "
             "the standard, external or hydrocarbon fire curve, by the step-by-step equation (4.27) of EN 1993-1-2 "

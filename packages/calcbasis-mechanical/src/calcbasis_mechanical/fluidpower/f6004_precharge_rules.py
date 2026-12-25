@@ -61,7 +61,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Accumulator precharge pressure by task and allowable pressure ratio",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Nitrogen precharge of a hydraulic accumulator for storing energy, for taking up shocks or for damping "
             "pump pulsation, and whether the highest pressure stays within the ratio that a bladder or a diaphragm "
@@ -94,6 +94,7 @@ register(
                 "working_pressure",
                 "Lowest working gauge pressure for energy storage; mean working gauge pressure for the other tasks.",
                 "p_w",
+                hard_min_exclusive=True,
             ),
             pressure("maximum_pressure", "Highest gauge pressure that can occur.", "p_2"),
             Param(
@@ -113,7 +114,9 @@ register(
                 hard_min=1.0,
                 hard_min_exclusive=True,
             ),
-            pressure("chosen_precharge", "Precharge you have, to check it.", "p_0c", required=False),
+            pressure(
+                "chosen_precharge", "Precharge you have, to check it.", "p_0c", required=False, hard_min_exclusive=True
+            ),
         ),
         outputs=(
             Output(

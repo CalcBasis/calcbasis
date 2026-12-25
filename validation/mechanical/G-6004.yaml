@@ -445,3 +445,18 @@ cases:
     shear_strength: 175 MPa
     slenderness: 0.5
   expect_error: out_of_scope
+- id: G-6004-R4
+  title: 'Reject: axial force ratio of 1'
+  kind: reject
+  source: '√(1 − n²) = 0 at n = 1: no shear strength is left. The calculation used to stop here with an internal error (division by zero).'
+  inputs:
+    column_type: h_section
+    moment_1: 300 kN*m
+    moment_2: 200 kN*m
+    beam_depth: 484 mm
+    panel_width: 380 mm
+    thickness: 14 mm
+    shear_strength: 175 MPa
+    slenderness: 0.5
+    axial_ratio: 1.0
+  expect_error: out_of_scope

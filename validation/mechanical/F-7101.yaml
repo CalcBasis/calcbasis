@@ -118,3 +118,14 @@ cases:
     pump_efficiency: 0.8
     relief_share: 1.5
   expect_error: out_of_scope
+- id: F-7101-R2
+  title: 'Reject: no pressure'
+  kind: reject
+  source: At this value the calculation used to stop with an internal error (division by zero).
+  inputs:
+    pressure: 0 bar
+    flow: 75.6 L/min
+    pump_efficiency: 0.85
+    relief_share: 0.5
+    line_loss_share: 0.1
+  expect_error: out_of_scope

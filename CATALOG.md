@@ -285,10 +285,10 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/A-8002`](#mechanicala-8002) | Modulus of elasticity of aluminium in fire (EN 1999-1-2) | `open` | available | 1.0.0 | 4 |
 | [`mechanical/A-8003`](#mechanicala-8003) | Thermal properties of aluminium alloys (EN 1999-1-2) | `open` | available | 1.0.0 | 4 |
 | [`mechanical/A-8004`](#mechanicala-8004) | Aluminium alloy properties at high temperature (Shanghai draft standard 2021) | `cloud` | hosted | — | — |
-| [`mechanical/A-8101`](#mechanicala-8101) | Temperature of bare aluminium members in fire (EN 1999-1-2) | `open` | available | 1.0.0 | 5 |
-| [`mechanical/A-8102`](#mechanicala-8102) | Temperature of insulated aluminium members in fire (EN 1999-1-2) | `open` | available | 1.0.0 | 4 |
+| [`mechanical/A-8101`](#mechanicala-8101) | Temperature of bare aluminium members in fire (EN 1999-1-2) | `open` | available | 1.0.1 | 6 |
+| [`mechanical/A-8102`](#mechanicala-8102) | Temperature of insulated aluminium members in fire (EN 1999-1-2) | `open` | available | 1.0.1 | 5 |
 | [`mechanical/A-8103`](#mechanicala-8103) | Section factor of aluminium members in fire (EN 1999-1-2) | `open` | available | 1.0.0 | 6 |
-| [`mechanical/A-8104`](#mechanicala-8104) | Aluminium members behind a ceiling or heat screen in fire (EN 1999-1-2) | `open` | available | 1.0.0 | 6 |
+| [`mechanical/A-8104`](#mechanicala-8104) | Aluminium members behind a ceiling or heat screen in fire (EN 1999-1-2) | `open` | available | 1.0.1 | 7 |
 | [`mechanical/A-8105`](#mechanicala-8105) | Aluminium column outside a building in fire (EN 1999-1-2 annex B) | `cloud` | hosted | — | — |
 | [`mechanical/A-8106`](#mechanicala-8106) | Heating of an aluminium member by a fire in a large hall (Shanghai draft standard 2021) | `cloud` | hosted | — | — |
 | [`mechanical/A-8201`](#mechanicala-8201) | Cross-section class of aluminium parts in fire (EN 1999-1-2) | `open` | available | 1.0.0 | 6 |
@@ -513,7 +513,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/C-2108`](#mechanicalc-2108) | Ultimate bearing capacity with a safety factor (JGJ/T 72) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/C-2201`](#mechanicalc-2201) | Ultimate bearing capacity of a footing (Terzaghi formula, FHWA) | `open` | available | 1.0.0 | 12 |
 | [`mechanical/C-2202`](#mechanicalc-2202) | Ultimate bearing capacity of a footing (Meyerhof) | `open` | available | 1.0.0 | 9 |
-| [`mechanical/C-2203`](#mechanicalc-2203) | Ultimate bearing capacity with inclined load, base or ground (Brinch Hansen) | `open` | available | 1.0.0 | 12 |
+| [`mechanical/C-2203`](#mechanicalc-2203) | Ultimate bearing capacity with inclined load, base or ground (Brinch Hansen) | `open` | available | 1.0.1 | 13 |
 | [`mechanical/C-2205`](#mechanicalc-2205) | Bearing capacity of a footing on two layers | `open` | available | 1.0.0 | 8 |
 | [`mechanical/C-2206`](#mechanicalc-2206) | Bearing capacity of a footing on or near a slope (Meyerhof, FHWA) | `open` | available | 1.0.1 | 9 |
 | [`mechanical/C-2208`](#mechanicalc-2208) | Bearing capacity of a footing from cone tests (IS 6403) | `open` | available | 1.0.0 | 9 |
@@ -986,7 +986,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/D-3009`](#mechanicald-3009) | Yield and purity of melt crystallization | `open` | available | 1.0.0 | 6 |
 | [`mechanical/D-3010`](#mechanicald-3010) | Mother liquor purge for an impurity limit | `open` | available | 1.0.0 | 5 |
 | [`mechanical/D-3011`](#mechanicald-3011) | Transition temperature of a hydrate or polymorph | `open` | available | 1.0.0 | 6 |
-| [`mechanical/D-3101`](#mechanicald-3101) | Primary nucleation rate and critical nucleus size | `open` | available | 1.0.0 | 5 |
+| [`mechanical/D-3101`](#mechanicald-3101) | Primary nucleation rate and critical nucleus size | `open` | available | 1.0.1 | 6 |
 | [`mechanical/D-3104`](#mechanicald-3104) | Crystal growth rate: diffusion and surface reaction | `open` | available | 1.0.0 | 4 |
 | [`mechanical/D-3107`](#mechanicald-3107) | Solubility of small crystals (Gibbs-Thomson) | `open` | available | 1.0.0 | 5 |
 | [`mechanical/D-3201`](#mechanicald-3201) | Mixed crystallizer (MSMPR): size distribution and volume | `open` | available | 1.0.0 | 7 |
@@ -1145,7 +1145,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/F-2201`](#mechanicalf-2201) | Hydraulic motor speed from flow and displacement | `open` | available | 1.0.0 | 5 |
 | [`mechanical/F-2202`](#mechanicalf-2202) | Hydraulic motor torque from pressure and displacement | `open` | available | 1.0.0 | 5 |
 | [`mechanical/F-2203`](#mechanicalf-2203) | Hydraulic motor efficiencies and output power from a test | `open` | available | 1.0.0 | 5 |
-| [`mechanical/F-2204`](#mechanicalf-2204) | Hydraulic motor size for a load torque and speed | `open` | available | 1.0.0 | 4 |
+| [`mechanical/F-2204`](#mechanicalf-2204) | Hydraulic motor size for a load torque and speed | `open` | available | 1.0.1 | 5 |
 | [`mechanical/F-2205`](#mechanicalf-2205) | Hydraulic motor starting torque, specific torque and pressure to start a load | `open` | available | 1.0.0 | 4 |
 | [`mechanical/F-2206`](#mechanicalf-2206) | Braking a hydraulic motor: stopping time, angle and heat | `open` | available | 1.0.0 | 4 |
 | [`mechanical/F-2208`](#mechanicalf-2208) | Two hydraulic motors in series or in parallel: speed, pressure and flow | `open` | available | 1.0.0 | 5 |
@@ -1153,7 +1153,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/F-2211`](#mechanicalf-2211) | Hydraulic winch drive: drum torque, motor pressure and flow by rope layer | `open` | available | 1.0.0 | 4 |
 | [`mechanical/F-2301`](#mechanicalf-2301) | Hydrostatic drive: motor speed and torque from the pump | `open` | available | 1.0.0 | 5 |
 | [`mechanical/F-2303`](#mechanicalf-2303) | Charge pump size and loop flushing of a closed hydrostatic circuit | `open` | available | 1.0.0 | 5 |
-| [`mechanical/F-2305`](#mechanicalf-2305) | Hydrostatic drive range: base speed, constant torque and constant power | `open` | available | 1.0.0 | 5 |
+| [`mechanical/F-2305`](#mechanicalf-2305) | Hydrostatic drive range: base speed, constant torque and constant power | `open` | available | 1.0.1 | 6 |
 | [`mechanical/F-2307`](#mechanicalf-2307) | Closed hydrostatic loop: pressure limiter and relief valve settings | `open` | available | 1.0.0 | 6 |
 | [`mechanical/F-3001`](#mechanicalf-3001) | Hydraulic cylinder piston area, annulus area and area ratio | `open` | available | 1.0.0 | 4 |
 | [`mechanical/F-3002`](#mechanicalf-3002) | Hydraulic cylinder push and pull force from pressure | `open` | available | 1.0.0 | 7 |
@@ -1253,7 +1253,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/F-6001`](#mechanicalf-6001) | Gas change of state: pressure, volume and temperature of air or nitrogen | `open` | available | 1.0.0 | 11 |
 | [`mechanical/F-6002`](#mechanicalf-6002) | Nitrogen in accumulators: adiabatic exponent at pressure and temperature | `open` | available | 1.0.0 | 8 |
 | [`mechanical/F-6003`](#mechanicalf-6003) | Accumulator usable volume with nitrogen as a real gas | `open` | available | 1.0.0 | 7 |
-| [`mechanical/F-6004`](#mechanicalf-6004) | Accumulator precharge pressure by task and allowable pressure ratio | `open` | available | 1.0.0 | 6 |
+| [`mechanical/F-6004`](#mechanicalf-6004) | Accumulator precharge pressure by task and allowable pressure ratio | `open` | available | 1.0.1 | 8 |
 | [`mechanical/F-6005`](#mechanicalf-6005) | Accumulator precharge pressure at another temperature | `open` | available | 1.0.0 | 5 |
 | [`mechanical/F-6101`](#mechanicalf-6101) | Usable oil volume of a hydraulic accumulator | `open` | available | 1.0.0 | 5 |
 | [`mechanical/F-6102`](#mechanicalf-6102) | Hydraulic accumulator size for a stored oil volume | `open` | available | 1.0.0 | 5 |
@@ -1274,7 +1274,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/F-7005`](#mechanicalf-7005) | Reservoir: rise and fall of the oil level | `open` | available | 1.0.0 | 4 |
 | [`mechanical/F-7007`](#mechanicalf-7007) | Hydraulic reservoir wall: bending stress and deflection of a flat panel | `open` | available | 1.0.0 | 5 |
 | [`mechanical/F-7008`](#mechanicalf-7008) | Pressurized hydraulic reservoir: air cushion volume and pressure range | `open` | available | 1.0.0 | 5 |
-| [`mechanical/F-7101`](#mechanicalf-7101) | Heat generated in a hydraulic system | `open` | available | 1.0.0 | 5 |
+| [`mechanical/F-7101`](#mechanicalf-7101) | Heat generated in a hydraulic system | `open` | available | 1.0.1 | 6 |
 | [`mechanical/F-7103`](#mechanicalf-7103) | Oil temperature rise across a relief valve or throttle | `open` | available | 1.0.0 | 5 |
 | [`mechanical/F-7105`](#mechanicalf-7105) | Hydraulic oil temperature and cooling power of a tank | `open` | available | 1.0.0 | 6 |
 | [`mechanical/F-7202`](#mechanicalf-7202) | Air-oil cooler selection from the specific cooling capacity | `open` | available | 1.0.0 | 5 |
@@ -1681,7 +1681,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/G-6001`](#mechanicalg-6001) | Column web panel-zone shear (AISC 360 J10.6) | `open` | available | 1.1.0 | 9 |
 | [`mechanical/G-6002`](#mechanicalg-6002) | Column web panel in shear V_wp,Rd with stiffeners and supplementary web plates (EN 1993-1-8 6.2.6.1) | `open` | available | 1.0.0 | 11 |
 | [`mechanical/G-6003`](#mechanicalg-6003) | Column web in transverse compression and tension with the shear reduction ω (EN 1993-1-8 6.2.6.2, 6.2.6.3) | `open` | available | 1.0.0 | 14 |
-| [`mechanical/G-6004`](#mechanicalg-6004) | Panel zone shear at rigid beam-to-column joints (GB 50017) | `open` | available | 1.0.0 | 12 |
+| [`mechanical/G-6004`](#mechanicalg-6004) | Panel zone shear at rigid beam-to-column joints (GB 50017) | `open` | available | 1.0.1 | 13 |
 | [`mechanical/G-6005`](#mechanicalg-6005) | Column without stiffeners at beam flanges (GB 50017) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/G-6006`](#mechanicalg-6006) | Column transverse stiffeners at concentrated forces (AISC 360 J10.8) | `open` | available | 1.1.0 | 9 |
 | [`mechanical/G-6007`](#mechanicalg-6007) | Column web doubler plate for panel-zone shear (AISC 360 J10.6, J10.9) | `open` | available | 1.1.0 | 9 |
@@ -2097,17 +2097,17 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/G-8306`](#mechanicalg-8306) | Detailing against brittle fracture at low temperature (GB 50017) | `open` | available | 1.0.0 | 9 |
 | [`mechanical/G-8401`](#mechanicalg-8401) | Fire temperature-time curves (ISO 834 standard, external, hydrocarbon, parametric) and net heat flux (EN 1991-1-2) | `open` | available | 1.0.0 | 10 |
 | [`mechanical/G-8402`](#mechanicalg-8402) | Section factor A_m/V, A_p/V and shadow factor k_sh of steel members in fire (EN 1993-1-2 tables 4.2, 4.3) | `open` | available | 1.0.0 | 8 |
-| [`mechanical/G-8403`](#mechanicalg-8403) | Unprotected steel member temperature in fire, step method (EN 1993-1-2 4.2.5.1) | `open` | available | 1.0.0 | 8 |
-| [`mechanical/G-8404`](#mechanicalg-8404) | Fire-protected (insulated) steel member temperature, step method (EN 1993-1-2 4.2.5.2) | `open` | available | 1.0.0 | 7 |
+| [`mechanical/G-8403`](#mechanicalg-8403) | Unprotected steel member temperature in fire, step method (EN 1993-1-2 4.2.5.1) | `open` | available | 1.0.1 | 9 |
+| [`mechanical/G-8404`](#mechanicalg-8404) | Fire-protected (insulated) steel member temperature, step method (EN 1993-1-2 4.2.5.2) | `open` | available | 1.0.1 | 8 |
 | [`mechanical/G-8405`](#mechanicalg-8405) | Steel properties at elevated temperature: k_y, k_p, k_E (AISC 360 table A-4.2.1, EN 1993-1-2 table 3.1) | `open` | available | 2.0.0 | 10 |
 | [`mechanical/G-8406`](#mechanicalg-8406) | Thermal properties of carbon steel in fire: elongation, specific heat, conductivity (EN 1993-1-2 3.4) | `open` | available | 1.0.0 | 8 |
 | [`mechanical/G-8407`](#mechanicalg-8407) | Critical temperature θ_a,cr of steel members from the degree of utilization μ_0 (EN 1993-1-2 4.2.4) | `open` | available | 1.0.0 | 8 |
 | [`mechanical/G-8408`](#mechanicalg-8408) | Steel member resistance in fire, uniform temperature: tension, buckling, bending, LTB (EN 1993-1-2 4.2.3) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/G-8409`](#mechanicalg-8409) | Steel beam-column in fire, class 1 to 3 sections: buckling and lateral-torsional interaction (EN 1993-1-2) | `cloud` | hosted | — | — |
 | [`mechanical/G-8410`](#mechanicalg-8410) | Fire load level reduction factor η_fi and E_d,fi = η_fi·E_d (EN 1993-1-2 2.4.2) | `open` | available | 1.0.0 | 6 |
-| [`mechanical/G-8411`](#mechanicalg-8411) | Required fire protection thickness for a fire resistance time and critical temperature (EN 1993-1-2 4.2.5.2) | `open` | available | 1.0.0 | 6 |
+| [`mechanical/G-8411`](#mechanicalg-8411) | Required fire protection thickness for a fire resistance time and critical temperature (EN 1993-1-2 4.2.5.2) | `open` | available | 1.0.1 | 7 |
 | [`mechanical/G-8412`](#mechanicalg-8412) | Member strength in fire by the AISC simple method: tension, compression, flexure (AISC 360 appendix 4.2.4d) | `open` | available | 2.0.0 | 8 |
-| [`mechanical/G-8413`](#mechanicalg-8413) | Fire resistance of steel members by the load-bearing capacity method (GB 51249) | `open` | available | 1.1.0 | 27 |
+| [`mechanical/G-8413`](#mechanicalg-8413) | Fire resistance of steel members by the load-bearing capacity method (GB 51249) | `open` | available | 1.1.1 | 28 |
 | [`mechanical/G-8414`](#mechanicalg-8414) | Steel member heating in fire and fire protection thickness (GB 51249) | `open` | available | 1.0.0 | 14 |
 | [`mechanical/G-8415`](#mechanicalg-8415) | Composite beam in fire (EN 1994-1-2) | `cloud` | hosted | — | — |
 | [`mechanical/G-8416`](#mechanicalg-8416) | Equivalent time of standard fire exposure t_e,d (EN 1991-1-2 annex F) | `open` | available | 1.0.0 | 8 |
@@ -21858,7 +21858,7 @@ Related: `mechanical/A-8001`, `mechanical/A-8002`, `mechanical/A-8003`, `mechani
 
 **Temperature of bare aluminium members in fire (EN 1999-1-2)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 How hot an unprotected aluminium member gets in a fire, step by step by Eurocode 9 part 1-2, and the time at which it reaches a critical temperature.
 
@@ -21911,19 +21911,20 @@ When to use: Use this first when a structure has no fire protection. Most bare a
 - EN 1999-1-2:2007, Eurocode 9: Design of aluminium structures, structural fire design (CEN). Status: method_cited. Step-by-step heating. Method cited; text not reproduced. Read from page images of a public online copy on 2026-12-23.
 - EN 1991-1-2:2002, Eurocode 1: Actions on structures exposed to fire (CEN). Status: method_cited. Net heat flux and nominal fire curves, as in mechanical/G-8401. Text not reproduced.
 
-**Verification**: 5 cases (1 boundary, 3 cross_check, 1 reject), in [`validation/mechanical/A-8101.yaml`](validation/mechanical/A-8101.yaml).
+**Verification**: 6 cases (1 boundary, 3 cross_check, 2 reject), in [`validation/mechanical/A-8101.yaml`](validation/mechanical/A-8101.yaml).
 
 Related: `mechanical/A-8103`, `mechanical/A-8102`, `mechanical/A-8001`, `mechanical/G-8403`
 
 **History**
 
+- 2026-12-25 · 1.0.1 · change · A time step that would need more than 100000 steps is refused. ([#9999](https://github.com/CalcBasis/calcbasis/pull/9999))
 - 2026-12-23 · 1.0.0 · added · First release. ([#544](https://github.com/CalcBasis/calcbasis/pull/544))
 
 ## mechanical/A-8102
 
 **Temperature of insulated aluminium members in fire (EN 1999-1-2)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 How hot an aluminium member behind fire protection gets in a fire, step by step by Eurocode 9 part 1-2, and the time at which it reaches a critical temperature.
 
@@ -21977,12 +21978,13 @@ When to use: Use this to choose the thickness of the fire protection. Aluminium 
 - EN 1999-1-2:2007, Eurocode 9: Design of aluminium structures, structural fire design (CEN). Status: method_cited. Insulated members. Method cited; text not reproduced. Read from page images of a public online copy on 2026-12-23.
 - EN 1991-1-2:2002, Eurocode 1: Actions on structures exposed to fire (CEN). Status: method_cited. Nominal fire curves, as in mechanical/G-8401. Text not reproduced.
 
-**Verification**: 4 cases (1 boundary, 2 cross_check, 1 reject), in [`validation/mechanical/A-8102.yaml`](validation/mechanical/A-8102.yaml).
+**Verification**: 5 cases (1 boundary, 2 cross_check, 2 reject), in [`validation/mechanical/A-8102.yaml`](validation/mechanical/A-8102.yaml).
 
 Related: `mechanical/A-8103`, `mechanical/A-8101`, `mechanical/A-8001`, `mechanical/G-8404`
 
 **History**
 
+- 2026-12-25 · 1.0.1 · change · A time step that would need more than 100000 steps is refused. ([#9999](https://github.com/CalcBasis/calcbasis/pull/9999))
 - 2026-12-23 · 1.0.0 · added · First release. ([#544](https://github.com/CalcBasis/calcbasis/pull/544))
 
 ## mechanical/A-8103
@@ -22051,7 +22053,7 @@ Related: `mechanical/A-8101`, `mechanical/A-8102`, `mechanical/G-8402`
 
 **Aluminium members behind a ceiling or heat screen in fire (EN 1999-1-2)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Temperature of an aluminium member in the void behind a heat screen, step by step from the measured temperature in the void, by Eurocode 9 part 1-2.
 
@@ -22102,12 +22104,13 @@ When to use: Use this for beams and hangers above a ceiling that was tested for 
 
 - EN 1999-1-2:2007, Eurocode 9: Design of aluminium structures, structural fire design (CEN). Status: method_cited. Members in a void behind heat screens. Method cited; text not reproduced. Read from page images of a public online copy on 2026-12-23.
 
-**Verification**: 6 cases (1 boundary, 3 hand_calculation, 2 reject), in [`validation/mechanical/A-8104.yaml`](validation/mechanical/A-8104.yaml).
+**Verification**: 7 cases (1 boundary, 3 hand_calculation, 3 reject), in [`validation/mechanical/A-8104.yaml`](validation/mechanical/A-8104.yaml).
 
 Related: `mechanical/A-8101`, `mechanical/A-8102`, `mechanical/A-8103`
 
 **History**
 
+- 2026-12-25 · 1.0.1 · change · A time step that would need more than 100000 steps is refused. ([#9999](https://github.com/CalcBasis/calcbasis/pull/9999))
 - 2026-12-24 · 1.0.0 · added · First release. ([#554](https://github.com/CalcBasis/calcbasis/pull/554))
 
 ## mechanical/A-8105
@@ -35447,7 +35450,7 @@ Related: `mechanical/C-2201`, `mechanical/C-2203`, `mechanical/C-2007`, `mechani
 
 **Ultimate bearing capacity with inclined load, base or ground (Brinch Hansen)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Ultimate and allowable bearing capacity with the factors of Brinch Hansen (1970) for shape, depth, a horizontal force along either side, an inclined base and sloping ground.
 
@@ -35532,12 +35535,13 @@ When to use: Use this when a footing carries a real horizontal force, has a tilt
 
 - UFC 3-220-20, Foundations and Earth Structures (U.S. Department of Defense, 2025). Status: method_cited. Bearing capacity after Brinch Hansen (1970). The vertical load of Figure 5-12 is used as a check. Read from a public full-text copy. <https://www.wbdg.org/dod/ufc/ufc-3-220-20>
 
-**Verification**: 12 cases (3 boundary, 4 hand_calculation, 2 published, 3 reject), in [`validation/mechanical/C-2203.yaml`](validation/mechanical/C-2203.yaml).
+**Verification**: 13 cases (4 boundary, 4 hand_calculation, 2 published, 3 reject), in [`validation/mechanical/C-2203.yaml`](validation/mechanical/C-2203.yaml).
 
 Related: `mechanical/C-2201`, `mechanical/C-2202`, `mechanical/C-2007`, `mechanical/C-2401`
 
 **History**
 
+- 2026-12-25 · 1.0.1 · change · With a vertical load of zero the safety is left out. ([#9999](https://github.com/CalcBasis/calcbasis/pull/9999))
 - 2026-12-23 · 1.0.0 · added · First release. ([#547](https://github.com/CalcBasis/calcbasis/pull/547))
 
 ## mechanical/C-2205
@@ -67972,7 +67976,7 @@ Related: `mechanical/D-3001`, `mechanical/D-3005`, `mechanical/D-3006`
 
 **Primary nucleation rate and critical nucleus size**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Size of the critical nucleus, the energy barrier and the nucleation rate after the classical theory, with the supersaturation at which nucleation becomes noticeable.
 
@@ -68026,12 +68030,13 @@ When to use: Use this to compare supersaturations or to turn a measured interfac
 
 - Classical nucleation theory in review form (arXiv 1611.06456). Status: method_cited. The numbers of an article on batch cooling (doi 10.1039/D5CE00467E) are used as a cross-check. <https://arxiv.org/abs/1611.06456>
 
-**Verification**: 5 cases (1 boundary, 1 cross_check, 1 published, 2 reject), in [`validation/mechanical/D-3101.yaml`](validation/mechanical/D-3101.yaml).
+**Verification**: 6 cases (2 boundary, 1 cross_check, 1 published, 2 reject), in [`validation/mechanical/D-3101.yaml`](validation/mechanical/D-3101.yaml).
 
 Related: `mechanical/D-3006`, `mechanical/D-3104`, `mechanical/D-3107`, `mechanical/D-3201`
 
 **History**
 
+- 2026-12-25 · 1.0.1 · change · Where the supersaturation ratio for the noticeable rate would be above 10^300, metastable_ratio is left out and the warning no_metastable_limit is given. ([#9999](https://github.com/CalcBasis/calcbasis/pull/9999))
 - 2026-12-23 · 1.0.0 · added · First release. ([#542](https://github.com/CalcBasis/calcbasis/pull/542))
 
 ## mechanical/D-3104
@@ -77909,7 +77914,7 @@ Related: `mechanical/F-2002`, `mechanical/F-2201`, `mechanical/F-2202`
 
 **Hydraulic motor size for a load torque and speed**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Displacement V_g = 2π·T/(Δp·η_hm) a hydraulic motor needs for a load torque at the pressure available, with or without a gearbox, and the flow for the wanted speed. With the displacement of a catalogue motor it returns the pressure the load really needs.
 
@@ -77921,7 +77926,7 @@ When to use: Use this for a winch, a conveyor or a mixer: give torque and speed 
 | --- | --- | --- | --- | --- |
 | `load_torque` | N*m | yes | > 0 | Torque the load needs, behind the gearbox when there is one. |
 | `load_speed` | rpm | yes | > 0 | Speed of the load. |
-| `pressure_difference` | bar | yes | ≥ 0; warns unless ≤ 700 | Pressure difference available across the motor, without the back pressure of the return. |
+| `pressure_difference` | bar | yes | > 0; warns unless ≤ 700 | Pressure difference available across the motor, without the back pressure of the return. |
 | `hydromechanical_efficiency` | — | yes | > 0, ≤ 1 | Hydromechanical efficiency of the motor, data sheet. Between 0 and 1, or in percent with the unit %. |
 | `volumetric_efficiency` | — | yes | > 0, ≤ 1 | Volumetric efficiency of the motor, data sheet. Between 0 and 1, or in percent with the unit %. |
 | `gear_ratio` | — | no | > 0; default 1 | Turns of the motor for one turn of the load. |
@@ -77961,12 +77966,13 @@ When to use: Use this for a winch, a conveyor or a mixer: give torque and speed 
 - Worked examples of chapter 7, Hydraulic motors, of A. Esposito, Fluid Power with Applications (FOSSEE, IIT Bombay (Python companion of the textbook)). Status: method_cited. Examples 7.4 and 7.7 (a pump that drives a motor) were read in the companion notebook; the book itself was not read. <https://tbc-python.fossee.in/convert-notebook/Fluid_Power_With_Applications_by_A._Esposito/Chapter_7_Hydraulic_Motors.ipynb>
 - CFI fluid power formulas (data sheet for cylinders, pumps and motors in US units) (Relevant Industrial). Status: method_cited. Used to cross-check the relations in US units: gpm = rpm × in³/231, hp = gpm × psi/(1714 × efficiency), torque = psi × in³/6.28. <https://relevantindustrial.bynder.com/m/77ade8911b4b0081/original/cfi-fluid-power-formulas.pdf>
 
-**Verification**: 4 cases (1 boundary, 1 hand_calculation, 1 published, 1 reject), in [`validation/mechanical/F-2204.yaml`](validation/mechanical/F-2204.yaml).
+**Verification**: 5 cases (1 boundary, 1 hand_calculation, 1 published, 2 reject), in [`validation/mechanical/F-2204.yaml`](validation/mechanical/F-2204.yaml).
 
 Related: `mechanical/F-2202`, `mechanical/F-2201`, `mechanical/F-2301`
 
 **History**
 
+- 2026-12-25 · 1.0.1 · change · A pressure of zero is refused: pressure_difference must be above 0. ([#9999](https://github.com/CalcBasis/calcbasis/pull/9999))
 - 2026-12-22 · 1.0.0 · added · First release. ([#458](https://github.com/CalcBasis/calcbasis/pull/458))
 
 ## mechanical/F-2205
@@ -78477,7 +78483,7 @@ Related: `mechanical/F-2301`, `mechanical/F-2305`, `mechanical/F-7101`, `mechani
 
 **Hydrostatic drive range: base speed, constant torque and constant power**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Torque, speed and power range of a variable pump with a fixed or a variable motor: full torque up to the base speed, constant power above it, with the limit set by the drive motor.
 
@@ -78491,7 +78497,7 @@ When to use: Use this to choose pump, motor and engine of a drive that needs bot
 | `pump_speed` | rpm | yes | > 0 | Speed of the pump. |
 | `motor_displacement` | cm**3/rev | yes | > 0 | Full displacement of the motor. |
 | `smallest_motor_displacement` | cm**3/rev | no | > 0 | Smallest displacement of a variable motor. Left out for a fixed motor. |
-| `maximum_pressure` | bar | yes | ≥ 0; warns unless ≤ 700 | Largest pressure difference between the two lines. |
+| `maximum_pressure` | bar | yes | > 0; warns unless ≤ 700 | Largest pressure difference between the two lines. |
 | `drive_power` | kW | no | > 0 | Power the engine or electric motor can give to the pump, after the friction of the pump. |
 | `motor_speed` | rpm | no | > 0 | Motor speed at which you want the torque. |
 | `volumetric_efficiency` | — | no | > 0, ≤ 1; default 1 | Volumetric efficiency of pump and motor together. Between 0 and 1, or in percent with the unit %. |
@@ -78535,12 +78541,13 @@ When to use: Use this to choose pump, motor and engine of a drive that needs bot
 
 - CalcBasis derivation from flow and power balance of pump and motor. Status: own_derivation. Up to the base speed the pressure limits the torque, above it the flow of the pump limits the power.
 
-**Verification**: 5 cases (1 boundary, 2 hand_calculation, 2 reject), in [`validation/mechanical/F-2305.yaml`](validation/mechanical/F-2305.yaml).
+**Verification**: 6 cases (1 boundary, 2 hand_calculation, 3 reject), in [`validation/mechanical/F-2305.yaml`](validation/mechanical/F-2305.yaml).
 
 Related: `mechanical/F-2301`, `mechanical/F-2210`, `mechanical/F-2202`, `mechanical/F-2208`
 
 **History**
 
+- 2026-12-25 · 1.0.1 · change · A pressure of zero is refused: maximum_pressure must be above 0. ([#9999](https://github.com/CalcBasis/calcbasis/pull/9999))
 - 2026-12-22 · 1.0.0 · added · First release. ([#469](https://github.com/CalcBasis/calcbasis/pull/469))
 
 ## mechanical/F-2307
@@ -84750,7 +84757,7 @@ Related: `mechanical/F-6101`, `mechanical/F-6102`, `mechanical/F-6005`
 
 **Accumulator precharge pressure by task and allowable pressure ratio**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Nitrogen precharge of a hydraulic accumulator for storing energy, for taking up shocks or for damping pump pulsation, and whether the highest pressure stays within the ratio that a bladder or a diaphragm stands.
 
@@ -84761,11 +84768,11 @@ When to use: Use this as the first step when you choose an accumulator. The prec
 | Name | Unit | Required | Limits | Description |
 | --- | --- | --- | --- | --- |
 | `task` | — | yes | one of: `energy_storage`, `shock_absorption`, `pulsation_damping` | energy_storage: gives out oil. shock_absorption: takes up pressure peaks. pulsation_damping: smooths the flow of a pump. |
-| `working_pressure` | bar | yes | ≥ 0; warns unless ≤ 700 | Lowest working gauge pressure for energy storage; mean working gauge pressure for the other tasks. |
+| `working_pressure` | bar | yes | > 0; warns unless ≤ 700 | Lowest working gauge pressure for energy storage; mean working gauge pressure for the other tasks. |
 | `maximum_pressure` | bar | yes | ≥ 0; warns unless ≤ 700 | Highest gauge pressure that can occur. |
 | `accumulator_type` | — | no | one of: `bladder`, `diaphragm`, `piston` | Kind of the accumulator, for its largest pressure ratio. |
 | `allowed_ratio` | — | no | > 1 | Largest ratio of highest pressure to precharge from the data sheet, if you know it. |
-| `chosen_precharge` | bar | no | ≥ 0; warns unless ≤ 700 | Precharge you have, to check it. |
+| `chosen_precharge` | bar | no | > 0; warns unless ≤ 700 | Precharge you have, to check it. |
 
 **Outputs**
 
@@ -84799,12 +84806,13 @@ When to use: Use this as the first step when you choose an accumulator. The prec
 
 - Accumulator application guide (HYDAC). Status: method_cited. Read for the precharge rules (energy storage 0.9 × lowest working pressure, shock absorption 0.6 to 0.9 and pulsation dampening 0.6 to 0.8 × mean working pressure) and the pressure ratios 4:1 for bladder and 8:1, up to 10:1, for diaphragm accumulators. <https://betterfit-us.hydac.com/wp-content/uploads/Accumulator-Application-Guide.pdf>
 
-**Verification**: 6 cases (2 boundary, 1 hand_calculation, 2 published, 1 reject), in [`validation/mechanical/F-6004.yaml`](validation/mechanical/F-6004.yaml).
+**Verification**: 8 cases (2 boundary, 1 hand_calculation, 2 published, 3 reject), in [`validation/mechanical/F-6004.yaml`](validation/mechanical/F-6004.yaml).
 
 Related: `mechanical/F-6005`, `mechanical/F-6101`, `mechanical/F-6102`
 
 **History**
 
+- 2026-12-25 · 1.0.1 · change · A working pressure or a chosen precharge of zero is refused: both must be above 0. ([#9999](https://github.com/CalcBasis/calcbasis/pull/9999))
 - 2026-12-22 · 1.0.0 · added · First release. ([#469](https://github.com/CalcBasis/calcbasis/pull/469))
 
 ## mechanical/F-6005
@@ -86086,7 +86094,7 @@ Related: `mechanical/F-7005`, `mechanical/F-7007`, `mechanical/F-2007`, `mechani
 
 **Heat generated in a hydraulic system**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Average heat of a hydraulic system: losses of the pump, oil that runs over the relief valve, pressure losses in valves and lines, and losses of the actuators. It is the heat that the tank and the cooler have to take away, and it gives the efficiency of the whole system.
 
@@ -86096,7 +86104,7 @@ When to use: Use this for the heat load of a power pack before choosing a cooler
 
 | Name | Unit | Required | Limits | Description |
 | --- | --- | --- | --- | --- |
-| `pressure` | bar | yes | ≥ 0; warns unless ≤ 700 | Average pressure at the pump outlet. |
+| `pressure` | bar | yes | > 0; warns unless ≤ 700 | Average pressure at the pump outlet. |
 | `flow` | L/min | yes | > 0 | Average flow of the pump. |
 | `pump_efficiency` | — | yes | > 0, ≤ 1 | Overall efficiency of the pump. Between 0 and 1, or in percent with the unit %. |
 | `relief_share` | — | no | ≥ 0, ≤ 1; default 0 | Share of the oil, or of the time, in which the flow goes over the relief valve. Between 0 and 1, or in percent with the unit %. |
@@ -86139,12 +86147,13 @@ When to use: Use this for the heat load of a power pack before choosing a cooler
 - Worked examples of chapter 11, Ancillary hydraulic devices, of A. Esposito, Fluid Power with Applications (FOSSEE, IIT Bombay (Python companion of the textbook)). Status: method_cited. Examples 11.4 and 11.5 (rating of a heat exchanger) were read in the companion notebook; the book itself was not read. <https://tbc-python.fossee.in/convert-notebook/Fluid_Power_With_Applications_by_A._Esposito/Chapter_11_Ancillary_Hydraulic_Devices.ipynb>
 - CalcBasis derivation from Pascal's law, continuity and conservation of energy. Status: own_derivation. No empirical coefficient is involved.
 
-**Verification**: 5 cases (1 boundary, 1 hand_calculation, 2 published, 1 reject), in [`validation/mechanical/F-7101.yaml`](validation/mechanical/F-7101.yaml).
+**Verification**: 6 cases (1 boundary, 1 hand_calculation, 2 published, 2 reject), in [`validation/mechanical/F-7101.yaml`](validation/mechanical/F-7101.yaml).
 
 Related: `mechanical/F-7105`, `mechanical/F-7103`, `mechanical/F-1003`
 
 **History**
 
+- 2026-12-25 · 1.0.1 · change · A pressure of zero is refused: pressure must be above 0. ([#9999](https://github.com/CalcBasis/calcbasis/pull/9999))
 - 2026-12-22 · 1.0.0 · added · First release. ([#458](https://github.com/CalcBasis/calcbasis/pull/458))
 
 ## mechanical/F-7103
@@ -110789,7 +110798,7 @@ Related: `mechanical/G-6002`, `mechanical/G-5211`, `mechanical/G-5206`, `mechani
 
 **Panel zone shear at rigid beam-to-column joints (GB 50017)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Shear check of the column panel zone of a rigid beam-to-column joint with transverse stiffeners per GB 50017 clause 12.3.3: panel volume for H, box and circular tube columns, shear strength from the normalised slenderness, and the correction for high axial force.
 
@@ -110845,12 +110854,13 @@ When to use: Use this for a rigid beam-to-column joint. The beam moments enter t
 
 - GB 50017-2017, Standard for design of steel structures (钢结构设计标准) (Ministry of Housing and Urban-Rural Development of the PRC). Status: method_cited. Panel zone with transverse stiffeners at the beam flanges: (M_b1 + M_b2)/V_p ≤ f_ps, with the panel volume V_p = h_b1·h_c1·t_w for H columns, 1.8·h_b1·h_c1·t_w for box columns and (π/2)·h_b1·d_c·t_c for circular tubes. f_ps = 4/3·f_v for λ_n,s ≤ 0.6, (7 − 5·λ_n,s)/3·f_v for 0.6 < λ_n,s ≤ 0.8, and [1 − 0.75·(λ_n,s − 0.8)]·f_v for 0.8 < λ_n,s ≤ 1.2. With N/(A·f) above 0.4 and λ_n,s ≤ 0.8, f_ps is multiplied by √(1 − (N/(A·f))²). λ_n,s should not exceed 0.8, or 1.2 for single-storey and low-rise light buildings. The normalised slenderness λ_n,s is an input here, because one of its two expressions is not legible in the public copy consulted. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-19.
 
-**Verification**: 12 cases (3 boundary, 6 hand_calculation, 3 reject), in [`validation/mechanical/G-6004.yaml`](validation/mechanical/G-6004.yaml).
+**Verification**: 13 cases (3 boundary, 6 hand_calculation, 4 reject), in [`validation/mechanical/G-6004.yaml`](validation/mechanical/G-6004.yaml).
 
 Related: `mechanical/G-6005`, `mechanical/G-5105`, `mechanical/G-6506`
 
 **History**
 
+- 2026-12-25 · 1.0.1 · change · An axial force ratio of 1 is refused. ([#9999](https://github.com/CalcBasis/calcbasis/pull/9999))
 - 2026-12-19 · 1.0.0 · added · First release. ([#342](https://github.com/CalcBasis/calcbasis/pull/342))
 
 ## mechanical/G-6005
@@ -140766,7 +140776,7 @@ Related: `mechanical/G-8405`, `mechanical/G-8408`
 
 **Unprotected steel member temperature in fire, step method (EN 1993-1-2 4.2.5.1)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Uniform temperature of an unprotected steel member after a given time on the standard, external or hydrocarbon fire curve, by the step-by-step method of EN 1993-1-2 4.2.5.1 with the section factor A_m/V, the shadow factor k_sh, the temperature-dependent specific heat and the EN 1991-1-2 net heat flux, and the time at which a critical temperature is reached.
 
@@ -140821,17 +140831,18 @@ When to use: Use this to find the temperature of an unprotected steel member aft
 - EN 1993-1-2:2005, Eurocode 3: Design of steel structures, Part 1-2: Structural fire design (CEN). Status: method_cited. Δθ_a,t = k_sh·(A_m/V)/(c_a·ρ_a)·h_net,d·Δt with Δt ≤ 5 s and A_m/V not less than 10 m⁻¹; h_net,d from EN 1991-1-2 with ε_f = 1.0 and ε_m = 0.7 for carbon steel; c_a from 3.4.1.2; ρ_a = 7850 kg/m³; k_sh = 0.9[A_m/V]_b/[A_m/V] for I-sections under nominal fire actions, else [A_m/V]_b/[A_m/V], k_sh = 1 for convex sections and conservative when ignored. Method cited; text not reproduced. Checked against the public copy (PDF pages 39 and 40) on 2026-12-19.
 - EN 1991-1-2:2002, Eurocode 1: Actions on structures, Part 1-2: Actions on structures exposed to fire (CEN). Status: method_cited. Net heat flux (3.1) to (3.3) and the nominal curves (3.4) to (3.6) with their convection coefficients; see mechanical/G-8401. Checked against the public copy on 2026-12-19.
 
-**Verification**: 8 cases (2 boundary, 3 cross_check, 1 hand_calculation, 2 reject), in [`validation/mechanical/G-8403.yaml`](validation/mechanical/G-8403.yaml).
+**Verification**: 9 cases (2 boundary, 3 cross_check, 1 hand_calculation, 3 reject), in [`validation/mechanical/G-8403.yaml`](validation/mechanical/G-8403.yaml).
 
 **History**
 
+- 2026-12-25 · 1.0.1 · change · A time step that would need more than 100000 steps is refused. ([#9999](https://github.com/CalcBasis/calcbasis/pull/9999))
 - 2026-12-19 · 1.0.0 · added · First release. ([#373](https://github.com/CalcBasis/calcbasis/pull/373))
 
 ## mechanical/G-8404
 
 **Fire-protected (insulated) steel member temperature, step method (EN 1993-1-2 4.2.5.2)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Uniform temperature of a steel member insulated by a fire protection material after a given time on the standard, external or hydrocarbon fire curve, by the step-by-step equation (4.27) of EN 1993-1-2 4.2.5.2 with the section factor A_p/V, the thickness, conductivity, specific heat and density of the protection and the temperature-dependent specific heat of steel, and the time at which a critical temperature is reached.
 
@@ -140887,10 +140898,11 @@ When to use: Use this to find the temperature of a steel member insulated by a f
 - EN 1993-1-2:2005, Eurocode 3: Design of steel structures, Part 1-2: Structural fire design (CEN). Status: method_cited. Δθ_a,t = λ_p·(A_p/V)·(θ_g,t − θ_a,t)/(d_p·c_a·ρ_a·(1 + φ/3))·Δt − (e^(φ/10) − 1)·Δθ_g,t, but Δθ_a,t ≥ 0 if Δθ_g,t > 0; φ = c_p·ρ_p/(c_a·ρ_a)·d_p·A_p/V; Δt not more than 30 s; A_p is generally the inner surface area of the protection; c_p is temperature independent; c_a from 3.4.1.2, ρ_a = 7850 kg/m³. Method cited; text not reproduced. Checked against the public copy (PDF page 42) on 2026-12-19.
 - EN 1991-1-2:2002, Eurocode 1: Actions on structures, Part 1-2: Actions on structures exposed to fire (CEN). Status: method_cited. Nominal curves (3.4) to (3.6); see mechanical/G-8401. Checked against the public copy on 2026-12-19.
 
-**Verification**: 7 cases (1 boundary, 3 cross_check, 1 hand_calculation, 2 reject), in [`validation/mechanical/G-8404.yaml`](validation/mechanical/G-8404.yaml).
+**Verification**: 8 cases (1 boundary, 3 cross_check, 1 hand_calculation, 3 reject), in [`validation/mechanical/G-8404.yaml`](validation/mechanical/G-8404.yaml).
 
 **History**
 
+- 2026-12-25 · 1.0.1 · change · A time step that would need more than 100000 steps is refused. ([#9999](https://github.com/CalcBasis/calcbasis/pull/9999))
 - 2026-12-19 · 1.0.0 · added · First release. ([#374](https://github.com/CalcBasis/calcbasis/pull/374))
 
 ## mechanical/G-8405
@@ -141237,7 +141249,7 @@ Related: `mechanical/G-8407`, `mechanical/G-8405`
 
 **Required fire protection thickness for a fire resistance time and critical temperature (EN 1993-1-2 4.2.5.2)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Thickness of a fire protection material that keeps an insulated steel member at or below its critical temperature for the required fire resistance time on the standard, external or hydrocarbon curve, found by bisection on the step-by-step equation (4.27) of EN 1993-1-2 4.2.5.2.
 
@@ -141286,10 +141298,11 @@ When to use: Use this to find the thickness of a fire protection material needed
 - EN 1993-1-2:2005, Eurocode 3: Design of steel structures, Part 1-2: Structural fire design (CEN). Status: method_cited. The steel temperature for each trial thickness is found with (4.27) as in mechanical/G-8404 (Δt ≤ 30 s). Checked against the public copy (PDF page 42) on 2026-12-19.
 - Inverse use of EN 1993-1-2 (4.27) by bisection (procedure of this calculation). Status: own_derivation. The thickness d_p is found by bisection between 0.1 mm and 200 mm so that the steel temperature at the required fire resistance time equals the critical temperature, within 0.01 mm. This search is a procedure of this calculation, not a rule of the standard.
 
-**Verification**: 6 cases (1 boundary, 3 cross_check, 2 reject), in [`validation/mechanical/G-8411.yaml`](validation/mechanical/G-8411.yaml).
+**Verification**: 7 cases (1 boundary, 3 cross_check, 3 reject), in [`validation/mechanical/G-8411.yaml`](validation/mechanical/G-8411.yaml).
 
 **History**
 
+- 2026-12-25 · 1.0.1 · change · A time step that would need more than 100000 steps is refused. ([#9999](https://github.com/CalcBasis/calcbasis/pull/9999))
 - 2026-12-19 · 1.0.0 · added · First release. ([#374](https://github.com/CalcBasis/calcbasis/pull/374))
 
 ## mechanical/G-8412
@@ -141386,7 +141399,7 @@ Related: `mechanical/G-8405`, `mechanical/G-2101`, `mechanical/G-3001`
 
 **Fire resistance of steel members by the load-bearing capacity method (GB 51249)**
 
-Tier `open` · version 1.1.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.1 · verified by test cases, open to community checking
 
 Checks a steel member at a given steel temperature by GB 51249-2017 7.1: the strength f_T = η_sT·f and modulus E_sT = χ_sT·E_s of structural or fire-resistant steel (5.1.2 to 5.1.5), then the axial strength and stability, bending strength and stability, combined strength, beam-column stability about both axes, frame beams restrained by the slab, and frame columns. The stability parameters α_c and α_b of tables 7.1.2 and 7.1.4 and the ambient stability factors φ and φ_b are entered by the user. The critical temperature method of 7.2 gives the load ratios R and R', the strength critical temperature from R by inverting η_sT, and compares the steel temperature with the lowest critical temperature; stability critical temperatures from tables 7.2.2, 7.2.3 and 7.2.5 are entered.
 
@@ -141499,12 +141512,13 @@ When to use: Use this to check a steel member in fire to GB 51249-2017 by the lo
 
 - GB 51249-2017, Code for fire safety of steel structures in buildings (建筑钢结构防火技术规范) (Ministry of Housing and Urban-Rural Development of the PRC). Status: method_cited. Structural steel: f_T = η_sT·f; η_sT = 1.0 (20 °C ≤ T_s ≤ 300 °C), 1.24×10⁻⁸T_s³ − 2.096×10⁻⁵T_s² + 9.228×10⁻³T_s − 0.2168 (300 °C < T_s < 800 °C), 0.5 − T_s/2000 (800 °C ≤ T_s ≤ 1000 °C); E_sT = χ_sT·E_s, χ_sT = (7T_s − 4780)/(6T_s − 4760) (20 °C ≤ T_s < 600 °C), (1000 − T_s)/(6T_s − 2800) (600 °C ≤ T_s ≤ 1000 °C). Fire-resistant steel: η_sT = 6(T_s − 768)/(5(T_s − 918)) (20 °C ≤ T_s < 700 °C), (1000 − T_s)/(8(T_s − 600)) (700 °C ≤ T_s ≤ 1000 °C); χ_sT = 1 − (T_s − 20)/2520 (20 °C ≤ T_s < 650 °C), 0.75 − 7(T_s − 650)/2500 (650 °C ≤ T_s < 900 °C), 0.5 − 0.0005T_s (900 °C ≤ T_s ≤ 1000 °C). Members in fire: N/A_n ≤ f_T (7.1.1); N/(φ_T·A) ≤ f_T, φ_T = α_c·φ (7.1.2), α_c from table 7.1.2 by λ√(f_y/235) and temperature; M/(φ_bT·W) ≤ f_T, φ_bT = α_b·φ_b (α_b·φ_b ≤ 0.6) or 1.07 − 0.282/(α_b·φ_b) ≤ 1.0 (7.1.4), α_b from table 7.1.4; N/A_n ± M_x/(γ_x·W_nx) ± M_y/(γ_y·W_ny) ≤ f_T (7.1.5); N/(φ_xT·A) + β_mx·M_x/(γ_x·W_x(1 − 0.8N/N'_ExT)) + η·β_ty·M_y/(φ_byT·W_y) ≤ f_T and the mirror expression about y (7.1.6-1, -3), N'_ExT = π²E_sT·A/(1.1λ_x²) (7.1.6-2, -4), η = 0.7 for closed sections and 1.0 otherwise; frame beams restrained by the slab M ≤ f_T·W_p (7.1.7); frame columns N/(φ_T·A) ≤ 0.7f_T (7.1.8). Critical temperature method (7.2): T_m ≤ T_d, with the load ratios R = N/(A_n·f) (7.2.1, 7.2.2-1), R' = N/(φ·A·f) (7.2.2-2), R = M/(γ·W_n·f) (7.2.3-1), R' = M/(φ_b·W·f) (7.2.3-2), R = [N/A_n ± M_x/(γ_x·W_nx) ± M_y/(γ_y·W_ny)]/f (7.2.4, 7.2.5-1), R'_x = [N/(φ_x·A) + β_mx·M_x/(γ_x·W_x(1 − 0.8N/N'_Ex)) + η·β_ty·M_y/(φ_by·W_y)]/f (7.2.5-2), N'_Ex = π²E_s·A/(1.1λ_x²) (7.2.5-3) and the mirror R'_y (7.2.5-4, -5), R = M/(W_p·f) (7.2.6), R' = N/(0.7φ·A·f) (7.2.7); T_d is read from tables 7.2.1, 7.2.2, 7.2.3 and 7.2.5 and is the lowest of the values that apply. Method cited; text not reproduced. Formula images checked against a public online copy of GB 51249-2017 on 2026-12-21.
 
-**Verification**: 27 cases (4 boundary, 14 hand_calculation, 5 published, 4 reject), in [`validation/mechanical/G-8413.yaml`](validation/mechanical/G-8413.yaml).
+**Verification**: 28 cases (4 boundary, 14 hand_calculation, 5 published, 5 reject), in [`validation/mechanical/G-8413.yaml`](validation/mechanical/G-8413.yaml).
 
 Related: `mechanical/G-8414`, `mechanical/G-8405`, `mechanical/G-8408`, `mechanical/G-8412`, `mechanical/G-2302`
 
 **History**
 
+- 2026-12-25 · 1.1.1 · change · A steel temperature of 1000 °C is refused in the load-bearing method. ([#9999](https://github.com/CalcBasis/calcbasis/pull/9999))
 - 2026-12-21 · 1.1.0 · change · Adds the critical temperature method of GB 51249 7.2: the load ratios R and R' of 7.2.1 to 7.2.7, the strength critical temperature from R and the check of the steel temperature against the lowest critical temperature. ([#435](https://github.com/CalcBasis/calcbasis/pull/435))
 - 2026-12-21 · 1.0.0 · added · First release. ([#433](https://github.com/CalcBasis/calcbasis/pull/433))
 

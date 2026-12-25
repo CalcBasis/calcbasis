@@ -56,6 +56,12 @@ def _formula(v, ctx):
                 "The standard gives the axial force correction only for λ_n,s up to 0.8.",
                 hint="Reduce λ_n,s to 0.8 or less by thickening the panel zone.",
             )
+        if n >= 1.0:
+            raise CalcError(
+                "out_of_scope",
+                "With an axial force ratio of 1 the correction √(1 − n²) leaves the panel zone no shear strength.",
+                hint="The column is fully used by its axial force; use a larger column.",
+            )
         correction = math.sqrt(1.0 - n**2)
     volume = VOLUME[v["column_type"]] * v["beam_depth"] * v["panel_width"] * v["thickness"]
     stress = abs(v["moment_1"] + v["moment_2"]) * 1e6 / volume
@@ -83,7 +89,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Panel zone shear at rigid beam-to-column joints (GB 50017)",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Shear check of the column panel zone of a rigid beam-to-column joint with transverse stiffeners "
             "per GB 50017 clause 12.3.3: panel volume for H, box and circular tube columns, shear strength "

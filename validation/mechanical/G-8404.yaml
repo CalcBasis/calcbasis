@@ -211,3 +211,17 @@ cases:
     protection_thickness: 0 mm
     duration: 60 min
   expect_error: out_of_scope
+- id: G-8404-R3
+  title: 'Reject: time step too small for the duration'
+  kind: reject
+  source: More than 100000 steps. A step this small used to keep the calculation running for minutes without changing the result.
+  inputs:
+    curve: standard
+    section_factor: 150 1/m
+    protection_conductivity: 0.12 W/(m*K)
+    protection_specific_heat: 1200 J/(kg*K)
+    protection_density: 300 kg/m**3
+    protection_thickness: 20 mm
+    duration: 1 min
+    time_step: 0.0000001 s
+  expect_error: invalid_value

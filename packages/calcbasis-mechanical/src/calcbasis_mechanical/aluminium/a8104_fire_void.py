@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from calcbasis import Calculation, Output, Param, register
 
-from ..steel.g8401_en_fire_temperature_curves import heat_flux
+from ..steel.g8401_en_fire_temperature_curves import check_steps, heat_flux
 from ._en1999 import bad, load, outside, positive
 from ._en1999_fire import CRITICAL, DENSITY, EN_FIRE_NOTE, LAST, START, en1999_fire, interpolate, specific_heat
 
@@ -23,6 +23,7 @@ def _formula(v, ctx):
     factor = max(10.0, v["section_factor"])
     metal, now, critical = v["initial_temperature"], 0.0, v["critical_temperature"]
     reached, peak, peak_time = (0.0 if metal >= critical else None), metal, 0.0
+    check_steps(times[-1], v["time_step"])
     while now < times[-1] - 1.0e-9:
         step = min(v["time_step"], times[-1] - now)
         flux = sum(heat_flux(v["convection"], gas(now), metal, v["emissivity"], 1.0))
@@ -55,7 +56,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Aluminium members behind a ceiling or heat screen in fire (EN 1999-1-2)",
-        version="1.0.0",
+        version="1.0.1",
         summary=(
             "Temperature of an aluminium member in the void behind a heat screen, step by step from the "
             "measured temperature in the void, by Eurocode 9 part 1-2."

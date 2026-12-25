@@ -113,3 +113,17 @@ cases:
       value: 60.0
       unit: min
   expect_error: out_of_scope
+- id: A-8101-R2
+  title: 'Reject: time step too small for the duration'
+  kind: reject
+  source: More than 100000 steps. A step this small used to keep the calculation running for minutes without changing the result.
+  inputs:
+    curve: standard
+    section_factor:
+      value: 100.0
+      unit: 1/m
+    duration:
+      value: 8.0
+      unit: min
+    time_step: 0.0001 s
+  expect_error: invalid_value
