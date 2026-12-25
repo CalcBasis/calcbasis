@@ -1,0 +1,272 @@
+calculation: mechanical/G-7781
+cases:
+- id: G-7781-V1
+  title: Short cast iron column with a small moment
+  kind: hand_calculation
+  source: 117·20000 = 2340 kN; 1000/(0.75·2340) = 0.570; 50 − 22.2 = 27.8 MPa.
+  inputs:
+    material: cast_iron
+    knowledge_factor: 0.75
+    area: 200.0 cm^2
+    radius_of_gyration: 80.0 mm
+    effective_length: 4.0 m
+    compression: 1000.0 kN
+    moment: 20.0 kN*m
+    section_modulus: 900.0 cm^3
+  expect:
+    no_warnings: true
+    results:
+      compression_strength:
+        value: 2340.0
+        unit: kN
+        rel_tol: 1.0e-05
+      use:
+        value: 0.569801
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_limit:
+        value: 45.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      least_stress:
+        value: 27.7778
+        unit: MPa
+        rel_tol: 1.0e-05
+      largest_stress:
+        value: 72.2222
+        unit: MPa
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 117.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_stress:
+        value: 544.802
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7781-V2
+  title: Slender cast iron column
+  kind: hand_calculation
+  source: λ = 125, π²·138000/125² = 87.2 MPa.
+  inputs:
+    material: cast_iron
+    knowledge_factor: 0.75
+    area: 200.0 cm^2
+    radius_of_gyration: 40.0 mm
+    effective_length: 5.0 m
+    moment: 0.0 kN*m
+  expect:
+    no_warnings: true
+    results:
+      compression_strength:
+        value: 1743.37
+        unit: kN
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 125.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 87.1683
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_stress:
+        value: 87.1683
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7781-V3
+  title: Wrought iron column
+  kind: hand_calculation
+  source: λ = 77.8, F_e = 277 MPa, 0.658^0.451·125 = 103.5 MPa.
+  inputs:
+    material: wrought_iron
+    knowledge_factor: 0.75
+    area: 60.0 cm^2
+    radius_of_gyration: 45.0 mm
+    effective_length: 3.5 m
+    yield_strength: 125.0 MPa
+    compression: 300.0 kN
+    moment: 0.0 kN*m
+  expect:
+    no_warnings: true
+    results:
+      compression_strength:
+        value: 621.067
+        unit: kN
+        rel_tol: 1.0e-05
+      use:
+        value: 0.644053
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 77.7778
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 103.511
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_stress:
+        value: 277.356
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7781-V4
+  title: Very slender wrought iron
+  kind: hand_calculation
+  source: λ = 225, 0.877·F_e; the column is overloaded.
+  inputs:
+    material: wrought_iron
+    knowledge_factor: 0.75
+    area: 60.0 cm^2
+    radius_of_gyration: 20.0 mm
+    effective_length: 4.5 m
+    yield_strength: 125.0 MPa
+    compression: 300.0 kN
+    moment: 0.0 kN*m
+  expect:
+    warnings:
+    - strength_exceeded
+    results:
+      compression_strength:
+        value: 174.395
+        unit: kN
+        rel_tol: 1.0e-05
+      use:
+        value: 2.29364
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 225.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 29.0659
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_stress:
+        value: 33.1424
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7781-V5
+  title: Cast iron with tension at one edge
+  kind: hand_calculation
+  source: 20 − 33.3 = −13.3 MPa.
+  inputs:
+    material: cast_iron
+    knowledge_factor: 0.75
+    area: 200.0 cm^2
+    radius_of_gyration: 80.0 mm
+    effective_length: 4.0 m
+    compression: 400.0 kN
+    moment: 30.0 kN*m
+    section_modulus: 900.0 cm^3
+  expect:
+    warnings:
+    - tension_not_allowed
+    results:
+      compression_strength:
+        value: 2340.0
+        unit: kN
+        rel_tol: 1.0e-05
+      use:
+        value: 0.22792
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_limit:
+        value: 18.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      least_stress:
+        value: -13.3333
+        unit: MPa
+        rel_tol: 1.0e-05
+      largest_stress:
+        value: 53.3333
+        unit: MPa
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 117.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_stress:
+        value: 544.802
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7781-B1
+  title: Cast iron at the limit of 108
+  kind: boundary
+  source: The constant stress still holds.
+  inputs:
+    material: cast_iron
+    knowledge_factor: 0.75
+    area: 200.0 cm^2
+    radius_of_gyration: 40.0 mm
+    effective_length: 4.32 m
+    moment: 0.0 kN*m
+  expect:
+    no_warnings: true
+    results:
+      compression_strength:
+        value: 2340.0
+        unit: kN
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 108.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 117.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_stress:
+        value: 116.77
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7781-R1
+  title: Wrought iron without a yield stress
+  kind: reject
+  source: Needed for the column curve.
+  inputs:
+    material: wrought_iron
+    knowledge_factor: 0.75
+    area: 60.0 cm^2
+    radius_of_gyration: 45.0 mm
+    effective_length: 3.5 m
+    compression: 300.0 kN
+    moment: 0.0 kN*m
+  expect_error: missing_input
+- id: G-7781-R2
+  title: Knowledge factor above 0.75
+  kind: reject
+  source: Not allowed for iron.
+  inputs:
+    material: cast_iron
+    knowledge_factor: 1.0
+    area: 200.0 cm^2
+    radius_of_gyration: 80.0 mm
+    effective_length: 4.0 m
+    compression: 1000.0 kN
+    moment: 20.0 kN*m
+    section_modulus: 900.0 cm^3
+  expect_error: out_of_scope
+- id: G-7781-R3
+  title: Moment without compression
+  kind: reject
+  source: The stresses need both.
+  inputs:
+    material: cast_iron
+    knowledge_factor: 0.75
+    area: 200.0 cm^2
+    radius_of_gyration: 80.0 mm
+    effective_length: 4.0 m
+    moment: 20.0 kN*m
+    section_modulus: 900.0 cm^3
+  expect_error: missing_input

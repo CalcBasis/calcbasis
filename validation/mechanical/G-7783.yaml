@@ -1,0 +1,433 @@
+calculation: mechanical/G-7783
+cases:
+- id: G-7783-V1
+  title: Uncracked wall
+  kind: hand_calculation
+  source: GA = 77200·24 + 2000·√35·876 = 12.22 MN/mm per metre basis.
+  inputs:
+    faceplate_steel: carbon_or_duplex
+    wall_thickness: 900.0 mm
+    faceplate_thickness: 12.0 mm
+    yield_strength: 345.0 MPa
+    concrete_strength: 35.0 MPa
+    accident_heat: 'no'
+    concrete_density: 2320.0 kg/m^3
+    membrane_shear: 0.0 kN/m
+    surface_heating: 0.0 K
+  expect:
+    no_warnings: true
+    results:
+      bending_stiffness:
+        value: 1248900.0
+        unit: kN*m^2/m
+        rel_tol: 1.0e-05
+      shear_stiffness:
+        value: 12217.8
+        unit: MN/m
+        rel_tol: 1.0e-05
+      model_thickness:
+        value: 714.914
+        unit: mm
+        rel_tol: 1.0e-05
+      model_modulus:
+        value: 41015.6
+        unit: MPa
+        rel_tol: 1.0e-05
+      model_density:
+        value: 3106.28
+        unit: kg/m^3
+        rel_tol: 1.0e-05
+      cracking_shear:
+        value: 1038.51
+        unit: kN/m
+        rel_tol: 1.0e-05
+      uncracked_shear_stiffness:
+        value: 12217.8
+        unit: MN/m
+        rel_tol: 1.0e-05
+      cracked_shear_stiffness:
+        value: 4867.93
+        unit: MN/m
+        rel_tol: 1.0e-05
+      steel_bending_stiffness:
+        value: 946253.0
+        unit: kN*m^2/m
+        rel_tol: 1.0e-05
+      calibration_factor:
+        value: 0.190055
+        unit: '1'
+        rel_tol: 1.0e-05
+      concrete_modulus:
+        value: 28427.2
+        unit: MPa
+        rel_tol: 1.0e-05
+      strength_ratio:
+        value: 0.0192493
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7783-V2
+  title: Shear between one and two times the cracking shear
+  kind: hand_calculation
+  source: S_cr = 8.5·10⁻⁵·GA_un = 1038.5 kN/m, linear between the two stiffnesses.
+  inputs:
+    faceplate_steel: carbon_or_duplex
+    wall_thickness: 900.0 mm
+    faceplate_thickness: 12.0 mm
+    yield_strength: 345.0 MPa
+    concrete_strength: 35.0 MPa
+    accident_heat: 'no'
+    concrete_density: 2320.0 kg/m^3
+    membrane_shear: 1500.0 kN/m
+    surface_heating: 0.0 K
+    temperature_difference: 50.0 K
+  expect:
+    no_warnings: true
+    results:
+      bending_stiffness:
+        value: 1248900.0
+        unit: kN*m^2/m
+        rel_tol: 1.0e-05
+      shear_stiffness:
+        value: 8951.68
+        unit: MN/m
+        rel_tol: 1.0e-05
+      model_thickness:
+        value: 835.213
+        unit: mm
+        rel_tol: 1.0e-05
+      model_modulus:
+        value: 25722.8
+        unit: MPa
+        rel_tol: 1.0e-05
+      model_density:
+        value: 2658.87
+        unit: kg/m^3
+        rel_tol: 1.0e-05
+      thermal_moment:
+        value: 811.788
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      cracking_shear:
+        value: 1038.51
+        unit: kN/m
+        rel_tol: 1.0e-05
+      uncracked_shear_stiffness:
+        value: 12217.8
+        unit: MN/m
+        rel_tol: 1.0e-05
+      cracked_shear_stiffness:
+        value: 4867.93
+        unit: MN/m
+        rel_tol: 1.0e-05
+      steel_bending_stiffness:
+        value: 946253.0
+        unit: kN*m^2/m
+        rel_tol: 1.0e-05
+      calibration_factor:
+        value: 0.190055
+        unit: '1'
+        rel_tol: 1.0e-05
+      concrete_modulus:
+        value: 28427.2
+        unit: MPa
+        rel_tol: 1.0e-05
+      strength_ratio:
+        value: 0.0192493
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7783-V3
+  title: Accident heat
+  kind: hand_calculation
+  source: EI drops by 40/83, shear stiffness is the cracked one.
+  inputs:
+    faceplate_steel: carbon_or_duplex
+    wall_thickness: 900.0 mm
+    faceplate_thickness: 12.0 mm
+    yield_strength: 345.0 MPa
+    concrete_strength: 35.0 MPa
+    accident_heat: 'yes'
+    concrete_density: 2320.0 kg/m^3
+    membrane_shear: 1000.0 kN/m
+    surface_heating: 40.0 K
+    temperature_difference: 120.0 K
+  expect:
+    no_warnings: true
+    results:
+      bending_stiffness:
+        value: 946253.0
+        unit: kN*m^2/m
+        rel_tol: 1.0e-05
+      shear_stiffness:
+        value: 4867.93
+        unit: MN/m
+        rel_tol: 1.0e-05
+      model_thickness:
+        value: 985.862
+        unit: mm
+        rel_tol: 1.0e-05
+      model_modulus:
+        value: 11850.6
+        unit: MPa
+        rel_tol: 1.0e-05
+      model_density:
+        value: 2252.57
+        unit: kg/m^3
+        rel_tol: 1.0e-05
+      thermal_moment:
+        value: 1476.15
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      cracking_shear:
+        value: 1038.51
+        unit: kN/m
+        rel_tol: 1.0e-05
+      uncracked_shear_stiffness:
+        value: 12217.8
+        unit: MN/m
+        rel_tol: 1.0e-05
+      cracked_shear_stiffness:
+        value: 4867.93
+        unit: MN/m
+        rel_tol: 1.0e-05
+      steel_bending_stiffness:
+        value: 946253.0
+        unit: kN*m^2/m
+        rel_tol: 1.0e-05
+      calibration_factor:
+        value: 0.190055
+        unit: '1'
+        rel_tol: 1.0e-05
+      concrete_modulus:
+        value: 28427.2
+        unit: MPa
+        rel_tol: 1.0e-05
+      strength_ratio:
+        value: 0.0192493
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7783-V4
+  title: Austenitic faceplates, fully cracked
+  kind: hand_calculation
+  source: G_s = 74500 MPa, E_s = 193000 MPa.
+  inputs:
+    faceplate_steel: austenitic
+    wall_thickness: 600.0 mm
+    faceplate_thickness: 20.0 mm
+    yield_strength: 450.0 MPa
+    concrete_strength: 45.0 MPa
+    accident_heat: 'no'
+    poisson_ratio: 0.17
+    concrete_density: 2400.0 kg/m^3
+    membrane_shear: 6000.0 kN/m
+    surface_heating: 0.0 K
+  expect:
+    no_warnings: true
+    results:
+      bending_stiffness:
+        value: 789269.0
+        unit: kN*m^2/m
+        rel_tol: 1.0e-05
+      shear_stiffness:
+        value: 4936.26
+        unit: MN/m
+        rel_tol: 1.0e-05
+      model_thickness:
+        value: 905.516
+        unit: mm
+        rel_tol: 1.0e-05
+      model_modulus:
+        value: 12756.1
+        unit: MPa
+        rel_tol: 1.0e-05
+      model_density:
+        value: 1831.0
+        unit: kg/m^3
+        rel_tol: 1.0e-05
+      cracking_shear:
+        value: 891.921
+        unit: kN/m
+        rel_tol: 1.0e-05
+      uncracked_shear_stiffness:
+        value: 10493.2
+        unit: MN/m
+        rel_tol: 1.0e-05
+      cracked_shear_stiffness:
+        value: 4936.26
+        unit: MN/m
+        rel_tol: 1.0e-05
+      steel_bending_stiffness:
+        value: 649252.0
+        unit: kN*m^2/m
+        rel_tol: 1.0e-05
+      calibration_factor:
+        value: 0.282102
+        unit: '1'
+        rel_tol: 1.0e-05
+      concrete_modulus:
+        value: 33915.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      strength_ratio:
+        value: 0.0577298
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7783-V5
+  title: Large shear
+  kind: hand_calculation
+  source: 2500 is above 2·1038.5 kN/m.
+  inputs:
+    faceplate_steel: carbon_or_duplex
+    wall_thickness: 900.0 mm
+    faceplate_thickness: 12.0 mm
+    yield_strength: 345.0 MPa
+    concrete_strength: 35.0 MPa
+    accident_heat: 'no'
+    concrete_density: 2320.0 kg/m^3
+    membrane_shear: 2500.0 kN/m
+    surface_heating: 0.0 K
+  expect:
+    no_warnings: true
+    results:
+      bending_stiffness:
+        value: 1248900.0
+        unit: kN*m^2/m
+        rel_tol: 1.0e-05
+      shear_stiffness:
+        value: 4867.93
+        unit: MN/m
+        rel_tol: 1.0e-05
+      model_thickness:
+        value: 1132.6
+        unit: mm
+        rel_tol: 1.0e-05
+      model_modulus:
+        value: 10315.2
+        unit: MPa
+        rel_tol: 1.0e-05
+      model_density:
+        value: 1960.72
+        unit: kg/m^3
+        rel_tol: 1.0e-05
+      cracking_shear:
+        value: 1038.51
+        unit: kN/m
+        rel_tol: 1.0e-05
+      uncracked_shear_stiffness:
+        value: 12217.8
+        unit: MN/m
+        rel_tol: 1.0e-05
+      cracked_shear_stiffness:
+        value: 4867.93
+        unit: MN/m
+        rel_tol: 1.0e-05
+      steel_bending_stiffness:
+        value: 946253.0
+        unit: kN*m^2/m
+        rel_tol: 1.0e-05
+      calibration_factor:
+        value: 0.190055
+        unit: '1'
+        rel_tol: 1.0e-05
+      concrete_modulus:
+        value: 28427.2
+        unit: MPa
+        rel_tol: 1.0e-05
+      strength_ratio:
+        value: 0.0192493
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7783-B1
+  title: Heating of 83 K
+  kind: boundary
+  source: 'Only the faceplates are left: EI = E_s·I_s.'
+  inputs:
+    faceplate_steel: carbon_or_duplex
+    wall_thickness: 900.0 mm
+    faceplate_thickness: 12.0 mm
+    yield_strength: 345.0 MPa
+    concrete_strength: 35.0 MPa
+    accident_heat: 'no'
+    concrete_density: 2320.0 kg/m^3
+    membrane_shear: 0.0 kN/m
+    surface_heating: 83.0 K
+  expect:
+    no_warnings: true
+    results:
+      bending_stiffness:
+        value: 946253.0
+        unit: kN*m^2/m
+        rel_tol: 1.0e-05
+      shear_stiffness:
+        value: 4867.93
+        unit: MN/m
+        rel_tol: 1.0e-05
+      model_thickness:
+        value: 985.862
+        unit: mm
+        rel_tol: 1.0e-05
+      model_modulus:
+        value: 11850.6
+        unit: MPa
+        rel_tol: 1.0e-05
+      model_density:
+        value: 2252.57
+        unit: kg/m^3
+        rel_tol: 1.0e-05
+      cracking_shear:
+        value: 1038.51
+        unit: kN/m
+        rel_tol: 1.0e-05
+      uncracked_shear_stiffness:
+        value: 12217.8
+        unit: MN/m
+        rel_tol: 1.0e-05
+      cracked_shear_stiffness:
+        value: 4867.93
+        unit: MN/m
+        rel_tol: 1.0e-05
+      steel_bending_stiffness:
+        value: 946253.0
+        unit: kN*m^2/m
+        rel_tol: 1.0e-05
+      calibration_factor:
+        value: 0.190055
+        unit: '1'
+        rel_tol: 1.0e-05
+      concrete_modulus:
+        value: 28427.2
+        unit: MPa
+        rel_tol: 1.0e-05
+      strength_ratio:
+        value: 0.0192493
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7783-R1
+  title: Too much steel
+  kind: reject
+  source: 2·38/600 is above 0.10.
+  inputs:
+    faceplate_steel: carbon_or_duplex
+    wall_thickness: 600 mm
+    faceplate_thickness: 38 mm
+    yield_strength: 345.0 MPa
+    concrete_strength: 35.0 MPa
+    accident_heat: 'no'
+    concrete_density: 2320.0 kg/m^3
+    membrane_shear: 0.0 kN/m
+    surface_heating: 0.0 K
+  expect_error: out_of_scope
+- id: G-7783-R2
+  title: Weak concrete
+  kind: reject
+  source: Below 28 MPa.
+  inputs:
+    faceplate_steel: carbon_or_duplex
+    wall_thickness: 900.0 mm
+    faceplate_thickness: 12.0 mm
+    yield_strength: 345.0 MPa
+    concrete_strength: 20 MPa
+    accident_heat: 'no'
+    concrete_density: 2320.0 kg/m^3
+    membrane_shear: 0.0 kN/m
+    surface_heating: 0.0 K
+  expect_error: out_of_scope
