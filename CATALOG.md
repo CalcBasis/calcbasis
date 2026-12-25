@@ -225,7 +225,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/A-6107`](#mechanicala-6107) | Long, packed and single lap bolted joints in aluminium (EN 1999-1-1) | `open` | available | 1.0.0 | 5 |
 | [`mechanical/A-6108`](#mechanicala-6108) | Pin connections in aluminium (EN 1999-1-1) | `open` | available | 1.0.0 | 5 |
 | [`mechanical/A-6109`](#mechanicala-6109) | Prying force on bolts of an aluminium end plate or flange (EN 1999-1-1) | `open` | available | 1.0.0 | 5 |
-| [`mechanical/A-6110`](#mechanicala-6110) | T-stubs in tension in aluminium end plate joints (EN 1999-1-1) | `open` | available | 1.0.0 | 5 |
+| [`mechanical/A-6110`](#mechanicala-6110) | T-stubs in tension in aluminium end plate joints (EN 1999-1-1) | `open` | available | 1.0.1 | 6 |
 | [`mechanical/A-6111`](#mechanicala-6111) | Aluminium beam end plate connection by components (EN 1999-1-1 annex B) | `cloud` | hosted | — | — |
 | [`mechanical/A-6201`](#mechanicala-6201) | Aluminium rivets and bolts in shear and bearing (US 1967 edition) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/A-6202`](#mechanicala-6202) | Net section of aluminium plates with staggered holes (US 1967 edition) | `open` | available | 1.0.0 | 5 |
@@ -352,7 +352,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/A-9502`](#mechanicala-9502) | Corner form of aluminium formwork, and props for early striking (JGJ 386) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/A-9503`](#mechanicala-9503) | Deflection limits of aluminium formwork (JGJ 386) | `open` | available | 1.0.0 | 5 |
 | [`mechanical/A-9505`](#mechanicala-9505) | Aluminium modular scaffold: standards and ledger nodes (Layher Allround Aluminium) | `cloud` | hosted | — | — |
-| [`mechanical/A-9506`](#mechanicala-9506) | Conical pin coupling of an aluminium stage truss | `open` | available | 1.0.0 | 8 |
+| [`mechanical/A-9506`](#mechanicala-9506) | Conical pin coupling of an aluminium stage truss | `open` | available | 1.0.1 | 9 |
 | [`mechanical/A-9507`](#mechanicala-9507) | Walers and ties of aluminium wall formwork (JGJ 386) | `open` | available | 1.0.0 | 5 |
 | [`mechanical/A-9508`](#mechanicala-9508) | Aluminium formwork: overall sliding and overturning (JGJ 386) | `open` | available | 1.0.0 | 5 |
 | [`mechanical/A-9601`](#mechanicala-9601) | First size of an aluminium footbridge: strength, deflection, frequency | `open` | available | 1.0.0 | 6 |
@@ -3323,7 +3323,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/M-5401`](#mechanicalm-5401) | Disc spring and disc spring stack | `open` | available | 1.0.0 | 8 |
 | [`mechanical/M-5402`](#mechanicalm-5402) | Standard disc springs: series A, B and C (DIN 2093) | `cloud` | hosted | — | — |
 | [`mechanical/M-5404`](#mechanicalm-5404) | Disc spring stack: friction and hysteresis | `open` | available | 1.0.0 | 7 |
-| [`mechanical/M-5405`](#mechanicalm-5405) | Disc spring with contact faces and reduced thickness | `open` | available | 1.0.0 | 7 |
+| [`mechanical/M-5405`](#mechanicalm-5405) | Disc spring with contact faces and reduced thickness | `open` | available | 1.0.1 | 8 |
 | [`mechanical/M-5406`](#mechanicalm-5406) | Fatigue life of a disc spring | `cloud` | hosted | — | — |
 | [`mechanical/M-5407`](#mechanicalm-5407) | Disc spring stack: guide clearance and initial deflection | `open` | available | 1.0.0 | 13 |
 | [`mechanical/M-5408`](#mechanicalm-5408) | Slotted disc spring and diaphragm spring | `open` | available | 1.0.0 | 7 |
@@ -3425,7 +3425,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/M-7110`](#mechanicalm-7110) | Roller freewheel clutch | `open` | available | 1.0.0 | 4 |
 | [`mechanical/M-7111`](#mechanicalm-7111) | Electromagnetic clutch: pull, torque and response time | `open` | available | 1.0.0 | 7 |
 | [`mechanical/M-7112`](#mechanicalm-7112) | Clutch release force and travel | `open` | available | 1.0.0 | 6 |
-| [`mechanical/M-7113`](#mechanicalm-7113) | Gearbox synchroniser: force, time and blocking | `open` | available | 1.0.0 | 7 |
+| [`mechanical/M-7113`](#mechanicalm-7113) | Gearbox synchroniser: force, time and blocking | `open` | available | 1.0.1 | 8 |
 | [`mechanical/M-7114`](#mechanicalm-7114) | Drag torque of an open wet clutch | `open` | available | 1.0.0 | 7 |
 | [`mechanical/M-7201`](#mechanicalm-7201) | Block brake with short shoe | `open` | available | 1.0.0 | 5 |
 | [`mechanical/M-7202`](#mechanicalm-7202) | Drum brake with long hinged shoes | `open` | available | 1.0.0 | 7 |
@@ -4288,7 +4288,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/R-7504`](#mechanicalr-7504) | Precast frame joint with unbonded tendons and energy bars (JGJ/T 140) | `open` | available | 1.0.0 | 8 |
 | [`mechanical/R-7601`](#mechanicalr-7601) | Prestressed beam in bending and shear (EN 1992-1-1) | `open` | available | 1.0.0 | 9 |
 | [`mechanical/R-7602`](#mechanicalr-7602) | Transfer and anchorage length of pre-tensioned tendons (EN 1992-1-1) | `open` | available | 1.0.0 | 9 |
-| [`mechanical/R-7603`](#mechanicalr-7603) | Prestressed beam in use: stresses and cracks (EN 1992-1-1) | `open` | available | 1.0.0 | 10 |
+| [`mechanical/R-7603`](#mechanicalr-7603) | Prestressed beam in use: stresses and cracks (EN 1992-1-1) | `open` | available | 1.0.1 | 11 |
 | [`mechanical/R-7604`](#mechanicalr-7604) | Prestressed beam in bending and shear (IS 1343) | `open` | available | 1.0.0 | 9 |
 | [`mechanical/R-7605`](#mechanicalr-7605) | Prestressed beam: stresses in use and at transfer (IS 1343) | `open` | available | 1.0.0 | 8 |
 | [`mechanical/R-7606`](#mechanicalr-7606) | Prestressed beam: stresses, bending and shear (ACI 318-95) | `open` | available | 1.0.0 | 12 |
@@ -18149,7 +18149,7 @@ Related: `mechanical/A-6110`, `mechanical/A-6101`, `mechanical/A-6402`
 
 **T-stubs in tension in aluminium end plate joints (EN 1999-1-1)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Tension resistance of an equivalent T-stub in an aluminium end plate or flange joint by annex B of Eurocode 9: bending of the plate, bolt failure with prying, and bolt failure alone.
 
@@ -18225,12 +18225,13 @@ When to use: Use this for bolted end plates in tension. A thin plate bends and i
 
 - EN 1999-1-1:2007+A1:2009, Eurocode 9: Design of aluminium structures, general structural rules (CEN). Status: method_cited. Equivalent T-stub in tension. Method cited; text not reproduced. Read from page images of a public online copy on 2026-12-23.
 
-**Verification**: 5 cases (1 boundary, 3 hand_calculation, 1 reject), in [`validation/mechanical/A-6110.yaml`](validation/mechanical/A-6110.yaml).
+**Verification**: 6 cases (2 boundary, 3 hand_calculation, 1 reject), in [`validation/mechanical/A-6110.yaml`](validation/mechanical/A-6110.yaml).
 
 Related: `mechanical/A-6101`, `mechanical/A-6105`, `mechanical/A-6401`
 
 **History**
 
+- 2026-12-25 · 1.0.1 · change · The prying force is no longer reported below zero. ([#616](https://github.com/CalcBasis/calcbasis/pull/616))
 - 2026-12-23 · 1.0.0 · added · First release. ([#544](https://github.com/CalcBasis/calcbasis/pull/544))
 
 ## mechanical/A-6111
@@ -25796,7 +25797,7 @@ Related: `mechanical/A-9508`, `mechanical/A-9506`, `mechanical/A-2101`
 
 **Conical pin coupling of an aluminium stage truss**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Force in the chords of a stage or exhibition truss at a joint between two segments, and the strength of the spigot, the receivers and the pins that join each chord.
 
@@ -25876,12 +25877,13 @@ When to use: Use this for stage and exhibition trusses joined with spigots and p
 - EN 1999-1-1:2007+A1:2009, Eurocode 9: Design of aluminium structures, general structural rules (CEN). Status: method_cited. Net section, shear and bearing of pins. Method cited; text not reproduced. Read from page images of a public online copy on 2026-12-23.
 - Experimental research on pinned connections in aluminium truss girders (B. W. E. M. van Hove, F. Soetens) (HERON 55 (2010), pages 269 to 284). Status: method_cited. How the coupler carries load, and tests. Method cited; text not reproduced. Read online on 2026-12-25. <https://heronjournal.nl/55-34/7.pdf>
 
-**Verification**: 8 cases (1 boundary, 4 hand_calculation, 3 reject), in [`validation/mechanical/A-9506.yaml`](validation/mechanical/A-9506.yaml).
+**Verification**: 9 cases (1 boundary, 4 hand_calculation, 4 reject), in [`validation/mechanical/A-9506.yaml`](validation/mechanical/A-9506.yaml).
 
 Related: `mechanical/A-6108`, `mechanical/A-2002`, `mechanical/A-6106`
 
 **History**
 
+- 2026-12-25 · 1.0.1 · change · A pin hole that leaves no net section in the spigot or the receiver is refused. ([#616](https://github.com/CalcBasis/calcbasis/pull/616))
 - 2026-12-25 · 1.0.0 · added · First release. ([#600](https://github.com/CalcBasis/calcbasis/pull/600))
 
 ## mechanical/A-9507
@@ -211389,7 +211391,7 @@ Related: `mechanical/M-5401`, `mechanical/M-5405`, `mechanical/M-5503`
 
 **Disc spring with contact faces and reduced thickness**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Reduced thickness, force, rate and edge stresses of a thick disc spring with flat contact faces ground on both edges.
 
@@ -211456,12 +211458,13 @@ When to use: Use this for thick disc springs with ground faces at the edges. The
 - Cone ring whose section turns without changing its shape. Status: own_derivation. The section turns about the circle r_c = (r_e − r_i)/ln(r_e/r_i), where the hoop forces are in balance. The hoop strain at the radius r and the height z over the middle is φ·[(r − r_c)·(β − φ/2) + z]/r. Its energy, differentiated by the angle, gives the moment of the forces at the edges.
 - Disc with contact faces and the same force at three quarters of the travel. Status: own_derivation. As soon as the disc turns, it rests on the inside end of each ground face. The lever gets shorter by both faces, so the disc gets stiffer; a smaller thickness at the same free height brings the force at 75 % of the cone height back to that of the plain disc.
 
-**Verification**: 7 cases (1 boundary, 4 hand_calculation, 2 reject), in [`validation/mechanical/M-5405.yaml`](validation/mechanical/M-5405.yaml).
+**Verification**: 8 cases (1 boundary, 4 hand_calculation, 3 reject), in [`validation/mechanical/M-5405.yaml`](validation/mechanical/M-5405.yaml).
 
 Related: `mechanical/M-5401`, `mechanical/M-5404`, `mechanical/M-5009`
 
 **History**
 
+- 2026-12-25 · 1.0.1 · change · Discs for which the rule of equal force gives no reduced thickness are refused. ([#616](https://github.com/CalcBasis/calcbasis/pull/616))
 - 2026-12-22 · 1.0.0 · added · First release. ([#499](https://github.com/CalcBasis/calcbasis/pull/499))
 
 ## mechanical/M-5406
@@ -217421,7 +217424,7 @@ Related: `mechanical/M-7101`, `mechanical/M-7107`, `mechanical/M-5408`
 
 **Gearbox synchroniser: force, time and blocking**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Shift force or time of a cone synchroniser, whether its blocking teeth hold the sleeve back until the speeds are equal, and the friction work per area.
 
@@ -217487,12 +217490,13 @@ When to use: Use this for manual gearboxes and tractor gearboxes. The cone bring
 
 - Friction cone and blocking teeth of a synchroniser. Status: own_derivation. The sleeve pushes the ring on its cone with the axial force F, which gives the cone torque n·μ·F·r/sin α. On the blocking teeth the same force wants to turn the ring aside with F·r_s/tan(θ + arctan μ_s). As long as the cone torque is larger the sleeve cannot pass.
 
-**Verification**: 7 cases (1 boundary, 3 hand_calculation, 3 reject), in [`validation/mechanical/M-7113.yaml`](validation/mechanical/M-7113.yaml).
+**Verification**: 8 cases (1 boundary, 3 hand_calculation, 4 reject), in [`validation/mechanical/M-7113.yaml`](validation/mechanical/M-7113.yaml).
 
 Related: `mechanical/M-7103`, `mechanical/M-7104`, `mechanical/M-7109`
 
 **History**
 
+- 2026-12-25 · 1.0.1 · change · Blocking teeth that lock themselves are refused. ([#616](https://github.com/CalcBasis/calcbasis/pull/616))
 - 2026-12-22 · 1.0.0 · added · First release. ([#499](https://github.com/CalcBasis/calcbasis/pull/499))
 
 ## mechanical/M-7114
@@ -276043,7 +276047,7 @@ Related: `mechanical/R-7008`, `mechanical/R-7601`, `mechanical/R-7110`
 
 **Prestressed beam in use: stresses and cracks (EN 1992-1-1)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.0.1 · verified by test cases, open to community checking
 
 Stresses in concrete, bars and bonded tendons of a prestressed beam under three load combinations, with or without cracks, the crack width and the check that the concrete around the tendons stays pressed.
 
@@ -276130,12 +276134,13 @@ When to use: Use this to check a prestressed beam under everyday loads. First se
 - EN 1992-1-1:2004 with AC:2010, Eurocode 2, Design of concrete structures, General rules and rules for buildings (CEN, 2004). Status: method_cited. Crack width and pressed concrete around tendons. Read from a public full-text copy. <https://www.phd.eng.br/>
 - EN 1992-1-1:2004 with AC:2010, Eurocode 2, Design of concrete structures, General rules and rules for buildings (CEN, 2004). Status: method_cited. Crack width with tendons. Read from a public full-text copy. <https://www.phd.eng.br/>
 
-**Verification**: 10 cases (3 boundary, 4 hand_calculation, 3 reject), in [`validation/mechanical/R-7603.yaml`](validation/mechanical/R-7603.yaml).
+**Verification**: 11 cases (4 boundary, 4 hand_calculation, 3 reject), in [`validation/mechanical/R-7603.yaml`](validation/mechanical/R-7603.yaml).
 
 Related: `mechanical/R-7601`, `mechanical/R-7204`, `mechanical/R-2506`, `mechanical/R-7605`
 
 **History**
 
+- 2026-12-25 · 1.0.1 · change · No crack outputs when the whole section stays pressed under the frequent combination. ([#616](https://github.com/CalcBasis/calcbasis/pull/616))
 - 2026-12-24 · 1.0.0 · added · First release. ([#577](https://github.com/CalcBasis/calcbasis/pull/577))
 
 ## mechanical/R-7604

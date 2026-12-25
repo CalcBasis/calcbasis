@@ -307,3 +307,61 @@ cases:
       value: 15.0
       unit: mm
   expect_error: invalid_value
+- id: A-6110-B2
+  title: 'Mode 2a above the elastic bolt forces: no prying force'
+  kind: boundary
+  source: Mode 2a rules with a resistance above the sum of the elastic bolt forces; the difference was returned as a negative prying force before 1.0.1.
+  inputs:
+    force:
+      value: 50.0
+      unit: kN
+    thickness:
+      value: 22.0
+      unit: mm
+    web_distance:
+      value: 35.0
+      unit: mm
+    edge_distance:
+      value: 40.0
+      unit: mm
+    hole_diameter:
+      value: 18.0
+      unit: mm
+    proof_strength:
+      value: 250.0
+      unit: MPa
+    ultimate_strength:
+      value: 290.0
+      unit: MPa
+    ultimate_strain:
+      value: 8.0
+      unit: percent
+    haz_proof_factor:
+      value: 0.6
+      unit: '1'
+    haz_ultimate_factor:
+      value: 0.64
+      unit: '1'
+    bolt_proof_strength:
+      value: 640.0
+      unit: MPa
+    stress_area:
+      value: 157.0
+      unit: mm**2
+    bolt_tension_resistance:
+      value: 90.0
+      unit: kN
+  expect:
+    results:
+      prying_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      resistance:
+        value: 175.63155671858777
+        unit: kN
+        rel_tol: 1.0e-06
+      failure_mode:
+        value: 2.1
+        unit: '1'
+        rel_tol: 1.0e-06

@@ -866,3 +866,78 @@ cases:
       unit: kN*m
     steady_moment: *id010
   expect_error: out_of_scope
+- id: R-7603-B4
+  title: Section that stays pressed under the frequent combination
+  kind: boundary
+  source: 'The cracked section has its neutral axis below the bottom, so no crack opens: the width is zero and no crack outputs are given. Before 1.0.1 a negative crack_ratio was returned.'
+  inputs:
+    exposure: x0_xc1
+    method: post_tensioned
+    width:
+      value: 350.0
+      unit: mm
+    height:
+      value: 900.0
+      unit: mm
+    tendon_depth:
+      value: 889.0
+      unit: mm
+    tendon_area:
+      value: 1200.0
+      unit: mm**2
+    tendon_stress:
+      value: 1080.0
+      unit: MPa
+    tendon_strength:
+      value: 1860.0
+      unit: MPa
+    tendon_diameter:
+      value: 25.0
+      unit: mm
+    concrete_strength:
+      value: 40.0
+      unit: MPa
+    rare_moment:
+      value: 1150.0
+      unit: kN*m
+    frequent_moment:
+      value: 900.0
+      unit: kN*m
+    steady_moment:
+      value: 700.0
+      unit: kN*m
+    flange_width:
+      value: 1200.0
+      unit: mm
+    flange_thickness:
+      value: 150.0
+      unit: mm
+    steel_area:
+      value: 1571.0
+      unit: mm**2
+    effective_depth:
+      value: 850.0
+      unit: mm
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    cover:
+      value: 40.0
+      unit: mm
+    duct_diameter:
+      value: 60.0
+      unit: mm
+  expect:
+    results:
+      crack_width:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      crack_use:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      section_cracked:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06

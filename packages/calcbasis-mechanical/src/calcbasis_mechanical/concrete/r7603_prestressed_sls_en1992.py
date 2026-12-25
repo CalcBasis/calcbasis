@@ -146,7 +146,7 @@ def _formula(v, ctx):
     if v["exposure"] == "xd_xs":
         return result
     width = 0.0
-    if open_now:
+    if open_now and x < h:
         bond = _BOND[v["tendon_type"]][0 if v["method"] == "pre_tensioned" else 1]
         if bond is None:
             raise CalcError(
@@ -199,7 +199,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Prestressed beam in use: stresses and cracks (EN 1992-1-1)",
-        version="1.0.0",
+        version="1.0.1",
         summary="Stresses in concrete, bars and bonded tendons of a prestressed beam under three load combinations, with or without cracks, the crack width and the check that the concrete around the tendons stays pressed.",
         keywords=(
             "serviceability",
