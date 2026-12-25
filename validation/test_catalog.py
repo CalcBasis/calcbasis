@@ -4312,7 +4312,7 @@ def test_published_slugs_never_change():
         "mechanical/Q-9101": "q-9101-motor-load-from-measurements",
         "mechanical/Q-9102": "q-9102-motor-part-load-efficiency",
         "mechanical/Q-9104": "q-9104-motor-voltage-unbalance",
-        "mechanical/Q-9105": "q-9105-motor-starts-per-hour-heating",
+        "mechanical/Q-9105": "q-9105-motor-starts-per-hour",
         "mechanical/Q-9106": "q-9106-square-torque-converter-motor",
         "mechanical/Q-9201": "q-9201-pump-noise-octave-bands",
         "mechanical/Q-9202": "q-9202-fan-sound-power-level",

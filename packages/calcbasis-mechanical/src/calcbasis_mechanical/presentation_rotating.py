@@ -2843,7 +2843,7 @@ ROTATING = {
     },
     "mechanical/Q-9105": {
         "group": "expanders-drives-noise",
-        "slug": "q-9105-motor-starts-per-hour-heating",
+        "slug": "q-9105-motor-starts-per-hour",
         "featured_case": "Q-9105-V1",
         "guidance": (
             "The heat in the rotor does not depend on how fast an unloaded start is: it equals the "
