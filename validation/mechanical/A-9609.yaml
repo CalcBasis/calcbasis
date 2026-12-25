@@ -1,0 +1,751 @@
+calculation: mechanical/A-9609
+cases:
+- id: A-9609-V1
+  title: Carbon plate under an I-beam
+  kind: hand_calculation
+  source: Compared with a finite difference solution of the glue layer.
+  inputs:
+    area:
+      value: 3520.0
+      unit: mm**2
+    inertia:
+      value: 24000000.0
+      unit: mm**4
+    bottom_distance:
+      value: 100.0
+      unit: mm
+    top_distance:
+      value: 100.0
+      unit: mm
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    plate_width:
+      value: 80.0
+      unit: mm
+    plate_thickness:
+      value: 1.4
+      unit: mm
+    plate_modulus:
+      value: 165000.0
+      unit: MPa
+    plate_strength:
+      value: 2800.0
+      unit: MPa
+    glue_thickness:
+      value: 1.0
+      unit: mm
+    glue_shear_modulus:
+      value: 4500.0
+      unit: MPa
+    glue_strength:
+      value: 25.0
+      unit: MPa
+    span:
+      value: 3000.0
+      unit: mm
+    plate_end:
+      value: 150.0
+      unit: mm
+    added_load:
+      value: 12.0
+      unit: kN/m
+    plate_expansion:
+      value: 0.0
+      unit: '1'
+  expect:
+    warnings:
+    - temperature_open
+    results:
+      utilization:
+        value: 0.299616925
+        unit: '1'
+        rel_tol: 0.0001
+      beam_utilization:
+        value: 0.299616925
+        unit: '1'
+        rel_tol: 0.0001
+      plate_utilization:
+        value: 0.0744658742
+        unit: '1'
+        rel_tol: 0.0001
+      glue_utilization:
+        value: 0.286872592
+        unit: '1'
+        rel_tol: 0.0001
+      bare_utilization:
+        value: 0.309375
+        unit: '1'
+        rel_tol: 0.0001
+      bottom_stress:
+        value: 47.2577597
+        unit: MPa
+        rel_tol: 0.0001
+      top_stress:
+        value: -54.4758046
+        unit: MPa
+        rel_tol: 0.0001
+      plate_force:
+        value: 12.703759
+        unit: kN
+        rel_tol: 0.0001
+      plate_stress:
+        value: 113.426419
+        unit: MPa
+        rel_tol: 0.0001
+      end_shear_stress:
+        value: 4.78120986
+        unit: MPa
+        rel_tol: 0.0001
+      composite_inertia:
+        value: 26540021.4
+        unit: mm**4
+        rel_tol: 0.0001
+      total_moment:
+        value: 13.5
+        unit: kN*m
+        rel_tol: 0.0001
+      decay_rate:
+        value: 152.177173
+        unit: 1/m
+        rel_tol: 0.0001
+- id: A-9609-V2
+  title: Beam that already carries load, warmed by 30 K
+  kind: hand_calculation
+  source: Heat pulls the plate and loads the glue.
+  inputs:
+    area:
+      value: 3520.0
+      unit: mm**2
+    inertia:
+      value: 24000000.0
+      unit: mm**4
+    bottom_distance:
+      value: 100.0
+      unit: mm
+    top_distance:
+      value: 100.0
+      unit: mm
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    plate_width:
+      value: 80.0
+      unit: mm
+    plate_thickness:
+      value: 1.4
+      unit: mm
+    plate_modulus:
+      value: 165000.0
+      unit: MPa
+    plate_strength:
+      value: 2800.0
+      unit: MPa
+    glue_thickness:
+      value: 1.0
+      unit: mm
+    glue_shear_modulus:
+      value: 4500.0
+      unit: MPa
+    glue_strength:
+      value: 30.0
+      unit: MPa
+    span:
+      value: 3000.0
+      unit: mm
+    plate_end:
+      value: 100.0
+      unit: mm
+    added_load:
+      value: 8.0
+      unit: kN/m
+    plate_expansion:
+      value: 0.0
+      unit: '1'
+    existing_moment:
+      value: 6.0
+      unit: kN*m
+    temperature_rise:
+      value: 30.0
+      unit: delta_degC
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      utilization:
+        value: 1.13057274
+        unit: '1'
+        rel_tol: 0.0001
+      beam_utilization:
+        value: 0.329005428
+        unit: '1'
+        rel_tol: 0.0001
+      plate_utilization:
+        value: 0.11251886
+        unit: '1'
+        rel_tol: 0.0001
+      glue_utilization:
+        value: 1.13057274
+        unit: '1'
+        rel_tol: 0.0001
+      bare_utilization:
+        value: 0.34375
+        unit: '1'
+        rel_tol: 0.0001
+      bottom_stress:
+        value: 48.9126132
+        unit: MPa
+        rel_tol: 0.0001
+      top_stress:
+        value: -59.8191687
+        unit: MPa
+        rel_tol: 0.0001
+      plate_force:
+        value: 19.1955376
+        unit: kN
+        rel_tol: 0.0001
+      plate_stress:
+        value: 171.388728
+        unit: MPa
+        rel_tol: 0.0001
+      end_shear_stress:
+        value: 22.6114548
+        unit: MPa
+        rel_tol: 0.0001
+      composite_inertia:
+        value: 26540021.4
+        unit: mm**4
+        rel_tol: 0.0001
+      total_moment:
+        value: 15.0
+        unit: kN*m
+        rel_tol: 0.0001
+      decay_rate:
+        value: 152.177173
+        unit: 1/m
+        rel_tol: 0.0001
+- id: A-9609-V3
+  title: Steel plate, cooled by 40 K
+  kind: hand_calculation
+  source: α_p = 12, no reduction of the plate strength.
+  inputs:
+    area:
+      value: 2800.0
+      unit: mm**2
+    inertia:
+      value: 12000000.0
+      unit: mm**4
+    bottom_distance:
+      value: 75.0
+      unit: mm
+    top_distance:
+      value: 85.0
+      unit: mm
+    proof_strength:
+      value: 160.0
+      unit: MPa
+    plate_width:
+      value: 60.0
+      unit: mm
+    plate_thickness:
+      value: 3.0
+      unit: mm
+    plate_modulus:
+      value: 210000.0
+      unit: MPa
+    plate_strength:
+      value: 235.0
+      unit: MPa
+    glue_thickness:
+      value: 0.5
+      unit: mm
+    glue_shear_modulus:
+      value: 3000.0
+      unit: MPa
+    glue_strength:
+      value: 25.0
+      unit: MPa
+    span:
+      value: 2500.0
+      unit: mm
+    plate_end:
+      value: 50.0
+      unit: mm
+    added_load:
+      value: 10.0
+      unit: kN/m
+    plate_expansion:
+      value: 12.0
+      unit: '1'
+    temperature_rise:
+      value: -40.0
+      unit: delta_degC
+    plate_reduction:
+      value: 1.0
+      unit: '1'
+    plate_factor:
+      value: 1.0
+      unit: '1'
+    glue_factor:
+      value: 1.2
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.914992525
+        unit: '1'
+        rel_tol: 0.0001
+      beam_utilization:
+        value: 0.371198317
+        unit: '1'
+        rel_tol: 0.0001
+      plate_utilization:
+        value: 0.169018353
+        unit: '1'
+        rel_tol: 0.0001
+      glue_utilization:
+        value: 0.914992525
+        unit: '1'
+        rel_tol: 0.0001
+      bare_utilization:
+        value: 0.380452474
+        unit: '1'
+        rel_tol: 0.0001
+      bottom_stress:
+        value: 42.8340551
+        unit: MPa
+        rel_tol: 0.0001
+      top_stress:
+        value: -53.9924825
+        unit: MPa
+        rel_tol: 0.0001
+      plate_force:
+        value: 7.14947635
+        unit: kN
+        rel_tol: 0.0001
+      plate_stress:
+        value: 39.7193131
+        unit: MPa
+        rel_tol: 0.0001
+      end_shear_stress:
+        value: -19.0623443
+        unit: MPa
+        rel_tol: 0.0001
+      composite_inertia:
+        value: 14684026.3
+        unit: mm**4
+        rel_tol: 0.0001
+      total_moment:
+        value: 7.8125
+        unit: kN*m
+        rel_tol: 0.0001
+      decay_rate:
+        value: 117.90481
+        unit: 1/m
+        rel_tol: 0.0001
+- id: A-9609-V4
+  title: Soft thick glue, short plate
+  kind: hand_calculation
+  source: Slip takes part of the force away.
+  inputs:
+    area:
+      value: 2000.0
+      unit: mm**2
+    inertia:
+      value: 5000000.0
+      unit: mm**4
+    bottom_distance:
+      value: 60.0
+      unit: mm
+    top_distance:
+      value: 60.0
+      unit: mm
+    proof_strength:
+      value: 160.0
+      unit: MPa
+    plate_width:
+      value: 50.0
+      unit: mm
+    plate_thickness:
+      value: 1.2
+      unit: mm
+    plate_modulus:
+      value: 165000.0
+      unit: MPa
+    plate_strength:
+      value: 2500.0
+      unit: MPa
+    glue_thickness:
+      value: 3.0
+      unit: mm
+    glue_shear_modulus:
+      value: 200.0
+      unit: MPa
+    glue_strength:
+      value: 15.0
+      unit: MPa
+    span:
+      value: 1600.0
+      unit: mm
+    plate_end:
+      value: 300.0
+      unit: mm
+    added_load:
+      value: 12.0
+      unit: kN/m
+    plate_expansion:
+      value: 0.0
+      unit: '1'
+  expect:
+    warnings:
+    - temperature_open
+    results:
+      utilization:
+        value: 0.30633571
+        unit: '1'
+        rel_tol: 0.0001
+      beam_utilization:
+        value: 0.30633571
+        unit: '1'
+        rel_tol: 0.0001
+      plate_utilization:
+        value: 0.0708697695
+        unit: '1'
+        rel_tol: 0.0001
+      glue_utilization:
+        value: 0.158300427
+        unit: '1'
+        rel_tol: 0.0001
+      bare_utilization:
+        value: 0.3168
+        unit: '1'
+        rel_tol: 0.0001
+      bottom_stress:
+        value: 38.7749483
+        unit: MPa
+        rel_tol: 0.0001
+      top_stress:
+        value: -44.5579215
+        unit: MPa
+        rel_tol: 0.0001
+      plate_force:
+        value: 5.78297319
+        unit: kN
+        rel_tol: 0.0001
+      plate_stress:
+        value: 96.3828865
+        unit: MPa
+        rel_tol: 0.0001
+      end_shear_stress:
+        value: 1.58300427
+        unit: MPa
+        rel_tol: 0.0001
+      composite_inertia:
+        value: 5534290.91
+        unit: mm**4
+        rel_tol: 0.0001
+      total_moment:
+        value: 3.84
+        unit: kN*m
+        rel_tol: 0.0001
+      decay_rate:
+        value: 19.9758176
+        unit: 1/m
+        rel_tol: 0.0001
+- id: A-9609-V5
+  title: Glue fails first
+  kind: hand_calculation
+  source: The plate ends where the moment is high.
+  inputs:
+    area:
+      value: 2000.0
+      unit: mm**2
+    inertia:
+      value: 5000000.0
+      unit: mm**4
+    bottom_distance:
+      value: 60.0
+      unit: mm
+    top_distance:
+      value: 60.0
+      unit: mm
+    proof_strength:
+      value: 240.0
+      unit: MPa
+    plate_width:
+      value: 50.0
+      unit: mm
+    plate_thickness:
+      value: 2.4
+      unit: mm
+    plate_modulus:
+      value: 165000.0
+      unit: MPa
+    plate_strength:
+      value: 2500.0
+      unit: MPa
+    glue_thickness:
+      value: 0.5
+      unit: mm
+    glue_shear_modulus:
+      value: 4500.0
+      unit: MPa
+    glue_strength:
+      value: 20.0
+      unit: MPa
+    span:
+      value: 2000.0
+      unit: mm
+    plate_end:
+      value: 500.0
+      unit: mm
+    added_load:
+      value: 14.0
+      unit: kN/m
+    plate_expansion:
+      value: 0.0
+      unit: '1'
+  expect:
+    warnings:
+    - temperature_open
+    - limit_exceeded
+    results:
+      utilization:
+        value: 3.58424755
+        unit: '1'
+        rel_tol: 0.0001
+      beam_utilization:
+        value: 0.365159367
+        unit: '1'
+        rel_tol: 0.0001
+      plate_utilization:
+        value: 0.110336566
+        unit: '1'
+        rel_tol: 0.0001
+      glue_utilization:
+        value: 3.58424755
+        unit: '1'
+        rel_tol: 0.0001
+      bare_utilization:
+        value: 0.385
+        unit: '1'
+        rel_tol: 0.0001
+      bottom_stress:
+        value: 61.664207
+        unit: MPa
+        rel_tol: 0.0001
+      top_stress:
+        value: -79.6711346
+        unit: MPa
+        rel_tol: 0.0001
+      plate_force:
+        value: 18.0069276
+        unit: kN
+        rel_tol: 0.0001
+      plate_stress:
+        value: 150.05773
+        unit: MPa
+        rel_tol: 0.0001
+      end_shear_stress:
+        value: 47.7899674
+        unit: MPa
+        rel_tol: 0.0001
+      composite_inertia:
+        value: 5943384.51
+        unit: mm**4
+        rel_tol: 0.0001
+      total_moment:
+        value: 7.0
+        unit: kN*m
+        rel_tol: 0.0001
+      decay_rate:
+        value: 175.602196
+        unit: 1/m
+        rel_tol: 0.0001
+- id: A-9609-B1
+  title: Plate over the whole span
+  kind: boundary
+  source: 'a = 0: only the shear force loads the plate end.'
+  inputs:
+    area:
+      value: 3520.0
+      unit: mm**2
+    inertia:
+      value: 24000000.0
+      unit: mm**4
+    bottom_distance:
+      value: 100.0
+      unit: mm
+    top_distance:
+      value: 100.0
+      unit: mm
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    plate_width:
+      value: 80.0
+      unit: mm
+    plate_thickness:
+      value: 1.4
+      unit: mm
+    plate_modulus:
+      value: 165000.0
+      unit: MPa
+    plate_strength:
+      value: 2800.0
+      unit: MPa
+    glue_thickness:
+      value: 1.0
+      unit: mm
+    glue_shear_modulus:
+      value: 4500.0
+      unit: MPa
+    glue_strength:
+      value: 25.0
+      unit: MPa
+    span:
+      value: 3000.0
+      unit: mm
+    plate_end:
+      value: 0.0
+      unit: mm
+    added_load:
+      value: 12.0
+      unit: kN/m
+    plate_expansion:
+      value: 0.0
+      unit: '1'
+    temperature_rise:
+      value: 10.0
+      unit: delta_degC
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.420725009
+        unit: '1'
+        rel_tol: 0.0001
+      beam_utilization:
+        value: 0.296870529
+        unit: '1'
+        rel_tol: 0.0001
+      plate_utilization:
+        value: 0.0954241889
+        unit: '1'
+        rel_tol: 0.0001
+      glue_utilization:
+        value: 0.420725009
+        unit: '1'
+        rel_tol: 0.0001
+      bare_utilization:
+        value: 0.309375
+        unit: '1'
+        rel_tol: 0.0001
+      bottom_stress:
+        value: 44.7269064
+        unit: MPa
+        rel_tol: 0.0001
+      top_stress:
+        value: -53.9764598
+        unit: MPa
+        rel_tol: 0.0001
+      plate_force:
+        value: 16.2792139
+        unit: kN
+        rel_tol: 0.0001
+      plate_stress:
+        value: 145.350125
+        unit: MPa
+        rel_tol: 0.0001
+      end_shear_stress:
+        value: 7.01208349
+        unit: MPa
+        rel_tol: 0.0001
+      composite_inertia:
+        value: 26540021.4
+        unit: mm**4
+        rel_tol: 0.0001
+      total_moment:
+        value: 13.5
+        unit: kN*m
+        rel_tol: 0.0001
+      decay_rate:
+        value: 152.177173
+        unit: 1/m
+        rel_tol: 0.0001
+- id: A-9609-R1
+  title: Plate end beyond midspan
+  kind: reject
+  source: No plate is left.
+  inputs:
+    area: &id001
+      value: 3520.0
+      unit: mm**2
+    inertia: &id002
+      value: 24000000.0
+      unit: mm**4
+    bottom_distance: &id003
+      value: 100.0
+      unit: mm
+    top_distance: &id004
+      value: 100.0
+      unit: mm
+    proof_strength: &id005
+      value: 200.0
+      unit: MPa
+    plate_width: &id006
+      value: 80.0
+      unit: mm
+    plate_thickness: &id007
+      value: 1.4
+      unit: mm
+    plate_modulus: &id008
+      value: 165000.0
+      unit: MPa
+    plate_strength: &id009
+      value: 2800.0
+      unit: MPa
+    glue_thickness: &id010
+      value: 1.0
+      unit: mm
+    glue_shear_modulus: &id011
+      value: 4500.0
+      unit: MPa
+    glue_strength: &id012
+      value: 25.0
+      unit: MPa
+    span: &id013
+      value: 3000.0
+      unit: mm
+    plate_end: &id014
+      value: 1600.0
+      unit: mm
+    added_load: &id015
+      value: 12.0
+      unit: kN/m
+    plate_expansion:
+      value: 0.0
+      unit: '1'
+  expect_error: invalid_value
+- id: A-9609-R2
+  title: Plate expansion missing
+  kind: reject
+  source: It has no default.
+  inputs:
+    area: *id001
+    inertia: *id002
+    bottom_distance: *id003
+    top_distance: *id004
+    proof_strength: *id005
+    plate_width: *id006
+    plate_thickness: *id007
+    plate_modulus: *id008
+    plate_strength: *id009
+    glue_thickness: *id010
+    glue_shear_modulus: *id011
+    glue_strength: *id012
+    span: *id013
+    plate_end: *id014
+    added_load: *id015
+  expect_error: missing_input

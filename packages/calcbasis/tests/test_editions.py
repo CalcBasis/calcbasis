@@ -54,6 +54,13 @@ def cite(*titles, note=None, year=None):
             "DNV-OS-E401 (October 2008)",
             "DNV-OS-E401 (July 2022)",
         ),
+        (
+            "Aluminum Design Manual 1994, Specification for Aluminum Structures, section 4.8 Fatigue",
+            None,
+            "Aluminum Design Manual 1994",
+            "Aluminum Design Manual, Part I: Specification for Aluminum Structures, 2026",
+        ),
+        ("DGJ 08-56-2012, Technical code for building curtain wall", None, "DGJ 08-56-2012", "DG/TJ 08-56-2019"),
         ("ISO 9083:2001, Calculation of load capacity", None, "ISO 9083:2001", None),
         (
             "ANSI/AISC 360, section E3",

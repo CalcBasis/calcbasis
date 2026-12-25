@@ -345387,6 +345387,1873 @@
           }
         }
       ]
+    },
+    {
+      "id": "mechanical/A-6505",
+      "name": "Welded T, Y, X and K joints of aluminium hollow sections",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Force that a square or round aluminium tube can bring into the face of a square chord tube, from the rules for steel tubes and the softening beside the weld, as compared with tests of aluminium trusses.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "joint",
+          "description": "Joint: k_gap for K and N joints with a gap between two braces; t_y_x for one brace, or two on opposite sides.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "k_gap",
+            "t_y_x"
+          ]
+        },
+        {
+          "name": "brace_shape",
+          "description": "Shape of the braces.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "square",
+            "round"
+          ]
+        },
+        {
+          "name": "chord_width",
+          "description": "Outer width of the square chord.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_0"
+        },
+        {
+          "name": "chord_wall",
+          "description": "Wall thickness of the chord.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{0}"
+        },
+        {
+          "name": "brace_width",
+          "description": "Width or diameter of the checked brace.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_1"
+        },
+        {
+          "name": "second_brace_width",
+          "description": "K joint: width of the other brace.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_2"
+        },
+        {
+          "name": "brace_wall",
+          "description": "K joint: wall of the checked brace.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "second_brace_wall",
+          "description": "K joint: wall of the other brace.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "gap",
+          "description": "K joint: clear distance between the braces on the chord face.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "g",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "g"
+        },
+        {
+          "name": "angle",
+          "description": "Angle between the checked brace and the chord.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "θ",
+          "unit": "degree",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 90.0,
+            "unit": "degree"
+          },
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "chord_proof_strength",
+          "description": "0.2 % proof strength of the chord away from welds.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_0",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{0}"
+        },
+        {
+          "name": "haz_factor",
+          "description": "Factor on the proof strength in the heat-affected zone, for example 0.5 for 6082-T6 (A-1203).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "chord_ratio",
+          "description": "Compressive stress in the chord beside the joint over its proof strength; negative for tension.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": -1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No compression in the chord. Enter the value for a compressed chord.",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "partial_factor",
+          "description": "Partial factor of the resistance.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.1,
+            "reason": "Value of EN 1999-1-1 for yielding. The tests were compared with 1.0.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_M"
+        },
+        {
+          "name": "force",
+          "description": "Design force in the checked brace.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "N"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "resistance",
+          "description": "Design resistance with the softened zone.",
+          "unit": "kN",
+          "symbol": "N_R",
+          "symbol_latex": "N_R"
+        },
+        {
+          "name": "resistance_without_haz",
+          "description": "The same without softening, as for steel.",
+          "unit": "kN",
+          "symbol": "N_0",
+          "symbol_latex": "N_0"
+        },
+        {
+          "name": "utilization",
+          "description": "Force over resistance.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "width_ratio",
+          "description": "Mean brace width over chord width.",
+          "unit": "1",
+          "symbol": "β",
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "chord_factor",
+          "description": "Factor for compression in the chord.",
+          "unit": "1",
+          "symbol": "k_n",
+          "symbol_latex": "k_{n}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "β = (b_1 + b_2)/(2·b_0), or b_1/b_0 for one brace",
+          "latex": "\\beta = \\frac{b_1 + b_2}{2 b_0} \\text{ or } \\frac{b_1}{b_0} \\text{ (one brace)}"
+        },
+        {
+          "text": "k_n = 1.3 − 0.4·n/β ≤ 1 for compression, 1 for tension",
+          "latex": "k_n = 1.3 - \\frac{0.4 n}{\\beta} \\le 1 \\text{ (compression)}, \\quad 1 \\text{ (tension)}"
+        },
+        {
+          "text": "N_0 = 8.9·√(b_0/(2·t_0))·k_n·f_0·t_0²·β/(sin θ·γ_M) (K joint with gap)",
+          "latex": "N_0 = 8.9 \\sqrt{\\frac{b_0}{2 t_0}} \\cdot \\frac{k_n f_0 t_0^2 \\beta}{\\gamma_M \\sin \\theta} \\text{ (K with gap)}"
+        },
+        {
+          "text": "N_0 = k_n·f_0·t_0²/((1 − β)·sin θ·γ_M)·(2·β/sin θ + 4·√(1 − β)) (T, Y and X joint)",
+          "latex": "N_0 = \\frac{k_n f_0 t_0^2}{(1 - \\beta) \\gamma_M \\sin \\theta} \\left( \\frac{2 \\beta}{\\sin \\theta} + 4 \\sqrt{1 - \\beta} \\right) \\text{ (T, Y, X)}"
+        },
+        {
+          "text": "round braces: N_0 times π/4",
+          "latex": "N_0 \\cdot \\frac{\\pi}{4} \\text{ (round braces)}"
+        },
+        {
+          "text": "N_R = ρ·N_0, U = N/N_R",
+          "latex": "N_R = \\rho N_0, \\quad U = \\frac{N}{N_R}"
+        }
+      ],
+      "assumptions": [
+        "The whole chord face at the joint has the strength of the heat-affected zone.",
+        "The braces are welded all round, with welds as strong as their walls.",
+        "In the paper formula 1 lacks the 2 below b_0. Its table and EN 1993-1-8 agree with the form used here."
+      ],
+      "limitations": [
+        "EN 1999-1-1 has no rules for these joints. The method is a proposal from research, not a code.",
+        "Tests covered K joints of 6082-T6 with a chord of 100 × 5 mm and braces of 40 and 50 mm. They reached 1.06 to 1.35 times the resistance with softening. T, Y and X joints were not tested.",
+        "Check the braces next to the weld, the welds and the chord as members too.",
+        "Rectangular chords, overlapping braces and moments in the braces are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Experimental and Theoretical Research on Welded Aluminum K-Joints (Š. Kalač and others), Engineering Proceedings 43(1), 18",
+          "license_status": "method_cited",
+          "publisher": "MDPI",
+          "year": 2023,
+          "section": "5.2, tables 3 and 4",
+          "url": "https://www.mdpi.com/2673-4591/43/1/18",
+          "note": "Factor for the heat-affected zone and tests. Method cited; text not reproduced. Read on 2026-12-25."
+        },
+        {
+          "title": "EN 1993-1-8:2005, Eurocode 3: Design of steel structures, design of joints",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "7.5.2.1, tables 7.8 to 7.10",
+          "note": "Resistance and range of validity of joints with a square chord. Method cited; text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/A-6406",
+        "mechanical/A-6407",
+        "mechanical/A-1203"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 14,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 4,
+          "hand_calculation": 4,
+          "reject": 4
+        }
+      },
+      "keywords": [
+        "aluminium hollow section K joint chord face failure",
+        "aluminum square tube truss joint T Y X resistance",
+        "aluminium lattice girder welded brace HAZ",
+        "铝方管 T 形 K 形 焊接节点 承载力",
+        "铝合金 方管桁架 相贯节点",
+        "铝管 节点 弦杆表面 塑性破坏"
+      ],
+      "group": "aluminium-joints",
+      "slug": "a-6505-hollow-section-joints",
+      "guidance": "Use this for lattice girders of square tubes with welded braces. The face of the chord bends under the brace, so a thicker chord helps most. A brace nearly as wide as the chord helps as well. It is part of the hosted service.",
+      "updated": "2026-12-25T05:28:14+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "09f9d10b4fd7d6b3",
+      "featured_case": "A-6505-V1",
+      "featured_cases": [
+        {
+          "id": "A-6505-V1",
+          "title": "K joint, compressed chord",
+          "kind": "hand_calculation",
+          "source": "β = 0.55, n = 0.9: k_n = 1.3 − 0.655 = 0.645.",
+          "inputs": {
+            "joint": "k_gap",
+            "brace_shape": "square",
+            "chord_width": {
+              "value": 100.0,
+              "unit": "mm"
+            },
+            "chord_wall": {
+              "value": 5.0,
+              "unit": "mm"
+            },
+            "brace_width": {
+              "value": 60.0,
+              "unit": "mm"
+            },
+            "angle": {
+              "value": 50.0,
+              "unit": "degree"
+            },
+            "chord_proof_strength": {
+              "value": 250.0,
+              "unit": "MPa"
+            },
+            "haz_factor": {
+              "value": 0.5,
+              "unit": "1"
+            },
+            "second_brace_width": {
+              "value": 50.0,
+              "unit": "mm"
+            },
+            "brace_wall": {
+              "value": 4.0,
+              "unit": "mm"
+            },
+            "second_brace_wall": {
+              "value": 3.0,
+              "unit": "mm"
+            },
+            "gap": {
+              "value": 30.0,
+              "unit": "mm"
+            },
+            "chord_ratio": {
+              "value": 0.9,
+              "unit": "1"
+            },
+            "force": {
+              "value": 30.0,
+              "unit": "kN"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "width_ratio": {
+                "value": 0.55,
+                "unit": "1",
+                "rel_tol": 2e-06
+              },
+              "chord_factor": {
+                "value": 0.645454546,
+                "unit": "1",
+                "rel_tol": 2e-06
+              },
+              "resistance_without_haz": {
+                "value": 74.105719,
+                "unit": "kN",
+                "rel_tol": 2e-06
+              },
+              "resistance": {
+                "value": 37.0528595,
+                "unit": "kN",
+                "rel_tol": 2e-06
+              },
+              "utilization": {
+                "value": 0.809654111,
+                "unit": "1",
+                "rel_tol": 2e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/A-9408",
+      "name": "Solid aluminium facade panel with ribs: stress and deflection (JGJ 133)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Bending stress and deflection of a solid aluminium sheet panel under wind and earthquake load, with the effect of large deflections, and the check of its ribs, by JGJ 133-2001.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "wind_pressure",
+          "description": "Characteristic wind pressure on the panel, as a positive number.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w_k",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "symbol_latex": "w_{k}"
+        },
+        {
+          "name": "seismic_pressure",
+          "description": "Characteristic earthquake load across the panel per area.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q_Ek",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No earthquake design.",
+            "unit": "kPa"
+          },
+          "symbol_latex": "q_{\\mathrm{Ek}}"
+        },
+        {
+          "name": "short_side",
+          "description": "Short side of the field between folded edges and ribs.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "long_side",
+          "description": "Long side of this field.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "edges",
+          "description": "Which sides of the field lie on ribs inside the panel: all_simple for none, one_long_rib, two_long_ribs, one_short_rib or two_short_ribs. The panel runs on over such a rib, so that side counts as held; the others are free to turn.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "all_simple",
+            "one_long_rib",
+            "two_long_ribs",
+            "one_short_rib",
+            "two_short_ribs"
+          ]
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the sheet without coating.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design strength of the sheet: proof strength over 1.286.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_a",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_a"
+        },
+        {
+          "name": "wind_factor",
+          "description": "Load factor of the wind.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.4,
+            "reason": "Value of JGJ 133-2001.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_w"
+        },
+        {
+          "name": "seismic_factor",
+          "description": "Load factor of the earthquake load, before the share of 0.5.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_E",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.3,
+            "reason": "Value of JGJ 133-2001.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{E}"
+        },
+        {
+          "name": "deflection_ratio",
+          "description": "Short side over the largest deflection that you allow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 100.0,
+            "reason": "The usual 1/100 that the commentary of JGJ 133 names.",
+            "unit": "1"
+          },
+          "symbol_latex": "n_f"
+        },
+        {
+          "name": "rib_modulus",
+          "description": "Rib: section modulus.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_r",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "W_{r}"
+        },
+        {
+          "name": "rib_inertia",
+          "description": "Rib: second moment of area.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_r",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_{r}"
+        },
+        {
+          "name": "rib_strength",
+          "description": "Rib: design strength.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_r",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{r}"
+        },
+        {
+          "name": "rib_young",
+          "description": "Rib: modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E_r",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 70000.0,
+            "reason": "Aluminium; enter 206 000 for steel.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_{r}"
+        },
+        {
+          "name": "rib_deflection_ratio",
+          "description": "Rib: span over the largest deflection that you allow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_r",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 300.0,
+            "reason": "JGJ 133. The Shanghai code allows 180 for aluminium and 250 for steel ribs.",
+            "unit": "1"
+          },
+          "symbol_latex": "n_r"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Largest utilization; at most 1.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "stress",
+          "description": "Largest design stress in the sheet.",
+          "unit": "MPa",
+          "symbol": "σ",
+          "symbol_latex": "\\sigma"
+        },
+        {
+          "name": "stress_utilization",
+          "description": "Stress over design strength.",
+          "unit": "1",
+          "symbol": "U_1",
+          "symbol_latex": "U_1"
+        },
+        {
+          "name": "deflection",
+          "description": "Deflection in the middle of the field under the characteristic wind.",
+          "unit": "mm",
+          "symbol": "d_f",
+          "symbol_latex": "d_{f}"
+        },
+        {
+          "name": "deflection_limit",
+          "description": "Largest deflection allowed.",
+          "unit": "mm",
+          "symbol": "d_lim",
+          "symbol_latex": "d_{\\mathrm{lim}}"
+        },
+        {
+          "name": "deflection_utilization",
+          "description": "Deflection over the limit.",
+          "unit": "1",
+          "symbol": "U_2",
+          "symbol_latex": "U_2"
+        },
+        {
+          "name": "rib_stress",
+          "description": "Bending stress in the rib.",
+          "unit": "MPa",
+          "symbol": "σ_r",
+          "symbol_latex": "\\sigma_{r}"
+        },
+        {
+          "name": "rib_deflection",
+          "description": "Deflection of the rib under the characteristic wind.",
+          "unit": "mm",
+          "symbol": "d_r",
+          "symbol_latex": "d_{r}"
+        },
+        {
+          "name": "rib_utilization",
+          "description": "Utilization of the rib.",
+          "unit": "1",
+          "symbol": "U_3",
+          "symbol_latex": "U_{3}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "design_pressure",
+          "description": "Design pressure.",
+          "unit": "kPa",
+          "symbol": "q",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "moment_factor",
+          "description": "Moment factor of the table.",
+          "unit": "1",
+          "symbol": "m",
+          "symbol_latex": "m"
+        },
+        {
+          "name": "theta",
+          "description": "Parameter for large deflections.",
+          "unit": "1",
+          "symbol": "θ",
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "large_deflection_factor",
+          "description": "Factor for large deflections.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "rib_load",
+          "description": "Even load on the rib that gives the same moment.",
+          "unit": "kN/m",
+          "symbol": "q_r",
+          "symbol_latex": "q_{r}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "q = γ_w·w_k + 0.5·γ_E·q_Ek",
+          "latex": "q = \\gamma_w w_k + 0.5 \\gamma_E q_{Ek}"
+        },
+        {
+          "text": "θ = (w_k + 0.5·q_Ek)·a⁴/(E·t⁴)",
+          "latex": "\\theta = \\frac{(w_k + 0.5 q_{Ek}) a^4}{E t^4}"
+        },
+        {
+          "text": "η from θ: 1.00 at 5, 0.81 at 40, 0.64 at 100, 0.50 at 200, 0.40 at 400",
+          "latex": "\\eta(\\theta): \\ 1.00 \\text{ at } 5,\\ 0.81 \\text{ at } 40,\\ 0.64 \\text{ at } 100,\\ 0.50 \\text{ at } 200,\\ 0.40 \\text{ at } 400"
+        },
+        {
+          "text": "σ = 6·m·q·a²·η/t², m from the table for a/b and the held sides",
+          "latex": "\\sigma = \\frac{6 m q a^2 \\eta}{t^2}, \\quad m \\text{ from the table}"
+        },
+        {
+          "text": "d_f = μ·w_k·a⁴·η_w/D, D = E·t³/(12·(1 − ν²)), η_w with θ from the wind alone",
+          "latex": "d_f = \\frac{\\mu w_k a^4 \\eta_w}{D}, \\quad D = \\frac{E t^3}{12 (1 - \\nu^2)}"
+        },
+        {
+          "text": "d_lim = a/n_f",
+          "latex": "d_{lim} = \\frac{a}{n_f}"
+        },
+        {
+          "text": "q_r = q·a·(1 − (a/b)²/3), L_r = b (rib along the long side); q_r = 2·q·a/3, L_r = a (along the short side)",
+          "latex": "q_r = q a \\left( 1 - \\frac{(a/b)^2}{3} \\right), \\ L_r = b \\text{ (long side)}; \\quad q_r = \\frac{2 q a}{3}, \\ L_r = a \\text{ (short side)}"
+        },
+        {
+          "text": "σ_r = q_r·L_r²/(8·W_r), d_r = 5·(q_r·w_k/q)·L_r⁴/(384·E_r·I_r)",
+          "latex": "\\sigma_r = \\frac{q_r L_r^2}{8 W_r}, \\quad d_r = \\frac{5 (q_r w_k / q) L_r^4}{384 E_r I_r}"
+        },
+        {
+          "text": "U_1 = σ/f_a, U_2 = d_f/d_lim, U_3 = max(σ_r/f_r, d_r·n_r/L_r), U = max(U_1, U_2, U_3)",
+          "latex": "U_1 = \\frac{\\sigma}{f_a}, \\quad U_2 = \\frac{d_f}{d_{lim}}, \\quad U_3 = \\max \\left( \\frac{\\sigma_r}{f_r}, \\frac{d_r n_r}{L_r} \\right), \\quad U = \\max(U_1, U_2, U_3)"
+        }
+      ],
+      "assumptions": [
+        "The fields on both sides of a rib are equal. The rib is held at both ends and carries half of each field.",
+        "The deflection uses the factor for four sides that can turn, also beside ribs. This is on the safe side.",
+        "Values between two table rows are found on a straight line."
+      ],
+      "limitations": [
+        "Follows clause 5.4 of JGJ 133-2001 with the formulas and tables as printed in the Shanghai code of 2012. That Shanghai code has a newer edition of 2019. Check which edition applies to your project.",
+        "The load factors 1.4 and 1.3 and the share 0.5 are those of these codes. Newer Chinese load codes may ask for higher factors; enter them if so.",
+        "Folded edges, corner brackets, screws and the weight of the panel are not checked.",
+        "The fields must be rectangular, with a side ratio from 0.5 to 1."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "DGJ 08-56-2012, Technical code for building curtain wall (建筑幕墙工程技术规范), Shanghai",
+          "license_status": "method_cited",
+          "publisher": "Shanghai Municipal Commission of Housing, Urban-Rural Development and Management",
+          "section": "10.3.6 to 10.3.10, tables 10.2.7, 10.3.6 and C.0.1",
+          "url": "https://zjw.sh.gov.cn/shsd/userfiles/286%E5%BB%BA%E7%AD%91%E5%B9%95%E5%A2%99%E5%B7%A5%E7%A8%8B%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83.pdf",
+          "note": "Formulas and tables. Method cited; text not reproduced. Read online on 2026-12-25."
+        },
+        {
+          "title": "JGJ 133-2001, Technical code for metal and stone curtain walls engineering (金属与石材幕墙工程技术规范)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Construction, China",
+          "section": "5.4.3 to 5.4.7",
+          "note": "Rules for metal panels and ribs. Method cited; text not reproduced. Read in a public online copy without its formula images."
+        }
+      ],
+      "related": [
+        "mechanical/A-9411",
+        "mechanical/A-5005",
+        "mechanical/A-9401"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 12,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 7,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "aluminum sheet cladding panel thickness wind",
+        "solid aluminium cassette panel stiffener rib check",
+        "JGJ 133 metal panel stress large deflection",
+        "铝单板 强度 挠度 计算",
+        "铝单板 加劲肋 中肋",
+        "JGJ 133 金属板 折减系数 弯矩系数"
+      ],
+      "group": "aluminium-facades",
+      "slug": "a-9408-aluminium-sheet-panel",
+      "guidance": "Use this for solid aluminium sheets on a facade. Ribs split the sheet into fields, and each field is checked by itself. If the sheet bends too far, add a rib before you choose a thicker sheet. It is part of the hosted service.",
+      "updated": "2026-12-25T05:28:14+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "84c23ae721b8d907",
+      "featured_case": "A-9408-V1",
+      "featured_cases": [
+        {
+          "id": "A-9408-V1",
+          "title": "Plain cassette, 3 mm",
+          "kind": "hand_calculation",
+          "source": "a/b = 0.5: m = 0.1022. q = 1.4·1.2 = 1.68 kPa; θ = 1.2e-3·600⁴/(70000·81) = 27.4.",
+          "inputs": {
+            "wind_pressure": {
+              "value": 1.2,
+              "unit": "kPa"
+            },
+            "short_side": {
+              "value": 600.0,
+              "unit": "mm"
+            },
+            "long_side": {
+              "value": 1200.0,
+              "unit": "mm"
+            },
+            "edges": "all_simple",
+            "thickness": {
+              "value": 3.0,
+              "unit": "mm"
+            },
+            "design_strength": {
+              "value": 81.0,
+              "unit": "MPa"
+            }
+          },
+          "expect": {
+            "warnings": [
+              "limit_exceeded"
+            ],
+            "results": {
+              "design_pressure": {
+                "value": 1.68,
+                "unit": "kPa",
+                "rel_tol": 1e-05
+              },
+              "moment_factor": {
+                "value": 0.1022,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "theta": {
+                "value": 27.4285714,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "large_deflection_factor": {
+                "value": 0.866571429,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "stress": {
+                "value": 35.7088435,
+                "unit": "MPa",
+                "rel_tol": 1e-05
+              },
+              "stress_utilization": {
+                "value": 0.44084992,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "deflection": {
+                "value": 7.72406544,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "deflection_limit": {
+                "value": 6.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "deflection_utilization": {
+                "value": 1.28734424,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "utilization": {
+                "value": 1.28734424,
+                "unit": "1",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/A-9411",
+      "name": "Aluminium composite and honeycomb facade panels: stress and deflection (JGJ 133)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Bending stress and deflection of aluminium composite panels (4 and 6 mm) and aluminium honeycomb panels (10 to 20 mm) under wind and earthquake load, by JGJ 133-2001.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "panel",
+          "description": "Panel: aluminium composite of 4 or 6 mm, or aluminium honeycomb of 10, 15 or 20 mm total thickness.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "composite_4",
+            "composite_6",
+            "honeycomb_10",
+            "honeycomb_15",
+            "honeycomb_20"
+          ]
+        },
+        {
+          "name": "wind_pressure",
+          "description": "Characteristic wind pressure on the panel, as a positive number.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w_k",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "symbol_latex": "w_{k}"
+        },
+        {
+          "name": "seismic_pressure",
+          "description": "Characteristic earthquake load across the panel per area.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q_Ek",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No earthquake design.",
+            "unit": "kPa"
+          },
+          "symbol_latex": "q_{\\mathrm{Ek}}"
+        },
+        {
+          "name": "short_side",
+          "description": "Short side of the field between folded edges and ribs.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "long_side",
+          "description": "Long side of this field.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "edges",
+          "description": "Which sides of the field lie on ribs inside the panel: all_simple for none, one_long_rib, two_long_ribs, one_short_rib or two_short_ribs. The panel runs on over such a rib, so that side counts as held; the others are free to turn.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "all_simple",
+            "one_long_rib",
+            "two_long_ribs",
+            "one_short_rib",
+            "two_short_ribs"
+          ]
+        },
+        {
+          "name": "test_strength",
+          "description": "Mean strength of the panel from tests. Needed for all panels but composite_4, whose code value is used if you leave it out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_m",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{m}"
+        },
+        {
+          "name": "wind_factor",
+          "description": "Load factor of the wind.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.4,
+            "reason": "Value of JGJ 133-2001.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_w"
+        },
+        {
+          "name": "seismic_factor",
+          "description": "Load factor of the earthquake load, before the share of 0.5.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_E",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.3,
+            "reason": "Value of JGJ 133-2001.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{E}"
+        },
+        {
+          "name": "deflection_ratio",
+          "description": "Short side over the largest deflection that you allow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 100.0,
+            "reason": "The usual 1/100 that the commentary of JGJ 133 names.",
+            "unit": "1"
+          },
+          "symbol_latex": "n_f"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Largest utilization; at most 1.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "stress",
+          "description": "Largest design stress, for the panel as one plate.",
+          "unit": "MPa",
+          "symbol": "σ",
+          "symbol_latex": "\\sigma"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design strength of the panel.",
+          "unit": "MPa",
+          "symbol": "f_p",
+          "symbol_latex": "f_{p}"
+        },
+        {
+          "name": "stress_utilization",
+          "description": "Stress over design strength.",
+          "unit": "1",
+          "symbol": "U_1",
+          "symbol_latex": "U_1"
+        },
+        {
+          "name": "deflection",
+          "description": "Deflection in the middle of the field under the characteristic wind.",
+          "unit": "mm",
+          "symbol": "d_f",
+          "symbol_latex": "d_{f}"
+        },
+        {
+          "name": "deflection_limit",
+          "description": "Largest deflection allowed.",
+          "unit": "mm",
+          "symbol": "d_lim",
+          "symbol_latex": "d_{\\mathrm{lim}}"
+        },
+        {
+          "name": "deflection_utilization",
+          "description": "Deflection over the limit.",
+          "unit": "1",
+          "symbol": "U_2",
+          "symbol_latex": "U_2"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "thickness",
+          "description": "Total thickness.",
+          "unit": "mm",
+          "symbol": "t",
+          "symbol_latex": "t"
+        },
+        {
+          "name": "modulus",
+          "description": "Modulus of the whole panel.",
+          "unit": "MPa",
+          "symbol": "E",
+          "symbol_latex": "E"
+        },
+        {
+          "name": "design_pressure",
+          "description": "Design pressure.",
+          "unit": "kPa",
+          "symbol": "q",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "moment_factor",
+          "description": "Moment factor of the table.",
+          "unit": "1",
+          "symbol": "m",
+          "symbol_latex": "m"
+        },
+        {
+          "name": "theta",
+          "description": "Parameter for large deflections.",
+          "unit": "1",
+          "symbol": "θ",
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "large_deflection_factor",
+          "description": "Factor for large deflections.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "q = γ_w·w_k + 0.5·γ_E·q_Ek",
+          "latex": "q = \\gamma_w w_k + 0.5 \\gamma_E q_{Ek}"
+        },
+        {
+          "text": "θ = (w_k + 0.5·q_Ek)·a⁴/(E·t⁴)",
+          "latex": "\\theta = \\frac{(w_k + 0.5 q_{Ek}) a^4}{E t^4}"
+        },
+        {
+          "text": "η from θ: 1.00 at 5, 0.81 at 40, 0.64 at 100, 0.50 at 200, 0.40 at 400",
+          "latex": "\\eta(\\theta): \\ 1.00 \\text{ at } 5,\\ 0.81 \\text{ at } 40,\\ 0.64 \\text{ at } 100,\\ 0.50 \\text{ at } 200,\\ 0.40 \\text{ at } 400"
+        },
+        {
+          "text": "σ = 6·m·q·a²·η/t², m from the table for a/b and the held sides",
+          "latex": "\\sigma = \\frac{6 m q a^2 \\eta}{t^2}, \\quad m \\text{ from the table}"
+        },
+        {
+          "text": "d_f = μ·w_k·a⁴·η_w/D, D = E·t³/(12·(1 − ν²)), η_w with θ from the wind alone",
+          "latex": "d_f = \\frac{\\mu w_k a^4 \\eta_w}{D}, \\quad D = \\frac{E t^3}{12 (1 - \\nu^2)}"
+        },
+        {
+          "text": "d_lim = a/n_f",
+          "latex": "d_{lim} = \\frac{a}{n_f}"
+        },
+        {
+          "text": "f_p = f_m/1.428, or 70 MPa for composite panels of 4 mm",
+          "latex": "f_p = \\frac{f_m}{1.428}, \\text{ or } 70 \\text{ MPa (composite panels of 4 mm)}"
+        },
+        {
+          "text": "U_1 = σ/f_p, U_2 = d_f/d_lim, U = max(U_1, U_2)",
+          "latex": "U_1 = \\frac{\\sigma}{f_p}, \\quad U_2 = \\frac{d_f}{d_{lim}}, \\quad U = \\max(U_1, U_2)"
+        }
+      ],
+      "assumptions": [
+        "The panel counts as a plate of one material, with its total thickness and the modulus of the code for it.",
+        "The deflection uses the factor for four sides that can turn, also beside ribs. This is on the safe side.",
+        "Values between two table rows are found on a straight line."
+      ],
+      "limitations": [
+        "Follows clause 5.4 of JGJ 133-2001 with the formulas and tables as printed in the Shanghai code of 2012. That Shanghai code has a newer edition of 2019. Check which edition applies to your project.",
+        "The load factors 1.4 and 1.3 and the share 0.5 are those of these codes. Newer Chinese load codes may ask for higher factors; enter them if so.",
+        "The stress is a comparison value and not the real stress in the thin aluminium skins.",
+        "Folded edges are cut on the inside down to one skin. They need ribs and a check of their own.",
+        "Fire rules may forbid plastic cores. Check them first."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "DGJ 08-56-2012, Technical code for building curtain wall (建筑幕墙工程技术规范), Shanghai",
+          "license_status": "method_cited",
+          "publisher": "Shanghai Municipal Commission of Housing, Urban-Rural Development and Management",
+          "section": "3.2.10, 3.2.18, 10.3.6, 10.3.7, tables 10.2.7 and C.0.1",
+          "url": "https://zjw.sh.gov.cn/shsd/userfiles/286%E5%BB%BA%E7%AD%91%E5%B9%95%E5%A2%99%E5%B7%A5%E7%A8%8B%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83.pdf",
+          "note": "Formulas, tables and panel values. Method cited; text not reproduced. Read online on 2026-12-25."
+        },
+        {
+          "title": "JGJ 133-2001, Technical code for metal and stone curtain walls engineering (金属与石材幕墙工程技术规范)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Construction, China",
+          "section": "5.4.3, commentary to 5.3.3 and 5.3.4",
+          "note": "Rules for composite and honeycomb panels. Method cited; text not reproduced. Read in a public online copy without its formula images."
+        }
+      ],
+      "related": [
+        "mechanical/A-9408",
+        "mechanical/A-9401",
+        "mechanical/A-9409"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "ACM aluminum composite panel wind load check",
+        "aluminium honeycomb facade panel stress deflection",
+        "JGJ 133 composite panel strength 70 MPa",
+        "铝塑复合板 强度 挠度",
+        "蜂窝铝板 幕墙 面板 计算",
+        "JGJ 133 铝塑板 蜂窝板 弹性模量"
+      ],
+      "group": "aluminium-facades",
+      "slug": "a-9411-composite-facade-panel",
+      "guidance": "Use this for composite, honeycomb or corrugated-core panels on a facade. The stiffness and strength per width come from the maker or from tests. For plain sheet use A-9408. It is part of the hosted service.",
+      "updated": "2026-12-25T05:28:14+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "3b33b8ef352ab485",
+      "featured_case": "A-9411-V1",
+      "featured_cases": [
+        {
+          "id": "A-9411-V1",
+          "title": "Composite panel of 4 mm",
+          "kind": "hand_calculation",
+          "source": "E = 20 000, strength 70 MPa.",
+          "inputs": {
+            "panel": "composite_4",
+            "wind_pressure": {
+              "value": 1.2,
+              "unit": "kPa"
+            },
+            "short_side": {
+              "value": 500.0,
+              "unit": "mm"
+            },
+            "long_side": {
+              "value": 900.0,
+              "unit": "mm"
+            },
+            "edges": "all_simple"
+          },
+          "expect": {
+            "warnings": [
+              "limit_exceeded"
+            ],
+            "results": {
+              "thickness": {
+                "value": 4.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "modulus": {
+                "value": 20000.0,
+                "unit": "MPa",
+                "rel_tol": 1e-05
+              },
+              "design_strength": {
+                "value": 70.0,
+                "unit": "MPa",
+                "rel_tol": 1e-05
+              },
+              "design_pressure": {
+                "value": 1.68,
+                "unit": "kPa",
+                "rel_tol": 1e-05
+              },
+              "moment_factor": {
+                "value": 0.0954222222,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "theta": {
+                "value": 14.6484375,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "large_deflection_factor": {
+                "value": 0.926757812,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "stress": {
+                "value": 13.9282432,
+                "unit": "MPa",
+                "rel_tol": 1e-05
+              },
+              "stress_utilization": {
+                "value": 0.198974902,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "deflection": {
+                "value": 5.69290852,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "deflection_limit": {
+                "value": 5.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "deflection_utilization": {
+                "value": 1.1385817,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "utilization": {
+                "value": 1.1385817,
+                "unit": "1",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/A-9505",
+      "name": "Aluminium modular scaffold: standards and ledger nodes (Layher Allround Aluminium)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Checks the standard of an aluminium modular scaffold against the maker's working loads, and the wedge node of ledgers and braces against the resistances of the German approval.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "bay_width",
+          "description": "Bay width along the scaffold in m.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "0.73",
+            "1.09",
+            "1.57",
+            "2.07",
+            "2.57",
+            "3.07"
+          ]
+        },
+        {
+          "name": "position",
+          "description": "Standard inside the scaffold or in its outer row.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "inner",
+            "outer"
+          ]
+        },
+        {
+          "name": "bracing",
+          "description": "every_2nd for one diagonal brace in 2 bays, every_3rd for one in 3 bays.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "every_2nd",
+            "every_3rd"
+          ]
+        },
+        {
+          "name": "working_load",
+          "description": "Load in one standard without load factors.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "design_standard_force",
+          "description": "Design force in the standard at the node, with load factors.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_st",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Not entered; the full moment is used.",
+            "unit": "kN"
+          },
+          "symbol_latex": "N_{\\mathrm{st}}"
+        },
+        {
+          "name": "ledger_moment",
+          "description": "Design moment at the end of the ledger.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_y",
+          "unit": "kN*m",
+          "default": {
+            "value": 0.0,
+            "reason": "Not loaded.",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_y"
+        },
+        {
+          "name": "ledger_shear",
+          "description": "Design vertical force from one ledger.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_z",
+          "unit": "kN",
+          "default": {
+            "value": 0.0,
+            "reason": "Not loaded.",
+            "unit": "kN"
+          },
+          "symbol_latex": "V_{z}"
+        },
+        {
+          "name": "rosette_shear",
+          "description": "Design vertical force from all ledgers and braces on the rosette.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_s",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "At least the force of the one ledger is used.",
+            "unit": "kN"
+          },
+          "symbol_latex": "V_{s}"
+        },
+        {
+          "name": "ledger_force",
+          "description": "Design axial force in the ledger.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "kN",
+          "default": {
+            "value": 0.0,
+            "reason": "Not loaded.",
+            "unit": "kN"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "side_shear",
+          "description": "Design horizontal force across the ledger.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_y",
+          "unit": "kN",
+          "default": {
+            "value": 0.0,
+            "reason": "Not loaded.",
+            "unit": "kN"
+          },
+          "symbol_latex": "V_{y}"
+        },
+        {
+          "name": "brace_force",
+          "description": "Design force in the diagonal brace.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_v",
+          "unit": "kN",
+          "default": {
+            "value": 0.0,
+            "reason": "Not loaded.",
+            "unit": "kN"
+          },
+          "symbol_latex": "N_{v}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Largest of the checks.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "standard_load",
+          "description": "Working load of the standard.",
+          "unit": "kN",
+          "symbol": "V_a",
+          "symbol_latex": "V_{a}"
+        },
+        {
+          "name": "standard_utilization",
+          "description": "Load in the standard over its working load.",
+          "unit": "1",
+          "symbol": "U_1",
+          "symbol_latex": "U_1"
+        },
+        {
+          "name": "moment_utilization",
+          "description": "Ledger moment over resistance.",
+          "unit": "1",
+          "symbol": "U_2",
+          "symbol_latex": "U_2"
+        },
+        {
+          "name": "shear_utilization",
+          "description": "Vertical force of one ledger over resistance.",
+          "unit": "1",
+          "symbol": "U_3",
+          "symbol_latex": "U_{3}"
+        },
+        {
+          "name": "rosette_utilization",
+          "description": "Vertical force on the rosette over resistance.",
+          "unit": "1",
+          "symbol": "U_4",
+          "symbol_latex": "U_4"
+        },
+        {
+          "name": "axial_utilization",
+          "description": "Axial force of the ledger over resistance.",
+          "unit": "1",
+          "symbol": "U_5",
+          "symbol_latex": "U_{5}"
+        },
+        {
+          "name": "side_utilization",
+          "description": "Horizontal force over resistance.",
+          "unit": "1",
+          "symbol": "U_6",
+          "symbol_latex": "U_{6}"
+        },
+        {
+          "name": "brace_utilization",
+          "description": "Brace force over resistance.",
+          "unit": "1",
+          "symbol": "U_7",
+          "symbol_latex": "U_{7}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "moment_resistance",
+          "description": "Moment resistance beside this force.",
+          "unit": "kN*m",
+          "symbol": "M_R",
+          "symbol_latex": "M_{R}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "V_a from the maker's table (bay, position, bracing), U_1 = V/V_a",
+          "latex": "V_a = \\text{maker's table (bay, position, bracing)}, \\quad U_1 = \\frac{V}{V_a}"
+        },
+        {
+          "text": "M_R = 0.60 kN·m for N_st ≤ 45 kN, 0.60·(63 − N_st)/18 above",
+          "latex": "M_R = 0.60 \\text{ kN m } (N_{st} \\le 45 \\text{ kN}), \\quad 0.60 \\cdot \\frac{63 - N_{st}}{18} \\text{ above}"
+        },
+        {
+          "text": "U_2 = |M_y|/M_R, U_3 = |V_z|/18.1, U_4 = max(V_s, |V_z|)/46.4",
+          "latex": "U_2 = \\frac{|M_y|}{M_R}, \\quad U_3 = \\frac{|V_z|}{18.1}, \\quad U_4 = \\frac{\\max(V_s, |V_z|)}{46.4}"
+        },
+        {
+          "text": "U_5 = |N|/18.5, U_6 = |V_y|/6.0, U_7 = |N_v|/9.0, forces in kN",
+          "latex": "U_5 = \\frac{|N|}{18.5}, \\quad U_6 = \\frac{|V_y|}{6.0}, \\quad U_7 = \\frac{|N_v|}{9.0} \\text{ (forces in kN)}"
+        },
+        {
+          "text": "U = max(U_1, …, U_7)",
+          "latex": "U = \\max(U_1, \\ldots, U_7)"
+        }
+      ],
+      "assumptions": [
+        "Lifts of 2.0 m.",
+        "The working load of the standard has no load factor. The resistances of the node are design values."
+      ],
+      "limitations": [
+        "Only for this one system. Other makes have other nodes.",
+        "Values of the brochure of December 2019. The approval Z-8.22-64.1 has been renewed since; compare the current one.",
+        "The approval also limits forces that act together at a node. Those rules were not available.",
+        "Wind, ties, base jacks, decks and ledgers in bending are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Layher Allround Scaffolding, technical brochure, edition 12.2019, on the approval Z-8.22-64.1",
+          "license_status": "method_cited",
+          "publisher": "Wilhelm Layher GmbH & Co. KG",
+          "section": "Page 36",
+          "url": "https://prostage.no/media/multicase/documents/pdf%20layher/teknisk%20brosjyre%20layher%20en_allround%20utg.12_2019.pdf",
+          "note": "Resistances and working loads. Read online on 2026-12-25."
+        }
+      ],
+      "related": [
+        "mechanical/A-9508",
+        "mechanical/A-9506",
+        "mechanical/A-2101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "aluminium modular scaffold standard load",
+        "Layher Allround aluminium ledger connection moment",
+        "Z-8.22-64.1 rosette wedge node resistance",
+        "铝合金 盘扣 脚手架 立杆 承载力",
+        "铝脚手架 立杆 横杆 节点",
+        "雷亚 铝合金 脚手架"
+      ],
+      "group": "aluminium-decks",
+      "slug": "a-9505-aluminium-scaffold",
+      "guidance": "Use this for a first check of a facade scaffold built from this maker's aluminium parts. The working load covers the standard for the listed layouts only. Other layouts need the forces of a frame analysis. It is part of the hosted service.",
+      "updated": "2026-12-25T05:43:15+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "dc3080622840d567",
+      "featured_case": "A-9505-V1",
+      "featured_cases": [
+        {
+          "id": "A-9505-V1",
+          "title": "Outer standard of a facade scaffold",
+          "kind": "hand_calculation",
+          "source": "11.9 kN allowed for a bay of 2.57 m.",
+          "inputs": {
+            "bay_width": "2.57",
+            "position": "outer",
+            "bracing": "every_3rd",
+            "working_load": {
+              "value": 9.0,
+              "unit": "kN"
+            },
+            "design_standard_force": {
+              "value": 14.0,
+              "unit": "kN"
+            },
+            "ledger_moment": {
+              "value": 0.2,
+              "unit": "kN*m"
+            },
+            "ledger_shear": {
+              "value": 4.0,
+              "unit": "kN"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "standard_load": {
+                "value": 11.9,
+                "unit": "kN",
+                "rel_tol": 2e-06
+              },
+              "standard_utilization": {
+                "value": 0.756302521,
+                "unit": "1",
+                "rel_tol": 2e-06
+              },
+              "moment_resistance": {
+                "value": 0.6,
+                "unit": "kN*m",
+                "rel_tol": 2e-06
+              },
+              "moment_utilization": {
+                "value": 0.333333333,
+                "unit": "1",
+                "rel_tol": 2e-06
+              },
+              "shear_utilization": {
+                "value": 0.220994475,
+                "unit": "1",
+                "rel_tol": 2e-06
+              },
+              "rosette_utilization": {
+                "value": 0.0862068965,
+                "unit": "1",
+                "rel_tol": 2e-06
+              },
+              "axial_utilization": {
+                "value": 0.0,
+                "unit": "1",
+                "rel_tol": 2e-06
+              },
+              "side_utilization": {
+                "value": 0.0,
+                "unit": "1",
+                "rel_tol": 2e-06
+              },
+              "brace_utilization": {
+                "value": 0.0,
+                "unit": "1",
+                "rel_tol": 2e-06
+              },
+              "utilization": {
+                "value": 0.756302521,
+                "unit": "1",
+                "rel_tol": 2e-06
+              }
+            }
+          }
+        }
+      ]
     }
   ]
 }

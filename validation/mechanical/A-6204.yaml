@@ -1,0 +1,425 @@
+calculation: mechanical/A-6204
+cases:
+- id: A-6204-V1
+  title: Four bolts, block shear governs
+  kind: hand_calculation
+  source: A_v = (960 + 624)/2 = 792 mm²; (0.6·260·792 + 260·186)/1.95 = 88.2 kN.
+  inputs:
+    method: asd
+    diameter:
+      value: 12.0
+      unit: mm
+    bolts:
+      value: 4.0
+      unit: '1'
+    shear_planes:
+      value: 1.0
+      unit: '1'
+    shear_area:
+      value: 113.1
+      unit: mm**2
+    bolt_shear_ultimate:
+      value: 400.0
+      unit: MPa
+    thickness:
+      value: 6.0
+      unit: mm
+    tensile_ultimate:
+      value: 260.0
+      unit: MPa
+    edge_distance:
+      value: 24.0
+      unit: mm
+    gross_shear_area:
+      value: 960.0
+      unit: mm**2
+    net_shear_area:
+      value: 624.0
+      unit: mm**2
+    net_tension_area:
+      value: 186.0
+      unit: mm**2
+    force:
+      value: 70.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      bolt_shear:
+        value: 77.3333333
+        unit: kN
+        rel_tol: 2.0e-06
+      bearing:
+        value: 76.8
+        unit: kN
+        rel_tol: 2.0e-06
+      bolt_strength:
+        value: 19.2
+        unit: kN
+        rel_tol: 2.0e-06
+      mean_shear_area:
+        value: 792.0
+        unit: mm**2
+        rel_tol: 2.0e-06
+      block_shear:
+        value: 88.16
+        unit: kN
+        rel_tol: 2.0e-06
+      available_strength:
+        value: 76.8
+        unit: kN
+        rel_tol: 2.0e-06
+      governing:
+        value: 2.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.911458333
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-6204-V2
+  title: Bolt shear governs, lrfd
+  kind: hand_calculation
+  source: 0.65·2·78.5·255 = 26.0 kN.
+  inputs:
+    method: lrfd
+    diameter:
+      value: 10.0
+      unit: mm
+    bolts:
+      value: 2.0
+      unit: '1'
+    shear_planes:
+      value: 1.0
+      unit: '1'
+    shear_area:
+      value: 78.5
+      unit: mm**2
+    bolt_shear_ultimate:
+      value: 255.0
+      unit: MPa
+    thickness:
+      value: 8.0
+      unit: mm
+    tensile_ultimate:
+      value: 290.0
+      unit: MPa
+    edge_distance:
+      value: 25.0
+      unit: mm
+    gross_shear_area:
+      value: 1200.0
+      unit: mm**2
+    net_shear_area:
+      value: 900.0
+      unit: mm**2
+    net_tension_area:
+      value: 300.0
+      unit: mm**2
+    force:
+      value: 20.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      bolt_shear:
+        value: 26.02275
+        unit: kN
+        rel_tol: 2.0e-06
+      bearing:
+        value: 69.6
+        unit: kN
+        rel_tol: 2.0e-06
+      bolt_strength:
+        value: 13.011375
+        unit: kN
+        rel_tol: 2.0e-06
+      mean_shear_area:
+        value: 1050.0
+        unit: mm**2
+        rel_tol: 2.0e-06
+      block_shear:
+        value: 202.275
+        unit: kN
+        rel_tol: 2.0e-06
+      available_strength:
+        value: 26.02275
+        unit: kN
+        rel_tol: 2.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.768558281
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-6204-V3
+  title: Thin plate in double shear, bearing governs
+  kind: hand_calculation
+  source: 2·2·12·3·240/1.95 = 17.7 kN; no block entered.
+  inputs:
+    method: asd
+    diameter:
+      value: 12.0
+      unit: mm
+    bolts:
+      value: 2.0
+      unit: '1'
+    shear_planes:
+      value: 2.0
+      unit: '1'
+    shear_area:
+      value: 84.3
+      unit: mm**2
+    bolt_shear_ultimate:
+      value: 500.0
+      unit: MPa
+    thickness:
+      value: 3.0
+      unit: mm
+    tensile_ultimate:
+      value: 240.0
+      unit: MPa
+    edge_distance:
+      value: 30.0
+      unit: mm
+    force:
+      value: 20.0
+      unit: kN
+  expect:
+    warnings:
+    - block_shear_open
+    - limit_exceeded
+    results:
+      bolt_shear:
+        value: 72.051282
+        unit: kN
+        rel_tol: 2.0e-06
+      bearing:
+        value: 17.7230769
+        unit: kN
+        rel_tol: 2.0e-06
+      bolt_strength:
+        value: 8.86153846
+        unit: kN
+        rel_tol: 2.0e-06
+      available_strength:
+        value: 17.7230769
+        unit: kN
+        rel_tol: 2.0e-06
+      governing:
+        value: 2.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 1.12847222
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-6204-V4
+  title: Alloy with a tension factor
+  kind: hand_calculation
+  source: k_t = 1.25 on the pulled line.
+  inputs:
+    method: lrfd
+    diameter:
+      value: 16.0
+      unit: mm
+    bolts:
+      value: 3.0
+      unit: '1'
+    shear_planes:
+      value: 1.0
+      unit: '1'
+    shear_area:
+      value: 201.0
+      unit: mm**2
+    bolt_shear_ultimate:
+      value: 500.0
+      unit: MPa
+    thickness:
+      value: 8.0
+      unit: mm
+    tensile_ultimate:
+      value: 262.0
+      unit: MPa
+    edge_distance:
+      value: 40.0
+      unit: mm
+    gross_shear_area:
+      value: 1500.0
+      unit: mm**2
+    net_shear_area:
+      value: 900.0
+      unit: mm**2
+    net_tension_area:
+      value: 250.0
+      unit: mm**2
+    tension_factor:
+      value: 1.25
+      unit: '1'
+    force:
+      value: 100.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      bolt_shear:
+        value: 195.975
+        unit: kN
+        rel_tol: 2.0e-06
+      bearing:
+        value: 150.912
+        unit: kN
+        rel_tol: 2.0e-06
+      bolt_strength:
+        value: 50.304
+        unit: kN
+        rel_tol: 2.0e-06
+      mean_shear_area:
+        value: 1200.0
+        unit: mm**2
+        rel_tol: 2.0e-06
+      block_shear:
+        value: 180.78
+        unit: kN
+        rel_tol: 2.0e-06
+      available_strength:
+        value: 150.912
+        unit: kN
+        rel_tol: 2.0e-06
+      governing:
+        value: 2.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.662637829
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-6204-B1
+  title: Edge distance of two diameters
+  kind: boundary
+  source: Smallest edge distance of the rule.
+  inputs:
+    method: asd
+    diameter:
+      value: 10.0
+      unit: mm
+    bolts:
+      value: 1.0
+      unit: '1'
+    shear_planes:
+      value: 1.0
+      unit: '1'
+    shear_area:
+      value: 78.5
+      unit: mm**2
+    bolt_shear_ultimate:
+      value: 285.0
+      unit: MPa
+    thickness:
+      value: 5.0
+      unit: mm
+    tensile_ultimate:
+      value: 205.0
+      unit: MPa
+    edge_distance:
+      value: 20.0
+      unit: mm
+  expect:
+    warnings:
+    - block_shear_open
+    results:
+      bolt_shear:
+        value: 9.56089744
+        unit: kN
+        rel_tol: 2.0e-06
+      bearing:
+        value: 10.5128205
+        unit: kN
+        rel_tol: 2.0e-06
+      bolt_strength:
+        value: 9.56089744
+        unit: kN
+        rel_tol: 2.0e-06
+      available_strength:
+        value: 9.56089744
+        unit: kN
+        rel_tol: 2.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-6204-R1
+  title: Bolt close to the edge
+  kind: reject
+  source: 1.5 diameters.
+  inputs:
+    method: asd
+    diameter: &id001
+      value: 12.0
+      unit: mm
+    bolts: &id002
+      value: 2.0
+      unit: '1'
+    shear_area: &id003
+      value: 113.0
+      unit: mm**2
+    bolt_shear_ultimate: &id004
+      value: 400.0
+      unit: MPa
+    thickness: &id005
+      value: 6.0
+      unit: mm
+    tensile_ultimate: &id006
+      value: 260.0
+      unit: MPa
+    edge_distance:
+      value: 18.0
+      unit: mm
+  expect_error: out_of_scope
+- id: A-6204-R2
+  title: Net above gross shear area
+  kind: reject
+  source: Exchanged.
+  inputs:
+    method: asd
+    diameter: *id001
+    bolts: *id002
+    shear_area: *id003
+    bolt_shear_ultimate: *id004
+    thickness: *id005
+    tensile_ultimate: *id006
+    edge_distance: &id007
+      value: 24.0
+      unit: mm
+    gross_shear_area:
+      value: 600.0
+      unit: mm**2
+    net_shear_area:
+      value: 900.0
+      unit: mm**2
+    net_tension_area:
+      value: 200.0
+      unit: mm**2
+  expect_error: invalid_value
+- id: A-6204-R3
+  title: Block without tension area
+  kind: reject
+  source: Three areas belong together.
+  inputs:
+    method: asd
+    diameter: *id001
+    bolts: *id002
+    shear_area: *id003
+    bolt_shear_ultimate: *id004
+    thickness: *id005
+    tensile_ultimate: *id006
+    edge_distance: *id007
+    gross_shear_area:
+      value: 900.0
+      unit: mm**2
+    net_shear_area:
+      value: 600.0
+      unit: mm**2
+  expect_error: missing_input

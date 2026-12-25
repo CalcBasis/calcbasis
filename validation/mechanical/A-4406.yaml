@@ -1,0 +1,245 @@
+calculation: mechanical/A-4406
+cases:
+- id: A-4406-P1
+  title: Modulus of 8000 ksi
+  kind: published
+  source: 'Slide 69: 0.8·E, that is 8000 ksi = 55 158 MPa.'
+  inputs:
+    inertia:
+      value: 10000000.0
+      unit: mm**4
+    inelastic_factor:
+      value: 1.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      reduced_modulus:
+        value: 55158.0
+        unit: MPa
+        rel_tol: 0.0001
+- id: A-4406-V1
+  title: Frame column
+  kind: hand_calculation
+  source: K_b = 55 158·2.0e7 = 1103 kN·m²; P_e = π²·1103/9 = 1210 kN.
+  inputs:
+    inertia:
+      value: 20000000.0
+      unit: mm**4
+    inelastic_factor:
+      value: 1.0
+      unit: '1'
+    area:
+      value: 3500.0
+      unit: mm**2
+    length:
+      value: 3000.0
+      unit: mm
+    axial_force:
+      value: 150.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      reduced_modulus:
+        value: 55158.4
+        unit: MPa
+        rel_tol: 2.0e-06
+      bending_stiffness:
+        value: 1103.168
+        unit: kN*m**2
+        rel_tol: 2.0e-06
+      stiffness_ratio:
+        value: 0.8
+        unit: '1'
+        rel_tol: 2.0e-06
+      axial_stiffness:
+        value: 193054.4
+        unit: kN
+        rel_tol: 2.0e-06
+      elastic_load:
+        value: 1209.75908
+        unit: kN
+        rel_tol: 2.0e-06
+      load_ratio:
+        value: 0.12399163
+        unit: '1'
+        rel_tol: 2.0e-06
+      amplifier:
+        value: 1.1415416
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-4406-V2
+  title: Column with a high axial force
+  kind: hand_calculation
+  source: τ_b = 0.75, so 0.6 of the full stiffness.
+  inputs:
+    inertia:
+      value: 5000000.0
+      unit: mm**4
+    inelastic_factor:
+      value: 0.75
+      unit: '1'
+    area:
+      value: 2000.0
+      unit: mm**2
+    length:
+      value: 2500.0
+      unit: mm
+    axial_force:
+      value: 120.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      reduced_modulus:
+        value: 55158.4
+        unit: MPa
+        rel_tol: 2.0e-06
+      bending_stiffness:
+        value: 206.844
+        unit: kN*m**2
+        rel_tol: 2.0e-06
+      stiffness_ratio:
+        value: 0.6
+        unit: '1'
+        rel_tol: 2.0e-06
+      axial_stiffness:
+        value: 110316.8
+        unit: kN
+        rel_tol: 2.0e-06
+      elastic_load:
+        value: 326.634952
+        unit: kN
+        rel_tol: 2.0e-06
+      load_ratio:
+        value: 0.367382606
+        unit: '1'
+        rel_tol: 2.0e-06
+      amplifier:
+        value: 1.58073428
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-4406-V3
+  title: Beam only
+  kind: hand_calculation
+  source: No area and no length.
+  inputs:
+    inertia:
+      value: 8000000.0
+      unit: mm**4
+    inelastic_factor:
+      value: 1.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      reduced_modulus:
+        value: 55158.4
+        unit: MPa
+        rel_tol: 2.0e-06
+      bending_stiffness:
+        value: 441.2672
+        unit: kN*m**2
+        rel_tol: 2.0e-06
+      stiffness_ratio:
+        value: 0.8
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-4406-V4
+  title: Force above the buckling load
+  kind: hand_calculation
+  source: No growth factor.
+  inputs:
+    inertia:
+      value: 1000000.0
+      unit: mm**4
+    inelastic_factor:
+      value: 0.9
+      unit: '1'
+    modulus:
+      value: 69637.0
+      unit: MPa
+    length:
+      value: 3000.0
+      unit: mm
+    axial_force:
+      value: 80.0
+      unit: kN
+  expect:
+    warnings:
+    - unstable
+    results:
+      reduced_modulus:
+        value: 55709.6
+        unit: MPa
+        rel_tol: 2.0e-06
+      bending_stiffness:
+        value: 50.13864
+        unit: kN*m**2
+        rel_tol: 2.0e-06
+      stiffness_ratio:
+        value: 0.72
+        unit: '1'
+        rel_tol: 2.0e-06
+      elastic_load:
+        value: 54.9831713
+        unit: kN
+        rel_tol: 2.0e-06
+      load_ratio:
+        value: 1.45499065
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-4406-B1
+  title: Force equal to the buckling load
+  kind: boundary
+  source: P_e is reached.
+  inputs:
+    inertia:
+      value: 10000000.0
+      unit: mm**4
+    inelastic_factor:
+      value: 1.0
+      unit: '1'
+    length:
+      value: 3141.592654
+      unit: mm
+    axial_force:
+      value: 551.584
+      unit: kN
+  expect:
+    warnings:
+    - unstable
+    results:
+      reduced_modulus:
+        value: 55158.4
+        unit: MPa
+        rel_tol: 2.0e-06
+      bending_stiffness:
+        value: 551.584
+        unit: kN*m**2
+        rel_tol: 2.0e-06
+      stiffness_ratio:
+        value: 0.8
+        unit: '1'
+        rel_tol: 2.0e-06
+      elastic_load:
+        value: 551.584
+        unit: kN
+        rel_tol: 2.0e-06
+      load_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-4406-R1
+  title: Factor above 1
+  kind: reject
+  source: τ_b is at most 1.
+  inputs:
+    inertia:
+      value: 10000000.0
+      unit: mm**4
+    inelastic_factor:
+      value: 1.2
+      unit: '1'
+  expect_error: out_of_scope

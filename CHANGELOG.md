@@ -24,22 +24,35 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/A-2505` 1.0.0 · added · First release. ([#592](https://github.com/CalcBasis/calcbasis/pull/592))
 - `mechanical/A-3105` 1.0.1 · change · The rotation capacity is left out when the shape factor is outside the fitted range. Reason: With a shape factor far above the usual range (for example a mistyped section modulus) the fitted formula for the rotation capacity took the logarithm of a negative number and the call ended in an internal error. Effect on results: No result changes. Such inputs returned an internal error and now return the other results without rotation_capacity. Reported by Found in our own review. ([#603](https://github.com/CalcBasis/calcbasis/pull/603))
 - `mechanical/A-3303` 1.0.0 · added · First release. ([#592](https://github.com/CalcBasis/calcbasis/pull/592))
+- `mechanical/A-3502` 1.0.0 · added · First release. ([#600](https://github.com/CalcBasis/calcbasis/pull/600))
 - `mechanical/A-4304` 1.0.0 · added · First release.
+- `mechanical/A-4406` 1.0.0 · added · First release. ([#600](https://github.com/CalcBasis/calcbasis/pull/600))
 - `mechanical/A-4407` 1.0.1 · change · brace_strength and brace_stiffness of zero are refused. Reason: A value of zero was accepted and ended in a division by zero (internal error). Effect on results: No result changes. Zero returned an internal error and is now refused with a message. Reported by Found in our own review. ([#603](https://github.com/CalcBasis/calcbasis/pull/603))
+- `mechanical/A-4503` 1.0.0 · added · First release. ([#600](https://github.com/CalcBasis/calcbasis/pull/600))
 - `mechanical/A-5305` 1.0.0 · added · First release. ([#592](https://github.com/CalcBasis/calcbasis/pull/592))
+- `mechanical/A-6204` 1.0.0 · added · First release. ([#600](https://github.com/CalcBasis/calcbasis/pull/600))
 - `mechanical/A-6207` 1.0.0 · added · First release. ([#592](https://github.com/CalcBasis/calcbasis/pull/592))
 - `mechanical/A-6303` 1.0.0 · added · First release. ([#592](https://github.com/CalcBasis/calcbasis/pull/592))
 - `mechanical/A-6411` 1.0.0 · added · First release. ([#592](https://github.com/CalcBasis/calcbasis/pull/592))
 - `mechanical/A-6415` 1.0.0 · added · First release. ([#592](https://github.com/CalcBasis/calcbasis/pull/592))
+- `mechanical/A-6505` 1.0.0 · added · First release.
+- `mechanical/A-7101` 1.0.0 · added · First release. ([#600](https://github.com/CalcBasis/calcbasis/pull/600))
+- `mechanical/A-7102` 1.0.0 · added · First release. ([#600](https://github.com/CalcBasis/calcbasis/pull/600))
 - `mechanical/A-7109` 1.0.0 · added · First release. ([#592](https://github.com/CalcBasis/calcbasis/pull/592))
 - `mechanical/A-8305` 1.0.0 · added · First release. ([#592](https://github.com/CalcBasis/calcbasis/pull/592))
 - `mechanical/A-8306` 1.0.0 · added · First release. ([#592](https://github.com/CalcBasis/calcbasis/pull/592))
 - `mechanical/A-9108` 1.0.0 · added · First release. ([#592](https://github.com/CalcBasis/calcbasis/pull/592))
 - `mechanical/A-9202` 1.0.1 · change · A cylinder that is too short for the buckling formula is refused. Reason: For a very short cylinder the short-cylinder factor turns negative and the call ended in an internal error. Effect on results: No result changes. Such inputs returned an internal error and now return out_of_scope. Reported by Found in our own review. ([#603](https://github.com/CalcBasis/calcbasis/pull/603))
 - `mechanical/A-9301` 1.0.0 · added · First release.
+- `mechanical/A-9408` 1.0.0 · added · First release.
 - `mechanical/A-9409` 1.0.0 · added · First release. ([#592](https://github.com/CalcBasis/calcbasis/pull/592))
+- `mechanical/A-9411` 1.0.0 · added · First release.
+- `mechanical/A-9505` 1.0.0 · added · First release.
+- `mechanical/A-9506` 1.0.0 · added · First release. ([#600](https://github.com/CalcBasis/calcbasis/pull/600))
 - `mechanical/A-9604` 1.0.1 · change · A ladder with neither load nor weight is refused. Reason: With load and weight both zero the friction ratio divided by zero (internal error). Effect on results: No result changes. Such inputs returned an internal error and are now refused with a message. Reported by Found in our own review. ([#603](https://github.com/CalcBasis/calcbasis/pull/603))
+- `mechanical/A-9607` 1.0.0 · added · First release. ([#600](https://github.com/CalcBasis/calcbasis/pull/600))
 - `mechanical/A-9608` 1.0.0 · added · First release.
+- `mechanical/A-9609` 1.0.0 · added · First release. ([#600](https://github.com/CalcBasis/calcbasis/pull/600))
 - `mechanical/A-9610` 1.0.0 · added · First release. ([#592](https://github.com/CalcBasis/calcbasis/pull/592))
 - `mechanical/B-500` 1.2.0 · change · Follows sections J3.4 to J3.6 and tables J3.4 and J3.5 of ANSI/AISC 360-22 instead of the 2016 edition. Reason: ANSI/AISC 360-22 replaces the 2016 edition. Effect on results: None. The limits are the same; the sections moved from J3.3, J3.4 and J3.5 to J3.4, J3.5 and J3.6. ([#596](https://github.com/CalcBasis/calcbasis/pull/596))
 - `mechanical/C-1414` 1.0.1 · change · Loads that leave the bars without tension are refused. Reason: A moment of zero ended in a division by zero (internal error). In eccentric compression with a deep section the formula gave a negative steel stress, and with it a negative crack width and utilization. Effect on results: A moment of zero returned an internal error; a negative steel stress returned a negative crack width. Both are now refused with out_of_scope. No other result changes. Reported by Found in our own review. ([#603](https://github.com/CalcBasis/calcbasis/pull/603))
