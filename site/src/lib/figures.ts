@@ -47,6 +47,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
+  | 'buried-body' | 'two-cylinders' | 'rectangle-field' | 'flux-steps' | 'stratified-tank' | 'annulus-heated' | 'round-jet' | 'jet-array' | 'heat-network' | 'ground-loop-pipes' | 'hall-heat-load' | 'quench-cooling' | 'induction-bar' | 'soft-vacuum'
   | 'heat-pipe-run' | 'heat-pipe-tilt' | 'wick-kinds' | 'well-in-pipe' | 'probe-in-duct' | 'probe-fast-gas' | 'sensor-step-ramp' | 'surface-sensor' | 'wall-waves' | 'walls-by-sun' | 'window-front' | 'window-section' | 'overhang-fins'
   | 'mli-blanket' | 'vacuum-gap' | 'property-integral' | 'cold-neck' | 'cryo-vessel' | 'cryo-line' | 'plate-fin-sink' | 'junction-chain' | 'cold-plate-channels' | 'cabinet-air' | 'peltier-module'
   | 'furnace-lining' | 'kiln-shell' | 'lining-anchor' | 'furnace-opening' | 'furnace-leak' | 'furnace-balance' | 'cooled-pipe' | 'billet-heating' | 'heating-element' | 'pressed-faces' | 'filled-joint' | 'spreading-plate'
@@ -7465,6 +7466,76 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'surface-sensor', title: 'Leads that cool the spot',
     labels: { ts: 't_s', ti: 't_i', ta: 't_a', dc: 'd_c', di: 'd_i', kb: 'k_b', Q: 'Q', h: 'h' },
     caption: 'Leads laid along the wall first cool a place beside the sensor instead.',
+  },
+  'mechanical/H-1201': {
+    figure: 'buried-body', title: 'Paths of the heat to the surface',
+    labels: { t1: 't_1', t2: 't_2', D: 'D', h: 'h', k: 'k', Q: 'Q' },
+    caption: 'A body that lies deeper loses less, but below a few diameters the depth hardly matters.',
+  },
+  'mechanical/H-1202': {
+    figure: 'two-cylinders', title: 'Off centre and side by side',
+    labels: { s: 's', D1: 'D_1', D2: 'D_2', t1: 't_1', t2: 't_2', sb: 's', g: 'g' },
+    caption: 'A small shift costs little. The loss grows fast once the gap is nearly closed.',
+  },
+  'mechanical/H-1205': {
+    figure: 'rectangle-field', title: 'Four sides, one field',
+    labels: { tl: 't_l', tr: 't_r', to: 't_o', tu: 't_u', a: 'a', b: 'b', x: 'x', y: 'y', tP: 't_P', tc: 't_c' },
+    caption: 'In a flat section the two long sides decide about the middle.',
+  },
+  'mechanical/H-2106': {
+    figure: 'flux-steps', title: 'Flux in steps',
+    labels: { t0: 't_0', tm: 't_m', ts: 't_s', tx: 't_x', x: 'x' },
+    caption: 'The peak falls at the end of a heating step, not always of the last one.',
+  },
+  'mechanical/H-2306': {
+    figure: 'stratified-tank', title: 'Hot over cold',
+    labels: { th: 't_h', tc: 't_c', tu: 't_u', ta: 't_a', H: 'H', D: 'D', Vu: 'V_u', delta: 'δ' },
+    caption: 'Tall and narrow tanks lose less of their useful water to the boundary.',
+  },
+  'mechanical/H-3102': {
+    figure: 'annulus-heated', title: 'Two walls, one stream',
+    labels: { Di: 'D_i', Do: 'D_o', v: 'v', qi: 'q_i', qo: 'q_o', twi: 't_wi', two: 't_wo', t1: 't_1', t2: 't_2', L: 'L' },
+    caption: 'Heat from one wall also warms the other wall.',
+  },
+  'mechanical/H-3301': {
+    figure: 'round-jet', title: 'One nozzle on a plate',
+    labels: { D: 'D', z: 'z', U: 'U', tj: 't_j', tw: 't_w', h0: 'h_0', hm: 'h_m', d: 'd', Ua: 'U_a' },
+    caption: 'Beyond seven diameters the centre cools less and less.',
+  },
+  'mechanical/H-3302': {
+    figure: 'jet-array', title: 'Nozzles over a web',
+    labels: { B: 'B', xn: 'x_n', z: 'z', U: 'U', tj: 't_j', tw: 't_w', hm: 'h_m', G: 'G', Ua: 'U_a' },
+    caption: 'Wide spacing saves air, close spacing dries faster.',
+  },
+  'mechanical/H-6010': {
+    figure: 'heat-network', title: 'From the plant to the customers',
+    labels: { Qf: 'Q_f', Qd: 'Q_d', Ql: 'Q_l', ts: 't_s', tr: 't_r', tg: 't_g', mw: 'm_w' },
+    caption: 'The return loses less than the supply because it is colder.',
+  },
+  'mechanical/H-6203': {
+    figure: 'ground-loop-pipes', title: 'Pipes in a trench',
+    labels: { s: 's', h: 'h', D: 'D', tf: 't_f', tg: 't_g', k: 'k', qL: 'q_L', n: 'n' },
+    caption: 'The surface renews the heat of the ground from above.',
+  },
+  'mechanical/H-7408': {
+    figure: 'hall-heat-load', title: 'Losses and gains of a hall',
+    labels: { ti: 't_i', te: 't_e', Qt: 'Q_t', Qv: 'Q_v', Qg: 'Q_g', Q: 'Q', n: 'n' },
+    caption: 'In a well insulated hall the air change is the largest loss.',
+  },
+  'mechanical/H-8202': {
+    figure: 'quench-cooling', title: 'Three stages in a bath',
+    labels: { t0: 't_0', tb: 't_b', tau: 'τ', tm: 't_m', vm: 'v_m' },
+    caption: 'The curve on the right turns the coefficient into a cooling rate at each temperature.',
+  },
+  'mechanical/H-8204': {
+    figure: 'induction-bar', title: 'Coil and skin',
+    labels: { D: 'D', L: 'L', delta: 'δ', H: 'H', f: 'f', m: 'm', P: 'P' },
+    caption: 'The core is heated only by conduction from the skin.',
+  },
+  'mechanical/H-9005': {
+    figure: 'soft-vacuum', title: 'Conductivity over pressure',
+    labels: { tc: 't_c', th: 't_h', s: 's', p: 'p', ka: 'k_a', q: 'q' },
+    caption: 'Multilayer insulation is best in a good vacuum and loses the most when it gets worse.',
   },
   'mechanical/H-7001': {
     figure: 'layered-wall', title: 'Resistances in a row',

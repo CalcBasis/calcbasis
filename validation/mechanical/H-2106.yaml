@@ -1,0 +1,111 @@
+calculation: mechanical/H-2106
+cases:
+- id: H-2106-V1
+  title: 'Brake disc: two stops with cooling between'
+  kind: cross_check
+  source: Implicit finite differences in a slab of 200 mm, 1500 cells.
+  inputs:
+    start_temperature: 20 degC
+    conductivity: 45 W/(m*K)
+    density: 7850 kg/m**3
+    specific_heat: 480 J/(kg*K)
+    steps: &id001
+    - duration: 10 s
+      flux: 2000.0 kW/m**2
+    - duration: 20 s
+      flux: -200.0 kW/m**2
+    - duration: 5 s
+      flux: 3000.0 kW/m**2
+    depth: 5 mm
+  expect:
+    no_warnings: true
+    results:
+      surface_temperature:
+        value: 712.162467
+        unit: degC
+        rel_tol: 0.001
+      depth_temperature:
+        value: 438.027664
+        unit: degC
+        rel_tol: 0.001
+      highest_temperature:
+        value: 712.162467
+        unit: degC
+        rel_tol: 0.001
+      highest_time:
+        value: 35.0
+        unit: s
+        rel_tol: 1.0e-06
+      heat:
+        value: 31000.0
+        unit: kJ/m**2
+        rel_tol: 1.0e-06
+- id: H-2106-V2
+  title: One long step
+  kind: hand_calculation
+  source: Rise 2·q·(a·τ/π)^0.5/k.
+  inputs:
+    start_temperature: 20 degC
+    conductivity: 45 W/(m*K)
+    density: 7850 kg/m**3
+    specific_heat: 480 J/(kg*K)
+    steps:
+    - duration: 100 s
+      flux: 500 kW/m**2
+    depth: 0 mm
+  expect:
+    no_warnings: true
+    results:
+      surface_temperature:
+        value: 453.274729
+        unit: degC
+        rel_tol: 1.0e-06
+      reach:
+        value: 126.137342
+        unit: mm
+        rel_tol: 1.0e-06
+- id: H-2106-B1
+  title: Heat in and out again
+  kind: boundary
+  source: The surface ends below the start when as much is taken off; the highest value stays.
+  inputs:
+    start_temperature: 20 degC
+    conductivity: 45 W/(m*K)
+    density: 7850 kg/m**3
+    specific_heat: 480 J/(kg*K)
+    steps:
+    - duration: 10 s
+      flux: 100 kW/m**2
+    - duration: 10 s
+      flux: -100 kW/m**2
+    depth: 0 mm
+    thickness: 20 mm
+  expect:
+    warnings:
+    - too_thin
+    results:
+      heat:
+        value: 0.0
+        unit: kJ/m**2
+        abs_tol: 1.0e-09
+      highest_temperature:
+        value: 47.4027
+        unit: degC
+        rel_tol: 1.0e-06
+      surface_temperature:
+        value: 3.94787001
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-2106-R1
+  title: Depth beyond the body
+  kind: reject
+  source: 30 mm in a wall of 20 mm.
+  inputs:
+    start_temperature: 20 degC
+    conductivity: 45 W/(m*K)
+    density: 7850 kg/m**3
+    specific_heat: 480 J/(kg*K)
+    steps: *id001
+    depth: 30 mm
+    thickness: 20 mm
+  expect_error: out_of_scope

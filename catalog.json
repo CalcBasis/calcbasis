@@ -1006,10 +1006,15 @@
       "name": "Windows and shading (GB)",
       "name_zh": "门窗幕墙与遮阳（国标）",
       "description": "Windows and curtain walls to the Chinese thermal design code GB 50176: heat transfer coefficient of glass, frame and edges, condensation on the inside, solar heat gain coefficient, and shading by overhangs and side fins."
+    },
+    "heating-supply": {
+      "name": "Heating loads, networks and ground loops",
+      "name_zh": "供热负荷、热网与地埋管",
+      "description": "How much heat a hall or room needs in winter by its walls and air change, what a district heating network loses in a year and how far its supply cools, and the pipe that a heat pump needs in the ground."
     }
   },
   "counts": {
-    "available": 4228,
+    "available": 4242,
     "hosted": 633,
     "planned": 0
   },
@@ -643172,6 +643177,776 @@
       "featured_case": "H-1105-V1"
     },
     {
+      "id": "mechanical/H-1201",
+      "name": "Buried sphere, disc, cylinder or ellipsoid: shape factor and heat flow",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Steady heat flow from a sphere, a disc on the surface, a long buried cylinder or an ellipsoid into a large solid such as soil, by its conduction shape factor.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "body",
+          "description": "Sphere far from any surface, sphere below a surface at one temperature, sphere below an insulated surface, disc on an otherwise insulated surface, long cylinder below a surface at one temperature, or ellipsoid of revolution far from any surface.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "sphere",
+            "sphere_below_surface",
+            "sphere_below_insulation",
+            "disc_on_surface",
+            "cylinder_below_surface",
+            "ellipsoid"
+          ]
+        },
+        {
+          "name": "diameter",
+          "description": "Diameter of the body; for the ellipsoid that of its round section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "depth",
+          "description": "Depth of the centre below the surface.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "length",
+          "description": "Length of the cylinder, or of the ellipsoid along its axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "body_temperature",
+          "description": "Temperature of the surface of the body.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_1",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "other_temperature",
+          "description": "Temperature of the surface, or of the solid far away.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_2",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "conductivity",
+          "description": "Thermal conductivity of the solid or soil.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "heat_flow",
+          "description": "Heat flow from the body; negative if it takes up heat.",
+          "unit": "W",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "shape_factor",
+          "description": "Shape factor.",
+          "unit": "m",
+          "symbol": "S",
+          "symbol_latex": "S"
+        },
+        {
+          "name": "resistance",
+          "description": "Thermal resistance between body and surroundings.",
+          "unit": "K/W",
+          "symbol": "R_t",
+          "symbol_latex": "R_t"
+        },
+        {
+          "name": "flux",
+          "description": "Mean heat flux on the surface of the body.",
+          "unit": "W/m**2",
+          "symbol": "q",
+          "symbol_latex": "q"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Q = k·S·(t_1 − t_2), R_t = 1/(k·S), r = D/2",
+          "latex": "Q = k S (t_1 - t_2), \\quad R_t = \\frac{1}{k S}, \\quad r = \\frac{D}{2}"
+        },
+        {
+          "text": "S = 4·π·r (sphere), S = 4·r (disc_on_surface)",
+          "latex": "S = 4 \\pi r \\ \\text{(sphere)}, \\quad S = 4 r \\ \\text{(disc\\_on\\_surface)}"
+        },
+        {
+          "text": "S = 4·π·r·sinh(a)·Σ 1/sinh(n·a), cosh(a) = h/r (sphere_below_surface)",
+          "latex": "S = 4 \\pi r \\sinh a \\sum_{n=1}^{\\infty} \\frac{1}{\\sinh (n a)}, \\quad \\cosh a = \\frac{h}{r} \\quad \\text{(sphere\\_below\\_surface)}"
+        },
+        {
+          "text": "S = 4·π·r·sinh(a)·Σ (−1)^(n+1)/sinh(n·a) (sphere_below_insulation)",
+          "latex": "S = 4 \\pi r \\sinh a \\sum_{n=1}^{\\infty} \\frac{(-1)^{n+1}}{\\sinh (n a)} \\quad \\text{(sphere\\_below\\_insulation)}"
+        },
+        {
+          "text": "S = 2·π·L/arcosh(h/r) (cylinder_below_surface)",
+          "latex": "S = \\frac{2 \\pi L}{\\operatorname{arcosh} (h / r)} \\quad \\text{(cylinder\\_below\\_surface)}"
+        },
+        {
+          "text": "S = 2·π·L·e/artanh(e), e = [1 − (D/L)²]^0.5, L > D (ellipsoid)",
+          "latex": "S = \\frac{2 \\pi L e}{\\operatorname{artanh} e}, \\quad e = \\sqrt{1 - (D / L)^2}, \\quad L > D \\quad \\text{(ellipsoid)}"
+        },
+        {
+          "text": "S = 2·π·L·e/arctan(e), e = [(D/L)² − 1]^0.5, L < D (ellipsoid)",
+          "latex": "S = \\frac{2 \\pi L e}{\\arctan e}, \\quad e = \\sqrt{(D / L)^2 - 1}, \\quad L < D \\quad \\text{(ellipsoid)}"
+        },
+        {
+          "text": "q = Q/A",
+          "latex": "q = \\frac{Q}{A}"
+        }
+      ],
+      "assumptions": [
+        "The solid is large, uniform and in steady state; the body has one temperature on its whole surface.",
+        "The surface of the ground takes the given temperature: the resistance to the air is left out."
+      ],
+      "limitations": [
+        "A buried body needs months to years to reach the steady state.",
+        "Frost, moving ground water and drying of the soil change the heat flow.",
+        "The cylinder is for lengths far above the depth: its ends are left out. For pipes with insulation see mechanical/P-812.",
+        "A layer of insulation on the body is a resistance in series: see mechanical/H-1003."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "A Heat Transfer Textbook, 6th edition",
+          "license_status": "method_cited",
+          "publisher": "J. H. Lienhard IV and J. H. Lienhard V, Phlogiston Press",
+          "year": 2024,
+          "section": "Section 5.7, table 5.4, example 5.11",
+          "url": "https://ahtt.mit.edu/wp-content/uploads/2024/04/AHTTv600.pdf",
+          "note": "Read for the shape factors of cylinders, spheres, discs and ellipsoids; the numbers of the example are used as a verification case. Its equation for a sphere near a plane is the first term of the series used here."
+        },
+        {
+          "title": "Sphere near a plane by images",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "The sum over the images of a sphere in a plane, or in an equal sphere, solves the equation of conduction exactly."
+        }
+      ],
+      "related": [
+        "mechanical/P-812",
+        "mechanical/H-1003",
+        "mechanical/H-1202",
+        "mechanical/H-1405"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 4,
+          "hand_calculation": 1,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/H-1201.yaml"
+      },
+      "name_zh": "埋地球体、圆柱与椭球的形状因子散热",
+      "keywords": [
+        "conduction shape factor",
+        "buried sphere heat loss",
+        "heat loss of a buried tank",
+        "disc on the ground",
+        "sphere in soil",
+        "ellipsoid conduction",
+        "导热形状因子",
+        "埋地球罐散热",
+        "埋地储罐热损失",
+        "圆盘向地面传热",
+        "埋地物体散热",
+        "形状系数",
+        "conduction shape factor buried object",
+        "buried tank heat loss",
+        "埋地储罐散热",
+        "形状因子法",
+        "导热形状系数",
+        "埋在地下的球罐",
+        "球罐向土壤散热",
+        "buried spherical tank"
+      ],
+      "group": "heat-conduction",
+      "slug": "h-1201-buried-body-shape-factor",
+      "guidance": "Use this for buried tanks, foundations of small heaters and bodies far inside a solid. The ground needs months to reach this state, so the first weeks take more heat. Buried pipes with insulation are in mechanical/P-812.",
+      "updated": "2026-12-25T12:32:55+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-1201-V1"
+    },
+    {
+      "id": "mechanical/H-1202",
+      "name": "Two long cylinders, one in the other or side by side: heat flow",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Steady heat flow per length between a pipe and an eccentric shell around it, or between two parallel pipes in a large solid, with the loss or gain by the offset.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "arrangement",
+          "description": "One cylinder inside the other, or both side by side in a large solid.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "inside",
+            "side_by_side"
+          ]
+        },
+        {
+          "name": "first_diameter",
+          "description": "Diameter of the first cylinder; inside: outer diameter of the inner one.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{1}"
+        },
+        {
+          "name": "second_diameter",
+          "description": "Diameter of the second cylinder; inside: inner diameter of the outer one.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{2}"
+        },
+        {
+          "name": "axis_distance",
+          "description": "Distance between the two axes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "first_temperature",
+          "description": "Temperature of the surface of the first cylinder.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_1",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "second_temperature",
+          "description": "Temperature of the surface of the second cylinder.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_2",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "conductivity",
+          "description": "Thermal conductivity of the material between them.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "heat_per_length",
+          "description": "Heat flow from the first to the second cylinder per length.",
+          "unit": "W/m",
+          "symbol": "q_L",
+          "symbol_latex": "q_{L}"
+        },
+        {
+          "name": "shape_factor",
+          "description": "Shape factor per length.",
+          "unit": "1",
+          "symbol": "S_L",
+          "symbol_latex": "S_{L}"
+        },
+        {
+          "name": "resistance",
+          "description": "Thermal resistance times length.",
+          "unit": "m*K/W",
+          "symbol": "R_L",
+          "symbol_latex": "R_{L}"
+        },
+        {
+          "name": "gap",
+          "description": "Smallest distance between the surfaces.",
+          "unit": "mm",
+          "symbol": "g",
+          "symbol_latex": "g"
+        },
+        {
+          "name": "offset_ratio",
+          "description": "Heat flow over that of the centred cylinder (inside).",
+          "unit": "1",
+          "symbol": "φ",
+          "symbol_latex": "\\varphi"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "q_L = k·S_L·(t_1 − t_2), R_L = 1/(k·S_L)",
+          "latex": "q_L = k S_L (t_1 - t_2), \\quad R_L = \\frac{1}{k S_L}"
+        },
+        {
+          "text": "S_L = 2·π/arcosh[(D_1² + D_2² − 4·s²)/(2·D_1·D_2)] (inside)",
+          "latex": "S_L = \\frac{2 \\pi}{\\operatorname{arcosh} \\dfrac{D_1^2 + D_2^2 - 4 s^2}{2 D_1 D_2}} \\quad \\text{(inside)}"
+        },
+        {
+          "text": "S_L = 2·π/arcosh[(4·s² − D_1² − D_2²)/(2·D_1·D_2)] (side_by_side)",
+          "latex": "S_L = \\frac{2 \\pi}{\\operatorname{arcosh} \\dfrac{4 s^2 - D_1^2 - D_2^2}{2 D_1 D_2}} \\quad \\text{(side\\_by\\_side)}"
+        },
+        {
+          "text": "φ = S_L·ln(D_2/D_1)/(2·π)",
+          "latex": "\\varphi = \\frac{S_L \\ln (D_2 / D_1)}{2 \\pi}"
+        },
+        {
+          "text": "g = (D_2 − D_1)/2 − s (inside), g = s − (D_1 + D_2)/2 (side_by_side)",
+          "latex": "\\begin{gathered} g = \\frac{D_2 - D_1}{2} - s \\quad \\text{(inside)} \\\\ g = s - \\frac{D_1 + D_2}{2} \\quad \\text{(side\\_by\\_side)} \\end{gathered}"
+        }
+      ],
+      "assumptions": [
+        "Both cylinders are long and each has one temperature on its surface.",
+        "The material between them is uniform and still."
+      ],
+      "limitations": [
+        "Side by side: no heat goes to the surroundings. Two pipes near the surface of the ground lose heat to it as well.",
+        "Air in the gap also moves and radiates: use an effective conductivity."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "A Heat Transfer Textbook, 6th edition",
+          "license_status": "method_cited",
+          "publisher": "J. H. Lienhard IV and J. H. Lienhard V, Phlogiston Press",
+          "year": 2024,
+          "section": "Section 5.7, table 5.4, example 5.11",
+          "url": "https://ahtt.mit.edu/wp-content/uploads/2024/04/AHTTv600.pdf",
+          "note": "Read for the shape factors of cylinders, spheres, discs and ellipsoids; the numbers of the example are used as a verification case. Its equation for a sphere near a plane is the first term of the series used here."
+        }
+      ],
+      "related": [
+        "mechanical/H-1002",
+        "mechanical/P-812",
+        "mechanical/H-1201"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/H-1202.yaml"
+      },
+      "name_zh": "偏心圆管或两平行圆柱间的导热",
+      "keywords": [
+        "eccentric cylinders conduction",
+        "eccentric insulation heat loss",
+        "pipe not centred in its casing",
+        "two parallel pipes in soil",
+        "heat exchange between buried pipes",
+        "shape factor two cylinders",
+        "偏心圆管导热",
+        "偏心保温热损失",
+        "两根平行埋管换热",
+        "供回水管之间传热",
+        "管道偏心",
+        "eccentric pipe insulation",
+        "two parallel pipes heat exchange",
+        "偏心保温",
+        "两根平行管道间传热",
+        "套管偏心散热"
+      ],
+      "group": "heat-conduction",
+      "slug": "h-1202-two-cylinders-shape-factor",
+      "guidance": "Use this for a pipe that has sunk inside its casing or insulation, and for two pipes side by side in concrete or ground. The offset ratio shows how much the loss grows against a centred pipe.",
+      "updated": "2026-12-25T12:32:55+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-1202-V1"
+    },
+    {
+      "id": "mechanical/H-1205",
+      "name": "Rectangular bar with four side temperatures: temperature at any point",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Steady temperature at a point and in the middle of a long bar of rectangular section whose four sides each have their own temperature, with or without heat set free inside.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "width",
+          "description": "Width of the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "height",
+          "description": "Height of the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "left_temperature",
+          "description": "Temperature of the left side.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_l",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_l"
+        },
+        {
+          "name": "right_temperature",
+          "description": "Temperature of the right side.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_r",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_r"
+        },
+        {
+          "name": "lower_temperature",
+          "description": "Temperature of the lower side.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_u",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{u}"
+        },
+        {
+          "name": "upper_temperature",
+          "description": "Temperature of the upper side.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_o",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{o}"
+        },
+        {
+          "name": "point_x",
+          "description": "Distance of the point from the left side.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "x"
+        },
+        {
+          "name": "point_y",
+          "description": "Distance of the point from the lower side.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "y",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "y"
+        },
+        {
+          "name": "heat_source",
+          "description": "Heat set free per volume.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q_v",
+          "unit": "kW/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kW/m**3"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no heat set free inside",
+            "unit": "kW/m**3"
+          },
+          "symbol_latex": "q_{v}"
+        },
+        {
+          "name": "conductivity",
+          "description": "Thermal conductivity; needed with a heat source.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "temperature",
+          "description": "Temperature at the point.",
+          "unit": "degC",
+          "symbol": "t_P",
+          "symbol_latex": "t_{P}"
+        },
+        {
+          "name": "centre_temperature",
+          "description": "Temperature in the middle of the section.",
+          "unit": "degC",
+          "symbol": "t_c",
+          "symbol_latex": "t_{c}"
+        },
+        {
+          "name": "source_rise",
+          "description": "Part of the temperature at the point that comes from the heat source.",
+          "unit": "K",
+          "symbol": "Δt_q",
+          "symbol_latex": "\\Delta t_q"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "t_P = w_l·t_l + w_r·t_r + w_u·t_u + w_o·t_o + Δt_q",
+          "latex": "t_P = w_l t_l + w_r t_r + w_u t_u + w_o t_o + \\Delta t_q"
+        },
+        {
+          "text": "w_o = Σ 4/(n·π)·sin(n·π·x/a)·sinh(n·π·y/a)/sinh(n·π·b/a), n = 1, 3, 5, …",
+          "latex": "w_o = \\sum_{n = 1, 3, \\dots} \\frac{4}{n \\pi} \\sin \\frac{n \\pi x}{a} \\, \\frac{\\sinh (n \\pi y / a)}{\\sinh (n \\pi b / a)}"
+        },
+        {
+          "text": "w_u, w_l, w_r: the same with the sides exchanged, w_l + w_r + w_u + w_o = 1",
+          "latex": "w_l + w_r + w_u + w_o = 1"
+        },
+        {
+          "text": "Δt_q = q_v/(2·k)·[x·(a − x) − Σ 8·a²/(n·π)³·sin(n·π·x/a)·cosh(n·π·(y − b/2)/a)/cosh(n·π·b/(2·a))]",
+          "latex": "\\Delta t_q = \\frac{q_v}{2 k} \\left[ x (a - x) - \\sum_{n = 1, 3, \\dots} \\frac{8 a^2}{(n \\pi)^3} \\sin \\frac{n \\pi x}{a} \\, \\frac{\\cosh [n \\pi (y - b / 2) / a]}{\\cosh [n \\pi b / (2 a)]} \\right]"
+        },
+        {
+          "text": "t_c = t_P at x = a/2, y = b/2",
+          "latex": "t_c = t_P \\ \\text{at} \\ x = \\frac{a}{2}, \\ y = \\frac{b}{2}"
+        }
+      ],
+      "assumptions": [
+        "The bar is long, uniform and in steady state; each side has one temperature."
+      ],
+      "limitations": [
+        "Two sides of different temperature make a jump at their corner: the heat flow through the sides has no finite value there and is not given.",
+        "For sides cooled by a fluid give the temperature of the surface, not that of the fluid.",
+        "The point has to keep 0.1 % of the shorter side away from the sides."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Series for a rectangle with given side temperatures and a heat source",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived by separation of the variables of the equation of conduction, one side at a time, and added up."
+        }
+      ],
+      "related": [
+        "mechanical/H-1001",
+        "mechanical/H-1101",
+        "mechanical/H-1104",
+        "mechanical/H-2007"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/H-1205.yaml"
+      },
+      "name_zh": "矩形截面二维稳态温度场",
+      "keywords": [
+        "two dimensional conduction rectangle",
+        "temperature in a rectangular bar",
+        "steady 2D temperature field",
+        "busbar inside temperature",
+        "four side temperatures",
+        "矩形截面温度场",
+        "二维稳态导热",
+        "方形截面中心温度",
+        "四边定温",
+        "有内热源的矩形截面",
+        "2D steady conduction analytical solution",
+        "rectangular bar temperature",
+        "二维导热解析解",
+        "矩形截面温度"
+      ],
+      "group": "heat-conduction",
+      "slug": "h-1205-rectangle-temperature-field",
+      "guidance": "Use this for bars, beams and busbars whose sides have different temperatures, and to check a finite element model. A heat source raises the middle most. For a plate cooled on two faces take mechanical/H-1105.",
+      "updated": "2026-12-25T12:32:55+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-1205-V1"
+    },
+    {
       "id": "mechanical/H-1301",
       "name": "Straight fin of constant section: temperature and heat flow",
       "version": "1.0.0",
@@ -650910,6 +651685,279 @@
       "featured_case": "H-2105-V1"
     },
     {
+      "id": "mechanical/H-2106",
+      "name": "Thick body under a changing heat flux: surface and inner temperature",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Temperature of the surface and at a depth of a thick body while the heat flux on it changes in steps, such as brake discs, hearths, walls in a fire or parts under pulses.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "start_temperature",
+          "description": "Temperature of the body at the start.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_0",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_0"
+        },
+        {
+          "name": "conductivity",
+          "description": "Thermal conductivity of the body.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "density",
+          "description": "Density of the body.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "specific_heat",
+          "description": "Specific heat of the body.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "J/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "J/(kg*K)"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "steps",
+          "description": "Heat flux into the surface, one after the other; negative while the surface is cooled.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "duration",
+              "description": "Duration of the step.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "τ_i",
+              "unit": "s",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "s"
+              },
+              "symbol_latex": "\\tau_{i}"
+            },
+            {
+              "name": "flux",
+              "description": "Heat flux into the surface.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "q_i",
+              "unit": "kW/m**2",
+              "symbol_latex": "q_i"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 60
+        },
+        {
+          "name": "depth",
+          "description": "Depth below the surface for the inner temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "at the surface",
+            "unit": "mm"
+          },
+          "symbol_latex": "x"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the body, to check that it counts as thick.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "surface_temperature",
+          "description": "Temperature of the surface at the end of the last step.",
+          "unit": "degC",
+          "symbol": "t_s",
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "highest_temperature",
+          "description": "Highest temperature of the surface at the end of any step.",
+          "unit": "degC",
+          "symbol": "t_m",
+          "symbol_latex": "t_{m}"
+        },
+        {
+          "name": "highest_time",
+          "description": "Time of that temperature.",
+          "unit": "s",
+          "symbol": "τ_m",
+          "symbol_latex": "\\tau_{m}"
+        },
+        {
+          "name": "depth_temperature",
+          "description": "Temperature at the depth at the end.",
+          "unit": "degC",
+          "symbol": "t_x",
+          "symbol_latex": "t_{x}"
+        },
+        {
+          "name": "heat",
+          "description": "Heat taken up per area.",
+          "unit": "kJ/m**2",
+          "symbol": "E",
+          "symbol_latex": "E"
+        },
+        {
+          "name": "reach",
+          "description": "Depth that the heat has reached.",
+          "unit": "mm",
+          "symbol": "δ",
+          "symbol_latex": "\\delta"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "a = k/(ρ·c), Δq_i = q_i − q_{i−1}, q_0 = 0",
+          "latex": "a = \\frac{k}{\\rho c}, \\quad \\Delta q_i = q_i - q_{i-1}, \\quad q_0 = 0"
+        },
+        {
+          "text": "t(x, τ) = t_0 + Σ Δq_i·F(x, τ − τ_s,i)",
+          "latex": "t(x, \\tau) = t_0 + \\sum \\Delta q_i F(x, \\tau - \\tau_{s,i})"
+        },
+        {
+          "text": "F(x, τ) = 2/k·(a·τ/π)^0.5·exp[−x²/(4·a·τ)] − x/k·erfc[x/(2·(a·τ)^0.5)]",
+          "latex": "F(x, \\tau) = \\frac{2}{k} \\sqrt{\\frac{a \\tau}{\\pi}} \\, e^{-x^2 / (4 a \\tau)} - \\frac{x}{k} \\operatorname{erfc} \\frac{x}{2 \\sqrt{a \\tau}}"
+        },
+        {
+          "text": "E = Σ q_i·τ_i",
+          "latex": "E = \\sum q_i \\tau_i"
+        },
+        {
+          "text": "δ = 3.65·(a·τ)^0.5",
+          "latex": "\\delta = 3.65 \\sqrt{a \\tau}"
+        }
+      ],
+      "assumptions": [
+        "The body is so thick that its far side stays cold; heat flows only at a right angle to the surface.",
+        "The properties are constant and the flux is even over the surface."
+      ],
+      "limitations": [
+        "The highest temperature is taken from the ends of the steps, where it lies as long as the flux is constant within each step.",
+        "Heat lost by radiation or convection has to be taken off the flux of each step.",
+        "Melting and other changes of state are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Superposition of steps of heat flux on a semi-infinite body",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "The answer to one step follows from the equation of conduction; the equation is linear, so steps add up (Duhamel)."
+        }
+      ],
+      "related": [
+        "mechanical/H-2101",
+        "mechanical/H-2103",
+        "mechanical/H-2001",
+        "mechanical/H-2105"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/H-2106.yaml"
+      },
+      "name_zh": "变热流下厚壁表面温度",
+      "keywords": [
+        "time varying heat flux",
+        "Duhamel superposition",
+        "surface temperature under heat pulses",
+        "stepwise heat flux",
+        "pulsed heating of a surface",
+        "semi infinite solid heat flux",
+        "变热流表面温度",
+        "杜哈梅积分",
+        "脉冲加热表面温升",
+        "分段热流",
+        "半无限大物体热流",
+        "brake disc surface temperature",
+        "heat flux steps thick wall",
+        "制动盘表面温度",
+        "阶梯热流",
+        "热流随时间变化",
+        "heating in steps wall surface",
+        "热流分段变化时表面温度"
+      ],
+      "group": "transient-heating",
+      "slug": "h-2106-changing-heat-flux",
+      "guidance": "Use this for brakes, fire tests, welding passes and heaters that switch. Give the flux as steps; a negative one cools. For one sudden change of temperature or a film see mechanical/H-2101.",
+      "updated": "2026-12-25T12:32:55+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-2106-V1"
+    },
+    {
       "id": "mechanical/H-2201",
       "name": "Freezing or melting of a flat layer: thickness and time (Stefan)",
       "version": "1.0.0",
@@ -654264,6 +655312,363 @@
       "featured_case": "H-2305-V1"
     },
     {
+      "id": "mechanical/H-2306",
+      "name": "Stratified hot water tank: usable volume and heat after standing",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Hot water left in a tank with hot water above cold after it stands for some time: temperature of the hot layer, spread of the boundary, volume above the lowest useful temperature and its heat.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "diameter",
+          "description": "Inner diameter of the upright tank.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "height",
+          "description": "Height of the water.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "hot_share",
+          "description": "Share of the volume that is hot at the start.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "hot_temperature",
+          "description": "Temperature of the hot water at the start.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_h",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{h}"
+        },
+        {
+          "name": "cold_temperature",
+          "description": "Temperature of the cold water at the start.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_c",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{c}"
+        },
+        {
+          "name": "least_temperature",
+          "description": "Lowest useful temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_u",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{u}"
+        },
+        {
+          "name": "ambient_temperature",
+          "description": "Temperature around the tank.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_a",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_a"
+        },
+        {
+          "name": "standing_time",
+          "description": "Time the tank stands.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "τ",
+          "unit": "h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "h"
+          },
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "loss_coefficient",
+          "description": "Heat transfer coefficient of the insulated wall and top, from mechanical/H-5101.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "U",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "U"
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Thickness of the metal wall, which carries heat downwards.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "wall left out",
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "wall_conductivity",
+          "description": "Conductivity of the wall.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_w",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "W/(m*K)"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "wall left out",
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k_w"
+        },
+        {
+          "name": "mixing_factor",
+          "description": "Spread of the boundary by mixing over that by conduction in still water.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "still water",
+            "unit": "1"
+          },
+          "symbol_latex": "m"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "usable_volume",
+          "description": "Volume of water above the lowest useful temperature.",
+          "unit": "m**3",
+          "symbol": "V_u",
+          "symbol_latex": "V_u"
+        },
+        {
+          "name": "usable_heat",
+          "description": "Heat of that volume above the cold water.",
+          "unit": "kWh",
+          "symbol": "Q_u",
+          "symbol_latex": "Q_{u}"
+        },
+        {
+          "name": "mean_temperature",
+          "description": "Mean temperature of that volume.",
+          "unit": "degC",
+          "symbol": "t_m",
+          "symbol_latex": "t_{m}"
+        },
+        {
+          "name": "hot_end_temperature",
+          "description": "Temperature of the hot layer after standing.",
+          "unit": "degC",
+          "symbol": "t_h2",
+          "symbol_latex": "t_{\\mathrm{h2}}"
+        },
+        {
+          "name": "cold_end_temperature",
+          "description": "Temperature of the cold layer after standing.",
+          "unit": "degC",
+          "symbol": "t_c2",
+          "symbol_latex": "t_{\\mathrm{c2}}"
+        },
+        {
+          "name": "boundary_thickness",
+          "description": "Height over which 80 % of the change of temperature lies.",
+          "unit": "mm",
+          "symbol": "δ",
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "store_efficiency",
+          "description": "Usable heat over the heat stored at the start.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "V = π·D²/4·H, H_h = f·H",
+          "latex": "V = \\frac{\\pi D^2}{4} H, \\quad H_h = f H"
+        },
+        {
+          "text": "t_h2 = t_a + (t_h − t_a)·exp[−U·(4/D + 1/H_h)·τ/(ρ·c)]",
+          "latex": "t_{h2} = t_a + (t_h - t_a) \\exp \\left[ - \\frac{U (4 / D + 1 / H_h) \\tau}{\\rho c} \\right]"
+        },
+        {
+          "text": "t_c2 = t_a + (t_c − t_a)·exp[−4·U·τ/(D·ρ·c)]",
+          "latex": "t_{c2} = t_a + (t_c - t_a) \\exp \\left[ - \\frac{4 U \\tau}{D \\rho c} \\right]"
+        },
+        {
+          "text": "a_e = m·(k + 4·s·k_w/D)/(ρ·c), σ = 2·(a_e·τ)^0.5",
+          "latex": "a_e = \\frac{m (k + 4 s k_w / D)}{\\rho c}, \\quad \\sigma = 2 \\sqrt{a_e \\tau}"
+        },
+        {
+          "text": "t(z) = t_c2 + (t_h2 − t_c2)·[1 + erf((z − z_0)/σ)]/2, z_0 = H − H_h",
+          "latex": "t(z) = t_{c2} + \\frac{t_{h2} - t_{c2}}{2} \\left[ 1 + \\operatorname{erf} \\frac{z - z_0}{\\sigma} \\right], \\quad z_0 = H - H_h"
+        },
+        {
+          "text": "δ = 1.812·σ",
+          "latex": "\\delta = 1.812 \\sigma"
+        },
+        {
+          "text": "V_u = π·D²/4·(H − z_u), t(z_u) = t_u",
+          "latex": "V_u = \\frac{\\pi D^2}{4} (H - z_u), \\quad t(z_u) = t_u"
+        },
+        {
+          "text": "Q_u = ρ·c·V_u·(t_m − t_c), η = Q_u/[ρ·c·f·V·(t_h − t_c)]",
+          "latex": "Q_u = \\rho c V_u (t_m - t_c), \\quad \\eta = \\frac{Q_u}{\\rho c f V (t_h - t_c)}"
+        }
+      ],
+      "assumptions": [
+        "Hot water lies above cold water; the hot layer mixes itself as its top cools.",
+        "Water: ρ = 990 kg/m³, c = 4180 J/(kg·K), k = 0.63 W/(m·K), as at 45 °C.",
+        "The side loses heat evenly; the loss of the bottom is left out."
+      ],
+      "limitations": [
+        "Filling and drawing with fast jets destroys the layers: the mixing factor for this needs a measurement.",
+        "No heating and no draw while the tank stands.",
+        "For warm water in use keep the rules against legionella on the lowest temperature."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Two layers of water with a boundary that spreads by conduction",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from the balance of heat of each layer and the equation of conduction for two bodies in contact."
+        }
+      ],
+      "related": [
+        "mechanical/H-2305",
+        "mechanical/H-5113",
+        "mechanical/H-5101",
+        "mechanical/S-7002"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/H-2306.yaml"
+      },
+      "name_zh": "分层热水储罐可用热量",
+      "keywords": [
+        "stratified storage tank",
+        "thermocline thickness",
+        "usable hot water volume",
+        "hot water tank standing loss",
+        "thermal store stratification",
+        "domestic hot water cylinder",
+        "分层蓄热水箱",
+        "斜温层厚度",
+        "热水罐有效容积",
+        "水箱温度分层",
+        "蓄热罐散热",
+        "生活热水储罐",
+        "hot water store stratification",
+        "蓄热水箱可用热量",
+        "hot water left in a tank after a day",
+        "热水箱放一天后还剩多少热水",
+        "能用的热水"
+      ],
+      "group": "freezing-heat-storage",
+      "slug": "h-2306-stratified-hot-water-tank",
+      "guidance": "Use this for hot water stores that stand between charging and use. A steel wall and stirring at the inlets thicken the boundary: raise the mixing factor and compare. The loss of a mixed store is in mechanical/H-2305.",
+      "updated": "2026-12-25T12:32:55+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-2306-V1"
+    },
+    {
       "id": "mechanical/H-3001",
       "name": "Forced convection on a flat plate: laminar, transitional and turbulent",
       "version": "1.0.0",
@@ -655562,6 +656967,352 @@
         }
       ],
       "featured_case": "H-3101-V1"
+    },
+    {
+      "id": "mechanical/H-3102",
+      "name": "Laminar flow in an annulus heated on one or both walls",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Nusselt numbers, wall temperatures and pressure drop of developed laminar flow between two concentric tubes with a constant heat flux on the inner wall, the outer wall or both.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "inner_diameter",
+          "description": "Outer diameter of the inner tube.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_i"
+        },
+        {
+          "name": "outer_diameter",
+          "description": "Inner diameter of the outer tube.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{o}"
+        },
+        {
+          "name": "length",
+          "description": "Heated length.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "velocity",
+          "description": "Mean velocity of the fluid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "v",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "v"
+        },
+        {
+          "name": "density",
+          "description": "Density of the fluid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "dynamic_viscosity",
+          "description": "Dynamic viscosity of the fluid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "specific_heat",
+          "description": "Specific heat of the fluid at constant pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "J/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "J/(kg*K)"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "conductivity",
+          "description": "Thermal conductivity of the fluid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "inner_flux",
+          "description": "Heat flux from the inner wall into the fluid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q_i",
+          "unit": "kW/m**2",
+          "symbol_latex": "q_i"
+        },
+        {
+          "name": "outer_flux",
+          "description": "Heat flux from the outer wall into the fluid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q_o",
+          "unit": "kW/m**2",
+          "symbol_latex": "q_o"
+        },
+        {
+          "name": "inlet_temperature",
+          "description": "Temperature of the fluid at the inlet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_1",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_1"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "inner_nusselt",
+          "description": "Nusselt number of the inner wall with the outer one insulated.",
+          "unit": "1",
+          "symbol": "Nu_ii",
+          "symbol_latex": "\\mathrm{Nu}_{\\mathrm{ii}}"
+        },
+        {
+          "name": "outer_nusselt",
+          "description": "Nusselt number of the outer wall with the inner one insulated.",
+          "unit": "1",
+          "symbol": "Nu_oo",
+          "symbol_latex": "\\mathrm{Nu}_{\\mathrm{oo}}"
+        },
+        {
+          "name": "inner_influence",
+          "description": "Effect of the outer flux on the inner wall.",
+          "unit": "1",
+          "symbol": "θ_i",
+          "symbol_latex": "\\theta_i"
+        },
+        {
+          "name": "outer_influence",
+          "description": "Effect of the inner flux on the outer wall.",
+          "unit": "1",
+          "symbol": "θ_o",
+          "symbol_latex": "\\theta_{o}"
+        },
+        {
+          "name": "outlet_temperature",
+          "description": "Mean temperature of the fluid at the outlet.",
+          "unit": "degC",
+          "symbol": "t_2",
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "inner_wall_temperature",
+          "description": "Temperature of the inner wall at the outlet.",
+          "unit": "degC",
+          "symbol": "t_wi",
+          "symbol_latex": "t_{wi}"
+        },
+        {
+          "name": "outer_wall_temperature",
+          "description": "Temperature of the outer wall at the outlet.",
+          "unit": "degC",
+          "symbol": "t_wo",
+          "symbol_latex": "t_{\\mathrm{wo}}"
+        },
+        {
+          "name": "pressure_drop",
+          "description": "Pressure drop by friction.",
+          "unit": "kPa",
+          "symbol": "Δp",
+          "symbol_latex": "\\Delta p"
+        },
+        {
+          "name": "reynolds",
+          "description": "Reynolds number.",
+          "unit": "1",
+          "symbol": "Re",
+          "symbol_latex": "Re"
+        },
+        {
+          "name": "entry_length",
+          "description": "Length after which the profile of temperature is developed, about.",
+          "unit": "mm",
+          "symbol": "L_e",
+          "symbol_latex": "L_e"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "D_h = D_o − D_i, κ = D_i/D_o, Re = ρ·v·D_h/μ",
+          "latex": "D_h = D_o - D_i, \\quad \\kappa = \\frac{D_i}{D_o}, \\quad Re = \\frac{\\rho v D_h}{\\mu}"
+        },
+        {
+          "text": "u/v = 2/M·(1 − r² + B·ln r), B = (κ² − 1)/ln κ, M = 1 + κ² − B",
+          "latex": "\\frac{u}{v} = \\frac{2}{M} (1 - r^2 + B \\ln r), \\quad B = \\frac{\\kappa^2 - 1}{\\ln \\kappa}, \\quad M = 1 + \\kappa^2 - B"
+        },
+        {
+          "text": "Nu_ii = D_h/(k·T_ii), Nu_oo = D_h/(k·T_oo)",
+          "latex": "Nu_{ii} = \\frac{D_h}{k T_{ii}}, \\quad Nu_{oo} = \\frac{D_h}{k T_{oo}}"
+        },
+        {
+          "text": "T_ii, T_io, T_oi, T_oo: wall less mean temperature for a flux of 1 on one wall, from the balance of energy",
+          "latex": "\\frac{1}{r} \\frac{\\mathrm{d}}{\\mathrm{d}r} \\left( r \\frac{\\mathrm{d}T}{\\mathrm{d}r} \\right) \\propto \\frac{u}{v} \\quad \\text{gives} \\ T_{ii}, T_{io}, T_{oi}, T_{oo}"
+        },
+        {
+          "text": "t_wi − t_m = D_h/(k·Nu_ii)·(q_i − θ_i·q_o), t_wo − t_m = D_h/(k·Nu_oo)·(q_o − θ_o·q_i)",
+          "latex": "\\begin{gathered} t_{wi} - t_m = \\frac{D_h}{k \\, Nu_{ii}} (q_i - \\theta_i q_o) \\\\ t_{wo} - t_m = \\frac{D_h}{k \\, Nu_{oo}} (q_o - \\theta_o q_i) \\end{gathered}"
+        },
+        {
+          "text": "t_2 = t_1 + 4·L·(q_i·D_i + q_o·D_o)/[ρ·v·c·(D_o² − D_i²)]",
+          "latex": "t_2 = t_1 + \\frac{4 L (q_i D_i + q_o D_o)}{\\rho v c (D_o^2 - D_i^2)}"
+        },
+        {
+          "text": "Δp = 32·μ·v·L/(M·D_o²)",
+          "latex": "\\Delta p = \\frac{32 \\mu v L}{M D_o^2}"
+        },
+        {
+          "text": "L_e = 0.043·Re·Pr·D_h",
+          "latex": "L_e = 0.043 \\, Re \\, Pr \\, D_h"
+        }
+      ],
+      "assumptions": [
+        "The flow is laminar and developed, the tubes are concentric, and the fluxes are even along the length.",
+        "The properties are constant: take them at the mean temperature of the fluid."
+      ],
+      "limitations": [
+        "Before the profile is developed the walls are colder than given here: see the entry length, which is that of a round tube.",
+        "An eccentric inner tube gets hot spots on its narrow side.",
+        "Free convection is left out; it matters for wide gaps and low velocities.",
+        "For turbulent flow see mechanical/V-9601."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NASA TN D-1972, Heat transfer in annular passages: hydrodynamically developed laminar flow with arbitrarily prescribed wall temperatures or heat fluxes",
+          "license_status": "method_cited",
+          "publisher": "R. E. Lundberg, W. C. Reynolds and W. M. Kays, Stanford University, for NASA",
+          "year": 1963,
+          "section": "Summary, part II.D and table II.G",
+          "url": "https://ntrs.nasa.gov/api/citations/19630010444/downloads/19630010444.pdf",
+          "note": "Read for the splitting into one heated and one insulated wall and for adding the two up. The Nusselt numbers are worked out here from the balance of energy for any ratio of diameters."
+        },
+        {
+          "title": "A Heat Transfer Textbook, 6th edition",
+          "license_status": "method_cited",
+          "publisher": "J. H. Lienhard IV and J. H. Lienhard V, Phlogiston Press",
+          "year": 2024,
+          "section": "Sections 7.2, 7.4 and 7.5, equations 7.24, 7.26, 7.28 to 7.30, 7.57 and 7.61 to 7.63, table 7.4, examples 7.2 and 7.6",
+          "url": "https://ahtt.mit.edu/wp-content/uploads/2024/04/AHTTv600.pdf",
+          "note": "Read for laminar flow in tubes with a developing temperature profile and for ducts that are not round; the numbers of the examples are used as verification cases."
+        }
+      ],
+      "related": [
+        "mechanical/V-9601",
+        "mechanical/H-3101",
+        "mechanical/H-3104"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/H-3102.yaml"
+      },
+      "name_zh": "环形通道层流换热",
+      "keywords": [
+        "laminar annulus heat transfer",
+        "annular gap laminar flow",
+        "concentric tube annulus Nusselt number",
+        "heated inner tube annulus",
+        "oil in an annulus",
+        "flow around a cartridge heater",
+        "环隙层流换热",
+        "同心环管层流",
+        "环形通道努塞尔数",
+        "套管环隙加热",
+        "内外壁加热 环隙",
+        "annular duct laminar heat transfer",
+        "double pipe oil laminar",
+        "环隙层流努塞尔数",
+        "套管层流传热",
+        "环形流道压降",
+        "油在套管环隙里流过加热棒",
+        "环隙壁温"
+      ],
+      "group": "convection",
+      "slug": "h-3102-laminar-annulus",
+      "guidance": "Use this for oil in double pipes and past heater rods once the flow is developed. With both walls heated each one raises the temperature of the other. Near the inlet the coefficient is higher, so the wall is colder than given.",
+      "updated": "2026-12-25T12:32:55+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-3102-V1"
     },
     {
       "id": "mechanical/H-3104",
@@ -658000,6 +659751,551 @@
         }
       ],
       "featured_case": "H-3209-V1"
+    },
+    {
+      "id": "mechanical/H-3301",
+      "name": "Round air jet on a plate: coefficient at the centre and mean",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Surface coefficient where a round air jet hits a plate, its mean over a round area, and the heat taken off, for cooling, drying and heating with a nozzle.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "nozzle_diameter",
+          "description": "Diameter of the nozzle.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "distance",
+          "description": "Distance from the nozzle to the plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "z"
+        },
+        {
+          "name": "velocity",
+          "description": "Velocity of the air at the exit of the nozzles.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "U",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "U"
+        },
+        {
+          "name": "jet_temperature",
+          "description": "Temperature of the air of the jet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_j",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{j}"
+        },
+        {
+          "name": "plate_temperature",
+          "description": "Temperature of the plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "pressure",
+          "description": "Absolute pressure of the air around the plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "default": {
+            "value": 101.325,
+            "reason": "standard atmosphere",
+            "unit": "kPa"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "cooled_diameter",
+          "description": "Diameter of the round area for the mean coefficient.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "centre_coefficient",
+          "description": "Coefficient at the centre of the jet.",
+          "unit": "W/(m**2*K)",
+          "symbol": "h_0",
+          "symbol_latex": "h_0"
+        },
+        {
+          "name": "mean_coefficient",
+          "description": "Mean coefficient over the round area.",
+          "unit": "W/(m**2*K)",
+          "symbol": "h_m",
+          "symbol_latex": "h_m"
+        },
+        {
+          "name": "heat_flow",
+          "description": "Heat taken off the round area; negative if it is heated.",
+          "unit": "W",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "air_flow",
+          "description": "Mass flow of the nozzle.",
+          "unit": "kg/h",
+          "symbol": "m_a",
+          "symbol_latex": "m_{a}"
+        },
+        {
+          "name": "reynolds",
+          "description": "Reynolds number of the nozzle.",
+          "unit": "1",
+          "symbol": "Re_D",
+          "symbol_latex": "Re_D"
+        },
+        {
+          "name": "arrival_velocity",
+          "description": "Velocity at which the jet arrives.",
+          "unit": "m/s",
+          "symbol": "U_a",
+          "symbol_latex": "U_{a}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Nu_0 = h_0·D/k = 1.16·Re_D^0.447·Pr^(1/3), z/D ≤ 7",
+          "latex": "Nu_0 = \\frac{h_0 D}{k} = 1.16 \\, Re_D^{0.447} Pr^{1/3}, \\quad \\frac{z}{D} \\le 7"
+        },
+        {
+          "text": "Nu_0 = 0.384·(U_a·D/ν)^0.569·Pr^(1/3), z/D > 7",
+          "latex": "Nu_0 = 0.384 \\left( \\frac{U_a D}{\\nu} \\right)^{0.569} Pr^{1/3}, \\quad \\frac{z}{D} > 7"
+        },
+        {
+          "text": "U_a = U (z/D ≤ 7), U_a = min(1, 6.63·D/z)·U (z/D > 7)",
+          "latex": "U_a = U \\ (z / D \\le 7), \\quad U_a = \\min \\left( 1, 6.63 \\frac{D}{z} \\right) U \\ (z / D > 7)"
+        },
+        {
+          "text": "Nu_m = h_m·d/k = 0.78·(U_a·d/ν)^0.55, z/D > 12",
+          "latex": "Nu_m = \\frac{h_m d}{k} = 0.78 \\left( \\frac{U_a d}{\\nu} \\right)^{0.55}, \\quad \\frac{z}{D} > 12"
+        },
+        {
+          "text": "Q = h_m·π·d²/4·(t_w − t_j)",
+          "latex": "Q = h_m \\frac{\\pi d^2}{4} (t_w - t_j)"
+        }
+      ],
+      "assumptions": [
+        "Air blows at a right angle on a smooth flat plate, from a free nozzle at rest.",
+        "Properties are taken at the mean of jet and plate temperature; the mass flow at the jet temperature.",
+        "The jet and the air of the room have the same temperature."
+      ],
+      "limitations": [
+        "The survey says that measurements for single round jets differ between authors and recommends none of the equations; take ±30 % or more.",
+        "The mean is only given beyond 12 nozzle diameters, for 1 < d/D < 24 and Reynolds numbers above 10 000, where it was measured.",
+        "A jet warmer or colder than the room takes in its air: use the temperature that the jet brings to the plate."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NASA TM X-2778, Impingement heat transfer from turbulent air jets to flat plates: a literature survey",
+          "license_status": "method_cited",
+          "publisher": "J. N. B. Livingood and P. Hrycak, NASA Lewis Research Center",
+          "year": 1973,
+          "section": "Pages 7 to 10 and 16 (Chamberlain; Gardon and Akfirat; arrival velocity), page 22",
+          "url": "https://ntrs.nasa.gov/api/citations/19730016200/downloads/19730016200.pdf",
+          "note": "Read for the coefficient at the centre on both sides of 7 diameters, the mean coefficient, the velocity of arrival, and the opinion of the survey on their spread."
+        }
+      ],
+      "related": [
+        "mechanical/H-3302",
+        "mechanical/H-3001",
+        "mechanical/H-3003"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/H-3301.yaml"
+      },
+      "name_zh": "圆形空气射流冲击冷却",
+      "keywords": [
+        "impinging jet heat transfer",
+        "round jet impingement",
+        "air nozzle cooling of a plate",
+        "stagnation point heat transfer",
+        "jet cooling",
+        "compressed air cooling nozzle",
+        "射流冲击冷却",
+        "圆形射流冲击换热",
+        "喷嘴吹风冷却",
+        "滞止点换热系数",
+        "冲击射流",
+        "air jet impingement cooling",
+        "nozzle spot cooling",
+        "驻点换热系数"
+      ],
+      "group": "convection",
+      "slug": "h-3301-round-air-jet-cooling",
+      "guidance": "Use this for a single nozzle that cools or heats a spot. Five to seven diameters is the best distance for the centre. For wide plates several jets do better: see mechanical/H-3302.",
+      "updated": "2026-12-25T12:32:55+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-3301-V1"
+    },
+    {
+      "id": "mechanical/H-3302",
+      "name": "Slot jet or array of slots or holes on a plate: mean coefficient and air flow",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Mean surface coefficient under a slot nozzle, a row of parallel slots or a square array of round holes that blow air on a plate, with the air they need.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "arrangement",
+          "description": "One slot, parallel slots at even spacing, or round holes in a square pattern.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "single_slot",
+            "slot_array",
+            "hole_array"
+          ]
+        },
+        {
+          "name": "nozzle_size",
+          "description": "Width of the slot, or diameter of the holes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "B",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "spacing",
+          "description": "Distance between the axes of the slots or holes (arrays).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_n",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "x_n"
+        },
+        {
+          "name": "cooled_width",
+          "description": "Whole width of the plate under a single slot, along the flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "distance",
+          "description": "Distance from the nozzle to the plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "z"
+        },
+        {
+          "name": "velocity",
+          "description": "Velocity of the air at the exit of the nozzles.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "U",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "U"
+        },
+        {
+          "name": "jet_temperature",
+          "description": "Temperature of the air of the jet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_j",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{j}"
+        },
+        {
+          "name": "plate_temperature",
+          "description": "Temperature of the plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "pressure",
+          "description": "Absolute pressure of the air around the plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "default": {
+            "value": 101.325,
+            "reason": "standard atmosphere",
+            "unit": "kPa"
+          },
+          "symbol_latex": "p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mean_coefficient",
+          "description": "Mean coefficient over the plate.",
+          "unit": "W/(m**2*K)",
+          "symbol": "h_m",
+          "symbol_latex": "h_m"
+        },
+        {
+          "name": "heat_flux",
+          "description": "Mean heat flux off the plate; negative if it is heated.",
+          "unit": "kW/m**2",
+          "symbol": "q",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "air_flux",
+          "description": "Mass flow of air per area of plate.",
+          "unit": "kg/(m**2*h)",
+          "symbol": "G",
+          "symbol_latex": "G"
+        },
+        {
+          "name": "arrival_velocity",
+          "description": "Velocity at which the jets arrive.",
+          "unit": "m/s",
+          "symbol": "U_a",
+          "symbol_latex": "U_{a}"
+        },
+        {
+          "name": "arrival_reynolds",
+          "description": "Reynolds number of arrival.",
+          "unit": "1",
+          "symbol": "Re_a",
+          "symbol_latex": "\\mathrm{Re}_{a}"
+        },
+        {
+          "name": "open_share",
+          "description": "Area of the nozzles over the area of the plate.",
+          "unit": "1",
+          "symbol": "φ",
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "air_heating",
+          "description": "Rise of the air temperature by the heat it takes up.",
+          "unit": "K",
+          "symbol": "Δt",
+          "symbol_latex": "\\Delta t"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Nu = h_m·d/k = 0.36·Re_a^0.62, Re_a = U_a·d/ν (single_slot)",
+          "latex": "Nu = \\frac{h_m d}{k} = 0.36 \\, Re_a^{0.62}, \\quad Re_a = \\frac{U_a d}{\\nu} \\quad \\text{(single\\_slot)}"
+        },
+        {
+          "text": "Nu = h_m·x_n/k = 0.36·Re_a^0.62, Re_a = U_a·x_n/ν (slot_array)",
+          "latex": "Nu = \\frac{h_m x_n}{k} = 0.36 \\, Re_a^{0.62}, \\quad Re_a = \\frac{U_a x_n}{\\nu} \\quad \\text{(slot\\_array)}"
+        },
+        {
+          "text": "Nu = h_m·x_n/k = 0.286·Re_a^0.625, Re_a = U_a·x_n/ν (hole_array)",
+          "latex": "Nu = \\frac{h_m x_n}{k} = 0.286 \\, Re_a^{0.625}, \\quad Re_a = \\frac{U_a x_n}{\\nu} \\quad \\text{(hole\\_array)}"
+        },
+        {
+          "text": "U_a = 2.65·U·(B/z)^0.5 (slots), U_a = 6.63·U·B/z (holes)",
+          "latex": "U_a = 2.65 \\, U \\sqrt{\\frac{B}{z}} \\ \\text{(slots)}, \\quad U_a = 6.63 \\, U \\frac{B}{z} \\ \\text{(holes)}"
+        },
+        {
+          "text": "φ = B/d, φ = B/x_n, φ = π·B²/(4·x_n²)",
+          "latex": "\\varphi = \\frac{B}{d}, \\quad \\varphi = \\frac{B}{x_n}, \\quad \\varphi = \\frac{\\pi B^2}{4 x_n^2}"
+        },
+        {
+          "text": "G = ρ·U·φ, q = h_m·(t_w − t_j), Δt = |q|/(G·c)",
+          "latex": "G = \\rho U \\varphi, \\quad q = h_m (t_w - t_j), \\quad \\Delta t = \\frac{|q|}{G c}"
+        }
+      ],
+      "assumptions": [
+        "Air blows at a right angle on a smooth flat plate and can leave freely.",
+        "Properties are taken at the mean of jet and plate temperature; the mass flow at the jet temperature."
+      ],
+      "limitations": [
+        "The survey says that the instrument behind the equation for holes may have read up to 40 % too high; it still calls the equation applicable.",
+        "Air that leaves across the other jets lowers the coefficient in large fields of holes.",
+        "Arrays: with slots closer than 16 widths, and with holes closer than 4 diameters, the jets disturb each other.",
+        "If the air heats up much, the jets draw in warm air: compare the rise with the difference to the plate."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NASA TM X-2778, Impingement heat transfer from turbulent air jets to flat plates: a literature survey",
+          "license_status": "method_cited",
+          "publisher": "J. N. B. Livingood and P. Hrycak, NASA Lewis Research Center",
+          "year": 1973,
+          "section": "Pages 10, 11, 16 and 18 (Gardon and Cobonpue; Gardon and Akfirat), figures 13, 16 and 17, page 22",
+          "url": "https://ntrs.nasa.gov/api/citations/19730016200/downloads/19730016200.pdf",
+          "note": "Read for the mean coefficient of one slot, of rows of slots and of square arrays of holes, and for the velocity of arrival, which is solved here from the Reynolds number that the survey gives."
+        }
+      ],
+      "related": [
+        "mechanical/H-3301",
+        "mechanical/H-3001",
+        "mechanical/D-4104"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/H-3302.yaml"
+      },
+      "name_zh": "条缝射流与孔阵射流冲击换热",
+      "keywords": [
+        "slot jet impingement",
+        "array of impinging jets",
+        "jet dryer coefficient",
+        "air knife cooling",
+        "nozzle field heat transfer",
+        "cooling with rows of nozzles",
+        "狭缝射流冲击",
+        "射流阵列换热",
+        "风刀冷却",
+        "喷流干燥换热系数",
+        "多喷嘴冲击冷却",
+        "孔板射流",
+        "impingement dryer nozzles",
+        "jet array cooling of plate",
+        "射流烘干",
+        "孔板射流冷却",
+        "条缝喷嘴"
+      ],
+      "group": "convection",
+      "slug": "h-3302-slot-and-array-jets",
+      "guidance": "Use this for dryers, glass tempering and cooling beds. Watch the air flux and the heating of the air: a denser field of jets moves more heat but costs more fan power. The centre of one round jet is in mechanical/H-3301.",
+      "updated": "2026-12-25T12:32:55+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-3302-V1"
     },
     {
       "id": "mechanical/H-3401",
@@ -667896,6 +670192,321 @@
       "featured_case": "H-5302-V1"
     },
     {
+      "id": "mechanical/H-6010",
+      "name": "Heating network: yearly heat loss, efficiency and temperature drop",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Heat that the supply and return pipes of a district heating or hot water network lose over a year, its share of the heat fed in, the heat density, and the mean temperature drop of the supply.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "sections",
+          "description": "Pipe sections with their coefficients of loss, from mechanical/P-812 or the maker.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "length",
+              "description": "Length of the route.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "L_i",
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "m"
+              },
+              "symbol_latex": "L_{i}"
+            },
+            {
+              "name": "supply_loss",
+              "description": "Loss of the supply pipe per length and degree.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "U_s,i",
+              "unit": "W/(m*K)",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "W/(m*K)"
+              },
+              "symbol_latex": "U_{s,i}"
+            },
+            {
+              "name": "return_loss",
+              "description": "Loss of the return pipe per length and degree.",
+              "kind": "quantity",
+              "required": false,
+              "symbol": "U_r,i",
+              "unit": "W/(m*K)",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "W/(m*K)"
+              },
+              "default": {
+                "value": 0.0,
+                "reason": "no return pipe",
+                "unit": "W/(m*K)"
+              },
+              "symbol_latex": "U_{r,i}"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 40
+        },
+        {
+          "name": "supply_temperature",
+          "description": "Mean temperature of the supply over the operating time.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_s",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "return_temperature",
+          "description": "Mean temperature of the return over the operating time.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_r",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_r"
+        },
+        {
+          "name": "ground_temperature",
+          "description": "Mean temperature of the ground or air around the pipes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_g",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_g"
+        },
+        {
+          "name": "operating_time",
+          "description": "Time per year that the network is warm.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "τ",
+          "unit": "h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 8784.0,
+            "unit": "h"
+          },
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "delivered_heat",
+          "description": "Heat that the customers take per year.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_d",
+          "unit": "MWh",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MWh"
+          },
+          "symbol_latex": "Q_{d}"
+        },
+        {
+          "name": "fittings_share",
+          "description": "Addition for valves, supports and compensators, as a share of the pipe loss.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "contained in the coefficients",
+            "unit": "1"
+          },
+          "symbol_latex": "f"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "yearly_loss",
+          "description": "Heat lost per year.",
+          "unit": "MWh",
+          "symbol": "Q_l",
+          "symbol_latex": "Q_{l}"
+        },
+        {
+          "name": "loss_share",
+          "description": "Loss over the heat fed in.",
+          "unit": "1",
+          "symbol": "φ",
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "efficiency",
+          "description": "Heat delivered over the heat fed in.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "loss_power",
+          "description": "Mean power of the loss.",
+          "unit": "kW",
+          "symbol": "P_l",
+          "symbol_latex": "P_l"
+        },
+        {
+          "name": "fed_heat",
+          "description": "Heat fed in per year.",
+          "unit": "MWh",
+          "symbol": "Q_f",
+          "symbol_latex": "Q_f"
+        },
+        {
+          "name": "heat_density",
+          "description": "Heat delivered per length of route and year.",
+          "unit": "MWh/m",
+          "symbol": "q_d",
+          "symbol_latex": "q_{d}"
+        },
+        {
+          "name": "mean_flow",
+          "description": "Mean flow of water.",
+          "unit": "kg/s",
+          "symbol": "m_w",
+          "symbol_latex": "m_w"
+        },
+        {
+          "name": "supply_drop",
+          "description": "Mean drop of the supply temperature by the loss.",
+          "unit": "K",
+          "symbol": "Δt_s",
+          "symbol_latex": "\\Delta t_s"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "P_s = (1 + f)·(t_s − t_g)·Σ U_s,i·L_i, P_r = (1 + f)·(t_r − t_g)·Σ U_r,i·L_i",
+          "latex": "P_s = (1 + f)(t_s - t_g) \\sum U_{s,i} L_i, \\quad P_r = (1 + f)(t_r - t_g) \\sum U_{r,i} L_i"
+        },
+        {
+          "text": "P_l = P_s + P_r, Q_l = P_l·τ",
+          "latex": "P_l = P_s + P_r, \\quad Q_l = P_l \\tau"
+        },
+        {
+          "text": "Q_f = Q_d + Q_l, φ = Q_l/Q_f, η = Q_d/Q_f",
+          "latex": "Q_f = Q_d + Q_l, \\quad \\varphi = \\frac{Q_l}{Q_f}, \\quad \\eta = \\frac{Q_d}{Q_f}"
+        },
+        {
+          "text": "q_d = Q_d/Σ L_i",
+          "latex": "q_d = \\frac{Q_d}{\\sum L_i}"
+        },
+        {
+          "text": "m_w = [Q_d + P_s·τ]/[c·(t_s − t_r)·τ], c = 4190 J/(kg·K)",
+          "latex": "m_w = \\frac{Q_d + P_s \\tau}{c (t_s - t_r) \\tau}, \\quad c = 4190 \\, \\text{J/(kg K)}"
+        },
+        {
+          "text": "Δt_s = P_s/(m_w·c)",
+          "latex": "\\Delta t_s = \\frac{P_s}{m_w c}"
+        }
+      ],
+      "assumptions": [
+        "Supply and return exchange no heat with each other, or their coefficients contain it.",
+        "The temperatures are means over the operating time; heat that is stored in ground and pipes evens out over the year.",
+        "Heat of the pumps is left out."
+      ],
+      "limitations": [
+        "If the temperature of the supply follows the weather, use the mean weighted by time, not that of the design day.",
+        "The mean flow is worked out from the heat; at low load the ends of the network cool down much more than the mean drop."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Balance of heat of a pipe network over a year",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from the balance of heat; the coefficients of loss are inputs. Only the specific heat of hot water is set."
+        }
+      ],
+      "related": [
+        "mechanical/P-812",
+        "mechanical/P-808",
+        "mechanical/H-2104",
+        "mechanical/H-5105"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/H-6010.yaml"
+      },
+      "name_zh": "供热管网年热损失与输送效率",
+      "keywords": [
+        "district heating network loss",
+        "annual heat loss of pipes",
+        "network efficiency",
+        "linear heat density",
+        "distribution losses hot water",
+        "heat network efficiency",
+        "热网年散热损失",
+        "管网输送效率",
+        "供热管网热损失",
+        "集中供热管网效率",
+        "线热密度",
+        "热水循环管损失",
+        "热网热损失率",
+        "热力管网一年损失多少热量",
+        "热力管网热损失"
+      ],
+      "group": "heating-supply",
+      "slug": "h-6010-heating-network-loss",
+      "guidance": "Use this for district heating and long hot water mains. The loss coefficients come from the maker or from mechanical/P-812. With a low heat density a lower supply temperature saves more than thicker insulation.",
+      "updated": "2026-12-25T12:32:55+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-6010-V1"
+    },
+    {
       "id": "mechanical/H-6106",
       "name": "Freeze protection of a water tank: heater and time without heat",
       "version": "1.0.0",
@@ -668580,6 +671191,324 @@
         }
       ],
       "featured_case": "H-6107-V1"
+    },
+    {
+      "id": "mechanical/H-6203",
+      "name": "Horizontal ground loop: pipe length for a heat pump or cooling",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Length of pipes laid side by side in a trench or field to draw heat from the ground or give it off, for a run of given time, from line sources with images above the surface.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "load",
+          "description": "Heat given to the ground; negative if it is drawn from the ground.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "kW",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "fluid_temperature",
+          "description": "Mean temperature of the fluid in the pipes at the end of the run.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "ground_temperature",
+          "description": "Undisturbed temperature of the ground at this depth, from mechanical/H-2104.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_g",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_g"
+        },
+        {
+          "name": "run_time",
+          "description": "Time of steady running.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "τ",
+          "unit": "h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "h"
+          },
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "pipe_diameter",
+          "description": "Outer diameter of the pipes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "pipe_resistance",
+          "description": "Resistance of pipe wall and fluid film times length.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_p",
+          "unit": "m*K/W",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m*K/W"
+          },
+          "symbol_latex": "R_p"
+        },
+        {
+          "name": "depth",
+          "description": "Depth of the pipe axes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "pipes",
+          "description": "Number of pipes side by side.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n"
+        },
+        {
+          "name": "spacing",
+          "description": "Distance between the axes of neighbouring pipes; needed for more than one.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "conductivity",
+          "description": "Thermal conductivity of the soil.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "density",
+          "description": "Density of the soil.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "specific_heat",
+          "description": "Specific heat of the soil with its water.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "J/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "J/(kg*K)"
+          },
+          "symbol_latex": "c"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pipe_length",
+          "description": "Length of all pipes together.",
+          "unit": "m",
+          "symbol": "L",
+          "symbol_latex": "L"
+        },
+        {
+          "name": "trench_length",
+          "description": "Length of the trench or field.",
+          "unit": "m",
+          "symbol": "L_t",
+          "symbol_latex": "L_t"
+        },
+        {
+          "name": "load_per_length",
+          "description": "Heat per length of pipe.",
+          "unit": "W/m",
+          "symbol": "q_L",
+          "symbol_latex": "q_{L}"
+        },
+        {
+          "name": "soil_resistance",
+          "description": "Resistance of the soil at the end of the run times length.",
+          "unit": "m*K/W",
+          "symbol": "R_s",
+          "symbol_latex": "R_s"
+        },
+        {
+          "name": "steady_resistance",
+          "description": "The same after a very long time.",
+          "unit": "m*K/W",
+          "symbol": "R_∞",
+          "symbol_latex": "R_{\\infty}"
+        },
+        {
+          "name": "area",
+          "description": "Area of the field, half a spacing added on both sides.",
+          "unit": "m**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "L = |Q|·(R_s + R_p)/|t_f − t_g|, L_t = L/n",
+          "latex": "L = \\frac{|Q| (R_s + R_p)}{|t_f - t_g|}, \\quad L_t = \\frac{L}{n}"
+        },
+        {
+          "text": "R_s = 1/(4·π·k·n)·Σ_i Σ_j [E_1(r_ij²/(4·a·τ)) − E_1(r_ij'²/(4·a·τ))]",
+          "latex": "R_s = \\frac{1}{4 \\pi k n} \\sum_i \\sum_j \\left[ E_1 \\left( \\frac{r_{ij}^2}{4 a \\tau} \\right) - E_1 \\left( \\frac{r_{ij}'^2}{4 a \\tau} \\right) \\right]"
+        },
+        {
+          "text": "r_ii = D/2, r_ij = |i − j|·s, r_ij'² = (|i − j|·s)² + 4·h²",
+          "latex": "r_{ii} = \\frac{D}{2}, \\quad r_{ij} = |i - j| s, \\quad r_{ij}'^2 = (|i - j| s)^2 + 4 h^2"
+        },
+        {
+          "text": "R_∞ = 1/(4·π·k·n)·Σ_i Σ_j ln(r_ij'²/r_ij²)",
+          "latex": "R_{\\infty} = \\frac{1}{4 \\pi k n} \\sum_i \\sum_j \\ln \\frac{r_{ij}'^2}{r_{ij}^2}"
+        },
+        {
+          "text": "a = k/(ρ·c), E_1(x) = ∫ e^(−u)/u du from x to ∞",
+          "latex": "a = \\frac{k}{\\rho c}, \\quad E_1(x) = \\int_x^{\\infty} \\frac{e^{-u}}{u} \\, \\mathrm{d}u"
+        },
+        {
+          "text": "A = n·s·L_t",
+          "latex": "A = n s L_t"
+        }
+      ],
+      "assumptions": [
+        "Each pipe is a line source with the same heat per length in uniform soil; an image keeps the surface of the ground at its undisturbed temperature.",
+        "The heat per length is constant from the start; the mean over the pipes counts."
+      ],
+      "limitations": [
+        "The seasons are contained only through the undisturbed temperature: use that of the end of the run.",
+        "Freezing of the soil around the pipes, drying by warm pipes, rain and ground water are left out.",
+        "Runs with pauses need less length than steady running; year after year the ground recovers at this small depth."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Line sources in the ground with images above the surface",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "The line source is a solution of the equation of conduction; the image of opposite sign holds the surface."
+        }
+      ],
+      "related": [
+        "mechanical/H-2104",
+        "mechanical/H-6204",
+        "mechanical/P-812",
+        "mechanical/H-1202"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/H-6203.yaml"
+      },
+      "name_zh": "水平地埋管长度",
+      "keywords": [
+        "horizontal ground heat exchanger",
+        "ground loop length",
+        "heat pump ground collector",
+        "buried pipes in a trench",
+        "ground source heat pump horizontal",
+        "slinky trench length",
+        "水平地埋管换热器",
+        "地源热泵水平埋管",
+        "埋管长度计算",
+        "地热盘管",
+        "土壤源热泵水平管",
+        "ground source heat pump trench",
+        "horizontal ground collector",
+        "地源热泵埋管长度",
+        "水平埋管换热器",
+        "土壤源热泵"
+      ],
+      "group": "heating-supply",
+      "slug": "h-6203-horizontal-ground-loop",
+      "guidance": "Use this for the pipe of a ground source heat pump in trenches. Take the load on the ground, not on the building, for the coldest weeks in a row. The conductivity of the ground comes from a test, see mechanical/H-6204.",
+      "updated": "2026-12-25T12:32:55+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-6203-V1"
     },
     {
       "id": "mechanical/H-6204",
@@ -674061,6 +676990,352 @@
       "featured_case": "H-7303-V1"
     },
     {
+      "id": "mechanical/H-7408",
+      "name": "Room or hall: steady heat load by walls and air change",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Heating power that a room, hall or container needs on a cold day to hold its temperature: losses through walls, windows, roof and floor, by ventilation and leaks, less steady gains inside.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "indoor_temperature",
+          "description": "Temperature of the air inside.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_i",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_i"
+        },
+        {
+          "name": "outdoor_temperature",
+          "description": "Design temperature outside.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_e",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{e}"
+        },
+        {
+          "name": "elements",
+          "description": "Parts of the envelope.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "area",
+              "description": "Area of the part.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "A_i",
+              "unit": "m**2",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "m**2"
+              },
+              "symbol_latex": "A_i"
+            },
+            {
+              "name": "transmittance",
+              "description": "Heat transfer coefficient, from mechanical/H-7001 or H-7201.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "K_i",
+              "unit": "W/(m**2*K)",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "W/(m**2*K)"
+              },
+              "symbol_latex": "K_{i}"
+            },
+            {
+              "name": "temperature_factor",
+              "description": "Share of the full difference that the part sees: 1 to the outside, less towards the ground or cooler rooms.",
+              "kind": "quantity",
+              "required": false,
+              "symbol": "b_i",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "hard_max": 1.0,
+                "unit": "1"
+              },
+              "default": {
+                "value": 1.0,
+                "reason": "part faces the outside",
+                "unit": "1"
+              },
+              "symbol_latex": "b_i"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 40
+        },
+        {
+          "name": "volume",
+          "description": "Volume of the air inside.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V",
+          "unit": "m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "air_changes",
+          "description": "Air from outside per hour over the volume, by ventilation and leaks.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1/h"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "heat_recovery",
+          "description": "Share of the ventilation heat that is recovered.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no heat recovery",
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "gains",
+          "description": "Steady heat set free inside.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_g",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kW"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "none counted",
+            "unit": "kW"
+          },
+          "symbol_latex": "Q_{g}"
+        },
+        {
+          "name": "addition",
+          "description": "Addition for wind, height, corners and heating up, as a share of the wall losses.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "none",
+            "unit": "1"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "floor_area",
+          "description": "Heated floor area, for the load per area.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_f",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_f"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "heat_load",
+          "description": "Heating power needed.",
+          "unit": "kW",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "envelope_loss",
+          "description": "Loss through the envelope with the addition.",
+          "unit": "kW",
+          "symbol": "Q_t",
+          "symbol_latex": "Q_t"
+        },
+        {
+          "name": "ventilation_loss",
+          "description": "Loss by the air change.",
+          "unit": "kW",
+          "symbol": "Q_v",
+          "symbol_latex": "Q_v"
+        },
+        {
+          "name": "loss_coefficient",
+          "description": "Loss of envelope and air per degree.",
+          "unit": "W/K",
+          "symbol": "H",
+          "symbol_latex": "H"
+        },
+        {
+          "name": "load_per_area",
+          "description": "Heating power per floor area.",
+          "unit": "W/m**2",
+          "symbol": "q_f",
+          "symbol_latex": "q_f"
+        },
+        {
+          "name": "largest_share",
+          "description": "Share of the envelope loss of the largest part.",
+          "unit": "1",
+          "symbol": "φ_1",
+          "symbol_latex": "\\varphi_1"
+        },
+        {
+          "name": "free_temperature",
+          "description": "Temperature inside with the gains alone.",
+          "unit": "degC",
+          "symbol": "t_0",
+          "symbol_latex": "t_0"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Q = max(Q_t + Q_v − Q_g, 0)",
+          "latex": "Q = \\max (Q_t + Q_v - Q_g, 0)"
+        },
+        {
+          "text": "Q_t = (1 + f)·(t_i − t_e)·Σ b_i·K_i·A_i",
+          "latex": "Q_t = (1 + f)(t_i - t_e) \\sum b_i K_i A_i"
+        },
+        {
+          "text": "Q_v = (1 − η)·ρ·c·n·V·(t_i − t_e)",
+          "latex": "Q_v = (1 - \\eta) \\rho c n V (t_i - t_e)"
+        },
+        {
+          "text": "ρ = p_0/(R·T_e), c = 1005 J/(kg·K), p_0 = 101.325 kPa",
+          "latex": "\\rho = \\frac{p_0}{R T_e}, \\quad c = 1005 \\, \\text{J/(kg K)}, \\quad p_0 = 101.325 \\, \\text{kPa}"
+        },
+        {
+          "text": "H = (Q_t + Q_v)/(t_i − t_e), t_0 = t_e + Q_g/H, q_f = Q/A_f",
+          "latex": "H = \\frac{Q_t + Q_v}{t_i - t_e}, \\quad t_0 = t_e + \\frac{Q_g}{H}, \\quad q_f = \\frac{Q}{A_f}"
+        }
+      ],
+      "assumptions": [
+        "Steady state: the coldest days last long enough for the walls to follow.",
+        "The air change is counted as air of the outdoor density that flows in."
+      ],
+      "limitations": [
+        "For the design of heating in a building use the additions, temperatures and air changes of the code that applies; they are inputs here.",
+        "Sun, stored heat and the change over the day are left out: this is not a cooling load.",
+        "High halls are warmer under the roof: use the temperature there for the roof."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Balance of heat of a room in steady state",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from the balance of heat; coefficients, factors and additions are inputs. Air is a perfect gas."
+        }
+      ],
+      "related": [
+        "mechanical/H-7001",
+        "mechanical/H-7003",
+        "mechanical/H-7102",
+        "mechanical/H-7201"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/H-7408.yaml"
+      },
+      "name_zh": "厂房与房间稳态采暖热负荷",
+      "keywords": [
+        "building heat load",
+        "heat loss of a room",
+        "heating power workshop",
+        "warehouse heating load",
+        "ventilation heat loss",
+        "envelope heat loss",
+        "房间热负荷",
+        "厂房采暖热负荷",
+        "围护结构耗热量",
+        "冷风渗透耗热量",
+        "供暖功率计算",
+        "车间供热",
+        "building heat loss calculation",
+        "space heating load",
+        "采暖负荷",
+        "厂房供暖热负荷",
+        "heater for a workshop in winter",
+        "how large a heater",
+        "暖风机功率"
+      ],
+      "group": "heating-supply",
+      "slug": "h-7408-steady-heating-load",
+      "guidance": "Use this for the heater of a hall, workshop or container. The largest share shows where insulation helps first. For the rules of a building code add its own surcharges and design temperatures.",
+      "updated": "2026-12-25T12:32:55+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-7408-V1"
+    },
+    {
       "id": "mechanical/H-8001",
       "name": "Furnace wall of several layers: heat loss, interface and shell temperatures",
       "version": "1.0.0",
@@ -679514,6 +682789,334 @@
       "featured_case": "H-8201-V1"
     },
     {
+      "id": "mechanical/H-8202",
+      "name": "Quenching or cooling of a part: time and cooling rate with a changing coefficient",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Time to cool a part from one temperature to another in oil, water, spray or air whose coefficient changes with the surface temperature, the time between two temperatures and the highest cooling rate.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "start_temperature",
+          "description": "Temperature of the part at the start.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_0",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_0"
+        },
+        {
+          "name": "end_temperature",
+          "description": "Temperature at the end.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_1",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "bath_temperature",
+          "description": "Temperature of the bath or air.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_b",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_b"
+        },
+        {
+          "name": "volume_to_surface",
+          "description": "Volume of the part over its cooled surface: half the thickness of a plate, a quarter of the diameter of a bar, a sixth of that of a ball.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "density",
+          "description": "Density of the part.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "specific_heat",
+          "description": "Mean specific heat of the part between the two temperatures.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "J/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "J/(kg*K)"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "conductivity",
+          "description": "Thermal conductivity of the part, for the check of its inner differences.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "curve",
+          "description": "Surface coefficient of the bath against the temperature of the part, from the coldest to the hottest; straight lines between.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "temperature",
+              "description": "Temperature of the part.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "t_i",
+              "unit": "degC",
+              "range": {
+                "hard_min": -273.15,
+                "hard_min_exclusive": false,
+                "hard_max": 3000.0,
+                "unit": "degC"
+              },
+              "symbol_latex": "t_i"
+            },
+            {
+              "name": "coefficient",
+              "description": "Surface coefficient at that temperature.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "h_i",
+              "unit": "W/(m**2*K)",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "W/(m**2*K)"
+              },
+              "symbol_latex": "h_i"
+            }
+          ],
+          "min_rows": 2,
+          "max_rows": 40
+        },
+        {
+          "name": "upper_temperature",
+          "description": "Upper temperature for the time between two temperatures, such as 800 °C.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_u",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{u}"
+        },
+        {
+          "name": "lower_temperature",
+          "description": "Lower temperature for it, such as 500 °C.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_l",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_l"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "cooling_time",
+          "description": "Time from start to end.",
+          "unit": "s",
+          "symbol": "τ",
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "highest_rate",
+          "description": "Highest cooling rate.",
+          "unit": "K/s",
+          "symbol": "v_m",
+          "symbol_latex": "v_m"
+        },
+        {
+          "name": "rate_temperature",
+          "description": "Temperature of the part at that rate.",
+          "unit": "degC",
+          "symbol": "t_m",
+          "symbol_latex": "t_{m}"
+        },
+        {
+          "name": "time_between",
+          "description": "Time from the upper to the lower temperature.",
+          "unit": "s",
+          "symbol": "τ_ul",
+          "symbol_latex": "\\tau_{\\mathrm{ul}}"
+        },
+        {
+          "name": "highest_biot",
+          "description": "Largest Biot number on the way.",
+          "unit": "1",
+          "symbol": "Bi",
+          "symbol_latex": "Bi"
+        },
+        {
+          "name": "highest_flux",
+          "description": "Largest heat flux.",
+          "unit": "kW/m**2",
+          "symbol": "q_m",
+          "symbol_latex": "q_{m}"
+        },
+        {
+          "name": "mean_coefficient",
+          "description": "Constant coefficient that would take the same time.",
+          "unit": "W/(m**2*K)",
+          "symbol": "h_m",
+          "symbol_latex": "h_m"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "ρ·c·s·dt/dτ = −h(t)·(t − t_b)",
+          "latex": "\\rho c s \\frac{\\mathrm{d}t}{\\mathrm{d}\\tau} = -h(t) (t - t_b)"
+        },
+        {
+          "text": "τ = ρ·c·s·∫ dt/[h(t)·(t − t_b)] from t_1 to t_0",
+          "latex": "\\tau = \\rho c s \\int_{t_1}^{t_0} \\frac{\\mathrm{d}t}{h(t) (t - t_b)}"
+        },
+        {
+          "text": "v = h(t)·(t − t_b)/(ρ·c·s), v_m = max v, q_m = max h·(t − t_b)",
+          "latex": "v = \\frac{h(t) (t - t_b)}{\\rho c s}, \\quad v_m = \\max v, \\quad q_m = \\max [h (t - t_b)]"
+        },
+        {
+          "text": "Bi = max h·s/k",
+          "latex": "Bi = \\max \\frac{h s}{k}"
+        },
+        {
+          "text": "h_m = ρ·c·s·ln[(t_0 − t_b)/(t_1 − t_b)]/τ",
+          "latex": "h_m = \\frac{\\rho c s}{\\tau} \\ln \\frac{t_0 - t_b}{t_1 - t_b}"
+        }
+      ],
+      "assumptions": [
+        "The part has one temperature at any time (Bi below about 0.1).",
+        "The coefficient depends on the temperature of the part alone and lies on straight lines between the given points."
+      ],
+      "limitations": [
+        "With a larger Biot number the surface cools faster and the core slower than given here: see mechanical/H-2004 to H-2006.",
+        "Heat set free by the change of the structure of steel slows the cooling; put it into the mean specific heat.",
+        "The coefficient of a quenching bath has to come from a test; it changes with stirring, age and temperature of the bath."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Balance of heat of a part of one temperature with a changing coefficient",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from the balance of heat and integrated piece by piece between the points of the curve."
+        }
+      ],
+      "related": [
+        "mechanical/H-2001",
+        "mechanical/H-2004",
+        "mechanical/H-2005",
+        "mechanical/H-8201"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/H-8202.yaml"
+      },
+      "name_zh": "淬火冷却时间与冷却速度",
+      "keywords": [
+        "quench cooling curve",
+        "cooling time 800 to 500",
+        "cooling rate in oil",
+        "boiling quench",
+        "spray cooling time",
+        "variable heat transfer coefficient cooling",
+        "淬火冷却曲线",
+        "冷却时间 t8/5",
+        "油淬冷却速度",
+        "淬火冷却时间",
+        "变换热系数冷却",
+        "喷雾冷却时间",
+        "quench cooling time",
+        "t8/5 cooling time lumped",
+        "t8/5 冷却时间",
+        "油淬冷却曲线",
+        "淬火介质换热系数",
+        "油淬从800度冷到500度",
+        "钢件油淬要几秒"
+      ],
+      "group": "transient-heating",
+      "slug": "h-8202-quench-cooling-curve",
+      "guidance": "Use this for thin parts in oil, water, gas or a salt bath with a coefficient that changes with the surface temperature. Compare the time between two temperatures with the limit of the steel. With a Biot number above 0.1 the core lags.",
+      "updated": "2026-12-25T12:32:55+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-8202-V1"
+    },
+    {
       "id": "mechanical/H-8203",
       "name": "Electric furnace heating element: length, surface load and temperature",
       "version": "1.0.0",
@@ -679849,6 +683452,314 @@
         }
       ],
       "featured_case": "H-8203-V1"
+    },
+    {
+      "id": "mechanical/H-8204",
+      "name": "Induction heating of a round bar: depth of the current, frequency and field",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Depth to which the induced current goes into a round bar in a long coil, how well the frequency suits the diameter, the field and ampere turns for a wanted output, and the power from the supply.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "diameter",
+          "description": "Diameter of the bar.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "resistivity",
+          "description": "Electrical resistivity of the bar at its temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_e",
+          "unit": "uohm*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "uohm*m"
+          },
+          "symbol_latex": "\\rho_e"
+        },
+        {
+          "name": "permeability",
+          "description": "Relative magnetic permeability of the bar.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ_r",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "not magnetic, or steel above its Curie point",
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu_{r}"
+        },
+        {
+          "name": "frequency",
+          "description": "Frequency of the current.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "Hz",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "Hz"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "heated_length",
+          "description": "Length of bar in the coil.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "field_strength",
+          "description": "Field at the surface of the bar, root mean square; equal to current times turns over the length of a long coil.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H",
+          "unit": "kA/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kA/m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "throughput",
+          "description": "Mass heated per hour, instead of the field.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m",
+          "unit": "kg/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/h"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "specific_heat",
+          "description": "Mean specific heat of the bar.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c",
+          "unit": "J/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "J/(kg*K)"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "temperature_rise",
+          "description": "Rise of the mean temperature of the bar.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δt",
+          "unit": "K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "K"
+          },
+          "symbol_latex": "\\Delta t"
+        },
+        {
+          "name": "supply_efficiency",
+          "description": "Heat in the bar over the power from the supply.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "penetration_depth",
+          "description": "Depth at which the current of a thick bar falls to 37 %.",
+          "unit": "mm",
+          "symbol": "δ",
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "depth_ratio",
+          "description": "Diameter over the depth.",
+          "unit": "1",
+          "symbol": "D/δ",
+          "symbol_latex": "D / \\delta"
+        },
+        {
+          "name": "power_factor",
+          "description": "Heat of the bar over that of a thick bar in the same field.",
+          "unit": "1",
+          "symbol": "F",
+          "symbol_latex": "F"
+        },
+        {
+          "name": "power",
+          "description": "Heat set free in the bar.",
+          "unit": "kW",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "surface_power",
+          "description": "Heat per surface of the bar.",
+          "unit": "kW/m**2",
+          "symbol": "p",
+          "symbol_latex": "p"
+        },
+        {
+          "name": "needed_field",
+          "description": "Field at the surface.",
+          "unit": "kA/m",
+          "symbol": "H_n",
+          "symbol_latex": "H_{n}"
+        },
+        {
+          "name": "ampere_turns",
+          "description": "Current times turns of a long coil of this length.",
+          "unit": "kA",
+          "symbol": "I·N",
+          "symbol_latex": "I N"
+        },
+        {
+          "name": "supply_power",
+          "description": "Power from the supply.",
+          "unit": "kW",
+          "symbol": "P_s",
+          "symbol_latex": "P_s"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "δ = [ρ_e/(π·f·μ_0·μ_r)]^0.5, μ_0 = 4·π·10⁻⁷ H/m",
+          "latex": "\\delta = \\sqrt{\\frac{\\rho_e}{\\pi f \\mu_0 \\mu_r}}, \\quad \\mu_0 = 4 \\pi \\times 10^{-7} \\, \\text{H/m}"
+        },
+        {
+          "text": "p = H²·ρ_e/δ·F",
+          "latex": "p = H^2 \\frac{\\rho_e}{\\delta} F"
+        },
+        {
+          "text": "F = Re[(1 + j)·I_1(z)/I_0(z)], z = (1 + j)·D/(2·δ)",
+          "latex": "F = \\operatorname{Re} \\left[ (1 + \\mathrm{j}) \\frac{I_1(z)}{I_0(z)} \\right], \\quad z = \\frac{(1 + \\mathrm{j}) D}{2 \\delta}"
+        },
+        {
+          "text": "P = p·π·D·L = m·c·Δt, P_s = P/η",
+          "latex": "P = p \\pi D L = m c \\Delta t, \\quad P_s = \\frac{P}{\\eta}"
+        },
+        {
+          "text": "I·N = H·L",
+          "latex": "I N = H L"
+        }
+      ],
+      "assumptions": [
+        "The coil is long against its diameter and the field at the bar is even.",
+        "Resistivity and permeability are constant over the bar.",
+        "No heat is lost from the bar on the way: put losses into the efficiency."
+      ],
+      "limitations": [
+        "Magnetic steel: the permeability falls with the field and vanishes near 770 °C; do both states.",
+        "Short coils and a wide gap between coil and bar need more ampere turns.",
+        "The heat is set free near the surface: the core follows by conduction, see mechanical/H-1102 and H-2005.",
+        "Below D/δ of about 3 the bar becomes transparent to the field and the efficiency falls."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Eddy currents in a long round bar in a field along its axis",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Solved from the equations of Maxwell without displacement current; the field in the bar follows Bessel functions."
+        }
+      ],
+      "related": [
+        "mechanical/H-8201",
+        "mechanical/H-8203",
+        "mechanical/H-2005",
+        "mechanical/H-1102"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/H-8204.yaml"
+      },
+      "name_zh": "圆棒感应加热：透入深度、频率与功率",
+      "keywords": [
+        "induction heating skin depth",
+        "penetration depth of current",
+        "induction frequency for a bar",
+        "ampere turns induction coil",
+        "billet induction heater power",
+        "eddy current heating",
+        "感应加热透入深度",
+        "集肤深度",
+        "感应加热频率选择",
+        "感应加热功率",
+        "安匝数",
+        "棒料感应透热",
+        "skin depth induction heater",
+        "induction furnace power",
+        "中频加热功率",
+        "感应炉频率选择"
+      ],
+      "group": "furnaces",
+      "slug": "h-8204-induction-heating",
+      "guidance": "Use this to choose the frequency and to size the supply. Steel loses its magnetism near 770 °C: run it once cold with its permeability and once hot with 1. Below a ratio of about 3 the bar hardly takes up heat.",
+      "updated": "2026-12-25T12:32:55+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-8204-V1"
     },
     {
       "id": "mechanical/H-9001",
@@ -680601,6 +684512,245 @@
         }
       ],
       "featured_case": "H-9003-V1"
+    },
+    {
+      "id": "mechanical/H-9005",
+      "name": "Cryogenic insulation in a degraded or soft vacuum: conductivity and heat flux",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Apparent conductivity of multilayer, layered composite and aerogel blankets between about 80 K and room temperature against the pressure left in the vacuum space, and the heat that gets in.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "system",
+          "description": "Foil with glass paper, 40 layers; foil, glass paper and fumed silica; foil, polyester fabric and fumed silica; aerogel blanket with 10 layers of foil and paper; or aerogel blanket alone.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "multilayer",
+            "paper_composite",
+            "fabric_composite",
+            "aerogel_multilayer",
+            "aerogel_blanket"
+          ]
+        },
+        {
+          "name": "pressure",
+          "description": "Pressure of the gas left in the insulation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p",
+          "unit": "Pa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "Pa"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the insulation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "warm_temperature",
+          "description": "Temperature of the warm side.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_h",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{h}"
+        },
+        {
+          "name": "cold_temperature",
+          "description": "Temperature of the cold side.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_c",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 3000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{c}"
+        },
+        {
+          "name": "area",
+          "description": "Mean area of the insulation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "latent_heat",
+          "description": "Latent heat of the liquid, for what boils off.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r",
+          "unit": "kJ/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/kg"
+          },
+          "symbol_latex": "r"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "conductivity",
+          "description": "Apparent conductivity at this pressure.",
+          "unit": "mW/(m*K)",
+          "symbol": "k_a",
+          "symbol_latex": "k_{a}"
+        },
+        {
+          "name": "heat_flux",
+          "description": "Heat flux into the cold side.",
+          "unit": "W/m**2",
+          "symbol": "q",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "heat_flow",
+          "description": "Heat flow into the cold side.",
+          "unit": "W",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "boil_off",
+          "description": "Liquid that boils off.",
+          "unit": "kg/d",
+          "symbol": "m_b",
+          "symbol_latex": "m_b"
+        },
+        {
+          "name": "vacuum_ratio",
+          "description": "Conductivity over that of the best vacuum tested.",
+          "unit": "1",
+          "symbol": "φ",
+          "symbol_latex": "\\varphi"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "ln k_a on straight lines in ln p between the tests",
+          "latex": "\\ln k_a \\ \\text{linear in} \\ \\ln p \\ \\text{between the tests}"
+        },
+        {
+          "text": "q = k_a·(t_h − t_c)/s, Q = q·A, m_b = Q/r",
+          "latex": "q = \\frac{k_a (t_h - t_c)}{s}, \\quad Q = q A, \\quad m_b = \\frac{Q}{r}"
+        },
+        {
+          "text": "φ = k_a(p)/k_a(p_min)",
+          "latex": "\\varphi = \\frac{k_a(p)}{k_a(p_{min})}"
+        }
+      ],
+      "assumptions": [
+        "The insulation works as in the tests: on a cylinder cooled by liquid nitrogen, with nitrogen as the gas left over.",
+        "The apparent conductivity contains radiation, gas and contact and holds for the thickness and temperatures tested, about 20 mm to 32 mm."
+      ],
+      "limitations": [
+        "Four pressures per system were tested: values between them are read off a line and may be off by some 20 %.",
+        "The warm side was colder in poor vacuum (181 K to 246 K at 10 torr): at room temperature the conductivity is then higher than given here.",
+        "Seams, supports and pipes add heat; built insulation is often several times worse than in a test.",
+        "Helium or hydrogen in the gap conducts far better than nitrogen."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Cryogenic insulation system for soft vacuum",
+          "license_status": "method_cited",
+          "publisher": "S. D. Augustynowicz and J. E. Fesmire, NASA Kennedy Space Center",
+          "year": 1999,
+          "section": "Table 1, tests C105, C107, C108, C109 and C110",
+          "url": "https://ntrs.nasa.gov/api/citations/19990062736/downloads/19990062736.pdf",
+          "note": "Read for the apparent conductivity of five systems at four pressures between 80 K to 95 K on the cold side and 181 K to 281 K on the warm side."
+        }
+      ],
+      "related": [
+        "mechanical/H-9001",
+        "mechanical/H-9003",
+        "mechanical/H-9007",
+        "mechanical/H-9008"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/H-9005.yaml"
+      },
+      "name_zh": "软真空下低温绝热材料的导热系数",
+      "keywords": [
+        "soft vacuum insulation",
+        "degraded vacuum heat leak",
+        "apparent thermal conductivity cryogenic",
+        "aerogel blanket liquid nitrogen",
+        "loss of vacuum insulation",
+        "multilayer insulation at poor vacuum",
+        "软真空绝热",
+        "真空度下降 漏热",
+        "低温绝热 表观导热系数",
+        "气凝胶毡 液氮",
+        "真空失效 多层绝热",
+        "残余压力 导热系数",
+        "degraded vacuum multilayer insulation",
+        "aerogel blanket cryogenic",
+        "真空度下降漏热",
+        "气凝胶毡低温导热系数",
+        "夹层真空变坏",
+        "低温管道真空变差",
+        "真空变差后漏热增加"
+      ],
+      "group": "cryogenic-insulation",
+      "slug": "h-9005-soft-vacuum-insulation",
+      "guidance": "Use this to see what a cryogenic line or tank loses when its vacuum gets worse, and to choose an insulation that forgives it. For a good vacuum with many layers take mechanical/H-9001, for the gas alone mechanical/H-9003.",
+      "updated": "2026-12-25T12:32:55+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "H-9005-V1"
     },
     {
       "id": "mechanical/H-9006",

@@ -1,0 +1,14 @@
+---
+/** A rectangular section with one temperature on each side and a point inside. Slots: tl, tr, tu, to, a, b, x, y, tP, tc, qv. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 290" role="img" aria-label="Every side pulls the temperature inside towards its own, the nearest one the most.">
+  <Defs />
+
+  <rect x="110" y="50" width="240" height="150" fill="#f3d9cf" stroke="#14232b" stroke-width="2" /><path d="M112 52 Q230 110 348 52" stroke="#b93a0a" stroke-width="1.2" fill="none" /><path d="M112 54 Q230 160 348 54" stroke="#b93a0a" stroke-width="1.2" fill="none" /><path d="M112 198 Q230 150 348 198" stroke="#2f6f8f" stroke-width="1.2" fill="none" /><circle cx="180" cy="96" r="5" fill="#14232b" /><circle cx="230" cy="125" r="5" fill="#b93a0a" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="110" y1="204" x2="110" y2="262"  /><line x1="350" y1="204" x2="350" y2="262"  /><line x1="112" y1="254" x2="348" y2="254" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="354" y1="50" x2="412" y2="50"  /><line x1="354" y1="200" x2="412" y2="200"  /><line x1="402" y1="52" x2="402" y2="198" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="180" y1="102" x2="180" y2="238"  /><line x1="112" y1="226" x2="178" y2="226" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="106" y1="96" x2="60" y2="96"  /><line x1="106" y1="200" x2="60" y2="200"  /><line x1="70" y1="98" x2="70" y2="198" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.tl} x={102} y={76} anchor="end" /><Sym s={l.tr} x={358} y={130} /><Sym s={l.to} x={230} y={40} anchor="middle" /><Sym s={l.tu} x={276} y={218} anchor="middle" /><Sym s={l.a} x={230} y={270} anchor="middle" /><Sym s={l.b} x={410} y={130} /><Sym s={l.x} x={146} y={220} anchor="middle" /><Sym s={l.y} x={60} y={152} anchor="end" /><Sym s={l.tP} x={190} y={92} /><Sym s={l.tc} x={240} y={130} /><Sym s={l.qv} x={290} y={176} /></g>
+</svg>

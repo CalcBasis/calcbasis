@@ -1,0 +1,118 @@
+calculation: mechanical/H-6203
+cases:
+- id: H-6203-V1
+  title: Four pipes for a heat pump of 6 kW from the ground
+  kind: cross_check
+  source: Line sources integrated over time one by one.
+  inputs:
+    load: -6 kW
+    fluid_temperature: 0 degC
+    ground_temperature: 9 degC
+    run_time: 1000 h
+    pipe_diameter: 32 mm
+    pipe_resistance: 0.09 m*K/W
+    depth: 1.5 m
+    pipes: 4
+    spacing: 400 mm
+    conductivity: 1.6 W/(m*K)
+    density: 1900 kg/m**3
+    specific_heat: 1300 J/(kg*K)
+  expect:
+    no_warnings: true
+    results:
+      soil_resistance:
+        value: 0.855665438
+        unit: m*K/W
+        rel_tol: 1.0e-05
+      pipe_length:
+        value: 630.443625
+        unit: m
+        rel_tol: 1.0e-05
+      trench_length:
+        value: 157.610906
+        unit: m
+        rel_tol: 1.0e-05
+      load_per_length:
+        value: 9.51710789
+        unit: W/m
+        rel_tol: 1.0e-05
+      steady_resistance:
+        value: 1.00672505
+        unit: m*K/W
+        rel_tol: 1.0e-06
+      area:
+        value: 252.17745
+        unit: m**2
+        rel_tol: 1.0e-05
+- id: H-6203-V2
+  title: One pipe that gives heat off
+  kind: cross_check
+  source: The same with a single source and its image.
+  inputs:
+    load: 1 kW
+    fluid_temperature: 35 degC
+    ground_temperature: 15 degC
+    run_time: 100 h
+    pipe_diameter: 25 mm
+    pipe_resistance: 0.1 m*K/W
+    depth: 1 m
+    pipes: 1
+    conductivity: 1 W/(m*K)
+    density: 1800 kg/m**3
+    specific_heat: 1000 J/(kg*K)
+  expect:
+    no_warnings: true
+    results:
+      soil_resistance:
+        value: 0.633654797
+        unit: m*K/W
+        rel_tol: 1.0e-05
+      pipe_length:
+        value: 36.6827398
+        unit: m
+        rel_tol: 1.0e-05
+      steady_resistance:
+        value: 0.807739
+        unit: m*K/W
+        rel_tol: 1.0e-06
+- id: H-6203-B1
+  title: After a very long time
+  kind: boundary
+  source: The steady resistance of the shape factor is reached.
+  inputs:
+    load: -6 kW
+    fluid_temperature: 0 degC
+    ground_temperature: 9 degC
+    run_time: 1e7 h
+    pipe_diameter: 32 mm
+    pipe_resistance: 0.09 m*K/W
+    depth: 1.5 m
+    pipes: 4
+    spacing: 400 mm
+    conductivity: 1.6 W/(m*K)
+    density: 1900 kg/m**3
+    specific_heat: 1300 J/(kg*K)
+  expect:
+    results:
+      soil_resistance:
+        value: 1.00672505
+        unit: m*K/W
+        rel_tol: 0.001
+- id: H-6203-R1
+  title: Heat would flow the other way
+  kind: reject
+  source: Heat is to be drawn with a fluid warmer than the ground.
+  inputs:
+    load: -6 kW
+    fluid_temperature: 12 degC
+    ground_temperature: 9 degC
+    run_time: 1000 h
+    pipe_diameter: 32 mm
+    pipe_resistance: 0.09 m*K/W
+    depth: 1.5 m
+    pipes: 4
+    spacing: 400 mm
+    conductivity: 1.6 W/(m*K)
+    density: 1900 kg/m**3
+    specific_heat: 1300 J/(kg*K)
+  expect_error: out_of_scope
