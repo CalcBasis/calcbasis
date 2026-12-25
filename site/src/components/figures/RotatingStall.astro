@@ -1,0 +1,16 @@
+---
+/** Annulus of an axial compressor seen from the front with three stall zones. Slots: n (rotor speed), ns (speed of the zones). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 222" role="img" aria-label="Zones of low flow turn in the same direction as the rotor but more slowly.">
+  <Defs />
+  <circle cx="130" cy="118" r="92" fill="#e4eff5" stroke="#14232b" stroke-width="2" /><circle cx="130" cy="118" r="50" fill="#dfe7ea" stroke="#14232b" stroke-width="2" />
+  <g fill="#e0a58f" stroke="#b3402a" stroke-width="1.5"><path d="M161.5 31.5 A92 92 0 0 0 98.5 31.5 L112.9 71.0 A50 50 0 0 1 147.1 71.0 Z" /><path d="M39.4 134.0 A92 92 0 0 0 70.9 188.5 L97.9 156.3 A50 50 0 0 1 80.8 126.7 Z" /><path d="M189.1 188.5 A92 92 0 0 0 220.6 134.0 L179.2 126.7 A50 50 0 0 1 162.1 156.3 Z" /></g>
+  <g stroke="#60727b" stroke-width="1"><path d="M180.0 118.0 L222.0 118.0" /><path d="M177.0 100.9 L216.5 86.5" /><path d="M168.3 85.9 L200.5 58.9" /><path d="M155.0 74.7 L176.0 38.3" /><path d="M138.7 68.8 L146.0 27.4" /><path d="M121.3 68.8 L114.0 27.4" /><path d="M105.0 74.7 L84.0 38.3" /><path d="M91.7 85.9 L59.5 58.9" /><path d="M83.0 100.9 L43.5 86.5" /><path d="M80.0 118.0 L38.0 118.0" /><path d="M83.0 135.1 L43.5 149.5" /><path d="M91.7 150.1 L59.5 177.1" /><path d="M105.0 161.3 L84.0 197.7" /><path d="M121.3 167.2 L114.0 208.6" /><path d="M138.7 167.2 L146.0 208.6" /><path d="M155.0 161.3 L176.0 197.7" /><path d="M168.3 150.1 L200.5 177.1" /><path d="M177.0 135.1 L216.5 149.5" /></g>
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><path d="M150.5 87.5 A37 37 0 0 1 163 101" fill="none" /><line x1="158" y1="92" x2="166" y2="108" marker-end="url(#ah)" /></g><g stroke="#b93a0a" stroke-width="1.5" fill="none"><path d="M183.0 26.2 A106 106 0 0 1 215.8 55.7" fill="none" /><line x1="212" y1="50" x2="221" y2="66" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.n} x={138} y={112} /><Sym s={l.ns} x={228} y={56} /></g>
+  <g class="note"><text x="262" y="104">stall zone</text><text x="262" y="120">with low flow</text></g>
+</svg>

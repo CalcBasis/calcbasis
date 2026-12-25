@@ -1,0 +1,19 @@
+---
+/** Section through a disc with blades on one side and the bore for the shaft. Slots: D2 (outer diameter), d (bore), t (thickness), Db (centre of mass of the blades), pb (pull of the blades), sb (stress at the bore). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 296" role="img" aria-label="The disc has to carry its own mass and the blades; the stress is highest at the bore.">
+  <Defs />
+  <g fill="#dfe7ea" stroke="#14232b" stroke-width="2"><path d="M190 24 H216 V112 H190 Z" /><path d="M190 156 H216 V244 H190 Z" /></g>
+  <g fill="#cfe3ee" stroke="#14232b" stroke-width="2"><path d="M216 28 H240 L268 100 H216 Z" /><path d="M216 240 H240 L268 168 H216 Z" /></g>
+  <path d="M130 134 H330" stroke="#60727b" stroke-width="1" stroke-dasharray="10 4 2 4" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="203" y1="22" x2="203" y2="4" marker-end="url(#ah)" /><line x1="203" y1="246" x2="203" y2="264" marker-end="url(#ah)" /><line x1="232" y1="64" x2="232" y2="36" marker-end="url(#ah)" /><line x1="232" y1="204" x2="232" y2="232" marker-end="url(#ah)" /></g>
+  <circle cx="232" cy="68" r="3" fill="#b3402a" /><circle cx="232" cy="200" r="3" fill="#b3402a" />
+  <g fill="#b3402a"><circle cx="203" cy="108" r="4" /><circle cx="203" cy="160" r="4" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="60" y1="24" x2="60" y2="244" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="110" y1="112" x2="110" y2="156" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="320" y1="68" x2="320" y2="200" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="191" y1="284" x2="215" y2="284" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M54 24 H188 M54 244 H188 M104 112 H188 M104 156 H188 M236 68 H326 M236 200 H326 M190 248 V290 M216 248 V290" /></g>
+  <g class="sym"><Sym s={l.D2} x={52} y={138} anchor="end" /><Sym s={l.d} x={102} y={138} anchor="end" /><Sym s={l.Db} x={328} y={138} /><Sym s={l.t} x={224} y={289} /><Sym s={l.pb} x={212} y={14} /><Sym s={l.sb} x={182} y={104} anchor="end" /></g>
+  <g class="note"><text x="276" y="150">blades</text></g>
+</svg>
