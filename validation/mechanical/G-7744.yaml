@@ -1,0 +1,229 @@
+calculation: mechanical/G-7744
+cases:
+- id: G-7744-V1
+  title: End support of an austenitic tube
+  kind: hand_calculation
+  source: h = 120 mm; row EOF of table J12.1.
+  inputs:
+    yield_strength: 205.0 MPa
+    coefficient: 4.0
+    radius_coefficient: 0.32
+    bearing_coefficient: 1.6
+    slenderness_coefficient: 0.04
+    height: 150.0 mm
+    wall_thickness: 5.0 mm
+    bearing_length: 75.0 mm
+    force: 60.0 kN
+  expect:
+    warnings:
+    - strength_exceeded
+    results:
+      design_strength:
+        value: 58.4464
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 38.8865
+        unit: kN
+        rel_tol: 1.0e-05
+      use:
+        value: 1.02658
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 64.9405
+        unit: kN
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 24.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      near_distance:
+        value: 180.0
+        unit: mm
+        rel_tol: 1.0e-05
+      flat_height:
+        value: 120.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7744-V2
+  title: Load in the span of a duplex tube
+  kind: hand_calculation
+  source: Row IOF.
+  inputs:
+    yield_strength: 450.0 MPa
+    coefficient: 2.0
+    radius_coefficient: 0.04
+    bearing_coefficient: 2.3
+    slenderness_coefficient: 0.001
+    height: 200.0 mm
+    wall_thickness: 5.0 mm
+    bearing_length: 100.0 mm
+    inside_radius: 5.0 mm
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 218.082
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 145.098
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 242.313
+        unit: kN
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 36.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      near_distance:
+        value: 270.0
+        unit: mm
+        rel_tol: 1.0e-05
+      flat_height:
+        value: 180.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7744-V3
+  title: Two opposite loads in the span
+  kind: hand_calculation
+  source: Row ITF.
+  inputs:
+    yield_strength: 205.0 MPa
+    coefficient: 8.0
+    radius_coefficient: 0.21
+    bearing_coefficient: 0.75
+    slenderness_coefficient: 0.01
+    height: 100.0 mm
+    wall_thickness: 4.0 mm
+    bearing_length: 50.0 mm
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 57.9835
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 38.5785
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 64.4262
+        unit: kN
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 19.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      near_distance:
+        value: 114.0
+        unit: mm
+        rel_tol: 1.0e-05
+      flat_height:
+        value: 76.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7744-B1
+  title: Slenderness at the limit
+  kind: boundary
+  source: h/t = 60.
+  inputs:
+    yield_strength: 205.0 MPa
+    coefficient: 4.0
+    radius_coefficient: 0.32
+    bearing_coefficient: 1.6
+    slenderness_coefficient: 0.04
+    height: 330.0 mm
+    wall_thickness: 5.0 mm
+    bearing_length: 100.0 mm
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 56.8511
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 37.8251
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 63.1679
+        unit: kN
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 60.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      near_distance:
+        value: 450.0
+        unit: mm
+        rel_tol: 1.0e-05
+      flat_height:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7744-R1
+  title: Web too slender
+  kind: reject
+  source: h/t above 60.
+  inputs:
+    yield_strength: 205.0 MPa
+    coefficient: 4.0
+    radius_coefficient: 0.32
+    bearing_coefficient: 1.6
+    slenderness_coefficient: 0.04
+    height: 400 mm
+    wall_thickness: 5.0 mm
+    bearing_length: 75.0 mm
+    force: 60.0 kN
+  expect_error: out_of_scope
+- id: G-7744-R2
+  title: Bearing too long
+  kind: reject
+  source: l_b/t above 55.
+  inputs:
+    yield_strength: 205.0 MPa
+    coefficient: 4.0
+    radius_coefficient: 0.32
+    bearing_coefficient: 1.6
+    slenderness_coefficient: 0.04
+    height: 150.0 mm
+    wall_thickness: 5.0 mm
+    bearing_length: 300 mm
+    force: 60.0 kN
+  expect_error: out_of_scope
+- id: G-7744-R3
+  title: Solid section
+  kind: reject
+  source: No flat web.
+  inputs:
+    yield_strength: 205.0 MPa
+    coefficient: 4.0
+    radius_coefficient: 0.32
+    bearing_coefficient: 1.6
+    slenderness_coefficient: 0.04
+    height: 150.0 mm
+    wall_thickness: 30 mm
+    bearing_length: 75.0 mm
+    force: 60.0 kN
+  expect_error: invalid_value
+- id: G-7744-R4
+  title: Coefficients that do not fit
+  kind: reject
+  source: The strength would be negative.
+  inputs:
+    yield_strength: 205.0 MPa
+    coefficient: 4.0
+    radius_coefficient: 0.9
+    bearing_coefficient: 1.6
+    slenderness_coefficient: 0.04
+    height: 150.0 mm
+    wall_thickness: 5.0 mm
+    bearing_length: 75.0 mm
+    force: 60.0 kN
+  expect_error: invalid_value

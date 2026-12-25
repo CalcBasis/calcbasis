@@ -1,0 +1,219 @@
+calculation: mechanical/G-7757
+cases:
+- id: G-7757-V1
+  title: Rigid joint of an ordinary frame
+  kind: hand_calculation
+  source: 1.1·1.1·345·2 = 834.9 kN·m; shear 2·834.9/8 = 208.7 kN.
+  inputs:
+    joint: ordinary_fr
+    ry: 1.1
+    plastic_modulus: 2000.0 cm^3
+    yield_strength: 345.0 MPa
+    length: 8.0 m
+    gravity_shear: 100.0 kN
+  expect:
+    no_warnings: true
+    results:
+      least_strength:
+        value: 834.9
+        unit: kN*m
+        rel_tol: 1.0e-05
+      joint_shear:
+        value: 308.725
+        unit: kN
+        rel_tol: 1.0e-05
+      seismic_shear:
+        value: 208.725
+        unit: kN
+        rel_tol: 1.0e-05
+      end_moment:
+        value: 834.9
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 690.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7757-V2
+  title: Partially restrained joint
+  kind: hand_calculation
+  source: 0.5·690 = 345 kN·m; 1.1·1.1·400 = 484 kN·m.
+  inputs:
+    joint: ordinary_pr
+    ry: 1.1
+    plastic_modulus: 2000.0 cm^3
+    yield_strength: 345.0 MPa
+    length: 8.0 m
+    gravity_shear: 100.0 kN
+    connection_strength: 400.0 kN*m
+  expect:
+    no_warnings: true
+    results:
+      least_strength:
+        value: 345.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      joint_shear:
+        value: 221.0
+        unit: kN
+        rel_tol: 1.0e-05
+      strength_ratio:
+        value: 1.15942
+        unit: '1'
+        rel_tol: 1.0e-05
+      seismic_shear:
+        value: 121.0
+        unit: kN
+        rel_tol: 1.0e-05
+      end_moment:
+        value: 484.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 690.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7757-V3
+  title: Partially restrained joint of a one-storey frame
+  kind: hand_calculation
+  source: Half of the column moment of 450 kN·m.
+  inputs:
+    joint: ordinary_pr
+    ry: 1.1
+    plastic_modulus: 2000.0 cm^3
+    yield_strength: 345.0 MPa
+    length: 8.0 m
+    gravity_shear: 0.0 kN
+    connection_strength: 250.0 kN*m
+    column_plastic_moment: 450.0 kN*m
+  expect:
+    no_warnings: true
+    results:
+      least_strength:
+        value: 225.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      joint_shear:
+        value: 75.625
+        unit: kN
+        rel_tol: 1.0e-05
+      strength_ratio:
+        value: 1.11111
+        unit: '1'
+        rel_tol: 1.0e-05
+      seismic_shear:
+        value: 75.625
+        unit: kN
+        rel_tol: 1.0e-05
+      end_moment:
+        value: 302.5
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 690.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7757-V4
+  title: Intermediate frame, test result too low
+  kind: hand_calculation
+  source: 0.8·690 = 552 kN·m.
+  inputs:
+    joint: intermediate
+    ry: 1.1
+    plastic_modulus: 2000.0 cm^3
+    yield_strength: 345.0 MPa
+    length: 7.4 m
+    gravity_shear: 80.0 kN
+    connection_strength: 500.0 kN*m
+  expect:
+    warnings:
+    - joint_too_weak
+    results:
+      least_strength:
+        value: 552.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      joint_shear:
+        value: 305.649
+        unit: kN
+        rel_tol: 1.0e-05
+      strength_ratio:
+        value: 0.905797
+        unit: '1'
+        rel_tol: 1.0e-05
+      seismic_shear:
+        value: 225.649
+        unit: kN
+        rel_tol: 1.0e-05
+      end_moment:
+        value: 834.9
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 690.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7757-B1
+  title: Joint exactly as strong as needed
+  kind: boundary
+  source: Ratio 1.
+  inputs:
+    joint: ordinary_pr
+    ry: 1.1
+    plastic_modulus: 2000.0 cm^3
+    yield_strength: 345.0 MPa
+    length: 8.0 m
+    gravity_shear: 0.0 kN
+    connection_strength: 345.0 kN*m
+  expect:
+    no_warnings: true
+    results:
+      least_strength:
+        value: 345.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      joint_shear:
+        value: 104.363
+        unit: kN
+        rel_tol: 1.0e-05
+      strength_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      seismic_shear:
+        value: 104.363
+        unit: kN
+        rel_tol: 1.0e-05
+      end_moment:
+        value: 417.45
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 690.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7757-R1
+  title: Partially restrained joint without its strength
+  kind: reject
+  source: The shear depends on it.
+  inputs:
+    joint: ordinary_pr
+    ry: 1.1
+    plastic_modulus: 2000.0 cm^3
+    yield_strength: 345.0 MPa
+    length: 8.0 m
+    gravity_shear: 100.0 kN
+  expect_error: missing_input
+- id: G-7757-R2
+  title: Column moment with a rigid joint
+  kind: reject
+  source: Only for partially restrained joints.
+  inputs:
+    joint: ordinary_fr
+    ry: 1.1
+    plastic_modulus: 2000.0 cm^3
+    yield_strength: 345.0 MPa
+    length: 8.0 m
+    gravity_shear: 100.0 kN
+    column_plastic_moment: 450 kN*m
+  expect_error: invalid_value

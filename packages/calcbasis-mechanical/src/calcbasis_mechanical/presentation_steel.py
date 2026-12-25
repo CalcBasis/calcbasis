@@ -97,6 +97,25 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "φ·V_c": r"\phi V_c",
+    "h_w/L_w": r"h_w/L_w",
+    "L_cb/d": r"L_{cb}/d",
+    "Σh": r"\Sigma h",
+    "φ·P_n": r"\phi P_n",
+    "P_n/Ω": r"P_n/\Omega",
+    "φ·M_n": r"\phi M_n",
+    "M_n/Ω": r"M_n/\Omega",
+    "φ·T_n": r"\phi T_n",
+    "T_n/Ω": r"T_n/\Omega",
+    "φ·V_n": r"\phi V_n",
+    "V_n/Ω": r"V_n/\Omega",
+    "φ·R_n": r"\phi R_n",
+    "φ·r_n": r"\phi r_n",
+    "φ·R_g": r"\phi R_g",
+    "φ·P_n2": r"\phi P_{n2}",
+    "P_n2/Ω": r"P_{n2}/\Omega",
+    "β_y,LT": r"\beta_{y,LT}",
+    "β_LT": r"\beta_{LT}",
     "ΔT_1": r"\Delta T_{1}",
     "ΔT_2": r"\Delta T_{2}",
     "Δ_1": r"\Delta_{1}",
@@ -13015,6 +13034,683 @@ STEEL = {
             r"V_g = \frac{w L_h}{2} + \frac{P (L_h + S_h - x_P)}{L_h}",
             r"V_h = E_{cl} + V_g, \quad V_u = V_h + w S_h",
             r"M_f = M_{pr} + V_h S_h",
+        ],
+    },
+    "mechanical/G-7732": {
+        "group": "steel-stainless",
+        "slug": "g-7732-aisc-stainless-tension",
+        "featured_case": "G-7732-V1",
+        "guidance": (
+            "A longer joint, or one that takes hold of more of the section, raises the shear lag factor. Check block shear and the plate with mechanical/G-7742 and the bolt holes with mechanical/G-7740."
+        ),
+        "formulas_latex": [
+            r"P_{ny} = F_y A_g, \quad \phi = 0.90, \ \Omega = 1.67 \text{ (PH rods: } 0.80, \ 1.88)",
+            r"P_{nu} = F_u A_e, \quad A_e = A_n U_{lag}, \quad \phi = 0.75, \ \Omega = 2.00",
+            r"\text{some parts connected: } U_{lag} = 1 - \frac{\bar{x}}{l}",
+            r"\text{longitudinal welds: } U_{lag} = \frac{3 l^2}{3 l^2 + w^2} \left(1 - \frac{\bar{x}}{l}\right)",
+            r"\text{round tube: } x_u = \frac{R \sin\theta}{\theta} - \frac{t_p}{2}, \quad R = \frac{B}{2}, \quad U_{lag} = \left(1 + \left(\frac{x_u}{l}\right)^{3.2}\right)^{-10}",
+            r"\text{rectangular tube: } x_u = b - \frac{2 b^2 + t H - 2 t^2}{2 H + 4 b - 4 t}, \quad U_{lag} = 1 - \frac{x_u}{l}",
+            r"b = \frac{B - t_p}{2}",
+            r"\text{side plates: } U_{lag} = \frac{B U_B + H U_H}{B + H}",
+            r"U_B = \frac{3 l^2}{3 l^2 + B^2}, \quad U_H = \frac{3 l^2}{3 l^2 + H^2}",
+            r"\text{open sections: } U_{lag} \ge \frac{A_{con}}{A_g}",
+        ],
+    },
+    "mechanical/G-7733": {
+        "group": "steel-stainless",
+        "slug": "g-7733-aisc-stainless-tube-bending",
+        "featured_case": "G-7733-V1",
+        "guidance": (
+            "Take Z, S and the flat widths from the producer's table. A thicker wall helps most when the flange is slender. Combine the result with an axial force in mechanical/G-7737."
+        ),
+        "formulas_latex": [
+            r"M_p = F_y Z",
+            r"\lambda_f = \frac{b}{t_f}, \quad \lambda_w = \frac{h}{t_w}",
+            r"q = \sqrt{\frac{E}{F_y}}, \quad \lambda_{pf} = 1.17 q, \ \lambda_{rf} = 1.24 q, \ \lambda_{pw} = 2.54 q, \ \lambda_{rw} = 3.01 q",
+            r"\lambda_{pf} < \lambda_f \le \lambda_{rf}: \ M_f = M_p - (M_p - F_y S) \frac{\lambda_f - \lambda_{pf}}{\lambda_{rf} - \lambda_{pf}}",
+            r"\lambda_f > \lambda_{rf}: \ M_f = F_y S_e",
+            r"b_e = 0.772 b (1 - 0.10 s) s \le b, \quad s = \sqrt{F_{el}/F_y}",
+            r"F_{el} = \frac{4 \pi^2 E}{12 (1 - 0.3^2) \lambda_f^2}",
+            r"\lambda_{pw} < \lambda_w \le \lambda_{rw}: \ M_w = M_p - (M_p - F_y S) \frac{\lambda_w - \lambda_{pw}}{\lambda_{rw} - \lambda_{pw}}",
+            r"\lambda_w > \lambda_{rw}: \ M_w = R_{pg} F_y \min(S, S_e)",
+            r"R_{pg} = 1 - \frac{a_w (\lambda_w - \lambda_{rw})}{1200 + 300 a_w} \le 1, \quad a_w = \frac{2 h t_w}{b t_f} \le 10",
+            r"M_n = \min(M_p, M_f, M_w), \quad \phi = 0.90, \ \Omega = 1.67",
+        ],
+    },
+    "mechanical/G-7734": {
+        "group": "steel-stainless",
+        "slug": "g-7734-aisc-stainless-round-tube",
+        "featured_case": "G-7734-V1",
+        "guidance": (
+            "Most stock tubes of austenitic steel are compact and reach the plastic moment. Combine the result with an axial force in mechanical/G-7737 or with torsion in mechanical/G-7738."
+        ),
+        "formulas_latex": [
+            r"D_i = D - 2 t",
+            r"S = \frac{\pi (D^4 - D_i^4)}{32 D}, \quad Z = \frac{D^3 - D_i^3}{6}",
+            r"\lambda = \frac{D}{t}, \quad \lambda_p = \frac{0.08 E}{F_y}, \quad \lambda_r = \frac{0.31 E}{F_y}",
+            r"\lambda \le \lambda_p: \ M_n = M_p = F_y Z",
+            r"\lambda_p < \lambda \le \lambda_r: \ M_n = \left(\frac{0.068 \lambda_r}{\lambda} + 1\right) F_y S \le M_p",
+            r"\phi = 0.90, \quad \Omega = 1.67",
+        ],
+    },
+    "mechanical/G-7735": {
+        "group": "steel-stainless",
+        "slug": "g-7735-aisc-stainless-weak-axis",
+        "featured_case": "G-7735-V1",
+        "guidance": (
+            "There is no lateral-torsional buckling about the weak axis. For the strong axis use mechanical/G-7721, and combine both moments in mechanical/G-7737."
+        ),
+        "formulas_latex": [
+            r"M_p = F_y Z_y",
+            r"\text{flanges: } \lambda = \frac{b}{t_f}, \quad b = \frac{b_f}{2} \text{ (I-shape)}, \ b_f \text{ (channel)}",
+            r"\text{flanges: } \lambda_p = 0.33 \sqrt{\frac{E}{F_y}}, \quad \lambda_r = 0.41 \sqrt{\frac{E}{F_y}}",
+            r"\text{channel web: } \lambda = \frac{h}{t_w}, \quad \lambda_p = 1.17 \sqrt{\frac{E}{F_y}}, \quad \lambda_r = 1.24 \sqrt{\frac{E}{F_y}}",
+            r"\lambda_p < \lambda \le \lambda_r: \ M_b = M_p - (M_p - F_y S_y) \frac{\lambda - \lambda_p}{\lambda_r - \lambda_p}",
+            r"\text{slender flanges: } M_b = F_y S_{ye}",
+            r"b_e = 0.772 b (1 - 0.10 s) s \le b, \quad s = \sqrt{F_{el}/F_y}",
+            r"F_{el} = \frac{0.425 \pi^2 E}{12 (1 - 0.3^2) \lambda^2}",
+            r"\text{slender channel web, } \lambda \le 1.5 \lambda_r: \ M_b = F_y S_y",
+            r"M_n = \min(M_p, M_b), \quad \phi = 0.90, \ \Omega = 1.67",
+        ],
+    },
+    "mechanical/G-7736": {
+        "group": "steel-stainless",
+        "slug": "g-7736-aisc-stainless-slender-web",
+        "featured_case": "G-7736-V1",
+        "guidance": (
+            "Use this for girders with a web deeper than the slender limit; for a stockier web mechanical/G-7721 applies. Check the web in shear with mechanical/G-7722 and at the supports with mechanical/G-7743."
+        ),
+        "formulas_latex": [
+            r"M_{yf} = R_{pg} F_y S_{xc}",
+            r"\lambda_w = \frac{h_c}{t_w}, \quad \lambda_{rw} = 3.01 \sqrt{\frac{E}{F_y}}, \quad a_w = \frac{h_c t_w}{b_{fc} t_{fc}} \le 10",
+            r"R_{pg} = 1 - \frac{a_w (\lambda_w - \lambda_{rw})}{1200 + 300 a_w} \le 1",
+            r"x = \frac{L_b - L_y}{L_r - L_y}",
+            r"L_y < L_b \le L_r: \ M_{LT} = C_b M_{yf} \left(1 - 0.70 x^{0.60 - 0.40 x}\right) \le M_{yf}",
+            r"L_b > L_r: \ M_{LT} = \beta_{LT} R_{pg} F_{cr} S_{xc} \le M_{yf}",
+            r"j = \frac{J}{S_{xc} h_o}, \quad F_{cr} = \frac{C_b \pi^2 E}{(L_b/r_t)^2} \sqrt{1 + 0.078 j \left(\frac{L_b}{r_t}\right)^2}",
+            r"p(F) = \frac{F}{\beta_{LT} E}, \quad g(F) = \frac{1.95 r_t}{p} \sqrt{j + \sqrt{j^2 + 6.76 p^2}}",
+            r"L_y = \beta_{y,LT} \, g(F_y), \quad L_r = g(0.30 F_y)",
+            r"\text{equal flanges: } r_t = \sqrt{\frac{I_y h_o}{2 S_{xc}}}, \quad \text{other: } r_t = \frac{b_{fc}}{\sqrt{12 (1 + a_w/6)}}",
+            r"\text{slender flange: } M_f = R_{pg} F_y S_{xe}, \quad b_e = 0.772 b_{fc} (1 - 0.10 s) s \le b_{fc}",
+            r"s = \sqrt{\frac{F_{el}}{F_y}}, \quad F_{el} = \frac{0.425 \pi^2 E}{12 (1 - 0.3^2) (b_{fc} / 2 t_{fc})^2}",
+            r"S_{xt} < S_{xc}: \ M_t = F_y S_{xt}",
+            r"M_n = \min(M_{yf}, M_{LT}, M_f, M_t), \quad \phi = 0.90, \ \Omega = 1.67",
+        ],
+    },
+    "mechanical/G-7737": {
+        "group": "steel-stainless",
+        "slug": "g-7737-aisc-stainless-combined",
+        "featured_case": "G-7737-V1",
+        "guidance": (
+            "Take the axial strength from mechanical/G-7405 or G-7732 and the bending strengths from G-7721 or G-7733 to G-7736. The moments must already include the second-order effects."
+        ),
+        "formulas_latex": [
+            r"u_a = \frac{P_r}{P_c}, \quad u_b = \frac{M_{rx}}{M_{cx}} + \frac{M_{ry}}{M_{cy}}",
+            r"\text{symmetric, } u_a \ge 0.2: \ U = u_a + \frac{8}{9} u_b",
+            r"\text{symmetric, } u_a < 0.2: \ U = \frac{u_a}{2} + u_b",
+            r"\text{unsymmetric in compression: } U = u_a + u_b",
+            r"\text{unsymmetric in tension: } U = \max(U_t, u_b - u_a)",
+            r"U_t = \frac{M_{rx}}{M_{ctx}} + \frac{M_{ry}}{M_{cty}} + u_a",
+            r"\text{tension: } k_b = \sqrt{1 + \frac{\alpha P_r}{P_{ey}}}, \quad P_{ey} = \frac{\pi^2 E I_y}{L_b^2}, \quad \alpha = 1.0 \text{ (LRFD)}, \ 1.6 \text{ (ASD)}",
+            r"\text{bolt holes: } M_n = \frac{F_u A_{fn}}{A_{fg}} S_x \text{ if } F_u A_{fn} < F_y A_{fg}, \quad \text{otherwise } M_n = F_y Z_x",
+            r"M_{ch} = 0.90 M_n \text{ (LRFD)}, \quad \frac{M_n}{1.67} \text{ (ASD)}",
+            r"U_h = \pm \frac{P_r}{P_{cr}} + \frac{M_{rx}}{M_{ch}}",
+        ],
+    },
+    "mechanical/G-7738": {
+        "group": "steel-stainless",
+        "slug": "g-7738-aisc-stainless-tube-torsion",
+        "featured_case": "G-7738-V1",
+        "guidance": (
+            "Torsion up to 20 % of its strength may be left out of the combination. Take the bending strength from mechanical/G-7733 or G-7734 and the axial strength from mechanical/G-7405 or G-7732."
+        ),
+        "formulas_latex": [
+            r"T_n = 0.6 C C_v F_y, \quad \phi = 0.90, \ \Omega = 1.67",
+            r"\text{round: } C = \frac{\pi (D - t)^2 t}{2}, \quad \lambda = \frac{D}{t}, \quad q = \frac{E}{F_y}",
+            r"\text{rectangular: } C = 2 (B - t)(H - t) t - 4.5 (4 - \pi) t^3",
+            r"\begin{gathered} \text{round, } \frac{L}{D} \le 4.21 \sqrt{\lambda}: \ p = \frac{q}{\sqrt{L/D}}, \\ m = 1.25, \quad \lambda_1 = 0.26 p^{0.8}, \ \lambda_2 = 3.77 p^{0.8} \end{gathered}",
+            r"C_v = 1; \quad 1 - 0.61 \left(0.54 \sqrt{\frac{\lambda^m}{p}} - 0.23\right); \quad \frac{2.05 p}{\lambda^m}",
+            r"\text{round, longer: } p = q, \quad m = 1.50, \quad \lambda_1 = 0.20 q^{0.67}, \ \lambda_2 = 1.87 q^{0.67}",
+            r"C_v = 1; \quad 1 - 0.61 \left(0.77 \sqrt{\frac{\lambda^m}{q}} - 0.23\right); \quad \frac{q}{\lambda^m}",
+            r"\begin{gathered} \text{rectangular: } \frac{\lambda}{\sqrt{q}} \le 0.74: \ C_v = 1.2; \\ \le 2.17: \ C_v = 1.2 - 0.28 \left(\frac{\lambda}{\sqrt{q}} - 0.74\right) \end{gathered}",
+            r"\frac{\lambda}{\sqrt{q}} \le 5.99: \ C_v = \frac{11.23 \sqrt{q} - \lambda}{3.62 \sqrt{q} + 3.55 \lambda}; \quad \text{above: } \frac{7.56 q}{\lambda^2}",
+            r"\text{round: } V_n = \frac{0.6 C_{vs} F_y A_g}{2}, \quad L_v \text{ for } L",
+            r"\text{short: } 0.32, \ 4.65, \ 0.47, \ 2.67 \text{ for } 0.26, \ 3.77, \ 0.54, \ 2.05",
+            r"\text{long: } 0.24, \ 2.23, \ 0.68, \ 1.30 \text{ for } 0.20, \ 1.87, \ 0.77, \ 1.00",
+            r"\text{rectangular: } V_n = 0.6 F_y (2 h t) C_{vs}, \quad w = \frac{h}{t \sqrt{5 q}}",
+            r"w \le 0.33: \ C_{vs} = 1.2; \quad w \le 0.97: \ C_{vs} = 1.2 - 0.62 (w - 0.33)",
+            r"w \le 2.68: \ C_{vs} = \frac{5.02 - w}{1.62 + 3.55 w}; \quad \text{above: } C_{vs} = \frac{1.51}{w^2}",
+            r"u_T > 0.2: \ U = u_a + u_b + (u_V + u_T)^2",
+            r"u_T \le 0.2: \ U = u_a + \frac{8}{9} u_b \ (u_a \ge 0.2), \quad \frac{u_a}{2} + u_b \ (u_a < 0.2)",
+        ],
+    },
+    "mechanical/G-7739": {
+        "group": "steel-stainless",
+        "slug": "g-7739-aisc-stainless-bolt",
+        "featured_case": "G-7739-V1",
+        "guidance": (
+            "This is the strength of one bolt. Pass the shear strength to mechanical/G-7740, which checks the holes and adds up the group. Most stainless bolts are used without a slip check."
+        ),
+        "formulas_latex": [
+            r"A_b = \frac{\pi d^2}{4}, \quad F_{nt} = 0.75 F_u",
+            r"\begin{gathered} F_{nv} = c F_u, \\ F_u \le 825 \text{ MPa: } c = 0.45 \text{ (threads in the plane)}, \ 0.56 \text{ (excluded)} \end{gathered}",
+            r"F_u > 825 \text{ MPa: } c = 0.40, \ 0.50; \quad L_j > 950 \text{ mm: } 0.833 c",
+            r"V_n = F_{nv} A_b n_s k_f, \quad T_n = F_{nt} A_b",
+            r"k_f = 1 - 0.0154 (t_{fl} - 6) \ge 0.85 \text{ for } t_{fl} > 6 \text{ mm}",
+            r"V_c = \phi V_n \text{ or } \frac{V_n}{\Omega}, \quad T_c = \phi T_n \text{ or } \frac{T_n}{\Omega}, \quad \phi = 0.75, \ \Omega = 2.00",
+            r"\text{precipitation hardening: } \phi = 0.67, \ \Omega = 2.25",
+            r"f_v = \frac{V_r}{A_b n_s k_f}, \quad F'_{nt} = 1.3 F_{nt} - \frac{F_{nt} f_v}{\phi F_{nv}} \le F_{nt}",
+            r"T_{cr} = \phi F'_{nt} A_b \quad (\text{ASD: } 1/\Omega \text{ for } \phi)",
+            r"T_b = 0.7 F_{yb} A_s, \quad k_{sc} = 1 - \frac{\alpha T_r}{T_b} \ge 0, \quad \alpha = 1 \text{ (LRFD)}, \ 1.5 \text{ (ASD)}",
+            r"\begin{gathered} R_s = \phi_s \mu h_f T_b n_s k_{sc}, \\ \mu = 0.20, \ 0.40, \ 0.50 \text{ (SSB, SSC, SSD)}, \quad h_f = 1 \text{ or } 0.85 \end{gathered}",
+            r"\begin{gathered} \phi_s, \Omega_s = 1.00, 1.50 \text{ (standard)}; \ 0.85, 1.76 \text{ (oversized)}; \\ 0.70, 2.14 \text{ (long slot)} \end{gathered}",
+        ],
+    },
+    "mechanical/G-7740": {
+        "group": "steel-stainless",
+        "slug": "g-7740-aisc-stainless-bolt-bearing",
+        "featured_case": "G-7740-V1",
+        "guidance": (
+            "Stainless steel stretches a lot, so the hole deformation is usually limited. An end distance and a spacing that give full bearing make the best use of the plate. Bolt strengths come from mechanical/G-7739."
+        ),
+        "formulas_latex": [
+            r"l_1 = l_e \text{ (end bolt)}, \ \frac{s}{2} \text{ (inner bolt)}, \quad l_2 = \min\left(l_s, \frac{g}{2}\right)",
+            r"\text{limited: } r_b = 1.25 d t F_u, \quad r_t = 1.25 \frac{l_1}{2 d_h} d t F_u",
+            r"\text{not limited: } r_b = 2.5 d t F_u \ \left(\frac{l_2}{d_h} > 1.5\right), \quad 2.0 d t F_u \text{ (otherwise)}",
+            r"\text{not limited: } r_t = 2.5 \frac{l_1}{3 d_h} d t F_u",
+            r"\text{long slot across: } r_b = 1.04 d t F_u, \quad r_t = 1.04 \frac{l_1}{2 d_h} d t F_u",
+            r"\text{through bolt: } r_b = 1.8 F_y d t",
+            r"r_e = \min(r_b, r_t(l_e)), \quad r_i = \min\left(r_b, r_t\left(\frac{s}{2}\right)\right)",
+            r"R_n = m (r_e + (n - 1) r_i), \quad \phi = 0.75, \ \Omega = 2.00",
+            r"\phi R_g = m \left(\min(\phi r_e, \phi r_n) + (n - 1) \min(\phi r_i, \phi r_n)\right)",
+        ],
+    },
+    "mechanical/G-7741": {
+        "group": "steel-stainless",
+        "slug": "g-7741-aisc-stainless-weld",
+        "featured_case": "G-7741-V1",
+        "guidance": (
+            "The plate beside the weld has its own strength: check it with mechanical/G-7742. Annealed plate strengths count next to a weld, also for cold-worked steel."
+        ),
+        "formulas_latex": [
+            r"\text{fillet: } t_e = \frac{w}{\sqrt{2}}, \quad A_{we} = n t_e l_{eff}",
+            r"R_n = 0.60 F_{EXX} A_{we} k_{ds}, \quad k_{ds} = 1 + 0.50 \sin^{1.5}\theta \text{ or } 1.0",
+            r"\begin{gathered} \text{end-loaded, } l > 100 w: \ l_{eff} = \left(1.2 - \frac{0.002 l}{w}\right) l \le l; \\ l > 300 w: \ l_{eff} = 180 w \end{gathered}",
+            r"l < 4 w: \ w = \frac{l}{4}",
+            r"\text{group: } A_l = n t_e l_{eff}, \quad A_t = t_e l_t",
+            r"R_n = 0.60 F_{EXX} \max(A_l + A_t, \ 0.85 A_l + 1.5 A_t)",
+            r"\text{groove welds: } A_{we} = n t_e l; \quad \text{tension (CJP): } R_n = F_{EXX} A_{we}",
+            r"\text{groove shear and PJP tension: } R_n = 0.60 F_{EXX} A_{we}",
+            r"\text{PJP compression: } R_n = 0.90 F_{EXX} A_{we}",
+            r"\phi = 0.75, \ \Omega = 2.00; \quad \text{PJP tension and compression: } \phi = 0.80, \ \Omega = 1.88",
+        ],
+    },
+    "mechanical/G-7742": {
+        "group": "steel-stainless",
+        "slug": "g-7742-aisc-stainless-connecting-plate",
+        "featured_case": "G-7742-V1",
+        "guidance": (
+            "Enter only the areas of the checks that apply. Go through each possible block for block shear. Bolts and welds are in mechanical/G-7739 to G-7741."
+        ),
+        "formulas_latex": [
+            r"R_{ty} = 0.90 F_y A_g \quad (\Omega = 1.67)",
+            r"R_{tu} = 0.75 F_u A_e \quad (\Omega = 2.00)",
+            r"R_{vy} = 0.90 (0.60) C_v F_y A_{gv}, \quad C_v = 1.2 \quad (\Omega = 1.67)",
+            r"R_{vu} = 0.75 (0.60) F_u A_{nv} \quad (\Omega = 2.00)",
+            r"R_{bs} = 0.75 \left(\min(0.60 F_u A_{nv}, \ 0.60 C_v F_y A_{gv}) + U_{bs} F_u A_{nt}\right) \quad (\Omega = 2.00)",
+            r"U_{bs} = 1.0 \text{ (uniform)}, \ 0.5 \text{ (nonuniform)}",
+            r"\phi R_n = \text{the least of the strengths that were checked}",
+        ],
+    },
+    "mechanical/G-7743": {
+        "group": "steel-stainless",
+        "slug": "g-7743-aisc-stainless-concentrated-force",
+        "featured_case": "G-7743-V1",
+        "guidance": (
+            "If the web is not enough, a longer bearing plate is the cheapest remedy; stiffeners or a doubler plate come next. For square and rectangular tubes use mechanical/G-7744."
+        ),
+        "formulas_latex": [
+            r"R_{fb} = 0.90 (6.25) F_{yf} t_f^2 \text{ (half for } x < 10 t_f), \quad \Omega = 1.67",
+            r"R_{wy} = 1.00 F_{yw} t_w (5 k + l_b), \quad 2.5 k \text{ for } x \le d, \quad \Omega = 1.50",
+            r"c = t_w^2 \sqrt{\frac{E F_{yw} t_f}{t_w}}, \quad r = \left(\frac{t_w}{t_f}\right)^{1.5}",
+            r"x \ge \frac{d}{2}: \ R_{wc} = 0.75 (0.80) \left(1 + 3 \frac{l_b}{d} r\right) c, \quad \Omega = 2.00",
+            r"x < \frac{d}{2}, \ \frac{l_b}{d} \le 0.2: \ R_{wc} = 0.75 (0.40) \left(1 + 3 \frac{l_b}{d} r\right) c",
+            r"x < \frac{d}{2}, \ \frac{l_b}{d} > 0.2: \ R_{wc} = 0.75 (0.40) \left(1 + \left(\frac{4 l_b}{d} - 0.2\right) r\right) c",
+            r"R_{wb} = \frac{0.90 (24) t_w^3 \sqrt{E F_{yw}}}{h} \text{ (half for } x < d/2), \quad \Omega = 1.67, \quad h = d - 2 k",
+            r"q_s = \frac{h/t_w}{L_b/b_f}, \quad C_r = 6.6 \times 10^6 \text{ MPa} \ (3.3 \times 10^6 \text{ when yielded})",
+            r"\text{restrained, } q_s \le 2.3: \ R_{ws} = \frac{0.85 C_r t_w^3 t_f}{h^2} (1 + 0.4 q_s^3), \quad \Omega = 1.76",
+            r"\text{not restrained, } q_s \le 1.7: \ R_{ws} = \frac{0.85 C_r t_w^3 t_f}{h^2} (0.4 q_s^3)",
+            r"R_{st} = R_u - \phi R_n \ge 0",
+        ],
+    },
+    "mechanical/G-7744": {
+        "group": "steel-stainless",
+        "slug": "g-7744-aisc-stainless-tube-crippling",
+        "featured_case": "G-7744-V1",
+        "guidance": (
+            "Take the four coefficients from Table J12.1 of AISC 370 for your load case: at the end or in the span, from one side or from both. The strength counts for the whole tube."
+        ),
+        "formulas_latex": [
+            r"h = H - 2 (t + r), \quad r = 2 t \text{ if not known}",
+            r"R_n = C t^2 F_y \left(1 - C_r \sqrt{\frac{r}{t}}\right) \left(1 + C_l \sqrt{\frac{l_b}{t}}\right) \left(1 - C_h \sqrt{\frac{h}{t}}\right)",
+            r"\frac{h}{t} \le 60, \quad \frac{l_b}{t} \le 55, \quad \frac{l_b}{h} \le 3, \quad \frac{r}{t} \le 2",
+            r"l_n = 1.5 h",
+            r"\phi = 0.90, \quad \Omega = 1.67",
+        ],
+    },
+    "mechanical/G-7745": {
+        "group": "steel-stainless",
+        "slug": "g-7745-aisc-stainless-panel-zone",
+        "featured_case": "G-7745-V1",
+        "guidance": (
+            "The shear in the panel is the flange force of the beams less the shear of the column above. Check the web at the beam flanges with mechanical/G-7743."
+        ),
+        "formulas_latex": [
+            r"u_a = \frac{\alpha P_r}{F_y A_g}, \quad \alpha = 1.0 \text{ (LRFD)}, \ 1.6 \text{ (ASD)}",
+            r"R_n = 0.60 F_y (d_c t_w + x) k_a",
+            r"\text{not in analysis: } x = 0, \quad k_a = 1 \ (u_a \le 0.4), \ 1.4 - u_a \text{ (above)}",
+            r"\text{in analysis: } x = \frac{3 b_{cf} t_{cf}^2}{d_b}, \quad k_a = 1 \ (u_a \le 0.75), \ 1.9 - 1.2 u_a \text{ (above)}",
+            r"V_c = 0.90 R_n \text{ (LRFD)}, \quad \frac{R_n}{1.67} \text{ (ASD)}",
+            r"t_{req} = \frac{1}{d_c} \left(\frac{V_r R_n}{0.60 V_c F_y k_a} - x\right)",
+            r"t_d = t_{req} - t_w \ge 0",
+        ],
+    },
+    "mechanical/G-7746": {
+        "group": "steel-stainless",
+        "slug": "g-7746-aisc-stainless-round-truss",
+        "featured_case": "G-7746-V1",
+        "guidance": (
+            "A chord with a thicker wall and wide branches make the joint strong. An overlap raises the strength of a K-joint but costs more to cut. For square tubes use mechanical/G-7747."
+        ),
+        "formulas_latex": [
+            r"\beta = \frac{D_b}{D}, \quad \gamma = \frac{D}{2 t}",
+            r"\text{T, Y: } P_c \sin\theta = F_y t^2 (3.1 + 15.6 \beta^2) \gamma^{0.2} Q_f",
+            r"\text{cross: } P_c \sin\theta = F_y t^2 \frac{5.7}{1 - 0.81 \beta} Q_f",
+            r"\text{K: } P_c \sin\theta = F_y t^2 (2.0 + 11.33 \beta) Q_g Q_f",
+            r"Q_g = \gamma^{0.2} \left(1 + \frac{0.024 \gamma^{1.2}}{e^{0.5 g/t - 1.33} + 1}\right)",
+            r"Q_f = 1 - 0.3 U_c (1 + U_c) \text{ (compression)}, \quad 1 \text{ (tension)}",
+            r"D_b < D - 2 t: \ P_v = 0.6 F_y t \pi D_b \frac{1 + \sin\theta}{2 \sin^2\theta}",
+            r"\phi, \Omega = 0.90, 1.67 \ (P_c); \quad 0.95, 1.58 \ (P_v)",
+            r"l_{end} < D \left(1.25 - \frac{\beta}{2}\right): \ 50\,\% \text{ of the strength}",
+            r"a = \frac{D_b}{2 \sin\theta} + \frac{D_{b2}}{2 \sin\theta_2} + g",
+            r"e = \frac{a \sin\theta \sin\theta_2}{\sin(\theta + \theta_2)} - \frac{D}{2}",
+            r"O_v = \frac{-100 g \sin\theta_i}{D_{bi}}",
+        ],
+    },
+    "mechanical/G-7747": {
+        "group": "steel-stainless",
+        "slug": "g-7747-aisc-stainless-square-truss",
+        "featured_case": "G-7747-V1",
+        "guidance": (
+            "Start with a gap joint and a chord of B/t below 25. If the strength is too low, a thicker chord helps more than thicker branches. For round tubes use mechanical/G-7746."
+        ),
+        "formulas_latex": [
+            r"\beta_{eff} = \frac{B_{b1} + B_{b2}}{2 B}, \quad \gamma = \frac{B}{2 t}",
+            r"\text{gap: } P_n \sin\theta = 9.8 F_y t^2 \beta_{eff} \gamma^{0.5} Q_f, \quad \phi = 0.90, \ \Omega = 1.67",
+            r"0.4 \le Q_f = 1.3 - \frac{0.4 U_c}{\beta_{eff}} \le 1 \text{ (compression)}, \quad 1 \text{ (tension)}",
+            r"\text{overlap: } i \text{ overlapping}, \ j \text{ other branch}, \quad \phi = 0.95, \ \Omega = 1.58",
+            r"O_v < 50: \ P_{ni} = F_{yi} t_i \left(\frac{O_v}{50} (2 B_i - 4 t_i) + B_{eoi} + B_{eov}\right)",
+            r"50 \le O_v < 80: \ P_{ni} = F_{yi} t_i (2 B_i - 4 t_i + B_{eoi} + B_{eov})",
+            r"O_v \ge 80: \ P_{ni} = F_{yi} t_i (2 B_i - 4 t_i + B_i + B_{eov})",
+            r"B_{eoi} = \frac{10}{B/t} \frac{F_y t}{F_{yi} t_i} B_i \le B_i",
+            r"B_{eov} = \frac{10}{B_j/t_j} \frac{F_{yj} t_j}{F_{yi} t_i} B_i \le B_i",
+            r"P_{nj} = P_{ni} \frac{F_{yj} A_j}{F_{yi} A_i}",
+            r"a = \frac{B_{b1}}{2 \sin\theta_1} + \frac{B_{b2}}{2 \sin\theta_2} + g",
+            r"e = \frac{a \sin\theta_1 \sin\theta_2}{\sin(\theta_1 + \theta_2)} - \frac{B}{2}",
+            r"O_v = \frac{-100 g \sin\theta_i}{B_i}",
+        ],
+    },
+    "mechanical/G-7748": {
+        "group": "steel-joints",
+        "slug": "g-7748-aisc-extended-end-plate",
+        "featured_case": "G-7748-V1",
+        "guidance": (
+            "Choose the bolts first, then the plate. The hinge distance changes the moment at the column face, so run mechanical/G-7729 again with the value of this page. Then check the column with mechanical/G-7749."
+        ),
+        "formulas_latex": [
+            r"h_o = d - \frac{t_{bf}}{2} + p_{fo}, \quad h_i = d - 1.5 t_{bf} - p_{fi}; \quad \text{8ES: also } h_o + p_b, \ h_i - p_b",
+            r"d_{b,req} = \sqrt{\frac{2 M_f}{\pi \phi_n F_{nt} \Sigma h}}, \quad \phi_n = 0.90",
+            r"t_{p,req} = \sqrt{\frac{1.11 M_f}{\phi_d F_{yp} Y_p}}, \quad \phi_d = 1.00",
+            r"s = \frac{\sqrt{b_p g}}{2}, \quad p = \min(p_{fi}, s), \quad Y_i = h_i \left[\frac{b_p}{2}\left(\frac{1}{p} + \frac{1}{s}\right) + \frac{2}{g}(p + s)\right]",
+            r"\text{4E: } Y_p = Y_i + \frac{b_p}{2}\left(\frac{h_o}{p_{fo}} - \frac{1}{2}\right)",
+            r"\text{4ES, } d_e \le s: \ Y_p = Y_i + h_o \left[\frac{b_p}{2}\left(\frac{1}{p_{fo}} + \frac{1}{2 d_e}\right) + \frac{2}{g}(d_e + p_{fo})\right]",
+            r"\text{4ES, } d_e > s: \ Y_p = Y_i + h_o \left[\frac{b_p}{2}\left(\frac{1}{s} + \frac{1}{p_{fo}}\right) + \frac{2}{g}(s + p_{fo})\right]",
+            r"\text{8ES: } Y_p = \frac{b_p}{2}\left(\frac{h_1}{x} + \frac{h_2}{p_{fo}} + \frac{h_3}{p} + \frac{h_4}{s}\right) + \frac{2}{g} Y_e + g",
+            r"Y_e = h_1 (e + \alpha p_b) + h_2 (p_{fo} + \beta p_b) + h_3 (p + \alpha p_b) + h_4 (s + \beta p_b)",
+            r"d_e \le s: \ x = 2 d_e, \ e = d_e, \ \alpha = \tfrac{3}{4}, \ \beta = \tfrac{1}{4}; \quad \text{else: } x = e = s, \ \alpha = \tfrac{1}{4}, \ \beta = \tfrac{3}{4}",
+            r"F_{fu} = \frac{M_f}{d - t_{bf}}",
+            r"\text{4E: } \frac{F_{fu}}{2} \le \min\left(0.6 F_{yp} b_p t_p, \ 0.90 \cdot 0.6 F_{up} t_p (b_p - 2 (d_b + 3))\right)",
+            r"h_{st} = p_{fo} + d_e \ (+ p_b), \quad L_{st} = \frac{h_{st}}{\tan 30^\circ}",
+            r"t_s \ge \max\left(t_{bw} \frac{F_{yb}}{F_{ys}}, \ \frac{h_{st}}{0.56 \sqrt{E/F_{ys}}}\right)",
+            r"\text{4E: } S_h = \min\left(\frac{d}{2}, 3 b_{bf}\right); \quad \text{stiffened: } S_h = L_{st} + t_p",
+            r"U_s = \frac{V_u}{0.90 n_b F_{nv} A_b}, \quad n_b = 4 \text{ or } 8",
+        ],
+    },
+    "mechanical/G-7749": {
+        "group": "steel-joints",
+        "slug": "g-7749-aisc-end-plate-column",
+        "featured_case": "G-7749-V1",
+        "guidance": (
+            "Run it without continuity plates first. If the column flange is too thin, enter the plate thickness. When the flange is still too thin, only a heavier column helps."
+        ),
+        "formulas_latex": [
+            r"\begin{gathered} h_o = d - \frac{t_{bf}}{2} + p_{fo}, \quad h_i = d - 1.5 t_{bf} - p_{fi}, \\ c = p_{fi} + t_{bf} + p_{fo}, \quad s = \frac{\sqrt{b_{cf} g}}{2} \end{gathered}",
+            r"\text{four bolts: } Y_c = \frac{b_{cf}}{2} \frac{h_i + h_o}{s} + \frac{2}{g}\left[h_i \left(s + \frac{3 c}{4}\right) + h_o \left(s + \frac{c}{4}\right) + \frac{c^2}{2}\right] + \frac{g}{2}",
+            r"\text{with plates: } Y_{cs} = \frac{b_{cf}}{2}\left[h_i \left(\frac{1}{s} + \frac{1}{p_{si}}\right) + h_o \left(\frac{1}{s} + \frac{1}{p_{so}}\right)\right] + \frac{2}{g} Y_a",
+            r"Y_a = h_i (s + p_{si}) + h_o (s + p_{so})",
+            r"\text{eight bolts: } h_1 = h_o + p_b, \ h_2 = h_o, \ h_3 = h_i, \ h_4 = h_i - p_b",
+            r"\text{eight bolts: } Y_c = \frac{b_{cf}}{2} \frac{h_1 + h_4}{s} + \frac{2}{g} Y_b + \frac{g}{2}",
+            r"Y_b = h_1 \left(p_b + \frac{c}{2} + s\right) + h_2 \left(\frac{p_b}{2} + \frac{c}{4}\right) + h_3 \left(\frac{p_b}{2} + \frac{c}{2}\right) + h_4 s",
+            r"\text{with plates: } Y_{cs} = \frac{b_{cf}}{2}\left(\frac{h_1}{s} + \frac{h_2}{p_{so}} + \frac{h_3}{p_{si}} + \frac{h_4}{s}\right) + \frac{2}{g} Y_d + g",
+            r"Y_d = h_1 \left(s + \frac{p_b}{4}\right) + h_2 \left(p_{so} + \frac{3 p_b}{4}\right) + h_3 \left(p_{si} + \frac{p_b}{4}\right) + h_4 \left(s + \frac{3 p_b}{4}\right) + p_b^2",
+            r"p_{si} = p_{fi} + \frac{t_{bf} - t_{cp}}{2} \le s, \quad p_{so} = p_{fo} + \frac{t_{bf} - t_{cp}}{2}",
+            r"t_{cf,req} = \sqrt{\frac{1.11 M_f}{\phi_d F_{yc} Y}}, \quad \phi_d = 1.00",
+            r"R_{cf} = \frac{F_{yc} Y_c t_{cf}^2}{d - t_{bf}}, \quad F_{fu} = \frac{M_f}{d - t_{bf}}",
+            r"\begin{gathered} l_b = t_{bf} + 2 w + 2 t_p, \quad R_{wy} = (6 C_t k_c + l_b) F_{yc} t_{cw}, \\ C_t = 0.5 \ (x < d_c), \ 1 \text{ (else)} \end{gathered}",
+            r"c_w = t_{cw}^2 \sqrt{\frac{E F_{yc} t_{cf}}{t_{cw}}}, \quad r = \left(\frac{t_{cw}}{t_{cf}}\right)^{1.5}",
+            r"x \ge \frac{d_c}{2}: \ R_{wc} = 0.75 \cdot 0.80 \left(1 + 3 \frac{l_b}{d_c} r\right) c_w",
+            r"\begin{gathered} x < \frac{d_c}{2}: \ R_{wc} = 0.75 \cdot 0.40 \left(1 + 3 \frac{l_b}{d_c} r\right) c_w; \\ \frac{l_b}{d_c} > 0.2: \ 4 \frac{l_b}{d_c} - 0.2 \text{ in place of } 3 \frac{l_b}{d_c} \end{gathered}",
+            r"F_{su} = F_{fu} - \min(R_{cf}, R_{wy}, R_{wc}) \ge 0",
+        ],
+    },
+    "mechanical/G-7750": {
+        "group": "steel-joints",
+        "slug": "g-7750-aisc-double-tee",
+        "featured_case": "G-7750-V1",
+        "guidance": (
+            "Check the holes in the beam flange with mechanical/G-7754 before you choose the bolts. A thicker tee flange reduces prying. The joint must also be stiff enough, see mechanical/G-7751."
+        ),
+        "formulas_latex": [
+            r"F_f = \frac{M_f}{d + t_{st}}, \quad L_{vb} = s_{vb} \left(\frac{n_{vb}}{2} - 1\right), \quad S_h = S_1 + L_{vb}",
+            r"r_v = \min\left(0.90 F_{nv} \frac{\pi d_{vb}^2}{4}, \ 2.4 d_{vb} t_{bf} F_{ub}, \ 2.4 d_{vb} t_{st} F_{ut}\right), \quad R_{vb} = n_{vb} r_v",
+            r"W_w = 2 L_{vb} \tan 30^\circ + g_{vb}, \quad W = \min(W_T, W_w)",
+            r"R_{sy} = F_{yt} W t_{st}, \quad R_{su} = 0.90 F_{ut} (W - 2 (d_{vht} + 2)) t_{st}",
+            r"\lambda = \frac{2.60 (S_1 - t_{ft})}{t_{st}}; \quad \lambda \le 25: \ R_{sc} = R_{sy}",
+            r"\lambda > 25: \ R_{sc} = 0.90 F_{cr} W t_{st}, \quad F_e = \frac{\pi^2 E}{\lambda^2}",
+            r"F_{cr} = 0.658^{F_{yt}/F_e} F_{yt} \text{ for } \frac{F_{yt}}{F_e} \le 2.25, \quad \text{else } 0.877 F_e",
+            r"\begin{gathered} b = \frac{1}{2}\left(g_{tb} - k_1 - \frac{t_{st}}{2}\right), \quad a = \frac{b_{ft} - g_{tb}}{2} \le 1.25 b, \\ b' = b - \frac{d_{tb}}{2}, \quad a' = a + \frac{d_{tb}}{2} \end{gathered}",
+            r"p = \frac{2 W_T}{n_{tb}}, \quad \delta = 1 - \frac{d_{tht}}{p}, \quad T_3 = 0.90 F_{nt} \frac{\pi d_{tb}^2}{4}",
+            r"T_1 = \frac{(1 + \delta) p F_{yt} t_{ft}^2}{4 b'}",
+            r"T_2 = \frac{T_3 a' + p F_{yt} t_{ft}^2 / 4}{a' + b'}",
+            r"R_{tf} = n_{tb} \min(T_1, T_2, T_3)",
+            r"s = \frac{\sqrt{b_{fc} g_{ic}}}{2}, \quad p_s = \frac{g_{tb} - t_{cp}}{2} \le s, \quad b_c = \frac{g_{ic}}{2}, \quad a_c = \frac{b_{fc} - g_{ic}}{2}",
+            r"Y_C = \frac{2}{b_c}\left[s + p_s + (a_c b_c + b_c^2)\left(\frac{1}{s} + \frac{1}{p_s}\right)\right]",
+            r"t_{fc,req} = \sqrt{\frac{1.11 F_f}{\phi_d F_{yc} Y_C}}, \quad \phi_d = 1.00",
+        ],
+    },
+    "mechanical/G-7751": {
+        "group": "steel-joints",
+        "slug": "g-7751-aisc-double-tee-stiffness",
+        "featured_case": "G-7751-V1",
+        "guidance": (
+            "If the ratio is below 1, the frame analysis must count the joint as a spring with the stiffness of this page. The tee flange is usually the softest part."
+        ),
+        "formulas_latex": [
+            r"\begin{gathered} b = \frac{1}{2}\left(g_{tb} - k_1 - \frac{t_{st}}{2}\right), \quad a = \frac{b_{ft} - g_{tb}}{2} \le 1.25 b, \\ b' = b - \frac{d_{tb}}{2}, \quad a' = a + \frac{d_{tb}}{2} \end{gathered}",
+            r"p = \frac{2 W_T}{n_{tb}}, \quad I_{ft} = \frac{p t_{ft}^3}{12}",
+            r"\beta_a = 1 + \frac{12 E I_{ft}}{G p t_{ft} a'^2}, \quad \beta_b = 1 + \frac{12 E I_{ft}}{G p t_{ft} b'^2}",
+            r"K_{fl} = \frac{12 n_{tb} E I_{ft} (a' \beta_a + 3 b' \beta_b)}{b'^3 \beta_b (4 a' \beta_a + 3 b' \beta_b)}",
+            r"K_{st} = \frac{t_{st} E (W_T - b_{fb})^2}{L_{stem} \left(W_T - b_{fb} + b_{fb} \ln(b_{fb}/W_T)\right)}",
+            r"\begin{gathered} P_{slip} = n_{vb} \alpha \, 0.70 F_{nt} A_{vb} \mu, \quad \alpha = 1.00 \text{ (A325)}, \ 0.88 \text{ (A490)}, \\ K_{sl} = \frac{P_{slip}}{0.19 \text{ mm}} \end{gathered}",
+            r"K_{ten} = \left(\frac{1}{K_{fl}} + \frac{1}{K_{st}} + \frac{1}{K_{sl}}\right)^{-1}, \quad K_{comp} = \left(\frac{1}{K_{st}} + \frac{1}{K_{sl}}\right)^{-1}",
+            r"K_i = \frac{d^2 K_{ten} K_{comp}}{K_{ten} + K_{comp}}",
+            r"K_{req} = \frac{18 E I_b}{L_o}, \quad R = \frac{K_i}{K_{req}}",
+        ],
+    },
+    "mechanical/G-7752": {
+        "group": "steel-joints",
+        "slug": "g-7752-aisc-slotted-web",
+        "featured_case": "G-7752-V1",
+        "guidance": (
+            "Choose the plate length first, because it sets the hinge distance and the slot length. Then size the welds of the shear plate for the shear and moment of this page."
+        ),
+        "formulas_latex": [
+            r"C_{pr} = \frac{F_y + F_u}{2 F_y} \le 1.2, \quad M_{pr} = C_{pr} R_y F_y Z_b",
+            r"S_h = l_p, \quad V_h = \frac{2 M_{pr}}{L_{cl} - 2 l_p} + V_g, \quad M_f = M_{pr} + V_h l_p",
+            r"l_s = \min\left(1.5 b_f, \ 0.60 t_{bf} \sqrt{\frac{E}{R_y F_y}}, \ \frac{d}{2}, \ l_p + \frac{L_{cl}/2 - l_p}{10}\right)",
+            r"0.9 l_s \le \text{slot length} \le 1.1 l_s",
+            r"\frac{l_s}{3} \le l_p \le \min\left(\frac{l_s}{2}, 150 \text{ mm}\right)",
+            r"25 \text{ mm} \le T - h \le 75 \text{ mm}",
+            r"t_p \ge \max\left(\frac{2}{3} t_w, \ 10 \text{ mm}, \ C_{pr} \frac{6}{h^2} \frac{Z_b l_p}{L_{cl}/2 - l_p}\right)",
+            r"\eta_p = \frac{t_p}{t_p + t_w}, \quad M_w = C_{pr} \eta_p \left(\frac{h}{T}\right)^2 \frac{t_w T^2}{4} R_y F_y",
+            r"V_w = V_h \eta_p, \quad e_x = \frac{M_w}{V_w}",
+        ],
+    },
+    "mechanical/G-7753": {
+        "group": "steel-joints",
+        "slug": "g-7753-aisc-cast-bolted-bracket",
+        "featured_case": "G-7753-V1",
+        "guidance": (
+            "Take the size of the bracket from the maker and the tables of AISC 358. If the column flange is too thin, continuity plates or a heavier column are needed. Check the holes in a bolted beam flange with mechanical/G-7754."
+        ),
+        "formulas_latex": [
+            r"r_{ut} = \frac{M_f}{d_{eff} n_{cb}} \le \phi_n F_{nt} \frac{\pi d_b^2}{4}, \quad \phi_n = 0.90",
+            r"b_{cf} \ge \frac{2 (d_b + 3)}{1 - \frac{R_y F_{yf}}{R_t F_{uf}}}",
+            r"t_{cf} \ge \sqrt{\frac{1.11 M_f}{\phi_d F_{yf} d_{eff} Y_m}}, \quad \phi_d = 1.00, \quad Y_m = 5.9, \ 6.5, \ 7.5 \text{ (2, 4, 6 bolts)}",
+            r"F_{uf} = \frac{M_f}{d}",
+            r"\begin{gathered} \text{welded: } l_w = 2 (L_{bb} - 64 - l), \\ l = 0 \ (b_{bf} \ge b_{bb}), \ 125 \text{ mm (narrower beam flange)} \end{gathered}",
+            r"U_w = \frac{F_{uf}}{\phi_n \, 0.60 F_{EXX} l_w \, 0.707 w}",
+            r"\text{bolted: } r_n = \min\left(F_{nv} \frac{\pi d_{bb}^2}{4}, \ 2.4 F_{ub} d_{bb} t_f, \ 1.2 l_c F_{ub} t_f\right)",
+            r"R_{bb} = \phi_n \left(2 r_n(l_{ce}) + (n_{bb} - 2) r_n(l_{ci})\right)",
+        ],
+    },
+    "mechanical/G-7754": {
+        "group": "steel-joints",
+        "slug": "g-7754-aisc-beam-flange-holes",
+        "featured_case": "G-7754-V1",
+        "guidance": (
+            "Steel with a low ratio of yield to tensile strength allows larger holes. If the hole is too large, use smaller bolts of a higher grade or more rows."
+        ),
+        "formulas_latex": [
+            r"Z_{net} = Z_b - 2 (d_{hole} + 2) t_{bf} (d - t_{bf})",
+            r"M_u = R_t F_u Z_{net}, \quad M_p = R_y F_y Z_b",
+            r"R = \frac{M_u}{M_p} \ge 1",
+            r"d_{max} = \frac{Z_b}{2 t_{bf} (d - t_{bf})} \left(1 - \frac{R_y F_y}{R_t F_u}\right) - 2",
+        ],
+    },
+    "mechanical/G-7755": {
+        "group": "steel-joints",
+        "slug": "g-7755-aisc-seismic-column-splice",
+        "featured_case": "G-7755-V1",
+        "guidance": (
+            "Use this for all columns of a building with seismic detailing, also for gravity columns: the shear rule applies to them too. Then design the plates and bolts, for example with mechanical/G-6301."
+        ),
+        "formulas_latex": [
+            r"V_x = \frac{F_y Z_x}{\alpha_s H} \ge V_o, \quad V_y = \frac{F_y Z_y}{\alpha_s H}",
+            r"\text{complete penetration: } R_f = \max\left(\frac{0.5 R_y F_y b_f t_f}{\alpha_s}, T_f\right)",
+            r"\text{partial penetration: } R_f = \max\left(\frac{0.5 R_y F_y b_f t_f}{\alpha_s}, 2 T_f\right)",
+            r"\text{moment frame, bolted: } M_s = \frac{R_y F_y Z_x}{\alpha_s}, \quad V_w = \frac{F_y (Z_x + Z_{x2})}{\alpha_s H_c}",
+            r"\text{moment frame, partial penetration: } E_f = 0.85 t_f",
+            r"a_{min} = 1.2 \text{ m}; \quad \frac{H_c}{2} \ (H_c < 2.4 \text{ m}); \quad d_c \text{ (complete penetration)}",
+        ],
+    },
+    "mechanical/G-7756": {
+        "group": "steel-joints",
+        "slug": "g-7756-aisc-seismic-column-base",
+        "featured_case": "G-7756-V1",
+        "guidance": (
+            "Use the results as loads for the base plate, the anchor rods and the shear key. Check both axes of the column. If the anchorage cannot carry the full moment, a ductile base with yielding rods may use the smaller moment."
+        ),
+        "formulas_latex": [
+            r"V_h = \frac{2 R_y F_y Z}{\alpha_s H}, \quad V_c = \min(V_h, V_o)",
+            r"V_{min} = \frac{0.7 F_y Z}{\alpha_s H}, \quad 0 \text{ for ordinary systems}",
+            r"V_b = \max(V_c + H_{br}, V_{min})",
+            r"M_h = \frac{1.1 R_y F_y Z}{\alpha_s}",
+            r"M_b = M_h + M_{br}; \quad \text{ductile base: } M_b = \min(M_h, M_o) + M_{br}",
+            r"\text{single storey, simple connections: } V_b = V_o + H_{br}",
+        ],
+    },
+    "mechanical/G-7757": {
+        "group": "steel-joints",
+        "slug": "g-7757-aisc-ordinary-frame-joint",
+        "featured_case": "G-7757-V1",
+        "guidance": (
+            "For special moment frames use mechanical/G-7729 instead. Design the welds and the web joint for the moment and shear of this page."
+        ),
+        "formulas_latex": [
+            r"M_p = F_y Z_b",
+            r"\text{ordinary, rigid: } M_{min} = M_e = 1.1 R_y M_p",
+            r"\begin{gathered} \text{ordinary, partially restrained: } M_{min} = 0.5 M_p \ (\text{one storey: } 0.5 M_{pc}), \\ M_e = 1.1 R_y M_n \end{gathered}",
+            r"\text{intermediate: } M_{min} = 0.8 M_p \text{ at } 0.02 \text{ rad}, \quad M_e = 1.1 R_y M_p",
+            r"E_{cl} = \frac{2 M_e}{L_c}, \quad V_r = E_{cl} + V_g",
+            r"R = \frac{M_n}{M_{min}} \ge 1",
+        ],
+    },
+    "mechanical/G-7758": {
+        "group": "steel-systems",
+        "slug": "g-7758-aisc-ordinary-truss-frame",
+        "featured_case": "G-7758-V1",
+        "guidance": (
+            "A deeper truss lowers the chord force when column bending governs. Design the truss members for the end moment of this page together with the gravity loads."
+        ),
+        "formulas_latex": [
+            r"F_1 = \frac{R_y F_y A_g}{\alpha_s}",
+            r"F_2 = \frac{1.1 R_{yc} F_{yc} Z_c}{\alpha_s h}",
+            r"F_3 = \frac{0.6 R_{yc} F_{yc} d_c t_w}{\alpha_s}",
+            r"F_c = \min(F_1, F_2, F_3), \quad M_e = F_c h",
+            r"V_e = \frac{2 M_e}{L}, \quad V_r = V_e + V_g",
+        ],
+    },
+    "mechanical/G-7759": {
+        "group": "steel-systems",
+        "slug": "g-7759-aisc-special-truss-frame",
+        "featured_case": "G-7759-V1",
+        "guidance": (
+            "Size the special segment for the required shear first. Then design all other truss members and the columns for the expected shear. A longer segment lowers the expected shear and the forces outside it."
+        ),
+        "formulas_latex": [
+            r"V_1 = \frac{3.60 R_{yc} M_{nc}}{L_s}",
+            r"V_2 = 0.036 E I \frac{L}{L_s^3}",
+            r"V_3 = R_{yd} (P_{nt} + 0.3 P_{nc}) \sin\alpha, \quad \tan\alpha = \frac{h n}{L_s}",
+            r"V_e = V_1 + V_2 + V_3, \quad M_e = \frac{V_e L}{2}",
+            r"\phi V_c = \frac{4 \phi M_{nc}}{L_s}, \quad \phi = 0.90",
+            r"\phi V_n = \phi V_c + \phi (P_{nt} + 0.3 P_{nc}) \sin\alpha",
+            r"U_v = \frac{V_u}{\phi V_n}, \quad R_c = \frac{\phi V_c}{V_u} \ge 0.25",
+            r"r = \frac{L_s}{n h}, \quad 0.67 \le r \le 1.5, \quad 0.1 \le \frac{L_s}{L} \le 0.5",
+        ],
+    },
+    "mechanical/G-7760": {
+        "group": "steel-systems",
+        "slug": "g-7760-aisc-truss-segment-details",
+        "featured_case": "G-7760-V1",
+        "guidance": (
+            "Use this after mechanical/G-7759, when the chords and diagonals are known. Each flange of both chords needs a brace at each end of the special segment."
+        ),
+        "formulas_latex": [
+            r"P_{b1} = \frac{0.06 R_y F_y A_f}{\alpha_s}",
+            r"P_{b2} = \frac{0.02 R_y P_{nc}}{\alpha_s}",
+            r"\text{LRFD: } \beta_{br} = \frac{8 R_y P_{nc}}{0.75 L_{br}}; \quad \text{ASD: } \beta_{br} = 2.00 \frac{8 R_y P_{nc}}{1.5 L_{br}}",
+            r"\text{LRFD: } U_a = \frac{2.2 P_u}{0.90 F_y A_g}; \quad \text{ASD: } U_a = \frac{2.2 P_u \cdot 1.67}{F_y A_g}",
+            r"s_{max} = \frac{0.04 E r_y}{F_y}",
+            r"P_e = \frac{R_{yd} F_{yd} b t}{\alpha_s}",
+            r"P_x = 0.25 F_{yd} b t, \quad P_g = \frac{0.03 F_{yd} b t}{\alpha_s}, \quad \frac{b}{t} \le 2.5",
+        ],
+    },
+    "mechanical/G-7761": {
+        "group": "steel-systems",
+        "slug": "g-7761-aisc-cantilever-column",
+        "featured_case": "G-7761-V1",
+        "guidance": (
+            "A round or square tube avoids the bracing question. If the axial force is too high, use a larger section, because the limit does not depend on the length."
+        ),
+        "formulas_latex": [
+            r"P_{max} = \frac{0.15 F_{yc} A_g}{\alpha_s}, \quad U_a = \frac{P_{rc}}{P_{max}}",
+            r"\frac{M(z)}{M_{base}} = 1 - (1 - m) \frac{z}{H}, \quad s = \frac{H}{n}, \quad \mu = \frac{M_{upper}}{M_{lower}}",
+            r"\text{I-section: } L_{bc} = (0.12 - 0.076 \mu) \frac{r_y E}{R_y F_{yc}}",
+            r"\text{box: } L_{bc} = (0.17 - 0.10 \mu) \frac{r_y E}{R_y F_{yc}} \ge 0.10 \frac{r_y E}{R_y F_{yc}}",
+            r"U_b = \max \frac{s}{L_{bc}}",
+            r"H_0 = \frac{L_{bc}(\mu = m)}{2}, \quad L_p = 2 d",
+        ],
+    },
+    "mechanical/G-7762": {
+        "group": "steel-composite",
+        "slug": "g-7762-aisc-composite-wall-plates",
+        "featured_case": "G-7762-V1",
+        "guidance": (
+            "Choose the plate thickness from the bending strength in mechanical/G-7763 first. Studs between the ties shorten the free length of the plate. Thicker tie bars allow a wider spacing for the empty module."
+        ),
+        "formulas_latex": [
+            r"\text{flange plates, coupled: } b_{max} = 1.05 t \sqrt{\frac{E}{R_y F_y}}, \quad U_p = \frac{b}{b_{max}}",
+            r"\text{flange plates, coupled: } w_{max} = 0.38 t \sqrt{\frac{E}{2 \alpha + 1}} \le t_{sc}",
+            r"\alpha = 1.7 \left(\frac{t_{sc}}{t} - 2\right) \left(\frac{t}{d_{tie}}\right)^4",
+            r"\text{round ends: } w_{max} = 1.8 t \sqrt{\frac{E}{F_y}} \le t_{sc}",
+            r"\text{round ends: } U_D = \frac{D/t_h}{0.044 E/F_y}",
+            r"\text{round ends: } T_1 = 2 \frac{w_2}{w_1} t^2 F_y",
+            r"T_2 = \frac{t F_y t_{sc}}{4} \frac{w_2}{w_1} \frac{6}{18 (t_{sc}/w_{min})^2 + 1}",
+            r"T_{req} = T_1 + T_2, \quad U_t = \frac{T_{req}}{F_{yt} \pi d_{tie}^2 / 4}",
+        ],
+    },
+    "mechanical/G-7763": {
+        "group": "steel-composite",
+        "slug": "g-7763-aisc-composite-wall-bending",
+        "featured_case": "G-7763-V1",
+        "guidance": (
+            "Compression up to a point raises the moment strength, tension lowers it, so check the smallest and the largest axial force. Then check shear with mechanical/G-7764 and the plates with mechanical/G-7762."
+        ),
+        "formulas_latex": [
+            r"f_d = 0.85 f'_c, \quad t_c = t_{sc} - 2 t",
+            r"C = \frac{N + 2 t F_y b - f_d (A_{ce} - A_x)}{4 t F_y + f_d t_c}",
+            r"M_n = 2 A_e F_{ye} \left(\frac{b}{2} + x_s\right) + 2 t F_y C (b - C) + M_c",
+            r"M_c = f_d \left[A_{ce} \left(\frac{b}{2} + x_c\right) + \frac{t_c C (b - C)}{2} - A_x \left(\frac{b}{2} - x_x\right)\right]",
+            r"\text{flange plates: } A_e = t_{sc} t_e, \quad x_s = \frac{t_e}{2}, \quad A_{ce} = A_x = 0",
+            r"\text{half round: } A_e = \frac{\pi (D^2 - d_i^2)}{8}, \quad x_s = \frac{D^3 - d_i^3}{12 A_e}, \quad d_i = D - 2 t_e",
+            r"\text{half round: } A_{ce} = \frac{\pi d_i^2}{8}, \quad x_c = \frac{2 d_i}{3 \pi}, \quad A_x = 0",
+            r"\text{full round: } A_e = \frac{\pi (D^2 - d_i^2)}{4}, \quad A_{ce} = \frac{\pi d_i^2}{4}, \quad x_s = x_c = \frac{\sqrt{D^2 - t_c^2}}{2}",
+            r"\text{full round: } A_x = \frac{D^2}{4} \arcsin\frac{t_c}{D} - \frac{x_s t_c}{2}, \quad x_x = \frac{t_c^3}{12 A_x} - x_s",
+            r"\phi = 0.90; \quad M_{pe}: \ F_y \to R_y F_y, \ f'_c \to 1.3 f'_c",
+            r"M_f = 1.1 M_{pe}, \quad \text{coupled walls } 1.2 M_{pe}",
+        ],
+    },
+    "mechanical/G-7764": {
+        "group": "steel-composite",
+        "slug": "g-7764-aisc-composite-wall-shear",
+        "featured_case": "G-7764-V1",
+        "guidance": (
+            "Put the three stiffness values into the frame model first. The shear strength is usually high; bending in mechanical/G-7763 governs tall walls."
+        ),
+        "formulas_latex": [
+            r"A_{sw} = 2 t b, \quad A_s = A_{sw} + 2 t_{sc} t_f, \quad A_c = b t_c, \quad t_c = t_{sc} - 2 t",
+            r"E_c = 0.043 w_c^{1.5} \sqrt{f'_c}, \quad E_s = 200000 \text{ MPa}, \quad G_s = 77200 \text{ MPa}",
+            r"K_s = G_s A_{sw}, \quad K_{sc} = \frac{0.7 E_c A_c E_s A_{sw}}{4 E_s A_{sw} + E_c A_c}",
+            r"V_n = \frac{K_s + K_{sc}}{\sqrt{3 K_s^2 + K_{sc}^2}} A_{sw} F_y, \quad \phi = 0.90",
+            r"EI_{eff} = E_s I_s + 0.35 E_c I_c",
+            r"EA_{eff} = E_s A_s + 0.45 E_c A_c, \quad GA_{eff} = K_s + 0.4 E_c A_c",
+            r"P_{no} = F_y A_s + 0.85 f'_c A_c, \quad P_e = \frac{\pi^2 EI_y}{L_c^2}",
+            r"\frac{P_{no}}{P_e} \le 2.25: \ P_n = 0.658^{P_{no}/P_e} P_{no}; \quad \text{else } P_n = 0.877 P_e",
+            r"\phi T_n = 0.90 F_y A_s, \quad \phi P_n = 0.90 P_n",
+        ],
+    },
+    "mechanical/G-7765": {
+        "group": "steel-composite",
+        "slug": "g-7765-aisc-composite-coupling-beam",
+        "featured_case": "G-7765-V1",
+        "guidance": (
+            "Aim for a moment use close to 1. A stronger beam than needed raises the forces of the walls in mechanical/G-7766. If shear governs, use thicker webs and thinner flanges."
+        ),
+        "formulas_latex": [
+            r"h_c = d - 2 t_f, \quad b_c = b - 2 t_w, \quad f_d = 0.85 f'_c",
+            r"C = \frac{2 t_w F_y h_c}{4 t_w F_y + f_d b_c}",
+            r"M_n = F_y b t_f (d - t_f) + \left(2 t_w F_y + \frac{f_d b_c}{2}\right) C (h_c - C)",
+            r"V_n = 0.6 F_y \, 2 t_w h_c + 0.1575 h_c b_c \sqrt{f'_c} \text{ (MPa)}, \quad \phi = 0.90",
+            r"M_{pe}, V_{ne}: \ F_y \to R_y F_y, \ f'_c \to 1.3 f'_c",
+            r"M_j = 1.2 M_{pe}, \quad V_j = \frac{2.4 M_{pe}}{L_{cb}}, \quad R_v = \frac{V_j}{V_{ne}} \le 1",
+            r"U_f = \frac{b_c/t_f}{2.37 \sqrt{E/(R_y F_y)}}, \quad U_w = \frac{h_c/t_w}{2.66 \sqrt{E/(R_y F_y)}}",
+        ],
+    },
+    "mechanical/G-7766": {
+        "group": "steel-composite",
+        "slug": "g-7766-aisc-coupled-wall-forces",
+        "featured_case": "G-7766-V1",
+        "guidance": (
+            "Run it for both directions of the earthquake if the walls differ. Then check each wall with mechanical/G-7763 for its own axial force and moment, and with mechanical/G-7764 for the shear."
+        ),
+        "formulas_latex": [
+            r"\gamma_1 = \frac{\Sigma (1.2 M_{pe})}{\Sigma M_{ucb}}",
+            r"P_w = \frac{2.4 n M_{pe}}{L_{cb}}",
+            r"M_a = \gamma_1 M_{ot}, \quad \kappa = \frac{P_w L_w}{M_a}",
+            r"M_1 = \frac{EI_1}{EI_1 + EI_2} (M_a - P_w L_w), \quad M_2 = M_a - P_w L_w - M_1",
+            r"P_1 = P_g + P_w, \quad P_2 = P_g - P_w",
+            r"V_1 = 4 \gamma_1 V_{base} \frac{EI_1}{EI_1 + EI_2}, \quad V_2 = 4 \gamma_1 V_{base} - V_1",
         ],
     },
 }

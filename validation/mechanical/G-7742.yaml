@@ -1,0 +1,209 @@
+calculation: mechanical/G-7742
+cases:
+- id: G-7742-V1
+  title: Gusset in tension
+  kind: hand_calculation
+  source: 0.90·205·2000 and 0.75·515·1400.
+  inputs:
+    yield_strength: 205 MPa
+    tensile_strength: 515 MPa
+    gross_tension_area: 2000 mm^2
+    effective_tension_area: 1400 mm^2
+    force: 300 kN
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 369.0
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 245.509
+        unit: kN
+        rel_tol: 1.0e-05
+      use:
+        value: 0.813008
+        unit: '1'
+        rel_tol: 1.0e-05
+      tension_yield:
+        value: 369.0
+        unit: kN
+        rel_tol: 1.0e-05
+      tension_rupture:
+        value: 540.75
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7742-V2
+  title: Plate in shear
+  kind: hand_calculation
+  source: 0.90·0.72·205·2400 and 0.75·0.60·515·1500.
+  inputs:
+    yield_strength: 205 MPa
+    tensile_strength: 515 MPa
+    gross_shear_area: 2400 mm^2
+    net_shear_area: 1500 mm^2
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 318.816
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 212.12
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_yield:
+        value: 318.816
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_rupture:
+        value: 347.625
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7742-V3
+  title: Block shear with yielding of the shear path
+  kind: hand_calculation
+  source: 0.72·205·2000 = 295 kN is below 0.60·515·1300 = 402 kN.
+  inputs:
+    yield_strength: 205 MPa
+    tensile_strength: 515 MPa
+    gross_shear_area: 2000 mm^2
+    net_shear_area: 1300 mm^2
+    block_tension_area: 500 mm^2
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 414.525
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 276.35
+        unit: kN
+        rel_tol: 1.0e-05
+      block_shear:
+        value: 414.525
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7742-V4
+  title: Block shear with nonuniform tension
+  kind: hand_calculation
+  source: U_bs = 0.5.
+  inputs:
+    yield_strength: 205 MPa
+    tensile_strength: 515 MPa
+    gross_shear_area: 2000 mm^2
+    net_shear_area: 1300 mm^2
+    block_tension_area: 500 mm^2
+    tension_stress: nonuniform
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 317.962
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 211.975
+        unit: kN
+        rel_tol: 1.0e-05
+      block_shear:
+        value: 317.962
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7742-V5
+  title: Block shear with rupture of the shear path, not enough
+  kind: hand_calculation
+  source: 0.60·515·800 = 247 kN governs.
+  inputs:
+    yield_strength: 205 MPa
+    tensile_strength: 515 MPa
+    gross_shear_area: 2000 mm^2
+    net_shear_area: 800 mm^2
+    block_tension_area: 500 mm^2
+    force: 450 kN
+  expect:
+    warnings:
+    - strength_exceeded
+    results:
+      design_strength:
+        value: 378.525
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 252.35
+        unit: kN
+        rel_tol: 1.0e-05
+      use:
+        value: 1.18883
+        unit: '1'
+        rel_tol: 1.0e-05
+      block_shear:
+        value: 378.525
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7742-B1
+  title: Net area for equal yielding and rupture
+  kind: boundary
+  source: A_e = 0.90·205·2000/(0.75·515) = 955.3 mm².
+  inputs:
+    yield_strength: 205 MPa
+    tensile_strength: 515 MPa
+    gross_tension_area: 2000 mm^2
+    effective_tension_area: 955.3398058252427 mm^2
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 369.0
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 245.509
+        unit: kN
+        rel_tol: 1.0e-05
+      tension_yield:
+        value: 369.0
+        unit: kN
+        rel_tol: 1.0e-05
+      tension_rupture:
+        value: 369.0
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7742-R1
+  title: No area
+  kind: reject
+  source: Nothing to check.
+  inputs:
+    yield_strength: 205 MPa
+    tensile_strength: 515 MPa
+  expect_error: missing_input
+- id: G-7742-R2
+  title: Block shear without the shear path
+  kind: reject
+  source: Data missing.
+  inputs:
+    yield_strength: 205 MPa
+    tensile_strength: 515 MPa
+    block_tension_area: 500 mm^2
+  expect_error: missing_input
+- id: G-7742-R3
+  title: Net area above the gross area
+  kind: reject
+  source: Areas exchanged.
+  inputs:
+    yield_strength: 205 MPa
+    tensile_strength: 515 MPa
+    gross_shear_area: 1500 mm^2
+    net_shear_area: 2400 mm^2
+  expect_error: invalid_value
+- id: G-7742-R4
+  title: Strengths exchanged
+  kind: reject
+  source: F_u below F_y.
+  inputs:
+    yield_strength: 515 MPa
+    tensile_strength: 205 MPa
+    gross_tension_area: 2000 mm^2
+  expect_error: invalid_value

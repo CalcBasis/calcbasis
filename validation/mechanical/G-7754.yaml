@@ -1,0 +1,196 @@
+calculation: mechanical/G-7754
+cases:
+- id: G-7754-V1
+  title: Holes of 24 mm in a 190 mm flange
+  kind: hand_calculation
+  source: Z_net = 1650 − 2·26·14.5·445.5/1000 = 1314 cm³.
+  inputs:
+    ry: 1.1
+    rt: 1.1
+    plastic_modulus: 1650.0 cm^3
+    yield_strength: 345.0 MPa
+    tensile_strength: 450.0 MPa
+    beam_depth: 460.0 mm
+    beam_flange_width: 190.0 mm
+    beam_flange_thickness: 14.5 mm
+    hole_diameter: 24.0 mm
+  expect:
+    no_warnings: true
+    results:
+      strength_ratio:
+        value: 1.03881
+        unit: '1'
+        rel_tol: 1.0e-05
+      largest_hole:
+        value: 27.7999
+        unit: mm
+        rel_tol: 1.0e-05
+      net_plastic_modulus:
+        value: 1314.09
+        unit: cm^3
+        rel_tol: 1.0e-05
+      rupture_moment:
+        value: 650.476
+        unit: kN*m
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 626.175
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7754-V2
+  title: Holes too large
+  kind: hand_calculation
+  source: 36 mm is above the largest hole of 27.8 mm.
+  inputs:
+    ry: 1.1
+    rt: 1.1
+    plastic_modulus: 1650.0 cm^3
+    yield_strength: 345.0 MPa
+    tensile_strength: 450.0 MPa
+    beam_depth: 460.0 mm
+    beam_flange_width: 190.0 mm
+    beam_flange_thickness: 14.5 mm
+    hole_diameter: 36.0 mm
+  expect:
+    warnings:
+    - holes_too_large
+    results:
+      strength_ratio:
+        value: 0.916252
+        unit: '1'
+        rel_tol: 1.0e-05
+      largest_hole:
+        value: 27.7999
+        unit: mm
+        rel_tol: 1.0e-05
+      net_plastic_modulus:
+        value: 1159.06
+        unit: cm^3
+        rel_tol: 1.0e-05
+      rupture_moment:
+        value: 573.734
+        unit: kN*m
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 626.175
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7754-V3
+  title: Steel with a high yield ratio R_y
+  kind: hand_calculation
+  source: 'R_y = 1.5: 375 against 480 MPa.'
+  inputs:
+    ry: 1.5
+    rt: 1.2
+    plastic_modulus: 1650.0 cm^3
+    yield_strength: 250.0 MPa
+    tensile_strength: 400.0 MPa
+    beam_depth: 460.0 mm
+    beam_flange_width: 190.0 mm
+    beam_flange_thickness: 14.5 mm
+    hole_diameter: 24.0 mm
+  expect:
+    no_warnings: true
+    results:
+      strength_ratio:
+        value: 1.01942
+        unit: '1'
+        rel_tol: 1.0e-05
+      largest_hole:
+        value: 25.9374
+        unit: mm
+        rel_tol: 1.0e-05
+      net_plastic_modulus:
+        value: 1314.09
+        unit: cm^3
+        rel_tol: 1.0e-05
+      rupture_moment:
+        value: 630.765
+        unit: kN*m
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 618.75
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7754-B1
+  title: The largest hole
+  kind: boundary
+  source: The ratio is 1.
+  inputs:
+    ry: 1.1
+    rt: 1.1
+    plastic_modulus: 1650.0 cm^3
+    yield_strength: 345.0 MPa
+    tensile_strength: 450.0 MPa
+    beam_depth: 460.0 mm
+    beam_flange_width: 190.0 mm
+    beam_flange_thickness: 14.5 mm
+    hole_diameter: 27.799914857386117 mm
+  expect:
+    no_warnings: true
+    results:
+      strength_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      largest_hole:
+        value: 27.7999
+        unit: mm
+        rel_tol: 1.0e-05
+      net_plastic_modulus:
+        value: 1265.0
+        unit: cm^3
+        rel_tol: 1.0e-05
+      rupture_moment:
+        value: 626.175
+        unit: kN*m
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 626.175
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7754-R1
+  title: Plastic modulus below that of the flanges
+  kind: reject
+  source: Wrong unit.
+  inputs:
+    ry: 1.1
+    rt: 1.1
+    plastic_modulus: 165 cm^3
+    yield_strength: 345.0 MPa
+    tensile_strength: 450.0 MPa
+    beam_depth: 460.0 mm
+    beam_flange_width: 190.0 mm
+    beam_flange_thickness: 14.5 mm
+    hole_diameter: 24.0 mm
+  expect_error: invalid_value
+- id: G-7754-R2
+  title: Holes take the flange
+  kind: reject
+  source: Two holes wider than the flange.
+  inputs:
+    ry: 1.1
+    rt: 1.1
+    plastic_modulus: 1650.0 cm^3
+    yield_strength: 345.0 MPa
+    tensile_strength: 450.0 MPa
+    beam_depth: 460.0 mm
+    beam_flange_width: 190.0 mm
+    beam_flange_thickness: 14.5 mm
+    hole_diameter: 95 mm
+  expect_error: invalid_value
+- id: G-7754-R3
+  title: Strengths exchanged
+  kind: reject
+  source: F_u below F_y.
+  inputs:
+    ry: 1.1
+    rt: 1.1
+    plastic_modulus: 1650.0 cm^3
+    yield_strength: 450 MPa
+    tensile_strength: 345 MPa
+    beam_depth: 460.0 mm
+    beam_flange_width: 190.0 mm
+    beam_flange_thickness: 14.5 mm
+    hole_diameter: 24.0 mm
+  expect_error: invalid_value
