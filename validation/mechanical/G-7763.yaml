@@ -1,0 +1,363 @@
+calculation: mechanical/G-7763
+cases:
+- id: G-7763-V1
+  title: Wall with flange plates and axial compression
+  kind: hand_calculation
+  source: C = (8000000 + 24·345·3000)/(48·345 + 34·576) = 908.6 mm. Checked with a fibre model of 4000 slices.
+  inputs:
+    system: single
+    ends: flange_plates
+    ry: 1.1
+    web_length: 3000.0 mm
+    plate_thickness: 12.0 mm
+    wall_thickness: 600.0 mm
+    end_thickness: 25.0 mm
+    yield_strength: 345.0 MPa
+    concrete_strength: 40.0 MPa
+    axial_force: 8000.0 kN
+    required_moment: 30000.0 kN*m
+    wall_height: 12.0 m
+  expect:
+    no_warnings: true
+    results:
+      design_moment:
+        value: 44995.8
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_use:
+        value: 0.666729
+        unit: '1'
+        rel_tol: 1.0e-05
+      expected_moment:
+        value: 55921.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      foundation_moment:
+        value: 61513.1
+        unit: kN*m
+        rel_tol: 1.0e-05
+      steel_ratio:
+        value: 0.0557377
+        unit: '1'
+        rel_tol: 1.0e-05
+      height_ratio:
+        value: 3.93443
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_moment:
+        value: 49995.4
+        unit: kN*m
+        rel_tol: 1.0e-05
+      compression_depth:
+        value: 908.588
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7763-V2
+  title: Half-round ends without axial force
+  kind: hand_calculation
+  source: Equation C-H7-1 of the commentary with 0.85·f'_c agrees within 1 %. Checked with a fibre model of 4000
+    slices.
+  inputs:
+    system: single
+    ends: half_round
+    ry: 1.1
+    web_length: 2400.0 mm
+    plate_thickness: 10.0 mm
+    wall_thickness: 400.0 mm
+    end_thickness: 12.0 mm
+    end_diameter: 400.0 mm
+    yield_strength: 345.0 MPa
+    concrete_strength: 40.0 MPa
+    axial_force: 0.0 kN
+  expect:
+    no_warnings: true
+    results:
+      design_moment:
+        value: 20406.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      expected_moment:
+        value: 25517.2
+        unit: kN*m
+        rel_tol: 1.0e-05
+      foundation_moment:
+        value: 28068.9
+        unit: kN*m
+        rel_tol: 1.0e-05
+      steel_ratio:
+        value: 0.0576857
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_moment:
+        value: 22673.3
+        unit: kN*m
+        rel_tol: 1.0e-05
+      compression_depth:
+        value: 549.116
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7763-V3
+  title: Filled round tubes at the ends
+  kind: hand_calculation
+  source: Tubes 406 x 16 of other steel. Checked with a fibre model of 4000 slices.
+  inputs:
+    system: single
+    ends: full_round
+    ry: 1.1
+    web_length: 2400.0 mm
+    plate_thickness: 10.0 mm
+    wall_thickness: 300.0 mm
+    end_thickness: 16.0 mm
+    end_diameter: 406.0 mm
+    yield_strength: 345.0 MPa
+    end_yield_strength: 317.0 MPa
+    concrete_strength: 40.0 MPa
+    axial_force: 3000.0 kN
+    wall_height: 8.0 m
+  expect:
+    warnings:
+    - wall_too_squat
+    results:
+      design_moment:
+        value: 31634.9
+        unit: kN*m
+        rel_tol: 1.0e-05
+      expected_moment:
+        value: 39455.7
+        unit: kN*m
+        rel_tol: 1.0e-05
+      foundation_moment:
+        value: 43401.2
+        unit: kN*m
+        rel_tol: 1.0e-05
+      steel_ratio:
+        value: 0.091091
+        unit: '1'
+        rel_tol: 1.0e-05
+      height_ratio:
+        value: 2.58065
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_moment:
+        value: 35149.8
+        unit: kN*m
+        rel_tol: 1.0e-05
+      compression_depth:
+        value: 694.312
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7763-V4
+  title: Wall of a coupled system in tension, too squat
+  kind: hand_calculation
+  source: Height over length is below 4. Checked with a fibre model of 4000 slices.
+  inputs:
+    system: coupled
+    ends: flange_plates
+    ry: 1.1
+    web_length: 3000.0 mm
+    plate_thickness: 14.0 mm
+    wall_thickness: 610.0 mm
+    end_thickness: 14.0 mm
+    yield_strength: 345.0 MPa
+    concrete_strength: 40.0 MPa
+    axial_force: -10000.0 kN
+    required_moment: 36000.0 kN*m
+    wall_height: 11.0 m
+  expect:
+    warnings:
+    - strength_exceeded
+    - wall_too_squat
+    results:
+      design_moment:
+        value: 29470.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_use:
+        value: 1.22158
+        unit: '1'
+        rel_tol: 1.0e-05
+      expected_moment:
+        value: 37490.6
+        unit: kN*m
+        rel_tol: 1.0e-05
+      foundation_moment:
+        value: 44988.7
+        unit: kN*m
+        rel_tol: 1.0e-05
+      steel_ratio:
+        value: 0.0547242
+        unit: '1'
+        rel_tol: 1.0e-05
+      height_ratio:
+        value: 3.63276
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_moment:
+        value: 32744.4
+        unit: kN*m
+        rel_tol: 1.0e-05
+      compression_depth:
+        value: 485.323
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7763-V5
+  title: Too much steel and weak concrete
+  kind: hand_calculation
+  source: The steel ratio is above 10 %. Checked with a fibre model of 4000 slices.
+  inputs:
+    system: single
+    ends: flange_plates
+    ry: 1.1
+    web_length: 2000.0 mm
+    plate_thickness: 30.0 mm
+    wall_thickness: 400.0 mm
+    end_thickness: 30.0 mm
+    yield_strength: 345.0 MPa
+    concrete_strength: 20.0 MPa
+    axial_force: 0.0 kN
+  expect:
+    warnings:
+    - concrete_strength
+    - steel_ratio
+    results:
+      design_moment:
+        value: 28476.1
+        unit: kN*m
+        rel_tol: 1.0e-05
+      expected_moment:
+        value: 35239.5
+        unit: kN*m
+        rel_tol: 1.0e-05
+      foundation_moment:
+        value: 38763.5
+        unit: kN*m
+        rel_tol: 1.0e-05
+      steel_ratio:
+        value: 0.174757
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_moment:
+        value: 31640.1
+        unit: kN*m
+        rel_tol: 1.0e-05
+      compression_depth:
+        value: 877.49
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7763-B1
+  title: Height exactly 3 times the length
+  kind: boundary
+  source: L_w = 3050 mm, h_w = 9.15 m. No warning.
+  inputs:
+    system: single
+    ends: flange_plates
+    ry: 1.1
+    web_length: 3000.0 mm
+    plate_thickness: 12.0 mm
+    wall_thickness: 600.0 mm
+    end_thickness: 25.0 mm
+    yield_strength: 345.0 MPa
+    concrete_strength: 40.0 MPa
+    axial_force: 0.0 kN
+    wall_height: 9.15 m
+  expect:
+    no_warnings: true
+    results:
+      design_moment:
+        value: 39940.8
+        unit: kN*m
+        rel_tol: 1.0e-05
+      expected_moment:
+        value: 49658.6
+        unit: kN*m
+        rel_tol: 1.0e-05
+      foundation_moment:
+        value: 54624.5
+        unit: kN*m
+        rel_tol: 1.0e-05
+      steel_ratio:
+        value: 0.0557377
+        unit: '1'
+        rel_tol: 1.0e-05
+      height_ratio:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_moment:
+        value: 44378.7
+        unit: kN*m
+        rel_tol: 1.0e-05
+      compression_depth:
+        value: 687.251
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7763-R1
+  title: Neutral axis outside the webs
+  kind: reject
+  source: The axial force is too large.
+  inputs:
+    system: single
+    ends: flange_plates
+    ry: 1.1
+    web_length: 3000.0 mm
+    plate_thickness: 12.0 mm
+    wall_thickness: 600.0 mm
+    end_thickness: 25.0 mm
+    yield_strength: 345.0 MPa
+    concrete_strength: 40.0 MPa
+    axial_force: 90000 kN
+    required_moment: 30000.0 kN*m
+    wall_height: 12.0 m
+  expect_error: out_of_scope
+- id: G-7763-R2
+  title: Round ends without a diameter
+  kind: reject
+  source: Missing size.
+  inputs:
+    system: single
+    ends: half_round
+    ry: 1.1
+    web_length: 2400.0 mm
+    plate_thickness: 10.0 mm
+    wall_thickness: 400.0 mm
+    end_thickness: 12.0 mm
+    yield_strength: 345.0 MPa
+    concrete_strength: 40.0 MPa
+    axial_force: 0.0 kN
+  expect_error: missing_input
+- id: G-7763-R3
+  title: Round end smaller than the wall
+  kind: reject
+  source: It cannot close the wall.
+  inputs:
+    system: single
+    ends: half_round
+    ry: 1.1
+    web_length: 2400.0 mm
+    plate_thickness: 10.0 mm
+    wall_thickness: 400.0 mm
+    end_thickness: 12.0 mm
+    end_diameter: 300 mm
+    yield_strength: 345.0 MPa
+    concrete_strength: 40.0 MPa
+    axial_force: 0.0 kN
+  expect_error: invalid_value
+- id: G-7763-R4
+  title: Flange plates with a diameter
+  kind: reject
+  source: They exclude each other.
+  inputs:
+    system: single
+    ends: flange_plates
+    ry: 1.1
+    web_length: 3000.0 mm
+    plate_thickness: 12.0 mm
+    wall_thickness: 600.0 mm
+    end_thickness: 25.0 mm
+    yield_strength: 345.0 MPa
+    concrete_strength: 40.0 MPa
+    axial_force: 8000.0 kN
+    required_moment: 30000.0 kN*m
+    wall_height: 12.0 m
+    end_diameter: 300 mm
+  expect_error: invalid_value

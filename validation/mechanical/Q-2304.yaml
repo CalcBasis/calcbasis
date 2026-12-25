@@ -1,0 +1,390 @@
+calculation: mechanical/Q-2304
+cases:
+- id: Q-2304-P1
+  title: GB 19762-2025, example A.1
+  kind: published
+  source: 'Printed: 144.84, 79.76 %, 77.76 %, 72.76 %, grade 1.'
+  inputs:
+    pump_type: end_suction
+    flow: 64.5 m**3/h
+    head: 21.5 m
+    speed: 2960 rpm
+    measured_efficiency: 0.8082
+  expect:
+    no_warnings: true
+    results:
+      specific_speed:
+        value: 144.84
+        unit: '1'
+        rel_tol: 5.0e-05
+      grade_1:
+        value: 0.7976
+        unit: '1'
+        rel_tol: 8.0e-05
+      grade_2:
+        value: 0.7776
+        unit: '1'
+        rel_tol: 8.0e-05
+      grade_3:
+        value: 0.7276
+        unit: '1'
+        rel_tol: 8.0e-05
+      grade:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-2304-P2
+  title: GB 19762-2025, example A.2
+  kind: published
+  source: 'Printed: 178.92, 74.76 %, 71.76 %, 63.76 %, grade 3. The data give 2950 rpm.'
+  inputs:
+    pump_type: multistage
+    flow: 54.86 m**3/h
+    head: 72.48 m
+    speed: 2950 rpm
+    stages: 5
+    measured_efficiency: 0.6954
+  expect:
+    no_warnings: true
+    results:
+      specific_speed:
+        value: 178.92
+        unit: '1'
+        rel_tol: 5.0e-05
+      grade_1:
+        value: 0.7476
+        unit: '1'
+        rel_tol: 8.0e-05
+      grade_2:
+        value: 0.7176
+        unit: '1'
+        rel_tol: 8.0e-05
+      grade_3:
+        value: 0.6376
+        unit: '1'
+        rel_tol: 0.0001
+      grade:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-2304-P3
+  title: GB 19762-2025, example B.1
+  kind: published
+  source: 'Printed: 277.4, 81.82 %, 2.15 %, 82.67 %, 81.67 %, 74.67 %, grade 2.'
+  inputs:
+    pump_type: petrochemical_single_stage
+    flow: 800 m**3/h
+    head: 12 m
+    speed: 1470 rpm
+    suction: double
+    measured_efficiency: 0.821
+  expect:
+    no_warnings: true
+    results:
+      specific_speed:
+        value: 277.4
+        unit: '1'
+        rel_tol: 5.0e-05
+      baseline:
+        value: 0.8182
+        unit: '1'
+        rel_tol: 8.0e-05
+      correction:
+        value: 0.0215
+        unit: '1'
+        rel_tol: 0.003
+      grade_1:
+        value: 0.8267
+        unit: '1'
+        rel_tol: 8.0e-05
+      grade_2:
+        value: 0.8167
+        unit: '1'
+        rel_tol: 8.0e-05
+      grade_3:
+        value: 0.7467
+        unit: '1'
+        rel_tol: 8.0e-05
+      grade:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-2304-V1
+  title: Inline pump that misses grade 3
+  kind: hand_calculation
+  source: Equations typed again from the standard, limits read from its tables.
+  inputs:
+    pump_type: inline
+    flow: 120 m**3/h
+    head: 32 m
+    speed: 1480 rpm
+    measured_efficiency: 0.6
+  expect:
+    warnings:
+    - below_limit
+    results:
+      specific_speed:
+        value: 73.3046406
+        unit: '1'
+        rel_tol: 1.0e-06
+      grade_1:
+        value: 0.760008814
+        unit: '1'
+        rel_tol: 1.0e-06
+      grade_2:
+        value: 0.740008814
+        unit: '1'
+        rel_tol: 1.0e-06
+      grade_3:
+        value: 0.680008814
+        unit: '1'
+        rel_tol: 1.0e-06
+      grade:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      margin:
+        value: -0.0800088141
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-2304-V2
+  title: Large double suction pump
+  kind: hand_calculation
+  source: Equations typed again from the standard, limits read from its tables.
+  inputs:
+    pump_type: end_suction
+    flow: 2000 m**3/h
+    head: 40 m
+    speed: 980 rpm
+    suction: double
+    measured_efficiency: 0.88
+  expect:
+    no_warnings: true
+    results:
+      specific_speed:
+        value: 118.528475
+        unit: '1'
+        rel_tol: 1.0e-06
+      grade_1:
+        value: 0.894844708
+        unit: '1'
+        rel_tol: 1.0e-06
+      grade_2:
+        value: 0.884844708
+        unit: '1'
+        rel_tol: 1.0e-06
+      grade_3:
+        value: 0.834844708
+        unit: '1'
+        rel_tol: 1.0e-06
+      grade:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      margin:
+        value: 0.0451552918
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-2304-V3
+  title: Light vertical multistage pump
+  kind: hand_calculation
+  source: Equations typed again from the standard, limits read from its tables.
+  inputs:
+    pump_type: light_multistage_vertical
+    flow: 10 m**3/h
+    head: 80 m
+    speed: 2900 rpm
+    stages: 10
+  expect:
+    no_warnings: true
+    results:
+      specific_speed:
+        value: 117.279504
+        unit: '1'
+        rel_tol: 1.0e-06
+      grade_1:
+        value: 0.662983088
+        unit: '1'
+        rel_tol: 1.0e-06
+      grade_2:
+        value: 0.642983088
+        unit: '1'
+        rel_tol: 1.0e-06
+      grade_3:
+        value: 0.592983088
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-2304-V4
+  title: Petrochemical pump of low specific speed
+  kind: hand_calculation
+  source: Equations typed again from the standard, limits read from its tables.
+  inputs:
+    pump_type: petrochemical_single_stage
+    flow: 50 m**3/h
+    head: 80 m
+    speed: 2950 rpm
+  expect:
+    no_warnings: true
+    results:
+      specific_speed:
+        value: 47.4385212
+        unit: '1'
+        rel_tol: 1.0e-06
+      baseline:
+        value: 0.687624129
+        unit: '1'
+        rel_tol: 1.0e-06
+      correction:
+        value: 0.11515665
+        unit: '1'
+        rel_tol: 1.0e-06
+      grade_1:
+        value: 0.672467478
+        unit: '1'
+        rel_tol: 1.0e-06
+      grade_2:
+        value: 0.622467478
+        unit: '1'
+        rel_tol: 1.0e-06
+      grade_3:
+        value: 0.532467478
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-2304-V5
+  title: Petrochemical pump above 3000 m³/h
+  kind: hand_calculation
+  source: The base value stops at 3000 m³/h.
+  inputs:
+    pump_type: petrochemical_multistage
+    flow: 4000 m**3/h
+    head: 300 m
+    speed: 2980 rpm
+    stages: 2
+  expect:
+    no_warnings: true
+    results:
+      specific_speed:
+        value: 267.497316
+        unit: '1'
+        rel_tol: 1.0e-06
+      baseline:
+        value: 0.824792784
+        unit: '1'
+        rel_tol: 1.0e-06
+      correction:
+        value: 0.0184290695
+        unit: '1'
+        rel_tol: 1.0e-06
+      grade_1:
+        value: 0.816363714
+        unit: '1'
+        rel_tol: 1.0e-06
+      grade_2:
+        value: 0.796363714
+        unit: '1'
+        rel_tol: 1.0e-06
+      grade_3:
+        value: 0.756363714
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-2304-V6
+  title: Specific speed above 300
+  kind: hand_calculation
+  source: The standard gives no range for clear water pumps.
+  inputs:
+    pump_type: light_multistage_horizontal
+    flow: 100 m**3/h
+    head: 25 m
+    speed: 2900 rpm
+    stages: 5
+    measured_efficiency: 0.55
+  expect:
+    warnings:
+    - specific_speed
+    - below_limit
+    results:
+      specific_speed:
+        value: 527.608895
+        unit: '1'
+        rel_tol: 1.0e-06
+      grade_1:
+        value: 0.675228483
+        unit: '1'
+        rel_tol: 1.0e-06
+      grade_2:
+        value: 0.655228483
+        unit: '1'
+        rel_tol: 1.0e-06
+      grade_3:
+        value: 0.605228483
+        unit: '1'
+        rel_tol: 1.0e-06
+      grade:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      margin:
+        value: -0.0552284826
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-2304-B1
+  title: Specific speed of 209.9999
+  kind: boundary
+  source: At the end of the middle range the correction is zero.
+  inputs:
+    pump_type: petrochemical_single_stage
+    flow: 200 m**3/h
+    head: 11.056028368518435 m
+    speed: 1480 rpm
+  expect:
+    no_warnings: true
+    results:
+      correction:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+      grade_1:
+        value: 0.794880906
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-2304-R1
+  title: Flow above the table
+  kind: reject
+  source: 4000 m³/h for an inline pump.
+  inputs:
+    pump_type: inline
+    flow: 4000 m**3/h
+    head: 30 m
+    speed: 980 rpm
+  expect_error: out_of_scope
+- id: Q-2304-R2
+  title: Petrochemical pump of very high specific speed
+  kind: reject
+  source: Above 300.
+  inputs:
+    pump_type: petrochemical_single_stage
+    flow: 800 m**3/h
+    head: 8 m
+    speed: 1470 rpm
+  expect_error: out_of_scope
+- id: Q-2304-R3
+  title: One stage for a multistage pump
+  kind: reject
+  source: stages left out.
+  inputs:
+    pump_type: multistage
+    flow: 50 m**3/h
+    head: 60 m
+    speed: 2950 rpm
+  expect_error: invalid_value
+- id: Q-2304-R4
+  title: Double suction inline pump
+  kind: reject
+  source: Not in the table.
+  inputs:
+    pump_type: inline
+    flow: 200 m**3/h
+    head: 30 m
+    speed: 1480 rpm
+    suction: double
+  expect_error: invalid_value

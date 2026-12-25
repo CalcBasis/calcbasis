@@ -1,0 +1,427 @@
+calculation: mechanical/G-7737
+cases:
+- id: G-7737-V1
+  title: Beam-column with a high axial force
+  kind: hand_calculation
+  source: 0.417 + 8/9·(0.333 + 0.167).
+  inputs:
+    axial_type: compression
+    axial_force: 500.0 kN
+    axial_strength: 1200.0 kN
+    moment_x: 60.0 kN*m
+    strength_x: 180.0 kN*m
+    moment_y: 10.0 kN*m
+    strength_y: 60.0 kN*m
+  expect:
+    no_warnings: true
+    results:
+      interaction:
+        value: 0.861111
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.416667
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7737-V2
+  title: Beam-column with a low axial force
+  kind: hand_calculation
+  source: 0.083/2 + 0.556 + 0.167.
+  inputs:
+    axial_type: compression
+    axial_force: 100.0 kN
+    axial_strength: 1200.0 kN
+    moment_x: 100.0 kN*m
+    strength_x: 180.0 kN*m
+    moment_y: 10.0 kN*m
+    strength_y: 60.0 kN*m
+  expect:
+    no_warnings: true
+    results:
+      interaction:
+        value: 0.763889
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.0833333
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_ratio:
+        value: 0.722222
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7737-V3
+  title: Bending with tension and the increase of C_b
+  kind: hand_calculation
+  source: P_ey = π²·193000·1500·10⁴/5000² = 1143 kN.
+  inputs:
+    axial_type: tension
+    axial_force: 300.0 kN
+    axial_strength: 1400.0 kN
+    moment_x: 90.0 kN*m
+    strength_x: 160.0 kN*m
+    alloy_family: austenitic
+    weak_inertia: 1500 cm^4
+    unbraced_length: 5000 mm
+  expect:
+    no_warnings: true
+    results:
+      interaction:
+        value: 0.714286
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.214286
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_ratio:
+        value: 0.5625
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_factor_increase:
+        value: 1.12361
+        unit: '1'
+        rel_tol: 1.0e-05
+      euler_force:
+        value: 1142.9
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7737-V4
+  title: The same with ASD
+  kind: hand_calculation
+  source: α = 1.6.
+  inputs:
+    axial_type: tension
+    axial_force: 300.0 kN
+    axial_strength: 1400.0 kN
+    moment_x: 90.0 kN*m
+    strength_x: 160.0 kN*m
+    alloy_family: austenitic
+    weak_inertia: 1500 cm^4
+    unbraced_length: 5000 mm
+    design_method: ASD
+  expect:
+    no_warnings: true
+    results:
+      interaction:
+        value: 0.714286
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.214286
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_ratio:
+        value: 0.5625
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_factor_increase:
+        value: 1.19163
+        unit: '1'
+        rel_tol: 1.0e-05
+      euler_force:
+        value: 1142.9
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7737-V5
+  title: Tension flange with bolt holes
+  kind: hand_calculation
+  source: F_u·A_fn = 433 kN is below F_y·A_fg = 492 kN; M_n = 108 kN·m.
+  inputs:
+    axial_type: tension
+    axial_force: 200.0 kN
+    axial_strength: 1400.0 kN
+    moment_x: 60.0 kN*m
+    strength_x: 125.0 kN*m
+    flange_gross_area: 24 cm^2
+    flange_net_area: 8.4 cm^2
+    yield_strength: 205 MPa
+    tensile_strength: 515 MPa
+    section_modulus: 600 cm^3
+    plastic_modulus: 680 cm^3
+    rupture_strength: 1300 kN
+  expect:
+    no_warnings: true
+    results:
+      interaction:
+        value: 0.551429
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.142857
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_ratio:
+        value: 0.48
+        unit: '1'
+        rel_tol: 1.0e-05
+      hole_moment_strength:
+        value: 97.335
+        unit: kN*m
+        rel_tol: 1.0e-05
+      hole_interaction:
+        value: 0.770274
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7737-V6
+  title: The same holes under compression, ASD
+  kind: hand_calculation
+  source: The axial force relieves the tension flange.
+  inputs:
+    axial_type: compression
+    axial_force: 200.0 kN
+    axial_strength: 900.0 kN
+    moment_x: 40.0 kN*m
+    strength_x: 80.0 kN*m
+    design_method: ASD
+    flange_gross_area: 24 cm^2
+    flange_net_area: 8.4 cm^2
+    yield_strength: 205 MPa
+    tensile_strength: 515 MPa
+    section_modulus: 600 cm^3
+    plastic_modulus: 680 cm^3
+    rupture_strength: 1300 kN
+  expect:
+    no_warnings: true
+    results:
+      interaction:
+        value: 0.666667
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.222222
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      hole_moment_strength:
+        value: 64.7605
+        unit: kN*m
+        rel_tol: 1.0e-05
+      hole_interaction:
+        value: 0.463815
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7737-V7
+  title: 'Few holes: the plastic moment counts'
+  kind: hand_calculation
+  source: F_u·A_fn = 1030 kN is above F_y·A_fg.
+  inputs:
+    axial_type: tension
+    axial_force: 200.0 kN
+    axial_strength: 1400.0 kN
+    moment_x: 60.0 kN*m
+    strength_x: 125.0 kN*m
+    flange_gross_area: 24 cm^2
+    flange_net_area: 20 cm^2
+    yield_strength: 205 MPa
+    tensile_strength: 515 MPa
+    section_modulus: 600 cm^3
+    plastic_modulus: 680 cm^3
+    rupture_strength: 1300 kN
+  expect:
+    no_warnings: true
+    results:
+      interaction:
+        value: 0.551429
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.142857
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_ratio:
+        value: 0.48
+        unit: '1'
+        rel_tol: 1.0e-05
+      hole_moment_strength:
+        value: 125.46
+        unit: kN*m
+        rel_tol: 1.0e-05
+      hole_interaction:
+        value: 0.632086
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7737-V8
+  title: Angle in tension and bending
+  kind: hand_calculation
+  source: 20/55 + 5/22 + 0.25 at the tension edge.
+  inputs:
+    axial_type: tension
+    axial_force: 200.0 kN
+    axial_strength: 800.0 kN
+    moment_x: 20.0 kN*m
+    strength_x: 60.0 kN*m
+    section: unsymmetric
+    tension_strength_x: 55 kN*m
+    tension_strength_y: 22 kN*m
+    moment_y: 5.0 kN*m
+    strength_y: 25.0 kN*m
+  expect:
+    no_warnings: true
+    results:
+      interaction:
+        value: 0.840909
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_ratio:
+        value: 0.533333
+        unit: '1'
+        rel_tol: 1.0e-05
+      tension_edge_use:
+        value: 0.840909
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7737-V9
+  title: Angle in compression and bending, not strong enough
+  kind: hand_calculation
+  source: 0.6 + 0.333 + 0.2.
+  inputs:
+    axial_type: compression
+    axial_force: 480.0 kN
+    axial_strength: 800.0 kN
+    moment_x: 20.0 kN*m
+    strength_x: 60.0 kN*m
+    section: unsymmetric
+    moment_y: 5.0 kN*m
+    strength_y: 25.0 kN*m
+  expect:
+    warnings:
+    - strength_exceeded
+    results:
+      interaction:
+        value: 1.13333
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_ratio:
+        value: 0.533333
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7737-B1
+  title: Axial force at 20 % of the strength
+  kind: boundary
+  source: Both equations give the same value when u_b = 0.9.
+  inputs:
+    axial_type: compression
+    axial_force: 240.0 kN
+    axial_strength: 1200.0 kN
+    moment_x: 162.0 kN*m
+    strength_x: 180.0 kN*m
+  expect:
+    no_warnings: true
+    results:
+      interaction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_ratio:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7737-R1
+  title: Second moment without its strength
+  kind: reject
+  source: Data missing.
+  inputs:
+    axial_type: compression
+    axial_force: 500.0 kN
+    axial_strength: 1200.0 kN
+    moment_x: 60.0 kN*m
+    strength_x: 180.0 kN*m
+    moment_y: 10.0 kN*m
+  expect_error: missing_input
+- id: G-7737-R2
+  title: Bolt holes with one value missing
+  kind: reject
+  source: Data missing.
+  inputs:
+    axial_type: tension
+    axial_force: 200.0 kN
+    axial_strength: 1400.0 kN
+    moment_x: 60.0 kN*m
+    strength_x: 125.0 kN*m
+    flange_gross_area: 24 cm^2
+    flange_net_area: 8.4 cm^2
+    yield_strength: 205 MPa
+    tensile_strength: 515 MPa
+    section_modulus: 600 cm^3
+    plastic_modulus: 680 cm^3
+  expect_error: missing_input
+- id: G-7737-R3
+  title: Increase of C_b in compression
+  kind: reject
+  source: Only for tension.
+  inputs:
+    axial_type: compression
+    axial_force: 300.0 kN
+    axial_strength: 1400.0 kN
+    moment_x: 90.0 kN*m
+    strength_x: 160.0 kN*m
+    alloy_family: austenitic
+    weak_inertia: 1500 cm^4
+    unbraced_length: 5000 mm
+  expect_error: out_of_scope
+- id: G-7737-R4
+  title: Unsymmetric shape without the tension edge
+  kind: reject
+  source: Data missing.
+  inputs:
+    axial_type: tension
+    axial_force: 200.0 kN
+    axial_strength: 800.0 kN
+    moment_x: 20.0 kN*m
+    strength_x: 60.0 kN*m
+    section: unsymmetric
+    tension_strength_y: 22 kN*m
+    moment_y: 5.0 kN*m
+    strength_y: 25.0 kN*m
+  expect_error: missing_input
+- id: G-7737-R5
+  title: Net flange above gross flange
+  kind: reject
+  source: Areas exchanged.
+  inputs:
+    axial_type: tension
+    axial_force: 200.0 kN
+    axial_strength: 1400.0 kN
+    moment_x: 60.0 kN*m
+    strength_x: 125.0 kN*m
+    flange_gross_area: 24 cm^2
+    flange_net_area: 30 cm^2
+    yield_strength: 205 MPa
+    tensile_strength: 515 MPa
+    section_modulus: 600 cm^3
+    plastic_modulus: 680 cm^3
+    rupture_strength: 1300 kN
+  expect_error: invalid_value
+- id: G-7737-R6
+  title: Alloy family missing
+  kind: reject
+  source: E is needed.
+  inputs:
+    axial_type: tension
+    axial_force: 300.0 kN
+    axial_strength: 1400.0 kN
+    moment_x: 90.0 kN*m
+    strength_x: 160.0 kN*m
+    weak_inertia: 1500 cm^4
+    unbraced_length: 5000 mm
+  expect_error: missing_input

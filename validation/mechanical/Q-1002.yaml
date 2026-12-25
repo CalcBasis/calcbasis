@@ -1,0 +1,228 @@
+calculation: mechanical/Q-1002
+cases:
+- id: Q-1002-V1
+  title: Process pump
+  kind: hand_calculation
+  source: Flow and head coefficient of the machine first, then σ = √φ/ψ^0.75 and δ = ψ^0.25/√φ.
+  inputs:
+    flow: 100 m**3/h
+    head: 50 m
+    speed: 2950 rpm
+    impeller_diameter: 209 mm
+  expect:
+    no_warnings: true
+    results:
+      stage_work:
+        value: 490.3325
+        unit: J/kg
+        rel_tol: 1.0e-06
+      flow_coefficient:
+        value: 0.025081189
+        unit: '1'
+        rel_tol: 1.0e-06
+      head_coefficient:
+        value: 0.94099394
+        unit: '1'
+        rel_tol: 1.0e-06
+      tip_speed:
+        value: 32.2824825
+        unit: m/s
+        rel_tol: 1.0e-06
+      speed_number:
+        value: 0.165761604
+        unit: '1'
+        rel_tol: 1.0e-06
+      diameter_number:
+        value: 6.21902992
+        unit: '1'
+        rel_tol: 1.0e-06
+      angular_specific_speed:
+        value: 0.494118795
+        unit: '1'
+        rel_tol: 1.0e-06
+      angular_specific_diameter:
+        value: 5.90092652
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-1002-V2
+  title: Double inlet fan
+  kind: hand_calculation
+  source: Flow and head coefficient of the machine first, then σ = √φ/ψ^0.75 and δ = ψ^0.25/√φ.
+  inputs:
+    flow: 50000 m**3/h
+    pressure_rise: 2.5 kPa
+    density: 1.2 kg/m**3
+    suction: double
+    speed: 980 rpm
+    impeller_diameter: 1250 mm
+  expect:
+    no_warnings: true
+    results:
+      stage_work:
+        value: 2083.33333
+        unit: J/kg
+        rel_tol: 1.0e-06
+      flow_coefficient:
+        value: 0.0882252483
+        unit: '1'
+        rel_tol: 1.0e-06
+      head_coefficient:
+        value: 1.01278984
+        unit: '1'
+        rel_tol: 1.0e-06
+      tip_speed:
+        value: 64.14085
+        unit: m/s
+        rel_tol: 1.0e-06
+      speed_number:
+        value: 0.29420967
+        unit: '1'
+        rel_tol: 1.0e-06
+      diameter_number:
+        value: 3.37740692
+        unit: '1'
+        rel_tol: 1.0e-06
+      angular_specific_speed:
+        value: 0.877009657
+        unit: '1'
+        rel_tol: 1.0e-06
+      angular_specific_diameter:
+        value: 3.20465255
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-1002-V3
+  title: Compressor stage sized from a point of the diagram
+  kind: hand_calculation
+  source: Flow and head coefficient of the machine first, then σ = √φ/ψ^0.75 and δ = ψ^0.25/√φ.
+  inputs:
+    flow: 7200 m**3/h
+    specific_work: 30 kJ/kg
+    wanted_speed_number: 0.3
+    wanted_diameter_number: 3.6
+  expect:
+    no_warnings: true
+    results:
+      stage_work:
+        value: 30000.0
+        unit: J/kg
+        rel_tol: 1.0e-06
+      needed_diameter:
+        value: 367.058043
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_speed:
+        value: 13764.6766
+        unit: rpm
+        rel_tol: 1.0e-06
+      flow_coefficient:
+        value: 0.0714449017
+        unit: '1'
+        rel_tol: 1.0e-06
+      head_coefficient:
+        value: 0.85733882
+        unit: '1'
+        rel_tol: 1.0e-06
+      tip_speed:
+        value: 264.544892
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: Q-1002-V4
+  title: Multistage pump, existing and wanted
+  kind: hand_calculation
+  source: Flow and head coefficient of the machine first, then σ = √φ/ψ^0.75 and δ = ψ^0.25/√φ.
+  inputs:
+    flow: 60 m**3/h
+    head: 300 m
+    stages: 6
+    speed: 2950 rpm
+    impeller_diameter: 210 mm
+    wanted_speed_number: 0.2
+    wanted_diameter_number: 5
+  expect:
+    no_warnings: true
+    results:
+      stage_work:
+        value: 490.3325
+        unit: J/kg
+        rel_tol: 1.0e-06
+      flow_coefficient:
+        value: 0.0148347539
+        unit: '1'
+        rel_tol: 1.0e-06
+      head_coefficient:
+        value: 0.932053431
+        unit: '1'
+        rel_tol: 1.0e-06
+      tip_speed:
+        value: 32.4369441
+        unit: m/s
+        rel_tol: 1.0e-06
+      speed_number:
+        value: 0.128398386
+        unit: '1'
+        rel_tol: 1.0e-06
+      diameter_number:
+        value: 8.06714809
+        unit: '1'
+        rel_tol: 1.0e-06
+      angular_specific_speed:
+        value: 0.382742773
+        unit: '1'
+        rel_tol: 1.0e-06
+      angular_specific_diameter:
+        value: 7.65451344
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_diameter:
+        value: 130.157521
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_speed:
+        value: 4595.07332
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: Q-1002-B1
+  title: σ and δ both one
+  kind: boundary
+  source: 1 m in diameter at 1 rev/s, φ = 1 and ψ = 1.
+  inputs:
+    flow: 8882.64396098 m**3/h
+    specific_work: 0.00493480220054 kJ/kg
+    speed: 60 rpm
+    impeller_diameter: 1000 mm
+  expect:
+    no_warnings: true
+    results:
+      speed_number:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      diameter_number:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow_coefficient:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      head_coefficient:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-1002-R1
+  title: Nothing to compare with
+  kind: reject
+  source: Only the duty is given.
+  inputs:
+    flow: 100 m**3/h
+    head: 50 m
+  expect_error: missing_input
+- id: Q-1002-R2
+  title: Pressure rise without density
+  kind: reject
+  source: density left out.
+  inputs:
+    flow: 100 m**3/h
+    pressure_rise: 500 kPa
+    speed: 2950 rpm
+  expect_error: missing_input

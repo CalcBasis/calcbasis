@@ -80,8 +80,8 @@ Numbers from the catalog on 2026-12-23. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **4,764** in total: 4,144 open source, 620 closed source in the hosted service |
-| **Verification cases** | **28,968**: 2,034 from published literature, 11,383 hand calculations, 1,944 cross-checks, 6,105 boundary and 7,502 reject cases |
+| **Calculations** | **4,814** in total: 4,181 open source, 633 closed source in the hosted service |
+| **Verification cases** | **29,379**: 2,042 from published literature, 11,642 hand calculations, 1,928 cross-checks, 6,145 boundary and 7,622 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 21 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -220,7 +220,7 @@ floating roof tanks, true vapour pressure and tank temperatures to AP-42 (June 2
 </details>
 
 <details>
-<summary><b>🪝 Cranes</b> · 198 open, 24 hosted, more being added</summary>
+<summary><b>🪝 Cranes</b> · 198 open, 33 hosted, more being added</summary>
 
 <br>
 
@@ -288,7 +288,8 @@ In the hosted service: lattice booms, tower crane masts, elastic wall ties and t
 shape, outriggers on a soft frame, guyed masts, track ropes, jibs on booms, trolley frames, and bridge cranes, gantry legs
 and Vierendeel girders as frames and grids. Box girders of bridge cranes in full: strength, web panels, lightest section, fatigue
 life and a report with all checks. Four-truss bridges, quay crane girders, boom strength, climbing cages, mobile crane chassis,
-and uprating of old cranes.
+and uprating of old cranes. Distortion of box girders, superlift masts, turntables, portals of harbour and quay cranes,
+unloader girders and the raceway of slewing rings.
 
 </details>
 
@@ -320,7 +321,7 @@ crane runway beams (EN 1993-6), stainless steel (EN 1993-1-4) and fire design (E
 </details>
 
 <details>
-<summary><b>🪟 Aluminium structures</b> · 296 open, 44 hosted, more being added</summary>
+<summary><b>🪟 Aluminium structures</b> · 305 open, 48 hosted, more being added</summary>
 
 <br>
 
@@ -329,17 +330,17 @@ crane runway beams (EN 1993-6), stainless steel (EN 1993-1-4) and fire design (E
 | [Aluminium: strength, limits and heat-affected zones](https://calcbasis.com/calculations/mechanical/aluminium-basis/) | 36 |
 | [Aluminium: local buckling of plates](https://calcbasis.com/calculations/mechanical/aluminium-plates/) | 22 |
 | [Aluminium: tension and compression members](https://calcbasis.com/calculations/mechanical/aluminium-members/) | 38 |
-| [Aluminium: beams](https://calcbasis.com/calculations/mechanical/aluminium-beams/) | 39 |
-| [Aluminium: beam-columns and frames](https://calcbasis.com/calculations/mechanical/aluminium-combined/) | 19 |
+| [Aluminium: beams](https://calcbasis.com/calculations/mechanical/aluminium-beams/) | 41 |
+| [Aluminium: beam-columns and frames](https://calcbasis.com/calculations/mechanical/aluminium-combined/) | 20 |
 | [Aluminium: plate girders and flat panels](https://calcbasis.com/calculations/mechanical/aluminium-girders/) | 20 |
-| [Aluminium: bolts, rivets and welds](https://calcbasis.com/calculations/mechanical/aluminium-joints/) | 42 |
-| [Aluminium: fatigue](https://calcbasis.com/calculations/mechanical/aluminium-fatigue/) | 20 |
+| [Aluminium: bolts, rivets and welds](https://calcbasis.com/calculations/mechanical/aluminium-joints/) | 43 |
+| [Aluminium: fatigue](https://calcbasis.com/calculations/mechanical/aluminium-fatigue/) | 22 |
 | [Aluminium: fire](https://calcbasis.com/calculations/mechanical/aluminium-fire/) | 11 |
 | [Aluminium: roof and wall panels](https://calcbasis.com/calculations/mechanical/aluminium-panels/) | 19 |
 | [Aluminium: shells and tanks](https://calcbasis.com/calculations/mechanical/aluminium-shells/) | 8 |
 | [Aluminium: curtain walls and railings](https://calcbasis.com/calculations/mechanical/aluminium-facades/) | 9 |
 | [Aluminium: formwork and temporary structures](https://calcbasis.com/calculations/mechanical/aluminium-formwork/) | 6 |
-| [Aluminium: bridges, decks and walkways](https://calcbasis.com/calculations/mechanical/aluminium-decks/) | 7 |
+| [Aluminium: bridges, decks and walkways](https://calcbasis.com/calculations/mechanical/aluminium-decks/) | 10 |
 
 Design strengths, deflection and slenderness limits, strength and width of the heat-affected zone, width-to-thickness
 limits, effective thickness of slender and of welded plates, tension members, columns with one or two axes of symmetry,
@@ -676,21 +677,21 @@ condensation inside the wall.
 </details>
 
 <details>
-<summary><b>🌀 Pumps, fans and compressors</b> · 176 open, more being added</summary>
+<summary><b>🌀 Pumps, fans and compressors</b> · 187 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Selection, power and test data of pumps and fans](https://calcbasis.com/calculations/mechanical/machine-selection/) | 14 |
-| [Centrifugal pumps](https://calcbasis.com/calculations/mechanical/centrifugal-pumps/) | 36 |
+| [Selection, power and test data of pumps and fans](https://calcbasis.com/calculations/mechanical/machine-selection/) | 15 |
+| [Centrifugal pumps](https://calcbasis.com/calculations/mechanical/centrifugal-pumps/) | 41 |
 | [Positive displacement and metering pumps](https://calcbasis.com/calculations/mechanical/displacement-pumps/) | 18 |
 | [Pump stations](https://calcbasis.com/calculations/mechanical/pump-stations/) | 16 |
-| [Fans, ducts, hoods and stacks](https://calcbasis.com/calculations/mechanical/fans-ducts/) | 21 |
-| [Gas compression](https://calcbasis.com/calculations/mechanical/gas-compression/) | 24 |
+| [Fans, ducts, hoods and stacks](https://calcbasis.com/calculations/mechanical/fans-ducts/) | 22 |
+| [Gas compression](https://calcbasis.com/calculations/mechanical/gas-compression/) | 25 |
 | [Reciprocating and rotary compressors, blowers](https://calcbasis.com/calculations/mechanical/displacement-compressors/) | 19 |
-| [Vacuum systems](https://calcbasis.com/calculations/mechanical/vacuum-systems/) | 9 |
-| [Expanders, drives, upkeep, cooling and noise](https://calcbasis.com/calculations/mechanical/expanders-drives-noise/) | 19 |
+| [Vacuum systems](https://calcbasis.com/calculations/mechanical/vacuum-systems/) | 10 |
+| [Expanders, drives, upkeep, cooling and noise](https://calcbasis.com/calculations/mechanical/expanders-drives-noise/) | 21 |
 
 Specific speed in five systems, coefficients and test curves, efficiency of a pump set from site readings. Centrifugal
 pumps: speed control and impeller trimming against a system curve, height above the water at altitude, head from
@@ -721,7 +722,9 @@ blade stress, separation of critical speeds, radial thrust, slurry pumps, bearin
 turbines, storm water storage, the first choice of a centrifugal compressor, air ejectors, motors at part load,
 the number of stages, slip factors, disc friction, trash racks, equivalent duct diameters, duct leakage classes, surge
 stability, Roots pumps with a backing pump, radial inflow turbines, margins of a pump, inducers, the impeller eye,
-casing walls, air lift pumps, blade angles of axial fans, voltage unbalance and the heat of motor starts.
+casing walls, air lift pumps, blade angles of axial fans, voltage unbalance, the heat of motor starts, impeller
+dimensions, vaned diffusers, rotating stall, steam and gas ejectors, the sound attenuation of ducts,
+the pump efficiency grades of China, the fan energy index, and the centrifugal stress of impellers.
 
 </details>
 
@@ -857,7 +860,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 4,144 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 4,135 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

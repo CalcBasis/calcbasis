@@ -1,0 +1,208 @@
+calculation: mechanical/Q-7307
+cases:
+- id: Q-7307-V1
+  title: Rotor blade of a multistage compressor
+  kind: hand_calculation
+  source: Zones that pass a blade counted over an hour.
+  inputs:
+    speed: 9000 rpm
+    zones: 3
+    speed_ratio: 0.5
+    blade_frequency: 350 Hz
+  expect:
+    no_warnings: true
+    results:
+      stall_speed:
+        value: 4500.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      stator_frequency:
+        value: 225.0
+        unit: Hz
+        rel_tol: 1.0e-06
+      rotor_frequency:
+        value: 225.0
+        unit: Hz
+        rel_tol: 1.0e-06
+      rotor_second:
+        value: 450.0
+        unit: Hz
+        rel_tol: 1.0e-06
+      rotor_third:
+        value: 675.0
+        unit: Hz
+        rel_tol: 1.0e-06
+      resonance_first:
+        value: 14000.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      resonance_second:
+        value: 7000.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      resonance_third:
+        value: 4666.66667
+        unit: rpm
+        rel_tol: 1.0e-06
+      margin:
+        value: 0.285714286
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-7307-V2
+  title: Stator blade
+  kind: hand_calculation
+  source: Zones that pass a blade counted over an hour.
+  inputs:
+    speed: 6000 rpm
+    zones: 4
+    speed_ratio: 0.45
+    blade_frequency: 250 Hz
+    blade: stator
+  expect:
+    no_warnings: true
+    results:
+      stall_speed:
+        value: 2700.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      stator_frequency:
+        value: 180.0
+        unit: Hz
+        rel_tol: 1.0e-06
+      rotor_frequency:
+        value: 220.0
+        unit: Hz
+        rel_tol: 1.0e-06
+      rotor_second:
+        value: 440.0
+        unit: Hz
+        rel_tol: 1.0e-06
+      rotor_third:
+        value: 660.0
+        unit: Hz
+        rel_tol: 1.0e-06
+      resonance_first:
+        value: 8333.33333
+        unit: rpm
+        rel_tol: 1.0e-06
+      resonance_second:
+        value: 4166.66667
+        unit: rpm
+        rel_tol: 1.0e-06
+      resonance_third:
+        value: 2777.77778
+        unit: rpm
+        rel_tol: 1.0e-06
+      margin:
+        value: 0.28
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-7307-V3
+  title: Close to resonance
+  kind: hand_calculation
+  source: Zones that pass a blade counted over an hour.
+  inputs:
+    speed: 9000 rpm
+    zones: 3
+    speed_ratio: 0.5
+    blade_frequency: 230 Hz
+  expect:
+    warnings:
+    - near_resonance
+    results:
+      stall_speed:
+        value: 4500.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      stator_frequency:
+        value: 225.0
+        unit: Hz
+        rel_tol: 1.0e-06
+      rotor_frequency:
+        value: 225.0
+        unit: Hz
+        rel_tol: 1.0e-06
+      rotor_second:
+        value: 450.0
+        unit: Hz
+        rel_tol: 1.0e-06
+      rotor_third:
+        value: 675.0
+        unit: Hz
+        rel_tol: 1.0e-06
+      resonance_first:
+        value: 9200.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      resonance_second:
+        value: 4600.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      resonance_third:
+        value: 3066.66667
+        unit: rpm
+        rel_tol: 1.0e-06
+      margin:
+        value: 0.0217391304
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-7307-V4
+  title: Zones slower than in the tests
+  kind: hand_calculation
+  source: Zones that pass a blade counted over an hour.
+  inputs:
+    speed: 9000 rpm
+    zones: 3
+    speed_ratio: 0.05
+  expect:
+    warnings:
+    - unusual_speed
+    results:
+      stall_speed:
+        value: 450.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      stator_frequency:
+        value: 22.5
+        unit: Hz
+        rel_tol: 1.0e-06
+      rotor_frequency:
+        value: 427.5
+        unit: Hz
+        rel_tol: 1.0e-06
+      rotor_second:
+        value: 855.0
+        unit: Hz
+        rel_tol: 1.0e-06
+      rotor_third:
+        value: 1282.5
+        unit: Hz
+        rel_tol: 1.0e-06
+- id: Q-7307-B1
+  title: Zones at half speed
+  kind: boundary
+  source: Rotor and stator feel the same frequency.
+  inputs:
+    speed: 3000 rpm
+    zones: 2
+    speed_ratio: 0.5
+  expect:
+    no_warnings: true
+    results:
+      rotor_frequency:
+        value: 50.0
+        unit: Hz
+        rel_tol: 1.0e-06
+      stator_frequency:
+        value: 50.0
+        unit: Hz
+        rel_tol: 1.0e-06
+- id: Q-7307-R1
+  title: Part of a zone
+  kind: reject
+  source: 2.5 zones.
+  inputs:
+    speed: 9000 rpm
+    zones: 2.5
+    speed_ratio: 0.5
+  expect_error: out_of_scope

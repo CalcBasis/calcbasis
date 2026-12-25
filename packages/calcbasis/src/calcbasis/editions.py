@@ -167,6 +167,13 @@ EDITIONS: tuple[Edition, ...] = (
         "2026-12-24",
     ),
     Edition(
+        "Aluminum Design Manual 1994",
+        r"Aluminum Design Manual 1994\b",
+        "Aluminum Design Manual, Part I: Specification for Aluminum Structures, 2026",
+        "https://webstore.ansi.org/standards/aa/aaadm2020",
+        "2026-12-25",
+    ),
+    Edition(
         "Aluminum Standards and Data 1982",
         r"Aluminum Standards and Data 1982\b",
         "Aluminum Standards and Data 2024",
@@ -180,6 +187,13 @@ EDITIONS: tuple[Edition, ...] = (
         "https://zjw.sh.gov.cn/cmsres/8d/8d81049c771a45fe9779481ace989cef/b80791aa8c389e36eb5f8dc5f0058ce6.pdf",
         "2026-12-24",
         note="The 2021 text is a draft for comments, not a standard in force. The final text was not available.",
+    ),
+    Edition(
+        "DGJ 08-56-2012",
+        r"DGJ 08-56-2012\b",
+        "DG/TJ 08-56-2019",
+        "https://ebook.chinabuilding.com.cn/zbooklib/book/detail/show?SiteID=1&bookID=134096",
+        "2026-12-25",
     ),
     Edition("AISI S100-16", r"AISI S100-16\b", "ANSI/SDI AISI S100-24", "https://sdi.org/2025/03/05/", "2026-12-23"),
     Edition(
