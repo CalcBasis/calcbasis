@@ -1,4 +1,4 @@
-"""mechanical/G-7405 — stainless steel compression member, AISC 370-21 section E3."""
+"""mechanical/G-7405 — stainless steel compression member, AISC 370-25 section E3."""
 
 from __future__ import annotations
 
@@ -57,9 +57,9 @@ def _formula(v, ctx):
 register(
     Calculation(
         id=CALC_ID,
-        name="Stainless steel compression member (AISC 370)",
-        version="1.0.0",
-        summary="Critical stress and available compressive strength of an austenitic or duplex stainless steel column, ANSI/AISC 370-21 section E3.",
+        name="Stainless steel compression member (AISC 370-25)",
+        version="1.1.0",
+        summary="Critical stress and available compressive strength of an austenitic or duplex stainless steel column, ANSI/AISC 370-25 section E3.",
         keywords=(
             "AISC 370",
             "stainless steel member",
@@ -168,12 +168,12 @@ register(
         ),
         sources=(
             Source(
-                title="ANSI/AISC 370-21, Specification for Structural Stainless Steel Buildings, June 11, 2021",
+                title="ANSI/AISC 370-25, Specification for Structural Stainless Steel Buildings, December 8, 2025",
                 publisher="American Institute of Steel Construction",
-                url="https://www.aisc.org/globalassets/aisc/publications/standards/a370-21w.pdf",
+                url="https://www.aisc.org/standards",
                 license_status="method_cited",
                 section="Section E3, equations E3-1 to E3-5; section E1",
-                note="Critical stress, elastic buckling stress and resistance factor. Method cited; text not reproduced. Read on 2026-12-23.",
+                note="Critical stress, elastic buckling stress and resistance factor. Method cited; text not reproduced. Read on 2026-12-25.",
             ),
         ),
         related=(
