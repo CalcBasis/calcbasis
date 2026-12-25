@@ -1,0 +1,150 @@
+calculation: mechanical/Q-6111
+cases:
+- id: Q-6111-V1
+  title: Stack of the EPA manual
+  kind: cross_check
+  source: Exit diameter 2.12 ft as printed. The draft is the hydrostatic one, 0.72 in. of water; the printed 1.32
+    in. uses 118 ft and the SI factor with US units.
+  inputs:
+    gas_flow: 33218.1843358 m**3/h
+    wind_speed: 18.77568 m/s
+    height: 27.432 m
+    gas_temperature: 260 degC
+    ambient_temperature: 21.1111111111 degC
+    building_height: 10.668 m
+    building_width: 12.192 m
+  expect:
+    warnings:
+    - fan_needed
+    results:
+      exit_diameter_used:
+        value: 645.874722
+        unit: mm
+        rel_tol: 1.0e-06
+      exit_velocity_used:
+        value: 28.16352
+        unit: m/s
+        rel_tol: 1.0e-06
+      draft:
+        value: 144.591671
+        unit: Pa
+        rel_tol: 1.0e-06
+      exit_loss:
+        value: 262.570494
+        unit: Pa
+        rel_tol: 1.0e-06
+      friction_loss:
+        value: 0.0
+        unit: Pa
+        abs_tol: 1.0e-06
+      net_draft:
+        value: -117.978823
+        unit: Pa
+        rel_tol: 1.0e-06
+      gas_density:
+        value: 0.662067163
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      building_rule_height:
+        value: 26.67
+        unit: m
+        rel_tol: 1.0e-06
+- id: Q-6111-V2
+  title: Boiler stack that draws by itself
+  kind: cross_check
+  source: 600 mm wide and 40 m high in winter.
+  inputs:
+    gas_flow: 5000 m**3/h
+    exit_diameter: 600 mm
+    height: 40 m
+    gas_temperature: 180 degC
+    ambient_temperature: 0 degC
+    gas_molar_mass: 29.5 g/mol
+    friction_factor: 0.02
+  expect:
+    no_warnings: true
+    results:
+      exit_velocity_used:
+        value: 4.9121896
+        unit: m/s
+        rel_tol: 1.0e-06
+      draft:
+        value: 195.707541
+        unit: Pa
+        rel_tol: 1.0e-06
+      friction_loss:
+        value: 12.7620794
+        unit: Pa
+        rel_tol: 1.0e-06
+      net_draft:
+        value: 173.373902
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: Q-6111-V3
+  title: Tall narrow building
+  kind: hand_calculation
+  source: 1.5 times the width counts.
+  inputs:
+    gas_flow: 5000 m**3/h
+    exit_velocity: 5 m/s
+    height: 40 m
+    gas_temperature: 180 degC
+    ambient_temperature: 0 degC
+    building_height: 30 m
+    building_width: 10 m
+  expect:
+    no_warnings: true
+    results:
+      building_rule_height:
+        value: 45.0
+        unit: m
+        rel_tol: 1.0e-06
+      exit_diameter_used:
+        value: 594.708039
+        unit: mm
+        rel_tol: 1.0e-06
+- id: Q-6111-B1
+  title: Gas as cold as the air
+  kind: boundary
+  source: No draft.
+  inputs:
+    gas_flow: 5000 m**3/h
+    exit_velocity: 5 m/s
+    height: 40 m
+    gas_temperature: 20 degC
+    ambient_temperature: 20 degC
+  expect:
+    warnings:
+    - no_draft
+    results:
+      draft:
+        value: 0.0
+        unit: Pa
+        abs_tol: 1.0e-09
+      net_draft:
+        value: -15.0512156
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: Q-6111-R1
+  title: Speed and diameter
+  kind: reject
+  source: Only one may be given.
+  inputs:
+    gas_flow: 5000 m**3/h
+    exit_velocity: 5 m/s
+    exit_diameter: 600 mm
+    height: 40 m
+    gas_temperature: 180 degC
+    ambient_temperature: 0 degC
+  expect_error: invalid_value
+- id: Q-6111-R2
+  title: Tiny stack
+  kind: reject
+  source: The gas would leave at 700 m/s.
+  inputs:
+    gas_flow: 5000 m**3/h
+    exit_diameter: 50 mm
+    height: 40 m
+    gas_temperature: 180 degC
+    ambient_temperature: 0 degC
+  expect_error: out_of_scope

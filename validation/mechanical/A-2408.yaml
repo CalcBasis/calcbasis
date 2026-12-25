@@ -1,0 +1,402 @@
+calculation: mechanical/A-2408
+cases:
+- id: A-2408-P1
+  title: 1100-H12 tube, major axis
+  kind: published
+  source: 'SkyCiv report, 1100-H12 welded, tube 38 × 16 × 1.6 mm, page 3: λ = 0.61, S_1 = 0.158, S_2 = 1.677, φ_cc = 0.872, φF_L = 21.843
+    MPa.'
+  inputs:
+    temper: other
+    compressive_yield: &id001
+      value: 31.0
+      unit: MPa
+    area: &id002
+      value: 162.56
+      unit: mm**2
+    effective_length:
+      value: 1200.0
+      unit: mm
+    radius_of_gyration:
+      value: 13.17
+      unit: mm
+  expect:
+    warnings:
+    - wall_not_checked
+    results:
+      slenderness:
+        value: 0.61
+        unit: '1'
+        rel_tol: 0.0012
+      first_limit:
+        value: 0.158
+        unit: '1'
+        rel_tol: 0.0012
+      second_limit:
+        value: 1.677
+        unit: '1'
+        rel_tol: 0.0012
+      capacity_factor:
+        value: 0.872
+        unit: '1'
+        rel_tol: 0.0012
+      member_stress:
+        value: 21.843
+        unit: MPa
+        rel_tol: 0.0012
+- id: A-2408-P2
+  title: 1100-H12 tube, minor axis, with the web
+  kind: published
+  source: 'SkyCiv report, 1100-H12 welded, tube 38 × 16 × 1.6 mm, pages 4 and 5: λ = 1.235, φ_cc = 0.753, φF_L = 12.682 MPa; web 34.8/1.6:
+    28.887 MPa; utilization 2.43.'
+  inputs:
+    temper: other
+    compressive_yield: *id001
+    area: *id002
+    effective_length:
+      value: 1200.0
+      unit: mm
+    radius_of_gyration:
+      value: 6.51
+      unit: mm
+    wall_width:
+      value: 34.8
+      unit: mm
+    wall_thickness:
+      value: 1.6
+      unit: mm
+    force:
+      value: 5.0
+      unit: kN
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      slenderness:
+        value: 1.235
+        unit: '1'
+        rel_tol: 0.002
+      capacity_factor:
+        value: 0.753
+        unit: '1'
+        rel_tol: 0.002
+      member_stress:
+        value: 12.682
+        unit: MPa
+        rel_tol: 0.002
+      wall_stress:
+        value: 28.887
+        unit: MPa
+        rel_tol: 0.002
+      utilization:
+        value: 2.43
+        unit: '1'
+        rel_tol: 0.002
+- id: A-2408-P3
+  title: 1100-H12 tube, narrow wall
+  kind: published
+  source: 'SkyCiv report, 1100-H12 welded, tube 38 × 16 × 1.6 mm, page 5: 12.8/1.6 = 8, below S_1: 29.45 MPa.'
+  inputs:
+    temper: other
+    compressive_yield: *id001
+    area: *id002
+    effective_length:
+      value: 1200.0
+      unit: mm
+    radius_of_gyration:
+      value: 13.17
+      unit: mm
+    wall_width:
+      value: 12.8
+      unit: mm
+    wall_thickness:
+      value: 1.6
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      wall_stress:
+        value: 29.45
+        unit: MPa
+        rel_tol: 0.0001
+- id: A-2408-V1
+  title: Soft alloy, very slender
+  kind: hand_calculation
+  source: 'λ past S_2: Euler stress times φ_cc.'
+  inputs:
+    temper: other
+    compressive_yield:
+      value: 110.0
+      unit: MPa
+    effective_length:
+      value: 4000.0
+      unit: mm
+    radius_of_gyration:
+      value: 25.0
+      unit: mm
+    area:
+      value: 900.0
+      unit: mm**2
+    wall_width:
+      value: 60.0
+      unit: mm
+    wall_thickness:
+      value: 3.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 2.0189122
+        unit: '1'
+        rel_tol: 2.0e-06
+      capacity_factor:
+        value: 0.862647708
+        unit: '1'
+        rel_tol: 2.0e-06
+      member_stress:
+        value: 23.2804458
+        unit: MPa
+        rel_tol: 2.0e-06
+      wall_stress:
+        value: 102.104408
+        unit: MPa
+        rel_tol: 2.0e-06
+      design_stress:
+        value: 23.2804458
+        unit: MPa
+        rel_tol: 2.0e-06
+      capacity:
+        value: 20.9524012
+        unit: kN
+        rel_tol: 2.0e-06
+- id: A-2408-V2
+  title: Heat-treated alloy with entered constants
+  kind: hand_calculation
+  source: 'B_c = 271, D_c = 1.69 MPa entered: L/r = 40, φ_cc·(271 − 67.6).'
+  inputs:
+    temper: aged
+    compressive_yield:
+      value: 241.0
+      unit: MPa
+    effective_length:
+      value: 1600.0
+      unit: mm
+    radius_of_gyration:
+      value: 40.0
+      unit: mm
+    area:
+      value: 1200.0
+      unit: mm**2
+    column_intercept:
+      value: 271.0
+      unit: MPa
+    column_slope:
+      value: 1.69
+      unit: MPa
+    wall_width:
+      value: 80.0
+      unit: mm
+    wall_thickness:
+      value: 4.0
+      unit: mm
+    plate_intercept:
+      value: 310.0
+      unit: MPa
+    plate_slope:
+      value: 2.06
+      unit: MPa
+    force:
+      value: 120.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 0.747084317
+        unit: '1'
+        rel_tol: 2.0e-06
+      capacity_factor:
+        value: 0.843112293
+        unit: '1'
+        rel_tol: 2.0e-06
+      member_stress:
+        value: 171.48904
+        unit: MPa
+        rel_tol: 2.0e-06
+      wall_stress:
+        value: 207.468
+        unit: MPa
+        rel_tol: 2.0e-06
+      design_stress:
+        value: 171.48904
+        unit: MPa
+        rel_tol: 2.0e-06
+      capacity:
+        value: 205.786849
+        unit: kN
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.583127643
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-2408-V3
+  title: Heat-treated alloy, long column
+  kind: hand_calculation
+  source: L/r = 100 is past C_c = 65.7.
+  inputs:
+    temper: aged
+    compressive_yield:
+      value: 241.0
+      unit: MPa
+    effective_length:
+      value: 4000.0
+      unit: mm
+    radius_of_gyration:
+      value: 40.0
+      unit: mm
+    area:
+      value: 1200.0
+      unit: mm**2
+    column_intercept:
+      value: 271.0
+      unit: MPa
+    column_slope:
+      value: 1.69
+      unit: MPa
+    wall_width:
+      value: 80.0
+      unit: mm
+    wall_thickness:
+      value: 4.0
+      unit: mm
+    plate_intercept:
+      value: 310.0
+      unit: MPa
+    plate_slope:
+      value: 2.06
+      unit: MPa
+    force:
+      value: 40.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 1.86771079
+        unit: '1'
+        rel_tol: 2.0e-06
+      capacity_factor:
+        value: 0.841479511
+        unit: '1'
+        rel_tol: 2.0e-06
+      member_stress:
+        value: 58.1354892
+        unit: MPa
+        rel_tol: 2.0e-06
+      wall_stress:
+        value: 207.468
+        unit: MPa
+        rel_tol: 2.0e-06
+      design_stress:
+        value: 58.1354892
+        unit: MPa
+        rel_tol: 2.0e-06
+      capacity:
+        value: 69.762587
+        unit: kN
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.573373232
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: A-2408-B1
+  title: Very short column
+  kind: boundary
+  source: 'λ below S_1: φ_cc·F_cy.'
+  inputs:
+    temper: other
+    compressive_yield:
+      value: 110.0
+      unit: MPa
+    effective_length:
+      value: 60.0
+      unit: mm
+    radius_of_gyration:
+      value: 30.0
+      unit: mm
+    area:
+      value: 900.0
+      unit: mm**2
+    wall_width:
+      value: 60.0
+      unit: mm
+    wall_thickness:
+      value: 3.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 0.0252364025
+        unit: '1'
+        rel_tol: 2.0e-06
+      capacity_factor:
+        value: 0.95
+        unit: '1'
+        rel_tol: 2.0e-06
+      member_stress:
+        value: 104.5
+        unit: MPa
+        rel_tol: 2.0e-06
+      wall_stress:
+        value: 102.104408
+        unit: MPa
+        rel_tol: 2.0e-06
+      design_stress:
+        value: 102.104408
+        unit: MPa
+        rel_tol: 2.0e-06
+      capacity:
+        value: 91.8939669
+        unit: kN
+        rel_tol: 2.0e-06
+- id: A-2408-R1
+  title: Heat-treated alloy without constants
+  kind: reject
+  source: The table must be read.
+  inputs:
+    temper: aged
+    compressive_yield:
+      value: 241.0
+      unit: MPa
+    effective_length:
+      value: 1600.0
+      unit: mm
+    radius_of_gyration:
+      value: 40.0
+      unit: mm
+    area:
+      value: 1200.0
+      unit: mm**2
+  expect_error: missing_input
+- id: A-2408-R2
+  title: Very thin wall
+  kind: reject
+  source: Past the range.
+  inputs:
+    temper: other
+    compressive_yield: *id001
+    area: *id002
+    effective_length:
+      value: 1200.0
+      unit: mm
+    radius_of_gyration:
+      value: 13.0
+      unit: mm
+    wall_width:
+      value: 200.0
+      unit: mm
+    wall_thickness:
+      value: 1.6
+      unit: mm
+  expect_error: out_of_scope

@@ -1,0 +1,332 @@
+calculation: mechanical/A-6411
+cases:
+- id: A-6411-V1
+  title: Butt weld in tension
+  kind: hand_calculation
+  source: l_w = 200 − 24 = 176 mm; 176·8·80 = 112.64 kN; 90/112.64 = 0.799.
+  inputs:
+    weld: butt
+    size:
+      value: 8.0
+      unit: mm
+    length:
+      value: 200.0
+      unit: mm
+    weld_strength:
+      value: 80.0
+      unit: MPa
+    force:
+      value: 90.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 112.64
+        unit: kN
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.799005682
+        unit: '1'
+        rel_tol: 2.0e-06
+      stress:
+        value: 63.9204546
+        unit: MPa
+        rel_tol: 2.0e-06
+      effective_length:
+        value: 176.0
+        unit: mm
+        rel_tol: 2.0e-06
+      throat:
+        value: 8.0
+        unit: mm
+        rel_tol: 2.0e-06
+- id: A-6411-V2
+  title: Butt weld with shear and bending
+  kind: hand_calculation
+  source: σ_1 = 50 000/(10·270) + 20 = 38.52 MPa, τ = 11.11 MPa.
+  inputs:
+    weld: butt
+    size:
+      value: 10.0
+      unit: mm
+    length:
+      value: 300.0
+      unit: mm
+    weld_strength:
+      value: 80.0
+      unit: MPa
+    force:
+      value: 50.0
+      unit: kN
+    shear:
+      value: 30.0
+      unit: kN
+    bending_stress:
+      value: 20.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 216.0
+        unit: kN
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.518672797
+        unit: '1'
+        rel_tol: 2.0e-06
+      stress:
+        value: 41.4938237
+        unit: MPa
+        rel_tol: 2.0e-06
+      effective_length:
+        value: 270.0
+        unit: mm
+        rel_tol: 2.0e-06
+      throat:
+        value: 10.0
+        unit: mm
+        rel_tol: 2.0e-06
+- id: A-6411-V3
+  title: Two side fillet welds
+  kind: hand_calculation
+  source: 2·0.7·6·(150 − 18)·55 = 60.98 kN.
+  inputs:
+    weld: fillet
+    size:
+      value: 6.0
+      unit: mm
+    length:
+      value: 150.0
+      unit: mm
+    weld_strength:
+      value: 55.0
+      unit: MPa
+    force:
+      value: 45.0
+      unit: kN
+    runs:
+      value: 2.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 60.984
+        unit: kN
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.737898465
+        unit: '1'
+        rel_tol: 2.0e-06
+      stress:
+        value: 40.5844156
+        unit: MPa
+        rel_tol: 2.0e-06
+      effective_length:
+        value: 132.0
+        unit: mm
+        rel_tol: 2.0e-06
+      throat:
+        value: 4.2
+        unit: mm
+        rel_tol: 2.0e-06
+- id: A-6411-V4
+  title: End fillet welds, automatic, on tabs
+  kind: hand_calculation
+  source: 2·0.9·5·100·55·0.9 = 44.55 kN.
+  inputs:
+    weld: fillet
+    size:
+      value: 5.0
+      unit: mm
+    length:
+      value: 100.0
+      unit: mm
+    weld_strength:
+      value: 55.0
+      unit: MPa
+    force:
+      value: 30.0
+      unit: kN
+    shear:
+      value: 20.0
+      unit: kN
+    runs:
+      value: 2.0
+      unit: '1'
+    process: automatic_one_or_two_passes
+    run_off_tabs: 'yes'
+    direction: end
+    working_factor:
+      value: 0.9
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 44.55
+        unit: kN
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.809326886
+        unit: '1'
+        rel_tol: 2.0e-06
+      stress:
+        value: 40.0616808
+        unit: MPa
+        rel_tol: 2.0e-06
+      effective_length:
+        value: 100.0
+        unit: mm
+        rel_tol: 2.0e-06
+      throat:
+        value: 4.5
+        unit: mm
+        rel_tol: 2.0e-06
+- id: A-6411-V5
+  title: Long and short side welds
+  kind: hand_calculation
+  source: 50·4 = 200 mm; 300 − 12 = 288 mm.
+  inputs:
+    weld: fillet
+    size:
+      value: 4.0
+      unit: mm
+    length:
+      value: 300.0
+      unit: mm
+    weld_strength:
+      value: 55.0
+      unit: MPa
+    force:
+      value: 40.0
+      unit: kN
+  expect:
+    warnings:
+    - weld_too_long
+    results:
+      resistance:
+        value: 44.352
+        unit: kN
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.901875902
+        unit: '1'
+        rel_tol: 2.0e-06
+      stress:
+        value: 49.6031746
+        unit: MPa
+        rel_tol: 2.0e-06
+      effective_length:
+        value: 288.0
+        unit: mm
+        rel_tol: 2.0e-06
+      throat:
+        value: 2.8
+        unit: mm
+        rel_tol: 2.0e-06
+- id: A-6411-V6
+  title: Overloaded short weld
+  kind: hand_calculation
+  source: 50 − 18 = 32 mm.
+  inputs:
+    weld: fillet
+    size:
+      value: 6.0
+      unit: mm
+    length:
+      value: 50.0
+      unit: mm
+    weld_strength:
+      value: 55.0
+      unit: MPa
+    force:
+      value: 20.0
+      unit: kN
+  expect:
+    warnings:
+    - weld_too_short
+    - limit_exceeded
+    results:
+      resistance:
+        value: 7.392
+        unit: kN
+        rel_tol: 2.0e-06
+      utilization:
+        value: 2.70562771
+        unit: '1'
+        rel_tol: 2.0e-06
+      stress:
+        value: 148.809524
+        unit: MPa
+        rel_tol: 2.0e-06
+      effective_length:
+        value: 32.0
+        unit: mm
+        rel_tol: 2.0e-06
+      throat:
+        value: 4.2
+        unit: mm
+        rel_tol: 2.0e-06
+- id: A-6411-B1
+  title: Side weld of exactly 50 legs
+  kind: boundary
+  source: l_w = 265 − 15 = 250 = 50·5.
+  inputs:
+    weld: fillet
+    size:
+      value: 5.0
+      unit: mm
+    length:
+      value: 265.0
+      unit: mm
+    weld_strength:
+      value: 55.0
+      unit: MPa
+    force:
+      value: 40.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 48.125
+        unit: kN
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.831168831
+        unit: '1'
+        rel_tol: 2.0e-06
+      stress:
+        value: 45.7142857
+        unit: MPa
+        rel_tol: 2.0e-06
+      effective_length:
+        value: 250.0
+        unit: mm
+        rel_tol: 2.0e-06
+      throat:
+        value: 3.5
+        unit: mm
+        rel_tol: 2.0e-06
+- id: A-6411-R1
+  title: Weld as long as its lost ends
+  kind: reject
+  source: 30 − 3·10 = 0.
+  inputs:
+    weld: butt
+    size:
+      value: 10.0
+      unit: mm
+    length:
+      value: 30.0
+      unit: mm
+    weld_strength:
+      value: 80.0
+      unit: MPa
+    force:
+      value: 10.0
+      unit: kN
+  expect_error: out_of_scope

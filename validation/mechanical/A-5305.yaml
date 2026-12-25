@@ -1,0 +1,731 @@
+calculation: mechanical/A-5305
+cases:
+- id: A-5305-V1
+  title: Web with stiffeners
+  kind: hand_calculation
+  source: 'h/t = 100: σ_cr = 30·70 000/100² = 210 MPa; a/h = 1.5.'
+  inputs:
+    part: beam_web
+    height:
+      value: 600.0
+      unit: mm
+    thickness:
+      value: 6.0
+      unit: mm
+    design_strength:
+      value: 120.0
+      unit: MPa
+    bending_stress:
+      value: 80.0
+      unit: MPa
+    shear_stress:
+      value: 20.0
+      unit: MPa
+    shear_strength:
+      value: 75.0
+      unit: MPa
+    stiffener_spacing:
+      value: 900.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      plate_slenderness:
+        value: 4.14039336
+        unit: '1'
+        rel_tol: 2.0e-06
+      slenderness_limit:
+        value: 2.59957554
+        unit: '1'
+        rel_tol: 2.0e-06
+      critical_stress:
+        value: 210.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      critical_shear:
+        value: 60.2836111
+        unit: MPa
+        rel_tol: 2.0e-06
+      plasticity_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.505166128
+        unit: '1'
+        rel_tol: 2.0e-06
+      check_needed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      stiffener_width:
+        value: 60.0
+        unit: mm
+        rel_tol: 2.0e-06
+      stiffener_thickness:
+        value: 5.0
+        unit: mm
+        rel_tol: 2.0e-06
+      stiffener_inertia:
+        value: 388800.0
+        unit: mm**4
+        rel_tol: 2.0e-06
+- id: A-5305-V2
+  title: Web near the design strength
+  kind: hand_calculation
+  source: σ_i = √(4/9·105² + 3·35²) = 92.6 MPa, 0.77·R.
+  inputs:
+    part: beam_web
+    height:
+      value: 400.0
+      unit: mm
+    thickness:
+      value: 5.0
+      unit: mm
+    design_strength:
+      value: 120.0
+      unit: MPa
+    bending_stress:
+      value: 105.0
+      unit: MPa
+    shear_stress:
+      value: 35.0
+      unit: MPa
+    shear_strength:
+      value: 75.0
+      unit: MPa
+    stiffener_spacing:
+      value: 400.0
+      unit: mm
+    working_factor:
+      value: 0.9
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      plate_slenderness:
+        value: 3.31231469
+        unit: '1'
+        rel_tol: 2.0e-06
+      slenderness_limit:
+        value: 2.59957554
+        unit: '1'
+        rel_tol: 2.0e-06
+      critical_stress:
+        value: 328.125
+        unit: MPa
+        rel_tol: 2.0e-06
+      critical_shear:
+        value: 123.921875
+        unit: MPa
+        rel_tol: 2.0e-06
+      plasticity_factor:
+        value: 0.969764617
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.489023472
+        unit: '1'
+        rel_tol: 2.0e-06
+      check_needed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      stiffener_width:
+        value: 53.3333333
+        unit: mm
+        rel_tol: 2.0e-06
+      stiffener_thickness:
+        value: 4.44444444
+        unit: mm
+        rel_tol: 2.0e-06
+      stiffener_inertia:
+        value: 150000.0
+        unit: mm**4
+        rel_tol: 2.0e-06
+- id: A-5305-V3
+  title: Thick web without stiffeners
+  kind: hand_calculation
+  source: 'h/t = 50: below the limit, so no check is needed.'
+  inputs:
+    part: beam_web
+    height:
+      value: 300.0
+      unit: mm
+    thickness:
+      value: 6.0
+      unit: mm
+    design_strength:
+      value: 120.0
+      unit: MPa
+    bending_stress:
+      value: 100.0
+      unit: MPa
+    shear_stress:
+      value: 20.0
+      unit: MPa
+    shear_strength:
+      value: 75.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      plate_slenderness:
+        value: 2.07019668
+        unit: '1'
+        rel_tol: 2.0e-06
+      slenderness_limit:
+        value: 2.59957554
+        unit: '1'
+        rel_tol: 2.0e-06
+      critical_stress:
+        value: 840.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      critical_shear:
+        value: 180.25
+        unit: MPa
+        rel_tol: 2.0e-06
+      plasticity_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.162738417
+        unit: '1'
+        rel_tol: 2.0e-06
+      check_needed:
+        value: 0.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      stiffener_width:
+        value: 50.0
+        unit: mm
+        rel_tol: 2.0e-06
+      stiffener_thickness:
+        value: 4.16666667
+        unit: mm
+        rel_tol: 2.0e-06
+      stiffener_inertia:
+        value: 194400.0
+        unit: mm**4
+        rel_tol: 2.0e-06
+- id: A-5305-V4
+  title: Thin web without stiffeners
+  kind: hand_calculation
+  source: 'h/t = 100: relative slenderness 4.14.'
+  inputs:
+    part: beam_web
+    height:
+      value: 600.0
+      unit: mm
+    thickness:
+      value: 6.0
+      unit: mm
+    design_strength:
+      value: 120.0
+      unit: MPa
+    bending_stress:
+      value: 60.0
+      unit: MPa
+    shear_stress:
+      value: 20.0
+      unit: MPa
+    shear_strength:
+      value: 75.0
+      unit: MPa
+  expect:
+    warnings:
+    - stiffeners_needed
+    results:
+      plate_slenderness:
+        value: 4.14039336
+        unit: '1'
+        rel_tol: 2.0e-06
+      slenderness_limit:
+        value: 2.59957554
+        unit: '1'
+        rel_tol: 2.0e-06
+      critical_stress:
+        value: 210.0
+        unit: MPa
+        rel_tol: 2.0e-06
+      critical_shear:
+        value: 45.0625
+        unit: MPa
+        rel_tol: 2.0e-06
+      plasticity_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.527840849
+        unit: '1'
+        rel_tol: 2.0e-06
+      check_needed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      stiffener_width:
+        value: 60.0
+        unit: mm
+        rel_tol: 2.0e-06
+      stiffener_thickness:
+        value: 5.0
+        unit: mm
+        rel_tol: 2.0e-06
+      stiffener_inertia:
+        value: 388800.0
+        unit: mm**4
+        rel_tol: 2.0e-06
+- id: A-5305-V5
+  title: Bolted beam, stiffeners too far apart
+  kind: hand_calculation
+  source: a/h = 2.5.
+  inputs:
+    part: beam_web
+    height:
+      value: 500.0
+      unit: mm
+    thickness:
+      value: 6.0
+      unit: mm
+    design_strength:
+      value: 120.0
+      unit: MPa
+    bending_stress:
+      value: 110.0
+      unit: MPa
+    shear_stress:
+      value: 30.0
+      unit: MPa
+    shear_strength:
+      value: 75.0
+      unit: MPa
+    stiffener_spacing:
+      value: 1250.0
+      unit: mm
+    web_joint: bolted
+  expect:
+    warnings:
+    - stiffeners_too_far
+    results:
+      plate_slenderness:
+        value: 3.4503278
+        unit: '1'
+        rel_tol: 2.0e-06
+      slenderness_limit:
+        value: 3.75746612
+        unit: '1'
+        rel_tol: 2.0e-06
+      critical_stress:
+        value: 302.4
+        unit: MPa
+        rel_tol: 2.0e-06
+      critical_shear:
+        value: 72.780624
+        unit: MPa
+        rel_tol: 2.0e-06
+      plasticity_factor:
+        value: 0.98588701
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.557620317
+        unit: '1'
+        rel_tol: 2.0e-06
+      check_needed:
+        value: 0.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      stiffener_width:
+        value: 56.6666667
+        unit: mm
+        rel_tol: 2.0e-06
+      stiffener_thickness:
+        value: 4.72222222
+        unit: mm
+        rel_tol: 2.0e-06
+      stiffener_inertia:
+        value: 324000.0
+        unit: mm**4
+        rel_tol: 2.0e-06
+- id: A-5305-B1
+  title: σ_i exactly 0.7·R
+  kind: boundary
+  source: '2/3·126 = 84 = 0.7·120: no reduction.'
+  inputs:
+    part: beam_web
+    height:
+      value: 500.0
+      unit: mm
+    thickness:
+      value: 6.0
+      unit: mm
+    design_strength:
+      value: 120.0
+      unit: MPa
+    bending_stress:
+      value: 126.0
+      unit: MPa
+    shear_stress:
+      value: 0.0
+      unit: MPa
+    shear_strength:
+      value: 75.0
+      unit: MPa
+    stiffener_spacing:
+      value: 500.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      plate_slenderness:
+        value: 3.4503278
+        unit: '1'
+        rel_tol: 2.0e-06
+      slenderness_limit:
+        value: 2.59957554
+        unit: '1'
+        rel_tol: 2.0e-06
+      critical_stress:
+        value: 302.4
+        unit: MPa
+        rel_tol: 2.0e-06
+      critical_shear:
+        value: 114.2064
+        unit: MPa
+        rel_tol: 2.0e-06
+      plasticity_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.416666667
+        unit: '1'
+        rel_tol: 2.0e-06
+      check_needed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      stiffener_width:
+        value: 56.6666667
+        unit: mm
+        rel_tol: 2.0e-06
+      stiffener_thickness:
+        value: 4.72222222
+        unit: mm
+        rel_tol: 2.0e-06
+      stiffener_inertia:
+        value: 324000.0
+        unit: mm**4
+        rel_tol: 2.0e-06
+- id: A-5305-V6
+  title: Web of an I-shaped column
+  kind: hand_calculation
+  source: 'λ_r = 3: half way between 52/√(583.3 + 507) = 1.575 and 3.1.'
+  inputs:
+    part: column_web
+    height:
+      value: 200.0
+      unit: mm
+    thickness:
+      value: 5.0
+      unit: mm
+    design_strength:
+      value: 120.0
+      unit: MPa
+    member_slenderness:
+      value: 3.0
+      unit: '1'
+    column_shape: i_section
+  expect:
+    no_warnings: true
+    results:
+      plate_slenderness:
+        value: 1.65615734
+        unit: '1'
+        rel_tol: 2.0e-06
+      slenderness_limit:
+        value: 2.3373969
+        unit: '1'
+        rel_tol: 2.0e-06
+      spare_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.708547761
+        unit: '1'
+        rel_tol: 2.0e-06
+      least_thickness:
+        value: 3.5427388
+        unit: mm
+        rel_tol: 2.0e-06
+- id: A-5305-V7
+  title: Flange of a channel with low stress
+  kind: hand_calculation
+  source: k_σ = √(120·0.6/50) = 1.2.
+  inputs:
+    part: flange
+    height:
+      value: 60.0
+      unit: mm
+    thickness:
+      value: 5.0
+      unit: mm
+    design_strength:
+      value: 120.0
+      unit: MPa
+    member_slenderness:
+      value: 2.0
+      unit: '1'
+    flange_shape: channel_flange
+    member_stress:
+      value: 50.0
+      unit: MPa
+    buckling_factor:
+      value: 0.6
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      plate_slenderness:
+        value: 0.496847203
+        unit: '1'
+        rel_tol: 2.0e-06
+      slenderness_limit:
+        value: 0.648840701
+        unit: '1'
+        rel_tol: 2.0e-06
+      spare_factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.765746049
+        unit: '1'
+        rel_tol: 2.0e-06
+      least_thickness:
+        value: 3.82873024
+        unit: mm
+        rel_tol: 2.0e-06
+- id: A-5305-V8
+  title: Leg of an angle, too thin
+  kind: hand_calculation
+  source: b/t = 25.
+  inputs:
+    part: flange
+    height:
+      value: 75.0
+      unit: mm
+    thickness:
+      value: 3.0
+      unit: mm
+    design_strength:
+      value: 120.0
+      unit: MPa
+    member_slenderness:
+      value: 2.5
+      unit: '1'
+    flange_shape: equal_angle_leg
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      plate_slenderness:
+        value: 1.03509834
+        unit: '1'
+        rel_tol: 2.0e-06
+      slenderness_limit:
+        value: 0.527489343
+        unit: '1'
+        rel_tol: 2.0e-06
+      spare_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 1.96231138
+        unit: '1'
+        rel_tol: 2.0e-06
+      least_thickness:
+        value: 5.88693413
+        unit: mm
+        rel_tol: 2.0e-06
+- id: A-5305-V9
+  title: Box column, highest increase
+  kind: hand_calculation
+  source: k_σ is held at 1.5.
+  inputs:
+    part: column_web
+    height:
+      value: 150.0
+      unit: mm
+    thickness:
+      value: 4.0
+      unit: mm
+    design_strength:
+      value: 100.0
+      unit: MPa
+    member_slenderness:
+      value: 1.5
+      unit: '1'
+    column_shape: channel_or_box
+    member_stress:
+      value: 20.0
+      unit: MPa
+    buckling_factor:
+      value: 0.7
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      plate_slenderness:
+        value: 1.41736677
+        unit: '1'
+        rel_tol: 2.0e-06
+      slenderness_limit:
+        value: 2.05545053
+        unit: '1'
+        rel_tol: 2.0e-06
+      spare_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.689565013
+        unit: '1'
+        rel_tol: 2.0e-06
+      least_thickness:
+        value: 2.75826005
+        unit: mm
+        rel_tol: 2.0e-06
+- id: A-5305-B2
+  title: Flange at λ_r = 5
+  kind: boundary
+  source: The table value 0.8.
+  inputs:
+    part: flange
+    height:
+      value: 60.0
+      unit: mm
+    thickness:
+      value: 3.0
+      unit: mm
+    design_strength:
+      value: 112.0
+      unit: MPa
+    member_slenderness:
+      value: 5.0
+      unit: '1'
+    flange_shape: i_or_tee_flange
+  expect:
+    no_warnings: true
+    results:
+      plate_slenderness:
+        value: 0.8
+        unit: '1'
+        rel_tol: 2.0e-06
+      slenderness_limit:
+        value: 0.8
+        unit: '1'
+        rel_tol: 2.0e-06
+      spare_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      least_thickness:
+        value: 3.0
+        unit: mm
+        rel_tol: 2.0e-06
+- id: A-5305-B3
+  title: Square box at λ_r = 1
+  kind: boundary
+  source: 37/√(E/R + 507).
+  inputs:
+    part: column_web
+    height:
+      value: 100.0
+      unit: mm
+    thickness:
+      value: 4.0
+      unit: mm
+    design_strength:
+      value: 120.0
+      unit: MPa
+    member_slenderness:
+      value: 1.0
+      unit: '1'
+    column_shape: square_box
+  expect:
+    no_warnings: true
+    results:
+      plate_slenderness:
+        value: 1.03509834
+        unit: '1'
+        rel_tol: 2.0e-06
+      slenderness_limit:
+        value: 1.12052636
+        unit: '1'
+        rel_tol: 2.0e-06
+      spare_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.923760807
+        unit: '1'
+        rel_tol: 2.0e-06
+      least_thickness:
+        value: 3.69504323
+        unit: mm
+        rel_tol: 2.0e-06
+- id: A-5305-R1
+  title: Stress above the design strength
+  kind: reject
+  source: σ_i = √(4/9·110² + 3·70²) = 141.7 MPa.
+  inputs:
+    part: beam_web
+    height:
+      value: 600.0
+      unit: mm
+    thickness:
+      value: 6.0
+      unit: mm
+    design_strength:
+      value: 120.0
+      unit: MPa
+    bending_stress:
+      value: 110.0
+      unit: MPa
+    shear_stress:
+      value: 70.0
+      unit: MPa
+    shear_strength:
+      value: 75.0
+      unit: MPa
+  expect_error: out_of_scope
+- id: A-5305-R2
+  title: Column web without its shape
+  kind: reject
+  source: The table needs it.
+  inputs:
+    part: column_web
+    height:
+      value: 200.0
+      unit: mm
+    thickness:
+      value: 5.0
+      unit: mm
+    design_strength:
+      value: 120.0
+      unit: MPa
+    member_slenderness:
+      value: 2.0
+      unit: '1'
+  expect_error: missing_input

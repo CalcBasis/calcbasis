@@ -1,0 +1,131 @@
+calculation: mechanical/H-4109
+cases:
+- id: H-4109-V1
+  title: Blind hole 10 × 50 mm in oxidised steel
+  kind: hand_calculation
+  source: Opening over wall 25/525 = 1/21, so ε_e = 1/(1 + (1/0.6 − 1)/21).
+  inputs:
+    shape: cylinder
+    wall_emissivity: 0.6
+    diameter: 10 mm
+    depth: 50 mm
+    wall_temperature: 800 degC
+  expect:
+    no_warnings: true
+    results:
+      effective_emissivity:
+        value: 0.969230769
+        unit: '1'
+        rel_tol: 1.0e-06
+      area_ratio:
+        value: 0.0476190476
+        unit: '1'
+        rel_tol: 1.0e-06
+      inner_area:
+        value: 16.4933614
+        unit: cm**2
+        rel_tol: 1.0e-06
+      power:
+        value: 5.72493461
+        unit: W
+        rel_tol: 1.0e-06
+      black_temperature:
+        value: 791.648003
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-4109-V2
+  title: Hollow sphere with a small opening
+  kind: cross_check
+  source: 'Sum over all reflections: in a sphere every point gets the same share, and the wall is the part (1 + √(1 − d²/D²))/2
+    of it.'
+  inputs:
+    shape: sphere
+    wall_emissivity: 0.3
+    diameter: 200 mm
+    opening_diameter: 40 mm
+  expect:
+    no_warnings: true
+    results:
+      effective_emissivity:
+        value: 0.976971365
+        unit: '1'
+        rel_tol: 1.0e-06
+      inner_area:
+        value: 1243.94245
+        unit: cm**2
+        rel_tol: 1.0e-06
+- id: H-4109-V3
+  title: Cone of 60 mm depth
+  kind: hand_calculation
+  source: A_w = π·20·√(60² + 20²), A_o = π·20².
+  inputs:
+    shape: cone
+    wall_emissivity: 0.8
+    diameter: 40 mm
+    depth: 60 mm
+  expect:
+    no_warnings: true
+    results:
+      area_ratio:
+        value: 0.316227766
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_emissivity:
+        value: 0.926735153
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-4109-B1
+  title: Black wall
+  kind: boundary
+  source: A black wall stays black.
+  inputs:
+    shape: areas
+    wall_emissivity: 1
+    wall_area: 500 mm**2
+    opening_area: 100 mm**2
+    wall_temperature: 500 degC
+  expect:
+    results:
+      effective_emissivity:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      black_temperature:
+        value: 500.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-4109-B2
+  title: Flat plate
+  kind: boundary
+  source: Without depth the opening has the emissivity of the wall.
+  inputs:
+    shape: areas
+    wall_emissivity: 0.4
+    wall_area: 100 mm**2
+    opening_area: 100 mm**2
+  expect:
+    results:
+      effective_emissivity:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-4109-R1
+  title: Opening wider than the hole
+  kind: reject
+  source: It does not fit.
+  inputs:
+    shape: cylinder
+    wall_emissivity: 0.6
+    diameter: 10 mm
+    depth: 50 mm
+    opening_diameter: 12 mm
+  expect_error: out_of_scope
+- id: H-4109-R2
+  title: Hole without depth
+  kind: reject
+  source: The depth is needed.
+  inputs:
+    shape: cylinder
+    wall_emissivity: 0.6
+    diameter: 10 mm
+  expect_error: missing_input

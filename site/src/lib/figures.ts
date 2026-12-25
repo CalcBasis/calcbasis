@@ -31,12 +31,16 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'unequal-pumps' | 'tunnel-jet-fans' | 'surge-map' | 'heating-loop' | 'coupling-loss' | 'triplex-flow'
   | 'suction-acceleration' | 'static-regain' | 'converter-motor'
   | 'curve-hump' | 'volute-sections' | 'wear-ring' | 'crank-torque' | 'rod-reversal'
+  | 'impeller-thrust' | 'canopy-hood' | 'stack-draft' | 'outgassing-decay'
+  | 'balance-drum' | 'decoupler-loop' | 'building-zones' | 'priming-line' | 'machine-base'
+  | 'jet-pump' | 'plant-room' | 'duct-bend-thrust' | 'choke-filter' | 'hand-pump'
   | 'rotary-dryer' | 'rotary-flights' | 'drum-pair' | 'calandria' | 'sorption-curve' | 'cost-curves'
   | 'mixer-settler' | 'rotating-disc-column' | 'film-tubes' | 'submerged-burner' | 'desiccant-wheel' | 'solubility-cross' | 'log-line' | 'nucleus-barrier' | 'pool-surface' | 'board-shrink' | 'moisture-decay'
   | 'vapor-recompressor' | 'flash-stages' | 'through-bed' | 'tunnel-dryer' | 'fluid-bed-dryer' | 'flash-dryer' | 'gas-loop' | 'stage-steps' | 'solar-dryer'
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
+  | 'layered-stack' | 'heated-conductor' | 'moving-source' | 'ice-cover' | 'ground-frost' | 'freezing-index' | 'phase-change-store' | 'phase-change-plate' | 'water-properties' | 'annulus-factors' | 'small-surface' | 'tube-row-radiation' | 'cavity-hole' | 'gas-space' | 'tilted-sun'
   | 'heat-flow-meter' | 'tapered-fin' | 'plate-flow' | 'cross-flow-cylinder' | 'tube-entry' | 'duct-section' | 'rough-tube-wall' | 'duct-run' | 'insulated-air-duct' | 'inclined-plate' | 'cabinet-cooling' | 'air-properties'
   | 'lumped-body' | 'sensor-lag' | 'plate-cooling' | 'round-cooling' | 'short-bodies' | 'thick-body' | 'contact-pair' | 'ground-wave' | 'freezing-layer' | 'round-freezing' | 'freezing-food' | 'heat-store' | 'radiation-spectrum' | 'radiation-shields' | 'radiant-enclosure' | 'reradiating-walls' | 'surface-exchange' | 'view-factor-rectangles' | 'view-factor-discs' | 'crossed-strings' | 'night-sky'
   | 'double-barrel'
@@ -600,6 +604,46 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'fillet-section', title: 'Section of a fillet weld',
     labels: { leg: 'S_w', throat: 'S_we' },
     caption: 'The base metal fails along the leg, the weld metal across its throat.',
+  },
+  'mechanical/A-1008': {
+    figure: 'column-buckling', title: 'Length of a member',
+    labels: { Le: 'l_ef' },
+    caption: 'The slenderness is the effective length over the radius of gyration.',
+  },
+  'mechanical/A-2408': {
+    figure: 'column-buckling', title: 'Column that bows out',
+    labels: { Le: 'L_e', N: 'N_c' },
+    caption: 'Take the direction with the larger length over radius of gyration.',
+  },
+  'mechanical/A-2409': {
+    figure: 'alu-shell', title: 'Tube pressed along its axis',
+    labels: { t: 't' },
+    caption: 'A thin wall folds into small dents before the metal yields.',
+  },
+  'mechanical/A-2505': {
+    figure: 'alu-built-up', title: 'Built-up columns',
+    labels: { N: 'N', h0: 'b', a: 'l_b' },
+    caption: 'On the left a laced column, on the right one with battens.',
+  },
+  'mechanical/A-3303': {
+    figure: 'beam-ltb', title: 'Compression flange held at points',
+    labels: { Lb: 'l_ef' },
+    caption: 'Seen from above. Between two supports the flange can bow sideways.',
+  },
+  'mechanical/A-5305': {
+    figure: 'alu-girder', title: 'Web with stiffeners',
+    labels: { a: 'a', hw: 'h', tw: 't' },
+    caption: 'The stiffeners split the thin web into shorter panels. Each panel is checked on its own.',
+  },
+  'mechanical/A-8306': {
+    figure: 'alu-contact', title: 'Aluminium kept apart from another metal',
+    labels: {},
+    caption: 'With full insulation no current flows, and the area ratio no longer matters.',
+  },
+  'mechanical/A-9409': {
+    figure: 'alu-mullion', title: 'Mullion between two floors',
+    labels: { l: 'L', q: 'w' },
+    caption: 'The wind bends the mullion. The glass and its seals can only follow a small movement.',
   },
   'mechanical/A-6203': {
     figure: 'alu-hollow-rivet', title: 'Rivet with a hollow end',
@@ -6991,6 +7035,96 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { k: 'k', nu: 'ν', rho: 'ρ', t: 't' },
     caption: 'Take the values at the mean of surface and air temperature.',
   },
+  'mechanical/H-1008': {
+    figure: 'layered-stack', title: 'Across, along and at an angle',
+    labels: { kn: 'k_n', kp: 'k_p', th: 'θ', di: 'd_i' },
+    caption: 'A thin layer of glue across the way of the heat counts more than thick metal beside it.',
+  },
+  'mechanical/H-1104': {
+    figure: 'heated-conductor', title: 'Insulated wire and flat bar',
+    labels: { D: 'D', s: 's', tx: 't_x', k: 'k', ta: 't_a', h: 'h', b: 'b', a: 'a', q: 'q_L' },
+    caption: 'The conductor gets hotter until it gives off as much heat as the current produces.',
+  },
+  'mechanical/H-2105': {
+    figure: 'moving-source', title: 'Heat trails behind the source',
+    labels: { Q: 'Q', v: 'v', r: 'r', tp: 't_p', xp: 'x_p', ti: 't_i' },
+    caption: 'The faster the source, the longer and narrower the hot zone.',
+  },
+  'mechanical/H-2203': {
+    figure: 'ice-cover', title: 'Ice under snow',
+    labels: { ds: 'd_s', x: 'x', ks: 'k_s', k: 'k', h: 'h' },
+    caption: 'Snow conducts far worse than ice, so a thin cover counts more than much ice.',
+  },
+  'mechanical/H-2204': {
+    figure: 'ground-frost', title: 'The front in uniform ground',
+    labels: { X: 'X', k: 'k', Is: 'I_s', dt0: 'Δ t_0' },
+    caption: 'The water in the soil gives off its heat of freezing at the front. This heat has to leave through the frozen part.',
+  },
+  'mechanical/H-2205': {
+    figure: 'ground-frost', title: 'Pavement, insulation and soil',
+    labels: { lay: 'X', X: 'X', xn: 'x_n', Is: 'I_s', dt0: 'Δ t_0', ld: 'd_i' },
+    caption: 'Each layer uses up part of the frost of the winter. What is left decides how far the front goes in the next one.',
+  },
+  'mechanical/H-2206': {
+    figure: 'freezing-index', title: 'Cold and warm season',
+    labels: { If: 'I_f', It: 'I_t', tm: 't_m', A: 'A', tf: 'τ_f' },
+    caption: 'Both indices are areas under the wave of the temperature. Their difference is the yearly mean times 365 days.',
+  },
+  'mechanical/H-2301': {
+    figure: 'phase-change-store', title: 'Heat taken up at one temperature',
+    labels: { t1: 't_1', tm: 't_m', t2: 't_2', Qs: 'Q_s', Qr: 'Q_r', Ql: 'Q_l' },
+    caption: 'The closer the two temperatures lie to the melting point, the larger the share of latent heat.',
+  },
+  'mechanical/H-2303': {
+    figure: 'phase-change-plate', title: 'Melt between the fins',
+    labels: { q: 'q', tp: 't_p', tm: 't_m', s: 's', k: 'k', kf: 'k_f' },
+    caption: 'The plate stays near the melting temperature as long as there is solid left.',
+  },
+  'mechanical/H-3401': {
+    figure: 'water-properties', title: 'Water over the temperature',
+    labels: { mu: 'μ', k: 'k', rho: 'ρ', t: 't' },
+    caption: 'From 0 to 100 °C the viscosity falls to a sixth. Pressure matters little for the liquid.',
+  },
+  'mechanical/H-4103': {
+    figure: 'annulus-factors', title: 'Cylinder in a shell',
+    labels: { F12: 'F_12', F13: 'F_13', F22: 'F_22', L: 'L', D1: 'D_1', D2: 'D_2' },
+    caption: 'The shorter the gap beside its width, the more radiation leaves through the ends.',
+  },
+  'mechanical/H-4105': {
+    figure: 'small-surface', title: 'What a small surface sees',
+    labels: { a: 'a', b: 'b', D: 'D', c: 'c', th: 'θ', F: 'F_d2', E: 'E' },
+    caption: 'The factor is the share of the view that the target fills, weighted with the angle to the normal.',
+  },
+  'mechanical/H-4106': {
+    figure: 'tube-row-radiation', title: 'Tubes before a wall',
+    labels: { back: 'F_e', t1: 't_1', q1: 'q_1', D: 'D', s: 's', t2: 't_2', F1: 'F_1', Fe: 'F_e' },
+    caption: 'What passes between the tubes is sent back by the insulated wall and gets a second chance.',
+  },
+  'mechanical/H-4109': {
+    figure: 'cavity-hole', title: 'Hole and hollow sphere',
+    labels: { L: 'L', D: 'D', e: 'ε', ee: 'ε_e', d: 'd', t: 't' },
+    caption: 'The smaller the opening beside the wall, the blacker it looks.',
+  },
+  'mechanical/H-4201': {
+    figure: 'gas-space', title: 'Gas in a chamber',
+    labels: { L: 'L', V: 'V', A: 'A' },
+    caption: 'Four times the volume over the surface, less a tenth, stands for all the different ways to the wall.',
+  },
+  'mechanical/H-4202': {
+    figure: 'gas-space', title: 'Two gases that radiate',
+    labels: { L: 'L', tg: 't_g', tw: 't_w', eg: 'ε_g', pw: 'p_w', pc: 'p_c' },
+    caption: 'More gas along the way makes the body of gas blacker, but never quite black.',
+  },
+  'mechanical/H-4203': {
+    figure: 'gas-space', title: 'From the gas into the wall',
+    labels: { L: 'L', tg: 't_g', tw: 't_w', eg: 'ε_g', ew: 'ε_w', q: 'q', hc: 'h_c' },
+    caption: 'The wall takes up part of the radiation and reflects the rest into the gas.',
+  },
+  'mechanical/H-4302': {
+    figure: 'tilted-sun', title: 'Three kinds of light',
+    labels: { Gn: 'G_n', Gd: 'G_d', G3: 'G_3', be: 'β', th: 'θ', G: 'G' },
+    caption: 'A wall sees half the sky and the ground in front of it.',
+  },
   'mechanical/H-7001': {
     figure: 'layered-wall', title: 'Resistances in a row',
     labels: { h1: 'R_i', h2: 'R_e', R: 'R' },
@@ -8721,6 +8855,16 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { s: 's', L: 'L', Dp: 'Δ p', QL: 'Q_L', D: 'D' },
     caption: 'The gap is s on the radius. What leaks through it has to be pumped again.',
   },
+  'mechanical/Q-3101': {
+    figure: 'impeller-thrust', title: 'Pressure on the shrouds of an impeller',
+    labels: { D2: 'D_2', Dw: 'D_w', Db: 'D_b', Fa: 'F_a', dp: 'Δ p_2' },
+    caption: 'Outside the front ring the pressures balance. Inside it only the back is loaded.',
+  },
+  'mechanical/Q-3103': {
+    figure: 'balance-drum', title: 'Drum behind the last impeller',
+    labels: { Fa: 'F_a', Fb: 'F_b', Dh: 'D_h', Db: 'D_b', L: 'L', s: 's', dp: 'Δ p_b', QL: 'Q_L' },
+    caption: 'The ring between hub and drum counts for the force. The liquid that passes the gap goes back to the suction.',
+  },
   'mechanical/Q-4003': {
     figure: 'triplex-flow', title: 'Flow over one turn',
     labels: { qx: 'q_max', qm: 'Q' },
@@ -8736,6 +8880,21 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { ha: 'h_a' },
     caption: 'Each time a plunger starts to draw, the whole suction column must be sped up. The largest value adds to the friction.',
   },
+  'mechanical/Q-4201': {
+    figure: 'jet-pump', title: 'Liquid jet pump',
+    labels: { p1: 'p_1', Q1: 'Q_1', p2: 'p_2', Q2: 'Q_2', dn: 'd_n', dt: 'd_t', pD: 'p_D' },
+    caption: 'The jet drags the suction liquid along, and both mix in the throat. The area ratio is that of the nozzle to the throat.',
+  },
+  'mechanical/Q-4206': {
+    figure: 'priming-line', title: 'Air in the suction pipe',
+    labels: { Hs: 'H_s', D: 'D', V0: 'V_0', S: 'S', pa: 'p_a' },
+    caption: 'The air has to leave before the water can reach the pump.',
+  },
+  'mechanical/Q-4208': {
+    figure: 'hand-pump', title: 'Lever, rods and cylinder',
+    labels: { Fh: 'F_h', Fr: 'F_r', H: 'H', d: 'd', s: 's' },
+    caption: 'The lever ratio compares the two arms on both sides of the pivot.',
+  },
   'mechanical/Q-5001': {
     figure: 'wet-well', title: 'Volume between start and stop',
     labels: { Qi: 'Q_i', Qp: 'Q_p', V: 'V_a', dh: 'h_a', A: 'A' },
@@ -8750,6 +8909,16 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'heating-loop', title: 'Closed loop with expansion vessel',
     labels: { h: 'h', pt: 'p_t', p0: 'p_0', Q: 'Q', dp: 'Δ p_f' },
     caption: 'The pump works against friction only. The height of the building sets the pressure of the gas in the vessel.',
+  },
+  'mechanical/Q-5202': {
+    figure: 'decoupler-loop', title: 'Two loops with a common pipe',
+    labels: { Q1: 'Q_1', Q2: 'Q_2', Qb: 'Q_b', ts: 't_s', t1: 't_1', t2: 't_2', tr: 't_r' },
+    caption: 'With more primary than secondary flow the surplus goes down the common pipe. With less, return water comes up and warms the supply.',
+  },
+  'mechanical/Q-5204': {
+    figure: 'building-zones', title: 'Zones of a tall building',
+    labels: { zn: 'z_n', hz: 'h_z', pmin: 'p_min', pst: 'p_st' },
+    caption: 'The highest tap of a zone needs the least pressure, and the lowest one must stand the largest.',
   },
   'mechanical/Q-5205': {
     figure: 'grade-line', title: 'Grade line over the ground',
@@ -8775,6 +8944,21 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'static-regain', title: 'Duct behind a branch',
     labels: { v1: 'v_1', v2: 'v_2', Q: 'Q', L: 'L', D: 'D' },
     caption: 'Behind the branch the air is slower. The pressure won back pays for the way to the next outlet.',
+  },
+  'mechanical/Q-6109': {
+    figure: 'canopy-hood', title: 'Canopy above a tank',
+    labels: { x: 'x', P: 'P', uc: 'u_c', Q: 'Q', D: 'D' },
+    caption: 'The air has to reach the velocity all around the gap between tank and hood.',
+  },
+  'mechanical/Q-6111': {
+    figure: 'stack-draft', title: 'Draft of a stack',
+    labels: { H: 'H', De: 'D_e', ue: 'u_e', tg: 't_g', ta: 't_a', dpn: 'Δ p_n' },
+    caption: 'Count the height from the inlet of the gas to the exit.',
+  },
+  'mechanical/Q-6112': {
+    figure: 'duct-bend-thrust', title: 'Forces at a bend and a flexible connector',
+    labels: { p: 'p', Q: 'Q', A: 'A', Fp: 'F_p', Fb: 'F_b', th: 'θ' },
+    caption: 'The supports must take the force on the bend, and the mounts of the fan the force at the connector.',
   },
   'mechanical/Q-6206': {
     figure: 'tunnel-jet-fans', title: 'Jet fans in a tunnel',
@@ -8806,10 +8990,20 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { Fc: 'F_c', Ft: 'F_t' },
     caption: 'The load must change its direction for long enough to let oil in on both sides of the pin.',
   },
+  'mechanical/Q-8012': {
+    figure: 'choke-filter', title: 'Two bottles with a choke tube',
+    labels: { V1: 'V_1', V2: 'V_2', Lc: 'L_c', dc: 'd_c', L: 'L', a: 'a' },
+    caption: 'The gas in the thin tube is the mass and that in the bottles the spring of a filter against pulsation.',
+  },
   'mechanical/Q-8101': {
     figure: 'lobe-blower', title: 'Gas carried between lobes and casing',
     labels: { Q1: 'Q_1', t1: 't_1', p1: 'p_1', p2: 'p_2', t2: 't_2', N: 'N', Vg: 'V_g' },
     caption: 'Nothing is compressed on the way. The gas on the discharge side flows back into each pocket and compresses it at once.',
+  },
+  'mechanical/Q-8305': {
+    figure: 'outgassing-decay', title: 'Outgassing over the time',
+    labels: { qs: 'q_s', t: 't' },
+    caption: 'Metal gives off less and less gas. Seals fall more slowly and decide the end pressure.',
   },
   'mechanical/Q-9106': {
     figure: 'converter-motor', title: 'Torque of motor and fan',
@@ -8820,6 +9014,16 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'coupling-loss', title: 'Heat in the coupling',
     labels: { PN: 'P_N', P1: 'P_1', P2: 'P_2', n1: 'n_1', nw: 'n_w' },
     caption: 'Input follows the square, output the cube of the speed. The gap between them warms the oil.',
+  },
+  'mechanical/Q-9205': {
+    figure: 'plant-room', title: 'Direct and reverberant sound',
+    labels: { LW: 'L_W', r: 'r', Lp: 'L_p', a: 'α_m' },
+    caption: 'Absorbing surfaces weaken only the sound that is thrown back, not the direct sound.',
+  },
+  'mechanical/Q-9304': {
+    figure: 'machine-base', title: 'Loads on the base',
+    labels: { W: 'W', Tn: 'T_n', Fu: 'F_u', h: 'h', b: 'b', Rmin: 'R_min', Rmax: 'R_max' },
+    caption: 'The torque and the turning unbalance force load one row of feet and relieve the other.',
   },
   'mechanical/R-1001': {
     figure: 'con-falling-curve', title: 'Stress of concrete over its strain',

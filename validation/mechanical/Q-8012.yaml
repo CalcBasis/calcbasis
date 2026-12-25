@@ -1,0 +1,178 @@
+calculation: mechanical/Q-8012
+cases:
+- id: Q-8012-V1
+  title: Eight metres from cylinder to vessel
+  kind: hand_calculation
+  source: '12.5 Hz against 20 Hz: distance 0.6.'
+  inputs:
+    speed_of_sound: 400 m/s
+    speed: 600 rpm
+    length: 8 m
+  expect:
+    no_warnings: true
+    results:
+      excitation_frequency:
+        value: 20.0
+        unit: Hz
+        rel_tol: 1.0e-06
+      first_frequency:
+        value: 12.5
+        unit: Hz
+        rel_tol: 1.0e-06
+      second_frequency:
+        value: 37.5
+        unit: Hz
+        rel_tol: 1.0e-06
+      nearest_harmonic:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      frequency_distance:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      shortest_bad_length:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-06
+      longest_bad_length:
+        value: 6.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: Q-8012-V2
+  title: Resonance with the second harmonic
+  kind: hand_calculation
+  source: '2.6 m: 38.5 Hz against 40 Hz.'
+  inputs:
+    speed_of_sound: 400 m/s
+    speed: 600 rpm
+    length: 2.6 m
+  expect:
+    warnings:
+    - resonance
+    results:
+      first_frequency:
+        value: 38.4615385
+        unit: Hz
+        rel_tol: 1.0e-06
+      nearest_harmonic:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      frequency_distance:
+        value: 0.04
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-8012-V3
+  title: Two bottles with a choke tube, single acting
+  kind: hand_calculation
+  source: Spring of both volumes against the mass in the tube.
+  inputs:
+    speed_of_sound: 400 m/s
+    speed: 600 rpm
+    length: 12 m
+    acting: single
+    ends: open_open
+    first_volume: 0.2 m**3
+    second_volume: 0.3 m**3
+    choke_length: 3 m
+    choke_diameter: 50 mm
+    band: 0.1
+  expect:
+    no_warnings: true
+    results:
+      excitation_frequency:
+        value: 10.0
+        unit: Hz
+        rel_tol: 1.0e-06
+      first_frequency:
+        value: 16.6666667
+        unit: Hz
+        rel_tol: 1.0e-06
+      second_frequency:
+        value: 33.3333333
+        unit: Hz
+        rel_tol: 1.0e-06
+      nearest_harmonic:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      frequency_distance:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      shortest_bad_length:
+        value: 18.0
+        unit: m
+        rel_tol: 1.0e-06
+      longest_bad_length:
+        value: 22.0
+        unit: m
+        rel_tol: 1.0e-06
+      filter_frequency:
+        value: 4.70157986
+        unit: Hz
+        rel_tol: 1.0e-06
+      filter_ratio:
+        value: 2.12694462
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-8012-V4
+  title: Bottles too small
+  kind: hand_calculation
+  source: Filter frequency above the machine.
+  inputs:
+    speed_of_sound: 400 m/s
+    speed: 600 rpm
+    length: 8 m
+    first_volume: 0.01 m**3
+    second_volume: 0.01 m**3
+    choke_length: 1 m
+    choke_diameter: 80 mm
+  expect:
+    warnings:
+    - no_filter
+    results:
+      filter_frequency:
+        value: 63.8307649
+        unit: Hz
+        rel_tol: 1.0e-06
+- id: Q-8012-B1
+  title: Exact resonance
+  kind: boundary
+  source: 'Quarter wave of 20 Hz: 5 m.'
+  inputs:
+    speed_of_sound: 400 m/s
+    speed: 600 rpm
+    length: 5 m
+  expect:
+    warnings:
+    - resonance
+    results:
+      first_frequency:
+        value: 20.0
+        unit: Hz
+        rel_tol: 1.0e-06
+      frequency_distance:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-06
+- id: Q-8012-R1
+  title: Half a filter
+  kind: reject
+  source: Only one bottle.
+  inputs:
+    speed_of_sound: 400 m/s
+    speed: 600 rpm
+    length: 8 m
+    first_volume: 0.2 m**3
+  expect_error: missing_input
+- id: Q-8012-R2
+  title: No pipe
+  kind: reject
+  source: Zero length.
+  inputs:
+    speed_of_sound: 400 m/s
+    speed: 600 rpm
+    length: 0 m
+  expect_error: out_of_scope

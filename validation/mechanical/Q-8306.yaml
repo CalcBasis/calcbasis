@@ -1,0 +1,142 @@
+calculation: mechanical/Q-8306
+cases:
+- id: Q-8306-V1
+  title: Pump at 70 °C with 10 % ballast
+  kind: cross_check
+  source: Vapour pressure at the exhaust from the balance of the volumes, solved for saturation.
+  inputs:
+    pumping_speed: 100 m**3/h
+    ballast_flow: 10 m**3/h
+    pump_temperature: 70 degC
+    exhaust_pressure: 133 kPa
+    gas_pressure: 2 kPa
+    vapour_pressure: 3 kPa
+  expect:
+    no_warnings: true
+    results:
+      vapour_tolerance:
+        value: 3.10552471
+        unit: kPa
+        rel_tol: 0.0001
+      allowable_vapour_pressure:
+        value: 3.71850763
+        unit: kPa
+        rel_tol: 0.0001
+      saturation_pressure:
+        value: 31.2006357
+        unit: kPa
+        rel_tol: 0.0001
+      vapour_capacity:
+        value: 2.74843588
+        unit: kg/hour
+        rel_tol: 0.0001
+      needed_ballast:
+        value: 7.68635675
+        unit: m**3/h
+        rel_tol: 0.001
+- id: Q-8306-V2
+  title: Too much vapour
+  kind: cross_check
+  source: 8 kPa of vapour at the inlet.
+  inputs:
+    pumping_speed: 100 m**3/h
+    ballast_flow: 10 m**3/h
+    pump_temperature: 70 degC
+    exhaust_pressure: 133 kPa
+    gas_pressure: 2 kPa
+    vapour_pressure: 8 kPa
+  expect:
+    warnings:
+    - condensation
+    results:
+      needed_ballast:
+        value: 23.7866956
+        unit: m**3/h
+        rel_tol: 0.0001
+- id: Q-8306-V3
+  title: Humid ballast
+  kind: cross_check
+  source: 1.2 kPa of vapour in the ballast air.
+  inputs:
+    pumping_speed: 100 m**3/h
+    ballast_flow: 10 m**3/h
+    pump_temperature: 70 degC
+    exhaust_pressure: 133 kPa
+    ballast_vapour_pressure: 1.2 kPa
+  expect:
+    no_warnings: true
+    results:
+      vapour_tolerance:
+        value: 2.94874573
+        unit: kPa
+        rel_tol: 0.0001
+- id: Q-8306-V4
+  title: Heavy vapour load
+  kind: cross_check
+  source: Vapour alone at 12 kPa.
+  inputs:
+    pumping_speed: 100 m**3/h
+    ballast_flow: 10 m**3/h
+    pump_temperature: 70 degC
+    exhaust_pressure: 133 kPa
+    vapour_pressure: 12 kPa
+  expect:
+    warnings:
+    - condensation
+    - much_ballast
+    results:
+      needed_ballast:
+        value: 38.6408131
+        unit: m**3/h
+        rel_tol: 0.0001
+- id: Q-8306-B1
+  title: No ballast
+  kind: boundary
+  source: Pure vapour is not tolerated at all.
+  inputs:
+    pumping_speed: 100 m**3/h
+    ballast_flow: 0 m**3/h
+    pump_temperature: 70 degC
+    exhaust_pressure: 133 kPa
+  expect:
+    no_warnings: true
+    results:
+      vapour_tolerance:
+        value: 0.0
+        unit: kPa
+        abs_tol: 1.0e-06
+      vapour_capacity:
+        value: 0.0
+        unit: kg/hour
+        abs_tol: 1.0e-06
+- id: Q-8306-R1
+  title: Very hot pump
+  kind: reject
+  source: Vapour cannot condense at 110 °C.
+  inputs:
+    pumping_speed: 100 m**3/h
+    ballast_flow: 10 m**3/h
+    pump_temperature: 110 degC
+    exhaust_pressure: 133 kPa
+  expect_error: out_of_scope
+- id: Q-8306-R2
+  title: Gauge pressure at the exhaust
+  kind: reject
+  source: 33 kPa.
+  inputs:
+    pumping_speed: 100 m**3/h
+    ballast_flow: 10 m**3/h
+    pump_temperature: 70 degC
+    exhaust_pressure: 33 kPa
+  expect_error: invalid_value
+- id: Q-8306-R3
+  title: Cold pump and humid ballast
+  kind: reject
+  source: At 20 °C the ballast brings more vapour than it takes.
+  inputs:
+    pumping_speed: 100 m**3/h
+    ballast_flow: 10 m**3/h
+    pump_temperature: 20 degC
+    exhaust_pressure: 133 kPa
+    ballast_vapour_pressure: 2 kPa
+  expect_error: out_of_scope

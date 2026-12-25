@@ -1,0 +1,18 @@
+---
+/** Section of a liquid jet pump: nozzle, suction chamber, throat and diffuser. Slots: p1, Q1 (drive), p2, Q2 (suction), dn (nozzle), dt (throat), pD (outlet). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 250" role="img" aria-label="A jet from the nozzle on the left draws liquid from the pipe below into the throat, and the diffuser on the right turns the speed into pressure.">
+  <Defs />
+  <path d="M20 108 H92 L150 123 V137 L92 152 H20 Z" fill="#cfe3ee" /><path d="M20 108 H92 L150 123 M20 152 H92 L150 137" fill="none" stroke="#14232b" stroke-width="2" />
+  <path d="M60 108 V78 H150 L186 112 H290 L420 84 H446 M60 152 V182 H88 V234 M128 234 V182 H150 L186 148 H290 L420 176 H446" fill="none" stroke="#14232b" stroke-width="2" />
+  <path d="M150 124 L186 119 V141 L150 136 Z" fill="#8fbdd2" />
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="28" y1="130" x2="84" y2="130" marker-end="url(#ah)" /><line x1="108" y1="228" x2="108" y2="190" marker-end="url(#ah)" /><line x1="390" y1="130" x2="440" y2="130" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="150" y1="96" x2="150" y2="122" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="150" y1="164" x2="150" y2="138" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="250" y1="113" x2="250" y2="147" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><path d="M12 130 H448" /></g>
+  <g class="sym"><Sym s={l.p1} x={30} y={100} /><Sym s={l.Q1} x={44} y={122} /><Sym s={l.p2} x={136} y={222} /><Sym s={l.Q2} x={80} y={222} anchor="end" /><Sym s={l.dn} x={142} y={101} anchor="end" /><Sym s={l.dt} x={258} y={136} /><Sym s={l.pD} x={404} y={122} /></g>
+  <g class="note"><text x="238" y="102" text-anchor="middle">throat</text><text x="352" y="74" text-anchor="middle">diffuser</text><text x="100" y="70" text-anchor="middle">nozzle</text></g>
+</svg>

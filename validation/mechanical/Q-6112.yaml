@@ -1,0 +1,175 @@
+calculation: mechanical/Q-6112
+cases:
+- id: Q-6112-V1
+  title: Right angle bend of 1 m²
+  kind: hand_calculation
+  source: 3000 Pa and 20 m/s.
+  inputs:
+    pressure: 3000 Pa
+    width: 1000 mm
+    height: 1000 mm
+    flow: 72000 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      area:
+        value: 1.0
+        unit: m**2
+        rel_tol: 1.0e-06
+      velocity:
+        value: 20.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      end_force:
+        value: 3000.0
+        unit: N
+        rel_tol: 1.0e-06
+      straight_force:
+        value: 3480.0
+        unit: N
+        rel_tol: 1.0e-06
+      bend_force_along:
+        value: 3480.0
+        unit: N
+        rel_tol: 1.0e-06
+      bend_force_across:
+        value: 3480.0
+        unit: N
+        rel_tol: 1.0e-06
+      bend_force:
+        value: 4921.4632
+        unit: N
+        rel_tol: 1.0e-06
+- id: Q-6112-V2
+  title: Round duct, 45°, pressure swings
+  kind: hand_calculation
+  source: Factor 2, warm gas.
+  inputs:
+    pressure: 2000 Pa
+    diameter: 800 mm
+    flow: 30000 m**3/h
+    density: 0.9 kg/m**3
+    bend_angle: 45 deg
+    dynamic_factor: 2
+  expect:
+    no_warnings: true
+    results:
+      area:
+        value: 0.502654825
+        unit: m**2
+        rel_tol: 1.0e-06
+      velocity:
+        value: 16.5786399
+        unit: m/s
+        rel_tol: 1.0e-06
+      end_force:
+        value: 2010.6193
+        unit: N
+        rel_tol: 1.0e-06
+      straight_force:
+        value: 2134.9591
+        unit: N
+        rel_tol: 1.0e-06
+      bend_force_along:
+        value: 625.315042
+        unit: N
+        rel_tol: 1.0e-06
+      bend_force_across:
+        value: 1509.64406
+        unit: N
+        rel_tol: 1.0e-06
+      bend_force:
+        value: 1634.02695
+        unit: N
+        rel_tol: 1.0e-06
+- id: Q-6112-V3
+  title: Suction side
+  kind: hand_calculation
+  source: The bend is pulled inward.
+  inputs:
+    pressure: -2500 Pa
+    diameter: 800 mm
+    flow: 30000 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      area:
+        value: 0.502654825
+        unit: m**2
+        rel_tol: 1.0e-06
+      velocity:
+        value: 16.5786399
+        unit: m/s
+        rel_tol: 1.0e-06
+      end_force:
+        value: -1256.63706
+        unit: N
+        rel_tol: 1.0e-06
+      straight_force:
+        value: -1090.85066
+        unit: N
+        rel_tol: 1.0e-06
+      bend_force_along:
+        value: -1090.85066
+        unit: N
+        rel_tol: 1.0e-06
+      bend_force_across:
+        value: -1090.85066
+        unit: N
+        rel_tol: 1.0e-06
+      bend_force:
+        value: -1542.6958
+        unit: N
+        rel_tol: 1.0e-06
+- id: Q-6112-B1
+  title: Closed damper, straight duct
+  kind: boundary
+  source: No flow, no angle.
+  inputs:
+    pressure: 3000 Pa
+    width: 500 mm
+    height: 400 mm
+    bend_angle: 0 deg
+  expect:
+    no_warnings: true
+    results:
+      end_force:
+        value: 600.0
+        unit: N
+        rel_tol: 1.0e-06
+      bend_force:
+        value: 0.0
+        unit: N
+        abs_tol: 1.0e-06
+      bend_force_across:
+        value: 0.0
+        unit: N
+        abs_tol: 1.0e-06
+      velocity:
+        value: 0.0
+        unit: m/s
+        abs_tol: 1.0e-06
+- id: Q-6112-V4
+  title: Pressure of a pipe
+  kind: hand_calculation
+  source: 30 kPa.
+  inputs:
+    pressure: 30 kPa
+    diameter: 500 mm
+  expect:
+    warnings:
+    - high_pressure
+    results:
+      end_force:
+        value: 5890.48623
+        unit: N
+        rel_tol: 1.0e-06
+- id: Q-6112-R1
+  title: Two sections
+  kind: reject
+  source: Round and rectangular.
+  inputs:
+    pressure: 3000 Pa
+    diameter: 500 mm
+    width: 500 mm
+  expect_error: missing_input

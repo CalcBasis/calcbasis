@@ -1,0 +1,177 @@
+calculation: mechanical/Q-7111
+cases:
+- id: Q-7111-V1
+  title: 1000 kg/h
+  kind: hand_calculation
+  source: 150 kJ/kg of cooling for 40 kJ/kg of work.
+  inputs:
+    displacement: 100 m**3/h
+    volumetric_efficiency: 0.8
+    suction_volume: 0.08 m**3/kg
+    suction_enthalpy: 400 kJ/kg
+    isentropic_enthalpy: 428 kJ/kg
+    liquid_enthalpy: 250 kJ/kg
+    isentropic_efficiency: 0.7
+  expect:
+    no_warnings: true
+    results:
+      mass_flow:
+        value: 1000.0
+        unit: kg/hour
+        rel_tol: 1.0e-06
+      cooling_capacity:
+        value: 41.6666667
+        unit: kW
+        rel_tol: 1.0e-06
+      shaft_power:
+        value: 11.1111111
+        unit: kW
+        rel_tol: 1.0e-06
+      electric_power:
+        value: 11.1111111
+        unit: kW
+        rel_tol: 1.0e-06
+      cop:
+        value: 3.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      heating_cop:
+        value: 4.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      condenser_duty:
+        value: 52.7777778
+        unit: kW
+        rel_tol: 1.0e-06
+      discharge_enthalpy:
+        value: 440.0
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      volumetric_capacity:
+        value: 1875.0
+        unit: kJ/m**3
+        rel_tol: 1.0e-06
+- id: Q-7111-V2
+  title: Losses, long suction line, ideal cycle
+  kind: hand_calculation
+  source: 10 kJ/kg are taken up in the suction line.
+  inputs:
+    displacement: 100 m**3/h
+    volumetric_efficiency: 0.8
+    suction_volume: 0.08 m**3/kg
+    suction_enthalpy: 400 kJ/kg
+    isentropic_enthalpy: 428 kJ/kg
+    liquid_enthalpy: 250 kJ/kg
+    isentropic_efficiency: 0.7
+    evaporator_outlet_enthalpy: 390 kJ/kg
+    mechanical_efficiency: 0.95
+    motor_efficiency: 0.9
+    evaporating_temperature: 0 degC
+    condensing_temperature: 40 degC
+  expect:
+    no_warnings: true
+    results:
+      cooling_capacity:
+        value: 38.8888889
+        unit: kW
+        rel_tol: 1.0e-06
+      electric_power:
+        value: 12.9954516
+        unit: kW
+        rel_tol: 1.0e-06
+      cop:
+        value: 2.9925
+        unit: '1'
+        rel_tol: 1.0e-06
+      heating_cop:
+        value: 4.06125
+        unit: '1'
+        rel_tol: 1.0e-06
+      carnot_share:
+        value: 0.438220758
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-7111-B1
+  title: Ideal compressor
+  kind: boundary
+  source: All efficiencies one.
+  inputs:
+    displacement: 100 m**3/h
+    volumetric_efficiency: 1
+    suction_volume: 0.08 m**3/kg
+    suction_enthalpy: 400 kJ/kg
+    isentropic_enthalpy: 428 kJ/kg
+    liquid_enthalpy: 250 kJ/kg
+    isentropic_efficiency: 1
+  expect:
+    no_warnings: true
+    results:
+      mass_flow:
+        value: 1250.0
+        unit: kg/hour
+        rel_tol: 1.0e-06
+      discharge_enthalpy:
+        value: 428.0
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      cop:
+        value: 5.35714286
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-7111-R1
+  title: Enthalpies out of order
+  kind: reject
+  source: Liquid above the vapour.
+  inputs:
+    displacement: 100 m**3/h
+    volumetric_efficiency: 0.8
+    suction_volume: 0.08 m**3/kg
+    suction_enthalpy: 400 kJ/kg
+    isentropic_enthalpy: 428 kJ/kg
+    liquid_enthalpy: 410 kJ/kg
+    isentropic_efficiency: 0.7
+  expect_error: invalid_value
+- id: Q-7111-R2
+  title: Better than the ideal cycle
+  kind: reject
+  source: 0 °C to 80 °C with a COP of 3.75.
+  inputs:
+    displacement: 100 m**3/h
+    volumetric_efficiency: 0.8
+    suction_volume: 0.08 m**3/kg
+    suction_enthalpy: 400 kJ/kg
+    isentropic_enthalpy: 428 kJ/kg
+    liquid_enthalpy: 250 kJ/kg
+    isentropic_efficiency: 0.7
+    evaporating_temperature: 0 degC
+    condensing_temperature: 80 degC
+  expect_error: out_of_scope
+- id: Q-7111-R3
+  title: One temperature
+  kind: reject
+  source: The ideal cycle needs both.
+  inputs:
+    displacement: 100 m**3/h
+    volumetric_efficiency: 0.8
+    suction_volume: 0.08 m**3/kg
+    suction_enthalpy: 400 kJ/kg
+    isentropic_enthalpy: 428 kJ/kg
+    liquid_enthalpy: 250 kJ/kg
+    isentropic_efficiency: 0.7
+    evaporating_temperature: 0 degC
+  expect_error: missing_input
+- id: Q-7111-R4
+  title: Condensing below evaporating
+  kind: reject
+  source: -10 °C against 0 °C.
+  inputs:
+    displacement: 100 m**3/h
+    volumetric_efficiency: 0.8
+    suction_volume: 0.08 m**3/kg
+    suction_enthalpy: 400 kJ/kg
+    isentropic_enthalpy: 428 kJ/kg
+    liquid_enthalpy: 250 kJ/kg
+    isentropic_efficiency: 0.7
+    evaporating_temperature: 0 degC
+    condensing_temperature: -10 degC
+  expect_error: invalid_value

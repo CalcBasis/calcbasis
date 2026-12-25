@@ -131,6 +131,7 @@ HEAT_SYMBOLS = {
     "Re_ε": r"Re_\varepsilon",
     "Nu_s": r"Nu_s",
     "Nu_r": r"Nu_r",
+    "ε_w": r"\varepsilon_w",
 }
 
 HEAT = {
@@ -1130,6 +1131,321 @@ HEAT = {
             r"\mu = \frac{1.458 \times 10^{-6}\, T^{1.5}}{T + 110.4}",
             r"k = \frac{2.64638 \times 10^{-3}\, T^{1.5}}{T + 245.4 \times 10^{-12 / T}}",
             r"\nu = \frac{\mu}{\rho}, \quad Pr = \frac{\mu c}{k}, \quad \alpha = \frac{k}{\rho c}, \quad \beta = \frac{1}{T}",
+        ],
+    },
+    "mechanical/H-1008": {
+        "group": "heat-conduction",
+        "slug": "h-1008-layered-conductivity",
+        "featured_case": "H-1008-V1",
+        "guidance": (
+            "Use this for laminates, circuit boards, coils and wood before a calculation that asks for "
+            "one conductivity. Across the layers thin insulating films decide, along them the best "
+            "conductor. Stacks that need no mean value are in mechanical/H-1001."
+        ),
+        "formulas_latex": [
+            r"\begin{gathered} d = \sum d_i, \quad k_n = \frac{d}{\sum (d_i / k_i + r_i)} \\ k_p = \frac{\sum k_i d_i}{d}, \quad x_k = \frac{k_p}{k_n} \end{gathered}",
+            r"k_\theta = k_n \cos^2 \theta + k_p \sin^2 \theta",
+            r"\frac{1}{k_r} = \frac{\cos^2 \theta}{k_n} + \frac{\sin^2 \theta}{k_p}",
+            r"\tan \psi = \frac{(k_p - k_n) \sin \theta \cos \theta}{k_\theta}",
+            r"x_c = \frac{\sum r_i}{\sum (d_i / k_i + r_i)}",
+        ],
+    },
+    "mechanical/H-1104": {
+        "group": "heat-conduction",
+        "slug": "h-1104-heated-conductor-temperature",
+        "featured_case": "H-1104-V1",
+        "guidance": (
+            "Use this for busbars, winding leads, heating wires and shunts. The coefficient of convection "
+            "comes from mechanical/H-3003 or a natural convection calculation. For cables in buildings "
+            "the tables of the electrical code come first."
+        ),
+        "formulas_latex": [
+            r"\begin{gathered} A = \frac{\pi D^2}{4}, \quad P = \pi (D + 2 s) \quad \text{(round)} \\ A = a b, \quad P = 2 (a + b) \quad \text{(flat)} \end{gathered}",
+            r"R_L = \frac{\rho_{20} \left[ 1 + \alpha_{20} (t - 20\,^{\circ}\mathrm{C}) \right] (1 + y)}{A}",
+            r"q_L = P \left[ h (t_s - t_a) + \varepsilon \sigma (T_s^4 - T_a^4) \right], \quad T = t + 273.15",
+            r"t - t_s = q_L \frac{\ln \left[ (D + 2 s) / D \right]}{2 \pi k}",
+            r"\begin{gathered} t = t_x: \ I^2 R_L = q_L \\ t = t_c: \ I_a = \sqrt{\frac{q_L}{R_L}} \end{gathered}",
+            r"U_L = I R_L, \quad J = \frac{I}{A} \ \text{or} \ \frac{I_a}{A}",
+        ],
+    },
+    "mechanical/H-2105": {
+        "group": "transient-heating",
+        "slug": "h-2105-moving-heat-source",
+        "featured_case": "H-2105-V1",
+        "guidance": (
+            "Use this for the width of a hardened or softened zone and the peak temperature near a "
+            "sensitive part. Take the heat that really enters the metal: arc or laser power times its "
+            "efficiency. Check with both bodies when the plate is neither thick nor thin."
+        ),
+        "formulas_latex": [
+            r"a = \frac{k}{\rho c}, \quad Pe = \frac{v r}{2 a}, \quad R = \sqrt{x^2 + r^2}",
+            r"t = t_0 + \frac{Q}{2 \pi k R} \exp \left[ -\frac{v (x + R)}{2 a} \right] \quad \text{(thick)}",
+            r"t = t_0 + \frac{Q}{2 \pi k d} \exp \left( -\frac{v x}{2 a} \right) K_0 \left( R \sqrt{\left( \frac{v}{2 a} \right)^2 + \frac{h}{k d}} \right) \quad \text{(thin)}",
+            r"t_p = \max_x t(x, r), \quad x_p = -x \ \text{at the maximum}",
+            r"r_i: \ t_p(r_i) = t_i, \quad x_i: \ t(-x_i, 0) = t_i, \quad \tau_i = \frac{x_i}{v}",
+        ],
+    },
+    "mechanical/H-2203": {
+        "group": "freezing-heat-storage",
+        "slug": "h-2203-ice-thickness",
+        "featured_case": "H-2203-V1",
+        "guidance": (
+            "Use this for reservoirs, ponds, intakes and tanks. Snow changes the result more than "
+            "anything else, so compute with and without it. Ratios of observed to ideal thickness from "
+            "records of the site beat every assumption."
+        ),
+        "formulas_latex": [
+            r"R_s = \frac{d_s}{k_s} + \frac{1}{h}",
+            r"\begin{gathered} I = \rho r \left( \frac{x^2}{2 k} + R_s x \right) \\ x = k \left( \sqrt{R_s^2 + \frac{2 I}{\rho r k}} - R_s \right) \end{gathered}",
+            r"x_0 = \sqrt{\frac{2 k I}{\rho r}}, \quad x_r = \frac{x}{x_0}",
+            r"x_f = f x_0",
+            r"I_w = \rho r \left( \frac{x_w^2}{2 k} + R_s x_w \right)",
+        ],
+    },
+    "mechanical/H-2204": {
+        "group": "freezing-heat-storage",
+        "slug": "h-2204-frost-depth-ground",
+        "featured_case": "H-2204-V1",
+        "guidance": (
+            "Use this for frost under open ground and for thaw above permafrost. The index has to be that "
+            "of the surface: take it from mechanical/H-2206 with a factor for snow or pavement. For "
+            "foundations the depth of the national code governs."
+        ),
+        "formulas_latex": [
+            r"\begin{gathered} L = \rho_d w \cdot 333.3\ \mathrm{kJ/kg} \\ C = \rho_d \left( c_s + w \frac{4220 + 2100}{2} \right) \end{gathered}",
+            r"\Delta t_s = \frac{I_s}{\tau}, \quad \alpha = \frac{\Delta t_0}{\Delta t_s}, \quad \mu = \frac{C \Delta t_s}{L}",
+            r"\frac{e^{-g^2}}{\mathrm{erf}\, g} - \alpha \frac{e^{-g^2}}{\mathrm{erfc}\, g} = \frac{\sqrt{\pi}\, g}{\mu}, \quad \lambda = g \sqrt{\frac{2}{\mu}}",
+            r"X_0 = \sqrt{\frac{2 k I_s}{L}}, \quad X = \lambda X_0",
+        ],
+    },
+    "mechanical/H-2205": {
+        "group": "freezing-heat-storage",
+        "slug": "h-2205-layered-frost-depth",
+        "featured_case": "H-2205-V1",
+        "guidance": (
+            "Use this for roads, yards, cold stores and buried pipes with insulation boards above them. "
+            "Compare the depth with and without the board. Uniform ground is in mechanical/H-2204, the "
+            "index of the surface in H-2206."
+        ),
+        "formulas_latex": [
+            r"\begin{gathered} L_i = \rho_i w_i \cdot 333.3\ \mathrm{kJ/kg}, \quad R_i = \frac{d_i}{k_i} \\ C_i = \rho_i (c_s + 3160\, w_i) \end{gathered}",
+            r"L_m = \frac{\sum L_i d_i}{\sum d_i}, \quad C_m = \frac{\sum C_i d_i}{\sum d_i} \quad \text{(down to the bottom of layer } i \text{ or the front)}",
+            r"\Delta t_s = \frac{I_s}{\tau}, \quad \alpha = \frac{\Delta t_0}{\Delta t_s}, \quad \mu = \frac{C_m \Delta t_s}{L_m}, \quad \lambda_i = \lambda(\alpha, \mu)",
+            r"I_i = \frac{L_i d_i}{\lambda_i^2} \left( \sum R_{above} + \frac{R_i}{2} \right), \quad I_o = \sum_{above} I_i",
+            r"\frac{L_n x_n}{\lambda_n^2} \left( R_o + \frac{x_n}{2 k_n} \right) = I_s - I_o, \quad X = \sum d_{above} + x_n",
+            r"X_0: \ \lambda = 1",
+        ],
+    },
+    "mechanical/H-2206": {
+        "group": "freezing-heat-storage",
+        "slug": "h-2206-freezing-thawing-index",
+        "featured_case": "H-2206-V1",
+        "guidance": (
+            "Use this to turn climate data into the index that ice and frost calculations ask for. "
+            "Monthly means are enough for cold climates; where winters hover around 0 °C take daily "
+            "means."
+        ),
+        "formulas_latex": [
+            r"I_f = \sum \tau_j \max(t_0 - t_j, 0), \quad I_t = \sum \tau_j \max(t_j - t_0, 0) \quad \text{(table)}",
+            r"\tau_f = \sum_{t_j < t_0} \tau_j, \quad \tau_t = \sum_{t_j > t_0} \tau_j, \quad t_y = \frac{\sum \tau_j t_j}{\sum \tau_j} \quad \text{(table)}",
+            r"\begin{gathered} \varphi = \arccos \frac{t_m - t_0}{A} \quad \text{(sine)} \\ \tau_f = 365 \frac{\varphi}{\pi}, \quad \tau_t = 365 - \tau_f, \quad t_y = t_m \end{gathered}",
+            r"\begin{gathered} I_f = \frac{365}{\pi} \left[ A \sin \varphi - (t_m - t_0) \varphi \right] \\ I_t = I_f + 365 (t_m - t_0) \quad \text{(sine)} \end{gathered}",
+            r"I_{sf} = n_f I_f, \quad I_{st} = n_t I_t",
+        ],
+    },
+    "mechanical/H-2301": {
+        "group": "freezing-heat-storage",
+        "slug": "h-2301-phase-change-storage",
+        "featured_case": "H-2301-V1",
+        "guidance": (
+            "Use this to size a store of paraffin, salt hydrate or ice, and to see how much of the heat "
+            "is latent. Leave room for the liquid. Whether the heat gets in fast enough is a question for "
+            "mechanical/H-2303."
+        ),
+        "formulas_latex": [
+            r"\begin{gathered} q = c_s (t_m - t_1) + x_u r + c_l (t_2 - t_m) \\ m_x = \frac{Q}{q} \ \text{or} \ m, \quad Q_x = m_x q \end{gathered}",
+            r"\begin{gathered} Q_s = m_x c_s (t_m - t_1), \quad Q_r = m_x x_u r \\ Q_l = m_x c_l (t_2 - t_m), \quad x_r = \frac{Q_r}{Q_x} \end{gathered}",
+            r"V_s = \frac{m_x}{\rho_s}, \quad V_l = \frac{m_x}{\rho_l}, \quad x_V = \frac{\rho_s}{\rho_l} - 1",
+            r"V_c = \frac{\max(V_s, V_l)}{1 - x_g}, \quad q_V = \frac{Q_x}{V_c}",
+        ],
+    },
+    "mechanical/H-2303": {
+        "group": "freezing-heat-storage",
+        "slug": "h-2303-phase-change-plate",
+        "featured_case": "H-2303-V1",
+        "guidance": (
+            "Use this for devices that work for minutes and then rest. A thin layer keeps the plate cool, "
+            "a thick one lasts longer; a filler of about half the layer stores the most heat for a "
+            "permitted rise, but less already helps much."
+        ),
+        "formulas_latex": [
+            r"k_e = \varphi k_f + (1 - \varphi) k",
+            r"q_A = (1 - \varphi) \rho r s, \quad \tau = \frac{q_A}{q}",
+            r"\Delta t = \frac{q s}{k_e}, \quad t_p = t_m + \Delta t",
+            r"\varphi_b = \frac{1}{2} - \frac{k}{2 (k_f - k)} \ge 0",
+            r"s_a = \frac{k_e \Delta t_a}{q}, \quad \tau_a = \frac{(1 - \varphi) \rho r s_a}{q}",
+        ],
+    },
+    "mechanical/H-3401": {
+        "group": "convection",
+        "slug": "h-3401-water-steam-transport",
+        "featured_case": "H-3401-V1",
+        "guidance": (
+            "Use this for the properties of water and steam that the other calculations of this group ask "
+            "for. Take the mean temperature of wall and fluid. Enthalpy and entropy are in "
+            "mechanical/P-123, air in mechanical/H-3402."
+        ),
+        "formulas_latex": [
+            r"\tau = \frac{T}{647.096\ \mathrm{K}}, \quad \delta = \frac{\rho}{322\ \mathrm{kg/m^3}}, \quad T = t + 273.15",
+            r"\mu = \frac{100 \sqrt{\tau}}{\sum H_i / \tau^i} \exp \left[ \delta \sum_i \sum_j H_{ij} \left( \frac{1}{\tau} - 1 \right)^i (\delta - 1)^j \right] \mathrm{\mu Pa\,s}",
+            r"k = \frac{\sqrt{\tau}}{\sum L_k / \tau^k} \exp \left[ \delta \sum_i \sum_j L_{ij} \left( \frac{1}{\tau} - 1 \right)^i (\delta - 1)^j \right] + k_2",
+            r"k_2 = 177.8514\, \delta \frac{c}{R} \frac{\tau}{\mu} Z(y), \quad y = \frac{\xi}{0.4\ \mathrm{nm}}, \quad \xi = 0.13\ \mathrm{nm} \left( \frac{\Delta \chi}{0.06} \right)^{0.63 / 1.239}",
+            r"Z = \frac{2}{\pi y} \left[ \left( 1 - \frac{1}{\kappa} \right) \arctan y + \frac{y}{\kappa} - 1 + \exp \frac{-1}{1 / y + y^2 / (3 \delta^2)} \right], \quad \kappa = \frac{c}{c_v}",
+            r"\Delta \chi = \delta \left[ \zeta(T, \delta) - \zeta(970.644\ \mathrm{K}, \delta) \frac{1.5}{\tau} \right] \ge 0, \quad \zeta = \left( \frac{\partial \delta}{\partial (p / 22.064\ \mathrm{MPa})} \right)_T",
+            r"\nu = \frac{\mu}{\rho}, \quad a = \frac{k}{\rho c}, \quad Pr = \frac{\mu c}{k}, \quad \beta = -\frac{1}{\rho} \left( \frac{\partial \rho}{\partial T} \right)_p",
+        ],
+    },
+    "mechanical/H-4103": {
+        "group": "thermal-radiation",
+        "slug": "h-4103-concentric-cylinders",
+        "featured_case": "H-4103-V1",
+        "guidance": (
+            "Use this for the exchange factors of an annular gap that is open or closed at its ends, then "
+            "feed them into mechanical/H-4004. For a gap that is long beside its width the factor from "
+            "inner to outer cylinder is 1."
+        ),
+        "formulas_latex": [
+            r"R_1 = \frac{D_1}{2 L}, \quad R_2 = \frac{D_2}{2 L}, \quad A = R_2 + R_1, \quad B = R_2 - R_1",
+            r"\begin{gathered} F_{12} = \frac{1}{\pi R_1} \left[ \frac{R_2^2 - R_1^2 - 1}{2} \arccos \frac{R_1}{R_2} + \pi R_1 - \frac{\pi A B}{2} \right. \\ \left. - 2 R_1 \arctan \sqrt{R_2^2 - R_1^2} + \sqrt{(1 + A^2)(1 + B^2)} \arctan \sqrt{\frac{(1 + A^2) B}{(1 + B^2) A}} \right] \end{gathered}",
+            r"\begin{gathered} F_{22} = \frac{1}{\pi R_2} \left[ \pi (R_2 - R_1) + \arccos \frac{R_1}{R_2} + 2 R_1 \arctan \left( 2 \sqrt{R_2^2 - R_1^2} \right) \right. \\ \left. - \sqrt{1 + 4 R_2^2} \arctan \frac{\sqrt{(1 + 4 R_2^2)(R_2^2 - R_1^2)}}{R_1} \right] \end{gathered}",
+            r"F_{21} = F_{12} \frac{A_1}{A_2}, \quad F_{13} = \frac{1 - F_{12}}{2}, \quad F_{23} = \frac{1 - F_{21} - F_{22}}{2}",
+            r"F_{31} = F_{13} \frac{A_1}{A_3}, \quad F_{32} = F_{23} \frac{A_2}{A_3}, \quad F_{34} = 1 - F_{31} - F_{32}",
+            r"A_1 = \pi D_1 L, \quad A_2 = \pi D_2 L, \quad A_3 = \frac{\pi (D_2^2 - D_1^2)}{4}",
+        ],
+    },
+    "mechanical/H-4105": {
+        "group": "thermal-radiation",
+        "slug": "h-4105-small-surface-factor",
+        "featured_case": "H-4105-V1",
+        "guidance": (
+            "Use this for the radiation on a sensor, a person, a bolt or one point of a wall. Add the "
+            "factors of several targets that do not cover each other. Between whole surfaces use "
+            "mechanical/H-4101 or H-4102."
+        ),
+        "formulas_latex": [
+            r"\begin{gathered} F_{d2} = f(x_2, y_2) - f(x_1, y_2) - f(x_2, y_1) + f(x_1, y_1) \quad \text{(parallel rectangle)} \\ f = \frac{1}{2 \pi} \left[ \frac{x}{\sqrt{1 + x^2}} \arctan \frac{y}{\sqrt{1 + x^2}} + \frac{y}{\sqrt{1 + y^2}} \arctan \frac{x}{\sqrt{1 + y^2}} \right] \\ x_1 = \frac{a_0}{c}, \quad x_2 = \frac{a_0 + a}{c}, \quad y_1 = \frac{b_0}{c}, \quad y_2 = \frac{b_0 + b}{c} \end{gathered}",
+            r"\begin{gathered} F_{d2} = g(x_2, y_2) - g(x_1, y_2) - g(x_2, y_1) + g(x_1, y_1) \quad \text{(perpendicular rectangle)} \\ g = \frac{1}{2 \pi} \left[ \arctan x - \frac{1}{\sqrt{1 + y^2}} \arctan \frac{x}{\sqrt{1 + y^2}} \right] \end{gathered}",
+            r"F_{d2} = \frac{1}{2} \left( 1 - \frac{Z - 2 r^2}{\sqrt{Z^2 - 4 e^2 r^2}} \right), \quad Z = c^2 + e^2 + r^2 \quad \text{(parallel disc)}",
+            r"F_{d2} = \frac{c}{2 e} \left( \frac{Z}{\sqrt{Z^2 - 4 e^2 r^2}} - 1 \right), \quad e \ge r \quad \text{(perpendicular disc)}",
+            r"\begin{gathered} F_{d2} = G \left( \frac{l_0 + l}{r} \right) - G \left( \frac{l_0}{r} \right), \quad H = \frac{c}{r} \quad \text{(cylinder)} \\ G = \frac{1}{\pi H} \arctan \frac{\lambda}{\sqrt{H^2 - 1}} + \frac{\lambda}{\pi} \left[ \frac{X - 2 H}{H \sqrt{X Y}} \arctan \sqrt{\frac{X (H - 1)}{Y (H + 1)}} - \frac{1}{H} \arctan \sqrt{\frac{H - 1}{H + 1}} \right] \\ X = (1 + H)^2 + \lambda^2, \quad Y = (1 - H)^2 + \lambda^2 \end{gathered}",
+            r"F_{d2} = \frac{\cos \theta}{S^2}, \quad S = \frac{c}{r}, \quad \cos \theta \ge \frac{1}{S} \quad \text{(sphere)}",
+            r"\begin{gathered} F_{d2} = -\frac{\sqrt{S^2 - 1} \sin \theta}{\pi S^2} C + \frac{1}{\pi} \arctan \frac{C \sin \theta}{\sqrt{S^2 - 1}} + \frac{\cos \theta}{\pi S^2} \left[ \pi - \arccos \left( \sqrt{S^2 - 1} \cot \theta \right) \right] \\ C = \sqrt{1 - (S^2 - 1) \cot^2 \theta}, \quad |\cos \theta| < \frac{1}{S} \quad \text{(sphere)} \end{gathered}",
+            r"E = F_{d2}\, \varepsilon_2 \sigma T_2^4, \quad T_2 = t_2 + 273.15",
+        ],
+    },
+    "mechanical/H-4106": {
+        "group": "thermal-radiation",
+        "slug": "h-4106-tube-rows-radiation",
+        "featured_case": "H-4106-V1",
+        "guidance": (
+            "Use this for tubes in front of a refractory wall or in the exit of a furnace. One row at "
+            "twice the diameter before an insulated wall already catches 88 %. Radiation of the gas in "
+            "between comes from mechanical/H-4203."
+        ),
+        "formulas_latex": [
+            r"x = \frac{D}{s}, \quad F_1 = 1 - \sqrt{1 - x^2} + x \arctan \frac{\sqrt{1 - x^2}}{x}",
+            r"F_n = 1 - (1 - F_1)^n",
+            r"F_e = F_n + (1 - F_n) F_n \ \text{(reradiating)}, \quad F_n \ \text{(open)}",
+            r"x_A = \frac{n \pi D}{s}, \quad \frac{1}{F_g} = \frac{1}{\varepsilon_1} - 1 + \frac{1}{F_e} + \frac{1 / \varepsilon_2 - 1}{x_A}",
+            r"q_1 = F_g \sigma (T_1^4 - T_2^4), \quad q_2 = \frac{q_1}{x_A}, \quad T = t + 273.15",
+        ],
+    },
+    "mechanical/H-4109": {
+        "group": "thermal-radiation",
+        "slug": "h-4109-cavity-emissivity",
+        "featured_case": "H-4109-V1",
+        "guidance": (
+            "Use this for sight holes, blind holes drilled to measure a temperature and calibration "
+            "sources. A hole six diameters deep in oxidised steel is almost black. For the exchange "
+            "inside a cavity use mechanical/H-4004."
+        ),
+        "formulas_latex": [
+            r"A_w = \pi D L + \frac{\pi D^2}{4} + \frac{\pi (D^2 - d^2)}{4}, \quad A_o = \frac{\pi d^2}{4} \quad \text{(cylinder)}",
+            r"A_w = \frac{\pi D}{2} \sqrt{L^2 + \frac{D^2}{4}}, \quad A_o = \frac{\pi D^2}{4} \quad \text{(cone)}",
+            r"A_w = \frac{\pi D^2}{2} \left( 1 + \sqrt{1 - \frac{d^2}{D^2}} \right), \quad A_o = \frac{\pi d^2}{4} \quad \text{(sphere)}",
+            r"A_w = A_a, \quad A_o = A_b \quad \text{(areas)}, \quad x_A = \frac{A_o}{A_w}",
+            r"\varepsilon_e = \frac{1}{1 + x_A (1 / \varepsilon - 1)}",
+            r"P = A_o \varepsilon_e \sigma T^4, \quad T_r = \varepsilon_e^{1/4} T, \quad T = t + 273.15",
+        ],
+    },
+    "mechanical/H-4201": {
+        "group": "thermal-radiation",
+        "slug": "h-4201-mean-beam-length",
+        "featured_case": "H-4201-V1",
+        "guidance": (
+            "Use this before mechanical/H-4202 and H-4203, which ask for the mean beam length. For a "
+            "furnace chamber of odd shape take other with its volume and its wall area."
+        ),
+        "formulas_latex": [
+            r"V = \frac{\pi D^3}{6}, \quad A = \pi D^2 \quad \text{(sphere)}",
+            r"V = \frac{\pi D^2 l}{4}, \quad A = \pi D l + \frac{\pi D^2}{2} \quad \text{(cylinder)}",
+            r"V = \frac{\pi D^2}{4}, \quad A = \pi D \quad \text{(long cylinder, per metre)}",
+            r"V = l b H, \quad A = 2 (l b + b H + H l) \quad \text{(box)}",
+            r"V = b, \quad A = 2 \quad \text{(slab, per area)}",
+            r"V = s_1 s_2 - \frac{\pi D^2}{4}, \quad A = \pi D \quad \text{(tube bank, per tube and metre)}",
+            r"V = V_o, \quad A = A_o \quad \text{(other)}",
+            r"L_0 = \frac{4 V}{A}, \quad L = C L_0",
+        ],
+    },
+    "mechanical/H-4202": {
+        "group": "thermal-radiation",
+        "slug": "h-4202-gas-emissivity",
+        "featured_case": "H-4202-V1",
+        "guidance": (
+            "Use this for clean flue gas of oil and gas firing. Partial pressure is the volume share "
+            "times the total pressure, so 10 % at 1 atm is 10.13 kPa. The mean beam length comes from "
+            "mechanical/H-4201, the heat to the walls from H-4203."
+        ),
+        "formulas_latex": [
+            r"X = (p_w + p_c) L, \quad x_w = \frac{p_w}{p_w + p_c}",
+            r"\varepsilon_g(X, T) = \sum_{i=1}^{3} a_i \left( 1 - e^{-k_i X} \right), \quad a_i = \sum_{j=1}^{4} b_{ij} T^{j-1}",
+            r"k_i, b_{ij}: \ \text{linear in} \ x_w \ \text{between} \ 0, \tfrac{1}{2}, \tfrac{2}{3}, 1",
+            r"\alpha_g = \varepsilon_g \left( X \frac{T_w}{T_g}, T_w \right) \sqrt{\frac{T_g}{T_w}}, \quad T = t + 273.15",
+            r"q_g = \varepsilon_g \sigma T_g^4",
+        ],
+    },
+    "mechanical/H-4203": {
+        "group": "thermal-radiation",
+        "slug": "h-4203-gas-to-wall",
+        "featured_case": "H-4203-V1",
+        "guidance": (
+            "Use this for heating chambers, boiler passes and waste heat boilers with clean gas, and add "
+            "the coefficient of convection to get the whole heat flux. Above about 900 °C and with beam "
+            "lengths of a metre radiation is the larger part."
+        ),
+        "formulas_latex": [
+            r"\varepsilon_g, \alpha_g \ \text{from} \ p_w, p_c, L, t_g, t_w",
+            r"q_b = \varepsilon_g \sigma T_g^4 - \alpha_g \sigma T_w^4, \quad T = t + 273.15",
+            r"q_r = \frac{\varepsilon_w q_b}{1 - (1 - \alpha_g)(1 - \varepsilon_w)}",
+            r"h_r = \frac{q_r}{t_g - t_w}, \quad q = q_r + h_c (t_g - t_w), \quad Q = q A",
+        ],
+    },
+    "mechanical/H-4302": {
+        "group": "thermal-radiation",
+        "slug": "h-4302-sun-tilted-surface",
+        "featured_case": "H-4302-V1",
+        "guidance": (
+            "Use this for the irradiance that solar gain, sunlit surfaces and panels need. The direction "
+            "of sun and surface counts clockwise from north. Position of the sun and irradiances come "
+            "from weather data of the site and hour."
+        ),
+        "formulas_latex": [
+            r"\cos \theta = \sin \gamma_s \cos \beta + \cos \gamma_s \sin \beta \cos(a_s - a_w)",
+            r"G_b = G_n \ \text{or} \ \frac{G_h - G_d}{\sin \gamma_s}, \quad G_0 = G_b \sin \gamma_s + G_d",
+            r"G_1 = G_b \max(\cos \theta, 0)",
+            r"G_2 = G_d \frac{1 + \cos \beta}{2}",
+            r"G_3 = \rho_g G_0 \frac{1 - \cos \beta}{2}",
+            r"G = G_1 + G_2 + G_3",
         ],
     },
     "mechanical/H-7001": {

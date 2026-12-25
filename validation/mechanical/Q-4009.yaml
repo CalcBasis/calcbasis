@@ -1,0 +1,150 @@
+calculation: mechanical/Q-4009
+cases:
+- id: Q-4009-V1
+  title: 200 L/min at 5 bar
+  kind: hand_calculation
+  source: 100 strokes per minute; 5.93 volumes of free air.
+  inputs:
+    flow: 200 L/min
+    stroke_volume: 2 L
+    air_pressure: 500 kPa
+    liquid_pressure: 300 kPa
+    specific_energy: 0.11 kW*hour/m**3
+    hours: 2000 hour
+    energy_price: 0.15 1/(kW*hour)
+  expect:
+    no_warnings: true
+    results:
+      strokes:
+        value: 100.0
+        unit: 1/min
+        rel_tol: 1.0e-06
+      air_consumption:
+        value: 1186.92327
+        unit: L/min
+        rel_tol: 1.0e-06
+      air_ratio:
+        value: 5.93461633
+        unit: '1'
+        rel_tol: 1.0e-06
+      useful_power:
+        value: 1.0
+        unit: kW
+        rel_tol: 1.0e-06
+      pressure_reserve:
+        value: 200.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      electric_power:
+        value: 7.83369356
+        unit: kW
+        rel_tol: 1.0e-06
+      total_efficiency:
+        value: 0.127653704
+        unit: '1'
+        rel_tol: 1.0e-06
+      yearly_cost:
+        value: 2350.10807
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-4009-V2
+  title: Leaking valves, dead space
+  kind: hand_calculation
+  source: 'η_v = 0.8, dead share 0.2: 1.5 times the air.'
+  inputs:
+    flow: 200 L/min
+    stroke_volume: 2 L
+    air_pressure: 500 kPa
+    liquid_pressure: 300 kPa
+    volumetric_efficiency: 0.8
+    dead_share: 0.2
+  expect:
+    no_warnings: true
+    results:
+      strokes:
+        value: 125.0
+        unit: 1/min
+        rel_tol: 1.0e-06
+      air_consumption:
+        value: 1780.3849
+        unit: L/min
+        rel_tol: 1.0e-06
+      air_ratio:
+        value: 8.9019245
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-4009-V3
+  title: Near stall
+  kind: hand_calculation
+  source: 470 of 500 kPa.
+  inputs:
+    flow: 200 L/min
+    stroke_volume: 2 L
+    air_pressure: 500 kPa
+    liquid_pressure: 470 kPa
+  expect:
+    warnings:
+    - near_stall
+    results:
+      pressure_reserve:
+        value: 30.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      useful_power:
+        value: 1.56666667
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Q-4009-B1
+  title: A tenth of the pressure left
+  kind: boundary
+  source: 450 of 500 kPa at 100 kPa outside.
+  inputs:
+    flow: 200 L/min
+    stroke_volume: 2 L
+    air_pressure: 500 kPa
+    liquid_pressure: 450 kPa
+    atmospheric_pressure: 100 kPa
+  expect:
+    no_warnings: true
+    results:
+      air_ratio:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_reserve:
+        value: 50.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: Q-4009-R1
+  title: Stalled
+  kind: reject
+  source: Liquid at the air pressure.
+  inputs:
+    flow: 200 L/min
+    stroke_volume: 2 L
+    air_pressure: 500 kPa
+    liquid_pressure: 500 kPa
+  expect_error: out_of_scope
+- id: Q-4009-R2
+  title: Price without hours
+  kind: reject
+  source: The cost cannot be computed.
+  inputs:
+    flow: 200 L/min
+    stroke_volume: 2 L
+    air_pressure: 500 kPa
+    liquid_pressure: 300 kPa
+    specific_energy: 0.11 kW*hour/m**3
+    energy_price: 0.15 1/(kW*hour)
+  expect_error: missing_input
+- id: Q-4009-R3
+  title: Energy a hundred times too small
+  kind: reject
+  source: 0.001 kWh/m³.
+  inputs:
+    flow: 200 L/min
+    stroke_volume: 2 L
+    air_pressure: 500 kPa
+    liquid_pressure: 300 kPa
+    specific_energy: 0.001 kW*hour/m**3
+  expect_error: out_of_scope
