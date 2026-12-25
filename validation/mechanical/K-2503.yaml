@@ -1,0 +1,284 @@
+calculation: mechanical/K-2503
+cases:
+- id: K-2503-V1
+  title: Box girder with welds that pull above the axis
+  kind: cross_check
+  source: Deflections from the unit load theorem by numerical integration, in the script of this page.
+  inputs:
+    span:
+      value: 22.5
+      unit: m
+    inertia:
+      value: 1150000.0
+      unit: cm**4
+    line_mass:
+      value: 410.0
+      unit: kg/m
+    cut_camber:
+      value: 45.0
+      unit: mm
+    weld_force:
+      value: 620.0
+      unit: kN
+    weld_lever:
+      value: -180.0
+      unit: mm
+    trolley_mass:
+      value: 3.2
+      unit: t
+    load_mass:
+      value: 16.0
+      unit: t
+    target_camber:
+      value: 25.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      own_deflection:
+        value: 5.5559234
+        unit: mm
+        rel_tol: 1.0e-06
+      weld_change:
+        value: -2.92430124
+        unit: mm
+        rel_tol: 1.0e-06
+      trolley_deflection:
+        value: 3.08361277
+        unit: mm
+        rel_tol: 1.0e-06
+      load_deflection:
+        value: 15.4180639
+        unit: mm
+        rel_tol: 1.0e-06
+      shop_camber:
+        value: 42.0756988
+        unit: mm
+        rel_tol: 1.0e-06
+      empty_camber:
+        value: 36.5197754
+        unit: mm
+        rel_tol: 1.0e-06
+      trolley_camber:
+        value: 33.4361626
+        unit: mm
+        rel_tol: 1.0e-06
+      loaded_camber:
+        value: 18.0180987
+        unit: mm
+        rel_tol: 1.0e-06
+      place_cut:
+        value: 33.75
+        unit: mm
+        rel_tol: 1.0e-06
+      place_empty:
+        value: 27.5981786
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_cut:
+        value: 33.4802246
+        unit: mm
+        rel_tol: 1.0e-06
+- id: K-2503-V2
+  title: Long girder, more weld at the bottom, one more place
+  kind: cross_check
+  source: Deflections from the unit load theorem by numerical integration, in the script of this page.
+  inputs:
+    span:
+      value: 31.5
+      unit: m
+    inertia:
+      value: 2600000.0
+      unit: cm**4
+    line_mass:
+      value: 690.0
+      unit: kg/m
+    cut_camber:
+      value: 60.0
+      unit: mm
+    weld_force:
+      value: 480.0
+      unit: kN
+    weld_lever:
+      value: 120.0
+      unit: mm
+    trolley_mass:
+      value: 6.0
+      unit: t
+    load_mass:
+      value: 25.0
+      unit: t
+    position:
+      value: 5.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      own_deflection:
+        value: 15.8875935
+        unit: mm
+        rel_tol: 1.0e-06
+      weld_change:
+        value: 1.30846154
+        unit: mm
+        rel_tol: 1.0e-06
+      trolley_deflection:
+        value: 7.01729456
+        unit: mm
+        rel_tol: 1.0e-06
+      load_deflection:
+        value: 29.2387274
+        unit: mm
+        rel_tol: 1.0e-06
+      shop_camber:
+        value: 61.3084615
+        unit: mm
+        rel_tol: 1.0e-06
+      empty_camber:
+        value: 45.4208681
+        unit: mm
+        rel_tol: 1.0e-06
+      trolley_camber:
+        value: 38.4035735
+        unit: mm
+        rel_tol: 1.0e-06
+      loaded_camber:
+        value: 9.16484615
+        unit: mm
+        rel_tol: 1.0e-06
+      place_cut:
+        value: 32.0483749
+        unit: mm
+        rel_tol: 1.0e-06
+      place_empty:
+        value: 25.0517597
+        unit: mm
+        rel_tol: 1.0e-06
+- id: K-2503-V3
+  title: Webs cut straight
+  kind: cross_check
+  source: Deflections from the unit load theorem by numerical integration, in the script of this page.
+  inputs:
+    span:
+      value: 16.5
+      unit: m
+    inertia:
+      value: 240000.0
+      unit: cm**4
+    line_mass:
+      value: 190.0
+      unit: kg/m
+    load_mass:
+      value: 5.0
+      unit: t
+    target_camber:
+      value: 17.0
+      unit: mm
+  expect:
+    warnings:
+    - sags_empty
+    results:
+      own_deflection:
+        value: 3.5679462
+        unit: mm
+        rel_tol: 1.0e-06
+      weld_change:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      trolley_deflection:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      load_deflection:
+        value: 9.10480688
+        unit: mm
+        rel_tol: 1.0e-06
+      shop_camber:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      empty_camber:
+        value: -3.5679462
+        unit: mm
+        rel_tol: 1.0e-06
+      trolley_camber:
+        value: -3.5679462
+        unit: mm
+        rel_tol: 1.0e-06
+      loaded_camber:
+        value: -12.6727531
+        unit: mm
+        rel_tol: 1.0e-06
+      place_cut:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      place_empty:
+        value: -2.54216167
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_cut:
+        value: 20.5679462
+        unit: mm
+        rel_tol: 1.0e-06
+- id: K-2503-B1
+  title: Place at midspan
+  kind: boundary
+  source: At midspan the camber at x is the camber of the girder, and even welds change nothing.
+  inputs:
+    span:
+      value: 20.0
+      unit: m
+    inertia:
+      value: 1000000.0
+      unit: cm**4
+    line_mass:
+      value: 400.0
+      unit: kg/m
+    cut_camber:
+      value: 40.0
+      unit: mm
+    weld_force:
+      value: 500.0
+      unit: kN
+    position:
+      value: 10.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      place_cut:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+      shop_camber:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+      weld_change:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      place_empty:
+        value: 36.1084722
+        unit: mm
+        rel_tol: 1.0e-06
+- id: K-2503-R1
+  title: Place outside the span
+  kind: reject
+  source: The place must lie on the girder.
+  inputs:
+    span:
+      value: 20.0
+      unit: m
+    inertia:
+      value: 1000000.0
+      unit: cm**4
+    line_mass:
+      value: 400.0
+      unit: kg/m
+    position:
+      value: 24.0
+      unit: m
+  expect_error: invalid_value

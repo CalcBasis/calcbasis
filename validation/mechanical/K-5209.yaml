@@ -1,0 +1,281 @@
+calculation: mechanical/K-5209
+cases:
+- id: K-5209-V1
+  title: Two beams between shaft walls
+  kind: cross_check
+  source: Stiff foot frame on four springs and a beam model with 40 elements, in the script of this page.
+  inputs:
+    vertical_load:
+      value: 780.0
+      unit: kN
+    leg_distance:
+      value: 1.8
+      unit: m
+    span:
+      value: 4.2
+      unit: m
+    first_leg:
+      value: 1.2
+      unit: m
+    inertia:
+      value: 76000.0
+      unit: cm**4
+    section_modulus:
+      value: 3040.0
+      unit: cm**3
+    line_mass:
+      value: 233.0
+      unit: kg/m
+    bracket_lever:
+      value: 0.16
+      unit: m
+    bracket_height:
+      value: 0.45
+      unit: m
+    bearing_length:
+      value: 200.0
+      unit: mm
+    bearing_width:
+      value: 300.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      leg_most:
+        value: 195.0
+        unit: kN
+        rel_tol: 1.0e-06
+      leg_other:
+        value: 195.0
+        unit: kN
+        rel_tol: 1.0e-06
+      leg_least:
+        value: 195.0
+        unit: kN
+        rel_tol: 1.0e-06
+      left_support:
+        value: 199.798394
+        unit: kN
+        rel_tol: 1.0e-06
+      right_support:
+        value: 199.798394
+        unit: kN
+        rel_tol: 1.0e-06
+      beam_moment:
+        value: 239.038314
+        unit: kN*m
+        rel_tol: 1.0e-05
+      beam_stress:
+        value: 78.6310242
+        unit: MPa
+        rel_tol: 1.0e-05
+      beam_deflection:
+        value: 2.93902194
+        unit: mm
+        rel_tol: 1.0e-05
+      bracket_moment:
+        value: 31.967743
+        unit: kN*m
+        rel_tol: 1.0e-06
+      bracket_pull:
+        value: 71.0394289
+        unit: kN
+        rel_tol: 1.0e-06
+      bearing_pressure:
+        value: 3.32997323
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-5209-V2
+  title: Moment at an angle to the beams
+  kind: cross_check
+  source: Stiff foot frame on four springs and a beam model with 40 elements, in the script of this page.
+  inputs:
+    vertical_load:
+      value: 900.0
+      unit: kN
+    leg_distance:
+      value: 2.0
+      unit: m
+    span:
+      value: 5.5
+      unit: m
+    first_leg:
+      value: 0.9
+      unit: m
+    inertia:
+      value: 120000.0
+      unit: cm**4
+    section_modulus:
+      value: 4100.0
+      unit: cm**3
+    moment:
+      value: 420.0
+      unit: kN*m
+    jib_angle:
+      value: 35.0
+      unit: deg
+    line_mass:
+      value: 250.0
+      unit: kg/m
+  expect:
+    no_warnings: true
+    results:
+      leg_most:
+        value: 371.23649
+        unit: kN
+        rel_tol: 1.0e-06
+      leg_other:
+        value: 199.214561
+        unit: kN
+        rel_tol: 1.0e-06
+      leg_least:
+        value: 78.7635095
+        unit: kN
+        rel_tol: 1.0e-06
+      left_support:
+        value: 348.851501
+        unit: kN
+        rel_tol: 1.0e-06
+      right_support:
+        value: 235.083695
+        unit: kN
+        rel_tol: 1.0e-06
+      beam_moment:
+        value: 602.930988
+        unit: kN*m
+        rel_tol: 1.0e-05
+      beam_stress:
+        value: 147.056339
+        unit: MPa
+        rel_tol: 1.0e-05
+      beam_deflection:
+        value: 6.49685182
+        unit: mm
+        rel_tol: 1.0e-05
+- id: K-5209-V3
+  title: Large moment pulls up a leg
+  kind: cross_check
+  source: Stiff foot frame on four springs and a beam model with 40 elements, in the script of this page.
+  inputs:
+    vertical_load:
+      value: 520.0
+      unit: kN
+    leg_distance:
+      value: 1.6
+      unit: m
+    span:
+      value: 4.8
+      unit: m
+    first_leg:
+      value: 1.6
+      unit: m
+    inertia:
+      value: 90000.0
+      unit: cm**4
+    section_modulus:
+      value: 3300.0
+      unit: cm**3
+    moment:
+      value: 700.0
+      unit: kN*m
+    jib_angle:
+      value: 90.0
+      unit: deg
+  expect:
+    warnings:
+    - leg_lifts
+    results:
+      leg_most:
+        value: 348.75
+        unit: kN
+        rel_tol: 1.0e-06
+      leg_other:
+        value: 348.75
+        unit: kN
+        rel_tol: 1.0e-06
+      leg_least:
+        value: -88.75
+        unit: kN
+        rel_tol: 1.0e-06
+      left_support:
+        value: 348.75
+        unit: kN
+        rel_tol: 1.0e-06
+      right_support:
+        value: 348.75
+        unit: kN
+        rel_tol: 1.0e-06
+      beam_moment:
+        value: 558.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      beam_stress:
+        value: 169.090909
+        unit: MPa
+        rel_tol: 1.0e-05
+      beam_deflection:
+        value: 7.2431746
+        unit: mm
+        rel_tol: 1.0e-05
+- id: K-5209-B1
+  title: Legs at the third points, no own weight
+  kind: boundary
+  source: Two equal forces at the third points give M = P·l/3 and δ = 23·P·l³/(648·E·I).
+  inputs:
+    vertical_load:
+      value: 600.0
+      unit: kN
+    leg_distance:
+      value: 2.0
+      unit: m
+    span:
+      value: 6.0
+      unit: m
+    first_leg:
+      value: 2.0
+      unit: m
+    inertia:
+      value: 100000.0
+      unit: cm**4
+    section_modulus:
+      value: 4000.0
+      unit: cm**3
+  expect:
+    no_warnings: true
+    results:
+      beam_moment:
+        value: 300.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      left_support:
+        value: 150.0
+        unit: kN
+        rel_tol: 1.0e-06
+      beam_deflection:
+        value: 5.47619048
+        unit: mm
+        rel_tol: 1.0e-06
+- id: K-5209-R1
+  title: Legs wider than the beam
+  kind: reject
+  source: Both legs must stand between the supports.
+  inputs:
+    vertical_load:
+      value: 600.0
+      unit: kN
+    leg_distance:
+      value: 2.0
+      unit: m
+    span:
+      value: 3.0
+      unit: m
+    first_leg:
+      value: 1.5
+      unit: m
+    inertia:
+      value: 100000.0
+      unit: cm**4
+    section_modulus:
+      value: 4000.0
+      unit: cm**3
+  expect_error: invalid_value
