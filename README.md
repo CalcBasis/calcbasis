@@ -690,21 +690,21 @@ pressure and condensation inside the wall.
 </details>
 
 <details>
-<summary><b>🌀 Pumps, fans and compressors</b> · 187 open, more being added</summary>
+<summary><b>🌀 Pumps, fans and compressors</b> · 187 open, 9 hosted, more being added</summary>
 
 <br>
 
-| Group | Open |
-| --- | ---: |
-| [Selection, power and test data of pumps and fans](https://calcbasis.com/calculations/mechanical/machine-selection/) | 15 |
-| [Centrifugal pumps](https://calcbasis.com/calculations/mechanical/centrifugal-pumps/) | 41 |
-| [Positive displacement and metering pumps](https://calcbasis.com/calculations/mechanical/displacement-pumps/) | 18 |
-| [Pump stations](https://calcbasis.com/calculations/mechanical/pump-stations/) | 16 |
-| [Fans, ducts, hoods and stacks](https://calcbasis.com/calculations/mechanical/fans-ducts/) | 22 |
-| [Gas compression](https://calcbasis.com/calculations/mechanical/gas-compression/) | 25 |
-| [Reciprocating and rotary compressors, blowers](https://calcbasis.com/calculations/mechanical/displacement-compressors/) | 19 |
-| [Vacuum systems](https://calcbasis.com/calculations/mechanical/vacuum-systems/) | 10 |
-| [Expanders, drives, upkeep, cooling and noise](https://calcbasis.com/calculations/mechanical/expanders-drives-noise/) | 21 |
+| Group | Open | Hosted |
+| --- | ---: | ---: |
+| [Selection, power and test data of pumps and fans](https://calcbasis.com/calculations/mechanical/machine-selection/) | 15 | – |
+| [Centrifugal pumps](https://calcbasis.com/calculations/mechanical/centrifugal-pumps/) | 41 | 2 |
+| [Positive displacement and metering pumps](https://calcbasis.com/calculations/mechanical/displacement-pumps/) | 18 | – |
+| [Pump stations](https://calcbasis.com/calculations/mechanical/pump-stations/) | 16 | – |
+| [Fans, ducts, hoods and stacks](https://calcbasis.com/calculations/mechanical/fans-ducts/) | 22 | 3 |
+| [Gas compression](https://calcbasis.com/calculations/mechanical/gas-compression/) | 25 | – |
+| [Reciprocating and rotary compressors, blowers](https://calcbasis.com/calculations/mechanical/displacement-compressors/) | 19 | 3 |
+| [Vacuum systems](https://calcbasis.com/calculations/mechanical/vacuum-systems/) | 10 | – |
+| [Expanders, drives, upkeep, cooling and noise](https://calcbasis.com/calculations/mechanical/expanders-drives-noise/) | 21 | 1 |
 
 Specific speed in five systems, coefficients and test curves, efficiency of a pump set from site readings. Centrifugal
 pumps: speed control and impeller trimming against a system curve, height above the water at altitude, head from
