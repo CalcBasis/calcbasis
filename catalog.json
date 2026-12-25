@@ -975,7 +975,7 @@
   },
   "counts": {
     "available": 3975,
-    "hosted": 581,
+    "hosted": 592,
     "planned": 0
   },
   "engine_changes": [
@@ -641608,6 +641608,48 @@
       "featured_case": "K-2208-V2"
     },
     {
+      "id": "mechanical/K-2214",
+      "name": "Fatigue life of a crane girder under a moving trolley",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Number of lifts and years until a welded detail of a crane girder fails in fatigue, from the lifts of a working day, the stress history while the trolley moves, rainflow counting and the damage sum.",
+      "methods": [
+        "EN 1993-1-9:2005 fatigue lines; linear damage sum with rainflow counting"
+      ],
+      "related": [
+        "mechanical/K-2201",
+        "mechanical/K-2208",
+        "mechanical/K-3012",
+        "mechanical/K-8206",
+        "mechanical/G-8301"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "起重机主梁疲劳寿命（雨流计数）",
+      "keywords": [
+        "crane girder fatigue life moving trolley",
+        "rainflow miner damage crane girder",
+        "remaining fatigue life overhead crane girder",
+        "load spectrum trolley stress history",
+        "起重机主梁 疲劳寿命",
+        "主梁 设计寿命 雨流计数 累积损伤",
+        "移动小车 应力谱 Miner",
+        "桥式起重机 疲劳 载荷谱"
+      ],
+      "group": "crane-members",
+      "slug": "k-2214-girder-fatigue-life",
+      "guidance": "Use this for a crane whose lifts are known, for example a process crane or an old crane with a log of its loads. One row for each kind of lift is enough. The worst row shows which lifts use up the life, and often a lower load or another path of the trolley there helps most. It is part of the hosted service.",
+      "updated": "2026-12-25T04:29:27+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/K-2301",
       "name": "Plate buckling of a web or flange panel of a crane girder",
       "version": "1.0.0",
@@ -642296,6 +642338,48 @@
         }
       ],
       "featured_case": "K-2309-V1"
+    },
+    {
+      "id": "mechanical/K-2314",
+      "name": "Web panels of a crane box girder: buckling along the whole span",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Buckling safety of every web panel and of the top flange of a crane box girder, panel by panel along the span, with the worst place of the trolley for each panel, by IS 807.",
+      "methods": [
+        "IS 807:2006"
+      ],
+      "related": [
+        "mechanical/K-2301",
+        "mechanical/K-3012",
+        "mechanical/K-2309",
+        "mechanical/K-3102",
+        "mechanical/K-3015"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "箱形主梁腹板沿跨度逐格屈曲",
+      "keywords": [
+        "crane box girder web panel buckling along span",
+        "moving trolley web plate stability check",
+        "IS 807 clause 16 web panels stiffeners",
+        "longitudinal stiffener box girder buckling",
+        "主梁 腹板 区格 稳定 逐格",
+        "箱形梁 腹板 局部稳定 移动小车",
+        "横向加劲肋 纵向加劲肋 区格校核",
+        "起重机 主梁 腹板 屈曲"
+      ],
+      "group": "crane-girders",
+      "slug": "k-2314-web-panels-span",
+      "guidance": "Use this to place cross stiffeners and long stiffeners on the webs of a crane box girder. If the panels at midspan fail, a long stiffener near the top helps more than closer diaphragms. If the end panels fail, use closer stiffeners or a thicker web there. It is part of the hosted service.",
+      "updated": "2026-12-25T04:29:27+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/K-2401",
@@ -646590,6 +646674,49 @@
       "featured_case": "K-3011-V4"
     },
     {
+      "id": "mechanical/K-3012",
+      "name": "Box girder of a bridge crane: strength at several sections",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Bending, shear, wheel pressure and combined stress of a crane box girder at middle, quarter, support and other sections, each with the worst trolley place and the factors of IS 807.",
+      "methods": [
+        "IS 807:2006"
+      ],
+      "related": [
+        "mechanical/K-3007",
+        "mechanical/K-2314",
+        "mechanical/K-2002",
+        "mechanical/K-3101",
+        "mechanical/K-3015",
+        "mechanical/K-2501"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "箱形主梁多截面成套强度",
+      "keywords": [
+        "crane box girder strength check middle quarter support",
+        "bridge crane girder stress moving trolley sections",
+        "IS 807 girder strength impact duty factor",
+        "box girder combined stress wheel load",
+        "起重机主梁 强度 成套校核",
+        "箱形主梁 跨中 四分之一跨 支承处",
+        "桥式起重机 主梁 应力 移动小车",
+        "主梁 截面 强度 利用率"
+      ],
+      "group": "crane-girders",
+      "slug": "k-3012-box-girder-sections",
+      "guidance": "Use this for the strength check of a welded box girder. Enter one row for midspan, one for each place where a plate gets thinner and one near the support, where shear is largest. Rows with a large reserve show where thinner plates are enough. It is part of the hosted service.",
+      "updated": "2026-12-25T04:29:27+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/K-3014",
       "name": "Crane girder with a lower end",
       "version": "1.0.0",
@@ -646942,6 +647069,48 @@
         }
       ],
       "featured_case": "K-3014-V1"
+    },
+    {
+      "id": "mechanical/K-3015",
+      "name": "Lightest box girder for a bridge crane",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Depth, width and plate thicknesses of the lightest box girder of a bridge crane that meets strength, plate buckling, deflection and the proportions of IS 807 at the same time.",
+      "methods": [
+        "IS 807:2006"
+      ],
+      "related": [
+        "mechanical/K-3012",
+        "mechanical/K-2314",
+        "mechanical/K-2501",
+        "mechanical/K-2309",
+        "mechanical/K-2214"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "箱形主梁最小自重截面",
+      "keywords": [
+        "lightest crane box girder design",
+        "minimum weight bridge crane girder optimization",
+        "optimum box girder depth plate thickness",
+        "crane girder sizing strength deflection buckling",
+        "箱形主梁 最小自重 优化",
+        "起重机主梁 截面 选型 自动",
+        "主梁 梁高 板厚 优化设计",
+        "桥式起重机 主梁 轻量化"
+      ],
+      "group": "crane-girders",
+      "slug": "k-3015-lightest-box-girder",
+      "guidance": "Use this for the first size of a box girder. Look at the limit that governs: if it is deflection, a higher strength of steel saves nothing, and more depth does. Then refine the plates along the span with K-3012 and the stiffeners with K-2314. It is part of the hosted service.",
+      "updated": "2026-12-25T04:29:27+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/K-3101",
@@ -648208,6 +648377,49 @@
       "featured_case": "K-3110-V1"
     },
     {
+      "id": "mechanical/K-3208",
+      "name": "Bridge crane girder made of four trusses: member forces",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Forces in the main truss below the rail, the outer truss at the walkway and the two horizontal trusses of a four-truss bridge crane, with the bending of the rail chord between the nodes.",
+      "methods": [
+        "Statics of rigid bodies and elastic beams (own derivation)"
+      ],
+      "related": [
+        "mechanical/K-3305",
+        "mechanical/K-3007",
+        "mechanical/K-2406",
+        "mechanical/K-3012",
+        "mechanical/K-2002"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "四桁架式桥架杆件内力",
+      "keywords": [
+        "four truss bridge crane girder",
+        "lattice bridge crane main truss auxiliary truss",
+        "horizontal truss of a crane bridge",
+        "crane truss girder rail chord bending",
+        "crane lattice girder member forces trolley",
+        "四桁架 桥架 内力",
+        "主桁架 辅助桁架 水平桁架",
+        "桁架式桥式起重机 杆件内力",
+        "起重机 桁架主梁 上弦 局部弯曲"
+      ],
+      "group": "crane-girders",
+      "slug": "k-3208-four-truss-bridge",
+      "guidance": "Use this for old and light bridge cranes with a walkway beside the rail. The rail chord usually governs, because it bends between the nodes as well. Shorter panels or extra posts below the rail lower this bending more than a larger area does. It is part of the hosted service.",
+      "updated": "2026-12-25T04:29:27+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/K-3210",
       "name": "Crane girder with posts and no diagonals (Vierendeel girder)",
       "tier": "cloud",
@@ -648236,7 +648448,7 @@
       "group": "crane-girders",
       "slug": "k-3210-vierendeel-crane-girder",
       "guidance": "Use this for a girder without diagonals, for example with a walkway or drives inside. If it bends too much, first compare the deflection with the one for panels that do not rack: shorter panels or stiffer posts then help more than larger chords. It is part of the hosted service.",
-      "updated": "2026-12-25T03:56:20+00:00",
+      "updated": "2026-12-25T04:29:27+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -650295,7 +650507,7 @@
       "group": "crane-girders",
       "slug": "k-3309-trolley-frame-grid",
       "guidance": "Use this for a trolley frame with several cross beams. Put the drum bearings, the sheaves and the gearbox in as loads on their cross beams. Leave the torsion constant of the side beams out for open sections, and give it for box sections. It is part of the hosted service.",
-      "updated": "2026-12-25T03:56:20+00:00",
+      "updated": "2026-12-25T04:29:27+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -650336,7 +650548,7 @@
       "group": "crane-girders",
       "slug": "k-3311-double-girder-bridge-grid",
       "guidance": "Use this when the two girders of a bridge carry different trolley loads or when the joint at the end carriage must be designed. Girders with the same load do not help each other. Take the moment at the girder end into the check of the bolted or welded joint. It is part of the hosted service.",
-      "updated": "2026-12-25T03:56:20+00:00",
+      "updated": "2026-12-25T04:29:27+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -651063,7 +651275,7 @@
       "group": "crane-girders",
       "slug": "k-3403-gantry-leg-plane",
       "guidance": "Use this to compare leg shapes of a gantry crane or to size one leg and its sill beam. L and C legs give room for the load to pass, but their foot carries the full moment. A and U legs share it. Run braking in both directions, because the load beside the middle adds to one of them. It is part of the hosted service.",
-      "updated": "2026-12-25T03:56:20+00:00",
+      "updated": "2026-12-25T04:29:27+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -656485,7 +656697,7 @@
       "group": "crane-booms",
       "slug": "k-4005-boom-second-order",
       "guidance": "Use this for a long crawler or truck crane boom with side load. Start with a lean of 1 to 2 mm for each metre and the rope share from K-4004. If the moment grows by more than about a half, a stiffer boom helps more than a stronger steel. It is part of the hosted service.",
-      "updated": "2026-12-25T03:56:20+00:00",
+      "updated": "2026-12-25T04:29:27+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -656878,7 +657090,7 @@
       "group": "crane-booms",
       "slug": "k-4010-boom-jib-forces",
       "guidance": "Use this for a fixed or luffing jib on a lattice boom. Take the push and the cross force at the boom head into the check of the boom. A longer strut lowers the pull of the stays and the push in the jib. It is part of the hosted service.",
-      "updated": "2026-12-25T03:56:20+00:00",
+      "updated": "2026-12-25T04:29:27+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -657451,6 +657663,49 @@
         }
       ],
       "featured_case": "K-4012-V1"
+    },
+    {
+      "id": "mechanical/K-4013",
+      "name": "Lattice boom: load by the strength of the chords",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Load that a lattice boom can carry at a given angle before its most loaded chord reaches its limit, with own weight, luffing ropes, side load, wind and the bent shape in both planes, and the largest radius for a wanted load.",
+      "methods": [
+        "Statics of rigid bodies and elastic beams (own derivation)"
+      ],
+      "related": [
+        "mechanical/K-4005",
+        "mechanical/K-4001",
+        "mechanical/K-4003",
+        "mechanical/K-4010",
+        "mechanical/K-7003",
+        "mechanical/K-5004"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "桁架臂强度决定的起重量",
+      "keywords": [
+        "lattice boom load chart strength",
+        "crawler crane boom capacity chord force",
+        "boom rated load structural limit radius",
+        "lattice boom second order side load capacity",
+        "桁架臂 起重量 特性曲线 强度",
+        "履带吊 臂架 强度控制 起重量",
+        "起重臂 主弦杆 承载 起重量 幅度",
+        "起重性能表 结构强度 段"
+      ],
+      "group": "crane-booms",
+      "slug": "k-4013-boom-strength-load",
+      "guidance": "Use this to see which part of a load chart comes from the strength of the boom, and how much side load, wind and lean take away. If the axial part is small, bending to the side governs, and a wider boom helps more than stronger chords. It is part of the hosted service.",
+      "updated": "2026-12-25T04:29:27+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/K-4015",
@@ -659932,7 +660187,7 @@
       "group": "crane-booms",
       "slug": "k-4110-telescopic-boom-deflection",
       "guidance": "Use this for the shift of the head of a telescopic boom under load, once in the luffing plane and once to the side. If the part from play is large, longer overlaps help more than thicker plates. Take the largest moment into the check of the section. It is part of the hosted service.",
-      "updated": "2026-12-25T03:56:20+00:00",
+      "updated": "2026-12-25T04:29:27+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -665661,7 +665916,7 @@
       "group": "crane-towers",
       "slug": "k-5002-tower-second-order",
       "guidance": "Use this for a tower crane that stands free, before the first wall tie. Run the case at work and the storm case. Give the stiffness of the base if the crane stands on soil or on a cross base, because a base that turns adds a lot to the shift of the top. It is part of the hosted service.",
-      "updated": "2026-12-25T03:56:20+00:00",
+      "updated": "2026-12-25T04:29:27+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -671105,7 +671360,7 @@
       "group": "crane-towers",
       "slug": "k-5202-mast-elastic-ties",
       "guidance": "Use this for a tower crane that is tied to a building. Compare the top tie with the value for stiff ties: soft ties move load down to the next tie. Take the stiffness from the tie bars and the wall together, and repeat the run for every climbing stage. It is part of the hosted service.",
-      "updated": "2026-12-25T03:56:20+00:00",
+      "updated": "2026-12-25T04:29:27+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -672125,7 +672380,7 @@
       "group": "crane-towers",
       "slug": "k-5206-tower-crane-tie-spacing",
       "guidance": "Use this at the start of a high-rise project to see how many wall ties a tower crane needs. Run the case at work and the storm case and take the smaller height. Then check the chosen ties with K-5202, because real ties and walls give way. It is part of the hosted service.",
-      "updated": "2026-12-25T03:56:20+00:00",
+      "updated": "2026-12-25T04:29:27+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -673551,6 +673806,49 @@
       "featured_case": "K-5210-V1"
     },
     {
+      "id": "mechanical/K-5211",
+      "name": "Tower crane climbing cage: rollers, crossbeam and steps",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Roller forces of the climbing cage of a tower crane, and the strength of the crossbeam below the ram, the steps on the mast with their welds, and the cage legs.",
+      "methods": [
+        "Statics of rigid bodies and elastic beams (own derivation)"
+      ],
+      "related": [
+        "mechanical/K-5210",
+        "mechanical/K-5208",
+        "mechanical/K-5201",
+        "mechanical/K-5003",
+        "mechanical/K-2101"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "塔机顶升套架、顶升横梁与踏步强度",
+      "keywords": [
+        "tower crane climbing cage strength",
+        "climbing frame guide roller force",
+        "tower crane climbing crossbeam",
+        "mast step climbing lug weld",
+        "jacking of a tower crane unbalanced moment",
+        "塔机 顶升套架 强度",
+        "顶升横梁 计算",
+        "踏步 焊缝 强度",
+        "顶升 滚轮 反力 不平衡力矩"
+      ],
+      "group": "crane-towers",
+      "slug": "k-5211-climbing-cage-strength",
+      "guidance": "Use this before a tower crane climbs, or to check a repaired crossbeam or step. First bring the offset of the lifted parts close to the balance offset with K-5210. Then look at the step and its weld, because one step carries half of the crane top. It is part of the hosted service.",
+      "updated": "2026-12-25T04:29:27+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/K-5213",
       "name": "Cast-in anchor leg of a tower crane",
       "version": "1.0.0",
@@ -674287,7 +674585,7 @@
       "group": "crane-stability",
       "slug": "k-6002-outriggers-flexible-chassis",
       "guidance": "Use this for the largest outrigger load of a truck crane whose chassis twists. Leave the slewing angle out to search all angles. If you do not know the torsional stiffness, run a low and a high value and size the pads for the larger load. It is part of the hosted service.",
-      "updated": "2026-12-25T03:56:20+00:00",
+      "updated": "2026-12-25T04:29:27+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -674932,6 +675230,48 @@
         }
       ],
       "featured_case": "K-6004-V1"
+    },
+    {
+      "id": "mechanical/K-6005",
+      "name": "Mobile crane chassis on four jacks: bending and torsion",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Bending, torsion and combined stress of the chassis frame of a mobile crane on four jacks for all slewing angles, with the loads on the jacks and the moment of the outrigger beams.",
+      "methods": [
+        "Statics of rigid bodies and elastic beams (own derivation)"
+      ],
+      "related": [
+        "mechanical/K-6001",
+        "mechanical/K-6003",
+        "mechanical/K-6004",
+        "mechanical/K-6002"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "流动式起重机车架弯扭强度",
+      "keywords": [
+        "mobile crane chassis frame strength",
+        "carrier frame torsion outriggers",
+        "truck crane frame bending and torsion",
+        "outrigger jack loads elastic frame",
+        "one outrigger lifts off mobile crane",
+        "汽车起重机 车架 强度 计算",
+        "底盘大梁 弯扭",
+        "支腿反力 车架扭转刚度",
+        "起重机 车架 四支腿 三支腿"
+      ],
+      "group": "crane-stability",
+      "slug": "k-6005-mobile-crane-chassis",
+      "guidance": "Use this for the box frame of a truck crane or all-terrain crane on its jacks. Look at the angle and the place that govern. A frame that is stiff in torsion spreads the side moment over both axles, and a soft one leaves it with the nearer and stiffer axle. It is part of the hosted service.",
+      "updated": "2026-12-25T04:29:27+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/K-6007",
@@ -677863,6 +678203,48 @@
       "featured_case": "K-6104-V1"
     },
     {
+      "id": "mechanical/K-6105",
+      "name": "Quay crane: moments of girder and hinged boom, stays and supports",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Largest moments of the girder and of the hinged boom of a ship to shore crane while the trolley moves from the back reach to the tip, with the forces of fore stays, back stay, mast and legs.",
+      "methods": [
+        "Statics of rigid bodies and elastic beams (own derivation)"
+      ],
+      "related": [
+        "mechanical/K-6106",
+        "mechanical/K-6109",
+        "mechanical/K-3405",
+        "mechanical/K-3004",
+        "mechanical/K-2214"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "岸桥大梁与铰接前伸臂内力",
+      "keywords": [
+        "ship to shore crane boom girder moment",
+        "quay crane girder moving trolley moment envelope",
+        "container crane forestay force boom hinge",
+        "STS crane boom tip deflection",
+        "岸桥 前大梁 后大梁 内力",
+        "岸边集装箱起重机 大梁 弯矩包络",
+        "岸桥 前拉杆 小车 移动载荷",
+        "岸桥 大梁 铰点 挠度"
+      ],
+      "group": "crane-girders",
+      "slug": "k-6105-quay-crane-girder",
+      "guidance": "Use this for the first sizes of girder, boom and stays of a ship-to-shore crane. Move the anchors of the stays until the sagging and hogging moments of the boom are alike. Take the loads on the legs into the wheel loads and the uplift check. It is part of the hosted service.",
+      "updated": "2026-12-25T04:29:27+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/K-6106",
       "name": "Quay crane boom: forestay, backstay and apex loads",
       "version": "1.0.0",
@@ -680651,7 +681033,7 @@
       "group": "crane-booms",
       "slug": "k-6302-guy-pretension",
       "guidance": "Use this to choose the pretension of the guys of a derrick or lifting mast. A guy with too little pretension hangs through and holds the mast only after a large movement. If the modulus with sag is far below the modulus of the rope, raise the pretension. It is part of the hosted service.",
-      "updated": "2026-12-25T03:56:20+00:00",
+      "updated": "2026-12-25T04:29:27+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -682112,7 +682494,7 @@
       "group": "crane-booms",
       "slug": "k-6308-track-rope-tension-state",
       "guidance": "Use this for the track rope of a cable crane that is fixed at both ends. Run the coldest day for the largest pull and the warmest day for the largest sag. If the safety is too low, more sag lowers the pull more cheaply than a thicker rope. It is part of the hosted service.",
-      "updated": "2026-12-25T03:56:20+00:00",
+      "updated": "2026-12-25T04:29:27+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -696483,6 +696865,49 @@
       "featured_case": "K-8206-V3"
     },
     {
+      "id": "mechanical/K-8207",
+      "name": "Uprating a crane: structure at a higher rated load",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Checks the results of an old calculation at a higher rated load, gives the largest load that every check allows, and the lifts that are left before fatigue ends the life.",
+      "methods": [
+        "Statics of rigid bodies and elastic beams (own derivation)"
+      ],
+      "related": [
+        "mechanical/K-8206",
+        "mechanical/K-8201",
+        "mechanical/K-8209",
+        "mechanical/K-8210",
+        "mechanical/K-2214"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "起重机增容改造结构复核",
+      "keywords": [
+        "crane uprating structural check",
+        "increase rated capacity of a crane",
+        "crane modernization higher load",
+        "crane derating largest allowable load",
+        "remaining life after uprating",
+        "起重机 增容 改造 结构复核",
+        "提高额定起重量 校核",
+        "起重机 降载使用 允许起重量",
+        "改造后 剩余寿命"
+      ],
+      "group": "crane-stability",
+      "slug": "k-8207-crane-uprating-check",
+      "guidance": "Use this when a plant wants a higher rated load on an old crane, or to find the load to which a weak crane must be derated. Copy one row for each check from the old calculation. The limiting row shows which part to strengthen first. It is part of the hosted service.",
+      "updated": "2026-12-25T04:29:27+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/K-8208",
       "name": "Heat straightening of a sagging crane girder",
       "version": "1.0.0",
@@ -697584,6 +698009,49 @@
         }
       ],
       "featured_case": "K-8210-V1"
+    },
+    {
+      "id": "mechanical/K-8211",
+      "name": "Bridge crane girder: full check report",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Strength, wheel pressure, plate buckling, deflection, proportions and fatigue of a welded box girder of a bridge crane in one report, with the governing check.",
+      "methods": [
+        "IS 807:2006"
+      ],
+      "related": [
+        "mechanical/K-3012",
+        "mechanical/K-2314",
+        "mechanical/K-3015",
+        "mechanical/K-2214",
+        "mechanical/K-2501"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "桥式起重机主梁成套校核报告",
+      "keywords": [
+        "bridge crane girder calculation report",
+        "complete check of a crane box girder",
+        "IS 807 crane girder verification",
+        "overhead crane girder strength stability deflection fatigue",
+        "crane structure check summary",
+        "桥式起重机 主梁 校核报告",
+        "起重机 金属结构 成套计算",
+        "箱形主梁 强度 稳定 刚度 疲劳",
+        "主梁 计算书"
+      ],
+      "group": "crane-girders",
+      "slug": "k-8211-bridge-girder-report",
+      "guidance": "Use this as the last step of a girder design or for a quick review of a girder that exists. It runs all checks with one set of inputs and names those that fail. Open the single pages for the panel, section or lift that governs. It is part of the hosted service.",
+      "updated": "2026-12-25T04:29:27+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-25",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/L-1002",
