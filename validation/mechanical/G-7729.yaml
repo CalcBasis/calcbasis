@@ -1,0 +1,233 @@
+calculation: mechanical/G-7729
+cases:
+- id: G-7729-V1
+  title: Special frame with reduced beam sections
+  kind: hand_calculation
+  source: Equations 2.4-1 to 2.4-4 of AISC 358-22.
+  inputs:
+    frame: SMF
+    plastic_modulus: 2600.0 cm^3
+    yield_strength: 345.0 MPa
+    ry: 1.1
+    clear_span: 8.5 m
+    hinge_distance: 350.0 mm
+    gravity_load: 20.0 kN/m
+    point_load: 0.0 kN
+    moment_ends: both
+    tensile_strength: 450.0 MPa
+  expect:
+    no_warnings: true
+    results:
+      hinge_shear:
+        value: 369.5
+        unit: kN
+        rel_tol: 1.0e-05
+      face_shear:
+        value: 376.5
+        unit: kN
+        rel_tol: 1.0e-05
+      face_moment:
+        value: 1266.18
+        unit: kN*m
+        rel_tol: 1.0e-05
+      hinge_moment:
+        value: 1136.85
+        unit: kN*m
+        rel_tol: 1.0e-05
+      seismic_shear:
+        value: 291.5
+        unit: kN
+        rel_tol: 1.0e-05
+      gravity_shear:
+        value: 78.0
+        unit: kN
+        rel_tol: 1.0e-05
+      hinge_spacing:
+        value: 7.8
+        unit: m
+        rel_tol: 1.0e-05
+      peak_factor_used:
+        value: 1.15217
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7729-V2
+  title: Ordinary frame with a load at midspan
+  kind: hand_calculation
+  source: 2·1.1·R_y·M_p/L_cf plus the simple beam shear.
+  inputs:
+    frame: OMF
+    plastic_modulus: 3200.0 cm^3
+    yield_strength: 345.0 MPa
+    ry: 1.1
+    clear_span: 9.0 m
+    hinge_distance: 0.0 mm
+    gravity_load: 15.0 kN/m
+    point_load: 80.0 kN
+    moment_ends: both
+  expect:
+    no_warnings: true
+    results:
+      hinge_shear:
+        value: 404.353
+        unit: kN
+        rel_tol: 1.0e-05
+      face_shear:
+        value: 404.353
+        unit: kN
+        rel_tol: 1.0e-05
+      face_moment:
+        value: 1335.84
+        unit: kN*m
+        rel_tol: 1.0e-05
+      hinge_moment:
+        value: 1335.84
+        unit: kN*m
+        rel_tol: 1.0e-05
+      seismic_shear:
+        value: 296.853
+        unit: kN
+        rel_tol: 1.0e-05
+      gravity_shear:
+        value: 107.5
+        unit: kN
+        rel_tol: 1.0e-05
+      hinge_spacing:
+        value: 9.0
+        unit: m
+        rel_tol: 1.0e-05
+      peak_factor_used:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7729-V3
+  title: Intermediate frame with one pinned end
+  kind: hand_calculation
+  source: Free body between the hinge and the pin.
+  inputs:
+    frame: IMF
+    plastic_modulus: 2000.0 cm^3
+    yield_strength: 248.0 MPa
+    ry: 1.5
+    clear_span: 7.0 m
+    hinge_distance: 300.0 mm
+    gravity_load: 12.0 kN/m
+    point_load: 50.0 kN
+    moment_ends: one
+    point_load_position: 2.0 m
+  expect:
+    no_warnings: true
+    results:
+      hinge_shear:
+        value: 199.663
+        unit: kN
+        rel_tol: 1.0e-05
+      face_shear:
+        value: 203.263
+        unit: kN
+        rel_tol: 1.0e-05
+      face_moment:
+        value: 878.299
+        unit: kN*m
+        rel_tol: 1.0e-05
+      hinge_moment:
+        value: 818.4
+        unit: kN*m
+        rel_tol: 1.0e-05
+      seismic_shear:
+        value: 122.149
+        unit: kN
+        rel_tol: 1.0e-05
+      gravity_shear:
+        value: 77.5134
+        unit: kN
+        rel_tol: 1.0e-05
+      hinge_spacing:
+        value: 6.7
+        unit: m
+        rel_tol: 1.0e-05
+      peak_factor_used:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7729-B1
+  title: WUF-W joint without gravity load
+  kind: boundary
+  source: 'Hinge at the column face: face and hinge values are the same.'
+  inputs:
+    frame: SMF
+    plastic_modulus: 3000.0 cm^3
+    yield_strength: 345.0 MPa
+    ry: 1.1
+    clear_span: 8.0 m
+    hinge_distance: 0.0 mm
+    gravity_load: 0.0 kN/m
+    point_load: 0.0 kN
+    moment_ends: both
+    peak_factor: 1.4
+  expect:
+    no_warnings: true
+    results:
+      hinge_shear:
+        value: 398.475
+        unit: kN
+        rel_tol: 1.0e-05
+      face_shear:
+        value: 398.475
+        unit: kN
+        rel_tol: 1.0e-05
+      face_moment:
+        value: 1593.9
+        unit: kN*m
+        rel_tol: 1.0e-05
+      hinge_moment:
+        value: 1593.9
+        unit: kN*m
+        rel_tol: 1.0e-05
+      seismic_shear:
+        value: 398.475
+        unit: kN
+        rel_tol: 1.0e-05
+      gravity_shear:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      hinge_spacing:
+        value: 8.0
+        unit: m
+        rel_tol: 1.0e-05
+      peak_factor_used:
+        value: 1.4
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7729-R1
+  title: Special frame without the tensile strength
+  kind: reject
+  source: C_pr needs F_u.
+  inputs:
+    frame: SMF
+    plastic_modulus: 2600.0 cm^3
+    yield_strength: 345.0 MPa
+    ry: 1.1
+    clear_span: 8.5 m
+    hinge_distance: 350.0 mm
+    gravity_load: 20.0 kN/m
+    point_load: 0.0 kN
+    moment_ends: both
+  expect_error: missing_input
+- id: G-7729-R2
+  title: Point load outside the hinges
+  kind: reject
+  source: The load is between the column and the hinge.
+  inputs:
+    frame: SMF
+    plastic_modulus: 2600.0 cm^3
+    yield_strength: 345.0 MPa
+    ry: 1.1
+    clear_span: 8.5 m
+    hinge_distance: 350.0 mm
+    gravity_load: 20.0 kN/m
+    point_load: 50 kN
+    moment_ends: both
+    tensile_strength: 450.0 MPa
+    point_load_position: 0.2 m
+  expect_error: invalid_value

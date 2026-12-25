@@ -1,4 +1,4 @@
-"""mechanical/G-7722 — shear strength of a stainless steel web, AISC 370-21 section G2.1."""
+"""mechanical/G-7722 — shear strength of a stainless steel web, AISC 370-25 section G2.1."""
 
 from __future__ import annotations
 
@@ -54,9 +54,9 @@ def _formula(v, ctx):
 register(
     Calculation(
         id=CALC_ID,
-        name="Shear strength of a stainless steel web (AISC 370)",
-        version="1.0.0",
-        summary="Shear strength of the web of a stainless steel I-shaped member or channel, with or without transverse stiffeners and without tension field action, ANSI/AISC 370-21 section G2.1.",
+        name="Shear strength of a stainless steel web (AISC 370-25)",
+        version="1.1.0",
+        summary="Shear strength of the web of a stainless steel I-shaped member or channel, with or without transverse stiffeners and without tension field action, ANSI/AISC 370-25 section G2.1.",
         keywords=(
             "AISC 370",
             "stainless steel member",
@@ -123,12 +123,12 @@ register(
         ),
         sources=(
             Source(
-                title="ANSI/AISC 370-21, Specification for Structural Stainless Steel Buildings, June 11, 2021",
+                title="ANSI/AISC 370-25, Specification for Structural Stainless Steel Buildings, December 8, 2025",
                 publisher="American Institute of Steel Construction",
-                url="https://www.aisc.org/globalassets/aisc/publications/standards/a370-21w.pdf",
+                url="https://www.aisc.org/standards",
                 license_status="method_cited",
                 section="Section G2.1, equations G2-1 to G2-4; section G1",
-                note="Shear coefficient and plate buckling coefficient. Method cited; text not reproduced. Read on 2026-12-23.",
+                note="Shear coefficient and plate buckling coefficient. Method cited; text not reproduced. Read on 2026-12-25.",
             ),
         ),
         related=(
