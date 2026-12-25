@@ -741,3 +741,64 @@ UNBALANCE_LIMIT = Source(
     url="https://library.e.abb.com/public/772bbffb5d6f41ffb88fc5d9da927dfd/LVD-EOTKN113U-EN_Three_Phase_Voltage_Imbalance_A.pdf",
     note="Refers to NEMA MG 1, 14.36, for the limit of 5 %.",
 )
+SPEED_CHANGE = Source(
+    title="NASA SP-8107: Turbopump systems for liquid rocket engines",
+    publisher="NASA",
+    year=1974,
+    section="Section 2.2.1.1, equations (5) and (6)",
+    license_status="citation_only",
+    url="https://ntrs.nasa.gov/citations/19750012398",
+    note="Suction specific speed and its correction to an inlet without a hub. That it stays the same at another speed is "
+    "the similarity of the flow.",
+)
+IMPELLER_SIZE = _own(
+    "Main dimensions of a radial impeller",
+    "Euler's equation with a slip factor and a chosen flow coefficient gives the tip speed; continuity gives the width.",
+)
+VANED_DIFFUSER = Source(
+    title="NASA SP-8109: Liquid rocket engine centrifugal flow turbopumps",
+    publisher="NASA",
+    year=1973,
+    section="Section 2.4.1.2.2, figures 25 to 27",
+    license_status="citation_only",
+    url="https://ntrs.nasa.gov/citations/19740020848",
+    note="Throat velocity over impeller velocity as a chart, vane inlet angle equal to the flow angle, and cone angles that "
+    "normally are 7° to 10°.",
+)
+DIFFUSER_CHANNEL = _own(
+    "Channels of a vaned diffuser",
+    "Constant moment of the swirl up to the vanes, continuity in the throats, and a cone with the same areas and length.",
+)
+ROTATING_STALL = Source(
+    title="NASA SP-36: Aerodynamic design of axial-flow compressors",
+    publisher="NASA",
+    year=1965,
+    section="Chapter XI",
+    license_status="citation_only",
+    url="https://ntrs.nasa.gov/citations/19650013744",
+    note="Number and speed of stall zones seen in tests, and blade resonance with the first two harmonics. The frequencies "
+    "follow from counting the zones that pass a blade.",
+)
+EJECTOR = _own(
+    "Gas ejector in one dimension",
+    "Mass, momentum and energy of two ideal gases that mix at constant pressure, a normal shock and a diffuser.",
+)
+DUCT_SOUND = Source(
+    title="UFC 3-450-01: noise and vibration control",
+    publisher="U.S. Department of Defense",
+    year=2022,
+    section="Appendix C, section C-10.2, tables C-33 and C-36 to C-38",
+    license_status="public_domain",
+    url="https://www.wbdg.org/FFC/DOD/UFC/ufc_3_450_01_2022.pdf",
+    note="Read on the printed pages and compared with the edition of 1995 (TM 5-805-4). Both print 3 dB for a 10 inch duct "
+    "in a hard wall at 250 Hz, less than for 12 inch.",
+)
+FAN_NOISE_VALUE = Source(
+    title="Commission Regulation (EU) 2024/1834: ecodesign requirements for fans",
+    publisher="European Union",
+    year=2024,
+    section="Annex I point 27 and Annex III point 7",
+    license_status="open_license",
+    url="https://eur-lex.europa.eu/eli/reg/2024/1834/oj",
+    note="Characteristic noise emission value and the limit of 32 dB(A) for a low noise fan, read in the Official Journal text.",
+)

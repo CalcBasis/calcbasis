@@ -680,3 +680,62 @@ def test_repeated_motor_starts_settle_at_the_limit():
         peak = rise + r["rotor_rise"]
         rise = peak * math.exp(-r["time_between_starts"] / 25.0)
     assert peak == pytest.approx(70.0, rel=1e-9)
+
+
+def test_npsh_keeps_the_suction_specific_speed():
+    a = _run("Q-2104", flow="80 m**3/h", speed="1450 rpm", npsh="2 m", new_speed="1900 rpm")
+    b = _run("Q-2104", flow=f"{a['new_flow']} m**3/h", speed="1900 rpm", npsh=f"{a['new_npsh']} m")
+    assert b["suction_specific_speed"] == pytest.approx(a["suction_specific_speed"], rel=1e-12)
+
+
+def test_impeller_size_agrees_with_the_velocity_triangle():
+    r = _run(
+        "Q-3004",
+        flow="100 m**3/h",
+        head="50 m",
+        speed="2950 rpm",
+        blades=6,
+        blade_angle="25 deg",
+        flow_coefficient=0.11,
+        hydraulic_efficiency=0.85,
+    )
+    back = _run(
+        "Q-3002",
+        outlet_diameter=f"{r['outlet_diameter']} mm",
+        outlet_width=f"{r['outlet_width']} mm",
+        blade_angle="25 deg",
+        flow="100 m**3/h",
+        speed="2950 rpm",
+        slip_factor=r["slip_factor"],
+        hydraulic_efficiency=0.85,
+    )
+    assert back["head"] == pytest.approx(50.0, rel=1e-9)
+
+
+def test_ejector_works_both_ways():
+    base = {
+        "motive_flow": "500 kg/hour",
+        "motive_pressure": "800 kPa",
+        "motive_temperature": "200 degC",
+        "motive_heat_ratio": 1.3,
+        "motive_molar_mass": "18 g/mol",
+        "suction_pressure": "10 kPa",
+        "suction_temperature": "50 degC",
+        "suction_heat_ratio": 1.4,
+        "suction_molar_mass": "29 g/mol",
+        "nozzle_efficiency": 0.9,
+        "mixing_efficiency": 0.85,
+        "diffuser_efficiency": 0.8,
+    }
+    ends = [_run("Q-8401", entrainment=w, **base)["reached_pressure"] for w in (0.1, 0.3, 0.6, 1.0, 2.0)]
+    assert ends == sorted(ends, reverse=True)
+    back = _run("Q-8401", discharge_pressure=f"{ends[2]} kPa", **base)
+    assert back["entrainment_ratio"] == pytest.approx(0.6, rel=1e-6)
+
+
+def test_two_silencers_in_a_row_add_up():
+    fan = {f"fan_{b}": "90 dB" for b in (63, 125, 250, 500, 1000, 2000, 4000, 8000)}
+    one = _run("Q-9206", silencer="low_3ft", **fan)
+    row = {k: f"{one[k]} dB" for k in one if k.startswith("loss_")}
+    two = _run("Q-9206", silencer="low_3ft", other_losses=[row], **fan)
+    assert two["loss_1000"] == pytest.approx(2.0 * one["loss_1000"])

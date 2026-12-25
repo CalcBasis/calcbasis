@@ -39,6 +39,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'impeller-side-load' | 'storm-storage' | 'air-ejector'
   | 'trash-rack-intake' | 'roots-with-backing' | 'compressor-plenum' | 'disc-in-housing'
   | 'air-lift-pump' | 'axial-blade-triangles' | 'impeller-eye-triangle' | 'volute-torus'
+  | 'supersonic-ejector' | 'vaned-diffuser' | 'duct-sound-path' | 'rotating-stall'
   | 'rotary-dryer' | 'rotary-flights' | 'drum-pair' | 'calandria' | 'sorption-curve' | 'cost-curves'
   | 'mixer-settler' | 'rotating-disc-column' | 'film-tubes' | 'submerged-burner' | 'desiccant-wheel' | 'solubility-cross' | 'log-line' | 'nucleus-barrier' | 'pool-surface' | 'board-shrink' | 'moisture-decay'
   | 'vapor-recompressor' | 'flash-stages' | 'through-bed' | 'tunnel-dryer' | 'fluid-bed-dryer' | 'flash-dryer' | 'gas-loop' | 'stage-steps' | 'solar-dryer'
@@ -8860,6 +8861,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { r3: 'r_3', dphi: 'd_φ', dth: 'd_th', Rmax: 'R_max' },
     caption: 'The section grows with the flow it has collected, from the tongue to the throat.',
   },
+  'mechanical/Q-3006': {
+    figure: 'vaned-diffuser', title: 'Impeller and vaned diffuser',
+    labels: { D2: 'D_2', D3: 'D_3', c2: 'c_2' },
+    caption: 'The throat between two vanes sets the flow at which diffuser and impeller fit together.',
+  },
   'mechanical/Q-3008': {
     figure: 'disc-in-housing', title: 'Impeller as a disc in its casing',
     labels: { D: 'D', s: 's', n: 'n', P: 'P_d' },
@@ -9070,6 +9076,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { ca: 'c_a', u: 'u', b1: 'β_1', b2: 'β_2', a1: 'α_1', a2: 'α_2' },
     caption: 'Angles count from the axis. β belongs to the velocity seen from the rotor, α to that seen from the casing.',
   },
+  'mechanical/Q-7307': {
+    figure: 'rotating-stall', title: 'Stall zones in the annulus of a compressor',
+    labels: { n: 'n', ns: 'n_s' },
+    caption: 'A rotor blade overtakes the zones; a stator blade is overtaken by them.',
+  },
   'mechanical/Q-8002': {
     figure: 'indicator-diagram', title: 'Pressure in the cylinder',
     labels: { p1: 'p_1', p2: 'p_2', Vh: 'V_h', c: 'c', Q1: 'Q_1', Pi: 'P_i' },
@@ -9115,6 +9126,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { qs: 'q_s', t: 't' },
     caption: 'Metal gives off less and less gas. Seals fall more slowly and decide the end pressure.',
   },
+  'mechanical/Q-8401': {
+    figure: 'supersonic-ejector', title: 'Ejector with a supersonic nozzle',
+    labels: { m1: 'm_1', m2: 'm_2', po: 'p_o', d3: 'd_3', dt: 'd_t' },
+    caption: 'The shock turns the mixture subsonic before the diffuser.',
+  },
   'mechanical/Q-8404': {
     figure: 'air-ejector', title: 'Nozzle, mixing tube and diffuser',
     labels: { Q1: 'Q_1', Q2: 'Q_2', d1: 'd_1', d3: 'd_3', p1: 'p_1', c3: 'c_3', pb: 'p_b' },
@@ -9134,6 +9150,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'plant-room', title: 'Direct and reverberant sound',
     labels: { LW: 'L_W', r: 'r', Lp: 'L_p', a: 'α_m' },
     caption: 'Absorbing surfaces weaken only the sound that is thrown back, not the direct sound.',
+  },
+  'mechanical/Q-9206': {
+    figure: 'duct-sound-path', title: 'Path of the sound from the fan to the outlet',
+    labels: { L1: 'L_250', L2: 'L_o250', D: 'D', B: 'ΔL_B' },
+    caption: 'Shown for the octave band of 250 Hz.',
   },
   'mechanical/Q-9304': {
     figure: 'machine-base', title: 'Loads on the base',

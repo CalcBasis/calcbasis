@@ -23,12 +23,13 @@ ROTATING_GROUPS = {
             "Speed control and impeller trimming against a system curve, unequal pumps in parallel, "
             "bypass lines for the least flow, the share of a control valve, liquids of other density or "
             "with dissolved gas, height above the water, Thoma number, the largest speed for a suction "
-            "head, margins of the rated point, inducers, less NPSH with hot liquids, the impeller eye, "
-            "the wall of the casing, head from gauge readings and the uncertainty of a test, the least "
-            "efficiency of the European Union, theoretical head from the velocity triangles, slip "
-            "factors, disc friction, volute sections, leakage of wear rings, slurry pumps, axial and "
-            "radial thrust, balance drums, the temperature of bearing housings, seal flush, motor "
-            "overload over the curve, and the blade pass frequency."
+            "head, NPSH at another speed, margins of the rated point, inducers, less NPSH with hot "
+            "liquids, the impeller eye, main dimensions of the impeller, vaned diffusers, the wall of the "
+            "casing, head from gauge readings and the uncertainty of a test, the least efficiency of the "
+            "European Union, theoretical head from the velocity triangles, slip factors, disc friction, "
+            "volute sections, leakage of wear rings, slurry pumps, axial and radial thrust, balance "
+            "drums, the temperature of bearing housings, seal flush, motor overload over the curve, and "
+            "the blade pass frequency."
         ),
     },
     "displacement-pumps": {
@@ -74,8 +75,8 @@ ROTATING_GROUPS = {
             "the first choice of a centrifugal compressor, flow at actual, normal and standard "
             "conditions, stages with intercooling, heat and condensate of coolers, settle-out pressure, "
             "compressor curves with another gas or speed, surge margin and recycle flow, stability of "
-            "compressor and plenum, choke flow, refrigeration compressors, and aeration blowers with "
-            "their site conditions."
+            "compressor and plenum, rotating stall and blade resonance, choke flow, refrigeration "
+            "compressors, and aeration blowers with their site conditions."
         ),
     },
     "displacement-compressors": {
@@ -94,9 +95,10 @@ ROTATING_GROUPS = {
         "name_zh": "真空系统",
         "description": (
             "Conductance of vacuum pipes from molecular to laminar flow, pumping speed that a line leaves "
-            "at the vessel, Roots pumps with a backing pump, the time to pump a vessel down, outgassing "
-            "and the pressure it leaves, leak rate from the rise of the pressure, gas ballast against "
-            "water vapour, seal water of liquid ring pumps, and condensers before vacuum pumps."
+            "at the vessel, Roots pumps with a backing pump, steam and gas ejectors, the time to pump a "
+            "vessel down, outgassing and the pressure it leaves, leak rate from the rise of the pressure, "
+            "gas ballast against water vapour, seal water of liquid ring pumps, and condensers before "
+            "vacuum pumps."
         ),
     },
     "expanders-drives-noise": {
@@ -108,8 +110,9 @@ ROTATING_GROUPS = {
             "turbines, the load of motors from measurements and their efficiency at part load, voltage "
             "unbalance, the heat of motor starts, motors on frequency converters, fluid couplings for "
             "speed control, the best time to overhaul a worn machine, loads on the base of a machine set, "
-            "cooling with expanded air, the noise of pumps, fans, motors and air compressors, and the "
-            "sound level of several machines outdoors or in a plant room."
+            "cooling with expanded air, the noise of pumps, fans, motors and air compressors, the noise "
+            "value of fans in the European Union, sound attenuation of ducts and silencers, and the sound "
+            "level of several machines outdoors or in a plant room."
         ),
     },
 }
@@ -137,6 +140,28 @@ ROTATING_SYMBOLS = {
     "Q_15": r"Q_{15}",
     "Q_20": r"Q_{20}",
     "Q_60": r"Q_{60}",
+    "ΔL_63": r"\Delta L_{63}",
+    "ΔL_125": r"\Delta L_{125}",
+    "ΔL_250": r"\Delta L_{250}",
+    "ΔL_500": r"\Delta L_{500}",
+    "ΔL_1000": r"\Delta L_{1000}",
+    "ΔL_2000": r"\Delta L_{2000}",
+    "ΔL_4000": r"\Delta L_{4000}",
+    "ΔL_8000": r"\Delta L_{8000}",
+    "L_o63": r"L_{o63}",
+    "L_o125": r"L_{o125}",
+    "L_o250": r"L_{o250}",
+    "L_o500": r"L_{o500}",
+    "L_o1000": r"L_{o1000}",
+    "L_o2000": r"L_{o2000}",
+    "L_o4000": r"L_{o4000}",
+    "L_o8000": r"L_{o8000}",
+    "ΔL_B": r"\Delta L_B",
+    "L_oA": r"L_{oA}",
+    "L_Wz": r"L_{Wz}",
+    "S_US": r"S_{US}",
+    "f_r2": r"f_{r2}",
+    "f_r3": r"f_{r3}",
     "w_2/w_1": r"w_2/w_1",
     "c_L·σ": r"c_L \sigma",
     "n_q,min": r"n_{q,min}",
@@ -527,6 +552,21 @@ ROTATING = {
             r"z_{max} = H_a - H_v - h_f - NPSH_r - m_N",
         ],
     },
+    "mechanical/Q-2104": {
+        "group": "centrifugal-pumps",
+        "slug": "q-2104-npsh-at-another-speed",
+        "featured_case": "Q-2104-V1",
+        "guidance": (
+            "Take the known point from the NPSH curve of the maker. When a pump is slowed down at a "
+            "constant flow, the point moves to the right on its curve, so convert the point that has the "
+            "new flow after the change. Give the NPSH of the system to see how fast the pump may turn."
+        ),
+        "formulas_latex": [
+            r"Q_2 = Q \frac{n_2}{n}, \quad NPSH_2 = NPSH \left(\frac{n_2}{n}\right)^x",
+            r"S = \frac{n \sqrt{q}}{NPSH^{0.75}}, \quad S_c = \frac{S}{\sqrt{1 - \nu^2}}",
+            r"n_m = n \left(\frac{NPSH_a}{NPSH}\right)^{1/x}, \quad n_c = \frac{S\, NPSH_a^{0.75}}{\sqrt{q}}",
+        ],
+    },
     "mechanical/Q-2105": {
         "group": "centrifugal-pumps",
         "slug": "q-2105-largest-speed-from-suction",
@@ -735,6 +775,23 @@ ROTATING = {
             r"c_u = \sigma_W u - \frac{c_m}{\tan \beta}, \quad H_{th} = \frac{u c_u}{g}",
         ],
     },
+    "mechanical/Q-3004": {
+        "group": "centrifugal-pumps",
+        "slug": "q-3004-impeller-main-dimensions",
+        "featured_case": "Q-3004-V1",
+        "guidance": (
+            "Blade number, blade angle and flow coefficient are the choices of the designer: a steeper "
+            "angle makes the impeller smaller but the head curve flatter. Take the flow through one "
+            "impeller side for a double suction pump and add both widths. Then size the eye and check the "
+            "slip factor for short blades."
+        ),
+        "formulas_latex": [
+            r"\sigma_s = 1 - \frac{\sqrt{\sin \beta_2}}{Z^{0.7}}",
+            r"u_2 = \sqrt{\frac{g H}{\eta_h (\sigma_s - \varphi \cot \beta_2)}}, \quad D_2 = \frac{u_2}{\pi n}",
+            r"c_m = \varphi u_2, \quad c_u = \frac{g H}{\eta_h u_2}",
+            r"b_2 = \frac{Q}{\eta_v \pi D_2 \tau c_m}, \quad \tau = 1 - \frac{Z s}{\pi D_2 \sin \beta_2}",
+        ],
+    },
     "mechanical/Q-3005": {
         "group": "centrifugal-pumps",
         "slug": "q-3005-volute-casing-sections",
@@ -749,6 +806,23 @@ ROTATING = {
             r"\text{circle, constant } K: \ X = \frac{Q_\varphi}{2 \pi K}, \quad \rho = X + \sqrt{2 r_3 X}, \quad A = \pi \rho^2",
             r"\text{width } b, \text{ constant } K: \ R = r_3 \exp\left( \frac{Q_\varphi}{K b} \right), \quad A = b (R - r_3)",
             r"\text{constant velocity: } A = \frac{Q_\varphi}{c_3}",
+        ],
+    },
+    "mechanical/Q-3006": {
+        "group": "centrifugal-pumps",
+        "slug": "q-3006-vaned-diffuser-throat",
+        "featured_case": "Q-3006-V1",
+        "guidance": (
+            "Read the throat velocity ratio from figure 25 of the source at the flow angle behind the "
+            "impeller. Set the inlet angle of the vanes to the flow angle found here. If the channel "
+            "comes out too long for the casing, use more vanes or a smaller area ratio."
+        ),
+        "formulas_latex": [
+            r"c_2 = \sqrt{c_u^2 + c_m^2}, \quad c_m = \frac{Q}{\pi D_2 b_2}, \quad \tan \alpha_2 = \frac{c_m}{c_u}",
+            r"\tan \alpha_3 = \frac{Q}{\pi b_3 c_u D_2}",
+            r"c_t = k_t c_2, \quad A_t = \frac{Q}{c_t}, \quad a_t = \frac{A_t}{Z b_3}",
+            r"L_o = \sqrt{\frac{A_t}{\pi Z}} \frac{\sqrt{A_r} - 1}{\tan(\theta / 2)}",
+            r"c_4 = \frac{c_t}{A_r}, \quad H_r = \frac{c_2^2 - c_4^2}{2 g}, \quad c_p = 1 - \frac{c_4^2}{c_2^2}",
         ],
     },
     "mechanical/Q-3008": {
@@ -2245,6 +2319,23 @@ ROTATING = {
             r"D_s = 1 - \frac{c_1}{c_2} + \frac{c_{u2} - c_{u1}}{2 \sigma_s c_2}",
         ],
     },
+    "mechanical/Q-7307": {
+        "group": "gas-compression",
+        "slug": "q-7307-rotating-stall-blade-frequency",
+        "featured_case": "Q-7307-V1",
+        "guidance": (
+            "Tests in the source showed one to twelve zones in single stages, which turned at 10 to 85 % "
+            "of the rotor speed, and one to seven zones at 43 to 57 % in multistage compressors. Try "
+            "these values when nothing is measured. Two probes in the casing at different angles give "
+            "both the number and the speed."
+        ),
+        "formulas_latex": [
+            r"n_s = r_s n, \quad f_s = z n_s, \quad f_r = z (n - n_s)",
+            r"f_{r2} = 2 f_r, \quad f_{r3} = 3 f_r",
+            r"n_k = \frac{f_b}{k z (1 - r_s)} \text{ (rotor)}, \quad \frac{f_b}{k z r_s} \text{ (stator)}",
+            r"m = \min \left|\frac{n}{n_k} - 1\right|",
+        ],
+    },
     "mechanical/Q-8002": {
         "group": "displacement-compressors",
         "slug": "q-8002-reciprocating-compressor-capacity",
@@ -2697,6 +2788,24 @@ ROTATING = {
             r"Q_c = m_c r + (m_v c_v + m_g c_g)(t_1 - t_2)",
         ],
     },
+    "mechanical/Q-8401": {
+        "group": "vacuum-systems",
+        "slug": "q-8401-gas-ejector-pressure-entrainment",
+        "featured_case": "Q-8401-V1",
+        "guidance": (
+            "Give the discharge pressure to find the suction flow, or the entrainment ratio to find the "
+            "pressure. For steam at low pressure a ratio of specific heats near 1.3 fits. A discharge "
+            "pressure above the result makes the shock move into the nozzle region and the suction breaks "
+            "down, so keep a reserve."
+        ),
+        "formulas_latex": [
+            r"v_1 = \sqrt{2 \eta_n c_{p1} T_1 \left[1 - \left(\frac{p_m}{p_1}\right)^{\frac{k_1 - 1}{k_1}}\right]}, \quad p_m = r_m p_2",
+            r"v_3 = \eta_m \frac{v_1 + \omega v_2}{1 + \omega}",
+            r"T_o = \frac{c_{p1} T_1 + \omega c_{p2} T_2}{c_{p1} + \omega c_{p2}}, \quad T_3 = T_o - \frac{v_3^2}{2 c_p}",
+            r"\frac{p_4}{p_m} = 1 + \frac{2 k}{k + 1} (Ma_3^2 - 1), \quad Ma_4^2 = \frac{2 + (k - 1) Ma_3^2}{2 k Ma_3^2 - (k - 1)}",
+            r"p_o = p_4 \left[1 + \eta_d \frac{k - 1}{2} Ma_4^2\right]^{\frac{k}{k - 1}}",
+        ],
+    },
     "mechanical/Q-8404": {
         "group": "fans-ducts",
         "slug": "q-8404-air-ejector-venturi-exhaust",
@@ -2966,6 +3075,38 @@ ROTATING = {
             r"\alpha_m = \frac{\sum S \alpha}{\sum S}, \quad R = \frac{\sum S \alpha}{1 - \alpha_m}",
             r"r_c = \sqrt{\frac{D R}{16 \pi}}, \quad T_{60} = \frac{24 \ln(10)\, V}{c \sum S \alpha}",
             r"R_z = \frac{4}{10^{(L_z - L_W)/10} - \frac{D}{4 \pi r^2}}, \quad \alpha_z = \frac{R_z}{R_z + \sum S}",
+        ],
+    },
+    "mechanical/Q-9206": {
+        "group": "expanders-drives-noise",
+        "slug": "q-9206-duct-sound-attenuation-silencer",
+        "featured_case": "Q-9206-V1",
+        "guidance": (
+            "Take the sound power of the fan from its maker or from the fan calculation. Follow one path "
+            "from the fan to the outlet that is nearest to it. Enter lined and round ducts with the "
+            "figures of their maker as other losses. The manual forbids lining inside ducts unless it is "
+            "approved. Then add the noise of the grille and find the level in the room."
+        ),
+        "formulas_latex": [
+            r"L_o = L - \sum \Delta L \text{ in each octave band}",
+            r"\Delta L_B = -10 \log_{10} \frac{B}{B + O} \text{ for each branch}",
+            r"\Delta L_{duct} = a\, l, \quad a \text{ from the table for } \frac{2 (w + h)}{w h}",
+            r"L_{oA} = 10 \log_{10} \sum 10^{(L_o + A) / 10}",
+        ],
+    },
+    "mechanical/Q-9207": {
+        "group": "expanders-drives-noise",
+        "slug": "q-9207-fan-characteristic-noise-value",
+        "featured_case": "Q-9207-V1",
+        "guidance": (
+            "The value takes out size, speed and duty, so it compares how quiet fans are for what they "
+            "do. A low value does not mean a quiet installation. The regulation asks less efficiency of a "
+            "low noise fan, so check the efficiency with the grade for such fans."
+        ),
+        "formulas_latex": [
+            r"L = L_W - 30 \log_{10} u - 10 \log_{10}(0.001\, q_v p_{fs}) + 5 \log_{10} D",
+            r"u = \pi D n",
+            r"J = 1 \text{ when axial, } P_e \ge 10 \text{ kW and } L \le 32 \text{ dB}",
         ],
     },
     "mechanical/Q-9303": {

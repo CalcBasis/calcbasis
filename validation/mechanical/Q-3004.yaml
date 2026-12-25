@@ -1,0 +1,232 @@
+calculation: mechanical/Q-3004
+cases:
+- id: Q-3004-V1
+  title: Process pump at 2950 rpm
+  kind: hand_calculation
+  source: Tip speed from a root search on the head after Euler.
+  inputs:
+    flow: 100 m**3/h
+    head: 50 m
+    speed: 2950 rpm
+    blades: 6
+    blade_angle: 25 deg
+    flow_coefficient: 0.11
+    hydraulic_efficiency: 0.85
+    volumetric_efficiency: 0.95
+    blade_thickness: 4 mm
+  expect:
+    no_warnings: true
+    results:
+      outlet_diameter:
+        value: 204.414786
+        unit: mm
+        rel_tol: 1.0e-06
+      outlet_width:
+        value: 14.3812347
+        unit: mm
+        rel_tol: 1.0e-06
+      tip_speed:
+        value: 31.5742428
+        unit: m/s
+        rel_tol: 1.0e-06
+      slip_factor:
+        value: 0.814532314
+        unit: '1'
+        rel_tol: 1.0e-06
+      head_coefficient:
+        value: 0.491841069
+        unit: '1'
+        rel_tol: 1.0e-06
+      meridional_velocity:
+        value: 3.47316671
+        unit: m/s
+        rel_tol: 1.0e-06
+      swirl_velocity:
+        value: 18.270011
+        unit: m/s
+        rel_tol: 1.0e-06
+      outflow_angle:
+        value: 10.7636108
+        unit: deg
+        rel_tol: 1.0e-06
+      open_share:
+        value: 0.91156976
+        unit: '1'
+        rel_tol: 1.0e-06
+      width_ratio:
+        value: 0.070353202
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-3004-V2
+  title: Thin blades and no leakage
+  kind: hand_calculation
+  source: Tip speed from a root search on the head after Euler.
+  inputs:
+    flow: 100 m**3/h
+    head: 50 m
+    speed: 2950 rpm
+    blades: 6
+    blade_angle: 25 deg
+    flow_coefficient: 0.11
+    hydraulic_efficiency: 0.85
+  expect:
+    no_warnings: true
+    results:
+      outlet_diameter:
+        value: 204.414786
+        unit: mm
+        rel_tol: 1.0e-06
+      outlet_width:
+        value: 12.4540238
+        unit: mm
+        rel_tol: 1.0e-06
+      tip_speed:
+        value: 31.5742428
+        unit: m/s
+        rel_tol: 1.0e-06
+      slip_factor:
+        value: 0.814532314
+        unit: '1'
+        rel_tol: 1.0e-06
+      head_coefficient:
+        value: 0.491841069
+        unit: '1'
+        rel_tol: 1.0e-06
+      meridional_velocity:
+        value: 3.47316671
+        unit: m/s
+        rel_tol: 1.0e-06
+      swirl_velocity:
+        value: 18.270011
+        unit: m/s
+        rel_tol: 1.0e-06
+      outflow_angle:
+        value: 10.7636108
+        unit: deg
+        rel_tol: 1.0e-06
+      open_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      width_ratio:
+        value: 0.0609252589
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-3004-V3
+  title: Radial blades
+  kind: hand_calculation
+  source: No loss of swirl by the flow.
+  inputs:
+    flow: 100 m**3/h
+    head: 50 m
+    speed: 2950 rpm
+    blades: 12
+    blade_angle: 90 deg
+    flow_coefficient: 0.11
+    hydraulic_efficiency: 0.85
+  expect:
+    no_warnings: true
+    results:
+      outlet_diameter:
+        value: 171.25822
+        unit: mm
+        rel_tol: 1.0e-06
+      outlet_width:
+        value: 17.7431798
+        unit: mm
+        rel_tol: 1.0e-06
+      tip_speed:
+        value: 26.4528253
+        unit: m/s
+        rel_tol: 1.0e-06
+      slip_factor:
+        value: 0.824380342
+        unit: '1'
+        rel_tol: 1.0e-06
+      head_coefficient:
+        value: 0.70072329
+        unit: '1'
+        rel_tol: 1.0e-06
+      meridional_velocity:
+        value: 2.90981078
+        unit: m/s
+        rel_tol: 1.0e-06
+      swirl_velocity:
+        value: 21.8071892
+        unit: m/s
+        rel_tol: 1.0e-06
+      outflow_angle:
+        value: 7.60028529
+        unit: deg
+        rel_tol: 1.0e-06
+      open_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      width_ratio:
+        value: 0.103604836
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-3004-B1
+  title: Radial blades without losses
+  kind: boundary
+  source: The head coefficient equals the slip factor of 1 − 1/Z^0.7.
+  inputs:
+    flow: 100 m**3/h
+    head: 50 m
+    speed: 2950 rpm
+    blades: 10
+    blade_angle: 90 deg
+    flow_coefficient: 0.11
+    hydraulic_efficiency: 1
+  expect:
+    no_warnings: true
+    results:
+      head_coefficient:
+        value: 0.800473769
+        unit: '1'
+        rel_tol: 1.0e-06
+      slip_factor:
+        value: 0.800473769
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-3004-R1
+  title: No head left
+  kind: reject
+  source: Flow coefficient of 0.4 with 25°.
+  inputs:
+    flow: 100 m**3/h
+    head: 50 m
+    speed: 2950 rpm
+    blades: 6
+    blade_angle: 25 deg
+    flow_coefficient: 0.4
+    hydraulic_efficiency: 0.85
+  expect_error: out_of_scope
+- id: Q-3004-R2
+  title: Blades fill the outlet
+  kind: reject
+  source: 60 mm thick.
+  inputs:
+    flow: 100 m**3/h
+    head: 50 m
+    speed: 2950 rpm
+    blades: 6
+    blade_angle: 25 deg
+    flow_coefficient: 0.11
+    hydraulic_efficiency: 0.85
+    blade_thickness: 60 mm
+  expect_error: out_of_scope
+- id: Q-3004-R3
+  title: Too wide for a radial impeller
+  kind: reject
+  source: 3000 m³/h.
+  inputs:
+    flow: 3000 m**3/h
+    head: 50 m
+    speed: 2950 rpm
+    blades: 6
+    blade_angle: 25 deg
+    flow_coefficient: 0.11
+    hydraulic_efficiency: 0.85
+  expect_error: out_of_scope
